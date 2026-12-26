@@ -1,6 +1,6 @@
 // 横から見る 冒険（client/famact.js）の 人・魔物の 絵と、旗・乗る 床・つた・光の玉・きらめき
 //   人と 魔物は 今 ある 絵を そのまま 使う（うらの はたらき手 hero-worker.js に、hero-cache.js の 列から たのむ）
-import { MON_FINE, monBox } from './mon-fine.js';
+import { sideFine, monBox } from './mon-fine.js';
 import { heroCanvas, heroLookKey } from './hero.js';
 import { equipKey } from './chars.js';
 
@@ -33,17 +33,17 @@ export class SideArt {
   }
   warmHero(o) { for (const [a, n] of [['idle', 1], ['run', 8], ['swing', 6], ['idle', 8]]) for (let i = 0; i < n; i++) this.hero(o, a, i, a !== 'idle' || n === 1); }
   // 魔物の 1コマ。tall … 絵の 高さ（マス）
-  mon(art, f, tall, first = true) {
-    const key = `m|${art}|${f}`, c = this.m.get(key);
+  mon(art, f, tall, first = true, tint = null) {
+    const id = tint ? `${art}*${tint.hue ?? ''}${tint.hueTo ?? ''}` : art, key = `m|${id}|${f}`, c = this.m.get(key);
     if (c) return c;
-    const A = MON_FINE[art], B = monBox(art), S = Math.min(B.res, (tall * this.k) / A.size[1]), W = Math.round((B.w / B.res) * S), H = Math.round((B.h / B.res) * S);
-    this.put(key, { mon: { art, f, W, H, res: S, bmp: true } }, first, (q) => {
+    const A = sideFine(art), B = monBox(art), S = Math.min(B.res, (tall * this.k) / A.size[1]), W = Math.round((B.w / B.res) * S), H = Math.round((B.h / B.res) * S);
+    this.put(key, { mon: { art, f, W, H, res: S, bmp: true, ...(tint ? { tint } : null) } }, first, (q) => {
       let cv = q.bmp;
       if (!cv) { cv = document.createElement('canvas'); cv.width = q.w; cv.height = q.h; cv.getContext('2d').putImageData(new ImageData(q.rgba, q.w, q.h), 0, 0); }
       const z = tall / A.size[1] / S;
       return { cv, w: q.w * z, h: q.h * z, foot: (tall / A.size[1]) * 1.2 };
     });
-    return f ? this.m.get(`m|${art}|0`) || null : null;
+    return f ? this.m.get(`m|${id}|0`) || null : null;
   }
   // まっ白な 影絵（当たった 時に 光る）
   white(c) {
@@ -220,17 +220,32 @@ export function words(x, s, X, Y, h, c = '#fff', align = 'center') {
 // 青い しるし（たて）… 防御で 防げる ／ 赤い しるし … よけるしか ない
 const GUARD_C = ['#2f8cff', '#bfe6ff'], DODGE_C = ['#ff3b30', '#ffd34d'];
 export function bossMarks(x, o, t) { // 床の しるし（体の 下に かく）
-  if (o.zone) { const Z = o.zone, w = Z.x1 - Z.x0; x.globalAlpha = 0.18 + 0.24 * Z.k * (0.6 + 0.4 * Math.sin(t / 70)); x.fillStyle = '#ff3b30'; x.fillRect(Z.x0, Z.y0, w, Z.y1 - Z.y0); x.globalAlpha = 0.9; x.strokeStyle = '#ffd34d'; x.lineWidth = 0.08; x.setLineDash([0.35, 0.25]); x.lineDashOffset = -t / 200; x.strokeRect(Z.x0, Z.y0, w, Z.y1 - Z.y0); x.setLineDash([]); x.globalAlpha = 1; }
+  if (o.zone) { const Z = o.zone, w = Z.x1 - Z.x0; x.globalAlpha = 0.18 + 0.24 * Z.k * (0.6 + 0.4 * Math.sin(t / 70)); x.fillStyle = '#ff3b30'; x.fillRect(Z.x0, Z.y0, w, Z.y1 - Z.y0); x.globalAlpha = 0.9; x.strokeStyle = '#ffd34d'; x.lineWidth = 0.08; x.setLineDash([0.35, 0.25]); x.lineDashOffset = -t / 200; x.strokeRect(Z.x0, Z.y0, w, Z.y1 - Z.y0); x.setLineDash([]); x.save(); x.beginPath(); x.rect(Z.x0, Z.y0, w, Z.y1 - Z.y0); x.clip(); x.globalAlpha = 0.3 + 0.25 * Z.k; x.lineWidth = 0.14; x.beginPath(); for (let X = Z.x0 - 3; X < Z.x1 + 1; X += 0.9) { x.moveTo(X, Z.y1); x.lineTo(X + (Z.y1 - Z.y0), Z.y0); } x.stroke(); x.restore(); x.globalAlpha = 1; }
   if (o.land) mark(x, o.land.x, o.y0 ?? o.y, 1.7, o.land.k, t, DODGE_C);
   if (o.tail && o.tail.i < 0) { const w = o.tail.len * (0.4 + 0.6 * o.tail.k), y = o.y0 ?? o.y; x.globalAlpha = 0.16 + 0.24 * o.tail.k; x.fillStyle = GUARD_C[0]; x.fillRect(o.x - w, y - o.tail.h, w * 2, o.tail.h); x.globalAlpha = 0.9; x.strokeStyle = GUARD_C[1]; x.lineWidth = 0.08; x.beginPath(); for (const d of [-1, 1]) for (let i = 0; i < 3; i++) { const X = o.x + d * w * (((t / 700 + i / 3) % 1)); x.moveTo(X - d * 0.25, y - o.tail.h * 0.8); x.lineTo(X, y - o.tail.h * 0.5); x.lineTo(X - d * 0.25, y - o.tail.h * 0.2); } x.stroke(); x.globalAlpha = 1; }
   for (const b of o.balls) if (!b.burst) mark(x, b.to, o.y0 ?? o.y, 0.95, b.f, t, GUARD_C);
   for (const r of o.rocks) if (r.q < 1) mark(x, r.x, o.y, 0.85, r.k, t, DODGE_C);
 }
-function mark(x, X, Y, r, k, t, C) { x.globalAlpha = 0.35 + 0.4 * k; x.fillStyle = C[0]; x.beginPath(); x.ellipse(X, Y - 0.05, r, 0.24, 0, 0, TAU); x.fill(); x.globalAlpha = 0.95; x.strokeStyle = C[1]; x.lineWidth = 0.09; x.beginPath(); x.ellipse(X, Y - 0.05, r * (1.6 - 0.6 * k) + Math.sin(t / 60) * 0.03, 0.34, 0, 0, TAU); x.stroke(); x.globalAlpha = 1; }
+// 床の 輪: 赤（よける）は ふちが ギザギザ・下に「！」、青（防げる）は 丸い 二重の 輪・下に たて。色が 見分けにくくても 形で 分かる
+const mark = (x, X, Y, r, k, t, C) => floorMark(x, X, Y, r, 0.24, k, t, C === GUARD_C);
+export function floorMark(x, X, Y, r, ry, k, t, ok) {
+  const C = ok ? GUARD_C : DODGE_C, z = 1.6 - 0.6 * k + Math.sin(t / 60) * 0.02, y = Y - 0.05;
+  x.globalAlpha = 0.35 + 0.4 * k; x.fillStyle = C[0]; x.beginPath(); x.ellipse(X, y, r, ry, 0, 0, TAU); x.fill(); x.globalAlpha = 0.95; x.strokeStyle = C[1]; x.lineWidth = 0.09; x.beginPath();
+  if (ok) { x.ellipse(X, y, r * z, ry * 1.4 * z, 0, 0, TAU); x.stroke(); x.beginPath(); x.ellipse(X, y, r * 0.72, ry * 0.7, 0, 0, TAU); x.lineWidth = 0.06; } else { const n = Math.max(9, Math.round(r * 9)); for (let i = 0; i <= n * 2; i++) { const a = (i / (n * 2)) * TAU, q = i % 2 ? 1.02 : 1.3; x.lineTo(X + Math.cos(a) * r * (z + q - 1), y + Math.sin(a) * ry * z * (i % 2 ? 1 : 1.9)); } }
+  x.stroke(); x.globalAlpha = 1; markIcon(x, X, Y + 0.62, ok, 0.62);
+}
+const markIcon = (x, X, Y, ok, s) => { x.save(); x.translate(X, Y); x.scale(s, s); for (const [w, c] of [[0.26, LINE], [0, ok ? '#fff' : DODGE_C[1]]]) { x.fillStyle = x.strokeStyle = c; x.lineWidth = w; glyph(x, ok, w); } x.restore(); };
+// ボスが 画面の 外（か ボタンの 下）なら、はしに よせて 向きの 矢印を つける。l・r … 見える はし
+export function edgeSign(x, X, Y, ok, k, t, [l, r]) { const X1 = Math.max(l + 1, Math.min(r - 1, X)), d = X < l + 0.3 ? -1 : X > r - 0.3 ? 1 : 0; bossSign(x, d ? X1 - d * 0.75 : X1, Y, ok, k, t); if (d) { x.fillStyle = LINE; tri(x, X1 + d * 0.2, Y, d, 0.6); x.fillStyle = ok ? GUARD_C[1] : DODGE_C[1]; tri(x, X1 + d * 0.24, Y, d, 0.4); } }
+const tri = (x, X, Y, d, s) => { x.beginPath(); x.moveTo(X, Y - s); x.lineTo(X + d * s, Y); x.lineTo(X, Y + s); x.fill(); };
+function glyph(x, ok, w = 0) { const go = () => { if (w) x.stroke(); x.fill(); }; x.beginPath();
+  if (ok) { x.moveTo(0, -0.44); x.quadraticCurveTo(0.2, -0.3, 0.38, -0.3); x.quadraticCurveTo(0.4, 0.22, 0, 0.46); x.quadraticCurveTo(-0.4, 0.22, -0.38, -0.3); x.quadraticCurveTo(-0.2, -0.3, 0, -0.44); go(); return; }
+  x.moveTo(-0.13, -0.44); x.lineTo(0.13, -0.44); x.lineTo(0.07, 0.14); x.lineTo(-0.07, 0.14); x.closePath(); go(); x.beginPath(); x.arc(0, 0.33, 0.1, 0, TAU); go();
+}
 // かまえて いる ボスの 頭の 上: 青い たて か 赤い「！」
 export function bossSign(x, X, Y, ok, k, t) {
   const z = Math.min(1, k * 5) * (1 + Math.sin(t / 70) * 0.06); x.save(); x.translate(X, Y); x.scale(z, z); x.fillStyle = LINE; x.beginPath(); x.arc(0, 0, 0.78, 0, TAU); x.fill(); x.fillStyle = ok ? GUARD_C[0] : DODGE_C[0]; x.beginPath(); x.arc(0, 0, 0.66, 0, TAU); x.fill(); x.fillStyle = '#fff';
-  if (ok) { x.beginPath(); x.moveTo(0, -0.44); x.quadraticCurveTo(0.2, -0.3, 0.38, -0.3); x.quadraticCurveTo(0.4, 0.22, 0, 0.46); x.quadraticCurveTo(-0.4, 0.22, -0.38, -0.3); x.quadraticCurveTo(-0.2, -0.3, 0, -0.44); x.fill(); } else { x.beginPath(); x.moveTo(-0.13, -0.44); x.lineTo(0.13, -0.44); x.lineTo(0.07, 0.14); x.lineTo(-0.07, 0.14); x.fill(); x.beginPath(); x.arc(0, 0.33, 0.1, 0, TAU); x.fill(); } x.restore();
+  glyph(x, ok); x.restore();
 }
 const FIRE = [[1.4, 'rgba(255,80,30,0.3)'], [1.04, '#ff5a26'], [0.74, '#ffa336'], [0.42, '#fff0a8']];
 // 火の かたまり（いくつでも。外がわの 色から じゅんに かくので、つながって 見える）
@@ -241,6 +256,6 @@ export function bossShots(x, o, t, floor) {
   for (const w of o.waves) { x.save(); x.translate(w.x, floor); x.scale(w.d, 1); for (const [k, c] of [[1.25, LINE], [1.1, '#2f8cff'], [0.75, '#c9ecff']]) { x.fillStyle = c; x.beginPath(); x.moveTo(-0.75 * k, 0); x.quadraticCurveTo(-0.1, -0.35 * k, 0.12, -0.95 * k); x.quadraticCurveTo(0.6 * k, -0.6 * k, 0.5 * k, 0); x.fill(); } x.restore(); }
   for (const r of o.rocks) if (r.q > 0) { if (r.q < 1.02) { x.fillStyle = LINE; blobRock(x, r.x, r.y - 0.62, 0.78); x.fillStyle = '#9b91a8'; blobRock(x, r.x, r.y - 0.62, 0.68); x.fillStyle = '#c7bed0'; blobRock(x, r.x - 0.12, r.y - 0.78, 0.36); } }
   if (o.tail?.i >= 0) { const T = o.tail, a = 1 - T.u * 0.35; for (const w of [-1, 1]) { const X = o.x + w * (1.2 + (T.len - 1.2) * T.u); x.save(); x.translate(X, floor); x.scale(w, 1); for (const [k, c] of [[1.12, LINE], [1, '#2f8cff'], [0.62, '#c9ecff']]) { x.globalAlpha = a; x.fillStyle = c; x.beginPath(); x.moveTo(-2.2 * k, 0); x.quadraticCurveTo(-0.6, -0.5 * k, 0.1, -1.75 * k); x.quadraticCurveTo(1.15 * k, -0.95 * k, 0.55 * k, 0); x.fill(); } x.restore(); } x.globalAlpha = 1; }
-  if (o.zone?.on) { const Z = o.zone, d = Z.x0 < o.x ? -1 : 1, X0 = d > 0 ? Z.x0 : Z.x1, L = (Z.x1 - Z.x0) * Math.min(1, Z.on * 5), my = floor - 1.05; const l = []; for (let i = 0; i < 24; i++) { const q = ((i / 24 + t / 420) % 1), r = 0.42 + q * 0.7; if (q * (Z.x1 - Z.x0) <= L) l.push([X0 + d * q * (Z.x1 - Z.x0), my - 2.3 * (1 - q) ** 7 + Math.sin(i * 5 + t / 90) * 0.25, r, i * 77]); } fire(x, l, t); }
+  if (o.zone?.on) { const Z = o.zone, d = Z.x0 < o.x ? -1 : 1, X0 = d > 0 ? Z.x0 : Z.x1, L = (Z.x1 - Z.x0) * Math.min(1, Z.on * 5), my = floor - 1.05; const l = []; for (let i = 0; i < 24; i++) { const q = ((i / 24 + t / 420) % 1), n = o.mouth ? Math.max(0, 1 - (q * (Z.x1 - Z.x0)) / 3.2) : 0, r = (0.42 + q * 0.7) * (1 - n * 0.35); if (q * (Z.x1 - Z.x0) <= L) l.push([X0 + d * q * (Z.x1 - Z.x0), my + n * 0.78 - (o.mouth ? 0 : 2.3 * (1 - q) ** 7) + Math.sin(i * 5 + t / 90) * 0.25 * (1 - n), r, i * 77]); } if (o.mouth) for (let i = 0; i < 6; i++) { const q = (i / 6 + t / 300) % 1, e = q * q; l.push([o.x + d * (o.mouth[0] + q * 2), floor - o.mouth[1] + (o.mouth[1] - 1.1) * e, 0.26 + q * 0.42, i * 91]); } fire(x, l, t); }
 }
 function blobRock(x, X, Y, r) { x.beginPath(); [1, 0.86, 1.02, 0.9, 1, 0.84, 0.98].forEach((q, i) => { const a = (i / 7) * TAU; x.lineTo(X + Math.cos(a) * r * q, Y + Math.sin(a) * r * q); }); x.fill(); }

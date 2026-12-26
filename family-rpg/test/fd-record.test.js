@@ -24,7 +24,7 @@ test('前の 版へ もどしても 困らない: ★3までは 前の 版でも
   oldMark(c, side, 2); oldMark(c, chase, 1); assert.deepEqual([clearedOf(c, chase), clearedOf(c, side), clearedOf(c, race)], [1, 2, 5]);
   markClear(c, side, 3); assert.deepEqual([oldRead(c, chase), oldRead(c, side), oldRead(c, race)], [1, 3, 3]);
   // ★を 5つに ふやした ダンジョン（前の 2つを ★5に する 時）
-  const wide = { ...side, lv: [1, 1, 1, 1, 1] }; assert.equal(clearedOf(c, wide), 3); markClear(c, wide, 4); assert.equal(clearedOf(c, wide), 4); assert.equal(oldRead(c, side), 3); assert.equal(clearedOf(c, side), 3);
+  const wide = { ...side, lv: [1, 1, 1, 1, 1] }, three = { ...side, lv: [1, 1, 1] }; assert.equal(clearedOf(c, wide), 3); markClear(c, wide, 4); assert.equal(clearedOf(c, wide), 4); assert.equal(oldRead(c, side), 3); assert.equal(clearedOf(c, three), 3);
 });
 test('2つの セーブを 1つに する: ★は 上の ほう・タイムは 速い ほう', async () => {
   assert.deepEqual(mergeFdRecord('fdStar', { race: 4, side: 1 }, { race: 2, chase: 3 }), { race: 4, side: 1, chase: 3 });
