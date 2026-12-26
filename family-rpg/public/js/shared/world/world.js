@@ -46,7 +46,7 @@ import './qv-scenes-c15c4.js'; // 第153回: 太鼓の セッション・かく�
 import './qv-scenes-c15c3.js'; // 第153回: つる・乗れる 花・滝の とび石
 import './qv-scenes-c15c2.js'; // 第153回: 見はりの 灯りを よけて おりを 開ける
 import './qv-scenes-fd.js'; import './qv-scenes-fd-hall.js'; // 家族ダンジョン
-import { fdOnPlay, tickFd, fdCame, fdBack } from './family-dungeon.js';
+import { fdOnPlay, tickFd, fdCame, bellAgain, fdBack } from './family-dungeon.js';
 import { FD_HOOKS } from '../data/story-fd.js';
 import { onFa, tickFa } from './famact.js'; // 家族ダンジョン 2つ目（横から見る 冒険）
 import './qv-scenes-c15b.js'; // 第151回: 首長の 群れ・背中の 上の 1日
@@ -65,7 +65,7 @@ import { runScript, runSteps, ScriptRun, tickWaits, sceneWake } from './scripts.
 import { checkEvolve } from './scripts.js';
 import { tickOwnerSees } from './owner-sees.js';
 import { serviceAction, menuAction } from './services.js';
-import { addInvite, takeInvite, invitesOf } from './invites.js'; // とどいた さそい
+import { addInvite, takeInvite, invitesOf, forBell, dropInvite } from './invites.js'; // とどいた さそい
 import { newParty, partyOf, partyState, syncParty, ensureCompanions, companionWait, PARTY_MAX, befriendLevel, rosterFull, nameOfKey, dropMissingFam, companionOf } from './party.js';
 import { rosterIsFull, befriendFullSteps } from './farewell.js';
 import { hasWagon, dropGoneFamily } from '../data/wagon.js';
@@ -243,7 +243,7 @@ export class GameWorld {
     s.conn = null;
     s.moving = false;
     s.hidden = s.napping = false;
-    if (s.fdCall) s.invitedBy = s.fdCall = null; // パーティーの さそいは のこす（つなぎ直したら もう 一度 出す）
+    // パーティーの さそいと 鐘は のこす（つなぎ直したら もう 一度 出す）
     battleLeave(this, s);
     resultDone(this, s); // 第61回: けっかを 読んでいる 時に 切れた リーダー → 仲間の まども とじる
     for (const run of [...this.runs.values()]) run.turnGone(s); // 名前を つけて いる とちゅうで 切れた → 台本を 始めた 人が かわりに
@@ -353,6 +353,7 @@ export class GameWorld {
     if (run) run.resend(t);
     sceneWake(this, t);
     for (const inv of invitesOf(t)) if (this.sessions.get(inv.sid)?.inWorld && this.parties.has(inv.partyId)) this.send(t, { t: 'invite', from: this.sessions.get(inv.sid).char.name, sid: inv.sid });
+    bellAgain(this, t);
     if (p && p.members.length > 1) {
       for (const sid of p.members) if (sid !== t.id) this.send(this.sessions.get(sid), { t: 'toast', text: `${t.char.name}がもどってきた！` });
       this.sendParty(p);
@@ -373,7 +374,7 @@ export class GameWorld {
       if (!s.busy || s.busy === 'battle') s.char.pos = posOf(s);
       s.char.lastPlayed = this.now();
     }
-    s.inWorld = false; s.invitedBy = s.invitedOld = null;
+    s.inWorld = false; s.invitedBy = s.invitedOld = s.fdCall = null;
     s.busy = null;
     this.leaveParty(s, true);
     this.broadcast({ t: 'left', sid: s.id, name: s.char?.name }, s);
@@ -454,7 +455,7 @@ export class GameWorld {
       case 'battle': return battleCommand(this, s, msg);
       // たたかいの けっかを 読みおわった（battles.js）
       case 'resultDone': return resultDone(this, s);
-      case 'party': this.onParty(s, msg); if (s.fdCall && !msg.sid) { if (msg.action === 'accept') fdCame(this, s); else if (msg.action === 'decline') s.fdCall = null; else if (msg.action === 'late') s.fdCall = s.invitedBy = null; } return; // 家族ダンジョンの 鐘
+      case 'party': this.onParty(s, msg); if (forBell(s, msg)) { if (msg.action === 'accept') fdCame(this, s); else if (msg.action === 'decline' || msg.action === 'late') s.fdCall = null; } return; // 家族ダンジョンの 鐘
       case 'chat': return this.onChat(s, msg);
       case 'fboard': return boardMessage(this, s, msg);
       case 'dish': return dishMessage(this, s, msg);
@@ -1264,13 +1265,13 @@ export class GameWorld {
         return;
       }
       case 'accept': {
-        const inv = takeInvite(s, msg.sid);
-        if (!inv) return msg.sid ? this.send(s, { t: 'toast', text: 'さそいが切れてしまった…' }) : undefined;
+        const bell = forBell(s, msg), inv = takeInvite(s, msg);
+        if (!inv) return msg.sid || (msg.fd && !bell) ? this.send(s, { t: 'toast', text: 'さそいが切れてしまった…' }) : undefined;
         const target = this.parties.get(inv.partyId);
         const inviter = this.sessions.get(inv.sid);
         if (!target || !inviter) return this.send(s, { t: 'toast', text: 'さそいが切れてしまった…' });
         if (s.busy) { // 答えた すぐに 場面が 始まった: さそいは なくさない（窓は 終わってから もう 一度）
-          if (!s.fdCall || msg.sid) { addInvite(s, inv); this.send(s, { t: 'invite', from: inviter.char.name, sid: inv.sid }); }
+          if (!bell) { addInvite(s, inv); this.send(s, { t: 'invite', from: inviter.char.name, sid: inv.sid }); }
           return this.send(s, { t: 'toast', text: '今はパーティーに入れません' });
         }
         if (target.members.length >= PARTY_MAX) return this.send(s, { t: 'toast', text: `パーティーがいっぱいです（${PARTY_MAX}人まで）` });
@@ -1282,6 +1283,7 @@ export class GameWorld {
         if (own) this.parties.delete(own.id);
         target.members.push(s.id);
         s.partyId = target.id;
+        dropInvite(s, inv.sid);
         // にんげんが ふえたので はいりきらない なかまは いったん まつ
         syncParty(this, target);
         this.sendParty(target);
@@ -1296,7 +1298,7 @@ export class GameWorld {
         return;
       }
       case 'decline': {
-        const inv = takeInvite(s, msg.sid);
+        const inv = takeInvite(s, msg);
         const inviter = inv && this.sessions.get(inv.sid);
         if (inviter) this.send(inviter, { t: 'toast', text: `${s.char.name}は今は難しいようだ…` });
         return;

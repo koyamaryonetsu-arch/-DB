@@ -18,7 +18,7 @@ import { FD_LOOKS } from '../public/js/shared/data/items-fd.js';
 import { GAMES, bonk } from '../public/js/shared/world/qv-scenes-fd-rooms.js';
 import { warpKind, ruraMapOk, escapeMapOk } from '../public/js/shared/data/warp-kinds.js';
 import { FD_MAPS_ALL } from './famdun-play.js';
-import { crew, dress, playRun, tick, walk, sceneOf } from './famdun-play.js';
+import { crew, dress, extra, playRun, tick, walk, sceneOf } from './famdun-play.js';
 
 const backAt = FAMILY_DUNGEON_OPEN ? FD_IN : FD_OUT; // 旗が 閉じて いる 間は 門の 前
 
@@ -222,4 +222,25 @@ test('「ここへもどるよ」と 案内する 所は、本当に その 場�
     }
   }
   assert.ok(n > 100); assert.match(backNote('c11d_tower3'), /入口へ/);
+});
+test('鐘と パーティーの さそいが 重なっても、どの 窓の 答えも その 窓の 人にだけ 効く（どちらが 先でも・前の 版の 画面でも）。切れて もどったら 鐘も もう 一度', async () => {
+  const { world, bots } = await crew(13, 1), [A] = bots, R = LOBBY_ROOM, sent = sentTo(world), B = await extra(world, 1), H = await extra(world, 2); bots.push(B, H);
+  const own = B.s.partyId, sid = (b) => b.s.id, ans = async (o) => { B.send({ t: 'party', ...o }); await tick(world, bots, 2); };
+  const ring = async () => { world.placeSession(A.s, FD_LOBBY, R.x + 3.5, R.y + 7.5, 'up', true); A.send({ t: 'interact', kind: 'tile', x: R.x + 3, y: R.y + 6 }); for (let i = 0; i < 80 && A.s.busy; i++) await tick(world, bots); assert.equal(B.s.fdCall?.sid, sid(A)); };
+  const ask = () => H.send({ t: 'party', action: 'invite', sid: sid(B) }), told = (b) => sent.some(([s, m]) => s === b.s && m?.t === 'toast' && /今は難しい/.test(m.text));
+  const both = async (first) => { if (B.s.partyId !== own) B.send({ t: 'party', action: 'leave' }); await tick(world, bots, 2); B.s.invitedBy = B.s.invitedOld = B.s.fdCall = null; world.placeSession(B.s, 'overworld', 62.5, 63.5, 'down', true); if (first === 'bell') { await ring(); ask(); } else { ask(); await ring(); } sent.length = 0; };
+  for (const first of ['bell', 'ask']) {
+    await both(first); await ans({ action: 'accept', fd: sid(A) }); assert.equal(B.s.partyId, A.s.partyId, `${first}: 鐘に 行く`); assert.equal(B.s.map, FD_LOBBY);
+    await ans({ action: 'accept', sid: sid(H) }); assert.equal(B.s.partyId, H.s.partyId, `${first}: その あと ハナの さそい`);
+    await both(first); await ans({ action: 'accept', sid: sid(H) }); assert.equal(B.s.partyId, H.s.partyId); assert.ok(B.s.fdCall, `${first}: 鐘は のこる`);
+    await both(first); await ans({ action: 'decline', fd: sid(A) }); assert.ok(told(A) && !told(H), `${first}: 鐘に 今はいい`); assert.ok(!B.s.fdCall); await ans({ action: 'accept', sid: sid(H) }); assert.equal(B.s.partyId, H.s.partyId);
+    await both(first); await ans({ action: 'late', fd: sid(A) }); assert.ok(!B.s.fdCall); await ans({ action: 'decline', sid: sid(H) }); assert.ok(told(H) && !told(A), `${first}: 時間切れでも ハナの さそいは のこる`);
+  }
+  // もう 切れた 鐘の 窓に「行く」: だれの パーティーにも 入らない。前の 版の 画面（fd も sid も ない）は 今まで通り
+  await both('bell'); B.s.fdCall = null; const was = B.s.partyId; await ans({ action: 'accept', fd: sid(A) }); assert.equal(B.s.partyId, was); assert.equal(B.s.invitedBy.sid, sid(H));
+  await both('bell'); await ans({ action: 'accept' }); assert.equal(B.s.partyId, A.s.partyId); assert.equal(B.s.map, FD_LOBBY);
+  // 切れて もどる: 鐘も さそいも もう 一度。鳴らした 人が 広間を 出て いたら 鐘は 忘れる
+  const back = async () => { world.goAway(B.s); sent.length = 0; const n = new Bot(world, B.s.char.name); await n.login(); world.resumeSession(n.s, B.s); await tick(world, bots, 1); assert.ok(!B.s.away); return sent.filter(([s, m]) => s === B.s && m?.t === 'invite').map(([, m]) => (m.fd ? '鐘' : 'さそい')).sort(); };
+  await both('bell'); assert.deepEqual(await back(), ['さそい', '鐘']);
+  world.placeSession(A.s, 'overworld', 62.5, 63.5, 'down', true); assert.deepEqual(await back(), ['さそい']); assert.ok(!B.s.fdCall);
 });

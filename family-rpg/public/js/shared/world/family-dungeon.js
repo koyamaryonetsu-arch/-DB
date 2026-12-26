@@ -16,7 +16,6 @@ import { FD_OUT, FD_IN, HALL_ROOM } from '../maps/family-dungeon.js';
 import { noRuraText, escapeMapOk } from '../data/warp-kinds.js';
 import { warpOwner } from './travel.js';
 import { partyOf, PARTY_MAX } from './party.js';
-import { addInvite } from './invites.js';
 import { tellAll } from './party-hurt.js';
 import { screenOld, tellScreenOld } from '../screen-maps.js';
 import { FD_HOOKS, FD_GAMES } from '../data/story-fd.js';
@@ -207,14 +206,22 @@ FD_HOOKS.bell = async (run) => {
     if (m.fdCall && w.now() - m.fdCall.at < CALL_MS) { wait.push(m.char.name); continue; } // 前の 窓が まだ 残って いる 人へは 送らない（窓が 重ならない）
     if (!inP && (!L || ++n > room)) continue;
     if (inP && stayHere(w, m)) { w.send(m, { t: 'toast', sfx: 'bell', text: `カラーン、コローン…！\n${s.char.name}が、わいわいの門で呼んでいるよ。\nここからは行けない。外へ出てから来てね`, ms: 6000 }); names.push(m.char.name); continue; }
-    addInvite(m, inP ? null : { sid: L.id, partyId: p.id, at: now });
-    m.fdCall = { sid: s.id, partyId: p.id, at: now, inP };
-    w.send(m, { t: 'invite', from: s.char.name, sid: s.id, fd: 1, ...(inP && !m.flying && escapeMapOk(MAPS[m.map]) ? { note: backNote(m.map) } : {}) });
+    m.fdCall = { sid: s.id, partyId: p.id, at: now, inP, inv: inP ? null : { sid: L.id, partyId: p.id, at: now } };
+    sendBell(w, m, s);
     names.push(m.char.name);
   }
   await run.runSteps([['sfx', 'bell'], ['say', null, `カラーン、コローン…！${names.length ? `\n${names.join('と')}を呼んだ。` : ''}${wait.length ? `\n（${wait.join('と')}は、もう呼んであるよ。返事を待とう）` : ''}`]]);
 };
 const CALL_MS = 10 * 60 * 1000; // 答えが ない まま、これだけ たったら もう 一度 呼べる
+const sendBell = (w, m, from) => w.send(m, { t: 'invite', from: from.char.name, sid: from.id, fd: 1, ...(m.fdCall.inP && !m.flying && escapeMapOk(MAPS[m.map]) ? { note: backNote(m.map) } : {}) });
+// 呼ばれた 人の 通信が 切れて、もどって きた: 鳴らした 人が まだ 広間で 待って いたら、もう 一度 窓を 出す（古い 鐘は 忘れる）
+const AGAIN_MS = 5 * 60 * 1000; // 画面が 窓を 出して いる いちばん 長い 時間（client/fd-invite.js の WAIT + OPEN）
+export function bellAgain(w, m) {
+  const c = m.fdCall, from = c && w.sessions.get(c.sid);
+  if (!c) return;
+  if (!from?.inWorld || from.map !== FD_LOBBY || w.now() - c.at > AGAIN_MS || (c.inP ? m.partyId !== c.partyId : !c.inv) || isFdMap(m.map)) m.fdCall = null;
+  else sendBell(w, m, from);
+}
 // 同じ パーティーの 人が 洞窟などから 来た 時: 元の 場所を おぼえて、門を 出る 時に もどす（よそから 来た 人の soloPos と 同じ 所に しるす。もう ある 時は そのまま）
 //   s.fdFrom（保存 しない）: { pos, partyId, solo … soloPos は この 時に しるした 物 }
 const START_AGAIN = /^(c10b_blue1|c10b_white|c10c_isles[12]|c10d_stair)/; // これと map.c11c（かげの 台の 階）は、もどると その 階の 入口からに なる 所（つなぎ直した 時と 同じ。world.js の goBack）

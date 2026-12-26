@@ -44,3 +44,7 @@ test('サーバー: 答えた 時に 場面の 中なら さそいを 返す・�
   K.s.conn = K.conn; K.send({ t: 'party', action: 'accept', sid: sid('ソラ') }); assert.equal(K.s.partyId, P['ソラ'].s.partyId, '選んだ 人の パーティーへ');
   K.send({ t: 'party', action: 'decline', sid: sid('ハナ') }); assert.equal(K.s.invitedBy, null);
 });
+test('窓が 出て いる 時に つなぎ直して 画面ごと 消えても、もう 一度 出る。同じ 人が もう 一度 さそっても 1つ', async () => {
+  const r = rig(), a = r.run(); r.at(1000, () => { r.game.input.busy = false; r.run(); }); r.at(4000, () => { assert.equal(r.boxes.length, 2); assert.ok(r.boxes[1].open); r.boxes[1].answer(true); }); await a;
+  assert.deepEqual(r.sent, ['accept s1']); assert.equal(r.game.asks.length, 0);
+});
