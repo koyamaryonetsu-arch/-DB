@@ -10,7 +10,7 @@ import { ITEMS } from '../data/items.js';
 import { FD_LOOKS } from '../data/items-fd.js';
 import { addItem, ownsItem, fullHeal } from '../stats.js';
 import { jstDay } from '../data/missions.js';
-import { FAMILY_DUNGEON_OPEN, FD_GATE_NAME, FD_LOBBY, FD_MAX, FD_LIST, FD_STARS, FD_HALLS, fdOf, isFdMap, isFdRunMap, openStar, clearedOf, markClear, bestOf, markBest, timeText, needText, starMark, prizeOf } from '../data/family-dungeon.js';
+import { FAMILY_DUNGEON_OPEN, FD_GATE_NAME, FD_LOBBY, FD_MAX, FD_LIST, starsOf, FD_HALLS, fdOf, isFdMap, isFdRunMap, openStar, clearedOf, markClear, bestOf, markBest, timeText, needText, starMark, prizeOf } from '../data/family-dungeon.js';
 import { MAPS, isBlocked } from '../maps/index.js';
 import { FD_OUT, FD_IN, HALL_ROOM } from '../maps/family-dungeon.js';
 import { noRuraText, escapeMapOk } from '../data/warp-kinds.js';
@@ -54,7 +54,7 @@ export function startFdRun(world, list, id = 'chase', star = 1) {
   const slot = Array.from({ length: SLOTS }, (_, i) => i).find((i) => !used.has(i));
   if (!d || !FD_GAMES[id] || slot === undefined) { for (const m of list) world.send(m, { t: 'toast', text: '今は、ほかの家族でいっぱい。少し待ってね' }); return null; }
   for (const r of [...runsOf(world).values()]) if (r.slot === slot) drop(world, r);
-  const run = { id: `f${(world.fdSeq = (world.fdSeq || 0) + 1)}`, game: id, star: Math.max(1, Math.min(FD_STARS, star)), slot, ids: new Set(), t0: world.now(), st: null, hall: null, host: list[0].id, idle: 0 };
+  const run = { id: `f${(world.fdSeq = (world.fdSeq || 0) + 1)}`, game: id, star: Math.max(1, Math.min(starsOf(d), star)), slot, ids: new Set(), t0: world.now(), st: null, hall: null, host: list[0].id, idle: 0 };
   runsOf(world).set(run.id, run);
   const ok = list.filter((m) => ready(world, run, m));
   if (!ok.length) { drop(world, run); return null; }

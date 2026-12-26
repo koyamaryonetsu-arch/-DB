@@ -3,9 +3,9 @@ import { SEG } from '../../shared/data/race.js';
 import { cl } from '../../shared/race-phys.js';
 import { LOOKS, prop, paintSky, paintFar, mixC, sideObjs } from './race-art.js';
 
-export const SEE = 100, FOG = 10; // 見える 節の 数・かすみの 段
+export const SEE0 = 100, FOG = 10; // 見える 節の 数・かすみの 段
 export class Race2D {
-  constructor(canvas) { this.cv = canvas; this.x = canvas.getContext('2d', { alpha: false }); }
+  constructor(canvas) { this.cv = canvas; this.see = SEE0; this.x = canvas.getContext('2d', { alpha: false }); }
   setTrack(T) {
     this.T = T; this.L = LOOKS[T.id]; this.sky = null;
     const L = this.L; this.col = Array.from({ length: FOG + 1 }, (_, f) => { const t = (f / FOG) ** 1.6, m = (c) => mixC(c, L.haze, t); return { land: L.land.map(m), road: L.road.map(m), edge: L.edge.map(m), line: m(L.line), dash: m('#24407c'), dash2: m('#7fd8ff'), ramp: m('#7a3038'), ramp2: m('#e8c25a'), slow: m(L.slow) }; });
@@ -14,6 +14,7 @@ export class Race2D {
   size(w, h, k) { if (this.w === w && this.h === h && this.k === k) return; this.w = w; this.h = h; this.k = k; this.cv.width = Math.round(w * k); this.cv.height = Math.round(h * k); this.sky = null; }
   // cam … { X, Y, Z, a（向き）, s, hor（地平線の 高さ 0〜1）, f（ひろがり px） }、things … [{ s, x, y, c（絵）, h（大きさ m）, … }]（じゅんは 自由）
   draw(cam, things, now) {
+    const SEE = this.see;
     const { x, w, h, k, T, L } = this, W = w * k, H = h * k, hy = cam.hor * H, F = cam.f * k, cx = W / 2, ca = Math.cos(cam.a), sa = Math.sin(cam.a);
     x.setTransform(1, 0, 0, 1, 0, 0);
     // 空と 遠くの 景色（向きに 合わせて 横へ ながれる）
@@ -28,7 +29,7 @@ export class Race2D {
     }
     x.fillStyle = L.haze; x.fillRect(0, hy - 1, W, H - hy + 1);
     const C = this.col, q4 = (c, ax, ay, aw, bx, by, bw) => { x.fillStyle = c; x.beginPath(); x.moveTo(ax - aw, ay); x.lineTo(ax + aw, ay); x.lineTo(bx + bw, by); x.lineTo(bx - bw, by); x.fill(); };
-    const list = this.list ||= []; list.length = 0; for (const t of things) { const i = Math.floor(t.s / SEG) - i0; if (i >= 0 && i < n - 1) { t.n = i; list.push(t); } } list.sort((a, b) => b.s - a.s);
+    const list = this.list ||= []; list.length = 0; this.cx = cx; this.hy = hy; this.F = F; for (const t of things) { const i = Math.floor(t.s / SEG) - i0; if (i >= 0 && i < n - 1) { t.n = i; list.push(t); } } list.sort((a, b) => b.s - a.s);
     let li = 0;
     for (let j = n - 2; j >= 0; j--) {
       const a = pr[j], b = pr[j + 1], fog = Math.min(FOG, Math.floor((j / SEE) * (FOG + 0.99))), c = C[fog], alt = (a.i >> 1) & 1;

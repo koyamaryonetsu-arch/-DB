@@ -11,6 +11,7 @@
 // ・仲間 … 両方の 仲間を のこす（べつべつに 仲間に なった まものは 両方とも。家族の パーティーで 酒場に 来た まものも おなじ）
 // ・預かり所 … お金も 品物も、両方で 預けた・引き出した ぶんを たす
 // ・いる場所・HP・作戦 など … 両方で かわって いたら、あとで 遊んだ ほう
+import { mergeFdRecord } from '../data/fd-record.js';
 import { expForLevel, MAX_LEVEL, computeStats } from '../stats.js';
 import { JOBS, jobBattlesForLevel } from '../data/jobs.js';
 // 第38回 B: 職業の試練（クリアした 数は 多い ほう・受けている 試練の 修行は 多い ほう）。上限は クリアした 数から
@@ -174,7 +175,7 @@ function mergeBody(b, a, t, tLater) {
       case 'flags': case 'chests': case 'visited': case 'searched': case 'dualSeen':
         out[k] = eachKey(vb, va, vt, (x, y, z) => pick(x, y, z, tLater));
         break;
-      case 'quests': out.quests = eachKey(vb, va, vt, (x, y, z) => pick(x, y, z, tLater)); break;
+      case 'quests': out.quests = eachKey(vb, va, vt, (x, y, z, id) => mergeFdRecord(id, y, z) || pick(x, y, z, tLater)); break; // 家族ダンジョンの 記録は よい ほう
       case 'sparkles': out.sparkles = eachKey(vb, va, vt, (x, y, z) => Math.max(num(y), num(z)) || undefined); break;
       case 'explored': out.explored = eachKey(vb, va, vt, (x, y, z) => orBits(y, z)); break;
       case 'keyItems': out.keyItems = mergeSet(vb, va, vt); break;

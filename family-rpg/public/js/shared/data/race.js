@@ -4,18 +4,33 @@ export const SEG = 4, TOP = 46; // TOP … ふつうの 最高の 速さ（1秒�
 // コース: w 道の 半分の はば・parts … [節の 数, 曲がり（右が プラス。1節 1/1000）, 高さの 変化（m）]
 //   曲がりの めやす: 34 まで … そのまま 曲がれる／ 50 … 少し ブレーキ／ 70 … しっかり ブレーキ／ 95 … ヘアピン
 //   sign … 曲がり角の 前の 矢印の 看板（2 全部・1 きつい 所だけ・0 なし）・fall … 道の 外は 落ちる・ice … にぎる 力の わりあい
-//   cpu … 相手の うで（0〜1）・boss … [名前, 絵, 色あい, 速さ, 大きさ]
+//   pace … 相手の 速さの わりあい（いちばん 速い 相手が、★1 104秒・★2 100秒・★3 106秒・★4 105秒・★5 116秒 くらい。上手な 人と 同じか 少し おそい）・boss … 名前（動きは data/race-boss.js・絵は client/render/race-boss.js）
 // 後半: コースの a〜b 番目を、左右を さかさまに して もう一度（90〜110秒に なる 長さ）
 const MORE = { 1: [4, 12], 2: [4, 13], 3: [5, 14], 4: [4, 14], 5: [4, 14] };
 export const COURSES = [
-  { star: 1, id: 'grass', name: '風の丘', sub: '古い城へ続く、見晴らしのいい道', w: 8, sign: 2, cpu: 0.35, boss: ['疾風の大虎', 'big_tiger', '', 0.86],
+  { star: 1, id: 'grass', name: '風の丘', sub: '古い城へ続く、見晴らしのいい道', w: 8, sign: 2, pace: 0.974, boss: '疾風の大虎',
     parts: [[60, 0, 0], [36, 26, 4], [40, 0, -4], [30, -30, 6], [50, 0, 4], [24, 66, 0], [40, 0, -14], [40, -24, 0], [30, 0, 8], [26, 32, 0], [26, -32, 0], [60, 0, -6], [26, -72, 4], [50, 0, 8], [44, 24, -8], [60, 0, 0], [30, -34, 2], [70, 0, -2], [30, 62, 0], [80, 0, 0]] },
-  { star: 2, id: 'desert', name: '夕日の砂漠', sub: '砂にうもれた、王の墓を抜けろ', w: 7.4, sign: 2, cpu: 0.52, boss: ['砂漠の火竜', 'fire_dragon', '', 0.9],
+  { star: 2, id: 'desert', name: '夕日の砂漠', sub: '砂にうもれた、王の墓を抜けろ', w: 7.4, sign: 2, pace: 0.99, boss: '砂漠の火竜',
     parts: [[56, 0, 0], [26, 50, 8], [34, 0, -8], [24, -58, 0], [18, 0, 0], [24, 56, 4], [60, 0, 14], [40, 0, -18], [22, -72, 0], [44, 0, 4], [44, 30, 6], [20, -46, 0], [20, 46, -4], [60, 0, -6], [24, 70, 0], [40, 0, 10], [30, -40, -10], [50, 0, 0], [22, -66, 4], [26, 0, 0], [24, 52, -4], [80, 0, 0]] },
-  { star: 3, id: 'snow', name: 'オーロラの氷原', sub: '氷の上では、早めのブレーキ', w: 7, sign: 1, cpu: 0.68, ice: 0.84, boss: ['吹雪の氷竜', 'baby_dragon', 'hue-rotate(75deg) saturate(.75) brightness(1.15)', 0.94, 1.7],
+  { star: 3, id: 'snow', name: 'オーロラの氷原', sub: '氷の上では、早めのブレーキ', w: 7, sign: 1, pace: 1.012, ice: 0.84, boss: '吹雪の氷竜',
     parts: [[50, 0, 0], [30, -44, -6], [30, 0, 0], [22, 62, 0], [22, -62, 6], [60, 0, 14], [26, 54, -16], [36, 0, -6], [24, -76, 0], [30, 0, 6], [40, 30, 8], [16, 0, 0], [22, -58, -8], [18, 40, 0], [18, -40, 0], [18, 40, 0], [56, 0, -8], [26, 74, 0], [34, 0, 12], [28, -50, -10], [50, 0, 0], [24, 66, 0], [20, 0, 0], [22, -66, 0], [80, 0, 0]] },
-  { star: 4, id: 'sea', name: '月夜の海の道', sub: '外は海。落ちれば、大きなおくれ', w: 6.4, sign: 1, cpu: 0.82, fall: true, boss: ['さまよう幽霊船', 'sky_galleon', 'hue-rotate(110deg) saturate(.5) brightness(.72)', 0.97],
+  { star: 4, id: 'sea', name: '月夜の海の道', sub: '外は海。落ちれば、大きなおくれ', w: 6.4, sign: 1, pace: 0.982, fall: true, boss: 'さまよう幽霊船',
     parts: [[46, 0, 0], [24, 60, 0], [20, 0, 8], [20, 0, -8], [24, -72, 0], [16, 0, 0], [22, 70, 0], [40, 0, 0], [18, -54, 4], [18, 54, -4], [18, -54, 0], [50, 0, 10], [26, 84, -10], [30, 0, 0], [30, -46, 0], [20, 0, 9], [20, 0, -9], [22, 78, 0], [14, 0, 0], [22, -78, 0], [44, 0, 6], [36, 36, -6], [20, -64, 0], [36, 0, 0], [26, 88, 0], [26, 0, 4], [24, -60, -4], [70, 0, 0]] },
-  { star: 5, id: 'sky', name: '天空の古代回廊', sub: '読む、しぼる、すべらせる。すべてが試される', w: 5.6, sign: 0, cpu: 0.95, fall: true, boss: ['嵐の黒竜', 'thunder_dragon', 'hue-rotate(215deg) saturate(.8) brightness(.62)', 1],
+  { star: 5, id: 'sky', name: '天空の古代回廊', sub: '読む、しぼる、すべらせる。すべてが試される', w: 5.6, sign: 0, pace: 0.94, fall: true, boss: '嵐の黒竜',
     parts: [[40, 0, 0], [22, 74, 0], [14, 0, 0], [22, -86, 6], [36, 0, 10], [18, 58, -8], [16, -58, 0], [16, 58, 0], [16, -58, 0], [40, 0, -10], [26, 96, 0], [22, 0, 0], [26, -96, 0], [50, 0, 14], [24, 50, -10], [20, 82, -6], [30, 0, 0], [22, -68, 0], [12, 0, 0], [20, -90, 4], [44, 0, 0], [18, 70, 0], [18, -70, 0], [34, 0, 8], [28, 92, -12], [18, 0, 0], [22, -76, 0], [16, 60, 0], [40, 0, 4], [24, -88, 0], [70, 0, 0]] },
 ].map((c) => { const p = c.parts, back = p.slice(...MORE[c.star]).map(([m, k, h]) => [m, -k, -h]); return { ...c, parts: [...p.slice(0, -1), ...back, p.at(-1)] }; });
+
+// 3レース: 1つ 下の ★ → えらんだ ★の さかさまの 道 → えらんだ ★
+export const planOf = (star, races) => (races > 1 ? [[Math.max(1, star - 1), false], [star, true], [star, false]] : [[star, false]]);
+export const POINTS = [15, 12, 10, 8, 6, 4, 2, 1];
+export const RACERS = 8; // 家族で 競う 時の 人数（家族＋相手役）
+export const RACE_MAPS = ['famdun_race', 'famdun_race2'], RACE_NAME = 'レース';
+// 相手役（絵は 今 ある 人と 乗り物。乗り物は、店に 名前が 出て いる 物だけ）
+export const RIVALS = [
+  { name: '黒騎士', job: 'paladin', ride: 'armor_horse', look: { body: 0, style: 'long', hcol: 'black', tone: 'tan', face: 'sharp', color: 7 } },
+  { name: '海賊頭', job: 'pirate', ride: 'pirate_cart', look: { body: 0, style: 'spiky', hcol: 'blue', tone: 'tan', face: 'sharp', color: 4 } },
+  { name: '竜使い', job: 'dragon_knight', ride: 'baby_dragon', look: { body: 1, style: 'wavy', hcol: 'white', tone: 'light', face: 'sharp', color: 5 } },
+  { name: '影の忍び', job: 'ninja', ride: 'horse', look: { body: 0, style: 'buzz', hcol: 'black', tone: 'light', face: 'sharp', color: 7 } },
+  { name: '砂漠の旅人', job: 'monk', ride: 'carpet', look: { body: 1, style: 'bun', hcol: 'brown', tone: 'tan', face: 'calm', color: 3 } },
+  { name: '岩車の傭兵', job: 'battlemaster', ride: 'rock_cart', look: { body: 0, style: 'spiky', hcol: 'red', tone: 'tan', face: 'brave', color: 1 } },
+];
