@@ -5,24 +5,36 @@ import { Bot } from './helpers.js';
 import { startFdRun } from '../public/js/shared/world/family-dungeon.js';
 import { SideGame } from '../public/js/client/famact.js';
 import { SIDE_H } from '../public/js/shared/data/famact.js';
-import { foePos, solidAt, cellAt, bossAt, vineP, moverAt, crumAt, bombsOf } from '../public/js/shared/famact-phys.js';
+import { jobSign } from '../public/js/shared/data/job-signs.js';
+import { foePos, solidAt, cellAt, bossAt, vineP, moverAt, crumAt, bombsOf, bodyBox, foeBox, hit } from '../public/js/shared/famact-phys.js';
 
 let T = 5000; // 画面の 時計（サーバーの 時計とは ずれて いる）
 export const clock = { get now() { return T; }, set now(v) { T = v; } }; // set … 本物の 時計で 動かす 道具から
 const noop = () => {};
+// 絵の まね: 本物の キャンバスと 同じ 所で おこる（まいなすの 半径・数で ない 数・ない 絵）。draw: true の 時は、毎コマ かく
+const RAD = { arc: [2], ellipse: [2, 3], createRadialGradient: [2, 5] };
+export function canvas() {
+  const bad = (k, a) => { throw new Error(`かけない: ${k} ${a.map((v) => String(v)).join(' ')}`); };
+  const check = (k, a) => { c.n++; for (const v of a) if (typeof v === 'number' && !Number.isFinite(v)) bad(k, a); for (const i of RAD[k] || []) if (!(a[i] >= 0)) bad(k, a); };
+  const grad = { addColorStop: noop }, c = { globalAlpha: 1, n: 0, depth: 0, getTransform: () => ({ a: 40, b: 0 }), measureText: (t) => ({ width: String(t).length * 20 }), createLinearGradient: (...a) => { check('createLinearGradient', a); return grad; }, createRadialGradient: (...a) => { check('createRadialGradient', a); return grad; }, createPattern: () => ({}), getImageData: (x, y, w, h) => ({ data: new Uint8ClampedArray(w * h * 4) }) };
+  return new Proxy(c, { get: (o, k) => (k in o ? o[k] : k === 'save' ? () => { o.depth++; } : k === 'restore' ? () => { if (--o.depth < 0) bad(k, []); } : (...a) => { if (k === 'drawImage' && !a[0]) bad(k, a); check(k, a); }), set: (o, k, v) => { if (v === undefined || (typeof v === 'number' && !Number.isFinite(v))) bad(k, [v]); o[k] = v; return true; } });
+}
+const sheet = () => ({ width: 40, height: 40, getContext: () => canvas() }), pic = { cv: {}, w: 1, h: 2, ax: 0.5, ay: 2, foot: 2 };
 const art = { mon: noop, hero: noop, warmHero: noop, white: noop, size: noop, close: noop };
 
 export class SideBot {
-  constructor(world, bot, { up = 5, down = 5, jit = 0, skill = 0.7, rng = Math.random } = {}) {
+  constructor(world, bot, { up = 5, down = 5, jit = 0, skill = 0.7, rng = Math.random, plain = false, hold = false, saw = null, draw = false, Game = SideGame } = {}) { // plain … 防御と 技を 使わない・hold … 防御を 押しっぱなし・saw(名前, 値) … 出来事を 見る
+    Object.assign(this, { plain, holdG: hold, casts: 0, parry: 0, block: 0, seen: new Map(), plan: null });
     Object.assign(this, { world, bot, up, down, jit, skill, rng, out: [], inn: [], sent: 0, bytes: 0, gotBytes: 0, hurts: 0, falls: 0, downs: 0, helps: 0, fix: 0, raised: 0, off: false, log: [], calm: 0 });
     const game = { input: { dir: { x: 0 }, stack: [], hot: null }, net: { send: (m) => this.toServer(m) }, audio: { play: noop, sfx: noop, tone: noop, noise: noop }, field: { mapId: bot.s.map, heroes: { tick: noop, extra: [], later: [] }, resize: noop }, bgmTimer: 0 };
-    const g = this.g = new SideGame(game);
+    const g = this.g = new Game(game);
     g.open = () => { g.el = { remove: noop }; g.art = art; g.keys = new Set(); g.btnJoin = { hidden: true }; g.ask = { hidden: true }; };
+    if (draw) { this.draw = true; game.input.touch = true; g.open = () => { g.el = { remove: noop }; g.art = { ...art, hero: () => pic, mon: () => pic, white: () => ({}) }; g.keys = new Set(); g.btnJoin = { hidden: true }; g.ask = { hidden: true }; g.cv = { width: 800, height: 380 }; g.x = canvas(); Object.assign(g, { W: 800, H: 380, r: 1, u: 39, k: 39, layers: {}, chunks: new Map(), safeT: 0 }); }; }
     g.close = () => { g.el = g.st = null; };
-    g.read = () => this.think();
+    g.read = () => { const i = this.think(); if (!plain) this.arts(i); if (this.holdG) i.guard = true; if (this.force) { i.skill = true; i.guard = false; this.force = false; } return i; };
     const conn = bot.s.conn, send = conn.send;
     conn.send = (m) => { send(m); if (this.off) return; if (m.t === 'fa' || m.t === 'setPos') { const c = JSON.parse(JSON.stringify(m)); this.gotBytes += JSON.stringify(m).length; this.inn.push([T + down + rng() * jit, c]); } };
-    const ev = g.ev.bind(g); g.ev = (e) => { if (e[0] === 'o') { this.hurts++; this.log.push([Math.round(T), 'o', g.st.boss?.seg?.m || 'foe', g.st.b.x.toFixed(1)]); } if (e[0] === 'f') { this.falls++; this.log.push([Math.round(T), 'f', g.st.b.x.toFixed(1)]); } if (e[0] === 'r') this.helps++; ev(e); };
+    const ev = g.ev.bind(g); g.ev = (e) => { if (e[0] === 'o') { this.hurts++; this.log.push([Math.round(T), 'o', g.st.boss?.seg?.m || 'foe', g.st.b.x.toFixed(1)]); } if (e[0] === 'f') { this.falls++; this.log.push([Math.round(T), 'f', g.st.b.x.toFixed(1)]); } if (e[0] === 'r') this.helps++; if (e[0] === 'S') this.casts++; if (e[0] === 'B') this[e[1] ? 'parry' : 'block']++; saw?.(e, this); ev(e); };
     const f0 = g.fall0.bind(g); g.fall0 = (n) => { this.downs++; f0(n); };
   }
   toServer(m) { if (this.off) return; this.sent++; this.bytes += JSON.stringify(m).length; this.out.push([Math.max(this.out.at(-1)?.[0] || 0, T + this.up + this.rng() * this.jit), JSON.parse(JSON.stringify(m))]); }
@@ -35,9 +47,29 @@ export class SideBot {
     if (!g.el) g.open();
     if (!g.st) { if (T - (g.askAt || 0) > 900) { g.askAt = T; g.game.net.send({ t: 'fa', e: [['s']] }); } return; }
     const dead = [...g.st.foes.values()].filter((f) => f.dead && !f.gone);
-    g.tick(dt, T); g.st.fx.l.length = 0;
+    g.tick(dt, T); if (this.draw) { g.draw(dt, T); if (g.x.depth) throw new Error('save と restore の 数が ちがう'); } else g.st.fx.l.length = 0;
     this.raised += dead.filter((f) => !f.dead).length; // たおしたのに 生きて いた（ずれ）
     for (const f of g.st.foes.values()) if (!f.dead && Math.abs(f.seg.x - g.st.b.x) < 9) this.fix = Math.max(this.fix, Math.abs(f.ox)); // 敵の 位置の 直しの いちばん 大きい 物
+  }
+  // 防御と 技の まね。うまい 人ほど、当たる 直前に 押す（へた … 早すぎ・おそすぎ・気づかない）
+  arts(i) {
+    const s = this.g.st, b = s.b, t = this.g.srv(), sk = this.skill, me = bodyBox(b);
+    if (s.down || s.float || s.cling || s.ph === 'win') { this.plan = null; return; }
+    // 0.36秒 先までに、前から 当たりそうな 物
+    let th = null;
+    for (let d = 0; d <= 360 && !th; d += 45) {
+      if (s.boss && s.ph === 'boss') { const o = bossAt(s.boss.seg, t + d); for (const q of o.hurt) if (q.g && hit(me, q)) { th = { d, key: `${s.boss.seg.t}${q.g}`, x: q.g[0] === 'w' ? (q.x0 + q.x1) / 2 - (o.waves.find((w) => Math.abs(w.x - (q.x0 + q.x1) / 2) < 0.01)?.d || 0) : o.x }; break; } }
+      if (!th) for (const f of s.foes.values()) { if (f.dead || f.seg.z || Math.abs(f.seg.x - b.x) > 9) continue; const p = foePos(f.kind, f.seg, t + d); if (!p.kb && hit(me, foeBox(f.kind, p))) { th = { d, key: `f${f.id}.${Math.floor(T / 900)}`, x: p.x }; break; } }
+    }
+    if (th && !this.seen.has(th.key)) { this.seen.set(th.key, 1); if (this.rng() < 0.12 + sk * 0.8) { const err = (this.rng() + this.rng() - 1) * (1 - sk) * 420; this.plan = { at: T + Math.max(0, th.d - 95 + err), end: T + th.d + 150 + (1 - sk) * 260, x: th.x }; } }
+    const P = this.plan;
+    if (P) { if (T > P.end) this.plan = null; else if (T >= P.at) { i.guard = true; i.atk = false; i.jump = false; i.dx = (P.x - b.x) * b.face < 0 ? Math.sign(P.x - b.x) : 0; } }
+    // 技: 満タンの 時、効く 所で
+    if (s.gp >= 100 && T > (this.castAt || 0)) {
+      const F = jobSign(s.my.job).form, B = s.ph === 'boss' && s.boss && bossAt(s.boss.seg, t), near = [...s.foes.values()].filter((f) => !f.dead && Math.abs(f.seg.x - b.x) < 6 && Math.abs(f.seg.y - b.y) < 3).length, out = [...s.ps.values()].some((o) => o !== s.my && o.down && !o.away);
+      const ok = F === 'heal' ? out || (s.hp === 1 && this.rng() < 0.05) : F === 'guard' ? B && B.pose === 'wind' : F === 'cheer' || F === 'storm' || F === 'stop' || F === 'drop' ? B || near > 1 : (B && Math.abs(B.x - b.x) < (F === 'shot' ? 8 : 4.5) && Math.sign(B.x - b.x) === b.face && s.boss.seg.m === 'rest') || near > 1;
+      if (ok && this.rng() < 0.03 + sk * 0.12) { i.skill = true; this.castAt = T + 1500; }
+    }
   }
   // 人の まね: 右へ 走る・穴と 段を とぶ・近くの 敵を たたく・助ける・ボスの わざを よける
   think() {
@@ -100,20 +132,21 @@ export class SideBot {
 
 // 通す。opt: { n, up, down, jit, skill:[…], jobs, seed, maxMin, on(k, play) }
 export async function playSide(opt = {}) {
-  const { n = 2, up = 5, down = 5, jit = 0, skill = 0.7, seed = 1, star = 1, maxMin = 12, on = null } = opt;
+  const { n = 2, up = 5, down = 5, jit = 0, skill = 0.7, seed = 1, star = 1, maxMin = 12, on = null, plain = false, hold = false, saw = null, again = true, draw = false, jobs = null, games = null } = opt; // games … 人ごとの 画面（前の 版を まぜる 時） // again … ゲームオーバーの 後、1人が「もう一度」を 選ぶ
   const perf = globalThis.performance, doc = globalThis.document; let r = (seed * 2654435761) >>> 0;
   const rng = () => { r = (Math.imul(r, 1664525) + 1013904223) >>> 0; return r / 4294967296; };
   Object.defineProperty(globalThis, 'performance', { value: { now: () => T }, configurable: true, writable: true });
-  globalThis.document = { getElementById: () => null };
+  globalThis.document = { getElementById: () => null, createElement: sheet, documentElement: {} };
   try {
-    const { world, bots } = opt.crew || await crew(seed, n), t0 = world.now(), run = opt.run || startFdRun(world, bots.map((b) => b.s), 'side', star); // crew・run … もう 広間の 扉から 始まって いる 時
-    const ps = bots.map((b, i) => new SideBot(world, b, { up, down, jit, skill: Array.isArray(skill) ? skill[i] : skill, rng }));
+    const { world, bots } = opt.crew || await crew(seed, n), t0 = (jobs?.slice(0, bots.length).forEach((j, i) => { bots[i].s.char.job = j; }), world.now()), run = opt.run || startFdRun(world, bots.map((b) => b.s), 'side', star); // crew・run … もう 広間の 扉から 始まって いる 時
+    const ps = bots.map((b, i) => new SideBot(world, b, { up, down, jit, skill: Array.isArray(skill) ? skill[i] : skill, rng, plain, hold, saw, draw, Game: games?.[i] || SideGame }));
     ps.forEach((p, i) => { p.g.game.field.mapId = bots[i].s.map; });
     const play = { world, bots, ps, run, rng, marks: [] }; let ph = '', end = 0;
     for (let k = 0; k < maxMin * 3600; k++) {
       T += 1000 / 60;
       if (k % 3 === 0) await worldTick(world, bots);
       for (const p of ps) p.step(1000 / 60);
+      if (again && run.st?.over && world.now() - run.st.over.t > 1500 && k % 60 === 0) { const p = ps.find((q) => !q.off && q.g.st); if (p) { p.g.ev(['R']); p.g.send(true); } }
       if (run.st && run.st.ph !== ph) { ph = run.st.ph; play.marks.push([ph, Math.round((world.now() - t0) / 1000)]); }
       if (on && await on(k, play) === false) break;
       if (run.hall) { if (!end) end = k; if (k - end > 60) break; }

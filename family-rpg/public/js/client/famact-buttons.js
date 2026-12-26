@@ -17,6 +17,7 @@ body.famact-on #btn-b::after{content:'ジャンプ';font-size:12px}
 body.famact-on #btn-a{background-image:${ICON.a};background-color:rgba(196,54,44,.62)}
 body.famact-on #btn-b{background-image:${ICON.b};background-color:rgba(38,104,196,.62)}
 body.famact-on #btn-a.on{background-color:rgba(255,150,96,.9)}body.famact-on #btn-b.on{background-color:rgba(130,196,255,.9)}
+body.famact-on #btn-a,body.famact-on #btn-b,#famact .fb{transition:opacity .15s}body.famact-on #btn-a.thin,body.famact-on #btn-b.thin,#famact .fb.thin{opacity:.34}
 #famact .fb{border-radius:50%;border:3px solid rgba(255,255,255,.75);-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
 #famact .fb.g{background-image:${ICON.g};background-color:rgba(24,122,104,.66);background-size:32px 32px}#famact .fb.g::after{content:'防御'}
 #famact .fb.g.on{background-color:rgba(110,226,196,.92);border-color:#fff}
@@ -24,6 +25,7 @@ body.famact-on #btn-a.on{background-color:rgba(255,150,96,.9)}body.famact-on #bt
 #famact .fb.s::before{content:'';position:absolute;inset:-5px;border-radius:50%;background:conic-gradient(#ffcf3d calc(var(--g,0)*1%),rgba(255,255,255,.26) 0);-webkit-mask:radial-gradient(closest-side,transparent calc(100% - 7px),#000 calc(100% - 6px));mask:radial-gradient(closest-side,transparent calc(100% - 7px),#000 calc(100% - 6px))}
 #famact .fb.s:not(.full){color:#c9c4d8}#famact .fb.s:not(.full)::after{color:#d5d0e2}
 #famact .fb.s.full{background-color:rgba(236,128,22,.95);animation:famact-f .55s ease-in-out infinite alternate}
+#famact .fb.s.used::before{animation:famact-u .5s ease-out}@keyframes famact-u{from{background:#fff;transform:scale(1.5);opacity:0}}
 @keyframes famact-f{from{box-shadow:0 0 4px 1px #ffd95a}to{box-shadow:0 0 18px 7px #ffe88a;transform:scale(1.06)}}
 `;
 
@@ -40,9 +42,13 @@ export class SideButtons {
     this.free = (e) => { if (!e.touches.length) this.off(); }; // 指が 1本も なければ、かならず はなした 事に
     for (const ev of ['touchend', 'touchcancel']) addEventListener(ev, this.free);
   }
-  close() { for (const ev of ['touchend', 'touchcancel']) removeEventListener(ev, this.free); }
+  close() { for (const id of ['btn-a', 'btn-b']) document.getElementById(id)?.classList.remove('thin'); for (const ev of ['touchend', 'touchcancel']) removeEventListener(ev, this.free); }
   off() { for (const k of ['g', 's']) { this.on[k] = false; this[k].classList.remove('on'); } }
-  gauge(v) { v = Math.floor(v); if (v === this.val) return; this.val = v; this.s.style.setProperty('--g', v); this.s.classList.toggle('full', v >= 100); }
+  gauge(v) { v = Math.floor(v); if (v === this.val) return; if (v < this.val - 60) { this.s.classList.remove('used'); void this.s.offsetWidth; this.s.classList.add('used'); } this.val = v; this.s.style.setProperty('--g', v); this.s.classList.toggle('full', v >= 100); }
+  // うすく する: 点 [x, y, 半径] が 下に ある ボタンだけ
+  thin(l) {
+    for (const b of [document.getElementById('btn-a'), document.getElementById('btn-b'), this.g, this.s]) { const q = b?.getBoundingClientRect(); if (!q?.width) continue; const X = q.left + q.width / 2, Y = q.top + q.height / 2, v = l.some(([x, y, r]) => Math.hypot(x - X, y - Y) < q.width / 2 + r); if (b.thin !== v) { b.thin = v; b.classList.toggle('thin', v); } }
+  }
   // 場所: 防御は ジャンプの 上・技は 攻撃の 上。だめなら、ほかと 重ならない いちばん 近い 所
   place(W, H) {
     const c = (id) => { const q = document.getElementById(id)?.getBoundingClientRect(); return q?.width ? { x: q.left + q.width / 2, y: q.top + q.height / 2, r: q.width / 2 } : null; };

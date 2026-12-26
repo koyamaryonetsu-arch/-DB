@@ -41,12 +41,13 @@ test('1人でも・5人でも 通せる。★2・★3も（5人は 往復 0.3秒
     assert.ok(r.bots.every((b) => b.s.map.startsWith('famdun_hall')), '全員 終わりの 部屋へ');
   }
 });
-test('いちばん 小さい子が 1人でも、くり返せば 最後まで（たおした 敵は たおれた まま）', { timeout: 600000 }, async () => {
-  for (const o of [{ star: 1, seed: 5, skill: 0 }, { star: 2, seed: 2, skill: 0.15 }]) {
-    let left = Infinity, wipes = 0;
-    const r = await playSide({ n: 1, up: 150, down: 150, jit: 100, maxMin: 15, ...o, on: (k, p) => { const st = p.run.st; if (!st) return; const n = [...st.foes.values()].filter((f) => f.hp > 0).length; if (st.ph === 'play') assert.ok(n <= left, 'へった 敵は もどらない'); left = n; if (st.wipe) wipes++; } });
-    assert.ok(r.ok && wipes, JSON.stringify([o, r.marks, wipes]));
+test('ゲームオーバーに なっても、「もう一度」で 始めから 何度でも（敵も 旗も 元どおり・くり返すと 最後まで）', { timeout: 600000 }, async () => {
+  let tries = 1, r = null, over = 0;
+  for (const seed of [5, 9, 13]) {
+    r = await playSide({ n: 2, up: 150, down: 150, jit: 100, maxMin: 25, star: 1, seed, skill: 0, on: (k, p) => { const st = p.run.st; if (!st) return; if (st.over) over++; if (st.tries > tries) { tries = st.tries; assert.equal(st.flag, -1); assert.ok([...st.foes.values()].every((f) => f.hp > 0)); } } });
+    assert.ok(r.ok, JSON.stringify([seed, r.marks])); tries = 1;
   }
+  assert.ok(over, 'ゲームオーバーが 1回は 起きる');
 });
 test('リーダーの 回線が 切れても 続き、つなぎ直すと 先頭の 近くから。ボスの 間に 切れても 同じ', { timeout: 600000 }, async () => {
   let cut = 0, back = 0, gap = null, cutB = 0, backB = 0, hp = 0;
