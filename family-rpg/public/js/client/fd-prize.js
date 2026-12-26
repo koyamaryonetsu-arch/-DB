@@ -111,15 +111,18 @@ function show(g, o) {
     document.getElementById('ui').append(box);
     g.input.push(h);
     g.audio.sfx(o.k === 'me' ? 'item' : 'quest');
-    const timer = setInterval(() => { if (o.all?.part && g.fdzQ.some((e) => e !== o && e.k === 'all')) end(true); else if (!box.isConnected || !quiet(g) || g.input.stack.at(-1) !== h) end(false); }, 200);
+    const timer = setInterval(() => { if (!g.fdzQ.includes(o)) end(true); else if (!box.isConnected || !quiet(g) || g.input.stack.at(-1) !== h) end(false); }, 200);
   });
 }
+const runOf = (o) => (o.k === 'all' ? o.all.id : String(o.id).split(':')[0]);
 export async function fdPrizeMsg(g, m, wait) {
   if (m.k === 'one') return oneCard(m.row);
   const q = (g.fdzQ ||= []), now = g.fdzNow;
   if (now && now.k === m.k && (m.k === 'me' ? now.id === m.id : now.all.id === m.all.id && !now.all.part)) return; // つなぎ直しで、今 出して いる 物が もう 一度 来た
   // 同じ 冒険の「まだの 人が いる」1枚は、あとから 来た 1枚に 入れかえる
   if (m.k === 'all') g.fdzQ = q.filter((o) => o.k !== 'all'); else g.fdzQ = q.filter((o) => o.id !== m.id);
+  const run = runOf(m);
+  g.fdzQ = g.fdzQ.filter((o) => runOf(o) === run || o.all?.again); // 前の 冒険の 分は、次の 分が 来たら 出さない（ポルカで 見直せる のも 新しい ほう）
   g.fdzQ.push(m);
   if (g.fdzOn) return;
   g.fdzOn = true;
@@ -129,6 +132,7 @@ export async function fdPrizeMsg(g, m, wait) {
       const o = (g.fdzNow = g.fdzQ[0]), ok = await show(g, o);
       g.fdzNow = null;
       if (!ok) { await wait(300); continue; }
+      if (!g.fdzQ.includes(o)) continue; // 新しい 分に 入れかわった
       g.fdzQ = g.fdzQ.filter((e) => e !== o);
       g.net.send({ t: 'fdSeen', k: o.k, id: o.k === 'all' ? o.all.id : o.id });
     }
