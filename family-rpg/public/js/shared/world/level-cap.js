@@ -43,11 +43,37 @@ function realPools(ch, now = computeStats(ch)) {
   return { hp: back(ch.hp, k?.h, k?.hp, now.maxHp, r.maxHp, 1), mp: back(ch.mp, k?.m, k?.mp, now.maxMp, r.maxMp, 0) };
 }
 
+// ───── 家族ダンジョンの 練習（world/fd-practice.js）: 入る 前の HP・MP・毒を 取って おく。その 間の セーブには 前の 数を 書く ─────
+const held = new WeakMap(), POOL = ['status'];
+export function holdPools(ch) {
+  if (!ch || held.has(ch)) return;
+  const k = kept.get(ch);
+  held.set(ch, { cap: ch[CAP] || 0, hp: ch.hp, mp: ch.mp, real: realPools(ch), k: k && { ...k }, more: Object.fromEntries(POOL.filter((x) => ch[x] !== undefined).map((x) => [x, structuredClone(ch[x])])) });
+}
+function heldPools(ch, h) {
+  const out = { ...ch, ...h.real, ...structuredClone(h.more) };
+  for (const x of POOL) if (!(x in h.more)) delete out[x];
+  return out;
+}
+export function freePools(ch) {
+  const h = held.get(ch);
+  if (!h) return;
+  held.delete(ch);
+  for (const x of POOL) if (x in h.more) ch[x] = h.more[x]; else delete ch[x];
+  const cap = ch[CAP] || 0;
+  if (cap && cap === h.cap) { ch.hp = h.hp; ch.mp = h.mp; if (h.k) kept.set(ch, h.k); return; }
+  // その 間に 上限が かわった（パーティーに 入った など）: 本当の 強さの 数に もどしてから、今の 上限に 合わせる
+  delete ch[CAP]; kept.delete(ch);
+  ch.hp = h.real.hp; ch.mp = h.real.mp;
+  if (cap) setCap(ch, cap);
+}
+
 // ───── セーブ・引っこしコード・合わせる 時に 出す 形（本当の 強さの HP・MP）。上限が なければ その まま ─────
 export function realChar(ch) {
   const inList = (l) => Array.isArray(l) && l.some((e) => e?.char?.[CAP]);
-  if (!ch || (!ch[CAP] && !inList(ch.companions) && !inList(ch.storage))) return ch;
-  const out = { ...ch, ...(ch[CAP] ? realPools(ch) : {}) };
+  const h = ch && held.get(ch);
+  if (!ch || (!h && !ch[CAP] && !inList(ch.companions) && !inList(ch.storage))) return ch;
+  const out = h ? heldPools(ch, h) : { ...ch, ...(ch[CAP] ? realPools(ch) : {}) };
   delete out[CAP];
   for (const k of ['companions', 'storage']) if (inList(ch[k])) out[k] = ch[k].map((e) => (e?.char?.[CAP] ? { ...e, char: realChar(e.char) } : e));
   return out;

@@ -2631,7 +2631,7 @@ export class Battle {
 
   // 使った 技で ひらめくか（ひらめいたら その 技の id）
   rollHirameki(c, key, cmd) {
-    if (c.side !== 'ally' || !c.use || c.mon || !c.penChar?.job) return null;
+    if (c.side !== 'ally' || !c.use || c.mon || !c.penChar?.job || this.noHira) return null; // noHira … 家族ダンジョンの 練習
     for (const [id, h] of Object.entries(HIRAMEKI)) {
       if (!(key in h.from) || c.abilities.includes(id)) continue;
       const a = ABILITIES[id];

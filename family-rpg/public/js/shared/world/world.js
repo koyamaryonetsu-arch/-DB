@@ -46,7 +46,7 @@ import './qv-scenes-c15c4.js'; // 第153回: 太鼓の セッション・かく�
 import './qv-scenes-c15c3.js'; // 第153回: つる・乗れる 花・滝の とび石
 import './qv-scenes-c15c2.js'; // 第153回: 見はりの 灯りを よけて おりを 開ける
 import './qv-scenes-fd.js'; import './qv-scenes-fd-hall.js'; // 家族ダンジョン
-import { fdOnPlay, tickFd, fdCame, bellAgain, fdBack } from './family-dungeon.js';
+import { fdOnPlay, tickFd, fdCame, bellAgain, fdBack, leaveFd } from './family-dungeon.js';
 import { FD_HOOKS } from '../data/story-fd.js';
 import { onFa, tickFa } from './famact.js'; // 家族ダンジョン 2つ目（横から見る 冒険）
 import { onRace, tickRace } from './race.js'; // その 3つ目（レース）
@@ -119,7 +119,7 @@ import './job-trials.js';
 // 第88回 G3班: まぼろしの回廊（とびら・ライバルの まぼろし。world/rivals-r88.js）
 import { rivalHallEnter } from './rivals-r88.js';
 import { shownEquipKey } from '../look-equip.js';
-import { isFdMap } from '../data/family-dungeon.js';
+import { isFdMap, isFdRunMap } from '../data/family-dungeon.js';
 // 第67回 C: モンスター闘技場の その場の 対戦
 import { tickMonLive } from './monarena-live.js';
 // 第78回 3-10: 家族ミッション（world/missions.js）
@@ -154,6 +154,7 @@ import { bossHintCheck } from './boss-hints.js';
 // 第137回 T: 'self' を 軽く 送る（かわって いない 仲間は key だけ）
 import { packSelf, noteAll } from '../slim-self.js';
 import { warpAskAgain, answerWarp, tickWarpAsks } from './warp-ask.js';
+import { endPrac, viewOf } from './fd-practice.js'; // 家族ダンジョンの 練習
 import { applyCaps, realChar, realData } from './level-cap.js'; // 家族と 一緒の 時の レベルの 上限
 import { capOf } from '../level-cap.js';
 
@@ -290,7 +291,7 @@ export class GameWorld {
     s.posSeq++;
     const p = partyOf(this, s);
     this.send(s, {
-      t: 'enter', sid: s.id, char: s.char, map: s.map, x: s.x, y: s.y, dir: s.dir, posSeq: s.posSeq,
+      t: 'enter', sid: s.id, char: viewOf(s), ...(s.prac ? { prac: 1 } : {}), map: s.map, x: s.x, y: s.y, dir: s.dir, posSeq: s.posSeq,
       party: p ? partyState(this, p) : null, board: this.data.board || [], supportLog: [], tavernNews: takeTavernNews(s.char), serverTime: this.now(), ...landMsg(this),
       players: this.playerList(s), ...(freed ? { freed: true } : { resumed: true, rescued: true }), inScript: !!(s.runId && this.runs.get(s.runId)), fly: !!s.flying,
     });
@@ -354,7 +355,7 @@ export class GameWorld {
     }
     const p = partyOf(this, t);
     this.send(t, {
-      t: 'enter', sid: t.id, char: t.char, lvCap: capOf(t.char) || undefined, map: t.map, x: t.x, y: t.y, dir: t.dir, posSeq: t.posSeq,
+      t: 'enter', sid: t.id, char: viewOf(t), ...(t.prac ? { prac: 1 } : {}), lvCap: capOf(t.char) || undefined, map: t.map, x: t.x, y: t.y, dir: t.dir, posSeq: t.posSeq,
       party: p ? partyState(this, p) : null, board: this.data.board || [], supportLog: [], tavernNews: takeTavernNews(t.char), serverTime: this.now(), ...landMsg(this),
       players: this.playerList(t), resumed: true, inScript: !!(t.runId && this.runs.get(t.runId)), fly: !!t.flying,
     });
@@ -385,6 +386,7 @@ export class GameWorld {
       else if (run.owner === s && !run.init.inWorld) run.abort(); // のこして いた 続きの もちぬしも 抜けた
       else run.turnGone(s);
     }
+    endPrac(this, s);
     if (s.char) {
       if (!s.busy || s.busy === 'battle') s.char.pos = posOf(s);
       s.char.lastPlayed = this.now();
@@ -707,7 +709,7 @@ export class GameWorld {
     const supportLog = c.supportLog || [];
     c.supportLog = [];
     this.send(s, {
-      t: 'enter', sid: s.id, char: c, map: s.map, x: s.x, y: s.y, dir: s.dir, posSeq: s.posSeq,
+      t: 'enter', sid: s.id, char: c, ...(s.prac ? { prac: 1 } : {}), map: s.map, x: s.x, y: s.y, dir: s.dir, posSeq: s.posSeq,
       party: partyState(this, p), board: this.data.board || [], supportLog, tavernNews: takeTavernNews(c), serverTime: this.now(), ...landMsg(this),
       players: this.playerList(s), fly: !!s.flying,
     });
@@ -818,12 +820,12 @@ export class GameWorld {
     s.moveAt = Number.isFinite(msg.at) ? Math.round(msg.at) : undefined; // その 人の 画面の 時計（そのまま 配る だけ。client/mate-pos.js）
     const tx = Math.floor(x), ty = Math.floor(y);
     // こうふくのくつ: 歩いた マスを 数える（world/perks.js）
-    if (tx !== oldTx || ty !== oldTy) walkSteps(this, s, Math.abs(tx - oldTx) + Math.abs(ty - oldTy));
+    if (!s.prac && (tx !== oldTx || ty !== oldTy)) walkSteps(this, s, Math.abs(tx - oldTx) + Math.abs(ty - oldTy));
     // 時間の わなの 毒（しばらく）と、わなの マスに 入った 時（world/traps.js）
     if (tx !== oldTx || ty !== oldTy) { trapPoisonWalk(this, s, Math.abs(tx - oldTx) + Math.abs(ty - oldTy)); stepTrap(this, s); }
     // 第117回 G1班: れん金がまは なくした（前の かまの 中みは セーブを 読む 時に できあがり。world/alchemy.js）
     // 第117回: 魔物の 卵も 歩くと かえりに 近づく（どこを 歩いても）
-    if (tx !== oldTx || ty !== oldTy) eggSteps(this, s, Math.abs(tx - oldTx) + Math.abs(ty - oldTy), this.weatherOn ? weatherFor(this, s, map) : null);
+    if (!s.prac && (tx !== oldTx || ty !== oldTy)) eggSteps(this, s, Math.abs(tx - oldTx) + Math.abs(ty - oldTy), this.weatherOn ? weatherFor(this, s, map) : null);
     // 第143回: 虹の ふもとの 光（近づくと 拾う。world/rainbow.js）
     if (this.weatherOn && (tx !== oldTx || ty !== oldTy)) bowCheck(this, s, map);
     if (tx !== oldTx || ty !== oldTy) this.onEnterTile(s, tx, ty);
@@ -1004,6 +1006,7 @@ export class GameWorld {
   placeSession(s, mapId, x, y, dir, notify = true, opts = {}) {
     if (s.map !== mapId && screenOld(s, mapId)) return tellScreenOld(this, s); // 古い 画面: 知らない 章の 地図へは うつさない
     // 洞窟に 入った 場所を おぼえる（みちびきの糸。escape.js）
+    if (s.prac && !isFdRunMap(mapId)) endPrac(this, s); // 練習の 部屋を 出た
     noteDungeonEntry(s, { map: s.map, x: s.x, y: s.y, dir: s.dir }, mapId);
     noteTreasureMove(this, s, mapId); // 第142回 T: クリアした 宝の洞窟から 出た（地図を どうするか 聞く しるし。world/treasure.js）
     // のろいの宝の のろいは ピラミッドの 外に 出ると とける（world/pyramid.js）
@@ -1319,6 +1322,7 @@ export class GameWorld {
           return this.send(s, { t: 'toast', text: '今はパーティーに入れません' });
         }
         if (target.members.length >= PARTY_MAX) return this.send(s, { t: 'toast', text: `パーティーがいっぱいです（${PARTY_MAX}人まで）` });
+        if (s.prac) leaveFd(this, s); // 家族ダンジョンの 練習は ここで 終わり（広間へ もどってから）
         // じぶんの パーティーを ぬける
         this.leaveParty(s, true);
         // 自分の 冒険の 場所を おぼえておく（パーティーが おわったら ここへ もどる）
@@ -1427,7 +1431,7 @@ export class GameWorld {
     if (!s?.char) return;
     const up = s.level !== s.char.level;
     s.level = s.char.level;
-    this.send(s, { t: 'self', char: packSelf(s.conn, s.char), lvCap: capOf(s.char) || undefined });
+    this.send(s, { t: 'self', char: packSelf(s.conn, viewOf(s)), lvCap: capOf(s.char) || undefined, ...(s.prac ? { prac: 1 } : {}) });
     // リーダーの レベルが 上がった → その場で 上限も（戦いの 間は 戦いの 後で。world/level-cap.js）
     // リーダーの 宝の地図が かわった（ほった・クリア・捨てた・もらった）→ 手伝う 人の 画面の 光と 階段も
     const p = this.parties.get(s.partyId);
@@ -1445,7 +1449,7 @@ export class GameWorld {
 
   onExplored(s, msg) {
     if (!MAPS[msg.map] || typeof msg.data !== 'string' || msg.data.length > 20000) return;
-    if (MAPS[msg.map].noExplore) return; // 第91回 A班: 大地の下は「行った 所」を 取らない（地図は 柱の 明るさ）
+    if (MAPS[msg.map].noExplore || s.prac) return; // 第91回 A班: 大地の下は「行った 所」を 取らない（地図は 柱の 明るさ）
     s.char.explored = s.char.explored || {};
     s.char.explored[msg.map] = msg.data;
     this.markDirty();

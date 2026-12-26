@@ -25,6 +25,7 @@ import { BattleScene } from './battle.js';
 import { showTitle, showLogin, showSelect, showCreate, showLoading, saveWhere } from './ui/title.js';
 import { showServerDown } from './ui/syncui.js';
 import { toast, confirmBox, el } from './ui/dom.js';
+import { pracTag } from './ui/prac-tag.js'; // 家族ダンジョンの 練習中の 札
 import { fdInvite } from './fd-invite.js'; // 家族ダンジョンの 鐘の 窓
 import { warpAsk, warpAskEnd } from './warp-ask.js'; // 「一緒に行く？」の 窓
 import { partyInvite } from './party-invite.js'; // パーティーの さそいの 窓
@@ -522,6 +523,7 @@ export class Game {
       case 'self': {
         const prevJob = this.me?.job;
         this.me = m.char;
+        pracTag(m.prac);
         this.capMe(m.lvCap);
         // もくひょうは サーバーの ものに あわせる（なかまの イベントの あとも 自分の もくひょう）
         if (m.char?.objective !== undefined) this.refreshObjective();
@@ -968,6 +970,7 @@ export class Game {
 
   onEnter(m) {
     this.resetUI();
+    pracTag(m.prac);
     this.me = m.char;
     this.sid = m.sid;
     this.lastCharId = m.char.id;

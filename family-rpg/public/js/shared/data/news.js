@@ -10,6 +10,13 @@ import { FAMILY_DUNGEON_OPEN, fdOf } from './family-dungeon.js';
 import { PART5_C16A_OPEN } from '../maps/c16a-flags.js';
 
 export const NEWS = [
+  // 家族ダンジョンの 練習（1人でも。world/fd-practice.js）
+  ...(FAMILY_DUNGEON_OPEN ? [{
+      id: 'fd-practice',
+      date: '2026-12-26',
+      title: '1人でも、練習できます',
+      text: 'わいわいの門の扉で、「練習する」を選べるようになりました。3つの扉とも、1人から5人まで入れます。\n敵の強さやルールは、本番と同じです。\n練習では、記録もごほうびもありません。HPや道具は、終わると入る前にもどります。\n選べるのは、もう開いている★だけです。',
+  }] : []),
   // おいかけっこの森の ★5（data/family-dungeon.js の lv が 5つの 版から 出る）
   ...(FAMILY_DUNGEON_OPEN && fdOf('chase').lv.length > 4 ? [{
       id: 'fd-star5',

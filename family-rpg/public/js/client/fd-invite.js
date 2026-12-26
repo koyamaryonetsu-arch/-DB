@@ -18,6 +18,7 @@ export async function fdInvite(game, m, wait, confirmBox, now = () => performanc
   game.fdAsk = true; game.fdNext = null;
   try {
     while ((swap() || now() < until) && game.field?.mapId !== FD_LOBBY) {
+      if (game.race?.live) until = Math.max(until, now() + 20000); // 練習の レース中に 呼ばれた: 終わって から 出す
       if (!quiet() || game.input.busy) { await wait(200); continue; }
       await wait(300); // 話の 終わりと 次の 話の 間で 出さない
       if (!quiet() || game.input.busy) continue;
