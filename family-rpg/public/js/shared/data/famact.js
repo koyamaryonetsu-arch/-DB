@@ -1,13 +1,15 @@
-// 家族ダンジョンの 2つ目「横から見る 冒険」（移動・ジャンプ・攻撃だけ）の 表。ほかの ファイルは 読まない
+// 家族ダンジョンの 2つ目「横から見る 冒険」（移動・ジャンプ・攻撃だけ）の 表。★4・★5の 道と 敵は data/famact-high.js
 //   動きと 当たりの 計算は shared/famact-phys.js・サーバーは world/famact.js・画面は client/famact.js（絵 render/famact-art.js・render/famact-bg.js）
+import { FOES_HIGH, CHUNKS_HIGH, STARS_HIGH, WINDY, BOLTY, BOLT, WIND, rngOf } from './famact-high.js';
 //   長さは マス（1マス = 人の はばくらい）、y は 下向き。強さは レベル・装備で 変わらない（人数と ★ だけ）
 export const SIDE_MAPS = ['famdun_side', 'famdun_side2']; // 遊んで いる 間、人が 立って いる 事に なって いる 小さな 地図（run.slot）
 export const SIDE_NAME = 'かけぬけろ！竜のとりで', SIDE_BOSS_NAME = 'とりでの主 ガオドン';
+export const sideBoss = (star) => ['嵐の海竜 ネブラス', '黒翼の将 ガルザード'][star - 4] || SIDE_BOSS_NAME;
 export const HEARTS = 3;
 export const DOWN_MS = 5000; // 光の玉から 自分で もどる まで（前の 画面の 人の 輪）
-export const DOWN = [9000, 14000, 20000]; // ★ごと。全員 光の玉に なったら、そこで 終わり
-export const RED = [1, 2, 2]; // ボスの 赤い 攻撃（防げない）で へる ハート（★ごと）
-export const HELP_HP = [3, 2, 1]; // 助けて もらった 時の ハート（★ごと。3人からは 1つ 少ない。いちばん 少なくて 1つ）
+export const DOWN = [9000, 14000, 20000, 22000]; // ★ごと。全員 光の玉に なったら、そこで 終わり
+export const RED = [1, 2, 2, 2]; // ボスの 赤い 攻撃（防げない）で へる ハート（★ごと）
+export const HELP_HP = [3, 2, 1, 1]; // 助けて もらった 時の ハート（★ごと。3人からは 1つ 少ない。いちばん 少なくて 1つ）
 // ボスの 強さ: 体力・ひと休みの 長さ（★ごと × 人数ごと）・ひと休み なしで もう 1つ つづける わりあい [はじめ, 半分から]（★ごと）
 export const BOSS_UP = [1.9, 2.4, 3], BOSS_REST = [0.8, 0.68, 0.5], BOSS_REST_N = [1.1, 1, 0.8, 0.55, 0.45], BOSS_CHAIN = [[0.12, 0.25, 0.4], [0.35, 0.5, 0.65]];
 export const LAST_MS = 450; // 最後の 1人が たおれてから、終わりに 決まる まで（ほとんど 同時に 助けた・ボスを たおした を 待つ）
@@ -34,6 +36,7 @@ export const FOES = {
   pururin: { name: 'ぷるりん', art: 'pururin', move: 'hop', hp: 8, v: 1, w: 0.95, h: 1.05, tall: 1.6 },
   penguin: { name: 'ペンギン騎士', art: 'penguin_knight', move: 'walk', hp: 12, v: 1.05, w: 0.95, h: 1.5, tall: 2.25, guard: 5 },
   goblin: { name: 'ゴブリン', art: 'goblin', move: 'stand', hp: 10, v: 0, w: 0.95, h: 1.45, tall: 1.95 },
+  ...FOES_HIGH,
 };
 export const HOP = { wait: 720, air: 760, len: 2.1, up: 1.7 }; // しゃがむ（前ぶれ）→ とぶ
 // ばくだん（ミリ秒）: かまえる → なげる → とぶ → 地面で ピカピカ → はじける。どこに 落ちるかは かまえた 時から 見える
@@ -69,7 +72,7 @@ export const GOAL = { wait: 3400, max: 14000, after: 3000, tall: 7.6 }; // 勝�
 //   L 2人で 乗る 床の 左はし（はば 3。T の 高さまで 上がる）／ V つた（ここと 右 2マスに 段が のびる）・P 上の ふむ 所
 //   m → M よこに 動く 床（はば 3 の 左はし）／ u → U たてに 動く 床 ／ ~ くずれる 板（2マスで 1まい）／ o はねる きのこ（はば 2）／ R 大きな 岩（はば 3）→ r 落ちる 穴の 左はし
 export const SIDE_H = 14;
-const CHUNKS = {
+const CHUNKS = { ...CHUNKS_HIGH,
   start: [
     '..................',
     '..................',
@@ -404,20 +407,28 @@ export const SIDE_STARS = [
     { theme: 'bridge3', name: '星空のつり橋', sub: '一気に走りぬけろ！', parts: ['bStart', 'crumble2', 'mover2', 'deck', 'flag', 'crumble', 'mover', 'bEnd'] },
     { theme: 'castle', name: 'とりでの中', sub: 'ボスは、もうすぐだ！', parts: ['kStart', 'hall2', 'kLift', 'kMove', 'flag', 'hall', 'stairs', 'hall2', 'rest'] },
     FORT] },
+  ...STARS_HIGH, // ★4から（data/famact-high.js）。場面は 種で くみ立てる
 ];
 export const themeBase = (id) => id.replace(/\d$/, '');
 const KIND = { w: 'donguri', f: 'koumorin', h: 'pururin', g: 'penguin', b: 'goblin' };
+const flies = (kind) => FOES[kind].move === 'fly';
+// 上から 見て はじめの 立てる 所（ない … 0）
+const topOf = (cols, X) => { const y = cols[X]?.findIndex((c) => c) ?? -1; return y < 0 ? 0 : y; };
+// 雷の 落ちる 所: 足もとが 左右とも ある 所
+const spots = (cols, a, b) => { const l = []; for (let X = Math.ceil(a); X < b - 0.5; X++) { const y = topOf(cols, X); if (y && topOf(cols, X - 1) === y && topOf(cols, X + 1) === y) l.push([X + 0.5, y]); } return l; };
 const GAP = 12; // 場面と 場面の 間（見えない）
 const memo = new Map();
-// 1本の 長い 帯に ならべる: { w, h, cell, stages:[{ theme, name, x0, x1, boss }], foes, lifts, vines, flags, items, doors, starts }
-export function levelOf(star = 1) {
-  if (memo.has(star)) return memo.get(star);
-  const S = SIDE_STARS[star - 1] || SIDE_STARS[0], cols = [], L = { h: SIDE_H, star, v: S.v, stages: [], foes: [], lifts: [], vines: [], flags: [], items: [], doors: [], starts: [], moves: [], crums: [], springs: [], rocks: [], fires: [] };
+// 1本の 長い 帯に ならべる: { w, h, cell, stages:[{ theme, name, x0, x1, boss }], foes, lifts, vines, flags, items, doors, starts, winds, bolts, chests }
+//   seed … ★4から、道を きめる 種（★3までは いつも 同じ 道）
+export function levelOf(star = 1, seed = 0) {
+  const S = SIDE_STARS[star - 1] || SIDE_STARS[0], id = S.make ? `${star}:${seed}` : star, rng = rngOf(seed), kinds = S.kind || KIND;
+  if (memo.has(id)) return memo.get(id);
+  const stages = S.make ? S.make(rng) : S.stages, cols = [], L = { h: SIDE_H, star, winds: [], bolts: [], chests: [], parts: [], v: S.v, stages: [], foes: [], lifts: [], vines: [], flags: [], items: [], doors: [], starts: [], moves: [], crums: [], springs: [], rocks: [], fires: [] };
   const tops = [];
-  for (const q of S.stages) {
+  for (const q of stages) {
     const x0 = cols.length;
     for (const id of q.parts) {
-      const rows = CHUNKS[id], wide = rows[0].length, up = SIDE_H - rows.length, at = cols.length;
+      const rows = CHUNKS[id], wide = rows[0].length, up = SIDE_H - rows.length, at = cols.length; let pole = 0; L.parts.push({ id, x0: at, x1: at + wide });
       for (let x = 0; x < wide; x++) {
         const col = new Array(SIDE_H).fill(0);
         for (let j = 0; j < rows.length; j++) {
@@ -437,25 +448,31 @@ export function levelOf(star = 1) {
           else if (c === 'o') L.springs.push({ id: `o${L.springs.length}`, x0: X, x1: X + 2, y: y + 0.35, base: y + 1 });
           else if (c === 'R') L.rocks.push({ id: `r${L.rocks.length}`, x: X, tx: at + rows[j].indexOf('r'), y: y + 1 });
           else if (c === 'K') L.fires.push({ x: X + 0.5, y: y + 1 });
-          else if (c === 'Y' || KIND[c.toLowerCase()]) { const kind = c === 'Y' ? 'koumorin' : KIND[c.toLowerCase()]; L.foes.push({ id: L.foes.length, kind, x: X + 0.5, y: y + (kind === 'koumorin' ? 0.8 : 1), more: c !== c.toLowerCase() }); }
+          else if (c === 'A') pole = X + 0.5;
+          else if (c === 'C') L.chests.push({ i: L.chests.length, x: X + 0.5, y: y + 1 });
+          else if (c === 'Y' || kinds[c.toLowerCase()]) { const kind = c === 'Y' ? kinds.f : kinds[c.toLowerCase()]; L.foes.push({ id: L.foes.length, kind, x: X + 0.5, y: y + (flies(kind) ? 0.8 : 1), more: c !== c.toLowerCase() }); }
         }
         cols.push(col);
       }
-      for (const f of L.foes) if (f.kind !== 'koumorin' && f.x >= at) while (f.y < SIDE_H - 1 && !cols[Math.floor(f.x)][f.y]) f.y++; // 地面の 上へ
+      for (const f of L.foes) if (!flies(f.kind) && f.x >= at) while (f.y < SIDE_H - 1 && !cols[Math.floor(f.x)][f.y]) f.y++; // 地面の 上へ
       // つた の ふむ 所は、つた より 先に 読む 事も ある
       const P = rows.flatMap((r, j) => { const x = r.indexOf('P'); return x < 0 ? [] : [[at + x + 0.5, up + j + 1]]; })[0];
       if (P) { const v = L.vines[L.vines.length - 1]; v.bx = P[0]; v.by = P[1]; }
+      if (WINDY.has(id)) L.winds.push({ x0: at, x1: at + wide, d: rng() < 0.72 ? -1 : 1, off: Math.floor(rng() * WIND.every), poles: Array.from({ length: Math.ceil((wide - 3) / 10) }, (_, i) => spots(cols, (pole || at + 1.5) - 0.5 + i * 10, at + wide)[0]).filter((p, i, l) => p && !l.slice(0, i).some((q) => q && q[0] === p[0])) }); // ふき流しは、いつも どれかが 見える ように
+      if (BOLTY.has(id)) { const n = Math.round(wide / BOLT.slot), slots = Array.from({ length: n }, (_, i) => spots(cols, at + (wide * i) / n, at + (wide * (i + 1)) / n)).filter((l) => l.length); L.bolts.push({ x0: at, x1: at + wide, key: Math.floor(rng() * 1e6), off: Math.floor(rng() * BOLT.every), slots }); }
     }
     if (themeBase(q.theme) === 'cave') roof(cols, x0);
     L.stages.push({ i: L.stages.length, sub: q.sub || '', theme: q.theme, name: q.name, boss: !!q.boss, x0, x1: cols.length });
-    if (q !== S.stages[S.stages.length - 1]) for (let i = 0; i < GAP; i++) cols.push(new Array(SIDE_H).fill(1));
+    if (q !== stages[stages.length - 1]) for (let i = 0; i < GAP; i++) cols.push(new Array(SIDE_H).fill(1));
   }
   // ばくだんの ほかは 2ひき組に（ぎゃく向きに 歩く）。from … この 人数から 出る（1ひき おきの 分・のこりの 分）。★3の 1つめは 1人でも
-  const pair = S.pair; for (const f of L.foes.slice()) if (f.kind !== 'goblin') L.foes.push({ ...f, id: L.foes.length, twin: true, from: pair[f.id % 2] });
+  if (S.elite) { const l = L.foes.filter((f) => S.elite[f.kind] && f.x > 40 && !f.more), f = l[Math.floor(rng() * l.length)]; if (f) { f.kind = S.elite[f.kind]; L.elite = f.id; } } // 色ちがいの 強敵が 1体だけ
+  const pair = S.pair; for (const f of L.foes.slice()) if (FOES[f.kind].move !== 'stand' && !FOES[f.kind].elite) L.foes.push({ ...f, id: L.foes.length, twin: true, from: pair[f.id % 2] });
   for (const l of L.lifts) l.top = tops.find((t) => Math.abs(t.x - l.x0) < 2)?.y ?? l.low - 5;
   L.w = cols.length;
   L.cell = Uint8Array.from({ length: L.w * SIDE_H }, (_, i) => cols[i % L.w][Math.floor(i / L.w)]);
-  memo.set(star, L);
+  if (S.make) for (const k of [...memo.keys()].filter((k) => String(k).includes(':')).slice(0, -7)) memo.delete(k); // 古い 道は わすれる
+  memo.set(id, L);
   return L;
 }
 // 洞窟の 天じょう: 立てる 所から 6マスより 上を、でこぼこに うめる

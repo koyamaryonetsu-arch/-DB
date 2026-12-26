@@ -2,6 +2,7 @@
 //   敵と ボスは「動きの 札（seg）」と 時こく t（サーバーの 時計・ミリ秒）だけで 居場所が 決まる。
 //   だから 札が かわった 時だけ 送れば よく、通信が おくれても、どの 画面でも 同じ 時こくに 同じ 所に いる
 import { FOES, BOSS, KB_MS, KB_LEN, SIDE_H, HOP, BOMB, CRUM, ROCK } from './data/famact.js';
+import { nebAt } from './famact-high.js';
 
 const cl = (v, a = 0, b = 1) => (v < a ? a : v > b ? b : v);
 export const PH = { run: 6.6, acc: 58, air: 44, stop: 64, g: 44, jump: 17.2, cut: 7, fall: 19, coyote: 0.1, buffer: 0.13, half: 0.32, tall: 1.45 };
@@ -134,6 +135,7 @@ export function bossDur(m, late, n = 3) {
 // t の 時の ようす: { x, y, d, pose: 'idle'|'wind'|'hit'|'air', k, hurt: [四角], balls, rocks, zone, waves, tail }
 //   四角の g … 防御で 防げる（名前。しるしは 青。ない 物は 赤 … よけるしか ない）
 export function bossAt(s, t) {
+  if (s.w) return nebAt(s, t); // ★4から（famact-high.js）
   const u = t - s.t, B = BOSS, o = { x: s.x, y: s.y, d: s.d, pose: 'idle', k: 0, hurt: [], balls: [], rocks: [], waves: [], zone: null };
   if (s.m === 'stomp') {
     const S = B.stomp;

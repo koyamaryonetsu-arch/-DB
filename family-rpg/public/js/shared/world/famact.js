@@ -9,13 +9,14 @@
 //        ['S', x, y, 向き] 技 ／ ['H', 敵か 'B', 向き, 番号] 技が 当たった ／ ['B', はじき返したか] 防いだ ／ ['P', 敵か 'B', 向き, 番号] はじき返した ／ ['R'] もう一度（全員 たおれた 後）／ ['V', 2] 新しい 画面
 //        ['g', 旗] ／ ['i', ハート] ／ ['s'] はじめから 送って ／ ['q'] 外へ 出る
 //   サーバー → 画面 { t: 'fa', k: 'in', … }（はじめ・もどった 時）／ { t: 'fa', k: 's', n, p, f?, l?, v?, b?, e? }（0.1秒ごと）／ { t: 'fa', k: 'pong', c, n }
-import { SIDE_MAPS, SIDE_BOSS_NAME, ARMS, armOf, foeHp, BOSS, HEARTS, HELP_HP, BOSS_UP, BOSS_REST, BOSS_REST_N, BOSS_CHAIN, RED, DOWN, LAST_MS, SNAP_MS, PEOPLE_V, FOES, BOMB, CRUM, ROCK, GOAL, levelOf } from '../data/famact.js';
+import { SIDE_MAPS, SIDE_STARS, sideBoss, ARMS, armOf, foeHp, BOSS, HEARTS, HELP_HP, BOSS_UP, BOSS_REST, BOSS_REST_N, BOSS_CHAIN, RED, DOWN, LAST_MS, SNAP_MS, PEOPLE_V, FOES, BOMB, CRUM, ROCK, GOAL, levelOf } from '../data/famact.js';
 import { patrolOf, foePos, bossDur, liftY, vineP, rockAt } from '../famact-phys.js';
 import { powerOf, moveOf, PARRY, WALL, STOP, CHEER, HEAL_AT } from '../data/famact-skills.js';
 import { jobSign } from '../data/job-signs.js';
 import { ITEMS } from '../data/items.js';
 import { FD_GAMES, fdRunOf, fdInside, endFd, leaveFd } from './family-dungeon.js';
 import { equipLook } from './world.js';
+import { BOSS_HIGH, zap } from './famact-high.js'; // ★4から
 
 const GONE_MS = 4000; // これだけ 何も とどかない 人は 消える（もどると 先頭の 近くに 出る）
 const GATHER_MS = 3000, LEAD = 260; // LEAD … ボスの 動きは 少し 先の 時こくで 送る（とどいてから 始まる）
@@ -23,8 +24,8 @@ const num = (v, a, b) => { const n = Number(v); return Number.isFinite(n) ? Math
 const r2 = (v) => Math.round(v * 100) / 100;
 
 function newSt(world, run, n) {
-  const L = levelOf(run.star), now = world.now();
-  const st = { ph: 'play', L, t0: now, n, foes: new Map(), ps: new Map(), lifts: new Map(), vines: new Map(), rocks: new Map(), crums: new Map(), goal: null, items: new Set(), flag: -1, boss: null, fall: 0, over: null, todo: [], cheer: 0, wall: 0, far: 0, best: 0, tries: 1, gate: 0, win: 0, acc: 0, out: fresh() };
+  const L = levelOf(run.star, (run.seed ??= SIDE_STARS[run.star - 1].make ? Math.floor((world.rng?.next?.() ?? Math.random()) * 1e6) : 0)), now = world.now(); // 種は「もう一度」でも 同じ（同じ 道）
+  const st = { ph: 'play', L, t0: now, n, foes: new Map(), ps: new Map(), lifts: new Map(), vines: new Map(), rocks: new Map(), crums: new Map(), goal: null, items: new Set(), chest: new Set(), high: BOSS_HIGH[SIDE_STARS[run.star - 1].boss] || null, flag: -1, boss: null, fall: 0, over: null, todo: [], cheer: 0, wall: 0, far: 0, best: 0, tries: 1, gate: 0, win: 0, acc: 0, out: fresh() };
   putFoes(st, now, -1);
   putMoves(st, now);
   return st;
@@ -74,8 +75,8 @@ function hello(world, run, s) {
   const lead = leader(st, now, p);
   if (lead && Math.abs(lead.x - p.x) > 6) { p.x = p.gx = lead.gx; p.y = p.gy = lead.gy; }
   world.send(s, {
-    t: 'fa', k: 'in', n: now, run: run.id, tries: st.tries, star: run.star, over: st.over, cheer: st.cheer, wall: st.wall, me: p.i, at: [p.gx, p.gy], who: who(st), ph: st.ph, flag: st.flag, items: [...st.items], gate: st.gate,
-    p: live(st, now).map((q) => pRow(q, now)), f: [...st.foes.values()].filter((f) => f.hp > 0).map(fRow), l: [...st.lifts].map(([id, q]) => [id, q.t, q.y, q.v]), v: [...st.vines].map(([id, q]) => [id, q.t, q.p, q.v]), r: [...st.rocks.keys()].map((id) => rRow(st, id)), c: [...st.crums].filter(([, t]) => now - t < CRUM.gone), goal: st.goal && { t: st.goal.t, x: st.goal.x, y: st.goal.y, got: [...st.goal.got] }, b: bossRow(st.boss),
+    t: 'fa', k: 'in', n: now, run: run.id, tries: st.tries, star: run.star, seed: run.seed, chest: [...st.chest], over: st.over, cheer: st.cheer, wall: st.wall, me: p.i, at: [p.gx, p.gy], who: who(st), ph: st.ph, flag: st.flag, items: [...st.items], gate: st.gate,
+    p: live(st, now).map((q) => pRow(q, now)), f: [...st.foes.values()].filter((f) => f.hp > 0).map(fRow), l: [...st.lifts].map(([id, q]) => [id, q.t, q.y, q.v]), v: [...st.vines].map(([id, q]) => [id, q.t, q.p, q.v]), r: [...st.rocks.keys()].map((id) => rRow(st, id)), c: [...st.crums].filter(([, t]) => now - t < CRUM.gone), goal: st.goal && { t: st.goal.t, x: st.goal.x, y: st.goal.y, got: [...st.goal.got] }, b: bossRow(st),
   });
   for (const q of st.ps.values()) if (q !== p && q.s?.inWorld) world.send(q.s, { t: 'fa', k: 'who', who: who(st) });
 }
@@ -126,6 +127,7 @@ function onEv(world, run, p, e, now) {
       break;
     }
     case 'i': { const i = Number(e[1]); if (up && st.L.items[i] && !st.items.has(i)) { st.items.add(i); p.hp = Math.min(HEARTS, p.hp + 1); out.push(['i', i, p.i]); } break; }
+    case 'x': { const i = Number(e[1]); if (up && st.L.chests[i] && !st.chest.has(i)) { st.chest.add(i); for (const q of st.ps.values()) if (q.hp > 0) q.hp = HEARTS; out.push(['x', i, p.i]); } break; } // 宝箱: 全員 元気に・ゲージ（画面が 足す）
     case 'c': if (up) guard(st, p, e[1], e[2] < 0 ? -1 : 1, Number(e[3]) || 0, now); break;
     case 'p': { const id = String(e[1]); if (st.L.crums.some((c) => c.id === id) && now - (st.crums.get(id) || 0) > CRUM.gone) { st.crums.set(id, now); out.push(['p', id, now]); } break; }
     case 'G': if (st.goal && !st.goal.got.has(p.i) && now >= st.goal.t) { st.goal.got.add(p.i); out.push(['G', p.i, st.goal.got.size]); } break;
@@ -162,7 +164,7 @@ function hurtFoe(st, p, f, d, dmg, now, z = 0) {
   f.hp -= dmg;
   if (f.hp <= 0) { f.hp = 0; st.out.e.push(['k', f.id, p.i, d]); return; }
   const at = foePos(f.kind, f.seg, now);
-  f.seg = { ...f.seg, t: now, x: r2(at.x), d: FOES[f.kind].guard ? d : -d, k: d, p: undefined, ...(z ? { z: 1 } : null) };
+  if (z || !FOES[f.kind].heavy) f.seg = { ...f.seg, t: now, x: r2(at.x), d: FOES[f.kind].guard ? d : -d, k: d, p: undefined, ...(z ? { z: 1 } : null) };
   if (z) { f.free = now + z; f.sh = 0; }
   st.out.f.add(f.id);
   st.out.e.push(['h', f.id, p.i, d, f.hp]);
@@ -186,8 +188,8 @@ function skillHit(world, run, p, id, d, no, now) {
     const B = st.boss;
     if (!B || st.ph !== 'boss') return;
     p.done.set(id, n + 1);
-    if (K.form === 'stop') hold(st, now);
-    hurtBoss(world, run, p, d, dmg, now);
+    if (K.form === 'stop') { if (st.high) st.high.longer(st, now, STOP.boss * 0.6); else hold(st, now); }
+    hurtBoss(world, run, p, d, dmg * (st.high?.soft(st, now) || 1), now);
     return;
   }
   const f = st.foes.get(Number(id));
@@ -205,7 +207,7 @@ function hold(st, now) {
 function parry(world, run, p, id, d, no, now) {
   const st = run.st;
   if (now - (p.par || 0) < 200) return;
-  if (id === 'B') { if (st.boss && st.ph === 'boss') { p.par = now; hurtBoss(world, run, p, d, PARRY.boss, now); } return; }
+  if (id === 'B') { if (st.boss && st.ph === 'boss') { p.par = now; st.high?.parry(st, now); hurtBoss(world, run, p, d, PARRY.boss, now); } return; }
   const f = st.foes.get(Number(id));
   if (!f || f.hp <= 0) return;
   p.par = now; f.seen.set(p.i, Math.max(no, f.seen.get(p.i) || 0));
@@ -253,9 +255,10 @@ function tickRun(world, run, dt) {
   st.far = Math.max(st.far, ...up.map((p) => p.x));
   for (const f of st.foes.values()) if (f.free && now >= f.free && f.hp > 0) { f.free = 0; if (f.seg.z) { const at = foePos(f.kind, f.seg, now); f.seg = { ...f.seg, t: now, x: r2(at.x), k: 0, z: undefined }; st.out.f.add(f.id); } } // 足止めが とけた
   moves(st, now, up);
+  if (st.L.bolts.length && !st.over && !st.win) zap(st, now, up, (f, d, n) => hurtFoe(st, { i: -1 }, f, d, n, now));
   bombers(st, now, up);
   if (st.ph === 'play' || st.ph === 'gather') gather(st, now, ps);
-  if (st.ph === 'boss') bossThink(world, st, now, up);
+  if (st.ph === 'boss') { if (st.high) st.high.think(st, now, up, () => world.rng?.next?.() ?? Math.random()); else bossThink(world, st, now, up); }
   st.acc += dt;
   if (st.acc < SNAP_MS || !ps.length) return;
   st.acc = Math.min(SNAP_MS, st.acc - SNAP_MS);
@@ -264,12 +267,12 @@ function tickRun(world, run, dt) {
   if (o.l.size) m.l = [...o.l].map((id) => { const q = st.lifts.get(id); return [id, q.t, r2(q.y), q.v]; });
   if (o.v.size) m.v = [...o.v].map((id) => { const q = st.vines.get(id); return [id, q.t, r2(q.p), q.v]; });
   if (o.r.size) m.r = [...o.r].map((id) => rRow(st, id));
-  if (o.b) m.b = bossRow(st.boss);
+  if (o.b) m.b = bossRow(st);
   if (o.e.length) m.e = o.e;
   st.out = fresh();
   for (const p of ps) world.send(p.s, m);
 }
-const bossRow = (b) => b && { hp: b.hp, max: b.max, seg: b.seg, name: SIDE_BOSS_NAME };
+const bossRow = ({ boss: b, L }) => b && { hp: b.hp, max: b.max, seg: b.seg, name: sideBoss(L.star) };
 // 全員 たおれた: そこで 終わり。どこまで 進んだか … p 道の わりあい（0〜100）・b ボスの のこり（0〜100。会って いない … なし）・up 前より のびた
 function end(st, ps, now) {
   const last = ps.slice().sort((a, b) => b.down - a.down)[0], Z = st.L.stages[st.L.stages.length - 1], B = st.boss;
@@ -336,11 +339,11 @@ function gather(st, now, ps) {
     return;
   }
   if (now < st.gate || st.over) return;
-  const n = Math.max(1, Math.min(5, ps.length)), hp = Math.round(BOSS.hp[n - 1] * BOSS_UP[st.L.star - 1]), floor = st.L.starts[st.L.starts.length - 1].y;
+  const n = Math.max(1, Math.min(5, ps.length)), hp = st.high ? st.high.hp(n) : Math.round(BOSS.hp[n - 1] * BOSS_UP[st.L.star - 1]), floor = st.L.starts[st.L.starts.length - 1].y;
   st.ph = 'boss';
   for (const p of ps) { p.hp = HEARTS; p.down = 0; } // 元気に して 始める
   st.out.e.push(['H']);
-  st.boss = { hp, max: hp, seen: new Map(), order: 0, seg: { m: 'rest', t: now, x: Z.x1 - 6, y: floor, d: -1, a: Z.x0 + 0.5, b: Z.x1 - 0.5, dur: 1800 } };
+  st.boss = { hp, max: hp, seen: new Map(), order: 0, seg: st.high ? st.high.first(Z, floor, now) : { m: 'rest', t: now, x: Z.x1 - 6, y: floor, d: -1, a: Z.x0 + 0.5, b: Z.x1 - 0.5, dur: 1800 } };
   st.out.b = true;
 }
 const ORDER = ['stomp', 'fire', 'tail', 'breath'], LATE = ['rocks', 'tail', 'stomp', 'fire', 'breath'], ORDER2 = ['rocks', 'tail', 'stomp', 'breath', 'fire', 'tail', 'stomp'], ORDER3 = ['rocks', 'tail', 'stomp', 'stomp', 'breath', 'fire', 'tail', 'rocks', 'stomp', 'fire'];
@@ -380,7 +383,7 @@ function bossGo(st, t, m, up = [], world = null) {
 function win(world, run, now) {
   const st = run.st;
   st.ph = 'win'; st.win = now;
-  st.boss.seg = { ...st.boss.seg, m: 'down', t: now, x: r2(st.boss.seg.m === 'stomp' && now > st.boss.seg.t + 1700 ? st.boss.seg.to : st.boss.seg.x), dur: 1e9 };
+  if (st.high) st.boss.seg = { ...st.boss.seg, ...st.high.at(st.boss.seg, now), m: 'down', t: now, dur: 1e9 }; else st.boss.seg = { ...st.boss.seg, m: 'down', t: now, x: r2(st.boss.seg.m === 'stomp' && now > st.boss.seg.t + 1700 ? st.boss.seg.to : st.boss.seg.x), dur: 1e9 };
   st.out.b = true;
   for (const f of st.foes.values()) if (f.hp > 0 && f.id >= 900) { f.hp = 0; st.out.e.push(['k', f.id, -1, 1]); }
   st.out.e.push(['win', now - st.t0]);

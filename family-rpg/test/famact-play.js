@@ -6,6 +6,8 @@ import { startFdRun } from '../public/js/shared/world/family-dungeon.js';
 import { SideGame } from '../public/js/client/famact.js';
 import { SIDE_H } from '../public/js/shared/data/famact.js';
 import { jobSign } from '../public/js/shared/data/job-signs.js';
+import { gustAt, windOf, boltsAt } from '../public/js/shared/famact-high.js';
+import { BOLT } from '../public/js/shared/data/famact-high.js';
 import { foePos, solidAt, cellAt, bossAt, vineP, moverAt, crumAt, bombsOf, bodyBox, foeBox, hit } from '../public/js/shared/famact-phys.js';
 
 let T = 5000; // 画面の 時計（サーバーの 時計とは ずれて いる）
@@ -55,10 +57,16 @@ export class SideBot {
   arts(i) {
     const s = this.g.st, b = s.b, t = this.g.srv(), sk = this.skill, me = bodyBox(b);
     if (s.down || s.float || s.cling || s.ph === 'win') { this.plan = null; return; }
+    // 突風: ふき流しが 真横に なったら 防御（うまい 人ほど 気づく・早すぎると たてが もたない）
+    const w = windOf(s.L, b.x), G = w && gustAt(w, t);
+    if (G && (G.warn || G.on) && b.ground) {
+      const id = `${w.x0}.${G.n}`; if (this.gustId !== id) { this.gustId = id; const see = this.rng() < 0.45 + sk * 0.6; this.gustAt = see ? 0.35 + this.rng() * 0.4 + (1 - sk) * this.rng() * 0.5 : 1.15 + this.rng() * 0.5 * (1.3 - sk); }
+      const u = G.on ? 1 + G.on : G.warn; if (u > this.gustAt) { i.guard = true; i.atk = i.jump = false; i.dx = 0; return; }
+    }
     // 0.36秒 先までに、前から 当たりそうな 物
     let th = null;
     for (let d = 0; d <= 360 && !th; d += 45) {
-      if (s.boss && s.ph === 'boss') { const o = bossAt(s.boss.seg, t + d); for (const q of o.hurt) if (q.g && hit(me, q)) { th = { d, key: `${s.boss.seg.t}${q.g}`, x: q.g[0] === 'w' ? (q.x0 + q.x1) / 2 - (o.waves.find((w) => Math.abs(w.x - (q.x0 + q.x1) / 2) < 0.01)?.d || 0) : o.x }; break; } }
+      if (s.boss && s.ph === 'boss') { const o = bossAt(s.boss.seg, t + d); for (const q of o.hurt) if (q.g && hit(me, q)) { th = { d, key: `${s.boss.seg.t}${q.g}`, x: q.from ?? (q.g[0] === 'w' ? (q.x0 + q.x1) / 2 - (o.waves.find((w) => Math.abs(w.x - (q.x0 + q.x1) / 2) < 0.01)?.d || 0) : o.x) }; break; } }
       if (!th) for (const f of s.foes.values()) { if (f.dead || f.seg.z || Math.abs(f.seg.x - b.x) > 9) continue; const p = foePos(f.kind, f.seg, t + d); if (!p.kb && hit(me, foeBox(f.kind, p))) { th = { d, key: `f${f.id}.${Math.floor(T / 900)}`, x: p.x }; break; } }
     }
     if (th && !this.seen.has(th.key)) { this.seen.set(th.key, 1); if (this.rng() < 0.12 + sk * 0.8) { const err = (this.rng() + this.rng() - 1) * (1 - sk) * 420; this.plan = { at: T + Math.max(0, th.d - 95 + err), end: T + th.d + 150 + (1 - sk) * 260, x: th.x }; } }
@@ -67,7 +75,7 @@ export class SideBot {
     // 技: 満タンの 時、効く 所で
     if (s.gp >= 100 && T > (this.castAt || 0)) {
       const F = jobSign(s.my.job).form, B = s.ph === 'boss' && s.boss && bossAt(s.boss.seg, t), near = [...s.foes.values()].filter((f) => !f.dead && Math.abs(f.seg.x - b.x) < 6 && Math.abs(f.seg.y - b.y) < 3).length, out = [...s.ps.values()].some((o) => o !== s.my && o.down && !o.away);
-      const ok = F === 'heal' ? out || (s.hp === 1 && this.rng() < 0.05) : F === 'guard' ? B && B.pose === 'wind' : F === 'cheer' || F === 'storm' || F === 'stop' || F === 'drop' ? B || near > 1 : (B && Math.abs(B.x - b.x) < (F === 'shot' ? 8 : 4.5) && Math.sign(B.x - b.x) === b.face && s.boss.seg.m === 'rest') || near > 1;
+      const ok = F === 'heal' ? out || (s.hp === 1 && this.rng() < 0.05) : F === 'guard' ? B && B.pose === 'wind' : F === 'cheer' || F === 'storm' || F === 'stop' || F === 'drop' ? (B && (!s.boss.seg.w || B.lay)) || near > 1 : (B && Math.abs(B.x - b.x) < (F === 'shot' ? 8 : 4.5) && Math.sign(B.x - b.x) === b.face && (s.boss.seg.m === 'rest' || !!B.lay)) || near > 1;
       if (ok && this.rng() < 0.03 + sk * 0.12) { i.skill = true; this.castAt = T + 1500; }
     }
   }
@@ -79,6 +87,7 @@ export class SideBot {
     if (s.down || s.float || s.cling || s.ph === 'win') return i;
     const orb = [...s.ps.values()].find((o) => o !== s.my && o.down && Math.abs(o.x - b.x) < 9 && (s.ph !== 'boss' || !this.danger(s, t)));
     const boss = s.ph === 'boss' && s.boss && s.stage === L.stages.length - 1 && bossAt(s.boss.seg, t);
+    if (boss && s.boss.seg.w === 'neb') return this.neb(s, boss, t, i, jump, A, orb);
     if (boss) return this.fight(s, boss, t, i, jump, A, orb);
     let want = 1;
     const vine = L.vines.find((v) => b.x > v.x0 - 2.5 && b.x < v.x1 + 0.5 && b.y > v.by + 1 && vineP(s.vines.get(v.id), t) < 1), lift = L.lifts.find((l) => b.on === l.id || (b.x > l.x0 - 6 && b.x < l.x1 + 0.6 && b.y > l.top + 0.5));
@@ -96,6 +105,10 @@ export class SideBot {
     }
     const bm = [...s.foes.values()].filter((f) => f.seg.p && !f.dead && Math.abs(f.seg.x - b.x) < 12).flatMap((f) => bombsOf(L, f.seg, t)).find((o) => o.k > 0.3 + (1 - sk) * 0.4 && Math.abs(o.x1 - b.x) < 1.5 && Math.abs(o.y1 - b.y) < 2);
     if (want) i.dx = want;
+    // 突風の 前は、穴を とばない・雷の 輪には 入らない（うまい 人ほど）
+    const wd = windOf(L, b.x), gd = wd && gustAt(wd, t);
+    if (b.ground && gd && !gd.on && gd.left < 900 && gd.up && sk > 0.2 && this.gustAt < 1.1 && this.holeNear(L, b)) { i.dx = 0; return i; }
+    for (const z of L.bolts) { if (b.x < z.x0 - 4 || b.x > z.x1 + 4) continue; const l = boltsAt(z, t).filter((o) => o.k > 0.12 + (1 - sk) * 0.5), R = BOLT.r + 0.45, on = l.find((o) => Math.abs(o.x - b.x) < R), ahead = l.find((o) => o.x - b.x > 0 && o.x - b.x < R + 0.9 && (1 - o.k) * BOLT.mark < 620); if (on && b.ground) { const d = b.x < on.x ? -1 : 1, safe = this.floorUnder(L, b.x + d * 1.3, b.y); i.dx = safe ? d : -d; return i; } if (ahead && !on && b.ground && b.y > ahead.y - 1.5) { i.dx = 0; if (this.stuck > 0) this.stuck = 0; return i; } }
     if (bm && b.ground) { const d = b.x < bm.x1 ? -1 : 1, safe = this.floorUnder(L, b.x + d * 1.2, b.y); i.dx = safe ? d : -d; return i; }
     const foe = [...s.foes.values()].filter((f) => !f.dead).map((f) => ({ f, p: foePos(f.kind, f.seg, t) })).filter((o) => Math.abs(o.p.x - b.x) < 8 && Math.abs(o.p.y - b.y) < 3.5).sort((a, c) => Math.abs(a.p.x - b.x) - Math.abs(c.p.x - b.x))[0];
     if (foe && !orb) {
@@ -111,8 +124,19 @@ export class SideBot {
     if (b.ground && Math.abs(b.vx) < 0.1 && want && !s.push) { if ((this.stuck = (this.stuck || 0) + 1) > 40) { jump(400); this.stuck = 0; } } else this.stuck = 0;
     return i;
   }
+  holeNear(L, b) { for (let e = 0.6; e < 4; e += 0.6) if (!this.floorUnder(L, b.x + e, b.y)) return true; return false; }
+  // 海竜 ネブラス: 輪から はなれる → 頭が 乗ったら たたく・なぎはらいは 防御（arts）か ジャンプ
+  neb(s, o, t, i, jump, A, orb) {
+    const b = s.b, seg = s.boss.seg, sk = this.skill, dx = o.x - b.x, d = Math.abs(dx), near = A.fly ? 5 : 1.9 + A.reach * 0.6, react = 0.2 + (1 - sk) * 0.55; let go = 0;
+    if (o.lay) { go = d > near ? Math.sign(dx) : 0; i.atk = d < near + 0.5 && Math.sign(dx) === b.face && this.rng() < 0.35 + sk * 0.35; if (!go && Math.sign(dx) !== b.face) go = Math.sign(dx); if (o.lay.left < 200) i.atk = false; } else if (o.band) { const at = (b.x - o.x) * o.d; if (o.pose === 'hit' && at > 0 && at < 2.6 && this.rng() < 0.1 * sk) jump(300); else if (Math.sign(o.x - b.x) !== b.face && o.band.k > react) go = Math.sign(o.x - b.x); } else if (o.shade && !o.mark && Math.abs(b.x - (seg.a + seg.b) / 2) > 5) go = Math.sign((seg.a + seg.b) / 2 - b.x);
+    if (orb && !(o.mark && o.k > react)) { go = Math.sign(orb.x - b.x); if (orb.y < b.y - 1 && Math.abs(orb.x - b.x) < 2) jump(); }
+    if (o.mark && o.pose === 'wind') { if (o.k > react && Math.abs(o.mark.x - b.x) < o.mark.r + 0.55) { this.away ||= { t: seg.t, i: o.i, d: b.x < seg.a + 3 ? 1 : b.x > seg.b - 3 ? -1 : b.x < o.mark.x ? -1 : 1 }; if (this.away.t !== seg.t || this.away.i !== o.i) this.away = null; else go = this.away.d; } else if (Math.abs(o.mark.x - b.x) < o.mark.r + 1.2) go = 0; }
+    if (go) i.dx = go;
+    if ((b.x < seg.a + 0.8 && i.dx < 0) || (b.x > seg.b - 0.8 && i.dx > 0)) i.dx = 0;
+    return i;
+  }
   floorUnder(L, x, y) { for (let r = Math.floor(y + 0.1); r < Math.min(SIDE_H, y + 3.4); r++) if (cellAt(L, Math.floor(x), r)) return true; const s = this.g.st, t = this.g.srv(); return L.crums.some((c) => x > c.x0 && x < c.x1 && c.y >= y - 0.1 && c.y < y + 3 && crumAt(s.crums.get(c.id), t).st < 2) || L.rocks.some((q) => x > q.tx - 0.1 && x < q.tx + 3.1 && s.rocks.get(q.id)?.in >= 1); }
-  danger(s, t) { const o = bossAt(s.boss.seg, t); return o.hurt.length || o.zone; }
+  danger(s, t) { const o = bossAt(s.boss.seg, t); return o.hurt.length || o.zone || (o.mark && o.k > 0.4); }
   fight(s, o, t, i, jump, A, orb) {
     const b = s.b, seg = s.boss.seg, dx = o.x - b.x, d = Math.abs(dx), near = A.fly ? 5 : A.reach + 1.2, react = 0.25 + (1 - this.skill) * 0.5;
     let go = d > near ? Math.sign(dx) : 0;

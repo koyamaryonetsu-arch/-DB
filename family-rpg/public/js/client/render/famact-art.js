@@ -1,6 +1,6 @@
 // 横から見る 冒険（client/famact.js）の 人・魔物の 絵と、旗・乗る 床・つた・光の玉・きらめき
 //   人と 魔物は 今 ある 絵を そのまま 使う（うらの はたらき手 hero-worker.js に、hero-cache.js の 列から たのむ）
-import { MON_FINE, monBox } from './mon-fine.js';
+import { sideFine, monBox } from './mon-fine.js';
 import { heroCanvas, heroLookKey } from './hero.js';
 import { equipKey } from './chars.js';
 
@@ -33,17 +33,17 @@ export class SideArt {
   }
   warmHero(o) { for (const [a, n] of [['idle', 1], ['run', 8], ['swing', 6], ['idle', 8]]) for (let i = 0; i < n; i++) this.hero(o, a, i, a !== 'idle' || n === 1); }
   // 魔物の 1コマ。tall … 絵の 高さ（マス）
-  mon(art, f, tall, first = true) {
-    const key = `m|${art}|${f}`, c = this.m.get(key);
+  mon(art, f, tall, first = true, tint = null) {
+    const id = tint ? `${art}*${tint.hue ?? ''}${tint.hueTo ?? ''}` : art, key = `m|${id}|${f}`, c = this.m.get(key);
     if (c) return c;
-    const A = MON_FINE[art], B = monBox(art), S = Math.min(B.res, (tall * this.k) / A.size[1]), W = Math.round((B.w / B.res) * S), H = Math.round((B.h / B.res) * S);
-    this.put(key, { mon: { art, f, W, H, res: S, bmp: true } }, first, (q) => {
+    const A = sideFine(art), B = monBox(art), S = Math.min(B.res, (tall * this.k) / A.size[1]), W = Math.round((B.w / B.res) * S), H = Math.round((B.h / B.res) * S);
+    this.put(key, { mon: { art, f, W, H, res: S, bmp: true, ...(tint ? { tint } : null) } }, first, (q) => {
       let cv = q.bmp;
       if (!cv) { cv = document.createElement('canvas'); cv.width = q.w; cv.height = q.h; cv.getContext('2d').putImageData(new ImageData(q.rgba, q.w, q.h), 0, 0); }
       const z = tall / A.size[1] / S;
       return { cv, w: q.w * z, h: q.h * z, foot: (tall / A.size[1]) * 1.2 };
     });
-    return f ? this.m.get(`m|${art}|0`) || null : null;
+    return f ? this.m.get(`m|${id}|0`) || null : null;
   }
   // まっ白な 影絵（当たった 時に 光る）
   white(c) {
