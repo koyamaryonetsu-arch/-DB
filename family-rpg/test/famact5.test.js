@@ -26,6 +26,11 @@ test('道: 毎回 ちがう 組み立て・宝箱 1つ・強敵 1体・旗と �
     assert.ok(all.size > 30, `★${star} ${all.size}`);
   }
 });
+test('地面の 敵は、はじめから 床の 上に いる（穴の 中に 立たない）', () => {
+  for (const star of HIGH) for (const seed of seeds) {
+    const L = levelOf(star, seed); for (const f of L.foes) { if (FOES[f.kind].move === 'fly') continue; assert.ok([0, 1].some((d) => cellAt(L, Math.floor(f.x), Math.floor(f.y + 0.05) + d)), `★${star} ${L.parts.find((p) => f.x >= p.x0 && f.x < p.x1)?.id} ${f.kind} ${f.x}`); }
+  }
+});
 test('★4: 突風で ふんばる 間は、同じ 所に 雷が 落ちない', () => {
   let hits = 0;
   for (const seed of seeds.slice(0, 8)) for (const z of levelOf(4, seed).bolts.filter((q) => q.w)) for (let t = 0; t < 60000; t += 40) if (boltsAt(z, t).some((o) => o.on)) { hits++; const g = gustAt(z.w, t); assert.ok(!g.on && !g.warn); }
