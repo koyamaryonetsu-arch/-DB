@@ -38,8 +38,8 @@ const WORD = {
 };
 const forMe = (flag, steps) => ['call', async (run) => {
   const me = run.init.char, parts = run.parts; if (me.flags[flag]) return;
-  run.parts = [run.init];
-  try { await run.runSteps(steps); if (!run.aborted) me.flags[flag] = true; } finally { run.parts = parts; } // とちゅうで 切れたら また もらえる
+  run.solo = true; run.parts = [run.init];
+  try { await run.runSteps(steps); if (!run.aborted) me.flags[flag] = true; } finally { run.parts = parts; run.solo = false; } // とちゅうで 切れたら また もらえる
 }];
 export const book2Steps = () => withLand((land, run) => {
   const n = count(land), c = run.init.char, pages = [];

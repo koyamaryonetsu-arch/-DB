@@ -21,10 +21,12 @@ const SP = SPICA_NAME, NO = 'ノクト', CZ = C15A_CHIZU;
 const mark = (f) => [['sync'], ['flag', f], ['sync']]; // ここまでの 文を 読み終わってから しるし（先に 付くと、読む とちゅうで 切れた 時に 場面が とぶ）。品は しるしの すぐ あとに おく（前に おくと 2回、間に 文を はさむと 0回に なる ことが ある）
 // 章の ごほうび（しるしの すぐ あとに おく）: その 場の 人は いつもの「手に入れた！」。同じ パーティーで 章の 土地に いて、その 場に いない 人（となりの 山・話の とちゅう・通信が 切れて いる）にも 同じ 時に 1回だけ
 export const share16 = (list, land = /^c16/, own = null) => ['call', (run) => { // land … その 章の 地図の 名前・own … もらったら きえる 1人ずつの しるし（story-c16c.js の 坂）
-  const w = run.world, p = partyOf(w, run.owner);
+  const w = run.world, p = partyOf(w, run.owner) || partyOf(w, run.init); // もちぬしが 物語を 去って いても、のこった 家族へは 同じに
+  if (own && !run.owner.inWorld) delete run.owner.char?.flags[own]; // 去った もちぬしの 分は、すぐ 後の ['item'] で（world/scripts.js の gets）
   for (const m of new Set([run.owner, ...(p?.members || []).map((id) => w.sessions.get(id))])) {
     if (!m?.inWorld || !(m === run.owner || land.test(m.map || '')) || run.everyone.includes(m)) continue; // もちぬし（しるしが 付く 人）は どこに いても
     for (const [item, n] of list) addItem(m.char, item, n);
+    if (m === run.owner) (run.paid ||= []).push(...list.map(([item]) => item));
     if (own) delete m.char.flags[own];
     w.sendSelf(m);
     if (!m.away) w.send(m, { t: 'toast', text: `${run.init.char.name}の所から、おすそわけ！\n${list.map(([item, n]) => `${ITEMS[item].name}を${n}個`).join('、')}手に入れた` });
@@ -195,8 +197,8 @@ let step = 0;
 // お礼の 見た目の 品（品は 戦いの 係の 物。まだ ない 間は 何も 起きない）。話しかけた 人だけ・家族は それぞれ 1回
 export const gift16 = (flag, item, text) => ['call', async (run) => {
   const me = run.init.char, parts = run.parts; if (!ITEMS[item] || me.flags[flag]) return;
-  run.parts = [run.init];
-  try { await run.runSteps([...N(text), ['item', item, 1]]); if (!run.aborted) me.flags[flag] = true; } finally { run.parts = parts; }
+  run.parts = [run.init]; run.solo = true;
+  try { await run.runSteps([...N(text), ['item', item, 1]]); if (!run.aborted) me.flags[flag] = true; } finally { run.parts = parts; run.solo = false; }
 }];
 export function c16bScripts(open) {
   const on = (f) => (x) => (open ? f(x) : []);

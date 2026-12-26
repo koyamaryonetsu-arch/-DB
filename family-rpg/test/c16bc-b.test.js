@@ -13,7 +13,9 @@ import { MAT_DROPS, monsterDrops } from '../public/js/shared/data/loot.js';
 import { FX_BY_MAT } from '../public/js/shared/data/forge-fx.js';
 import { RECIPES, recipeOpen } from '../public/js/shared/data/forge.js';
 import { MONSTER_RANKS } from '../public/js/shared/data/monster-ranks.js';
-import { BOSS_HINTS, BOSS_HINT_WHO } from '../public/js/shared/data/boss-hints.js';
+import { BOSS_HINTS, BOSS_HINT_WHO, BOSS_NOTE, PARTY_NOTE, bossHintsSeen } from '../public/js/shared/data/boss-hints.js';
+import { partyNote, bossHintAfter, bossHintSteps } from '../public/js/shared/world/boss-hints.js';
+import { c9Life } from '../public/js/shared/battle-c9a.js';
 import { C16B, C16B_BATTLE, C16B_LV, C16B_TABLE, PART5_C16B_OPEN } from '../public/js/shared/maps/c16b-flags.js';
 import { C16C, C16C_BATTLE, C16C_LV, C16C_TABLE, PART5_C16C_OPEN } from '../public/js/shared/maps/c16c-flags.js';
 import { C16B_MINIONS, C16C_MINIONS, C16B_DORODON, C16C_MOFU } from '../public/js/shared/data/monsters-c16bc.js';
@@ -205,11 +207,31 @@ test('がめん: 命令が 本当の 道すじで 出る・はじめから カ�
 });
 
 test('負けた 時の ヒント・技の 絵（主役・小物・景色が そろう）・文字', () => {
-  for (const id of [C16B_BATTLE.dorodon, C16C_BATTLE.mofu]) assert.ok(BOSS_HINTS[id].length === 3 && BOSS_HINTS[id].every((t) => t.length <= 42) && BOSS_HINT_WHO[id], id);
+  for (const id of [C16B_BATTLE.dorodon, C16C_BATTLE.mofu]) assert.ok(BOSS_HINTS[id].length === 3 && BOSS_HINTS[id].every((t) => t.length <= 45) && BOSS_HINT_WHO[id], id);
   assert.deepEqual([Object.keys(C16B_ABILITIES).length, Object.keys(C16C_ABILITIES).length], [16, 17]);
   for (const a of Object.keys(ALL)) assert.ok(m13Def(a) && ([TAP, HUG, DIVE].includes(a) || foeDef(a, false)), a);
   for (const a of m13Ids()) { const d = m13Def(a); assert.ok(MONSTERS[M13_STAR[a][0]] && BG[d.row.bg] && d.row.len <= 1560 && d.row.h >= 300 && d.row.h <= 760, a); }
   const src = readFileSync(new URL('../public/js/client/render/skfx-m13.js', import.meta.url), 'utf8');
   for (const [, n] of src.matchAll(/'(m13[a-z]+)'/g)) assert.ok(PROPS[n] || BG[n], n);
   for (const f of [...['monsters', 'abilities', 'encounters', 'companions', 'boss-hints', 'items'].map((k) => `shared/data/${k}-c16bc.js`), 'shared/battle-c16bc.js', 'client/battle-c16bc.js', 'client/render/skfx-m13.js', 'client/render/skfx-m13-props.js']) { const res = checkFile(new URL(`../public/js/${f}`, import.meta.url).pathname); assert.deepEqual(res, [], `${f}: ${JSON.stringify(res.slice(0, 3))}`); }
+});
+
+// 3〜4人で なだれの 命令を 1回も 押さないと 負ける → 負けた 後に、それが すぐ 伝わる
+test('モフ大王に 負けた 後: 命令の 本当の 名前と 場所・なだれで 倒れたら「生き返らせよう」は 足さない・相棒の ことは 1人で 3回目から', () => {
+  const id = C16C_BATTLE.mofu, [h1, h2, h3] = BOSS_HINTS[id], dive = `「${ABILITIES[DIVE].name}」`, hug = `「${ABILITIES[HUG].name}」`;
+  assert.ok(h1.includes(`いちばん上の${dive}`) && [h2, h3].every((t) => t.includes(dive) && t.includes(hug)) && ![h1, h2, h3].some((t) => t.includes('相棒')));
+  // 前ぶれの はじめ、いちばん 上は 本当に「毛の中にとびこむ」（まえの 雪が 残って いても）
+  for (const held of [0, 1]) { const b = battle('mofu'); b.c16bc.held = held; until(b, SHAKE); const g = body16bc(b), foe = { id: g.id, species: C16C_MOFU, alive: true, ...c16bcPub(g, b) }, top = c16bcCmdItems({ enemies: () => [foe] }, { id: b.allies[0].id, abilities: [] }).items[0]; assert.ok(top.html.includes(`>${ABILITIES[DIVE].name}<`), String(held)); }
+  const lose = (kinds, slide, n = 1, boss = 'mofu') => {
+    const b = battle(boss, { kinds }); if (slide) { until(b, SHAKE); for (const a of b.allies) a.hp = 1; use(b, SLIDE); assert.equal(b.c16bc.felled, b.allies.length); }
+    for (const a of b.allies) { a.alive = false; a.hp = 0; } c9Life(b);
+    const s = { id: 's1', char: { name: 'ソラ', bossLoss: n > 1 ? { [CH15_IDS[boss]]: n - 1 } : undefined } };
+    bossHintAfter({ parties: new Map([['p1', { leader: 's1' }]]) }, { opts: { fixed: CH15_IDS[boss], boss: true }, partyId: 'p1', map: 'x', actorMap: {}, battle: b }, [s], 'lose');
+    return bossHintSteps(s.bossHint, null).map((q) => q[2]).slice(1).join('\n');
+  };
+  assert.equal(lose(FOUR, true), h1); assert.equal(lose(FOUR, true, 2), h2); assert.equal(lose(FOUR, true, 3), h3); assert.equal(lose(FOUR, true, 7), h3);
+  assert.ok(lose(FOUR, false).includes(PARTY_NOTE.revive), 'なだれでは ない 時は 今の まま'); assert.ok(lose(FOUR, false, 1, 'dorodon').includes(PARTY_NOTE.revive), 'ほかの ボスは 今の まま');
+  const pal = BOSS_NOTE[id].solo.text; assert.ok(!lose(['player'], true, 2).includes(pal) && lose(['player'], true, 3).includes(pal) && !lose(['player', 'player'], true, 3).includes(pal));
+  assert.ok(partyNote(id, [{ kind: 'player' }, { kind: 'support', name: 'リン', job: 'mage', lv: 120 }], { allies: [], c16bc: { felled: 2 }, c9life: { down: new Set(), died: new Set(['a', 'b']), revives: 0 } }) === PARTY_NOTE.basic(['リン']), '初めの 職業の 文は 残る');
+  assert.deepEqual(bossHintsSeen({ bossLoss: { [id]: 3 } })[0].hints, [h1, h2, h3], 'しおりも 同じ');
 });

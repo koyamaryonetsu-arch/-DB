@@ -29,6 +29,8 @@ import { together, takeTogether, tickTogether, watchTogether } from './together.
 import { fillLand } from '../land-names.js';
 import { repairObjective, part5Stale } from '../data/progress.js';
 import { screenOld, tellScreenOld } from '../screen-maps.js';
+import { ownerGone } from './owner-state.js';
+import { ownerGate, noteMissed } from './owner-sees.js'; // 物語の リーダーが 1行も 見ない まま 進まない ように
 
 let runSeq = 1;
 
@@ -93,9 +95,10 @@ export function setStoryFlag(c, f) {
 export const WAIT_AWAY_MS = 22000; // 通信が 切れてから
 export const WAIT_QUIET_MS = 24000; // 切れた 知らせは ないが、何も とどかない（スマホが ねむった）
 export const WAIT_HIDDEN_MS = 30000; // つながった まま、画面だけ 閉じて いる（ほかの アプリを 見て いる など）
+export const WAIT_NAME_MS = 60000; // 名前を 付ける 番の 間は、画面を 閉じて いても 長めに 待つ（名前を 調べる・相談する）
 const QUIET_FROM = 12000; // 画面は 10びょうごとに 知らせを 送る（client/net.js）
 // 見せる だけの 段。これしか 出して いない 台本は、頭から やり直しても 何も 二重に ならない
-const SHOW_ONLY = new Set(['if', 'choice', 'sync', 'say', 'fade', 'flash', 'shake', 'night', 'bgm', 'sfx', 'wait', 'actor', 'move', 'face', 'remove', 'chapter', 'guestHide',
+export const SHOW_ONLY = new Set(['if', 'choice', 'sync', 'say', 'fade', 'flash', 'shake', 'night', 'bgm', 'sfx', 'wait', 'actor', 'move', 'face', 'remove', 'chapter', 'guestHide',
   'followSeats', 'chestOpen', 'hideNpc', 'showMon', 'crest', 'hideMe', 'weather', 'roll', 'look', 'stage', 'timeShift', 'showEgg', 'monReady', 'c10Wide']);
 // 舞台の ようす（役者・夜・カメラ など）。もどった 人の 画面に、つづきの 前に ならべ直す
 const STAGE_SETS = new Set(['actor', 'move', 'face', 'remove', 'hideNpc', 'guestHide', 'followSeats', 'hideMe', 'stage', 'night', 'weather', 'look', 'c10Wide']);
@@ -109,12 +112,13 @@ export function tickWaits(world, dt) {
     if (!run.waiting) { run.goneMs = run.quietMs = 0; run.lost = false; continue; }
     run.quietMs = !s.away && (s.conn?.quietMs?.() || 0) > QUIET_FROM ? run.quietMs + d : 0;
     run.goneMs = s.away || s.hidden ? run.goneMs + d : 0;
-    run.lost = s === run.init && (run.quietMs >= WAIT_QUIET_MS - QUIET_FROM || run.goneMs >= (s.away ? WAIT_AWAY_MS : WAIT_HIDDEN_MS)); // もう 長く いない（後から 来た 人が すぐ 引きつげる）
+    const shut = run.turn ? WAIT_NAME_MS : WAIT_HIDDEN_MS, quietMax = run.turn && s.hidden ? WAIT_NAME_MS : WAIT_QUIET_MS; // turn … 名前を 付ける 番
+    run.lost = s === run.init && (run.quietMs >= quietMax - QUIET_FROM || run.goneMs >= (s.away ? WAIT_AWAY_MS : shut)); // もう 長く いない（後から 来た 人が すぐ 引きつげる）
     if (!run.watchers.length) continue;
     if (run.watchers.some(readingResult)) continue; // 戦いの けっかを まだ 読んで いる（待たされて いない）
     const go = () => (s === run.init ? run.letGo() : run.turnGone(s)); // 名前の 番の 人だけ いない: 名前は あとにして、話は つづく
-    if (run.quietMs >= WAIT_QUIET_MS - QUIET_FROM) { s.conn?.drop?.(); go(); } // つなぎを 閉じる → 画面が 目を 覚ましたら、つなぎ直して つづきから
-    else if (run.goneMs >= (s.away ? WAIT_AWAY_MS : WAIT_HIDDEN_MS)) go();
+    if (run.quietMs >= quietMax - QUIET_FROM) { s.conn?.drop?.(); go(); } // つなぎを 閉じる → 画面が 目を 覚ましたら、つなぎ直して つづきから
+    else if (run.goneMs >= (s.away ? WAIT_AWAY_MS : shut)) go();
   }
 }
 // 閉じて いた 画面が もどった（world.js から）
@@ -163,6 +167,17 @@ export class ScriptRun {
     const away = (partyOf(w, this.owner)?.members || []).map((id) => w.sessions.get(id)).filter((m) => m?.away && m.inWorld && m.map === this.init.map);
     for (const m of [this.owner, ...away]) if (m.char && !l.includes(m)) l.push(m);
     return l;
+  }
+
+  // 物語の ふつうの ごほうび（品・お金）を もらう 人: その 場の 人 ＋ しるしが 立つ もちぬし（ほかの 所に いる・もう 物語を 去った・3分 切れた。どこでも 1回だけ）
+  //   run.paid … もちぬしへ 先に おすそわけした 品（story-c16b.js の share16）/ run.solo … 話しかけた 人 1人だけの 品
+  gets(id = null) {
+    const l = this.everyone, o = this.owner;
+    if (!this.meta.story || this.solo || !o.char || l.includes(o)) return l;
+    const i = this.paid?.indexOf(id) ?? -1;
+    if (i >= 0) { this.paid.splice(i, 1); return l; }
+    if (id && o.inWorld && !o.away) this.world.send(o, { t: 'toast', text: `${this.init.char.name}の所から、おすそわけ！\n${id === 'gold' ? 'ゴールド' : ITEMS[id]?.name || id}を手に入れた` });
+    return [...l, o];
   }
 
   // 進める 人の へんじを 待って いる 人（つながって いる 人だけ）
@@ -287,7 +302,7 @@ export class ScriptRun {
     this.goneMs = this.quietMs = 0;
     this.lost = false;
     this.init = s;
-    if (this.turn) this.turn = s.id;
+    if (this.turn) { this.turn = s.id; this.lastSteps = this.lastSteps.map((st) => (st[0] === 'nameLand' ? [st[0], st[1], { ...st[2], who: s.char.name }] : st)); }
     this.gather?.skip.delete(s.id);
     for (const m of this.rejoin()) this.sendLast(m);
     this.sendLast(s);
@@ -311,7 +326,7 @@ export class ScriptRun {
     const w = this.world, i = this.init;
     for (const id of partyOf(w, i)?.members || []) {
       const m = w.sessions.get(id);
-      if (!m || this.parts.includes(m) || !m.inWorld || m.map !== i.map || m.busy || m.battleId || m.flying || m.away || m.napping || screenOld(m, this.meta.scriptId)) continue;
+      if (!m || this.parts.includes(m) || !m.inWorld || m.map !== i.map || m.busy || m.battleId || m.flying || m.away || m.napping || (m === this.owner && m.hidden) || screenOld(m, this.meta.scriptId)) continue;
       m.busy = 'script';
       m.runId = this.id;
       this.parts.push(m);
@@ -382,6 +397,7 @@ export class ScriptRun {
 
   finish() {
     this.world.runs.delete(this.id);
+    noteMissed(this);
     // 第44回: 台本が おわったら、進化を まっている 仲間が いないか 見る（world.js の tick。checkEvolve）
     if (!this.aborted) for (const m of this.everyone) m.evoCheck ||= true;
     // リーダーの ものがたりが すすんだら、なかまの 画面の 世界（人・橋 など）も あわせる
@@ -451,6 +467,7 @@ export class ScriptRun {
     this.turn = who.id;
     this.batch.push(step);
     const r = await this.flush();
+    this.answered = this.world.sessions.get(this.turn) || who; // 本当に 答えた 人（とちゅうで 引きついだ 時は、ちがう 人）
     this.turn = null;
     if (r.aborted) { this.abort(); return undefined; }
     return r.gone ? undefined : typeof r.choice === 'string' ? r.choice.slice(0, 64) : '';
@@ -479,6 +496,7 @@ export class ScriptRun {
     if (this.lastSteps) this.noteStage(this.lastSteps);
     this.lastSteps = steps;
     this.n += 1;
+    if (!this.asking && this.everyone.includes(this.owner)) this.ownerSaw = true;
     for (const m of this.everyone) {
       this.world.send(m, { t: 'script', runId: this.id, n: this.n, steps, spectator: this.watching(m), who: this.init.char.name, by: this.init.id });
     }
@@ -588,7 +606,7 @@ export class ScriptRun {
           // 大事な物は ものがたりの もちぬし（リーダー）だけ（なかまの ものがたりは かえない）
           const key = ITEMS[id]?.type === 'key';
           if (key) addItem(this.owner.char, id, n);
-          else for (const m of to === 'away' ? this.owed : all) addItem(m.char, id, n);
+          else for (const m of to === 'away' ? this.owed : this.gets(id)) addItem(m.char, id, n);
           const name = ITEMS[id]?.name || id;
           this.batch.push(['sfx', key ? 'key' : 'item']);
           this.say(`${key ? this.owner.char.name : this.who()}は${name}${n > 1 ? `を${n}個` : 'を'}手に入れた！`);
@@ -602,7 +620,7 @@ export class ScriptRun {
           break;
         }
         case 'gold':
-          for (const m of a[1] === 'away' ? this.owed : all) m.char.gold += a[0];
+          for (const m of a[1] === 'away' ? this.owed : this.gets('gold')) m.char.gold += a[0];
           this.batch.push(['sfx', 'item']);
           this.say(`${this.who()}は${a[0]}ゴールドを手に入れた！`);
           break;
@@ -837,7 +855,7 @@ export class ScriptRun {
           const from = { map: this.init.map, x: this.init.x, y: this.init.y };
           all.forEach((m, i) => w.placeSession(m, map, pos[i][0], pos[i][1], dir || m.dir, false));
           // 「ついていく」なかまも いっしょに（トロッコ・船 など。だいほんに 入っていない 人）
-          if (all.includes(this.init)) w.warpFollowers(this.init, from.map, from.x, from.y, { map, x, y, dir: dir || 'down' });
+          if (all.includes(this.init) && !this.meta.again) w.warpFollowers(this.init, from.map, from.x, from.y, { map, x, y, dir: dir || 'down' });
           // それぞれの いちを つたえる
           this.batch.push(['teleport', map, x, y, dir || 'down', all.map((m, i) => [m.id, pos[i][0], pos[i][1], m.posSeq])]);
           break;
@@ -925,11 +943,12 @@ export function runScript(world, s, scriptId, opts = {}) {
     const leader = world.sessions.get(p.leader);
     if (leader?.inWorld) {
       // fn.sameMap … 同じ マップなら 遠くても（第4章の 砂の古城の 2つの 石の 板。家族が はなれた 板を べつべつに ふむ）
-      const near = leader.map === s.map && !leader.busy && !leader.away && !leader.napping && (fn.sameMap || Math.hypot(leader.x - s.x, leader.y - s.y) <= STORY_NEAR);
+      const split = fn.split || fn.splitIf?.(scriptCtx(s, leader, world));
+      const near = leader.map === s.map && !(split && fn.sees && ownerGone(world, leader)) && !leader.busy && !leader.away && !leader.napping && (fn.sameMap || Math.hypot(leader.x - s.x, leader.y - s.y) <= STORY_NEAR);
       // 第120回 A班: fn.split … 家族が 分かれて 同時に 進めて よい 場面（第4部 第1章 第1幕の 材料 集め）。
       //   リーダーが そばに いなくても、その 場に いる 人で 見て 戦う。物語の フラグは リーダーの もの（owner）
       // 第146回: fn.splitIf … その 時だけ（50年前と 今の 行き来。後から 来た 人・残った 人が、リーダーの いる 方へ 自分で 行ける）
-      if (!near && (fn.split || fn.splitIf?.(scriptCtx(s, leader, world)))) splitOwner = leader;
+      if (!near && split) splitOwner = leader;
       else if (!near) {
         const now = world.now();
         if (!(s.storyHintAt > now - 8000)) {
@@ -969,21 +988,25 @@ export function runScript(world, s, scriptId, opts = {}) {
     if (init !== s) tellScreenOld(world, s);
     return false;
   }
+  if (splitOwner && fn.sees && !ownerGate(world, s, scriptId, fn, splitOwner)) return false;
   const steps = fn(scriptCtx(init, owner, world));
-  if (!steps || !steps.length) return false;
+  if (!steps || !steps.length) {
+    if (story && fn.held?.(world, owner) && !(s.storyHintAt > world.now() - 8000)) { s.storyHintAt = world.now(); world.send(s, { t: 'toast', text: '家族が来るまで、少し待とう' }); }
+    return false;
+  }
   const participants = [init];
   if (init !== s && !s.busy) participants.push(s);
   if (story) {
     for (const sid of p?.members || []) {
       const m = world.sessions.get(sid);
-      if (m && !participants.includes(m) && m.inWorld && m.map === init.map && !m.busy && !m.away && !m.napping) participants.push(m);
+      if (m && !participants.includes(m) && m.inWorld && m.map === init.map && !m.busy && !m.away && !m.napping && !(m === splitOwner && fn.sees && ownerGone(world, m))) participants.push(m);
     }
   }
   for (const m of participants.filter((q) => screenOld(q, scriptId))) {
     participants.splice(participants.indexOf(m), 1);
     tellScreenOld(world, m);
   }
-  const run = new ScriptRun(world, init, participants, steps, { scriptId, owner, restart: true });
+  const run = new ScriptRun(world, init, participants, steps, { scriptId, owner, story, restart: true });
   run.start();
   return true;
 }

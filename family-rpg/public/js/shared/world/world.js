@@ -63,6 +63,7 @@ import { JOIN_COOLDOWN_MS } from '../join-rule.js';
 import { runScript, runSteps, ScriptRun, tickWaits, sceneWake } from './scripts.js';
 // 第44回（ポケモン P1）: 進化を まっている 仲間（world/evolve.js）
 import { checkEvolve } from './scripts.js';
+import { tickOwnerSees } from './owner-sees.js';
 import { serviceAction, menuAction } from './services.js';
 import { addInvite, takeInvite, invitesOf } from './invites.js'; // とどいた さそい
 import { newParty, partyOf, partyState, syncParty, ensureCompanions, companionWait, PARTY_MAX, befriendLevel, rosterFull, nameOfKey, dropMissingFam, companionOf } from './party.js';
@@ -429,6 +430,7 @@ export class GameWorld {
       case 'quit': this.leaveWorld(s); return this.send(s, { t: 'chars', chars: this.charList() });
       // 第152回: 画面が 閉じた・もどった（client/net.js）
       case 'vis':
+        if (msg.hidden && !s.hidden) s.hiddenAt = this.now();
         s.hidden = !!msg.hidden;
         if (!s.hidden) sceneWake(this, s);
         return;
@@ -1414,6 +1416,7 @@ export class GameWorld {
     tickMonLive(this);
     // つうしんが とぎれた まま もどってこない人
     tickResults(this); // 第155回: けっかの まどで、いない リーダーを 待たせない
+    tickOwnerSees(this); // 物語の リーダーを 待って いる 場面・リーダーが 見なかった 場面
     tickWaits(this, dt); // 第152回: 進める 人の 通信が 切れた 台本で 待って いる 人を 放す
     const now = this.now();
     for (const s of [...this.sessions.values()]) {

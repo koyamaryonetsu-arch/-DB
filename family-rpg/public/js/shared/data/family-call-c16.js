@@ -27,7 +27,7 @@ export const CALLS16 = {
   c16d_heart_event: { place: '光の奥の広間', at: [4, 29, 'right'] },
   c16d_boss_event: { place: '広間' },
   c16d_name_event: { place: '広間' },
-  c16d_door_event: { place: 'とびらの前', at: [15, 28, 'up'], to: [15, 30, 'up'] },
+  c16d_door_event: { place: 'とびらの前', at: [15, 28, 'up'], to: [15, 30, 'up'], need: true }, // need … 章の 一番 大きな 見せ場: リーダーが その場に いないと 始まらない（ほかの 場面にも 書ける。world/owner-sees.js）
   c17a_knock_event: { place: 'とびらの前', at: [15, 14, 'up'] },
   c17a_forest_event: { place: '鉄の森の入口', at: [31, 80, 'up'] },
   c17a_robot_event: { place: '鉄の森の中', at: [31, 69, 'up'] },
