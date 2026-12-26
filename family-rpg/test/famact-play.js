@@ -132,7 +132,7 @@ export class SideBot {
 
 // 通す。opt: { n, up, down, jit, skill:[…], jobs, seed, maxMin, on(k, play) }
 export async function playSide(opt = {}) {
-  const { n = 2, up = 5, down = 5, jit = 0, skill = 0.7, seed = 1, star = 1, maxMin = 12, on = null, plain = false, hold = false, saw = null, again = true, draw = false, jobs = null, games = null } = opt; // games … 人ごとの 画面（前の 版を まぜる 時） // again … ゲームオーバーの 後、1人が「もう一度」を 選ぶ
+  const { n = 2, up = 5, down = 5, jit = 0, skill = 0.7, seed = 1, star = 1, maxMin = 25, on = null, plain = false, hold = false, saw = null, again = true, draw = false, jobs = null, games = null } = opt; // games … 人ごとの 画面（前の 版を まぜる 時） // again … ゲームオーバーの 後、1人が「もう一度」を 選ぶ
   const perf = globalThis.performance, doc = globalThis.document; let r = (seed * 2654435761) >>> 0;
   const rng = () => { r = (Math.imul(r, 1664525) + 1013904223) >>> 0; return r / 4294967296; };
   Object.defineProperty(globalThis, 'performance', { value: { now: () => T }, configurable: true, writable: true });

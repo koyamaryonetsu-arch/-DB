@@ -271,7 +271,7 @@ test('お知らせ: ファイルに 書いた 数だけ ある（くっついて
   const { readFileSync } = await import('node:fs');
   const src = readFileSync(new URL('../public/js/shared/data/news.js', import.meta.url), 'utf8');
   const { NEWS: list } = await import('../public/js/shared/data/news.js');
-  const { FAMILY_DUNGEON_OPEN, fdOf } = await import('../public/js/shared/data/family-dungeon.js'); // 旗が 開いて いる 時だけの 1つ（2つ目の 扉も 開いて いれば 2つ）
+  const { FAMILY_DUNGEON_OPEN, fdOf } = await import('../public/js/shared/data/family-dungeon.js'); // 旗が 開いて いる 時だけの 1つ（2つ目の 扉も 開いて いれば 3つ）
   const { PART5_C16A_OPEN } = await import('../public/js/shared/maps/c16a-flags.js'); // 第5部 第2章
-  assert.equal(list.length, (src.match(/^ {4}id: '/gm) || []).length + (FAMILY_DUNGEON_OPEN ? 1 + (fdOf('side').ready ? 1 : 0) : 0) + (PART5_C16A_OPEN ? 1 : 0));
+  assert.equal(list.length, (src.match(/^ {4}id: '/gm) || []).length + (FAMILY_DUNGEON_OPEN ? 1 + (fdOf('side').ready ? 2 : 0) : 0) + (PART5_C16A_OPEN ? 1 : 0));
 });
