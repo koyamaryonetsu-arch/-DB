@@ -4,19 +4,20 @@
 //   ・家族は、とどいた 点の 間を なめらかに つなぐ（少しだけ 前の ようす）
 //   ・送るのは 1秒 14回まで。1回に まとめる
 import { foeLook, bossArt, bossMouth } from '../shared/data/famact-dark.js'; // ★2・★3の 見た目
-import { levelOf, ARMS, FOES, BOSS, HEARTS, RED, CROWD, DOWN, WAIT_MS, SEND_MS, SIDE_H, sideBoss, SPRING_V, ROCK, GOAL, CRUM, themeBase } from '../shared/data/famact.js';
+import { levelOf, kindsOf, ARMS, FOES, BOSS, HEARTS, RED, CROWD, DOWN, WAIT_MS, SEND_MS, SIDE_H, sideBoss, SPRING_V, ROCK, GOAL, CRUM, themeBase } from '../shared/data/famact.js';
 import { GAUGE, GUARD, PARRY, RUSH, SWEEP, SHOT, BEAM, STORM, DROP, COMBO, STOP, CHEER, moveOf, powerOf } from '../shared/data/famact-skills.js';
 import { jobSign, HUES } from '../shared/data/job-signs.js';
 import { newBody, stepBody, foePos, foeBox, bodyBox, armBox, hit, bossAt, liftY, vineP, solidAt, cellAt, blocked, bombsOf, bombHurt, moverAt, crumAt, rockAt, floorAt } from '../shared/famact-phys.js';
 import { F as MF, IDLE } from './render/mon-fine.js';
 import { paintLayers, paintChunk, paintDeep, paintSky, paintPit, darkness, CW, THEMES } from './render/famact-bg.js';
-import { save, SideArt, Sparks, putHero, putMon, shadow, slash, shotDraw, heart, flagDraw, liftDraw, vineDraw, doorDraw, signDraw, orbDraw, words, bossMarks, edgeSign, bossShots, star } from './render/famact-art.js';
+import { save, SideArt, Sparks, putHero, putMon, stub, shadow, slash, shotDraw, heart, flagDraw, liftDraw, vineDraw, doorDraw, signDraw, orbDraw, words, bossMarks, edgeSign, bossShots, star } from './render/famact-art.js';
+import { FD_LOBBY, fdOf, clearedOf, starsOf } from '../shared/data/family-dungeon.js';
 import { moverDraw, crumDraw, springDraw, rockDraw, fireDraw, bombMark, bombDraw, dizzy, guardArc, poleDraw, youMark, PCOL } from './render/famact-props.js';
 import { skillTint, skillName, skillBack, skillFront, shieldDraw, shotAt, dropAt } from './render/famact-skill.js';
 import { wallOn, cheerOn } from './render/famact-skill2.js';
 import { NEB, WIND, SKY, GAR } from '../shared/data/famact-high.js';
 import { gustAt, windOf, boltsAt, boltBox, biteAt0, softAt, skyAt, skyOn, bossSky, ballsAt, ballBox } from '../shared/famact-high.js';
-import { seaBack, seaFront, rain, sockDraw, gustDraw, braceSign, boltMark, boltDraw, chestDraw, nebWarm, nebBack, nebFoam, nebFront, nebCues } from './render/famact-storm.js'; // ★4から
+import { seaBack, seaFront, rain, sockDraw, gustDraw, braceSign, boltMark, boltDraw, chestDraw, nebWarm, NEB_TALL, nebBack, nebFoam, nebFront, nebCues } from './render/famact-storm.js'; // ★4から
 import { ballDraw, ballEdge, skySign, diveDraw, flyLines, garWarm, garDraw, garCues, spearBack } from './render/famact-sky.js'; // ★5
 import { OVER_CSS, SideOver } from './famact-over.js';
 import { SideButtons, BTN_CSS } from './famact-buttons.js';
@@ -42,7 +43,7 @@ export class SideGame {
 
   // 毎コマ（game.js の frame から）。true … この 画面を 出して いる（フィールドは 動かさない）
   frame(dt) {
-    if (!this.here) { if (this.el) this.close(); return false; }
+    if (!this.here) { if (this.el) this.close(); this.ahead(); return false; }
     if (!this.el) this.open();
     const now = performance.now();
     if (!this.st) { if (now - (this.askAt || 0) > 900) { this.askAt = now; this.game.net.send({ t: 'fa', e: [['s']] }); } this.blank(); return true; }
@@ -52,6 +53,27 @@ export class SideGame {
     this.game.field.heroes.tick();
     return true;
   }
+
+  // ───── 先に 描く ─────
+  // 広間に いる 間に、敵と 主の 1枚目を うらで 描いて おく（自分の いちばん 上の ★から）。入った 時に もう ある ＝ 影だけの 敵に 当たらない
+  ahead() {
+    const now = performance.now(), H = this.game.field?.heroes;
+    if (this.game.field?.mapId !== FD_LOBBY) { if (this.pre) { this.pre.close(); this.pre = null; } return; }
+    if (!H || H.workerState === 'dead' || now < (this.preAt || 0)) return; // うらが 使えない 機械では しない（画面が 止まる）
+    this.preAt = now + 300; // 1回に ★1つ分（広間の コマを 止めない）
+    H.wake();
+    const p = document.getElementById('hud')?.parentNode, k = this.fit(p?.clientWidth || innerWidth, p?.clientHeight || innerHeight).k;
+    if (!this.pre || Math.abs(k - this.pre.k) > this.pre.k * 0.2) {
+      this.pre ||= new SideArt(H); this.pre.size(k);
+      const d = fdOf('side'), n = starsOf(d), top = Math.min(n, (this.game.me ? clearedOf(this.game.me, d) : 0) + 1);
+      this.pre.todo = Array.from({ length: n }, (_, i) => i + 1).sort((a, b) => Math.abs(a - top) - Math.abs(b - top));
+    }
+    const star = this.pre.todo.shift();
+    if (star) { this.foes1(this.pre, kindsOf(star), star, false); this.boss1(this.pre, star, false); }
+  }
+  // 敵の 1枚目（first … はじめの 2つを 先の 列へ）・主の 1枚目
+  foes1(art, kinds, star, first) { [...new Set(kinds)].forEach((kind, i) => { const K = foeLook(kind, star); art.mon(K.art, 0, K.tall, first && i < 2, K.tint); }); }
+  boss1(art, star, first) { if (star === 4) art.mon('side_kairyu', 0, NEB_TALL, first); else if (star === 5) art.mon('side_shou', 0, GAR.tall, first); else art.mon(bossArt(star), 0, BOSS.tall, first); }
 
   // ───── 開く・閉じる ─────
   open() {
@@ -72,7 +94,8 @@ export class SideGame {
     this.oldHot = this.game.input.hot;
     this.game.input.hot = (a) => this.key(a);
     words.font = getComputedStyle(document.body).fontFamily;
-    this.art = new SideArt(this.game.field.heroes);
+    this.game.field.heroes.wake();
+    this.art = this.pre || new SideArt(this.game.field.heroes); this.pre = null;
     this.resize();
     this.askAt = performance.now();
   }
@@ -85,11 +108,14 @@ export class SideGame {
   }
   resize() { save.q = this.q; this.size(); this.art.size(this.k); this.layers = {}; this.chunks = new Map(); }
   size() {
-    const w = this.el.clientWidth || innerWidth, h = this.el.clientHeight || innerHeight, r = Math.min([2, 2, 1.5, 1.1][this.q], globalThis.devicePixelRatio || 1, Math.sqrt(2.2e6 / (w * h)));
-    this.W = w; this.H = h; this.r = Math.max(0.75, r);
+    const w = this.el.clientWidth || innerWidth, h = this.el.clientHeight || innerHeight;
+    Object.assign(this, { W: w, H: h }, this.fit(w, h));
     this.cv.width = Math.round(w * this.r); this.cv.height = Math.round(h * this.r);
-    this.u = Math.min(w / 11.4, h / 9.6); // 1マス（CSS の 画素）。たて持ちは 11マス半・よこ持ちは 高さ 9マス半が 見える
-    this.k = this.u * this.r;
+  }
+  fit(w, h) {
+    const r = Math.max(0.75, Math.min([2, 2, 1.5, 1.1][this.q], globalThis.devicePixelRatio || 1, Math.sqrt(2.2e6 / (w * h))));
+    const u = Math.min(w / 11.4, h / 9.6); // 1マス（CSS の 画素）。たて持ちは 11マス半・よこ持ちは 高さ 9マス半が 見える
+    return { r, u, k: u * r };
   }
   // 古い 機械: コマが おそい 時だけ、飾りの 粒と 影 → 絵の 細かさ → 遠くの 景色 の じゅんに へらす（3段）。へらしても 速く ならない 時は もどす（省エネで 30コマの 機械など）
   pace(now) {
@@ -170,6 +196,7 @@ export class SideGame {
       ps: new Map(), foes: new Map(), lifts: new Map(), vines: new Map(), rocks: new Map(), crums: new Map(m.c || []), springs: new Map(), goal: m.goal ? { ...m.goal, got: new Set(m.goal.got), order: [...m.goal.got] } : null, float: null, cling: null, push: null, items: new Set(m.items), chest: new Set(m.chest), bolts: new Map(), wind: null, blown: 0, flag: m.flag, boss: null, ph: m.ph, gate: m.gate, shots: [], fx: new Sparks(), no: Math.floor(Date.now() / 100) % 1e9, atk: null, cd: 0, stop: 0, shake: 0, red: 0, wipe: null, cam: null, banner: null, start: now, farAt: 0, my: null, sks: [], run: m.run, tries: m.tries, gp: old && old.run === m.run && old.tries === m.tries ? old.gp : 0, gd: 0, gdOff: -1e9, sh: 1, broke: 0, cheer: m.cheer || 0, wall: m.wall || 0, buffC: null, lastAt: 0, lagT: 0, over: null, hurtT: 0, land: 0, dist: 0,
     };
     this.over?.hide(); if (old && old.tries !== m.tries) { this.chunks = this.chunks || new Map(); s.wipe = now; }
+    this.foes1(this.art, [...L.foes].sort((a, c) => Math.abs(a.x - b.x) - Math.abs(c.x - b.x)).map((f) => f.kind), m.star, true); // 近くの 敵は、人の 細かい コマより 先に
     this.roster(m.who);
     for (const r of m.p) this.row(r, m.n);
     if (m.over) { s.over = { ...m.over, at: now - 9e3 }; s.lastAt = now - 9e3; }
@@ -750,7 +777,7 @@ export class SideGame {
     const hitU = (now - f.flash) / 240, i = hitU < 1 ? MF.hurt : Math.floor(now / 130 + f.id) % IDLE, c = this.art.mon(K.art, i, K.tall, true, K.tint);
     if (K.elite) { const g = x.createRadialGradient(X, Y - K.tall * 0.45, 0.2, X, Y - K.tall * 0.45, K.tall * 0.95); g.addColorStop(0, 'rgba(255,90,70,0.5)'); g.addColorStop(1, 'rgba(255,60,60,0)'); x.globalAlpha = 0.75 + Math.sin(now / 160) * 0.25; x.fillStyle = g; x.fillRect(X - K.tall, Y - K.tall * 1.45, K.tall * 2, K.tall * 1.6); x.globalAlpha = 1; words(x, '強敵', X, Y - K.tall - 0.45, 0.55, '#ff9a7a'); }
     if (K.move === 'fly') { if (f.floor === undefined || f.fx !== Math.floor(X)) { f.fx = Math.floor(X); f.floor = Math.floor(f.seg.y); while (f.floor < SIDE_H && !cellAt(this.st.L, Math.floor(X), f.floor)) f.floor++; } if (f.floor < SIDE_H) shadow(x, X, f.floor - 0.02, 0.42); } else shadow(x, X, f.seg.y - 0.02, 0.5);
-    if (!c) return;
+    if (!c) { stub(x, X, Y, p.d, K.w, K.h, hitU < 0.42); return; } // 絵が まだ: 当たる 大きさの 形
     const hop = K.move === 'walk' && !p.kb && !f.seg.z ? Math.abs(Math.sin(p.step * 4.2)) : 0, air = p.air || 0, sq = air < 0 ? Math.max(0, -air - 0.45) * 0.5 : air > 0 && air < 1 ? -0.14 * Math.sin(air * Math.PI) : 0, throwU = f.seg.p ? (t - f.seg.t) / 900 : 9; // はねる 前に しゃがむ・なげる 前に のけぞる
     putMon(x, c, X + (hitU < 0.4 ? Math.sin(now / 9) * 0.08 : 0), Y - hop * 0.13, p.d, { rot: K.move === 'walk' ? Math.sin(p.step * 4.2) * 0.07 : 0, sx: 1 + sq, sy: (1 + hop * 0.05) * (1 - sq), ...(K.move === 'stand' ? { rot: throwU < 1 ? -0.22 * throwU * p.d : throwU < 1.25 ? 0.25 * p.d : 0 } : f.seg.z ? { rot: Math.sin(now / 130) * 0.12 } : null), white: hitU < 0.42 ? this.art.white(c) : null });
     if (f.seg.z) dizzy(x, X, Y - K.tall - 0.05, now); else if (K.guard) guardArc(x, X, Y - 1, p.d, (now - (f.ward || 0)) / 260);
@@ -764,11 +791,11 @@ export class SideGame {
     if (s.ph === 'boss') { o.y0 = B.seg.y; const u = t - B.seg.t; if (B.seg.m === 'stomp' && u < BOSS.stomp.wind + BOSS.stomp.air) o.land = { x: B.seg.to, k: cl(u / (BOSS.stomp.wind + BOSS.stomp.air)) }; bossMarks(x, { ...o, y: B.seg.y }, now); }
     const f = o.pose === 'down' ? MF.down : o.pose === 'wind' ? MF.wind : o.pose === 'hit' ? MF.hit : o.pose === 'air' ? MF.wind : Math.floor(now / 170) % IDLE, c = this.art.mon(bossArt(s.star), f, BOSS.tall);
     if (o.pose !== 'down' || now - (s.winAt || now) < 3900) shadow(x, o.x, B.seg.y - 0.02, 2.4 - Math.min(1, (B.seg.y - o.y) / 6));
-    if (!c) return;
+    if (!c && o.pose !== 'down') stub(x, o.x, o.y, o.d, BOSS.w, BOSS.h, hitU < 0.5); // 絵が まだ
     let sx = 1, sy = 1, a = 1, X = o.x; if (o.pose === 'wind') { X += Math.sin(now / 22) * 0.07 * o.k; sy = 1 - 0.13 * o.k; sx = 1 + 0.09 * o.k; } else if (o.pose === 'air') { sy = 1.07; sx = 0.95; } else if (B.seg.m === 'stomp' && o.pose === 'hit') { const e = Math.sin(o.k * Math.PI) * 0.2; sy = 1 - e; sx = 1 + e; }
     if (hitU < 1) X += (B.push || 1) * 0.1 * (1 - hitU);
     if (o.pose === 'down') { const u = now - (s.winAt || now); X += Math.sin(now / 25) * 0.1; a = u > 3400 ? Math.max(0, 1 - (u - 3400) / 900) : 1; if (u < 3600 && now - (s.popAt || 0) > 190) { s.popAt = now; s.fx.pop(o.x + (Math.random() - 0.5) * 3.6, o.y - Math.random() * 4.8, ['#ffd95a', '#ff8a4c', '#fff'], 9); this.snd('kill', 0.5); s.shake = Math.max(s.shake, 4); } }
-    putMon(x, c, X, o.y, o.d, { sx, sy, a, white: hitU < 0.5 ? this.art.white(c) : null, wa: 0.32 });
+    if (c) putMon(x, c, X, o.y, o.d, { sx, sy, a, white: hitU < 0.5 ? this.art.white(c) : null, wa: 0.32 });
     if (o.pose === 'wind' && s.ph === 'boss') edgeSign(x, X, Math.max(o.y - BOSS.tall - 0.35, (s.cam?.y ?? -9) + 2.6), B.seg.m === 'fire' || B.seg.m === 'tail', o.k, now, this.vis(now));
     if (rest && B.seg.z) dizzy(x, o.x + o.d * 0.6, o.y - BOSS.tall * 0.86, now);
     if (rest && !B.seg.z && s.ph === 'boss') for (let i = 0; i < 2; i++) { const u = (now / 900 + i * 0.5) % 1; x.globalAlpha = (1 - u) * 0.8; x.fillStyle = '#e8f6ff'; x.beginPath(); x.arc(o.x + o.d * (1.5 + u), o.y - 4.4 - u * 0.7, 0.16 + u * 0.24, 0, 7); x.fill(); x.globalAlpha = 1; } // ふう…（ひと休み）

@@ -13,9 +13,14 @@ export class SideArt {
   // k … 1マスが 何画素か
   size(k) { if (Math.abs(k - this.k) > this.k * 0.2) { for (const [key, c] of this.m) if (key[0] === 'm') { c.cv?.close?.(); this.m.delete(key); } } this.k = k; }
   put(key, job, first, made) {
-    if (this.m.has(key) || this.ask.has(key)) return;
+    if (this.m.has(key)) return;
+    if (this.ask.has(key)) { // 後まわしで たのんだ 物が 今 いる: 先の 列へ
+      const i = first ? this.H.later.findIndex((j) => j.side === this && j.key === key) : -1;
+      if (i >= 0) this.H.extra.push(this.H.later.splice(i, 1)[0]);
+      return;
+    }
     this.ask.add(key);
-    const j = { ...job, side: this, done: (f) => { this.ask.delete(key); if (!f || this.gone) return; this.m.set(key, made(f)); } };
+    const j = { ...job, side: this, key, done: (f) => { this.ask.delete(key); if (!f || this.gone) return; this.m.set(key, made(f)); } };
     if (first) this.H.extra.push(j); else this.H.later.push(j);
   }
   // 人の 1コマ（右むき。左は うらがえす）
@@ -65,6 +70,13 @@ export function putMon(x, c, X, Y, face, { rot = 0, sx = 1, sy = 1, a = 1, white
   x.scale(-face * sx, sy); x.drawImage(c.cv, -c.w / 2, -c.h + c.foot, c.w, c.h);
   if (white) { x.globalAlpha *= wa; x.drawImage(white, -c.w / 2, -c.h + c.foot, c.w, c.h); }
   x.restore();
+}
+// 絵が まだ できて いない 敵: 当たる 大きさ（w × h マス）の 形。影だけに しない
+export function stub(x, X, Y, d, w, h, white) {
+  const r = Math.min(w, h) * 0.45, e = Math.min(w, h) * 0.13;
+  x.beginPath(); x.moveTo(X - w / 2, Y); x.lineTo(X - w / 2, Y - h + r); x.quadraticCurveTo(X - w / 2, Y - h, X - w / 2 + r, Y - h); x.lineTo(X + w / 2 - r, Y - h); x.quadraticCurveTo(X + w / 2, Y - h, X + w / 2, Y - h + r); x.lineTo(X + w / 2, Y); x.closePath();
+  x.lineWidth = 0.16; x.strokeStyle = '#f2e8ff'; x.stroke(); x.fillStyle = white ? '#fff' : '#4a3b66'; x.fill(); x.lineWidth = 0.07; x.strokeStyle = LINE; x.stroke();
+  x.fillStyle = '#ffe45c'; for (const q of [0.06, 0.32]) { x.beginPath(); x.ellipse(X + d * w * q, Y - h * 0.68, e * 0.7, e, 0, 0, TAU); x.fill(); }
 }
 export const save = { q: 0 }; // 軽く する 段（0 … ぜんぶ 出す。client/famact.js の pace が きめる）
 export function shadow(x, X, Y, r) { if (save.q > 1) return; x.fillStyle = 'rgba(20,14,30,0.25)'; x.beginPath(); x.ellipse(X, Y, r, r * 0.22, 0, 0, TAU); x.fill(); }

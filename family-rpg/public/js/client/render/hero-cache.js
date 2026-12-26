@@ -456,6 +456,8 @@ export class HeroCache {
   }
 
   // ───── うらの はたらき手 ─────
+  // もうすぐ たくさん たのむ 時（横から見る 冒険の 広間・入った 時）: 休んで いたら 先に 起こす。起きて いれば 休ませない
+  wake() { if (this.workerState === 'none' || this.workerState === 'rest') this.startWorker(); else if (this.workerState === 'ready') this.lastJob = now(); }
   startWorker() {
     this.workerState = 'loading';
     this.workerAt = now();
