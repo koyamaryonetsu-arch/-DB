@@ -2,7 +2,7 @@
 //   ・鏡の番兵 … まくの 色の 絵「<id>~<色>」（battle-c10d.js の c10dSprite と おなじ きまり）・うつぼの 兄弟 … おこると 「<id>_mad」・デカ〜の 子分 … 1.8ばい
 //   ・鏡のうつし身・水のろう … 人の 絵も こまかい 物に（battle-temple.js から よぶ）
 //   こまかい 絵が まだ・ない 時は null → これまでの 絵（それぞれの …Sprite）
-import { MONS, fineOf } from './render/mon-fine-cache.js';
+import { MONS, fineOf, monActor } from './render/mon-fine-cache.js';
 import { F } from './render/mon-fine.js';
 import { heroCanvas } from './render/hero.js';
 import { equipKey } from './render/chars.js';
@@ -73,13 +73,14 @@ export const monNext = (list) => [...new Set(list.flatMap((c) => (/^(morgana|pha
 // 人（look・職業・見た目装備）の こまかい 絵（正面）。魔物の 仲間は こまかい 魔物の 絵。出せない 時は これまでの 絵
 const OLD_RES = 10, SHOW = 4;
 export function personArt(p, frame = 0, fine = MONS.on()) {
+  if (p.mon?.startsWith('side_')) return monActor(`monf:${p.mon}@72`); // 横から見る 冒険の 主（家族の 絵）
   if (p.mon) return (fine && MONS.battle(p.mon, frame ? 3 : 0)) || monsterCanvas(p.mon, frame);
   const job = p.job || 'warrior', res = fine ? 8 : OLD_RES, c = heroCanvas(p.look || {}, job, equipKey(p.eq || undefined, job), 'down', 0, res);
   c.res = (SHOW * res) / OLD_RES; // できた 絵の 大きさは おなじ（だいたい 40×52）
   return c;
 }
 // できた 絵か（魔物の 仲間の 絵が まだの 間は おぼえない）
-export const personFine = (p) => MONS.on() && (!p.mon || !fineOf(p.mon) || !!MONS.battle(p.mon, 0));
+export const personFine = (p) => MONS.on() && (!p.mon || p.mon.startsWith('side_') || !fineOf(p.mon) || !!MONS.battle(p.mon, 0));
 // 水のろう: こまかい 水の たまの 中に 人。f … コマ（mon-fine.js）
 export function prisonArt(p, f) {
   const bub = MONS.battle('water_prison', f);

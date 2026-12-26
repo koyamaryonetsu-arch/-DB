@@ -9,7 +9,7 @@
 //        ['S', x, y, 向き] 技 ／ ['H', 敵か 'B', 向き, 番号] 技が 当たった ／ ['B', はじき返したか] 防いだ ／ ['P', 敵か 'B', 向き, 番号] はじき返した ／ ['R'] もう一度（全員 たおれた 後）／ ['V', 3] 画面の 版（3から … 攻撃は 5回で ひと区切り・ハートの 数は 人数ごと）
 //        ['g', 旗] ／ ['i', ハート] ／ ['s'] はじめから 送って ／ ['q'] 外へ 出る
 //   サーバー → 画面 { t: 'fa', k: 'in', … }（はじめ・もどった 時）／ { t: 'fa', k: 's', n, p, f?, l?, v?, b?, e? }（0.1秒ごと）／ { t: 'fa', k: 'pong', c, n }
-import { SIDE_MAPS, SIDE_STARS, sideBoss, ARMS, armOf, COMBO5, comboOk, foeHp, BOSS, HEARTS, heartsOf, HELP_HP, BOSS_UP, BOSS_REST, BOSS_REST_N, BOSS_CHAIN, RED, CROWD, DOWN, LAST_MS, WAIT_MS, SNAP_MS, PEOPLE_V, FOES, BOMB, CRUM, ROCK, GOAL, levelOf } from '../data/famact.js';
+import { SIDE_MAPS, SIDE_STARS, sideBoss, ARMS, armOf, COMBO5, comboOk, foeHp, BOSS, HEARTS, heartsOf, HELP_HP, BOSS_UP, BOSS_REST, BOSS_REST_N, BOSS_CHAIN, RED, CROWD, DOWN, LAST_MS, WAIT_MS, WAIT_SUM, SNAP_MS, peopleV, FOES, BOMB, CRUM, ROCK, GOAL, levelOf } from '../data/famact.js';
 import { PH, patrolOf, foePos, bossDur, liftY, vineP, rockAt } from '../famact-phys.js';
 import { powerOf, moveOf, PARRY, WALL, STOP, CHEER, HEAL_AT } from '../data/famact-skills.js';
 import { jobSign } from '../data/job-signs.js';
@@ -32,7 +32,7 @@ function newSt(world, run, n) {
   return st;
 }
 const fresh = () => ({ f: new Set(), l: new Set(), v: new Set(), r: new Set(), b: false, e: [] });
-const foeSeg = (st, f, now) => { const [a, b] = patrolOf(st.L, f.x, f.y, f.kind, FOES[f.kind].move === 'stand' ? 1 : 4); return { t: now, x: f.x, y: f.y, d: FOES[f.kind].move === 'stand' ? -1 : (f.id % 2 ? 1 : -1), a, b, k: 0, q: r2(st.L.v * PEOPLE_V[Math.max(0, Math.min(4, st.n - 1))]) }; };
+const foeSeg = (st, f, now) => { const [a, b] = patrolOf(st.L, f.x, f.y, f.kind, FOES[f.kind].move === 'stand' ? 1 : 4); return { t: now, x: f.x, y: f.y, d: FOES[f.kind].move === 'stand' ? -1 : (f.id % 2 ? 1 : -1), a, b, k: 0, q: r2(st.L.v * peopleV(st.L.star, st.n)) }; };
 function putFoe(st, f, now) {
   st.foes.set(f.id, { id: f.id, kind: f.kind, hp: foeHp(f.kind, st.n, st.L.star), sh: FOES[f.kind].guard || 0, seg: foeSeg(st, f, now), seen: new Map() });
   st.out.f.add(f.id);
@@ -266,11 +266,12 @@ function tickRun(world, run, dt) {
   for (const p of ps) if (most > p.max) p.max = most; // 家族が へった: のこりの 人の ハートの 上限が ふえる（回復は しない。人が ふえても へらさない）
   for (const q of st.todo.filter((k) => now >= k.t)) { st.todo.splice(st.todo.indexOf(q), 1); if (!st.over) for (const p of ps) if (p.down) back(st, p, now, q.by, true); else if (p.hp < p.max) { p.hp = p.max; st.out.e.push(['+', p.i]); } }
   up = ps.filter((p) => p.hp > 0);
+  const off = !st.win && !st.over && [...st.ps.values()].some((p) => p.hp > 0 && !ps.includes(p) && run.ids.has(p.id) && now - p.last < WAIT_MS); if (off) st.off = (st.off || 0) + dt; // 元気な まま 回線が 切れて いる 人が いる 時間の 合計（出て 行った 人・1分 もどらない 人は 数えない）
   if (st.win) {
     if (goal(world, run, now, ps)) return;
   } else if (st.over) {
     if (ps.length && !ps.some((p) => p.ver > 1) && now - st.over.t > 3500) { retry(world, run, null); return; } // 前の 画面の 人だけ: 選ぶ まどが 出ないので、そのまま もう一度
-  } else if (ps.length && !up.length && !(st.wait = [...st.ps.values()].some((p) => p.hp > 0 && run.ids.has(p.id) && now - p.last < WAIT_MS))) { // wait … 元気な 家族の 回線が 切れて いる（出て 行った 人は 待たない）
+  } else if (ps.length && !up.length && !(st.wait = off && st.off < WAIT_SUM)) { // wait … 元気な 家族の 回線が 切れて いる
     st.fall ||= now;
     if (now - st.fall >= LAST_MS && !st.todo.length) end(st, ps, now); // 回復の 技が とどく 前なら、待つ
   } else { st.fall = 0; for (const p of ps) if (p.down && now - p.down > DOWN[run.star - 1]) back(st, p, now, null); }

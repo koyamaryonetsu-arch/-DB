@@ -17,13 +17,13 @@ export const FOES_HIGH = {
   shark2: { name: '赤い鮫の頭領', art: 'side_corsair2', move: 'walk', hp: 60, v: 2, w: 1.35, h: 2.1, tall: 3.3, ...E },
   bone2: { name: '呪いの骨魚', art: 'side_bones2', move: 'hop', hp: 55, v: 1.25, w: 1.5, h: 1.5, tall: 2.4, ...E },
   // ★5
-  knight: { name: '黒曜の騎士', art: 'obsidian_knight', move: 'walk', hp: 12, v: 1.45, w: 0.95, h: 1.7, tall: 2.5 },
-  garg: { name: '空の石魔', art: 'gargoyle', move: 'fly', hp: 9, v: 2.1, w: 1.05, h: 1.1, tall: 2.1, amp: 0.6 },
-  wolf5: { name: '炎の狼', art: 'ember_wolf', move: 'hop', hp: 10, v: 1.15, w: 1.1, h: 1.1, tall: 1.75 },
-  flame: { name: '黒炎の番兵', art: 'blackflame_knight', move: 'walk', hp: 14, v: 1.2, w: 1, h: 1.75, tall: 2.75, guard: 5 },
-  imp5: { name: '竜騎兵', art: 'axe_rider', move: 'stand', hp: 12, v: 0, w: 1.2, h: 1.7, tall: 2.6 },
-  knight2: { name: '金眼の黒騎士', art: 'obsidian_knight', tint: { hueTo: 42, sat: 1.7, light: 1.12 }, move: 'walk', hp: 72, v: 2.1, w: 1.35, h: 2.3, tall: 3.4, ...E },
-  wolf52: { name: '蒼炎の大狼', art: 'ember_wolf', tint: { hueTo: 212, sat: 1.4 }, move: 'hop', hp: 66, v: 1.35, w: 1.7, h: 1.6, tall: 2.6, ...E },
+  knight: { name: '黒曜の騎士', art: 'side_dragoon', move: 'walk', hp: 12, v: 1.45, w: 0.95, h: 1.7, tall: 2.5 },
+  garg: { name: '空の石魔', art: 'side_garg5', move: 'fly', hp: 9, v: 2.1, w: 1.05, h: 1.1, tall: 2.1, amp: 0.6 },
+  wolf5: { name: '炎の狼', art: 'side_wolf5', move: 'hop', hp: 10, v: 1.15, w: 1.1, h: 1.1, tall: 1.75 },
+  flame: { name: '黒炎の番兵', art: 'side_sentry', move: 'walk', hp: 14, v: 1.2, w: 1, h: 1.75, tall: 2.75, guard: 5 },
+  imp5: { name: '竜騎兵', art: 'side_rider5', move: 'stand', hp: 12, v: 0, w: 1.2, h: 1.7, tall: 2.6 },
+  knight2: { name: '金眼の黒騎士', art: 'side_dragoon2', move: 'walk', hp: 72, v: 2.1, w: 1.35, h: 2.3, tall: 3.4, ...E },
+  wolf52: { name: '蒼炎の大狼', art: 'side_wolf52', move: 'hop', hp: 66, v: 1.35, w: 1.7, h: 1.6, tall: 2.6, ...E },
 };
 
 // ───── しかけ ─────
@@ -33,7 +33,7 @@ export const WIND = { every: 7200, rise: 800, warn: 1000, blow: 1150, v: 8 };
 export const BOLT = { every: 3300, mark: 1450, hit: 240, r: 1.05, slot: 5.4, foe: 14 };
 
 // ★5 竜の 動き: every ひとまわり ／ warn 前ぶれ ／ かたむき tilt { on, v 鉄球の はやさ, at 転がり はじめる 時, r } ／ 急降下 dive { on, g 重さ（1/3 … 3ばい 高く とべる）, fall いちばん 速く 落ちても }
-export const SKY = { every: 11000, warn: 1300, tilt: { on: 6900, v: 6.9, at: [0, 1200, 2400], r: 0.55 }, dive: { on: 3600, g: 1 / 3, fall: 9 } };
+export const SKY = { every: 11000, warn: 1300, tilt: { on: 6900, v: 6.9, at: [0, 1900], r: 0.55 }, dive: { on: 3600, g: 1 / 3, fall: 9 } };
 
 // ───── ★5の ボス 黒翼の将 ガルザード ─────
 //   空: hover うつる → spear 槍を なげる（青）。はじき返す・技・（急降下で とび上がって）当てる → fall 落ちて 目を 回す
@@ -53,7 +53,7 @@ export const GAR = {
     { tilt: 0.15, wait: 0.8, rest: 1, axe: 1, more: 1, sub: '急降下が続く。空の敵をねらえ！' },
     { tilt: 0.5, wait: 1.25, rest: 0.55, axe: 2, more: 0, sub: '休まず攻めて来る。すきをのがすな！' },
   ],
-  hp: [1000, 2500, 4000, 5500, 7200], // 1〜5人
+  hp: [1100, 3700, 6000, 8200, 10800], // 1〜5人
 };
 
 // ───── ★4の ボス 嵐の海竜 ネブラス ─────
@@ -429,8 +429,8 @@ function dragon(r) {
   ], r), at = Math.floor(r() * 3);
   return [...l.map((q, i) => ({ theme: 'dragon5', name: q.name, sub: q.sub, parts: road(mix(q.pool, r), ['dStart', 'dFlag', i === 2 ? 'dRest' : 'dEnd', 'dVault'], r, i === at) })), { theme: 'dragon5', name: '巨竜の頭', parts: ['dArena'], boss: true }];
 }
-//   v 敵の はやさ ／ pair 2ひき組に なる 人数（data/famact.js と 同じ）／ kind 部品の 記号 → 敵 ／ elite 強敵に かわる 敵
+//   v 敵の はやさ ／ pair 2ひき組に なる 人数（data/famact.js と 同じ）・trio 3びき組に なる 人数／ kind 部品の 記号 → 敵 ／ elite 強敵に かわる 敵
 export const STARS_HIGH = [
-  { v: 1.25, pair: [3, 4], boss: 'neb', kind: { w: 'shark', f: 'crow', h: 'bone', g: 'aqua', b: 'mer' }, elite: { shark: 'shark2', bone: 'bone2' }, make: bridge },
-  { v: 1.35, pair: [3, 4], boss: 'gar', kind: { w: 'knight', f: 'garg', h: 'wolf5', g: 'flame', b: 'imp5' }, elite: { knight: 'knight2', wolf5: 'wolf52' }, make: dragon },
+  { v: 1.25, pair: [3, 4], trio: [0, 5], boss: 'neb', kind: { w: 'shark', f: 'crow', h: 'bone', g: 'aqua', b: 'mer' }, elite: { shark: 'shark2', bone: 'bone2' }, make: bridge },
+  { v: 1.35, pair: [2, 3], trio: [4, 3], boss: 'gar', kind: { w: 'knight', f: 'garg', h: 'wolf5', g: 'flame', b: 'imp5' }, elite: { knight: 'knight2', wolf5: 'wolf52' }, make: dragon },
 ];

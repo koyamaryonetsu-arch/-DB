@@ -34,7 +34,7 @@ export class SideBot {
     g.open = () => { g.el = { remove: noop }; g.art = art; g.keys = new Set(); g.btnJoin = { hidden: true }; g.ask = { hidden: true }; };
     if (draw) { this.draw = true; game.input.touch = true; g.open = () => { g.el = { remove: noop }; g.art = { ...art, hero: () => pic, mon: () => pic, white: () => ({}) }; g.keys = new Set(); g.btnJoin = { hidden: true }; g.ask = { hidden: true }; g.cv = { width: 800, height: 380 }; g.x = canvas(); Object.assign(g, { W: 800, H: 380, r: 1, u: 39, k: 39, layers: {}, chunks: new Map(), safeB: 0, safeT: 0 }); }; }
     g.close = () => { g.el = g.st = null; };
-    g.read = () => { const i = this.think(); if (!plain) this.arts(i); if (this.holdG) i.guard = true; if (this.force) { i.skill = true; i.guard = false; this.force = false; } return i; };
+    g.read = () => { const i = this.think(); this.land(i); if (!plain) this.arts(i); if (this.holdG) i.guard = true; if (this.force) { i.skill = true; i.guard = false; this.force = false; } return i; };
     const conn = bot.s.conn, send = conn.send;
     conn.send = (m) => { send(m); if (this.off) return; if (m.t === 'fa' || m.t === 'setPos') { const c = JSON.parse(JSON.stringify(m)); this.gotBytes += JSON.stringify(m).length; this.inn.push([T + down + rng() * jit, c]); } };
     const ev = g.ev.bind(g); g.ev = (e) => { if (e[0] === 'o') { this.hurts++; this.log.push([Math.round(T), 'o', this.why(), g.st.b.x.toFixed(1)]); } if (e[0] === 'f') { this.falls++; this.log.push([Math.round(T), 'f', g.st.b.x.toFixed(1)]); } if (e[0] === 'r') this.helps++; if (e[0] === 'S') this.casts++; if (e[0] === 'B') this[e[1] ? 'parry' : 'block']++; saw?.(e, this); ev(e); };
@@ -73,7 +73,7 @@ export class SideBot {
     }
     if (th && !this.seen.has(th.key)) { this.seen.set(th.key, 1); if (this.rng() < 0.12 + sk * 0.8) { const err = (this.rng() + this.rng() - 1) * (1 - sk) * 420; this.plan = { at: T + Math.max(0, th.d - 95 + err), end: T + th.d + 150 + (1 - sk) * 260, x: th.x }; } }
     const P = this.plan;
-    if (P) { if (T > P.end) this.plan = null; else if (T >= P.at) { i.guard = true; i.atk = false; i.jump = false; i.dx = (P.x - b.x) * b.face < 0 ? Math.sign(P.x - b.x) : 0; } }
+    if (P) { if (T > P.end) this.plan = null; else if (T >= P.at && !this.over) { i.guard = true; i.atk = false; i.jump = false; i.dx = (P.x - b.x) * b.face < 0 ? Math.sign(P.x - b.x) : 0; } }
     // 技: 満タンの 時、効く 所で
     if (s.gp >= 100 && T > (this.castAt || 0)) {
       const F = jobSign(s.my.job).form, B = s.ph === 'boss' && s.boss && bossAt(s.boss.seg, t), near = [...s.foes.values()].filter((f) => !f.dead && Math.abs(f.seg.x - b.x) < 6 && Math.abs(f.seg.y - b.y) < 3).length, out = [...s.ps.values()].some((o) => o !== s.my && o.down && !o.away);
@@ -87,7 +87,10 @@ export class SideBot {
     const jump = (ms = 330) => { if (b.ground && !i.jump) { i.jump = true; i.held = true; this.hold = T + ms; } };
     if (s.ph === 'win' && s.goal && t > s.goal.t + 300 * (s.me + 1)) { i.dx = Math.abs(s.goal.x - b.x) > 0.4 ? Math.sign(s.goal.x - b.x) : 0; if (Math.abs(s.goal.x - b.x) < 1.6) jump(300); return i; }
     if (s.down || s.float || s.cling || s.ph === 'win') return i;
-    const orb = [...s.ps.values()].find((o) => o !== s.my && o.down && Math.abs(o.x - b.x) < 9 && (s.ph !== 'boss' || !this.danger(s, t)));
+    this.orbs ||= new Map(); for (const o of s.ps.values()) if (!o.down) this.orbs.delete(o.i); // 家族が 倒れたのに 気づくまで（1人ずつ。o.down は 知らせが 来る たびに 少し 動くので、番号で おぼえる）
+    const saw = (o) => { if (!this.orbs.has(o.i)) this.orbs.set(o.i, { at: T + 250 + (1 - sk) * (600 + this.rng() * 1400), wait: this.rng() < sk * 0.9 }); return T >= this.orbs.get(o.i).at; };
+    let orb = [...s.ps.values()].filter((o) => o !== s.my && o.down && saw(o) && Math.abs(o.x - b.x) < 9 && (s.ph !== 'boss' || !this.danger(s, t))).sort((p, q) => Math.abs(p.x - b.x) - Math.abs(q.x - b.x))[0];
+    if (orb && s.ph !== 'boss' && this.orbs.get(orb.i).wait && this.gapTo(L, b, orb.x)) orb = null; // 光の玉は 向こうから 来る: うまい 人ほど、穴を こえて まで 追わない
     const boss = s.ph === 'boss' && s.boss && s.stage === L.stages.length - 1 && bossAt(s.boss.seg, t);
     if (boss && s.boss.seg.w === 'neb') return this.neb(s, boss, t, i, jump, A, orb);
     if (boss && s.boss.seg.w === 'gar') return this.gar(s, boss, t, i, jump, A, orb);
@@ -122,6 +125,12 @@ export class SideBot {
       const top = this.wallTop(L, wall, b); if (b.y - top < 3.1 && wall - b.x < 5) { if (wall - b.x < 4.2) jump(600); i.dx = 1; return i; }
       const st = this.stepUp(L, b, wall); if (st) { i.dx = Math.abs(st.x - b.x) > 0.3 ? Math.sign(st.x - b.x) : 0; if (Math.abs(st.x - b.x) < 3) { this.stepX = st.x; jump(600); } return i; }
     }
+    // 先に 行った 人の あとで、くずれる 板が まだ もどって いない: 手前で 待つ（うまい 人ほど）
+    if (b.ground && !b.on && L.crums.length) {
+      const c = L.crums.filter((q) => q.x0 > b.x - 0.4 && q.x0 < b.x + 5.5), bad = c.some((q) => crumAt(s.crums.get(q.id), t).st), edge = c.length && !this.floorUnder(L, b.x + 1.1, b.y);
+      if (bad && !this.crumId) { this.crumId = 1; this.crumWait = this.rng() < 0.2 + sk * 0.7; } else if (!bad) this.crumId = 0;
+      if (bad && edge && this.crumWait) { i.dx = 0; this.stuck = 0; if (![...s.foes.values()].some((f) => !f.dead && Math.abs(f.seg.x - b.x) < 3)) return i; }
+    }
     // 突風の 前は、穴を とばない・雷の 輪には 入らない（うまい 人ほど）
     const wd = L.winds && windOf(L, b.x), gd = wd && gustAt(wd, t);
     if (b.ground && gd && !gd.on && gd.left < 900 && gd.up && sk > 0.2 && this.gustAt < 1.1 && this.holeNear(L, b)) { i.dx = 0; return i; }
@@ -135,7 +144,7 @@ export class SideBot {
       for (const o of l) { const left = ((1 - o.k) * BOLT.mark) / 1000, e = o.x - b.x; if (Math.abs(e) < R) { const out = (R + e) / 6.4 < left - 0.05 ? 1 : (R - e) / 6.4 < left ? -1 : e > 0 ? -1 : 1, ok = this.floorUnder(L, b.x + out * 1.3, b.y); if (o.on) continue; i.dx = ok || !b.ground ? out : -out; return i; } if (e > 0 && e < R + 1.5 && (e + R) / 6.4 > left - 0.05 && (b.ground || this.floorUnder(L, b.x, b.y))) { i.dx = b.vx > 3 && e < R + 0.6 ? -1 : 0; this.stuck = 0; return i; } }
     }
     if (bm && b.ground) { const d = b.x < bm.x1 ? -1 : 1, safe = this.floorUnder(L, b.x + d * 1.2, b.y); i.dx = safe ? d : -d; return i; }
-    const foe = [...s.foes.values()].filter((f) => !f.dead).map((f) => ({ f, p: foePos(f.kind, f.seg, t) })).filter((o) => Math.abs(o.p.x - b.x) < 8 && Math.abs(o.p.y - b.y) < 3.5).sort((a, c) => Math.abs(a.p.x - b.x) - Math.abs(c.p.x - b.x))[0];
+    const foe = [...s.foes.values()].filter((f) => !f.dead).map((f) => ({ f, p: foePos(f.kind, f.seg, t) })).filter((o) => Math.abs(o.p.x - b.x) < 8 && b.y - o.p.y < 3.5 && o.p.y - b.y < 2.2).sort((a, c) => Math.abs(a.p.x - b.x) - Math.abs(c.p.x - b.x))[0];
     if (foe && !orb) {
       const dx = foe.p.x - b.x, d = Math.abs(dx), reach = A.fly ? 6 : A.reach + 0.1, low = foe.p.y > b.y - 2;
       if (d < reach && low) { if (Math.sign(dx) !== b.face) i.dx = Math.sign(dx); else i.atk = this.rng() < 0.2 + sk * 0.5; if (b.ground && d < 1.6 && this.rng() < sk && Math.sign(dx) === b.face) i.dx = -Math.sign(dx) * (d < 1.15 ? 1 : 0); } else if (d < 1.5 && !low && this.rng() < 0.3) i.dx = i.dx || 1;
@@ -149,6 +158,20 @@ export class SideBot {
     }
     if (b.ground && Math.abs(b.vx) < 0.1 && want && !s.push) { if ((this.stuck = (this.stuck || 0) + 1) > 40) { jump(400); this.stuck = 0; } } else this.stuck = 0;
     return i;
+  }
+  gapTo(L, b, x) { const d = Math.sign(x - b.x); for (let e = 0.7; e < Math.abs(x - b.x); e += 0.6) if (!this.floorUnder(L, b.x + d * e, b.y)) return true; return false; }
+  // 穴の 上を とんで いる 間: 敵や 光の玉に 気を とられて、空中で 止まらない（うまい 人ほど）。おりられる 方へ 向きを 保つ
+  land(i) {
+    const s = this.g.st, b = s.b; this.over = false; if (b.ground) { this.fly = null; this.flyD = 0; this.gy = b.y; return; }
+    if (s.down || s.float || s.cling || s.ph === 'win' || s.sky?.h.k === 'dive' && s.sky.h.on) return;
+    if (this.fly === null || this.fly === undefined) this.fly = this.rng() < 0.3 + this.skill * 0.6;
+    if (!this.fly) return;
+    const under = (x) => this.floorUnder(s.L, x, Math.max(b.y, 0)), go = (d) => { for (let e = 0; e < 5; e += 0.25) if (under(b.x + d * e)) return Math.max(0, e - 0.35); return 9; };
+    if (under(b.x - 0.25) && under(b.x + 0.25) && under(b.x + i.dx * 0.8)) return;
+    this.over = true; // 防御で 止まらない
+    const D = this.flyD ||= Math.sign(b.vx) || 1, f = go(D), k = go(-D); // D … とび出した 向き
+    const h = Math.max(0, (this.gy ?? b.y) - b.y), sec = (-b.vy + Math.sqrt(b.vy * b.vy + 88 * h)) / 44 + 0.06; // 地面の 高さに もどる まで
+    i.dx = f / 6.6 <= sec || k / 6.6 > sec || b.vx * D > 4 ? D : -D;
   }
   holeNear(L, b) { for (let e = 0.6; e < 4; e += 0.6) if (!this.floorUnder(L, b.x + e, b.y)) return true; return false; }
   // 鉄球: とびこえる（気づかない ことも ある）
