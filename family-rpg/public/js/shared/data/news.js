@@ -6,7 +6,7 @@
 // ・ゲームに 出る 文なので、漢字の きまり（tools/kanji-check.mjs）を 守る
 //
 // { id, date: 'YYYY-MM-DD', title, text }
-import { FAMILY_DUNGEON_OPEN, fdOf } from './family-dungeon.js';
+import { FAMILY_DUNGEON_OPEN, fdOf, starsOf } from './family-dungeon.js';
 import { PART5_C16A_OPEN } from '../maps/c16a-flags.js';
 
 export const NEWS = [
@@ -59,6 +59,13 @@ export const NEWS = [
       date: '2026-12-27',
       title: '3つ目の扉は、レース',
       text: 'わいわいの門の3つ目の扉「疾走！大陸グランプリ」ができました。2つ目の扉の★をクリアすると開きます。\n持っている乗り物で走り、左右とブレーキ、職業の技で勝負です。\n順位を争う「家族で競う」と、全員で挑む「ボスを抜く」。コースは5つ。\nレベルと装備は関係ありません。',
+  }] : []),
+  // 竜のとりでの ★4・★5（data/family-dungeon.js の lv の 数で 出る）
+  ...(FAMILY_DUNGEON_OPEN && fdOf('side').ready && starsOf(fdOf('side')) > 3 ? [{
+      id: 'fd-side-high',
+      date: '2026-12-26',
+      title: '竜のとりで、さらに先へ',
+      text: `「かけぬけろ！竜のとりで」に、${starsOf(fdOf('side')) > 4 ? '★4「嵐の夜の海橋」と★5「空飛ぶ巨竜の背中」' : '★4「嵐の夜の海橋」'}が加わりました。1つ前の★をクリアすると開きます。\n道の組み立ては、入るたびに変わります。待つのは、これまでより手ごわい主です。\n★2と★3の主と手下も、姿が変わりました。\nクリアの印とベストタイムは、そのままです。`,
   }] : []),
   // 竜のとりで: ゲームオーバー・防御・技
   ...(FAMILY_DUNGEON_OPEN && fdOf('side').ready ? [{
