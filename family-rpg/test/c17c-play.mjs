@@ -1,4 +1,4 @@
-// 第5部 第3章 第3幕を 幕を 開けた 形で 通す（node --import ./test/c17c-open-hook.mjs test/c17c-play.mjs [one|own|two|split|cut|cuts|lose|away|back|goal]。test/c17c-a.test.js から べつの node で）
+// 第5部 第3章 第3幕を 幕を 開けた 形で 通す（node --import ./test/c17c-open-hook.mjs test/c17c-play.mjs [one|own|two|split|cut|cuts|lose|away|back|gone|wake|goal]。test/c17c-a.test.js から べつの node で）
 import assert from 'node:assert/strict';
 import { realBuddy } from './buddy-talk.mjs'; // c15a-play.js より 先に
 import { player15 } from './c15a-play.js';
@@ -17,6 +17,7 @@ import { C17B_LINE, C17B_MAP } from '../public/js/shared/maps/c17b-flags.js';
 import { IRON_POS17A } from '../public/js/shared/maps/c17a-rows.js';
 import { questMarks } from '../public/js/shared/data/quest-targets.js';
 import { C17C, C17C_CALLS, C17C_LINE, C17C_MAP, C17C_HOME, C17C_BATTLE, C17C_TRACKS } from '../public/js/shared/maps/c17c-flags.js';
+import { C17D, C17D_LINE } from '../public/js/shared/maps/c17d-flags.js';
 import { C17B_MARK } from '../public/js/shared/maps/c17b-names.js';
 import { C17C_MARK, CALL17, TRIP17, SHORE17, left17, number17, pale17 } from '../public/js/shared/maps/c17c-names.js';
 import { BACK_POS17C as P } from '../public/js/shared/maps/c17c-rows.js';
@@ -153,6 +154,37 @@ async function main(mode) {
       if (!a.s.char.flags[C17C.start]) { await talkTo(a, IRON, 'c17b_keeper3', 0, { bots: [b] }); assert.ok(await quiet(w, [a, b])); } assert.ok(a.s.char.flags[C17C.start], `${txt}: つづき`); assert.ok(!a.s.busy && !b.s.busy && !w.runs.size); obj(a.s.char);
     }
     print({ back: 1 });
+  }
+  if (mode === 'gone') {
+    // 「もどろう／見て回る」の 窓を 開けて いる 間に、リーダーが 切れる → 5秒でも 4分（パーティーから いなく なった 後）でも、だまって 終わらずに 知らせる
+    const IRON = C17A_MAP.iron, K = IRON_POS17A.land, ASK = '少し、見て回る', WAIT = 'ソラがもどるまで、少し待とう', told = (m, from) => m.msgs.slice(from).filter((q) => q.t === 'toast' && q.text === WAIT).length;
+    for (const [sec, bf] of [[5, []], [240, []], [240, ['c17_act2']]]) { // 3つめ … 自分の 物語も 同じ 所: かってに 自分の 物語で 始めない
+      const w = fixedWorld(17370, { offline: false }), a = await person(w, 'ソラ'), b = await person(w, 'ママ'); if (!bf.length) for (const f of C17B_LINE) delete b.s.char.flags[f];
+      await joinParty(w, a, b); await all([a, b], IRON, K.x, K.y + 1); b.queue = []; b.send({ t: 'interact', kind: 'npc', id: 'c17b_keeper3' });
+      const open = () => steps(b).some((q) => q[0] === 'choice' && q[2].includes(ASK)); for (let i = 0; i < 100 && !open(); i++) await step(w, []); assert.ok(open() && b.s.busy, '窓が 開いて いる');
+      cut(a); for (let i = 0; i < sec * 21 + 20; i++) await step(w, []); assert.equal(w.sessions.has(a.s.id), sec < 180, `${sec}秒`);
+      const from = b.msgs.length; answers(b, [[ASK, 0]]); assert.ok(await quiet(w, [b])); assert.equal(told(b, from), 1, `${sec}秒 知らせ`); assert.ok(!b.s.char.flags[C17C.start] && !a.s.char.flags[C17C.start] && !steps(b, from).some((q) => String(q[2]).includes('「拠点　002」')), '始まらない'); assert.ok(!w.runs.size);
+    }
+    print({ gone: 1 });
+  }
+  if (mode === 'wake') {
+    // 野営地で 名前を よんだ 後の 全滅: 鉄の 森・ゆりかごの 間で なく 野営地で 目を 覚ます（もう 場面を 見た 人の 記録にも 効く。祈った 所・おぼえた 町は そのまま）
+    const { iron: I } = C17A_MAP, CR = C17B_MAP.cradle, CAMP = CALL17.camp.map, D = CALL17.beach.map, HOME = { map: 'overworld', x: 18.5, y: 109.5 }, r = CALL17.camp.zone, inCamp = (s) => s.map === CAMP && s.x >= r.x && s.x < r.x + r.w && s.y >= r.y && s.y < r.y + r.h;
+    const w = fixedWorld(17380, { offline: false }), a = await person(w, 'ソラ'), c = a.s.char;
+    const die = async (m, at, o) => { for (const k of ['wake', 'spawn']) delete c[k]; Object.assign(c, structuredClone(o)); w.placeSession(m.s, at, 43.5, 44.5, 'down', true); const keep = JSON.stringify([c.wake, c.spawn]); m.msgs.length = 0; w.respawn(m.s); assert.equal(JSON.stringify([c.wake, c.spawn]), keep, '記録は かわらない'); return m.s; };
+    const flags = (l) => { for (const f of [...C17C_LINE, ...C17D_LINE]) delete c.flags[f]; for (const f of l) c.flags[f] = true; };
+    for (const l of [[C17C.start], C17C_LINE, [...C17C_LINE, C17D.start, C17D.calm]]) { flags(l);
+      for (const o of [{ wake: I, spawn: HOME }, { wake: CR, spawn: HOME }, { spawn: { map: I, x: 31.5, y: 44.5 } }]) for (const v of [true, false]) { c.visited = { ...c.visited, [CAMP]: v }; assert.ok(inCamp(await die(a, D, o)), `${l.length} ${JSON.stringify(o)}`); }
+      c.visited[CAMP] = true; assert.ok(a.msgs.some((q) => q.t === 'toast' && /で目を覚ました/.test(q.text) && !/鉄の森|undefined/.test(q.text)));
+      assert.equal((await die(a, D, { spawn: HOME })).map, 'overworld', 'ほかで 祈った 人は その所'); assert.notEqual((await die(a, D, { wake: 'town', spawn: HOME })).map, CAMP, 'ほかの 町');
+      assert.equal((await die(a, 'overworld', { wake: I, spawn: HOME })).map, I, 'ほかの 大地で 全滅'); assert.equal((await die(a, 'overworld_past', { wake: I, spawn: HOME })).map, 'overworld', '千年前');
+    }
+    for (const l of [[], C17D_LINE.concat(C17C_LINE)]) { flags(l); for (const m of [I, CR]) assert.equal((await die(a, D, { wake: m, spawn: HOME })).map, m, '野営地の 前・章の 後は 今までどおり'); }
+    { // 家族: リーダーの 進みと 記録で 決まる（手伝いの 人の 記録は 使わない・かわらない）
+      const b = await person(w, 'ママ', [C17C.start]), q = b.s.char; q.wake = I; await joinParty(w, a, b);
+      flags([]); assert.equal((await die(b, D, { wake: I, spawn: HOME })).map, I); flags([C17C.start]); assert.ok(inCamp(await die(b, D, { wake: I, spawn: HOME }))); assert.equal((await die(b, D, { spawn: HOME })).map, 'overworld'); assert.equal(q.wake, I);
+    }
+    print({ wake: 1 });
   }
   if (mode === 'goal') {
     const { repairObjective } = await import('../public/js/shared/data/progress.js'), { C17B_OBJ } = await import('../public/js/shared/data/c17b-objective.js'), w = fixedWorld(17340), b = await person(w, 'ソラ'), c = b.s.char;
