@@ -49,34 +49,11 @@ import { SFX_C14A } from './sfx-c14a.js';
 import { hideC14b } from '../shared/maps/c14b-flags.js';
 import { C14B_TRACKS } from './audio-c14b.js';
 import { SFX_C14B } from './sfx-c14b.js';
-import { SFX_C15AX } from './sfx-c15ax.js';
 // 第4部 第3章 第3幕・第4幕（第147回 F班）
 import { hideC14c } from '../shared/maps/c14c-flags.js';
 import { hideC14d } from '../shared/maps/c14d-flags.js';
 import { C14C_TRACKS } from './audio-c14c.js';
 import { C14D_TRACKS } from './audio-c14d.js';
-// 第5部 第1章 第1幕（第150回 F班）
-import { hideC15a } from '../shared/maps/c15a-flags.js';
-import { C15A_MUSIC } from './audio-c15a.js';
-import { hideC15b } from '../shared/maps/c15b-flags.js'; // 第1章 第2幕（第151回 F班）
-import { C15B_MUSIC } from './audio-c15b.js';
-import { hideC15c } from '../shared/maps/c15c-flags.js'; // 第1章 第3幕・第4幕（第153・154回 F班）
-import { C15C_MUSIC } from './audio-c15c.js';
-import { hideC15d } from '../shared/maps/c15d-flags.js';
-import { C15D_MUSIC } from './audio-c15d.js';
-import { hideC16a } from '../shared/maps/c16a-flags.js';
-import { C16A_MUSIC } from './audio-c16a.js';
-import { hideC16b } from '../shared/maps/c16b-flags.js';
-import { hideC16c } from '../shared/maps/c16c-flags.js';
-import { C16B_MUSIC, C16C_MUSIC } from './audio-c16bc.js';
-import { hideC16d } from '../shared/maps/c16d-flags.js';
-import { C16D_MUSIC } from './audio-c16d.js';
-import { hideC17a } from '../shared/maps/c17a-flags.js';
-import { hideC17b } from '../shared/maps/c17b-flags.js';
-import { C17A_MUSIC, C17B_MUSIC } from './audio-c17ab.js';
-import { hideC17c } from '../shared/maps/c17c-flags.js';
-import { hideC17d } from '../shared/maps/c17d-flags.js';
-import { C17C_MUSIC, C17D_MUSIC } from './audio-c17cd.js';
 
 // 第77回: 音を 作る ところは music-engine.js（新しい音・前の音）。ここは 曲の データと こうかおん
 import { MusicEngine, AdaptiveState, legacyParse, blipFreq } from './music-engine.js';
@@ -874,16 +851,6 @@ export class GameAudio {
       case 'join': [523, 659, 784, 1047].forEach((f, i) => T(f, 0.12, { vol: 0.09, delay: i * 0.09, type: 'pulse' })); break;
       case 'leave': [784, 659, 523].forEach((f, i) => T(f, 0.12, { vol: 0.08, delay: i * 0.1, type: 'pulse' })); break;
       case 'sparkle': [1568, 2093, 2637, 3136].forEach((f, i) => T(f, 0.2, { vol: 0.05, delay: i * 0.07, type: 'sine' })); break;
-      // 時間の わなが 出る 0.6秒 前の 合図（近くの 時だけ・小さな 音。client/trap-view.js）
-      case 'trap_fire': case 'trap_geyser': this.noise(0.45, { vol: 0.11, from: 300, to: 1500 }); break;
-      case 'trap_thud': [0, 0.13, 0.26].forEach((d) => T(95, 0.09, { vol: 0.09, delay: d, type: 'triangle' })); break;
-      case 'trap_blade': this.noise(0.4, { vol: 0.12, type: 'bandpass', from: 500, to: 1600, q: 5 }); break;
-      case 'trap_spout': [0, 0.12, 0.24, 0.36].forEach((d, i) => T(320 + i * 70, 0.07, { vol: 0.06, delay: d, type: 'sine', slide: 520 + i * 70 })); break;
-      case 'trap_wave': this.noise(0.55, { vol: 0.12, from: 500, to: 1800 }); break;
-      case 'trap_icicle': [0, 0.14, 0.24].forEach((d, i) => T(1900 + i * 260, 0.05, { vol: 0.05, delay: d, type: 'triangle' })); break;
-      case 'trap_sand': this.noise(0.5, { vol: 0.08, type: 'highpass', from: 2600, to: 3600 }); break;
-      case 'trap_steam': this.noise(0.45, { vol: 0.09, type: 'highpass', from: 3600, to: 2200 }); break;
-      case 'trap_poison': T(240, 0.1, { vol: 0.08, type: 'triangle', slide: 170 }); break;
       case 'rumble': this.noise(1.2, { vol: 0.5, from: 300, to: 40 }); break;
       case 'dig': [0, 0.32, 0.64].forEach((d) => { this.noise(0.14, { vol: 0.35, delay: d, from: 1400, to: 180 }); T(140, 0.1, { vol: 0.12, delay: d, slide: 70, type: 'triangle' }); }); break;
       case 'thunder': this.noise(0.1, { vol: 0.6, type: 'highpass', from: 2000, to: 2000 }); this.noise(1.4, { vol: 0.5, delay: 0.08, from: 800, to: 30 }); break;
@@ -917,8 +884,6 @@ export class GameAudio {
       case 'click': T(1400, 0.03, { vol: 0.1, type: 'square' }); this.noise(0.04, { vol: 0.2, from: 3000, to: 1200 }); T(180, 0.06, { vol: 0.1, delay: 0.03, type: 'triangle' }); break;
       case 'fall': T(900, 0.7, { vol: 0.1, slide: 120, type: 'triangle' }); this.noise(0.6, { vol: 0.2, type: 'bandpass', from: 1800, to: 300, q: 2 }); break;
       default:
-        // 第159回: 台本の ['sfx', 'tone:高さ:長さ']（野営地の 風鈴。qv-scene-view.js の playQs と おなじ 音）
-        if (String(id).startsWith('tone:')) { const [, hz, dur] = id.split(':').map(Number); T(hz, dur || 0.4, { type: 'triangle', vol: 0.2, attack: 0.02 }); T(hz * 2, dur || 0.4, { type: 'sine', vol: 0.05, attack: 0.02 }); break; }
         // 第26回の 職業の 看板の技の 音（sfx-r26.js）
         if (SFX_R26[id]) SFX_R26[id](this, T);
         // 第27回に 作り直した 呪文・特技の 音（sfx-r27.js）
@@ -937,8 +902,6 @@ export class GameAudio {
         else if (SFX_C14A[id]) SFX_C14A[id](this, T);
         // 第4部 第3章 第2幕の 場面の 音（sfx-c14b.js）
         else if (SFX_C14B[id]) SFX_C14B[id](this, T);
-        // 第5部 第1章 第1幕の 場面の 音（sfx-c15ax.js）
-        else if (SFX_C15AX[id]) SFX_C15AX[id](this, T);
     }
   }
 }
@@ -1014,37 +977,6 @@ overlayTracks(TRACKS, C14C_TRACKS);
 hideC14c(TRACKS, C14C_TRACKS);
 overlayTracks(TRACKS, C14D_TRACKS);
 hideC14d(TRACKS, C14D_TRACKS);
-// 第5部 F班: 第1章 第1幕「大きな足あと」の 曲と 第5部の ふつうの 戦い（audio-c15a.js。新しい id だけ）
-overlayTracks(TRACKS, C15A_MUSIC);
-hideC15a(TRACKS, C15A_MUSIC);
-// 第5部 F班: 第1章 第2幕「草の海」の 曲（audio-c15b.js。新しい id だけ）
-overlayTracks(TRACKS, C15B_MUSIC);
-hideC15b(TRACKS, C15B_MUSIC);
-// 第5部 F班: 第1章 第3幕「ドンドコ村」・第4幕「大あごの王」の 曲（audio-c15c.js・audio-c15d.js。新しい id だけ）
-overlayTracks(TRACKS, C15C_MUSIC);
-hideC15c(TRACKS, C15C_MUSIC);
-overlayTracks(TRACKS, C15D_MUSIC);
-hideC15d(TRACKS, C15D_MUSIC);
-// 第5部: 第2章 第1幕「湯けむりの谷」の 曲（audio-c16a.js。新しい id だけ）
-overlayTracks(TRACKS, C16A_MUSIC);
-hideC16a(TRACKS, C16A_MUSIC);
-// 第5部: 第2章 第2幕「火の山」・第3幕「氷の山」の 曲（audio-c16bc.js。新しい id だけ）
-overlayTracks(TRACKS, C16B_MUSIC);
-hideC16b(TRACKS, C16B_MUSIC);
-overlayTracks(TRACKS, C16C_MUSIC);
-hideC16c(TRACKS, C16C_MUSIC);
-// 第5部: 第2章 第4幕「燃える氷」の 曲（audio-c16d.js。新しい id だけ）
-overlayTracks(TRACKS, C16D_MUSIC);
-hideC16d(TRACKS, C16D_MUSIC);
-// 第5部: 第3章の 曲（audio-c17ab.js・audio-c17cd.js。新しい id だけ）
-overlayTracks(TRACKS, C17A_MUSIC);
-hideC17a(TRACKS, C17A_MUSIC);
-overlayTracks(TRACKS, C17B_MUSIC);
-hideC17b(TRACKS, C17B_MUSIC);
-overlayTracks(TRACKS, C17C_MUSIC);
-hideC17c(TRACKS, C17C_MUSIC);
-overlayTracks(TRACKS, C17D_MUSIC);
-hideC17d(TRACKS, C17D_MUSIC);
 export const TRACK_IDS = Object.keys(TRACKS);
 export const _TRACKS = TRACKS;
 export const _parse = parse;

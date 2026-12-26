@@ -4,7 +4,7 @@
 // ・大鳥フウラ: サーバー（shared/world/travel.js）が きめた flying を うけて、とぶ・おりる えんしゅつと え を かく
 import { el, toast, ListMenu } from './ui/dom.js';
 import { dayFrac, isNightFrac, darkness } from '../shared/world/clock.js';
-import { SKY_MAPS, FLUTE_ID, RIDE_ASK_MS, edgeAt, regionsFrom, skyBox, clampSkyBox, mountKind, mountOfKind, canSwapMount, otherMount, VEIL, veilShown } from '../shared/data/sky.js';
+import { SKY_MAPS, FLUTE_ID, RIDE_ASK_MS, edgeAt, regionsFrom, skyBox, clampSkyBox, mountOf, VEIL, veilShown } from '../shared/data/sky.js';
 import { birdCanvas, birdRideCanvas, BIRD_W, BIRD_H, RIDE_TOP } from './render/sky-art.js';
 import { dragonCanvas, dragonRideCanvas } from './render/dragon-art.js';
 import { starDragonCanvas, starDragonRideCanvas } from './render/ch5-dragon.js';
@@ -17,7 +17,6 @@ const HIGH = 7; // 空の たかい ところ（よぶ・かえる えんしゅ�
 const BIG = 1.3; // 大鳥は 大きく かく
 const ACTOR_LIFT = 1.1; // イベントの 大鳥の たかさ
 const TS = 16;
-const SWAP_MS = 1100, SWAP_AT = 450; // 空の 上の 乗り換え: ぜんぶの 長さ・うつる 時（ミリびょう）
 const WAIT = 'wait'; // こまかい 絵を まって いる（riderCanvas・callCanvas）
 const ease = (t) => 1 - (1 - t) * (1 - t);
 
@@ -48,12 +47,9 @@ export class SkyClient {
     this.sentAt = 0;
     this.btn = el('button', { class: 'win hud-btn hud-sky', text: '大鳥', onclick: () => this.onButton() });
     this.btn2 = el('button', { class: 'win hud-btn hud-sky2', text: '別の地方へ', onclick: () => this.regionButton() });
-    this.btn3 = el('button', { class: 'win hud-btn hud-sky2 hud-sky3', text: '乗り換える', onclick: () => this.swap() });
     this.btn.hidden = true;
     this.btn2.hidden = true;
-    this.btn3.hidden = true;
-    this.swaps = new Map(); // 乗り換えの えんしゅつ（人ごと。swapOf）
-    game.hud.btns.append(this.btn, this.btn2, this.btn3);
+    game.hud.btns.append(this.btn, this.btn2);
   }
 
   // ───────────── 時計 ─────────────
@@ -107,18 +103,11 @@ export class SkyClient {
     }
     this.flying = !!m.on;
     const me = this.game.field.me;
-    if (m.swap) {
-      const to = mountOfKind(m.swap);
-      if (!m.ride && this.game.me) this.game.me.skyMount = m.swap === 'bird' ? 'bird' : 'dragon';
-      this.game.audio.sfx('sparkle');
-      toast(`${m.ride ? 'リーダーと一緒に、' : ''}${to.title}${to.name}に乗り換えた！`);
-      return;
-    }
     if (m.anim && !m.ride) {
       this.anim = { kind: m.anim, t: 0, dur: m.anim === 'call' ? 1300 : 1100, x: me.x, y: me.y, dir: me.dir };
       this.game.audio.sfx(m.anim === 'call' ? 'sparkle' : 'stairs');
     }
-    const mount = m.mount ? mountOfKind(m.mount) : this.mount();
+    const mount = this.mount();
     if (m.anim === 'call' && !m.ride) toast(`風の笛をふいた！\n${mount.title}${mount.name}が空からおりてきた！`);
     else if (m.on && m.ride) {
       // リーダーの のりものに 乗った: リーダーに ついていく（いっしょに とんで、いっしょに おりる）
@@ -219,22 +208,9 @@ export class SkyClient {
   // 世界の フラグ（さそわれて 手伝っている ときは リーダーの 世界）
   hasFlag(f) { return this.game.field.hasFlag(f); }
 
-  // のりもの（大鳥フウラ・星の竜アステル）の よび名
-  mount() { return mountOfKind(this.mountOf(null, true)); }
-
-  // 空の 上で 乗り換えられるか（竜が 目覚めた 人。リーダーの のりものに ついていって いる 間は えらべない）
-  canSwap() { return this.flying && canSwapMount(this.game.me) && !this.leaderRide(); }
-
-  swap() {
-    const g = this.game;
-    if (g.state !== 'field' || g.busy || g.menuOpen || this.anim || !this.canSwap() || this.swapOf('me')) return;
-    this.send('swap');
-  }
-
-  // ついていって いる リーダーが とんで いれば その人（いちの じょうほう）
-  leaderRide() {
-    const L = this.game.follow ? this.game.field.leaderPos() : null;
-    return L?.air ? L : null;
+  // のりもの（大鳥フウラ・星の竜アステル）
+  mount() {
+    return mountOf({ c3_dragon: this.hasFlag('c3_dragon') });
   }
 
   // 行ける 地方（第5章: 星の羽の 竜なら「雲の上」も。data/sky.js の VEIL）
@@ -245,17 +221,16 @@ export class SkyClient {
     return veilShown(has) && !SKY_MAPS[this.game.field.mapId]?.aboveVeil ? [...list, VEIL.id] : list;
   }
 
-  // 「別の地方へ」ボタン: 行き先が 2つ 以上なら えらぶ（more … コントローラーの L・G キー: 「乗り換える」も ならべる）
-  regionButton(more = false) {
+  // 「別の地方へ」ボタン: 行き先が 2つ 以上なら えらぶ
+  regionButton() {
     const g = this.game;
     if (!this.flying || this.anim || g.busy || g.menuOpen || document.querySelector('.sky-choice')) return;
     const list = this.regions();
-    const swap = more && this.canSwap() ? [{ label: `${mountOfKind(otherMount(g.me)).name}に乗り換える`, value: 'swap' }] : [];
-    if (list.length <= 1 && !swap.length) return this.region(false, list[0]);
+    if (list.length <= 1) return this.region(false, list[0]);
     g.audio.sfx('confirm');
     const box = el('div', { class: 'win choice sky-choice' }, el('div', { class: 'q', text: 'どの地方へ飛ぶ？' }));
     const menu = new ListMenu(g.input, {
-      items: [...list.map((id) => ({ label: regionName(id), value: id })), ...swap, { label: 'やめる', value: null }],
+      items: [...list.map((id) => ({ label: regionName(id), value: id })), { label: 'やめる', value: null }],
       sound: (x) => g.audio.sfx(x),
       back: null,
       onSelect: (it) => finish(it.value),
@@ -269,8 +244,7 @@ export class SkyClient {
       menu.blur();
       box.remove();
       g.menuOpen = false;
-      if (v === 'swap') this.swap();
-      else if (v) this.region(false, v);
+      if (v) this.region(false, v);
     };
   }
 
@@ -287,7 +261,7 @@ export class SkyClient {
   // 第35回: ゲームパッドの L（キーボードの G）。地上では 呼ぶ、空の 上では「別の地方へ」（行き先が なければ 降りる）
   padButton() {
     if (!this.btn.hidden || this.flying) {
-      if (this.flying && !this.btn2.hidden) return this.regionButton(true);
+      if (this.flying && !this.btn2.hidden) return this.regionButton();
       return this.onButton();
     }
   }
@@ -328,7 +302,6 @@ export class SkyClient {
       const label = list.length > 1 ? '別の地方へ' : `${regionShort(list[0])}へ`;
       if (this.btn2.textContent !== label) this.btn2.textContent = label;
     }
-    this.btn3.hidden = !(show && this.canSwap());
   }
 
   // とんでいる ときの 1歩（マップの はし まで。はしを こえようと すると となりの 地方へ）
@@ -360,7 +333,7 @@ export class SkyClient {
   // who … 人の 場所の 名前。こまかい 絵が まだの 間は いま 出て いる 絵、なければ WAIT（まだ 乗って いない すがた で かく。field.js の holdRide）
   riderCanvas(look, job, dir, frame, eq, mount = 'bird', who = null) {
     const id = MOUNTS[mount].fine, make = () => this.game.field.fineRide(id, look, job, eq, dir);
-    const fine = who ? this.game.field.holdRide(`${who}:sky:${mount}`, id, make, () => WAIT) : make();
+    const fine = who ? this.game.field.holdRide(`${who}:sky`, id, make, () => WAIT) : make();
     if (fine) return fine;
     return this.game.field.withRider(look, job, eq, dir, (tag, riderOf) => MOUNTS[mount].ride(`${JSON.stringify(look)}:${job}:${equipKey(eq, job)}${tag}`, riderOf(dir, frame), dir, frame));
   }
@@ -373,45 +346,14 @@ export class SkyClient {
   }
   onlyCanvas(M, dir, frame, field = this.game.field) { return field.fineRide?.(M.fine, null, null, null, dir || 'down') || M.only(dir, frame); }
 
-  // のりもの（星の竜に のせて もらった 人 … フラグ c3_dragon … は 竜か えらんだ 大鳥。ほかは 大鳥フウラ）
-  // じぶん は キャラの フラグと えらんだ 方（ついていって いる 間は リーダーの 方）。ほかの 人 は サーバーの いちの じょうほう（mt）
+  // のりもの（星の竜に のせて もらった 人 … フラグ c3_dragon … は 竜。ほかは 大鳥フウラ）
+  // じぶん は キャラの フラグ。ほかの 人 は サーバーの いちの じょうほう（mt）
   mountOf(o, mine) {
     if (mine) {
-      const L = this.flying ? this.leaderRide() : null;
-      if (!L) return mountKind(this.game.me);
-      o = L;
+      const fl = this.game.me?.flags;
+      return fl?.c3_dragon ? (fl.c5_wings ? 'star_dragon' : 'dragon') : 'bird';
     }
     return o?.mt === 'dragon' || o?.mt === 'star_dragon' ? o.mt : 'bird';
-  }
-
-  // 乗り換えの とちゅうか（key … 人の 名前。kind … いまの のりもの）: { from, to, t }。大鳥 ⇄ 竜が かわった 時から SWAP_MS の 間
-  swapOf(key, kind = null) {
-    const now = performance.now();
-    let w = this.swaps.get(key);
-    if (kind) {
-      if (!w || now - w.seen > 1000) {
-        if (this.swaps.size > 40) this.swaps.clear();
-        this.swaps.set(key, w = { kind });
-      } else if (w.kind !== kind) {
-        if (w.kind === 'bird' || kind === 'bird') { w.from = w.kind; w.at = now; }
-        w.kind = kind;
-      }
-      w.seen = now;
-    }
-    return w?.from && now - w.at < SWAP_MS ? { from: w.from, to: w.kind, t: now - w.at } : null;
-  }
-
-  // 乗り換えの えんしゅつ: 新しい 方が 下から よって くる → とびうつる → 前の 方は 空へ かえって いく
-  //   もどりち { kind … 人が 乗って いる 方, hop … とびうつる 高さ, extra: { kind, dx, dy, lift, dir, alpha } }
-  swapPose(sw, lift, dir) {
-    const { t } = sw, side = dir === 'left' ? -1 : 1, on = t >= SWAP_AT;
-    const hop = Math.max(0, 1 - Math.abs(t - SWAP_AT) / 170) * 0.55;
-    if (!on) {
-      const k = ease(t / SWAP_AT);
-      return { kind: sw.from, hop, extra: { kind: sw.to, dx: side * (4.2 - 2.9 * k), dy: 0.05, lift: lift + 2.6 * (1 - k), dir, alpha: Math.min(1, t / 160) } };
-    }
-    const k = (t - SWAP_AT) / (SWAP_MS - SWAP_AT);
-    return { kind: sw.to, hop, extra: { kind: sw.from, dx: -side * (1.3 * Math.min(1, k * 4) + 4 * k), dy: -k, lift: lift + 4.5 * k * k, dir: side > 0 ? 'left' : 'right', alpha: 1 - Math.max(0, k - 0.6) / 0.4 } };
   }
 
   // いま どう かくか（mine … じぶん）。null なら ふつうに 歩く すがた
@@ -435,20 +377,6 @@ export class SkyClient {
     return this.flying ? { mounted: true, lift: this.lift(time) } : null;
   }
 
-  // いま 乗って いる すがた: { M, c（え か WAIT）, lift, extra（乗り換えで よって くる・かえって いく 方）}
-  rideNow(field, o, mine, look, job, eq, ps) {
-    const key = mine ? 'me' : 'p:' + o.sid, kind = this.mountOf(o, mine), dir = o.dir || 'down';
-    const sw = this.swapOf(key, kind), frameOf = (k) => Math.floor(field.time / MOUNTS[k].flap) % 2;
-    const pic = (k) => this.riderCanvas(look, job, dir, frameOf(k), eq, k, key);
-    const next = pic(kind), from = this.swaps.get(key).from; // つぎの えは はじめから たのんで おく
-    // つぎの こまかい えが まだの 間は、前の のりものの まま（歩く すがたを 空に 出さない）
-    if (!sw && next !== WAIT) this.swaps.get(key).from = null; // 新しい 方が 出た: 前の 方は もう 出さない
-    if (!sw) return next === WAIT && from ? { M: MOUNTS[from], c: pic(from), lift: ps.lift } : { M: MOUNTS[kind], c: next, lift: ps.lift };
-    const q = this.swapPose(sw, ps.lift, dir), on = q.kind === kind && next !== WAIT, x = q.extra, M = MOUNTS[x.kind];
-    const only = q.kind === kind && !on ? WAIT : field.holdRide(`${key}:swap:${x.kind}`, M.fine, () => field.fineRide(M.fine, null, null, null, x.dir), () => WAIT) || M.only(x.dir, frameOf(x.kind));
-    return { M: MOUNTS[on ? kind : sw.from], c: on ? next : pic(sw.from), lift: ps.lift + q.hop, extra: only === WAIT ? null : { ...x, M, c: only } };
-  }
-
   // 2D: 人を かく かわりに 鳥を かく（かいたら true。walk の ときは 人は ふつうに かく）
   draw2D(field, o, camX, camY, look, job, mine, eq) {
     const ps = this.pose(o, mine, field.time);
@@ -464,9 +392,9 @@ export class SkyClient {
       ctx.ellipse(Math.round(x * TS - camX), Math.round(y * TS - camY - 1), M.shadow * k, 4 * k, 0, 0, Math.PI * 2);
       ctx.fill();
     };
-    const put = (c, x, y, lift, alpha = 1, m = M) => {
+    const put = (c, x, y, lift, alpha = 1) => {
       const r = c.res || 1;
-      const w = (c.width / r) * m.big, h = (c.height / r) * m.big;
+      const w = (c.width / r) * M.big, h = (c.height / r) * M.big;
       const px = Math.round(x * TS - w / 2 - camX);
       const py = Math.round((y - lift) * TS - h + 8 - camY);
       if (alpha < 1) ctx.globalAlpha = Math.max(0, alpha);
@@ -480,11 +408,10 @@ export class SkyClient {
       if (b !== WAIT) put(b, ps.bird.x, ps.bird.y, ps.bird.lift, ps.bird.alpha ?? 1);
       return true;
     }
-    const r = this.rideNow(field, o, mine, look, job, eq, ps), e = r.extra;
-    if (r.c === WAIT) return false;
-    if (e) put(e.c, o.x + e.dx, o.y + e.dy, e.lift, e.alpha, e.M);
-    shadow(o.x, o.y, r.lift);
-    put(r.c, o.x, o.y, r.lift, 1, r.M);
+    const c = this.riderCanvas(look, job, o.dir || 'down', frame, eq, mount, mine ? 'me' : 'p:' + o.sid);
+    if (c === WAIT) return false;
+    shadow(o.x, o.y, ps.lift);
+    put(c, o.x, o.y, ps.lift);
     return true;
   }
 
@@ -493,14 +420,15 @@ export class SkyClient {
     const ps = this.pose(o, mine, field.time);
     if (!ps) return false;
     if (ps.hide) return true;
+    const mount = this.mountOf(o, mine), M = MOUNTS[mount];
+    const frame = Math.floor(field.time / M.flap) % 2;
     const key = mine ? 'me' : 'p:' + o.sid;
     if (ps.bird) {
       if (ps.walk) return false; // 人は ふつうに（鳥は extra3d で）
     }
-    const { M, c, lift, extra: e } = this.rideNow(field, o, mine, look, job, eq, ps);
+    const c = this.riderCanvas(look, job, o.dir || 'down', frame, eq, mount, key);
     if (c === WAIT) return false;
-    out.push({ key: key + ':sky', canvas: c, x: o.x, y: o.y, lift, anchor: M.anchor, scale: M.big, shadowScale: M.shadowScale, air: true, ghost: mine ? '#9fd6ff' : null });
-    if (e) out.push({ key: key + ':swap', canvas: e.c, x: o.x + e.dx, y: o.y + e.dy, lift: e.lift, anchor: e.M.anchorOnly, scale: e.M.big, shadowScale: e.M.shadowScale * 0.92, air: true, alpha: e.alpha });
+    out.push({ key: key + ':sky', canvas: c, x: o.x, y: o.y, lift: ps.lift, anchor: M.anchor, scale: M.big, shadowScale: M.shadowScale, air: true, ghost: mine ? '#9fd6ff' : null });
     return true;
   }
 

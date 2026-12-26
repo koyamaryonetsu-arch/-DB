@@ -21,7 +21,6 @@ import { FIRE2_CHASE, FIRE2_CATCH } from '../maps/c8r-rows.js';
 import { HALL_POS, HALL_DOORS, CORE_POS } from '../maps/c8r-hall.js';
 import { RIFT8R, STATUES8R, HALL_ENTER8R } from '../maps/c8r-field.js';
 import { TOKINE_SPOT } from '../maps/ch6c-side.js';
-import { ornLeft } from './sidequests-ch6c.js';
 import { MAPS } from '../maps/index.js';
 import { FIXED_ENCOUNTERS } from './encounters.js';
 import { MONSTERS } from './monsters.js';
@@ -495,21 +494,10 @@ export const STAR_HINTS8R = {
   ],
 };
 const missCount = (flags) => [1, 2, 3].filter((n) => flags[MISS8R(n)]).length;
-// 4つの 星が そろった → くろがねのつばさの しるし
-const starsLit = () => [
-  ['sfx', 'sparkle'], ['sync'],
-  ...N('4つの星が、一斉に、光りだした…！'),
-  ['flash'],
-  ...S('ミナモ', '…星が、歌っているわ。', '星読みはね、答えを知ることじゃないの。\n星の声を、しんじて、待つことなの。'),
-  ...S('ミナモ', 'みんなが、2つの時代の星を、ちゃんと、読んでくれた。\n…わたし、うれしい。'),
-  ...markSteps('iron'),
-];
 function leverSteps(k) {
   return [['call', async (run) => {
     const fl = run.owner.char.flags;
     if (fl[WING_MARK.iron]) { await run.runSteps(N(`${STAR_COLORS8R[k]}の星のレバーが、光っている。`)); return; }
-    // 4つめの すぐ あとに 切れた: どの レバーでも つづきへ
-    if (STAR_ANSWER8R.every((i) => fl[STAR8R(i)])) { await run.runSteps(starsLit()); return; }
     if (fl[STAR8R(k)]) { await run.runSteps(N(`${STAR_COLORS8R[k]}の星は、もう、光っている。`)); return; }
     const done = STAR_ANSWER8R.filter((i) => fl[STAR8R(i)]).length;
     const steps = [['choice', `${STAR_COLORS8R[k]}の星のレバーを引く？`, ['引く', 'やめる'], [[], [['call', (r) => { r.cancel8r = true; }]]]]];
@@ -518,7 +506,14 @@ function leverSteps(k) {
     if (STAR_ANSWER8R[done] === k) {
       fl[STAR8R(k)] = true;
       if (done + 1 < 4) { await run.runSteps([['sfx', 'sparkle'], ['sync'], ...N(`${STAR_COLORS8R[k]}の星が、ぽうっと、光った！`)]); return; }
-      await run.runSteps(starsLit());
+      await run.runSteps([
+        ['sfx', 'sparkle'], ['sync'],
+        ...N('4つの星が、一斉に、光りだした…！'),
+        ['flash'],
+        ...S('ミナモ', '…星が、歌っているわ。', '星読みはね、答えを知ることじゃないの。\n星の声を、しんじて、待つことなの。'),
+        ...S('ミナモ', 'みんなが、2つの時代の星を、ちゃんと、読んでくれた。\n…わたし、うれしい。'),
+        ...markSteps('iron'),
+      ]);
       return;
     }
     // まちがえた: ぜんぶ もどす
@@ -850,7 +845,7 @@ export const C8R_HEART_LINES = {
 // ───────────── 人と 物の ことば ─────────────
 const LINES = {
   c8r_bigdoor: (x) => bigDoorSteps(x),
-  c8r_statue: (x) => (ornLeft(x).length ? ornLeft(x) : N('始まりの勇者たちの、石の像だ。', '4人とも、どこか、うれしそうな顔をしている…。')),
+  c8r_statue: () => N('始まりの勇者たちの、石の像だ。', '4人とも、どこか、うれしそうな顔をしている…。'),
 };
 
 // ───────────── だいほん ─────────────

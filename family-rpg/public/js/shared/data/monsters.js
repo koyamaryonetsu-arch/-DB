@@ -15,18 +15,6 @@ import { hideC14a } from '../maps/c14a-flags.js'; // 第141回: まだ 開いて
 import { hideC14b } from '../maps/c14b-flags.js'; // 第146回: まだ 開いて いない 幕（第2幕）の 物を 一覧に 出さない
 import { hideC14c } from '../maps/c14c-flags.js'; // 第147回: 第3幕
 import { hideC14d } from '../maps/c14d-flags.js'; // 第148回: 第4幕
-import { hideC15a } from '../maps/c15a-flags.js'; // 第150回: まだ 開いて いない 第5部 第1幕の 物を 一覧に 出さない
-import { hideC15b } from '../maps/c15b-flags.js'; // 第151回: 第5部 第2幕
-import { hideC15c } from '../maps/c15c-flags.js'; // 第153回: 第5部 第3幕
-import { hideC15d } from '../maps/c15d-flags.js'; // 第154回: 第5部 第4幕
-import { hideC16a } from '../maps/c16a-flags.js'; // 第156回: 第5部 第2章 第1幕
-import { hideC16b } from '../maps/c16b-flags.js'; // 第157回: 第2章 第2幕
-import { hideC16c } from '../maps/c16c-flags.js'; // 第3幕
-import { hideC16d } from '../maps/c16d-flags.js'; // 第158回: 第2章 第4幕
-import { hideC17a } from '../maps/c17a-flags.js'; // 第159回: 第3章
-import { hideC17b } from '../maps/c17b-flags.js'; // 第3章 第2幕
-import { hideC17c } from '../maps/c17c-flags.js'; // 第3章 第3幕
-import { hideC17d } from '../maps/c17d-flags.js'; // 第3章 第4幕
 import { MONSTERS_CH2 } from './monsters-ch2.js';
 import { MONSTERS_TM } from './monsters-tm.js';
 import { NIGHT_MONSTERS } from './night.js';
@@ -99,18 +87,6 @@ import { MONSTERS_C14A, addC14aHidden } from './monsters-c14a.js';
 import { MONSTERS_C14B, addC14bHidden } from './monsters-c14b.js'; // 第2幕「五つめの国」
 import { MONSTERS_C14C } from './monsters-c14c.js'; // 第3幕「四つのほしがり」
 import { MONSTERS_C14D } from './monsters-c14d.js'; // 第4幕「わけあう日」
-import { MONSTERS_C15A } from './monsters-c15a.js'; // 第5部 第1章 第1幕「大きな足跡」
-import { MONSTERS_FD, hideFd } from './family-dungeon.js';
-import { MONSTERS_C15B } from './monsters-c15b.js'; // 第2幕「草の海」
-import { MONSTERS_C15C } from './monsters-c15c.js'; // 第3幕「ドンドコ村」
-import { MONSTERS_C15D } from './monsters-c15d.js'; // 第4幕「大あごの王」
-import { MONSTERS_C16A } from './monsters-c16a.js'; // 第2章 第1幕
-import { MONSTERS_C16B, MONSTERS_C16C } from './monsters-c16bc.js'; // 第2章 第2幕・第3幕
-import { MONSTERS_C16D } from './monsters-c16d.js'; // 第2章 第4幕
-import { MONSTERS_C17A } from './monsters-c17a.js'; // 第3章
-import { MONSTERS_C17B } from './monsters-c17b.js'; // 第3章
-import { MONSTERS_C17C } from './monsters-c17c.js'; // 第3章
-import { MONSTERS_C17D } from './monsters-c17d.js'; // 第3章
 // より道 2.0: 手配の 魔物 4体（数えない 形。qv-monsters.js）
 import { addQvHidden } from './qv-monsters.js';
 // 職業クエスト 2.0: クエストだけの ボス 6体（数えない 形。jq-monsters.js）
@@ -443,18 +419,6 @@ Object.assign(MONSTERS, MONSTERS_C14A);
 Object.assign(MONSTERS, MONSTERS_C14B);
 Object.assign(MONSTERS, MONSTERS_C14C); // 第3幕「四つのほしがり」
 Object.assign(MONSTERS, MONSTERS_C14D); // 第4幕「わけあう日」
-Object.assign(MONSTERS, MONSTERS_C15A); // 第5部 第1章 第1幕「大きな足跡」（大ガニの きょうだい・ヤドロック）
-Object.assign(MONSTERS, MONSTERS_FD); // 家族ダンジョンの 主
-Object.assign(MONSTERS, MONSTERS_C15B); // 第2幕「草の海」（オオツバサ・ドスン）
-Object.assign(MONSTERS, MONSTERS_C15C); // 第3幕「ドンドコ村」（からくりおり・船長）
-Object.assign(MONSTERS, MONSTERS_C15D); // 第4幕「大あごの王」（カゲバシリの長・大あごの王）
-Object.assign(MONSTERS, MONSTERS_C16A); // 第5部 第2章 第1幕（中ボス「ノボセ」）
-Object.assign(MONSTERS, MONSTERS_C16B, MONSTERS_C16C); // 第2章 第2幕・第3幕
-Object.assign(MONSTERS, MONSTERS_C16D); // 第2章 第4幕
-Object.assign(MONSTERS, MONSTERS_C17A); // 第3章
-Object.assign(MONSTERS, MONSTERS_C17B); // 第3章
-Object.assign(MONSTERS, MONSTERS_C17C); // 第3章
-Object.assign(MONSTERS, MONSTERS_C17D); // 第3章
 addC14aHidden(MONSTERS);
 addC14bHidden(MONSTERS);
 // より道 2.0: 手配の 魔物（数えない 形。qv-monsters.js）
@@ -490,16 +454,3 @@ hideC14a(MONSTERS, MONSTERS_C14A);
 hideC14b(MONSTERS, MONSTERS_C14B);
 hideC14c(MONSTERS, MONSTERS_C14C);
 hideC14d(MONSTERS, MONSTERS_C14D);
-hideC15a(MONSTERS, MONSTERS_C15A);
-hideC15b(MONSTERS, MONSTERS_C15B);
-hideFd(MONSTERS, MONSTERS_FD);
-hideC15c(MONSTERS, MONSTERS_C15C);
-hideC15d(MONSTERS, MONSTERS_C15D);
-hideC16a(MONSTERS, MONSTERS_C16A);
-hideC16b(MONSTERS, MONSTERS_C16B);
-hideC16c(MONSTERS, MONSTERS_C16C);
-hideC16d(MONSTERS, MONSTERS_C16D);
-hideC17a(MONSTERS, MONSTERS_C17A);
-hideC17b(MONSTERS, MONSTERS_C17B);
-hideC17c(MONSTERS, MONSTERS_C17C);
-hideC17d(MONSTERS, MONSTERS_C17D);

@@ -600,12 +600,12 @@ const PYR_LEGEND = {
   N: T.FLOW_N, E: T.FLOW_E, S: T.FLOW_S, W: T.FLOW_W, O: T.SAND_PIT,
   C: T.PYR_CRACK, D: T.PYR_SLAB, K: T.SARCOPHAGUS, A: T.PYR_ALTAR, G: T.PYR_GLYPH, r: T.SEAL_RUNE,
 };
-// ピラミッドの 中の きまり: みちびきの糸・リレミトは 入口の 外へ（world/escape.js）。ルーラは 洞窟と おなじく 天井に ぶつかる
+// ピラミッドの 中の きまり: みちびきの糸・帰り道の羽は 使えない（noEscape。world/escape.js・services.js）。ルーラは 洞窟と おなじく 天井に ぶつかる
 // pyramid … のろいの宝の きまり（ピラミッドの 外に 出るまで 魔物が ふえる。world/monsters.js）
 function pyramidMap(id, name, rows, opts) {
   const t = parseRows(rows, PYR_LEGEND);
   return {
-    id, name, kind: 'dungeon', bgm: 'pyramid', dark: true, theme: 'pyramid', pyramid: true,
+    id, name, kind: 'dungeon', bgm: 'pyramid', dark: true, theme: 'pyramid', pyramid: true, noEscape: true,
     w: t.w, h: t.h, tiles: t.tiles, gates: [],
     npcs: [], chests: [], signs: [], warps: [], triggers: [], actions: [], sparkles: [], roofs: [],
     areaName: () => name,

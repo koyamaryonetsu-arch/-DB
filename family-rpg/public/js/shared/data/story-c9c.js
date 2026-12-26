@@ -224,12 +224,10 @@ const fountSteps = () => [
 
 // ───── 7 4階: 歌の ボタン（さかさの じゅん: 星 → 月 → 砂 → 太陽）─────
 const ORDER = C9C_SONG_REVERSED; // ['star', 'moon', 'sand', 'sun']
-const songLeft = (x) => !x.flag(C9C.song) && C9C_BUTTON_FLAGS.every((f) => x.flag(f)); // 4つめの すぐ あとに 切れた
 function buttonSteps(x, key) {
   const b = C9C_BUTTONS.find((k) => k.key === key);
   if (x.flag(C9C.song)) return N(`${b.name}のボタンが、光っている。`);
   const done = ORDER.filter((k) => x.flag(C9C_BUTTONS.find((q) => q.key === k).flag)).length;
-  if (songLeft(x)) return songEnds();
   if (x.flag(b.flag)) return N(`${b.name}のボタンは、もう光っている。`);
   if (ORDER[done] !== key) {
     // まちがえた: 光った ボタンは 消えて、3階へ 落ちる（やり直せる）
@@ -248,10 +246,8 @@ function buttonSteps(x, key) {
   }
   const steps = [['sfx', 'select'], ['flag', b.flag], ['sync'], ...N(`${b.name}のボタンを、おした。\nボタンが、光った！`)];
   if (done + 1 < ORDER.length) return steps;
-  return [...steps, ...songEnds()];
-}
-function songEnds() {
   return [
+    ...steps,
     ['sfx', 'spell'], ['flash'],
     ...N(`${SONG_LINE.star}…\n${SONG_LINE.moon}…\n${SONG_LINE.sand}…\n${SONG_LINE.sun}…`),
     ['sfx', 'door'], ['shake'],
@@ -261,7 +257,7 @@ function songEnds() {
     ['objective', C9C_OBJ.song],
   ];
 }
-const slabSteps = (x) => (x.flag(C9C.song) ? [] : songLeft(x) ? songEnds() : N('大きな石のとびらだ。\nびくとも、しない。（歌のボタンと、関係がありそうだ）'));
+const slabSteps = (x) => (x.flag(C9C.song) ? [] : N('大きな石のとびらだ。\nびくとも、しない。（歌のボタンと、関係がありそうだ）'));
 
 // ───── 8・9・10 音の 間（3人組 → ヒックリカエール2号 → 少年 → 星の音）─────
 function trio2Scene() {

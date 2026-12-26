@@ -387,10 +387,9 @@ export class HeroCache {
     return null;
   }
 
-  jobOf({ s, i, mount, mon, hero, dino }) {
+  jobOf({ s, i, mount, mon, hero }) {
     if (hero) return hero; // 第144回: 装備の 画面の 大きい 人（ui/gear-stage.js）
     if (mount) return { mount };
-    if (dino) return { dino }; // 第5部の 首長・立って いる 物（c15-dino.js）
     if (mon) return { mon }; // 魔物（mon-fine-cache.js）
     return { look: s.P.look, job: s.P.job, ek: s.P.ek, dir: s.dir, act: s.as, i, res: this.res };
   }

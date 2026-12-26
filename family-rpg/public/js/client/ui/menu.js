@@ -1,7 +1,4 @@
 // フィールドの メニュー
-import { number17 } from '../../shared/maps/c17c-names.js'; // 第159回: 番号に なった 土地
-import { isFdMap } from '../../shared/data/family-dungeon.js';
-import { fillLand } from '../../shared/land-names.js'; // 第150回: 家族が つけた 名前
 import { wxMonHint } from '../../shared/data/weather-mons.js';
 import { HAND_NAMES, handPref, nextHand } from './hand.js';
 import { layoutEditor, loadLayout, saveLayout } from './layout.js';
@@ -39,14 +36,13 @@ import { MONSTERS } from '../../shared/data/monsters.js';
 import { colorMon, VARIANT_KINDS } from '../../shared/data/variants.js';
 import { ougiLearn } from '../../shared/data/abilities-ougi.js';
 import { monsterDrops } from '../../shared/data/loot.js';
-import { MONSTER_FRIENDS, RACE_NAMES, recipeHint, joinTier, bestiaryOrder, bestiaryCounted } from '../../shared/data/companions.js';
+import { MONSTER_FRIENDS, RACE_NAMES, recipeHint, joinTier, bestiaryOrder } from '../../shared/data/companions.js';
 // 第44回（ポケモン P1）: 進化の ヒント
 import { EVOLVE_FROM, evolveNote } from '../../shared/data/companions.js';
 import { TACTICS, tacticsItemHtml } from '../../shared/ai.js';
 import { PLACES } from '../../shared/maps/overworld.js';
 import { PAST_PLACES, pastVisited } from '../../shared/data/past-places.js';
 import { ruraPlaceTable, ruraShown, ruraCastOk } from '../../shared/data/rura-places.js';
-import { ruraMapOk, escapeMapOk, noRuraText, noNameText, noNameLand, NO_NAME_NOTE, groupPlaces } from '../../shared/data/warp-kinds.js';
 import { MAPS, tileAt, effectiveTile } from '../../shared/maps/index.js';
 import { T, TILE_INFO } from '../../shared/tiles.js';
 import { menuItemText, skillPowerLine, powStats, skillCardInfo } from './skillinfo.js';
@@ -66,12 +62,11 @@ import { mapIconCanvas, boardIconURL } from '../render/boards.js';
 import { medalItemRow, walletView } from './casino.js';
 import { compareTeam, whoItems } from './counter.js';
 import { faceURL } from '../field.js';
-import { pressed } from '../c15b-view.js'; // 第151回: 草の 海の 道（小さい 地図）
 import { monInto } from '../render/mon-fine-cache.js'; // 第138回: こまかい 魔物の 絵
 import { partyRows } from './hud.js';
 import { questHop, subQuests, OBJECTIVE_TARGETS, whereName } from '../../shared/data/quest-targets.js';
 // 第142回 M: 地図の しるし（4色・形。出す 物は quest-eyes.js・絵は render/map-marks.js）
-import { marksFor, familyMarks, objectiveOf } from '../quest-eyes.js';
+import { marksFor, familyMarks } from '../quest-eyes.js';
 import { drawMark, drawEdgeMark, joinAsks, spreadMarks, MARK_TEXT, MARK_SIZE } from '../render/map-marks.js';
 import { jqSubQuests } from '../../shared/data/job-quests.js';
 import { labDoneQuests, sideQuestHint } from '../../shared/data/sidequests.js';
@@ -85,7 +80,6 @@ import { rareNameHtml, rowIcon } from './rarity.js';
 import { dishBox } from './family-dish.js'; // 第147回: わが家の一品
 import { openGear, askBox, warmGear } from './gear-screen.js'; // 第144回: 絵で 選ぶ 装備の 画面
 import { themeHex } from '../render/themes.js';
-import { paleMap17 } from '../render/c17c-pale.js'; // 第159回 第3章: まだ よんで いない 所は うすい 色
 import { sdRecordOf, sdRecordText } from '../../shared/data/secret.js';
 import { wagonMenuView, wagonHereClient, menuArrange } from './wagon.js';
 import { readErrLog, errLogText, clearErrLog } from '../errlog.js';
@@ -100,7 +94,6 @@ import './r69-css.js';
 import './r111-css.js';
 import { bindForgeViewer } from './forge.js';
 import './r35-css.js';
-import './land-css.js'; // スマホの 横持ちの 形
 import { newsView } from './news.js';
 // 第77回 D: 音楽を聞く（ui/soundtest.js）
 import { openSoundTest } from './soundtest.js';
@@ -295,16 +288,6 @@ export class FieldMenu {
     });
     this.side.append(this.menu.root);
     this.fitMain();
-    // スマホの 横持ちは、十字キーが 出ると 窓が せまく なる: はばが 変わったら 合わせ直す
-    if (typeof ResizeObserver === 'function') {
-      let w = this.menu.root.clientWidth;
-      new ResizeObserver(() => {
-        const now = this.menu?.root.clientWidth || 0;
-        if (!now || now === w) return;
-        w = now;
-        requestAnimationFrame(() => { if (this.menu) this.fitMain(); }); // その場で 変えると「ResizeObserver loop」の 知らせが 出る
-      }).observe(this.side);
-    }
     this.menu.focus();
     warmGear([g.me, ...this.myMates().map((x) => this.charOf(x.key))]); // 第145回: 着けて いる 物の 絵を 先に かく
     prefetchMissions(this); // 第78回 3-10: 家族ミッション（見本・冒険のしおりの 行）
@@ -316,12 +299,6 @@ export class FieldMenu {
   fitMain() {
     for (const lab of this.menu?.root.querySelectorAll('.item > .l') || []) {
       if (!lab.clientWidth) continue;
-      // 前に 合わせた 形を もどしてから（窓の はばが 変わった 時に もう一度 合わせる）
-      lab.style.fontSize = '';
-      if (lab.classList.contains('two')) {
-        lab.classList.remove('two');
-        lab.textContent = lab.textContent;
-      }
       let k = 1;
       while (lab.scrollWidth > lab.clientWidth && k > 0.8) {
         k -= 0.05;
@@ -858,11 +835,11 @@ export class FieldMenu {
     this.sub.blur();
     const act = await this.pick(`${it.name}をどうする？`, acts);
     if (act === 'use') {
-      if (it.effect.type === 'warp' && (MAPS[g.field?.mapId]?.noEscape || noRuraText(MAPS[g.field?.mapId], this.warpFlags()))) {
-        // 今は 使えない 所: 帰り道の羽は 使えない（行き先を えらばずに サーバーへ。わけを 出す）
+      if (it.effect.type === 'warp' && MAPS[g.field?.mapId]?.noEscape) {
+        // 王家のピラミッドの 中: 帰り道の羽は 使えない（行き先を えらばずに サーバーへ。わけを 出す）
         await this.menuCall({ t: 'menu', action: 'useItem', id: entry.value });
       } else if (it.effect.type === 'warp') {
-        const place = await this.pick('どこへ飛ぶ？', [...this.warpChoices(), { label: 'やめる', value: null }], { list: true, cls: 'warp-pick', note: this.warpNote() });
+        const place = await this.pick('どこへ飛ぶ？', [...this.warpChoices(), { label: 'やめる', value: null }], { list: true });
         if (place) {
           g.net.send({ t: 'menu', action: 'useItem', id: entry.value, place });
           this.close();
@@ -949,12 +926,6 @@ export class FieldMenu {
     });
   }
 
-  // 行き先を きめる 人の しるし（手伝って いる 時は リーダー。サーバーの warpOwner と 同じ）
-  warpFlags() {
-    const g = this.game;
-    return g.worldFlagSet && g.party && g.party.leader !== g.sid ? Object.fromEntries([...g.worldFlagSet].map((f) => [f, true])) : g.me?.flags;
-  }
-
   // 帰り道の羽・ルーラの 行き先（行った ことの ある 町・村・港）
   // パーティーの ときは リーダーが 行った ことの ある 場所（リーダーと おなじ。サーバーの world/travel.js warpOwner）
   warpChoices() {
@@ -965,15 +936,10 @@ export class FieldMenu {
     const past = !!MAPS[g.field?.mapId]?.past;
     const towns = past
       ? Object.entries(PAST_PLACES).filter(([id]) => (helper ? been.has(id) : pastVisited(g.me, id))).map(([id, p]) => ({ label: p.name, value: id }))
-      : groupPlaces(Object.entries(ruraPlaceTable()).filter(([id, p]) => ruraShown(id, been, this.warpFlags()) && !noNameText(g.field?.mapId, p.map, this.warpFlags())).map(([id, p]) => ({ id, name: p.name, map: p.map || 'overworld' }))); // 第108回: data/rura-places.js。世界ごとに 見出し（data/warp-kinds.js）
+      : Object.entries(ruraPlaceTable()).filter(([id]) => ruraShown(id, been, g.me.flags)).map(([id, p]) => ({ label: p.name, value: id })); // 第108回: data/rura-places.js
     // 第59回: 最後にいのった場所（ダンジョンの 泉・教会。手伝っている ときは リーダーの いのりの場所。使えるかは サーバーが きめる）
-    const pray = helper || (g.me.spawn && MAPS[g.me.spawn.map] && !/^(tm_|sd_)/.test(g.me.spawn.map) && !noNameText(g.field?.mapId, g.me.spawn.map, g.me.flags));
+    const pray = helper || (g.me.spawn && MAPS[g.me.spawn.map] && !/^(tm_|sd_)/.test(g.me.spawn.map));
     return pray ? [{ label: '最後に祈った場所', value: 'pray' }, ...towns] : towns;
-  }
-
-  // 行き先を えらぶ 窓の ひとこと（番号の 大地に いる 間だけ。data/warp-kinds.js）
-  warpNote() {
-    return noNameLand(this.game.field?.mapId, this.warpFlags()) ? { text: NO_NAME_NOTE, cls: 'muted' } : null;
   }
 
   // 不具合の 記録（この 端末の さいきんの もの）。コピーして 家族に 送れる
@@ -1119,7 +1085,7 @@ export class FieldMenu {
     const touch = !!g.input.touch;
     // フィールドで 使える 技（回復・回復以外。第69回）
     const sealed = !!g.field?.map?.noSpells;
-    const usable = splitFieldAbilities(fieldUsableAbilities(c, { mapKind: g.field?.map?.kind, warp: ruraMapOk(g.field?.map), exit: escapeMapOk(g.field?.map), noSpells: sealed }));
+    const usable = splitFieldAbilities(fieldUsableAbilities(c, { mapKind: g.field?.map?.kind, noSpells: sealed }));
     // はじめは 回復（なければ 回復以外 → 覚えた技）。まえに 見た タブが あれば そこ（前の「今使える」は 回復）
     const first = usable.heal.length ? 'heal' : usable.other.length ? 'other' : 'list';
     const mode = SKILL_TABS.some(([k]) => k === this.skillMode) ? this.skillMode : this.skillMode === 'now' ? 'heal' : first;
@@ -1182,9 +1148,9 @@ export class FieldMenu {
       const a = abilityFor(id, c);
       // ルーラ: 行き先を えらぶ（洞窟や 塔の 中では そのまま 唱えて 天井に ぶつかる）
       if (a.effect?.type === 'warp') {
-        // 地上・町・大地の下・空の 見える 島 など、洞窟や 塔の 中で なければ どこでも（data/rura-places.js・warp-kinds.js）
-        const inField = ruraCastOk(g.field.mapId, g.field.me.x, g.field.me.y, this.warpFlags());
-        const place = inField ? await this.pick(`${a.name}：どこへ飛ぶ？`, [...this.warpChoices(), { label: 'やめる', value: null }], { list: true, cls: 'warp-pick', note: this.warpNote() }) : '';
+        // 第108回: 町の 中（とまり木の島・月の都）・ダンジョンの 中の 里（ヒカリゴケの里 など）でも 唱えられる（data/rura-places.js）
+        const inField = ruraCastOk(g.field.mapId, g.field.me.x, g.field.me.y, g.me?.flags);
+        const place = inField ? await this.pick(`${a.name}：どこへ飛ぶ？`, [...this.warpChoices(), { label: 'やめる', value: null }], { list: true }) : '';
         if (place !== null) {
           g.net.send({ t: 'menu', action: 'cast', id, place, who });
           if (place) { this.close(); return; }
@@ -1212,7 +1178,7 @@ export class FieldMenu {
       const now = usable[mode];
       const why = { mp: 'MPが足りない', dead: '死んでいる', seal: '呪文がふうじられている' };
       if (!now.length) {
-        box.append(el('div', { class: 'muted', text: mode === 'heal' ? '今ここで使える回復の呪文・技はない。\n回復の呪文などを覚えると、ここからすぐ使える。' : '今ここで使える回復以外の呪文・技はない。\nルーラは外や町で、リレミトはダンジョンの中で使える。' }));
+        box.append(el('div', { class: 'muted', text: mode === 'heal' ? '今ここで使える回復の呪文・技はない。\n回復の呪文などを覚えると、ここからすぐ使える。' : '今ここで使える回復以外の呪文・技はない。\nルーラは外で、リレミトはダンジョンの中で使える。' }));
         if (active) backOnly();
         return box;
       }
@@ -1974,8 +1940,6 @@ export class FieldMenu {
     rows.push(...supRows.slice(0, pos), ...memRows, ...supRows.slice(pos));
     rows.forEach((r, i) => r.firstChild.prepend(el('span', { class: 'ord', text: `${i + 1}` })));
     for (const gu of p?.guests || []) rows.push(row(gu, gu.name, 'ゲスト'));
-    // 石の 上で 待って いる 仲間（shared/world/hold.js）
-    if (p?.hold) rows.push(el('div', { class: 'small gold hold-row', style: { marginTop: '0.4em' }, text: `${p.hold.name}は、${p.hold.place}で待っている。` }));
     // 馬車（リーダーの もの。ui/wagon.js）
     if (p?.wagon) {
       rows.push(el('div', { class: 'small gold', style: { marginTop: '0.4em' }, text: `馬車（${p.wagon.length}人）` }));
@@ -2057,16 +2021,16 @@ export class FieldMenu {
     const c = this.game.me;
     const bs = c.bestiary || {};
     const kills = c.kills || {};
+    const order = zukanOrder();
     const st = (sp) => {
       const b = bs[sp] || {};
       const friend = (b.friend || 0) > 0;
       const bred = (b.bred || 0) > 0;
       return { seen: (b.seen || 0) > 0 || (kills[sp] || 0) > 0 || friend || bred, friend, bred, kills: kills[sp] || 0, raw: b };
     };
-    const order = zukanOrder().filter((sp) => !MONSTERS[sp].dexExtra || st(sp).seen); // 家族ダンジョンの 主は、会った 人だけ さいごに のる
     const box = el('div', { class: active ? 'zukan-box' : '' });
-    const all = bestiaryCounted(MONSTERS), count = (k) => all.filter((sp) => st(sp)[k]).length;
-    box.append(el('div', { class: 'small gold', text: `見つけた ${count('seen')}/${all.length}　仲間にした ${count('friend')}　配合で生んだ ${count('bred')}` }));
+    const count = (k) => order.filter((sp) => st(sp)[k]).length;
+    box.append(el('div', { class: 'small gold', text: `見つけた ${count('seen')}/${order.length}　仲間にした ${count('friend')}　配合で生んだ ${count('bred')}` }));
     if (!active) {
       box.append(el('div', { class: 'detail', text: '出会ったモンスターがのる図鑑。\n仲間にしたモンスターや、配合で生まれたモンスターも記録される。\n「仲間になりやすさ」は4段階。魔物使いやモンスターマスターがいると、もっと仲間になりやすい。\n配合でしか生まれないモンスターもいるらしい…' }));
       return box;
@@ -2414,10 +2378,10 @@ export class FieldMenu {
     const doing = this.questDoing();
     if (doing) box.append(doing);
     if (leader) {
-      box.append(el('h3', { text: `${leader.name}の目標（一緒に冒険中）` }), el('div', { text: fillLand(objectiveOf(this.game)) || '（特になし）' }));
+      box.append(el('h3', { text: `${leader.name}の目標（一緒に冒険中）` }), el('div', { text: this.game.party.objective || '（特になし）' }));
       box.append(el('div', { class: 'detail', text: `${leader.name}の冒険を手伝っているあいだは、自分のストーリーは進みません。\nレベル・お金・道具はそのままもらえるよ。パーティーをぬけると、自分の冒険の場所にもどります。` }));
     }
-    box.append(el('h3', { text: leader ? '自分の目標' : '今の目標' }), el('div', { class: 'q-main' }, el('i', { class: 'qdot qmain' }), fillLand(c.objective) || '（特になし）'));
+    box.append(el('h3', { text: leader ? '自分の目標' : '今の目標' }), el('div', { class: 'q-main' }, el('i', { class: 'qdot qmain' }), c.objective || '（特になし）'));
     const tgt = difficultyOf(c).mainMarks && OBJECTIVE_TARGETS[c.objective || ''];
     if (tgt) box.append(el('div', { class: 'small muted', text: `行き先: ${whereName(tgt[tgt.length - 1])}（地図の赤いひし形）` }));
     // たのまれごと（報告する 人は 地図に 青の 丸・報告できる ときは ✓）
@@ -2715,10 +2679,7 @@ function paintGround(f, m, cv, x0, y0, w, h) {
       if (mx < 0 || my < 0 || mx >= m.w || my >= m.h) continue;
       if (!f.isExplored(mx, my)) continue;
       const t = m.gates.length ? effectiveTile(m, mx, my, (fl) => f.gateFlag(fl)) : tileAt(m, mx, my);
-      ctx.fillStyle = m.trail && pressed(f, mx, my) ? '#dcc878' : themeHex(MAP_COLORS[t] || TILE_INFO[t]?.mapColor || (t >= 30 && t < 70 ? '#c8bfae' : '#555'), m.theme, t);
-      if (m.back17 && t === T.VOID) ctx.fillStyle = '#d2d6d4'; // 友だちの 背中の 下は 白い 大地
-      if (m.deck17 && t === T.VOID) ctx.fillStyle = '#28367c'; // 星の 甲板の まわりは 星の 空
-      if (f.pale17s) ctx.fillStyle = paleMap17(f.pale17s, mx, my, ctx.fillStyle);
+      ctx.fillStyle = themeHex(MAP_COLORS[t] || TILE_INFO[t]?.mapColor || (t >= 30 && t < 70 ? '#c8bfae' : '#555'), m.theme, t);
       ctx.fillRect(x, y, 1, 1);
     }
   }
@@ -2773,22 +2734,16 @@ export function renderMiniMap(game, canvas, full = false) {
     ctx.drawImage(mapIconCanvas(b.kind), px, py, is, is);
   }
   ctx.globalAlpha = 1;
-  // 目立つ しるし（わいわいの門）
-  for (const b of m.marks || []) {
-    if (!f.isExplored(b.x, b.y)) continue;
-    const ms = is * 1.5, px = (b.x + 0.5 - x0) * pxPer - ms / 2, py = (b.y + 0.5 - y0) * pxPer - ms / 2;
-    if (px + ms > 0 && py + ms > 0 && px < W && py < H) ctx.drawImage(mapIconCanvas(b.kind), px, py, ms, ms);
-  }
   ctx.imageSmoothingEnabled = false;
   // ばしょの なまえ（行ったことが ある ところ だけ）
   const taken = [];
   if (full) {
-    for (const p of m.id === 'overworld' ? Object.values(PLACES) : (m.labels || []).map((q) => (m.c15 ? { ...q, name: number17(m, q.x + Math.floor(q.w / 2), q.y + Math.floor(q.h / 2), (k) => f.hasFlag(k), q.name) } : q))) {
+    for (const p of m.id === 'overworld' ? Object.values(PLACES) : m.labels || []) {
       if (!f.isExplored(p.x + Math.floor(p.w / 2), p.y + Math.floor(p.h / 2))) continue;
       const size = Math.max(10, Math.min(15, pxPer * 3.6));
       ctx.font = canvasFont(size, p.name);
       const w = ctx.measureText(p.name).width;
-      const [x, y] = placeLabel(taken, Math.max(2, Math.min(W - w - 2, p.x * pxPer)), Math.max(size + 1, p.y * pxPer - 3), w, size, H);
+      const x = Math.max(2, Math.min(W - w - 2, p.x * pxPer)), y = Math.max(size + 1, p.y * pxPer - 3);
       mapText(ctx, p.name, x, y, '#ffffff');
       taken.push([x, y - size, w, size + 2]);
     }
@@ -2796,15 +2751,6 @@ export function renderMiniMap(game, canvas, full = false) {
   drawTreasureDots(game, ctx, { width: W, height: H }, x0, y0, pxPer, full); // 第142回 T: 見つけた 宝の洞窟（階段の 形。まだ・クリア済み）
   if (m.c11c) drawC11cMini(game, ctx, x0, y0, pxPer, full); // 第103回 A班: アルゴルが 今 いる 台
   drawQuestMarks(game, ctx, { width: W, height: H }, x0, y0, pxPer, full, taken);
-}
-// 第150回: 近い 所の 名前が 重なる 時は、上下に ずらす（下 → 上の じゅんに、あいて いる 所へ）
-export function placeLabel(taken, x, y, w, size, H) {
-  const hit = (yy) => taken.some(([a, b, c, d]) => x < a + c + 4 && x + w + 4 > a && yy - size < b + d && yy + 2 > b);
-  for (let k = 0; k <= 8; k++) for (const s of k ? [1, -1] : [1]) {
-    const yy = y + (s * k * (size + 3)) / 2;
-    if (yy >= size + 1 && yy <= H - 3 && !hit(yy)) return [x, yy];
-  }
-  return [x, y];
 }
 function mapText(ctx, text, x, y, col) {
   ctx.lineJoin = 'round';
@@ -2842,8 +2788,8 @@ export async function partyTalk(game) {
   for (const s of p?.supports || []) speakers.push(memberTalk({ key: s.key, name: s.name, species: s.species }, obj));
   for (const gu of p?.guests || []) speakers.push(memberTalk({ key: gu.id, name: gu.name }, obj));
   g.audio.sfx('confirm');
-  if (!speakers.length) await g.script.say(g.me.name, fillLand(talkFor(obj, 'self')));
-  for (const sp of speakers.slice(0, 4)) await g.script.say(sp.mon ? '' : sp.name, fillLand(sp.text));
+  if (!speakers.length) await g.script.say(g.me.name, talkFor(obj, 'self'));
+  for (const sp of speakers.slice(0, 4)) await g.script.say(sp.mon ? '' : sp.name, sp.text);
   const dir = questDirection(g);
   if (dir) await g.script.say('', `――${dir}`);
   const side = sideQuestHint(g.me);
@@ -2855,7 +2801,7 @@ export async function partyTalk(game) {
 //   赤の ひし形＝次の 行き先、青の 丸＝受けて いる 物（✓ … 報告できる）、黄色の「！」＝これから 受けられる 物、緑の 人＝いっしょの 家族、白い 矢印＝自分
 // 小さい 地図の 外に ある ときは ふちに 矢印（メイン 1つ・受けて いる 物の 近い 2つ・家族・自分で えらんだ 人）。「！」は 絵の 中に 入った 時だけ
 export function currentObjective(game) {
-  return objectiveOf(game);
+  return game.visitingLeader?.() ? game.party?.objective : game.me?.objective;
 }
 // 小さい 地図（84×84 の 絵）の 左下で、時計に かくれる 大きさ（スマホで 16・パソコンで 20 ほど）と、矢じるしの 半分
 const CLOCK_COVER = 20, ARROW_HALF = 6;
@@ -2869,7 +2815,6 @@ export function clearOfClock(px, py, canvas) {
 const MARK_RANK = { main: 0, subReady: 1, sub: 2, fam: 3, ask: 4 };
 function drawQuestMarks(game, ctx, canvas, x0, y0, pxPer, full, taken = []) {
   const f = game.field;
-  if (isFdMap(f.map?.id)) return; // 家族ダンジョンの 中は、物語の しるしを 出さない
   const { width: W, height: H } = canvas;
   const pulse = 0.5 + 0.5 * Math.sin(performance.now() / 480);
   const R = full ? Math.max(5.6, Math.min(8.5, pxPer * 1.7)) : 4.1;
@@ -2916,9 +2861,7 @@ function drawQuestMarks(game, ctx, canvas, x0, y0, pxPer, full, taken = []) {
   if (outs.length) drawEdges(ctx, outs, canvas, pulse, shown);
   for (const m of [...shown].reverse()) drawMark(ctx, m.kind, m.px, m.py, R, { n: m.n, pulse, pin: m.pin });
   drawMark(ctx, 'me', me.px, me.py, R, { dir: f.me.dir });
-  // わいわいの門の 名前は、クエストの しるしや ほかの 名前と 重ならない 所へ（先に 場所を とる）
-  const gates = (f.map.marks || []).filter((b) => f.isExplored(b.x, b.y)).map((b) => ({ kind: 'gate', label: b.name, px: at(b.x + 0.5, 0).px, py: at(0, b.y + 0.5).py }));
-  if (full) drawMarkNames(ctx, [...gates, ...shown], me, R, W, H, pxPer, taken);
+  if (full) drawMarkNames(ctx, shown, me, R, W, H, pxPer, taken);
 }
 // ふちの 矢印（小さい 地図）
 function drawEdges(ctx, outs, canvas, pulse, shown) {
@@ -2963,7 +2906,7 @@ function drawMarkNames(ctx, shown, me, R, W, H, pxPer, taken) {
     const spots = [[m.px + g, m.py - size / 2], [m.px - g - w, m.py - size / 2], [clampX(m.px - w / 2), m.py - R * 1.4 - size], [clampX(m.px - w / 2), m.py + R * 1.4], [clampX(m.px + g * 0.6), m.py - R * 1.3 - size], [clampX(m.px + g * 0.6), m.py + R * 1.2]];
     const inside = spots.map(([x, y]) => [x, y, w, size + 1]).filter((q) => q[0] >= 1 && q[1] >= 1 && q[0] + w <= W - 1 && q[1] + size <= H - 1);
     const b = inside.find((q) => !hit(q, R * 0.55)) || inside.find((q) => !hit(q))
-      || (m.kind === 'main' || m.kind === 'fam' || m.kind === 'gate' ? [clampX(m.px + g), Math.max(1, Math.min(H - size - 2, m.py - size / 2)), w, size + 1] : null);
+      || (m.kind === 'main' || m.kind === 'fam' ? [clampX(m.px + g), Math.max(1, Math.min(H - size - 2, m.py - size / 2)), w, size + 1] : null);
     if (!b) continue;
     boxes.push(b);
     mapText(ctx, label, b[0], b[1] + size * 0.88, MARK_TEXT[m.kind]);

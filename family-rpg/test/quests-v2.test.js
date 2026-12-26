@@ -7,17 +7,10 @@
 //   6. 先回り（C）の わく
 //   7. 前の セーブ・セーブの 大きさ
 import { PART4_C14C_OPEN } from '../public/js/shared/maps/c14c-flags.js';
-import { PART5_C15A_OPEN } from '../public/js/shared/maps/c15a-flags.js';
-import { PART5_C15B_OPEN } from '../public/js/shared/maps/c15b-flags.js';
-import { PART5_C15C_OPEN } from '../public/js/shared/maps/c15c-flags.js';
-const N15 = [PART5_C15A_OPEN, PART5_C15A_OPEN && PART5_C15B_OPEN, PART5_C15A_OPEN && PART5_C15B_OPEN && PART5_C15C_OPEN].filter(Boolean).length; // 第5部: 1つの 幕に 3つずつ
-import { PART5_C16B_OPEN } from '../public/js/shared/maps/c16b-flags.js';
-import { PART5_C16C_OPEN } from '../public/js/shared/maps/c16c-flags.js';
-const N16 = +PART5_C16B_OPEN + +PART5_C16C_OPEN; // 第158回 第2章: 山に 1つずつ
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import { MAPS, isBlocked, canStand, condOk, PLACES, SEA_PLACES } from '../public/js/shared/maps/index.js';
+import { MAPS, isBlocked, condOk, PLACES, SEA_PLACES } from '../public/js/shared/maps/index.js';
 import { PAST_PLACES } from '../public/js/shared/data/past-places.js';
 import { SCRIPTS, STORY_SCRIPTS } from '../public/js/shared/data/story.js';
 import { ITEMS } from '../public/js/shared/data/items.js';
@@ -67,8 +60,7 @@ const QV_FILES = [
   'public/js/client/ui/quests-v2.js', 'public/js/client/render/qv-art.js',
   'public/js/shared/data/quests-b.js', 'public/js/shared/data/quests-b-talk.js', 'public/js/shared/data/quests-b-scripts.js', 'public/js/shared/world/qv-scenes.js', 'public/js/shared/world/qv-scenes-a.js', 'public/js/shared/world/qv-scenes-b.js', 'public/js/client/qv-scene-view.js',
 ];
-const withRect = (id) => QV_MEET.find((q) => q.place === id && q.rect); // 洞窟・第5部の わく（表の rect）
-const placeRect = (id) => (withRect(id) ? [withRect(id).map, withRect(id).rect] : PLACES[id] ? ['overworld', [PLACES[id].x, PLACES[id].y, PLACES[id].w, PLACES[id].h]] : SEA_PLACES[id] ? [SEA_PLACES[id].map, SEA_PLACES[id].rect] : [PAST_PLACES[id].map, PAST_PLACES[id].rect]);
+const placeRect = (id) => (QB_MEET.find((q) => q.place === id && q.rect) ? [QB_MEET.find((q) => q.place === id).map, QB_MEET.find((q) => q.place === id).rect] : PLACES[id] ? ['overworld', [PLACES[id].x, PLACES[id].y, PLACES[id].w, PLACES[id].h]] : SEA_PLACES[id] ? [SEA_PLACES[id].map, SEA_PLACES[id].rect] : [PAST_PLACES[id].map, PAST_PLACES[id].rect]);
 // 町の わくの 外の 歩ける マスと、そこから 1歩で 入れる わくの 中の マス
 function doorOf(pid) {
   const [map, [rx, ry, rw, rh]] = placeRect(pid);
@@ -110,9 +102,9 @@ const takeQ = (c, id) => { c.flags[qvFlag.met(id)] = true; c.flags[qvFlag.on(id)
 // ───────────── 1. 表・人・だいほん・絵 ─────────────
 test('表: 出会い 10こ（第1部〜第4部の 町に 1つずつ・第4部 第2章 第4幕の 1つ・第3章 第1幕の 3つ・第2幕の 2つ）・手配 4体（大陸に 2・前の 世界に 2）・先回りの わく 2つ', () => {
   // 第127回 A班: 第4部 第2章 第4幕の 出会い（ハーベスタ）が うしろに ふえた
-  assert.deepEqual(QV_MEET.filter((q) => !QB_MEET.includes(q)).map((q) => q.part), [1, 2, 3, 4, 4, 4, 4, 4, 4, 4, ...(PART4_C14C_OPEN ? [4, 4] : []), ...Array(N15 * 3 + N16).fill(5)]); // 第147回 A役: 第3幕の a11・a12（幕が 開いて いる 時だけ）
+  assert.deepEqual(QV_MEET.filter((q) => !QB_MEET.includes(q)).map((q) => q.part), [1, 2, 3, 4, 4, 4, 4, 4, 4, 4, ...(PART4_C14C_OPEN ? [4, 4] : [])]); // 第147回 A役: 第3幕の a11・a12（幕が 開いて いる 時だけ）
   // 第140回 A班: 第3章 第1幕の a6〜a8・第146回 A班: 第2幕の a9・a10
-  assert.equal(new Set(QV_MEET.map((q) => q.place)).size, 8 + QB_MEET.length + N15 + N16, 'a9・a10 は 第1幕の a6・a5 と 同じ 町');
+  assert.equal(new Set(QV_MEET.map((q) => q.place)).size, 8 + QB_MEET.length, 'a9・a10 は 第1幕の a6・a5 と 同じ 町');
   for (const q of QV_MEET) {
     const [map] = placeRect(q.place);
     assert.equal(map, q.map, q.id);
@@ -160,8 +152,7 @@ test('人と 物: 町の 歩ける 所・だいほん・絵・「！」・出会
   }
   for (const q of QV_MEET) {
     const { map, n } = npcAnywhere(q.npc);
-    if (q.part === 5 && q.rect) assert.equal(map, q.map, `${q.id}: 同じ 地図`); // 第5部の わくは 入り口だけ（人は 遊びの 場所に いる）
-    else assert.equal(placeAt(map, Math.floor(n.x), Math.floor(n.y)), q.place, `${q.id}: 町の 中`);
+    assert.equal(placeAt(map, Math.floor(n.x), Math.floor(n.y)), q.place, `${q.id}: 町の 中`);
     assert.ok(n.bang, `${q.id}: 「！」`);
     const has = (f) => f === qvFlag.met(q.id) || f === q.wait || f === '@night';
     assert.ok(condOk(n.show, has) && condOk(n.bang, has), `${q.id}: あとで → 町で「！」`);
@@ -169,23 +160,11 @@ test('人と 物: 町の 歩ける 所・だいほん・絵・「！」・出会
     assert.ok(condOk(n.show, on) && !condOk(n.bang, on), `${q.id}: 受けたら「！」は 消える`);
   }
   for (const id of QV_STORY_SCRIPTS) assert.ok(STORY_SCRIPTS.has(id), id);
-  // 手配書の 板: ルミナの町の 南門の 内がわ（お仕事いらい板とは 6マス以上 離す）・大陸の しおさいの港
+  // 手配書の 板: ルミナの町の お仕事いらい板の となり・大陸の しおさいの港
   const b1 = npcAnywhere('qv_board'), fb = npcAnywhere('fq_board');
   assert.equal(b1.map, fb.map);
-  assert.ok(Math.hypot(b1.n.x - fb.n.x, b1.n.y - fb.n.y) >= 6, 'いらい板と 離れて いる');
-  for (const [k, b] of [['手配書の板', b1], ['お仕事いらい板', fb]]) {
-    const x = Math.floor(b.n.x), y = Math.floor(b.n.y);
-    assert.equal(placeAt('overworld', x, y), 'town', `${k}: 町の 中`);
-    assert.ok(canStand(MAPS.overworld, x + 0.5, y + 1.5, () => false), `${k}: 前に 立って 読める`);
-  }
+  assert.ok(Math.hypot(b1.n.x - fb.n.x, b1.n.y - fb.n.y) <= 2, 'いらい板の となり');
   assert.equal(npcAnywhere('qv_board2').map, 'c12b_town');
-});
-
-test('板・立て札: どの 地図でも、絵の はば（2マス近い）が 重ならない ように 3マスより 離れて いる', () => {
-  for (const m of Object.values(MAPS)) {
-    const l = [...(m.npcs || []).filter((n) => /^mon:\w*_board$/.test(n.sprite || '')).map((n) => [n.id, n.x, n.y]), ...(m.signs || []).map((g) => [g.text, g.x, g.y])];
-    l.forEach((a, i) => l.slice(i + 1).forEach((b) => assert.ok(Math.max(Math.abs(a[1] - b[1]), Math.abs(a[2] - b[2])) > 3, `${m.id}: ${a} と ${b}`)));
-  }
 });
 
 test('ごほうび: ここでしか もらえない 物（卵・乗り物・しょうごう・職業の種・素材）・装備は 入れない', () => {
@@ -721,7 +700,7 @@ test('前の セーブ: クエストの きろくが ない キャラでも こ�
   for (const w of QV_WANTED) c.flags[qvFlag.friend(w.id)] = true;
   c.quests = { ...(c.quests || {}), qa1: 4, qa2b: 3, qa3z: 2 };
   const after = exportCode(c).length;
-  assert.ok(after - before < 200 + (QB_MEET.length + (PART4_C14C_OPEN ? 2 : 0) + N15 * 3 + N16) * 14, `ふえた 長さ ${after - before}文字`);
+  assert.ok(after - before < 200 + (QB_MEET.length + (PART4_C14C_OPEN ? 2 : 0)) * 14, `ふえた 長さ ${after - before}文字`);
   const back = repairChar(JSON.parse(JSON.stringify(c)));
-  assert.equal(qvScreen(back).done.length, 14 + QB_MEET.length + (PART4_C14C_OPEN ? 2 : 0) + N15 * 3 + N16); // 第140回 A班: 出会い 10こ ＋ 手配 4体
+  assert.equal(qvScreen(back).done.length, 14 + QB_MEET.length + (PART4_C14C_OPEN ? 2 : 0)); // 第140回 A班: 出会い 10こ ＋ 手配 4体
 });

@@ -1,6 +1,5 @@
 // お店・やどや・きょうかい・転職・酒場・でんごんばん・メニュー操作
 import { clearWake } from './wake.js';
-import { clearTrapPoison } from '../trap-poison.js';
 import { markNewsRead } from '../data/news.js';
 // 第50回 N4: 困っている人を 知らせた・見た 印
 import { markAsks } from '../data/subquest-hints.js';
@@ -32,8 +31,7 @@ import { MONSTERS } from '../data/monsters.js';
 import { BATTLE_SPEEDS, TEXT_SPEEDS, normBattleSettings, spellSealed, waitOn } from '../battle.js';
 import { PLACES } from '../maps/overworld.js';
 import { POS, SEA_PLACES, MAPS } from '../maps/index.js';
-import { VILLAGES } from '../data/rura-places.js';
-import { noRuraText, noNameText } from '../data/warp-kinds.js';
+import { ruraCastOk } from '../data/rura-places.js';
 import { castRura, warpParty, useTimeBell, warpPlaces, warpOwner, PAST_WARP_TEXT, PRAY_PLACE, isPastMap, pastLanding } from './travel.js';
 import { PAST_PLACES } from '../data/past-places.js';
 // 第6章: 時の砂時計（world/time-glass-use.js）
@@ -47,7 +45,6 @@ import { forgeInfo, forgeAction } from './forge.js';
 import { alchemyAction } from './alchemy.js';
 import { FIELD27_EFFECTS, castField27, useAuraItem } from './field27.js';
 import { wagonChurch, wagonRefChar, wagonTavernAction, wagonMenuAction, wagonHere, wagonHealEntries, ownWagonEntries } from './wagon.js';
-import { holdOf } from './hold.js';
 import { casinoOpen, casinoAction } from './casino.js';
 import { useEscapeItem, noEscapeText } from './escape.js';
 import { usePowder } from './powder.js';
@@ -554,18 +551,16 @@ export function menuAction(world, s, msg) {
         // 第67回: 千年前では 千年前の 町へ（data/past-places.js）
         const past = isPastMap(s.map);
         if (past && msg.place !== PRAY_PLACE && !PAST_PLACES[msg.place]) return reply(false, PAST_WARP_TEXT(`${c.name}は${it.name}を空に投げた！`));
-        // 使えない 所（ひみつのダンジョン・溶岩から にげて いる 間・物語の とちゅうの 所）: 道具は へらない。行き先を えらぶ 前に 知らせる。
-        // ほかは 洞窟の 中でも 使える（ルーラと ちがう 所。前の まま）
+        // 王家のピラミッド（第4章）: 帰り道の羽は 使えない（道具は へらない。行き先を えらぶ 前に 知らせる）
         if (MAPS[s.map]?.noEscape) return reply(false, noEscapeText(it.name, MAPS[s.map]));
-        const wait = noRuraText(MAPS[s.map], warpOwner(world, s)?.flags);
-        if (wait) return reply(false, `${c.name}は${it.name}を使おうとした…。\n（${wait}）`);
         // 行き先は リーダーと おなじ（パーティーで リーダーの 冒険に 来ている ときは リーダーの きろく。travel.js）
         const dest = msg.place && warpPlaces(warpOwner(world, s), past).includes(msg.place) ? msg.place : null;
         if (!dest) return reply(false, 'どこへ行く？');
+        // 第108回: 町の 地図（とまり木の島・月の都）の 町の 中でも 使える（前は だまって 何も おきなかった。data/rura-places.js）
+        const kind = world.mapKind(s.map);
+        if (kind !== 'field' && kind !== 'dungeon' && !ruraCastOk(s.map, s.x, s.y, warpOwner(world, s)?.flags)) return reply(false, '');
         const to = dest === PRAY_PLACE ? world.prayDest(s) : PAST_PLACES[dest] ? pastLanding(dest) : warpDest(dest);
         if (!to) return reply(false, 'どこへ行く？');
-        const num = noNameText(s.map, to.map, warpOwner(world, s)?.flags); // 番号の 大地の 中どうし（道具は へらない）
-        if (num) return reply(false, `${c.name}は${it.name}を使おうとした…。\n（${num}）`);
         removeItem(c, msg.id, 1);
         // 「ついていく」なかまも いっしょに（travel.js。ルーラと おなじ）
         warpParty(world, s, to);
@@ -620,8 +615,6 @@ export function menuAction(world, s, msg) {
       const caster = ownChar(s, msg.who);
       if (!caster) return reply(false, '');
       if (caster.hp <= 0) return reply(false, `${caster.name}は死んでいる…`);
-      const held = holdOf(world, partyOf(world, s)); // 石の 上で 待って いる 仲間は ここに いない
-      if (held && s.char.hold?.who === held.who && msg.who === held.who) return reply(false, `${caster.name}は、${held.def.place}で待っている。`);
       // 馬車の 仲間が 唱えるのも、相手が 馬車の 仲間なのも、馬車が いっしょの ときだけ
       const inWagon = (c.wagonKeys || []).includes(msg.who) || String(msg.ref || '').startsWith('wagon:');
       if (inWagon && !wagonHere(s.map)) return reply(false, '馬車は入り口で待っている…');
@@ -944,9 +937,8 @@ function applyFieldEffect(world, user, target, eff, powMult = 1, hm = 1) {
       return { ok: true, text: `${target.name}のMPが${d}回復した！` };
     }
     case 'cure': {
-      const tp = eff.statuses.includes('poison') && clearTrapPoison(target); // わなの 毒（shared/trap-poison.js）
-      if (!tp && (!target.status?.poison || !eff.statuses.includes('poison'))) return { ok: false, text: 'しかし何も起こらなかった' };
-      if (target.status?.poison) target.status = {};
+      if (!target.status?.poison || !eff.statuses.includes('poison')) return { ok: false, text: 'しかし何も起こらなかった' };
+      target.status = {};
       return { ok: true, text: `${target.name}の毒が消えた！` };
     }
     case 'revive': {
@@ -979,7 +971,7 @@ export function warpPos(place) {
 
 // 帰り道の羽の 行き先（マップと いち）
 export function warpDest(place) {
-  const sp = SEA_PLACES[place] || VILLAGES[place];
+  const sp = SEA_PLACES[place];
   if (sp) return { map: sp.map, x: sp.x + 0.5, y: sp.y + 0.5 };
   const [x, y] = warpPos(place);
   return { map: 'overworld', x, y };

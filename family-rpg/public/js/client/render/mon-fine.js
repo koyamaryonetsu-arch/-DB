@@ -41,32 +41,7 @@ import { C14C } from './mon-fine-c14c.js';
 import { C14C_BOSS } from './mon-fine-c14c-boss.js';
 import { C14D } from './mon-fine-c14d.js';
 import { C14D_BOSS } from './mon-fine-c14d-boss.js';
-import { C15A } from './mon-fine-c15a.js';
-import { C15A_BOSS } from './mon-fine-c15a-boss.js';
-import { C15C } from './mon-fine-c15c.js';
-import { C15C_BOSS } from './mon-fine-c15c-boss.js';
-import { C15C_CREW } from './mon-fine-c15c-crew.js';
-import { C15D_BOSS } from './mon-fine-c15d-boss.js';
-import { C15D } from './mon-fine-c15d.js';
-import { C16A } from './mon-fine-c16a.js';
-import { C16A_BOSS } from './mon-fine-c16a-boss.js';
-import { C16B } from './mon-fine-c16b.js';
-import { C16C } from './mon-fine-c16c.js';
-import { C16B_BOSS } from './mon-fine-c16b-boss.js';
-import { C16C_BOSS } from './mon-fine-c16c-boss.js';
-import { C16D } from './mon-fine-c16d.js';
-import { C16D_BOSS } from './mon-fine-c16d-boss.js';
-import { C17A } from './mon-fine-c17a.js';
-import { C17B } from './mon-fine-c17b.js';
-import { C17C, C17D } from './mon-fine-c17c.js';
-import { C17A_BOSS } from './mon-fine-c17a-boss.js';
-import { C17B_BOSS } from './mon-fine-c17b-boss.js';
-import { C17C_BOSS } from './mon-fine-c17c-boss.js';
-import { C17D_BOSS } from './mon-fine-c17d-boss.js';
 import { NUSHI1 } from './mon-fine-nushi.js';
-import { C15B } from './mon-fine-c15b.js';
-import { FD_ART } from './mon-fine-fd.js'; // 家族ダンジョン
-import { C15B_BOSS } from './mon-fine-c15b-boss.js';
 import { NUSHI_BEAST } from './mon-fine-nushi-beast.js';
 import { NUSHI_KING } from './mon-fine-nushi-king.js';
 import { NUSHI_SKY } from './mon-fine-nushi-sky.js';
@@ -85,17 +60,6 @@ export const MON_FINE = {
   ...C14B, ...C14B_BOSS, // 第146回 第4部 第3章 第2幕
   ...C14C, ...C14C_BOSS, // 第147回 第4部 第3章 第3幕
   ...C14D, ...C14D_BOSS, // 第148回 第4部 第3章 第4幕
-  ...C15A, ...C15A_BOSS, // 第150回 第5部 第1章 第1幕
-  ...C15C_CREW, // 第153回 第5部 第1章 第3幕（船団）
-  ...C15D, ...C15D_BOSS, // 第154回 第5部 第1章 第4幕
-  ...C16A, ...C16A_BOSS, // 第156回 第5部 第2章 第1幕
-  ...C16B, ...C16B_BOSS, ...C16C, ...C16C_BOSS, // 第157回 第5部 第2章 第2幕・第3幕
-  ...C16D, ...C16D_BOSS, // 第158回 第5部 第2章 第4幕
-  ...C17A, ...C17B, ...C17C, ...C17D, // 第159回 第5部 第3章の ふつうの 魔物
-  ...C17A_BOSS, ...C17B_BOSS, ...C17C_BOSS, ...C17D_BOSS, // 第159回 第5部 第3章の ボス
-  ...C15B, ...C15B_BOSS, // 第151回 第5部 第1章 第2幕
-  ...C15C, ...C15C_BOSS, // 第153回 第5部 第1章 第3幕
-  ...FD_ART, // 家族ダンジョンの 主・小さな 魔物
   ...NUSHI1, ...NUSHI_BEAST, ...NUSHI_KING, ...NUSHI_SKY, ...NUSHI_DRAGON, ...NUSHI_ROBO, // 第139回 幻の主
   ...BD1, ...BD2, // 第139回 配合だけの 8ひき
   ...EVO1, ...EVO2, ...EVO3, // 第139回 進化した 仲間
@@ -132,8 +96,8 @@ export function monBox(art) {
   return { W, H, foot: u, w: W * 4, h: H * 4, res: (W * 4) / (w + 2 + px * 2) };
 }
 
-// 1まい。{ art, f, tint } → { w, h, res, rgba }。up … もとの 絵より 大きい W×H にも する（装備の 画面だけ）
-export function paintMon({ art, f = 0, tint = null, W, H, res, up = false }) {
+// 1まい。{ art, f, tint } → { w, h, res, rgba }
+export function paintMon({ art, f = 0, tint = null, W, H, res }) {
   const A = MON_FINE[art], S = monState(f, A.kind), B = monBox(art);
   const cv = new MonCanvas(B.W, B.H, B.foot);
   A.paint(cv, S);
@@ -145,11 +109,11 @@ export function paintMon({ art, f = 0, tint = null, W, H, res, up = false }) {
     img = g.onto(img, k === 'over');
   }
   if (tint) tintPixels(img.rgba, tint);
-  if (W && H && (W < B.w || (up && W > B.w))) return { ...fitTo(img.rgba, B.w, B.h, W, H), res };
+  if (W && H && W < B.w) return { ...shrink(img.rgba, B.w, B.h, W, H), res };
   return { w: B.w, h: B.h, res: res || B.res, rgba: img.rgba };
 }
 // 面積の 平均で ちぢめる（すけた 所は 色を まぜない）。よこ → たての 2回
-export function shrink(s, w, h, W, H) {
+function shrink(s, w, h, W, H) {
   const pass = (src, n, m, N, sn, sm, dn, dm) => { // n → N（1れつの ならび sn、れつの 間 sm）
     const out = new Float32Array(N * m * 4), q = n / N;
     for (let i = 0; i < N; i++) {
@@ -166,45 +130,4 @@ export function shrink(s, w, h, W, H) {
   const x = pass(p, w, h, W, 4, w * 4, 4, W * 4), y = pass(x, h, W, H, W * 4, 4, W * 4, 4), rgba = new Uint8ClampedArray(W * H * 4);
   for (let i = 0; i < rgba.length; i += 4) { const a = y[i + 3]; if (a < 1) continue; const k = 255 / a; rgba[i] = y[i] * k; rgba[i + 1] = y[i + 1] * k; rgba[i + 2] = y[i + 2] * k; rgba[i + 3] = a; }
   return { w: W, h: H, rgba };
-}
-
-// ドットの 角を ならして 3ばいに（Scale3x。色が にている 画素は おなじ と みる）: ななめの 線・りんかくの 階段が 消えて、新しい 色は 出ない（にじまない）
-const near = (a, b) => {
-  if (a === b) return true;
-  const p = a >>> 24, q = b >>> 24;
-  if (p < 40 || q < 40) return p < 40 && q < 40;
-  const r = (a & 255) - (b & 255), g = ((a >> 8) & 255) - ((b >> 8) & 255), u = ((a >> 16) & 255) - ((b >> 16) & 255);
-  return r * r * 2 + g * g * 4 + u * u < 1200;
-};
-export function triple(rgba, w, h) {
-  const s = new Uint32Array(rgba.buffer, rgba.byteOffset, w * h), W = w * 3, o = new Uint32Array(W * h * 3);
-  for (let y = 0; y < h; y++) {
-    const up = y ? -w : 0, dn = y < h - 1 ? w : 0;
-    for (let x = 0; x < w; x++) {
-      const i = y * w + x, l = x ? -1 : 0, r = x < w - 1 ? 1 : 0, j = (y * W + x) * 3, E = s[i], B = s[i + up], D = s[i + l], F = s[i + r], H = s[i + dn];
-      const J = j + W, K = J + W;
-      let a = E, b = E, c = E, d = E, f = E, g = E, k = E, m = E;
-      if ((B !== E || H !== E) && (D !== E || F !== E) && !near(B, H) && !near(D, F)) {
-        const A = s[i + up + l], C = s[i + up + r], G = s[i + dn + l], I = s[i + dn + r];
-        const db = near(D, B), bf = near(B, F), dh = near(D, H), hf = near(H, F);
-        const na = !near(E, A), nc = !near(E, C), ng = !near(E, G), ni = !near(E, I);
-        if (db) a = D;
-        if ((db && nc) || (bf && na)) b = B;
-        if (bf) c = F;
-        if ((db && ng) || (dh && na)) d = D;
-        if ((bf && ni) || (hf && nc)) f = F;
-        if (dh) g = D;
-        if ((dh && ni) || (hf && ng)) k = H;
-        if (hf) m = F;
-      }
-      o[j] = a; o[j + 1] = b; o[j + 2] = c; o[J] = d; o[J + 1] = E; o[J + 2] = f; o[K] = g; o[K + 1] = k; o[K + 2] = m;
-    }
-  }
-  return { w: W, h: h * 3, rgba: new Uint8ClampedArray(o.buffer) };
-}
-// W×H に（大きく する 時は 角を ならしながら 3ばいずつ → 面積の 平均で ちょうどに）
-export function fitTo(rgba, w, h, W, H) {
-  let q = { w, h, rgba };
-  while (W > q.w || H > q.h) q = triple(q.rgba, q.w, q.h);
-  return q.w === W && q.h === H ? q : shrink(q.rgba, q.w, q.h, W, H);
 }

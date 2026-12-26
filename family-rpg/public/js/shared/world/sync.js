@@ -134,9 +134,7 @@ export function buildSyncOut(world, { ids = null, onlyChanged = false, from = ''
     chars.push({ vid, known, char });
     names.push(`${c.name}（Lv${c.level}）`);
   }
-  // 第150回: 家族が つけた 名前（あれば）
-  const { names: ln, buddy } = world.data;
-  return { data: { v: 1, sv: SAVE_VERSION, at: now, from, chars, ...(ln || buddy ? { land: { names: ln || {}, buddy: buddy || null } } : {}) }, names };
+  return { data: { v: 1, sv: SAVE_VERSION, at: now, from, chars }, names };
 }
 
 // とどいた キャラを 読める 形に

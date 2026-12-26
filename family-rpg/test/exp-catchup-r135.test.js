@@ -4,18 +4,6 @@ import { PART4_C14A_OPEN } from '../public/js/shared/maps/c14a-flags.js';
 import { PART4_C14B_OPEN } from '../public/js/shared/maps/c14b-flags.js';
 import { PART4_C14C_OPEN } from '../public/js/shared/maps/c14c-flags.js'; // 第147回: 第3幕（開くまで 一覧に 出ない）
 import { PART4_C14D_OPEN } from '../public/js/shared/maps/c14d-flags.js'; // 第148回: 第4幕（開くまで 一覧に 出ない）
-import { PART5_C15A_OPEN } from '../public/js/shared/maps/c15a-flags.js';
-import { PART5_C15B_OPEN } from '../public/js/shared/maps/c15b-flags.js';
-import { PART5_C15C_OPEN } from '../public/js/shared/maps/c15c-flags.js';
-import { PART5_C15D_OPEN } from '../public/js/shared/maps/c15d-flags.js';
-import { PART5_C16A_OPEN } from '../public/js/shared/maps/c16a-flags.js';
-import { PART5_C16B_OPEN } from '../public/js/shared/maps/c16b-flags.js';
-import { PART5_C16C_OPEN } from '../public/js/shared/maps/c16c-flags.js';
-import { PART5_C16D_OPEN } from '../public/js/shared/maps/c16d-flags.js';
-import { PART5_C17A_OPEN } from '../public/js/shared/maps/c17a-flags.js';
-import { PART5_C17B_OPEN } from '../public/js/shared/maps/c17b-flags.js';
-import { PART5_C17C_OPEN } from '../public/js/shared/maps/c17c-flags.js';
-import { PART5_C17D_OPEN } from '../public/js/shared/maps/c17d-flags.js';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { levelExpMult, catchUpMult, expGain, storyTopLv, STORY_MARGIN, CATCH_FADE } from '../public/js/shared/data/exp-slow.js';
@@ -34,10 +22,7 @@ test('第135回 F2: 追いつきの 倍率 … 5つ 下までは 1・近づく�
     for (let gap = 1; gap <= CATCH_FADE; gap++) {
       assert.ok(at(gap) >= at(gap - 1), `Lv${lv} 差${gap}: 近いほど 少ない`);
       // 第148回: 第4幕を 開けると storyTopLv 154・Lv156 の さいごの 1つが 2.61倍 → 2.7倍 まで
-      // 第156回: 第5部 第2章 第1幕を 開けると storyTopLv 165・Lv165 の さいごの 1つが 2.73倍 → 開けた 時だけ 2.8倍 まで（表の 倍率が 小さい ほど 大きい）
-      // 第157回: 第2幕・第3幕を 開けると storyTopLv 167・Lv167 の さいごの 1つが 2.82倍 → 開けた 時だけ 2.9倍 まで
-      // 第158回: 第4幕を 開けると storyTopLv 168・Lv169 の さいごの 1つが 2.91倍 → 開けた 時だけ 3倍 まで
-      assert.ok(at(gap) <= at(gap - 1) * (PART5_C16D_OPEN ? 3 : PART5_C16B_OPEN || PART5_C16C_OPEN ? 2.9 : PART5_C16A_OPEN ? 2.8 : 2.7), `Lv${lv} 差${gap}: 1つで 2.7（2.8・2.9・3）倍より 大きく かわらない（${at(gap - 1)} → ${at(gap)}）`);
+      assert.ok(at(gap) <= at(gap - 1) * 2.7, `Lv${lv} 差${gap}: 1つで 2.7倍より 大きく かわらない（${at(gap - 1)} → ${at(gap)}）`);
     }
   }
   // Lv99 いか・戦い いがい（追いつき なし）は 今までと 同じ
@@ -74,18 +59,6 @@ test('第135回 F2: 物語の ボスの レベルには、その 場所で 無�
     if (!PART4_C14B_OPEN && name === '第4部 第3章 第2幕') continue; // 第146回
     if (!PART4_C14C_OPEN && name === '第4部 第3章 第3幕') continue; // 第147回
     if (!PART4_C14D_OPEN && name === '第4部 第3章 第4幕') continue; // 第148回
-    if (!PART5_C15A_OPEN && name === '第5部 第1章 第1幕') continue; // 第150回
-    if (!PART5_C15B_OPEN && name === '第5部 第1章 第2幕') continue; // 第151回
-    if (!PART5_C15C_OPEN && name === '第5部 第1章 第3幕') continue; // 第153回
-    if (!PART5_C15D_OPEN && name === '第5部 第1章 第4幕') continue; // 第154回
-    if (!PART5_C16A_OPEN && name === '第5部 第2章 第1幕') continue; // 第156回
-    if (!PART5_C16B_OPEN && name === '第5部 第2章 第2幕') continue; // 第157回
-    if (!PART5_C16C_OPEN && name === '第5部 第2章 第3幕') continue; // 第157回
-    if (!PART5_C16D_OPEN && name === '第5部 第2章 第4幕') continue; // 第158回
-    if (!PART5_C17A_OPEN && name === '第5部 第3章 第1幕') continue; // 第159回
-    if (!PART5_C17B_OPEN && name === '第5部 第3章 第2幕') continue; // 第159回
-    if (!PART5_C17C_OPEN && name === '第5部 第3章 第3幕') continue; // 第159回
-    if (!PART5_C17D_OPEN && name === '第5部 第3章 第4幕') continue; // 第159回
     const was = actFights(pre, prev, boss, 0), now = actFights(pre, prev, boss);
     // 第146回: 2レベルだけの 短い 幕（第4部 第3章 第2幕。25回 → 39回）は、ふえる 数が 15回 まで なら よい
     assert.ok((now <= was * 1.4 || now - was <= 15) && now - was <= 30, `${name} Lv${prev}→${boss}: ${was.toFixed(0)}回 → ${now.toFixed(0)}回`);

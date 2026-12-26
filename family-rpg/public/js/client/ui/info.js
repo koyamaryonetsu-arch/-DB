@@ -189,16 +189,15 @@ export function gearSummary(id, { char = null, mons = null, who = null, can = nu
 }
 
 // 第96回: 装備品の 紹介の HTML（.gd-sum … 強さ・効果、.gd-more … くわしい 文、.gd-tail … さいごの ひとこと）。
-//   装備で ない 物は ''。opts は gearSummary と おなじ ＋ tail・fxFirst（強さ → 効果 → だれが 使えるか の じゅん。装備の 画面）
+//   装備で ない 物は ''。opts は gearSummary と おなじ ＋ tail
 export function gearDetailHtml(id, opts = {}) {
   const s = gearSummary(id, opts);
   if (!s) return '';
   const meta = [s.cat, s.rank, s.can].filter(Boolean).map((t) => `<span class="gd-tag">${escHtml(t)}</span>`).join('');
   const fx = s.fx.length ? `<div class="gd-fx"><span class="gd-k">効果</span><ul>${s.fx.map((t) => `<li>${escHtml(t)}</li>`).join('')}</ul></div>` : '';
   const tail = opts.tail ? `<div class="gd-tail">${escHtml(opts.tail)}</div>` : '';
-  const metaRow = meta ? `<div class="gd-meta">${meta}</div>` : '';
   return `<div class="gd-sum"><div class="gd-stats"><span class="gd-k">強さ</span><span class="gd-v">${s.stats}</span></div>`
-    + `${opts.fxFirst ? fx + metaRow : metaRow + fx}</div><div class="gd-more">${escHtml(s.more.join('\n'))}</div>${tail}`;
+    + `${meta ? `<div class="gd-meta">${meta}</div>` : ''}${fx}</div><div class="gd-more">${escHtml(s.more.join('\n'))}</div>${tail}`;
 }
 
 // 装備で 変わる 強さ（お店の くらべ counter.js と おなじ ならび）

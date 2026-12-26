@@ -563,26 +563,6 @@ r88_sk_suisho orb g=#b8a0e8 st=wood
 r88_sk_memo paper form=sheet e=eye em=#3a5a8a
 // ── 第4部 第3章 第2幕（第146回） ──
 c14bf_ring matsuri form=rings
-// ── 第5部 第1章 第1幕（第150回） ──
-c15bs_flute sougen form=horn
-c15bs_plume feather c=#5a9ae0 b=#ffffff two=#f0a05a g=#ffd84a
-c15bs_scale sougen form=disc
-fdf_scarf scarf c=#ff7a4a b=#ffe070 e=star
-c15bf_wings sougen form=tonbo
-c15bf_plush sougen form=dosun
-c15cs_neck mitsurin form=kubi
-c15cf_clock mitsurin form=tokei
-c15df_plush tani form=aibou
-c16af_yugemaru kotatani form=yugemaru
-c17df_brooch badge m=silver c=#fffaf0 e=heart g=#ff8a9a
-c17cf_bag bag form=sack c=#c89058 e=leaf
-c17bf_kubi neck m=gold beads=#e87c5c,#ffe08c,#8cd0b8 cut=round g=#e87c5c
-c17af_makura tetsuha form=makura
-c16df_hiemoe hikamori form=hiemoe
-c16bf_koura yamayama form=koura
-c15d_first_step tani form=ashiato
-c15af_float kaigan form=float c=#e8442c
-c15af_foot kaigan form=foot c=#5aa868 b=#c8e87a
 `);
 
 // 表に ない 品（これから ふえる もの）: 名前の ことばから

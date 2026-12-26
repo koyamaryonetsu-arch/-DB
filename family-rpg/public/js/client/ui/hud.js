@@ -1,5 +1,4 @@
 // フィールドの がめんの かざり（HP・ばしょ・もくひょう・ちず・チャット）
-import { fillLand } from '../../shared/land-names.js'; // 第150回: 家族が つけた 名前
 import { el, bar, askText, ListMenu } from './dom.js';
 import { computeStats } from '../../shared/stats.js';
 import { JOBS } from '../../shared/data/jobs.js';
@@ -15,7 +14,6 @@ import { powderLabel } from '../../shared/data/friend-powder.js';
 import { auraLabel } from '../../shared/data/abilities-field27.js';
 import { DEFAULT_STAMPS, STAMP_EDIT, stampMenuItems } from '../../shared/data/stamps.js';
 import { openStampEditor } from './stamps.js';
-import { isFdRunMap } from '../../shared/data/family-dungeon.js';
 
 // 第50回 N7: スタンプは キャラごとに 変えられる（shared/data/stamps.js。STAMPS は はじめの スタンプ）
 export const STAMPS = DEFAULT_STAMPS;
@@ -38,10 +36,9 @@ export function partyRows(g) {
   const st = computeStats(c);
   add(people, c.name, c.level, c.hp, st.maxHp, c.mp, st.maxMp, '', false, true, 'self');
   jb(people, c);
-  people[0].tp = !!g.field?.trapPo; // わなの 毒（しばらく。shared/world/traps.js）
-  for (const m of p?.members || []) if (m.sid !== g.sid) { add(people, m.name, m.level, m.hp, m.maxHp, m.mp, m.maxMp, '家族', m.away, true); jb(people, m); people[people.length - 1].tp = !!m.tp; }
-  for (const s of p?.supports || []) { add(sups, s.name, s.level, s.hp, s.maxHp, s.mp, s.maxMp, s.family ? '家族サポート' : s.species ? 'モンスター' : '仲間', false, false, s.key); jb(sups, s); sups[sups.length - 1].tp = !!s.tp; }
-  for (const gu of p?.guests || []) { add(guests, gu.name, gu.level, gu.hp, gu.maxHp, gu.mp ?? 0, gu.maxMp || 1, 'ゲスト'); jb(guests, gu); guests[guests.length - 1].tp = !!gu.tp; }
+  for (const m of p?.members || []) if (m.sid !== g.sid) { add(people, m.name, m.level, m.hp, m.maxHp, m.mp, m.maxMp, '家族', m.away, true); jb(people, m); }
+  for (const s of p?.supports || []) { add(sups, s.name, s.level, s.hp, s.maxHp, s.mp, s.maxMp, s.family ? '家族サポート' : s.species ? 'モンスター' : '仲間', false, false, s.key); jb(sups, s); }
+  for (const gu of p?.guests || []) { add(guests, gu.name, gu.level, gu.hp, gu.maxHp, gu.mp ?? 0, gu.maxMp || 1, 'ゲスト'); jb(guests, gu); }
   // ならびかえ（リーダーが きめた じゅんばん）
   const pos = Math.max(0, Math.min(sups.length, p?.selfPos || 0));
   return [...sups.slice(0, pos), ...people, ...sups.slice(pos), ...guests];
@@ -97,8 +94,6 @@ export class Hud {
       // 第50回 N4: 新しく 困っている人が いる 時も（クエストの 画面を 見るまで）
       if (hasNewAsk(this.game.me)) this.btns.firstChild?.classList.add('has-new');
       this.ask.update();
-      this.fadeObjective();
-      document.body.classList.toggle('fd-on', isFdRunMap(this.game.field.map?.id)); // 家族ダンジョンの 中（ui/land-css.js … 横持ちで 答えの 札を かくさない）
     }
     const f = this.game.field;
     if (!f.map) return;
@@ -114,14 +109,6 @@ export class Hud {
   }
 
   // 第35回の れん金がまの ボタンは 第117回 G1班で なくした（錬金がまを なくした）
-
-  // 地図の はしで 自分が 目標の 窓の 下に 来たら、窓を うすく（自分と 足もとの わなの 合図が 見える ように）
-  fadeObjective() {
-    const f = this.game.field;
-    if (!f?.map || !f.me) return;
-    const a = this.obj.getBoundingClientRect(), b = f.meBox();
-    this.obj.classList.toggle('faint', a.width > 0 && a.left < b.right && a.right > b.left && a.top < b.bottom && a.bottom > b.top);
-  }
 
   // 場所の なまえは 仲間の まどと かさならない ように（人数が 多い とき・たての 画面では 下へ ずらす）
   placeArea() {
@@ -146,7 +133,7 @@ export class Hud {
     this.party.classList.toggle('many', rows.length >= 5);
     for (const m of rows) {
       const box = el('div', { class: `win hud-mem ${m.hp <= 0 ? 'dead' : ''} ${m.away ? 'away' : ''}` },
-        el('div', { class: 'nm' }, el('span', { class: `n ${multi && m.player ? 'player' : ''} ${m.hpCls}`, text: m.name }), m.tp ? el('span', { class: 'tp', text: '毒' }) : null, el('span', { class: 'lv', text: `Lv${m.level}` })),
+        el('div', { class: 'nm' }, el('span', { class: `n ${multi && m.player ? 'player' : ''} ${m.hpCls}`, text: m.name }), el('span', { class: 'lv', text: `Lv${m.level}` })),
         el('div', { class: `small hn ${m.hpCls}`, text: m.away ? '通信待ち…' : `H${Math.max(0, m.hp)} M${m.mp}` }),
         bar(Math.max(0, m.hp) / Math.max(1, m.maxHp), m.hpCls ? `hp ${m.hpCls}` : 'hp'), bar(m.mp / Math.max(1, m.maxMp), 'mp'));
       if (m.tag) box.title = m.tag;
@@ -157,7 +144,7 @@ export class Hud {
   // leader … さそわれて 手伝っている リーダーの 名前（その人の 目標を 出す）
   setObjective(text, leader = '') {
     this.obj.innerHTML = '';
-    this.obj.append(el('b', { text: leader ? `${leader}の目標　` : '目標　' }), document.createTextNode(fillLand(text) || '（自由に冒険できる）'));
+    this.obj.append(el('b', { text: leader ? `${leader}の目標　` : '目標　' }), document.createTextNode(text || '（自由に冒険できる）'));
   }
 
   addChat(from, text, stamp) {

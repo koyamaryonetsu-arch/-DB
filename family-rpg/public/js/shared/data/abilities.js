@@ -21,18 +21,6 @@ import { hideC14a } from '../maps/c14a-flags.js'; // 第141回: まだ 開いて
 import { hideC14b } from '../maps/c14b-flags.js'; // 第146回: まだ 開いて いない 幕（第2幕）の 物を 一覧に 出さない
 import { hideC14c } from '../maps/c14c-flags.js'; // 第147回: 第3幕
 import { hideC14d } from '../maps/c14d-flags.js'; // 第148回: 第4幕
-import { hideC15a } from '../maps/c15a-flags.js'; // 第150回: まだ 開いて いない 第5部 第1幕の 物を 一覧に 出さない
-import { hideC15b } from '../maps/c15b-flags.js'; // 第151回: 第5部 第2幕
-import { hideC15c } from '../maps/c15c-flags.js'; // 第153回: 第5部 第3幕
-import { hideC15d } from '../maps/c15d-flags.js'; // 第154回: 第5部 第4幕
-import { hideC16a } from '../maps/c16a-flags.js'; // 第156回: 第5部 第2章 第1幕
-import { hideC16b } from '../maps/c16b-flags.js'; // 第157回: 第2章 第2幕
-import { hideC16c } from '../maps/c16c-flags.js'; // 第3幕
-import { hideC16d } from '../maps/c16d-flags.js'; // 第158回: 第2章 第4幕
-import { hideC17a } from '../maps/c17a-flags.js'; // 第159回: 第3章
-import { hideC17b } from '../maps/c17b-flags.js'; // 第3章 第2幕
-import { hideC17c } from '../maps/c17c-flags.js'; // 第3章 第3幕
-import { hideC17d } from '../maps/c17d-flags.js'; // 第3章 第4幕
 import { ADV_ABILITIES } from './abilities-adv.js';
 import { CH2_ABILITIES } from './abilities-ch2.js';
 import { JOB_ABILITIES } from './abilities-jobs.js';
@@ -104,18 +92,6 @@ import { C14A_ABILITIES } from './abilities-c14a.js';
 import { C14B_ABILITIES } from './abilities-c14b.js'; // 第2幕
 import { C14C_ABILITIES } from './abilities-c14c.js'; // 第3幕
 import { C14D_ABILITIES } from './abilities-c14d.js'; // 第4幕
-import { C15A_ABILITIES } from './abilities-c15a.js'; // 第5部 第1章 第1幕
-import { ABILITIES_FD, hideFd } from './family-dungeon.js';
-import { C15B_ABILITIES } from './abilities-c15b.js'; // 第2幕
-import { C15C_ABILITIES } from './abilities-c15c.js'; // 第3幕
-import { C15D_ABILITIES } from './abilities-c15d.js'; // 第4幕
-import { C16A_ABILITIES } from './abilities-c16a.js'; // 第2章 第1幕
-import { C16B_ABILITIES, C16C_ABILITIES } from './abilities-c16bc.js'; // 第2章 第2幕・第3幕
-import { C16D_ABILITIES } from './abilities-c16d.js'; // 第2章 第4幕
-import { C17A_ABILITIES } from './abilities-c17a.js'; // 第3章
-import { C17B_ABILITIES } from './abilities-c17b.js'; // 第3章
-import { C17C_ABILITIES } from './abilities-c17c.js'; // 第3章
-import { C17D_ABILITIES } from './abilities-c17d.js'; // 第3章
 // 手配の 魔物の 上の 段（上級〜幻）が 足す 技（abilities-qv.js。H 係）
 import { QV_TIER_ABILITIES } from './abilities-qv.js';
 // 職業クエスト 2.0（J2）の ボスの 技（abilities-jq.js）
@@ -837,18 +813,6 @@ Object.assign(ABILITIES, C14A_ABILITIES);
 Object.assign(ABILITIES, C14B_ABILITIES); // 第2幕（abilities-c14b.js）
 Object.assign(ABILITIES, C14C_ABILITIES); // 第3幕（abilities-c14c.js）
 Object.assign(ABILITIES, C14D_ABILITIES); // 第4幕（abilities-c14d.js）
-Object.assign(ABILITIES, C15A_ABILITIES); // 第5部 第1章 第1幕（abilities-c15a.js）
-Object.assign(ABILITIES, ABILITIES_FD); // 家族ダンジョン
-Object.assign(ABILITIES, C15B_ABILITIES); // 第2幕（abilities-c15b.js）
-Object.assign(ABILITIES, C15C_ABILITIES); // 第3幕（abilities-c15c.js）
-Object.assign(ABILITIES, C15D_ABILITIES); // 第4幕（abilities-c15d.js）
-Object.assign(ABILITIES, C16A_ABILITIES); // 第2章 第1幕（abilities-c16a.js）
-Object.assign(ABILITIES, C16B_ABILITIES, C16C_ABILITIES); // 第2章 第2幕・第3幕
-Object.assign(ABILITIES, C16D_ABILITIES); // 第2章 第4幕
-Object.assign(ABILITIES, C17A_ABILITIES); // 第3章
-Object.assign(ABILITIES, C17B_ABILITIES); // 第3章
-Object.assign(ABILITIES, C17C_ABILITIES); // 第3章
-Object.assign(ABILITIES, C17D_ABILITIES); // 第3章
 // 手配の 魔物の 上の 段の 技（abilities-qv.js）
 Object.assign(ABILITIES, QV_TIER_ABILITIES);
 // 職業クエスト 2.0（J2）の ボスの 技（abilities-jq.js）
@@ -996,16 +960,3 @@ hideC14a(ABILITIES, C14A_ABILITIES);
 hideC14b(ABILITIES, C14B_ABILITIES);
 hideC14c(ABILITIES, C14C_ABILITIES);
 hideC14d(ABILITIES, C14D_ABILITIES);
-hideC15a(ABILITIES, C15A_ABILITIES);
-hideC15b(ABILITIES, C15B_ABILITIES);
-hideFd(ABILITIES, ABILITIES_FD);
-hideC15c(ABILITIES, C15C_ABILITIES);
-hideC15d(ABILITIES, C15D_ABILITIES);
-hideC16a(ABILITIES, C16A_ABILITIES);
-hideC16b(ABILITIES, C16B_ABILITIES);
-hideC16c(ABILITIES, C16C_ABILITIES);
-hideC16d(ABILITIES, C16D_ABILITIES);
-hideC17a(ABILITIES, C17A_ABILITIES);
-hideC17b(ABILITIES, C17B_ABILITIES);
-hideC17c(ABILITIES, C17C_ABILITIES);
-hideC17d(ABILITIES, C17D_ABILITIES);

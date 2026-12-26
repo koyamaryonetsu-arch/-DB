@@ -8,11 +8,6 @@ import { SKY_FLAG, SKY_OBJECTIVE, C3_LEAD_OBJECTIVE } from '../public/js/shared/
 import { GameWorld } from '../public/js/shared/world/world.js';
 import { makeRng } from '../public/js/shared/rng.js';
 import { Bot } from './helpers.js';
-import { C13_KINGDOMS, C13_ACT0 } from '../public/js/shared/maps/c13-flags.js';
-import { CH13_PROGRESS } from '../public/js/shared/data/story-c13.js';
-import { CH13A_PROGRESS } from '../public/js/shared/data/story-c13a.js';
-import { CH13B_PROGRESS } from '../public/js/shared/data/story-c13b.js';
-import { kingdomsObjective } from '../public/js/shared/data/c13-kingdoms.js';
 
 const flags = (...ks) => Object.fromEntries(ks.map((k) => [k, true]));
 
@@ -42,38 +37,9 @@ test('古い 文・空っぽの 目標だけ なおす（今の 文は そのま
   const empty = { flags: flags('p_start') };
   repairObjective(empty);
   assert.equal(empty.objective, '星見の丘（村の東門の先）で星の花をつもう');
-  const now = { flags: flags('p_start', 'p_flower', 'p_attack'), objective: '北のルミナの町へ行き、町長に会おう' };
+  const now = { flags: flags('p_start', 'p_flower', 'p_attack', 'c1_town'), objective: '北のルミナの町へ行き、町長に会おう' };
   assert.equal(repairObjective(now), false, '今の 版に ある 文は さわらない');
   assert.equal(now.objective, '北のルミナの町へ行き、町長に会おう');
-});
-
-// 前は「今の 版に ある 文は さわらない」の 例が、しるしより 前の 段の 文だった（場面が 切れて 古い まま 残る 形）。今は それを なおすので、例を 分けた
-test('しるしだけ 先へ 進んで、文が 前の 段の まま（場面の とちゅうで 切れた）なら 今の 段の 文に なおす', () => {
-  const cut = { flags: flags('p_start', 'p_flower', 'p_attack', 'c1_town'), objective: '北のルミナの町へ行き、町長に会おう' };
-  assert.equal(repairObjective(cut), true);
-  assert.equal(cut.objective, '町長の家（町の北西の建物）を訪ねよう');
-  assert.equal(repairObjective(cut), false, '2回めは 変わらない');
-  // しるしより 先の 文・表に ない 文（案内など）は そのまま
-  for (const o of ['大工のガンテツ（町の南東の家）に会おう', SKY_OBJECTIVE]) {
-    const c = { flags: flags('p_start', 'p_flower', 'p_attack', 'c1_town'), objective: o };
-    assert.equal(repairObjective(c), false, o);
-    assert.equal(c.objective, o);
-  }
-});
-
-test('国めぐり（順番が 自由）: 2つの 国を 同時に 進めても、今 出て いる 国の 文は 変わらない。同じ 国の 前の 文は なおす', () => {
-  const [a, b] = C13_KINGDOMS, rows = (k) => CH13_PROGRESS.filter(([w]) => w.road === k.key);
-  const step = (k, i) => Object.keys(flagsAt(k, i));
-  const flagsAt = (k, n) => flags(...(k === a ? CH13A_PROGRESS : CH13B_PROGRESS).slice(0, n + 1).map(([f]) => f));
-  const c = { flags: flags(C13_ACT0, ...step(a, 1), ...step(b, 0)) };
-  for (const o of [rows(a)[1][1], rows(b)[0][1], kingdomsObjective((f) => !!c.flags[f])]) {
-    c.objective = o;
-    assert.equal(repairObjective(c), false, o);
-  }
-  delete c.flags[CH13B_PROGRESS[0][0]];
-  c.objective = rows(a)[0][1];
-  assert.equal(repairObjective(c), true);
-  assert.equal(c.objective, rows(a)[1][1]);
 });
 
 test('セーブを 読み込むと 古い 目標が なおる', async () => {

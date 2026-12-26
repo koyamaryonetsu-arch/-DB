@@ -33,8 +33,6 @@ import { attachJobQuests } from './job-quests.js';
 // 第6章 Step 1・2（A）: 千年前の ミドリナ地方・時のほこら・時のいせき（maps/past.js・toki-shrine.js・toki-ruin.js）
 import { attachCh6 } from './ch6.js';
 // 第67回 A班: モンスター闘技場（ルミナの町の 東門の 外。maps/monarena-a.js）
-import { attachFamilyDungeon } from './family-dungeon.js';
-import { attachSide } from './famdun-side.js';
 import { attachMonArena } from './monarena-a.js';
 // 第88回 G4班: 作品の ガチャガチャ（maps/gacha-r88.js）
 import { attachGachaR88 } from './gacha-r88.js';
@@ -89,21 +87,6 @@ import { attachC14a } from './c14a.js';
 import { attachC14b } from './c14b.js';
 import { attachC14c } from './c14c.js'; // 第147回 A役: 第4部 第3章 第3幕
 import { attachC14d } from './c14d.js'; // 第148回 A役: 第4部 第3章 第4幕
-// 第150回: 第5部 第1章 第1幕「大きな足跡」（maps/c15a.js）
-import { attachC15a } from './c15a.js';
-import { attachC15c } from './c15c.js'; // 第153回: 第3幕「ドンドコ村」
-import { attachC16a } from './c16a.js'; // 第156回: 第2章 第1幕
-import { attachC15d } from './c15d.js'; // 第154回: 第4幕「大あごの王」
-import { attachC16b } from './c16b.js'; // 第157回: 第2章 第2幕「火の山」
-import { attachC16c } from './c16c.js'; // 第157回: 第2章 第3幕「氷の山」
-import { attachC16d } from './c16d.js'; // 第158回: 第2章 第4幕「燃える氷」（2つの 山と 谷の あと）
-import { attachC17b } from './c17b.js'; // 第159回: 第3章 第2幕「ねむる卵の船」
-import { attachC17d } from './c17d.js'; // 第159回: 第3章 第4幕「名前をよぶ」（星の甲板）
-import { attachC17c } from './c17c.js'; // 第159回: 第3章 第3幕「名前が消える朝」
-import { attachC17a } from './c17a.js'; // 第159回: 第3章 第1幕「とびらの中」（第2章 第4幕の とびらから）
-import { attachC17Side } from './c17side.js'; // 第159回: 第3章の より道（野営地の 風鈴）
-import { attachC16Side } from './c16side.js'; // 第158回: 第2章の より道（発見帳のつづき・溶岩すべりの 川）
-import { attachC15b } from './c15b.js'; // 第151回: 第2幕「草の海」
 
 const V = (x, y) => [PLACES.village.x + x, PLACES.village.y + y];
 const TW = (x, y) => [PLACES.town.x + x, PLACES.town.y + y];
@@ -408,8 +391,6 @@ function buildMaps() {
   attachCh6(maps);
   // 第67回 A班: モンスター闘技場（maps/monarena-a.js。千年前の マップには 出さない ので attachCh6 の あと）
   attachMonArena(maps);
-  attachFamilyDungeon(maps); // 家族ダンジョン（maps/family-dungeon.js。町の 入口は 旗が 開いてから）
-  attachSide(maps); // 横から見る 冒険
   // 第88回 G4班: 作品の ガチャガチャ・七つの玉の 宝箱・竜神の ほこら（maps/gacha-r88.js）
   attachGachaR88(maps);
   // 第88回 G3班: まぼろしの回廊（maps/rivals-r88.js。星の神殿の 試練の番人の となりの 階段から）
@@ -461,11 +442,6 @@ function buildMaps() {
   attachC14c(maps);
   // 第4部 第3章 第4幕: 谷の いちばん 下・わけあう日の 村（maps/c14d.js。第3幕の あと）
   attachC14d(maps);
-  // 第5部 第1章 第1幕: 遠い 海・はじまりの 海岸・草の 海の 入口・貝がらの どうくつ・まつりの 村の 大きな 葉（maps/c15a.js。第4部の あと）
-  attachC15a(maps);
-  attachC15b(maps);
-  attachC15c(maps); attachC15d(maps); attachC16a(maps); attachC16b(maps); attachC16c(maps); attachC16d(maps); attachC16Side(maps); attachC17a(maps); attachC17b(maps); attachC17Side(maps); attachC17c(maps); attachC17d(maps); /* ← 第2章の 地図が ぜんぶ できた あとに */ // 第3幕: 太鼓の 村・船の 入江（maps/c15c.js）
-  // 第2幕: 草の 海・首長の 背中・渡り鳥の 岩・丸い 所（maps/c15b.js）
   // 夜の 町・村（夜だけ 出る 人・夜は 家に 帰る 人）
   addNightNpcs(maps);
   // 第92回 D班: 第2幕の あとの より道と お仕事いらい 39〜41（大地の下が できた あと。maps/c9bd-side.js）
@@ -541,28 +517,12 @@ export function slidesAt(map, x, y, hasFlag) {
 // 船で すすめる タイル（水・第4章の 砂の海。sail の ある タイル）
 const sailTile = (t) => t === T.WATER || t === T.DEEP || !!TILE_INFO[t]?.sail;
 
-// 時間で 出たり 引っこんだり する わなの マスか（'@fireA'・'@fireB' の gates。なければ null）
-export function trapGate(map, x, y) {
-  if (map.gateAt === undefined) map.gateAt = new Map(map.gates.map((g) => [g.y * map.w + g.x, g]));
-  const l = map.gateAt.get(y * map.w + x)?.levels?.[0];
-  return l && (l[0] === '@fireA' || l[0] === '@fireB') ? l[0] : null;
-}
-// 今 出て いる わなの タイル（出て いなければ null）。当たると 実害（world/traps.js）
-export function trapOut(map, x, y, hasFlag) {
-  const f = trapGate(map, x, y);
-  return f && hasFlag(f) ? effectiveTile(map, x, y, hasFlag) : null;
-}
-
 export function isBlocked(map, x, y, hasFlag) {
   const t = effectiveTile(map, x, y, hasFlag);
   // 海の マップでは 船で 水の 上を すすめる（第4章の 砂の海は すなかぜ号で 砂の 上を）
   if (map.sailable && sailTile(t)) return false;
-  if (map.race16 && t === T.C16B_LAVA) return false; // 第158回: 溶岩すべりの 川（カメの 背中）
-  if (map.fdSolid?.has(`${x},${y}`)) return true; // 家族ダンジョンの かざり
-  if (map.ride15 && t === T.C15A_RIVER) return false; // 第154回: 相棒の 背中なら、小川も とびこえる
-  if (!(TILE_INFO[t]?.solid ?? true)) return false;
-  // 時間の わなは、出て いても 通れる（当たると 実害）。両方の しるしを「ある」と 答える 問い（いつでも 立てる 所さがし・歩く 人）には ふさがり
-  return !(trapOut(map, x, y, hasFlag) && !(hasFlag('@fireA') && hasFlag('@fireB')));
+  if (TILE_INFO[t]?.solid ?? true) return true;
+  return false;
 }
 
 // 船に のっている（海の マップで 水の 上に いる。砂の海の 上も）

@@ -227,7 +227,7 @@ function scorpionAfter() {
     ...N('よろい大サソリは、ガラガラとくずれおちた…。'),
     ['shake'],
     ...N('ゴゴゴゴ…！', 'サソリがつみ上げていたがれきが、くずれていく…！'),
-    ['flag', 'c4_scorpion'], ['give', ['gold', 2000], ['item', 'magic_water', 3]], ['sync'],
+    ['flag', 'c4_scorpion'], ['sync'],
     ['shake'],
     ...N('水だ！せき止められていた水が、一気に流れ出した！', 'かわいていた水路に、水がもどっていく…！'),
     ['fade', 'out'],
@@ -244,7 +244,8 @@ function scorpionAfter() {
     ['face', 'ami_c', 'down'],
     ...S('村長ナディム', '紋章の子らよ…！\nそなたたちが、水路の水を取り戻してくれたのじゃな。',
       '水路の奥に、大きなサソリが住みついておったとは…。\n村を代表して、心から礼を言わせてくだされ。'),
-    ['got', ['gold', 2000], ['item', 'magic_water', 3]],
+    ['gold', 2000],
+    ['item', 'magic_water', 3],
     ...S('村長ナディム', 'じゃが…もどってきた水は、昔の半分にも足りん。',
       '地下の水そのものが、へっておるのじゃ…。\n王都の「水の神殿」の守り星に、何かあったにちがいない。'),
     ['actor', 'guard_c', { sprite: 'desert_m', x: px + 7, y: py, dir: 'left' }],
@@ -277,15 +278,13 @@ function songDone(x) {
   if (x.flag('c4_fountain')) return N('（不思議な歌だ…。何かのヒントなのかな？\n学者ハサンに、聞いてみよう）');
   return N('（不思議な歌だ…。何かのヒントなのかな？）');
 }
-// なぞも 歌も そろったのに c4_song が まだ（ハサンの 話の おわりで 切れた）: ハサンか 子どもに 話すと、つづきから
-const songLeft = (x) => x.flag('c4_hassan') && !x.flag('c4_song') && SONG_FLAGS.every((f) => x.flag(f));
 // key … sun / sand / moon / star。intro … 歌う 前、outro … 歌った あと（つぎの 子の いる 所）
 function kidSong(x, key, who, intro, outro) {
   const flag = `c4_song_${key}`;
   const first = !x.flag(flag);
   const total = SONG_FLAGS.filter((f) => f === flag || x.flag(f)).length;
   const steps = [...S(who, ...intro), ['sfx', 'sparkle'], ...S(who, SONG_LINES[key])];
-  if (!first) return [...steps, ...(songLeft(x) ? songDone(x) : S(who, ...outro))];
+  if (!first) return [...steps, ...S(who, ...outro)];
   steps.push(['flag', flag], ...N(`（わらべ歌の${SONG_ORDER[key]}を覚えた！\n「${SONG_LINES[key]}」）`));
   if (total >= SONG_FLAGS.length) return [...steps, ...N('わらべ歌を、4人ぶん、全部聞いた！', `「${SONG_FULL}」`), ...songDone(x)];
   return [...steps, ...S(who, ...outro)];
@@ -409,7 +408,7 @@ function hassanTalk(x) {
   }
   if (x.flag('c4_pyramid')) {
     return S('学者ハサン', 'なに、ピラミッドの入口が開いたとな！\nほっほっ、わしの読みは当たっておったか。',
-      '2階では、呪文が吸い込まれてしまうという。\n薬草と、導きの糸を、たっぷり持って行くのじゃぞ。',
+      'ピラミッドの中では、帰り道の羽も、導きの糸も、使えんという。\n薬草をたっぷり持って、来た道を歩いてもどるつもりで行くのじゃぞ。',
       '王家の宝には、呪いがかけられた物もあると聞く。\n強い力には、気を付けるのじゃ。');
   }
   if (x.flag('c4_song')) {
@@ -417,7 +416,6 @@ function hassanTalk(x) {
       'オベリスクは、王都の東の門を出た先、王家のピラミッドの前に立っておる。\n昼の12時ごろに、オベリスクの周りを調べてみなされ。',
       '王都の宿屋で「昼まで休む」と、ちょうど昼の前に目が覚めるぞ。\nそれから歩いて行けば、間に合うじゃろう。');
   }
-  if (songLeft(x)) return [...N('（わらべ歌なら、もう4人ぶん聞いている…！）'), ...songDone(x)];
   if (x.flag('c4_hassan')) {
     return S('学者ハサン', '月の鏡は、王家のピラミッドの「王の部屋」じゃ。',
       `ピラミッドの入口は、${OBELISK_RIDDLE}。\n昼の12時ごろに、オベリスクの周りを調べてみなされ。`,
@@ -922,7 +920,7 @@ export const CH4_SCRIPTS = {
       ...N('魔物たちが、こちらに気づいた！'),
       ['battle', 'well_ambush'],
       ['actor', 'ami_c', { sprite: 'ami', x: ax, y: ay, dir: 'up' }],
-      ['flag', 'c4_ami'], ['give', ['gold', 1500], ['item', 'star_shard', 3]], ['sync'],
+      ['flag', 'c4_ami'], ['sync'],
       ['bgm', 'oasis'],
       ...S('アミ', 'あ…ありがとう…！', 'わたし、アミ。ハミルの村の子だよ。',
         'オアシスのお水がへっちゃって…\nお母さんが、毎日つらそうだったから…。',
@@ -943,10 +941,10 @@ export const CH4_SCRIPTS = {
       ...S('アミのお母さん', '旅の方…本当に、本当にありがとうございました！'),
       ['move', 'nadim_c', [[hx + 2.5, hy]]],
       ...S('村長ナディム', '紋章の子らよ、よくぞアミを助けてくれた。\n村を代表して、礼を言わせてくだされ。'),
-      ['got', ['gold', 1500]],
+      ['gold', 1500],
       ['face', 'ami_c', 'right'],
       ...S('アミ', 'これ、井戸の中で見つけたの。\nお兄ちゃんたちに、あげる！'),
-      ['got', ['item', 'star_shard', 3]],
+      ['item', 'star_shard', 3],
       ...S('アミ', 'あのね、井戸の底のずっと奥に、大きな石の水の道があったの。\nでも、空っぽだったよ…。'),
       ...S('村長ナディム', '石の水の道…？\nもしや、昔、王国が作った「地下水路」のことか…。',
         'あの水路は、ずっと前に、村の南の水路とつながっておったはずじゃが…。'),
@@ -1287,7 +1285,7 @@ export const CH4_SCRIPTS = {
     }
     if (x.flag('c4_pyramid')) {
       return S('学者の弟子のユスフ', 'とびらが開いた…！先生に知らせなくちゃ。',
-        '2階では、リレミトなどの呪文が使えないそうです。\n薬草と、導きの糸を、持って行ってくださいね。');
+        'ピラミッドの中では、帰り道の羽も、導きの糸も使えないそうです。\n薬草をたくさん持って行ってくださいね。');
     }
     const hour = x.clock === null || x.clock === undefined ? null : clockHour(x.clock);
     const now = hour === null ? '' : `今は、${hour}時ごろですね。`;
@@ -1301,7 +1299,7 @@ export const CH4_SCRIPTS = {
   c4_pyr1_enter: () => [
     ['bgm', 'pyramid'],
     ...N('ひんやりとした空気…。ピラミッドの中は、金色の石でできている。', '遠くで、ずるずると何かを引きずる音がする…。'),
-    ...N('（危なくなったら、導きの糸で外へもどろう）'),
+    ...N('（ピラミッドの中では、帰り道の羽も、導きの糸も使えない。\n来た道を、歩いてもどるしかなさそうだ）'),
     ['flag', 'c4_pyr1_seen'],
   ],
   // 歌の ボタン（太陽 → 砂 → 月 → 星）
@@ -1574,9 +1572,9 @@ export const CH4_OBJECTIVE_TALK = {
   },
   // ───── Step 4（王家のピラミッド）─────
   [C4_OBJ.pyramid]: {
-    self: '1階のボタンは、わらべ歌の順番（太陽・砂・月・星）におそう。危なくなったら、導きの糸でもどろう。',
+    self: '1階のボタンは、わらべ歌の順番（太陽・砂・月・星）におそう。ピラミッドの中では、羽も糸も使えない。',
     bold: '歌の順番は、太陽・砂・月・星だ。まちがえると、ゆかがぬけるらしいぞ。',
-    kind: 'ボタンは、わらべ歌の順番ですね。薬草は、多めに持っていきましょう。導きの糸も、あると安心です。',
+    kind: 'ボタンは、わらべ歌の順番ですね。薬草は、多めに持っていきましょう。帰り道の羽も、ここでは使えません。',
     kid: '♪お日様昇って、砂がまう。お月さまがねむったら、お星さまが光るよ…！ボタンもこの順番だよ！',
   },
   [C4_OBJ.pb]: {

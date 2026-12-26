@@ -109,31 +109,6 @@ const FORMS = [
   ...['nabe', 'saji', 'mame'].map((s) => ['c14b_giant', { c14bKind: 'giant', tool14: s }, `c14b_giant~${s}`]), ['c14b_giant', { c14bKind: 'giant', cover14: 2 }, 'c14b_giant~sara'],
   ...['c14c_hw', 'c14c_hb', 'c14c_hl', 'c14c_hf'].map((sp) => [sp, { down14c: 1 }, `${sp}~weak`]),
   ...[[{ grow14d: 1 }, 'grow1'], [{ grow14d: 2 }, 'grow2'], [{ grow14d: 9 }, 'grow2'], [{ calm14d: 1 }, 'calm'], [{ small14d: 1 }, 'small']].map(([o, s]) => ['c14d_big', { phase14d: 'share', ...o }, `c14d_big~${s}`]),
-  // 第5部 第1章・第2章 第1幕
-  ...['c15a_twin', 'c15a_twin2'].flatMap((sp) => [[sp, { c15aKind: 'twin', dizzy15: 1 }, `${sp}~dizzy`], [sp, { c15aKind: 'twin', up15: 1 }, `${sp}~up`]]),
-  ...[[{ naked15: 1 }, 'naked'], [{ tight15: 1 }, 'tight'], [{ shell15: 'mirror' }, 'mirror']].map(([o, s]) => ['c15a_hermit', { c15aKind: 'hermit', ...o }, `c15a_hermit~${s}`]),
-  ...[[{ up15b: 1 }, 'dive'], [{ rest15b: 1 }, 'tired']].map(([o, s]) => ['c15b_wing', { c15bKind: 'wing', ...o }, `c15b_wing~${s}`]),
-  ...[[{ ball15b: 1 }, 'ball'], [{ rest15b: 1 }, 'dizzy'], [{ down15b: 1 }, 'sleep']].map(([o, s]) => ['c15b_dosun', { c15bKind: 'dosun', ...o }, `c15b_dosun~${s}`]),
-  ...[[{ open15c: 1 }, 'open'], [{ full15c: 1 }, 'full']].map(([o, s]) => ['c15c_cage', { c15cKind15: 'cage', ...o }, `c15c_cage~${s}`]),
-  ...[[{ barrel15c: ['x'] }, 'barrel'], [{ tick15c: 1 }, 'tick'], [{ rest15c: 1 }, 'tangle'], [{ down15c: 1 }, 'run']].map(([o, s]) => ['c15c_captain', { c15cKind15: 'captain', ...o }, `c15c_captain~${s}`]),
-  ...[[{ circle15d: 1 }, 'call'], [{ down15d: 1 }, 'bow']].map(([o, s]) => ['c15d_pack', { c15dKind15: 'pack', ...o }, `c15d_pack~${s}`]),
-  ...[[{ open15d: 1 }, 'open'], [{ rest15d: 1 }, 'bone'], [{ roar15d: 1 }, 'roar'], [{ down15d: 1 }, 'kneel']].map(([o, s]) => ['c15d_king', { c15dKind15: 'king', ...o }, `c15d_king~${s}`]),
-  ...[[{ heat16a: 'hot' }, 'hot'], [{ heat16a: 'cold' }, 'cold'], [{ rest16a: 1 }, 'calm']].map(([o, s]) => ['c16a_nobose', { c16aKind: 'nobose', ...o }, `c16a_nobose~${s}`]),
-  ...[[{ crack16b: 1 }, 'crack1'], [{ crack16b: 2 }, 'crack2'], [{ crack16b: 2, down16b: 1 }, 'calm']].map(([o, s]) => ['c16b_dorodon', { c16bKind: 'dorodon', ...o }, `c16b_dorodon~${s}`]),
-  ...[[{ hue16d: 'red' }, 'red'], [{ hue16d: 'blue' }, 'blue'], [{ steam16d: 1 }, 'steam'], [{ down16d: 1 }, 'calm']].map(([o, s]) => ['c16d_hiemoe', { c16dKind: 'hiemoe', ...o }, `c16d_hiemoe~${s}`]),
-  // 第159回: 第3章の ボス 4体
-  ...[['c17a_pikapikan', 'cleaner', { foam17: 2 }, 'foam'], ['c17a_pikapikan', 'cleaner', { rest17: 2 }, 'shine'], ['c17a_pikapikan', 'cleaner', { down17: 1 }, 'clean'], ['c17b_kazoeru', 'counter', { count17: 9 }, 'count'], ['c17b_kazoeru', 'counter', { rest17: 2 }, 'dizzy'], ['c17b_kazoeru', 'counter', { down17: 1 }, 'calm'],
-    ['c17c_tsumamia', 'claw', { held17: ['a0'] }, 'hold'], ['c17c_tsumamia', 'claw', { rest17: 2 }, 'drop'], ['c17c_tsumamia', 'claw', { down17: 1 }, 'calm'], ['c17d_zeroban', 'zero', { rest17: 1 }, 'oh'], ['c17d_zeroban', 'zero', { down17: 1 }, 'calm']].map(([sp, k, o, s]) => [sp, { c17Kind: k, ...o }, `${sp}~${s}`]),
-  ...[[{ quake16c: 1 }, 'quake'], [{ rest16c: 1 }, 'calm']].map(([o, s]) => ['c16c_mofu', { c16cKind: 'mofu', ...o }, `c16c_mofu~${s}`]),
-];
-const PLAIN = { c15c_cage: { c15cKind15: 'cage' } }; // ふだんの しるし（おりは いつも 大きい）
-const SCENE = ['c17a_pikapikan~sleep', 'c15d_king~egg', 'c15c_barrel~back']; // 場面の 絵（戦いの 姿では ない）
-// 家族ダンジョン: 戦いで かわるのは 主の「目を 回す」だけ
-FORMS.push(...['fd_nushi', 'fd_nushi2'].map((sp) => [sp, { fdDizzy: 1 }, `${sp}~dizzy`]));
-// 残りは 森の 中（追いかけっこ・鬼ごっこ。world/qv-scenes-fd*.js の 役者）で つかう 姿。下の テストで、重い 機械の 森でも かわって 見えるか 見る
-const SCENE_FD = [
-  ...['run', 'panic', 'tease', 'tired'].flatMap((k) => ['fd_nushi', 'fd_nushi2'].map((sp) => `${sp}~${k}`)), 'fd_nushi~fake', 'fd_mame~panic', 'fd_mame2~panic',
-  ...['run', 'dash', 'laugh', 'tired'].flatMap((k) => ['fd_oni', 'fd_oni2'].map((sp) => `${sp}~${k}`)),
 ];
 const { NOTE_COLORS } = await import('../public/js/shared/battle-c10d.js');
 const foe = (sp, o) => { const { veil, ...r } = o; return { id: 'e0', species: sp, side: 'enemy', alive: true, dead: 0, slot: 0, ...r, ...(veil ? { veil10: [NOTE_COLORS.findIndex((q) => q?.id === veil)] } : {}) }; };
@@ -151,10 +126,10 @@ const ALL = { battle: (sp) => fineArt(sp), ready: () => true };
 
 test('今までの 絵だけの 機械: 姿が かわる ボスは ぜんぶ かわった 姿が 出る（しるしが とれたら もどる）', () => {
   for (const [sp, o, art, f = 0] of [...OWN, ...FORMS.map((r) => [...r, 0])]) {
-    assert.ok(MONSTERS[sp] || MONSTER_ART[sp], sp);
+    assert.ok(MONSTERS[sp], sp);
     assert.ok(MONSTER_ART[art] || MONSTERS[art], art);
     assert.equal(look(foe(sp, o), 'off').img, monsterCanvas(art, f), `${sp} ${JSON.stringify(o)} → ${art} ${f}`);
-    assert.equal(look(foe(sp, PLAIN[sp] || {}), 'off').img, monsterCanvas(sp, 0), `${sp} ふだん`);
+    assert.equal(look(foe(sp, {}), 'off').img, monsterCanvas(sp, 0), `${sp} ふだん`);
   }
 });
 
@@ -162,7 +137,7 @@ test('とちゅうで こまかい 絵を やめた 機械: かわった 姿が 
   withMons(ALL, () => {
     for (const [sp, o, art, f] of OWN) assert.equal(look(foe(sp, o), 'quit').img, monsterCanvas(art, f), `${sp} → ${art}`);
     for (const [sp, o, art] of FORMS) {
-      const a = look(foe(sp, o), 'quit'), b = look(foe(sp, PLAIN[sp] || {}), 'quit');
+      const a = look(foe(sp, o), 'quit'), b = look(foe(sp, {}), 'quit');
       assert.equal(a.img, fineArt(art), art);
       assert.equal(b.img, fineArt(sp), sp);
       for (const k of ['x', 'y', 'w', 'h']) assert.equal(a[k], b[k], `${art} ${k}`);
@@ -171,7 +146,7 @@ test('とちゅうで こまかい 絵を やめた 機械: かわった 姿が 
 });
 
 test('ふつうの 機械（こまかい 絵が 出て いる 間）は 今まで どおり: こまかい 姿の 絵', () => {
-  withMons(ALL, () => { for (const [sp, o, art] of FORMS) { const c = foe(sp, o); assert.equal(monState(c).sp, art); assert.equal(look(c, 'fine').img, fineArt(art), art); assert.equal(look(foe(sp, PLAIN[sp] || {}), 'fine').img, fineArt(sp), sp); } });
+  withMons(ALL, () => { for (const [sp, o, art] of FORMS) { const c = foe(sp, o); assert.equal(monState(c).sp, art); assert.equal(look(c, 'fine').img, fineArt(art), art); assert.equal(look(foe(sp, {}), 'fine').img, fineArt(sp), sp); } });
 });
 
 test('絵が まだ・ない・かけない 時も 何かが 出て、戦いは 止まらない', () => {
@@ -197,20 +172,7 @@ test('絵が まだ・ない・かけない 時も 何かが 出て、戦いは 
 });
 
 test('見はり: 「〜」の つく 姿の 絵は、ぜんぶ 上の 一覧に ある。わくの 大きさは ふだんの 姿と 同じ', () => {
-  const seen = new Set([...[...OWN, ...FORMS].map((r) => r[2]), ...SCENE, ...SCENE_FD]);
+  const seen = new Set([...OWN, ...FORMS].map((r) => r[2]));
   assert.deepEqual(Object.keys(MONSTER_ART).filter((k) => /~|_mad$/.test(k) && !seen.has(k)), []);
   for (const [sp, , art] of FORMS) assert.deepEqual(monsterBox(art), monsterBox(sp), art);
-});
-
-test('家族ダンジョンの 森: こまかい 絵を 出さない 機械でも、走る・あわてる・べーっ・へとへと が べつの 絵で、大きさは ふつうの 機械と 同じ', async () => {
-  const { npcSprite } = await import('../public/js/client/field.js');
-  const { fdFieldMax } = await import('../public/js/client/render/fd-art.js');
-  assert.notEqual(MONS.heroes?.res, 8);
-  for (const art of [...SCENE_FD, 'fd_nushi~dizzy', 'fd_nushi2~dizzy']) {
-    const sp = art.split('~')[0], c = npcSprite(`mon:${art}`, 'down', 0);
-    assert.equal(c, monsterCanvas(art, 0, true), art); assert.notEqual(c, npcSprite(`mon:${sp}`, 'down', 0), art);
-    assert.ok(npcSprite(`mon:${art}`, 'right', 0)); // 右向き
-    assert.equal(MONSTER_ART[art].field, fdFieldMax(sp), art); assert.deepEqual(monsterBox(art), monsterBox(sp), art);
-  }
-  assert.deepEqual(['fd_nushi', 'fd_oni2', 'fd_mame'].map(fdFieldMax), [34, 42, 20]);
 });

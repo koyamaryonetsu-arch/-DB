@@ -174,7 +174,7 @@ export const LAB_SCRIPTS = {
   // ───── 地下2階: 2つの 石の スイッチ ─────
   lab_plate_w: (x) => plate(x, 'w'),
   lab_plate_e: (x) => plate(x, 'e'),
-  lab_b2_door: (x) => (platesLeft(x) ? doorOpens() : N('大きな石のとびらだ。', 'びくともしない…。\n（東と西の石のスイッチと、何か関係がありそうだ）')),
+  lab_b2_door: () => N('大きな石のとびらだ。', 'びくともしない…。\n（東と西の石のスイッチと、何か関係がありそうだ）'),
 
   // ───── 地下5階: スフィンクスの なぞ ─────
   lab_sphinx: (x) => {
@@ -246,16 +246,13 @@ export const LAB_SCRIPTS = {
 };
 
 // 地下2階の 石の スイッチ: 2つとも ふむと 南の とびらが 開く
-const doorOpens = () => [['sfx', 'rumble'], ['shake'], ['flag', F.door2], ['sync'], ...N('ゴゴゴゴ…！', '2つのスイッチがそろった！\n南の大きな石のとびらが開いた！')];
-const platesLeft = (x) => x.flag(F.plateW) && x.flag(F.plateE) && !x.flag(F.door2); // 2つめを ふんだ すぐ あとに 切れた
 function plate(x, side) {
   const mine = side === 'w' ? F.plateW : F.plateE;
   const other = side === 'w' ? F.plateE : F.plateW;
-  if (platesLeft(x)) return doorOpens();
   if (x.flag(mine)) return [];
   const steps = [['sfx', 'door'], ['flag', mine], ['sync'], ...N('カチッ…。', '足元の石のスイッチが、しずんだ！')];
   if (x.flag(other)) {
-    steps.push(...doorOpens());
+    steps.push(['sfx', 'rumble'], ['shake'], ['flag', F.door2], ['sync'], ...N('ゴゴゴゴ…！', '2つのスイッチがそろった！\n南の大きな石のとびらが開いた！'));
   } else {
     steps.push(...N(`（${side === 'w' ? '東' : '西'}にも、同じスイッチがあったはずだ）`));
   }

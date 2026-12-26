@@ -6,7 +6,6 @@
 //   c.guests     … ものがたりで いっしょに いる ゲスト（ルカ など）
 // パーティーには リーダーの なかまが ついてくる（にんげんが ふえると、はいりきらない なかまは いったん まつ）
 import { offList } from '../cmd-off.js';
-import { trapPoisonLeft } from '../trap-poison.js';
 import { expGain } from '../data/exp-slow.js';
 import { newCharacter, computeStats, fullHeal, gainExp, gainJobBattles, migrateJobs, expForLevel, returnItem, newMonsterCompanion, learnedAbilities, masteredJobs } from '../stats.js';
 import { jobBattlesForLevel, JOBS } from '../data/jobs.js';
@@ -18,7 +17,6 @@ import { SLOTS, ITEMS } from '../data/items.js';
 import { cleanWagon, hasWagon, WAGON_SLOTS } from '../data/wagon.js';
 import { wagonState, wagonTavernInfo } from './wagon.js';
 import { difficultyOf } from '../data/difficulty.js';
-import { tidyHold, holdOf, holdState } from './hold.js';
 
 // パーティーに 入れる 人（家族の プレイヤー）は 5人まで。いっしょに フィールドを 歩いて、いっしょに 戦う
 export const PARTY_MAX = 5;
@@ -132,9 +130,6 @@ export function dropMissingFam(world, c) {
 // リーダーの なかまを パーティーに ならべなおす（ゲストは みんなの ぶんを あわせる）
 export function syncParty(world, p) {
   if (!p) return;
-  // 石の 上で 待って いる 仲間は 入れない（ならび partyKeys・guests は そのまま。world/hold.js）
-  tidyHold(world, p);
-  const held = holdOf(world, p)?.who || null;
   const leader = world.sessions.get(p.leader);
   const lc = leader?.char;
   const room = Math.max(0, BATTLE_FILL - p.members.length);
@@ -155,9 +150,6 @@ export function syncParty(world, p) {
       }
     }
   }
-  // 待って いる 人の 場所は あけて おく（かわりの 人は 入らない）。自分の ならびの ために 何番目かを おぼえる（selfPosOf）
-  p.heldAt = want.findIndex((w) => w.key === held);
-  if (p.heldAt >= 0) want.splice(p.heldAt, 1);
   const old = new Map(p.supports.map((x) => [`${x.owner}|${x.key}`, x]));
   p.supports = want.map((w) => {
     const prev = old.get(`${lc.id}|${w.key}`);
@@ -173,10 +165,8 @@ export function syncParty(world, p) {
   // ゲスト（第61回: リーダーの ゲストだけ。さそわれた 人は 1人だけで 入る。ゲストは 自分の パーティーの 時だけ）
   const gids = [];
   for (const g of lc?.guests || []) if (!gids.includes(g) && GUESTS[g]) gids.push(g);
-  const oldG = new Map([...(p.heldGuest ? [p.heldGuest] : []), ...p.guests].map((g) => [g.id, g]));
-  const all = gids.map((id) => oldG.get(id) || { id, char: guestChar(world, id, lc?.level || 1) }).filter((g) => g.char);
-  p.heldGuest = all.find((g) => `guest:${g.id}` === held) || null; // 待って いる ゲスト（HPも そのまま もどる）
-  p.guests = all.filter((g) => g !== p.heldGuest);
+  const oldG = new Map(p.guests.map((g) => [g.id, g]));
+  p.guests = gids.map((id) => oldG.get(id) || { id, char: guestChar(world, id, lc?.level || 1) }).filter((g) => g.char);
 }
 
 // ───────────── 酒場 ─────────────
@@ -603,8 +593,7 @@ export function creditSupportOwner(world, ownerId, exp, gold, helperName, catchL
 // ならびかえ: リーダーの c.selfPos（人の まとまりの 場所）と c.partyKeys（なかまの じゅんばん）
 export function selfPosOf(world, p) {
   const lc = world.sessions.get(p.leader)?.char;
-  const n0 = Number.isInteger(lc?.selfPos) ? lc.selfPos : 0;
-  const n = p.heldAt >= 0 && p.heldAt < n0 ? n0 - 1 : n0; // 自分より 前の 人が 石の 上で 待って いる
+  const n = Number.isInteger(lc?.selfPos) ? lc.selfPos : 0;
   return Math.max(0, Math.min(p.supports.length, n));
 }
 
@@ -617,15 +606,8 @@ export function setPartyOrder(world, s, order) {
   const keys = order.filter((k) => k !== 'self' && c.partyKeys.includes(k));
   if (new Set(keys).size !== keys.length) return { ok: false, reason: '' };
   const active = new Set((p?.supports || []).map((x) => x.key));
-  const at0 = c.selfPos || 0;
   c.selfPos = order.filter((k) => k === 'self' || keys.includes(k)).indexOf('self');
-  // 石の 上で 待って いる 人は、ならびかえても もとの 番目の まま（world/hold.js）
-  const held = holdOf(world, p)?.who, hi = held ? c.partyKeys.indexOf(held) : -1;
-  c.partyKeys = [...keys, ...c.partyKeys.filter((k) => !keys.includes(k) && (hi < 0 || k !== held))];
-  if (hi >= 0) {
-    c.partyKeys.splice(hi, 0, held);
-    if (hi < c.selfPos || (hi === c.selfPos && hi < at0)) c.selfPos += 1;
-  }
+  c.partyKeys = [...keys, ...c.partyKeys.filter((k) => !keys.includes(k))];
   if (p) {
     // うごかした あとも 今の なかまは そのまま（ならびだけ かわる）
     p.supports.sort((a, b) => c.partyKeys.indexOf(a.key) - c.partyKeys.indexOf(b.key));
@@ -658,7 +640,6 @@ export function supportInfo(x) {
     autoOff: x.kind !== 'family' && offList(x.char).length ? offList(x.char) : undefined,
     cmdOff: x.kind !== 'family' && offList(x.char).length ? offList(x.char) : undefined,
     status: x.char.status?.poison ? ['poison'] : [],
-    tp: trapPoisonLeft(x.char) ? 1 : undefined, // わなの 毒（しばらく。world/traps.js）
   };
 }
 
@@ -692,16 +673,14 @@ export function partyState(world, p) {
       const m = world.sessions.get(sid);
       if (!m) return null;
       const st = computeStats(m.char);
-      return { sid, charId: m.charId, name: m.char.name, job: m.char.job, level: m.char.level, hp: m.char.hp, maxHp: st.maxHp, mp: m.char.mp, maxMp: st.maxMp, st: statsOf(st), look: m.char.look, equip: m.char.equip, lookEquip: m.char.lookEquip, map: m.map, follow: !!m.follow, away: !!m.away, tp: trapPoisonLeft(m.char) ? 1 : undefined, mjobs: masteredJobs(m.char) };
+      return { sid, charId: m.charId, name: m.char.name, job: m.char.job, level: m.char.level, hp: m.char.hp, maxHp: st.maxHp, mp: m.char.mp, maxMp: st.maxMp, st: statsOf(st), look: m.char.look, equip: m.char.equip, lookEquip: m.char.lookEquip, map: m.map, follow: !!m.follow, away: !!m.away, mjobs: masteredJobs(m.char) };
     }).filter(Boolean),
     supports: p.supports.map(supportInfo),
     // リーダーの 馬車の 仲間（馬車が なければ null。world/wagon.js）
     wagon: wagonState(world, p),
-    // 石の 上で 待って いる 仲間（地図に 立つ すがた。world/hold.js）
-    hold: holdState(world, p) || undefined,
     guests: p.guests.map((g) => {
       const st = computeStats(g.char);
-      return { id: g.id, name: g.char.name, job: g.char.job, level: g.char.level, look: g.char.look, equip: g.char.equip, hp: g.char.hp, maxHp: st.maxHp, mp: g.char.mp, maxMp: st.maxMp, st: statsOf(st), tp: trapPoisonLeft(g.char) ? 1 : undefined };
+      return { id: g.id, name: g.char.name, job: g.char.job, level: g.char.level, look: g.char.look, equip: g.char.equip, hp: g.char.hp, maxHp: st.maxHp, mp: g.char.mp, maxMp: st.maxMp, st: statsOf(st) };
     }),
   };
 }

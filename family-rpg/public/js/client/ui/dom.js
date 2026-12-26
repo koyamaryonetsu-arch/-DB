@@ -879,20 +879,10 @@ export function scrollerOf(node) {
 }
 
 // ───────────── おしらせ ─────────────
-// ms … 出して おく 長さ（第155回: 前は 長く しても、CSS の 動きで 3.2びょうで 見えなく なって いた）
-// tap … 大事な お知らせ: 右上の ボタンの 下に 出す・押すと すぐ 消える
-export function toast(text, ms = 3200, { tap = false } = {}) {
+export function toast(text, ms = 3200) {
   const box = document.getElementById('toast');
   const t = el('div', { class: 'win t', text });
-  if (ms > 3200 && !tap) t.style.animationDuration = `${ms}ms`;
-  if (tap) {
-    for (const o of document.querySelectorAll('.tap-note')) o.remove();
-    t.className = 'win tap-note';
-    const b = document.querySelector('.hud-btns')?.getBoundingClientRect(), top = Math.max(box.getBoundingClientRect().top, b?.height ? b.bottom + 8 : 0);
-    t.style.top = `${Math.round(Math.min(top, innerHeight * 0.6))}px`;
-    t.addEventListener('click', (e) => { e.stopPropagation(); t.remove(); });
-    box.after(t);
-  } else box.append(t);
+  box.append(t);
   setTimeout(() => t.remove(), ms);
 }
 
@@ -948,7 +938,7 @@ export function askText(input, { title, placeholder = '', max = 40, initial = ''
 export const CONFIRM_Z = 20;
 // 返す 約束の close() … 外から とじる（戦いが 始まった など。いいえ と 同じ。第141回）
 export function confirmBox(input, text, yes = 'はい', no = 'いいえ', sound) {
-  let close = () => {}, shown = () => false;
+  let close = () => {};
   const asked = new Promise((resolve) => {
     const ui = document.getElementById('ui');
     const back = el('div', { class: 'modal-back', style: { zIndex: CONFIRM_Z }, onclick: () => finish(false) });
@@ -969,10 +959,8 @@ export function confirmBox(input, text, yes = 'はい', no = 'いいえ', sound)
     ui.append(back, box);
     menu.focus();
     close = () => finish(false);
-    shown = () => box.isConnected;
   });
   asked.close = () => close();
-  asked.shown = () => shown(); // つなぎ直しなどで 画面ごと 消えて いないか
   return asked;
 }
 

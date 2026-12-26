@@ -52,10 +52,7 @@ test('メニューの 道具: 戦いの 道具と おなじ 文（だれに・�
   assert.match(menuItemText('seed_str'), /力が1〜2上がる（ずっと）/);
   assert.match(menuItemText('seed_str'), /フィールドだけ（戦いでは使えない）/);
   assert.match(menuItemText('smoke_ball'), /使える所：戦いだけ/);
-  // 場所が 変わる 道具は、使える 所を くわしく（羽は 洞窟の 中でも・糸は ダンジョンと 地下の 世界）
-  assert.match(menuItemText('return_wing'), /使える所：外・町・洞窟や塔の中・地下や空の上の世界（戦いと秘密のダンジョンでは使えない）/);
-  assert.match(menuItemText('guide_thread'), /使える所：ダンジョン・空に浮かぶ島・地下の世界/);
-  for (const id of ['return_wing', 'guide_thread']) assert.doesNotMatch(menuItemText(id), /フィールドだけ/, id);
+  assert.match(menuItemText('return_wing'), /フィールドだけ/);
   // スマホ: もう一度 タップで「使う」など（装備は「装備する」）
   assert.match(menuItemText('herb', { touch: true }), /▶もう一度タップで「使う」など$/);
   assert.match(menuItemText('wood_sword', { touch: true }), /「装備する」など$/);

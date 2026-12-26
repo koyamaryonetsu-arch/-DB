@@ -1,6 +1,5 @@
 // たたかいの がめん（むかしの RPG ふう 1がめん）
 import { c14aFront } from './battle-c14a.js';
-import { drawName17 } from './battle-c17d.js';
 import { el, esc, ListMenu, toast } from './ui/dom.js';
 import { favApply, favFullText } from '../shared/favorites.js';
 // 第120回 R10: ★お気に入りは 呪文・技の 2つの まとまり・戦いの 中の 並び替え（battle-fav.js）
@@ -23,11 +22,6 @@ import { PACE, someoneChoosing } from '../shared/battle-pace.js';
 import { affinityOf, attackReach, spellSealed, SEALED_REASON, familyFight } from '../shared/battle.js';
 // 合体技（2人・3人・4人）の コマンド・さそい・えんしゅつ（battle-dual.js）
 import { C14D_CMD } from './battle-c14d.js';
-import { C15D_RAISE } from './battle-c15d.js'; // 第154回: 骨を立てる
-import { C16A_OKE } from './battle-c16a.js'; // 第156回: 湯おけ
-import { C16D_CMDS } from './battle-c16d.js'; // 第158回: 雪玉を投げる・焼き石を投げる
-import { C17_CMDS } from './battle-c17.js'; // 第159回: 手を上げる ほか
-import { C16BC_CMDS } from './battle-c16bc.js'; // 第157回: 赤い所をたたく・となりとくっつく・毛の中にとびこむ
 import { lastCmd, rememberCmd, cmdStart, lastUsed, rememberUsed, usedTab, pickStart } from './battle-cursor.js';
 import { hiraSoonKeys, hiraSoonLine } from '../shared/hira-soon.js';
 import { myDualOptions, dualMenu, showInvite, askingName, waitText, onDualWait, onDualWaitEnd, onDualHold, onDualAnswer, onDualBreak, dualPre, dualFx } from './battle-dual.js';
@@ -162,7 +156,7 @@ import { templeSprite, templeDraw, templeStart, TEMPLE_SFX } from './battle-temp
 import { towerDraw, TOWER_SFX } from './battle-ch5.js';
 // 第5章 Step 4 の ガイアイーター（部位の え・音。battle-gaia.js）
 import { battleArt, GAIA_SFX } from './battle-gaia.js';
-import { formK, formOf, monState, monNames, monNext } from './battle-mon-state.js';
+import { formOf, monState, monNames, monNext } from './battle-mon-state.js';
 // 第5章 Step 5 の ノクトの影（まねた 人の 影を かさねた え。battle-nocto.js）
 import { noctoSprite, NOCTO_SFX } from './battle-nocto.js';
 // 第5章 Step 6・7 の ノクト（1回目）と 大地の神殿の 魔物（音・コマンド「手をのばす」。battle-earth.js）
@@ -412,9 +406,6 @@ const BULB_SVG = '<svg viewBox="0 0 16 20" width="100%" height="100%" shape-rend
 // 第61回: リーダーの けっかの まどを まつ 長さの 上限・リーダーが とじても 少しは 見せる 長さ（ミリびょう）
 export const FOLLOW_MAX_MS = 45000;
 export const FOLLOW_SHOW_MS = 1200;
-
-// 味方の 番に べつの 絵を 出す（shared の ev.fxAs）: 骨が 立った 時（第154回 大あごの王）・湯おけの 湯（第156回。水と ちがう 絵）
-export const ALLY_FX_AS = new Set(['m15k_prop', 'm16n_okehot', 'm16m_hugpal']);
 
 export class BattleScene {
   constructor(game, msg) {
@@ -850,7 +841,7 @@ export class BattleScene {
     // 第2部 第8章 第4幕: ソリトゥスに「よびかける」・「千年の約束」・一騎うちの「おうえん」（いちばん 上。battle-c8r.js）
     const c8r = c8rCmdItems(this, a);
     if (c8r.items.length) items.unshift(...c8r.items);
-    const cmdAt = items[0]?.value === C14D_CMD || items[0]?.value === C16A_OKE || C16BC_CMDS.has(items[0]?.value) || C16D_CMDS.has(items[0]?.value) || C17_CMDS.has(items[0]?.value) || items[0]?.value === C15D_RAISE ? 0 : cmdStart(items, lastCmd(a)); // 「わける」（第148回）・「骨を立てる」（第154回）・「湯おけ」（第156回）・第157回の 3つが ある 時は はじめから そこ
+    const cmdAt = items[0]?.value === C14D_CMD ? 0 : cmdStart(items, lastCmd(a)); // 「わける」が ある 時は はじめから そこ（第148回）
     this.showMenu(items, (it) => {
       rememberCmd(a, it.value);
       switch (it.value) {
@@ -869,7 +860,7 @@ export class BattleScene {
         case 'wagon': return battleSwapMenu(this);
         case 'tactics': return battlePadMenu(this);
         case 'reach': return earthReachPick(this, a);
-        case 'c8rcall': case 'c8rpromise': case 'c8rcheer0': case 'c8rcheer1': case 'c8rcheer2': case 'c9ashare': case 'c9bteru': case 'c9canswer': case 'c9cflip': case 'c9dsong': case 'c10dring': case 'c11apass': case 'c11bcall': case 'c11ceat': case 'c11dhold': case 'c11deight': case 'c15bvoice': case 'c15bhop': case 'c15cknock': case 'c15csing': case 'c15chit': case 'c15cparry': case 'c15dback': case 'c15draise': case 'c16aoke': case 'c16btap': case 'c16chug': case 'c16cdive': case 'c16dsnow': case 'c16dstone': case 'c17raise': case 'c17say': case 'c17call': case 'c10bring': case 'c10cmove': case 'c14dshare': return c8rCmdPick(this, a, it.value);
+        case 'c8rcall': case 'c8rpromise': case 'c8rcheer0': case 'c8rcheer1': case 'c8rcheer2': case 'c9ashare': case 'c9bteru': case 'c9canswer': case 'c9cflip': case 'c9dsong': case 'c10dring': case 'c11apass': case 'c11bcall': case 'c11ceat': case 'c11dhold': case 'c11deight': case 'c10bring': case 'c10cmove': case 'c14dshare': return c8rCmdPick(this, a, it.value);
         default: return finalCmdPick(this, a, it.value);
       }
     }, null, this.noSpells ? `${a.name}はどうする？（ここでは呪文がふうじられている）` : `${a.name}はどうする？`, (it) => this.setWkPrev(it?.value));
@@ -1751,7 +1742,7 @@ export class BattleScene {
     const tempo = this.fxTempo();
     const allyTargets = targets.filter((t) => t.side === 'ally');
     // 第137回 K1: 超級・伝説の ふつうの 技の 絵（味方が 使った 時だけ。音は 前の まま。render/skfx-k1.js）
-    const k1 = ev.t === 'act' && (fx.type === 'ability' ? fromAlly : fx.type === 'stance' && actor?.side === 'ally') && !ev.axAnim ? skDef(ALLY_FX_AS.has(ev.fxAs) ? ev.fxAs : ev.ability, ev.sub) : null;
+    const k1 = ev.t === 'act' && (fx.type === 'ability' ? fromAlly : fx.type === 'stance' && actor?.side === 'ally') && !ev.axAnim ? skDef(ev.ability, ev.sub) : null;
     let k1T = null;
     // 第139回 M1: 幻の主（敵）の 自分だけの 技も 同じ 絵で。的は 味方の いる 下の はし・自分に かける 技は その 体（render/skfx-m3.js）
     // （第146回: ガリガンに しかられた 時は、味方の 番でも ガリガンの 絵。shared/battle-c14b.js の scoldBlock）
@@ -2136,8 +2127,6 @@ export class BattleScene {
       who = (ev.dual.m || [ev.dual.a, ev.dual.b]).map((id) => this.c.get(id)?.name || '').join('＆');
       what = ev.dual.name;
     } else if (ev.hirameki) cls = 'hira';
-    else if (ev.c17dKyu) { cls = 'ally'; who = ev.c17dKyu.name; what = '…きゅ！'; } // 第159回: 相棒の 小さな 声（ゼロバンの 名札に しない）
-    else if (ev.c15dBuddy) { cls = 'ally'; who = ev.c15dBuddy.name || '相棒'; } // 第154回: 相棒が ほえる 場面（王の 名札に しない）
     const ai = a.side === 'ally' && (!a.controller || a.auto);
     this.plateEl?.remove();
     const e = el('div', { class: `b-plate ${cls}` }, el('span', { class: 'who', text: who }), ai ? el('span', { class: 'ai', text: 'オート' }) : null, el('span', { class: 'what', text: what }));
@@ -2480,7 +2469,7 @@ export class BattleScene {
       const own = templeSprite(c, frame0, this.time) || noctoSprite(c, frame0) || tokei6Sprite(c) || c7iSprite(c, frame0);
       if (own?.fineAs) { const [w0, h0] = monsterBox(own.fineAs); return { c, img: own, iw: w0, ih: h0, over: MONS.over(own.fineAs) }; }
       if (own) return { c, img: own, iw: own.width / (own.res || 1), ih: own.height / (own.res || 1), over: null };
-      const sp = battleArt(c.species), k1 = this.monOn ? 1 : formK(c), [iw, ih] = monsterBox(sp).map((v) => v * k1);
+      const sp = battleArt(c.species), [iw, ih] = monsterBox(sp);
       // こまかい 絵: ならべかたは これまでの わくの まま、絵だけ さしかえる（over … わくの 外へ はみ出す 分）
       // 第156回: とちゅうで こまかい 絵を やめた 機械（monAll の まま）でも、かわった 姿を 出す。まだの 間は ふだんの 姿・かけなかった 時は これまでの 絵の 姿
       const form = this.monAll && !this.monOn ? formOf(c) : '', f2 = form && MONS.has(form) ? MONS.battle(form, monFrameAt(c, this.time)) : null;
@@ -2687,7 +2676,6 @@ export class BattleScene {
     this.skyBg?.drawFront(x, skyDt);
     this.fx.draw(x);
     c14aFront(this, x); // 第145回: 曲の 札は 技の 絵より 手前
-    drawName17(this, x); // 第159回: 名前が もどる 時の 大きな 名前（第5部 第3章 第4幕）
     x.setTransform(1, 0, 0, 1, 0, 0);
   }
 
@@ -2758,9 +2746,6 @@ export class BattleScene {
       };
       const followUntil = performance.now() + FOLLOW_MAX_MS;
       let leaderGone = false;
-      const free = (who) => { leaderGone = true; if (follow) follow.textContent = `${who}がいないので、押すと閉じます`; };
-      if (follow && this.leaderLost) free(this.leaderLost);
-      else if (follow) this.onLeaderFree = free;
       if (follow) {
         const onLeader = () => {
           leaderGone = true;
@@ -2787,7 +2772,7 @@ export class BattleScene {
         g.input.pop(h);
         this.root.removeEventListener('click', onTap);
         this.closeResult = null;
-        this.onLeaderClose = this.onLeaderFree = null;
+        this.onLeaderClose = null;
         resolve();
       };
       // 画面が こわされた（つぎの たたかいが はじまった など）ときも とじる
@@ -2799,12 +2784,6 @@ export class BattleScene {
   leaderClose() {
     this.leaderClosed = true;
     this.onLeaderClose?.();
-  }
-
-  // 第155回: 待って いた リーダーが いなく なった（game.js の 'resultFree'）: 自分で すぐ 閉じられる
-  leaderFree(who) {
-    this.leaderLost = who || 'リーダー';
-    this.onLeaderFree?.(this.leaderLost);
   }
 
   destroy() {

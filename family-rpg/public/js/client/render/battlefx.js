@@ -463,10 +463,6 @@ export function battleBackground(id) {
     for (let k = 18; k < BW; k += 96) { x.fillRect(k, 0, 6, hor); x.fillRect(k - 10, 6, 26, 5); }
   }
   // モンスターの たつ ばしょ
-  if (d.foot) { // ふちの やわらかい かげ（色は 背景ごと。第159回）
-    x.save(); x.translate(BW / 2, 118); x.scale(1, 0.13); const g = x.createRadialGradient(0, 0, 0, 0, 0, 112);
-    for (const [u, a] of [[0, 1], [0.45, 0.8], [0.75, 0.32], [1, 0]]) g.addColorStop(u, `rgba(${d.foot[0]},${d.foot[1] * a})`); x.fillStyle = g; x.fillRect(-112, -112, 224, 224); x.restore(); return c;
-  }
   x.fillStyle = 'rgba(0,0,0,0.10)';
   x.beginPath();
   x.ellipse(BW / 2, 118, 118, 14, 0, 0, Math.PI * 2);

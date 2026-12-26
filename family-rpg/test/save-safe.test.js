@@ -214,24 +214,6 @@ test('前の 版に もどっても、知らない 品の 効果・レシピ・�
   }
 });
 
-test('前の 版に もどった 時に 仲間が 着ていた 新しい 品は、また 新しい 版に なったら 持ち主の ふくろへ（仲間の 中に かくれて 消えて 見えない）', () => {
-  const mate = (key, equip, more = {}) => ({ key, kind: 'monster', species: 'pururin', char: { id: 'a:' + key, name: 'ミ', species: 'pururin', level: 9, equip, items: [], ...more } });
-  const c = newCharacter({ id: 'a', name: 'ソラ' }), n0 = c.items.length;
-  c.companions = [mate('m1', { weapon: 'future_sword' }), mate('m3', {}, { items: [{ id: 'bronze_sword', n: 1 }] })]; // m3 … 前から 仲間の 中に 入って いた 分
-  c.storage = [mate('m2', { weapon: 'future_sword' })];
-  repairChar(c, 'a');
-  assert.deepEqual([c.companions[0].char.equip.weapon, c.companions[0].char.stash.items, c.items.find((e) => e.id === 'bronze_sword')?.n], [null, [{ id: 'future_sword', n: 1 }], 1]);
-  ITEMS.future_sword = { ...ITEMS.bronze_sword, name: 'みらいの剣' };
-  try {
-    for (let k = 0; k < 2; k++) { // 何回 読んでも ふえない
-      repairChar(c, 'a');
-      assert.deepEqual([c.items.find((e) => e.id === 'future_sword')?.n, c.items.length, c.companions[0].char.items, c.companions[0].char.stash, c.storage[0].char.items], [2, n0 + 2, [], undefined, []]);
-    }
-  } finally {
-    delete ITEMS.future_sword;
-  }
-});
-
 test('今 いる 地図が ない・地図の 外・場所が こわれている 時も 遊べる', async () => {
   for (const pos of [{ map: 'c99_future', x: 5, y: 5 }, { map: 'town', x: 9999, y: 5 }, { map: 'town', x: null, y: null }, null, 'x', { map: 'constructor', x: 1, y: 1 }]) {
     const data = saveOf(30);

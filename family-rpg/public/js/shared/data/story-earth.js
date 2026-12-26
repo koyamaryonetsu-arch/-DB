@@ -16,8 +16,6 @@ import {
   EARTH_FLOORS, EARTH_POS, EARTH_GOLEMS, EARTH_OUT, EARTH_REST, golemState, golemCellKind, earthMapId,
 } from '../maps/earth.js';
 import { GATHER_GIFTS } from './items-earth.js';
-// 待って いる 仲間は 本当に パーティーから はなれる（data/holds.js）
-import { holdBack, heldName, holdTalk, askHold } from '../world/hold.js';
 // Step 8: みんなと 話した あとの 長ソラネ（影の城への 風の道。story-castle.js）
 import { soraneCastle } from './story-castle.js';
 
@@ -265,7 +263,8 @@ function openDoor4(helperName) {
   return [
     ['sfx', 'rumble'],
     ...N('2つのふむ石が、同時にしずんだ…！', 'ゴゴゴゴ…！\n真ん中の根のとびらが、ゆっくりと開いていく…！'),
-    holdBack(), ['flag', DOOR4_FLAG], ['sync'],
+    ['unflag', SWITCH_WAIT.a], ['unflag', SWITCH_WAIT.b],
+    ['flag', DOOR4_FLAG], ['sync'],
     ['sfx', 'door'],
     ...N(`（根のとびらは、開いたまま止まった）${helperName ? `\n${helperName}が、ふむ石からもどってきた。` : ''}`),
   ];
@@ -279,30 +278,37 @@ export async function switchCheck(run, side) {
   const people = all.filter((m) => m.inWorld && m.map === earthMapId(4));
   const on = (p) => people.filter((m) => Math.floor(m.x) === p.x && Math.floor(m.y) === p.y);
   const here = side === 'a' ? P.switchA : P.switchB, there = side === 'a' ? P.switchB : P.switchA;
-  const waiting = heldName(run, SWITCH_WAIT[other]); // もう 片方で 待って いる 人の 名前
+  const waitThere = !!owner.flags[SWITCH_WAIT[other]], waitHere = !!owner.flags[SWITCH_WAIT[side]];
+  const helper = helpers[0];
   if (!on(here).length) return;
-  if (on(there).length || waiting) {
-    await run.runSteps(openDoor4(waiting || heldName(run, SWITCH_WAIT[side])));
+  if (on(there).length || waitThere) {
+    await run.runSteps(openDoor4(waitThere ? helper?.name || '仲間' : null));
     return;
   }
   const sink = N('ふむ石が、ゴトン…としずんだ。', 'しかし、もう1つのふむ石は、上がったままだ…。');
-  if (heldName(run, SWITCH_WAIT[side])) return holdTalk(run);
   if (people.length >= 2) {
     await run.runSteps([...sink, ...N('（もう1つの道の奥のふむ石を、家族のだれかが、同時にふむと…？）')]);
     return;
   }
-  // 手伝いの 人だけ: 仲間は リーダーと いっしょに いる
-  if (helpers.length && run.owner.map !== earthMapId(4)) {
-    await run.runSteps([...sink, ...N(`（仲間たちは、${owner.name}と一緒にいる。\n${owner.name}が来れば、2つのふむ石を、同時にふめそうだ）`)]);
-    return;
-  }
-  if (!helpers.length) {
+  if (!helper) {
     await run.runSteps([...sink, ...N('（一人では、2つのふむ石を、同時にふめない…。\n仲間を連れてこよう。酒場や「仲間」のメニューで、仲間を集められるよ）')]);
     return;
   }
-  await askHold(run, SWITCH_WAIT[side], sink, (name) => [
-    ...S(name, '任せて。\nここで、ふむ石をおさえているよ。'),
-    ...N(`${name}は、ふむ石の上で待っている…。\n（もう1つの道の奥のふむ石を、ふみに行こう）`),
+  if (waitHere) {
+    await run.runSteps([...N(`${helper.name}が、ふむ石の上で待っている。`), ['choice', `${helper.name}に、もどってもらう？`, ['そのまま待ってもらう', 'もどってもらう'], [
+      N('（もう1つの道の奥のふむ石を、ふみに行こう）'),
+      [['unflag', SWITCH_WAIT[side]], ['sync'], ...N(`${helper.name}が、もどってきた。`)],
+    ]]]);
+    return;
+  }
+  await run.runSteps([
+    ...sink,
+    ['choice', `${helper.name}に、ここで待っていてもらう？`, ['待っていてもらう', 'やめる'], [
+      [['flag', SWITCH_WAIT[side]], ['sync'], ['sfx', 'rumble'],
+        ...S(helper.name, '任せて。\nここで、ふむ石をおさえているよ。'),
+        ...N(`${helper.name}は、ふむ石の上で待っている…。\n（もう1つの道の奥のふむ石を、ふみに行こう）`)],
+      [],
+    ]],
   ]);
 }
 const switchScript = (side) => Object.assign(() => [['call', (run) => switchCheck(run, side)]], { sameMap: true });
@@ -537,11 +543,8 @@ function gatherFinale() {
     ['objective', OBJ.gather],
   ];
 }
-const gatherCut = (x) => !x.flag(K7.gather) && GATHER.every((k) => x.flag(GATHER_FLAG(k)));
 function gatherSteps(x, key) {
   const G = GIFT[key];
-  // 全員と 話した あと、長ソラネの 場面の とちゅうで 切れた 人: だれに 話しても、その 場面から つづく
-  if (gatherCut(x)) return [...G.again, ...gatherFinale()];
   if (x.flag(GATHER_FLAG(key))) return G.again;
   const count = GATHER.filter((k) => k !== key && x.flag(GATHER_FLAG(k))).length + 1;
   return [

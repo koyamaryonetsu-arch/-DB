@@ -11,7 +11,7 @@
 import { MAPS } from '../maps/index.js';
 import { MONSTERS } from '../data/monsters.js';
 import { SCRIPTS } from '../data/story.js';
-import { C9D, C9D_LANE_MAPS, C9D_SONG_SKILL } from '../maps/c9d-flags.js';
+import { C9D_LANE_MAPS, C9D_SONG_SKILL } from '../maps/c9d-flags.js';
 import { C9A, SPICA_NAME, STAR_FORK } from '../maps/c9a-flags.js';
 import { C9C_MAP } from '../maps/c9c-flags.js';
 import {
@@ -135,7 +135,6 @@ export function stoneSteps9d(world, s, id, run = null) {
   const stone = stoneById9d(map, id);
   if (!stone) return [];
   const has = world.hasFlagFn(s);
-  if (has(stone.flag) && stone.echo === 1 && !has(C9D.door)) return SCRIPTS.c9d_open1({ flag: has }); // ひびいた あと、とびらの 前に 切れた
   if (has(stone.flag)) return N(stone.echo === 1 ? 'ひびきの石だ。\n…とびらは、もう開いている。' : 'ひびきの石だ。\n…橋は、もう、かかっている。');
   const st = laneState9d(world, s);
   const t = now(world);

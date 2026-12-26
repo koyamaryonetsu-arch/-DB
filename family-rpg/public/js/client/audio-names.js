@@ -257,47 +257,6 @@ export const TRACK_NAMES = {
   c14d_big: '大きな手',
   c14d_party: 'せーの、で',
   c14d_roll: 'わけあう日の歌（全部）',
-  // 第5部 F班: 第1章 第1幕（audio-c15a.js。この あとの 話は 出さない）
-  c15_title: '地図の外へ',
-  c15_land: 'だれも知らない大地',
-  c15_camp: '火を囲んで',
-  c15_grass: '草の海',
-  c15_shell: 'うず巻きの上へ',
-  c15_hermit: 'ガチャガチャ横歩き',
-  c15_buddy: 'よちよち、きゅう',
-  battle5: '戦い・その5',
-  // 第1章 第2幕（audio-c15b.js）
-  c15b_sea: '太鼓の鳴る方へ',
-  c15b_back: 'ゆらゆら野原',
-  c15b_boss: 'むにゃむにゃドスン',
-  // 第1章 第3幕（audio-c15c.js）
-  c15c_village: '木もれ日のあいさつ',
-  c15c_jungle: '緑のトンネル',
-  c15c_feast: 'おなかにひびく夜',
-  c15c_boss: 'いばりんぼの船',
-  // 第1章 第4幕（audio-c15d.js）
-  c15d_bone: 'ずしん、と遠くで',
-  c15d_king: '大地がほえる',
-  c15d_run: '風になる朝',
-  // 第2章 第1幕（audio-c16a.js）
-  c16a_valley: '夏と冬のかけ合い',
-  c16a_cave: 'ぽたん、ぽこん',
-  c16a_nobose: 'ふらふら、ほかほか',
-  // 第2章 第2幕・第3幕（audio-c16bc.js）
-  c16b_volcano: '赤い山の足音',
-  c16b_dorodon: '重たいせなか',
-  c16c_ice: 'すべって、ぽん',
-  c16c_mofu: '大きなおじぎ',
-  // 第2章 第4幕（audio-c16d.js）
-  c16d_forest: '光る足音',
-  c16d_hiemoe: '赤い歌、青い歌',
-  // 第3章（audio-c17ab.js・audio-c17cd.js）
-  c17a: '風が鳴らす葉',
-  c17b: 'ゆらゆら、おやすみ',
-  c17_mid: '一つ、二つ、三つ',
-  c17c: '真っ白な朝',
-  c17_boss: '同じ音を四つずつ',
-  c17_end: '地図の一番上に',
 };
 
 // 曲の 名前（heard … 聞いた 曲の { id: 場所の 名前 }）

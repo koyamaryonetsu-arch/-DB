@@ -3,7 +3,6 @@
 // → 10階 影の時計師ゼンマイ（c6_zenmai。灰色の 森が 動き出す）→ てっぺん（★5の 宝箱・ぜんまい馬）→ 塔の 外で さいごの 場面（c6_clear）
 // クリアの あと: 止まった時の間（toki_phantom。1日1回）・泉の里の リオンの 剣の けいこ（3回・1人で）・酒場の ミナモ
 // 戦いの しくみ（ゼンマイ・けいこ・時のまぼろし）と 魔物・品・ぜんまい馬は B（戦い・品）。ここでは 戦いは テストの 中で 勝たせる
-import { trapShut } from './trap-util.js';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { GameWorld } from '../public/js/shared/world/world.js';
@@ -511,7 +510,7 @@ test('ふりこの やいば（7階）: p と q は となりあわない・待�
     if (ch !== 'p' && ch !== 'q') return;
     any++;
     for (const [dx, dy] of D4) assert.notEqual(rows[y + dy]?.[x + dx], ch === 'p' ? 'q' : 'p', `(${x},${y})`);
-    const both = (xx, yy) => !trapShut(map, xx, yy, (f) => f === '@fireA') && !trapShut(map, xx, yy, (f) => f === '@fireB');
+    const both = (xx, yy) => !isBlocked(map, xx, yy, (f) => f === '@fireA') && !isBlocked(map, xx, yy, (f) => f === '@fireB');
     assert.ok(D4.some(([dx, dy]) => both(x + dx, y + dy)), `(${x},${y}): となりに 待てる ゆか`);
   }));
   assert.ok(any >= 20);
@@ -532,7 +531,7 @@ test('ふりこの やいば（7階）: p と q は となりあわない・待�
       const [x, y] = q.shift();
       for (const [dx, dy] of D4) {
         const nx = x + dx, ny = y + dy;
-        if (seen.has(`${nx},${ny}`) || trapShut(map, nx, ny, has) || map.warpAt.has(ny * map.w + nx)) continue;
+        if (seen.has(`${nx},${ny}`) || isBlocked(map, nx, ny, has) || map.warpAt.has(ny * map.w + nx)) continue;
         seen.add(`${nx},${ny}`);
         q.push([nx, ny]);
       }

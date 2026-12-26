@@ -9,7 +9,6 @@ import { MAPS } from '../maps/index.js';
 import { computeStats } from '../stats.js';
 import { partyOf } from './party.js';
 import { wagonEntries, wagonHere } from './wagon.js';
-import { heldEntry } from './hold.js';
 
 // その 人が つけている 装備の 力（perk）が あるか
 export function hasPerk(ch, perk) {
@@ -43,8 +42,6 @@ export function battleTeamChars(world, ctx) {
   const p = world.parties.get(ctx.partyId);
   const lc = p ? world.sessions.get(p.leader)?.char : null;
   if (lc) for (const e of wagonEntries(world, lc, p)) if (!out.includes(e.char)) out.push(e.char);
-  const held = heldEntry(world, p); // 石の 上で 待って いる 仲間も 数える
-  if (held && held.kind !== 'guest') out.push(held.char);
   return out;
 }
 

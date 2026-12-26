@@ -3,23 +3,16 @@
 // ・ひと・まもの・もの は ドット絵を カメラに むけて たてる（ビルボード）
 // ・カメラは ななめ うえから みおろす（うごかすのは いち だけ。むきは かわらない）
 // あるく・ぶつかる などの きまりは 2D と おなじ（Field が きめる）。ここでは かく だけ。
-import { Pale3D, SKY17, paleSky } from './c17c-pale.js';
-import { SeaShade3D } from './c15ax-shade.js'; // 第150回: 第5部の 海の 影
-import { Steps3D } from './c16d-steps.js'; // 第158回: 光る 足あと
 import { TM_STAIR_TILES, tmStairTex, tmFlagCanvas } from './tiles-tmap.js';
 import * as THREE from '../../../vendor/three.min.js';
 import { T } from '../../shared/tiles.js';
-import { effectiveTile, isBlocked } from '../../shared/maps/index.js';
+import { effectiveTile } from '../../shared/maps/index.js';
 import { pyramidLevel } from '../../shared/maps/south.js';
 import { hash2, valueNoise } from '../../shared/rng.js';
 import {
   Atlas, extraCanvas, propCanvas, PROP_TILES, leafCanvas, roofCanvas, tileArt, stormCanvas, curtainCanvas, puffCanvas, canalWaterCanvas, rubbleCanvas,
 } from './tex3d.js';
-import { tileCanvas, prepareMap } from './tiles.js';
-import { TRAPS } from '../../shared/data/traps.js';
-import { trapState, trapPose, cueCanvas, cueFrame, cueAlpha, CUE_FRAMES } from '../trap-view.js';
-import { PITCH, viewHalf } from './field-dot.js';
-import { shownPart, SEE_UNDER } from './see-through.js'; // 手前の かべに かくれる 宝箱
+import { tileCanvas } from './tiles.js';
 import { duneShape, ch4Mask, onDesert } from './tiles-ch4.js';
 // 第4章 Step 6: 砂クジラの ねどこの 砂の うず（ねどこ ぜんたいで 1まいの え）
 import { whirlCanvas } from './tiles-duna.js';
@@ -34,17 +27,6 @@ import { CASTLE_FLOOR_H } from './tiles-castle.js';
 import { CH6_FLOOR_H, ch6BlockSpec } from './tiles-ch6.js';
 import { c14bVariant, C14B_SIDES } from './tiles-c14b.js';
 import { C14C_SIDES } from './tiles-c14c.js';
-import { Herd3D } from './c15-dino.js'; // 第150回: 第5部（首長の 群れ・立って いる 物と 動く 地面・朝夕と 夜の 光）
-import { kingHere } from '../c15d-view.js';
-import { King3D } from './c15d-king.js'; // 第154回: 大あごの王
-import { C15C_WALLS } from './tiles-c15c.js';
-import { C15D_WALLS } from './tiles-c15d.js';
-import { snow3D, snowOf } from './c16a-snow.js';
-import { C16A_WALLS } from './tiles-c16a.js'; // 第156回 第5部 第2章
-import { Scene3D, AnimFloor, C15A_OUTSIDE, sceneOf, dipCanvases, inPool, landSig } from './c15-scenery.js';
-import { C15A_STAND, C15A_MOVE, isC15a } from './tiles-c15a.js';
-import { c15Light, Light3D } from './c15-light.js';
-import { Trail3D, Drift3D, HIDDEN15 } from '../c15b-view.js'; // 第151回: 草の 道・流れる けしき
 import { c14dVariant, C14D_SIDES } from './tiles-c14d.js';
 import { TROUGH, CANAL_CTX, CANAL_SUN, canalVariant, canalMask, canalFlow, damVertical } from './tiles-canal.js';
 import { fogSeaCanvases, FOG_PAD, FLOW_TILES, FLOW_SPEED } from './fog-sea.js';
@@ -57,13 +39,13 @@ import { buildRoom, roomHides } from './room-casino.js';
 import { stairCuts, chainCanvas3d, CHAIN_GHOST, CHAIN_STRETCH } from './mark3d.js';
 
 const placeVariant = (id, x, y, v) => c14dVariant(id, x, y, c14bVariant(id, x, y, v)); // 場所で きめる 絵（食卓の ごちそう・大皿の もよう）
+const PITCH = 55 * Math.PI / 180;
 const SIN = Math.sin(PITCH), COS = Math.cos(PITCH);
 const UP = new THREE.Vector3(0, COS, -SIN); // カメラの うえ（たてた え の うえむき）
 const BACK = new THREE.Vector3(0, SIN, COS); // みている ところ → カメラ
 const FOV = 35;
 const WATER_Y = -0.32;
 const WALL_H = 1.25;
-const BLEND_IN_OPAQUE = 5; // THREE.CustomBlending（ふつうの まぜ方。transparent に しないので、人より 先に かける）
 const PULL = 0.8; // たてた え を カメラの ほうへ ちかづける（かべに めりこまない ように）
 
 const FLOOR = 1, WATER = 2, BLOCK = 3;
@@ -197,7 +179,6 @@ const flipCache = new WeakMap();
 const LINEAR = 1006; // THREE.LinearFilter
 const GREATER_DEPTH = 6; // THREE.GreaterDepth: うしろに かくれた ところ だけ かく
 
-let SKY17C = null;
 export class Field3D {
   static supported() {
     try {
@@ -255,7 +236,7 @@ export class Field3D {
     if (this.renderer.getPixelRatio() !== ratio) this.renderer.setPixelRatio(ratio);
     this.renderer.setSize(w, h);
     this.camera.aspect = w / h;
-    const halfV = viewHalf(w, h);
+    const halfV = Math.max((12 / 2) / this.camera.aspect, (14 * SIN) / 2);
     this.field.heroes.setDotPx((h / (2 * halfV)) * ratio / 16);
     this.dist = halfV / Math.tan((FOV / 2) * Math.PI / 180);
     this.camera.updateProjectionMatrix();
@@ -337,9 +318,7 @@ export class Field3D {
     const { w, h } = map;
     const dungeon = map.kind === 'dungeon';
     this.dark = !!map.dark;
-    const c15 = prepareMap(map).under ? map._render : null; // 第150回: 第5部の 地面（立って いる 物の 下は まわりの 地面。物は Scene3D）
-    const idRaw = (x, y) => (x < 0 || y < 0 || x >= w || y >= h ? -1 : (map.gates.length ? effectiveTile(map, x, y, gate) : map.tiles[y * w + x]));
-    const idAt = c15 ? (x, y) => { const id = idRaw(x, y); return C15A_STAND.has(id) ? c15.under[y * w + x] : id; } : idRaw;
+    const idAt = (x, y) => (x < 0 || y < 0 || x >= w || y >= h ? -1 : (map.gates.length ? effectiveTile(map, x, y, gate) : map.tiles[y * w + x]));
     const specs = new Map();
     const rawSpec = (x, y) => canalSpec(wellRim(blockSpec(idAt(x, y), x, y), x, y), x, y);
     // 第78回: 階段の 手前（南）の 高い かべは ひくく（水門などの とびらの かべは そのまま）
@@ -350,11 +329,10 @@ export class Field3D {
       const s = rawSpec(x, y);
       return s && !s.gate ? s.h : null;
     }));
-    const shellTop = (s, x, y) => { if (c15 && s && C16A_WALLS.has(idAt(x, y))) { const id = idAt(x, y), v = c15.variant[y * w + x], sd = ['t', id, v, 18]; return { ...s, top: ['t', id, v, 128 | c15.mask[y * w + x]], side: sd, south: sd }; } if (c15 && s && (C15D_WALLS.has(idAt(x, y)) || C15C_WALLS.has(idAt(x, y)))) return { ...s, top: ['t', idAt(x, y), c15.variant[y * w + x], 128 | c15.mask[y * w + x]] }; if (!c15 || !s || idAt(x, y) !== T.C15A_SWALL) return s; const v = c15.variant[y * w + x], sd = ['t', T.C15A_SWALL, v & 3, 18]; return { ...s, top: ['t', T.C15A_SWALL, v, 128 | c15.mask[y * w + x]], side: sd, south: sd }; }; // 貝の かべの 上の 面は 場所の もよう
     const spec = (x, y) => {
       const k = y * w + x;
       if (!specs.has(k)) {
-        const s = shellTop(rawSpec(x, y), x, y), cuts = cutsOf();
+        const s = rawSpec(x, y), cuts = cutsOf();
         specs.set(k, s && cuts.has(k) ? { ...s, h: Math.min(s.h, cuts.get(k)) } : s);
       }
       return specs.get(k);
@@ -404,7 +382,7 @@ export class Field3D {
     };
     this.topH = topH;
 
-    const atlas = new Atlas(c15 ? 1024 : 512), anim = c15 && new AnimFloor();
+    const atlas = new Atlas(512);
     const uvOf = (key) => {
       const [kind, a, b, c] = key;
       const name = kind === 't' ? `t:${a}:${b}:${c}` : `x:${a}:${b}`;
@@ -439,7 +417,6 @@ export class Field3D {
         default:
           break;
       }
-      if (c15 && isC15a(id)) return ['t', id, c15.variant[y * w + x], c15.mask[y * w + x]];
       if (PROP_TILES.has(id) || TREE_TILES.has(id)) return groundKey(x, y);
       // 地下水路の まわりの かいだん・がれき・ボスの ゆかは 水路の え（mask の CANAL_CTX）
       const cm = canalMask(id, idAt, x, y);
@@ -483,11 +460,10 @@ export class Field3D {
     for (let y = 0; y < h; y++) {
       for (let x = 0; x < w; x++) {
         const id = idAt(x, y);
-        if (id === T.VOID || (map.drift && HIDDEN15.has(id)) || id === T.C15B_BELOW) continue;
+        if (id === T.VOID) continue;
         const kind = kindOf(id);
         const g = chunks[Math.floor(y / CH) * cw + Math.floor(x / CH)];
         const hh = topH(x, y);
-        if (c15 && C15A_MOVE.has(id)) { anim.add(x, y, id, c15.variant[y * w + x], c15.mask[y * w + x]); continue; } // 海・川・水たまり
         if (id === T.WHIRLPOOL) {
           // 嵐の うず（水の たかさに うずの え を はる）
           const wy = WATER_Y + 0.01;
@@ -631,13 +607,8 @@ export class Field3D {
       if (!TIMED_FLAGS.has(fl)) continue;
       const c = propCanvas(g.levels[0][1]);
       if (!c) continue;
-      if (!timedGeos.has(fl)) timedGeos.set(fl, { geo: newGeo(), cue: newGeo(), back: newGeo(), backCue: newGeo(), tr: TRAPS[g.levels[0][1]] });
-      const tg = timedGeos.get(fl), h = (FLOOR_H[g.closed] || 0) + 0.03;
-      // 手前が かべの 通路: かべに かくれた わなと 合図も すけて 見える（back）
-      for (const [pg, qg] of isBlocked(map, g.x, g.y + 1, gate) ? [[tg.geo, tg.cue], [tg.back, tg.backCue]] : [[tg.geo, tg.cue]]) {
-        this.addProp(pg, map.theme ? themedCanvas(c, map.theme, partOfProp(g.levels[0][1], map.theme)) : c, g.x + 0.5, g.y + 0.78, g.levels[0][1]);
-        quad(qg, [g.x, h, g.y], [g.x, h, g.y + 1], [g.x + 1, h, g.y + 1], [g.x + 1, h, g.y], { u0: 0, u1: 1, v0: 0, v1: 1 }, 1); // 出る 前の 合図（ゆか）
-      }
+      if (!timedGeos.has(fl)) timedGeos.set(fl, newGeo());
+      this.addProp(timedGeos.get(fl), map.theme ? themedCanvas(c, map.theme, partOfProp(g.levels[0][1], map.theme)) : c, g.x + 0.5, g.y + 0.78, g.levels[0][1]);
     }
     this.timedProps = [];
     // もの（たてた え）
@@ -646,24 +617,10 @@ export class Field3D {
       materials.push(pm);
       if (props.pos.length) group.add(new THREE.Mesh(toGeometry(props), pm));
       for (const [fl, tg] of timedGeos) {
-        const mesh = new THREE.Mesh(toGeometry(tg.geo), pm);
+        const mesh = new THREE.Mesh(toGeometry(tg), pm);
         mesh.visible = f.gateFlag(fl);
         group.add(mesh);
-        const frames = Array.from({ length: CUE_FRAMES }, (_, i) => this.tex(cueCanvas(tg.tr?.kind || 'fire', i)));
-        const cm = new THREE.MeshBasicMaterial({ map: frames[0], transparent: true, depthWrite: false });
-        materials.push(cm);
-        const cue = new THREE.Mesh(toGeometry(tg.cue), cm);
-        cue.visible = false;
-        group.add(cue);
-        const tp = { mesh, flag: fl, cue, frames, tr: tg.tr };
-        this.timedProps.push(tp);
-        if (!tg.back.pos.length) continue;
-        const ghost = { transparent: true, depthWrite: false, depthFunc: GREATER_DEPTH, side: THREE.DoubleSide, fog: false };
-        const bm = new THREE.MeshBasicMaterial({ map: pm.map, alphaTest: 0.5, opacity: 0.6, ...ghost }), bc = new THREE.MeshBasicMaterial({ map: frames[0], ...ghost });
-        materials.push(bm, bc);
-        tp.back = new THREE.Mesh(toGeometry(tg.back), bm);
-        tp.backCue = new THREE.Mesh(toGeometry(tg.backCue), bc);
-        for (const o of [tp.back, tp.backCue]) { o.visible = false; o.renderOrder = 9; group.add(o); }
+        this.timedProps.push({ mesh, flag: fl });
       }
     }
     this.propAtlas = null;
@@ -909,7 +866,7 @@ export class Field3D {
       this.waterMat = wm;
     } else this.waterMat = null;
     // マップの そとの うみ（フィールドだけ。雪の 地方は 雪の 野原）
-    if ((!dungeon || C15A_OUTSIDE[map.outside]) && !map.drift && !map.far15) { // 第5部: 塔の てっぺんは 空
+    if (!dungeon) {
       const sea = newGeo();
       const M = 90;
       const snowy = map.outside === 'snow';
@@ -919,10 +876,9 @@ export class Field3D {
       const cloudy = map.outside === 'cloud';
       // 第146回 A班: 草の 野原（50年前の 村 … 谷が 霧に とじる 前）
       const grassy = map.outside === 'grass';
-      const oy = outsideY(map), out15 = C15A_OUTSIDE[map.outside];
-      quad(sea, [-M, oy, -M], [-M, oy, h + M], [w + M, oy, h + M], [w + M, oy, -M], { u0: -M, u1: w + M, v0: -h - M, v1: M }, snowy || grassy ? 0.86 : sandy ? 0.8 : cloudy ? CLOUD_OUTSIDE.light : out15 ? out15.light : 0.62);
-      const seaTex = new THREE.CanvasTexture(out15 ? outsideTile(out15) : tileCanvas(snowy ? T.SNOW : sandy ? T.SAND_SEA : cloudy ? CLOUD_OUTSIDE.tile : grassy ? map.ground || T.GRASS : T.DEEP, 0, 0, 0));
-      if (out15?.big) seaTex.repeat.set(1 / out15.big, 1 / out15.big); // 4×4マスで つながる もよう
+      const oy = outsideY(map);
+      quad(sea, [-M, oy, -M], [-M, oy, h + M], [w + M, oy, h + M], [w + M, oy, -M], { u0: -M, u1: w + M, v0: -h - M, v1: M }, snowy || grassy ? 0.86 : sandy ? 0.8 : cloudy ? CLOUD_OUTSIDE.light : 0.62);
+      const seaTex = new THREE.CanvasTexture(tileCanvas(snowy ? T.SNOW : sandy ? T.SAND_SEA : cloudy ? CLOUD_OUTSIDE.tile : grassy ? map.ground || T.GRASS : T.DEEP, 0, 0, 0));
       seaTex.magFilter = THREE.NearestFilter;
       seaTex.minFilter = THREE.NearestFilter;
       seaTex.generateMipmaps = false;
@@ -933,11 +889,6 @@ export class Field3D {
       group.add(new THREE.Mesh(toGeometry(sea), sm));
     }
     this.fogFlow = map.fogSea ? this.buildFogSea(map, group, materials, liquidFrames) : null; // 第140回 A班: 谷の 霧の海
-    this.animFloor = c15 ? anim : null;
-    if (c15) { const am = anim.mesh(THREE, materials); if (am) group.add(am); }
-    if (sceneOf(f)) (this.scene3 || (this.scene3 = new Scene3D(THREE, UP, PULL))).build(f, group, materials, tall);
-    else this.scene3?.dispose();
-    (this.drift3 || (this.drift3 = new Drift3D(THREE))).build(f, group, materials); // 第151回: 首長の 背中・高い 岩の 下
     this.room = buildRoom(map, UP);
     if (this.room) group.add(this.room.group);
     this.scene.add(group);
@@ -1047,25 +998,13 @@ export class Field3D {
     this.hold = 0;
     this.time += dt;
     // levels の ある とびら（第4章 Step 7 の 水の 高さ）は、どの フラグも 見る。時間で かわる 炎の 柱（TIMED_FLAGS）は 見ない
-    const sig = m.gates.map((g) => (g.tm ? `t${g.x},${g.y},${g.open}` : g.levels ? g.levels.map(([fl]) => (!TIMED_FLAGS.has(fl) && f.gateFlag(fl) ? 1 : 0)).join('') : f.gateFlag(g.flag) ? 1 : 0)).join('') + landSig(f);
+    const sig = m.gates.map((g) => (g.tm ? `t${g.x},${g.y},${g.open}` : g.levels ? g.levels.map(([fl]) => (!TIMED_FLAGS.has(fl) && f.gateFlag(fl) ? 1 : 0)).join('') : f.gateFlag(g.flag) ? 1 : 0)).join('');
     if (this.mapId !== f.mapId || sig !== this.gateSig) {
       this.gateSig = sig;
       this.build(m);
       this.snap = true;
     }
-    // 時間の わな: 出る 前の 合図・出て くる 所・引っこむ 所（client/trap-view.js）
-    for (const t of this.timedProps || []) {
-      if (!t.tr || !f.game.sky) { t.mesh.visible = f.gateFlag(t.flag); continue; }
-      const st = trapState(f.game.sky.frac(), t.flag), now = performance.now(), p = trapPose(t.tr, st, now);
-      t.mesh.visible = p.show;
-      t.mesh.position.copy(UP).multiplyScalar(p.up);
-      t.mesh.position.x = p.x;
-      for (const q of t.backCue ? [t.cue, t.backCue] : [t.cue]) {
-        q.visible = st.cue > 0;
-        if (st.cue > 0) { q.material.map = t.frames[cueFrame(now)]; q.material.opacity = cueAlpha(st.cue, now); q.position.x = Math.sin(now / 18) * 0.03; }
-      }
-      if (t.back) t.back.visible = p.show && Math.abs(p.up) < 0.02;
-    }
+    for (const t of this.timedProps || []) t.mesh.visible = f.gateFlag(t.flag);
     // カメラ
     const me = f.viewAt ? f.viewAt() : f.lookAt || f.me; // だいほんの ['look', x, y] の 間は その 場所を 見る
     const tx = Math.max(3, Math.min(m.w - 3, me.x));
@@ -1081,7 +1020,7 @@ export class Field3D {
     }
     const cam = this.camera;
     // 大鳥で とんでいる ときは カメラを すこし 高く（とおくまで 見える）
-    const zoom = f.game.sky?.flying ? 1.35 : f.wide10a && f.map?.c15 ? 1.6 : f.zoom15 || 1; // 第150回: 首長の 顔まで 入るように 引く
+    const zoom = f.game.sky?.flying ? 1.35 : 1;
     this.zoom = (this.zoom || 1) + (zoom - (this.zoom || 1)) * Math.min(1, dt / 400);
     cam.position.copy(this.target).addScaledVector(BACK, this.dist * this.zoom);
     if (this.scene.fog && !this.dark) {
@@ -1096,7 +1035,6 @@ export class Field3D {
       this.scene.fog.near = this.dist * this.zoom + fn.near;
       this.scene.fog.far = this.dist * this.zoom + fn.far;
       this.scene.fog.color.copy(fn.color);
-      if (f.pale17s) this.scene.fog.color.lerp(SKY17C || (SKY17C = new THREE.Color(SKY17)), 0.9 * paleSky(f, dt)); // 第159回: 白い 空の 下
     }
     if (f.shakeT > 0) {
       cam.position.x += (Math.random() - 0.5) * 0.35;
@@ -1141,24 +1079,9 @@ export class Field3D {
       if (st.puff.map !== pf) st.puff.map = pf;
       for (const c of st.curtains) c.tex.offset.x = -((this.time / 1000) * c.speed) % 1;
     }
-    if (this.shade3 || SeaShade3D.need(f)) (this.shade3 || (this.shade3 = new SeaShade3D(THREE, this.scene))).update(f); // 第150回: 船の 下を 通る 影
-    if (this.steps3 || Steps3D.need(f)) (this.steps3 || (this.steps3 = new Steps3D(THREE, this.scene))).update(f, (x, y) => this.floorAt(x, y)); // 第158回: 光る 足あと
     // 第143回: 水たまり・雨の 波紋（render/sky-3d.js）
     if (f.skyFx) (this.sky3 || (this.sky3 = new Sky3D(this.scene))).update(this, f.skyFx);
-    if (m.herd) (this.herd3 || (this.herd3 = new Herd3D(THREE, this.scene, UP))).update(f, cam, PULL, SIN);
-    else this.herd3?.clear();
-    if (kingHere(f) || this.king3) (this.king3 || (this.king3 = new King3D(THREE, this.scene, UP))).update(f, cam, PULL, SIN);
-    else this.king3?.clear();
-    this.animFloor?.update(this.time);
-    if (m.trail || this.trail3) (this.trail3 || (this.trail3 = new Trail3D(THREE))).update(f, this.scene); // 第151回: かき分けた 道
-    this.drift3?.update(f);
-    if (m.c15) (this.pale3 || (this.pale3 = new Pale3D(THREE))).update(f, this); // 第159回: 番号の 大地（地面と 物の 色を ぬく）
-    if (sceneOf(f)) this.scene3?.update(f, dt);
     this.updateSprites();
-    {
-      const c = c15Light(f);
-      if (c || this.light3) (this.light3 || (this.light3 = new Light3D(THREE, this.scene))).update(f, this, c, c ? f.c15Lamps((x, y, up) => { const p = this.project(x, y, up), q = this.project(x + 1, y, up); return { x: p.x, y: p.y, k: Math.abs(q.x - p.x) }; }) : []);
-    }
     const fresh = this.field.heroes.takeFresh();
     if (fresh) this.renderer.initTexture(this.heroTex(fresh));
     this.renderer.render(this.scene, cam);
@@ -1194,17 +1117,12 @@ export class Field3D {
       const map = this.tex(canvas);
       const mat = sp.material;
       if (mat.map !== map) mat.map = map;
-      if (f.snowMem || mat.userData.snow16) snow3D(mat, canvas, f.snowMem ? snowOf(f, e.key) : null); // 第156回
       const alpha = e.alpha ?? 1;
       if ((alpha < 1) !== mat.transparent) {
         mat.transparent = alpha < 1;
         mat.needsUpdate = true;
       }
       mat.opacity = alpha;
-      if (!e.faint) sp.renderOrder = e.see || alpha < 1 ? 0 : 2; // すけて 見える 宝箱（1）の 上に、手前の 人を かく
-      // うすい 絵（切れて いる 家族・向こうが 見える 相棒など。field.js の paleOf・2D と おなじ こさ）: 0.5 より うすい 絵は alphaTest で まるごと 消えるので、その 絵だけ さかいを 下げる（第158回）
-      const cutA = e.faint ? 0.5 * alpha : 0.5;
-      if (mat.alphaTest !== cutA) { mat.alphaTest = cutA; mat.depthWrite = !e.faint; if (e.faint) sp.renderOrder = 1; } // renderOrder … 足もとの 影を 絵の 上に かさねない
       const k = e.scale || 1;
       // こまかい え（res 4 など）も 見た目の 大きさは おなじ
       const lw = canvas.width / (canvas.res || 1), lh = canvas.height / (canvas.res || 1);
@@ -1218,8 +1136,7 @@ export class Field3D {
       sp.visible = true;
       if (e.shadow !== false) shadowAt(e.x, e.y, e.shadowScale || 1);
       // じぶん・なかまは かべや やまの うしろでも シルエットで みえる
-      const hid = this.tall?.some(([x, y, w, h]) => Math.abs(e.x - x) < w && e.y < y && e.y > y - h) || (this.herd3?.list?.length && this.herd3.covers(e.x, e.y)) || (this.king3?.list?.length && this.king3.covers(e.x, e.y));
-      const ghost = f.map._render?.under ? (hid ? '#16243c' : null) : e.ghost || (hid ? '#fff2c8' : null); // 第5部は どの 人も 1色の こい 影（草の 中では 出さない）
+      const ghost = e.ghost || (this.tall?.some(([x, y, w, h]) => Math.abs(e.x - x) < w && e.y < y && e.y > y - h) ? '#fff2c8' : null);
       if (ghost) {
         const gk = 'g:' + e.key;
         used.add(gk);
@@ -1233,25 +1150,10 @@ export class Field3D {
         }
         // おなじ テクスチャを 1色に ぬる（絵の うつしは つくらない）
         if (gs.material.map !== map) gs.material.map = map;
-        if (gs.tone !== ghost) { if (gs.tone) flatColor(gs.material, ghost); gs.tone = ghost; }
         gs.scale.copy(sp.scale);
         gs.center.copy(sp.center);
         gs.position.copy(sp.position);
         gs.visible = true;
-      }
-      if (e.see && this.behindWall(e)) { // 宝箱（と、塔の かげの 王さま）: かくれた 所を、絵の まま すかして 見せる
-        const vk = 'v:' + e.key;
-        used.add(vk);
-        let vs = this.sprites.get(vk);
-        if (!vs) {
-          vs = new THREE.Sprite(new THREE.SpriteMaterial({ alphaTest: 0.15, transparent: false, blending: BLEND_IN_OPAQUE, depthWrite: false, depthFunc: GREATER_DEPTH, fog: true })); // fog … 暗い 洞窟・かすみの 遠くでは、もとの 絵と 同じに 見えなく する
-          vs.renderOrder = 1; // 地形の 後・人（2）の 前 ＝ 手前に 立つ 人の 上には 出さない
-          this.sprites.set(vk, vs);
-          this.scene.add(vs);
-        }
-        if (vs.material.map !== map) vs.material.map = map;
-        vs.material.opacity = 0.9 * alpha;
-        vs.scale.copy(sp.scale); vs.center.copy(sp.center); vs.position.copy(sp.position); vs.visible = true;
       }
     }
     for (const [key, sp] of this.sprites) {
@@ -1260,16 +1162,6 @@ export class Field3D {
     for (const [key, q] of this.lays || []) if (!used.has(key)) { this.scene.remove(q); q.material.dispose(); this.lays.delete(key); }
     this.shadows.count = ns;
     this.shadows.instanceMatrix.needsUpdate = true;
-  }
-
-  // すぐ 手前の 高い 物に、半分より 多く かくれるか（topH は 地形を 作りなおすと かわる → その 時に 計算しなおす）
-  behindWall(e) {
-    if (!this.topH) return false;
-    if (this.seeOf !== this.topH) { this.seeOf = this.topH; this.seeMemo = new Map(); }
-    const k = Math.floor(e.y) * 4096 + Math.floor(e.x);
-    let v = this.seeMemo.get(k);
-    if (v === undefined) { v = shownPart(this.topH, Math.floor(e.x), Math.floor(e.y)) < SEE_UNDER; this.seeMemo.set(k, v); }
-    return v;
   }
 
   // じぶんが いない たてものの なかの ひとは やねで かくれる
@@ -1404,15 +1296,8 @@ function subUv(uv, fx0, fx1, fz0, fz1) {
 // 第82回: ▲▼ の 目じるしを やめた かわりに、段の てまえの ふちを すこし 明るく・下りの 穴に 明るい 石の ふち（ひかえめ）
 export const STAIR_N = 3, STAIR_UP_H = 0.56, STAIR_DOWN_D = 0.5;
 export const STAIR_EDGE = { lit: 1.3, rim: 0.05, rimLit: 1.35 }; // 段の てまえの ふちの 明るさ・穴の ふちの はば と 明るさ
-// 第5部の 地図の 外（big … 4×4マスで つながる もようを 1まいに）
-function outsideTile(o) {
-  if (!o.big) return tileCanvas(o.tile, o.v, 0, o.m || 0);
-  const c = document.createElement('canvas'), n = o.big; c.width = c.height = n * 16; const g = c.getContext('2d');
-  for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) g.drawImage(tileCanvas(o.tile, ((y & 3) << 2) | (x & 3) | (o.pick ? o.pick(x >> 2, y >> 2) << 4 : 0), 0, o.m || 0), x * 16, y * 16); // pick … 4×4マスごとに 何番めの 絵か（第159回 鉄の森）
-  return c;
-}
 // フィールドの 下に しいて ある「そとの 海」の 高さ
-const outsideY = (map) => (C15A_OUTSIDE[map.outside] ? C15A_OUTSIDE[map.outside].y : map.outside === 'snow' || map.outside === 'grass' ? -0.05 : map.outside === 'sand' ? LIQUID_TILES[T.SAND_SEA].y - 0.03 : map.outside === 'cloud' ? CLOUD_OUTSIDE.y : WATER_Y - 0.03);
+const outsideY = (map) => (map.outside === 'snow' || map.outside === 'grass' ? -0.05 : map.outside === 'sand' ? LIQUID_TILES[T.SAND_SEA].y - 0.03 : map.outside === 'cloud' ? CLOUD_OUTSIDE.y : WATER_Y - 0.03);
 // 第142回 T: フィールドの 下り階段の 穴の 深さ。下に しいて ある 海より 浅く する（前は 穴の 中に 青い 海が 見えて いた）
 const holeDepth = (map, hh, dungeon) => (dungeon ? STAIR_DOWN_D : Math.max(0.04, Math.min(STAIR_DOWN_D, hh - outsideY(map) - 0.03)));
 

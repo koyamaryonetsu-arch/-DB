@@ -20,7 +20,7 @@ import { sdRecordOf, SD_OPEN_FLAG, SD_GUARD_EVERY } from '../data/secret.js';
 import { phantomBook } from '../data/phantom.js';
 import { JOBS, JOB_MAX_LEVEL } from '../data/jobs.js';
 import { TRIALS, trialJob, trialsCleared, trialState } from '../data/job-trials.js';
-import { bestiaryCounted } from '../data/companions.js';
+import { bestiaryOrder } from '../data/companions.js';
 import { MONSTERS } from '../data/monsters.js';
 import { medalsFound, medalsGiven, medalsHeld, nextMedalReward } from '../data/casino.js';
 import { ITEMS } from '../data/items.js';
@@ -52,20 +52,6 @@ import { C14A, C14_CHAPTER_TITLE, C14A_ACT_TITLE } from '../maps/c14a-flags.js';
 import { C14B, C14B_ACT_TITLE } from '../maps/c14b-flags.js';
 import { C14C, C14C_ACT_TITLE } from '../maps/c14c-flags.js'; // 第147回 A役
 import { C14D, C14D_ACT_TITLE } from '../maps/c14d-flags.js'; // 第148回 A役
-// 第150回: 第5部 第1章（maps/c15a-flags.js）
-import { C15A, C15_CHAPTER_TITLE, C15A_ACT_TITLE } from '../maps/c15a-flags.js';
-import { C15B, C15B_ACT_TITLE, PART5_C15B_OPEN } from '../maps/c15b-flags.js';
-import { C15C, C15C_ACT_TITLE, PART5_C15C_OPEN } from '../maps/c15c-flags.js';
-import { C15D, C15D_ACT_TITLE, PART5_C15D_OPEN } from '../maps/c15d-flags.js';
-// 第5部 第2章・第3章（開いた 幕だけ）
-import { C16A, C16A_ACT_TITLE, PART5_C16A_OPEN } from '../maps/c16a-flags.js';
-import { C16B, C16B_ACT_TITLE, PART5_C16B_OPEN } from '../maps/c16b-flags.js';
-import { C16C, C16C_ACT_TITLE, PART5_C16C_OPEN } from '../maps/c16c-flags.js';
-import { C16D, C16D_ACT_TITLE, PART5_C16D_OPEN } from '../maps/c16d-flags.js';
-import { C17A, C17A_ACT_TITLE, PART5_C17A_OPEN } from '../maps/c17a-flags.js';
-import { C17B, C17B_ACT_TITLE, PART5_C17B_OPEN } from '../maps/c17b-flags.js';
-import { C17C, C17C_ACT_TITLE, PART5_C17C_OPEN } from '../maps/c17c-flags.js';
-import { C17D, C17D_ACT_TITLE, PART5_C17D_OPEN } from '../maps/c17d-flags.js';
 
 const flagFn = (c) => (k) => !!c?.flags?.[k];
 const npcWhere = (id) => whereName({ npc: id }) || '';
@@ -183,47 +169,14 @@ export const CHAPTERS = [
       { n: 4, start: C14D.start, title: C14D_ACT_TITLE, seen: C14D.start, clear: C14D.act4 }, // 第148回 A役
     ],
   },
-  {
-    // 第150回: 第5部「名もない大地」第1章（中の 番号は 15。表示は chapterLabel で「第1章」）。第2章 ＝ 16・第3章 ＝ 17
-    //   まつりの 村で 大きな 葉を 見て 題の 画面を 見た あと（c15a_start。幕が 開くまでは だれも 持たない）
-    n: 15, part: 5, start: C15A.start, clear: PART5_C15D_OPEN ? C15D.clear : null, title: C15_CHAPTER_TITLE,
-    acts: [
-      { n: 1, start: C15A.start, title: C15A_ACT_TITLE, seen: C15A.start, clear: C15A.act1 },
-      ...(PART5_C15B_OPEN ? [{ n: 2, start: C15B.start, title: C15B_ACT_TITLE, seen: C15B.start, clear: C15B.act2 }] : []), // 第154回: 開いた 幕だけ
-      ...(PART5_C15C_OPEN ? [{ n: 3, start: C15C.start, title: C15C_ACT_TITLE, seen: C15C.start, clear: C15C.act3 }] : []),
-      ...(PART5_C15D_OPEN ? [{ n: 4, start: C15D.start, title: C15D_ACT_TITLE, seen: C15D.start, clear: C15D.act4 }] : []),
-    ],
-  },
-  ...(PART5_C16A_OPEN ? [{
-    // 第2章（中の 番号は 16）。第2・3幕は すきな じゅんの 山（anyOrder: 始めて いて まだ クリアして いない 山）
-    n: 16, part: 5, start: C16A.start, clear: PART5_C16D_OPEN ? C16D.act4 : null, title: '燃える氷', anyOrder: true,
-    acts: [
-      ...(PART5_C16A_OPEN ? [{ n: 1, start: C16A.start, title: C16A_ACT_TITLE, seen: C16A.start, clear: C16A.act1 }] : []),
-      ...(PART5_C16B_OPEN ? [{ n: 2, start: C16B.start, title: C16B_ACT_TITLE, seen: C16B.start, clear: C16B.act2 }] : []),
-      ...(PART5_C16C_OPEN ? [{ n: 3, start: C16C.start, title: C16C_ACT_TITLE, seen: C16C.start, clear: C16C.act3 }] : []),
-      ...(PART5_C16D_OPEN ? [{ n: 4, start: C16D.start, title: C16D_ACT_TITLE, seen: C16D.start, clear: C16D.act4, chapterClear: true }] : []),
-    ],
-  }] : []),
-  ...(PART5_C17A_OPEN ? [{
-    // 第3章（中の 番号は 17）
-    n: 17, part: 5, start: C17A.start, clear: PART5_C17D_OPEN ? C17D.clear : null, title: '落ちてきた星',
-    acts: [
-      ...(PART5_C17A_OPEN ? [{ n: 1, start: C17A.start, title: C17A_ACT_TITLE, seen: C17A.start, clear: C17A.act1 }] : []),
-      ...(PART5_C17B_OPEN ? [{ n: 2, start: C17B.start, title: C17B_ACT_TITLE, seen: C17B.start, clear: C17B.act2 }] : []),
-      ...(PART5_C17C_OPEN ? [{ n: 3, start: C17C.start, title: C17C_ACT_TITLE, seen: C17C.start, clear: C17C.act3 }] : []),
-      ...(PART5_C17D_OPEN ? [{ n: 4, start: C17D.start, title: C17D_ACT_TITLE, seen: C17D.start, clear: C17D.clear, chapterClear: true }] : []),
-    ],
-  }] : []),
 ];
-const PART_NAMES = { 1: '第1部', 2: '第2部', 3: '第3部', 4: '第4部', 5: '第5部' };
+const PART_NAMES = { 1: '第1部', 2: '第2部', 3: '第3部', 4: '第4部' };
 // 部の はじめの 章の 中の 番号（第3部から 部の 中の 番号で 出す。第1・2部は 通しの 番号「第8章」の まま）
 //   第120回 Z班: 第4部（c12〜。第1章 ＝ 12・第2章 ＝ 13・第3章 ＝ 14）
-//   第150回: 第5部（c15〜）
-const PART_FIRST_CHAPTER = { 3: 9, 4: 12, 5: 15 };
+const PART_FIRST_CHAPTER = { 3: 9, 4: 12 };
 export function partOfChapter(n) {
   const p = CHAPTERS.find((C) => C.n === n)?.part;
   if (p) return p;
-  if (n >= PART_FIRST_CHAPTER[5]) return 5;
   if (n >= PART_FIRST_CHAPTER[4]) return 4;
   return n >= PART_FIRST_CHAPTER[3] ? 3 : 0;
 }
@@ -426,7 +379,7 @@ function limitTrack() {
 
 // 魔物ずかん（メニューの 図鑑と おなじ 数え方）・仲間・配合
 function zukanTrack(c) {
-  const order = bestiaryCounted(MONSTERS);
+  const order = bestiaryOrder(MONSTERS);
   const bs = c?.bestiary || {};
   const kills = c?.kills || {};
   let seen = 0, friend = 0, bred = 0;

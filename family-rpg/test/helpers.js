@@ -59,16 +59,8 @@ export class Bot {
         if (!m.spectator) {
           const last = m.steps[m.steps.length - 1];
           // 第120回 A班: 文字を 入れる まど（askText）は this.text（ない 時は 何も 入れない）
-          let choice = last && last[0] === 'choice' ? this.choice : last && last[0] === 'askText' ? (this.text ?? '') : undefined;
-          // 第150回: 名前をつける（nameLand）は this.landText（文字か、かぎ → 文字の 関数。ない 時は '' ＝ 1つめの 案）。聞かれた 物は this.asked に
-          if (last && last[0] === 'nameLand') {
-            (this.asked ||= []).push([last[1], last[2]]);
-            const t = this.landText;
-            choice = (typeof t === 'function' ? t(last[1], last[2]) : t) ?? '';
-          }
-          // 第159回: みんなで 答える（together）: 名前の 案は landText・1つに 決めるのは this.landPick（ない 時は 1つめ）
-          if (last && last[0] === 'together') { const t = this.landText; choice = last[1].kind === 'land' ? (typeof t === 'function' ? t(last[1].key, {}) : t) ?? '' : last[1].kind === 'pick' ? this.landPick || 0 : 1; }
-          this.queue.push(() => this.world.handle(this.s, { t: 'ack', runId: m.runId, n: this.oldAck ? undefined : m.n, choice }, this.conn));
+          const choice = last && last[0] === 'choice' ? this.choice : last && last[0] === 'askText' ? (this.text ?? '') : undefined;
+          this.queue.push(() => this.world.handle(this.s, { t: 'ack', runId: m.runId, choice }, this.conn));
         }
         break;
       }

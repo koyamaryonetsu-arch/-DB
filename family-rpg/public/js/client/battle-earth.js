@@ -140,7 +140,7 @@ export function earthPresent(scene, ev, fx, anim, actor) {
     scene.banner('合体技の構えを、くずした！', 'combo');
   }
   if (ev.n1Torn) scene.banner('合体技の手が、ひきはなされた…！', 'danger');
-  if (ev.n1Trap && ev.n1Trap.kind !== 'alone' && ev.n1Trap.kind !== 'c17claw') { // c17claw … ツマミーア（自分の 知らせ「名前をよんで、助けよう！」が 出る。第159回）
+  if (ev.n1Trap && ev.n1Trap.kind !== 'alone') {
     g.audio.sfx('warn');
     if (ev.n1Trap.kind !== 'swallow') scene.shake(420, 4);
     scene.banner(`！${nameOf(ev.n1Trap.who)}が${ev.n1Trap.kind === 'swallow' ? '飲み込まれた' : '地割れに落ちた'}！「手を伸ばす」で助けよう`, 'danger');

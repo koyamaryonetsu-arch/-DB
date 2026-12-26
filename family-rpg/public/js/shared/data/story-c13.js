@@ -82,7 +82,7 @@ export function ch13Tables(list = C13_KINGDOMS, dOpen = PART4_C13D_OPEN, open14 
   for (const k of ks) {
     const T = KINGDOM_TABLES[k.key];
     if (!T) continue;
-    for (const [f, text] of T.progress) progress.push([Object.assign((c) => !!c.flags?.[f] && !c.flags?.[k.clear], { road: k.key }), text]); // road … 同時に 進められる 国（progress.js の behindObjective）
+    for (const [f, text] of T.progress) progress.push([(c) => !!c.flags?.[f] && !c.flags?.[k.clear], text]);
     Object.assign(targets, T.targets);
     Object.assign(talk, T.talk);
   }

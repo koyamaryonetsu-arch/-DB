@@ -167,13 +167,6 @@ button:focus-visible, input:focus-visible, .item:focus-visible { outline: 3px so
 /* ───── UI の そう ───── */
 #ui { position: absolute; inset: 0; pointer-events: none; z-index: 60; }
 #ui > * { pointer-events: auto; }
-/* タップを 通す 物（場面の 札・遊びの 帯・光・待ちの 立て札）。上の「#ui > *」の ほうが クラス 1つの 指定より 強いので、#ui > を 付けて ここに 書く
-   （新しい 札を #ui に 足す 時は、ここと game.js の BOARDS に 足す。test/ui-boards.test.js） */
-#ui > .qs-hud, #ui > .qs-pop, #ui > .c14c-board, #ui > .c10-lava, #ui > .c10b-hud, #ui > .c10c-hud, #ui > .fd-photo, #ui > .reborn-flash, #ui > .land-ui.wait { pointer-events: none; }
-/* 札・帯は どの 窓よりも 下（#ui は z-index の ある 重なりなので、-1 でも 地図の 絵・HUD よりは 上に 見える）。メニューや 店の 窓が 開いて いる 間は かくす */
-#ui > .qs-hud, #ui > .qs-pop, #ui > .c14c-board, #ui > .c10-lava, #ui > .c10b-hud, #ui > .c10c-hud { z-index: -1; }
-body.menu-open #ui > .qs-hud, body.menu-open #ui > .qs-pop, body.menu-open #ui > .c14c-board, body.menu-open #ui > .c10-lava, body.menu-open #ui > .c10b-hud, body.menu-open #ui > .c10c-hud, body.menu-open #ui > .fd-photo { visibility: hidden; }
-#ui:has(> .modal-back, > .panel) > :is(.qs-hud, .qs-pop, .c14c-board, .c10-lava, .c10b-hud, .c10c-hud, .fd-photo) { visibility: hidden; }
 
 .panel {
   position: absolute;
@@ -246,7 +239,6 @@ body.menu-open #ui > .qs-hud, body.menu-open #ui > .qs-pop, body.menu-open #ui >
 /* ───── HUD ───── */
 #hud { position: absolute; inset: 0; pointer-events: none; }
 #hud > * { pointer-events: auto; }
-#hud > .hud-party, #hud > .hud-area, #hud > .hud-chat { pointer-events: none; } /* 見るだけの 所は タップを 通す（上の 行に 負けない ように。この 上からも 歩ける） */
 
 .hud-party {
   position: absolute;
@@ -266,8 +258,6 @@ body.menu-open #ui > .qs-hud, body.menu-open #ui > .qs-pop, body.menu-open #ui >
 }
 .hud-mem .nm { display: flex; justify-content: space-between; gap: 0.4em; }
 .hud-mem .lv { color: var(--muted); }
-/* わなの 毒（しばらく。client/ui/hud.js）*/
-.hud-mem .tp { background: #8a3ad0; color: #fff; border-radius: 3px; padding: 0 0.25em; font-size: 0.85em; margin-right: auto; }
 .bar { height: 0.36em; background: #22203a; border-radius: 3px; overflow: hidden; margin-top: 0.15em; }
 .bar > i { display: block; height: 100%; background: var(--good); transition: width 0.25s; }
 .bar.mp > i { background: var(--mp); }
@@ -304,12 +294,8 @@ body.menu-open #ui > .qs-hud, body.menu-open #ui > .qs-pop, body.menu-open #ui >
   padding: 0.3em 0.7em;
   line-height: 1.4;
   cursor: pointer;
-  transition: opacity 0.2s;
-  word-break: auto-phrase;
-  text-wrap: balance; /* 折れる 時は 2行を 同じくらいに（「歩こ／う」に しない） */
 }
 .hud-obj b { color: var(--accent); font-weight: normal; }
-.hud-obj.faint { opacity: 0.25; } /* 自分が 下に いる 時（ui/hud.js の fadeObjective） */
 
 .hud-map {
   position: absolute;
@@ -529,7 +515,7 @@ body.pad-on #ui .panel, body.pad-on #ui .dialog, body.pad-on #ui .choice { max-w
   #pad-ab .pa { right: 0; top: 0; }
   #pad-ab .pb { left: auto; right: 0; bottom: 0; }
 }
-body.talking .hud-obj, body.talking .hud-chat, body.titling .hud-obj { visibility: hidden; }
+body.talking .hud-obj, body.talking .hud-chat { visibility: hidden; }
 body.touch .hud-chat { bottom: calc(230px + var(--safe-b)); }
 
 /* ───── トースト・まく ───── */
@@ -550,9 +536,6 @@ body.touch .hud-chat { bottom: calc(230px + var(--safe-b)); }
   text-align: center;
   animation: toast 3.2s forwards;
 }
-/* 大事な お知らせ（押すと 消える）: 右上の ボタンの 下（場所は ui/dom.js の toast） */
-.tap-note { position: absolute; left: 50%; transform: translateX(-50%); z-index: 70; max-width: 92vw; box-sizing: border-box; white-space: pre-line; text-align: center; cursor: pointer; animation: tap-note 0.25s; }
-@keyframes tap-note { from { opacity: 0; } }
 #toast .wait-note { animation: none; font-size: var(--fs-small); padding: 0.3em 0.9em; color: var(--muted); }
 @keyframes toast { 0% { opacity: 0; transform: translateY(8px); } 10%, 85% { opacity: 1; transform: none; } 100% { opacity: 0; } }
 
@@ -1314,20 +1297,13 @@ img[src$="#hero"] { image-rendering: auto !important; }
   #btn-run { right: calc(104px + var(--safe-r)); bottom: calc(102px + var(--safe-b)); }
   /* メニュー・チャット・スタンプは ちずの ひだりに よこならび（A・B・走るの ボタンと かさならない） */
   .hud-btns { flex-direction: row; top: calc(8px + var(--safe-t)); right: calc(clamp(90px, 18vmin, 170px) + 28px + var(--safe-r)); }
-  /* 空の「乗り換える」は 2だん目（ならびを 広げない。なかまの ふだと かさならない） */
-  .hud-btns .hud-sky3 { position: absolute; right: 0; top: calc(100% + 6px); white-space: nowrap; }
   .hud-party { max-width: calc(100vw - clamp(90px, 18vmin, 170px) - 20em - 48px - var(--safe-l) - var(--safe-r)); }
   .hud-area { top: calc(3.4em + var(--safe-t)); }
   .hud-mem { min-width: 5.6em; }
 }
 
 /* はなしている あいだは スティックと ボタンを しまう（がめんの どこを タップしても すすむ） */
-body.talking #touch, body.titling #touch { display: none; }
-/* 文の ない 静かな 場面（役者 hush17。第159回）: ボタン・目標・地図も しまう */
-#hud, #touch { transition: opacity 0.5s; }
-body.hush17 #hud, body.hush17 #touch, body.nohud17 #hud, body.nohud17 #touch { opacity: 0; pointer-events: none; }
-body.nohud17 #hud > *, body.nohud17 #touch * { pointer-events: none; } /* 星の 間の 名前・大地に 名前が つく 所: 空の 字を かくさない（render/c17b-air.js） */
-body.hush17 #hud > *, body.hush17 #touch * { pointer-events: none; }
+body.talking #touch { display: none; }
 .talk-catcher { position: absolute; inset: 0; background: transparent; }
 
 @media (prefers-reduced-motion: reduce) {
@@ -1862,9 +1838,6 @@ body.dot-font { --font-ui: 'KizunaDot', 'Hiragino Kaku Gothic ProN', 'Hiragino S
   .b-mem .gn { font-size: 0.92em; }
   .b-mem .grow.hp .gn { min-width: 3.6em; }
   .b-mem .sts { grid-column: 1 / -1; font-size: 0.85em; }
-  /* 「次の技が大！」「ぴかぴか」「まだ」「ぴたっ」の 札は 2だん目の 右へ（HP・MPの 数を かくさない） */
-  .b-status .b-mem:is(.c17-big, .c17-shiny, .c16c-bare, .c16c-safe) .sts { display: block; min-height: 1.4em; }
-  .b-status .b-mem:is(.c17-big, .c17-shiny, .c16c-bare, .c16c-safe)::after { top: auto; right: 6px; bottom: 4px; font-size: 10px; line-height: 12px; }
   .b-mem .atb { position: absolute; left: 0.45em; right: 0.45em; bottom: 2px; height: 2px; margin: 0; }
   .b-mem .atb.keep { height: 4px; bottom: 1px; }
   .b-bond { grid-area: bond; width: auto; flex-direction: row; align-items: center; padding: 0.05em 0.5em; font-size: calc(var(--fs) * 0.72); }
@@ -1942,7 +1915,7 @@ body.dot-font { --font-ui: 'KizunaDot', 'Hiragino Kaku Gothic ProN', 'Hiragino S
 .pick-note.ng { color: var(--warn); }
 .pick-note.info { color: var(--muted); border-left-color: rgba(255, 255, 255, 0.25); }
 /* だれに使う？（人が 多い ときや よこむきでは リストが スクロールする） */
-.pick-target .menu, .foe-pick .menu, .warp-pick .menu { flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
+.pick-target .menu, .foe-pick .menu { flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
 .foe-pick .menu .item .r { color: var(--accent); }
 /* えらぶ まどの 題に 改行（「〜が装備している。\n装備を入れかえる？」など） */
 .center-panel > .small.gold { white-space: pre-line; }
@@ -2272,81 +2245,3 @@ body.big-choice #ui .dialog { visibility: hidden; }
 @media (max-aspect-ratio: 1/1) {
   #battle.b-talking .b-msg { height: 9.4em; }
 }
-/* 第150回: 名前をつける（第5部。client/ui/name-land.js）: うしろの けしきは そのまま・まん中に 木の 立て札・下に 小さな まど */
-.land-ui { position: absolute; inset: 0; z-index: 30; pointer-events: none; display: flex; flex-direction: column; align-items: center; justify-content: space-between; padding: 9vh 10px calc(20px + env(safe-area-inset-bottom)); }
-.land-ui > * { pointer-events: auto; }
-body:has(.land-panel) .hud-obj, body:has(.land-panel) .hud-chat { visibility: hidden; } /* 名前の 窓の うしろに、目標の 札が 重ならない ように */
-.land-ui.shown { justify-content: center; padding-bottom: 20vh; pointer-events: auto; cursor: pointer; }
-.land-ui.wait { justify-content: flex-start; padding-top: 16vh; }
-.land-wait { padding: 0.5em 1em; font-size: var(--fs-small); }
-.land-wait b { color: var(--accent); }
-.land-board { position: relative; display: flex; flex-direction: column; align-items: center; filter: drop-shadow(0 6px 6px rgba(0, 0, 0, 0.35)); }
-.land-pic { image-rendering: pixelated; margin-bottom: -6px; }
-/* 木の 立て札（板と くい） */
-.land-sign { position: relative; min-width: min(15em, 72vw); max-width: 92vw; padding: 0.55em 1.6em 0.5em; text-align: center; color: #3a2210; border: 4px solid #4a2c14; border-radius: 10px;
-  background: repeating-linear-gradient(178deg, rgba(90, 50, 16, 0) 0 9px, rgba(90, 50, 16, 0.16) 9px 11px), linear-gradient(#cf9a5a, #b47c40); box-shadow: inset 0 2px 0 rgba(255, 232, 190, 0.55), inset 0 -4px 0 rgba(80, 42, 12, 0.3); }
-.land-sign::before, .land-sign::after { content: ''; position: absolute; top: 50%; width: 7px; height: 7px; margin-top: -4px; border-radius: 50%; background: #5a3818; box-shadow: inset 1px 1px 0 rgba(255, 230, 190, 0.5); }
-.land-sign::before { left: 9px; }
-.land-sign::after { right: 9px; }
-.land-board:not(.tag):not(.card)::after { content: ''; width: 14px; height: 30px; margin-top: -2px; border: 3px solid #4a2c14; border-top: 0; background: linear-gradient(90deg, #c08a4c, #94622e); }
-.land-name { font-size: 1.75em; font-weight: bold; line-height: 1.25; min-height: 1.25em; white-space: nowrap; text-shadow: 0 1px 0 rgba(255, 236, 200, 0.7); }
-.land-name.long { font-size: 1.5em; }
-.land-name.two { font-size: 1.12em; line-height: 1.6; } /* 二つで一組の名前（第158回） */
-.land-name.empty { color: rgba(58, 34, 16, 0.42); }
-.land-name.pop { animation: land-pop 0.32s ease-out; }
-@keyframes land-pop { 0% { transform: scale(0.8); } 55% { transform: scale(1.1); } 100% { transform: scale(1); } }
-.land-by { font-size: 0.78em; min-height: 1.2em; color: #5a3a1c; }
-/* 相棒 … 首かざりの 名札（ひもと 貝の 玉） */
-.land-board.tag .land-sign { min-width: min(12em, 66vw); border: 4px solid #b05a3a; border-radius: 999px; color: #6a2c1c; background: radial-gradient(ellipse at 50% 30%, #fff4e4, #ffd0b0); box-shadow: inset 0 0 0 3px rgba(255, 255, 255, 0.6); }
-.land-board.tag .land-sign::before, .land-board.tag .land-sign::after { background: #f0a040; }
-.land-cord { width: 7em; height: 1.9em; margin-bottom: -0.55em; border: 4px solid #a8683c; border-top: 0; border-radius: 0 0 4em 4em; position: relative; }
-.land-cord::before, .land-cord::after { content: ''; position: absolute; bottom: 0.15em; width: 0.8em; height: 0.8em; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #fff, #8ad8d0 70%); }
-.land-cord::before { left: 0.5em; }
-.land-cord::after { right: 0.5em; }
-/* 発見帳 … 紙の ふだ */
-.land-board.card .land-sign { border: 3px solid #8a6a40; border-radius: 4px; background: linear-gradient(#fffaf0, #f2e4c4); }
-.land-board.card .land-sign::before, .land-board.card .land-sign::after { background: #d8606a; top: 10px; }
-.land-panel { width: min(26em, 100%); padding: 0.6em 0.7em; }
-.land-head { color: var(--accent); margin-bottom: 0.35em; }
-.land-list .menu .item.land-idea { font-size: 1.1em; background: rgba(255, 255, 255, 0.1); margin-bottom: 3px; border-radius: 4px; }
-.land-list .menu .item.land-idea.sel, .land-list .menu .item.land-ok.sel { background: rgba(200, 140, 80, 0.5); }
-.land-list .menu .item.land-ok { font-size: 1.15em; background: rgba(255, 255, 255, 0.1); border-radius: 4px; }
-@media (orientation: portrait) {
-  /* 十字キー・Aボタンに かぶらない 高さへ */
-  .land-ui:not(.shown):not(.wait) { padding-bottom: calc(26vh + env(safe-area-inset-bottom)); padding-top: 10vh; }
-}
-@media (max-height: 500px) {
-  .land-ui:not(.shown):not(.wait) { flex-direction: row; justify-content: center; align-items: center; gap: 16px; padding: 8px 10px; }
-  .land-panel { width: min(22em, 52vw); }
-}
-/* 第159回: 第5部 第3章 第4幕（client/ui/together.js・title17.js） */
-.win.choice.together { width: min(24em, 94vw); }
-.win.choice.together .q { white-space: pre-line; }
-.win.choice.together.shout .menu .item { font-size: 1.7em; padding: 0.55em 0.6em; text-align: center; justify-content: center; }
-.win.choice.together.pick .menu .item { font-size: 1.08em; }
-.together-hands { white-space: pre-line; font-size: var(--fs-small); color: var(--accent); margin-top: 0.4em; min-height: 1.3em; }
-.voice17 { position: absolute; z-index: 40; transform: translate(-50%, -50%); padding: 0.3em 0.9em 0.35em; border-radius: 1.2em; background: rgba(255, 250, 232, 0.94); color: #4a2c14; text-align: center; pointer-events: none; animation: voice17 2.6s ease-out forwards; }
-.voice17 b { display: block; font-size: calc(var(--fs) * 1.5); line-height: 1.25; white-space: nowrap; }
-.voice17 i { font-style: normal; font-size: var(--fs-small); color: #8a5a2c; }
-@keyframes voice17 { 0% { opacity: 0; transform: translate(-50%, -20%) scale(0.7); } 12% { opacity: 1; transform: translate(-50%, -50%) scale(1.08); } 20%, 78% { opacity: 1; transform: translate(-50%, -54%) scale(1); } 100% { opacity: 0; transform: translate(-50%, -90%) scale(1); } }
-.sky17 { position: absolute; inset: 0; z-index: 35; display: flex; flex-direction: column; align-items: center; justify-content: flex-start; padding-top: 24vh; pointer-events: none; animation: sky17 4.6s ease-in-out forwards; }
-.sky17-name { font-weight: bold; line-height: 1.2; white-space: nowrap; color: #fffbe6; text-shadow: 0 0 0.12em #ffe9a0, 0 0 0.4em rgba(255, 206, 96, 0.9), 0 0 0.9em rgba(255, 180, 70, 0.6); }
-.sky17-by { margin-top: 0.6em; color: #ffeec0; text-shadow: 0 1px 3px #0a1230; }
-@keyframes sky17 { 0% { opacity: 0; transform: scale(0.9); } 22%, 80% { opacity: 1; transform: scale(1); } 100% { opacity: 0; transform: scale(1.03); } }
-.title17 { position: absolute; inset: 0; z-index: 60; background: #04050c; color: #fff; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2.4vh; animation: rollin 1.4s forwards; transition: opacity 1.5s; overflow: hidden; }
-.title17.tap { pointer-events: auto; cursor: pointer; }
-.title17.bye { opacity: 0; }
-.t17-part { font-size: calc(var(--fs) * 1.2); letter-spacing: 0.5em; padding-left: 0.5em; color: #e8ecff; }
-.t17-mid { position: relative; width: 100%; height: 22vh; display: flex; align-items: center; justify-content: center; }
-.t17-line { position: absolute; display: flex; font-weight: bold; line-height: 1.2; white-space: nowrap; }
-.t17-line span { display: inline-block; }
-.t17-line .out { transition: transform 1.5s cubic-bezier(0.4, 0, 0.3, 1), color 1.2s, text-shadow 1.2s; }
-.t17-line .out.loose { transform: translate(var(--x), var(--y)) rotate(200deg) scale(0.24); color: #ffe9a0; text-shadow: 0 0 0.5em #ffd060, 0 0 1em #ffd060; }
-.t17-line.spin { transition: transform 2.2s cubic-bezier(0.5, 0, 0.6, 1), opacity 0.6s; transform: rotate(360deg) scale(0.3); }
-.t17-line.gone { opacity: 0; }
-.t17-line .in { opacity: 0; transform: translateY(0.25em) scale(0.6); color: #ffe9a8; text-shadow: 0 0 0.3em rgba(255, 200, 90, 0.8); transition: opacity 0.7s, transform 0.7s; }
-.t17-line .in.on { opacity: 1; transform: none; }
-.t17-by, .t17-fin { opacity: 0; transition: opacity 1.2s; }
-.t17-by.on, .t17-fin.on { opacity: 1; }
-.t17-by { font-size: var(--fs-small); color: #c8cce4; text-align: center; line-height: 1.7; padding: 0 6vw; }
-.t17-fin { font-size: calc(var(--fs) * 1.9); letter-spacing: 0.1em; }

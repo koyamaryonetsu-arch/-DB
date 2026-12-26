@@ -2,15 +2,13 @@
 // ・メインの 目標は objective の 文から 行き先を きめる（前の セーブでも そのまま 使える）
 // ・たのまれごとは 報告する 人（と さがす 物）
 // 行き先の 書き方: { npc: 'NPCのID' }（その 人の いる 場所）か { map, x, y }
-//   need: 'フラグ' か ['フラグ', …] … その フラグが（ぜんぶ）たってから 出す（第145回）・away: { from, until: [フラグ] } … from が たってから until が ぜんぶ たつまで 出さない（ほかの 人に 会って きて ほしい 間）
+//   need: 'フラグ' … その フラグが たってから 出す（第145回）・away: { from, until: [フラグ] } … from が たってから until が ぜんぶ たつまで 出さない（ほかの 人に 会って きて ほしい 間）
 //   unless: 'フラグ' … その フラグが もう ある 人には 出さない（もう 話を 聞いた 人など。ぜんぶ 消えたら そのまま 出す）
-//   side: [x0, x1] … 自分が 地図の その はば（x）に いる 時だけ 出す（1まいの 地図が 2つに 分かれて いる 所。滝の 外と うら）。いる 所が 分からない 時（pos なし）は どちらも
 // 新しい 目標を 作ったら、ここにも 行き先を 足す
 import { MAPS, condOk } from '../maps/index.js';
 import { T } from '../tiles.js';
 import { SKY_OBJECTIVE_TARGETS, C3_LEAD_OBJECTIVE, SKY_MAPS, SKY_FLAG, VEIL } from './sky.js';
 import { ruraPlaceTable, ruraPlaceIds } from './rura-places.js';
-import { ruraMapOk, noNameText } from './warp-kinds.js';
 import { CH3_OBJECTIVE_TARGETS, ch3SubQuests } from './story-ch3.js';
 import { CH4_OBJECTIVE_TARGETS } from './story-ch4.js';
 import { CH5_OBJECTIVE_TARGETS } from './story-ch5.js';
@@ -23,8 +21,6 @@ import { CH11_OBJECTIVE_TARGETS } from './story-c11.js';
 import { CH12_OBJECTIVE_TARGETS } from './story-c12.js';
 import { CH13_OBJECTIVE_TARGETS } from './story-c13.js';
 import { CH14_OBJECTIVE_TARGETS } from './story-c14.js';
-import { CH15_OBJECTIVE_TARGETS } from './story-c15.js';
-import { CH16BC_OBJECTIVE_TARGETS } from './story-c16bc.js';
 // 第125回 A班: 先回りクエスト「朝日のかけら」（第4部 第2章 第2幕。story-c13b.js）
 import { c13bSubQuests } from './story-c13b.js';
 // 第126回 A班: 先回りクエスト「金のくつ」（第4部 第2章 第3幕。story-c13c.js）
@@ -83,9 +79,6 @@ Object.assign(OBJECTIVE_TARGETS, CH12_OBJECTIVE_TARGETS);
 Object.assign(OBJECTIVE_TARGETS, CH13_OBJECTIVE_TARGETS);
 // 第4部 第3章（story-c14.js。幕が 開いて いる 時だけ。第140回 A班）
 Object.assign(OBJECTIVE_TARGETS, CH14_OBJECTIVE_TARGETS);
-// 第5部 第1章（story-c15.js。幕が 開いて いる 時だけ。第150回）
-Object.assign(OBJECTIVE_TARGETS, CH15_OBJECTIVE_TARGETS);
-Object.assign(OBJECTIVE_TARGETS, CH16BC_OBJECTIVE_TARGETS);
 
 // たのまれごと（name … クエストの 名前、who … 報告する 人、ready … もう 報告できる）
 export function subQuests(c) {
@@ -132,9 +125,9 @@ function npcPos(id) {
 }
 
 // unless の ついた 行き先を、もう すんだ ぶんだけ はぶく
-export function liveTargets(c, specs, pos = null) {
+export function liveTargets(c, specs) {
   const has = (f) => !!c?.flags?.[f];
-  const base = specs.filter((s) => (!s.need || [].concat(s.need).every(has)) && !(pos && s.side && (pos.x < s.side[0] || pos.x >= s.side[1] + 1)));
+  const base = specs.filter((s) => !s.need || has(s.need));
   const left = base.filter((s) => !(s.unless && has(s.unless)) && !(s.away && has(s.away.from) && !s.away.until.every(has)));
   return left.length ? left : base;
 }
@@ -267,10 +260,9 @@ function hopEdges(c, has, mapId, rura) {
     }
   }
   // ルーラ（行った 町。唱えられる 地図から。rura … ルーラも 使う 時だけ）
-  if (rura && m && ruraMapOk(m)) {
+  if (rura && m && (m.kind === 'field' || m.kind === 'town' || Object.values(ruraPlaceTable()).some((p) => p.map === mapId && p.cast))) {
     for (const id of ruraPlaceIds(c?.visited, c?.flags)) {
       const p = ruraPlaceTable()[id];
-      if (noNameText(mapId, p.map, c?.flags)) continue; // 番号の 大地の 中どうしは 飛べない
       out.push({ to: p.map || 'overworld', how: 'rura', name: p.name, place: id });
     }
   }
@@ -326,10 +318,10 @@ export function objectiveLines(objective) {
 // このマップに 出す しるし（色と 形は client/render/map-marks.js。第142回 M で 4色に した）
 //   kind … 'main'（次の 行き先。赤）/ 'sub'（受けて いる たのまれごと。青）/ 'subReady'（報告できる。青に ✓）/ 'ask'（これから 受けられる。黄色の「！」）
 //   via … 別の マップに ある ときの 出口（とちゅうの 道しるべ）/ npc … この 地図に いる その 人（頭の 上の しるし）/ n … 同じ 所に いくつ
-//   subs … 受けて いる たのまれごとの 一らん（ふつうは その 人の もの。家族を 手伝って いる 時は リーダーの もの）/ pos … 自分の いる 所（side の ある 行き先だけが 見る）
+//   subs … 受けて いる たのまれごとの 一らん（ふつうは その 人の もの。家族を 手伝って いる 時は リーダーの もの）
 // 道を さがす 時の フラグ（'@' で 始まる もの … 夜・水の 高さ など その 場で かわる もの … は「いつか 通れる」と みる）
 const routeHas = (c) => (f) => (typeof f === 'string' && f[0] === '@') || !!c?.flags?.[f];
-export function questMarks(c, mapId, objective = c?.objective, subs = subQuests(c || {}), pos = null) {
+export function questMarks(c, mapId, objective = c?.objective, subs = subQuests(c || {})) {
   const out = [];
   const has = routeHas(c);
   const add = (specs, kind, label) => {
@@ -349,7 +341,7 @@ export function questMarks(c, mapId, objective = c?.objective, subs = subQuests(
       return;
     }
   };
-  for (const { specs, label } of objectiveLines(objective)) if (specs) add(liveTargets(c, specs, pos), 'main', label);
+  for (const { specs, label } of objectiveLines(objective)) if (specs) add(liveTargets(c, specs), 'main', label);
   for (const q of subs) {
     // 第142回 M: 1つの たのまれごとに しるしは 1つ（さがす 物・手配の 魔物の さいごに 見た 所 → なければ 報告する 人）。前は さがす 物と たのんだ 人の 両方
     const find = !q.ready && [q.find && { npc: q.find }, q.at].filter((x) => x && resolve(x));

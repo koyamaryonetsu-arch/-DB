@@ -274,8 +274,8 @@ export function qvTouch(world, s, sym) {
 
 // ───────────── だいほんから よぶ しくみ（data/quests-v2-scripts.js の QV_HOOKS）─────────────
 // 卵（ここだけの 超レアの 卵。いっしょに いる みんなに 1こずつ）
-QV_HOOKS.egg = (run, e, to) => { // to 'away' … 遊びの 終わりに ちょうど 切れて いた 人にも（scripts.js の owed）
-  for (const m of to === 'away' ? run.owed : run.everyone) {
+QV_HOOKS.egg = (run, e) => {
+  for (const m of run.everyone) {
     const got = grantEgg(run.world, m.char, { theme: e.theme }, m.char.level || 1);
     if (!got) {
       run.say(`${m.char.name}は、卵がいっぱいで、もらえなかった…`);
@@ -297,10 +297,10 @@ QV_HOOKS.wantedWin = async (run, w) => {
   mapState(world, w.map).symbols.delete(wantedSymId(w));
   const t = tierNow(c, w);
   const before = tierCleared(c, w), first = !tierBeaten(c, w, t);
-  // クリアした 数・飛ばした 段は ごほうびを わたす 前に 書く（わたした あとの 返事待ちで サーバーが 落ちても、ごほうびと おなじ セーブに 入る）
+  await run.runSteps(wantedRewardSteps(w, first, t));
+  // クリアした 数・飛ばした 段（ごほうびの だいほんの 中で「おわった」フラグが 立つ 前の 数は before に）
   tierWin(c, w, t, before);
   setQv(c, qvKey(w.id, 'k'), 0);
-  await run.runSteps(wantedRewardSteps(w, first, t));
   // まれに 仲間に なりたがる（伝説・幻は ごほうびで かならず 仲間が 来るので 出さない）
   const gift = first && wantedTierReward(w, t)?.friend;
   if (!gift && !c.flags?.[qvFlag.friend(w.id)] && MONSTER_FRIENDS[w.base] && world.rng.chance(QV_BEFRIEND)) await run.runSteps(befriendSteps(w));

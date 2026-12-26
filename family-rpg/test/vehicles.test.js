@@ -265,8 +265,7 @@ test('乗り物の 絵: 全ての 乗り物に 4方向（横は はんてん）�
     assert.ok(n >= 2 && n <= 3, `${id} コマ ${n}`);
     for (const view of VIEWS) {
       const [w, h] = vehicleSize(id, view);
-      const big = id.startsWith('c15_buddy'); // 大きく なった 相棒（第154回）は 体が 大きい
-      assert.ok(w >= 24 && w <= (big ? 112 : 96) && h >= 40 && h <= (big ? 96 : 72), `${id} ${view} ${w}x${h}`);
+      assert.ok(w >= 24 && w <= 96 && h >= 40 && h <= 72, `${id} ${view} ${w}x${h}`);
       const frames = [];
       for (let f = 0; f < n; f++) {
         const px = lit(paintVehicle(id, view, f, 'back')) + lit(paintVehicle(id, view, f, 'front')) + lit(paintVehicleFx(id, view, f));

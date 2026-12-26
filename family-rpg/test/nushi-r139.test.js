@@ -4,8 +4,6 @@ import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
 import { GameWorld } from '../public/js/shared/world/world.js';
 import { makeRng } from '../public/js/shared/rng.js';
-import { PART5_C16D_OPEN } from '../public/js/shared/maps/c16d-flags.js';
-import { PART5_C17D_OPEN } from '../public/js/shared/maps/c17d-flags.js';
 import { MONSTERS } from '../public/js/shared/data/monsters.js';
 import {
   NUSHI, NUSHI_ITEMS, NUSHI_ITEM_KANA, MONSTERS_NUSHI, MONSTERS_NUSHI_FOE, FRIENDS_NUSHI, NUSHI_ABILITIES, MATERIAL_RECIPES_NUSHI, FIXED_NUSHI, nushiSym, nushiFoe, nushiEnc, nushiFlag, nushiScale,
@@ -440,7 +438,6 @@ test('幻の主（Lv180まで）が いても、物語の 追いつきの 上限
   const { storyTopLv, enemyCatchLv } = await import('../public/js/shared/data/exp-slow.js');
   const top = Math.max(...Object.entries(MONSTERS).filter(([id, m]) => !m.boss && !/^(tm|nushi)_/.test(id)).map(([, m]) => m.lv || 0));
   assert.equal(storyTopLv(), top);
-  const want = PART5_C17D_OPEN ? 179 : PART5_C16D_OPEN ? 168 : 164; // 物語の ふつうの 魔物の いちばん 高い レベル（第5部 第2章まで 168・第3章まで 179）
-  assert.ok(top <= want, String(top)); // 第146回: 第4部 第3章 第2幕を 開けると 150・第3幕を 開けると 152・第4幕を 開けると 154・第5部 第1幕を 開けると 157・第2幕を 開けると 158・第3幕を 開けると 160・第4幕を 開けると 162・第2章 第1幕を 開けると 164
+  assert.ok(top <= 154, String(top)); // 第146回: 第4部 第3章 第2幕を 開けると 150・第3幕を 開けると 152・第4幕を 開けると 154
   assert.equal(enemyCatchLv({ species: 'nushi_futago_w', lv: 180 }), top);
 });

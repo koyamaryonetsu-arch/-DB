@@ -19,8 +19,6 @@ function tokineSteps(x) {
       ...N('（地図に、つぎのかざりの場所がしるされる。クエストの画面でも見られる）'),
     ];
   }
-  const gifts = ornLeft(x);
-  if (gifts.length) return gifts;
   if (x.flag(ORN.done)) return S('トキネ', 'ほら、見て！\n砂時計、きらきらでしょう？', '時を越える時、12のかざりが光るのよ。\n…ありがとう、{name}。');
   const n = countOf((f) => x.flag(f));
   return S('トキネ', `かざりは、あと${ALL - n}こ。`, '地図のしるしの所を、探してみて。\n今の時代と、千年前の時代の、両方にあるわ。');
@@ -29,15 +27,7 @@ function ornSteps(x, i) {
   if (!x.flag(ORN.start) || x.flag(ORN.got(i))) return [];
   const n = countOf((f) => x.flag(f)) + 1;
   const steps = [['sfx', 'sparkle'], ['flag', ORN.got(i)], ['sync'], ...N(`砂時計のかざりを見つけた！（${n}/${ALL}）`)];
-  steps.push(...ornGifts(x, n));
-  if (n < ALL) steps.push(...N(`（残りは、あと${ALL - n}こ）`));
-  return steps;
-}
-// 6こ・12この お礼（拾った すぐ あとに 切れたら、ornLeft で もらえる）
-function ornGifts(x, n) {
-  const steps = [];
-  // 手伝いの 人（x.helper）だけに わたると、リーダーは もう もらえない: 拾った その 場の お礼だけ、つづきは リーダーに
-  if (n >= ORN_NEED && !x.flag(ORN.half) && (n === ORN_NEED || !x.helper)) {
+  if (n >= ORN_NEED && !x.flag(ORN.half)) {
     steps.push(
       ...S('トキネの声', '（6つも集めてくれたのね！\nお礼に、これをどうぞ）'),
       ['item', 'c6s_orn_brooch', 1],
@@ -52,12 +42,9 @@ function ornGifts(x, n) {
       ['item', 'seed_str', 2], ['item', 'seed_def', 2], ['item', 'seed_agi', 2], ['item', 'seed_mag', 2], ['item', 'seed_hp', 2],
       ['flag', ORN.done], ['sync'],
     );
-  }
+  } else if (n < ALL) steps.push(...N(`（残りは、あと${ALL - n}こ）`));
   return steps;
 }
-
-// 拾ったのに お礼が まだ（切れた）の つづき。第2部の あとは トキネが いないので、ほしみの丘の 石の像から（story-c8r.js）
-export const ornLeft = (x) => (x.flag(ORN.start) && !x.helper ? ornGifts(x, countOf((f) => x.flag(f))) : []);
 
 // ───── クエストの 画面・地図の しるし・「はなす」の ヒント ─────
 export const CH6C_SIDE_QUESTS = [
@@ -69,7 +56,7 @@ export function ch6cSubQuests(c, f) {
   const n = countOf(f);
   const next = ORN_SPOTS.findIndex((_, i) => !f(ORN.got(i + 1)));
   return [{
-    name: 'トキネの砂時計のかざり', who: 'tokine_c6', find: next >= 0 ? `orn_${next + 1}` : f('c8_solitus') ? 'c8r_statue_kai' : 'tokine_c6', ready: false, text: `砂時計のかざり ${n}/${ALL}`,
+    name: 'トキネの砂時計のかざり', who: 'tokine_c6', find: `orn_${next + 1}`, ready: false, text: `砂時計のかざり ${n}/${ALL}`,
     hint: '砂時計のかざりは、今の時代と千年前の時代の、フィールドやダンジョンに1つずつある。地図のしるしの所を探そう。',
   }];
 }

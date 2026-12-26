@@ -304,7 +304,7 @@ export function guarded(fx, c, play) {
   fx.at(Math.max(1, c.hit - 8), () => { if (fx.guard && !fx.guard.take()) own.k = 0.4; });
 }
 export function scene(fx, life, draw, o = {}) {
-  fx.add({ light, kind: 'o12Scene', x: W / 2, y: H / 2, life, draw, delay: o.delay || 0, under: !!o.under, top: !!o.top, tag: o.tag || '' }); // tag … 技の 動きの 名前（いま 出て いるか しらべる ため）
+  fx.add({ light, kind: 'o12Scene', x: W / 2, y: H / 2, life, draw, delay: o.delay || 0, under: !!o.under, top: !!o.top });
 }
 let under = null; // 敵の うしろを かいて いる 間の fx（battle.js の covered）
 function paintScene(x, p) {

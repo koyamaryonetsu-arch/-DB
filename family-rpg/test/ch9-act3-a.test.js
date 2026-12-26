@@ -109,7 +109,7 @@ test('名前の 約束: マップ 5まい・タイル 447〜・宝箱の id・�
   assert.deepEqual([MAPS.c9c_river.w, MAPS.c9c_river.h], [RIVER_W, RIVER_H]);
   assert.deepEqual([RIVER_W, RIVER_H], [90, 36]);
   assert.deepEqual(C9C_PYR_MAPS.map((id) => [MAPS[id].w, MAPS[id].h]), [[17, 17], [23, 23], [27, 27], [31, 27]]);
-  for (const id of C9C_PYR_MAPS) assert.ok(!MAPS[id].noEscape && !MAPS[id].pyramid, `${id}: 糸と 羽が 使える・呪いの 宝の 決まりは ない`);
+  for (const id of C9C_PYR_MAPS) assert.ok(MAPS[id].noEscape && !MAPS[id].pyramid, `${id}: 糸と 羽は 使えない・呪いの 宝の 決まりは ない`);
   // タイル（447 から。かさならない・470 まで）
   const ids = Object.entries(T).filter(([k]) => k.startsWith('C9C_')).map(([, v]) => v).sort((a, b) => a - b);
   assert.equal(ids[0], C9C_TILE_FIRST);

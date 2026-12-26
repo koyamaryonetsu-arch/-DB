@@ -1,7 +1,4 @@
 // たたかいの はじまりと おわり（ほうしゅう・ぜんめつ）
-import { palAway17, C17C_TABLE } from '../maps/c17c-flags.js';
-import { parcel17 } from '../maps/c17c-names.js';
-import { rollGroup } from './monsters.js';
 import { Battle, normBattleSettings, waitOn } from '../battle.js';
 import { scaleExp, difficultyOf, rewardExp, rewardGold } from '../data/difficulty.js';
 import { POWDER, powderLeft } from '../data/friend-powder.js';
@@ -31,7 +28,6 @@ import { treasureAfterBattle } from './treasure.js';
 import { wipeGoldLoss, bankGold } from './bank.js';
 import { lureOn, lureGroup } from './field27.js';
 import { wagonShare, wagonBattleSwap } from './wagon.js';
-import { heldEntry } from './hold.js';
 import { growthSummary } from './growth.js';
 import { topLevel, battleTeamChars, expHatMult, wipeGuard } from './perks.js';
 import { wipeShare } from '../data/items-r81.js';
@@ -58,7 +54,6 @@ import { c9aMossWin } from './c9a-steps.js';
 // 第114回 A2班: 弱点の しるしの きろく（その 人が その 技で その 敵の 種類に 当てた。shared/skill-identity.js）
 import { addWkHits } from '../skill-identity.js';
 // 第93回 A班: スピカと はなれて いる 間の 戦い（world/c9d-steps.js）
-import { friends17Of } from '../data/c17d-friends.js'; // 第159回: ゼロバンの 戦いに 来る 友だち
 import { spicaHelpHidden9d } from './c9d-steps.js';
 // 第99回 A班: 星の いずみの ちからの水（次の 戦い 1回だけ。world/c10d-steps.js。戦いの 側は battle-c10d.js の setupC10d が hooks.c10dPower を よむ）
 import { takePower10d } from './c10d-steps.js';
@@ -176,22 +171,6 @@ export function readingResult(s) {
   return !!s.reading && s.invuln > 0;
 }
 
-// 第155回: リーダーが いま けっかを 閉じられない（通信が 切れた・画面を 閉じて いる・スマホが ねむって 何も とどかない）
-const QUIET_FROM = 12000; // 画面は 10びょうごとに 知らせを 送る（world/scripts.js と 同じ）
-const leadGone = (s) => !!(s.away || s.hidden || (s.conn?.quietMs?.() || 0) > QUIET_FROM);
-// けっかを 読んで いる 間に そう なった: 待って いる 仲間は、自分で すぐ 閉じられる（かってには 閉じない。まだ 読んで いる ことが ある）
-export function tickResults(world) {
-  for (const s of world.sessions.values()) {
-    if (!s.resultFollowers?.length || !s.reading || !leadGone(s)) continue;
-    const fol = s.resultFollowers;
-    s.resultFollowers = null;
-    for (const sid of fol) {
-      const m = world.sessions.get(sid);
-      if (m?.reading) world.send(m, { t: 'resultFree', id: s.resultFollowId, who: s.char?.name || 'リーダー' });
-    }
-  }
-}
-
 // けっかを 読みおわった（クライアントから）: ここから すこしだけ むてき
 export function resultDone(world, s) {
   // 第61回: リーダーが とじた → いっしょに たたかった 仲間の けっかの まども とじる
@@ -229,7 +208,7 @@ function makeBattle(world, sessions, party, enemies, opts) {
   const entries = []; // ならびの じゅん（先頭ほど 敵に ねらわれやすい）
   // なかま: さくせんが「めいれいさせろ」なら もちぬしが コマンドを えらぶ（もちぬしが いない ときは AI）
   // 第53回: 1人で 戦う（opts.solo。リオンの けいこ）… 仲間・ゲストは 入らない
-  const sups = (opts.solo || opts.famOnly ? [] : party.supports).map((sup) => {
+  const sups = (opts.solo ? [] : party.supports).map((sup) => {
     const tac = sup.char.tactics || 'balanced';
     const owner = tac === 'manual' ? sessions.find((m) => m.charId === sup.owner) : null;
     return {
@@ -249,7 +228,7 @@ function makeBattle(world, sessions, party, enemies, opts) {
   entries.push(...sups.slice(0, pos), ...humans, ...sups.slice(pos));
   for (const e of entries) allies.push(e.ally);
   // 第54回: 味方が 5人（PARTY_MAX）そろって いる ときは、ゲストは 戦いに 入らない（6人目は いらない）
-  const guests = opts.solo || opts.famOnly ? [] : party.guests.slice(0, Math.max(0, PARTY_MAX - allies.length));
+  const guests = opts.solo ? [] : party.guests.slice(0, Math.max(0, PARTY_MAX - allies.length));
   // 第78回: ゲストの 強さの きまり（shared/guest-rule.js）。その 戦いに 出る 家族の キャラ（人＋家族の 仲間。人間だけ）の 平均の 0.94 くらい。
   //   戦いの 中の キャラは きまりで 作った べつの キャラ（HP・MP は パーティーの ゲストの 割合）。戦いの あとで 割合を もどす
   const famChars = entries.filter((e) => e.map.type === 'human' || e.map.kind === 'family').map((e) => e.ally.char);
@@ -281,13 +260,6 @@ function makeBattle(world, sessions, party, enemies, opts) {
     hooks: {
       // リーダー（物語の もちぬし）の フラグ（第5章 Step 9 の ノクト〈本気〉: 思い出の かけら・ピピの 手紙で ことばが かわる。battle-final.js）
       // 第93回 A班: スピカと はなれて いる 人が いる 戦いでは、スピカの 助け（ほのかな光・てらす・星のうた）が ない（world/c9d-steps.js）
-      // 第154回: その 世界で 家族が つけた 相棒の 名前（第5部 第1章 第4幕「大あごの王」。battle-c15d.js の buddyName）
-      buddyName: () => world.data?.buddy?.n || '',
-      // 第159回: 卵番の 名前・助けに 来る 友だち（第5部 第3章 第4幕「ゼロバン」。battle-c17d.js）
-      keeperName: () => world.data?.names?.keeper?.n || '',
-      friends17: () => friends17Of((f) => sessions.some((m) => m.char?.flags?.[f])),
-      // 第158回: 相棒が いっしょに 戦うか（第5部 第2章 第4幕で 大きく なった あと。battle-pal16.js）
-      palHelp: () => sessions.some((m) => m.char?.flags?.c16d_side && !palAway17(m.char.flags)), // 第159回: 相棒が 船で ねむって いる 間は いない
       leaderFlag: (id) => !spicaHelpHidden9d(world, sessions, id) && !!leader?.char?.flags?.[id],
       // 第99回 A班: ちからの水の しるし（いっしょに 戦う 人の だれかに あれば この 戦いの 間 1.2倍。読むと 消える ＝ 勝っても 負けても 1回だけ）
       c10dPower: () => takePower10d(world, sessions),
@@ -382,11 +354,10 @@ export function startFieldBattle(world, s, sym) {
   // 第143回: その 場所の 天気（world/weather.js）
   const wx = world.weatherOn && !MAPS[s.map].enemyLv ? weatherFor(world, s, MAPS[s.map]) : null;
   const nightNow = !!wx && isNightFor(world, s);
-  const at17 = parcel17(MAPS[s.map], sym, world.hasFlagFn(s)) !== sym.sp ? C17C_TABLE.land : null; // 第159回: 番号の 大地は、船の 荷物と 戦う
-  const ctx = makeBattle(world, sessions, party, at17 ? rollGroup(world.rng, at17) : sym.group, {
+  const ctx = makeBattle(world, sessions, party, sym.group, {
     sky: skyForBattle(wx, nightNow),
     skyLook: !wx ? null : wx.bow > 0.3 && !nightNow ? 'bow' : wx.k >= 0.5 ? wx.kind : null,
-    bg: ZONE_BG[at17 || sym.table] || (MAPS[s.map].kind === 'dungeon' ? 'cave' : 'grass'),
+    bg: ZONE_BG[sym.table] || (MAPS[s.map].kind === 'dungeon' ? 'cave' : 'grass'),
     bgm: sym.table === 'rare' ? 'battle' : 'battle',
     canFlee: true,
     preemptive,
@@ -424,7 +395,7 @@ export function startFixedBattle(world, initiator, participants, encId, extra = 
   }
   return new Promise((resolve) => {
     for (const m of sessions) m.busy = null; // だいほんの あいだは busy='script' だが たたかいに きりかえる
-    const ctx = makeBattle(world, sessions, party, enemies, { bg: enc.bg, bgm: enc.bgm, canFlee: enc.canFlee, boss: enc.boss, fixed: encId, enemyLv: enc.enemyLv, enemyPow: enc.enemyPow, enemyCurve: !!enc.enemyCurve, loseOk: !!enc.loseOk, solo: !!enc.solo, famOnly: !!enc.famOnly, ...(lvMod ? { enemyMod: lvMod } : {}), ...extra,
+    const ctx = makeBattle(world, sessions, party, enemies, { bg: enc.bg, bgm: enc.bgm, canFlee: enc.canFlee, boss: enc.boss, fixed: encId, enemyLv: enc.enemyLv, enemyPow: enc.enemyPow, enemyCurve: !!enc.enemyCurve, loseOk: !!enc.loseOk, solo: !!enc.solo, ...(lvMod ? { enemyMod: lvMod } : {}), ...extra,
       // より道 2.0: 手配の 魔物は 戦いの 人数で 強さを 合わせる（魔物の 表の people。data/quests-v2.js）
       setup: (b) => { if (enc.sureFlee) b.sureFlee = true; if (enc.nushi) nushiScale(b); scaleByPeople(b, undefined, enc.people); tierRepeatExp(b, world.sessions.get(party.leader)?.char || initiator.char); extra.setup?.(b); } });
     // より道 2.0: リーダーが 持って いる 先回りの 品（その ボスが 1回 弱まる。b.prep）
@@ -535,8 +506,6 @@ function finishBattle(world, ctx) {
   const res = b.result;
   const party = world.parties.get(ctx.partyId);
   const sessions = ctx.sids.map((sid) => world.sessions.get(sid)).filter(Boolean);
-  // 石の 上で 待って いる 仲間（全滅で 目を 覚ますと もどるので、先に 見て おく。world/hold.js）
-  const held = ctx.opts.solo ? null : heldEntry(world, party);
   // 第78回 3-10: 家族ミッション（技の 回数を 書きかえる 前に）
   missionBattle(world, ctx, sessions);
   // HP・MPを もどす
@@ -629,7 +598,7 @@ function finishBattle(world, ctx) {
       const myGold = pkG > 1 ? Math.round(gold * pkG) : gold;
       const lines = [];
       // 第148回: たおさない ボス（第4部 第3章）は「やっつけた」と 言わない
-      const calm = res.killed.some((sp) => { const q = MONSTERS[sp]; return q?.c14b || q?.c14c || q?.c14d || q?.c15d || q?.c16a || q?.c16bc || q?.c16d || q?.c17; });
+      const calm = res.killed.some((sp) => { const q = MONSTERS[sp]; return q?.c14b || q?.c14c || q?.c14d; });
       lines.push(calm ? '戦いは、終わった。' : res.killed.length ? '魔物たちをやっつけた！' : '戦いに勝った！');
       // 実際に 入る 数（Lv100 から 上は へる。gainExp の 前に きめる）
       const gotExp = expGain(c, myExp, catchLv);
@@ -681,13 +650,9 @@ function finishBattle(world, ctx) {
       compRows.push(...g.lines);
       compNotes.push(...g.notes);
     };
-    const mates = b.allies.map((a) => ctx.actorMap[a.id]).filter((who) => who?.type === 'support' && who.char);
-    // 石の 上で 待って いる 仲間も、戦った 仲間と 同じだけ（はなれた ことで 損を しない）
-    if (held && held.kind !== 'guest' && !mates.some((who) => who.char === held.char)) {
-      mates.push(held);
-      expLines.push(`${held.def.place}で待つ${held.char.name}も、同じ経験値をかくとく！`);
-    }
-    for (const who of mates) {
+    for (const a of b.allies) {
+      const who = ctx.actorMap[a.id];
+      if (who?.type !== 'support' || !who.char) continue;
       if (who.kind === 'family') {
         if (who.char.ownerId) creditSupportOwner(world, who.char.ownerId, scaleExp(world.data.characters[who.char.ownerId], exp) * hat(who.char), gold, leaderName, catchLv);
         continue;
@@ -803,8 +768,7 @@ function finishBattle(world, ctx) {
   // 第61回: パーティーで たたかった ときは、仲間の けっかの まどは リーダーが とじた 時に いっしょに とじる
   //   （リーダーも いっしょに たたかって、リーダーにも 読む 行が ある 時だけ。resultDone で 'resultClose' を 送る）
   const lead = party ? sessions.find((m) => m.id === party.leader) : null;
-  //   第155回: 戦いの とちゅうで リーダーの 通信が 切れた・画面を 閉じた 時は 待たない（閉じる 人が いないので、ずっと 待たされた）
-  const leadReads = !!lead && !leadGone(lead) && (perSession[lead.id]?.lines || []).length > 0;
+  const leadReads = !!lead && (perSession[lead.id]?.lines || []).length > 0;
   if (lead) { lead.resultFollowers = []; lead.resultFollowId = ctx.id; }
   for (const m of sessions) {
     busyAfter(world, m, ctx);
@@ -828,7 +792,6 @@ function finishBattle(world, ctx) {
       const who = ctx.actorMap[a.id];
       if (who && who.type !== 'human' && who.char) fullHeal(who.char);
     }
-    if (held) fullHeal(held.char);
   }
   // ずかん: ためした 属性を おぼえる（いっしょに たたかった 人 みんな）
   for (const m of sessions) noteTried(m.char, ctx.battle.tried);

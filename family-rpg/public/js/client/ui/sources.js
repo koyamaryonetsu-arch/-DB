@@ -23,7 +23,7 @@ export async function sourcesFlow(game, ct, lacks) {
     if (ct.closed || !p) return;
     id = p.value;
   }
-  const list = itemSources(id, seenBy(game.me), game.me);
+  const list = itemSources(id, seenBy(game.me));
   if (!list.length) {
     await ct.say(`${nameOf(id)}の入手先は、まだわからない。\n宝の地図の洞窟や、秘密の場所を探してみよう。`);
     await ct.tap(2400);

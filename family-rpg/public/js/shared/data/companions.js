@@ -14,18 +14,6 @@ import { hideC14a } from '../maps/c14a-flags.js'; // 第141回: まだ 開いて
 import { hideC14b } from '../maps/c14b-flags.js'; // 第146回: まだ 開いて いない 幕（第2幕）の 物を 一覧に 出さない
 import { hideC14c } from '../maps/c14c-flags.js'; // 第147回: 第3幕
 import { hideC14d } from '../maps/c14d-flags.js'; // 第148回: 第4幕
-import { hideC15a } from '../maps/c15a-flags.js'; // 第150回: まだ 開いて いない 第5部 第1幕の 物を 一覧に 出さない
-import { hideC15b } from '../maps/c15b-flags.js'; // 第151回: 第5部 第2幕
-import { hideC15c } from '../maps/c15c-flags.js'; // 第153回: 第5部 第3幕
-import { hideC15d } from '../maps/c15d-flags.js'; // 第154回: 第5部 第4幕
-import { hideC16a } from '../maps/c16a-flags.js'; // 第156回: 第5部 第2章 第1幕
-import { hideC16b } from '../maps/c16b-flags.js'; // 第157回: 第2章 第2幕
-import { hideC16c } from '../maps/c16c-flags.js'; // 第3幕
-import { hideC16d } from '../maps/c16d-flags.js'; // 第158回: 第2章 第4幕
-import { hideC17a } from '../maps/c17a-flags.js'; // 第159回: 第3章
-import { hideC17b } from '../maps/c17b-flags.js'; // 第3章 第2幕
-import { hideC17c } from '../maps/c17c-flags.js'; // 第3章 第3幕
-import { hideC17d } from '../maps/c17d-flags.js'; // 第3章 第4幕
 import { FRIENDS_CH2 } from './companions-ch2.js';
 import { FRIENDS_RARE } from './monsters-rare.js';
 import { FRIENDS_CH3 } from './companions-ch3.js';
@@ -85,17 +73,6 @@ import { FRIENDS_C14A } from './companions-c14a.js';
 import { FRIENDS_C14B } from './companions-c14b.js'; // 第2幕
 import { FRIENDS_C14C } from './companions-c14c.js'; // 第3幕
 import { FRIENDS_C14D } from './companions-c14d.js'; // 第4幕
-import { FRIENDS_C15A } from './companions-c15a.js'; // 第5部 第1章 第1幕
-import { FRIENDS_C15B } from './companions-c15b.js'; // 第2幕
-import { FRIENDS_C15C } from './companions-c15c.js'; // 第3幕
-import { FRIENDS_C15D } from './companions-c15d.js'; // 第4幕
-import { FRIENDS_C16A } from './companions-c16a.js'; // 第2章 第1幕
-import { FRIENDS_C16B, FRIENDS_C16C } from './companions-c16bc.js'; // 第2章 第2幕・第3幕
-import { FRIENDS_C16D } from './companions-c16d.js'; // 第2章 第4幕
-import { FRIENDS_C17A } from './companions-c17a.js'; // 第3章
-import { FRIENDS_C17B } from './companions-c17b.js'; // 第3章
-import { FRIENDS_C17C } from './companions-c17c.js'; // 第3章
-import { FRIENDS_C17D } from './companions-c17d.js'; // 第3章
 import { FRIENDS_BOSS, MATERIAL_RECIPES, FOUR_RECIPES } from './monsters-boss.js';
 // 第43回 A: やせいの 魔物の ランク（めずらしさ）の 表（tools/gen-monster-ranks.mjs が 作る）
 import { MONSTER_RANKS } from './monster-ranks.js';
@@ -112,7 +89,6 @@ import { FRIENDS_BREED8, RECIPES_BREED8 } from './monsters-breed8.js';
 import { FRIENDS_NUSHI, MATERIAL_RECIPES_NUSHI, NUSHI } from './monsters-nushi.js';
 // 第53回 A: 系統まぜ配合の 表（breed-mix.js）
 import { MIX_TABLE, mixKey } from './breed-mix.js';
-import { chapterOfId, CHAPTER_START } from '../screen-maps.js';
 
 export const MONSTER_FRIENDS = {
   pururin: {
@@ -442,17 +418,6 @@ Object.assign(MONSTER_FRIENDS, FRIENDS_C14A);
 Object.assign(MONSTER_FRIENDS, FRIENDS_C14B); // 第2幕（companions-c14b.js）
 Object.assign(MONSTER_FRIENDS, FRIENDS_C14C); // 第3幕（companions-c14c.js）
 Object.assign(MONSTER_FRIENDS, FRIENDS_C14D); // 第4幕（companions-c14d.js）
-Object.assign(MONSTER_FRIENDS, FRIENDS_C15A); // 第5部 第1章 第1幕（companions-c15a.js）
-Object.assign(MONSTER_FRIENDS, FRIENDS_C15B); // 第2幕（companions-c15b.js）
-Object.assign(MONSTER_FRIENDS, FRIENDS_C15C); // 第3幕（companions-c15c.js）
-Object.assign(MONSTER_FRIENDS, FRIENDS_C15D); // 第4幕（companions-c15d.js）
-Object.assign(MONSTER_FRIENDS, FRIENDS_C16A); // 第2章 第1幕（companions-c16a.js）
-Object.assign(MONSTER_FRIENDS, FRIENDS_C16B, FRIENDS_C16C); // 第2章 第2幕・第3幕
-Object.assign(MONSTER_FRIENDS, FRIENDS_C16D); // 第2章 第4幕
-Object.assign(MONSTER_FRIENDS, FRIENDS_C17A); // 第3章
-Object.assign(MONSTER_FRIENDS, FRIENDS_C17B); // 第3章
-Object.assign(MONSTER_FRIENDS, FRIENDS_C17C); // 第3章
-Object.assign(MONSTER_FRIENDS, FRIENDS_C17D); // 第3章
 // ボス級（ランク SS）の 仲間。配合でしか 生まれない（monsters-boss.js。第35回）
 Object.assign(MONSTER_FRIENDS, FRIENDS_BOSS);
 // 第44回（ポケモン P1）: ポケモンの 魔物。配合と 進化でしか 会えない（companions-pokemon.js）
@@ -721,11 +686,6 @@ function mixOrd(pairKey, sp) {
   return h >>> 0;
 }
 
-// 第5部の 魔物（region 8 から）の 子は、その 人が その 章に 入ってから（まだの 人の 候補・おすすめは 前と 同じ まま）
-//   c が ない 時（図鑑の ヒント・道具）は 全部。親と 同じ しゅぞくの 子は いつでも
-const NEW_REGION = 8;
-export const newLandKid = (sp, MONSTERS, c) => (MONSTERS[sp]?.region || 0) >= NEW_REGION && !!c && typeof c !== 'function' && !c.flags?.[CHAPTER_START[chapterOfId(sp)] || CHAPTER_START[15]];
-
 // 生まれる 子の 候補（a・b は { species, level, plus, lineage }。c … 品を もつ キャラ）
 //   list: しゅぞくID の ならび（いちばん 上が おすすめ）/ items: { sp, kind, rank, item? } / hi: 高いほうの 親の ランク / up: 1つ上の ランクも 入るか
 //   どちらを 1ぴきめに しても 同じ（両方の 親の 系統・組み合わせは どちら向きでも・さいごに ならびなおす）
@@ -748,7 +708,6 @@ export function breedCandidates(a, b, MONSTERS, c = null, memo = null) {
   const found = new Map();
   const add = (sp, kind, extra = {}) => {
     if (!MONSTERS[sp] || !MONSTER_FRIENDS[sp] || found.has(sp)) return;
-    if (sp !== spA && sp !== spB && newLandKid(sp, MONSTERS, c)) return;
     found.set(sp, { sp, kind, rank: rankOfSp(sp), ...extra });
   };
   for (const r of FOUR_RECIPES) if (fourOk(a, r.all) && fourOk(b, r.all)) add(r.child, 'four');
@@ -864,7 +823,7 @@ export function recipeHint(child, MONSTERS) {
 export function breedRumors(c, MONSTERS, n = 3) {
   const know = bestiaryKnow(c);
   const list = Object.keys(MONSTER_FRIENDS)
-    .filter((sp) => MONSTER_FRIENDS[sp].breedOnly && MONSTERS[sp] && know(sp) === 0 && !EVOLVE_FROM[sp] && !newLandKid(sp, MONSTERS, c))
+    .filter((sp) => MONSTER_FRIENDS[sp].breedOnly && MONSTERS[sp] && know(sp) === 0 && !EVOLVE_FROM[sp])
     .sort((x, y) => MONSTERS[x].lv - MONSTERS[y].lv);
   const top = list.slice(0, n);
   const near = RECIPES_BREED8.find((r) => list.includes(r.child) && !top.includes(r.child) && know(r.a) > 0 && know(r.b) > 0);
@@ -893,10 +852,8 @@ export function bestiaryOrder(MONSTERS) {
   };
   for (const sp of all.filter((x) => MONSTERS[x].breedOnly && !EVOLVE_FROM[x] && !bestiaryAfter(x)).sort(byLv)) line(sp);
   for (const sp of all) if (MONSTERS[sp].breedOnly && !placed.has(sp) && !breed.includes(sp)) breed.push(sp);
-  return [...normal, ...breed, ...all.filter((sp) => MONSTERS[sp].boss && !MONSTERS[sp].dexExtra), ...all.filter((sp) => MONSTERS[sp].dexExtra)];
+  return [...normal, ...breed, ...all.filter((sp) => MONSTERS[sp].boss)];
 }
-// 図鑑の「見つけた 数／全部」に 入る 魔物（dexExtra … 家族ダンジョンの 主 は 入れない: 1人で 遊ぶ 人や、もう 全部 そろえた 人の 数・しるしを かえない）
-export const bestiaryCounted = (MONSTERS) => bestiaryOrder(MONSTERS).filter((sp) => !MONSTERS[sp].dexExtra);
 
 // 第45回: 図鑑で すぐ うしろに ならぶ しゅぞく（MONSTER_FRIENDS の after。その しゅぞくは 配合だけの 魔物）
 export const bestiaryAfter = (sp) => MONSTER_FRIENDS[sp]?.after || null;
@@ -976,15 +933,3 @@ hideC14a(MONSTER_FRIENDS, FRIENDS_C14A);
 hideC14b(MONSTER_FRIENDS, FRIENDS_C14B);
 hideC14c(MONSTER_FRIENDS, FRIENDS_C14C);
 hideC14d(MONSTER_FRIENDS, FRIENDS_C14D);
-hideC15a(MONSTER_FRIENDS, FRIENDS_C15A);
-hideC15b(MONSTER_FRIENDS, FRIENDS_C15B);
-hideC15c(MONSTER_FRIENDS, FRIENDS_C15C);
-hideC15d(MONSTER_FRIENDS, FRIENDS_C15D);
-hideC16a(MONSTER_FRIENDS, FRIENDS_C16A);
-hideC16b(MONSTER_FRIENDS, FRIENDS_C16B);
-hideC16c(MONSTER_FRIENDS, FRIENDS_C16C);
-hideC16d(MONSTER_FRIENDS, FRIENDS_C16D);
-hideC17a(MONSTER_FRIENDS, FRIENDS_C17A);
-hideC17b(MONSTER_FRIENDS, FRIENDS_C17B);
-hideC17c(MONSTER_FRIENDS, FRIENDS_C17C);
-hideC17d(MONSTER_FRIENDS, FRIENDS_C17D);

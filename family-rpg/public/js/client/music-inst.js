@@ -110,22 +110,6 @@ export const INSTRUMENTS = {
     a: 0.01, d: 0.3, s: 0.9, r: 0.08,
     gain: 0.76, alt: 'bass',
   },
-  // ── 第5部「名もない大地」（第150回 F班）──
-  // 木の 笛（息が まじる 太い 音。ふえ〈flute〉より 低く ゆっくり ゆれる）
-  wood_flute: {
-    osc: 'soft', osc2: { type: 'triangle', oct: 19, mix: 0.07 },
-    a: 0.055, d: 0.25, s: 0.88, r: 0.16,
-    vib: { delay: 0.28, rate: 4.4, depth: 20 },
-    gain: 0.83, alt: 'flute',
-  },
-  // 低い 声の コーラス（「おー」。2つの 声が 少し ずれる）
-  choir: {
-    osc: 'voice', osc2: { type: 'voice', detune: 15, mix: 1 },
-    a: 0.13, d: 0.4, s: 0.88, r: 0.3,
-    vib: { delay: 0.35, rate: 4.8, depth: 12 },
-    filter: { type: 'lowpass', f: 900, q: 1.6, env: 250, decay: 0.4, key: 0.2 },
-    gain: 1, alt: 'pad',
-  },
   // ── ファミコンふう ──
   chip_lead: {
     osc: 'pulse25', a: 0.003, d: 0.12, s: 0.75, r: 0.03,

@@ -20,13 +20,6 @@ export const levelOf = (it, stars) => {
 
 export const ARMOR = parse(`
 // ── 板の よろい: いちばん 上 ──
-c15as_mail plate #8a7450 #4a3a24 #fff0c8 k=#d8c49a p2=#7a8a5a t=bronze g=#8af07a e=mount pad=spike hem=jag band=dia tex=stone
-c15cs_mail plate #8a6238 #4a3018 #f4e0b0 k=#c89a60 p2=#6a8c48 t=bronze g=#b8f06a e=leaf pad=dome hem=jag band=dia tex=moss
-c17cs_mail plate #e87c5c #8c3c50 #fff4d8 k=#ffc070 p2=#5cb8d8 t=gold g=#ffe04a e=leaf pad=dome hem=scallop band=leaf hip=1
-c17as_mail plate #7c9c98 #3c5c60 #e8fff4 k=#a4ccc0 p2=#6ca86c t=silver g=#8affc8 e=leaf pad=dome hem=scallop band=leaf hip=1
-c16ds_mail plate #2c6c6c #123a4c #c8fff0 k=#5cc8a8 p2=#a878c8 t=silver g=#8affd0 e=leaf pad=dome hem=scallop band=leaf tex=moss hip=1
-c16as_mail plate #4c9a4a #22542c #fff4b8 k=#a8d060 p2=#e8b84a t=gold g=#ff8a3a e=sun pad=dome hem=scallop band=leaf hip=1
-c15ds_mail plate #7a6a72 #3a2c3c #fffdf0 k=#f4ecd8 p2=#c8b49c t=bronze g=#8ae0d0 e=scale pad=spike hem=jag band=dia hip=1
 c11dt_eight_mail plate #6e2a78 #34123e #ffd84a k=#ece2cc p2=#7a3488 t=gold g=#ffc83a e=note pad=flare hem=wave band=wave hip=1
 r88_dq_roto_armor plate #a82a3a #4a0f20 #f4e6c0 k=#3f62c4 p2=gold t=gold g=#ff6a4a e=dawn pad=wing hem=smooth band=dia
 c11ct_door_mail plate #256a5a #113a34 #e8d8a8 k=bronze p2=#5e4030 t=gold g=#6affc8 e=door pad=gate hem=smooth band=dia col=high
@@ -117,12 +110,6 @@ r88_shirohige plate #8c4838 #40201a #ffffff k=#b8886c p2=#ece8e0 t=bronze g=#ffd
 r88_serpent plate #2c6c74 #123238 #e0fff0 k=#5c9ca4 p2=#c0b068 t=bronze g=#ff6a4a e=claw scale=1 pad=spike horn=#e8e0b8 hem=wing
 r88_nb_yoroi plate #a03468 #48142c #ffd8e8 k=#c85c7c p2=#5a2c54 t=gold g=#ffd04a e=flame pad=horn horn=#f8ecd8 hem=jag
 // ── ローブ ──
-c15as_robe robe #e8f8fc #3a94c0 #ffffff t=silver g=#8af0ff e=wave band=wave cape=#4ab0d8 in=#f4feff hem=scallop p2=#8ad4ec
-c15cs_robe robe #3c8a4c #1c4c34 #f4f8c8 t=gold g=#ffb0d8 e=leaf band=leaf cape=#5cac50 in=#d8f0a0 hem=jag p2=#8ac858
-c16as_robe robe #e8f2ff #5a8ccc #ffffff t=silver g=#8ae0ff e=flake band=wave cape=#7cb0ea in=#f4faff hem=scallop p2=#b4d8f8
-c17ccs_mantle robe #f0e0b0 #4c7c44 #ffffff t=gold g=#ff8a4a band=leaf cape=#5ca850 in=#e8a848 hem=scallop p2=#8cc8f0
-c16bcs_mantle robe #fff4e4 #a8604c #ffffff t=gold g=#ff8a5a band=wave cape=#d8483c in=#6cb0f0 hem=scallop p2=#ffd0b0
-c15ds_robe robe #b8e08c #3c8a78 #fffce0 t=gold g=#c8fcff e=dawn band=wave cape=#f8c890 in=#fff4c8 hem=scallop p2=#e8f4a8
 c11dt_moon_robe robe #38386e #1a1a40 #eceaff t=silver g=#fff2a0 e=moon band=dot cape=#23234e in=#8c8cd8 hem=scallop stars=1 p2=#9c9cd8
 r88_keisei robe #f6c8dc #a04c8c #fff6fa t=gold g=#8af0e0 e=swirl band=wave cape=#c878b8 in=#fff0f8 hem=scallop capelet=1 p2=#b890e0
 r88_fz_dress5 gown #eef6ff #4c8cc0 #ffffff t=#9cc8ec g=#6af0ff e=flake band=dia cape=#d0ecfa in=#7cbce0 hem=jag p2=#a8d8f0
@@ -206,21 +193,7 @@ r88_oboro robe #7c8ca4 #3c4a5c #eef4fa t=silver g=#b0e0ff e=cloud band=wave cape
 r88_cn_hakui coat #f4f6fa #8c98b0 #ffffff t=silver g=#7ac0ff e=0 band=0 shirt=#a83c4c
 r88_dr_kakure coat #5c8c7c #2c4a40 #e8fff0 t=bronze g=#8affc0 e=0 band=0 cape=#4c7c6c in=#8cc4ac hem=scallop
 r88_mr_penguin kigu #3c5c9c #1f3060 #ffffff t=gold g=#ffb03a
-c15bf_fluff fur #f4f8ff #a8b8d8 #ffffff t=silver g=#8ad058 fur=#ffffff e=leaf
-c15af_kigu kigu #5ab878 #2a6a48 #fff4c8 t=gold g=#ffb03a
-fdf_suit kigu #5aa8ea #2c68b4 #ffffff t=gold g=#ff9a4a
-c15df_kigu kigu #2c2438 #14101c #fff8ea t=silver g=#ff9a5a bones=1
-c17df_moufu trav #b8a8e0 #7464a4 #ffffff t=gold g=#ffd860 cape=#d8ccf0 fur=#ffffff
-c17cf_kigurumi kigu #e8b478 #b06c48 #fff4d8 t=gold g=#ff6a7a
-c17af_kigurumi kigu #a4bcb4 #5c7c7c #a8dc8c t=silver g=#ffb0a0
-c16cf_kigurumi kigu #f0dcb4 #a8784c #ffffff t=silver g=#8ad4ff
 // ── 道着 ──
-c15as_gi gi #f8ecd4 #a8683a #ffffff t=bronze g=#ffb04a e=paw muf=#5aa868 trim=#5aa868 mon=paw
-c15cs_gi gi #f8e8d0 #b8402c #fff8e8 t=gold g=#ffc84a e=swirl muf=#e8a03a trim=#b8402c mon=swirl
-c17cs_gi gi #6cb8f0 #2c5c9c #ffffff t=silver g=#ffe04a e=leaf muf=#ffffff trim=#ffffff mon=leaf
-c17as_gi gi #4c7c50 #24442c #e4f4c0 t=silver g=#c8f07c e=leaf muf=#e8b04c trim=#c8f07c mon=leaf
-c16ds_gi gi #2c3464 #141a3c #a8ffdc t=silver g=#7cffd4 e=paw muf=#4cc8a8 trim=#7cffd4 mon=paw
-c15ds_gi gi #34488c #141c40 #a8c8ff t=silver g=#ffd848 e=moon muf=#6a90e8 trim=#8ad8f8 mon=moon
 c11dt_prism_gi gi #f0f0fc #5c4ca8 #ffffff t=gold g=#8af0ff e=gem vest=#7c5cd0 trim=#ff8ac0 mon=spark hem=scallop
 c11ct_scale_gi gi #2c5c68 #14303a #f0e4bc t=gold g=#ffe07a e=scale vest=#c8b070 trim=#f4e8c4 mon=scale
 c10it_bridge_gi gi #dc8c3c #5c2c54 #fff4dc t=gold g=#ffd04a e=note muf=#7c3c78 trim=#fff0c8 mon=note pad=1
@@ -284,7 +257,6 @@ c11bf_coat coat #8c5c30 #40281a #ffe8b0 t=gold g=#ffb83a e=lamp band=dot cape=#6
 r88_rokkon trav #3c3050 #181224 #e8e0f4 t=gold g=#c06aff e=swirl cape=#201830 in=#6c4c98 hem=wave
 r88_ks_mantle trav #3c4460 #1c2236 #ffffff t=gold g=#ff5a5a e=claw cape=#f4f4fa in=#b03038 hem=smooth pad=dome k=#c8ccd8 col=high
 c14bs_cloak trav #5ca048 #28522a #f4ffd8 t=gold g=#ffe06a e=leaf cape=#3c8a3c in=#b8e07a hem=scallop band=wave
-c15as_cloak trav #a8c858 #4c6a2a #f8ffd0 t=bronze g=#ffe06a e=leaf cape=#78a83c in=#e0f09a hem=jag band=wave
 c7t_star_mantle trav #3c8cb0 #1a4860 #f0ffff t=gold g=#8af4ff e=star cape=#2c6cac in=#8ce0ec hem=scallop stars=1 band=wave
 p6z_pend_mantle trav #6c4c34 #30201a #fff0c4 t=gold g=#8ae0ff e=clock cape=#4c3468 in=#d8ac54 hem=smooth band=dia
 pz_night_dress gown #22307c #0e1640 #e8ecff t=silver g=#ffe48a e=moon band=dot p2=#5c70c8 cape=0 stars=1
@@ -334,8 +306,6 @@ pegasus_clothes trav #e8eef8 #5c7cb4 #ffffff t=gold g=#8ad0ff e=feather cape=#f4
 invisible_cloak trav #5c6880 #2c3448 #e8f0fa t=silver g=#c0e0ff e=0 cape=#8c9cb4 in=#c8d8e8 hem=scallop
 r88_naga_spike trav #3c2c50 #181020 #e0c0f0 t=gold g=#ff6a9a e=0 cape=#2c1c3c in=#8c2c5c hem=jag pad=spike k=#54485c horn=#e8e0d0
 r88_km_ichimatsu haori #2c2838 #1a1622 #ffffff t=silver hc=lattice under=#2c2838
-c16af_half haori #ff8a3a #8c3a20 #fff0c8 t=gold g=#ffd84a hc=#7cc4f4 m2=#ff9a3a sl2=1 trimh=#ffffff under=#ffffff
-c16bf_hanabi haori #cfe8fc #4a6cb0 #ffffff t=silver g=#8ae0ff hc=#2c2a5c m2=#dceefc sl2=1 trimh=#ffd84a mon=orbit under=#ffffff
 r88_km_katami haori #2c2838 #1a1622 #ffffff t=silver hc=#8c2c3c m2=#3c7c5c under=#2c2838
 r88_km_uroko haori #2c2838 #1a1622 #ffffff t=silver hc=uroko under=#2c2838
 r88_km_chou haori #2c2838 #1a1622 #ffffff t=silver hc=#f0e4f4 mon=leaf under=#2c2838 trimh=#8c5cb4
@@ -379,12 +349,6 @@ cloth tunic cloth #4a3020 #efe4cc t=gold
 //   hat: a ぬの b おび  d かざり  br つば（0 なし） ／ ほかは HATS を みる
 export const HEAD = parse(`
 // ── かぶと ──
-c15as_helm helm k=#c8b48c p2=#7a6a48 t=bronze g=#ff8a4a e=mount top=blade side=horn c=#fff0d0
-c17cs_helm helm k=#a48ae8 p2=#e87c8c t=gold g=#5ad8f0 e=leaf top=feather side=wing c=#ffb04c
-c17as_helm helm k=#a4ccc0 p2=#5c7c80 t=silver g=#8affc8 e=leaf top=nest side=wing c=#b08050
-c16ds_helm helm k=#4c5c8c p2=#283860 t=silver g=#f0ff7c e=star top=crest side=fin c=#a8e060
-c16as_helm helm k=#d4eefc p2=#6cb0e4 t=silver g=#8af0ff e=flake top=ice side=crystal c=#b8ecff
-c15ds_helm helm k=#a898dc p2=#5c4c94 t=bronze g=#ffd84a e=scale top=crest side=fin c=#f0a050
 c10wt_quiet_helm helm k=#3c3c50 p2=#24243a t=silver g=#8a7aff e=moon top=blade side=fin c=#5c4c9c
 c10it_cloud_helm helm k=#eef4fc p2=#8cb4e4 t=gold g=#8ad4ff e=cloud top=feather side=wing c=#ffffff
 r88_dq_tenku_helm helm k=#e6f0f8 p2=#4a94d8 t=gold g=#5affb0 e=sky top=blade side=wing c=#4a94d8
@@ -421,28 +385,6 @@ c8rt_last_hat wizard a=#3c2c74 b=#7c5cc4 t=gold g=#8ae0ff e=clock
 c10ds_hat hat a=#8c2c3c b=#e8b84c t=gold g=#ff8a5a d=note feather=#ffe0a0
 p6_ruin_helm helm k=#a49c8c p2=#6c6458 t=bronze g=#5ae0c0 e=sky top=tower side=none c=#7c7464 sh=block tex=stone
 c8cl_star_hat wizard a=#2c3c84 b=#e8c860 t=gold g=#ffe06a e=star
-fdf_horns horns a=#ffd23c t=gold small=1
-fdf_mill propeller a=#ff5a50 b=#ffe070 t=gold
-fdf_ears beast a=#6ab4f0 b=#ffffff ears=point
-c15bf_leaf leafone a=#4aa040 b=#b8e884
-c15bs_hat hat a=#d8b868 b=#4aa0c8 t=gold g=#8ae0ff d=feather soft=1
-c15cf_zukin leaf a=#5cb048 b=#a8e070 t=bronze g=#ffd84a big=1
-c15cf_acorn acorn a=#a8703c b=#e8b878
-c15df_jaw dinohood a=#8a78c8 b=#f0a050
-c15df_dig hat a=#d8bc84 b=#7a5430 t=bronze g=#8ae0d0 d=0 soft=1
-c15df_crown flower a=#6cbc50 b=#3c8a48 p=#ffb0c8 p2=#fff8e0 leaf=#5cb048 g=#c8fcff
-c15cf_captain captain a=#2c7484 b=#f4e4cc t=gold g=#ffd048 e=fish plume=#ffd8dc
-c16af_towel tenugui a=#ffffff b=#4a8ae0
-c16af_oke okehat a=#dca464 b=#f0c040
-c16df_kinoko kinokohat a=#e86aa8 b=#fff0a8 lit=1
-c16cf_kasa kinokohat a=#7ca4dc b=#ffffff
-c16af_tsurara crown t=silver pm=#c8ecff g=#6ad0ff g2=#ffffff peak=ice e=flake
-c17df_boushi cap a=#5c7c84 b=#7cb860 t=silver d=star
-c17cf_boushi cap a=#3c6cc4 b=#ffc04c t=gold d=wing
-c17bf_boushi wizard a=#5c6cc4 b=#ffffff t=gold g=#ffe06a e=star bend=1
-c15as_hat eggshell a=#fff8e8 b=#8ac8b0
-c15af_hood dinohood a=#5ab878 b=#ff9a5a
-c15af_star starfish a=#ff8a5a b=#ffe0b0
 c14bs_hat wizard a=#4c9c3c b=#b8e07a t=gold g=#8af04a e=leaf bend=1
 c9cs_hat wizard a=#6a3c8c b=#ffd86a t=gold g=#ffe06a e=star bend=1
 pz_star_crown crown t=gold g=#6ac8ff g2=#ffe06a peak=star e=star

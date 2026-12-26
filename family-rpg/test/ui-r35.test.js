@@ -137,19 +137,6 @@ test('お知らせ: キャラごとに 読んだ 物を 記録（読んでいな
   assert.ok(!hasUnreadNews(null));
 });
 
-test('お知らせ: 横持ちでも 文の 最後まで 読める（はば いっぱい・画面の 中・らんの 中で 送る）。見本は 1件 1行', () => {
-  const css = src('js/client/ui/r35-css.js');
-  assert.match(css, /\.news-view > \.muted \{ white-space: pre-line;/);
-  const at = css.indexOf('@media (orientation: landscape) and (max-height: 520px)');
-  const land = css.slice(at, css.indexOf('\n}', at));
-  assert.match(land, /\.items-view\.news-view > \.news-body \{ max-height: 55%; \}/);
-  // 窓の 形（はば いっぱい・画面の 中）は、メニューの どの 画面も おなじ 決まり（ui/land-css.js。test/land-menu.test.js）
-  assert.match(src('js/client/ui/land-css.js'), /\.sub-open \.fmenu \{ grid-template-columns: minmax\(0, 1fr\); grid-template-rows: auto minmax\(0, 1fr\);/);
-  // ほかの 画面の 形は かえない: まどの 決まりは お知らせが 出て いる 時だけ
-  for (const l of land.split('\n').slice(1)) if (l.includes('{')) assert.match(l, /news-view/, l);
-  assert.match(src('js/client/ui/news.js'), /moreMark\(detail\)/, 'つづきが ある 時は ▼');
-});
-
 test('お知らせ: サーバーに 読んだ 記録（menu → newsRead。返事の 知らせは 出さない）', async () => {
   const world = new GameWorld({ offline: true, rng: makeRng(35), rateLimit: false });
   const bot = new Bot(world, 'ナナ');
@@ -233,7 +220,7 @@ test('コントローラー: 転職の だれ・戦いの メニュー・大鳥�
   // 第106回: まどが 出て いる 間は いつも L（タブ）。フィールド（まどが ない）では 今までどおり 大鳥（test/pad-r106.test.js）
   assert.match(inp, /if \(edge\('ride', b\(4\)\)\) this\.emit\(menuUp \? 'l' : 'ride'\);/, 'ゲームパッドの L で 大鳥');
   assert.match(src('js/client/game.js'), /else if \(a === 'ride'\) this\.sky\.padButton\(\);/);
-  assert.match(src('js/client/sky.js'), /if \(this\.flying && !this\.btn2\.hidden\) return this\.regionButton\(true\);/);
+  assert.match(src('js/client/sky.js'), /if \(this\.flying && !this\.btn2\.hidden\) return this\.regionButton\(\);/);
   assert.match(src('js/client/ui/menu.js'), /onY: \(\) => \{\n\s+const keys = Object\.keys\(ITEM_SORTS\);/, '道具: Y で 並べかえ');
   assert.match(src('js/client/ui/dom.js'), /if \(a === 'y' && this\.onY\) return this\.onY\(this\.current, this\.idx\);/);
   // タップ しか できなかった 画面に padNav（タイトル・キャラえらび・キャラを 作る・引っこしコード）
@@ -271,7 +258,5 @@ test('お知らせ: ファイルに 書いた 数だけ ある（くっついて
   const { readFileSync } = await import('node:fs');
   const src = readFileSync(new URL('../public/js/shared/data/news.js', import.meta.url), 'utf8');
   const { NEWS: list } = await import('../public/js/shared/data/news.js');
-  const { FAMILY_DUNGEON_OPEN, fdOf } = await import('../public/js/shared/data/family-dungeon.js'); // 旗が 開いて いる 時だけの 1つ（2つ目の 扉も 開いて いれば 2つ）
-  const { PART5_C16A_OPEN } = await import('../public/js/shared/maps/c16a-flags.js'); // 第5部 第2章
-  assert.equal(list.length, (src.match(/^ {4}id: '/gm) || []).length + (FAMILY_DUNGEON_OPEN ? 1 + (fdOf('side').ready ? 1 : 0) : 0) + (PART5_C16A_OPEN ? 1 : 0));
+  assert.equal(list.length, (src.match(/^ {4}id: '/gm) || []).length);
 });

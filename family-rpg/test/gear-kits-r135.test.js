@@ -8,14 +8,6 @@ import { ITEMS } from '../public/js/shared/data/items.js';
 import { ALL_JOBS } from '../public/js/shared/data/jobs.js';
 import { isShopForge, maxPlus } from '../public/js/shared/data/forge.js';
 import { SHOPS } from '../public/js/shared/data/shops.js';
-import { C15A_SHOP_ADD } from '../public/js/shared/data/items-c15a.js';
-import { C15B_SHOP_ADD } from '../public/js/shared/data/items-c15b.js';
-import { C15C_SHOP_ADD } from '../public/js/shared/data/items-c15c.js';
-import { C15D_SHOP_ADD } from '../public/js/shared/data/items-c15d.js';
-import { C16A_SHOP_ADD } from '../public/js/shared/data/items-c16a.js';
-import { C16D_SHOP_ADD } from '../public/js/shared/data/items-c16d.js';
-import { C17A_SHOP_ADD } from '../public/js/shared/data/items-c17a.js';
-import { C17C_SHOP_ADD } from '../public/js/shared/data/items-c17c.js';
 import '../public/js/shared/data/story.js'; // 物語で 開く 店・ふえる 品ぞろえ
 import { canEquip } from '../public/js/shared/stats.js';
 import { GEAR_KITS, GEAR_SLOTS, STAR_PICK, SHOP_ACTS, assertRealEquip, gearScore, isRealGear, kitGear, shopGearAt, shopIdsAt, shopUpToAct, starGearAt, starIdsAt } from '../tools/gear-kits.mjs';
@@ -25,8 +17,6 @@ import { shopUpToAct as powerShop } from '../tools/power-table.mjs';
 
 // 本当に どこかの 店の 棚に ある 品（はじめの 品ぞろえ ＋ 物語で ふえる 品）
 const SOLD = new Set(Object.values(SHOPS).flatMap((sh) => [...(sh.items || []), ...(sh.more || []).flatMap((m) => m.items || [])]));
-// 第150回: 第5部 第1章の 品（まだ 店に ならべて いない。物語の 係が ならべたら 消して よい）
-for (const id of [...C15A_SHOP_ADD, ...C15B_SHOP_ADD, ...C15C_SHOP_ADD, ...C15D_SHOP_ADD, ...C16A_SHOP_ADD, ...C16D_SHOP_ADD, ...C17A_SHOP_ADD, ...C17C_SHOP_ADD]) SOLD.add(id);
 const LVS = [58, 70, 80, 100, 120, 130, 131, 150, 180];
 
 test('作れない 装備: 店の 品の ＋1〜・限界突破・鍛えられる 回数より 上は「作れない」。着せると 止まる', () => {

@@ -14,26 +14,13 @@ import { RANK_MAX } from './items.js';
 import { RECIPE_OPEN } from './forge.js';
 import { C12A_SHOP_OPEN, C12A_SHOP_RANK } from '../maps/c12a-flags.js';
 import { C14A_SHOP_OPEN, C14A_SHOP_RANK } from '../maps/c14a-flags.js';
-import { C15A_SHOP_OPEN, C15A_SHOP_RANK, PART5_C15A_OPEN } from '../maps/c15a-flags.js';
-import { C15D_SHOP_OPEN, PART5_C15D_OPEN } from '../maps/c15d-flags.js';
-import { C16A_SHOP_OPEN, PART5_C16A_OPEN } from '../maps/c16a-flags.js';
-import { C16D_SHOP_OPEN, PART5_C16D_OPEN } from '../maps/c16d-flags.js';
-import { C17A_SHOP_OPEN, PART5_C17A_OPEN } from '../maps/c17a-flags.js';
-import { C17C_SHOP_OPEN, PART5_C17C_OPEN } from '../maps/c17c-flags.js';
 
 // いちばん 上の 店の ランク
-//   第5部 第1章（20）は、幕が 開いて いる 時だけ（第150回。19 は 第4部の おわりの ために 空けて ある）
-//   第1章 第4幕（21）も おなじ（第154回）
-export const C15D_SHOP_RANK = 21;
-export const C16A_SHOP_RANK = 22;
-export const C16D_SHOP_RANK = 23; // 第2章 第4幕（第158回）
-export const C17A_SHOP_RANK = 24; // 第3章 第1幕（第159回）
-export const C17C_SHOP_RANK = 25; // 第3章 第3幕
-export const SHOP_RANK_TOP = PART5_C17C_OPEN ? C17C_SHOP_RANK : PART5_C17A_OPEN ? C17A_SHOP_RANK : PART5_C16D_OPEN ? C16D_SHOP_RANK : PART5_C16A_OPEN ? C16A_SHOP_RANK : PART5_C15D_OPEN ? C15D_SHOP_RANK : PART5_C15A_OPEN ? C15A_SHOP_RANK : C14A_SHOP_RANK;
+export const SHOP_RANK_TOP = C14A_SHOP_RANK;
 
 // 店の ランク 11〜 が 始まる 物語の しるし（第3部から。11〜13 は 第2部の ころ … 店の 品は ランク10 の まま なので ここでは 見ない）
 //   14 第3部 第1章・15 第2章・16 第3章・17 第4部 第1章・18 第4部 第3章
-export const STORY_SHOP_RANK_OPEN = { 14: 'c9_festival', 15: 'c10_start', 16: 'c11a_start', [C12A_SHOP_RANK]: C12A_SHOP_OPEN, [C14A_SHOP_RANK]: C14A_SHOP_OPEN, ...(PART5_C15A_OPEN ? { [C15A_SHOP_RANK]: C15A_SHOP_OPEN } : {}), ...(PART5_C15D_OPEN ? { [C15D_SHOP_RANK]: C15D_SHOP_OPEN } : {}), ...(PART5_C16A_OPEN ? { [C16A_SHOP_RANK]: C16A_SHOP_OPEN } : {}), ...(PART5_C16D_OPEN ? { [C16D_SHOP_RANK]: C16D_SHOP_OPEN } : {}), ...(PART5_C17A_OPEN ? { [C17A_SHOP_RANK]: C17A_SHOP_OPEN } : {}), ...(PART5_C17C_OPEN ? { [C17C_SHOP_RANK]: C17C_SHOP_OPEN } : {}) };
+export const STORY_SHOP_RANK_OPEN = { 14: 'c9_festival', 15: 'c10_start', 16: 'c11a_start', [C12A_SHOP_RANK]: C12A_SHOP_OPEN, [C14A_SHOP_RANK]: C14A_SHOP_OPEN };
 
 // 店の 品の 強さの かけ算 k の めやす（lo … よろい・mid … ローブ・道着・たて・hi … かぶと。前の 幕の 店から 1幕で ＋0.04）
 //   16 … 第3部 第3章（とまり木の島 2.32〜2.34・月の都 2.36〜2.38・クリアの あとの 月の都 2.44〜2.46）
@@ -43,18 +30,6 @@ export const SHOP_RANK_K = {
   [C12A_SHOP_RANK]: { lo: 2.48, mid: 2.49, hi: 2.5 },
   // 18 … 第4部 第3章（朝霧の品。items-c14a.js の C14A_SHOP_K と 同じ）
   [C14A_SHOP_RANK]: { lo: 2.52, mid: 2.53, hi: 2.54 },
-  // 20 … 第5部 第1章（海岸と 恐竜の 品。items-c15a.js の C15A_SHOP_K と 同じ）
-  [C15A_SHOP_RANK]: { lo: 2.6, mid: 2.61, hi: 2.62 },
-  // 21 … 第5部 第1章 第4幕（骨と 化石の 品。items-c15d.js の C15D_SHOP_K と 同じ）
-  [C15D_SHOP_RANK]: { lo: 2.64, mid: 2.65, hi: 2.66 },
-  // 22 … 第5部 第2章 第1幕（夏と 冬の 対の 品。items-c16a.js の C16A_SHOP_K と 同じ）
-  [C16A_SHOP_RANK]: { lo: 2.68, mid: 2.69, hi: 2.7 },
-  // 23 … 第5部 第2章 第4幕（光る 森の 品。items-c16d.js の C16D_SHOP_K と 同じ）
-  [C16D_SHOP_RANK]: { lo: 2.72, mid: 2.73, hi: 2.74 },
-  // 24 … 第5部 第3章 第1幕（鉄の葉の 品。items-c17a.js の C17A_SHOP_K と 同じ）
-  [C17A_SHOP_RANK]: { lo: 2.76, mid: 2.77, hi: 2.78 },
-  // 25 … 第5部 第3章 第3幕（色が もどった 葉の 品。items-c17c.js の C17C_SHOP_K と 同じ）
-  [C17C_SHOP_RANK]: { lo: 2.8, mid: 2.81, hi: 2.82 },
 };
 
 // 店の ランク → 装備の ランク（1〜10。11 より 上は 10）

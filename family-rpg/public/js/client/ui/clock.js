@@ -13,8 +13,6 @@ const mixHex = (a, b, t) => {
   return `rgb(${ch(16)},${ch(8)},${ch(0)})`;
 };
 
-// この 地図に、歩いて いる 魔物が 出るか（第153回: 魔物の いない 村・首長の 背中では「夜の魔物」と 言わない）
-export const monstersNear = (f) => !f?.map?.drift && Object.keys(f?.map?.spawnCounts || {}).length > 0;
 export class ClockBadge {
   constructor(game) {
     this.game = game;
@@ -33,13 +31,11 @@ export class ClockBadge {
     const g = this.game;
     const sky = g.sky;
     if (!sky || !g.me) return;
-    const off = !!g.field.map?.deck17; // 第159回: 星の 海の 上は 昼も 夜も 天気も ない
-    if (off !== this.off) { this.off = off; this.el.style.display = off ? 'none' : ''; }
     const frac = sky.frac();
     const phase = phaseOf(frac);
     // 夜に なった・夜が 明けた（フィールドに いる ときだけ 知らせる）
     if (this.last.phase && phase !== this.last.phase && g.state === 'field' && !g.busy && g.field.map?.kind === 'field') {
-      if (phase === 'night') { if (monstersNear(g.field)) toast('日がしずんだ…\n夜の魔物が動き出した！'); }
+      if (phase === 'night') toast('日がしずんだ…\n夜の魔物が動き出した！');
       else if (this.last.phase === 'night') toast('夜が明けてきた！');
     }
     this.last.phase = phase;

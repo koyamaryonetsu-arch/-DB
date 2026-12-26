@@ -20,6 +20,4 @@ function draw(id) {
     for (const [x, y, n, c] of P.out) g.rect((x - x0) / (w * K), (y - y0) / (h * K), (n + 0.2) / (w * K), 1.2 / (h * K), c);
   };
 }
-// ほかの 幕（第5部。c15a-art.js など）も おなじ 作り方
-export function addFineArt(ART, ids, pal) { for (const id of ids) ART[id] = { size: MON_FINE[id].size.slice(), pal, draw: draw(id) }; }
-export const addC14bArt = (ART) => addFineArt(ART, IDS, PAL);
+export function addC14bArt(ART) { for (const id of IDS) ART[id] = { size: MON_FINE[id].size.slice(), pal: PAL, draw: draw(id) }; }

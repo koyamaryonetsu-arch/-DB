@@ -71,18 +71,6 @@ import { ENCOUNTERS_C14A } from '../public/js/shared/data/encounters-c14a.js';
 import { ENCOUNTERS_C14B } from '../public/js/shared/data/encounters-c14b.js';
 import { ENCOUNTERS_C14C } from '../public/js/shared/data/encounters-c14c.js';
 import { ENCOUNTERS_C14D } from '../public/js/shared/data/encounters-c14d.js';
-// 第5部 第1章 第1幕（はじまりの 海岸・草の 海の 入口・貝がらの どうくつ）
-import { ENCOUNTERS_C15A } from '../public/js/shared/data/encounters-c15a.js';
-import { ENCOUNTERS_C15B } from '../public/js/shared/data/encounters-c15b.js';
-import { ENCOUNTERS_C15C } from '../public/js/shared/data/encounters-c15c.js';
-import { ENCOUNTERS_C15D } from '../public/js/shared/data/encounters-c15d.js';
-import { ENCOUNTERS_C16A } from '../public/js/shared/data/encounters-c16a.js';
-import { ENCOUNTERS_C16B, ENCOUNTERS_C16C } from '../public/js/shared/data/encounters-c16bc.js';
-import { ENCOUNTERS_C16D } from '../public/js/shared/data/encounters-c16d.js';
-import { ENCOUNTERS_C17A } from '../public/js/shared/data/encounters-c17a.js';
-import { ENCOUNTERS_C17B } from '../public/js/shared/data/encounters-c17b.js';
-import { ENCOUNTERS_C17C } from '../public/js/shared/data/encounters-c17c.js';
-import { ENCOUNTERS_C17D } from '../public/js/shared/data/encounters-c17d.js';
 import { MONSTER_FRIENDS, JOIN_TIERS, joinTier, RANKS } from '../public/js/shared/data/companions.js';
 // 第120回 Z班: 第4部 第1章の 出現表（第4部 第1章 第1幕 B班が ENCOUNTERS_C12A を 足した）
 export const PART4_C1_TABLES = [ENCOUNTERS_C12A, ENCOUNTERS_C12B, ENCOUNTERS_C12C, ENCOUNTERS_C12D];
@@ -90,12 +78,6 @@ export const PART4_C1_TABLES = [ENCOUNTERS_C12A, ENCOUNTERS_C12B, ENCOUNTERS_C12
 export const PART4_C2_TABLES = [ENCOUNTERS_C13A, ENCOUNTERS_C13B, ENCOUNTERS_C13C, ENCOUNTERS_C13D];
 // 第4部 第3章 第1幕 B班: 第4部 第3章の 出現表（わけあう日。幕を 足す ときは ここに 足す）
 export const PART4_C3_TABLES = [ENCOUNTERS_C14A, ENCOUNTERS_C14B, ENCOUNTERS_C14C, ENCOUNTERS_C14D];
-// 第5部 第1章の 出現表（名もない大地。幕を 足す ときは ここに 足す）
-export const PART5_C1_TABLES = [ENCOUNTERS_C15A, ENCOUNTERS_C15B, ENCOUNTERS_C15C, ENCOUNTERS_C15D];
-// 第5部 第2章の 出現表（燃える氷。幕を 足す ときは ここに 足す）
-export const PART5_C2_TABLES = [ENCOUNTERS_C16A, ENCOUNTERS_C16B, ENCOUNTERS_C16C, ENCOUNTERS_C16D];
-// 第5部 第3章の 出現表（落ちてきた星。幕を 足す ときは ここに 足す）
-export const PART5_C3_TABLES = [ENCOUNTERS_C17A, ENCOUNTERS_C17B, ENCOUNTERS_C17C, ENCOUNTERS_C17D];
 
 // 章の まとまり（どの 章の 出現表か。テストの「どの 章にも F〜C」にも 使う）
 const CHAPTER_SRC = [
@@ -120,9 +102,6 @@ const CHAPTER_SRC = [
   ['第4部 第2章', PART4_C2_TABLES],
   // 第4部 第3章（わけあう日。第1幕 谷の道・空っぽの大倉）
   ['第4部 第3章', PART4_C3_TABLES],
-  ['第5部 第1章', PART5_C1_TABLES],
-  ['第5部 第2章', PART5_C2_TABLES],
-  ['第5部 第3章', PART5_C3_TABLES],
 ];
 // 章の まとまりの 名前（出現表が まだ ない 章は 出さない ＝ test/monsters-r43a.test.js の「どの 章にも F〜C」に まだ 入らない）
 export const BANDS = ['第1・2章', ...CHAPTER_SRC.filter(([, list]) => list.length).map(([band]) => band)];

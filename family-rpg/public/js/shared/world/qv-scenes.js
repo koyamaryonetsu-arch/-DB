@@ -8,8 +8,6 @@
 //   ・場面の 中み（SCENES）は qv-scenes-a.js・qv-scenes-b.js。形:
 //       { area（広い マップの わく）, init(g, k), tick(g, dt, k), objs(g), hud(g), use(g, s, p, k) … しらべた（true で 使った）, cmd(g, name, run, k) … 待って いる 人から, hide(g) … その 間 かくす 人, block(g) … その 間 とおれない マス [[x, y]], look(g) … カメラが すこし 向く 所 { x, y }, perHud … 帯が 人ごとに ちがう }
 //         第147回: open(g) … その 間だけ 立てる マス [[x, y]]（空の 上の 凧）・flow(g) … 水の ようす（client/c14c-view.js が かく）・liveFor(g, s) … その 人の 所に 魔物を 出さないか（ない 時は g.live）。objs の ox・oy … on の 人からの ずれ
-//         第151回: light(g) … 場面の 時こく 0〜1・face(g) … のぞきこむ 大きな 顔・tag(g, s) … 近くで できる ことの 札 [x, y, 文]（perHud の 場面だけ）・low / side … 横長の 画面で 上の 帯を 下へ / 左の はしへ・glow(g) … 夜の 明かり [[x, y, 広さ]]。音の 名前 'shake:ミリ秒' … 画面が ゆれる
-//         objs(g, k, s) … s は 見る 人（人ごとに ちがう 絵に できるのは perHud の 場面だけ。風鈴合わせの 手がかり）
 //     k … { parts … 手の あいて いる 人, say・sfx・tone・pop, run(steps, s), all(steps), finish(steps), near(x, y, r), put(s, x, y) }
 import { MAPS, isBlocked } from '../maps/index.js';
 import { QV_MEET_BY_ID, qvFlag, qvKey, qvStep, qvBits, setQv, racesOf } from '../data/quests-v2.js';
@@ -17,12 +15,9 @@ import { QV_HOOKS, rewardSteps } from '../data/quests-v2-scripts.js';
 import { ScriptRun } from './scripts.js';
 import { partyOf } from './party.js';
 import { jobLine, inLine } from '../data/fq-common.js';
-import { fdHost } from './family-dungeon.js'; // 家族ダンジョン: リーダーが 抜けても 続く
 
 export const SCENES = {};
 const byMap = new Map();
-// 場面を 流した はずなのに しるしが まだ ＝ とちゅうで 切れた 人が もどらず、場面が 消えた。みんなの 手が あいて いれば もう一度 流して よい（qv-scenes-c16*.js）
-export const lostRun = (g, k) => !g.queue && k.parts.length > 0 && k.parts.length === g.people.length;
 export function addScenes(list) {
   for (const [id, d] of Object.entries(list)) {
     d.id = id;
@@ -41,7 +36,7 @@ const END_SAFE_MS = 3000; // おわった すぐ あとは 魔物に さわら�
 const ARROWS = ['→', '↘', '↓', '↙', '←', '↖', '↑', '↗'];
 export const arrowTo = (s, p) => ARROWS[(Math.round(Math.atan2(p.y - s.y, p.x - s.x) / (Math.PI / 4)) + 8) % 8];
 
-const ownerOf = (world, s) => fdHost(world, s) || world.hostOf(s) || s;
+const ownerOf = (world, s) => world.hostOf(s) || s;
 const gamesOf = (world) => (world.qvScenes ||= new Map());
 const keyOf = (char, id) => `${char.id}:${id}`;
 // その 人の 冒険で、いま その クエストの 場面が いるか（受けて いる・「もう 一度 遊ぶ」）
@@ -101,14 +96,12 @@ function kit(world, g) {
     // みんなで 見る 台本
     //   すぐ では なく、みんなの 手が あいてから（待って いる 人と 話し終わった 人も いっしょに 見る）。いつも true
     all(steps, s = null) { g.queue = steps; g.lead = s || g.lead; g.wait = 0; return true; },
-    // いま ここに いる（切れて いない）人か。持ち物は、いない 人の ぶんを もどす
-    here: (id) => g.people.some((s) => s.id === id && !s.away),
     // おわり: みんなで 見る 場面 → ごほうび（もう 一度 遊んだ 時は ごほうび なし）
     finish(steps, after = []) {
       const q = QV_MEET_BY_ID[g.id];
       g.over = true; // 場面の おわりまで 物は そのまま・魔物も 出ない
       const again = !g.os.char.flags?.[qvFlag.on(g.id)];
-      g.ending = [...steps, ...(again ? [['sfx', 'sparkle'], ['say', null, '（楽しく遊んだ！）']] : [...rewardSteps(q, 'away'), ...after]), ['call', () => { g.os.qvAgain = null; g.dead = true; }]];
+      g.ending = [...steps, ...(again ? [['sfx', 'sparkle'], ['say', null, '（楽しく遊んだ！）']] : [...rewardSteps(q), ...after]), ['call', () => { g.os.qvAgain = null; g.dead = true; }]];
       return true;
     },
     // 同じ マップの 中で 動かす（だるまさんがころんだの 最初の 線 など）
@@ -224,8 +217,6 @@ export function pick(list, s, p, r = 0.95) {
   }
   return best;
 }
-// 話（台本）を 読んで いる 最中か（戦いは ふくまない）
-export const reads16 = (s) => !!s && !s.away && !!s.busy && s.busy !== 'battle' && !s.battleId;
 // snap に のせる 分（その 人の 場面。なければ null）
 //   o … 物 [id, 絵, x, y, 向き, 高さ, 大きさ, だれの 頭の 上（sid）]・h … 上の 帯・x … 音・p … ふきだし
 // おわった あとの かざり（マップごと。[その 人の 冒険の キャラ] → snap の qs と 同じ 形。星読みの里の 星座）
@@ -237,28 +228,19 @@ export function sceneSnap(world, s) {
   if (g.snapAt !== world.qvTickN || g.d.perHud) {
     g.snapAt = world.qvTickN;
     const h = g.d.hud?.(g, g.k, s) || {}; // perHud … 人ごとに ちがう 帯（卵の 温かさ など）
-    const mute = !!g.d.quiet && reads16(s); // quiet … 話を 読んで いる 人の 画面には、物・帯・音・ふきだしを 重ねない（第158回 太鼓）
     const hide = g.d.hide?.(g) || [], block = g.d.block?.(g) || [], look = g.d.look?.(g), open = g.d.open?.(g) || [], flow = g.d.flow?.(g);
     g.snap = {
       id: g.id,
-      o: ((mute ? null : g.d.objs?.(g, g.k, s)) || []).map((o) => [o.id, o.s, r2(o.x), r2(o.y), o.d || 'down', r2(o.z || 0), o.k || 1, o.on || 0, ...(o.ox || o.oy ? [r2(o.ox || 0), r2(o.oy || 0)] : [])]),
+      o: (g.d.objs?.(g, g.k) || []).map((o) => [o.id, o.s, r2(o.x), r2(o.y), o.d || 'down', r2(o.z || 0), o.k || 1, o.on || 0, ...(o.ox || o.oy ? [r2(o.ox || 0), r2(o.oy || 0)] : [])]),
       ...(g.d.lines ? { l: g.d.lines(g).map((l) => l.map(r2)) } : {}), // 光の 線 [x1, y1, x2, y2, 高さ, （先の 高さ）]
-      ...(!mute && (h.t || g.line) ? { h: { ...h, ...(g.line ? { l: g.line } : {}), ...(g.d.low ? { low: 1 } : {}), ...(g.d.side ? { side: 1 } : {}) } } : {}),
+      ...(h.t || g.line ? { h: { ...h, ...(g.line ? { l: g.line } : {}) } } : {}),
       ...(hide.length ? { n: hide } : {}), // その 間 かくす マップの 人
       ...(block.length ? { b: block } : {}), // その 間 とおれない マス
-      ...((v) => (v === undefined || v === null ? {} : { lt: r2(v) }))(g.d.light?.(g)), // その 場面の 時こく（0〜1。背中の 上の 夕方〜朝）
-      ...(g.d.glow ? { gl: g.d.glow(g).map((q) => q.map(r2)) } : {}), // 夜の 明かり [x, y, 広さ]
-      ...(g.d.face ? { fc: g.d.face(g) } : {}), // 大きな 顔（第151回）
-      ...(g.d.tag && s ? ((q) => (q ? { tg: [r2(q[0]), r2(q[1]), q[2]] } : {}))(g.d.tag(g, s)) : {}), // 近くで できる こと（人ごと。perHud の 場面だけ）
       ...(open.length ? { w: open } : {}), // その 間だけ 立てる マス
       ...(flow ? { f: flow } : {}),
-      ...((q) => (q ? { kg: [r2(q.x), r2(q.y), q.dir, r2(q.dist), q.act || '', q.s || 0.8] } : {}))(g.d.king?.(g)), // 歩く 大あごの王（第154回）
-      ...((q) => (q ? { wd: q } : {}))(g.d.wind?.(g, s)), // 走る 風（1 … 乗って いる・2 … ならんで いる。人ごと）
-      ...((q) => (q ? { ph: q } : {}))(g.d.photo?.(g)), // 家族写真（家族ダンジョンの おわり。client/fd-view.js）
-      ...(g.d.race && s ? { rc: g.d.race(g, s) } : {}), // 溶岩すべり大会（人ごと。第158回）
-      ...(look ? { c: [r2(look.x), r2(look.y), ...(look.w ? [1] : [])] } : {}), // カメラが すこし 向く 所
-      ...(g.fx.length ? { x: mute ? [[g.fxn, 'shake:0']] : g.fx } : {}),
-      ...(!mute && g.pops.length ? { p: g.pops.map((p) => [r2(p.x), r2(p.y), p.text]) } : {}),
+      ...(look ? { c: [r2(look.x), r2(look.y)] } : {}), // カメラが すこし 向く 所
+      ...(g.fx.length ? { x: g.fx } : {}),
+      ...(g.pops.length ? { p: g.pops.map((p) => [r2(p.x), r2(p.y), p.text]) } : {}),
     };
   }
   return g.snap;

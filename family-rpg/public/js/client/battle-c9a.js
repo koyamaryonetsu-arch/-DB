@@ -74,7 +74,6 @@ export function spicaCanvas(doc = typeof document !== 'undefined' ? document : n
 export const spicaStars = (light, max) => '★'.repeat(Math.max(0, light)) + '☆'.repeat(Math.max(0, max - light));
 
 // CSS は ここで 入れる（battle-buffs.js と おなじ やりかた）
-// .c9a-has .b-hold … スマホの たては、下の はしが 星の子の光の 札（てらす・歌まで つくと 長い）なので「選ぶまで、待っているよ」は 絵の 左上に
 const CSS = `
 .c9a-hud { position: absolute; left: 4px; top: 4px; z-index: 3; display: flex; align-items: center; gap: 4px; padding: 2px 8px 2px 4px; border-radius: 8px;
   background: rgba(10, 14, 40, 0.72); border: 1px solid rgba(255, 242, 168, 0.55); color: #fff2a8; font-size: 13px; line-height: 1.2; pointer-events: none; white-space: nowrap; }
@@ -87,7 +86,6 @@ const CSS = `
   background: radial-gradient(ellipse at 50% 70%, #fff3a0 0 28%, #ffb84a 40%, #ff7a2a 62%, transparent 66%); border-radius: 50% 50% 45% 45% / 70% 70% 30% 30%; }
 .b-mem .c9a-fire.out { background: radial-gradient(ellipse at 50% 75%, #6a6a7a 0 30%, #3a3a4a 55%, transparent 60%); opacity: 0.8; }
 @media (max-aspect-ratio: 1/1) { .c9a-hud { top: auto; bottom: 4px; font-size: 11px; padding: 1px 6px 1px 3px; } .c9a-hud canvas { width: 18px; height: 18px; } }
-@media (max-aspect-ratio: 1/1) { .c9a-has .b-hold { bottom: auto; top: 4px; right: auto; left: 6px; } }
 `;
 function addCss() {
   if (typeof document === 'undefined' || document.getElementById('c9a-css')) return;
@@ -112,7 +110,6 @@ export function c9aStart(scene, snap) {
   st.className = 'st';
   hud.append(t, st);
   scene.stage.append(hud);
-  scene.stage.classList?.add('c9a-has');
   scene.c9hud = { el: hud, st };
   c9aHud(scene);
 }
@@ -330,7 +327,7 @@ export function c9aCmdItems(scene, a) {
 }
 export function c9aCmdPick(scene, a, value) {
   // 第97回: 水の音を鳴らす（第2幕）・うつる（第3幕）も c9bCmdPick へ。第99回: 音を鳴らす（第4幕）も
-  if (value === 'c9bteru' || value === 'c9canswer' || value === 'c9cflip' || value === 'c9dsong' || value === 'c10bring' || value === 'c10cmove' || value === 'c10dring' || value === 'c11apass' || value === 'c11bcall' || value === 'c11ceat' || value === 'c11dhold' || value === 'c11deight' || value === 'c14dshare' || value === 'c15bvoice' || value === 'c15bhop' || value === 'c16aoke' || value === 'c16btap' || value === 'c16chug' || value === 'c16cdive' || value === 'c16dsnow' || value === 'c16dstone' || /^c17/.test(value) || /^c15(c(knock|sing|hit|parry)|d(back|raise))$/.test(value)) return c9bCmdPick(scene, a, value);
+  if (value === 'c9bteru' || value === 'c9canswer' || value === 'c9cflip' || value === 'c9dsong' || value === 'c10bring' || value === 'c10cmove' || value === 'c10dring' || value === 'c11apass' || value === 'c11bcall' || value === 'c11ceat' || value === 'c11dhold' || value === 'c11deight' || value === 'c14dshare') return c9bCmdPick(scene, a, value);
   if (value !== 'c9ashare') return false;
   const u = unlit(scene);
   if (!u.length) return scene.openCommand();

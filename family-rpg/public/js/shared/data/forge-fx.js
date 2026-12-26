@@ -33,18 +33,6 @@ import { C13D_FX_MATS } from './items-c13d.js';
 import { C14A_FX_MATS } from './items-c14a.js';
 // 第4部 第3章 第2幕 B班: 金の卵（武器 会心 ／ 防具 MPのいずみ）・大きなボタン（武器 物質に強い ／ 防具 HP）
 import { C14B_FX_MATS } from './items-c14b.js';
-// 第5部 第1章 第1幕: 大きな真珠・主の巻き貝のかけら（items-c15a.js）
-import { C15A_FX_MATS } from './items-c15a.js';
-import { C15B_FX_MATS } from './items-c15b.js';
-import { C15C_FX_MATS } from './items-c15c.js';
-import { C15D_FX_MATS } from './items-c15d.js';
-import { C16A_FX_MATS } from './items-c16a.js';
-import { C16B_FX_MATS, C16C_FX_MATS } from './items-c16bc.js';
-import { C16D_FX_MATS } from './items-c16d.js';
-import { C17A_FX_MATS } from './items-c17a.js';
-import { C17B_FX_MATS } from './items-c17b.js';
-import { C17C_FX_MATS } from './items-c17c.js';
-import { C17D_FX_MATS } from './items-c17d.js';
 // より道 2.0: めずらしい 素材 5つ（qv-items.js。1こ で 入れられて 値 +1）
 import { QV_FX_MATS } from './qv-items.js';
 
@@ -127,17 +115,6 @@ addFxMaterials(C13C_FX_MATS);
 addFxMaterials(C13D_FX_MATS);
 addFxMaterials(C14A_FX_MATS);
 addFxMaterials(C14B_FX_MATS);
-addFxMaterials(C15A_FX_MATS);
-addFxMaterials(C15B_FX_MATS); // 第5部 第1章 第2幕
-addFxMaterials(C15C_FX_MATS); // 第5部 第1章 第3幕
-addFxMaterials(C15D_FX_MATS); // 第5部 第1章 第4幕
-addFxMaterials(C16A_FX_MATS); // 第5部 第2章 第1幕
-addFxMaterials(C16B_FX_MATS); addFxMaterials(C16C_FX_MATS); // 第2幕・第3幕
-addFxMaterials(C16D_FX_MATS); // 第4幕
-addFxMaterials(C17A_FX_MATS); // 第3章
-addFxMaterials(C17B_FX_MATS); // 第3章
-addFxMaterials(C17C_FX_MATS); // 第3章
-addFxMaterials(C17D_FX_MATS); // 第3章
 // より道 2.0: 黄金の角・青い火の羽・雨よびの玉・七色のこうら・星の子のきらきら粉
 addFxMaterials(QV_FX_MATS);
 

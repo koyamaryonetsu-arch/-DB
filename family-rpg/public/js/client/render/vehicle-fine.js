@@ -19,10 +19,9 @@ import { FLOATS } from './vehicle-fine-float.js';
 import { AURAS } from './vehicle-fine-aura.js';
 import { GRANDS } from './vehicle-fine-grand.js';
 import { SHIPS } from './vehicle-fine-ship.js';
-import { BUDDY_RIDES } from './vehicle-fine-buddy.js'; // 第154回: 相棒の 背中
 
-const OWN = new Set([HORSES, BEASTS, DRAGONS, BIRDS, SKY, BUDDY_RIDES].flatMap((k) => Object.keys(k))), BLINKS = new Set(['feast_cart', 'rensei_gochisou', 'netsukikyu']);
-export const FINE = { ...HORSES, ...BEASTS, ...DRAGONS, ...BIRDS, ...SKY, ...CARS, ...QB_CARS, ...TRAINS, ...CYCLES, ...CARTS, ...WAGONS, ...FLOATS, ...AURAS, ...GRANDS, ...BUDDY_RIDES };
+const OWN = new Set([HORSES, BEASTS, DRAGONS, BIRDS, SKY].flatMap((k) => Object.keys(k))), BLINKS = new Set(['feast_cart', 'rensei_gochisou', 'netsukikyu']);
+export const FINE = { ...HORSES, ...BEASTS, ...DRAGONS, ...BIRDS, ...SKY, ...CARS, ...QB_CARS, ...TRAINS, ...CYCLES, ...CARTS, ...WAGONS, ...FLOATS, ...AURAS, ...GRANDS };
 // 顔が なくて まばたきの コマが いらない もの（画面の うらの しごとを へらす）
 for (const id of Object.keys(FINE)) if (!OWN.has(id) && !BLINKS.has(id)) FINE[id].noBlink = true;
 Object.assign(FINE, SHIPS);

@@ -100,7 +100,7 @@ const turtleNest = (x) => {
       ? [...N(P.miss[j < P.ans ? j : j - 1]), ...N('（みんなの話を、思い出してみよう）')]
       : [...N(...P.yes), ['flag', TURTLE8_STEPS[k]], ['sync'], ...(k + 1 < TURTLE8_PLAN.length ? [step(k + 1)] : turtleHatch())]))];
   };
-  return [...look, ...N('…夜になった。'), ...(i < 0 ? turtleHatch() : [step(i)])]; // ぜんぶ 決めた すぐ あとで 切れた 人は、さいごの 場面から
+  return [...look, ...N('…夜になった。'), step(i)];
 };
 
 // ───────────── 2. ナギの村の、かくれんぼ ─────────────

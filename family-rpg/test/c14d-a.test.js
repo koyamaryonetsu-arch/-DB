@@ -7,7 +7,6 @@ import { readFileSync } from 'node:fs';
 import { MAPS, isBlocked, condOk, effectiveTile } from '../public/js/shared/maps/index.js';
 import { T, TILE_INFO } from '../public/js/shared/tiles.js';
 import { PART4_C14D_OPEN, C14D, C14D_LINE, C14D_NEED, C14D_GUEST, C14D_GUEST_ON, C14D_GUEST_KEYS, C14D_BATTLE, C14D_GO_OBJ, C14D_END_OBJ, C14D_TRACKS, letterLevel } from '../public/js/shared/maps/c14d-flags.js';
-import { PART5_C15A_OPEN, C15A_GO_OBJ } from '../public/js/shared/maps/c15a-flags.js';
 import { C14D_MAP, C14D_NOW, C14D_FOOT, C14D_MARK, C14D_GUESTS, C14D_CHEST_IDS } from '../public/js/shared/maps/c14d-names.js';
 import { DEEP_ROWS1, DEEP_ROWS2, DEEP_POS, YEARS14D, FOOT_POS14D, PARTY_POS } from '../public/js/shared/maps/c14d-rows.js';
 import { C14A_LINE, C14A_GIFTS } from '../public/js/shared/maps/c14a-flags.js';
@@ -89,14 +88,14 @@ test('下じき: 名前の 約束・閉じて いる 間は 何も 始まらな�
   assert.equal(objective14d(hasOf([C14D.start, ...FIVE.slice(0, 4)])), INVITE_LEFT[4]);
   assert.equal(objective14d(hasOf([C14D.start, ...FIVE])), INVITE_DONE);
   for (const [k, t] of [['invite', 'invite'], ['prep', 'prep'], ['dish', 'dish'], ['deep', 'deep'], ['big', 'big'], ['act4', 'act4']]) assert.equal(objective14d(hasOf([...FIVE, ...upTo(k)])), C14D_OBJ[t], k);
-  assert.equal(C14D_OBJ.act4, PART5_C15A_OPEN ? C15A_GO_OBJ : C14D_END_OBJ);
+  assert.equal(C14D_OBJ.act4, C14D_END_OBJ);
   const tb = ch14Tables(true, true, true, true), last = (l) => { const c = { flags: flagsOf(...l) }; return tb.progress.filter(([f]) => f(c)).at(-1)?.[1]; };
   for (const o of C14D_OBJ_ALL) {
     assert.ok(tb.targets[o]?.length, `行き先: ${o}`); assert.ok(['self', 'bold', 'kind', 'kid'].every((k) => tb.talk[o]?.[k]), `ひとこと: ${o}`);
     for (const t of tb.targets[o]) if (t.npc) assert.ok(Object.values(MAPS).some((m) => m.npcById[t.npc]), t.npc); else assert.ok(MAPS[t.map], t.map);
   }
   assert.equal(last(PRE), C14D_OBJ.go); assert.equal(last([...PRE, C14D.start, ...FIVE.slice(0, 2)]), INVITE_LEFT[2]); assert.equal(last([...PRE, C14D.start, ...FIVE]), INVITE_DONE);
-  assert.equal(last([...PRE, ...FIVE, ...C14D_LINE]), C14D_OBJ.act4);
+  assert.equal(last([...PRE, ...FIVE, ...C14D_LINE]), C14D_END_OBJ);
   if (!PART4_C14D_OPEN) assert.ok(!ch14Tables().targets[C14D_OBJ.invite]);
 });
 
@@ -275,7 +274,7 @@ test('通し（ひとり）: 招待状 → 5人 → 大なべ → 谷の いち�
   assert.ok(fought.filter((f) => String(f).includes(C14D_BATTLE.big)).length >= 1 || n > 0, 'ボスと 戦った');
   assert.ok(c.flags[C14D.big] && c.flags[C14D.act4] && c.flags[C14D.clear], '夜明け → 第4部 完');
   assert.ok(said(bot, `♪　${LAST_LINE14D}`) && said(bot, 'わが家にぎり') && said(bot, '第4部　完') && said(bot, '次の日。'));
-  assert.ok(!c.flags[C14D_MARK.won] && !c.flags[C14D_MARK.half] && !c.flags[C14D_MARK.full] && c.flags[C14D_MARK.fest] && c.objective === C14D_OBJ.act4);
+  assert.ok(!c.flags[C14D_MARK.won] && !c.flags[C14D_MARK.half] && !c.flags[C14D_MARK.full] && c.flags[C14D_MARK.fest] && c.objective === C14D_END_OBJ);
   assert.equal(bot.s.map, C14D_NOW);
   assert.ok(!VEHICLES.c14d_plate_ship || c.vehicles.includes('c14d_plate_ship'));
   // つづきから: 歌の あと（c14d_party）で 切れた 人は、食卓の 前の 線で おわりの 場面から（歌は もう 聞かない）
@@ -299,7 +298,7 @@ test('通し（ひとり）: 招待状 → 5人 → 大なべ → 谷の いち�
   // あとから よぶ
   await talkTo(bot, 'hanono', 'pipi_sky', 0, o); assert.ok(c.flags[C14D_GUEST_ON.pipi]);
   await goTo(bot, 'pipi', o); await step(world, [bot, b2], 3); await playGuest(world, [bot, b2], [bot], c, 'pipi', C14D_GUEST.pipi); await quiet(world, [bot, b2]);
-  assert.ok(c.flags[C14D_GUEST.pipi] && c.objective === C14D_OBJ.act4 && condOk(MAPS[C14D_NOW].npcById.c14d_f_pipi.show, (q) => !!c.flags[q]));
+  assert.ok(c.flags[C14D_GUEST.pipi] && c.objective === C14D_END_OBJ && condOk(MAPS[C14D_NOW].npcById.c14d_f_pipi.show, (q) => !!c.flags[q]));
   assert.ok(c2 && touch);
 });
 

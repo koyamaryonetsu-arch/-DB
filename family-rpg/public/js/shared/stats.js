@@ -1,6 +1,5 @@
 // キャラクターの つよさ計算・レベルアップ・転職
 import { gearFxStats } from './data/gear-fx.js';
-import { clearTrapPoison } from './trap-poison.js';
 import { noteGot } from './got-order.js'; // 第144回: 本当の 入手順
 import { JOBS, ALL_JOBS, JOB_MAX_LEVEL, JOB_EASY_RATE, jobBattlesForLevel, jobBases, jobAncestry, jobReqSets, jobBodyOk, superMasteredCount } from './data/jobs.js';
 import { ITEMS, SLOTS, baseItemId } from './data/items.js';
@@ -857,5 +856,4 @@ export function fullHeal(char) {
   char.hp = st.maxHp;
   char.mp = st.maxMp;
   char.status = {};
-  clearTrapPoison(char); // わなの 毒も（shared/trap-poison.js）
 }
