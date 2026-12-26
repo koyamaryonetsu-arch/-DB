@@ -1,0 +1,3 @@
+import { storyNext, storyPlace } from '../public/js/shared/world/shiori.js'; import { objectiveFromFlags } from '../public/js/shared/data/progress.js'; import { STORY_STEPS } from '../public/js/shared/data/story.js';
+const L=[...STORY_STEPS];for(const k of ['c15a','c15b','c15c','c15d','c16a','c16b','c16c','c16d','c17a','c17b','c17c','c17d']){const m=await import(`../public/js/shared/maps/${k}-flags.js`);for(const f of m[`${k.toUpperCase()}_LINE`]){if(!L.includes(f))L.push(f);if(/^c17|^c16_act4/.test(f)){const flags=Object.fromEntries(L.map(x=>[x,true])),c={flags,quests:{}};c.objective=objectiveFromFlags(c);const n=storyNext(c),p=storyPlace(c);console.log(f,'|',p.label,p.title,p.actTitle,p.cleared?'クリア':'','|',n.objective,'|',n.where,'|',n.hint)}}}
+process.exit()
