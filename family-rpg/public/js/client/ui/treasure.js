@@ -317,10 +317,17 @@ export function openTreasureMap(menu, id) {
   lm.focus();
 }
 
-// ───────────── 見つけた 地図の 場所に 穴（自分の 地図だけ。フラグで 出る）─────────────
+// ───────────── 見つけた 地図の 場所に 穴（フラグで 出る）─────────────
+// 階段を 出す 洞窟: 自分の 地図。さそわれて 手伝っている ときは リーダーの 地図（入れるのは リーダーの 洞窟だけ。自分の 階段は 出さない）
+export function treasureCaves(game) {
+  if (game?.party && game.party.leader !== game.sid && game.worldCaves) {
+    return Object.entries(game.worldCaves).flatMap(([map, l]) => (MAPS[map] ? l.map(([x, y, id, cleared]) => ({ map, x, y, seed: parseInt(id, 36), cleared: !!cleared })) : []));
+  }
+  return (game?.me?.treasureMaps || []).filter((t) => t.found && MAPS[t.map]);
+}
 let gateSig = '';
 export function syncTreasureGates(game) {
-  const list = (game?.me?.treasureMaps || []).filter((t) => t.found && MAPS[t.map]);
+  const list = treasureCaves(game);
   const sig = list.map((t) => `${t.map}:${t.x}:${t.y}:${t.seed}:${t.cleared ? 1 : 0}`).join('|');
   if (sig === gateSig) return;
   gateSig = sig;
@@ -371,7 +378,7 @@ export function treasureLegend(game) {
 // クリアした 洞窟から 外へ 出ると、サーバーが 地図に しるし（ask）を つける（world/treasure.js の askOnLeave）。
 // フィールドで 手が あいて いる ときに 1回だけ 聞く（だいほんでは ないので、家族の 戦いや 移動を 止めない。戦いが 始まったら とじて、あとで 聞く）
 let askBox = null;
-let gateMe = null;
+let gateMe = null, gateParty = null;
 export function treasureAskText(me, tm) {
   const left = caveLeft(me?.chests, tm);
   const rest = [left.chests ? `まだ開けていない宝箱が${left.chests}こ` : '', left.eggs ? '魔物の卵の宝箱が1こ' : ''].filter(Boolean).join('と、');
@@ -392,8 +399,10 @@ function closeTreasureAsk(game) {
 // まいフレーム（game.js の update から）
 export function updateTreasureAsk(game) {
   // 地図を 手ばなした あとなど、同じ マップに いる まま 階段が かわる
-  if (game.me !== gateMe) {
+  // パーティーに 入った・ぬけた・リーダーが かわった・リーダーの 地図が かわった 時も
+  if (game.me !== gateMe || game.party !== gateParty) {
     gateMe = game.me;
+    gateParty = game.party;
     if (game.field?.map) syncTreasureGates(game);
   }
   const free = game.state === 'field' && !game.busy;
