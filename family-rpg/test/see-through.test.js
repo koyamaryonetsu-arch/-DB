@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { MAPS } from '../public/js/shared/maps/index.js';
 import { TILE_INFO } from '../public/js/shared/tiles.js';
-import { shownPart, SEE_UNDER } from '../public/js/client/render/see-through.js';
+import { shownPart, SEE_UNDER, SEE_NPC, NPC_TALL } from '../public/js/client/render/see-through.js';
 import { c9cBlockSpec } from '../public/js/client/render/tiles-c9c.js';
 
 const src = (f) => fs.readFileSync(new URL(`../public/js/client/${f}`, import.meta.url), 'utf8');
@@ -20,4 +20,10 @@ test('さかさのピラミッドの 宝箱は、置き場所も 番号も そ�
   }
   assert.deepEqual(ids, ['c9c_q2,16,7,floor', 'c9c_q3,1,21,floor', 'c9c_q4,17,21,ceil', 'c9c_q5,17,1,floor', 'c9c_q6,1,17,ceil', 'c9c_q7,25,17,floor']);
   assert.match(src('field.js'), /see: !!m\.c9cPyr/); assert.match(src('render/field3d.js'), /if \(e\.see && this\.behindWall\(e\)\)/);
+});
+test('話し合いの 湖の 王さま: 塔の すぐ 北の 2人は 塔に かくれる → すかして 見せる（ほかの 2人は そのまま）', () => {
+  const m = MAPS.c13d_lake, top = (x, y) => (TILE_INFO[m.tiles[y * m.w + x]]?.solid && y >= 23 && y <= 26 && x >= 25 && x <= 31 ? 2 : 0);
+  const kings = m.npcs.filter((n) => n.id.startsWith('c13d_king_')); assert.equal(kings.length, 4);
+  for (const n of kings) assert.equal(shownPart(top, Math.floor(n.x), Math.floor(n.y), 0.8, NPC_TALL) < SEE_UNDER, SEE_NPC.has(n.id), n.id);
+  assert.match(src('field.js'), /SEE_NPC\.has\(n\.id\) \? \{ see: true, seeTall: NPC_TALL \}/);
 });

@@ -1,4 +1,5 @@
 // フィールド（あるく・はなす・みる）
+import { SEE_NPC, NPC_TALL } from './render/see-through.js';
 import { drawFogSea2d } from './render/fog-sea.js';
 import { MAPS, isBlocked, effectiveTile, condOk, tileAt, onWater, slidesAt, bodyPoints, npcCovers, chokeAt } from '../shared/maps/index.js';
 import { T, TILE_INFO } from '../shared/tiles.js';
@@ -1802,7 +1803,7 @@ export class Field {
       const nc = paleNpc(this, n, s, npcSprite(this.moodOf(n), s.dir, frame));
       const hm = this.headOf(n);
       if (hm) out.push({ key: 'hm:' + n.id, canvas: headMark(hm), x: s.x, y: s.y, anchor: 0, shadow: false, lift: (n.lift || 0) + nc.height / (nc.res || 1) / TS - 0.1 + this.headBob() });
-      out.push({ key: 'n:' + n.id, canvas: nc, x: s.x, y: s.y, shadow: !n.deco && !n.noShadow && !['starstone', 'windstone', 'firestone'].includes(n.sprite), anchor: n.sprite.startsWith('mon:') ? 2 : undefined, ...(n.scale ? { scale: n.scale } : {}), ...(n.lift ? { lift: n.lift } : {}), ...(n.sprite === 'c14dx_shade' ? LONG_3D() : {}) }); // n.scale … 大きい 人（2.5D だけ。第146回）
+      out.push({ key: 'n:' + n.id, canvas: nc, x: s.x, y: s.y, shadow: !n.deco && !n.noShadow && !['starstone', 'windstone', 'firestone'].includes(n.sprite), anchor: n.sprite.startsWith('mon:') ? 2 : undefined, ...(SEE_NPC.has(n.id) ? { see: true, seeTall: NPC_TALL } : {}), ...(n.scale ? { scale: n.scale } : {}), ...(n.lift ? { lift: n.lift } : {}), ...(n.sprite === 'c14dx_shade' ? LONG_3D() : {}) }); // n.scale … 大きい 人（2.5D だけ。第146回）
     }
     for (const s of this.syms.values()) {
       if (!this.inSight(s.x, s.y)) continue;

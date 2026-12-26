@@ -1237,7 +1237,7 @@ export class Field3D {
         gs.position.copy(sp.position);
         gs.visible = true;
       }
-      if (e.see && this.behindWall(e)) { // 宝箱: かくれた 所を、絵の まま すかして 見せる
+      if (e.see && this.behindWall(e)) { // 宝箱（と、塔の かげの 王さま）: かくれた 所を、絵の まま すかして 見せる
         const vk = 'v:' + e.key;
         used.add(vk);
         let vs = this.sprites.get(vk);
@@ -1265,7 +1265,7 @@ export class Field3D {
     if (!this.topH) return false;
     if (this.seeOf !== this.topH) { this.seeOf = this.topH; this.seeMemo = new Map(); }
     let v = this.seeMemo.get(e.key);
-    if (v === undefined) { v = shownPart(this.topH, Math.floor(e.x), Math.floor(e.y)) < SEE_UNDER; this.seeMemo.set(e.key, v); }
+    if (v === undefined) { v = shownPart(this.topH, Math.floor(e.x), Math.floor(e.y), 0.8, e.seeTall) < SEE_UNDER; this.seeMemo.set(e.key, v); }
     return v;
   }
 
