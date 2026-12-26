@@ -123,20 +123,33 @@ export function tickFd(world, dt) {
 }
 
 // ───── 終わり（クリア）─────
+// クリアの 印を つける。返す: 新しく 開いた ★の 知らせ
+function clearOne(d, star, s) {
+  const before = FD_LIST.filter((q) => q.ready).map((q) => openStar([s.char], q));
+  markClear(s.char, d, star);
+  fullHeal(s.char);
+  return FD_LIST.filter((q) => q.ready).flatMap((q, i) => { const n = openStar([s.char], q); return n > before[i] ? [`「${q.name}」の${starMark(n)}が開いた！`] : []; });
+}
+// 勝った 後、終わりの 部屋へ 行く 前に「やめる」を 選んだ 人: 印・タイム・宝箱の 中身を 先に わたして 広間へ（1回の 冒険で 1つだけ … run.paid）
+export function takeAndLeave(world, run, s, { ms, best = true } = {}) {
+  const d = fdOf(run.game), news = clearOne(d, run.star, s), had = (run.paid ||= new Set()).has(s.charId);
+  if (best) markBest(s.char, d, run.star, ms);
+  if (!had) { run.paid.add(s.charId); const r = fdPrize(world, s, run.star, run.part ?? 1); world.send(s, { t: 'toast', text: `クリア！${r.text}${r.look ? `\n見た目の装備「${r.look}」ももらった！` : ''}`, ms: 6000 }); }
+  for (const t of news) world.send(s, { t: 'toast', text: t, ms: 5000 });
+  world.markDirty();
+  leaveFd(world, s);
+}
 //   いっしょに クリアした 全員に 記録 → 終わりの 部屋（qv-scenes-fd-hall.js … ならんで 喜ぶ・家族の 絵・1人 1つの 宝箱）
 //   own … もう 自分で タイムを 書いた ダンジョン（レースは 1人ずつ 時間が ちがう）: 新記録だった 人の charId の 集まり
 export function endFd(world, run, { ms, own = null } = {}) {
   if (run.hall || !world.fdRuns?.has(run.id)) return;
   const d = fdOf(run.game), list = fdInside(world, run), news = [];
   for (const s of list) {
-    const before = FD_LIST.filter((q) => q.ready).map((q) => openStar([s.char], q));
-    markClear(s.char, d, run.star);
-    FD_LIST.filter((q) => q.ready).forEach((q, i) => { const n = openStar([s.char], q), t = `「${q.name}」の${starMark(n)}が開いた！`; if (n > before[i] && !news.includes(t)) news.push(t); });
-    fullHeal(s.char);
+    for (const t of clearOne(d, run.star, s)) if (!news.includes(t)) news.push(t);
   }
   world.markDirty();
   const T = Math.max(0, Math.round(ms ?? world.now() - run.t0));
-  run.hall = { ph: 'cheer', t: 0, ms: T, news, boxes: Math.max(1, list.length), open: {}, got: new Set(), people: list.map((s) => ({ n: s.char.name, look: s.char.look, job: s.char.job, eq: FD_HOOKS.look(s.char) })) };
+  run.hall = { ph: 'cheer', t: 0, ms: T, news, boxes: Math.max(1, list.length), open: {}, got: new Set(run.paid || []), people: list.map((s) => ({ n: s.char.name, look: s.char.look, job: s.char.job, eq: FD_HOOKS.look(s.char) })) };
   run.hall.best = Object.fromEntries(list.map((s) => { const rec = own ? own.has(s.charId) : markBest(s.char, d, run.star, T); return [s.charId, [bestOf(s.char, d, run.star), rec ? 1 : 0]]; })); // [いちばん 速い 秒, 新記録]
   FD_GAMES[run.game].stop?.(world, run);
   list.forEach((s, i) => {
