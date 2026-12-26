@@ -83,12 +83,12 @@ export function shadow(x, X, Y, r) { if (save.q > 1) return; x.fillStyle = 'rgba
 
 // ───── ふる・とばす ─────
 // 武器の 光の あと。u 0〜1、alt … 1ふりごとに 上から・下から
-export function slash(x, arm, X, Y, face, u, alt) {
+export function slash(x, arm, X, Y, face, u, alt, k = 1) { // k … 大きさ（続けて ふるほど 少し・締めは 大きく）
   if (u >= 1) return;
-  x.save(); x.translate(X, Y - 0.8); x.scale(face, 1); x.globalAlpha = Math.min(1, (1 - u) * 1.7);
+  x.save(); x.translate(X, Y - 0.8); x.scale(face * k, k); x.globalAlpha = Math.min(1, (1 - u) * 1.7);
   if (arm === 'sword') {
     const a0 = alt ? 1.15 : -1.75, a1 = alt ? -1.75 : 1.15, e = 1 - (1 - Math.min(1, u * 1.9)) ** 2, head = a0 + (a1 - a0) * e, tail = a0 + (a1 - a0) * Math.max(0, u * 1.35 - 0.3);
-    crescent(x, 0.15, 0, 1.75, head, tail, 0.75, '#fff8d8', '#7fe0ff');
+    crescent(x, 0.15, 0, 1.75, head, tail, k > 1.3 ? 1.05 : 0.75, '#fff8d8', k > 1.3 ? '#ffb03a' : '#7fe0ff');
   } else if (arm === 'spear') {
     const e = 1 - (1 - Math.min(1, u * 2.6)) ** 2, L = 0.6 + 2.3 * e;
     x.fillStyle = '#ffe9a0'; x.beginPath(); x.moveTo(0.1, -0.05 - 0.14 * (1 - u)); x.lineTo(L, 0.05); x.lineTo(0.1, 0.15 + 0.14 * (1 - u)); x.fill();
@@ -99,6 +99,7 @@ export function slash(x, arm, X, Y, face, u, alt) {
     x.lineCap = 'round';
     for (let i = -1; i <= 1; i++) { const s = alt ? -1 : 1, y0 = -0.62 * s + i * 0.05, y1 = 0.55 * s; for (const [w, c] of [[0.17, '#ff9d5c'], [0.08, '#fff6d6']]) { x.strokeStyle = c; x.lineWidth = w * (1 - u * 0.6); x.beginPath(); x.moveTo(0.55 + i * 0.27, y0); x.quadraticCurveTo(1.15 + i * 0.27, (y0 + y1) / 2 * e, 0.62 + i * 0.27 + 0.2 * e, y0 + (y1 - y0) * e); x.stroke(); } }
   }
+  if (k > 1.3) { x.globalAlpha = Math.max(0, 1 - u * 1.6); star(x, 1.45, 0.1, 0.75 * (1 - u), u * 2, '#fff', 4, 0.16); } // 締めの 光
   x.restore();
 }
 function crescent(x, cx, cy, R, head, tail, wide, c0, c1) {
@@ -108,8 +109,8 @@ function crescent(x, cx, cy, R, head, tail, wide, c0, c1) {
     x.fill(); x.globalAlpha /= a;
   }
 }
-export function shotDraw(x, X, Y, d, t) {
-  x.save(); x.translate(X, Y); x.scale(d, 1);
+export function shotDraw(x, X, Y, d, t, k = 1) {
+  x.save(); x.translate(X, Y); x.scale(d * k, k);
   for (const [r, c, a] of [[0.55, '#7fd8ff', 0.25], [0.36, '#a9ecff', 0.6], [0.22, '#ffffff', 1]]) { x.globalAlpha = a; x.fillStyle = c; x.beginPath(); x.arc(0, 0, r, 0, TAU); x.fill(); }
   x.globalAlpha = 0.5; x.fillStyle = '#a9ecff'; x.beginPath(); x.moveTo(0, -0.24); x.lineTo(-1.2, 0); x.lineTo(0, 0.24); x.fill();
   x.globalAlpha = 1; star(x, 0, 0, 0.32, t / 90, '#fff8c8'); x.restore();

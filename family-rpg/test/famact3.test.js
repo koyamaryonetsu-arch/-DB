@@ -1,7 +1,7 @@
 // 横から見る 冒険: ゲームオーバー・もう一度・防御・はじき返し・職業の 技
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { HEARTS, DOWN, LAST_MS, HELP_HP, BOSS, SIDE_STARS } from '../public/js/shared/data/famact.js';
+import { heartsOf, HEARTS, DOWN, LAST_MS, HELP_HP, BOSS, SIDE_STARS } from '../public/js/shared/data/famact.js';
 import { GAUGE, GUARD, powerOf, moveOf } from '../public/js/shared/data/famact-skills.js';
 import { jobSign } from '../public/js/shared/data/job-signs.js';
 import { bossAt, bossDur } from '../public/js/shared/famact-phys.js';
@@ -23,7 +23,7 @@ test('全員 たおれたら 終わり。だれか 1人の「もう一度」で�
     [150, (p) => { assert.equal(p.run.st.over, null, '1人 残って いる 間は 続く'); fall(p.ps[1]); }],
     [156, (p) => { assert.ok(p.ps[1].g.st.lastAt, '最後の 1人の 所は ゆっくり'); }],
     [250, (p) => { const O = p.run.st.over; assert.ok(O && O.p >= 0 && O.p < 10 && O.b === undefined, JSON.stringify(O)); assert.ok(p.ps.every((q) => q.g.st.over)); for (const f of p.run.st.foes.values()) f.hp = 0; p.ps[0].g.ev(['R']); p.ps[0].g.send(true); }],
-    [320, (p, o) => { const st = p.run.st; assert.equal(st.tries, 2); assert.equal(st.L.star, 2); assert.ok(!st.over && [...st.ps.values()].every((q) => q.hp === HEARTS) && [...st.foes.values()].every((f) => f.hp > 0)); assert.ok(p.ps.every((q) => q.g.st.tries === 2 && !q.g.st.over && !q.g.st.down && q.g.st.hp === HEARTS && q.g.st.stage === 0)); assert.deepEqual(bag(p), o.bag); }]]);
+    [320, (p, o) => { const st = p.run.st; assert.equal(st.tries, 2); assert.equal(st.L.star, 2); assert.ok(!st.over && [...st.ps.values()].every((q) => q.hp === heartsOf(2)) && [...st.foes.values()].every((f) => f.hp > 0)); assert.ok(p.ps.every((q) => q.g.st.tries === 2 && !q.g.st.over && !q.g.st.down && q.g.st.hp === heartsOf(2) && q.g.st.stage === 0)); assert.deepEqual(bag(p), o.bag); }]]);
 });
 test('記録: ゲームオーバーでは 何も 書かない・前の 印は へらない。「もう一度」の 後の クリアは、★と その 回だけの タイム', async () => {
   const d = fdOf('side'), c = (p, i) => p.bots[i].s.char;
@@ -39,12 +39,12 @@ test('記録: ゲームオーバーでは 何も 書かない・前の 印は �
   assert.equal(clearedOf(c(p, 1), d), 3); assert.equal(c(p, 1).quests.fdClr, 15); assert.deepEqual(c(p, 1).quests.fdBest, { side2: 1, side3: 200 }, '速い ほうが のこる');
 });
 test('最後の 1人が たおれるのと 同時に 仲間を 助けた … 続く。ボスを たおしたのと 同時 … クリア', async () => {
-  await play({}, [[90, (p) => { away(p); weak(p, 0); weak(p, 1); fall(p.ps[0]); }], [150, (p) => { fall(p.ps[1]); p.ps[1].g.ev(['r', 0]); }], [300, (p) => { assert.equal(p.run.st.over, null); assert.equal([...p.run.st.ps.values()][0].hp, HELP_HP[0]); assert.ok(p.ps.every((q) => !q.g.st.lastAt || !q.g.st.over)); }]]);
+  await play({}, [[90, (p) => { away(p); weak(p, 0); weak(p, 1); fall(p.ps[0]); }], [150, (p) => { fall(p.ps[1]); p.ps[1].g.ev(['r', 0]); }], [300, (p) => { assert.equal(p.run.st.over, null); assert.equal([...p.run.st.ps.values()][0].hp, Math.round(HELP_HP[0] * heartsOf(2) / HEARTS)); assert.ok(p.ps.every((q) => !q.g.st.lastAt || !q.g.st.over)); }]]);
   const r = await play({ maxMin: 3 }, [[60, toBoss], [400, (p) => { assert.equal(p.run.st.ph, 'boss'); weak(p, 0); weak(p, 1); fall(p.ps[0]); }], [420, (p) => { p.run.st.boss.hp = 1; fall(p.ps[1]); p.ps[1].g.ev(['h', 'B', 1, 1e12]); }], [470, (p) => { assert.equal(p.run.st.ph, 'win'); assert.equal(p.run.st.over, null); }], [600, (p) => { assert.ok(p.ps.every((q) => q.g.st.hp > 0 && !q.g.st.over), 'みんな 立って 喜ぶ'); }], [1700, (p, o) => { o.hall = !!p.run.hall; }]]);
   assert.ok(r.out.hall);
 });
 test('たおれた まま 回線が 切れた 人は 待たない: のこった 人が 全員 たおれたら 終わり。もどって 来た 人も「もう一度」に 入れる・広間へは 1人で もどれる', async () => {
-  await play({ n: 3 }, [[90, (p) => { away(p); p.ps[2].g.st.b.x += 6; weak(p, 0); fall(p.ps[0]); }], [100, (p) => { assert.equal([...p.run.st.ps.values()][0].hp, 0); cutLine(p, 0); }], [120, (p) => { weak(p, 1); weak(p, 2); fall(p.ps[1]); fall(p.ps[2]); }], [420, (p) => { assert.ok(p.run.st.over); p.ps[1].g.ev(['q']); p.ps[1].g.send(true); }], [480, (p) => { assert.equal(p.bots[1].s.map, FD_LOBBY); p.ps[2].g.ev(['R']); p.ps[2].g.send(true); }], [540, (p) => { assert.equal(p.run.st.tries, 2); assert.equal(p.run.st.over, null); assert.equal(p.ps[2].g.st.hp, HEARTS); assert.equal(p.run.st.n, 1, '残った 人数で 始まる'); }]]);
+  await play({ n: 3 }, [[90, (p) => { away(p); p.ps[2].g.st.b.x += 6; weak(p, 0); fall(p.ps[0]); }], [100, (p) => { assert.equal([...p.run.st.ps.values()][0].hp, 0); cutLine(p, 0); }], [120, (p) => { weak(p, 1); weak(p, 2); fall(p.ps[1]); fall(p.ps[2]); }], [420, (p) => { assert.ok(p.run.st.over); p.ps[1].g.ev(['q']); p.ps[1].g.send(true); }], [480, (p) => { assert.equal(p.bots[1].s.map, FD_LOBBY); p.ps[2].g.ev(['R']); p.ps[2].g.send(true); }], [540, (p) => { assert.equal(p.run.st.tries, 2); assert.equal(p.run.st.over, null); assert.equal(p.ps[2].g.st.hp, heartsOf(1)); assert.equal(p.run.st.n, 1, '残った 人数で 始まる'); }]]);
 });
 test('前の 画面の 人だけの 時（「もう一度」の まどが ない）は、ひとりでに 始めから', async () => {
   await play({}, [[90, (p) => { for (const q of p.run.st.ps.values()) q.ver = 0; weak(p, 0); weak(p, 1); fall(p.ps[0]); fall(p.ps[1]); }], [200, (p) => { assert.ok(p.run.st.over); }], [420, (p) => { assert.equal(p.run.st.tries, 2); assert.ok(!p.run.st.over); }]]);
@@ -74,7 +74,7 @@ test('防御を 押しっぱなしでは ★1でも 勝てない', { timeout: 30
 });
 test('技の 効き目: 回復は 遠くの 仲間も・守りは 全員・応援は 全員の 攻撃・足止めは ボスも。1回の 技で 入る 力には 上が ある', async () => {
   const S = (p, i, e) => { p.ps[i].g.ev(e); p.ps[i].g.send(true); }, x = (p, i) => p.ps[i].g.st.b;
-  await play({ jobs: ['priest', 'guardian'] }, [[60, toBoss], [400, (p) => { p.run.st.boss.seg.dur = 1e9; weak(p, 1); fall(p.ps[1]); p.ps[1].g.st.b.x += 9; }], [440, (p) => S(p, 0, ['S', x(p, 0).x, 11, 1])], [520, (p) => { assert.equal(p.ps[1].g.st.hp, HEARTS, '回復の 技は 元気いっぱいに'); S(p, 1, ['S', x(p, 1).x, 11, 1]); }], [560, (p) => { assert.ok(p.ps.every((q) => q.g.st.wall > q.g.srv())); [...p.run.st.ps.values()][0].inv = 0; S(p, 0, ['o']); }], [580, (p) => assert.equal([...p.run.st.ps.values()][0].hp, HEARTS, '守りの 間は へらない')]]);
+  await play({ jobs: ['priest', 'guardian'] }, [[60, toBoss], [400, (p) => { p.run.st.boss.seg.dur = 1e9; weak(p, 1); fall(p.ps[1]); p.ps[1].g.st.b.x += 9; }], [440, (p) => S(p, 0, ['S', x(p, 0).x, 11, 1])], [520, (p) => { assert.equal(p.ps[1].g.st.hp, heartsOf(2), '回復の 技は 元気いっぱいに'); S(p, 1, ['S', x(p, 1).x, 11, 1]); }], [560, (p) => { assert.ok(p.ps.every((q) => q.g.st.wall > q.g.srv())); [...p.run.st.ps.values()][0].inv = 0; S(p, 0, ['o']); }], [580, (p) => assert.equal([...p.run.st.ps.values()][0].hp, heartsOf(2), '守りの 間は へらない')]]);
   await play({ jobs: ['idol', 'comedian'] }, [[60, toBoss], [400, (p, o) => { p.run.st.boss.seg = { ...p.run.st.boss.seg, m: 'fire', pts: [1], dur: 1e9 }; S(p, 0, ['S', x(p, 0).x, 11, 1]); o.gp = p.ps[1].g.st.gp; }], [430, (p, o) => { assert.ok(p.ps[1].g.st.gp >= o.gp + GAUGE.cheer, '応援は ゲージも'); const B = p.run.st.boss, h = B.hp; o.h = h; S(p, 0, ['h', 'B', 1, 1e12]); }], [440, (p, o) => { const d = o.h - p.run.st.boss.hp; assert.ok(d >= 6, `${d}`); S(p, 1, ['S', x(p, 1).x, 11, 1]); o.h = p.run.st.boss.hp; for (let i = 0; i < 9; i++) p.ps[1].g.ev(['H', 'B', 1]); }], [470, (p, o) => { const B = p.run.st.boss; assert.equal(B.seg.m, 'rest'); assert.ok(B.seg.z); assert.equal(o.h - B.hp, powerOf(jobSign('comedian'), true), '1つの 相手に 決まった 回数まで'); }]]);
   for (const j of ['warrior', 'mage', 'saiyan', 'okan', 'star_diva', 'monk', 'railman']) { const K = jobSign(j), n = (moveOf(K).n || 1) * powerOf(K, true); assert.ok(n >= 75 && n <= 100, `${j} ${n}`); }
 });

@@ -10,6 +10,13 @@ import { FAMILY_DUNGEON_OPEN, fdOf, starsOf } from './family-dungeon.js';
 import { PART5_C16A_OPEN } from '../maps/c16a-flags.js';
 
 export const NEWS = [
+  // 横から見る 冒険: 攻撃は 5回で ひと区切り・ハートは 人数ごと（data/famact.js の COMBO5・HEARTS_N）
+  ...(FAMILY_DUNGEON_OPEN ? [{
+      id: 'side-combo',
+      date: '2026-12-26',
+      title: '竜のとりで、攻撃とハート',
+      text: '2つ目の扉「竜のとりで」の攻撃は、続けて5回までになりました。5回目は強い締めの一振りで、その後に少し間が空きます。押し続けて止まったら、一度離して押し直してください。\n人数が少ないほど、ハートが多くなりました。1人は6つ、2人と3人は4つ、4人と5人は3つです。',
+  }] : []),
   // レースの コントローラー（client/race-ui.js）
   ...(FAMILY_DUNGEON_OPEN && fdOf('race').ready ? [{
       id: 'race-pad',

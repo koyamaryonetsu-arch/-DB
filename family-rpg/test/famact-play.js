@@ -93,6 +93,8 @@ export class SideBot {
     if (boss && s.boss.seg.w === 'gar') return this.gar(s, boss, t, i, jump, A, orb);
     if (boss) return this.fight(s, boss, t, i, jump, A, orb);
     let want = 1;
+    const va = L.parts.find((p) => /Vault$/.test(p.id) && b.x > p.x0 && b.x < p.x1); if (!va || b.y > 7.5 || b.x < va.x0 + 2.4) this.back = false; else if (b.y > 4 && solidAt(L, b.x + 0.6, b.y - 0.5)) this.back = true; // 宝箱の 部屋の 行き止まり: 入口へ もどって、下を 通る
+    if (this.back && !orb) { i.dx = -1; return i; }
     const vine = L.vines.find((v) => b.x > v.x0 - 2.5 && b.x < v.x1 + 0.5 && b.y > v.by + 1 && vineP(s.vines.get(v.id), t) < 1), lift = L.lifts.find((l) => b.on === l.id || (b.x > l.x0 - 6 && b.x < l.x1 + 0.6 && b.y > l.top + 0.5));
     if (orb) { want = Math.sign(orb.x - b.x) || 1; if (orb.y < b.y - 1 && Math.abs(orb.x - b.x) < 2) jump(); } else if (vine) { i.dx = b.x < vine.x0 + 0.3 ? 1 : b.x > vine.x1 - 0.3 ? -1 : 0; want = 0; } else if (lift) {
       const q = s.lifts.get(lift.id).yy ?? lift.low, x = (lift.x0 + lift.x1) / 2 + (s.me % 2 ? 0.6 : -0.6);
