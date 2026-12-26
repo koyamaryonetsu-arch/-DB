@@ -17,13 +17,13 @@ export const FOES_HIGH = {
   shark2: { name: '赤い鮫の頭領', art: 'side_corsair2', move: 'walk', hp: 60, v: 2, w: 1.35, h: 2.1, tall: 3.3, ...E },
   bone2: { name: '呪いの骨魚', art: 'side_bones2', move: 'hop', hp: 55, v: 1.25, w: 1.5, h: 1.5, tall: 2.4, ...E },
   // ★5
-  knight: { name: '黒曜の騎士', art: 'obsidian_knight', move: 'walk', hp: 12, v: 1.45, w: 0.95, h: 1.7, tall: 2.5 },
-  garg: { name: '空の石魔', art: 'gargoyle', move: 'fly', hp: 9, v: 2.1, w: 1.05, h: 1.1, tall: 2.1, amp: 0.6 },
-  wolf5: { name: '炎の狼', art: 'ember_wolf', move: 'hop', hp: 10, v: 1.15, w: 1.1, h: 1.1, tall: 1.75 },
-  flame: { name: '黒炎の番兵', art: 'blackflame_knight', move: 'walk', hp: 14, v: 1.2, w: 1, h: 1.75, tall: 2.75, guard: 5 },
-  imp5: { name: '竜騎兵', art: 'axe_rider', move: 'stand', hp: 12, v: 0, w: 1.2, h: 1.7, tall: 2.6 },
-  knight2: { name: '金眼の黒騎士', art: 'obsidian_knight', tint: { hueTo: 42, sat: 1.7, light: 1.12 }, move: 'walk', hp: 72, v: 2.1, w: 1.35, h: 2.3, tall: 3.4, ...E },
-  wolf52: { name: '蒼炎の大狼', art: 'ember_wolf', tint: { hueTo: 212, sat: 1.4 }, move: 'hop', hp: 66, v: 1.35, w: 1.7, h: 1.6, tall: 2.6, ...E },
+  knight: { name: '黒曜の騎士', art: 'side_dragoon', move: 'walk', hp: 12, v: 1.45, w: 0.95, h: 1.7, tall: 2.5 },
+  garg: { name: '空の石魔', art: 'side_garg5', move: 'fly', hp: 9, v: 2.1, w: 1.05, h: 1.1, tall: 2.1, amp: 0.6 },
+  wolf5: { name: '炎の狼', art: 'side_wolf5', move: 'hop', hp: 10, v: 1.15, w: 1.1, h: 1.1, tall: 1.75 },
+  flame: { name: '黒炎の番兵', art: 'side_sentry', move: 'walk', hp: 14, v: 1.2, w: 1, h: 1.75, tall: 2.75, guard: 5 },
+  imp5: { name: '竜騎兵', art: 'side_rider5', move: 'stand', hp: 12, v: 0, w: 1.2, h: 1.7, tall: 2.6 },
+  knight2: { name: '金眼の黒騎士', art: 'side_dragoon2', move: 'walk', hp: 72, v: 2.1, w: 1.35, h: 2.3, tall: 3.4, ...E },
+  wolf52: { name: '蒼炎の大狼', art: 'side_wolf52', move: 'hop', hp: 66, v: 1.35, w: 1.7, h: 1.6, tall: 2.6, ...E },
 };
 
 // ───── しかけ ─────
