@@ -1,4 +1,5 @@
 // ゲーム ぜんたいの しんこう
+import { withCap } from '../shared/level-cap.js';
 import { SideGame } from './famact.js';
 import { RaceGame } from './race.js';
 import { useLand } from '../shared/land-names.js'; // 第150回: 家族が つけた 名前
@@ -520,6 +521,7 @@ export class Game {
       case 'self': {
         const prevJob = this.me?.job;
         this.me = m.char;
+        this.capMe(m.lvCap);
         // もくひょうは サーバーの ものに あわせる（なかまの イベントの あとも 自分の もくひょう）
         if (m.char?.objective !== undefined) this.refreshObjective();
         this.hud.renderParty();
@@ -529,6 +531,7 @@ export class Game {
       }
       case 'party':
         this.party = m.party;
+        this.capMe(m.party?.members?.find((x) => x.sid === this.sid)?.lvCap);
         this.worldFlagSet = Array.isArray(m.party?.worldFlags) ? new Set(m.party.worldFlags) : null;
         this.worldVisited = Array.isArray(m.party?.worldVisited) ? new Set(m.party.worldVisited) : null;
         this.worldTreasure = Array.isArray(m.party?.worldTreasure) ? m.party.worldTreasure : null;
@@ -946,12 +949,21 @@ export class Game {
     this.waitNote(false);
   }
 
+  // 家族と 一緒の 時の レベルの 上限（shared/level-cap.js）: 送られた 数を 自分と 仲間に つける（強さ・装備の 画面も 今の 強さで 計算する）
+  capMe(lv) {
+    if (!this.me) return;
+    withCap(this.me, lv);
+    const on = new Map([...(this.party?.supports || []), ...(this.party?.wagon || [])].filter((x) => x.owner === this.me.id).map((x) => [x.key, x.lvCap]));
+    for (const e of this.me.companions || []) withCap(e?.char, on.get(e?.key));
+  }
+
   onEnter(m) {
     this.resetUI();
     this.me = m.char;
     this.sid = m.sid;
     this.lastCharId = m.char.id;
     this.party = m.party;
+    this.capMe(m.lvCap);
     this.worldFlagSet = Array.isArray(m.party?.worldFlags) ? new Set(m.party.worldFlags) : null;
     this.worldVisited = Array.isArray(m.party?.worldVisited) ? new Set(m.party.worldVisited) : null;
     this.worldTreasure = Array.isArray(m.party?.worldTreasure) ? m.party.worldTreasure : null;

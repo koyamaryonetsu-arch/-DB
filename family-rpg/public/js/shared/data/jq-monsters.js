@@ -7,6 +7,7 @@
 // ・しかけは 1つずつ。その 職業の 人が 少し 有利（下の それぞれの 説明）
 // ・水の 効きぐあいは data/water.js の きまりの まま（暴れ大将 0.75・炎おばけ 1.25。test/water-r47 の BOSS_CHANGED）
 // ・負けても 全滅に しない（encounters の loseOk。その場で 立ち上がって、もう一度 いどめる。data/jq-encounters.js）
+import { fightLevel } from '../level-cap.js'; // （level-cap.js は 何も import しない）
 
 const BOSS_STATUS = { sleep: 0.15, poison: 0.3, confuse: 0.1, blind: 0.3, silence: 0.2, paralyze: 0.1 };
 // people … 人数で 合わせる（[1人, 2人, 3人, 4人, 5人] の HP・攻撃の 倍率。4人が 1）。tools/sim-job-quests.mjs で どの 人数も 7わり くらいに 合わせた
@@ -401,7 +402,7 @@ export function jqBattleMod(L, n) {
 }
 // いっしょに 戦う 人の 平均Lv（魔物の 仲間〈species〉は 数えない。だれも いない 時は min）
 export function jqPartyLv(chars, min = JQ_BASE_LV) {
-  const lv = (chars || []).filter((c) => c && !c.species && c.level > 0).map((c) => c.level);
+  const lv = (chars || []).filter((c) => c && !c.species && c.level > 0).map(fightLevel); // 家族と 一緒の 時の 上限の あとの レベル（二重に 強く しない）
   if (!lv.length) return min;
   return Math.max(min, Math.round(lv.reduce((s, x) => s + x, 0) / lv.length));
 }

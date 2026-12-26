@@ -3,6 +3,7 @@
 //   → 3 おりを 開ける（c15c_sneak。遊びは qv-scenes-c15c2.js）→ 4 からくりおり（c15c_mid）・船長（c15c_boss）→ 5 太鼓の 夜（c15_act3）
 // きまり: 船団の 名前と せりふは data/c15c-crew.js だけ。ドンドコ族を おくれて いる ように 書かない（太鼓・歌・歩き方の ちえの ある、よく 笑う 人たち）。鉄の 足跡と 相棒の わけは 書かない
 //   ドンドコ族の せりふは D(だれ, '{1こんにちは}…')。数字の 所は、その 合図を おぼえると 読める（shared/drum-talk.js）
+import { fightLevel } from '../level-cap.js'; // 家族と 一緒の 時の 今の 強さの レベル
 import { SPICA_NAME } from '../maps/c9a-flags.js';
 import { C15A_CHIZU } from '../maps/c15a-names.js';
 import { C15B_MAP } from '../maps/c15b-flags.js';
@@ -210,7 +211,7 @@ const peekScene = () => [
 export const WEAK_GAP15C = 20;
 export function weakMate15c(world, s) {
   const p = world.parties.get(s?.partyId), humans = (p?.members || []).map((id) => world.sessions.get(id)?.char).filter(Boolean), sups = (p?.supports || []).map((e) => e.char).filter(Boolean);
-  const top = Math.max(0, ...[...humans, ...sups].map((c) => c.level || 0)), low = sups.filter((c) => top - (c.level || 0) >= WEAK_GAP15C).sort((a, b) => a.level - b.level)[0];
+  const top = Math.max(0, ...[...humans, ...sups].map((c) => fightLevel(c) || 0)), low = sups.filter((c) => top - (fightLevel(c) || 0) >= WEAK_GAP15C).sort((a, b) => a.level - b.level)[0];
   return low?.name || null;
 }
 // ひとこと だけ（止めない・1回だけ）。おりを 開けた あと ＝ まだ 並びを かえられる 時に 言う

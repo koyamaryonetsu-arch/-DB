@@ -892,8 +892,18 @@ export function toast(text, ms = 3200, { tap = false } = {}) {
     t.style.top = `${Math.round(Math.min(top, innerHeight * 0.6))}px`;
     t.addEventListener('click', (e) => { e.stopPropagation(); t.remove(); });
     box.after(t);
-  } else box.append(t);
+  } else {
+    besideButtons(box);
+    box.append(t);
+  }
   setTimeout(() => t.remove(), ms);
+}
+// 縦の 画面では、右上の ボタン（メニュー・チャット など）の 左に 出す。ボタンが まどの 下に かくれて いる 時は まんなか
+function besideButtons(box) {
+  const b = document.querySelector('.hud-btns'), r = b?.getBoundingClientRect(), f = b?.firstElementChild?.getBoundingClientRect();
+  const seen = !!f?.height && b.contains(document.elementFromPoint(f.left + f.width / 2, f.top + f.height / 2));
+  const side = seen && r.bottom > box.getBoundingClientRect().top && r.left > innerWidth * 0.5;
+  box.style.right = side ? `${Math.round(innerWidth - r.left + 6)}px` : '';
 }
 
 // ───────────── かくにん・もじにゅうりょく ─────────────
