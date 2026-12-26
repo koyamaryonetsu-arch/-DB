@@ -51,7 +51,9 @@ export class RaceView {
     const set = (q) => { this.q = lastQ = q; this.fit(); P.wait = now + 400; };
     if (P.try) { if (ms > 50 || ms < P.try * 0.94) P.bad = 0; else if (++P.bad > 1) { P.stop = true; P.try = 0; set(P.base); return; } P.try = 0; }
     P.slow = ms > 22 ? P.slow + 1 : 0; const very = ms > 50;
-    if (this.q < MAXQ && (very ? P.slow > 0 : P.slow > 1 && !P.stop)) { if (!P.bad) P.base = this.q; P.try = ms; set(Math.min(MAXQ, this.q + (ms > 80 ? 2 : 1))); }
+    if (this.q < MAXQ && (very ? P.slow > 0 : P.slow > 1 && !P.stop)) { if (!P.bad) P.base = this.q; P.try = ms; P.fast = 0; set(Math.min(MAXQ, this.q + (ms > 80 ? 2 : 1))); if (P.up) P.floor = this.q; P.up = 0; return; }
+    // ずっと なめらかなら 1段 もどして みる（一時の つまりで 下がった 分）。また おそく なったら、そこより 上へは もどさない
+    P.fast = ms < 18.5 ? (P.fast || 0) + 1 : 0; if (P.fast > 3 && this.q > (P.floor || 0) && !P.stop) { P.fast = 0; P.up = 1; P.bad = 0; set(this.q - 1); }
   }
 
   // ───── 1コマ ─────

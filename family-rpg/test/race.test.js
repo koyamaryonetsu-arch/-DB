@@ -44,3 +44,9 @@ test('じゃまは しっかり 効く。続けては 当たらない', () => {
   assert.ok(r.v < 8, String(r.v)); assert.equal(hitRacer(r), false);
   for (let i = 0; i < 260; i++) stepRacer(T, r, { x: 0 }, DT); assert.ok(hitRacer(r));
 });
+test('絵の 軽さ: おそい 機械は 自分で 下がり、もどって おそく ならない。30枚の 画面・一時の つまりでは、元の 細かさへ もどる', async () => {
+  const { RaceView } = await import('../public/js/client/render/race-view.js');
+  const run = (ms, sec = 60) => { const v = { q: 0, fit() {} }; let t = 0; while (t < sec * 1000) { t += Math.max(16.7, ms(v.q, t)); RaceView.prototype.pace.call(v, t, true); } return v.q; };
+  assert.equal(run(() => 16.7), 0); assert.equal(run(() => 33.3), 0); assert.equal(run((q, t) => (t < 4000 ? 90 : 16.7)), 0);
+  assert.equal(run((q) => [120, 90, 60, 45, 33][q], 6), 4); assert.equal(run((q) => [400, 330, 250, 180, 125][q]), 4); assert.ok(run((q) => [30, 24, 17, 16.7, 16.7][q]) >= 2);
+});
