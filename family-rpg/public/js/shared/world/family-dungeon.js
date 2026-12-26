@@ -61,7 +61,11 @@ export function startFdRun(world, list, id = 'chase', star = 1, prac = false) {
   const d = fdOf(id), want = d && { game: id, star: Math.max(1, Math.min(starsOf(d), star)) }, hits = (r) => (!prac && !r.prac) || (!!want && mapKey(r) === mapKey(want));
   const used = new Set([...runsOf(world).values()].filter((r) => hits(r) && fdInside(world, r).length).map((r) => r.slot));
   const slot = Array.from({ length: SLOTS }, (_, i) => i).find((i) => !used.has(i));
-  if (!d || !FD_GAMES[id] || slot === undefined) { for (const m of list) world.send(m, { t: 'toast', text: '今は、ほかの家族でいっぱい。少し待ってね' }); return null; }
+  if (!d || !FD_GAMES[id] || slot === undefined) {
+    const p = d && [...runsOf(world).values()].filter((r) => r.prac && hits(r)).flatMap((r) => fdInside(world, r))[0]; // 練習の 人が 場所を 使って いる 時は、だれを 待てば いいか 分かる ように
+    for (const m of list) world.send(m, { t: 'toast', text: p ? `今は、いっぱい。\n${p.char.name}の練習が終わると入れる` : '今は、ほかの家族でいっぱい。少し待ってね' });
+    return null;
+  }
   for (const r of [...runsOf(world).values()]) if (r.slot === slot && hits(r)) drop(world, r);
   const run = { id: `f${(world.fdSeq = (world.fdSeq || 0) + 1)}`, game: id, star: want.star, slot, ...(prac ? { prac: true } : {}), ids: new Set(), t0: world.now(), st: null, hall: null, host: list[0].id, idle: 0 };
   runsOf(world).set(run.id, run);
@@ -96,12 +100,15 @@ export function leaveFd(world, s, text = '') {
   world.sendSelf(s);
 }
 setLeave(leaveFd); // 本番の 戦いに 入る 前に、練習を 終える 道（fd-practice.js の quitPrac）
+// 出る 時の 文の つづき: いっしょの 人が まだ 中に いる 時だけ
+const othersIn = (world, s) => { const r = fdRunOf(world, s); return r && fdInside(world, r).some((m) => m !== s) ? '\n（家族は、続きを遊べる）' : ''; };
 // 部屋の 中の 糸・リレミト（world/escape.js・field27.js から）: 使った 人だけ 広間へ（門の「帰る」と 同じ 道）。家族は そのまま 続けられて、扉から また 入れる
 export function fdEscape(world, s) {
   if (!isFdRunMap(s.map)) return '';
+  const more = othersIn(world, s);
   leaveFd(world, s);
   world.broadcastPlayers();
-  return '広間へもどってきた！\n（家族は、続きを遊べる）';
+  return `広間へもどってきた！${more}`;
 }
 // world.play から: 冒険が もう ない 時は 広間へ（門が 閉じて いる 時・古い 画面は 町へ）
 export function fdOnPlay(world, s) {
@@ -354,5 +361,5 @@ FD_HOOKS.out = async (run) => {
   if (!isFdRunMap(s.map)) return;
   const r = fdRunOf(w, s);
   if (r?.hall) { s.fdOut = { text: r.hall.got.has(s.charId) ? 'また遊ぼう！' : '' }; return; }
-  await run.runSteps([['choice', '広間へ帰る？\n（家族は、続きを遊べる）', ['まだ遊ぶ', '帰る'], [[['call', () => { if (r) FD_GAMES[r.game].join(w, r, s); }]], [['call', () => { s.fdOut = { text: '' }; }]]]]]);
+  await run.runSteps([['choice', `広間へ帰る？${othersIn(w, s)}`, ['まだ遊ぶ', '帰る'], [[['call', () => { if (r) FD_GAMES[r.game].join(w, r, s); }]], [['call', () => { s.fdOut = { text: '' }; }]]]]]);
 };

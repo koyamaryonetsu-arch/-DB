@@ -203,3 +203,12 @@ test('呼ばれて よそへ 行く 道（一緒に行く？・空へ 乗る・�
   }
   const { world, bots } = await lobby(441, 1), s = bots[0].s; s.char.hp = computeStats(s.char).maxHp; startFdRun(world, [s], 'chase', 1, true); for (const k of Object.keys(s.char.equip)) bots[0].send({ t: 'menu', action: 'unequip', slot: k, who: 'self' }); leaveFd(world, s); assert.ok(s.char.hp <= computeStats(s.char).maxHp);
 });
+test('1人の 時の 文: 2人用の 言葉は 出ない（2人なら 今まで どおり）。出る 時の「家族は…」も、中に 家族が いる 時だけ。練習で 場所が ない 時は、だれを 待つか 分かる', async () => {
+  const { FD_ROOMS } = await import('../public/js/shared/data/family-dungeon.js'), { SCENES } = await import('../public/js/shared/world/qv-scenes.js'), FD_SCENE = SCENES.famdun;
+  const NG = /2人|みんな|1人1つ|仲間の方|二手/, hud = (n, room) => { const ps = Array.from({ length: n }, (_, i) => ({ id: `p${i}`, x: 0, y: 0, char: { name: 'ア' } })); return FD_SCENE.hud({ people: ps, st: { fresh: true, room, star: 1 } }, {}, ps[0]); };
+  let many = 0; for (const r of Object.keys(FD_ROOMS)) { const a = hud(1, r), b = hud(2, r); assert.ok(a.t && a.s); assert.doesNotMatch(a.t + a.s, NG, r); assert.deepEqual([b.t, b.s], [FD_ROOMS[r].t, FD_ROOMS[r].s]); if (NG.test(b.t + b.s)) many++; } assert.ok(many >= 3);
+  const { fdEscape } = await import('../public/js/shared/world/family-dungeon.js'); const { world, bots } = await lobby(460, 4), [A, B, C, D] = bots;
+  startFdRun(world, [A.s, B.s], 'chase', 1, true); assert.match(fdEscape(world, A.s), /家族は、続きを/); assert.equal(fdEscape(world, B.s), '広間へもどってきた！');
+  assert.ok(startFdRun(world, [A.s], 'chase', 1, true) && startFdRun(world, [B.s], 'chase', 1, true)); const n = C.msgs.length; assert.equal(startFdRun(world, [C.s, D.s], 'chase', 1), null); assert.match(C.msgs.slice(n).find((m) => m.t === 'toast').text, new RegExp(`(${A.s.char.name}|${B.s.char.name})の練習が終わると入れる`)); assert.ok(A.s.prac && B.s.prac);
+  leaveFd(world, B.s); assert.ok(startFdRun(world, [C.s, D.s], 'chase', 1), '1組 終われば 入れる');
+});

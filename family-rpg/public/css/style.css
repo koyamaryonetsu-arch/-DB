@@ -233,6 +233,7 @@ body.menu-open #ui > .qs-hud, body.menu-open #ui > .qs-pop, body.menu-open #ui >
   min-width: 9em;
 }
 .choice .q { font-size: var(--fs-small); color: var(--muted); margin-bottom: 0.2em; }
+.choice .q.ln { white-space: pre-line; }
 /* 第35回: えらぶ 物が 多い とき（仲間が いっぱいの ときの さよなら）は この 中で スクロール */
 .choice .menu { max-height: min(52vh, 26em); overflow-y: auto; }
 /* 第139回 V10: 長い 一らん（闘技場の ランク など）で 行が つぶれて 2行の 文が 重ならない ように（はみ出す 分は スクロール） */

@@ -63,7 +63,7 @@ export class SideGame {
     this.cv = el.querySelector('canvas'); this.x = this.cv.getContext('2d', { alpha: false });
     const on = (q, fn) => { const b = el.querySelector(q); for (const ev of ['touchstart', 'mousedown']) b.addEventListener(ev, (e) => { e.preventDefault(); fn(); }, { passive: false }); };
     this.btnJoin = el.querySelector('.join'); this.ask = el.querySelector('.ask');
-    on('.join', () => this.toLead()); on('.out', () => { this.ask.hidden = !this.ask.hidden; }); on('.no', () => { this.ask.hidden = true; }); on('.yes', () => { this.ask.hidden = true; this.ev(['q']); this.send(true); });
+    on('.join', () => this.toLead()); on('.out', () => { this.askOut(); }); on('.no', () => { this.ask.hidden = true; }); on('.yes', () => { this.ask.hidden = true; this.ev(['q']); this.send(true); });
     this.btns = new SideButtons(el, (k) => { if (k === 's') this.sklQ = true; });
     this.over = new SideOver(el, (k) => { if (k === 'q') this.ev(['q']); else this.ev(['R']); this.send(true); });
     this.keys = new Set(); this.jumpQ = this.atkQ = this.sklQ = false;
@@ -75,6 +75,10 @@ export class SideGame {
     this.art = new SideArt(this.game.field.heroes);
     this.resize();
     this.askAt = performance.now();
+  }
+  askOut() { // 「外へ出る？」: 1人の 時は「家族は…」を 出さない
+    this.ask.querySelector('small').hidden = [...(this.st?.ps.values() || [])].filter((o) => !o.away).length < 2;
+    this.ask.hidden = !this.ask.hidden;
   }
   close() {
     removeEventListener('keydown', this.onDown); removeEventListener('keyup', this.onUp); removeEventListener('blur', this.onBlur); removeEventListener('resize', this.onSize);
@@ -110,7 +114,7 @@ export class SideGame {
   key(a) {
     if (this.game.input.stack.length) return false; // まどが 出て いる
     if (this.over?.on && this.ask.hidden) { this.over.key(a); return true; } // 「ゲームオーバー」の まど
-    if (a === 'b' && this.game.input.padTick && this.pad(3) && !this.pad(1)) this.sklQ = true; else if (a === 'a') this.atkQ = true; else if (a === 'b' || a === 'up') { this.jumpQ = true; this.tapAt = performance.now(); } else if (a === 'menu' || a === 'start') this.ask.hidden = !this.ask.hidden;
+    if (a === 'b' && this.game.input.padTick && this.pad(3) && !this.pad(1)) this.sklQ = true; else if (a === 'a') this.atkQ = true; else if (a === 'b' || a === 'up') { this.jumpQ = true; this.tapAt = performance.now(); } else if (a === 'menu' || a === 'start') this.askOut();
     return true;
   }
   pad(i) { const g = navigator.getGamepads ? [...navigator.getGamepads()].find((p) => p?.connected) : null; return !!g?.buttons[i]?.pressed; }

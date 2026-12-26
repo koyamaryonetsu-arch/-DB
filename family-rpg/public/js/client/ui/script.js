@@ -1,4 +1,5 @@
 // だいほんの さいせい（メッセージ・えらぶ・えんしゅつ）
+import { isFdMap } from '../../shared/data/family-dungeon.js';
 import { el } from './dom.js';
 import { paintRare, useNames, gameNames } from './rarity.js';
 import { landNow } from '../../shared/land-names.js';
@@ -534,7 +535,7 @@ export class ScriptPlayer {
     return new Promise((resolve) => {
       const hasInfo = Array.isArray(info) && info.some(Boolean);
       const box = el('div', { class: `win choice${hasInfo ? ' has-info' : ''}` });
-      if (question) box.append(el('div', { class: 'q', text: question }));
+      if (question) box.append(el('div', { class: isFdMap(g.field?.mapId) ? 'q ln' : 'q', text: question })); // ln … 書いた 所で 行を かえる（家族ダンジョン）
       const infoBox = hasInfo ? el('div', { class: 'choice-info' }) : null;
       const showInfo = (i) => {
         if (!infoBox) return;
