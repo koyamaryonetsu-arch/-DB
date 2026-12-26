@@ -63,6 +63,7 @@ import { C17A_BOSS } from './mon-fine-c17a-boss.js';
 import { C17B_BOSS } from './mon-fine-c17b-boss.js';
 import { C17C_BOSS } from './mon-fine-c17c-boss.js';
 import { C17D_BOSS } from './mon-fine-c17d-boss.js';
+import { SIDE_FINE } from './mon-fine-side.js'; // 横から見る 冒険の ★4・★5の ボス（図鑑には 出ない ので、MON_FINE には 入れない）
 import { NUSHI1 } from './mon-fine-nushi.js';
 import { C15B } from './mon-fine-c15b.js';
 import { FD4_ART } from './mon-fine-fd4.js'; // 同 ★4
@@ -128,7 +129,7 @@ export function monState(f, kind = 'dash') {
 }
 
 // 絵の わく（ドット）: 今の 絵は まわりに 1ドットの よはく
-export const sideFine = (art) => MON_FINE[art] || SIDE_DARK[art];
+export const sideFine = (art) => MON_FINE[art] || SIDE_DARK[art] || SIDE_FINE[art];
 export function monBox(art) {
   const A = sideFine(art), [px, pt] = A.pad || [0, 0], [w, h] = A.size, u = A.u || 2;
   const W = Math.round((w + 2 + px * 2) * u / 2) * 2, H = Math.round((h + 2 + pt) * u);

@@ -4,6 +4,7 @@
 
 import { MAPS } from '../shared/maps/index.js';
 import { knownChapter } from '../shared/screen-maps.js';
+import { SIDE_STARS } from '../shared/data/famact.js';
 
 export class Net {
   constructor() {
@@ -65,7 +66,7 @@ export class Net {
   send(msg) {
     // 第137回 T: 'self' を 軽い 形（shared/slim-self.js）で うけとれる 画面だと 知らせる
     // maps … この 画面が 知って いる いちばん 新しい 章（shared/screen-maps.js）
-    if (msg.t === 'hello') msg = { ...msg, slim: 1, note: 1, maps: knownChapter(MAPS), fd: 1, side: 1, race: 1, night: 1, warpAsk: 1 };
+    if (msg.t === 'hello') msg = { ...msg, slim: 1, note: 1, maps: knownChapter(MAPS), fd: 1, side: 1, sideLv: SIDE_STARS.length, race: 1, night: 1, warpAsk: 1 };
     if (this.mode === 'offline') {
       this.local?.send(msg);
       return;

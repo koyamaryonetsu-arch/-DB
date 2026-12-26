@@ -6,7 +6,7 @@
 // ・ゲームに 出る 文なので、漢字の きまり（tools/kanji-check.mjs）を 守る
 //
 // { id, date: 'YYYY-MM-DD', title, text }
-import { FAMILY_DUNGEON_OPEN, fdOf } from './family-dungeon.js';
+import { FAMILY_DUNGEON_OPEN, fdOf, starsOf } from './family-dungeon.js';
 import { PART5_C16A_OPEN } from '../maps/c16a-flags.js';
 
 export const NEWS = [
@@ -74,6 +74,13 @@ export const NEWS = [
     title: '場面と家族ダンジョンの直し',
     text: 'おくれて来た家族も、物語の場面やボスとの戦いに、途中から入れます。\nリーダーが見られなかった場面は、後でその場所へ行くと、話だけ見られます。\n家族ダンジョンは、だれが冒険を選んでいるか、分かります。\n竜のとりでのボス戦は、高い台の上からも床が見えます。',
   },
+  // 竜のとりでの ★4・★5（data/family-dungeon.js の lv の 数で 出る）
+  ...(FAMILY_DUNGEON_OPEN && fdOf('side').ready && starsOf(fdOf('side')) > 3 ? [{
+      id: 'fd-side-high',
+      date: '2026-12-26',
+      title: '竜のとりで、さらに先へ',
+      text: `「かけぬけろ！竜のとりで」に、${starsOf(fdOf('side')) > 4 ? '★4「嵐の夜の海橋」と★5「空飛ぶ巨竜の背中」' : '★4「嵐の夜の海橋」'}が加わりました。1つ前の★をクリアすると開きます。\n道の組み立ては、入るたびに変わります。待つのは、これまでより手ごわい主です。\n★2と★3の主と手下も、姿が変わりました。\nクリアの印とベストタイムは、そのままです。`,
+  }] : []),
   // 家族ダンジョンの 2つ目（扉の ready を true に した 版から 出る）
   ...(FAMILY_DUNGEON_OPEN && fdOf('side').ready ? [{
       id: 'fd-side',
