@@ -817,6 +817,15 @@ export class FieldMenu {
     // 風の笛（大鳥フウラを 呼ぶ。sky.js）
     if (it.flute) {
       this.sub.blur();
+      // 乗れる 所: 両方なら えらぶ・片方だけなら すぐ 乗る。乗れない 所は 今までどおり（ふくと わけが 出る）
+      const can = g.sky.mountItems();
+      if (can.length) {
+        const to = can.length > 1 ? await this.pick('どちらに乗る？', [...can, { label: 'やめる', value: null }], { start: g.sky.lastMount() }) : can[0].value;
+        if (!to) return void backToList();
+        this.close();
+        g.sky.call(to);
+        return;
+      }
       const act = await this.pick(`${it.name}をどうする？`, [{ label: '吹く', value: 'use' }, { label: 'やめる', value: null }]);
       if (act === 'use') {
         this.close();

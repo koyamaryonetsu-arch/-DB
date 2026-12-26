@@ -2,7 +2,8 @@
 // ・風の大鳥フウラ: カモメ港の 風のさいだんで「風の笛」を もらうと、フィールドで 呼べる（world/travel.js）
 // ・ルーラ: 魔法使い・賢者が 覚える。行った ことの ある 町へ 仲間と いっしょに 飛ぶ（洞窟や 塔の 中では 使えない）
 // ・第3章: シロガネ地方（北）へも 飛べる。星の竜アステルが 目覚めると（c3_dragon）竜に のって もっと はやく 飛べる
-import { OW_W, OW_H } from '../maps/overworld.js';
+import { OW_W, OW_H, PLACES } from '../maps/overworld.js';
+import { SEA_PLACES } from '../maps/ch2.js';
 import { SEA_W, SEA_H, PORT, SEA_POS } from '../maps/sea.js';
 import { NORTH_W, NORTH_H, NORTH_LANDING, NORTH_ARRIVE } from '../maps/north.js';
 import { SOUTH_W, SOUTH_H, SOUTH_LANDING, SOUTH_ARRIVE, SOUTH_SKY_ZAID } from '../maps/south.js';
@@ -27,6 +28,12 @@ export function mountKind(c) {
   if (!canSwapMount(c) || c.skyMount === 'bird') return 'bird';
   return c.flags.c5_wings ? 'star_dragon' : 'dragon';
 }
+// その 地方で 呼べる のりもの（ならべる 順）。片方だけの 地方は SKY_MAPS の only（'dragon' / 'bird'。今は どの 地方も 両方）
+export function mountsAt(c, mapId) {
+  if (!canSwapMount(c)) return ['bird'];
+  const only = SKY_MAPS[mapId]?.only;
+  return only ? [only] : ['dragon', 'bird'];
+}
 // え の 名前 → よび名
 export const mountOfKind = (kind) => mountOf({ [DRAGON_FLAG]: true }, kind);
 // 空を とぶ はやさ（歩く はやさの この ばい。竜は 大鳥より すこし はやい）
@@ -44,7 +51,7 @@ export const RIDE_ASK_MS = 60000;
 export const SKY_ITEMS = {
   wind_flute: {
     name: '風の笛', type: 'key', flute: true,
-    desc: '風の守り星の力がこもった笛。吹くと風の大鳥フウラが来て、空を飛べる。星の竜が目覚めたあとは、最後に乗ったほうが来る。町の外で使う。',
+    desc: '風の守り星の力がこもった笛。吹くと風の大鳥フウラが来て、空を飛べる。星の竜が目覚めたあとは、星の竜アステルも呼べる。町の外で使う。',
   },
   // 第5章 Step 4: しずみゆく島の 古い 神殿の いちばん 下で 手に 入れる（data/story-kumoi.js）
   earth_shard: {
@@ -98,6 +105,7 @@ export const SKY_OBJECTIVE_TARGETS = {
 //      シロガネ地方は 星の竜が 目覚めるまで ふぶきが はげしく、南の 雪原の 上しか とべない
 //      コガネ地方（第4章）は 砂嵐が はげしく、北の海辺の 上しか とべない。大臣ザイードを たおすと（Step 5）王都・ドゥナの 近くまで、
 //      モルガナを たおすと（Step 7）どこでも
+// only: 片方の のりものだけ 呼べる 地方（mountsAt。もう 片方で 飛んで 入ると、自動で 乗り換える）
 // storm: とべない わけ（ことば）/ boxHint: よべる 場所（box ごとに hint が あれば そちら）/ lockedHint: まだ 行けない ときの ヒント（hint の フラグが ある 人だけ）
 export const SKY_MAPS = {
   overworld: { name: 'ミドリナ地方', short: 'ミドリナ', edges: { south: 'sea', north: 'north' } },
@@ -176,6 +184,17 @@ export function skyBox(mapId, hasFlag) {
 }
 export function inSkyBox(box, x, y) {
   return !box || (x >= box.x && y >= box.y && x < box.x + box.w && y < box.y + box.h);
+}
+// 地上で 笛を ふけない わけ: 'map' … 空の ない マップ・'town' … 町の 中・'box' … ふぶきや 砂嵐の 中（null … 呼べる）
+function inTown(mapId, x, y) {
+  const inR = (rx, ry, rw, rh) => x >= rx && y >= ry && x < rx + rw && y < ry + rh;
+  if (mapId === 'overworld') return Object.entries(PLACES).some(([id, p]) => id !== 'shrine' && inR(p.x, p.y, p.w, p.h));
+  return Object.values(SEA_PLACES).some((p) => p.map === mapId && inR(...p.rect));
+}
+export function callBlock(mapId, x, y, hasFlag) {
+  if (!SKY_MAPS[mapId]) return 'map';
+  if (inTown(mapId, x, y)) return 'town';
+  return inSkyBox(skyBox(mapId, hasFlag), x, y) ? null : 'box';
 }
 export function clampSkyBox(box, x, y) {
   if (!box) return { x, y };

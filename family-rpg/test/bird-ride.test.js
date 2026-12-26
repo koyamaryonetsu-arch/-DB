@@ -1,5 +1,5 @@
 // 竜が 目覚めた あとも 大鳥フウラに 乗れる（data/sky.js の mountKind・world/travel.js の swapMount・client/sky.js）
-//   えらんだ 方は c.skyMount（なければ 竜）。空の 上で 乗り換える・家族の 画面・セーブ・切れて もどる・目覚める 前
+//   えらんだ 方は c.skyMount（なければ 竜）。地上で えらぶ のは ride-pick.test.js・ここは 前の 版の 画面からの 乗り換え（swap）・家族の 画面・セーブ・切れて もどる・目覚める 前
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -62,7 +62,7 @@ test('表: えらんで いなければ 竜・目覚める 前は いつも 大�
   assert.equal(flySpeed(DRAGON), DRAGON_FLY_MULT);
 });
 
-test('乗り換える: その場で 替わる・次に 笛で 来るのは 最後に 乗った 方（たずねない）・地上では 替わらない', async () => {
+test('前の 版の 画面の「乗り換える」: その場で 替わる・次に 笛で 来るのは 最後に 乗った 方（たずねない）・地上では 替わらない', async () => {
   const { world, bots: [a] } = await family(['パパ']);
   const c = a.s.char;
   a.send({ t: 'fly', action: 'swap' });
@@ -181,17 +181,13 @@ test('物語で 竜が 話す 空の 場面（はじめての 雲の上）: 大�
 
 // ───────────── 画面（client/sky.js）─────────────
 const sky = (me, o = {}) => Object.assign(Object.create(SkyClient.prototype), { flying: true, anim: null, swaps: new Map(), game: { me, follow: !!o.leader, field: { me: { x: 5, y: 5 }, leaderPos: () => o.leader || null } } });
-test('画面: 自分・ほかの 人・リーダーの のりもの・「乗り換える」が 出る 人', () => {
+test('画面: 自分・ほかの 人・リーダーの のりもの', () => {
   const me = { flags: DRAGON, skyMount: 'bird' };
   assert.equal(sky(me).mountOf(null, true), 'bird');
   assert.equal(sky(me).mount().btn, '大鳥');
   assert.equal(sky(me, { leader: { air: true, mt: 'dragon', x: 5, y: 5 } }).mountOf(null, true), 'dragon', 'ついていって いる 間は リーダーの 方');
   assert.equal(sky(me).mountOf({ mt: 'star_dragon' }), 'star_dragon');
   assert.equal(sky(me).mountOf({ mt: null }), 'bird');
-  assert.ok(sky(me).canSwap());
-  assert.ok(!sky({ flags: {} }).canSwap(), '目覚める 前');
-  assert.ok(!sky(me, { leader: { air: true } }).canSwap(), 'いっしょに 乗って いる 人');
-  assert.ok(!Object.assign(sky(me), { flying: false }).canSwap(), '地上');
   assert.match(read('field.js'), /o\.mt = p\.mt \|\| null;/, 'ほかの 人の のりものを サーバーから 受けとる');
 });
 test('画面: 替わった 時だけ 短い 動き（はじめて 見えた 時・竜の 羽が 変わった 時は 出ない）', () => {
