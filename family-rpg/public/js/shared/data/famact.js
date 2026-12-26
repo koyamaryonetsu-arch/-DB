@@ -6,7 +6,7 @@ export const SIDE_MAPS = ['famdun_side', 'famdun_side2']; // 遊んで いる �
 export const SIDE_NAME = 'かけぬけろ！竜のとりで', SIDE_BOSS_NAME = 'とりでの主 ガオドン';
 export const sideBoss = (star) => ['嵐の海竜 ネブラス', '黒翼の将 ガルザード'][star - 4] || SIDE_BOSS_NAME;
 export const HEARTS = 3; // 4人・5人の ハート（前の 版の 画面も この 数）
-export const HEARTS_N = [6, 5, 4, 3, 3]; // 1人あたりの ハート（1〜5人）。人数が 少ないほど 多い
+export const HEARTS_N = [6, 4, 4, 3, 3]; // 1人あたりの ハート（1〜5人）。人数が 少ないほど 多い（ロボットで 測って、★3・★4の 勝ちやすさの 差が 小さく なる 数）
 export const heartsOf = (n) => HEARTS_N[Math.max(1, Math.min(5, n)) - 1];
 export const DOWN_MS = 5000; // 光の玉から 自分で もどる まで（前の 画面の 人の 輪）
 export const DOWN = [9000, 14000, 20000, 22000, 24000]; // ★ごと。全員 光の玉に なったら、そこで 終わり

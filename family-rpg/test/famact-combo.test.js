@@ -40,11 +40,11 @@ test('サーバー: 6回目・休みの 間の 攻撃は 数えない。知ら�
   }]]);
 });
 
-test('ハート: 1人 6・2人 5・3人 4・4人と 5人 3。回復・旗・起きた 時も その 数まで', async () => {
+test('ハート: 1人 6・2人と 3人 4・4人と 5人 3。回復・旗・起きた 時も その 数まで', async () => {
   assert.deepEqual([1, 2, 3, 4, 5].map(heartsOf), HEARTS_N);
   for (const n of [1, 2, 3, 5]) await play({ n }, [[60, (p) => { for (const [i, z] of [...p.run.st.ps.values()].entries()) { assert.equal(z.hp, heartsOf(n)); assert.equal(p.ps[i].g.st.hp, heartsOf(n)); assert.equal(p.ps[i].g.st.max, heartsOf(n)); assert.ok([...p.ps[i].g.st.ps.values()].every((o) => o.max === heartsOf(n))); z.hp = 1; } p.ps[0].g.ev(['g', 0]); }], [100, (p) => { assert.ok([...p.run.st.ps.values()].every((z) => z.hp === heartsOf(n))); assert.ok(p.ps.every((q) => q.g.st.hp === heartsOf(n))); }]]);
 });
 
 test('ハート: 家族が 出て 行くと、のこりの 人の 上限が ふえる（回復は しない）。回線が 切れた だけでは、待つ 間 ふえない', async () => {
-  await play({ n: 3 }, [[60, (p) => { cutLine(p, 2); }], [300, (p) => { assert.equal([...p.run.st.ps.values()][0].max, 4); p.ps[1].g.ev(['q']); p.ps[1].g.send(true); }], [360, (p) => { const z = [...p.run.st.ps.values()][0]; assert.equal(z.max, 5); assert.equal(z.hp, 4); assert.equal(p.ps[0].g.st.max, 5); assert.equal(p.ps[0].g.st.hp, 4); }]]);
+  await play({ n: 4 }, [[60, (p) => { cutLine(p, 3); }], [300, (p) => { assert.equal([...p.run.st.ps.values()][0].max, 3); p.ps[1].g.ev(['q']); p.ps[1].g.send(true); }], [360, (p) => { const z = [...p.run.st.ps.values()][0]; assert.equal(z.max, 4); assert.equal(z.hp, 3); assert.equal(p.ps[0].g.st.max, 4); assert.equal(p.ps[0].g.st.hp, 3); }]]);
 });
