@@ -46,7 +46,7 @@ const bossRow = (b, now) => b && [r2(b.r.s), r2(b.r.x), r2(b.r.v), r2(b.r.vx), M
 function hello(world, run, s, take = 1) { // take … 走りを サーバーの 続きから（0 … 画面の 走りは そのまま。だれかが 入った 時など）
   const st = run.st, now = world.now(), p = seat(world, run, s), cs = here(st, now).map((q) => q.s.char);
   world.send(s, {
-    t: 'rc', k: 'in', n: now, take, run: run.id, me: p.i, ph: st.ph, seq: st.seq, won: st.won, opt: st.opt, host: st.host, top: Math.max(1, openStar(cs, D())), clr: clearedOf(s.char, D()), best: COURSES.map((c) => bestOf(s.char, D(), c.star)), rides: p.rides, until: st.until ? st.until - now : 0,
+    t: 'rc', k: 'in', n: now, take, run: run.id, ...(run.prac ? { prac: 1 } : {}), me: p.i, ph: st.ph, seq: st.seq, won: st.won, opt: st.opt, host: st.host, top: Math.max(1, openStar(cs, D())), clr: clearedOf(s.char, D()), best: COURSES.map((c) => bestOf(s.char, D(), c.star)), rides: p.rides, until: st.until ? st.until - now : 0,
     who: [...st.ps.values()].filter((q) => q.s || q.r).map(who), long: st.long ? 1 : 0, no: st.no, plan: st.plan, t0: st.t0, res: st.res,
     ...(st.ph === 'race' || st.ph === 'load' ? { p: [...st.ps.values()].filter((q) => q.r).map((q) => row(q, now)), g: r2(p.r?.gauge || 0), ents: st.ents.filter((e) => e.t1 > now), b: bossRow(st.boss, now) } : {}),
   });
@@ -133,14 +133,14 @@ function end(world, run, now) {
   const st = run.st, [star] = st.plan[st.no], l = ranking([...st.ps.values()]), boss = st.opt.mode === 'boss', rec = {}, news = [], newRec = new Set();
   l.forEach((p, k) => { p.rank = k + 1; if (!boss) p.pts += POINTS[k] || 0; });
   const win = boss ? st.beat !== undefined && (st.ps.get(st.beat)?.done || 0) >= leastMs(st.T) : !!l[0]?.id && l[0].done >= leastMs(st.T);
-  for (const p of humans(st)) if (p.s?.char) {
+  if (!run.prac) for (const p of humans(st)) if (p.s?.char) { // 練習は 何も 書かない（★・タイム・宝箱）
     const c = p.s.char, was = openStar([c], D());
     if (p.done >= leastMs(st.T) && markBest(c, D(), star, p.done)) { rec[p.i] = 1; newRec.add(p.id); }
     if (win) markClear(c, D(), star);
     if (openStar([c], D()) > was && was < COURSES.length) news.push(p.i);
   }
-  if (win) st.part = Math.max(st.part, st.plan.length > 1 ? 1 : 0.6); // もう一度 遊んで 負けても、勝った 分の 宝箱は なくならない（宝箱は さいごに 1つ）
-  if (win && star >= st.won) { st.recs = star === st.won ? new Set([...st.recs, ...newRec]) : newRec; st.won = star; st.wonMs = l.find((p) => p.id && p.done)?.done || 0; }
+  if (win && !run.prac) st.part = Math.max(st.part, st.plan.length > 1 ? 1 : 0.6); // もう一度 遊んで 負けても、勝った 分の 宝箱は なくならない（宝箱は さいごに 1つ）
+  if (win && !run.prac && star >= st.won) { st.recs = star === st.won ? new Set([...st.recs, ...newRec]) : newRec; st.won = star; st.wonMs = l.find((p) => p.id && p.done)?.done || 0; }
   world.markDirty();
   Object.assign(st, { ph: 'result', shown: now, until: more(st) ? now + NEXT_MS : 0, res: { win: win ? 1 : 0, star, l: l.map((p) => [p.i, p.done, p.pts, boss ? 0 : POINTS[p.rank - 1] || 0]), rec, news, more: more(st) ? 1 : 0, by: st.beat ?? -1, hits: st.boss?.hits || 0 } });
   all(world, run);
@@ -149,7 +149,7 @@ function next(world, run, now) { const st = run.st; if (!more(st)) return; st.no
 // 広間へ: 勝って いれば 終わりの 部屋（宝箱）。負けた だけの 時は そのまま 広間へ
 function finish(world, run) {
   const st = run.st;
-  if (st.won) { run.star = st.won; run.part = st.part; endFd(world, run, { ms: st.wonMs, own: st.recs }); } else for (const s of fdInside(world, run)) leaveFd(world, s, 'また挑戦しよう！');
+  if (st.won) { run.star = st.won; run.part = st.part; endFd(world, run, { ms: st.wonMs, own: st.recs }); } else for (const s of fdInside(world, run)) leaveFd(world, s, run.prac ? '' : 'また挑戦しよう！');
 }
 
 // ───── 時間 ─────

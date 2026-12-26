@@ -11,6 +11,7 @@ import { NEWS } from '../public/js/shared/data/news.js';
 import { fixedWorld } from './c9a-play.js';
 import { Bot } from './helpers.js';
 import { compareChar } from '../tools/save-compat.mjs';
+import { answers } from './qb-helpers.js';
 import { crew, extra, tick, walk } from './famdun-play.js';
 import { playSide } from './famact-play.js';
 
@@ -22,9 +23,9 @@ const story = (c) => JSON.stringify([c.objective, Object.keys(c.flags).filter((k
 const clone = (c) => JSON.parse(JSON.stringify(c));
 const texts = (b, from) => b.msgs.slice(from).map((m) => JSON.stringify(m)).join('\n');
 async function press(world, bots, b, x, y, choice = 0) { // 前に 立って 押す
-  b.choice = choice; world.placeSession(b.s, FD_LOBBY, R.x + x + 0.5, R.y + y + 1.5, 'up', true); const from = b.msgs.length;
+  answers(b, [['挑戦する（2人から）', 0], ['', choice]]); world.placeSession(b.s, FD_LOBBY, R.x + x + 0.5, R.y + y + 1.5, 'up', true); const from = b.msgs.length;
   b.send({ t: 'interact', kind: 'tile', x: R.x + x, y: R.y + y }); assert.ok(b.s.busy, '話が 出る');
-  for (let i = 0; i < 80 && b.s.busy; i++) await tick(world, bots); assert.ok(!b.s.busy); b.choice = 0; return texts(b, from);
+  for (let i = 0; i < 80 && b.s.busy; i++) await tick(world, bots); assert.ok(!b.s.busy); answers(b, []); return texts(b, from);
 }
 const go = async (world, bots, b, x, y, until) => { for (let i = 0; i < 400 && !until(); i++) { walk(world, b, x, y); await tick(world, bots); } assert.ok(until(), `${b.s.map} ${b.s.x},${b.s.y}`); };
 
@@ -103,7 +104,7 @@ test('2人が 同時に 扉を 押した 時: 先に えらんだ 人の 冒険�
   for (const [b, x] of [[A, 9.2], [B, 9.8]]) world.placeSession(b.s, FD_LOBBY, R.x + x, R.y + 1.5, 'up', true);
   for (const b of bots) b.send({ t: 'interact', kind: 'tile', x: R.x + 9, y: R.y });
   const stay = B.flushQueue; B.flushQueue = () => {}; // B は まだ えらんで いない
-  await tick(world, bots, 6); const run = [...world.fdRuns.values()][0]; assert.ok(SIDE_MAPS.includes(A.s.map)); assert.equal(run.ids.size, 2);
+  for (let i = 0; i < 40 && !world.fdRuns?.size; i++) await tick(world, bots); const run = [...world.fdRuns.values()][0]; assert.ok(SIDE_MAPS.includes(A.s.map)); assert.equal(run.ids.size, 2);
   const t0 = run.st; B.flushQueue = stay; await tick(world, bots, 120);
   assert.deepEqual([...world.fdRuns.values()], [run]); assert.equal(run.st, t0); assert.ok(bots.every((b) => SIDE_MAPS.includes(b.s.map) && !b.s.busy));
 }));

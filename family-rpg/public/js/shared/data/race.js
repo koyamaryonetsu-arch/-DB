@@ -33,4 +33,5 @@ export const RIVALS = [
   { name: '影の忍び', job: 'ninja', ride: 'horse', look: { body: 0, style: 'buzz', hcol: 'black', tone: 'light', face: 'sharp', color: 7 } },
   { name: '砂漠の旅人', job: 'monk', ride: 'carpet', look: { body: 1, style: 'bun', hcol: 'brown', tone: 'tan', face: 'calm', color: 3 } },
   { name: '岩車の傭兵', job: 'battlemaster', ride: 'rock_cart', look: { body: 0, style: 'spiky', hcol: 'red', tone: 'tan', face: 'brave', color: 1 } },
+  { name: '流れの剣客', job: 'samurai', ride: 'white_horse', look: { body: 0, style: 'long', hcol: 'black', tone: 'light', face: 'calm', color: 0 } }, // 1人で 練習する 時だけ 出る（家族 1人＋7人）
 ];

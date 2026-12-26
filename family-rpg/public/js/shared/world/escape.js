@@ -142,8 +142,9 @@ export function useEscapeItem(world, s, id, reply) {
     return reply(true, `${c.name}は${it.name}を使った！\n糸をたどって、${SD_NAME}の入口へもどってきた！\n${note}`);
   }
   // 家族ダンジョンの 部屋: 使った 人だけ 広間へ
-  const fd = fdEscape(world, s);
-  if (fd) { removeItem(c, id, 1); return reply(true, `${c.name}は${it.name}を使った！\n糸をたどって、${fd}`); }
+  const prac = !!s.prac, fd = fdEscape(world, s);
+  if (fd) { if (!prac) removeItem(c, id, 1); // 練習は 道具が へらない
+    return reply(true, `${c.name}は${it.name}を使った！\n糸をたどって、${fd}`); }
   // 今は 使えない 所（道具は へらない）
   if (here.noEscape) return reply(false, noEscapeText(it.name, here));
   const wait = noExitText(here, warpOwner(world, s)?.flags);

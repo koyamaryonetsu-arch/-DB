@@ -63,6 +63,7 @@ import { friends17Of } from '../data/c17d-friends.js'; // 第159回: ゼロバ�
 import { spicaHelpHidden9d } from './c9d-steps.js';
 // 第99回 A班: 星の いずみの ちからの水（次の 戦い 1回だけ。world/c10d-steps.js。戦いの 側は battle-c10d.js の setupC10d が hooks.c10dPower を よむ）
 import { takePower10d } from './c10d-steps.js';
+import { useUp, leftOf, goldOf } from './fd-practice.js'; // 家族ダンジョンの 練習（opts.prac）: 何も ふえない・へらない
 // 第114回 A1班: お気に入りの 系れつの 入れかえ
 import { favLearned } from '../favorites.js';
 
@@ -97,7 +98,7 @@ export function battleSessions(world, s) {
 //   1人の けいこ（solo）・闘技場・すごろく・モンスター闘技場・ひみつのダンジョンは 入れない（近づいて 入る 形も 今の まま）
 export function remoteJoinable(ctx) {
   const o = ctx?.opts || {};
-  if (!o.fixed || o.solo || o.monarena || ctx.mineFor) return false;
+  if (!o.fixed || o.solo || o.monarena || o.prac || ctx.mineFor) return false;
   const enc = FIXED_ENCOUNTERS[o.fixed];
   if (enc?.arena || enc?.sugoroku || enc?.solo) return false;
   return !MAPS[ctx.map]?.sd;
@@ -124,6 +125,7 @@ export function joinBattle(world, s, targetSid, { remote = false } = {}) {
   if (ctx.sids.includes(s.id)) return { ok: false };
   // 1人で 戦う きまった 戦い（リオンの けいこ。encounters の solo）には 入れない
   if (ctx.opts.solo) return { ok: false, reason: 'これは1人で戦うけいこだ…' };
+  if (ctx.opts.prac && !s.prac) return { ok: false, reason: 'これは練習だ。\nわいわいの門の扉から入れる' };
   if (ctx.battle.pendingEnd) return { ok: false, reason: 'もうすぐ戦いが終わる…' };
   // 同じ だいほんの 中で 戦いに 入らなかった 人（宝の地図を えらんで いた）は、だいほんの 中のまま 入れる
   const sameRun = s.busy === 'script' && !!s.runId && s.runId === ctx.runId;
@@ -143,7 +145,7 @@ export function joinBattle(world, s, targetSid, { remote = false } = {}) {
   if (ctx.battle.allies.filter((a) => a.kind !== 'guest').length >= PARTY_MAX) return { ok: false, reason: '戦いの場所がいっぱいだ…' };
   const a = ctx.battle.joinAlly({ char: s.char, kind: 'player', controller: s.id, auto: !!s.char.battleSettings?.auto });
   ctx.actorMap[a.id] = { type: 'human', sid: s.id, char: s.char };
-  noteSeen(s.char, [...new Set(ctx.battle.combatants.filter((x) => x.side === 'enemy').map((x) => x.species))]);
+  if (!ctx.opts.prac) noteSeen(s.char, [...new Set(ctx.battle.combatants.filter((x) => x.side === 'enemy').map((x) => x.species))]);
   ctx.sids.push(s.id);
   s.busy = 'battle';
   s.battleId = ctx.id;
@@ -245,7 +247,7 @@ function makeBattle(world, sessions, party, enemies, opts) {
   });
   const humans = sessions.map((m) => ({
     map: { type: 'human', sid: m.id, char: m.char },
-    ally: { char: m.char, kind: 'player', controller: m.id, auto: !!m.char.battleSettings?.auto },
+    ally: { char: m.char, kind: 'player', controller: m.id, auto: m.prac?.auto ?? !!m.char.battleSettings?.auto },
   }));
   const pos = Math.max(0, Math.min(sups.length, selfPosOf(world, party)));
   entries.push(...sups.slice(0, pos), ...humans, ...sups.slice(pos));
@@ -292,30 +294,30 @@ function makeBattle(world, sessions, party, enemies, opts) {
       palHelp: () => sessions.some((m) => m.char?.flags?.c16d_side && !palAway17(m.char.flags)), // 第159回: 相棒が 船で ねむって いる 間は いない
       leaderFlag: (id) => !spicaHelpHidden9d(world, sessions, id) && !!leader?.char?.flags?.[id],
       // 第99回 A班: ちからの水の しるし（いっしょに 戦う 人の だれかに あれば この 戦いの 間 1.2倍。読むと 消える ＝ 勝っても 負けても 1回だけ）
-      c10dPower: () => takePower10d(world, sessions),
+      c10dPower: () => !opts.prac && takePower10d(world, sessions),
       // 第2部 第8章 第4幕: ソリトゥスの 段ごとの 記録（しるし c8s_p2・c8s_p3。いっしょに 戦った 人 みんなに。次は その 段から。battle-c8r.js）
       markFlag: (id) => {
-        for (const m of sessions) if (m.char) m.char.flags = { ...(m.char.flags || {}), [id]: true };
+        if (!opts.prac) for (const m of sessions) if (m.char) m.char.flags = { ...(m.char.flags || {}), [id]: true };
       },
       // 第6章 Step 3・4: 昼か 夜か（星座の 魔物は 夜だけ 強い／昼だけ 強い。battle-road.js）
       night: () => isNightFor(world, leader),
       hasItem: (actor, id) => {
         const m = actor.controller && world.sessions.get(actor.controller);
-        return m ? itemCount(m.char, id) > 0 : false;
+        return m ? leftOf(m, id) > 0 : false;
       },
       consumeItem: (actor, id) => {
         const m = actor.controller && world.sessions.get(actor.controller);
         if (!m) return false;
-        const ok = removeItem(m.char, id, 1);
+        const ok = m.prac ? useUp(m, id) : removeItem(m.char, id, 1);
         if (ok) world.sendSelf(m);
         return ok;
       },
       // 銭投げ: 持っている お金から はらう（たりなければ あるだけ）
       spendGold: (actor, want) => {
         const m = actor.controller && world.sessions.get(actor.controller);
-        if (!m || !(m.char.gold > 0)) return 0;
-        const paid = Math.min(m.char.gold, Math.max(1, Math.round(want)));
-        m.char.gold -= paid;
+        if (!m || !(goldOf(m) > 0)) return 0;
+        const paid = Math.min(goldOf(m), Math.max(1, Math.round(want)));
+        if (m.prac) m.prac.gold -= paid; else m.char.gold -= paid;
         world.sendSelf(m);
         return paid;
       },
@@ -323,7 +325,7 @@ function makeBattle(world, sessions, party, enemies, opts) {
       gainGold: (actor, species, mult = 1) => {
         const m = (actor.controller && world.sessions.get(actor.controller)) || sessions[0];
         const g = rewardGold(Math.round((MONSTERS[species]?.gold || 0) * mult));
-        if (!m || g <= 0) return 0;
+        if (!m || g <= 0 || opts.prac) return 0;
         m.char.gold = Math.min(9999999, m.char.gold + g);
         world.sendSelf(m);
         return g;
@@ -331,7 +333,7 @@ function makeBattle(world, sessions, party, enemies, opts) {
       // 盗塁・お宝さがし: 敵の 持ち物を ぬすむ
       steal: (actor, species) => {
         const m = (actor.controller && world.sessions.get(actor.controller)) || sessions[0];
-        const id = m ? stealPick(species, world.rng) : null;
+        const id = m && !opts.prac ? stealPick(species, world.rng) : null;
         if (!id) return null;
         addItem(m.char, id, 1);
         noteDrop(m.char, species, id);
@@ -342,6 +344,7 @@ function makeBattle(world, sessions, party, enemies, opts) {
   });
   // 第38回 B: 戦いを 作った すぐ あとの しかけ（職業の試練の 師しょうのまぼろし。world/job-trials.js）
   if (opts.setup) opts.setup(b);
+  if (opts.prac) b.noHira = true;
   // だれが どの キャラか
   let i = 0;
   for (const e of entries) actorMap[b.allies[i++].id] = e.map;
@@ -357,7 +360,7 @@ function makeBattle(world, sessions, party, enemies, opts) {
   }
   // ずかん: みた まもの
   const seen = [...new Set(enemies)];
-  for (const m of sessions) noteSeen(m.char, seen);
+  if (!opts.prac) for (const m of sessions) noteSeen(m.char, seen);
   const ctx = { id: b.id, battle: b, sids: sessions.map((m) => m.id), partyId: party.id, map: sessions[0].map, actorMap, opts };
   world.battles.set(ctx.id, ctx);
   for (const m of sessions) {
@@ -443,7 +446,7 @@ export function startFixedBattle(world, initiator, participants, encId, extra = 
 export function battleTick(world, ctx, dt) {
   const evs = ctx.battle.tick(dt);
   if (evs.length) {
-    markDuals(world, ctx, evs);
+    if (!ctx.opts.prac) markDuals(world, ctx, evs);
     for (const sid of ctx.sids) {
       const m = world.sessions.get(sid);
       // 第67回 C: ctx.evsFor … 人ごとに 見え方を かえる（その場の 対戦の 相手の 画面は 敵と みかたを 入れかえる。world/monarena-live.js）
@@ -509,7 +512,8 @@ export function battleCommand(world, s, msg) {
     const a = b.get(msg.actor);
     if (a && a.controller === s.id) {
       b.setAuto(msg.actor, !!msg.auto);
-      if (a.kind === 'player') s.char.battleSettings = { ...(s.char.battleSettings || {}), auto: !!msg.auto };
+      if (a.kind === 'player' && s.prac) s.prac.auto = !!msg.auto; // 練習: 次の 練習の 戦いまで おぼえる だけ
+      else if (a.kind === 'player') s.char.battleSettings = { ...(s.char.battleSettings || {}), auto: !!msg.auto };
     }
     return;
   }
@@ -531,7 +535,34 @@ export function battleLeave(world, s) {
   for (const a of ctx.battle.allies) if (a.controller === s.id) ctx.battle.setAuto(a.id, true);
 }
 
+// 家族ダンジョンの 練習の 戦いの 終わり: HP・MPだけ 次の 遊びへ。経験値・お金・品・図鑑・技の 記録・ミッション・掲示板には 何も 書かない
+function finishPrac(world, ctx) {
+  world.battles.delete(ctx.id);
+  const b = ctx.battle, outcome = b.result.outcome, sessions = ctx.sids.map((sid) => world.sessions.get(sid)).filter((m) => m?.char);
+  for (const a of b.allies) {
+    const m = sessions.find((q) => q.id === ctx.actorMap[a.id]?.sid);
+    if (!m?.prac) continue; // とちゅうで 練習を 終えた 人には 書かない
+    m.char.hp = a.alive ? a.hp : 0; m.char.mp = a.mp;
+    m.char.status = a.status.poison && a.alive ? { poison: true } : {};
+    if (outcome === 'lose') fullHeal(m.char);
+  }
+  for (const m of sessions) {
+    const lines = outcome === 'win' ? ['戦いに勝った！', '（練習なので、経験値やお金は入らない）'] : outcome === 'lose' ? [`${m.char.name}たちは力尽きた…`] : [];
+    busyAfter(world, m, ctx);
+    m.battleId = null;
+    m.reading = lines.length > 0;
+    m.invuln = m.reading ? RESULT_MAX_MS : 3000;
+    world.send(m, { t: 'battleEnd', id: ctx.id, outcome, lines, levelUp: false, story: !!ctx.resolve });
+  }
+  applyCaps(world);
+  for (const m of sessions) world.sendSelf(m);
+  const party = world.parties.get(ctx.partyId);
+  if (party) world.sendParty(party);
+  if (ctx.resolve) ctx.resolve(outcome);
+}
+
 function finishBattle(world, ctx) {
+  if (ctx.opts.prac) return finishPrac(world, ctx);
   world.battles.delete(ctx.id);
   const b = ctx.battle;
   const res = b.result;

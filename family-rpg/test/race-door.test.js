@@ -9,6 +9,7 @@ import { fdInside, fdPrize } from '../public/js/shared/world/family-dungeon.js';
 import { raceRides } from '../public/js/shared/data/race-rides.js';
 import { NEWS } from '../public/js/shared/data/news.js';
 import { compareChar } from '../tools/save-compat.mjs';
+import { answers } from './qb-helpers.js';
 import { crew, dress, tick, walk } from './famdun-play.js';
 import { Bot } from './helpers.js';
 import { playRace, withClock, cutLine } from './race-play.js';
@@ -19,9 +20,9 @@ const LOGIN = ['tm_spread', 'monster_bond'];
 const story = (c) => JSON.stringify([c.objective, Object.keys(c.flags).filter((k) => c.flags[k] && !LOGIN.includes(k)), c.chests, c.equip, c.guests, c.partyKeys, c.wagonKeys, c.companions, c.level, c.exp, c.job, c.respawn, c.visited, c.items]);
 const clone = (c) => JSON.parse(JSON.stringify(c)), texts = (b, from) => b.msgs.slice(from).map((m) => JSON.stringify(m)).join('\n');
 async function press(world, bots, b, x, y, choice = 0) {
-  b.choice = choice; world.placeSession(b.s, FD_LOBBY, R.x + x + 0.5, R.y + y + 1.5, 'up', true); const from = b.msgs.length;
+  answers(b, [['挑戦する（2人から）', 0], ['', choice]]); world.placeSession(b.s, FD_LOBBY, R.x + x + 0.5, R.y + y + 1.5, 'up', true); const from = b.msgs.length;
   b.send({ t: 'interact', kind: 'tile', x: R.x + x, y: R.y + y }); assert.ok(b.s.busy, '話が 出る');
-  for (let i = 0; i < 80 && b.s.busy; i++) await tick(world, bots); assert.ok(!b.s.busy); b.choice = 0; return texts(b, from);
+  for (let i = 0; i < 80 && b.s.busy; i++) await tick(world, bots); assert.ok(!b.s.busy); answers(b, []); return texts(b, from);
 }
 const go = async (world, bots, b, x, y, until) => { for (let i = 0; i < 400 && !until(); i++) { walk(world, b, x, y); await tick(world, bots); } assert.ok(until(), `${b.s.map} ${b.s.x},${b.s.y}`); };
 const lobby = async (seed, n) => { const o = await crew(seed, n); for (const b of o.bots) { b.s.char.vehicles = ['horse', 'carpet']; o.world.placeSession(b.s, FD_LOBBY, FD_IN.x, FD_IN.y - 1, 'up', true); } return o; };
