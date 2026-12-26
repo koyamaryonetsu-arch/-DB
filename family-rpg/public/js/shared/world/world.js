@@ -66,7 +66,7 @@ import { checkEvolve } from './scripts.js';
 import { tickOwnerSees } from './owner-sees.js';
 import { serviceAction, menuAction } from './services.js';
 import { addInvite, takeInvite, invitesOf, forBell, dropInvite } from './invites.js'; // とどいた さそい
-import { newParty, partyOf, partyState, syncParty, ensureCompanions, companionWait, PARTY_MAX, befriendLevel, rosterFull, nameOfKey, dropMissingFam, companionOf } from './party.js';
+import { newParty, partyOf, partyState, syncParty, ensureCompanions, companionWait, PARTY_MAX, befriendLevel, rosterFull, nameOfKey, dropMissingFam, companionOf, treasureSig } from './party.js';
 import { rosterIsFull, befriendFullSteps } from './farewell.js';
 import { hasWagon, dropGoneFamily } from '../data/wagon.js';
 import { takeTavernNews, checkBefriendWait } from './recruit-share.js';
@@ -1401,6 +1401,7 @@ export class GameWorld {
     if (!p) return;
     applyCaps(this); // 人・リーダー・レベルが かわった → 上限を 合わせてから 知らせる（world/level-cap.js）
     const st = partyState(this, p);
+    p.tmSig = treasureSig(this.sessions.get(p.leader)?.char);
     for (const sid of p.members) this.send(this.sessions.get(sid), { t: 'party', party: st });
     clearTimeout(this.playersTimer);
     this.playersTimer = setTimeout(() => {
@@ -1422,8 +1423,9 @@ export class GameWorld {
     s.level = s.char.level;
     this.send(s, { t: 'self', char: packSelf(s.conn, s.char), lvCap: capOf(s.char) || undefined });
     // リーダーの レベルが 上がった → その場で 上限も（戦いの 間は 戦いの 後で。world/level-cap.js）
-    const p = up && this.parties.get(s.partyId);
-    if (p && p.leader === s.id && p.members.length > 1) this.sendParty(p);
+    // リーダーの 宝の地図が かわった（ほった・クリア・捨てた・もらった）→ 手伝う 人の 画面の 光と 階段も
+    const p = this.parties.get(s.partyId);
+    if (p && p.leader === s.id && p.members.length > 1 && (up || p.tmSig !== treasureSig(s.char))) this.sendParty(p);
   }
 
   // ───────────── チャット ─────────────
