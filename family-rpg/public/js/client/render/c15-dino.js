@@ -153,12 +153,13 @@ export function herdShadow2D(f, ctx, camX, camY, vw) {
 // 四角を 1まいずつ（ねじれて いる 時は、ひだり上の 三角の むきで）
 export function drawQuads2D(ctx, A, quads, X, Y) {
   const K = A.k; ctx.save(); ctx.imageSmoothingEnabled = true;
-  const M = ctx.getTransform();
+  const M = ctx.getTransform(), R = M.a, VW = ctx.canvas.width, VH = ctx.canvas.height, up = !M.b && !M.c && M.d === R;
   for (const q of quads) {
     const id = q.part + q.sh; if (q.part !== 'dust' && !A.has(q.part)) continue;
     const [ax, ay, w, h] = A.at[id], [u0, v0, u1, v1] = q.uv, sx = ax + u0 * w, sy = ay + v0 * h, sw = (u1 - u0) * w, sh = (v1 - v0) * h, [a, b, c, e] = q.p;
     // まん中の 線に あわせる（となりと すき間が あかない ように 少し のばす）
     const ux = (e[0] - a[0] + c[0] - b[0]) / 2, uy = (e[1] - a[1] + c[1] - b[1]) / 2, vx = (b[0] - a[0] + c[0] - e[0]) / 2, vy = (b[1] - a[1] + c[1] - e[1]) / 2, cx = (a[0] + b[0] + c[0] + e[0]) / 4, cy = (a[1] + b[1] + c[1] + e[1]) / 4, z = q.bend ? 1.06 : 1;
+    if (up) { const hx = (Math.abs(ux) * z + Math.abs(vx)) / 2 + 1, hy = (Math.abs(uy) * z + Math.abs(vy)) / 2 + 1, mx = X + cx, my = Y - cy; if ((mx + hx) * R + M.e < 0 || (mx - hx) * R + M.e > VW || (my + hy) * R + M.f < 0 || (my - hy) * R + M.f > VH) continue; } // 画面の 外の 部品は かかない
     ctx.setTransform(M); ctx.transform(ux * z / sw, -uy * z / sw, vx / sh, -vy / sh, X + cx - (ux * z + vx) / 2, Y - cy + (uy * z + vy) / 2);
     if (q.a !== undefined) ctx.globalAlpha = q.a;
     ctx.drawImage(A.canvas, sx * K, sy * K, sw * K, sh * K, 0, 0, sw, sh); ctx.globalAlpha = 1;

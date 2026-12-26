@@ -213,13 +213,20 @@ function blockCanvas(A, B) {
 }
 // 草の かたまりを ゆらす: ななめの 変形は 絵を 計算する 機械で おそい → よこの 帯に 分けて、上ほど 大きく ずらす（がめんの 点に そろえる）
 const BAND = 8;
-function swayDraw(ctx, c, X, Y, top, lean) {
-  const R = ctx.getTransform().a || 1, q = (n) => Math.round(n * R) / R, w = c.width / 4, h = c.height / 4, x = X - HX, y = q(Y - top);
+// 画面の こまかさ R が 絵（4ばい）より あらい 時は、先に R ばいに した 写しから（1点ずつ そのまま おけるので 軽い。出て くる 点は おなじ）
+const lows = new WeakMap();
+export function lowSheet(c, R) {
+  if (!(R < 4) || R % 1) return c; let o = lows.get(c); if (o?.R === R) return o;
+  o = makeCanvas((c.width / 4) * R, (c.height / 4) * R); const g = o.getContext('2d'); g.imageSmoothingEnabled = false; g.drawImage(c, 0, 0, o.width, o.height); o.R = R; lows.set(c, o); return o;
+}
+function swayDraw(ctx, src, X, Y, top, lean) {
+  const M = ctx.getTransform(), R = M.a || 1, q = (n) => Math.round(n * R) / R, c = lowSheet(src, R), K = c === src ? 4 : R, w = src.width / 4, h = src.height / 4, x = X - HX, y = q(Y - top), VW = ctx.canvas.width, VH = ctx.canvas.height;
   let y0 = 0, x0 = q(x + top * lean);
   for (let i = BAND; y0 < h; i += BAND) { // 同じ ずれの 帯は まとめる
     const nx = i < h ? q(x + (top - i - BAND / 2) * lean) : NaN;
     if (nx === x0) continue;
-    const y1 = Math.min(i, h); ctx.drawImage(c, 0, y0 * 4, c.width, (y1 - y0) * 4, x0, y + y0, w, y1 - y0); y0 = y1; x0 = nx;
+    const y1 = Math.min(i, h); if ((y + y1) * R + M.f > 0 && (y + y0) * R + M.f < VH && (x0 + w) * R + M.e > 0 && x0 * R + M.e < VW) ctx.drawImage(c, 0, y0 * K, c.width, (y1 - y0) * K, x0, y + y0, w, y1 - y0); y0 = y1; // 画面の 外の 帯は かかない
+    x0 = nx;
   }
 }
 // flag・not の つかない 物は いつも 出る（第156回）
@@ -242,6 +249,12 @@ const SEE17 = `if (vMe17.z > 0.0) { vec2 s17 = (vPos17.xy / vPos17.w - vMe17.xy)
 const ME17 = `
   vPos17 = gl_Position; vMe17 = vec4(0.0);
   if (uFolk[0].z > 0.5 && b15.z > uFolk[0].y + 0.3) { vec3 m17 = vec3(uFolk[0].x, 0.0, uFolk[0].y) + uUp * 0.7; mat4 v17 = projectionMatrix * viewMatrix; vec4 a17 = v17 * vec4(m17, 1.0), x17 = v17 * vec4(m17 + vec3(1.0, 0.0, 0.0), 1.0), y17 = v17 * vec4(m17 + uUp, 1.0); vMe17 = vec4(a17.xy / a17.w, 1.0 / max(0.001, abs(x17.x / x17.w - a17.x / a17.w)), 1.0 / max(0.001, abs(y17.y / y17.w - a17.y / a17.w))); }`;
+// 部品 1つだけの 紙（1回だけ 切り出して とって おく）。部品の 紙 ぜんぶ（20MB）を 毎コマ つかうと、1コマの とちゅうで ぬりが 1回 はさまり、画面側が まつ
+const pieces = new WeakMap();
+export function piece2D(A, k) {
+  let m = pieces.get(A.canvas); if (!m) pieces.set(A.canvas, (m = new Map())); let c = m.get(k); if (c) return c;
+  const [x, y, w, h] = A.at[k].map((v) => v * A.k); c = makeCanvas(w, h); c.getContext('2d').drawImage(A.canvas, x, y, w, h, 0, 0, w, h); m.set(k, c); return c;
+}
 export function sceneObjs2D(f, ctx, objs, camX, camY, vw, vh) {
   const S = sceneOf(f);
   if (!S?.list) return;
@@ -256,7 +269,7 @@ export function sceneObjs2D(f, ctx, objs, camX, camY, vw, vh) {
     objs.push({ y: LOW.has(e.k) ? e.y - 0.9 : OPEN.test(e.k) ? e.y - 0.6 : e.y, draw: () => {
       const [ax, ay, w, h] = A.at[k], K = A.k, z = e.s, [l0, low] = bend(e, folk, now), gl = P.glint ? glint(ring, e.x, e.y, now / 1000) : 0, lean = l0 + glintLean(gl, e.x, now / 1000);
       ctx.save(); const see = SEE.test(e.k) ? seeThrough(X, Y, P, z, f.me.x * TS - camX, f.me.y * TS - camY) : 1; if (see < 1) ctx.globalAlpha = see;
-      ctx.transform(e.flip ? -z : z, 0, -lean * z, low * z, X, Y); const v = pal ? paleAt(pal, e.x, e.y) : 0; if (v >= 1 && see >= 1) ctx.drawImage(paleBoth(A.canvas, ax * K, ay * K, w * K, h * K), -P.x, -P.y, w, h); else { ctx.drawImage(A.canvas, ax * K, ay * K, w * K, h * K, -P.x, -P.y, w, h); if (v > 0.02) { ctx.globalAlpha = see * v; ctx.drawImage(palePart(A.canvas, ax * K, ay * K, w * K, h * K), -P.x, -P.y, w, h); ctx.globalAlpha = see; } }
+      ctx.transform(e.flip ? -z : z, 0, -lean * z, low * z, X, Y); const v = pal ? paleAt(pal, e.x, e.y) : 0; if (v >= 1 && see >= 1) ctx.drawImage(paleBoth(A.canvas, ax * K, ay * K, w * K, h * K), -P.x, -P.y, w, h); else { ctx.drawImage(piece2D(A, k), -P.x, -P.y, w, h); if (v > 0.02) { ctx.globalAlpha = see * v; ctx.drawImage(palePart(A.canvas, ax * K, ay * K, w * K, h * K), -P.x, -P.y, w, h); ctx.globalAlpha = see; } }
       if (gl > 0.03) { const g = (A.gold ||= new Map()); let o = g.get(k); if (!o) g.set(k, o = goldLeaf(A.canvas, ax * K, ay * K, w * K, h * K)); ctx.globalAlpha = Math.min(1, gl) * see; ctx.drawImage(o, -P.x, -P.y, w, h); } // 光る 葉
       ctx.restore();
     } });
