@@ -126,7 +126,7 @@ export function buddyObjs3D(f, out) {
   for (const e of buddies(f)) {
     const { b } = e, c = buddySprite(f, e);
     if (!c) continue;
-    out.push({ key: `bd:${e.key}`, canvas: c, x: b.x, y: b.y, lift: hop(f, b), ghost: '#ffd66b', ...((a) => (a < 1 ? { alpha: a, faint: true } : {}))(faint(f, b)) });
+    out.push({ key: `bd:${e.key}`, canvas: c, x: b.x, y: b.y, lift: hop(f, b), ghost: '#ffd66b', pal: true, ...((a) => (a < 1 ? { alpha: a, faint: true } : {}))(faint(f, b)) });
     const k = markOf(b);
     if (k) out.push({ key: `bdm:${e.key}`, canvas: mark(k), x: b.x, y: b.y + (b.sniff ? 1.1 : 0.02), anchor: 0, shadow: false, lift: (b.sniff ? 1.7 : c.height / (c.res || 1) / TS + 0.05) + 0.04 * Math.sin(f.time / 260) });
   }

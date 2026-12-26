@@ -1268,7 +1268,7 @@ export class Field {
     if (this.nightOverride !== null) return this.nightOverride ? 0.5 : 0;
     if (this.map.fdNight) return this.qs?.dk ? 0 : 0.42; // 夜の遊園地（家族ダンジョン）
     if (this.map.nightWhen && this.hasFlag(this.map.nightWhen)) return 0.5; // その しるしの 間は いつも 夜（50年前の 村の 夕方から。第146回 A班）
-    if (this.map.kind !== 'field') return 0;
+    if (this.map.kind !== 'field' || this.map.ride15) return 0; // 朝の 草の 海（ride15）は いつも 朝。夜は 台本の 場面（nightOverride）だけ
     return (this.game.sky?.darkness() || 0) * 0.5;
   }
 
