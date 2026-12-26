@@ -61,7 +61,7 @@ export function setupC16bc(b, lines) {
   b.c16bc = {
     kind: cf.kind, won: false, body: body.id, acts: 0, next: cf.w.first, rest: 0, held: 0, plain: 0,
     red: false, crack: 0, reds: 0, taps: 0, hits: 0, breaks: 0, thuds: 0, dashes: 0,
-    quake: false, safe: [], quakes: 0, hugs: 0, dives: 0, slides: 0, buried: 0, clears: 0,
+    quake: false, safe: [], quakes: 0, hugs: 0, dives: 0, slides: 0, buried: 0, felled: 0, clears: 0,
   };
   for (const a of b.allies) a.abilities = [...(doro ? [TAP] : [HUG, DIVE]).filter((id) => !a.abilities.includes(id)), ...a.abilities];
   if (doro) lines.push('ずずず…。黒い岩の山が、重そうに顔を上げた。', '（こうらに赤い所が見えたら「赤い所をたたく」！岩を割って、軽くしてあげよう！）');
@@ -236,6 +236,7 @@ function slide(b, c, ev, st, cf) {
   if (st) { Object.assign(st, { quake: false, safe: [] }); st.slides++; st.buried += ts.length; }
   ev.lines.push(`どどどどーーっ！${c.name}の体から、歓迎のなだれが落ちてきた！`, ...(ts.length ? [] : ['…ぽふっ。みんな、くっついていたので、だれもうもれなかった！']));
   for (const t of ts) b.physHit(c, t, { mult: cf.w.hit, acc: 9 }, ev, 'phys');
+  if (st) st.felled += ts.filter((t) => !t.alive).length; // なだれで 倒れた 数（負けた 後の ひとこと … data/boss-hints-c16bc.js）
   if (ts.length) post(ev).push('（ひとりでいた人が、雪にうもれた！次は、となりの人とくっつこう！）');
   ev.c16cSlide = { id: c.id, n: ts.length };
   ev.upd.push(c, ...ts);

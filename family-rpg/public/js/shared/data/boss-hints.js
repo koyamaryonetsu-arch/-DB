@@ -148,6 +148,10 @@ export const PARTY_NOTE = {
 // いちどに 出す ひとことは 2つまで（few か basic ＋ revive）
 export const PARTY_NOTE_MAX = 2;
 
+// ボスごとの きまり（ない ボスは 上の まま。例: data/boss-hints-c16bc.js の モフ大王）
+//   BOSS_NOTE[戦いの id] = { noRevive(battle) … true なら revive を 足さない, solo: { from: 何回目から, text } … 1人だけ（ゲストを のぞく）で 負けた 時の ひとこと }
+export const BOSS_NOTE = {};
+
 // ほかの ファイルの 表を まぜる（同じ id は あとの 物）
 export function mergeBossHints(hints = {}, { retry = {}, who = {} } = {}) {
   for (const [id, list] of Object.entries(hints || {})) {
