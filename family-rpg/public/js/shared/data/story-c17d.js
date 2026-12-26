@@ -157,6 +157,8 @@ export function deckSteps(f) {
   const i = CHAIN.findIndex(([k]) => !f(k)); if (i < 0 || !f(C17D_NEED)) return [];
   return CHAIN.slice(i).flatMap(([k, scene], n) => (k === C17D.calm ? (n ? fight() : f(C17D_MARK.won) ? calmScene() : [...again(), ...fight()]) : k === C17D.home ? [...homeScene(n > 0), ...wakeScene()] : scene(n > 0)));
 }
+// 2回めからは、船に 着く だけ（つづきは、甲板で みんな そろってから。1歩 歩くと 始まる）
+const climb = () => [['fade', 'out'], ['teleport', DK, D.arrive.x + 0.5, D.arrive.y, 'up'], ['fade', 'in']];
 const down = () => [['fade', 'out'], ['teleport', SHORE17.map, SHORE17.stand.x + 1, SHORE17.stand.y + 3, 'down'], ['fade', 'in']];
 const HOP = { up: () => [['fade', 'out'], ['teleport', C17D_MAP.ship, D.arrive.x + 0.5, D.arrive.y, 'up'], ['fade', 'in']], off: () => [['fade', 'out'], ['teleport', HL.map, HL.stand.x + 0.5, HL.stand.y + 1.5, 'down'], ['fade', 'in']] };
 
@@ -175,12 +177,12 @@ export function c17dScripts(open) {
     c17d_deck_event: on((x) => deckSteps(x.flag)),
     c17d_x_sleep: on((x) => deckSteps(x.flag)), // 甲板の 人・ゆりかごに 話しかけても 同じ（id を わけるのは「もう一度いどむ」の 立つ 所の ため。world/boss-hints.js）
     c17d_home_event: on((x) => (x.flag(C17D.land) ? deckSteps(x.flag) : [])), // 題・朝の 前で 切れた 人: 野営地へ 帰ると つづき
-    c17d_up_event: on((x) => (x.flag(C17D_NEED) && !x.flag(C17D.clear) ? [['choice', '首長が「乗れ」の形をしている。', ['星の甲板へ、登る！', 'もう少し、待ってもらう'], [x.flag(C17D.start) ? deckSteps(x.flag) : arrive(), []]]] : [])),
-    c17d_down_event: on((x) => (!x.flag(C17D_NEED) || !x.flag(C17D.start) || x.flag(C17D.morning) ? [['choice', '砂浜へ、下りる？', ['下りる', '甲板に、いる'], [down(), []]]] : [])),
+    c17d_up_event: on((x) => (x.flag(C17D_NEED) && !x.flag(C17D.clear) ? [['choice', '首長が「乗れ」の形をしている。', ['星の甲板へ、登る！', 'もう少し、待ってもらう'], [x.flag(C17D.start) ? climb() : arrive(), []]]] : [])),
+    c17d_down_event: on((x) => (!x.flag(C17D_NEED) || !x.flag(C17D.start) || x.flag(C17D.morning) ? [['choice', '砂浜へ、下りる？', ['まだ、いる', '下りる'], [[], down()]]] : [])),
     // 甲板（はじまる 前に 歩ける 間・物語の あとの 船）
     c17d_x_edge: hint('大地が、丸い。\n手を伸ばすと、かくれてしまう。'), c17d_x_flow: hint('星が、すぐ横を通った。\nふっと、温かい風がした。'), c17d_x_star: hint('あの夜、落ちた星だ。\n今は、甲板で、足元を照らしている。'), c17d_x_bed: hint('内側が、ふかふかだ。\n寝返りを打っても、大丈夫な広さ。'), c17d_x_moss: hint('ここだけ、こけが厚い。\nだれかが、かけた毛布みたいだ。'), c17d_x_foot: hint('甲板が、丸くすりへっている。\nずっと、ここに立っていたらしい。'),
     // 物語の あと
-    c17d_ship: on((x) => (x.flag(C17D.clear) ? [...home(), ['choice', '船の戸が、開いている。', ['甲板へ、上がる', 'また今度'], [HOP.up(), []]]] : [])), c17d_off: on(() => [['choice', '丘へ、下りる？', ['下りる', '甲板に、いる'], [HOP.off(), []]]]), c17d_x_home: on(() => [...home(), gift16(C17D_GIFT.boushi, 'c17df_boushi', '船の番の、ぼうしを貸してくれた。\n小さなこけが、生えている。')]),
+    c17d_ship: on((x) => (x.flag(C17D.clear) ? [...home(), ['choice', '船の戸が、開いている。', ['甲板へ、上がる', 'また今度'], [HOP.up(), []]]] : [])), c17d_off: on(() => [['choice', '丘へ、下りる？', ['まだ、いる', '下りる'], [[], HOP.off()]]]), c17d_x_home: on(() => [...home(), gift16(C17D_GIFT.boushi, 'c17df_boushi', '船の番の、ぼうしを貸してくれた。\n小さなこけが、生えている。')]),
     c17d_x_names: on(() => [['choice', '星の間に、名前が光っている。', ['見る', 'また今度'], [[['bgm', C17D_TRACKS.end], ['names17'], hush(5000), ['names17', 'off'], ['bgm', 'resume']], []]]]),
     c17d_x_map: on(() => [fx('stars17', D.zero.x + 0.5, D.zero.y), ['look', X, 20], hush(4200), ['remove', 'stars17'], ['look']]), // 名前の ない 星が、たくさん。それだけ
     c17d_x_1024: hint('花が、植えてある。\n庭師のロボが、水をやっている。'), c17d_x_robo: on(() => [...N('花に、水をやっている。\n花も、おじぎをした。'), gift16(C17D_GIFT.mobile, 'c17bf_mobile', 'お礼に、かざりをくれた。\nふると、星がくるくる回る。')]),
@@ -237,6 +239,6 @@ export function applyCh17d(SCRIPTS, STORY_SCRIPTS, { open = false, next: from = 
   for (const id of CH17D_STORY_SCRIPTS) { STORY_SCRIPTS.add(id); SCRIPTS[id].split = true; } // split … 家族が 分かれて 同時に 進めて よい（印は リーダーの 冒険に つく）
   if (!open) return;
   for (const [id, say] of Object.entries(C17D_AFTER)) { const prev = SCRIPTS[id]; if (!prev) continue; const f = wrap(id, prev, prev.was17 ?? prev, say); if (prev.split) f.split = true; if (prev.storyIf) f.storyIf = prev.storyIf; SCRIPTS[id] = f; }
-  if (from) from.steps = (run) => { const f = (k) => !!run.owner.char.flags?.[k]; return f(C17D.start) ? deckSteps(f) : arrive(); }; // 第3幕の 題の あと: そのまま 甲板へ
+  if (from) from.steps = (run) => { const f = (k) => !!run.owner.char.flags?.[k]; return f(C17D.start) ? climb() : arrive(); }; // 第3幕の 題の あと: そのまま 甲板へ
 }
 mergeBossHints({}, { retry: { [C17D_BATTLE.zero]: 'c17d_deck_event' }, who: { [C17D_BATTLE.zero]: NO } }); // ヒントの 3つの 文は 戦いの 係（data/boss-hints-c17d.js）

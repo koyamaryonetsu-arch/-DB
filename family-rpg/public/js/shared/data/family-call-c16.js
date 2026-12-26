@@ -46,7 +46,7 @@ export const CALLS16 = {
   c17c_rest_event: { place: '夕ぐれの集まり' },
   c17c_ship_event: { place: '砂浜' },
   c17c_top_event: { place: '首長の背中の上', at: [15, 23, 'up'] },
-  c17d_deck_event: { place: '星の甲板', at: (s, x) => (x.flag(C17D.start) ? null : [15, 33, 'up']) },
-  c17d_home_event: { place: '野営地' },
+  c17d_deck_event: { place: '星の甲板', at: (s, x) => (x.flag(C17D.start) ? null : [15, 33, 'up']), need: true, all: true }, // all … 章の 最後: 町に いる 家族も 呼ぶ
+  c17d_home_event: { place: '野営地', need: true, all: true },
 };
 export function applyCalls16(SCRIPTS) { for (const [id, o] of Object.entries(CALLS16)) if (SCRIPTS[id]) SCRIPTS[id] = withCall(id, SCRIPTS[id], o); }

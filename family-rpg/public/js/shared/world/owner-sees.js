@@ -6,7 +6,7 @@
 //   待って いる 間も、だれも 止めない（歩ける・ほかの ことが できる）
 //   fn.needOwner = true（CALLS16 の need: true）… リーダーが その場に いないと 始まらない（章の 一番 大きな 見せ場。「先に見る」が 出ない）
 import { SCRIPTS } from '../data/story.js';
-import { LATER } from '../data/owner-sees.js';
+import { LATER, LATER_AT } from '../data/owner-sees.js';
 import { MAPS, condOk } from '../maps/index.js';
 import { screenOld } from '../screen-maps.js';
 import { partyOf } from './party.js';
@@ -33,6 +33,7 @@ function verdict(world, s, id, fn, owner) {
 // runScript から: 家族だけで 始めて よければ true
 export function ownerGate(world, s, id, fn, owner) {
   if (!(fn.raw || fn)(scriptCtx(s, owner, world))?.length) return true; // 今は 何も 起きない
+  if (fn.sees.free?.(scriptCtx(s, owner, world))) return true; // 物語は まだ 進まない（船へ 登る だけ など）
   const v = verdict(world, s, id, fn, owner);
   if (v === 'go') return true;
   if (v === 'wait') { pendOwner(world, s, id, owner, true); return false; }
@@ -59,8 +60,9 @@ export function noteMissed(run) {
 }
 const SKIP = new Set(['chestOpen', 'showEgg', 'monReady', 'crest', 'c10Wide', 'roll', 'timeShift']);
 // 話だけの 台本（しるし・品・戦い・遊びは ぬく）。その 場面の しるしは、まだ 立って いない ことに して 作る
+//   fn.late … 台本が「call」だけの 場面の、後で 見る 形
 export function laterSteps(world, s, id) {
-  const fn = SCRIPTS[id]?.raw || SCRIPTS[id]; if (!fn) return [];
+  const fn = SCRIPTS[id]?.late || SCRIPTS[id]?.raw || SCRIPTS[id]; if (!fn) return [];
   const hide = new Set([LATER[id]]), real = scriptCtx(s, s, world), x = Object.create(real, { flag: { value: (f) => !hide.has(f) && real.flag(f) } });
   const ok = (c) => { try { return !!c(x, null); } catch { return false; } };
   let steps = [];
@@ -68,6 +70,7 @@ export function laterSteps(world, s, id) {
   for (let i = 0; i < 4; i++) { steps = fn(x) || []; const n = hide.size; for (const f of flagsIn(steps)) hide.add(f); if (hide.size === n) break; }
   const show = (l) => (l || []).flatMap((st) => {
     if (st[0] === 'if') return show(ok(st[1]) ? st[2] : st[3]);
+    if (st[0] === 'choice' && JSON.stringify(st[3]).includes('["teleport"') && !JSON.stringify(st[3]).includes('["say"')) return []; // 「乗る／待つ」など、行くだけの えらぶ 所は 出さない
     if (st[0] === 'choice') return [['choice', st[1], st[2], st[3].map(show), ...st.slice(4)]];
     return st[0] === 'teleport' || (SHOW_ONLY.has(st[0]) && !SKIP.has(st[0])) ? [st] : [];
   });
@@ -76,7 +79,7 @@ export function laterSteps(world, s, id) {
 const saysIn = (l) => l.filter((st) => st[0] === 'say').length;
 export function laterRun(world, s, id) {
   const steps = laterSteps(world, s, id), off = ['call', () => { delete s.char.flags[lateFlag(id)]; world.markDirty(); }];
-  if (saysIn(steps) < 2) { off[1](); return false; }
+  if (saysIn(steps) < 2 && steps.length < 40) { off[1](); return false; } // 文の ない 長い 場面（一番 奥の ゆりかご）は 見せる
   const back = [s.map, s.x, s.y, s.dir || 'down'], ids = [...new Set(steps.filter((st) => st[0] === 'actor').map((st) => st[1]))], npc = [...new Set(steps.filter((st) => st[0] === 'hideNpc').map((st) => st[1]))];
   const end = [['fade', 'out'], ...ids.map((k) => ['remove', k]), ...npc.map((k) => ['hideNpc', k, false]), ['showMon', null], ['look'], ['night'], ['guestHide', false], ['teleport', ...back], ['fade', 'in'], ['bgm', 'resume']];
   new ScriptRun(world, s, [s], [['choice', 'ここで、家族が先に見た場面がある。\n話だけ、見る？', ['見る', '後で', '見ない'], [[...steps, ...end, off], [['call', () => { (s.laterNo ||= {})[id] = s.map; }]], [off]]]], { owner: s, again: true }).start();
@@ -84,7 +87,7 @@ export function laterRun(world, s, id) {
 }
 let mapsOf = null;
 const placeOf = (id) => {
-  if (!mapsOf) { mapsOf = new Map(); for (const m of Object.values(MAPS)) for (const t of [...(m.triggers || []), ...(m.npcs || []), ...(m.actions || [])]) if (LATER[t.script]) (mapsOf.get(t.script) || mapsOf.set(t.script, new Set()).get(t.script)).add(m.id); }
+  if (!mapsOf) { mapsOf = new Map(Object.entries(LATER_AT).map(([k, m]) => [k, new Set([m])])); for (const m of Object.values(MAPS)) for (const t of [...(m.triggers || []), ...(m.npcs || []), ...(m.actions || [])]) if (LATER[t.script]) (mapsOf.get(t.script) || mapsOf.set(t.script, new Set()).get(t.script)).add(m.id); }
   return mapsOf.get(id) || new Set();
 };
 const LIST = Object.keys(LATER);

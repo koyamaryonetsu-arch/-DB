@@ -7,7 +7,7 @@ import { Bot, tickN } from './helpers.js';
 import { SCRIPTS, STORY_SCRIPTS } from '../public/js/shared/data/story.js';
 import { MAPS } from '../public/js/shared/maps/index.js';
 import { runScript, ScriptRun } from '../public/js/shared/world/scripts.js';
-import { LATER, OWNER_SEES } from '../public/js/shared/data/owner-sees.js';
+import { LATER, LATER_AT, OWNER_SEES } from '../public/js/shared/data/owner-sees.js';
 import { CALLS16 } from '../public/js/shared/data/family-call-c16.js';
 import { lateFlag, laterSteps, GONE_WAIT, BUSY_WAIT, ASK_AGAIN } from '../public/js/shared/world/owner-sees.js';
 import { SCENES, ASK, family, steps, said, says, toasts, bag, running, put, tread, free } from './split-play.js';
@@ -19,7 +19,7 @@ const hide = (q, hidden) => q.send({ t: 'vis', hidden });
 const flagsOf = (q) => JSON.stringify(Object.keys(q.s.char.flags).filter((f) => q.s.char.flags[f] && !f.startsWith('late_')).sort());
 const ofLine = ([id, map, on, before, flags, flag, fights]) => ({ id, map, before, flags, off: [], flag, fights, go: (o, q) => tread(o, q, on) });
 // 前の 章（第4部）の 場面
-const OLD = Object.keys(OWNER_SEES).filter((id) => STORY_SCRIPTS.has(id) && !id.startsWith('c16')).map((id) => {
+const OLD = Object.keys(OWNER_SEES).filter((id) => STORY_SCRIPTS.has(id) && !/^c1[67]/.test(id)).map((id) => {
   for (const m of Object.values(MAPS)) for (const t of [...(m.triggers || []), ...(m.actions || [])]) if (t.script === id) return { id, map: m.id, before: [t.x + Math.floor((t.w || 1) / 2), t.y + Math.floor((t.h || 1) / 2)], flags: t.show?.all || [], off: t.show?.not || [], flag: LATER[id], go: async (o, q) => { if (!q.s.busy) runScript(o.world, q.s, id); await tickN(o.world, 2); } };
   return null;
 }).filter(Boolean);
@@ -40,7 +40,7 @@ async function later(o, sc, how) {
 
 test('表: 台本が ある・後で 見る 場面は どれも 話が ある', async () => {
   for (const id of [...Object.keys(OWNER_SEES), ...Object.keys(CALLS16)]) assert.ok(SCRIPTS[id]?.sees, id);
-  for (const id of Object.keys(LATER)) assert.ok(SCRIPTS[id]?.sees, id);
+  for (const id of Object.keys(LATER)) assert.ok(SCRIPTS[id]?.sees || LATER_AT[id], id); // 第3章の 中みは c17-owner.test.js
   assert.ok(OLD.length >= 9, `${OLD.length}`);
   for (const sc of ALL) if (LATER[sc.id]) { const o = await family(1, [...sc.flags, sc.flag], sc.off); assert.ok(laterSteps(o.world, o.a.s, sc.id).filter((s) => s[0] === 'say').length >= 5, sc.id); }
 });

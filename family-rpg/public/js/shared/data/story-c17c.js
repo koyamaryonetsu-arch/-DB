@@ -167,8 +167,9 @@ function restScene(run) {
     ['choice', '海岸へ、行こう。', ['友達に、乗せてもらう', '歩いて行く'], [[['fade', 'out'], ['teleport', SHORE17.map, SHORE17.stand.x + 1, SHORE17.zone.y + SHORE17.zone.h + 2, 'up'], ['fade', 'in']], []]],
   ];
   if (!l.length) return [DAY, sfx('sparkle'), ...N('七つの音が、そろった。\n大地が、鼻歌を歌っている。'), ...end, NOW];
-  const keys = [...l.flatMap((k) => CALL17[k].keys), ...Object.keys(LAND).filter((k) => k !== 'buddy' && k !== 'keeper' && landEntry(k) && !Object.values(CALL17).some((q) => q.keys.includes(k)))].slice(0, 8);
-  const all = [...S(CZ, '残りは、わたしが、\n地図から呼びます。せーのっ！'), ...keys.flatMap((k) => [sfx('c15b_rustle'), ...N(`「{n:${k}}ー！」`)]), sfx('sparkle'), ...N('札が、ぱたぱたぱた、と裏返る。\n遠くで、ぽっ、ぽっ、と色がともる。'), ...S(CZ, '…はあ、はあ。\n全部、言えました！')];
+  const bare = l.includes('river') && !landEntry('river'); // 川に まだ 名前が ない 前の 版の セーブ: よぶ 前に つける
+  const keys = [...l.flatMap((k) => CALL17[k].keys).filter((k) => landEntry(k) || k === 'river'), ...Object.keys(LAND).filter((k) => k !== 'buddy' && k !== 'keeper' && landEntry(k) && !Object.values(CALL17).some((q) => q.keys.includes(k)))].slice(0, 8);
+  const all = [...(bare ? [...S(CZ, 'あっ、川に、まだ名前がないんです。\n…今、付けちゃいましょう！'), ['nameLand', 'river', {}]] : []), ...S(CZ, '残りは、わたしが、\n地図から呼びます。せーのっ！'), ...keys.flatMap((k) => [sfx('c15b_rustle'), ...N(`「{n:${k}}ー！」`)]), sfx('sparkle'), ...N('札が、ぱたぱたぱた、と裏返る。\n遠くで、ぽっ、ぽっ、と色がともる。'), ...S(CZ, '…はあ、はあ。\n全部、言えました！')];
   return [['choice', `あと${KANA[l.length]}。残りは…`, ['チズに、まかせる', '全部、自分たちで呼ぶ'], [[DAY, ...all, ...end, NOW], [...mark(C17C_MARK.own), ...S(CZ, '分かりました！\n行ってらっしゃい！'), obj(), offer(null)]]]];
 }
 
@@ -253,7 +254,7 @@ export function c17cScripts(open) {
     c17c_rest_event: on((x) => { const n = left17(x.flag).length; return !x.flag(C17C.start) || x.flag(C17C.rest) || (n && (n > CHIZU17 || x.flag(C17C_MARK.own))) ? [] : [['call', async (run) => { await run.runSteps(restScene(run)); }]]; }),
     c17c_ship_event: on(shoreEvent),
     c17c_climb_event: on((x) => (x.flag(C17C.float) && !x.flag(C17C.act3) ? climb() : [])),
-    c17c_down_event: on((x) => (x.flag(C17C.float) ? [['choice', '砂浜へ、下りる？', ['下りる', 'まだ、いる'], [DOWN, []]]] : [])),
+    c17c_down_event: on((x) => (x.flag(C17C.float) ? [['choice', '砂浜へ、下りる？', ['まだ、いる', '下りる'], [[], DOWN]]] : [])),
     c17c_top_event: on((x) => (x.flag(C17C.float) && !x.flag(C17C.act3) ? topScene() : [])),
     c17c_end_event: on((x) => (x.flag(C17C.act3) ? next17() : [])), // 第3幕の 印の すぐ 後で 切れた 人: 背中の 上から つづきへ
     c17c_guide: on((x) => (x.flag(C17C.start) && !x.flag(C17C.rest) ? [...S(CZ, '次は、どこを呼びましょう！'), offer(null)] : [])),
@@ -296,6 +297,8 @@ export const CH17C_OBJECTIVE_TALK = {
 export function applyCh17c(SCRIPTS, STORY_SCRIPTS, { open = false, next = null } = {}) {
   Object.assign(SCRIPTS, c17cScripts(open));
   for (const id of CH17C_STORY_SCRIPTS) { STORY_SCRIPTS.add(id); SCRIPTS[id].split = true; } // split … 家族が 分かれて 同時に 進めて よい（印は リーダーの 冒険に つく）
+  SCRIPTS.c17c_rest_event.late = () => [DAY, sfx('sparkle'), ...N('七つの音が、そろった。\n大地が、鼻歌を歌っている。'), hush(500), ...S(NO, '…おい、海岸の上を見ろ。\nしましまのが、浮いてるぞ。')]; // 見ないで 終わった リーダーが、後で 見る 形（world/owner-sees.js）
+  SCRIPTS.c17c_ship_event.late = () => [...shipScene(), ...songScene(true), ...clawScene(true), ...calmScene(), ...floatScene()];
   if (!open) return;
   for (const [id, a] of Object.entries(C17C_AFTER)) { const prev = SCRIPTS[id], f = wrap(prev, a, SCRIPTS); if (prev?.split) f.split = true; if (prev?.storyIf) f.storyIf = prev.storyIf; if (prev?.was17) f.was17 = prev.was17; SCRIPTS[id] = f; }
   // 第2幕の 白い 空の あと: 相棒が 野営地まで 乗せて くれる（歩いて 帰っても よい）

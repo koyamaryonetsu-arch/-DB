@@ -41,7 +41,7 @@ export const whole = async (bots) => {
   await toDeck(bots, { fought }); return { sec: Math.round((w.now() - t0) / 1000), fought, c };
 };
 
-export { toDeck, toCamp };
+export { toDeck, toCamp, person, upto };
 async function main(mode) {
   if (mode === 'one') {
     const w = fixedWorld(17401), b = await person(w, 'ソラ'); b.landText = 'テストの大地'; b.s.char.c15pal = b.s.charId; const r = await whole([b]), c = r.c; assert.deepEqual(r.fought, [BOSS]);
@@ -92,13 +92,13 @@ async function main(mode) {
   }
   if (mode === 'after') {
     // 物語の あと: 船の 甲板へ 上がる・下りる・みんなの ひとこと・見た目の 品は 1回だけ・地上へ 下りて また 登れる
-    const w = fixedWorld(17430), b = await person(w, 'ソラ', C17D_LINE), c = b.s.char; w.data.names.land = { n: 'テストの大地', by: 'ソラ', t: 1, ch: 0 }; answers(b, [['船の戸', 0], ['下りる？', 0], ['星の間に', 0]]);
+    const w = fixedWorld(17430), b = await person(w, 'ソラ', C17D_LINE), c = b.s.char; w.data.names.land = { n: 'テストの大地', by: 'ソラ', t: 1, ch: 0 }; answers(b, [['船の戸', 0], ['下りる？', 1], ['星の間に', 0]]);
     await talkTo(b, HILL17D.map, 'c17d_ship'); await quiet(w, [b]); assert.equal(b.s.map, C17D_MAP.ship); assert.ok(saw(b, 'おかえりなさい、ソラ')); for (const n of MAPS[C17D_MAP.ship].npcs) { await talkTo(b, C17D_MAP.ship, n.id); await quiet(w, [b]); }
     await place(b, C17D_MAP.ship, D.arrive.x, D.arrive.y); await stepOn(b, D.arrive.x, D.arrive.y + 1); await quiet(w, [b]); assert.equal(b.s.map, HILL17D.map);
     for (const [map, id] of [['c17a_iron', 'c17d_tags'], ...['c17d_keeper', 'c17d_keeper', 'c17d_keeper', 'c17d_keeper', 'c17d_cap', 'c17d_uki', 'c17d_omo', 'c17d_ree', 'c17d_tik', 'c17d_tsuma'].map((k) => [MORN17D.map, k])]) { await talkTo(b, map, id); await quiet(w, [b]); assert.ok(!b.s.busy, id); }
     const { runScript } = await import('../public/js/shared/world/scripts.js'); for (let k = 0; k < 2; k++) for (const id of ['c17a_x_pika', 'c17b_x_kazo', 'c17b_x_up']) { runScript(w, b.s, id); await quiet(w, [b]); }
     for (const f of Object.values(C17D_GIFT)) assert.ok(c.flags[f], f); const got = Object.entries({ ...c.bag }).concat((c.items || []).map((e) => [e.id, e.n || 1]), (c.gear || []).map((g) => [g.id || g, 1])).filter(([k]) => /^c17[abcd]f_/.test(k)); assert.equal(got.length, 12, JSON.stringify(got)); assert.ok(got.every(([, n]) => n === 1));
-    { const w2 = fixedWorld(17431), q = await person(w2, 'ソラ'); await place(q, DECK, D.arrive.x, D.arrive.y); answers(q, [['下りる？', 0], ['乗れ」の形', 0]]); await stepOn(q, D.arrive.x, D.arrive.y + 1); await quiet(w2, [q]); assert.equal(q.s.map, SHORE17.map, '下りられる'); await talkTo(q, SHORE17.map, 'c17d_neck'); await quiet(w2, [q]); assert.equal(q.s.map, DECK, 'また 登れる'); }
+    { const w2 = fixedWorld(17431), q = await person(w2, 'ソラ'); await place(q, DECK, D.arrive.x, D.arrive.y); answers(q, [['下りる？', 1], ['乗れ」の形', 0]]); await stepOn(q, D.arrive.x, D.arrive.y + 1); await quiet(w2, [q]); assert.equal(q.s.map, SHORE17.map, '下りられる'); await talkTo(q, SHORE17.map, 'c17d_neck'); await quiet(w2, [q]); assert.equal(q.s.map, DECK, 'また 登れる'); }
     print({ after: 1 });
   }
 }
