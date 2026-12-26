@@ -1,7 +1,7 @@
 # 第5部 第3章 第1幕「とびらの中」（c17a）の 約束
 
 ネタバレ注意。設計は `plan-part5-ch3.md`、せりふは `part5-ch3/serifu-c17ab.txt`（ちがう所は台本が正しい）。
-旗は `maps/c17a-flags.js` の `PART5_C17A_OPEN`（最後にまとめて開けるまで `false`）。
+旗は `maps/c17a-flags.js` の `PART5_C17A_OPEN`（第3章を 届ける 版で 開けた）。
 
 ## ファイル
 | ファイル | 中み |

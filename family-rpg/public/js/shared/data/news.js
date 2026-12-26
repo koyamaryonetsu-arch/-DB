@@ -8,8 +8,16 @@
 // { id, date: 'YYYY-MM-DD', title, text }
 import { FAMILY_DUNGEON_OPEN, fdOf } from './family-dungeon.js';
 import { PART5_C16A_OPEN } from '../maps/c16a-flags.js';
+import { PART5_C17A_OPEN } from '../maps/c17a-flags.js';
 
 export const NEWS = [
+  // 第5部 第3章（旗が 開いた 版から 出る）
+  ...(PART5_C17A_OPEN ? [{
+      id: 'r171-c17',
+      date: '2026-12-26',
+      title: '第5部の第3章が始まる',
+      text: '「名もない大地」の旅の続きです。第2章を終えた人は、目標を見て進んでください。\n新しい魔物、お店の品、寄り道のクエストも増えました。',
+  }] : []),
   // おいかけっこの森の ★5（data/family-dungeon.js の lv が 5つの 版から 出る）
   ...(FAMILY_DUNGEON_OPEN && fdOf('chase').lv.length > 4 ? [{
       id: 'fd-star5',
