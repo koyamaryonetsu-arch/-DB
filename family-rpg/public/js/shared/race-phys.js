@@ -50,7 +50,7 @@ export function stepRacer(T, r, inp, dt, { tail = 0, tow = 0 } = {}) {
   r.tow += (tow - r.tow) * Math.min(1, dt * 1.5);
   const off = Math.abs(r.x) > T.w && !air;
   // ───── 速さ ─────
-  let top = topOf(r) * (1 + 0.035 * tail + 0.05 * r.tow); if (r.boost) top *= 1.2; if (off) top *= 0.52; if (r.wet) top *= 0.6; if (r.cheer) top *= 1.07; if (r.slow) top *= 0.55; if (r.spin) top = 4;
+  let top = topOf(r) * (1 + 0.035 * tail + 0.05 * r.tow); if (r.boost) top *= 1.2; if (off) top *= 0.52; if (r.wet) top *= 0.6; if (r.cheer) top *= 1.1; if (r.slow) top *= 0.55; if (r.spin) top = 4;
   // すべり: 曲がりながら ブレーキ
   if (!r.slide && brake && Math.abs(turn) > 0.5 && r.v > 22 && !off) { r.slide = 1e-6; r.side = Math.sign(turn); r.good = 0; ev.push('slide'); }
   if (r.slide) {

@@ -52,7 +52,7 @@ export class RaceBot {
     const was = g.st.r?.s, old = new Map([...g.st.ps.values()].map((o) => [o, o.s])); g.tick(dt, T); const s = g.st;
     if (s.ph === 'race' && was && s.r && !s.done) this.jump = Math.max(this.jump, Math.abs(s.r.s - was));
     if (s.ph === 'race' && s.r && g.srv() > s.t0 + 3000) for (const [o, v] of old) if (o !== s.my && v && !o.done) this.other = Math.max(this.other || 0, Math.abs(o.s - v)); // ほかの 人が 1コマで 動いた いちばん 大きい きょり
-    if (this.phs !== s.seq) { this.phs = s.seq; this.fresh(); this.act = T + 300 + this.rng() * 900; } if (this.act && T > this.act) { this.act = 0; this.press(s); }
+    const key = `${s.seq}|${s.host}`; if (this.phs !== key) { this.phs = key; if (s.ph !== 'race') this.fresh(); this.act = T + 300 + this.rng() * 900; } if (this.act && T > this.act) { this.act = 0; this.press(s); }
   }
   press(s) { // えらぶ 画面の ボタン
     const g = this.g, P = this.plan, host = s.host === s.me;
@@ -93,8 +93,8 @@ export const playRace = (opt = {}) => withClock(async () => {
   return { ...play, ok: !!run.hall, sec: Math.round((world.now() - t0) / 1000), st: run.st };
 });
 const run_map = (run) => (run.slot ? 'famdun_race2' : 'famdun_race');
-// 本当に 回線を 切る → もう一度 入る（新しい つなぎ・新しい 画面）
-export function cutLine(play, i) { const q = play.ps[i]; q.off = true; q.g.st = q.g.el = null; q.bot.gone = true; play.world.disconnect(q.bot.s, q.bot.s.conn); }
+// 本当に 回線を 切る（本物の サーバーと 同じ「3分は 待つ」）→ もう一度 入る（新しい つなぎ・新しい 画面）
+export function cutLine(play, i) { const q = play.ps[i]; q.off = true; q.g.st = q.g.el = null; q.bot.gone = true; play.world.offline = false; play.world.disconnect(q.bot.s, q.bot.s.conn); }
 export async function comeBack(play, i, opt) {
   const old = play.ps[i].bot, b = new Bot(play.world, old.name); await b.login(); b.send({ t: 'play', id: old.s.charId || old.char.id }); await b.settle();
   b.s.repelUntil = 1e15; play.bots[i] = b; const q = play.ps[i] = new RaceBot(play.world, b, { rng: play.rng, plan: play.ps[i].plan, skill: play.ps[i].skill, ...opt }); q.g.game.field.mapId = b.s.map; return b;
