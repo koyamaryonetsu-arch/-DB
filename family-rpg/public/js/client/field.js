@@ -2016,6 +2016,12 @@ export class Field {
     return w.c || foot?.() || null;
   }
 
+  // その場で すぐ かける、これまでの 絵（レースで、こまかい 絵が まだの 間。render/race-view.js の plain）
+  quickRide(id, look, job, eq, dir) {
+    const key = `${heroLookKey(look)}:${job}:${equipKey(eq, job)}`, of = (d, q) => playerSprite(look, job, d, q, eq);
+    return (id.startsWith('c15_buddy') && coarseBuddy(id, key, dir, 0, npcSprite, of)) || vehicleCanvas(id, key, of, dir, 0);
+  }
+
   // 人を のせた 乗り物の 絵（コマは 時間で。3コマの 乗り物も ある）。who・moving … holdRide（乗った すぐ あと）
   vehicleSprite(id, look, job, eq, dir, who = null, moving = 'run') {
     id = this.grown15(id);
