@@ -331,6 +331,9 @@ body.menu-open #ui > .qs-hud, body.menu-open #ui > .qs-pop, body.menu-open #ui >
 .hud-aura.lure { color: #ffe6cc; background: rgba(130, 30, 20, 0.86); }
 /* 大鳥フウラの ボタン（sky.js） */
 .hud-btn.hud-sky, .hud-btn.hud-sky2 { color: #bff0e0; border-color: #5ec8b0; }
+/* 竜と 大鳥の 両方に 乗れる 時: 1つの ボタンの 場所を 半分ずつ（「竜」「鳥」） */
+.hud-duo { display: flex; gap: 4px; }
+.hud-duo[hidden] { display: none; }
 
 .hud-btns {
   position: absolute;
@@ -346,6 +349,8 @@ body.menu-open #ui > .qs-hud, body.menu-open #ui > .qs-pop, body.menu-open #ui >
   min-width: 4.6em;
   text-align: center;
 }
+.hud-duo .hud-btn { flex: 1 1 0; min-width: 0; padding-left: 0; padding-right: 0; }
+.hud-duo { font-size: var(--fs-small); min-width: 4.6em; }
 
 .hud-chat {
   position: absolute;
@@ -1312,8 +1317,9 @@ img[src$="#hero"] { image-rendering: auto !important; }
   #btn-run { right: calc(104px + var(--safe-r)); bottom: calc(102px + var(--safe-b)); }
   /* メニュー・チャット・スタンプは ちずの ひだりに よこならび（A・B・走るの ボタンと かさならない） */
   .hud-btns { flex-direction: row; top: calc(8px + var(--safe-t)); right: calc(clamp(90px, 18vmin, 170px) + 28px + var(--safe-r)); }
-  /* 空の「乗り換える」は 2だん目（ならびを 広げない。なかまの ふだと かさならない） */
-  .hud-btns .hud-sky3 { position: absolute; right: 0; top: calc(100% + 6px); white-space: nowrap; }
+  /* 横むきは 1つの はばが せまい: 「竜」「鳥」は 上下に 2だん（ほかの ボタンの 大きさは そのまま） */
+  .hud-btns { align-items: flex-start; }
+  .hud-duo { flex-direction: column; gap: 6px; }
   .hud-party { max-width: calc(100vw - clamp(90px, 18vmin, 170px) - 20em - 48px - var(--safe-l) - var(--safe-r)); }
   .hud-area { top: calc(3.4em + var(--safe-t)); }
   .hud-mem { min-width: 5.6em; }
@@ -1599,10 +1605,6 @@ body.bd-3 #battle .b-cmd .menu .item { font-size: calc(var(--bcmd-fs) * 0.9); pa
 .atb { background: #16161c; }
 .atb i { background: linear-gradient(90deg, #8e8e8e, #dcdcdc); }
 .atb.full i { background: #ffffff; box-shadow: 0 0 6px rgba(255, 255, 255, 0.7); }
-/* 第135回 F5: 選んで いる 間に たまる 次の ゲージ（紫。HP の 緑・MP の 青と まざらない。まんたんの 白の 上に かさねる） */
-.atb b { display: block; width: 0; height: 100%; margin-top: 0; background: #a24dff; transition: width 0.2s linear; }
-.atb.keep i { height: 0; box-shadow: none; }
-.atb.keep { background: #ffffff; }
 
 /* お気に入りの まど（戦いの 呪文・特技） */
 .b-cmd .menu .hdr { grid-column: 1 / -1; font-size: 0.8em; color: var(--muted); padding: 0.15em 0.2em 0; letter-spacing: 0.05em; }
@@ -1860,7 +1862,6 @@ body.dot-font { --font-ui: 'KizunaDot', 'Hiragino Kaku Gothic ProN', 'Hiragino S
   .b-mem .grow.hp .gn { min-width: 3.6em; }
   .b-mem .sts { grid-column: 1 / -1; font-size: 0.85em; }
   .b-mem .atb { position: absolute; left: 0.45em; right: 0.45em; bottom: 2px; height: 2px; margin: 0; }
-  .b-mem .atb.keep { height: 4px; bottom: 1px; }
   .b-bond { grid-area: bond; width: auto; flex-direction: row; align-items: center; padding: 0.05em 0.5em; font-size: calc(var(--fs) * 0.72); }
   .b-bond .bb { flex: 1; height: 0.5em; }
   .b-cmd { grid-area: cmd; width: auto; min-height: 0; overflow: hidden; padding: 0.35em 0.5em; }

@@ -6,15 +6,12 @@
 //      ボスの 技・前ぶれ・何回も 当たる 技・合体技・ひらめき・味方が 倒れた・戦いの さいごの 行動は 今までの 長さの まま。
 //      ほかの 大きい 技は、えんしゅつは そのまま、「れんけい2！」「弱点をついた！」などの みじかい 行の ぶんだけ 短く（trimmedMs）
 //   2. だれも 選んで いない 間は、ゲージを PACE.flow 倍の 速さで すすめる（見て いるだけの 時間。同じ きざみを 多く 回す だけなので、動く じゅんばんは 1つも かわらない）
-//   3. 止まらない 戦い（家族の 戦い・ウェイト OFF。liveFight）で 選んで いる 人が 損を しない ように（家族が 決めた「止めない」は まもる）
-//      a. 選んで いる 間も、その 人の「次の ゲージ」が たまる（keepGauge・takeKeep）。選んだ 行動が おわると、そこから 始まる
-//      b. 番が 来た あとに ならんだ 敵の 行動より、選んだ 行動が 先に 出る（queueAt。オートなら そこに ならんで いた）
-//      これが ないと、家族 4人が 2びょうずつ 選ぶ だけで 番の 回数が オートの 6割に なり、オートで 勝てる ボスに まず 勝てなかった
-//      選ばずに 待っても、オートより 多く 動ける ことは ない（たまる 速さは ふだんの ゲージと 同じ・時間と 量に かぎりが ある）
+//   人が 選んで いる 間は 何も しない: 次の ゲージが たまる・選んだ 行動が 敵より 先に ならぶ しくみ（第135回 F5 の 3）は なくした（家族の 答え 2026-12-26）。
+//      行動は 選んで 決まった じゅんに ならぶ。行動の あとの ゲージは いつも 決まった 所から（ふだんは 0・すぐ 動ける 技は 60・80・反動の ある 技は −40）
 //
 // 強さが かわらない わけ: 間（lock）の 間は 戦いの 時間（ゲージ・どく・れんけい・効き目）が もともと すすまない。
 //   だから 間を 短くしても、2 で 早送りしても、動く じゅんばん・らんすうは 前と まったく 同じ（test/battle-pace-r135.test.js）。
-//   かわるのは「人が 選ぶ 間」だけ（3）。1人の 戦い（ウェイト ON。選ぶ 間は 止まる）は 3 も きかない
+//   かわるのは 止まらない 戦い（家族の 戦い・ウェイト OFF）で 人が 選ぶ 間だけ: 間が 短い ぶん、選んで いる うちに すすむ 戦いの 時間が 前より 多い。1人の 戦い（ウェイト ON）は 選ぶ 間 止まるので かわらない
 import { ABILITIES } from './data/abilities.js';
 import { AX_LOCK_BASE } from './ax-time.js';
 import { mergeHits, tidyLines, leadLines, maxHits, hitPopGap } from './battle-hits.js';
@@ -22,9 +19,8 @@ import { isTalkEvent } from './battle-talk.js';
 
 // fx・first・more・echo・minor・min … ミリびょう（速さ・文字の 速さ 1 の とき。文は 文字の 速さで、ほかは 戦いの 速さで わる）
 //   first … はじめの 2行（だれが 何を した・その けっか）、more … 3行目から、echo … 前の 行と 同じ 形（「〜に◯のダメージ！」が 2体目 いこう）、
-//   keep … 選びはじめて から 次の ゲージが たまる 時間（技の えんしゅつの 間は 数えない）
 //   minor … れんけい・弱点・会心（バナーや 数の ポップでも 出る みじかい 行）、long … （ ）の 文や 長い 文（今までと 同じ 1行 380）
-export const PACE = { fx: 200, first: 225, more: 320, echo: 240, minor: 90, long: 380, min: 640, spellFx: 180, mp: 8, longLen: 26, flow: 2, keep: 4000 };
+export const PACE = { fx: 200, first: 225, more: 320, echo: 240, minor: 90, long: 380, min: 640, spellFx: 180, mp: 8, longLen: 26, flow: 2 };
 
 const MINOR = /^(れんけい\d+！|弱点をついた！|会心の一撃！|魔力が暴走した！|追撃！)$/;
 const SUPPORT = new Set(['heal', 'cure', 'buff', 'debuff', 'status', 'cover', 'regen', 'mpHeal', 'drainMp']);
@@ -171,36 +167,7 @@ export function flowSteps(b) {
   return n;
 }
 
-// ───────────── 選んで いる 人が 損を しない ように（3） ─────────────
-// c.keep … たまった 次の ゲージ（0〜KEEP_MAX）、c.keepMs … この 番で 選んで いる 時間（本当の ミリびょう）、c.readyAt … 番が 来た 戦いの 時間
-export const KEEP_MAX = 99;
-export const liveFight = (b) => !b.wait || b.family();
-
-// 選んで いる 人の 次の ゲージ（battle.js の advance。dt … すすんだ 戦いの 時間、ms … 本当の 時間、rate … ふだんの ゲージの 速さ）
-//   ・PACE.keep まで（席を はなれて いる 人の 分が いくらでも たまる ことは ない。1回 ぶんより 多くも たまらない）
-export function keepGauge(b, c, dt, ms, rate) {
-  if (!c.controller || c.auto || c.status?.sleep || c.status?.paralyze || (c.keepMs || 0) >= PACE.keep) return;
-  c.keepMs = (c.keepMs || 0) + ms;
-  c.keep = Math.min(KEEP_MAX, (c.keep || 0) + rate * dt);
-}
-// 新しい 番が 来た
-export function startTurn(b, c) {
-  c.keep = c.keepMs = 0;
-  c.readyAt = b.time;
-}
-// 行動が おわった: base（ふだんは 0。すぐ 動ける 技などは 60・80、反動の ある 技は −40 など）から たまった 分だけ すすめて 始める
-export function takeKeep(c, base = 0) {
-  const k = c.keep || 0;
-  c.keep = c.keepMs = 0;
-  return k > 0 ? Math.max(base, Math.min(KEEP_MAX, base + k)) : base;
-}
-// 選んだ 行動を ならびの どこに 入れるか: 番が 来た あとに ならんだ 行動の 前
-export function queueAt(b, c) {
-  const i = liveFight(b) && c.readyAt >= 0 ? b.queue.findIndex((q) => q.at > c.readyAt) : -1;
-  return i < 0 ? b.queue.length : i;
-}
-
-// ───────────── 4. 敵だけが つづけて 動きすぎない（第135回 F6。職業クエストの ボス）─────────────
+// ───────────── 3. 敵だけが つづけて 動きすぎない（第135回 F6。職業クエストの ボス）─────────────
 // 前は、速い ボス（2回行動）の 番が、味方の だれの 番も 来ない うちに 2回・3回と 来て、4〜6回 つづけて 動く ことが あった。
 // 敵の がわが つづけて 動いた 数（番が 来た 時に 数える）が foeMax を こえそうな 時は、つぎの 味方の 番が 来るまで ゲージが いっぱいの まま 待つ。
 //   ・ゲージの 速さは かえない。味方の ゲージが たまる までの 少しの 間 だけ（選ぶ のを 待つ のでは ない: 番が 来たら 数は 0 に もどる）

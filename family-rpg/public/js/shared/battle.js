@@ -20,7 +20,7 @@ import { HIRAMEKI, hiraChance, hiraRatio } from './data/hirameki.js';
 import { hiraSoonOf } from './hira-soon.js';
 // 合体技（2人・3人・4人。battle-dual.js）
 import { TEMPO, syncTempo, readyFirst, startGauges, turnActs } from './battle-tempo.js';
-import { actLock, fullLock, flowOk, flowSteps, liveFight, keepGauge, startTurn, takeKeep, queueAt, foeRest, foeTurn, foeActs } from './battle-pace.js';
+import { actLock, fullLock, flowOk, flowSteps, foeRest, foeTurn, foeActs } from './battle-pace.js';
 import { optionsFor, validateDual, startDual, checkWaits, waitStillOk, fireWait, endWait, releasePartners, answerDual, endInvite, performDual, partnersOf, dualHurt, dualRecharged } from './battle-dual.js';
 import { MONSTERS } from './data/monsters.js';
 // 第110回 T班: 時代ごとの 敵の 強さの 倍率（data/era-r110.js）
@@ -572,7 +572,7 @@ export class Battle {
     // 第118回 R4: 家族の 戦いは R2 より 前の 形（1つの まどに つき TELL_HOLD_MAX まで。tellAll の ボスは 味方も、ほかは 敵の ゲージだけ 止める）
     const hold = tellHold(this, dtReal, choosing, fam);
     if (!choosing && !hold) {
-      this.advance(dt, false, dtReal);
+      this.advance(dt);
       // 第135回 F5: だれも 選んで いない 間は ゲージを 早送り（同じ きざみを もう 1回。動く じゅんばんは かわらない。battle-pace.js）
       for (let n = flowSteps(this); n > 0 && flowOk(this); n--) this.advance(dt);
     }
@@ -593,13 +593,10 @@ export class Battle {
   emitGauges() {
     const g = {};
     for (const c of this.combatants) if (c.alive && !c.fled) g[c.id] = Math.round(c.atb * 10) / 10;
-    // k … 選んで いる 間に たまった 次の ゲージ（battle-pace.js の keepGauge）
-    let k = null;
-    for (const c of this.combatants) if (c.keep > 0 && c.alive && !c.fled) (k || (k = {}))[c.id] = Math.round(c.keep);
-    this.emit(k ? { t: 'g', g, k } : { t: 'g', g });
+    this.emit({ t: 'g', g });
   }
 
-  advance(dt, hold = false, ms = 0) {
+  advance(dt, hold = false) {
     this.time += dt;
     // バフ・デバフ・かばう・じわじわ回復は 行動の 回数で 数える（第38回 C。executeNext の actStart・actEnd）
     // どく（4びょうごと）
@@ -623,11 +620,8 @@ export class Battle {
       }
     }
     // ゲージ
-    // 第135回 F5: 止まらない 戦い（家族の 戦い など）で 選んで いる 人は、次の ゲージが たまる（battle-pace.js）
-    const live = ms > 0 && liveFight(this);
     syncTempo(this, baseTempo);
     for (const c of readyFirst(this.combatants, dt, atbRate)) {
-      if (live && c.ready && c.alive && !c.fled && !c.queued) keepGauge(this, c, dt, ms, atbRate(c));
       // 合体技の よやくで まっている 人は ゲージが すすまない（ダメージで みだれて ためなおしている 間は すすむ。battle-dual.js）
       if (!c.alive || c.fled || c.ready || c.queued || (c.waitDual && !c.waitDual.slow) || c.dualHold) continue;
       if (c.fd && fdHeld(this, c, dt, pub)) continue; // 家族ダンジョンの 主が 目を 回して いる（battle-fd.js）
@@ -638,7 +632,6 @@ export class Battle {
         c.atb = 100;
         // 第135回 F6: 味方の 番が 来る 前に、敵だけが つづけて 動きすぎない（職業クエストの ボス。battle-pace.js の foeRest）
         if (foeRest(this, c)) continue;
-        startTurn(this, c);
         if (dualRecharged(this, c)) continue;
         // 合体技を よやくして まっている 仲間が いれば、この 番で いっしょに 出す
         if (c.dualTarget && this.fireWait(this.get(c.dualTarget), c)) continue;
@@ -673,10 +666,9 @@ export class Battle {
   }
 
   enqueue(c, cmd, last = true) {
-    const i = c.ready && c.controller && !c.auto ? queueAt(this, c) : this.queue.length;
     c.queued = true;
     c.ready = false;
-    this.queue.splice(i, 0, { id: c.id, cmd, last, at: this.time });
+    this.queue.push({ id: c.id, cmd, last });
   }
 
   // プレイヤーの コマンド
@@ -705,7 +697,7 @@ export class Battle {
     // 見通しの目に 読まれている 人の 防御は、じゅんばんに ならべて たしかめる（battle-ch5.js）
     if (cmd.type === 'defend' && !c.foresee) {
       c.ready = false;
-      c.atb = takeKeep(c);
+      c.atb = 0;
       c.defending = true;
       // 防御も 1回の 行動（じわじわ回復・バフの のこり。第38回 C）
       const ev = { t: 'act', id: c.id, name: '防御', lines: [], upd: [], fx: { type: 'defend', actor: c.id } };
@@ -942,7 +934,7 @@ export class Battle {
     if (c.side === 'enemy') this.combo = { count: 0, actor: null, element: null, time: -99999 };
     if (q.last || ev.forceLast) {
       c.queued = false;
-      c.atb = takeKeep(c, ev.atbAfter ?? 0);
+      c.atb = ev.atbAfter ?? 0;
     }
     if (c.mpRegen && c.alive && c.side === 'ally') c.mp = Math.min(c.maxMp, c.mp + c.mpRegen); // レア装備: 行動ごとの MP回復
     jbMpRegen(c); // 第110回 P班: 職業レベルの ボーナスの 行動ごとの MP回復（最大MPの わりあい。job-bonus.js）
