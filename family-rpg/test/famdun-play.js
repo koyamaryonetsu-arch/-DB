@@ -139,7 +139,7 @@ function futa(world, bots, g, skill, v) {
     near5.forEach((b, i) => {
       if (g.st.diz?.[b.s.id] > 0) return;
       if (!(b.think5 > world.now())) { b.think5 = world.now() + (skill > 0.6 ? 160 : 420) + world.rng.next() * 160;
-        const rest = w.ph === 'rest', lead = skill > 0.6 && !rest ? 0.9 : 0, a = Math.atan2(near5[0].s.y - w.y, near5[0].s.x - w.x) + Math.PI + (i > 1 ? (i % 2 ? 1 : -1) * 1.2 : 0), out = i && skill > 0.6 && !rest ? 3 : 0;
+        const rest = w.ph === 'rest', lead = rest ? 0 : skill > 0.6 ? 0.9 : 0.4, a = Math.atan2(near5[0].s.y - w.y, near5[0].s.x - w.x) + Math.PI + (i > 1 ? (i % 2 ? 1 : -1) * 1.2 : 0), out = i && !rest ? (skill > 0.6 ? 3 : 1.6) : 0;
         b.to5 = { x: Math.max(R.x + 1.6, Math.min(R.x + 23.4, w.x + Math.cos(w.a) * lead * (out ? 0 : 1) + Math.cos(a) * out)), y: Math.max(R.y + 1.6, Math.min(R.y + 16.4, w.y + Math.sin(w.a) * lead * (out ? 0 : 1) + Math.sin(a) * out)) }; }
       walk(world, b, b.to5.x, b.to5.y, v);
     });
