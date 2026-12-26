@@ -11,6 +11,7 @@ import { condOk } from '../shared/maps/index.js';
 import { T } from '../shared/tiles.js';
 import { Deck3D, deck2D } from './render/c17d-deck.js'; // 第159回 第3章 第4幕: 星の 甲板（m.deck17）
 import { BACKS17, backSheet17, backs2D, farPale17 } from './render/c17c-back.js'; // 第159回 第3章: 友だちの 背中の 道（m.back17）
+import { paleCopy, paleRGB } from './render/c17c-pale.js';
 
 const TS = 16;
 const store = (f) => (f.trail15 ||= new Map());
@@ -131,16 +132,18 @@ function farCanvas() {
   return (far = c);
 }
 // 高い 岩の 下（m.far15。動かない。地図の マスに あわせる）
-export function far2D(ctx, camX, camY, vw, vh) { const c = farCanvas(), ox = ((camX % 512) + 512) % 512, oy = ((camY % 512) + 512) % 512; ctx.imageSmoothingEnabled = true; for (let x = -ox; x < vw; x += 512) for (let y = -oy; y < vh; y += 512) ctx.drawImage(c, x, y); ctx.imageSmoothingEnabled = false; }
+export function far2D(ctx, camX, camY, vw, vh, pale) { const c = pale ? paleCopy(farCanvas(), 'far17') : farCanvas(), ox = ((camX % 512) + 512) % 512, oy = ((camY % 512) + 512) % 512; ctx.imageSmoothingEnabled = true; for (let x = -ox; x < vw; x += 512) for (let y = -oy; y < vh; y += 512) ctx.drawImage(c, x, y); ctx.imageSmoothingEnabled = false; }
+const PALE_SHADE = `rgba(${paleRGB(18, 44, 40).map(Math.round).join()},0.32)`;
 export const driftX = (f) => ((f.game?.sky?.now?.() ?? f.time) / 1000) * (f.map.drift?.v || 0);
-export function drift2D(f, ctx, camX, camY, vw, vh) {
+// pale … 第3章の 番号の 大地: ぜんぶ 紙の 色の 写しで（render/c17c-pale.js の palePick）
+export function drift2D(f, ctx, camX, camY, vw, vh, pale) {
   if (f.map.deck17) return deck2D(f, ctx, camX, camY, vw, vh, TS);
-  const b17 = f.map.back17, c = b17 ? farPale17(farCanvas()) : farCanvas(), k = 1, off = (((b17 ? 0 : driftX(f) * TS * k) + camX * 0.8) % 512 + 512) % 512, oy = ((camY * 0.8 - (b17 ? driftX(f) * TS : 0)) % 512 + 512) % 512; // 友だちの 背中（back17）は 北へ 走る
+  const b17 = f.map.back17, c = b17 ? farPale17(farCanvas()) : pale ? paleCopy(farCanvas(), 'far17') : farCanvas(), k = 1, off = (((b17 ? 0 : driftX(f) * TS * k) + camX * 0.8) % 512 + 512) % 512, oy = ((camY * 0.8 - (b17 ? driftX(f) * TS : 0)) % 512 + 512) % 512; // 友だちの 背中（back17）は 北へ 走る
   ctx.imageSmoothingEnabled = true;
   for (let x = -off; x < vw; x += 512) for (let y = -oy; y < vh; y += 512) ctx.drawImage(c, x, y);
   // 体の 影（草の 上に 大きく）
-  const m = f.map; if (!b17) { ctx.fillStyle = 'rgba(18,44,40,0.32)'; ctx.beginPath(); ctx.ellipse(m.w * TS * 0.44 - camX + 26, m.h * TS * 0.52 - camY + 60, m.w * TS * 0.42, m.h * TS * 0.36, 0, 0, 7); ctx.fill(); }
-  if (m.back17) backs2D(ctx, camX, camY, vw, vh, TS); else ctx.drawImage(bodyCanvas(m), -camX, -camY, m.w * TS, m.h * TS);
+  const m = f.map; if (!b17) { ctx.fillStyle = pale ? PALE_SHADE : 'rgba(18,44,40,0.32)'; ctx.beginPath(); ctx.ellipse(m.w * TS * 0.44 - camX + 26, m.h * TS * 0.52 - camY + 60, m.w * TS * 0.42, m.h * TS * 0.36, 0, 0, 7); ctx.fill(); }
+  if (m.back17) backs2D(ctx, camX, camY, vw, vh, TS); else ctx.drawImage(pale ? paleCopy(bodyCanvas(m)) : bodyCanvas(m), -camX, -camY, m.w * TS, m.h * TS);
   ctx.imageSmoothingEnabled = false;
 }
 // ───── のぞきこむ 大きな 顔（画面の 上に かさねる 紙）─────
