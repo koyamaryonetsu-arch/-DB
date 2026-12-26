@@ -49,7 +49,7 @@ test('えらぶ 人が 切れても、つぎの 人が えらべる・進める�
 }));
 test('ボス: だれか 1人でも 抜いて ゴールすれば 全員 クリア。負けた だけなら ★は つかない', async () => {
   let win = null, lose = null; for (let seed = 1; seed < 14 && !(win && lose); seed++) { const p = await playRace({ n: 2, mode: 'boss', star: 1, seed, skill: seed % 2 ? 1 : 0, jobs: ['mage', 'warrior'] }); if (p.res[0].win) win ||= p; else lose ||= p; }
-  assert.ok(win && lose); for (const b of win.bots) { assert.equal(clearedOf(b.s.char, D), 1); assert.ok(b.s.map.startsWith('famdun_hall')); } for (const b of lose.bots) { assert.equal(clearedOf(b.s.char, D), 0); assert.equal(b.s.map, FD_LOBBY); } assert.equal(win.res[0].l.length, 2);
+  assert.ok(win && lose); for (const b of win.bots) { assert.equal(clearedOf(b.s.char, D), 1); assert.ok(b.s.map.startsWith('famdun_hall')); } for (const b of lose.bots) { assert.equal(clearedOf(b.s.char, D), 0); assert.equal(b.s.map, FD_LOBBY); } assert.equal(win.res[0].l.length, 2); assert.equal(win.res[0].by, win.res[0].l[0][0], '名前が 出るのは、先に 抜いた 人');
 });
 test('古い 画面の 人は 入れない。相手役は 人数の 分だけ いる', () => {
   const old = { web: true, maps: 99, fd: true, fdSide: true }; for (const id of RACE_MAPS) { assert.ok(MAPS[id].famOnly); assert.ok(screenOld({ conn: old }, id)); assert.ok(!screenOld({ conn: { ...old, fdRace: true } }, id)); } assert.ok(RIVALS.length >= RACERS - 2);

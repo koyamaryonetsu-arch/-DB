@@ -28,7 +28,7 @@ const tracks = new Map();
 export const trackOf = (star, flip) => { const k = `${star}${flip ? 'x' : ''}`; if (!tracks.has(k)) tracks.set(k, buildTrack(COURSES[star - 1], flip)); return tracks.get(k); };
 
 // ───── 入る ─────
-const newSt = () => ({ ph: 'menu', opt: { mode: 'family', star: 1, races: 1 }, host: 0, ps: new Map(), no: 0, seq: 0, plan: [], ents: [], out: [], acc: 0, sub: 0, boss: null, until: 0, t0: 0, res: null, won: 0, wonMs: 0, recs: new Set() });
+const newSt = () => ({ ph: 'menu', opt: { mode: 'family', star: 1, races: 1 }, host: 0, ps: new Map(), no: 0, seq: 0, plan: [], ents: [], out: [], acc: 0, sub: 0, boss: null, until: 0, t0: 0, res: null, won: 0, wonMs: 0, part: 0, recs: new Set() });
 const humans = (st) => [...st.ps.values()].filter((p) => p.id);
 const here = (st, now) => humans(st).filter((p) => p.s && now - p.last < LOST);
 function seat(world, run, s) {
@@ -46,7 +46,7 @@ const bossRow = (b, now) => b && [r2(b.r.s), r2(b.r.x), r2(b.r.v), r2(b.r.vx), M
 function hello(world, run, s, take = 1) { // take … 走りを サーバーの 続きから（0 … 画面の 走りは そのまま。だれかが 入った 時など）
   const st = run.st, now = world.now(), p = seat(world, run, s), cs = here(st, now).map((q) => q.s.char);
   world.send(s, {
-    t: 'rc', k: 'in', n: now, take, run: run.id, me: p.i, ph: st.ph, seq: st.seq, opt: st.opt, host: st.host, top: Math.max(1, openStar(cs, D())), clr: clearedOf(s.char, D()), best: COURSES.map((c) => bestOf(s.char, D(), c.star)), rides: p.rides, until: st.until ? st.until - now : 0,
+    t: 'rc', k: 'in', n: now, take, run: run.id, me: p.i, ph: st.ph, seq: st.seq, won: st.won, opt: st.opt, host: st.host, top: Math.max(1, openStar(cs, D())), clr: clearedOf(s.char, D()), best: COURSES.map((c) => bestOf(s.char, D(), c.star)), rides: p.rides, until: st.until ? st.until - now : 0,
     who: [...st.ps.values()].map(who), no: st.no, plan: st.plan, t0: st.t0, res: st.res,
     ...(st.ph === 'race' || st.ph === 'load' ? { p: [...st.ps.values()].filter((q) => q.r).map((q) => row(q, now)), g: r2(p.r?.gauge || 0), ents: st.ents.filter((e) => e.t1 > now), b: bossRow(st.boss, now) } : {}),
   });
@@ -80,9 +80,10 @@ function onEv(world, run, p, e, now, same) {
   const st = run.st, host = p.i === st.host;
   switch (e[0]) {
     case 'in': hello(world, run, p.s); break;
-    case 'q': p.s && leaveFd(world, p.s); p.s = null; pickHost(world, run, now); break;
+    case 'q': if (st.won && p.s && fdInside(world, run).length < 2) { finish(world, run); break; } p.s && leaveFd(world, p.s); // さいごの 1人が 勝った 後に やめる: 宝箱の 部屋へ
+      p.s = null; pickHost(world, run, now); break;
     case 'o': if (host && st.ph === 'menu') { const o = e[1] || {}, top = Math.max(1, openStar(here(st, now).map((q) => q.s.char), D())); st.opt = { mode: o.mode === 'boss' ? 'boss' : 'family', star: num(o.star, 1, top) | 0, races: Number(o.races) === 3 && o.mode !== 'boss' ? 3 : 1 }; all(world, run, true); } break;
-    case 'go': if (host && st.ph === 'menu') { st.ph = 'ride'; st.until = now + RIDE_MS; for (const q of humans(st)) { q.ok = false; q.pts = 0; q.late = false; } st.no = 0; st.won = 0; st.plan = planOf(st.opt.star, st.opt.races); all(world, run); } break;
+    case 'go': if (host && st.ph === 'menu') { st.ph = 'ride'; st.until = now + RIDE_MS; for (const q of humans(st)) { q.ok = false; q.pts = 0; q.late = false; } st.no = 0; st.plan = planOf(st.opt.star, st.opt.races); all(world, run); } break;
     case 'back': if (host && st.ph === 'ride') { st.ph = 'menu'; st.until = 0; all(world, run); } break;
     case 'r': if (st.ph === 'ride' && !p.ok && p.rides.some((q) => q.id === e[1])) { p.ride = String(e[1]); all(world, run, true); } break;
     case 'ok': if (st.ph === 'ride') { p.ok = true; all(world, run, true); } break;
@@ -119,7 +120,7 @@ function goal(world, run, p, ms, now) {
   const st = run.st; p.done = Math.max(1, Math.round(ms));
   st.out.push(['F', p.i, p.done]);
   if (!st.first && p.id) st.first = now;
-  if (st.boss && !st.boss.over && p.id) { st.beat = p.i; st.endAt = Math.min(st.endAt || 1e15, now + 3500); st.out.push(['V', p.i]); }
+  if (st.boss && !st.boss.over && p.id && st.beat === undefined) { st.beat = p.i; st.endAt = Math.min(st.endAt || 1e15, now + 3500); st.out.push(['V', p.i]); }
 }
 // 順位: ゴールした 人は 時間、まだの 人は 進んだ 所
 export const ranking = (l) => l.filter((p) => p.r).sort((a, b) => (a.done || 1e12) - (b.done || 1e12) || b.r.s - a.r.s);
@@ -133,7 +134,8 @@ function end(world, run, now) {
     if (win) markClear(c, D(), star);
     if (openStar([c], D()) > was && was < COURSES.length) news.push(p.i);
   }
-  if (win && star >= st.won) { st.won = star; st.recs = newRec; st.wonMs = l.find((p) => p.id && p.done)?.done || 0; }
+  if (win) st.part = Math.max(st.part, st.plan.length > 1 ? 1 : 0.6); // もう一度 遊んで 負けても、勝った 分の 宝箱は なくならない（宝箱は さいごに 1つ）
+  if (win && star >= st.won) { st.recs = star === st.won ? new Set([...st.recs, ...newRec]) : newRec; st.won = star; st.wonMs = l.find((p) => p.id && p.done)?.done || 0; }
   world.markDirty();
   Object.assign(st, { ph: 'result', shown: now, until: more(st) ? now + NEXT_MS : 0, res: { win: win ? 1 : 0, star, l: l.map((p) => [p.i, p.done, p.pts, boss ? 0 : POINTS[p.rank - 1] || 0]), rec, news, more: more(st) ? 1 : 0, by: st.beat ?? -1, hits: st.boss?.hits || 0 } });
   all(world, run);
@@ -142,7 +144,7 @@ function next(world, run, now) { const st = run.st; if (!more(st)) return; st.no
 // 広間へ: 勝って いれば 終わりの 部屋（宝箱）。負けた だけの 時は そのまま 広間へ
 function finish(world, run) {
   const st = run.st;
-  if (st.won) { run.star = st.won; endFd(world, run, { ms: st.wonMs, own: st.recs }); } else for (const s of fdInside(world, run)) leaveFd(world, s, 'また挑戦しよう！');
+  if (st.won) { run.star = st.won; run.part = st.part; endFd(world, run, { ms: st.wonMs, own: st.recs }); } else for (const s of fdInside(world, run)) leaveFd(world, s, 'また挑戦しよう！');
 }
 
 // ───── 時間 ─────
@@ -168,7 +170,7 @@ function step(world, run, now) {
   const st = run.st, T = st.T, l = [...st.ps.values()].filter((p) => p.r), run0 = l.filter((p) => !p.done), lead = Math.max(...l.map((p) => p.r.s));
   for (const p of run0) {
     const r = p.r, own = p.id && p.s && now - p.last < GONE;
-    if (own) { r.s += r.v * DT; continue; } // 画面の 人: とどくまでの 間は そのまま 進める
+    if (own) { r.s += r.v * DT; if (r.s > T.len + 80) goal(world, run, p, now - st.t0, now); continue; } // 画面の 人: とどくまでの 間は そのまま 進める。ゴールの 知らせが 来ない まま 行きすぎた 時は、こちらで ゴールに する
     p.stamp = now; r.auto = !!p.id;
     const g = stepRacer(T, r, drive(T, r, p.id ? 0.6 : 0.9, p.lane || 0), DT, { tail: cl((lead - r.s - 40) / 160) });
     for (const e of g) if (e === 'hit') st.out.push(['h', p.i, 'rock', 'spin']);

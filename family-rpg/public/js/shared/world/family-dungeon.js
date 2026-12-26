@@ -145,8 +145,8 @@ export function endFd(world, run, { ms, own = null } = {}) {
   tellAll(world, list);
 }
 // 宝箱（1人 1つ）。大きい ごほうびは 1日 1回（c.quests.fdDay … さいごに もらった 日）
-export function fdPrize(world, s, star) {
-  const P = prizeOf(star), c = s.char, day = jstDay(world.now()), big = Number(c.quests?.fdDay) !== day, got = [];
+export function fdPrize(world, s, star, part = 1) {
+  const P = prizeOf(star, part), c = s.char, day = jstDay(world.now()), big = Number(c.quests?.fdDay) !== day, got = [];
   const give = (id, n) => { addItem(c, id, n); got.push(`${ITEMS[id].name}${n > 1 ? `×${n}` : ''}`); };
   const gold = P.gold + (big ? P.big.gold : 0);
   c.gold = Math.min(9999999, (c.gold || 0) + gold);
@@ -189,6 +189,12 @@ FD_HOOKS.door = async (run, i) => {
   if (ps.length < 2) return note(`「${d.name}」\n家族があと1人いると遊べるよ。\n（鐘を鳴らすと、家族を呼べる）`);
   const near = () => [s, ...ps.filter((m) => m !== s && w.sessions.has(m.id) && !m.away && m.map === s.map)].slice(0, FD_MAX);
   if (near().length < 2) return note(`${ps.filter((m) => m !== s).map((m) => m.char.name).join('と')}が、この広間に来ると遊べるよ。\n（鐘を鳴らすと、家族を呼べる）`);
+  if (d.pick === 'in') { // ★は 中の 画面で 選ぶ
+    let go = false; s.fdPick = d.name;
+    try { await run.runSteps([['choice', `「${d.name}」\n${near().length}人で中へ入る？\n（遊び方とコースは、中で選べる）`, ['入る', 'やめる'], [[['call', () => { go = true; }]], []]]]); } finally { s.fdPick = null; }
+    if (go) (w.fdGo ||= []).push({ list: near(), id: d.id, star: top, wait: 0 });
+    return;
+  }
   const k = await pick(run, d.name, d.lv.map((lv, j) => (j < top ? { name: starMark(j + 1), art: d.art, line: d.lines?.[j] || `めやす　レベル${lv}`, done: clearedOf(s.char, d) > j ? 1 : 0, ...(bestOf(s.char, d, j + 1) ? { best: timeText(bestOf(s.char, d, j + 1)) } : {}) } : { name: '？？？', line: needText(d, j + 1), off: 1 })));
   if (k >= 0 && k < top) (w.fdGo ||= []).push({ list: near(), id: d.id, star: k + 1, wait: 0 });
 };
