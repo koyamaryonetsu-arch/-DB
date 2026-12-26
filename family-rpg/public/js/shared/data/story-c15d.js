@@ -449,7 +449,7 @@ const goRide = () => [['fade', 'out'], ['teleport', RUN, R.arrive.x, R.arrive.y,
 const goMorning = (x) => [['fade', 'out'], ['teleport', RUN, x.flag(C15D_MARK.goal) ? R.hill.x - 6 : R.arrive.x, x.flag(C15D_MARK.goal) ? R.hill.y + 0.5 : R.arrive.y, 'right'], ['fade', 'in'], ['bgm', 'resume']];
 // 谷 ←→ 村: 相棒の 背中で すぐ（買い物・休みに もどれる。物語の しるしは うごかさない）
 const goGate = () => [['fade', 'out'], ['teleport', BONE, B.arrive.x, B.arrive.y - 2, 'up'], ['fade', 'in'], ['bgm', 'resume']];
-const valleyAsk = () => [['choice', '骨の谷の入口まで、\n{buddy}が、送ってくれそうだ。', ['谷へ行く', 'やめておく'], [goGate(), []]]];
+const valleyAsk = () => [['choice', '骨の谷の入口まで、{buddy}が、送ってくれそうだ。', ['谷へ行く', 'やめておく'], [goGate(), []]]];
 const homeAsk = () => [['choice', '{buddy}が、村の方を見ている。', ['村へもどる', 'やめておく'], [goVillage(), []]]];
 // 記念の お守り: 丘の 夜に いなかった 人・受け取る 前に とじた 人も、あとで 長から（1人 1つ）
 const keepsake = (x) => (gotFun(x, C15D_MEMORY) ? [] : [...D('oodon', '客人。これを、忘れておるぞ。\n初めての足跡の、お守りだ。'), giveFun15d(C15D_MEMORY)]);
