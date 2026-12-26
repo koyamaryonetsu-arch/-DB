@@ -60,7 +60,7 @@ export class SideBot {
     const s = this.g.st, b = s.b, t = this.g.srv(), sk = this.skill, me = bodyBox(b);
     if (s.down || s.float || s.cling || s.ph === 'win') { this.plan = null; return; }
     // 突風: ふき流しが 真横に なったら 防御（うまい 人ほど 気づく・早すぎると たてが もたない）
-    const w = windOf(s.L, b.x), G = w && gustAt(w, t);
+    const w = s.L.winds && windOf(s.L, b.x), G = w && gustAt(w, t);
     if (G && (G.warn || G.on) && b.ground) {
       const id = `${w.x0}.${G.n}`; if (this.gustId !== id) { this.gustId = id; const see = this.rng() < 0.45 + sk * 0.6; this.gustAt = see ? 0.35 + this.rng() * 0.4 + (1 - sk) * this.rng() * 0.5 : 1.15 + this.rng() * 0.5 * (1.3 - sk); }
       const u = G.on ? 1 + G.on : G.warn; if (u > this.gustAt) { i.guard = true; i.atk = i.jump = false; i.dx = 0; return; }
@@ -121,13 +121,13 @@ export class SideBot {
       const st = this.stepUp(L, b, wall); if (st) { i.dx = Math.abs(st.x - b.x) > 0.3 ? Math.sign(st.x - b.x) : 0; if (Math.abs(st.x - b.x) < 3) { this.stepX = st.x; jump(600); } return i; }
     }
     // 突風の 前は、穴を とばない・雷の 輪には 入らない（うまい 人ほど）
-    const wd = windOf(L, b.x), gd = wd && gustAt(wd, t);
+    const wd = L.winds && windOf(L, b.x), gd = wd && gustAt(wd, t);
     if (b.ground && gd && !gd.on && gd.left < 900 && gd.up && sk > 0.2 && this.gustAt < 1.1 && this.holeNear(L, b)) { i.dx = 0; return i; }
     if (wd && gd && b.ground && b.on?.[0] !== 'c' && !b.on) { // くずれる 板・穴の 手前で、風が すぎるのを 待つ
       const soft = [0.9, 1.6].some((e) => !cellAt(L, Math.floor(b.x + e), Math.floor(b.y + 0.1))), id = `${wd.x0}.${gd.n}`; if (this.waitId !== id) { this.waitId = id; this.waits = this.rng() < sk * 1.05; }
       if (soft && this.waits && (gd.on || gd.warn || gd.left < 1700)) { i.dx = 0; if (![...s.foes.values()].some((f) => !f.dead && Math.abs(f.seg.x - b.x) < 5)) return i; }
     }
-    for (const z of L.bolts) { // 雷の 輪: 先に ぬけられるなら ぬける・そうで なければ 手前で 止まる
+    for (const z of L.bolts || []) { // 雷の 輪: 先に ぬけられるなら ぬける・そうで なければ 手前で 止まる
       if (b.x < z.x0 - 4 || b.x > z.x1 + 4) continue;
       const R = BOLT.r + 0.45, l = boltsAt(z, t).filter((o) => { const id = `${o.x}.${o.n}`; if (this.boltId?.[o.x] !== o.n) { (this.boltId ||= {})[o.x] = o.n; (this.boltSee ||= {})[o.x] = this.rng() < 0.5 + sk * 0.5 ? 0.1 + (1 - sk) * 0.5 : 9; } return id && o.k > this.boltSee[o.x]; });
       for (const o of l) { const left = ((1 - o.k) * BOLT.mark) / 1000, e = o.x - b.x; if (Math.abs(e) < R) { const out = (R + e) / 6.4 < left - 0.05 ? 1 : (R - e) / 6.4 < left ? -1 : e > 0 ? -1 : 1, ok = this.floorUnder(L, b.x + out * 1.3, b.y); if (o.on) continue; i.dx = ok || !b.ground ? out : -out; return i; } if (e > 0 && e < R + 1.5 && (e + R) / 6.4 > left - 0.05 && (b.ground || this.floorUnder(L, b.x, b.y))) { i.dx = b.vx > 3 && e < R + 0.6 ? -1 : 0; this.stuck = 0; return i; } }
