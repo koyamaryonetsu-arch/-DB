@@ -1,7 +1,8 @@
 // 夜の遊園地（おいかけっこの森 ★4）の 暗さ。場面が 送る dk（world/qv-scenes-fd-night.js の dark）を 読む
 //   dk … { a 暗さ 0〜1, me 自分の まわり（マス）, ot ほかの 人の まわり, l: [[x, y, 広さ, 高さ, だれの 所か（sid）・どの 物の 所か（'boss'）]], e: [[x, y, 追って いるか, id]] 暗がりの 赤い 目 }
 //   画面と 同じ 大きさの darkCanvas を 1枚 使い回す（丸は 多くても 10こ ほど）
-const ctxOf = (c) => c.getContext('2d');
+import { fdProp } from './fd-props.js';
+const ctxOf = (c) => c.getContext('2d'), FACE_Y = 10;
 function paint(f, ctx, P) { // P(x, y, 高さ) → { x, y, k（1マスの ドット） }
   const q = f.qs.dk, d = f.darkCanvas, x = ctxOf(d), t = f.time || 0, fl = 1 + Math.sin(t / 90) * 0.025 + Math.sin(t / 37) * 0.012;
   x.globalCompositeOperation = 'source-over';
@@ -42,3 +43,20 @@ function paint(f, ctx, P) { // P(x, y, 高さ) → { x, y, k（1マスの ドッ
 }
 export const drawFdDark3D = (f, ctx, P) => paint(f, ctx, P);
 export const drawFdDark2D = (f, camX, camY) => paint(f, f.ctx, (x, y, h = 0) => ({ x: x * 16 - camX, y: (y - h) * 16 - camY, k: 16 }));
+// 止まれ！の 像の 顔: 像の 頭が 画面の 外（上）に ある 間は、画面の 上に 丸い 窓で 顔を 出す（どこに いても、見て いるか どうか わかる）
+//   ctx の ざひょうは 画面（vw×vh）。たて持ちは 札と ボタンの 下、横持ちは 上の まん中
+export function drawFdFace(f, ctx, P) {
+  const o = f.qs.objs.get('st');
+  if (!o || !o.s.startsWith('fd_n_st_')) return;
+  const land = f.vw > f.vh, top = land ? 4 : f.vh * 0.325, h = P(o.x, o.y, 4.4);
+  if (h.y > (land ? 2 : f.vh * 0.2) && h.y < f.vh) return;
+  const st = o.s.slice(-1), hot = st === 'w', c = fdProp(o.s, f.time), r = (land ? 17 : 21) * (hot ? 1 + Math.sin(f.time / 90) * 0.03 : 1), x = f.vw / 2, y = top + 21, u = c.res, k = r / 15;
+  ctx.save();
+  if (hot) { const g = ctx.createRadialGradient(x, y, r * 0.8, x, y, r * 1.6); g.addColorStop(0, 'rgba(255,50,20,0.6)'); g.addColorStop(1, 'rgba(255,30,10,0)'); ctx.fillStyle = g; ctx.fillRect(x - r * 2, y - r * 2, r * 4, r * 4); }
+  ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fillStyle = hot ? '#3a0c14' : '#1c1830'; ctx.fill();
+  ctx.save(); ctx.clip(); ctx.imageSmoothingEnabled = true;
+  ctx.drawImage(c, (36 - 15) * u, FACE_Y * u, 30 * u, 30 * u, x - 15 * k, y - 15 * k, 30 * k, 30 * k); // 頭の 所だけ
+  ctx.restore();
+  ctx.lineWidth = 1.6; ctx.strokeStyle = hot ? '#ff4a2a' : st === 't' ? '#ffd86a' : '#c8c4d8'; ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.stroke();
+  ctx.restore();
+}
