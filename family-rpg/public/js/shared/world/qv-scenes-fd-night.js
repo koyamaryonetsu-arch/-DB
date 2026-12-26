@@ -17,7 +17,7 @@ const go = (m, w, v, free) => { const q = dist(m, w) || 1, f = Math.min(1, v / q
 
 // ───── ちょうちんの夜道 ─────  明かりは 1つ（さわると 渡せる）。鍵は 明かりの 中の 物だけ 拾える。鬼は 明かりに 気づいて 追って くる
 export const LAMP = 4.6;
-const YO = { walk: 2.5, run: 4.3, see: 5, hear: 2.2, wind: 750, chase: 6500, laugh: 1800, tired: 100000 };
+const YO = { walk: 2.5, run: 4.3, see: 5, hear: 2.2, wind: 750, chase: 6500, laugh: 1800, tired: 100000, hold: 5000, quiet: 11500, calm: 8000 }; // hold … 始めは 動かない・quiet … 始めは 気づかない・calm … つかまえた 後、入口から はなれて いる 間
 const YK = [[2, 2], [21, 2], [8, 1.8], [15, 1.8], [2, 7], [21, 7], [2, 12], [21, 12], [8, 7], [15, 7], [8, 12], [15, 12], [2, 17], [21, 17], [5, 6.8], [18, 6.8], [5, 12], [18, 12]];
 const YW = [2, 8, 15, 21].flatMap((x) => [2, 7, 12, 17].map((y) => [x, y]));
 const lampOf = (g) => { const y = g.st.yo, h = here(g).find((s) => s.id === y.who); return h || { x: y.x, y: y.y }; };
@@ -25,9 +25,9 @@ const lit = (g, q, r = LAMP) => dist(q, lampOf(g)) < r;
 const gateAt = () => at('yoru', FD_ROOM.yoru.gate);
 export const YORU = {
   start(g, k) {
-    const n = Math.max(1, here(g).length), l = YK.map((p) => at('yoru', p)), s0 = at('yoru', FD_ROOM.yoru.start), keys = [], f = at('yoru', FD_ROOM.yoru.foe), h = here(g)[rnd(k, n)] || g.people[0];
+    const n = Math.max(1, here(g).length), l = YK.map((p) => at('yoru', p)), s0 = at('yoru', FD_ROOM.yoru.start), keys = [], side = rnd(k, 2), h = here(g)[rnd(k, n)] || g.people[0];
     while (keys.length < n + 5) { const q = l.map((p) => [p, Math.min(9, dist(p, s0), ...keys.map((o) => dist(p, o))) + k.rng.next() * 3]).sort((a, b) => b[1] - a[1])[0][0]; l.splice(l.indexOf(q), 1); keys.push({ id: `k${keys.length}`, ...q, got: false }); }
-    g.st.yo = { who: h?.id, x: s0.x, y: s0.y, cool: 1500, apart: {}, k: keys, hit: 0, out: {}, first: 0, safe: {}, l: Array.from({ length: n > 3 ? 2 : 1 }, (_, i) => ({ id: `o${i}`, x: f.x + i * 7 - (n > 3 ? 3.5 : 0), y: f.y, d: 'left', st: 'walk', t: 0 })) };
+    g.st.yo = { who: h?.id, x: s0.x, y: s0.y, cool: 1500, apart: {}, k: keys, hit: 0, out: {}, first: 0, safe: {}, l: Array.from({ length: n > 3 ? 2 : 1 }, (_, i) => ({ id: `o${i}`, ...at('yoru', (side + i) % 2 ? [21, 2] : [2, 2]), d: (side + i) % 2 ? 'left' : 'right', st: 'walk', t: 0, hold: YO.hold, calm: YO.quiet - YO.hold })), quiet: YO.quiet }; // 鬼は 左右の おくから
     k.sfx('bell');
   },
   tick(g, dt, k) {
@@ -37,7 +37,7 @@ export const YORU = {
     let h = all.find((s) => s.id === o.who);
     if (!h && all.length) { h = near(all, o); o.who = h.id; o.cool = 1200; o.apart = {}; k.sfx('item'); k.say(`明かりは、${h.char.name}が持った！`, 2000); }
     if (h) { o.x = h.x; o.y = h.y; }
-    o.cool -= dt;
+    o.cool -= dt; o.quiet = Math.max(0, (o.quiet || 0) - dt);
     for (const p of ps) if (h && p !== h) { const d = dist(p, h); if (d > 1.5) o.apart[p.id] = 1; else if (d < 0.95 && o.apart[p.id] && o.cool <= 0) { o.who = p.id; o.apart = {}; o.cool = 1200; k.sfx('item'); k.pop(p.x, p.y - 1.9, '明かりを受け取った！', 1100); break; } }
     // 鍵（人が へったら、のこりも へらす）
     let left = o.k.filter((q) => !q.got); const most = Math.max(1, all.length) + 5;
@@ -51,14 +51,15 @@ export const YORU = {
       if (some && (!inn.length || o.first > 15000)) return Math.max(0.4, 1 - 0.2 * o.hit);
     }
     // 鬼: 見回る → 気づく → 追う（明かりを 渡されると、少しの 間 見うしなう）
-    const free = inRoom(k, FD_ROOM.yoru), foes = ps.filter((s) => !o.safe[s.id]), slow = st.t > YO.tired ? 0.7 : 1;
+    const free = inRoom(k, FD_ROOM.yoru), foes = o.quiet > 0 ? [] : ps.filter((s) => !o.safe[s.id]), slow = st.t > YO.tired ? 0.7 : 1;
     for (const m of o.l) {
-      m.t -= dt;
+      if (m.hold > 0) { m.hold -= dt; continue; }
+      m.t -= dt; m.calm = Math.max(0, (m.calm || 0) - dt);
       if (m.st === 'laugh' || m.st === 'lost') { if (m.t <= 0) { m.st = 'walk'; m.way = m.to = null; } continue; }
       if (m.st === 'walk' && m.t <= 0) {
         const see = near(foes.filter((s) => dist(s, m) < (s === h ? YO.see : YO.hear)), m);
         if (see) { m.st = 'see'; m.t = YO.wind; m.who = see.id; m.was = see === h; m.d = see.x > m.x ? 'right' : 'left'; k.sfx('warn'); k.pop(m.x, m.y - 2.6, '！', 800); continue; }
-        if (!m.to || dist(m, m.to) < 0.7) { const l = YW.map((p) => at('yoru', p)).filter((p) => dist(p, m) > 3); m.to = k.rng.next() < 0.5 && h ? near(l, h) : l[rnd(k, l.length)]; m.way = null; }
+        if (!m.to || dist(m, m.to) < 0.7) { const s0 = at('yoru', FD_ROOM.yoru.start), l = YW.map((p) => at('yoru', p)).filter((p) => dist(p, m) > 3 && (!m.calm || dist(p, s0) > 9)); m.to = !m.calm && k.rng.next() < 0.5 && h ? near(l, h) : l[rnd(k, l.length)]; m.way = null; }
       }
       if (m.st === 'see') { if (m.t <= 0) { m.st = 'run'; m.t = YO.chase; m.way = null; } continue; }
       let to = m.to, v = YO.walk;
@@ -70,7 +71,7 @@ export const YORU = {
       if (!m.way || dist(m, m.way) < 0.12 || (m.think = (m.think || 0) - dt) <= 0) { m.think = 500; m.way = d < 1.3 ? to : wayStep(k, m, to, FD_ROOM.yoru); }
       go(m, d < 1.3 ? to : m.way, v * slow * dt / 1000, free);
       const got = near(foes, m);
-      if (got && dist(got, m) < 0.85) { o.hit++; m.st = 'laugh'; m.t = YO.laugh; o.safe[got.id] = 5000; const n = got.char.name; if (got === h && all.length > 1) { h = near(all.filter((s) => s !== got), got); o.who = h.id; o.apart = {}; o.cool = 1200; } bonk(g, k, got, 1200); back(g, k, got); if (got === h) { o.x = got.x; o.y = got.y; } fail(g, k, `${n}がつかまった！`); if (st.ph !== 'play') return; }
+      if (got && dist(got, m) < 0.85) { o.hit++; m.st = 'laugh'; m.t = YO.laugh; for (const q of o.l) { q.calm = YO.laugh + YO.calm; if (q.st === 'walk') q.to = q.way = null; } o.safe[got.id] = 5000; const n = got.char.name; if (got === h && all.length > 1) { h = near(all.filter((s) => s !== got), got); o.who = h.id; o.apart = {}; o.cool = 1200; } bonk(g, k, got, 1200); back(g, k, got); if (got === h) { o.x = got.x; o.y = got.y; } fail(g, k, `${n}がつかまった！`); if (st.ph !== 'play') return; }
     }
   },
   hud(g, k, s) {
