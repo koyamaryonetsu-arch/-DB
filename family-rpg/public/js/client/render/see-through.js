@@ -17,7 +17,6 @@ export function shownPart(topH, cx, cy, foot = 0.8, tall = 0.9) {
   }
   return n / N;
 }
-export const SEE_UNDER = 0.5;
-// 人でも、高い 建物の すぐ 北で ほとんど かくれる 人（話し合いの 湖の 王さま 2人 … 四つ角の 塔の かげ）。話せる 人なので、宝箱と おなじ ように 見せる
+export const SEE_UNDER = 0.55; // 計算で ちょうど 半分の 物は、画面では 4分の1ほどしか 見えない（north の n_temple）
+// 宝箱の ほかに、同じ 仕組みで すかす 人: 高い 建物の すぐ 北で ほとんど かくれる、話せる 人だけ（話し合いの 湖の 王さま 2人 … 四つ角の 塔の かげ）
 export const SEE_NPC = new Set(['c13d_king_light', 'c13d_king_wind']);
-export const NPC_TALL = 1.3;

@@ -31,11 +31,11 @@ test('切れて いる 家族: うすく のこる・つながったら もと�
   assert.ok(!seen(at('p:1'), 0.4), '絵の 外がわ（すける 点）は 今までと おなじ さかい');
   assert.equal(at('p:1').material.opacity, 0.45);
   assert.equal(at('p:1').material.transparent, true);
-  assert.ok(at('p:1').renderOrder > 0 && at('p:2').renderOrder === 0, '足もとの 影の 後に かく');
+  assert.ok(at('p:1').renderOrder > 0 && !at('p:2').material.transparent, '足もとの 影の 後に かく');
   for (const k of ['p:2', 'me']) assert.deepEqual(look(at(k)), plain, k);
   at = draw(one('p:1', { alpha: 1, ghost: '#ffd66b' }));
   assert.deepEqual(look(at('p:1')), plain, 'つながったら もとどおり');
-  assert.equal(at('p:1').renderOrder, 0);
+  assert.equal(at('p:1').renderOrder, at('p:2').renderOrder);
   // しるしの ない うすい 絵（飛び立つ 鳥）は 今までの まま
   at = draw(one('sky:bird', { alpha: 0.6 }));
   assert.equal(at('sky:bird').material.alphaTest, 0.5);

@@ -1,5 +1,5 @@
 // フィールド（あるく・はなす・みる）
-import { SEE_NPC, NPC_TALL } from './render/see-through.js';
+import { SEE_NPC } from './render/see-through.js';
 import { drawFogSea2d } from './render/fog-sea.js';
 import { MAPS, isBlocked, effectiveTile, condOk, tileAt, onWater, slidesAt, bodyPoints, npcCovers, chokeAt } from '../shared/maps/index.js';
 import { T, TILE_INFO } from '../shared/tiles.js';
@@ -1765,12 +1765,12 @@ export class Field {
     const out = [];
     const m = this.map;
     const hasF = (f) => this.hasFlag(f);
-    // see … 手前の かべに かくれる 所を すかして 見せる（render/see-through.js）。今は さかさのピラミッドだけ（天じょうの 宝箱の ため）
+    // see … 手前の かべに かくれる 所を すかして 見せる（全部の 地図の 宝箱と、塔の かげの 王さま。render/see-through.js）
     for (const ch of m.chests) {
       if (!condOk(ch.show, hasF) || this.chestGone(ch)) continue;
-      out.push({ key: 'c:' + ch.id, canvas: chestCanvas3d(!!this.game.me?.chests?.[ch.id]), x: ch.x + 0.5, y: ch.y + 0.8, anchor: 1, shadowScale: 1.3, see: !!m.c9cPyr, ...paleOf(c9cChestAlpha(this, ch)) });
+      out.push({ key: 'c:' + ch.id, canvas: chestCanvas3d(!!this.game.me?.chests?.[ch.id]), x: ch.x + 0.5, y: ch.y + 0.8, anchor: 1, shadowScale: 1.3, see: true, ...paleOf(c9cChestAlpha(this, ch)) });
     }
-    for (const fc of this.fchests) out.push({ key: 'f:' + fc.id, canvas: chestCanvas3d(false), x: fc.x + 0.5, y: fc.y + 0.8, anchor: 1, shadowScale: 1.3 });
+    for (const fc of this.fchests) out.push({ key: 'f:' + fc.id, canvas: chestCanvas3d(false), x: fc.x + 0.5, y: fc.y + 0.8, anchor: 1, shadowScale: 1.3, see: true });
     // お店の かんばん（かべの まえに うかべる。なかに いる たてものの かんばんは かくす）
     const inside = this.r3d?.inside;
     (m.boards || []).forEach((b, i) => {
@@ -1803,7 +1803,7 @@ export class Field {
       const nc = paleNpc(this, n, s, npcSprite(this.moodOf(n), s.dir, frame));
       const hm = this.headOf(n);
       if (hm) out.push({ key: 'hm:' + n.id, canvas: headMark(hm), x: s.x, y: s.y, anchor: 0, shadow: false, lift: (n.lift || 0) + nc.height / (nc.res || 1) / TS - 0.1 + this.headBob() });
-      out.push({ key: 'n:' + n.id, canvas: nc, x: s.x, y: s.y, shadow: !n.deco && !n.noShadow && !['starstone', 'windstone', 'firestone'].includes(n.sprite), anchor: n.sprite.startsWith('mon:') ? 2 : undefined, ...(SEE_NPC.has(n.id) ? { see: true, seeTall: NPC_TALL } : {}), ...(n.scale ? { scale: n.scale } : {}), ...(n.lift ? { lift: n.lift } : {}), ...(n.sprite === 'c14dx_shade' ? LONG_3D() : {}) }); // n.scale … 大きい 人（2.5D だけ。第146回）
+      out.push({ key: 'n:' + n.id, canvas: nc, x: s.x, y: s.y, shadow: !n.deco && !n.noShadow && !['starstone', 'windstone', 'firestone'].includes(n.sprite), anchor: n.sprite.startsWith('mon:') ? 2 : undefined, see: SEE_NPC.has(n.id), ...(n.scale ? { scale: n.scale } : {}), ...(n.lift ? { lift: n.lift } : {}), ...(n.sprite === 'c14dx_shade' ? LONG_3D() : {}) }); // n.scale … 大きい 人（2.5D だけ。第146回）
     }
     for (const s of this.syms.values()) {
       if (!this.inSight(s.x, s.y)) continue;

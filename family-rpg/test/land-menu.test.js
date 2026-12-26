@@ -49,10 +49,13 @@ test('コマンドの 字は、窓の はばが 変わったら 合わせ直す�
   assert.match(m, /requestAnimationFrame\(\(\) => \{ if \(this\.menu\) this\.fitMain\(\); \}\)/);
 });
 
-test('装備の 画面の 顔: 等分に するのは 横持ちで 6人からの 時だけ（ほかは 前の ますめ）', () => {
-  const g = src('js/client/ui/gear-screen.js');
-  assert.match(g, /if \(faces\.length > 5 && matchMedia\(LOW\)\.matches\)/);
-  assert.match(g, /else spread\(faces, Math\.max\(ps\.length, land \? 5 : 7\)\);/);
+test('装備の 画面の 顔: いつも 等分（ますめだと 細い 所で 名前が となりと 重なった）・名前は 1人ぶんの はばを こえない・字は 10px より 小さく しない', () => {
+  const g = src('js/client/ui/gear-screen.js'), c = src('js/client/ui/gear-css.js');
+  assert.match(g, /const cell = 100 \/ Math\.max\(ps\.length, land \? 5 : 7\);/, '少ない 人数の 時の ならびは 前と 同じ（左から）');
+  assert.doesNotMatch(g, /spread\(faces/);
+  assert.match(c, /\.gs-face \.l2 \{ width: 100%; \}/);
+  assert.match(c, /\.gs-face \.fn \{ width: min\(100%, calc\(var\(--fz\) \* 4 \+ 1px\)\);[^}]*max-height: 3\.45em/, 'せまい 時は 3行まで');
+  assert.equal((c.match(/--fz: clamp\(10px,/g) || []).length, 2);
 });
 
 // ───── 家族ダンジョン（横持ち） ─────

@@ -63,6 +63,7 @@ const BACK = new THREE.Vector3(0, SIN, COS); // みている ところ → カ�
 const FOV = 35;
 const WATER_Y = -0.32;
 const WALL_H = 1.25;
+const BLEND_IN_OPAQUE = 5; // THREE.CustomBlending（ふつうの まぜ方。transparent に しないので、人より 先に かける）
 const PULL = 0.8; // たてた え を カメラの ほうへ ちかづける（かべに めりこまない ように）
 
 const FLOOR = 1, WATER = 2, BLOCK = 3;
@@ -1200,9 +1201,10 @@ export class Field3D {
         mat.needsUpdate = true;
       }
       mat.opacity = alpha;
+      if (!e.faint) sp.renderOrder = e.see || alpha < 1 ? 0 : 2; // すけて 見える 宝箱（1）の 上に、手前の 人を かく
       // うすい 絵（切れて いる 家族・向こうが 見える 相棒など。field.js の paleOf・2D と おなじ こさ）: 0.5 より うすい 絵は alphaTest で まるごと 消えるので、その 絵だけ さかいを 下げる（第158回）
       const cutA = e.faint ? 0.5 * alpha : 0.5;
-      if (mat.alphaTest !== cutA) { mat.alphaTest = cutA; mat.depthWrite = !e.faint; sp.renderOrder = e.faint ? 1 : 0; } // renderOrder … 足もとの 影を 絵の 上に かさねない
+      if (mat.alphaTest !== cutA) { mat.alphaTest = cutA; mat.depthWrite = !e.faint; if (e.faint) sp.renderOrder = 1; } // renderOrder … 足もとの 影を 絵の 上に かさねない
       const k = e.scale || 1;
       // こまかい え（res 4 など）も 見た目の 大きさは おなじ
       const lw = canvas.width / (canvas.res || 1), lh = canvas.height / (canvas.res || 1);
@@ -1242,8 +1244,8 @@ export class Field3D {
         used.add(vk);
         let vs = this.sprites.get(vk);
         if (!vs) {
-          vs = new THREE.Sprite(new THREE.SpriteMaterial({ alphaTest: 0.15, transparent: true, depthWrite: false, depthFunc: GREATER_DEPTH, fog: false }));
-          vs.renderOrder = 9;
+          vs = new THREE.Sprite(new THREE.SpriteMaterial({ alphaTest: 0.15, transparent: false, blending: BLEND_IN_OPAQUE, depthWrite: false, depthFunc: GREATER_DEPTH, fog: true })); // fog … 暗い 洞窟・かすみの 遠くでは、もとの 絵と 同じに 見えなく する
+          vs.renderOrder = 1; // 地形の 後・人（2）の 前 ＝ 手前に 立つ 人の 上には 出さない
           this.sprites.set(vk, vs);
           this.scene.add(vs);
         }
@@ -1264,8 +1266,9 @@ export class Field3D {
   behindWall(e) {
     if (!this.topH) return false;
     if (this.seeOf !== this.topH) { this.seeOf = this.topH; this.seeMemo = new Map(); }
-    let v = this.seeMemo.get(e.key);
-    if (v === undefined) { v = shownPart(this.topH, Math.floor(e.x), Math.floor(e.y), 0.8, e.seeTall) < SEE_UNDER; this.seeMemo.set(e.key, v); }
+    const k = Math.floor(e.y) * 4096 + Math.floor(e.x);
+    let v = this.seeMemo.get(k);
+    if (v === undefined) { v = shownPart(this.topH, Math.floor(e.x), Math.floor(e.y)) < SEE_UNDER; this.seeMemo.set(k, v); }
     return v;
   }
 

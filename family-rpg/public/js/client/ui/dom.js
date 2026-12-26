@@ -948,7 +948,7 @@ export function askText(input, { title, placeholder = '', max = 40, initial = ''
 export const CONFIRM_Z = 20;
 // 返す 約束の close() … 外から とじる（戦いが 始まった など。いいえ と 同じ。第141回）
 export function confirmBox(input, text, yes = 'はい', no = 'いいえ', sound) {
-  let close = () => {};
+  let close = () => {}, shown = () => false;
   const asked = new Promise((resolve) => {
     const ui = document.getElementById('ui');
     const back = el('div', { class: 'modal-back', style: { zIndex: CONFIRM_Z }, onclick: () => finish(false) });
@@ -969,8 +969,10 @@ export function confirmBox(input, text, yes = 'はい', no = 'いいえ', sound)
     ui.append(back, box);
     menu.focus();
     close = () => finish(false);
+    shown = () => box.isConnected;
   });
   asked.close = () => close();
+  asked.shown = () => shown(); // つなぎ直しなどで 画面ごと 消えて いないか
   return asked;
 }
 

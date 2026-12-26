@@ -27,7 +27,6 @@ import { gotRank } from '../../shared/got-order.js';
 import { sortGearList, SORT_NAMES, LOOK_SORTS } from '../../shared/gear-sort.js';
 import { shapeSource } from '../../shared/gear-r88.js';
 import { shownEquip, lookChoices, LOOK_SLOTS, LOOK_NONE } from '../../shared/look-equip.js';
-import { LOW } from './land-css.js';
 
 const GEAR_ORDER = ['got', 'power', 'rare', 'type'];
 // 画面の ならび（左上から 右下へ。十字キーの 左右の じゅん）
@@ -394,9 +393,9 @@ function gearMain(menu, host, who0, at, old) {
       spread(items.filter((x) => x.cls === 'gs-btn'), btns.length);
       const faces = items.filter((x) => x.cls?.startsWith('gs-face'));
       s.root.style.setProperty('--fn', Math.max(faces.length, 7)); // 顔の 下の 名前の 大きさ（gear-css.js の --fz）
-      // スマホの 横持ちで 6人から: ますめだと 細い 所と 太い 所が できて 名前が 重なる → おなじ はばに 分ける
-      if (faces.length > 5 && matchMedia(LOW).matches) faces.forEach((it, i) => { it.style = { gridColumn: '14 / -1', justifySelf: 'start', width: `${100 / faces.length}%`, marginLeft: `${(100 * i) / faces.length}%` }; });
-      else spread(faces, Math.max(ps.length, land ? 5 : 7));
+      // ますめだと 細い 所と 太い 所が できて 名前が となりと 重なる → おなじ はばに 分ける（--fw … 1人ぶんの はばの 上限。gear-css.js）
+      const cell = 100 / Math.max(ps.length, land ? 5 : 7);
+      faces.forEach((it, i) => { it.style = { gridColumn: land ? '14 / -1' : '1 / -1', justifySelf: 'start', width: `min(${cell}%, var(--fw))`, marginLeft: `calc(${cell * (i + 0.5)}% - min(${cell}%, var(--fw)) / 2)` }; });
       const st = computeStats(c);
       const stats = el('div', { class: 'gs-stats' }, ...STAT_ROWS.map(([k, n]) => el('span', { class: 'st' }, el('span', { class: 'k', text: n }), el('b', { text: String(st[k]) }))));
       const note = el('div', { class: 'gs-note', 'data-preview': '' });

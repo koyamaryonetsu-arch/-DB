@@ -96,12 +96,15 @@ const CSS = `
 .gs .menu .item.gs-btn { grid-row: 7; } .gs .menu .item.gs-btn .l { display: flex; align-items: center; justify-content: center; text-align: center; min-height: 44px; line-height: 1.2; padding: 0.15em 0.3em; border: 1px solid rgba(255, 255, 255, 0.5); border-radius: 6px; background: #171c50; color: #fff; font-size: 0.9em; }
 .gs .menu .item.gs-btn.dis .l { opacity: 0.4; }
 .gs.look .menu .item.gs-btn { grid-column: 1 / -1; }
-.gs .menu .item.gs-face { grid-row: 8; align-self: start; justify-self: center; } .gs .menu .item.gs-face .l { display: flex; flex-direction: column; align-items: center; width: 44px; height: auto; color: #d6d8f4; }
-.gs-face img { display: block; margin: 0 auto; width: 38px; height: 38px; object-fit: contain; border: 1px solid rgba(255, 255, 255, 0.35); border-radius: 6px; background: #131843; }
+.gs .menu .item.gs-face { grid-row: 8; align-self: start; } .gs .menu .item.gs-face .l { display: flex; flex-direction: column; align-items: center; width: 100%; height: auto; color: #d6d8f4; }
+.gs-face img { display: block; margin: 0 auto; width: 38px; height: 38px; max-width: 100%; object-fit: contain; border: 1px solid rgba(255, 255, 255, 0.35); border-radius: 6px; background: #131843; }
 .gs-face.now img { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); } .gs .menu .item.gs-face.now .l { color: var(--accent); }
-/* 名前（8文字まで）: 1行に 4文字・長い 名前は 2行（点々に しない）。--fz … ならぶ 人数（--fn。gear-screen.js）で、4文字が 1人ぶんの はばに 入る 大きさ */
-.gs { --fz: clamp(10px, calc((100vw - 32px) / 4 / var(--fn, 7) - 0.5px), 13px); }
-.gs-face .fn { width: calc(var(--fz) * 4 + 1px); min-width: calc(var(--fz) * 4 + 1px); margin-top: 1px; font-size: var(--fz); line-height: 1.15; text-align: center; white-space: normal; line-break: anywhere; word-break: break-all; max-height: 2.3em; overflow: hidden; }
+/* 名前（8文字まで）: 1行に 4文字・長い 名前は 2行（点々に しない）。--fz … ならぶ 人数（--fn。gear-screen.js）で、4文字が 1人ぶんの はばに 入る 大きさ。
+   10px でも 入らない せまい 所（横持ちで 8人 など）は、字を 小さく しないで 1行 3文字・3行まで。--fw … 1人ぶんの はばの 上限 */
+.gs { --fz: clamp(10px, calc((100vw - 32px) / 4 / var(--fn, 7) - 0.5px), 13px); --fw: max(44px, calc(var(--fz) * 4 + 1px)); }
+.gs-face .l2 { width: 100%; }
+@media (orientation: portrait) and (max-width: 340px) { body.big-text .gs-face img { height: 27px; } } /* いちばん 小さい スマホの 文字「大」: 顔を 低くして、名前の 見える 所を ふやす */
+.gs-face .fn { width: min(100%, calc(var(--fz) * 4 + 1px)); margin: 1px auto 0; font-size: var(--fz); line-height: 1.15; text-align: center; white-space: normal; line-break: anywhere; word-break: break-all; text-wrap: balance; max-height: 3.45em; overflow: hidden; }
 .gs-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2px 8px; font-size: 0.92em; line-height: 1.5; font-variant-numeric: tabular-nums; }
 body.big-text .gs-stats { grid-template-columns: repeat(auto-fit, minmax(6.2em, 1fr)); }
 .gs-stats .st { display: flex; align-items: baseline; gap: 0.5em; min-width: 0; white-space: nowrap; border-bottom: 1px solid rgba(255, 255, 255, 0.14); }
@@ -169,7 +172,7 @@ body.big-text .gs-stats { grid-template-columns: repeat(auto-fit, minmax(6.2em, 
   .gs .menu .item.gs-slot { width: 100px; --tw: 84px; }
   .gs-pick { grid-template-rows: auto clamp(212px, 20vh, 236px) auto minmax(0, 1fr) auto auto; } .gp-pair .gt-out { height: 122px; --tw: 84px; }
   .gs .menu.gp-grid { grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); } .gs .menu.gp-grid .item { height: calc(1.9em + 84px); contain-intrinsic-size: 96px 120px; }
-  .gs-face img { width: 46px; height: 46px; } .gs .menu .item.gs-face .l { width: 60px; } .gs { --fz: 14px; }
+  .gs-face img { width: 46px; height: 46px; } .gs { --fz: 14px; --fw: 60px; }
 }
 @media (orientation: landscape) and (min-width: 900px) and (min-height: 600px) {
   .gs-main .gs-stage { --u: 1.5; --gy: 70%; } .gs-pick .gs-stage { --u: 1.25; --gy: 72%; }

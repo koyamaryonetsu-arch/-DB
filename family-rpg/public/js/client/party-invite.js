@@ -1,6 +1,7 @@
 // パーティーの さそいの 窓（game.js の 'invite'。家族ダンジョンの 鐘は fd-invite.js）
 //   ・話・選択・場面・戦い・メニュー・お店の とちゅうでは 出さない。何分 かかっても 待って、終わってから 出す（さそいは なくならない）
 //   ・出て いる 間に 場面や 戦いが 始まったら いったん しまって、終わってから もう 一度 出す
+//   ・つなぎ直しなどで 窓が 画面ごと 消えた 時も、もう 一度 出す（消えた 窓の 答えを 待ち続けない）
 //   ・窓は 1つずつ。同じ 人から 何回 来ても 1つ・ちがう 人からは、じゅんばんに
 //   ・キャラを えらびなおしたら（しばらく 冒険の 外）、のこりは わすれる（つなぎ直しの 時は サーバーが もう 一度 送って くる）
 const AWAY = 60000;
@@ -27,7 +28,7 @@ export async function partyInvite(game, m, wait, confirmBox, now = () => perform
       const box = confirmBox(game.input, `${a.from}からパーティーのおさそいが来た！\n一緒に冒険する？\n（${a.from}のストーリーを手伝うよ。自分のストーリーは進まないけど、レベルやお金はもらえる）`, '入る！', '今はいい', (x) => game.audio.sfx(x));
       let ok = null, cut = false;
       box.then((v) => { ok = v; });
-      while (ok === null && !cut) { await wait(120); if (ok === null) cut = !quiet(); }
+      while (ok === null && !cut) { await wait(120); if (ok === null) cut = !quiet() || !game.input.busy || box.shown?.() === false; }
       if (cut) { box.close(); await box; continue; }
       list.shift();
       game.net.send({ t: 'party', action: ok ? 'accept' : 'decline', sid: a.sid });
