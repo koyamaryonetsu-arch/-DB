@@ -15,7 +15,7 @@ body.famact-over #touch,body.famact-over #famact .fb,body.famact-over #famact .o
 #famact .gover .tip{color:#cfd6ff;font-size:14px;text-wrap:balance;margin:min(2.4vh,14px) 14px 0;max-width:520px}#famact .gover .tip span,#famact .gover .who span{display:inline-block}
 #famact .gover .pick{display:flex;gap:14px;margin-top:min(4vh,26px);flex-wrap:wrap;justify-content:center}
 #famact .gover button{position:static;min-width:150px;padding:13px 18px;font-size:18px;font-weight:bold;border-radius:14px}
-#famact .gover button.re{background:rgba(226,96,24,.95)}#famact .gover button.sel{outline:3px solid #ffe45c;outline-offset:3px}
+#famact .gover button.re{background:rgba(226,96,24,.95)}
 #famact .gover .who{font-size:13px;color:#d8d0e8;margin-top:10px;min-height:1.3em}
 @media (max-height:430px){#famact .gover h2{font-size:42px}#famact .gover .way{margin-top:16px}#famact .gover button{padding:9px 18px}}
 `;

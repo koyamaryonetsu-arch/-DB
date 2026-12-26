@@ -1,4 +1,5 @@
 // お店・やどや・きょうかい・転職・酒場・でんごんばん・メニュー操作
+import { leftOf, useUp } from './fd-practice.js'; // 家族ダンジョンの 練習
 import { clearWake } from './wake.js';
 import { clearTrapPoison } from '../trap-poison.js';
 import { markNewsRead } from '../data/news.js';
@@ -137,6 +138,9 @@ function churchInfo(world, s) {
 
 function refChar(world, s, ref) {
   if (!ref || ref === 'self') return s.char;
+  // 家族ダンジョンの 練習（終わると HP・道具が もどる）: いっしょに 練習して いる 人どうし だけ
+  const q = ref.startsWith('sid:') && world.sessions.get(ref.slice(4));
+  if (s.prac ? !q?.prac : q?.prac) return null;
   if (ref.startsWith('sid:')) {
     const p = partyOf(world, s);
     const sid = ref.slice(4);
@@ -186,6 +190,7 @@ function syncFavs(world, who) {
 
 // お店などの そうさ
 export function serviceAction(world, s, msg) {
+  if (s.prac && msg.kind !== 'phantomBook') return world.send(s, { t: 'svcRes', ok: false, text: '練習中はできない。\n（広間へ出るとできる）' }); // 家族ダンジョンの 練習: 店・交換・預かり所・教会 など、売り買いの 道は 全部
   const c = s.char;
   // へんじより さきに 新しい じょうたいを おくる（がめんの ゴールドや 装備が すぐ かわるように）
   const reply = (ok, text, extra = {}) => {
@@ -542,7 +547,7 @@ export function menuAction(world, s, msg) {
     case 'useItem': {
       const it = ITEMS[msg.id];
       if (!it || it.type !== 'use' || !it.field) return reply(false, '今は使えない');
-      if (itemCount(c, msg.id) < 1) return reply(false, '持っていない');
+      if (leftOf(s, msg.id) < 1) return reply(false, '持っていない');
       const eff = it.effect;
       // 聖水・魔物よせの笛（あとから 使った ほうが 効く。world/field27.js）
       if (eff.type === 'repel' || eff.type === 'lure') return useAuraItem(world, s, msg.id, reply);
@@ -584,7 +589,7 @@ export function menuAction(world, s, msg) {
       if (PRIZE_USE.has(eff.type)) return usePrizeItem(world, s, msg.id, target, reply);
       const r = applyFieldEffect(world, c, target, eff);
       if (!r.ok) return reply(false, r.text);
-      removeItem(c, msg.id, 1);
+      if (s.prac) useUp(s, msg.id); else removeItem(c, msg.id, 1); // 練習: 道具は へらない（回復だけ 使える。種 などは pracMenuNo が ことわる）
       return reply(true, `${c.name}は${it.name}を使った！\n${r.text}`);
     }
     // 第6章: 時の砂時計（大事な物。メニューの「道具」から）
@@ -619,6 +624,7 @@ export function menuAction(world, s, msg) {
     case 'cast': {
       const caster = ownChar(s, msg.who);
       if (!caster) return reply(false, '');
+      if (s.prac && caster !== c) return reply(false, '仲間たちは、広間で待っている。');
       if (caster.hp <= 0) return reply(false, `${caster.name}は死んでいる…`);
       const held = holdOf(world, partyOf(world, s)); // 石の 上で 待って いる 仲間は ここに いない
       if (held && s.char.hold?.who === held.who && msg.who === held.who) return reply(false, `${caster.name}は、${held.def.place}で待っている。`);
@@ -829,8 +835,8 @@ function fullHealBySpells(world, s) {
   // 呪文が ふうじられた 場所では 回復の 特技だけ（呪文は つかわない）
   const sealed = !!MAPS[s.map]?.noSpells;
   const p = partyOf(world, s);
-  const casters = [s.char, ...(p?.supports || []).filter((x) => x.owner === s.char.id && x.kind !== 'family').map((x) => x.char),
-    ...wagonHealEntries(world, s, true).map((e) => e.char)].filter((ch) => ch.hp > 0);
+  const casters = [s.char, ...(s.prac ? [] : [...(p?.supports || []).filter((x) => x.owner === s.char.id && x.kind !== 'family').map((x) => x.char),
+    ...wagonHealEntries(world, s, true).map((e) => e.char)])].filter((ch) => ch.hp > 0);
   const count = new Map(); // 「名前|呪文」→ 回数
   const mpUsed = new Map();
   let any = false;
@@ -897,13 +903,13 @@ function fullHealByItems(world, s) {
     const tgt = hurt[0];
     const need = lack(tgt.ch);
     // たりる 中で いちばん 小さい 薬。たりなければ いちばん 大きい 薬
-    const heals = c.items.filter((e) => e.n > 0 && ITEMS[e.id]?.type === 'use' && ITEMS[e.id].field && ITEMS[e.id].effect?.type === 'heal' && ITEMS[e.id].target === 'ally')
+    const heals = c.items.filter((e) => leftOf(s, e.id) > 0 && ITEMS[e.id]?.type === 'use' && ITEMS[e.id].field && ITEMS[e.id].effect?.type === 'heal' && ITEMS[e.id].target === 'ally')
       .map((e) => ({ id: e.id, amt: expectedHeal(c, ITEMS[e.id].effect) }));
     if (!heals.length) break;
     const enough = heals.filter((h) => h.amt >= need).sort((a, b) => a.amt - b.amt);
     const pick = enough[0] || heals.sort((a, b) => b.amt - a.amt)[0];
     if (!applyFieldEffect(world, c, tgt.ch, ITEMS[pick.id].effect).ok) break;
-    removeItem(c, pick.id, 1);
+    if (s.prac) useUp(s, pick.id); else removeItem(c, pick.id, 1);
     any = true;
     count.set(pick.id, (count.get(pick.id) || 0) + 1);
   }

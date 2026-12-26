@@ -1,7 +1,7 @@
 // 横から見る 冒険の つづき: 新しい 敵と しかけ・1人〜5人と ★1〜3の 通し・本当に 回線が 切れる・サーバーの 再起動・前の セーブ
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { levelOf, BOMB, CRUM, FOES, HEARTS, SIDE_MAPS } from '../public/js/shared/data/famact.js';
+import { levelOf, BOMB, CRUM, FOES, heartsOf, SIDE_MAPS } from '../public/js/shared/data/famact.js';
 import { newBody, stepBody, blocked, bombsOf, crumAt, moverAt, rockAt, foePos } from '../public/js/shared/famact-phys.js';
 import { startFdRun } from '../public/js/shared/world/family-dungeon.js';
 import { FD_IN, FD_OUT } from '../public/js/shared/maps/family-dungeon.js';
@@ -58,7 +58,7 @@ test('リーダーの 回線が 切れても 続き、つなぎ直すと 先頭�
     if (!cutB && p.run.st?.ph === 'boss' && p.run.st.boss?.hp < p.run.st.boss?.max * 0.8) { cutLine(p, 1); cutB = k; }
     if (cutB && !backB && k === cutB + 300) { await comeBack(p, 1, { up: 60, down: 60, skill: 0.9 }); backB = k; }
   } });
-  assert.ok(r.ok, JSON.stringify(r.marks)); assert.ok(back && gap !== null && gap < 12, `はなれ ${gap}`); assert.ok(hp > 0 && hp <= HEARTS);
+  assert.ok(r.ok, JSON.stringify(r.marks)); assert.ok(back && gap !== null && gap < 12, `はなれ ${gap}`); assert.ok(hp > 0 && hp <= heartsOf(1));
   assert.ok(cutB && backB, 'ボスの 間にも 切った');
 });
 test('全員 切れて、サーバーも 新しく なった 後は、門の 広間（旗が 閉じて いる 間は 町の 入口）から（セーブは そのまま）', async () => {

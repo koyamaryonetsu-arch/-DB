@@ -11,9 +11,13 @@ import { MICHI, KUZURE, FUTA } from './qv-scenes-fd-storm.js';
 import { FD_ROOM } from '../maps/family-dungeon.js';
 import { newRunner, ringOf } from '../fd-chase.js';
 import { FD_GAMES } from '../data/story-fd.js';
-import { fdRunOf, fdInside, putAt, seatOf, endFd, healAll, leaveFd } from './family-dungeon.js';
+import { fdRunOf, fdInside, putAt, seatOf, endFd, healAll, leaveFd, pracOver } from './family-dungeon.js';
 import { startFixedBattle } from './battles.js';
 import { setupFd } from '../battle-fd.js';
+
+// 1人の 時（練習・ほかの 人が 切れて いる 時）の 文。2人より 多い 時の 文を、ここで 読みかえる（遊びの 中みは 同じ）
+const SOLO = [['2人ではさんで、さわろう！', '追い詰めて、さわろう！'], ['1人1つ、光る印に乗ろう！', '光る印に乗ろう！'], ['みんなで、同じ絵に乗ろう！', '正しい絵に乗ろう！'], ['みんなで答えよう', '答えよう'], ['みんなで押せ！', '押せ！'], ['二手に分かれて、両方つかまえろ！', '続けて、両方つかまえろ！']];
+const solo = (v) => (typeof v === 'string' ? SOLO.reduce((t, [a, b]) => t.replace(a, b), v) : v);
 
 // 囲む 人数: 2〜3人 … 2人・4〜5人 … 3人。ずっと にげられて いると 1人ずつ へる
 export const needOf = (n, tire = 0) => Math.max(1, Math.min(n, n >= 4 ? 3 : 2) - (tire > 0.6 && n >= 4 ? 1 : 0));
@@ -30,6 +34,7 @@ FD_GAMES.chase = {
     run.st = newSt(run.star, l); for (const m of list) this.join(world, run, m);
   },
   join(world, run, s) { putAt(world, s, mapsOf(run.star)[run.slot], FD_ROOM[run.st.room], seatOf(run, s)); },
+  owed: (world, run) => (run.st.ph === 'won' ? { ms: world.now() - run.t0 } : null), // さいごの 戦いに 勝って、終わりの 部屋を 待って いる 間
 };
 function toRoom(g, k, room) {
   const st = g.st;
@@ -86,7 +91,7 @@ function openFight(g, k) {
   st.ph = 'fight'; st.t = 0; st.gap = 0;
   let bt = null;
   const no = (st.fightNo = (st.fightNo || 0) + 1), last = st.last;
-  startFixedBattle(w, list[0], list, fdEnc(fdRun(g)?.star || 1, last), { setup: (b) => { bt = b; setupFd(b, { weak: weakMs(st), flee: !last, left: st.left }); } })
+  startFixedBattle(w, list[0], list, fdEnc(fdRun(g)?.star || 1, last), { prac: !!fdRun(g)?.prac, setup: (b) => { bt = b; setupFd(b, { weak: weakMs(st), flee: !last, left: st.left }); } })
     .then((res) => { if (st.ph === 'fight' && st.fightNo === no) after(g, w, res, bt); });
 }
 const fdRun = (g) => fdRunOf(g.k.world, g.os);
@@ -104,7 +109,7 @@ function after(g, world, res, bt) {
 const reading = (g) => here(g).some((s) => s.battleId || (s.reading && s.invuln > 0));
 const BOSS = {
   // ハートが なくなった（★4から）: みんな 広間へ
-  over(g, dt, k) { if (g.st.t < 3000 || (reading(g) && g.st.t < 9000)) return; for (const s of fdInside(k.world, fdRun(g) || { ids: new Set() })) leaveFd(k.world, s, 'ハートがなくなった…\n扉から、もう一度挑戦できる'); g.dead = true; },
+  over(g, dt, k) { if (g.st.t < 3000 || (reading(g) && g.st.t < 9000)) return; const run = fdRun(g); if (run?.prac) { pracOver(k.world, run, 'ハートがなくなった…'); g.dead = true; return; } for (const s of fdInside(k.world, fdRun(g) || { ids: new Set() })) leaveFd(k.world, s, 'ハートがなくなった…\n扉から、もう一度挑戦できる'); g.dead = true; },
   fled(g, dt, k) { if (reading(g) && g.st.t < 9000) return; openChase(g, k); k.say('にげた！　もう一度、追いかけよう！', 3000); },
   again(g, dt, k) { if (reading(g) && g.st.t < 15000) return; toRoom(g, k, LORD[g.st.star]?.[1] || 'boss'); openChase(g, k); k.say('みんな元気になった！\n続きから、もう一度！', 3200); },
   won(g, dt, k) { if (reading(g) && g.st.t < 15000) return; const run = fdRun(g); if (run) endFd(k.world, run); },
@@ -156,7 +161,8 @@ const D = {
   hud(g, k, s) {
     const st = g.st;
     const hp = st.life === undefined ? {} : { hp: [st.life, FD_LIFE[st.star]] };
-    return { ...hp, ...this.line(g, k, s) };
+    const l = this.line(g, k, s);
+    return { ...hp, ...l, ...(here(g).length < 2 ? { ...(l.t ? { t: solo(l.t) } : {}), ...(l.s ? { s: solo(l.s) } : {}) } : {}) };
   },
   line(g, k, s) {
     const st = g.st;

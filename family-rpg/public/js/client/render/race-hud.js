@@ -51,7 +51,7 @@ export class RaceHud {
     for (const k of ['rk', 'bs', 'tm', 'pr', 'bd', 'sp', 'sk', 'msg', 'ct', 'st', 'gg', 'pad', 'wt']) this[k] = this.q(`.${k}`);
     this.B = Object.fromEntries(['L', 'R', 'B', 'S'].map((k) => [k, this.q(`.bt.${k}`)])); el.classList.toggle('lefty', /left|oneL/.test(document.body.dataset.hand || ''));
     // 指ごとに、どの ボタンの 上に いるか（すべらせても・ボタンの すきまや 少し 外でも きく）
-    this.touch = (e) => { if (this.g.st?.ph !== 'race' || e.target?.closest?.('.out,.ask')) return; if (this.g.game.input.stack.length || !this.g.st.r) { this.set({}); return; } e.preventDefault(); const on = {}; for (const t of e.touches) { const k = this.at(t.clientX, t.clientY); if (k) on[k] = true; } this.set(on); };
+    this.touch = (e) => { this.g.padUse = false; if (this.g.st?.ph !== 'race' || e.target?.closest?.('.out,.ask')) return; if (this.g.game.input.stack.length || !this.g.st.r) { this.set({}); return; } e.preventDefault(); const on = {}; for (const t of e.touches) { const k = this.at(t.clientX, t.clientY); if (k) on[k] = true; } this.set(on); };
     for (const k of ['touchstart', 'touchmove', 'touchend', 'touchcancel']) document.addEventListener(k, this.touch, { passive: false });
     this.q('.out').addEventListener('click', () => g.ui.ask());
   }
@@ -67,7 +67,7 @@ export class RaceHud {
   skill(S) { this.sk.textContent = S.name; this.sk.style.background = `linear-gradient(90deg,transparent,${HUES[S.hue][2]} 18%,${HUES[S.hue][1]} 82%,transparent)`; this.sk.style.opacity = 1; this.skAt = performance.now(); }
   update(g, now) {
     const s = g.st, live = s.ph === 'race' && s.T, look = live && !s.r; this.c('live', this.el, 'idle', !live); if (!live) return;
-    const r = g.eye(), T = s.T, t = g.srv(), touch = g.game.input.touch !== false && !g.pad() && matchMedia('(pointer: coarse)').matches || g.game.input.touch === true;
+    const r = g.eye(), T = s.T, t = g.srv(), touch = g.game.input.touch !== false && !g.pad() && matchMedia('(pointer: coarse)').matches || g.game.input.touch === true && !g.padUse;
     this.h('pad', this.pad, !touch || !!s.done || look); this.h('gg', this.gg, touch || !!s.done || look); this.h('sp', this.sp, !!s.done || look);
     this.h('wt', this.wt, !look); if (look) { const k = s.watch?.name || ''; if (this.v.wt !== k) { this.v.wt = k; this.wt.innerHTML = '次のレースから走れる<small></small>'; this.wt.lastChild.textContent = k ? `${k}の走りを見ています` : ''; } }
     this.h('rk', this.rk, !!s.boss || look); this.h('bs', this.bs, !s.boss);
@@ -82,7 +82,7 @@ export class RaceHud {
     this.h('bend', this.bd, !bend || look); if (bend && s.r) { this.c('bl', this.bd, 'left', bend < 0); this.c('bside', this.bd, 'side', !!s.boss && s.boss.s > r.s - 3 && s.boss.s - r.s < 75); const hard = Math.abs(bend) > 0.0165; this.c('bh', this.bd, 'hard', hard); this.h('b3', this.bd.lastChild, !hard); if (now - (this.blAt || 0) > 90) { this.blAt = now; [...this.bd.children].forEach((b, i) => { b.style.opacity = 0.5 + 0.5 * Math.max(0, Math.sin(now / 160 - i)); }); } }
     if (look) { this.t('ct', this.ct.querySelector('b'), ''); if (this.m && now - this.m.at > 1500) { this.m = null; this.msg.style.opacity = 0; } return; }
     // 技
-    const S = s.my.form, G = Math.floor(r.gauge * 50) * 2; if (this.v.sn !== S.name) { this.v.sn = S.name; for (const e of [this.B.S, this.gg]) { e.style.setProperty('--c', HUES[S.hue][1]); e.style.setProperty('--d', HUES[S.hue][2]); } this.B.S.querySelector('small').textContent = S.name.length > 8 ? '' : S.name; this.gg.innerHTML = '<span></span><div><u></u></div>'; this.gg.firstChild.textContent = `Z　${S.name}　　X　ブレーキ`; }
+    const S = s.my.form, G = Math.floor(r.gauge * 50) * 2; const P = !!g.game.input.pad?.on; if (this.v.sn !== S.name || this.v.po !== P) { this.v.sn = S.name; this.v.po = P; this.v.g = null; for (const e of [this.B.S, this.gg]) { e.style.setProperty('--c', HUES[S.hue][1]); e.style.setProperty('--d', HUES[S.hue][2]); } this.B.S.querySelector('small').textContent = S.name.length > 8 ? '' : S.name; this.gg.innerHTML = '<span></span><div><u></u></div>'; this.gg.firstChild.textContent = P ? `A　${S.name}　　B　ブレーキ` : `Z　${S.name}　　X　ブレーキ`; }
     if (this.v.g !== G) { this.v.g = G; this.B.S.style.setProperty('--g', G); this.B.S.classList.toggle('full', G >= 100); this.gg.querySelector('u').style.width = `${G}%`; }
     // 今 かかって いる 物
     const st = [r.guard && ['守りの光', '#fff3a6', r.guard], r.slow && ['足止め', '#b678ff', r.slow], r.cheer && ['鼓舞', '#ffcf3d', r.cheer], r.ram && ['突進', '#ff8a2e', r.ram]].filter(Boolean), sk = st.map((q) => q[0] + Math.ceil(q[2])).join(); if (this.v.st !== sk) { this.v.st = sk; this.st.innerHTML = st.map((q) => `<span style="--c:${q[1]}">${q[0]} ${Math.ceil(q[2])}</span>`).join(''); }

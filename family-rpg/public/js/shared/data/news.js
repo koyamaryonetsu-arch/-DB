@@ -10,6 +10,34 @@ import { FAMILY_DUNGEON_OPEN, fdOf, starsOf } from './family-dungeon.js';
 import { PART5_C16A_OPEN } from '../maps/c16a-flags.js';
 
 export const NEWS = [
+  // 横から見る 冒険: 攻撃は 5回で ひと区切り・ハートは 人数ごと（data/famact.js の COMBO5・HEARTS_N）
+  ...(FAMILY_DUNGEON_OPEN ? [{
+      id: 'side-combo',
+      date: '2026-12-26',
+      title: '竜のとりで、攻撃とハート',
+      text: '2つ目の扉「竜のとりで」の攻撃は、続けて5回までになりました。5回目は強い締めの一振りで、その後に少し間が空きます。押し続けて止まったら、一度離して押し直してください。\n人数が少ないほど、ハートが多くなりました。1人は6つ、2人と3人は4つ、4人と5人は3つです。',
+  }] : []),
+  // レースの コントローラー（client/race-ui.js）
+  ...(FAMILY_DUNGEON_OPEN && fdOf('race').ready ? [{
+      id: 'race-pad',
+      date: '2026-12-26',
+      title: 'レースをコントローラーで',
+      text: 'わいわいの門のレースで、遊び方・コース・乗り物を、コントローラーで選べるようになりました。\n十字キーか左スティックで選び、Aで決めて、Bで戻ります。今選んでいる所は、白とオレンジの枠で分かります。\n走る時は、左右で曲がり、Bでブレーキ、Aで技です。',
+  }] : []),
+  // 家族ダンジョンの ごほうびの 見せ方（client/fd-prize.js）
+  ...(FAMILY_DUNGEON_OPEN ? [{
+      id: 'fd-prize',
+      date: '2026-12-26',
+      title: 'ごほうびが、見やすく',
+      text: '家族ダンジョンの宝箱を開けると、手に入れた物が絵つきで大きく出ます。家族が手に入れた物も分かります。\n全員が開け終わると、だれが何を手に入れたかの一覧が出ます。\n広間の案内人ポルカに話すと、もう一度見られます。',
+  }] : []),
+  // 家族ダンジョンの 練習（1人でも。world/fd-practice.js）
+  ...(FAMILY_DUNGEON_OPEN ? [{
+      id: 'fd-practice',
+      date: '2026-12-26',
+      title: '1人でも、練習できます',
+      text: 'わいわいの門の扉で、「練習する」を選べるようになりました。3つの扉とも、1人から5人まで入れます。\n敵の強さやルールは、本番と同じです。\n練習では、記録もごほうびもありません。HP・MPと、戦いで使った道具は、終わると入る前にもどります。\n選べるのは、もう開いている★だけです。',
+  }] : []),
   // おいかけっこの森の ★5（data/family-dungeon.js の lv が 5つの 版から 出る）
   ...(FAMILY_DUNGEON_OPEN && fdOf('chase').lv.length > 4 ? [{
       id: 'fd-star5',

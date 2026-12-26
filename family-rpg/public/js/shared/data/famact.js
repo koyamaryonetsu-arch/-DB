@@ -5,7 +5,9 @@ import { FOES_HIGH, CHUNKS_HIGH, STARS_HIGH, WINDY, BOLTY, SKYLY, SKY, BOLT, WIN
 export const SIDE_MAPS = ['famdun_side', 'famdun_side2']; // 遊んで いる 間、人が 立って いる 事に なって いる 小さな 地図（run.slot）
 export const SIDE_NAME = 'かけぬけろ！竜のとりで', SIDE_BOSS_NAME = 'とりでの主 ガオドン';
 export const sideBoss = (star) => ['嵐の海竜 ネブラス', '黒翼の将 ガルザード'][star - 4] || SIDE_BOSS_NAME;
-export const HEARTS = 3;
+export const HEARTS = 3; // 4人・5人の ハート（前の 版の 画面も この 数）
+export const HEARTS_N = [6, 4, 4, 3, 3]; // 1人あたりの ハート（1〜5人）。人数が 少ないほど 多い（ロボットで 測って、★3・★4の 勝ちやすさの 差が 小さく なる 数）
+export const heartsOf = (n) => HEARTS_N[Math.max(1, Math.min(5, n)) - 1];
 export const DOWN_MS = 5000; // 光の玉から 自分で もどる まで（前の 画面の 人の 輪）
 export const DOWN = [9000, 14000, 20000, 22000, 24000]; // ★ごと。全員 光の玉に なったら、そこで 終わり
 export const RED = [1, 2, 2, 2, 2]; // ボスの 赤い 攻撃（防げない）で へる ハート（★ごと）
@@ -21,14 +23,22 @@ export const SEND_MS = 72; // 自分の ようすを 送る 間（1秒 14回ま�
 export const SNAP_MS = 100; // サーバーが 全員へ 送る 間
 
 // ───── 武器の 形（見た目だけ 今の 武器。強さは だいたい 同じ）─────
+//   dmg・fin … ふつうの 一振り・5回目の 締めの 一振りの 力（締めの 後に 休む 分を、締めで 取り返す）
 //   reach・up・low … 前・上・下へ とどく 長さ ／ cd … 次に ふれる まで ／ on … 当たる 時間 ／ fly … とび道具
 export const ARMS = {
-  sword: { dmg: 6, cd: 330, on: 150, reach: 1.9, up: 1.9, low: 0.2 }, // 前を なぎはらう
-  spear: { dmg: 6, cd: 390, on: 170, reach: 2.9, up: 1.15, low: -0.3 }, // 長い
-  claw: { dmg: 4, cd: 215, on: 110, reach: 1.45, up: 1.5, low: 0.1 }, // 速い
-  shot: { dmg: 5, cd: 400, on: 0, fly: { v: 12.5, life: 560, r: 0.42 } }, // とび道具
+  sword: { dmg: 6, fin: 15, cd: 330, on: 150, reach: 1.9, up: 1.9, low: 0.2 }, // 前を なぎはらう
+  spear: { dmg: 6, fin: 14, cd: 390, on: 170, reach: 2.9, up: 1.15, low: -0.3 }, // 長い
+  claw: { dmg: 4, fin: 13, cd: 215, on: 110, reach: 1.45, up: 1.5, low: 0.1 }, // 速い
+  shot: { dmg: 5, fin: 11, cd: 400, on: 0, fly: { v: 12.5, life: 560, r: 0.42 } }, // とび道具
 };
 const ARM_OF = { sword: 'sword', axe: 'sword', bat: 'sword', spear: 'spear', whip: 'spear', claw: 'claw', dagger: 'claw', staff: 'shot', boomerang: 'shot', fan: 'shot' };
+// ───── つづけて ふれる 回数 ─────
+//   n … 続けて ふれる 回数（最後の 1回は 締めの 一振り。力は ARMS の fin）／ rest … 締めの 後、攻撃が 出ない 間 ／ gap … ふり終わってから これだけ 空くと、1回目から 数え直す
+export const COMBO5 = { n: 5, rest: 500, gap: 600 };
+// 画面: つぎは 何回目か（q … 前の { k: 何回目, t: ふった 時こく }）
+export const comboNext = (q, now, A) => (!q || q.k >= COMBO5.n || now - q.t > A.cd + COMBO5.gap ? 1 : q.k + 1);
+// サーバー: 画面の 言う「k回目・時こく t」が 決まりに 合うか（時こくは どちらも その 人の 画面の 時計。とちゅうの 知らせが 消えて、数が とんでも よい）
+export const comboOk = (q, k, t, A, slack = 25) => !q || t - q.t >= (k > q.k ? (k - q.k) * A.cd : k * A.cd + (q.k >= COMBO5.n ? COMBO5.rest : COMBO5.gap)) - slack;
 export const armOf = (cat) => ARM_OF[cat] || 'claw';
 
 // ───── 敵 ─────
@@ -428,6 +438,8 @@ function skyOf(cols, x0, x1, y, o) {
 }
 const GAP = 12; // 場面と 場面の 間（見えない）
 const memo = new Map();
+// その ★で 出る ことの ある 敵 ぜんぶ（道を 組まずに。client/famact.js が 先に 絵を 描く）
+export const kindsOf = (star) => { const S = SIDE_STARS[star - 1] || SIDE_STARS[0]; return [...Object.values(S.kind || KIND), ...Object.values(S.elite || {})]; };
 // 1本の 長い 帯に ならべる: { w, h, cell, stages:[{ theme, name, x0, x1, boss }], foes, lifts, vines, flags, items, doors, starts, winds, bolts, chests }
 //   seed … ★4から、道を きめる 種（★3までは いつも 同じ 道）
 export function levelOf(star = 1, seed = 0) {

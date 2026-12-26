@@ -8,7 +8,7 @@ import { curveAt } from '../public/js/shared/race-phys.js';
 import { entAt } from '../public/js/shared/data/race-skills.js';
 
 let T = 5000; // 画面の 時計（サーバーの 時計とは ずれて いる）
-export const clock = { get now() { return T; } };
+export const clock = { get now() { return T; }, step(ms) { T += ms; } };
 const noop = () => {};
 export const mul = (a) => () => { a |= 0; a = (a + 0x6d2b79f5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
 

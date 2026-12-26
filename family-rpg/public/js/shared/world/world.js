@@ -46,7 +46,7 @@ import './qv-scenes-c15c4.js'; // 第153回: 太鼓の セッション・かく�
 import './qv-scenes-c15c3.js'; // 第153回: つる・乗れる 花・滝の とび石
 import './qv-scenes-c15c2.js'; // 第153回: 見はりの 灯りを よけて おりを 開ける
 import './qv-scenes-fd.js'; import './qv-scenes-fd-hall.js'; // 家族ダンジョン
-import { fdOnPlay, tickFd, fdCame, bellAgain, fdBack } from './family-dungeon.js';
+import { fdOnPlay, tickFd, fdCame, bellAgain, fdBack, leaveFd, fdMayEnter, sameRun, fdSettle } from './family-dungeon.js';
 import { FD_HOOKS } from '../data/story-fd.js';
 import { onFa, tickFa } from './famact.js'; // 家族ダンジョン 2つ目（横から見る 冒険）
 import { onRace, tickRace } from './race.js'; // その 3つ目（レース）
@@ -119,7 +119,8 @@ import './job-trials.js';
 // 第88回 G3班: まぼろしの回廊（とびら・ライバルの まぼろし。world/rivals-r88.js）
 import { rivalHallEnter } from './rivals-r88.js';
 import { shownEquipKey } from '../look-equip.js';
-import { isFdMap } from '../data/family-dungeon.js';
+import { isFdMap, isFdRunMap, FD_LOBBY } from '../data/family-dungeon.js';
+import { FD_IN } from '../maps/family-dungeon.js';
 // 第67回 C: モンスター闘技場の その場の 対戦
 import { tickMonLive } from './monarena-live.js';
 // 第78回 3-10: 家族ミッション（world/missions.js）
@@ -153,7 +154,9 @@ import { stepC11d, tickC11d, c11dSnap, C11D_API } from './c11d-steps.js';
 import { bossHintCheck } from './boss-hints.js';
 // 第137回 T: 'self' を 軽く 送る（かわって いない 仲間は key だけ）
 import { packSelf, noteAll } from '../slim-self.js';
+import { rewardsAgain, rewardsSeen } from './fd-rewards.js';
 import { warpAskAgain, answerWarp, tickWarpAsks } from './warp-ask.js';
+import { endPrac, viewOf, dropFromRun, pracMenuNo } from './fd-practice.js'; // 家族ダンジョンの 練習
 import { applyCaps, realChar, realData } from './level-cap.js'; // 家族と 一緒の 時の レベルの 上限
 import { capOf } from '../level-cap.js';
 
@@ -290,7 +293,7 @@ export class GameWorld {
     s.posSeq++;
     const p = partyOf(this, s);
     this.send(s, {
-      t: 'enter', sid: s.id, char: s.char, map: s.map, x: s.x, y: s.y, dir: s.dir, posSeq: s.posSeq,
+      t: 'enter', sid: s.id, char: viewOf(s), ...(s.prac ? { prac: 1 } : {}), map: s.map, x: s.x, y: s.y, dir: s.dir, posSeq: s.posSeq,
       party: p ? partyState(this, p) : null, board: this.data.board || [], supportLog: [], tavernNews: takeTavernNews(s.char), serverTime: this.now(), ...landMsg(this),
       players: this.playerList(s), ...(freed ? { freed: true } : { resumed: true, rescued: true }), inScript: !!(s.runId && this.runs.get(s.runId)), fly: !!s.flying,
     });
@@ -354,7 +357,7 @@ export class GameWorld {
     }
     const p = partyOf(this, t);
     this.send(t, {
-      t: 'enter', sid: t.id, char: t.char, lvCap: capOf(t.char) || undefined, map: t.map, x: t.x, y: t.y, dir: t.dir, posSeq: t.posSeq,
+      t: 'enter', sid: t.id, char: viewOf(t), ...(t.prac ? { prac: 1 } : {}), lvCap: capOf(t.char) || undefined, map: t.map, x: t.x, y: t.y, dir: t.dir, posSeq: t.posSeq,
       party: p ? partyState(this, p) : null, board: this.data.board || [], supportLog: [], tavernNews: takeTavernNews(t.char), serverTime: this.now(), ...landMsg(this),
       players: this.playerList(t), resumed: true, inScript: !!(t.runId && this.runs.get(t.runId)), fly: !!t.flying,
     });
@@ -369,6 +372,7 @@ export class GameWorld {
     for (const inv of invitesOf(t)) if (this.sessions.get(inv.sid)?.inWorld && this.parties.has(inv.partyId)) this.send(t, { t: 'invite', from: this.sessions.get(inv.sid).char.name, sid: inv.sid });
     bellAgain(this, t);
     warpAskAgain(this, t); // 「一緒に行く？」の 窓
+    rewardsAgain(this, t); // 家族ダンジョンの ごほうび（まだ 見て いない 時）
     if (p && p.members.length > 1) {
       for (const sid of p.members) if (sid !== t.id) this.send(this.sessions.get(sid), { t: 'toast', text: `${t.char.name}がもどってきた！` });
       this.sendParty(p);
@@ -385,6 +389,7 @@ export class GameWorld {
       else if (run.owner === s && !run.init.inWorld) run.abort(); // のこして いた 続きの もちぬしも 抜けた
       else run.turnGone(s);
     }
+    endPrac(this, s);
     if (s.char) {
       if (!s.busy || s.busy === 'battle') s.char.pos = posOf(s);
       s.char.lastPlayed = this.now();
@@ -459,6 +464,7 @@ export class GameWorld {
       case 'race16': return raceMsg16(this, s, msg);
       case 'fa': return onFa(this, s, msg);
       case 'rc': return onRace(this, s, msg);
+      case 'fdSeen': return rewardsSeen(this, s, msg);
       case 'touch': return this.onTouch(s, msg);
       case 'interact': return this.onInteract(s, msg);
       case 'ack': {
@@ -476,7 +482,7 @@ export class GameWorld {
       case 'chat': return this.onChat(s, msg);
       case 'fboard': return boardMessage(this, s, msg);
       case 'dish': return dishMessage(this, s, msg);
-      case 'mission': return missionMessage(this, s, msg);
+      case 'mission': return missionMessage(this, s, s.prac && msg.action === 'claim' ? { t: 'mission' } : msg); // 練習中は 見るだけ（ごほうびは 広間へ 出てから）
       case 'explored': return this.onExplored(s, msg);
       case 'warpTo': return this.onMenu(s, { t: 'menu', action: 'useItem', id: 'return_wing', place: msg.place });
       case 'warpAns': return answerWarp(this, s, msg); // 「一緒に行く？」の 答え
@@ -515,6 +521,7 @@ export class GameWorld {
     if (s.conn) s.conn.fdSide = msg.side === 1; // その 2つ目（横から見る 冒険）も 知って いる 画面
     if (s.conn) s.conn.sideLv = Number(msg.sideLv) || 3; // 横から見る 冒険の、★いくつまで 知って いる 画面か
     if (s.conn) s.conn.fdRace = msg.race === 1; // その 3つ目（レース）も
+    if (s.conn) s.conn.fdz = msg.fdz === 1; // 家族ダンジョンの ごほうびの 窓（client/fd-prize.js）
     if (s.conn) s.conn.warpAsk = msg.warpAsk === 1; // 「一緒に行く？」の 窓を 知って いる 画面（world/warp-ask.js）
     if (s.conn) s.conn.fdNight = msg.night >= 1, s.conn.fdStorm = msg.night >= 2; // おいかけっこの森の ★4（夜の遊園地）・★5（あらしの森）も
     if (s.conn) s.conn.maps = Number(msg.maps) || 0; // 画面が 知って いる 章（shared/screen-maps.js）
@@ -708,11 +715,12 @@ export class GameWorld {
     const supportLog = c.supportLog || [];
     c.supportLog = [];
     this.send(s, {
-      t: 'enter', sid: s.id, char: c, map: s.map, x: s.x, y: s.y, dir: s.dir, posSeq: s.posSeq,
+      t: 'enter', sid: s.id, char: c, ...(s.prac ? { prac: 1 } : {}), map: s.map, x: s.x, y: s.y, dir: s.dir, posSeq: s.posSeq,
       party: partyState(this, p), board: this.data.board || [], supportLog, tavernNews: takeTavernNews(c), serverTime: this.now(), ...landMsg(this),
       players: this.playerList(s), fly: !!s.flying,
     });
     for (const text of back) this.send(s, { t: 'toast', text });
+    rewardsAgain(this, s);
     this.broadcast({ t: 'joined', sid: s.id, name: c.name }, s);
     this.broadcast({ t: 'chars', chars: this.charList() });
     this.broadcastPlayers();
@@ -819,12 +827,12 @@ export class GameWorld {
     s.moveAt = Number.isFinite(msg.at) ? Math.round(msg.at) : undefined; // その 人の 画面の 時計（そのまま 配る だけ。client/mate-pos.js）
     const tx = Math.floor(x), ty = Math.floor(y);
     // こうふくのくつ: 歩いた マスを 数える（world/perks.js）
-    if (tx !== oldTx || ty !== oldTy) walkSteps(this, s, Math.abs(tx - oldTx) + Math.abs(ty - oldTy));
+    if (!s.prac && (tx !== oldTx || ty !== oldTy)) walkSteps(this, s, Math.abs(tx - oldTx) + Math.abs(ty - oldTy));
     // 時間の わなの 毒（しばらく）と、わなの マスに 入った 時（world/traps.js）
     if (tx !== oldTx || ty !== oldTy) { trapPoisonWalk(this, s, Math.abs(tx - oldTx) + Math.abs(ty - oldTy)); stepTrap(this, s); }
     // 第117回 G1班: れん金がまは なくした（前の かまの 中みは セーブを 読む 時に できあがり。world/alchemy.js）
     // 第117回: 魔物の 卵も 歩くと かえりに 近づく（どこを 歩いても）
-    if (tx !== oldTx || ty !== oldTy) eggSteps(this, s, Math.abs(tx - oldTx) + Math.abs(ty - oldTy), this.weatherOn ? weatherFor(this, s, map) : null);
+    if (!s.prac && (tx !== oldTx || ty !== oldTy)) eggSteps(this, s, Math.abs(tx - oldTx) + Math.abs(ty - oldTy), this.weatherOn ? weatherFor(this, s, map) : null);
     // 第143回: 虹の ふもとの 光（近づくと 拾う。world/rainbow.js）
     if (this.weatherOn && (tx !== oldTx || ty !== oldTy)) bowCheck(this, s, map);
     if (tx !== oldTx || ty !== oldTy) this.onEnterTile(s, tx, ty);
@@ -1004,8 +1012,13 @@ export class GameWorld {
   // サーバーが いちを きめる（テレポート・ワープ）。opts.fly … 大鳥に のったまま（ほかは おりる）
   placeSession(s, mapId, x, y, dir, notify = true, opts = {}) {
     if (s.map !== mapId && screenOld(s, mapId)) return tellScreenOld(this, s); // 古い 画面: 知らない 章の 地図へは うつさない
+    // 家族ダンジョンの 部屋へは、その 冒険に 入って いる 人だけ（家族を 追う どの 道から 来ても、広間へ。部屋へは 扉から）
+    if (isFdRunMap(s.map) && !(isFdRunMap(mapId) && fdMayEnter(this, s, mapId))) fdSettle(this, s); // 勝って いて、宝箱が まだの 人へ（leaveFd から 来た 時は、もう 名ぼに ないので 何も しない）
+    if (isFdRunMap(mapId) && !fdMayEnter(this, s, mapId)) return s.map === FD_LOBBY ? undefined : leaveFd(this, s);
     // 洞窟に 入った 場所を おぼえる（みちびきの糸。escape.js）
-    noteDungeonEntry(s, { map: s.map, x: s.x, y: s.y, dir: s.dir }, mapId);
+    const prac = !!s.prac;
+    if (!isFdRunMap(mapId) && (prac || isFdRunMap(s.map))) endPrac(this, s), dropFromRun(this, s); // 家族ダンジョンの 部屋を 出た（練習なら、練習も 終わり）
+    if (!prac) noteDungeonEntry(s, { map: s.map, x: s.x, y: s.y, dir: s.dir }, mapId);
     noteTreasureMove(this, s, mapId); // 第142回 T: クリアした 宝の洞窟から 出た（地図を どうするか 聞く しるし。world/treasure.js）
     // のろいの宝の のろいは ピラミッドの 外に 出ると とける（world/pyramid.js）
     notePyramidMove(this, s, mapId);
@@ -1288,6 +1301,8 @@ export class GameWorld {
 
   // ───────────── メニュー ─────────────
   onMenu(s, msg) {
+    const no = pracMenuNo(s, msg);
+    if (no) { this.send(s, { t: 'menuRes', ok: false, text: no }); return; }
     if (msg.action === 'tmap') return treasureMenu(this, s, msg);
     if (msg.action === 'egg') return eggMenu(this, s, msg);
     // 第94回 A班: メニューを 開いて いる 間は 溶岩が 止まる（world/c10a-steps.js）
@@ -1320,10 +1335,13 @@ export class GameWorld {
           return this.send(s, { t: 'toast', text: '今はパーティーに入れません' });
         }
         if (target.members.length >= PARTY_MAX) return this.send(s, { t: 'toast', text: `パーティーがいっぱいです（${PARTY_MAX}人まで）` });
+        // 家族ダンジョンの 部屋に いる 人（本番・練習）は、先に 広間へ（リーダーと 同じ 冒険の 中なら、そのまま 続ける）
+        const together = sameRun(this, s, this.sessions.get(target.leader));
+        if (isFdRunMap(s.map) && !together) { fdSettle(this, s); leaveFd(this, s); }
         // じぶんの パーティーを ぬける
         this.leaveParty(s, true);
         // 自分の 冒険の 場所を おぼえておく（パーティーが おわったら ここへ もどる）
-        if (!s.char.soloPos) s.char.soloPos = posOf(s, s.flying ? { fly: true } : {});
+        if (!s.char.soloPos) s.char.soloPos = together ? { map: FD_IN.map, x: FD_IN.x, y: FD_IN.y - 2, dir: 'down' } : posOf(s, s.flying ? { fly: true } : {}); // 部屋の 中は 帰る 所に しない
         const own = this.parties.get(s.partyId);
         if (own) this.parties.delete(own.id);
         target.members.push(s.id);
@@ -1335,7 +1353,13 @@ export class GameWorld {
         this.broadcastToParty(target, { t: 'toast', text: `${s.char.name}がパーティーに加わった！` });
         // さそってくれた リーダーの ところへ（ひとりで きたえた キャラも すぐ いっしょに 冒険できる）
         const leader = this.sessions.get(target.leader);
-        if (leader && leader !== s && leader.inWorld && (leader.map !== s.map || Math.hypot(leader.x - s.x, leader.y - s.y) > 6)) {
+        if (leader?.inWorld && leader !== s && isFdRunMap(leader.map)) { // リーダーは 家族ダンジョンの 部屋の 中: 広間まで（部屋へは 扉の「とちゅうから入る」で）
+          if (!together) {
+            if (s.map !== FD_LOBBY) leaveFd(this, s);
+            if (s.map === FD_LOBBY) this.send(s, { t: 'toast', text: `${leader.char.name}は、扉の中にいる。\n広間の扉から、とちゅうで入れる`, ms: 5000 });
+            this.broadcastPlayers();
+          }
+        } else if (leader && leader !== s && leader.inWorld && (leader.map !== s.map || Math.hypot(leader.x - s.x, leader.y - s.y) > 6)) {
           this.placeSession(s, leader.map, leader.x, leader.y, leader.dir, true, { fly: !!leader.flying });
           if (s.map === leader.map) this.send(s, { t: 'toast', text: `${leader.char.name}のところへ移動した！` });
           this.broadcastPlayers();
@@ -1428,7 +1452,7 @@ export class GameWorld {
     if (!s?.char) return;
     const up = s.level !== s.char.level;
     s.level = s.char.level;
-    this.send(s, { t: 'self', char: packSelf(s.conn, s.char), lvCap: capOf(s.char) || undefined });
+    this.send(s, { t: 'self', char: packSelf(s.conn, viewOf(s)), lvCap: capOf(s.char) || undefined, ...(s.prac ? { prac: 1 } : {}) });
     // リーダーの レベルが 上がった → その場で 上限も（戦いの 間は 戦いの 後で。world/level-cap.js）
     // リーダーの 宝の地図が かわった（ほった・クリア・捨てた・もらった）→ 手伝う 人の 画面の 光と 階段も
     const p = this.parties.get(s.partyId);
@@ -1446,7 +1470,7 @@ export class GameWorld {
 
   onExplored(s, msg) {
     if (!MAPS[msg.map] || typeof msg.data !== 'string' || msg.data.length > 20000) return;
-    if (MAPS[msg.map].noExplore) return; // 第91回 A班: 大地の下は「行った 所」を 取らない（地図は 柱の 明るさ）
+    if (MAPS[msg.map].noExplore || s.prac) return; // 第91回 A班: 大地の下は「行った 所」を 取らない（地図は 柱の 明るさ）
     s.char.explored = s.char.explored || {};
     s.char.explored[msg.map] = msg.data;
     this.markDirty();
@@ -1487,7 +1511,7 @@ export class GameWorld {
       if (s.invuln > 0) s.invuln -= dt;
       stepTrap(this, s); // 立って いる 間に わなが 出た・台本や 戦いの 間は 守る（world/traps.js）
       // 第44回: 戦いの けっかを 読みおわった・台本が おわった あと（ひまな とき）に、進化を まっている 仲間を たずねる（world/evolve.js）
-      if (s.evoCheck && !s.busy && !s.away && !(s.reading && s.invuln > 0)) {
+      if (s.evoCheck && !s.prac && !s.busy && !s.away && !(s.reading && s.invuln > 0)) {
         const afterBattle = s.evoCheck === 'battle';
         s.evoCheck = false;
         checkEvolve(this, s, afterBattle);
@@ -1495,7 +1519,7 @@ export class GameWorld {
       // 第80回 E班: ボスに 負けた あと（いのりの場所で 目を 覚まして、けっかを 読みおわった あと）に ヒント（world/boss-hints.js）
       if (s.bossHint && !s.busy && !s.away && !(s.reading && s.invuln > 0)) bossHintCheck(this, s);
       // 第131回 M: 家族の 冒険で 自分の 酒場が いっぱいだった 魔物（手が あいたら その 人だけに えらぶ まど。world/recruit-share.js）
-      if (s.char?.befriendWait !== undefined) checkBefriendWait(this, s);
+      if (s.char?.befriendWait !== undefined && !s.prac) checkBefriendWait(this, s);
       if (s.char?.tmNote) checkTreasureNote(this, s); // 第142回 T: 宝の地図の 場所を 移した 知らせ
       // 夜か（パーティーの 時計。夜の まものが 見える）
       s.night = isNightFor(this, s);
