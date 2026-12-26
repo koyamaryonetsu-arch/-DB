@@ -10,7 +10,7 @@ import { ITEMS } from '../data/items.js';
 import { FD_LOOKS } from '../data/items-fd.js';
 import { addItem, ownsItem, fullHeal } from '../stats.js';
 import { jstDay } from '../data/missions.js';
-import { FAMILY_DUNGEON_OPEN, FD_GATE_NAME, FD_LOBBY, FD_MAX, FD_LIST, FD_STARS, FD_HALLS, fdOf, isFdMap, isFdRunMap, openStar, clearedOf, markClear, bestOf, markBest, timeText, needText, starMark, prizeOf } from '../data/family-dungeon.js';
+import { FAMILY_DUNGEON_OPEN, FD_GATE_NAME, FD_LOBBY, FD_MAX, FD_LIST, starsOf, FD_HALLS, fdOf, isFdMap, isFdRunMap, openStar, clearedOf, markClear, bestOf, markBest, timeText, needText, starMark, prizeOf } from '../data/family-dungeon.js';
 import { MAPS, isBlocked } from '../maps/index.js';
 import { FD_OUT, FD_IN, HALL_ROOM } from '../maps/family-dungeon.js';
 import { noRuraText, escapeMapOk } from '../data/warp-kinds.js';
@@ -54,7 +54,7 @@ export function startFdRun(world, list, id = 'chase', star = 1) {
   const slot = Array.from({ length: SLOTS }, (_, i) => i).find((i) => !used.has(i));
   if (!d || !FD_GAMES[id] || slot === undefined) { for (const m of list) world.send(m, { t: 'toast', text: '今は、ほかの家族でいっぱい。少し待ってね' }); return null; }
   for (const r of [...runsOf(world).values()]) if (r.slot === slot) drop(world, r);
-  const run = { id: `f${(world.fdSeq = (world.fdSeq || 0) + 1)}`, game: id, star: Math.max(1, Math.min(FD_STARS, star)), slot, ids: new Set(), t0: world.now(), st: null, hall: null, host: list[0].id, idle: 0 };
+  const run = { id: `f${(world.fdSeq = (world.fdSeq || 0) + 1)}`, game: id, star: Math.max(1, Math.min(starsOf(d), star)), slot, ids: new Set(), t0: world.now(), st: null, hall: null, host: list[0].id, idle: 0 };
   runsOf(world).set(run.id, run);
   const ok = list.filter((m) => ready(world, run, m));
   if (!ok.length) { drop(world, run); return null; }
@@ -123,7 +123,8 @@ export function tickFd(world, dt) {
 
 // ───── 終わり（クリア）─────
 //   いっしょに クリアした 全員に 記録 → 終わりの 部屋（qv-scenes-fd-hall.js … ならんで 喜ぶ・家族の 絵・1人 1つの 宝箱）
-export function endFd(world, run, { ms } = {}) {
+//   own … もう 自分で タイムを 書いた ダンジョン（レースは 1人ずつ 時間が ちがう）: 新記録だった 人の charId の 集まり
+export function endFd(world, run, { ms, own = null } = {}) {
   if (run.hall || !world.fdRuns?.has(run.id)) return;
   const d = fdOf(run.game), list = fdInside(world, run), news = [];
   for (const s of list) {
@@ -135,7 +136,7 @@ export function endFd(world, run, { ms } = {}) {
   world.markDirty();
   const T = Math.max(0, Math.round(ms ?? world.now() - run.t0));
   run.hall = { ph: 'cheer', t: 0, ms: T, news, boxes: Math.max(1, list.length), open: {}, got: new Set(), people: list.map((s) => ({ n: s.char.name, look: s.char.look, job: s.char.job, eq: FD_HOOKS.look(s.char) })) };
-  run.hall.best = Object.fromEntries(list.map((s) => { const rec = markBest(s.char, d, run.star, T); return [s.charId, [bestOf(s.char, d, run.star), rec ? 1 : 0]]; })); // [いちばん 速い 秒, 新記録]
+  run.hall.best = Object.fromEntries(list.map((s) => { const rec = own ? own.has(s.charId) : markBest(s.char, d, run.star, T); return [s.charId, [bestOf(s.char, d, run.star), rec ? 1 : 0]]; })); // [いちばん 速い 秒, 新記録]
   FD_GAMES[run.game].stop?.(world, run);
   list.forEach((s, i) => {
     const R = HALL_ROOM;
@@ -144,8 +145,8 @@ export function endFd(world, run, { ms } = {}) {
   tellAll(world, list);
 }
 // 宝箱（1人 1つ）。大きい ごほうびは 1日 1回（c.quests.fdDay … さいごに もらった 日）
-export function fdPrize(world, s, star) {
-  const P = prizeOf(star), c = s.char, day = jstDay(world.now()), big = Number(c.quests?.fdDay) !== day, got = [];
+export function fdPrize(world, s, star, part = 1) {
+  const P = prizeOf(star, part), c = s.char, day = jstDay(world.now()), big = Number(c.quests?.fdDay) !== day, got = [];
   const give = (id, n) => { addItem(c, id, n); got.push(`${ITEMS[id].name}${n > 1 ? `×${n}` : ''}`); };
   const gold = P.gold + (big ? P.big.gold : 0);
   c.gold = Math.min(9999999, (c.gold || 0) + gold);
@@ -188,6 +189,12 @@ FD_HOOKS.door = async (run, i) => {
   if (ps.length < 2) return note(`「${d.name}」\n家族があと1人いると遊べるよ。\n（鐘を鳴らすと、家族を呼べる）`);
   const near = () => [s, ...ps.filter((m) => m !== s && w.sessions.has(m.id) && !m.away && m.map === s.map)].slice(0, FD_MAX);
   if (near().length < 2) return note(`${ps.filter((m) => m !== s).map((m) => m.char.name).join('と')}が、この広間に来ると遊べるよ。\n（鐘を鳴らすと、家族を呼べる）`);
+  if (d.pick === 'in') { // ★は 中の 画面で 選ぶ
+    let go = false; s.fdPick = d.name;
+    try { await run.runSteps([['choice', `「${d.name}」\n${near().length}人で中へ入る？\n（遊び方とコースは、中で選べる）`, ['入る', 'やめる'], [[['call', () => { go = true; }]], []]]]); } finally { s.fdPick = null; }
+    if (go) (w.fdGo ||= []).push({ list: near(), id: d.id, star: top, wait: 0 });
+    return;
+  }
   const k = await pick(run, d.name, d.lv.map((lv, j) => (j < top ? { name: starMark(j + 1), art: d.art, line: d.lines?.[j] || `めやす　レベル${lv}`, done: clearedOf(s.char, d) > j ? 1 : 0, ...(bestOf(s.char, d, j + 1) ? { best: timeText(bestOf(s.char, d, j + 1)) } : {}) } : { name: '？？？', line: needText(d, j + 1), off: 1 })));
   if (k >= 0 && k < top) (w.fdGo ||= []).push({ list: near(), id: d.id, star: k + 1, wait: 0 });
 };
