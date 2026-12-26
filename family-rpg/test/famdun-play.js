@@ -87,6 +87,7 @@ function kuro(world, bots, g, skill, v) {
     if (g.st.diz?.[b.s.id] > 0 || late(world, b, no, skill)) return;
     const a = i / bots.length * 6.28, away = skill > 0.6 ? 1.3 : 2.4;
     if (o.ph === 'tired') return walk(world, b, o.x, o.y, v);
+    if (o.ph === 'rush' && bots.length < 2) { const l = Array.from({ length: 16 }, (_, k) => k / 16 * 6.283).map((q) => { const x = b.s.x + Math.cos(q) * 3, y = b.s.y + Math.sin(q) * 3, out = Math.max(0, R.x + 2 - x, x - R.x - R.w + 2, R.y + 3 - y, y - R.y - R.h + 2); return { x, y, sc: Math.min(...[0.33, 0.66, 1].map((f) => Math.hypot(b.s.x + (x - b.s.x) * f - o.x, b.s.y + (y - b.s.y) * f - o.y))) - out * 2 }; }).sort((p, q) => q.sc - p.sc)[0]; return walk(world, b, l.x, l.y, v); } // 1人: 主から はなれ、広い 方へ 回る → 息が 切れたら さわる
     if (o.ph === 'rush') { if (b === to) { const f = bots.filter((x) => x !== b).map((x) => x.s), dx = b.s.x - o.x, dy = b.s.y - o.y, q = Math.hypot(dx, dy) || 1; void f; const side = { x: b.s.x + dx / q * 2 + (C.x - b.s.x) * 0.25, y: b.s.y + dy / q * 2 + (C.y - b.s.y) * 0.25 }; return walk(world, b, side.x, side.y, v); } return walk(world, b, o.x, o.y, v); }
     if (o.ph === 'mark' && to) return b === to ? walk(world, b, C.x, C.y, v) : walk(world, b, to.s.x + Math.cos(a) * away, to.s.y + Math.sin(a) * away, v);
     walk(world, b, C.x + Math.cos(a) * 1.8, C.y + Math.sin(a) * 1.8, v);
