@@ -2,6 +2,7 @@
 //   敵と ボスは「動きの 札（seg）」と 時こく t（サーバーの 時計・ミリ秒）だけで 居場所が 決まる。
 //   だから 札が かわった 時だけ 送れば よく、通信が おくれても、どの 画面でも 同じ 時こくに 同じ 所に いる
 import { FOES, BOSS, KB_MS, KB_LEN, SIDE_H, HOP, BOMB, CRUM, ROCK } from './data/famact.js';
+import { nebAt, garAt } from './famact-high.js';
 
 const cl = (v, a = 0, b = 1) => (v < a ? a : v > b ? b : v);
 export const PH = { run: 6.6, acc: 58, air: 44, stop: 64, g: 44, jump: 17.2, cut: 7, fall: 19, coyote: 0.1, buffer: 0.13, half: 0.32, tall: 1.45 };
@@ -11,7 +12,7 @@ export const cellAt = (L, x, y) => (x < 0 || x >= L.w ? 1 : y < 0 || y >= SIDE_H
 export const solidAt = (L, x, y) => cellAt(L, Math.floor(x), Math.floor(y)) === 1;
 
 export const newBody = (x, y) => ({ x, y, vx: 0, vy: 0, face: 1, ground: true, on: null, coy: 0, buf: 0, rise: false, lock: 0 });
-// 1歩（dt 秒・1/60 くらい まで）。inp { dx: -1〜1, jump: 今 押した, held: 押して いる }
+// 1歩（dt 秒・1/60 くらい まで）。inp { dx: -1〜1, jump: 今 押した, held: 押して いる, g?: 重さ（★5の 急降下。ない … 1）, fall?: 落ちる はやさの 上 }
 //   plats … 動く 床（乗る 床・つたの 段・家族の 肩）{ id, x0, x1, y, dx, dy }（dx・dy … この 1歩で 動いた 分。step … 歩いて そのまま 乗れる 高さ・boost … ふむと この はやさで はね上がる）
 //   walls … 動く かべ（大きな 岩）[{ x0, x1, y0, y1 }]
 //   返す: 'jump' | 'land' | 'spring' | null
@@ -31,7 +32,7 @@ export function stepBody(b, inp, dt, L, plats = [], walls = []) {
   }
   if (b.buf > 0 && b.coy > 0 && !(b.lock > 0)) { b.vy = -PH.jump; b.ground = false; b.on = null; b.coy = b.buf = 0; b.rise = true; ev = 'jump'; }
   if (b.rise && (!inp.held || b.vy >= 0)) { if (b.vy < -PH.cut) b.vy = -PH.cut; b.rise = false; }
-  b.vy = Math.min(PH.fall, b.vy + PH.g * dt);
+  b.vy = Math.min(inp.fall || PH.fall, b.vy + PH.g * (inp.g || 1) * dt);
   // よこ（動いて きた 岩に めりこんだら、近い 方へ おし出す）
   for (const w of walls) if (inWall(w, b.x, b.y)) b.x = b.x < (w.x0 + w.x1) / 2 ? w.x0 - PH.half - 0.002 : w.x1 + PH.half + 0.002;
   const nx = b.x + b.vx * dt;
@@ -134,6 +135,7 @@ export function bossDur(m, late, n = 3) {
 // t の 時の ようす: { x, y, d, pose: 'idle'|'wind'|'hit'|'air', k, hurt: [四角], balls, rocks, zone, waves, tail }
 //   四角の g … 防御で 防げる（名前。しるしは 青。ない 物は 赤 … よけるしか ない）
 export function bossAt(s, t) {
+  if (s.w) return s.w === 'gar' ? garAt(s, t) : nebAt(s, t); // ★4から（famact-high.js）
   const u = t - s.t, B = BOSS, o = { x: s.x, y: s.y, d: s.d, pose: 'idle', k: 0, hurt: [], balls: [], rocks: [], waves: [], zone: null };
   if (s.m === 'stomp') {
     const S = B.stomp;

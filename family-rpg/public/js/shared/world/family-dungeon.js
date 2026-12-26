@@ -66,8 +66,10 @@ export function startFdRun(world, list, id = 'chase', star = 1) {
   return run;
 }
 function drop(world, run) { FD_GAMES[run.game]?.stop?.(world, run); world.fdRuns.delete(run.id); }
+// その 人の 画面が、この 冒険を 知らないか（★4から … ★3までしか 知らない 画面の 人も）
+const oldFor = (run, m) => screenOld(m, run.game === 'chase' && run.star > 3 ? (run.star > 4 ? FD_MAPS_STORM : FD_MAPS_NIGHT)[0] : fdOf(run.game).map) || (run.game === 'side' && run.star > 3 && !!m.conn?.web && (m.conn.sideLv || 3) < run.star);
 function ready(world, run, m) {
-  if (screenOld(m, run.game === 'chase' && run.star > 3 ? (run.star > 4 ? FD_MAPS_STORM : FD_MAPS_NIGHT)[0] : fdOf(run.game).map)) { tellScreenOld(world, m); return false; }
+  if (oldFor(run, m)) { tellScreenOld(world, m); return false; }
   for (const r of runsOf(world).values()) if (r !== run) r.ids.delete(m.charId);
   run.ids.add(m.charId);
   fullHeal(m.char);
@@ -96,7 +98,7 @@ export function fdEscape(world, s) {
 export function fdOnPlay(world, s) {
   if (!isFdMap(s.map)) return;
   const r = fdRunOf(world, s);
-  if (r && !screenOld(s, s.map)) return;
+  if (r && !screenOld(s, s.map) && !oldFor(r, s)) return;
   r?.ids.delete(s.charId); // 冒険の とちゅうで、古い 画面の 機械に かえた 人
   if (FAMILY_DUNGEON_OPEN && !screenOld(s, FD_LOBBY)) { if (s.map !== FD_LOBBY) Object.assign(s, { map: FD_IN.map, x: FD_IN.x, y: FD_IN.y, dir: 'up' }); return; }
   Object.assign(s, { map: FD_OUT.map, x: FD_OUT.x, y: FD_OUT.y, dir: FD_OUT.dir });
