@@ -33,7 +33,7 @@ const D = {
     if (h.open[b.i]) { k.world.send(s, { t: 'toast', text: 'からっぽだ' }); return true; }
     if (h.got.has(s.charId)) { k.world.send(s, { t: 'toast', text: '宝箱は、1人1つだよ' }); return true; }
     h.open[b.i] = true; h.got.add(s.charId);
-    const r = fdPrize(k.world, s, run(g)?.star || 1, run(g)?.part ?? 1);
+    const r = fdPrize(k.world, s, run(g)?.star || 1, run(g)?.part ?? 1, run(g)?.game);
     k.sfx('chest');
     k.world.send(s, { t: 'toast', text: `${r.text}${r.look ? `\n見た目の装備「${r.look}」ももらった！` : ''}${r.big ? '\n（今日の大きいごほうび！）' : ''}`, ms: 6000 });
     return true;

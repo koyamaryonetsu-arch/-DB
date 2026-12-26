@@ -14,6 +14,7 @@
 import { jobLine, jobLineNames } from './fq-common.js';
 import { MONSTERS } from './monsters.js';
 import { QV_ITEM } from './qv-items.js';
+import { FD_TITLES } from './fd-night.js';
 import { QV_MON } from './qv-monsters.js';
 // 手配の 魔物の 強さの 段（H 係。docs/plan-job-quests-v2.md の 2）
 import { QV_TIERS, QV_TIER_TOP, TIER_SKIP_LV, tierName, tierMon, tierEnc, clampTier } from './qv-tiers.js';
@@ -403,6 +404,7 @@ export function qvScreen(c) {
     if (f(qvFlag.done(w.id))) done.push({ id: w.id, name: `手配書「${w.name}」${cl > 1 ? `（${tierName(cl - 1)}までクリア）` : ''}`, title: cl > QV_TIER_TOP ? w.title5 : tierBeaten(c, w, 0) ? w.reward.title : '' });
   }
   if (f(C14D.clear)) done.push({ id: 'c14d', name: C14D_ACT_TITLE, title: C14D_TITLE_NAME }); // 第148回: 第4部 クリアの 称号
+  for (const [n, title] of Object.entries(FD_TITLES)) if (Number(c?.quests?.fdStar?.chase) >= Number(n)) done.push({ id: `fd${n}`, name: `おいかけっこの森 ${'★'.repeat(Number(n))}`, title }); // 家族ダンジョンの 称号（記録から）
   return { active, found, done };
 }
 export const qvHasList = (c) => {

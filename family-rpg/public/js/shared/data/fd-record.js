@@ -27,8 +27,9 @@ export function markBest(c, d, star, ms) {
   c.quests = { ...obj(c.quests), fdBest: { ...obj(c.quests?.fdBest), [d.id + star]: v } };
   return true;
 }
-// 2つの セーブを 1つに する 時（world/merge.js）: ★は 上の ほう・タイムは 速い ほう。ほかの 項目は undefined（いつもの きまりで）
+// 2つの セーブを 1つに する 時（world/merge.js）: ★は（前の 入れ物 fdClr も）上の ほう・タイムは 速い ほう。ほかの 項目は undefined（いつもの きまりで）
 export function mergeFdRecord(key, a, t) {
+  if (key === 'fdClr') { let n = 0; for (let k = 0, p = 1; k < 20; k++, p *= 4) n += Math.max(Math.floor(int(a) / p) % 4, Math.floor(int(t) / p) % 4) * p; return n || undefined; } // 前の 入れ物: ダンジョンごとに 多い ほう
   if (key !== 'fdStar' && key !== 'fdBest') return undefined;
   const A = obj(a), B = obj(t), out = {};
   for (const k of new Set([...Object.keys(A), ...Object.keys(B)])) { const l = [A, B].filter((o) => Object.hasOwn(o, k)).map((o) => (key === 'fdStar' ? int(o[k]) : sec(o[k]))).filter(Boolean); if (l.length) out[k] = key === 'fdStar' ? Math.max(...l) : Math.min(...l); }

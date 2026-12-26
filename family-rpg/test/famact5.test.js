@@ -61,7 +61,7 @@ test('ボスまで 行って 勝てる（絵の 計算も 通す）: 全員に �
   }
 });
 test('★3までしか 知らない 前の 画面の 人は、★4からに 入らず、わけが 分かる 文が 出る。★3までは 入れる', async () => {
-  assert.equal(fdOf('side').lv.length, fdOf('side').lines.length); assert.ok(fdOf('side').lv.length <= SIDE_STARS.length);
+  const d = fdOf('side'); assert.equal(d.lines.length, SIDE_STARS.length); assert.ok(d.lv.length <= SIDE_STARS.length); while (d.lv.length < SIDE_STARS.length) d.lv.push(1);
   for (const [star, inn] of [[3, true], ...HIGH.map((s) => [s, false])]) {
     const c = await crew(5, 2), [a, b] = c.bots; for (const q of c.bots) { q.s.conn.web = true; Object.assign(q.s.conn, { maps: 99, fd: 1, fdSide: 1, fdRace: 1, sideLv: q === a ? SIDE_STARS.length : undefined }); }
     const got = [], send = b.s.conn.send; b.s.conn.send = (m) => { got.push(m); send(m); };

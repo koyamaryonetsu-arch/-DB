@@ -191,8 +191,8 @@ test('図鑑: 主は 全部の 数に 入らない（もう そろえた 人は 
   const { MONSTERS } = await import('../public/js/shared/data/monsters.js'), { MONSTERS_FD } = await import('../public/js/shared/data/family-dungeon.js');
   const { bestiaryOrder, bestiaryCounted } = await import('../public/js/shared/data/companions.js'), { shioriTracks } = await import('../public/js/shared/world/shiori.js');
   const fd = Object.keys(MONSTERS_FD), n = bestiaryCounted(MONSTERS), order = bestiaryOrder(MONSTERS);
-  assert.ok(fd.length === 2 && fd.every((sp) => MONSTERS_FD[sp].dexExtra && !n.includes(sp)));
-  if (FAMILY_DUNGEON_OPEN) assert.deepEqual(order.slice(-2), fd); // ならびの さいご
+  assert.ok(fd.length === 3 && fd.every((sp) => MONSTERS_FD[sp].dexExtra && !n.includes(sp)));
+  if (FAMILY_DUNGEON_OPEN) assert.deepEqual(order.slice(-3), fd); // ならびの さいご
   assert.deepEqual(order.filter((sp) => !fd.includes(sp)), n);
   const { bots } = await crew(31, 1), c = bots[0].s.char, dex = () => shioriTracks(c).find((t) => t.id === 'zukan');
   c.kills = {}; c.bestiary = Object.fromEntries(n.map((sp) => [sp, { seen: 1 }]));

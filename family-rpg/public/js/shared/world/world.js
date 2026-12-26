@@ -12,7 +12,7 @@ import { vehicleSnap } from './vehicles.js';
 import { makeRng } from '../rng.js';
 // 第53回 D: 色ちがいの 仲間の 絵（data/variants.js）
 import { colorMon } from '../data/variants.js';
-import { MAPS, isBlocked, effectiveTile, condOk, searchLoot, sparkleLoot, tileAt, POS, SEA_PLACES, standSpot } from '../maps/index.js';
+import { MAPS, isBlocked, effectiveTile, condOk, searchLoot, sparkleLoot, tileAt, POS, SEA_PLACES, canStand, standSpot, trapGate } from '../maps/index.js';
 import { PLACES } from '../maps/overworld.js';
 import { startNews } from '../data/news.js';
 import { noteWake, wakeSpot } from './wake.js';
@@ -67,7 +67,7 @@ import { checkEvolve } from './scripts.js';
 import { tickOwnerSees } from './owner-sees.js';
 import { serviceAction, menuAction } from './services.js';
 import { addInvite, takeInvite, invitesOf, forBell, dropInvite } from './invites.js'; // とどいた さそい
-import { newParty, partyOf, partyState, syncParty, ensureCompanions, companionWait, PARTY_MAX, befriendLevel, rosterFull, nameOfKey, dropMissingFam, companionOf } from './party.js';
+import { newParty, partyOf, partyState, syncParty, ensureCompanions, companionWait, PARTY_MAX, befriendLevel, rosterFull, nameOfKey, dropMissingFam, companionOf, treasureSig } from './party.js';
 import { rosterIsFull, befriendFullSteps } from './farewell.js';
 import { hasWagon, dropGoneFamily } from '../data/wagon.js';
 import { takeTavernNews, checkBefriendWait } from './recruit-share.js';
@@ -164,6 +164,16 @@ const BATTLE_ERROR_LIMIT = 20;
 const START_POS = POS.heroHome;
 
 let sessSeq = 1;
+
+// 「ついていく」人を 置く 所（besideSpot）: リーダーから 歩いて 何歩までか
+const BESIDE_STEPS = 4;
+// 置いて よい ゆかか（tile … その マス、from … リーダーの マス）。落ちる 穴・流れる ゆか・時間の わなは だめ。
+// 水の 上・乗り物で だけ 通れる マス・熱い 地面は、リーダーも 同じ 所に いる 時だけ
+function safeFloor(map, x, y, tile, from) {
+  const info = TILE_INFO[tile] || {}, base = TILE_INFO[from] || {};
+  if (info.pit || info.flow || tile === T.C9A_HOLE || trapGate(map, x, y)) return false;
+  return !(info.solid && !base.solid) && !(info.sail && !base.sail) && !(info.hurt && !base.hurt);
+}
 
 export class GameWorld {
   constructor(opts = {}) {
@@ -506,6 +516,7 @@ export class GameWorld {
     if (s.conn) s.conn.sideLv = Number(msg.sideLv) || 3; // 横から見る 冒険の、★いくつまで 知って いる 画面か
     if (s.conn) s.conn.fdRace = msg.race === 1; // その 3つ目（レース）も
     if (s.conn) s.conn.warpAsk = msg.warpAsk === 1; // 「一緒に行く？」の 窓を 知って いる 画面（world/warp-ask.js）
+    if (s.conn) s.conn.fdNight = msg.night === 1; // おいかけっこの森の ★4（夜の遊園地）も
     if (s.conn) s.conn.maps = Number(msg.maps) || 0; // 画面が 知って いる 章（shared/screen-maps.js）
     if (s.conn) s.conn.slim = msg.slim === 1; // 'self' を 軽い 形で 読める 画面（shared/slim-self.js）
     this.send(s, {
@@ -804,6 +815,7 @@ export class GameWorld {
     // 走っている（乗り物の 絵。world/vehicles.js）
     s.running = !!msg.run && s.moving;
     s.follow = !!msg.follow;
+    s.moveAt = Number.isFinite(msg.at) ? Math.round(msg.at) : undefined; // その 人の 画面の 時計（そのまま 配る だけ。client/mate-pos.js）
     const tx = Math.floor(x), ty = Math.floor(y);
     // こうふくのくつ: 歩いた マスを 数える（world/perks.js）
     if (tx !== oldTx || ty !== oldTy) walkSteps(this, s, Math.abs(tx - oldTx) + Math.abs(ty - oldTy));
@@ -943,20 +955,36 @@ export class GameWorld {
       const m = this.sessions.get(sid);
       if (!m || m === s || skip?.has(m) || !m.follow || m.busy || m.away || !m.inWorld || m.map !== fromMap) continue;
       if (Math.hypot(m.x - fx, m.y - fy) > 12) continue;
-      const at = this.besideSpot(to, i++);
+      const at = this.besideSpot(to, i++, s, m);
       this.placeSession(m, to.map, at.x, at.y, to.dir, true);
     }
   }
-  // to の そばの、立てる 所（i … 何人目か）
-  besideSpot(to, i = 0) {
+  // to（リーダー s の 着いた 所）の そばの、m が 立てる 所（i … 何人目か）。なければ to と 同じ マス
+  //   リーダーの マスから 数歩で 歩いて 行ける 所だけ（かべの 向こう・囲まれた マスに 置かない）。立てるかは、今の 物語の 印で、リーダーと 本人の 両方で 見る
+  besideSpot(to, i = 0, s = null, m = null) {
     // 第57回: 出入り口（ワープ）の 上には 置かない（すごろく場で 上り階だんの 上に 置かれ、ふみ直せず 出られなかった）
     const offs = [[0, 1], [-1, 1], [1, 1], [0, 2], [-1, 0], [1, 0], [-1, 2], [1, 2], [0, -1]];
-    const map = MAPS[to.map];
-    const onWarp = (x, y) => (map?.warps || []).some((w) => w.x === Math.floor(x) && w.y === Math.floor(y));
-    const ok = (x, y) => map && !isBlocked(map, Math.floor(x), Math.floor(y), () => false) && !onWarp(x, y);
+    const map = MAPS[to.map], sx = Math.floor(to.x), sy = Math.floor(to.y);
+    if (!map) return { x: to.x, y: to.y };
+    // その 人が to の 地図に いる ことに して 聞く（印には、今 いる 地図で かわる 物が ある）
+    const hass = [s, m].filter(Boolean).map((p) => this.hasFlagFn(Object.create(p, { map: { value: to.map }, x: { value: to.x }, y: { value: to.y } })));
+    if (!hass.length) hass.push(() => false);
+    const from = hass.map((has) => effectiveTile(map, sx, sy, has));
+    const ok = (x, y) => hass.every((has, k) => canStand(map, x + 0.5, y + 0.5, has) && safeFloor(map, x, y, effectiveTile(map, x, y, has), from[k]));
+    const seen = new Set([`${sx},${sy}`]);
+    for (let q = [[sx, sy]], n = 0; n < BESIDE_STEPS; n++) {
+      const next = [];
+      for (const [x, y] of q) for (const [dx, dy] of [[0, 1], [-1, 0], [1, 0], [0, -1]]) {
+        const key = `${x + dx},${y + dy}`;
+        if (!seen.has(key) && ok(x + dx, y + dy)) { seen.add(key); next.push([x + dx, y + dy]); }
+      }
+      q = next;
+    }
     for (let k = 0; k < offs.length; k++) {
       const [ox, oy] = offs[(i + k) % offs.length];
-      if (ok(to.x + ox, to.y + oy)) return { x: to.x + ox, y: to.y + oy };
+      if (!seen.has(`${sx + ox},${sy + oy}`)) continue;
+      const x = to.x + ox, y = to.y + oy;
+      return hass.every((has) => canStand(map, x, y, has)) ? { x, y } : { x: sx + ox + 0.5, y: sy + oy + 0.5 }; // 体が かべに かかる 時は マスの まん中
     }
     return { x: to.x, y: to.y };
   }
@@ -1379,6 +1407,7 @@ export class GameWorld {
     if (!p) return;
     applyCaps(this); // 人・リーダー・レベルが かわった → 上限を 合わせてから 知らせる（world/level-cap.js）
     const st = partyState(this, p);
+    p.tmSig = treasureSig(this.sessions.get(p.leader)?.char);
     for (const sid of p.members) this.send(this.sessions.get(sid), { t: 'party', party: st });
     clearTimeout(this.playersTimer);
     this.playersTimer = setTimeout(() => {
@@ -1400,8 +1429,9 @@ export class GameWorld {
     s.level = s.char.level;
     this.send(s, { t: 'self', char: packSelf(s.conn, s.char), lvCap: capOf(s.char) || undefined });
     // リーダーの レベルが 上がった → その場で 上限も（戦いの 間は 戦いの 後で。world/level-cap.js）
-    const p = up && this.parties.get(s.partyId);
-    if (p && p.leader === s.id && p.members.length > 1) this.sendParty(p);
+    // リーダーの 宝の地図が かわった（ほった・クリア・捨てた・もらった）→ 手伝う 人の 画面の 光と 階段も
+    const p = this.parties.get(s.partyId);
+    if (p && p.leader === s.id && p.members.length > 1 && (up || p.tmSig !== treasureSig(s.char))) this.sendParty(p);
   }
 
   // ───────────── チャット ─────────────
@@ -1517,7 +1547,7 @@ export class GameWorld {
         const syms = { day: symbolSnapshot(ms, false), night: symbolSnapshot(ms, true) };
         const ps = players.map((p) => ({
           sid: p.id, name: p.char.name, look: p.char.look, job: p.char.job, eq: equipLook(p.char), x: Math.round(p.x * 100) / 100, y: Math.round(p.y * 100) / 100,
-          dir: p.dir, mv: p.moving ? 1 : 0, b: p.busy === 'battle' ? 1 : 0, pid: p.partyId, aw: p.away ? 1 : 0,
+          dir: p.dir, ...(p.moveAt === undefined ? {} : { at: p.moveAt }), mv: p.moving ? 1 : 0, b: p.busy === 'battle' ? 1 : 0, pid: p.partyId, aw: p.away ? 1 : 0,
           fl: this.followerLooks(p), wg: wagonLook(this, p),
           // 第92回 A班: さかさのピラミッドで さかさの 人（ちがう 向きの 家族は うすく 見える）
           ...(c9cFlipSnap(p) ? { fp: 1 } : {}),

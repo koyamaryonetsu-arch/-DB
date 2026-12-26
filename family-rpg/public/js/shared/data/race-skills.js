@@ -11,7 +11,7 @@ export const RACE_FORMS = {
   drop: { t: '落下', line: '先頭の相手に、大きな一撃を落とす' },
   stop: { t: '足止め', line: '前の2人をおそくする。先頭なら後ろへわな' },
   heal: { t: '立て直し', line: 'すぐ立ち直り、離されているほど長く加速' },
-  guard: { t: '守り', line: '5秒間じゃまを受けない。はね返すと加速' },
+  guard: { t: '守り', line: '5秒間、妨害を受けない。はね返すと加速' },
   cheer: { t: '鼓舞', line: '8秒間、最高の速さが上がる' },
 };
 export const BOLT_V = 34, HOLD_S = 2.4;

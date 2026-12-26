@@ -2,12 +2,13 @@
 //   ざひょうは 1ドット（16 = 1マス）。(0, 0) … 足もとの まん中・上が マイナス。fd_l_… は 地面に ねかせる 絵（(0, 0) … まん中）
 //   読むのは client/field.js の npcSprite と client/qv-scene-view.js だけ
 import { FD_LIST } from '../../shared/data/family-dungeon.js';
+import { NIGHT } from './fd-props-night.js'; // ★4「夜の遊園地」
 const LINE = '#3a2838', TAU = Math.PI * 2;
 const RED = ['#ff8a7a', '#ea4a48', '#b02c3c'], BLUE = ['#8ad0ff', '#3f94e4', '#2760b0'], YEL = ['#fff0a0', '#ffcc3c', '#d8902a'], GRN = ['#b4ec8c', '#62bc50', '#35803c'], WOOD = ['#eabf84', '#c08a50', '#855630'], WHITE = ['#ffffff', '#f6f0e4', '#cfc4bc'], PUR = ['#d8b4ff', '#9a6ae0', '#6640a8'], PINK = ['#ffc8dc', '#f48ab4', '#c05484'], STONE = ['#d8dce4', '#a4a8b8', '#6e7286'];
 const HUES = [RED, YEL, BLUE, GRN, PUR, PINK];
 
 // かく どうぐ
-function pen(c) {
+export function pen(c) {
   const g = {
     c,
     at(x, y, r, f, k = 1) { c.save(); c.translate(x, y); c.rotate(r); c.scale(k, k); f(); c.restore(); },
@@ -144,7 +145,11 @@ const fdDoor = (n) => { const [, c, st, k = '0', name = ''] = n.split('_'), m = 
 }; };
 P.bell = [30, 44, 1, (g) => { g.rod([[-11, 0], [-11, -32]], WOOD, 2.4); g.rod([[11, 0], [11, -32]], WOOD, 2.4); g.rod([[-14, -34], [14, -34]], WOOD, 3); g.c.beginPath(); g.c.moveTo(-8, -12); g.c.quadraticCurveTo(-5, -16, -5, -22); g.c.arc(0, -24, 5, Math.PI, 0); g.c.quadraticCurveTo(5, -16, 8, -12); g.c.closePath(); g.go(YEL, [-8, -30, 8, -12], { lw: 1.1 }); g.ell(0, -11, 2.2, 2.2, YEL); g.ell(-2, -22, 1, 3, 'rgba(255,255,255,0.7)', { lw: 0 }); }];
 // 名前 → [はば, 高さ, コマ, かき方, 置き方]
+// dk_… … 同じ 物の 夜の 姿（暗い 色を かぶせる）
+const dark = ([w, h, k, draw]) => [w, h, k, (g, f) => { draw(g, f); const c = g.c; c.globalCompositeOperation = 'source-atop'; c.fillStyle = 'rgba(26, 14, 40, 0.58)'; c.fillRect(-w, -h - 9, w * 2, h * 2 + 9); c.globalCompositeOperation = 'source-over'; }];
 function spec(n) {
+  if (NIGHT[n]) return NIGHT[n];
+  if (n.startsWith('dk_')) { const s = spec(n.slice(3)); return s && dark(s); }
   if (n.startsWith('p_')) return P[n.slice(2)];
   if (n.startsWith('l_q')) return [68, 72, 1, qfloor(+n[3], n[4] === '1')];
   if (n.startsWith('d_')) return [62, 62, 1, fdDoor(n)];

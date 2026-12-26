@@ -231,6 +231,7 @@ export const reads16 = (s) => !!s && !s.away && !!s.busy && s.busy !== 'battle' 
 // おわった あとの かざり（マップごと。[その 人の 冒険の キャラ] → snap の qs と 同じ 形。星読みの里の 星座）
 export const DECOR = {};
 const r2 = (v) => Math.round(v * 100) / 100;
+const rr = (v) => (typeof v === 'number' ? r2(v) : v);
 export function sceneSnap(world, s) {
   const g = sceneOf(world, s);
   if (!g || g.dead) return DECOR[s.map] ? DECOR[s.map](ownerOf(world, s).char) : null;
@@ -241,7 +242,7 @@ export function sceneSnap(world, s) {
     const hide = g.d.hide?.(g) || [], block = g.d.block?.(g) || [], look = g.d.look?.(g), open = g.d.open?.(g) || [], flow = g.d.flow?.(g);
     g.snap = {
       id: g.id,
-      o: ((mute ? null : g.d.objs?.(g, g.k)) || []).map((o) => [o.id, o.s, r2(o.x), r2(o.y), o.d || 'down', r2(o.z || 0), o.k || 1, o.on || 0, ...(o.ox || o.oy ? [r2(o.ox || 0), r2(o.oy || 0)] : [])]),
+      o: ((mute ? null : g.d.objs?.(g, g.k, s)) || []).map((o) => [o.id, o.s, r2(o.x), r2(o.y), o.d || 'down', r2(o.z || 0), o.k || 1, o.on || 0, ...(o.ox || o.oy ? [r2(o.ox || 0), r2(o.oy || 0)] : [])]),
       ...(g.d.lines ? { l: g.d.lines(g).map((l) => l.map(r2)) } : {}), // 光の 線 [x1, y1, x2, y2, 高さ, （先の 高さ）]
       ...(!mute && (h.t || g.line) ? { h: { ...h, ...(g.line ? { l: g.line } : {}), ...(g.d.low ? { low: 1 } : {}), ...(g.d.side ? { side: 1 } : {}) } } : {}),
       ...(hide.length ? { n: hide } : {}), // その 間 かくす マップの 人
@@ -253,6 +254,7 @@ export function sceneSnap(world, s) {
       ...(open.length ? { w: open } : {}), // その 間だけ 立てる マス
       ...(flow ? { f: flow } : {}),
       ...((q) => (q ? { kg: [r2(q.x), r2(q.y), q.dir, r2(q.dist), q.act || '', q.s || 0.8] } : {}))(g.d.king?.(g)), // 歩く 大あごの王（第154回）
+      ...((q) => (q ? { dk: { ...q, l: q.l.map((v) => v.map(rr)), ...(q.e ? { e: q.e.map((v) => v.map(rr)) } : {}) } } : {}))(g.d.dark?.(g, s)), // 暗さ（夜の遊園地。client/render/fd-dark.js）
       ...((q) => (q ? { wd: q } : {}))(g.d.wind?.(g, s)), // 走る 風（1 … 乗って いる・2 … ならんで いる。人ごと）
       ...((q) => (q ? { ph: q } : {}))(g.d.photo?.(g)), // 家族写真（家族ダンジョンの おわり。client/fd-view.js）
       ...(g.d.race && s ? { rc: g.d.race(g, s) } : {}), // 溶岩すべり大会（人ごと。第158回）

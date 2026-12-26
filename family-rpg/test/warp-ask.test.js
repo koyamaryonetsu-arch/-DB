@@ -159,6 +159,62 @@ test('切れる・もどる・リーダーが 切れる・ぬける・交代: �
   use(e, '羽'); assert.ok(!JSON.stringify(w4.data).includes('warpAsk')); await tickN(w4, 620, 1000); assert.equal(g.bot.s.map, 'c9b_hall'); assert.equal(w4.warpAsks.size, 0);
 });
 
+test('待って いる 間に リーダーが 代わった・ぬけた・切れた: だまって 消さずに 知らせて、その場に 残る', async () => {
+  for (const [how, act, re, home] of [
+    ['代わった', (w, a, b, d) => a.bot.send({ t: 'party', action: 'leader', sid: d.bot.s.id }), /^リーダーが代わったので、その場に残った。$/],
+    ['ぬけた', (w, a) => a.bot.send({ t: 'party', action: 'leave' }), /^リーダーがぬけたので、その場に残った。$/],
+    ['自分が ぬけた', (w, a, b) => b.bot.send({ t: 'party', action: 'leave' }), /^パーティーからはなれたので、ついていくのを取りやめた。$/, 'home'],
+    ['切れた', (w, a) => w.goAway(a.bot.s), /^リーダーがいなくなったので、その場に残った。$/],
+    ['2人で リーダーが ぬけた', (w, a, b, d) => { d.bot.send({ t: 'party', action: 'leave' }); a.bot.send({ t: 'party', action: 'leave' }); }, /^リーダーがぬけたので、ついていくのを取りやめた。$/, 'home'],
+  ]) {
+    const { world, P: [a, b, d] } = await family(52);
+    use(a, '羽'); a.bot.s.busy = 'battle';
+    say(b, true); await tickN(world, 10);
+    assert.ok(world.warpAsks.get(b.bot.s.id)?.go, `${how}: 待って いる`);
+    act(world, a, b, d); await tickN(world, 20);
+    assert.equal(b.bot.msgs.filter((m) => m.t === 'toast' && re.test(m.text)).length, 1, `${how}: 1回だけ 知らせる`);
+    assert.ok(!world.warpAsks.has(b.bot.s.id)); if (!home) assert.equal(b.bot.s.map, 'c9b_hall', how); // 1人に なった 人は 自分の 冒険へ もどる（returnHome）
+    assert.ok(!toast(d, /その場に残った/), `${how}: 答えて いない 人には 出さない`);
+  }
+});
+
+// (sx, sy) から 数歩で 歩いて 行けるか（かべ・人・宝箱・出入り口を 通らない）
+function walkable(map, sx, sy, tx, ty, has, steps = 4) {
+  let q = [[sx, sy]];
+  const seen = new Set([`${sx},${sy}`]);
+  for (let n = 0; n < steps; n++) q = q.flatMap(([x, y]) => [[1, 0], [-1, 0], [0, 1], [0, -1]].map(([a, b]) => [x + a, y + b])).filter(([x, y]) => !seen.has(`${x},${y}`) && canStand(map, x + 0.5, y + 0.5, has) && seen.add(`${x},${y}`));
+  return seen.has(`${tx},${ty}`);
+}
+test('そばへ 置く 所: かべの 向こう・囲まれた マスに 置かない（リーダーが 立てる 所 すべて）', async () => {
+  const { world, P: [a, b, d] } = await family(53);
+  // 前は かべの 向こうに 置いて いた 所
+  for (const [map, x, y, bad] of [['overworld', 63, 49, 51], ['toki_ruin_3f', 1, 7, 9]]) {
+    for (const p of [a, b, d]) { at(world, p, 'overworld', 60.5, 60.5); p.bot.s.follow = true; }
+    at(world, a, map, x + 0.5, y + 0.5);
+    world.warpFollowers(a.bot.s, 'overworld', 60.5, 60.5, { map, x: x + 0.5, y: y + 0.5, dir: 'down' });
+    for (const p of [b, d]) {
+      beside(world, a, p, map);
+      const [px, py] = [Math.floor(p.bot.s.x), Math.floor(p.bot.s.y)];
+      assert.ok(!(px === x && py === bad), `${map} かべの 向こう`);
+      assert.ok(walkable(MAPS[map], x, y, px, py, world.hasFlagFn(p.bot.s)), `${map} ${px},${py}`);
+    }
+  }
+  for (const id of ['toki_ruin_3f', 'c11c_hall3', 'c11d_tower3', 'hoshimichi_2f', 'hoshimichi_2f_past', 'c9b_under', 'c10b_blue1']) {
+    const map = MAPS[id];
+    a.bot.s.map = id;
+    const has = world.hasFlagFn(a.bot.s);
+    let n = 0;
+    for (let y = 0; y < map.h; y++) for (let x = 0; x < map.w; x++) {
+      if (!canStand(map, x + 0.5, y + 0.5, has)) continue;
+      for (const i of [0, 1, 2, 3]) {
+        const s = world.besideSpot({ map: id, x: x + 0.5, y: y + 0.5 }, i, a.bot.s, b.bot.s); n++;
+        assert.ok(canStand(map, s.x, s.y, has) && walkable(map, x, y, Math.floor(s.x), Math.floor(s.y), has), `${id} ${x},${y} → ${s.x},${s.y}`);
+      }
+    }
+    assert.ok(n > 50, id);
+  }
+});
+
 test('物語: 千年前・みんなで 動く 所は 今まで どおり（聞かない）・残ると 出られない 人は 聞かずに いっしょに', async () => {
   const { world, P: [a, b] } = await family(50, ['ソラ', 'ハナ']);
   // 千年前の ダンジョン

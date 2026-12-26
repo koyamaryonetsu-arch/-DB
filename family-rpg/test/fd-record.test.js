@@ -32,3 +32,10 @@ test('2つの セーブを 1つに する: ★は 上の ほう・タイムは �
   assert.deepEqual(mergeFdRecord('fdBest', null, { race1: 'x', race2: 90 }), { race2: 90 }); assert.equal(mergeFdRecord('fdDay', 1, 2), undefined);
   const c = {}; markBest(c, race, 5, 108400); assert.equal(bestOf(c, race, 5), 108); assert.ok(!markBest(c, race, 5, 108700)); assert.ok(markBest(c, race, 5, 107000));
 });
+test('2つの セーブを 1つに する: 前の 版で ついた ★（fdClr）も、ダンジョンごとに 多い ほうが のこる（でたらめ 3000組）', () => {
+  let x = 7; const rnd = (n) => { x = (x * 1103515245 + 12345) % 2147483648; return Math.floor((x / 2147483648) * n); }, L = [chase, side, race];
+  const make = () => { const c = { quests: {} }; for (let i = rnd(6); i > 0; i--) { const d = L[rnd(3)]; if (rnd(2)) markClear(c, d, 1 + rnd(starsOf(d))); else oldMark(c, d, 1 + rnd(3)); } return c; }; // 新しい 版と 前の 版で、まぜて 遊んだ 人
+  const pick = (k, a, b) => mergeFdRecord(k, a.quests[k], b.quests[k]);
+  for (let k = 0; k < 3000; k++) { const a = make(), b = make(), m = { quests: { fdClr: pick('fdClr', a, b), fdStar: pick('fdStar', a, b) } }; for (const d of L) { assert.equal(clearedOf(m, d), Math.max(clearedOf(a, d), clearedOf(b, d))); assert.equal(oldRead(m, d), Math.max(oldRead(a, d), oldRead(b, d))); } }
+  assert.equal(mergeFdRecord('fdClr', undefined, 9), 9); assert.equal(mergeFdRecord('fdClr', 'x', NaN), undefined); assert.equal(mergeFdRecord('fdClr', undefined, undefined), undefined);
+});

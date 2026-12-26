@@ -536,6 +536,7 @@ export class Game {
         this.worldFlagSet = Array.isArray(m.party?.worldFlags) ? new Set(m.party.worldFlags) : null;
         this.worldVisited = Array.isArray(m.party?.worldVisited) ? new Set(m.party.worldVisited) : null;
         this.worldTreasure = Array.isArray(m.party?.worldTreasure) ? m.party.worldTreasure : null;
+        this.worldCaves = m.party?.worldCaves || null; // リーダーの 見つけた 宝の洞窟
         this.sky.onParty(m.party);
         this.hud.renderParty();
         this.refreshObjective();
@@ -975,6 +976,7 @@ export class Game {
     this.worldFlagSet = Array.isArray(m.party?.worldFlags) ? new Set(m.party.worldFlags) : null;
     this.worldVisited = Array.isArray(m.party?.worldVisited) ? new Set(m.party.worldVisited) : null;
     this.worldTreasure = Array.isArray(m.party?.worldTreasure) ? m.party.worldTreasure : null;
+    this.worldCaves = m.party?.worldCaves || null; // リーダーの 見つけた 宝の洞窟
     this.players = m.players || [];
     this.posSeq = m.posSeq || 0;
     // サーバーの 時こく（昼・夜の 時計を あわせる）

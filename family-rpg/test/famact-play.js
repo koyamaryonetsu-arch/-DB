@@ -2,6 +2,7 @@
 //   通信の おくれ（片道 up・down ミリ秒 ＋ ゆれ jit）を まねる。人の 動きの まねは think（skill 0 … へた・1 … じょうず）
 import { crew, tick as worldTick } from './famdun-play.js';
 import { Bot } from './helpers.js';
+import { fdOf } from '../public/js/shared/data/family-dungeon.js';
 import { startFdRun } from '../public/js/shared/world/family-dungeon.js';
 import { SideGame } from '../public/js/client/famact.js';
 import { SIDE_H } from '../public/js/shared/data/famact.js';
@@ -206,6 +207,7 @@ export async function playSide(opt = {}) {
   Object.defineProperty(globalThis, 'performance', { value: { now: () => T }, configurable: true, writable: true });
   globalThis.document = { getElementById: () => null, createElement: sheet, documentElement: {} };
   try {
+    for (const l = fdOf('side').lv; l.length < star;) l.push(1); // まだ 閉じて いる ★も ためせる
     const { world, bots } = opt.crew || await crew(seed, n), t0 = (jobs?.slice(0, bots.length).forEach((j, i) => { bots[i].s.char.job = j; }), world.now()), run = opt.run || startFdRun(world, bots.map((b) => b.s), 'side', star); // crew・run … もう 広間の 扉から 始まって いる 時
     const ps = bots.map((b, i) => new SideBot(world, b, { up, down, jit, skill: Array.isArray(skill) ? skill[i] : skill, rng, plain, hold, saw, draw, Game: games?.[i] || SideGame }));
     ps.forEach((p, i) => { p.g.game.field.mapId = bots[i].s.map; });
