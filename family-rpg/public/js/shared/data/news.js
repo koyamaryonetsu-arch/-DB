@@ -10,6 +10,13 @@ import { FAMILY_DUNGEON_OPEN, fdOf, starsOf } from './family-dungeon.js';
 import { PART5_C16A_OPEN } from '../maps/c16a-flags.js';
 
 export const NEWS = [
+  // 竜のとりでの ★5（data/family-dungeon.js の SIDE_OPEN が 5に なったら 出る）
+  ...(FAMILY_DUNGEON_OPEN && fdOf('side').ready && starsOf(fdOf('side')) > 4 ? [{
+      id: 'fd-side-sky',
+      date: '2026-12-26',
+      title: '巨竜の背中へ、★5登場',
+      text: '「かけぬけろ！竜のとりで」に、★5「空飛ぶ巨竜の背中」が加わりました。★4をクリアすると開きます。\n竜がかたむくと鉄球が転がり、急降下の間は、いつもの3倍高くとべます。\n待つのは、空から攻めて来る主です。攻撃をはじき返すか技を当てて、地上へ落としましょう。',
+  }] : []),
   // 横から見る 冒険: 攻撃は 5回で ひと区切り・ハートは 人数ごと（data/famact.js の COMBO5・HEARTS_N）
   ...(FAMILY_DUNGEON_OPEN ? [{
       id: 'side-combo',
@@ -114,7 +121,7 @@ export const NEWS = [
       id: 'fd-side-high',
       date: '2026-12-26',
       title: '竜のとりで、さらに先へ',
-      text: `「かけぬけろ！竜のとりで」に、${starsOf(fdOf('side')) > 4 ? '★4「嵐の夜の海橋」と★5「空飛ぶ巨竜の背中」' : '★4「嵐の夜の海橋」'}が加わりました。1つ前の★をクリアすると開きます。\n道の組み立ては、入るたびに変わります。待つのは、これまでより手ごわい主です。\n★2と★3の主と手下も、姿が変わりました。\nクリアの印とベストタイムは、そのままです。`,
+      text: '「かけぬけろ！竜のとりで」に、★4「嵐の夜の海橋」が加わりました。1つ前の★をクリアすると開きます。\n道の組み立ては、入るたびに変わります。待つのは、これまでより手ごわい主です。\n★2と★3の主と手下も、姿が変わりました。\nクリアの印とベストタイムは、そのままです。',
   }] : []),
   // 家族ダンジョンの 2つ目（扉の ready を true に した 版から 出る）
   ...(FAMILY_DUNGEON_OPEN && fdOf('side').ready ? [{

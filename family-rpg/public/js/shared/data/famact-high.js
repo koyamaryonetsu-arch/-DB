@@ -429,8 +429,8 @@ function dragon(r) {
   ], r), at = Math.floor(r() * 3);
   return [...l.map((q, i) => ({ theme: 'dragon5', name: q.name, sub: q.sub, parts: road(mix(q.pool, r), ['dStart', 'dFlag', i === 2 ? 'dRest' : 'dEnd', 'dVault'], r, i === at) })), { theme: 'dragon5', name: '巨竜の頭', parts: ['dArena'], boss: true }];
 }
-//   v 敵の はやさ ／ pair 2ひき組に なる 人数（data/famact.js と 同じ）／ kind 部品の 記号 → 敵 ／ elite 強敵に かわる 敵
+//   v 敵の はやさ ／ pair 2ひき組に なる 人数（data/famact.js と 同じ）・trio 3びき組に なる 人数／ kind 部品の 記号 → 敵 ／ elite 強敵に かわる 敵
 export const STARS_HIGH = [
-  { v: 1.25, pair: [3, 4], boss: 'neb', kind: { w: 'shark', f: 'crow', h: 'bone', g: 'aqua', b: 'mer' }, elite: { shark: 'shark2', bone: 'bone2' }, make: bridge },
-  { v: 1.35, pair: [3, 4], boss: 'gar', kind: { w: 'knight', f: 'garg', h: 'wolf5', g: 'flame', b: 'imp5' }, elite: { knight: 'knight2', wolf5: 'wolf52' }, make: dragon },
+  { v: 1.25, pair: [3, 4], trio: [0, 5], boss: 'neb', kind: { w: 'shark', f: 'crow', h: 'bone', g: 'aqua', b: 'mer' }, elite: { shark: 'shark2', bone: 'bone2' }, make: bridge },
+  { v: 1.35, pair: [2, 3], trio: [4, 3], boss: 'gar', kind: { w: 'knight', f: 'garg', h: 'wolf5', g: 'flame', b: 'imp5' }, elite: { knight: 'knight2', wolf5: 'wolf52' }, make: dragon },
 ];
