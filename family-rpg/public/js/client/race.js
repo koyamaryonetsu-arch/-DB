@@ -31,7 +31,7 @@ export class RaceGame {
   open() {
     const el = this.el = document.createElement('div'); el.id = 'race'; el.innerHTML = '<canvas></canvas>';
     document.getElementById('hud').before(el); document.body.classList.add('race-on');
-    this.view = new RaceView(el.querySelector('canvas'), this.game.field); this.hud = new RaceHud(el, this); this.ui = new RaceUi(el, this);
+    this.view = new RaceView(el.querySelector('canvas'), this.game.field); this.hud = new RaceHud(el, this); this.ui = new RaceUi(el, this); this.view.fit(); // 大きさは、CSSが 入ってから
     this.keys = new Set(); this.skillQ = false;
     this.on = [['keydown', (e) => this.keys.add(e.code)], ['keyup', (e) => this.keys.delete(e.code)], ['blur', () => { this.keys.clear(); this.hud.off(); }], ['resize', () => this.view.fit()]];
     for (const [k, f] of this.on) addEventListener(k, f);

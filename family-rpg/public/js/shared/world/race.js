@@ -28,14 +28,15 @@ const tracks = new Map();
 export const trackOf = (star, flip) => { const k = `${star}${flip ? 'x' : ''}`; if (!tracks.has(k)) tracks.set(k, buildTrack(COURSES[star - 1], flip)); return tracks.get(k); };
 
 // ───── 入る ─────
-const newSt = () => ({ ph: 'menu', opt: { mode: 'family', star: 1, races: 1 }, host: 0, ps: new Map(), no: 0, seq: 0, plan: [], ents: [], out: [], acc: 0, sub: 0, boss: null, until: 0, t0: 0, res: null, won: 0, wonMs: 0 });
+const newSt = () => ({ ph: 'menu', opt: { mode: 'family', star: 1, races: 1 }, host: 0, ps: new Map(), no: 0, seq: 0, plan: [], ents: [], out: [], acc: 0, sub: 0, boss: null, until: 0, t0: 0, res: null, won: 0, wonMs: 0, recs: new Set() });
 const humans = (st) => [...st.ps.values()].filter((p) => p.id);
 const here = (st, now) => humans(st).filter((p) => p.s && now - p.last < LOST);
 function seat(world, run, s) {
   const st = run.st, now = world.now(); let p = [...st.ps.values()].find((q) => q.id === s.charId);
   if (!p) { p = { i: humans(st).length, id: s.charId, pts: 0, ok: false, loaded: false, r: null, done: 0, uses: 0, late: st.ph !== 'menu' && st.ph !== 'ride' }; st.ps.set(p.i, p); }
   const c = s.char; p.rides = raceRides(c); if (!p.rides.some((q) => q.id === p.ride)) p.ride = p.rides[0].id;
-  Object.assign(p, { s, last: now, name: c.name, look: c.look, job: c.job, eq: equipLook(c), stage: rideStage(c.flags) });
+  if (p.s !== s) p.last = now; // 返事の ない 人を、だれかへの 知らせの ついでに「いる」に しない
+  Object.assign(p, { s, name: c.name, look: c.look, job: c.job, eq: equipLook(c), stage: rideStage(c.flags) });
   return p;
 }
 const who = (p) => ({ i: p.i, sid: p.s?.id || 0, name: p.name, look: p.look, job: p.job, eq: p.eq || null, ride: p.ride, stage: p.stage || 0, ok: p.ok ? 1 : 0, cpu: p.id ? 0 : 1 });
@@ -87,7 +88,7 @@ function onEv(world, run, p, e, now, same) {
     case 'ok': if (st.ph === 'ride') { p.ok = true; all(world, run, true); } break;
     case 'L': p.loaded = same; break;
     case 's': if (same && st.ph === 'race' && p.r && !p.done && p.uses < 60) { p.uses++; cast(world, st, p, num(e[2], now - 1500, now + 200), e, now); } break;
-    case 'h': if (same && st.ph === 'race') { const q = st.ents.find((o) => o.id === e[1]); if (q && ['bolt', 'trap', 'hold'].includes(q.k)) q.dead = true; st.out.push(['h', p.i, String(e[1]).slice(0, 16), e[2] === 'slow' ? 'slow' : e[2] === 'block' ? 'block' : 'spin']); } break;
+    case 'h': if (same && st.ph === 'race') { const q = st.ents.find((o) => o.id === e[1]); if (q && ['bolt', 'trap', 'hold'].includes(q.k)) q.dead = true; st.out.push(['h', p.i, String(e[1]).slice(0, 16), e[2] === 'slow' ? 'slow' : e[2] === 'block' ? 'block' : 'spin']); if (e[2] === 'block' && q?.by === 'B' && st.boss) strike(st, p, now); } break; // 守りで はね返した 技は、ボスに 効く
     case 'B': if (same && st.boss && p.r?.ram) strike(st, p, now); break;
     case 'F': if (same && st.ph === 'race' && p.r && !p.done && p.r.s > st.T.len - 260) goal(world, run, p, num(e[1], now - st.t0 - 3000, now - st.t0 + 200), now); break;
     case 'N': if (host && st.ph === 'result' && now > st.shown + 1200) next(world, run, now); break;
@@ -111,7 +112,7 @@ function load(world, run, now) {
     Object.assign(p, { loaded: !p.id, done: 0, rank: 0, stamp: 0, n: p.n || 0, uses: 0, think: 0 });
     p.r = newRacer({ st: statOf(p.ride), s: 6 + (l.length - 1 - k) * 3.2, x: (k % 2 ? 1 : -1) * T.w * 0.4, ...(p.id ? {} : { pace: C.pace * (1 - 0.011 * j), gauge: 0.15 * j }) });
   });
-  if (boss) { const B = BOSSES[star - 1]; st.boss = { ...B, r: newRacer({ s: 74, st: { v: 3, a: 3, t: 5, w: 5 }, pace: B.pace }), next: 0, k: 0, n: 0, hits: 0, hurt: 0, angry: 0, w: B.bw * T.w }; }
+  if (boss) { const B = BOSSES[star - 1]; st.boss = { ...B, pace: B.pace * (1 + 0.012 * (hs.length - 2)), r: newRacer({ s: 74, st: { v: 3, a: 3, t: 5, w: 5 }, pace: B.pace }), next: 0, k: 0, n: 0, hits: 0, hurt: 0, angry: 0, w: B.bw * T.w }; }
   all(world, run);
 }
 function goal(world, run, p, ms, now) {
@@ -123,16 +124,16 @@ function goal(world, run, p, ms, now) {
 // 順位: ゴールした 人は 時間、まだの 人は 進んだ 所
 export const ranking = (l) => l.filter((p) => p.r).sort((a, b) => (a.done || 1e12) - (b.done || 1e12) || b.r.s - a.r.s);
 function end(world, run, now) {
-  const st = run.st, [star] = st.plan[st.no], l = ranking([...st.ps.values()]), boss = st.opt.mode === 'boss', rec = {}, news = [];
+  const st = run.st, [star] = st.plan[st.no], l = ranking([...st.ps.values()]), boss = st.opt.mode === 'boss', rec = {}, news = [], newRec = new Set();
   l.forEach((p, k) => { p.rank = k + 1; if (!boss) p.pts += POINTS[k] || 0; });
   const win = boss ? st.beat !== undefined : !!l[0]?.id;
   for (const p of humans(st)) if (p.s?.char) {
     const c = p.s.char, was = openStar([c], D());
-    if (p.done) rec[p.i] = markBest(c, D(), star, p.done) ? 1 : 0;
+    if (p.done && markBest(c, D(), star, p.done)) { rec[p.i] = 1; newRec.add(p.id); }
     if (win) markClear(c, D(), star);
     if (openStar([c], D()) > was && was < COURSES.length) news.push(p.i);
   }
-  if (win && star >= st.won) { st.won = star; st.wonMs = l.find((p) => p.id && p.done)?.done || 0; }
+  if (win && star >= st.won) { st.won = star; st.recs = newRec; st.wonMs = l.find((p) => p.id && p.done)?.done || 0; }
   world.markDirty();
   Object.assign(st, { ph: 'result', shown: now, until: more(st) ? now + NEXT_MS : 0, res: { win: win ? 1 : 0, star, l: l.map((p) => [p.i, p.done, p.pts, boss ? 0 : POINTS[p.rank - 1] || 0]), rec, news, more: more(st) ? 1 : 0, by: st.beat ?? -1, hits: st.boss?.hits || 0 } });
   all(world, run);
@@ -141,7 +142,7 @@ function next(world, run, now) { const st = run.st; if (!more(st)) return; st.no
 // 広間へ: 勝って いれば 終わりの 部屋（宝箱）。負けた だけの 時は そのまま 広間へ
 function finish(world, run) {
   const st = run.st;
-  if (st.won) { run.star = st.won; endFd(world, run, { ms: st.wonMs, own: 1 }); } else for (const s of fdInside(world, run)) leaveFd(world, s, 'また挑戦しよう！');
+  if (st.won) { run.star = st.won; endFd(world, run, { ms: st.wonMs, own: st.recs }); } else for (const s of fdInside(world, run)) leaveFd(world, s, 'また挑戦しよう！');
 }
 
 // ───── 時間 ─────
@@ -198,7 +199,8 @@ function bossStep(world, run, now, ps) {
   const st = run.st, T = st.T, b = st.boss, r = b.r;
   for (const e of st.ents) if (e.by !== 'B' && !e.dead && (e.k === 'hold' ? e.to === 'B' && now > e.t0 : entHits({ ...e, rx: e.rx + b.w, rs: e.rs + 2 }, now, 'B', r))) { if (strike(st, st.ps.get(e.by), now)) { for (const q of st.ents) if (q.by === e.by) q.dead = true; } else if (e.k === 'bolt') e.dead = true; }
   const best = Math.max(0, ...ps.map((p) => p.r.s)), gap = r.s - best;
-  r.pace = b.pace * (gap > 130 ? 0.93 : gap < 0 ? 1.05 : 1) * (now < b.hurt ? 0.4 : 1); r.safe = 9; // 岩では 止まらない
+  r.pace = b.pace * (gap < 0 ? 1.03 : 1 - 0.17 * cl((gap - 45) / 190)) * (now < b.hurt ? 0.4 : 1); // 離れるほど ゆるめる（さいごまで 追いつける 望みが ある）。ぬかれたら 本気で 追う
+  r.safe = 9; // 岩では 止まらない
   const near = ps.filter((p) => Math.abs(p.r.s - r.s) < 60 && !p.r.gone).sort((a, c) => Math.abs(a.r.s - r.s) - Math.abs(c.r.s - r.s))[0], lane = near && gap < 40 && gap > -4 ? cl(near.r.x / (T.w * 0.6), -0.75, 0.75) : Math.sin(now / 1900) * 0.6; // 後ろに せまる 人の 前を ふさぐ
   const i = drive(T, r, 0.95, lane); stepRacer(T, r, i, DT); r.x = cl(r.x, -T.w * 0.62, T.w * 0.62); if (r.gone) { r.gone = 0; r.y = 0; }
   if (r.v > topOf(r) * 1.02) r.v += (topOf(r) - r.v) * DT * 3;
@@ -207,7 +209,7 @@ function bossStep(world, run, now, ps) {
   const l = ps.filter((p) => !p.r.gone && Math.abs(p.r.s - r.s) < 230).sort((a, c) => Math.abs(a.r.s - r.s) - Math.abs(c.r.s - r.s)).map((p) => [r2(p.r.s), r2(p.r.x), r2(p.r.v)]);
   if (!l.length) { b.next = now + 600; return; }
   const close = Math.abs(l[0][0] - r.s) < 13, act = close && rnd(world) < 0.6 ? 'tail' : b.acts[b.k++ % b.acts.length], [star] = st.plan[st.no], es = bossEnts(star, act, ++b.n, now, { s: r.s, x: r.x, v: r.v }, T.w, l, rnd(world));
-  b.next = now + WIND[act] + b.every * (0.85 + rnd(world) * 0.3);
+  b.next = now + WIND[act] + b.every * (0.85 + rnd(world) * 0.3) * (gap > 80 ? 1.7 : 1);
   st.ents.push(...es.map((e) => ({ ...e }))); st.out.push(['A', act, Math.round(now), es]);
 }
 export { entAt, SEG };

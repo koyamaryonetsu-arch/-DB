@@ -35,6 +35,7 @@ import { attachCh6 } from './ch6.js';
 // 第67回 A班: モンスター闘技場（ルミナの町の 東門の 外。maps/monarena-a.js）
 import { attachFamilyDungeon } from './family-dungeon.js';
 import { attachSide } from './famdun-side.js';
+import { attachRace } from './famdun-race.js';
 import { attachMonArena } from './monarena-a.js';
 // 第88回 G4班: 作品の ガチャガチャ（maps/gacha-r88.js）
 import { attachGachaR88 } from './gacha-r88.js';
@@ -410,6 +411,7 @@ function buildMaps() {
   attachMonArena(maps);
   attachFamilyDungeon(maps); // 家族ダンジョン（maps/family-dungeon.js。町の 入口は 旗が 開いてから）
   attachSide(maps); // 横から見る 冒険
+  attachRace(maps); // レース
   // 第88回 G4班: 作品の ガチャガチャ・七つの玉の 宝箱・竜神の ほこら（maps/gacha-r88.js）
   attachGachaR88(maps);
   // 第88回 G3班: まぼろしの回廊（maps/rivals-r88.js。星の神殿の 試練の番人の となりの 階段から）

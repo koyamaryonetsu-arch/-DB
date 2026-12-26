@@ -123,7 +123,8 @@ export function tickFd(world, dt) {
 
 // ───── 終わり（クリア）─────
 //   いっしょに クリアした 全員に 記録 → 終わりの 部屋（qv-scenes-fd-hall.js … ならんで 喜ぶ・家族の 絵・1人 1つの 宝箱）
-export function endFd(world, run, { ms } = {}) {
+//   own … もう 自分で タイムを 書いた ダンジョン（レースは 1人ずつ 時間が ちがう）: 新記録だった 人の charId の 集まり
+export function endFd(world, run, { ms, own = null } = {}) {
   if (run.hall || !world.fdRuns?.has(run.id)) return;
   const d = fdOf(run.game), list = fdInside(world, run), news = [];
   for (const s of list) {
@@ -135,7 +136,7 @@ export function endFd(world, run, { ms } = {}) {
   world.markDirty();
   const T = Math.max(0, Math.round(ms ?? world.now() - run.t0));
   run.hall = { ph: 'cheer', t: 0, ms: T, news, boxes: Math.max(1, list.length), open: {}, got: new Set(), people: list.map((s) => ({ n: s.char.name, look: s.char.look, job: s.char.job, eq: FD_HOOKS.look(s.char) })) };
-  run.hall.best = Object.fromEntries(list.map((s) => { const rec = markBest(s.char, d, run.star, T); return [s.charId, [bestOf(s.char, d, run.star), rec ? 1 : 0]]; })); // [いちばん 速い 秒, 新記録]
+  run.hall.best = Object.fromEntries(list.map((s) => { const rec = own ? own.has(s.charId) : markBest(s.char, d, run.star, T); return [s.charId, [bestOf(s.char, d, run.star), rec ? 1 : 0]]; })); // [いちばん 速い 秒, 新記録]
   FD_GAMES[run.game].stop?.(world, run);
   list.forEach((s, i) => {
     const R = HALL_ROOM;

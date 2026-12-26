@@ -34,7 +34,7 @@ export class Race2D {
     for (let j = n - 2; j >= 0; j--) {
       const a = pr[j], b = pr[j + 1], fog = Math.min(FOG, Math.floor((j / SEE) * (FOG + 0.99))), c = C[fog], alt = (a.i >> 1) & 1;
       if (a.y > b.y - 0.5) {
-        const y0 = Math.floor(b.y), y1 = Math.ceil(a.y) + 1;
+        const y0 = Math.ceil(b.y), y1 = Math.ceil(a.y) + 1;
         if (y0 < H && y1 > 0) {
           x.fillStyle = c.land[(a.i >> 2) & 1]; x.fillRect(0, y0, W, Math.min(H, y1) - y0);
           q4(c.edge[alt], a.x, a.y + 1, a.w * 1.13, b.x, b.y, b.w * 1.13); q4(c.road[(a.i >> 2) & 1], a.x, a.y + 1, a.w, b.x, b.y, b.w);

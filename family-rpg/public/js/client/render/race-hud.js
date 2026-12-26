@@ -8,7 +8,7 @@ import { colorOf } from './race-view.js';
 const GOLD = 'background:linear-gradient(#fffbe0 10%,#ffd25a 52%,#c9822a);-webkit-background-clip:text;background-clip:text;color:transparent';
 const CSS = `
 #race{position:absolute;inset:0;pointer-events:none;overflow:hidden;color:#fff;font-family:inherit;-webkit-user-select:none;user-select:none;--t:calc(8px + var(--safe-t,0px));--l:calc(12px + var(--safe-l,0px));--r:calc(12px + var(--safe-r,0px));--b:calc(12px + var(--safe-b,0px))}
-#race>canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+#race>canvas{position:absolute;inset:0;width:100%;height:100%;display:block;image-rendering:auto}#race .ru canvas{image-rendering:auto}
 #race [hidden]{display:none!important}
 body.race-on #hud,body.race-on #labels,body.race-on #touch,body.race-on #pad{display:none!important}
 #race .rh{position:absolute;inset:0}

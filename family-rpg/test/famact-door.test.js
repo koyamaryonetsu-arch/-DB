@@ -32,7 +32,7 @@ test('2つ目の 扉: まだの 間は「？？？」・1つ目の ★1を ク�
   assert.equal(FD_LIST[1], side);
   assert.equal(NEWS.some((n) => n.id === 'fd-side'), FAMILY_DUNGEON_OPEN && side.ready);
   const { world, bots } = await crew(4, 2), [A, B] = bots; for (const b of bots) world.placeSession(b.s, FD_LOBBY, FD_IN.x, FD_IN.y - 1, 'up', true);
-  await withReady(false, async () => { markClear(A.s.char, FD_LIST[0], 1); assert.match(await press(world, bots, A, 9, 0), /準備している所/); assert.equal(world.fdRuns?.size || 0, 0); A.s.char.quests.fdClr = 0; });
+  await withReady(false, async () => { markClear(A.s.char, FD_LIST[0], 1); assert.match(await press(world, bots, A, 9, 0), /準備している所/); assert.equal(world.fdRuns?.size || 0, 0); Object.assign(A.s.char.quests, { fdClr: 0, fdStar: {} }); });
   await withReady(true, async () => {
     assert.match(await press(world, bots, A, 9, 0), /おいかけっこの森.*★をクリアすると開く/); assert.equal(world.fdRuns?.size || 0, 0);
     markClear(B.s.char, FD_LIST[0], 1); // 家族の 1人が 開いて いれば よい

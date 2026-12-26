@@ -6,7 +6,7 @@ import { SEG, TOP } from './data/race.js';
 export const cl = (v, a = 0, b = 1) => (v < a ? a : v > b ? b : v);
 const rnd = (a, b = 0) => { let h = (a * 374761393 + b * 668265263) | 0; h = Math.imul(h ^ (h >>> 13), 1274126177); return ((h ^ (h >>> 16)) >>> 0) / 4294967296; };
 const ease = (u) => u * u * (3 - 2 * u);
-export const GRIP = 19, BRAKE = 27, SPIN_S = 1.7, SAFE_S = 2.2, FALL_S = 1.8, HAND = 9, EDGE = 1.9; // EDGE … 道の 外へ これだけ 出ると 落ちる（★4・★5） // SAFE_S … 当たった あと、続けては 当たらない 時間
+export const GRIP = 19, BRAKE = 27, SPIN_S = 1.7, SAFE_S = 2.8, FALL_S = 1.8, HAND = 9, EDGE = 1.9; // EDGE … 道の 外へ これだけ 出ると 落ちる（★4・★5） // SAFE_S … 当たった あと、続けては 当たらない 時間
 
 // 道: 節ごとの 場所（X・Y・Z）と 向き（a）・曲がり（c）
 //   flip … 左右 さかさまの 道（3レースの 時に 使う）
