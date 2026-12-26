@@ -10,6 +10,7 @@ import { sceneObjs2D, scenePrints2D, shades2D, poolDips3D, C15A_STAND } from './
 import { c15Light, light2D } from './render/c15-light.js';
 import { drawAir16, bathLamps } from './render/c16a-air.js';
 import { drawFar16 } from './render/c16a-bg.js';
+import { GroundLayer } from './render/ground-layer.js';
 import { paleGround2D, paleNpc, palePick } from './render/c17c-pale.js';
 import { drawC17 } from './render/c17c-air.js'; // 第159回 第3章 第3幕（番号の 大地・歌・光）
 import { number17, parcel17 } from '../shared/maps/c17c-names.js';
@@ -1353,15 +1354,18 @@ export class Field {
     const x0 = Math.max(0, Math.floor(camX / TS)), y0 = Math.max(0, Math.floor(camY / TS));
     const x1 = Math.min(m.w - 1, Math.floor((camX + this.vw) / TS)), y1 = Math.min(m.h - 1, Math.floor((camY + this.vh) / TS));
     const gate = (f) => this.gateFlag(f);
-    const cell = (x, y, pick) => {
+    const tileAt = (x, y, pick) => {
       const i = y * m.w + x;
       let id = m.gates.length ? effectiveTile(m, x, y, gate) : m.tiles[i];
-      if ((m.drift && HIDDEN15.has(id)) || id === T.C15B_BELOW) return; // 第151回: 下の けしきが 見える
+      if ((m.drift && HIDDEN15.has(id)) || id === T.C15B_BELOW) return null; // 第151回: 下の けしきが 見える
       if (r.under && C15A_STAND.has(id)) id = r.under[i]; // 第150回: 立って いる 物の 下は まわりの 地面
       const c = tileCanvas(id, r.variant[i], frameOf(id, t), r.mask[i], m.theme);
-      ctx.drawImage(pick ? pick(c, i) : c, x * TS - camX, y * TS - camY);
+      return pick ? pick(c, i) : c;
     };
-    for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) cell(x, y, pick);
+    const layer = (this.ground2 ||= new GroundLayer()).fit(this.vw, this.vh);
+    for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) layer.put(x, y, tileAt(x, y, pick));
+    layer.draw(ctx, camX, camY, x0, y0, x1, y1);
+    const cell = (x, y, pick) => { const c = tileAt(x, y, pick); if (c) ctx.drawImage(c, x * TS - camX, y * TS - camY); };
     if (m.c15) paleGround2D(this, ctx, camX, camY, x0, y0, x1, y1, cell, bg); // 第159回: 番号の 大地
     drawTraps2D(this, ctx, camX, camY, x0, y0, x1, y1, (x, y) => tileCanvas(effectiveTile(m, x, y, gate), r.variant[y * m.w + x], 0, r.mask[y * m.w + x], m.theme)); // 時間の わなの 合図
     if (m.fogSea) drawFogSea2d(ctx, m, camX, camY, this.vw, this.vh, t, this.resCap, (f) => this.hasFlag(f)); // 第140回 A班: 谷の 霧の海
