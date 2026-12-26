@@ -1,6 +1,7 @@
 // ゲーム ぜんたいの しんこう
 import { withCap } from '../shared/level-cap.js';
 import { SideGame } from './famact.js';
+import { RaceGame } from './race.js';
 import { useLand } from '../shared/land-names.js'; // 第150回: 家族が つけた 名前
 import { closeNameLand } from './ui/name-land.js';
 import { onTogether, closeTogether } from './ui/together.js'; // 第159回
@@ -70,6 +71,7 @@ export class Game {
     this.sceneAudio = new SceneAudio(this.audio, { tracks: _TRACKS, maps: MAPS, monsters: MONSTERS });
     this.field = new Field(this);
     this.side = new SideGame(this);
+    this.race = new RaceGame(this);
     this.hud = new Hud(this);
     // 昼・夜の 時計と 大鳥フウラ（sky.js）
     this.sky = new SkyClient(this);
@@ -254,6 +256,8 @@ export class Game {
     this.c10cHud.update();
     if (!inField && this.side.el) this.side.close(); // 同じ キャラを 別の 機械で 始めた 時など（キャラ選びの 画面に 重ねない）
     if (inField && this.side.frame(dt)) return; // 家族ダンジョン 2つ目: 横から見る 冒険（client/famact.js）
+    if (!inField && this.race.el) this.race.close();
+    if (inField && this.race.frame(dt)) return; // 3つ目: レース（client/race.js）
     if (inField) {
       const canMove = !this.busy && !this.menuOpen && !this.input.busy;
       this.watchStuck(dt, canMove);
@@ -547,6 +551,9 @@ export class Game {
         break;
       case 'fa':
         this.side.onMsg(m);
+        break;
+      case 'rc':
+        this.race.onMsg(m);
         break;
       case 'setPos':
         this.applyPos(m.map, m.x, m.y, m.dir, m.seq, m.fly);

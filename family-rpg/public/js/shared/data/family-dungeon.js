@@ -1,4 +1,5 @@
-// 家族ダンジョン（家族 2〜5人で 遊ぶ、5〜10分の 小さな ダンジョン）の データ。ほかの ファイルは 読まない
+// 家族ダンジョン（家族 2〜5人で 遊ぶ、5〜10分の 小さな ダンジョン）の データ。記録の ファイルの ほかは 読まない
+import { clearedOf, markClear, bestOf, markBest, timeText, starsOf } from './fd-record.js';
 //   入口（ルミナの町の 南門の 外の「わいわいの門」→ 広間の 扉）→ 部屋 2つ（毎回 ちがう）→ 主「チョロマル」（追いかけて 囲む → 戦う → にげる → もう一度）→ 宝箱
 //   遊びの 中みは world/qv-scenes-fd.js・にげる 動きは fd-chase.js・戦いの しかけは battle-fd.js・地図は maps/family-dungeon.js
 export const FAMILY_DUNGEON_OPEN = true; // 開けると、町に 入口と 案内人が 出る
@@ -19,38 +20,22 @@ export const FD_MAX = 5;
 //   no … 記録（c.quests.fdClr）の 場所。あとから 変えない ／ art … 一覧の 絵（魔物の 種）／ lv … ★1〜★3の めやす
 //   need … ★1が ひらく 条件 [ダンジョン, ★]（なし … はじめから）。★2・★3は 同じ ダンジョンの 1つ 下の ★で ひらく
 //   ready … false の 間は、扉は「？？？」の まま（お知らせも 出ない）。届ける 時は その 行の ready を true に する だけ
+//   pick … ★を 扉の 前で 選ばず、中の 画面で 選ぶ（レース）
 //   map … はじめの 地図（それを 知らない 古い 画面の 人は 入れない）／ lines … ★ごとの 1行（なし … めやすの レベル）
 export const FD_LIST = [
   { no: 0, id: 'chase', name: 'おいかけっこの森', line: 'すばやい主を、つかまえよう！', art: 'fd_nushi', lv: [30, 90, 150], need: null, map: 'famdun', ready: true },
   { no: 1, id: 'side', name: 'かけぬけろ！竜のとりで', line: '走って、ジャンプして、みんなでボスをたおそう！', art: 'great_dragon', lv: [1, 1, 1], need: ['chase', 1], map: 'famdun_side', lines: ['初めてでも、だいじょうぶ！', '敵もしかけも、少し手ごわい！', '敵がすばやい！力を合わせよう！'], ready: true },
+  { no: 2, id: 'race', name: '疾走！大陸グランプリ', line: '自分の乗り物で走り、ブレーキと技で勝て！', art: 'ikazuchi_tiger', lv: [1, 1, 1, 1, 1], need: ['side', 1], map: 'famdun_race', pick: 'in', ready: false },
 ];
 export const FD_STARS = 3;
 export const fdOf = (id) => FD_LIST.find((d) => d.id === id) || null;
 export const starMark = (n) => '★'.repeat(n);
-// 記録: c.quests.fdClr … 1つの 数。ダンジョンごとに クリアした いちばん 上の ★（0〜3）を 2ビットずつ。ない 人は 0（★1だけ ひらいて いる）
-const place = (no) => 4 ** no;
-export const clearedOf = (c, d) => Math.floor((Number(c?.quests?.fdClr) || 0) / place(d.no)) % 4;
-export function markClear(c, d, star) {
-  const old = clearedOf(c, d);
-  if (star <= old) return false;
-  c.quests = { ...(c.quests || {}), fdClr: (Number(c.quests?.fdClr) || 0) + (Math.min(FD_STARS, star) - old) * place(d.no) };
-  return true;
-}
-// いちばん 速い タイム（秒）: c.quests.fdBest … { side1: 63, … }（ダンジョンの id＋★）。ない・おかしな 値は 0（何も 出さない）
-const DAY = 86400;
-export const bestOf = (c, d, star) => { const b = c?.quests?.fdBest, v = b && typeof b === 'object' && Object.hasOwn(b, d.id + star) ? b[d.id + star] : 0; return typeof v === 'number' && v > 0 && v < DAY ? Math.round(v) : 0; };
-export const timeText = (sec) => `${Math.floor(sec / 60)}分${String(sec % 60).padStart(2, '0')}秒`;
-// クリアした 時: 前より 速ければ 書いて true（はじめての 時も）
-export function markBest(c, d, star, ms) {
-  const v = Math.max(1, Math.round(ms / 1000)), old = bestOf(c, d, star), b = c.quests?.fdBest;
-  if (!(v < DAY) || (old && v >= old)) return false;
-  c.quests = { ...(c.quests || {}), fdBest: { ...(b && typeof b === 'object' && !Array.isArray(b) ? b : {}), [d.id + star]: v } };
-  return true;
-}
+// 記録（★と いちばん 速い タイム）は どの ダンジョンも 同じ 形: data/fd-record.js
+export { clearedOf, markClear, bestOf, markBest, timeText, starsOf };
 // いま 入れる いちばん 上の ★（0 … まだ 1つも）。だれか 1人が ひらいて いれば、みんなで 入れる
 export function openStar(chars, d) {
   const top = Math.max(0, ...chars.map((c) => clearedOf(c, d)));
-  if (top) return Math.min(FD_STARS, top + 1);
+  if (top) return Math.min(starsOf(d), top + 1);
   const n = d.need && fdOf(d.need[0]);
   return !d.need || (n && chars.some((c) => clearedOf(c, n) >= d.need[1])) ? 1 : 0;
 }
@@ -63,7 +48,9 @@ export const FD_PRIZES = [
   { gold: 4000, mats: [['jou_herb', 3]], big: { gold: 15000, item: ['seed_hp', 2] } },
   { gold: 8000, mats: [['jou_herb', 4]], big: { gold: 30000, item: ['seed_hp', 3] } },
 ];
-export const prizeOf = (star) => FD_PRIZES[Math.max(0, Math.min(FD_STARS, Number(star) || 1) - 1)];
+//   ★4・★5も ★3と 同じ（★が 多い ダンジョンでも、もらえる 物は 増やさない）
+//   part … ふだんの 分（お金・薬草）の 割合。短い 遊びは 少なく（時間あたりで、ほかの 扉より 多く ならない）。1日 1回の 大きい 分は 同じ
+export function prizeOf(star, part = 1) { const P = FD_PRIZES[Math.max(0, Math.min(FD_PRIZES.length, Number(star) || 1) - 1)]; return part >= 1 ? P : { ...P, gold: Math.round(P.gold * part / 100) * 100, mats: P.mats.map(([id, n]) => [id, Math.max(1, Math.floor(n * part))]) }; }
 // ───── おいかけっこの森 ─────
 export const fdEnc = (star, last) => `fd_${star}${last ? 'b' : 'a'}`;
 
