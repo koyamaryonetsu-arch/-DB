@@ -95,7 +95,7 @@ import { holdObj2D, holdEntity3D, holdFacing } from './hold-view.js';
 import { FD_LIST } from '../shared/data/family-dungeon.js';
 import { fdProp, isFdProp } from './render/fd-props.js'; // 家族ダンジョン
 import { fdFieldMax } from './render/fd-art.js';
-import { drawFdDark2D, drawFdDark3D, drawFdFace } from './render/fd-dark.js';
+import { drawFdDark2D, drawFdDark3D, drawFdFace, drawFdRain } from './render/fd-dark.js';
 import { noteQs, clearQs, updateQs, drawQs2D, addQs3D, drawQsPops, qsHides, qsBlocks, qsOpens, qsLook, drawLit2D, drawLit3D } from './qv-scene-view.js'; // 第142回 Q: サブクエストの その場で 遊ぶ 場面
 import { noteC14c, lights14c } from './c14c-view.js'; // 第147回 A役: 第4部 第3章 第3幕の 明かり・組の ようす
 import { updateTraps, trapSlowRate, noteTraps, drawTraps2D, drawTrapMarks } from './trap-view.js'; // 時間の わな: 合図・おそい・毒の しるし
@@ -1529,6 +1529,7 @@ export class Field {
     }
     // 雪・ふぶき・火の粉（第3章）・砂ぼこり・砂嵐（第4章。夜は かすみを くらく）。render/weather.js
     this.drawWeather(ctx, (x, y) => ({ x: x * TS - camX, y: y * TS - camY, k: TS }), camX, camY, na, true);
+    if (this.map.fdStorm) drawFdRain(this, ctx); // ★5の 雨と 雷
     if (this.map.fdNight && this.qs?.id) drawFdFace(this, ctx, (x, y, h = 0) => ({ x: x * TS - camX, y: (y - h) * TS - camY })); // 止まれ！の 像の 顔
     drawTrapMarks(this, ctx, (x, y) => ({ x: x * TS - camX, y: y * TS - 26 - camY, k: 1 }));
     this.renderLabels(camX, camY);
@@ -1744,6 +1745,7 @@ export class Field {
       ctx.globalCompositeOperation = 'source-over';
     }
     this.drawWeather(ctx, P, this.me.x * TS, this.me.y * TS, na, false);
+    if (this.map.fdStorm) drawFdRain(this, ctx); // ★5の 雨と 雷
     if (this.map.fdNight && this.qs?.id) drawFdFace(this, ctx, P); // 止まれ！の 像の 顔
     this.renderLabels(0, 0);
   }

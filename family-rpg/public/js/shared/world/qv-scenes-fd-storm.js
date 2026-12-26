@@ -42,13 +42,15 @@ export const MICHI = {
     if (o.who && !all.some((s) => s.id === o.who)) { const l = all.filter((s) => !o.out[s.id]); o.who = null; if (l.length > 1) this.guide(g, k, l[l.length - 1]); else if (l.length) { o.solo = true; k.say('道が見えるようになった！', 2400); } }
     if (o.who && !walk.length) { const s = all.find((q) => q.id === o.who); o.who = null; o.solo = true; if (s) back(g, k, s); k.say('道が見えるようになった！', 2400); }
     if (all.length && all.every((s) => o.out[s.id] || s.id === o.who)) return Math.max(0.4, 1 - 0.1 * o.slip);
+    // 矢印: 案内役が 動いた・向きを かえた 時に 出る。先頭の 人が 1まい 進むと 消える
+    { const h = all.find((s) => s.id === o.who), sig = h ? `${h.dir}${Math.round(h.x * 5)}_${Math.round(h.y * 5)}` : ''; if (sig !== o.sig) { if (o.sig) o.ar = 1800; o.sig = sig; } else o.ar = Math.max(0, (o.ar || 0) - dt); }
     o.left -= dt;
     if (o.left <= 0) { o.left = MI.limit; fail(g, k, '時間切れだ！'); if (g.st.ph !== 'play') return; }
     for (const s of able(g)) {
       if (s.id === o.who || o.out[s.id]) continue;
       if (s.y < G.y - 0.1) { o.out[s.id] = 1; k.sfx('item'); k.pop(s.x, s.y - 1.9, '渡った！', 1000); continue; }
       const c = cellOf(G, s); if (c < 0 || o.safe[s.id]) continue;
-      if (o.way.includes(c)) { if (!o.on.includes(c)) { o.on.push(c); k.sfx('click'); } continue; }
+      if (o.way.includes(c)) { if (!o.on.includes(c)) { o.on.push(c); o.ar = 0; k.sfx('click'); } continue; }
       if (!o.hole.includes(c)) o.hole.push(c);
       o.slip++; o.safe[s.id] = 1500; k.sfx('smash'); k.pop(s.x, s.y - 1.9, '落ちた！', 1200); bonk(g, k, s, 900, 0.05); back(g, k, s);
       if (o.slip % MI.slips === 0) { fail(g, k, `${MI.slips}回落ちた！`); if (g.st.ph !== 'play') return; }
@@ -63,7 +65,7 @@ export const MICHI = {
   },
   objs(g) { // 案内役の 矢印（全員に 見える）
     const o = g.st.mi, h = here(g).find((s) => s.id === o.who), q = h && this.lead(g), d = h && D4.find((v) => v[2] === h.dir), G = at('michi', [7, 0.95]);
-    return [{ id: 'gate', s: 'fd_dk_gate_0', x: G.x, y: G.y, k: 1.05 }, ...(q && d ? [{ id: `ar${h.dir}`, s: `fd_l_sar_${h.dir}`, x: q.x + d[0] * 1.35, y: q.y + d[1] * 1.35 - 0.1 }] : []), ...(h ? [{ id: 'lamp', s: 'fd_n_light', x: h.x, y: h.y, z: 0.75, on: h.id, ox: 0.62, oy: 0.02, k: 0.8 }] : [])];
+    return [{ id: 'gate', s: 'fd_dk_gate_0', x: G.x, y: G.y, k: 1.05 }, ...(q && d && o.ar > 0 ? [{ id: `ar${h.dir}`, s: `fd_l_sar_${h.dir}`, x: q.x + d[0] * 1.35, y: q.y + d[1] * 1.35 - 0.1 }] : []), ...(h ? [{ id: 'lamp', s: 'fd_n_light', x: h.x, y: h.y, z: 0.75, on: h.id, ox: 0.62, oy: 0.02, k: 0.8 }] : [])];
   },
   grid(g, s) { const o = g.st.mi, G = gridOf('michi'), see = o.solo || (s && s.id === o.who); return [G.x, G.y, G.w, Array.from({ length: G.w * G.h }, (_, c) => (o.hole.includes(c) ? 4 : o.on.includes(c) ? 2 : see && o.way.includes(c) ? 1 : 0)).join('')]; },
   // 案内役の カメラは 先頭の 人を 見る
@@ -113,7 +115,7 @@ export const KUZURE = {
       if (!seen.has(q.c)) { k.say('もう届かない…　床がもどった！', 2400); k.sfx('miss'); this.lay(g, k); }
     }
   },
-  hud(g, k, s) { const o = g.st.kz; return { g: o.left / KZ.limit, c: o.left < 12000 ? '#ff5a4a' : '#ffd86a', n: `あと${Math.max(0, o.all - o.no)}ひき`, s: s && g.st.diz?.[s.id] > 0 ? '落ちた…' : o.q.got ? 'つかまえた！' : '踏んだ床は消える。追いつめろ！' }; },
+  hud(g, k, s) { const o = g.st.kz; return { g: o.left / KZ.limit, c: o.left < 12000 ? '#ff5a4a' : '#ffd86a', n: `あと${Math.max(0, o.all - o.no)}ひき`, s: s && g.st.diz?.[s.id] > 0 ? '落ちた…' : o.q.got ? 'つかまえた！' : '踏んだ床は消える。追い詰めろ！' }; },
   objs(g) { const o = g.st.kz, q = o.q, G = at('kuzure', [8.5, 0.95]); return [{ id: 'gate', s: `fd_dk_gate_${o.no >= o.all ? 0 : 1}`, x: G.x, y: G.y, k: 1.05 }, ...(q.got ? [] : [{ id: q.id, s: q.face ? 'fd_n_firep' : 'fd_n_fire', x: q.x, y: q.y, z: 0.35, k: 1.15 }])]; },
   grid(g) { const G = gridOf('kuzure'); return [G.x, G.y, G.w, g.st.kz.f.map((v) => (v < 0 ? 4 : v > 0 ? 3 : 0)).join('')]; },
   look: () => { const G = gridOf('kuzure'); return { x: G.x + G.w, y: G.y + G.h, w: 1 }; },

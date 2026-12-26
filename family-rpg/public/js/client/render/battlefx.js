@@ -109,6 +109,7 @@ import { C8C_BG, C8C_DECOS, drawC8cBg, drawC8cFloorBg } from './c8c-bg.js';
 import { C8R_BG, C8R_DECOS, drawC8rBg, drawC8rFloorBg } from './c8r-bg.js';
 // 第3部 第1章 第1幕（星ふるえの森・星の石の地下道。c9a-bg.js）
 import { FD_NIGHT_BG, drawFdNightBg, drawFdNightFloor } from './fd-night-bg.js'; // おいかけっこの森 ★4
+import { FD_STORM_BG, drawFdStormBg, drawFdStormFloor } from './fd-storm-bg.js'; // 同 ★5
 import { C9A_BG, C9A_DECOS, drawC9aBg, drawC9aFloorBg } from './c9a-bg.js';
 
 export const BW = 256;
@@ -232,7 +233,7 @@ const BG = {
   ...C8R_BG,
   // 第3部 第1章 第1幕（星ふるえの森・星の石の地下道）
   ...C9A_BG,
-  ...FD_NIGHT_BG, // おいかけっこの森 ★4
+  ...FD_NIGHT_BG, ...FD_STORM_BG, // おいかけっこの森 ★4・★5
 };
 
 // はいけいの データ（〜_night は 夜空の はいけい。night-art.js）。ない ときは null
@@ -366,6 +367,7 @@ export function battleBackground(id) {
   if (C8R_DECOS.has(d.deco)) drawC8rBg(x, d, hor);
   if (C9A_DECOS.has(d.deco)) drawC9aBg(x, d, hor);
   if (d.deco === 'fd_night') drawFdNightBg(x, hor);
+  if (d.deco === 'fd_storm') drawFdStormBg(x, hor);
   if (d.deco === 'houses') {
     x.fillStyle = '#ffd66b';
     for (let k = 10; k < BW; k += 48) x.fillRect(k + 8, hor - 12, 3, 3);
@@ -412,6 +414,7 @@ export function battleBackground(id) {
   }
   // えんきんの せん（地下水路は 石だたみの めじ）
   if (d.deco === 'fd_night') drawFdNightFloor(x, hor);
+  if (d.deco === 'fd_storm') drawFdStormFloor(x, hor);
   else if (d.deco === 'canal') drawCanalFloor(x, hor);
   else if (d.deco === 'pyramid' || d.deco === 'pyramid_boss') drawPyramidFloor(x, hor, d.deco === 'pyramid_boss');
   else if (d.deco === 'palace') drawPalaceFloor(x, hor);

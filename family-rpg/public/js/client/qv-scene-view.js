@@ -51,7 +51,8 @@ export function noteQs(f, qs) {
   }
   if (v.id !== qs.id) { v.objs.clear(); v.id = qs.id; v.last = 0; v.h = null; v.first = true; }
   const seen = new Set();
-  for (const [id, s, x, y, d, z, k, on, ox = 0, oy = 0] of qs.o || []) {
+  const G = qs.gr, tiles = G ? [...G[3]].map((c, i) => [`g${i}`, `fd_l_sf${c}${(i * 7 + (i / G[2] | 0)) % 3}`, G[0] + (i % G[2]) * 2 + 1, G[1] + (i / G[2] | 0) * 2 + 1, 'down', 0, 1, 0]) : []; // 床の 板（★5。1まい = 2×2マス）
+  for (const [id, s, x, y, d, z, k, on, ox = 0, oy = 0] of [...tiles, ...(qs.o || [])]) {
     seen.add(id);
     let o = v.objs.get(id);
     if (!o || Math.hypot(o.x - x, o.y - y) > 4 || o.s !== s && o.on !== on) v.objs.set(id, (o = { id, x, y, z }));
@@ -192,6 +193,7 @@ export function qsLook(f) {
   const own = look15(f) || look16(f); if (own) return own; // 第154回
   const c = f.qs?.id && f.qs.look, me = f.me;
   if (!c || !me) return null;
+  if (c[2] === 2) return { x: c[0], y: c[1] }; // その 場所を 見る（★5の 案内役）
   const lim = (v, a) => Math.max(-a, Math.min(a, v / 2));
   return { x: c[2] ? me.x + Math.max(-4.4, Math.min(4.4, c[0] - me.x)) : me.x + lim(c[0] - me.x, 2.4), y: me.y + lim(c[1] - me.y, 2.2) };
 }

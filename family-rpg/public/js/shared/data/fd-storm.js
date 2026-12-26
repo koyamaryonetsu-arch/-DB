@@ -5,7 +5,7 @@ export const FD_MAPS_STORM = ['famdun_s', 'famdun_s2']; // あらしの 地図�
 export const FD_RAI = 'fd_raiga', FD_FU = 'fd_fuuga', FD_RAI_NAME = 'ライガ', FD_FU_NAME = 'フウガ';
 export const FD_ROOMS_STORM = {
   michi: { t: '声の道案内', s: '案内役にしか、道は見えない！' },
-  kuzure: { t: 'くずれる床', s: '踏んだ床は消える。追いつめろ！' },
+  kuzure: { t: 'くずれる床', s: '踏んだ床は消える。追い詰めろ！' },
 };
 const WOLF = {
   lv: 60, hp: 5200, mp: 999, str: 150, def: 80, agi: 70, mag: 100, exp: 0, gold: 0,

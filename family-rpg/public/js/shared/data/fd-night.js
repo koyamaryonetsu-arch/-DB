@@ -26,5 +26,5 @@ export const ABILITIES_NIGHT = {
   fd_kdark: { name: '消灯', kind: 'monster', mp: 0, target: 'enemies', effect: { type: 'status', status: 'blind', chance: 0.25, turns: [2, 2] }, cast: '{a}は、明かりを全部消した！', anim: 'breath', desc: '明かりを消して、みんなの目をくらませることがある。' },
 };
 // 初めて クリアした 時の 見た目装備（強くない）と 称号（記録から 出すので、セーブには 足さない）
-export const FD_NIGHT_PRIZES = { 4: 'fdf_kurohat' };
+export const FD_NIGHT_PRIZES = { 4: 'fdf_kurohat', 5: 'fdf_raihelm' };
 export const FD_TITLES = { 4: '夜の遊園地の案内人', 5: FD_STORM_TITLE };
