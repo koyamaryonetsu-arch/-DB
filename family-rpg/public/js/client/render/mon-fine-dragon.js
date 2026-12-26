@@ -73,7 +73,7 @@ const old = quad({
 
 // ───────────── まえむきの 竜 ─────────────
 // 足 y=0、かた y=-56、頭の まんなか (0,-86)。o: m, m2（くらい）, belly, web, horn, iris, wing … など
-function front(o) {
+export function front(o) {
   return (cv, S) => {
     const br = S.breath * 0.8, up = -br + S.wind * 4 - S.hit * 1 + S.hurt * 3 + S.down * 15, lean = S.hurt * 3, fl = S.flap * 4 + S.wind * -4 - S.down * 24, U = (x, y) => [x + lean * (-y / 60), y + up * Math.min(1, Math.max(0, (-y - 8) / 34))];
     const V = o.wing || [[30, -84], [45, -106], [66, -84], [65, -62], [52, -45]], AU = o.arm || 0;
