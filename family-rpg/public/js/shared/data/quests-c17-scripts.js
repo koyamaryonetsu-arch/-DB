@@ -1,5 +1,5 @@
 // 第5部 第3章の 攻めの クエスト a29・a30 の だいほん（第159回。quests-v2-scripts.js が まぜる。遊びは world/qv-scenes-c17side.js）※ ネタバレ注意
-// きまり: 船の こと・地図の 名前の こと・この 先の 幕の ことに ふれない。まちがえても 笑って つづく。眠りを じゃましない（ロボは 半分 寝ている）
+// きまり: 船の こと・地図の 名前の こと・この 先の 幕の ことに ふれない。まちがえても 笑って つづく。ねむりを じゃましない（ロボは 半分 寝ている）
 import { S, N } from './fq-common.js';
 import { QV_MEET_C17A, QV_MEET_C17B } from './quests-c17.js';
 import { TUNE_SUB, openTune, toneOf, tuneText } from '../c17side.js';

@@ -20,7 +20,7 @@ test('第2・3章: 赤い しるしは 1つ・すんだ 所に 残らない・�
   const o = JSON.parse(r.stdout.trim().split('\n').pop());
   assert.ok(o.n > 2000 && o.objs.length > 50, `${o.n} ${o.objs.length}`);
   assert.deepEqual(o.many.filter(([m, t, k]) => !MANY.some(([a, b, max]) => a === m && b.test(t) && k <= max)).map((q) => q[3]), []);
-  assert.deepEqual(o.stale.filter((q) => !/「眠るロボットに、毛布をかけよう」/.test(q)), [], '毛布の 広場だけは、同じ 広場で 遊びが つづく');
+  assert.deepEqual(o.stale.filter((q) => !/「ねむるロボットに、毛布をかけよう」/.test(q)), [], '毛布の 広場だけは、同じ 広場で 遊びが つづく');
   assert.deepEqual(o.far, []);
   const alone = Object.entries(ALONE).flatMap(([m, l]) => l.map((p) => `${m} ${p}`));
   assert.deepEqual(Object.keys(o.none).filter((k) => !alone.includes(k)).map((k) => `${k} ${o.none[k]}`), [], '行っても 何も 起きない 所に しるしを 置かない');

@@ -6,7 +6,7 @@ import { objective17b } from './c17b-objective.js'; // 第1幕の あとは 第2
 export const C17A_OBJ = {
   go: 'とびらを、もう一度たたいてみよう',
   start: '鉄の森を、奥へ進もう',
-  round: '眠るロボットに、毛布をかけよう',
+  round: 'ねむるロボットに、毛布をかけよう',
   blanket: 'きゅっ、きゅっ、という音の方へ行こう',
   pika: '{n:keeper}の部屋へ、行ってみよう',
   act1: '奥の戸の向こうは…（続きはアップデートで！）',

@@ -1,5 +1,5 @@
 // 第5部 第3章 第1幕「とびらの中」（第159回 物語の 係）: その場で 遊ぶ 物（しくみは qv-scenes.js）※ ネタバレ注意
-//   c17a_blanket … 毛布くばり。眠る ロボットの そばで 押すと、毛布を かける（1回に 3枚まで もてる。こけの 山の そばを 通ると、また もらえる）
+//   c17a_blanket … 毛布くばり。ねむる ロボットの そばで 押すと、毛布を かける（1回に 3枚まで もてる。こけの 山の そばを 通ると、また もらえる）
 //     ・しっぱいは ない: 鳴る 板を ふむと、近くの まだ かけて いない ロボットが 起きて、ふんだ 人の 後ろを ついて 来る（行列）。そこで 毛布を かけると、その場で すとんと 寝る
 //     ・人数で 数が かわる（1人 7台・4人 10台）。だれが かけても よい。かけた 分は 印に のこる（とちゅうで 抜けても・切れても、続きから）
 //     ・手が 止まって いても、時々 卵番が 1台ずつ かけて くれる（小さい 子でも 必ず 終わる）
@@ -80,14 +80,14 @@ const BLANKET = {
     out.push(st.kp ? { id: 'kp', s: 'c17x_keeper', x: st.kp.x, y: st.kp.y, d: 'left' } : { id: 'kp', s: 'c17x_keeper_hold', x: P.land.x + 0.5, y: P.land.y + 0.5 }); // ふだんは 広場で 毛布を かかえて いる
     return out;
   },
-  tag(g, s) { if (has(g, C17A_MARK.done)) return null; const r = nearest(g.st.r.filter((q) => !q.on), s), d = r ? dist(r, s) : 99; return d < BLANKET17.reach ? [r.x, r.y - 1.4, '毛布をかける'] : d < 5 ? [r.x, r.y - 1.4, r.fol ? '起きたロボット' : '眠るロボット'] : null; },
+  tag(g, s) { if (has(g, C17A_MARK.done)) return null; const r = nearest(g.st.r.filter((q) => !q.on), s), d = r ? dist(r, s) : 99; return d < BLANKET17.reach ? [r.x, r.y - 1.4, '毛布をかける'] : d < 5 ? [r.x, r.y - 1.4, r.fol ? '起きたロボット' : 'ねむるロボット'] : null; },
   hud(g, k, s) {
     if (!s) return {};
     const st = g.st, a = Math.min(done(st), need(g)), b = need(g), h = { t: '毛布配り', n: `${a}／${b}`, g: a / b, c: '#9ad08a' };
     if (has(g, C17A_MARK.done) || a >= b) return h;
     const n = st.have.get(s.id) ?? BLANKET17.carry;
     if (!n) return { ...h, s: `${arrowTo(s, mid(nearest(PILES17A, s)))}　こけの山で、毛布をもらおう` };
-    const r = nearest(st.r.filter((q) => !q.on), s); return { ...h, s: r ? `${arrowTo(s, r)}　眠るロボットの方へ　毛布${n}枚` : '' };
+    const r = nearest(st.r.filter((q) => !q.on), s); return { ...h, s: r ? `${arrowTo(s, r)}　ねむるロボットの方へ　毛布${n}枚` : '' };
   },
 };
 
