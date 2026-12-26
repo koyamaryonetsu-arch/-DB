@@ -48,7 +48,7 @@ export class RaceView {
   // ───── 1コマ ─────
   draw(g, dt, now) {
     const s = g.st, w = this.w, h = this.h, tall = h > w; if (!s.T || !(s.ph === 'race' || s.ph === 'load')) { this.idle(g, now); return; }
-    const T = s.T, me = s.r || { s: 0, x: 0, y: 0 }, C = this.cam, d = dt / 1000, t = g.srv(), back = tall ? 10.5 : 8.4, up = tall ? 6 : 4.3, cs = Math.max(0, me.s - back), p = posAt(T, cs), l = posAt(T, me.s + 14), at = posAt(T, me.s);
+    const T = s.T, me = g.eye(), C = this.cam, d = dt / 1000, t = g.srv(), back = tall ? 10.5 : 8.4, up = tall ? 6 : 4.3, cs = Math.max(0, me.s - back), p = posAt(T, cs), l = posAt(T, me.s + 14), at = posAt(T, me.s);
     const tg = l.a * 0.6 + p.a * 0.4 + (me.slide ? me.side * 0.05 : 0); if (!C.on || this.cut) { C.a = tg; C.x = me.x * 0.8; } C.a += (tg - C.a) * Math.min(1, d * 9); C.x += (me.x * 0.8 - C.x) * Math.min(1, d * 8);
     const f0 = (tall ? Math.min(h * 0.62, w * 1.16) : h * 0.84) * (me.boost ? 0.9 : 1); C.f = C.on ? C.f + (f0 - C.f) * Math.min(1, d * 5) : f0; C.on = 1; this.cut = false;
     this.shake = Math.max(0, this.shake - d * 26); const sh = this.shake ? Math.sin(now / 17) * this.shake * 0.03 : 0;
@@ -57,7 +57,7 @@ export class RaceView {
     for (const e of g.st.fx) if (e.k === 'gem' && !e.did) { e.did = 1; for (const o of me.got) o.gone = true; }
     const things = [];
     for (const o of s.ps.values()) {
-      const mine = o === s.my, r = mine ? me : o, F = o.f || 0, spin = mine ? me.spin > 0 : F & 8, gone = mine ? me.gone > 0 : F & 16; if (gone || (!mine && Math.abs(o.s - me.s) > 420)) continue;
+      if (!(o.net || (o === s.my && s.r))) continue; const mine = o === s.my, r = mine ? me : o, F = o.f || 0, spin = mine ? me.spin > 0 : F & 8, gone = mine ? me.gone > 0 : F & 16; if (gone || (!mine && Math.abs(o.s - me.s) > 420)) continue;
       const behind = me.s - o.s; if (!mine && behind > 1.4) continue; // 後ろの 人は、画面を ふさがないように 出さない（下の 印で 知らせる）
       const side = mine ? (me.slide ? me.side : 0) : F & 1 ? 1 : F & 2 ? -1 : 0; o.lean = (o.lean || 0) + (cl(side * 1.5 + (mine ? (me.hand || 0) * 0.55 : cl((o.net?.vx || 0) / 12, -0.6, 0.6)), -2, 2) - (o.lean || 0)) * Math.min(1, d * 7);
       const a = this.art.frames(o), c = a.l[(Math.floor(now / 72) + o.i * 2) % N] || a.l[0];
@@ -105,18 +105,18 @@ export class RaceView {
   proj(s, x, y) { const c = this.now, k = this.k, p = posAt(this.T, s, x, y), dx = p.X - c.X, dz = p.Z - c.Z, ca = Math.cos(c.a), sa = Math.sin(c.a), z = dx * sa + dz * ca; if (z < 1 || Math.abs(p.a - c.a) > 1.35) return null; const u = (c.f * k) / z; return { x: (this.w * k) / 2 + (dx * ca - dz * sa) * u, y: this.h * k * c.hor + (c.Y - p.Y) * u, u, z }; }
   // いちばん 上に: 技の 光・名前（近い 人だけ。重なる 分は 出さない）・後ろに せまる 人・速さの 線
   top(g, t, now) {
-    const x = this.R.x, s = g.st, me = s.r, k = this.k, W = this.w * k, H = this.h * k; if (!me) return; x.setTransform(1, 0, 0, 1, 0, 0);
+    const x = this.R.x, s = g.st, me = g.eye(), k = this.k, W = this.w * k, H = this.h * k; if (!me) return; x.setTransform(1, 0, 0, 1, 0, 0);
     for (const f of s.fx) {
       const e = (now - f.t) / 1000, o = f.o; if (!['skill', 'hit', 'block', 'ram', 'bump', 'exit1', 'exit2'].includes(f.k) || !o || e > (f.k === 'skill' ? 0.9 : 0.5)) continue; const r = o === s.my ? me : o, p = this.proj(r.s, r.x, r.y); if (!p || o.s < me.s - 1.4) continue;
       const u = p.u, Q = f.k === 'skill' ? HUES[o.form.hue] : f.k === 'block' ? HUES.light : f.k === 'hit' || f.k === 'ram' ? HUES.red : HUES.gold, q = e / (f.k === 'skill' ? 0.9 : 0.5), n = f.k === 'skill' ? 12 : 8, Y = p.y - u * 1.1; x.globalCompositeOperation = 'lighter'; x.globalAlpha = 1 - q; x.lineWidth = Math.max(1, u * 0.13);
       for (let i = 0; i < n; i++) { const a = (i / n) * 6.283 + q * 1.4; x.strokeStyle = Q[(i % 2) + 1]; x.beginPath(); x.moveTo(p.x + Math.cos(a) * u * (0.8 + q * 2), Y + Math.sin(a) * u * (0.8 + q * 2)); x.lineTo(p.x + Math.cos(a) * u * (1.4 + q * 3.2), Y + Math.sin(a) * u * (1.4 + q * 3.2)); x.stroke(); } x.globalAlpha = 1; x.globalCompositeOperation = 'source-over';
     }
     const fs = Math.max(11, Math.min(15, this.h / 32)) * k, used = []; x.font = `800 ${fs}px ${this.font ||= getComputedStyle(document.body).fontFamily}`; x.textAlign = 'center';
-    for (const o of [...s.ps.values()].filter((o) => o !== s.my && o.s > me.s - 1 && o.s < me.s + 70).sort((a, b) => a.s - b.s)) {
+    for (const o of [...s.ps.values()].filter((o) => o !== s.my && o.net && o.s > me.s - 1 && o.s < me.s + 70).sort((a, b) => a.s - b.s)) {
       if (used.length > 2) break; const p = this.proj(o.s, o.x, o.y); if (!p) continue; const w = x.measureText(o.name).width + 12 * k, Y = p.y - p.u * 3.3; if (Y < H * 0.17 || used.some((q) => Math.abs(q.x - p.x) < (q.w + w) / 2 + 4 && Math.abs(q.y - Y) < fs * 1.6)) continue; used.push({ x: p.x, y: Y, w });
       x.fillStyle = 'rgba(10,7,24,.92)'; x.fillRect(p.x - w / 2, Y - fs * 1.08, w, fs * 1.5); x.fillStyle = colorOf(o); x.fillRect(p.x - w / 2, Y + fs * 0.42, w, 2.5 * k); x.fillRect(p.x - w / 2, Y - fs * 1.08, 3 * k, fs * 1.5); x.fillStyle = '#fff'; x.fillText(o.name, p.x + k, Y); // 白い 字に、その 人の 色の ふち
     }
-    if (!s.done) for (const o of s.ps.values()) { const b = me.s - o.s; if (o === s.my || b < 1.4 || b > 16 || o.f & 16) continue; const p = this.proj(me.s, o.x, 0); if (!p) continue; const X = cl(p.x, 20 * k, W - 20 * k), z = (1 - b / 16) * 9 * k + 6 * k, Y = Math.min(H - 6 * k, p.y + 46 * k); x.globalAlpha = 0.9; x.fillStyle = colorOf(o); x.strokeStyle = '#120e24'; x.lineWidth = 2 * k; x.beginPath(); x.moveTo(X, Y - z); x.lineTo(X + z, Y + z * 0.4); x.lineTo(X - z, Y + z * 0.4); x.closePath(); x.stroke(); x.fill(); x.globalAlpha = 1; }
+    if (!s.done) for (const o of s.ps.values()) { const b = me.s - o.s; if (o === s.my || !o.net || b < 1.4 || b > 16 || o.f & 16) continue; const p = this.proj(me.s, o.x, 0); if (!p) continue; const X = cl(p.x, 20 * k, W - 20 * k), z = (1 - b / 16) * 9 * k + 6 * k, Y = Math.min(H - 6 * k, p.y + 46 * k); x.globalAlpha = 0.9; x.fillStyle = colorOf(o); x.strokeStyle = '#120e24'; x.lineWidth = 2 * k; x.beginPath(); x.moveTo(X, Y - z); x.lineTo(X + z, Y + z * 0.4); x.lineTo(X - z, Y + z * 0.4); x.closePath(); x.stroke(); x.fill(); x.globalAlpha = 1; }
     if (me.boost && this.q < 2) { x.strokeStyle = 'rgba(255,255,255,.4)'; for (let i = 0; i < 20; i++) { const a = (i / 20) * 6.283 + (Math.floor(now / 70) % 7) * 0.21, r0 = Math.hypot(W, H) * (0.36 + ((i * 37 + Math.floor(now / 55) * 13) % 17) / 60); x.lineWidth = (1 + (i % 3)) * k; x.beginPath(); x.moveTo(W / 2 + Math.cos(a) * r0, H * 0.5 + Math.sin(a) * r0); x.lineTo(W / 2 + Math.cos(a) * (r0 + 90 * k), H * 0.5 + Math.sin(a) * (r0 + 90 * k)); x.stroke(); } }
   }
 }

@@ -13,7 +13,7 @@ import { colorOf } from './render/race-view.js';
 
 const CSS = `
 #race .ru{position:absolute;inset:0;padding:calc(8px + var(--safe-t,0px)) calc(10px + var(--safe-r,0px)) calc(8px + var(--safe-b,0px)) calc(10px + var(--safe-l,0px));display:flex;flex-direction:column;gap:8px;background:rgba(8,6,24,.5);pointer-events:auto;font-size:15px}
-#race .ru h2{margin:0;font-size:1.35em;letter-spacing:.08em;display:flex;align-items:baseline;gap:.8em;text-shadow:0 2px 0 #120e24;padding-right:76px}#race .ru h2 small{font-size:.62em;color:#cfd6ea;font-weight:normal;letter-spacing:0}
+#race .ru h2{margin:0;font-size:1.35em;letter-spacing:.08em;display:flex;align-items:baseline;gap:.8em;text-shadow:0 2px 0 #120e24;padding-right:76px;white-space:nowrap}#race .ru h2 small{min-width:0;overflow:hidden;text-overflow:ellipsis;font-size:.62em;color:#cfd6ea;font-weight:normal;letter-spacing:0}
 #race .c{border:2px solid rgba(255,255,255,.3);border-radius:10px;background:rgba(14,10,32,.8);overflow:hidden;position:relative;display:flex;min-width:0;min-height:0;color:#fff;font:inherit;text-align:left;padding:0;touch-action:manipulation}
 #race .c.sel{border-color:#ffd25a;box-shadow:0 0 0 2px #ffd25a55,0 0 22px #ffb03a66}#race .c.off{border-style:dashed;color:#98a0ba}#race .c canvas{display:block}
 #race .nn{font-weight:bold;font-size:1.1em}#race .ss{color:#ffd23f;letter-spacing:.05em}#race .mm{font-size:.84em;color:#cfd6ea;line-height:1.5}#race .bb{font-size:.84em;color:#9fe3ff}
@@ -28,19 +28,27 @@ const CSS = `
 #race .tb{flex:1;min-height:0;display:flex;flex-direction:column;gap:4px;overflow-y:auto;max-width:640px;width:100%;margin:0 auto}#race .tb div{flex:1;max-height:42px;min-height:26px;display:grid;grid-template-columns:2.6em 1fr 6em 4em 4.4em;align-items:center;background:rgba(14,10,32,.8);border-left:5px solid var(--k);padding:0 .7em;font-variant-numeric:tabular-nums}#race .tb div.me{background:rgba(96,74,24,.86)}#race .tb b{font-size:1.15em;font-style:italic}#race .tb .p{text-align:right}#race .tb .t{color:#ffe07a;font-weight:bold;text-align:right}
 #race .hd{text-align:center;font-size:1.7em;font-weight:900;font-style:italic;letter-spacing:.06em;color:#ffd25a;text-shadow:0 2px 0 #120e24,0 0 8px #120e24}#race .hd.lose{color:#c8d0e8}#race .nw{text-align:center;color:#9ff0c0;font-weight:bold}
 #race .ask{position:absolute;left:50%;top:42%;transform:translate(-50%,-50%);background:rgba(12,9,32,.96);border:2px solid #e8c25a;border-radius:12px;padding:18px;text-align:center;pointer-events:auto;width:min(310px,84%);font-size:16px;z-index:5}#race .ask button{font:inherit;color:#fff;margin:14px 6px 0;padding:10px 16px;border:2px solid rgba(255,255,255,.5);background:rgba(40,34,72,.9);border-radius:9px}
+#race .ld ul{list-style:none;margin:.7em 0 0;padding:.6em 0 0;border-top:1px solid rgba(255,255,255,.28);text-align:left;font-size:.95em}#race .ld li{padding:.12em 0 .12em 6.2em;position:relative}#race .ld li b{position:absolute;left:0;color:#ffd25a}
 #race .ld{position:absolute;left:50%;bottom:12%;transform:translateX(-50%);background:rgba(12,8,28,.78);padding:.8em 1.6em;border-radius:10px;text-align:center;line-height:1.7;width:max-content;max-width:88%;box-sizing:border-box}
-@media(orientation:portrait){#race .five{flex-direction:column}#race .five .c{flex-direction:row}#race .five canvas{width:36%;height:100%}#race .two,#race .pick{flex-direction:column}#race .grid{grid-template-columns:repeat(3,1fr);flex:1.35}#race .info{flex:1}#race .info canvas{max-height:8em}#race .seg .who{flex-basis:100%}#race .hd{font-size:1.3em;padding:0 74px}#race .tb div{grid-template-columns:2.2em 1fr 5.4em 3em 3.4em;padding:0 .5em}}
-@media(orientation:landscape) and (max-height:520px){#race .ru{font-size:14px;gap:6px}#race .five .mm{line-height:1.35}#race .seg button,#race .go{padding:.42em .9em}}
+@media(orientation:portrait){#race .five{flex-direction:column}#race .five .c{flex-direction:row}#race .five canvas{width:36%;height:100%}#race .two,#race .pick{flex-direction:column}#race .grid{grid-template-columns:repeat(3,1fr);flex:1.35}#race .info{flex:none}#race .info canvas{flex:none;height:5.6em}#race .grid{grid-auto-rows:minmax(100px,170px)}#race .ru h2{gap:.5em;letter-spacing:.03em}#race .seg .who{flex-basis:100%}#race .hd{font-size:1.3em;padding:0 74px}#race .tb div{grid-template-columns:2.2em 1fr 5.4em 3em 3.4em;padding:0 .5em}}
+@media(orientation:portrait) and (max-height:720px){#race .info canvas{display:none}#race .ru{font-size:14px}}
+@media(orientation:landscape) and (max-height:520px){#race .ld{bottom:5%;line-height:1.5}#race .ru{font-size:14px;gap:6px}#race .five .mm{line-height:1.35}#race .seg button,#race .go{padding:.42em .9em}}
 `;
 const el = (tag, cls = '', html = '') => { const e = document.createElement(tag); e.className = cls; if (html) e.innerHTML = html; return e; };
 const esc = (t) => String(t ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const tms = (ms) => (ms ? `${Math.floor(ms / 60000)}:${((ms % 60000) / 1000).toFixed(2).padStart(5, '0')}` : '—');
+const HELP = [['左右', 'アクセルは自動。曲がる方だけ押す'], ['ブレーキ', '曲がり角の前で速さを落とす'], ['ドリフト', '曲がりながらブレーキ。抜けると加速'], ['技', '青い結晶でゲージがたまる。満タンで1回']];
 const POS = [0, 330, 190, 230, 150, 130];
 export class RaceUi {
   constructor(root, g) { this.g = g; this.root = root; this.css = el('style'); this.css.textContent = CSS; this.box = el('div', 'ru'); this.askBox = el('div', 'ask', '広間へ帰る？<br><small>（家族は、続きを遊べる）</small><br>'); this.askBox.hidden = true; const no = el('button', '', '続ける'), yes = el('button', '', '帰る'); no.onclick = () => { this.askBox.hidden = true; }; yes.onclick = () => { this.askBox.hidden = true; g.ev(['q']); g.send(true); }; this.askBox.append(no, yes); root.append(this.css, this.box, this.askBox); this.step = 'mode'; this.th = new Map(); }
   close() {}
-  ask() { this.askBox.hidden = !this.askBox.hidden; }
+  ask() {
+    const s = this.g.st, alone = s && [...s.ps.values()].filter((o) => !o.cpu).length < 2;
+    this.askBox.firstChild.textContent = s?.won && alone ? 'レースを終わる？' : '広間へ帰る？'; this.askBox.querySelector('small').innerHTML = s?.won ? (alone ? '（勝った分の宝箱の部屋へ進む）' : '勝った分の宝箱を、まだ開けていない。<br>（家族が中にいる間は、扉からもどれる）') : '（家族は、続きを遊べる）';
+    this.askBox.hidden = !this.askBox.hidden;
+  }
   // えらぶ 間に うしろで ながれる 道
+  early(s) { return !!s.r && this.g.srv() < s.t0 - 3000; }
   scene() { const s = this.g.st, star = s.ph === 'result' ? s.res.star : s.ph === 'ride' ? s.plan[0][0] : s.opt.star; if (this.sc?.star !== star) this.sc = buildTrack(COURSES[star - 1]); return this.sc; }
   // コースの 小さな 絵（1回だけ かいて おく）
   thumb(star, boss) {
@@ -51,7 +59,7 @@ export class RaceUi {
   card(cls, cv, html, fn) { const b = el('button', `c ${cls}`); if (cv) b.append(cv); b.append(el('div', 'tt', html)); if (fn) b.addEventListener('click', fn); return b; }
   show(g) {
     const s = g.st, key = s.ph === 'menu' ? `menu${this.step}` : s.ph + s.seq; if (this.box.dataset.k !== key) { this.sel = 0; this.pickRide = null; this.top0 = 0; } this.box.dataset.k = key;
-    this.box.hidden = s.ph === 'race'; this.bar = null; const gr = this.box.querySelector('.grid'); if (gr) this.top0 = gr.scrollTop; this.box.style.background = s.ph === 'load' ? 'none' : ''; this.box.textContent = ''; this.acts = []; this.cards = [];
+    this.box.hidden = s.ph === 'race' && !this.early(s); if (s.ph === 'race' && !this.box.hidden) { this.box.style.background = 'none'; this.box.textContent = ''; this.bar = null; this.acts = []; this.cards = []; this.load(s); return; } this.bar = null; const gr = this.box.querySelector('.grid'); if (gr) this.top0 = gr.scrollTop; this.box.style.background = s.ph === 'load' ? 'none' : ''; this.box.textContent = ''; this.acts = []; this.cards = [];
     if (s.ph === 'menu') (this.step === 'mode' || s.host !== s.me ? this.mode : this.course).call(this, s); else if (s.ph === 'ride') this.ride(s); else if (s.ph === 'load') this.load(s); else if (s.ph === 'result') this.result(s);
     this.mark();
   }
@@ -84,10 +92,11 @@ export class RaceUi {
   }
   take(id) { const g = this.g, s = g.st; if (s.my.ok) return; if (s.my.ride === id) { this.ok(); return; } s.my.ride = id; g.ev(['r', id]); g.send(true); g.snd('cursor'); this.show(g); }
   ok() { const g = this.g; if (g.st.my.ok) return; g.st.my.ok = 1; g.ev(['ok']); g.send(true); g.snd('confirm'); this.show(g); }
-  load(s) { const [star, flip] = s.plan[s.no], c = COURSES[star - 1]; this.box.append(el('div', 'ld', `${s.plan.length > 1 ? `<b>${s.no + 1} / ${s.plan.length} レース目</b><br>` : ''}<span class="ss">${'★'.repeat(star)}</span> <b style="font-size:1.4em">${c.name}</b>${flip ? '（逆向き）' : ''}<br><span class="mm">${s.opt.mode === 'boss' ? `${c.boss}を追い抜け` : c.sub}</span>`)); }
+  // スタート前の 札: コースの 名前と 操作（カウントの 前まで 出す）
+  load(s) { const [star, flip] = s.plan[s.no], c = COURSES[star - 1]; this.box.append(el('div', 'ld', `${s.plan.length > 1 ? `<b>${s.no + 1} / ${s.plan.length} レース目</b><br>` : ''}<span class="ss">${'★'.repeat(star)}</span> <b style="font-size:1.4em">${c.name}</b>${flip ? '（逆向き）' : ''}<br><span class="mm">${s.opt.mode === 'boss' ? `${c.boss}を追い抜け` : c.sub}</span><ul>${HELP.map(([k, t]) => `<li><b>${k}</b>${t}</li>`).join('')}</ul>`)); }
   result(s) {
     const R = s.res, boss = s.opt.mode === 'boss', name = (i) => esc(s.ps.get(i)?.name || ''), last = !R.more, sorted = last && s.plan.length > 1 ? R.l.slice().sort((a, b) => b[2] - a[2]) : R.l;
-    this.box.append(el('div', `hd${R.win ? '' : ' lose'}`, boss ? (R.win ? `${name(R.by)}が、${COURSES[R.star - 1].boss}を抜いた！` : `${COURSES[R.star - 1].boss}に逃げ切られた…`) : last && s.plan.length > 1 ? `優勝　${name(sorted[0][0])}` : `1位　${name(R.l[0][0])}`));
+    const hd = (t) => { const d = el('div', `hd${R.win ? '' : ' lose'}`, t); this.box.append(d); const w = Math.max(160, d.clientWidth - (innerHeight > innerWidth ? 148 : 170)); if (d.textContent.length * 27 > w) d.style.fontSize = `${Math.max(15, Math.min(25, w / d.textContent.length / 1.08))}px`; }; hd((boss ? (R.win ? `${name(R.by)}が、${COURSES[R.star - 1].boss}を抜いた！` : `${COURSES[R.star - 1].boss}に逃げ切られた…`) : last && s.plan.length > 1 ? `優勝　${name(sorted[0][0])}` : `1位　${name(R.l[0][0])}`));
     if (R.news.includes(s.me)) this.box.append(el('div', 'nw', `${'★'.repeat(R.star + 1)}「${COURSES[R.star].name}」が開いた！`)); else if (!boss && !R.win) this.box.append(el('div', 'nw', `<span style="color:#cfd6ea">家族のだれかが1位になると、次のコースが開く</span>`));
     const tb = el('div', 'tb'); sorted.forEach(([i, done, pts, add], k) => { const o = s.ps.get(i); if (!o) return; tb.append(el('div', i === s.me ? 'me' : '', `<b>${k + 1}</b><span>${name(i)}${i === s.me && R.rec[i] ? '　<span class="bb">新記録！</span>' : ''}</span><span class="p">${tms(done)}</span><span class="p">${boss || s.plan.length < 2 ? '' : `+${add}`}</span><span class="t">${boss || s.plan.length < 2 ? '' : `${pts}点`}</span>`)); tb.lastChild.style.setProperty('--k', colorOf(o)); }); this.box.append(tb);
     const d = this.seg(); this.bar = el('span', 'mm'); d.append(this.bar, el('span', 'sp0')); if (s.host !== s.me) { d.append(el('span', 'mm', `${name(s.host)}を待っています`)); return; } const ev = (e) => () => { this.g.ev([e]); this.g.send(true); this.g.snd('confirm'); }; if (R.more) this.acts.push(this.btn(d, '次のレースへ', ev('N'), 'go')); else { this.btn(d, 'もう一度', ev('M')); this.acts.push(this.btn(d, s.won || R.win ? '広間へ（宝箱）' : '広間へ', ev('E'), 'go')); }
@@ -105,7 +114,8 @@ export class RaceUi {
     return true;
   }
   update(g, now) {
-    const s = g.st; if (this.bar && now - (this.at || 0) > 250) { this.at = now; const n = s.untilAt ? Math.max(0, Math.ceil((s.untilAt - now) / 1000)) : 0; this.bar.textContent = n && n < 30 ? `あと${n}秒で${s.ph === 'ride' ? '出発' : '次のレース'}` : ''; }
+    const s = g.st; if (s.ph === 'race' && !this.box.hidden && !this.early(s)) this.box.hidden = true;
+    if (this.bar && now - (this.at || 0) > 250) { this.at = now; const n = s.untilAt ? Math.max(0, Math.ceil((s.untilAt - now) / 1000)) : 0; this.bar.textContent = n && n < 30 ? `あと${n}秒で${s.ph === 'ride' ? '出発' : '次のレース'}` : ''; }
     if (s.ph === 'ride') for (const o of s.ps.values()) if (o.ok && !o.cpu) g.view.art.frames(o); // 決まった 人の 絵から 先に
     if (s.ph !== 'ride' || !this.stills?.length) return; let n = 0; // 乗り物の 絵: 見えて いる 分だけ、少しずつ
     const view = this.grid.getBoundingClientRect(); for (const q of this.stills) { if (q[3] || n > 2) continue; if (q[2]) { const r = q[2].getBoundingClientRect(); if (r.bottom < view.top - 60 || r.top > view.bottom + 60) continue; } n++; const c = g.view.art.still(q[1], s.my.stage); if (c) { q[3] = 1; q[0].width = c.width; q[0].height = c.height; q[0].getContext('2d').drawImage(c, 0, 0); } }

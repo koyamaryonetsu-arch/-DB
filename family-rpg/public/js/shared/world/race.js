@@ -20,7 +20,7 @@ import { FD_GAMES, fdRunOf, fdInside, endFd, leaveFd } from './family-dungeon.js
 import { equipLook } from './world.js';
 import { rideStage } from './c15a-steps.js';
 
-export const RIDE_MS = 60000, LOAD_MS = 12000, START_MS = 4200, SNAP = 100, GONE = 1500, LOST = 6000, AFTER_MS = 40000, NEXT_MS = 25000;
+export const RIDE_MS = 60000, LOAD_MS = 12000, LONG_MS = 7000, START_MS = 4200, SNAP = 100, GONE = 1500, LOST = 6000, AFTER_MS = 40000, NEXT_MS = 25000;
 const DT = 1 / 30, r2 = (v) => Math.round(v * 100) / 100, D = () => fdOf('race');
 const num = (v, a, b) => { const n = Number(v); return Number.isFinite(n) ? cl(n, a, b) : a; };
 const rnd = (world) => world.rng?.next?.() ?? Math.random();
@@ -33,7 +33,7 @@ const humans = (st) => [...st.ps.values()].filter((p) => p.id);
 const here = (st, now) => humans(st).filter((p) => p.s && now - p.last < LOST);
 function seat(world, run, s) {
   const st = run.st, now = world.now(); let p = [...st.ps.values()].find((q) => q.id === s.charId);
-  if (!p) { p = { i: humans(st).length, id: s.charId, pts: 0, ok: false, loaded: false, r: null, done: 0, uses: 0, late: st.ph !== 'menu' && st.ph !== 'ride' }; st.ps.set(p.i, p); }
+  if (!p) { const no = new Set(humans(st).map((q) => q.i)); let i = 0; while (no.has(i)) i++; p = { i, id: s.charId, pts: 0, ok: false, loaded: false, r: null, done: 0, uses: 0, late: st.ph !== 'menu' && st.ph !== 'ride' }; st.ps.set(p.i, p); }
   const c = s.char; p.rides = raceRides(c); if (!p.rides.some((q) => q.id === p.ride)) p.ride = p.rides[0].id;
   if (p.s !== s) p.last = now; // 返事の ない 人を、だれかへの 知らせの ついでに「いる」に しない
   Object.assign(p, { s, name: c.name, look: c.look, job: c.job, eq: equipLook(c), stage: rideStage(c.flags) });
@@ -47,7 +47,7 @@ function hello(world, run, s, take = 1) { // take … 走りを サーバーの 
   const st = run.st, now = world.now(), p = seat(world, run, s), cs = here(st, now).map((q) => q.s.char);
   world.send(s, {
     t: 'rc', k: 'in', n: now, take, run: run.id, me: p.i, ph: st.ph, seq: st.seq, won: st.won, opt: st.opt, host: st.host, top: Math.max(1, openStar(cs, D())), clr: clearedOf(s.char, D()), best: COURSES.map((c) => bestOf(s.char, D(), c.star)), rides: p.rides, until: st.until ? st.until - now : 0,
-    who: [...st.ps.values()].map(who), no: st.no, plan: st.plan, t0: st.t0, res: st.res,
+    who: [...st.ps.values()].filter((q) => q.s || q.r).map(who), long: st.long ? 1 : 0, no: st.no, plan: st.plan, t0: st.t0, res: st.res,
     ...(st.ph === 'race' || st.ph === 'load' ? { p: [...st.ps.values()].filter((q) => q.r).map((q) => row(q, now)), g: r2(p.r?.gauge || 0), ents: st.ents.filter((e) => e.t1 > now), b: bossRow(st.boss, now) } : {}),
   });
 }
@@ -103,11 +103,14 @@ function pickHost(world, run, now) { const st = run.st, l = here(st, now), h = s
 
 // ───── レースを 始める ─────
 function load(world, run, now) {
-  const st = run.st, [star, flip] = st.plan[st.no], T = st.T = trackOf(star, flip), C = COURSES[star - 1], boss = st.opt.mode === 'boss', hs = humans(st).filter((p) => p.s || p.r);
-  Object.assign(st, { ph: 'load', until: now + LOAD_MS, ents: [], out: [], boss: null, t0: 0, res: null });
+  const st = run.st, [star, flip] = st.plan[st.no], T = st.T = trackOf(star, flip), C = COURSES[star - 1], boss = st.opt.mode === 'boss', hs = humans(st).filter((p) => p.s); // やめた 人は 出ない（切れた だけの 人は、かわりに 走る）
+  for (const p of humans(st)) if (!p.s) { if (st.no) p.r = null; else st.ps.delete(p.i); }
+  st.long = !st.no && hs.some((p) => p.s.char && !COURSES.some((c) => bestOf(p.s.char, D(), c.star))); // はじめての 人が いる: スタート前の 説明を 少し 長く
+
+  Object.assign(st, { ph: 'load', until: now + LOAD_MS, ents: [], out: [], boss: null, t0: 0, res: null, from: now + (st.long ? LONG_MS : 0) });
   for (const [i, q] of st.ps) if (!q.id) { if (st.no && !boss) continue; st.ps.delete(i); }
   if (!boss && !st.no) RIVALS.slice(0, RACERS - hs.length).forEach((v, j) => st.ps.set(10 + j, { ...v, i: 10 + j, id: null, pts: 0, lane: ((j * 2) % 5 - 2) / 2, uses: 0 }));
-  const l = [...st.ps.values()].sort((a, b) => a.pts - b.pts || b.i - a.i); // ならび: 相手役が 前。2レース目からは 点の 少ない 人が 前
+  const l = [...st.ps.values()].filter((p) => !p.id || p.s).sort((a, b) => a.pts - b.pts || b.i - a.i); // ならび: 相手役が 前。2レース目からは 点の 少ない 人が 前
   l.forEach((p, k) => {
     const j = p.id ? 0 : p.i - 10;
     Object.assign(p, { loaded: !p.id, done: 0, rank: 0, stamp: 0, n: p.n || 0, uses: 0, think: 0 });
@@ -122,15 +125,17 @@ function goal(world, run, p, ms, now) {
   if (!st.first && p.id) st.first = now;
   if (st.boss && !st.boss.over && p.id && st.beat === undefined) { st.beat = p.i; st.endAt = Math.min(st.endAt || 1e15, now + 3500); st.out.push(['V', p.i]); }
 }
+// ありえない 速さ（はじめから おわりまで 加速し続けても 出ない 時間）は、記録に しない。★も 開かない
+export const leastMs = (T) => (T.len / 55) * 1000;
 // 順位: ゴールした 人は 時間、まだの 人は 進んだ 所
 export const ranking = (l) => l.filter((p) => p.r).sort((a, b) => (a.done || 1e12) - (b.done || 1e12) || b.r.s - a.r.s);
 function end(world, run, now) {
   const st = run.st, [star] = st.plan[st.no], l = ranking([...st.ps.values()]), boss = st.opt.mode === 'boss', rec = {}, news = [], newRec = new Set();
   l.forEach((p, k) => { p.rank = k + 1; if (!boss) p.pts += POINTS[k] || 0; });
-  const win = boss ? st.beat !== undefined : !!l[0]?.id;
+  const win = boss ? st.beat !== undefined && (st.ps.get(st.beat)?.done || 0) >= leastMs(st.T) : !!l[0]?.id && l[0].done >= leastMs(st.T);
   for (const p of humans(st)) if (p.s?.char) {
     const c = p.s.char, was = openStar([c], D());
-    if (p.done && markBest(c, D(), star, p.done)) { rec[p.i] = 1; newRec.add(p.id); }
+    if (p.done >= leastMs(st.T) && markBest(c, D(), star, p.done)) { rec[p.i] = 1; newRec.add(p.id); }
     if (win) markClear(c, D(), star);
     if (openStar([c], D()) > was && was < COURSES.length) news.push(p.i);
   }
@@ -155,7 +160,7 @@ function tickRun(world, run, dt) {
   pickHost(world, run, now);
   const on = here(st, now);
   if (st.ph === 'ride' && (now > st.until || (on.length && on.every((p) => p.ok)))) { for (const p of humans(st)) p.ok = true; load(world, run, now); return; }
-  if (st.ph === 'load' && (now > st.until || (on.length && on.every((p) => p.loaded)))) { Object.assign(st, { ph: 'race', t0: now + START_MS, until: 0, first: 0, endAt: 0, beat: undefined, sub: 0, acc: 0 }); if (st.boss) st.boss.next = st.t0 + 5000; for (const p of st.ps.values()) p.stamp = now; all(world, run); return; }
+  if (st.ph === 'load' && (now > st.until || (now > st.from && on.length && on.every((p) => p.loaded)))) { Object.assign(st, { ph: 'race', t0: now + START_MS, until: 0, first: 0, endAt: 0, beat: undefined, sub: 0, acc: 0 }); if (st.boss) st.boss.next = st.t0 + 5000; for (const p of st.ps.values()) p.stamp = now; all(world, run); return; }
   if (st.ph === 'result' && st.until && now > st.until) { next(world, run, now); return; }
   if (st.ph !== 'race') return;
   st.sub += Math.min(400, dt);

@@ -18,11 +18,12 @@ const BGM = ['c10r_run', 'battle3', 'battle4', 'c11a_launch', 'battle_strong'];
 export class RaceGame {
   constructor(game) { this.game = game; this.st = null; this.el = null; }
   get here() { return String(this.game.field?.mapId || '').startsWith('famdun_race'); }
+  get live() { const p = this.el && this.st?.ph; return p === 'race' || p === 'load'; } // 走って いる 間は、さそいの 窓を 待たせる（party-invite.js・fd-invite.js）
   // 毎コマ（game.js の frame から）。true … この 画面を 出して いる
   frame(dt) {
     if (!this.here) { if (this.el) this.close(); return false; }
     if (!this.el) this.open();
-    const now = performance.now(), d = Math.min(120, dt);
+    const now = performance.now(), d = Math.min(1200, now - (this.prevAt || now - dt)); this.prevAt = now; // 本当に たった 時間（コマの 少ない 機械でも、おそく ならない）
     if (!this.st) { if (now - (this.askAt || 0) > 900) { this.askAt = now; this.game.net.send({ t: 'rc', e: [['in']] }); } return true; }
     this.tick(d, now); this.view.pace(now, this.st.ph === 'race'); this.view.draw(this, d, now); this.hud.update(this, now); this.ui.update(this, now);
     this.game.field.heroes.tick();
@@ -32,7 +33,7 @@ export class RaceGame {
     const el = this.el = document.createElement('div'); el.id = 'race'; el.innerHTML = '<canvas></canvas>';
     document.getElementById('hud').before(el); document.body.classList.add('race-on');
     this.view = new RaceView(el.querySelector('canvas'), this.game.field); this.hud = new RaceHud(el, this); this.ui = new RaceUi(el, this); this.view.fit(); // 大きさは、CSSが 入ってから
-    this.keys = new Set(); this.skillQ = false;
+    this.keys = new Set(); this.skillQ = false; this.prevAt = 0;
     this.on = [['keydown', (e) => this.keys.add(e.code)], ['keyup', (e) => this.keys.delete(e.code)], ['blur', () => { this.keys.clear(); this.hud.off(); }], ['resize', () => this.view.fit()]];
     for (const [k, f] of this.on) addEventListener(k, f);
     this.oldHot = this.game.input.hot; this.game.input.hot = (a) => this.key(a); this.askAt = performance.now();
@@ -111,17 +112,17 @@ export class RaceGame {
     const s = this.st, o = s.ps.get(e[1]), mine = o === s.my;
     switch (e[0]) {
       case 's': if (mine) s.ents = s.ents.filter((q) => !q.tmp); s.ents.push(...e[4].map((q) => ({ ...q }))); if (!mine) { this.fx('skill', o); this.snd('skill', 0.4); } if (s.boss && (e[5] === 'cheer' || e[5] === 'heal') && s.r && !mine) { s.r.cheer = 5; if (e[5] === 'heal') s.r.spin = s.r.slow = 0; } break;
-      case 'h': { const q = s.ents.find((t) => t.id === e[2]); if (q && ['bolt', 'trap', 'hold'].includes(q.k)) q.dead = true; if (!mine) { this.fx(e[3] === 'block' ? 'block' : 'hit', o); if (q?.by === s.my.i) { this.say('命中！', 'good'); this.snd('hit', 0.8); } } break; }
+      case 'h': { const q = s.ents.find((t) => t.id === e[2]); if (q && ['bolt', 'trap', 'hold'].includes(q.k)) q.dead = true; if (!mine) { this.fx(e[3] === 'block' ? 'block' : 'hit', o); const id = String(e[2]), by = id[0] === 'r' && id !== 'rock' ? Number(id.slice(1)) : id[0] === 'B' ? -1 : Number(id.split('_')[0]); if (o && s.r && by === s.my.i) { this.struck(o, e[3] === 'block' ? 'はね返された…' : e[3] === 'slow' ? '足止め成功！' : '命中！', now, e[3] === 'block' ? 'bad' : 'good'); this.snd('hit', 0.8); } } break; }
       case 'A': s.ents.push(...e[3].map((q) => ({ ...q }))); if (s.boss) { s.boss.wind = { act: e[1], t: e[2] }; this.snd('warn'); } break;
-      case 'b': if (s.boss) { s.boss.hitAt = now; this.snd('boom'); if (o) this.say(`${o.name}の攻撃が効いた！`, 'good'); this.view.shake = 8; } break;
-      case 'F': if (o && !mine) { o.done = e[2]; if (!s.boss) this.say(`${o.name}がゴール`, ''); } break;
-      case 'V': s.beat = e[1]; this.say(`${o?.name || ''}がボスを抜いた！`, 'gold'); this.game.audio.play?.('victory'); break;
+      case 'b': if (s.boss) { s.boss.hitAt = now; this.snd('boom'); if (o) this.say('効いた！', 'good', `${o.name}の「${o.form.name}」が`); this.view.shake = 8; } break;
+      case 'F': if (o && !mine) { o.done = e[2]; if (!s.boss) this.say('ゴール', '', `${o.name}が`); } break;
+      case 'V': s.beat = e[1]; this.say('ボスを抜いた！', 'gold', `${o?.name || ''}が`); this.game.audio.play?.('victory'); break;
       case 'L': if (s.beat === undefined) this.say('逃げ切られた…', 'bad'); break;
       default:
     }
   }
   fx(k, o, t = performance.now()) { this.st.fx.push({ k, o, t }); if (this.st.fx.length > 40) this.st.fx.shift(); }
-  say(t, c = '') { this.hud.say(t, c); }
+  say(t, c = '', sub = '') { this.hud.say(t, c, sub); }
 
   // ───── 1コマの 計算 ─────
   tick(dt, now) {
@@ -129,11 +130,18 @@ export class RaceGame {
     if (s.ph === 'load' && !s.loaded && this.view.ready(s.ps.values(), s.boss)) { s.loaded = true; this.ev(['L']); }
     if (s.ph === 'race' && s.r) {
       s.inp = s.done || t < s.t0 ? { x: 0 } : this.read();
-      if (t < s.t0) s.count = Math.ceil((s.t0 - t) / 1000); else { if (s.count) { s.count = 0; this.snd('go'); this.say('出発！', 'gold'); } this.acc = Math.min(0.2, (this.acc || 0) + dt / 1000); while (this.acc >= H) { this.acc -= H; this.sub(t - this.acc * 1000, now); } this.near(t, now, dt / 1000); }
+      if (t < s.t0) s.count = Math.ceil((s.t0 - t) / 1000); else { if (s.count) { s.count = 0; this.snd('go'); this.say('出発！', 'gold'); } this.acc = Math.min(1.25, (this.acc || 0) + dt / 1000); let n = 0; while (this.acc >= H) { this.acc -= H; this.sub(t - this.acc * 1000, now); if (++n === 4 && this.acc >= H) { n = 0; this.near(t - this.acc * 1000, now, 4 * H); } } this.near(t, now, Math.min(dt / 1000, 4 * H)); }
       this.others(t, dt / 1000);
+    } else if (s.ph === 'race' && s.T) { s.count = t < s.t0 ? Math.ceil((s.t0 - t) / 1000) : 0; this.others(t, dt / 1000); }
+    if (s.ph === 'race' && s.T) {
       s.ents = s.ents.filter((e) => !e.dead && e.t1 > t - 300); s.fx = s.fx.filter((f) => now - f.t < 1100);
     }
     this.send();
+  }
+  // カメラが 見る 人: 自分。とちゅうから 来て まだ 走って いない 人は、家族の 走りを 見る
+  eye() {
+    const s = this.st; if (s.r) return s.r; const l = [...s.ps.values()].filter((o) => o.net && o !== s.my); let w = s.watch; if (!w || w.done || !l.includes(w)) w = s.watch = l.find((o) => !o.cpu && !o.done) || l.find((o) => !o.done) || l[0];
+    const e = s.eyeR ||= newRacer(); if (w) Object.assign(e, { s: w.s, x: w.x, y: w.y, v: w.v, slide: w.f & 3 ? 1 : 0, side: w.f & 1 ? 1 : -1, boost: w.f & 4 ? 0.3 : 0 }); return e;
   }
   // 自分の 走り（1/60秒ずつ）
   sub(t, now) {
@@ -141,14 +149,19 @@ export class RaceGame {
     if (s.done) { const i = drive(T, r, 0.7); r.pace = 0.62; stepRacer(T, r, i, H); r.s = Math.min(r.s, T.len + 480); return; }
     let lead = r.s, tow = 0; for (const o of s.ps.values()) if (o !== s.my) { lead = Math.max(lead, o.s); if (o.s - r.s > 4 && o.s - r.s < 20 && Math.abs(o.x - r.x) < 1.8) tow = 1; }
     if (s.boss) { lead = r.s; if (s.boss.s - r.s > 6 && s.boss.s - r.s < 26 && Math.abs(s.boss.x - r.x) < s.boss.bw * T.w) tow = 1; }
-    for (const e of stepRacer(T, r, s.inp, H, { tail: cl((lead - r.s - 40) / 160), tow })) this.mine(e, now);
+    for (const e of stepRacer(T, r, s.inp, H, { tail: cl((lead - r.s - 40) / 160), tow })) this.mine(e, now, e === 'hit' ? '岩に' : '');
     if (s.inp.skill && r.gauge >= 1 && !r.spin && !r.gone) this.skill(t);
     if (r.s >= T.len) { s.done = Math.max(1, Math.round(t - s.t0)); s.my.done = s.done; this.ev(['F', s.done]); this.send(true); this.snd('goal'); this.say('ゴール！', 'gold'); }
   }
-  mine(e, now) {
+  name(i) { return i === 'B' ? this.bossName() : this.st.ps.get(Number(i))?.name || ''; }
+  // だれの 何の 技か（id … '番_何回目_…'。ボスは 'B…'・突進は 'r番'）
+  from(id) { const t = String(id); if (t[0] === 'B') return this.bossName(); const o = this.st.ps.get(Number(t[0] === 'r' ? t.slice(1) : t.split('_')[0])); return o ? `${o.name}の「${o.form.name}」` : ''; }
+  // 自分の 技が 当たった: だれに。続けて 当たった 分は 1つに まとめる
+  struck(o, t, now, c = 'good') { const h = this.hitL && now - this.hitL.at < 700 && this.hitL.t === t ? this.hitL : (this.hitL = { l: new Set(), t }); h.at = now; h.l.add(o.name); const l = [...h.l]; this.say(t, c, `${l.length > 2 ? `${l.length}人` : l.join('と')}に`); }
+  mine(e, now, sub = '') {
     this.fx(e, this.st.my, now);
-    const m = { hit: ['直撃！', 'bad', 'hit'], fall: ['落下！', 'bad', 'fall'], wall: ['激突！', 'bad', 'hit'], dash: ['加速！', 'gold', 'dash'], exit1: ['ドリフト', 'gold', 'dash'], exit2: ['ドリフト ＋＋', 'gold', 'dash'], ramp: ['', '', 'jump'], gem: ['', '', 'gem'], slide: ['', '', 'slide'], block: ['はね返した！', 'good', 'block'], ram: ['はじかれた！', 'bad', 'hit'] }[e];
-    if (!m) return; if (m[0]) this.say(m[0], m[1]); this.snd(m[2]); if (e === 'hit' || e === 'wall' || e === 'ram') this.view.shake = 7;
+    const m = { hit: ['直撃！', 'bad', 'hit'], fall: ['落下！', 'bad', 'fall'], wall: ['激突！', 'bad', 'hit'], dash: ['加速！', 'gold', 'dash'], exit1: ['ドリフト', 'gold', 'dash'], exit2: ['ドリフト ＋＋', 'gold', 'dash'], ramp: ['', '', 'jump'], gem: ['', '', 'gem'], slide: ['', '', 'slide'], block: ['はね返した！', 'good', 'block'], held: ['足止め！', 'bad', 'hit'], ram: ['はじかれた！', 'bad', 'hit'] }[e];
+    if (!m) return; if (m[0]) this.say(m[0], m[1], sub); this.snd(m[2]); if (e === 'hit' || e === 'wall' || e === 'ram') this.view.shake = 7;
   }
   skill(t) {
     const s = this.st, r = s.r, S = s.my.form, foes = s.boss ? (s.boss.s > r.s ? [['B', s.boss.s, s.boss.x]] : []) : [...s.ps.values()].filter((o) => o !== s.my && !o.done && o.s > r.s && o.s - r.s < 320).sort((a, b) => a.s - b.s).map((o) => [o.i, o.s, o.x]);
@@ -163,9 +176,9 @@ export class RaceGame {
     const s = this.st, r = s.r; if (s.done || r.gone) return;
     for (const e of s.ents) if (e.by !== s.me && !e.seen && !(s.boss && e.by !== 'B') && (e.k === 'tail' ? tailHits(e, t, r) : entHits(e, t, s.me, r))) {
       const h = e.kind === 'slow' ? slowRacer(r, HOLD_S) : hitRacer(r); if (!h) continue;
-      e.seen = 1; if (['bolt', 'trap', 'hold'].includes(e.k)) e.dead = true; this.ev(['h', e.id, h === 'block' ? 'block' : e.kind]); this.mine(h === 'block' ? 'block' : 'hit', now);
+      e.seen = 1; if (['bolt', 'trap', 'hold'].includes(e.k)) e.dead = true; this.ev(['h', e.id, h === 'block' ? 'block' : e.kind]); this.mine(h === 'block' ? 'block' : e.kind === 'slow' ? 'held' : 'hit', now, this.from(e.id) + (h === 'block' ? 'を' : 'が'));
     }
-    for (const o of s.ps.values()) if (o !== s.my && !o.done && !(o.f & 16)) { const b = bumpRacer(r, { ...o, ram: !s.boss && o.f & 64 }, dt); if (b === 'ram') { this.mine('ram', now); this.ev(['h', `r${o.i}`, 'spin']); } else if (b && now - (this.bumpAt || 0) > 350) { this.bumpAt = now; this.snd('bump'); this.fx('bump', s.my, now); } }
+    for (const o of s.ps.values()) if (o !== s.my && o.net && !o.done && !(o.f & 16)) { const b = bumpRacer(r, { ...o, ram: !s.boss && o.f & 64 }, dt); if (b === 'ram') { this.mine('ram', now, this.from(`r${o.i}`).replace(/$/, 'に')); this.ev(['h', `r${o.i}`, 'spin']); } else if (b && now - (this.bumpAt || 0) > 350) { this.bumpAt = now; this.snd('bump'); this.fx('bump', s.my, now); } }
     const b = s.boss; // ボスの 体: おし返される。突進の 技なら 効く
     if (b && !r.y && Math.abs(b.s - r.s) < 4.5 && Math.abs(b.x - r.x) < b.bw * s.T.w) { if (r.ram) { r.ram = 0; this.ev(['B']); } else if (now - (this.bossAt || 0) > 500) { this.bossAt = now; this.mine('wall', now); } r.v = Math.min(r.v, b.v * 0.8); r.vx += (r.x >= b.x ? 1 : -1) * dt * 60; }
   }
@@ -175,7 +188,7 @@ export class RaceGame {
     if (s.boss) go(s.boss);
   }
   bossName() { return COURSES[this.st.star - 1].boss; }
-  place() { const s = this.st, me = s.my, l = [...s.ps.values()]; return 1 + l.filter((o) => o !== me && (me.done ? o.done && o.done < me.done : o.done || o.s > me.s)).length; }
+  place() { const s = this.st, me = s.my, l = [...s.ps.values()].filter((o) => o === me || o.net); return 1 + l.filter((o) => o !== me && (me.done ? o.done && o.done < me.done : o.done || o.s > me.s)).length; }
 
   // ───── 音 ─────
   snd(id, v = 1) {
