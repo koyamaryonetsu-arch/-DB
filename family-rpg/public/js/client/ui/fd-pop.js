@@ -5,6 +5,7 @@ import { LOW } from './land-css.js';
 import { personArt, personFine } from '../battle-mon-state.js';
 
 // @media … スマホの 横持ち: ★3つと「やめる」を 送らずに 見せる（ベストタイムは ★の 行の 右。行を ふやさない）
+//   portrait の @media … 低い 縦の 画面（360×640）: ★3つと「やめる」が、文字「大」でも 切れずに 入る ように、すきまだけ つめる
 const CSS = `
 .fd-pop { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: min(calc(100% - 16px), 620px); max-height: calc(100% - 16px - var(--safe-t) - var(--safe-b)); display: flex; flex-direction: column; background: var(--win-solid); padding: 0.7em 0.8em 0.8em; }
 .fd-pop h2 { flex: none; margin: 0 0 0.45em; text-align: center; font-size: 1.3em; color: #fff; letter-spacing: 0.04em; }
@@ -25,6 +26,12 @@ const CSS = `
 .fd-pop .fd-l { font-size: 0.92em; }
 .fd-pop .fd-b { font-size: 0.84em; color: #9fe3ff; }
 .fd-pop .fd-q { flex: none; text-align: center; margin-top: 0.4em; }
+@media (orientation: portrait) and (max-height: 720px) {
+  .fd-pop { padding: 0.45em 0.7em 0.55em; }
+  .fd-pop h2 { margin-bottom: 0.3em; }
+  .fd-pop .menu.fd-rows { gap: 0.35em; }
+  .fd-pop .menu .item.fd-row { padding-top: 0.25em; padding-bottom: 0.25em; }
+}
 @media ${LOW} {
   .fd-pop { padding: 0.45em 0.7em 0.5em; }
   .fd-pop h2 { margin-bottom: 0.25em; font-size: 1.1em; }

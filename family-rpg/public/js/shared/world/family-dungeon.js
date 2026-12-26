@@ -16,6 +16,7 @@ import { FD_OUT, FD_IN, HALL_ROOM } from '../maps/family-dungeon.js';
 import { noRuraText, escapeMapOk } from '../data/warp-kinds.js';
 import { warpOwner } from './travel.js';
 import { partyOf, PARTY_MAX } from './party.js';
+import { addInvite } from './invites.js';
 import { tellAll } from './party-hurt.js';
 import { screenOld, tellScreenOld } from '../screen-maps.js';
 import { FD_HOOKS, FD_GAMES } from '../data/story-fd.js';
@@ -206,7 +207,7 @@ FD_HOOKS.bell = async (run) => {
     if (m.fdCall && w.now() - m.fdCall.at < CALL_MS) { wait.push(m.char.name); continue; } // 前の 窓が まだ 残って いる 人へは 送らない（窓が 重ならない）
     if (!inP && (!L || ++n > room)) continue;
     if (inP && stayHere(w, m)) { w.send(m, { t: 'toast', sfx: 'bell', text: `カラーン、コローン…！\n${s.char.name}が、わいわいの門で呼んでいるよ。\nここからは行けない。外へ出てから来てね`, ms: 6000 }); names.push(m.char.name); continue; }
-    m.invitedBy = inP ? null : { sid: L.id, partyId: p.id, at: now };
+    addInvite(m, inP ? null : { sid: L.id, partyId: p.id, at: now });
     m.fdCall = { sid: s.id, partyId: p.id, at: now, inP };
     w.send(m, { t: 'invite', from: s.char.name, sid: s.id, fd: 1, ...(inP && !m.flying && escapeMapOk(MAPS[m.map]) ? { note: backNote(m.map) } : {}) });
     names.push(m.char.name);

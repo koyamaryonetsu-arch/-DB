@@ -24,6 +24,7 @@ import { showTitle, showLogin, showSelect, showCreate, showLoading, saveWhere } 
 import { showServerDown } from './ui/syncui.js';
 import { toast, confirmBox, el } from './ui/dom.js';
 import { fdInvite } from './fd-invite.js'; // 家族ダンジョンの 鐘の 窓
+import { partyInvite } from './party-invite.js'; // パーティーの さそいの 窓
 import { MAPS } from '../shared/maps/index.js';
 import { noteTrail } from './c15b-view.js'; // 第151回: 草の 海の 道
 import { applyBattlePrefs, applyUiFont } from './prefs.js';
@@ -641,12 +642,7 @@ export class Game {
         break;
       case 'invite': {
         if (m.fd) { fdInvite(this, m, wait, confirmBox); break; } // 家族ダンジョンの 鐘（client/fd-invite.js）
-        // たたかいや かいわの あいだは おわるまで まつ
-        for (let i = 0; i < 600 && (this.state !== 'field' || this.busy || this.menuOpen); i++) await wait(200);
-        if (this.state !== 'field') break;
-        this.audio.sfx('join');
-        const ok = await confirmBox(this.input, `${m.from}からパーティーのおさそいが来た！\n一緒に冒険する？\n（${m.from}のストーリーを手伝うよ。自分のストーリーは進まないけど、レベルやお金はもらえる）`, '入る！', '今はいい', (x) => this.audio.sfx(x));
-        this.net.send({ t: 'party', action: ok ? 'accept' : 'decline' });
+        partyInvite(this, m, wait, confirmBox); // 話・戦いの 間は 出さず、終わってから（client/party-invite.js）
         break;
       }
       case 'toast':

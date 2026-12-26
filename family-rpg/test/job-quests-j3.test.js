@@ -4,7 +4,7 @@
 //   3. ボスの しかけ（よみがえりの シャッフル・ポーズボタン・すみの 大しぶき・大つむじ風）と 強さ（sim）
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { condOk } from '../public/js/shared/maps/index.js';
+import { condOk, isBlocked, MAPS } from '../public/js/shared/maps/index.js';
 import { ITEMS } from '../public/js/shared/data/items.js';
 import { MONSTERS } from '../public/js/shared/data/monsters.js';
 import { ABILITIES } from '../public/js/shared/data/abilities.js';
@@ -225,6 +225,30 @@ test('おかん「しおさいの港の、てんてこまいの大漁まつり�
   assert.ok(said(msgs, /ぴかぴかになった/) && battled(msgs) && c.flags[jqf(q, 'boss')]);
   await finish(bot, c, q);
   assert.ok(shown(c, 'jq_okan_feast1') && !shown(c, 'jq_okan_chores') && !shown(c, 'jq_okan_laundry'));
+});
+
+test('おかん: 第4部 第1章 第3幕で 川に 水が もどった 後も、人が 水の 上に 立たない・さいごまで 進める', async () => {
+  const { bot, c, world } = await setup(965, 'okan', ['c12_act2', 'c12c_flow']);
+  const q = JQ_BY_LINE.okan, has = world.hasFlagFn(bot.s), T1 = MAPS.c12b_town, wet = [];
+  for (const n of T1.npcs) if (n.id.startsWith('jq_okan') && !n.deco) assert.ok(!isBlocked(T1, Math.floor(n.x), Math.floor(n.y), has), `${n.id} の 足もと`);
+  assert.ok(isBlocked(T1, 15, 8, has) && isBlocked(T1, 16, 19, has), '前の 所は 水の 中');
+  const look = (msgs) => {
+    const who = {};
+    for (const m of msgs) for (const st of m.t === 'script' ? m.steps : []) {
+      if (st[0] === 'actor' && st[1].startsWith('jq:')) who[st[1]] = st[2].sprite;
+      const pts = st[0] === 'actor' ? [[st[2].x, st[2].y, st[2].lift]] : st[0] === 'move' ? st[2] : [];
+      if (!who[st[1]] || who[st[1]].startsWith('mon:')) continue;
+      for (const [x, y, lift] of pts) if (!lift && isBlocked(T1, Math.floor(x), Math.floor(y), has)) wet.push(`${st[1]} ${x.toFixed(1)},${y.toFixed(1)}`);
+    }
+    return msgs;
+  };
+  await accept(bot, c, q);
+  for (const f of ['c1', 'c2', 'c3']) c.flags[jqf(q, f)] = true;
+  const right = OKAN_CHORES.map((ch) => ch.ok), left = OKAN_HELPERS.map((_, i) => i), order = right.map((k) => { const i = left.indexOf(k); left.splice(i, 1); return i; });
+  const msgs = look(await talkTo(bot, 'jq_okan_chores', order));
+  assert.ok(battled(msgs) && c.flags[jqf(q, 'boss')]);
+  look(await talkTo(bot, 'jq_okan_host'));
+  assert.ok(c.flags[jqf(q, 'done')]); assert.deepEqual(wet, []);
 });
 
 // ───────────── 3. ボスの しかけと 強さ ─────────────

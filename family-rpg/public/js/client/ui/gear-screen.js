@@ -393,6 +393,7 @@ function gearMain(menu, host, who0, at, old) {
       const spread = (list, k) => list.forEach((it, i) => { it.style = { gridColumn: `${x0 + Math.floor((w * i) / k)} / ${x0 + Math.floor((w * (i + 1)) / k)}` }; });
       spread(items.filter((x) => x.cls === 'gs-btn'), btns.length);
       const faces = items.filter((x) => x.cls?.startsWith('gs-face'));
+      s.root.style.setProperty('--fn', Math.max(faces.length, 7)); // 顔の 下の 名前の 大きさ（gear-css.js の --fz）
       // スマホの 横持ちで 6人から: ますめだと 細い 所と 太い 所が できて 名前が 重なる → おなじ はばに 分ける
       if (faces.length > 5 && matchMedia(LOW).matches) faces.forEach((it, i) => { it.style = { gridColumn: '14 / -1', justifySelf: 'start', width: `${100 / faces.length}%`, marginLeft: `${(100 * i) / faces.length}%` }; });
       else spread(faces, Math.max(ps.length, land ? 5 : 7));

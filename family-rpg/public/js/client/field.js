@@ -1764,9 +1764,10 @@ export class Field {
     const out = [];
     const m = this.map;
     const hasF = (f) => this.hasFlag(f);
+    // see … 手前の かべに かくれる 所を すかして 見せる（render/see-through.js）。今は さかさのピラミッドだけ（天じょうの 宝箱の ため）
     for (const ch of m.chests) {
       if (!condOk(ch.show, hasF) || this.chestGone(ch)) continue;
-      out.push({ key: 'c:' + ch.id, canvas: chestCanvas3d(!!this.game.me?.chests?.[ch.id]), x: ch.x + 0.5, y: ch.y + 0.8, anchor: 1, shadowScale: 1.3, ...paleOf(c9cChestAlpha(this, ch)) });
+      out.push({ key: 'c:' + ch.id, canvas: chestCanvas3d(!!this.game.me?.chests?.[ch.id]), x: ch.x + 0.5, y: ch.y + 0.8, anchor: 1, shadowScale: 1.3, see: !!m.c9cPyr, ...paleOf(c9cChestAlpha(this, ch)) });
     }
     for (const fc of this.fchests) out.push({ key: 'f:' + fc.id, canvas: chestCanvas3d(false), x: fc.x + 0.5, y: fc.y + 0.8, anchor: 1, shadowScale: 1.3 });
     // お店の かんばん（かべの まえに うかべる。なかに いる たてものの かんばんは かくす）

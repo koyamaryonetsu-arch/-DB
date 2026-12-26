@@ -19,6 +19,7 @@ import { tileCanvas, prepareMap } from './tiles.js';
 import { TRAPS } from '../../shared/data/traps.js';
 import { trapState, trapPose, cueCanvas, cueFrame, cueAlpha, CUE_FRAMES } from '../trap-view.js';
 import { PITCH, viewHalf } from './field-dot.js';
+import { shownPart, SEE_UNDER } from './see-through.js'; // 手前の かべに かくれる 宝箱
 import { duneShape, ch4Mask, onDesert } from './tiles-ch4.js';
 // 第4章 Step 6: 砂クジラの ねどこの 砂の うず（ねどこ ぜんたいで 1まいの え）
 import { whirlCanvas } from './tiles-duna.js';
@@ -1236,6 +1237,20 @@ export class Field3D {
         gs.position.copy(sp.position);
         gs.visible = true;
       }
+      if (e.see && this.behindWall(e)) { // 宝箱: かくれた 所を、絵の まま すかして 見せる
+        const vk = 'v:' + e.key;
+        used.add(vk);
+        let vs = this.sprites.get(vk);
+        if (!vs) {
+          vs = new THREE.Sprite(new THREE.SpriteMaterial({ alphaTest: 0.15, transparent: true, depthWrite: false, depthFunc: GREATER_DEPTH, fog: false }));
+          vs.renderOrder = 9;
+          this.sprites.set(vk, vs);
+          this.scene.add(vs);
+        }
+        if (vs.material.map !== map) vs.material.map = map;
+        vs.material.opacity = 0.9 * alpha;
+        vs.scale.copy(sp.scale); vs.center.copy(sp.center); vs.position.copy(sp.position); vs.visible = true;
+      }
     }
     for (const [key, sp] of this.sprites) {
       if (!used.has(key)) sp.visible = false;
@@ -1243,6 +1258,15 @@ export class Field3D {
     for (const [key, q] of this.lays || []) if (!used.has(key)) { this.scene.remove(q); q.material.dispose(); this.lays.delete(key); }
     this.shadows.count = ns;
     this.shadows.instanceMatrix.needsUpdate = true;
+  }
+
+  // すぐ 手前の 高い 物に、半分より 多く かくれるか（topH は 地形を 作りなおすと かわる → その 時に 計算しなおす）
+  behindWall(e) {
+    if (!this.topH) return false;
+    if (this.seeOf !== this.topH) { this.seeOf = this.topH; this.seeMemo = new Map(); }
+    let v = this.seeMemo.get(e.key);
+    if (v === undefined) { v = shownPart(this.topH, Math.floor(e.x), Math.floor(e.y)) < SEE_UNDER; this.seeMemo.set(e.key, v); }
+    return v;
   }
 
   // じぶんが いない たてものの なかの ひとは やねで かくれる

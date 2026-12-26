@@ -64,6 +64,7 @@ import { runScript, runSteps, ScriptRun, tickWaits, sceneWake } from './scripts.
 // 第44回（ポケモン P1）: 進化を まっている 仲間（world/evolve.js）
 import { checkEvolve } from './scripts.js';
 import { serviceAction, menuAction } from './services.js';
+import { addInvite, takeInvite, invitesOf } from './invites.js'; // とどいた さそい
 import { newParty, partyOf, partyState, syncParty, ensureCompanions, companionWait, PARTY_MAX, befriendLevel, rosterFull, nameOfKey, dropMissingFam, companionOf } from './party.js';
 import { rosterIsFull, befriendFullSteps } from './farewell.js';
 import { hasWagon, dropGoneFamily } from '../data/wagon.js';
@@ -241,7 +242,7 @@ export class GameWorld {
     s.conn = null;
     s.moving = false;
     s.hidden = s.napping = false;
-    s.invitedBy = s.fdCall = null;
+    if (s.fdCall) s.invitedBy = s.fdCall = null; // パーティーの さそいは のこす（つなぎ直したら もう 一度 出す）
     battleLeave(this, s);
     resultDone(this, s); // 第61回: けっかを 読んでいる 時に 切れた リーダー → 仲間の まども とじる
     for (const run of [...this.runs.values()]) run.turnGone(s); // 名前を つけて いる とちゅうで 切れた → 台本を 始めた 人が かわりに
@@ -350,6 +351,7 @@ export class GameWorld {
     const run = t.runId && this.runs.get(t.runId);
     if (run) run.resend(t);
     sceneWake(this, t);
+    for (const inv of invitesOf(t)) if (this.sessions.get(inv.sid)?.inWorld && this.parties.has(inv.partyId)) this.send(t, { t: 'invite', from: this.sessions.get(inv.sid).char.name, sid: inv.sid });
     if (p && p.members.length > 1) {
       for (const sid of p.members) if (sid !== t.id) this.send(this.sessions.get(sid), { t: 'toast', text: `${t.char.name}がもどってきた！` });
       this.sendParty(p);
@@ -370,7 +372,7 @@ export class GameWorld {
       if (!s.busy || s.busy === 'battle') s.char.pos = posOf(s);
       s.char.lastPlayed = this.now();
     }
-    s.inWorld = false;
+    s.inWorld = false; s.invitedBy = s.invitedOld = null;
     s.busy = null;
     this.leaveParty(s, true);
     this.broadcast({ t: 'left', sid: s.id, name: s.char?.name }, s);
@@ -450,7 +452,7 @@ export class GameWorld {
       case 'battle': return battleCommand(this, s, msg);
       // たたかいの けっかを 読みおわった（battles.js）
       case 'resultDone': return resultDone(this, s);
-      case 'party': this.onParty(s, msg); if (s.fdCall) { if (msg.action === 'accept') fdCame(this, s); else if (msg.action === 'decline') s.fdCall = null; else if (msg.action === 'late') s.fdCall = s.invitedBy = null; } return; // 家族ダンジョンの 鐘
+      case 'party': this.onParty(s, msg); if (s.fdCall && !msg.sid) { if (msg.action === 'accept') fdCame(this, s); else if (msg.action === 'decline') s.fdCall = null; else if (msg.action === 'late') s.fdCall = s.invitedBy = null; } return; // 家族ダンジョンの 鐘
       case 'chat': return this.onChat(s, msg);
       case 'fboard': return boardMessage(this, s, msg);
       case 'dish': return dishMessage(this, s, msg);
@@ -1254,19 +1256,21 @@ export class GameWorld {
         if (!t || !t.inWorld || t === s) return;
         if (p.leader !== s.id) return this.send(s, { t: 'toast', text: 'さそえるのはリーダーだけです' });
         if (p.members.length >= PARTY_MAX) return this.send(s, { t: 'toast', text: `パーティーがいっぱいです（${PARTY_MAX}人まで）` });
-        t.invitedBy = { sid: s.id, partyId: p.id, at: this.now() };
+        addInvite(t, { sid: s.id, partyId: p.id, at: this.now() });
         this.send(t, { t: 'invite', from: s.char.name, sid: s.id });
         this.send(s, { t: 'toast', text: `${t.char.name}をパーティーにさそった！` });
         return;
       }
       case 'accept': {
-        const inv = s.invitedBy;
-        s.invitedBy = null;
-        if (!inv) return;
+        const inv = takeInvite(s, msg.sid);
+        if (!inv) return msg.sid ? this.send(s, { t: 'toast', text: 'さそいが切れてしまった…' }) : undefined;
         const target = this.parties.get(inv.partyId);
         const inviter = this.sessions.get(inv.sid);
         if (!target || !inviter) return this.send(s, { t: 'toast', text: 'さそいが切れてしまった…' });
-        if (s.busy) return this.send(s, { t: 'toast', text: '今はパーティーに入れません' });
+        if (s.busy) { // 答えた すぐに 場面が 始まった: さそいは なくさない（窓は 終わってから もう 一度）
+          if (!s.fdCall || msg.sid) { addInvite(s, inv); this.send(s, { t: 'invite', from: inviter.char.name, sid: inv.sid }); }
+          return this.send(s, { t: 'toast', text: '今はパーティーに入れません' });
+        }
         if (target.members.length >= PARTY_MAX) return this.send(s, { t: 'toast', text: `パーティーがいっぱいです（${PARTY_MAX}人まで）` });
         // じぶんの パーティーを ぬける
         this.leaveParty(s, true);
@@ -1290,8 +1294,7 @@ export class GameWorld {
         return;
       }
       case 'decline': {
-        const inv = s.invitedBy;
-        s.invitedBy = null;
+        const inv = takeInvite(s, msg.sid);
         const inviter = inv && this.sessions.get(inv.sid);
         if (inviter) this.send(inviter, { t: 'toast', text: `${s.char.name}は今は難しいようだ…` });
         return;

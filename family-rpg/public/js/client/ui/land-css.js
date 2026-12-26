@@ -99,7 +99,6 @@ const CSS = `
   /* 装備の 画面の 下の 顔: 人数が 多い 時は ちぢめて、名前を となりと 重ねない */
   #ui .gs .menu .item.gs-face { justify-self: stretch; min-width: 0; padding-left: 0; padding-right: 0; }
   #ui .gs .menu .item.gs-face .l { width: 100%; min-width: 0; }
-  #ui .gs-face .fn { width: calc(100% - 4px); min-width: 0; }
   #ui .gs-face img { max-width: 100%; object-fit: contain; }
 
   /* 遊んでいる 時の 上の ボタン: 数が 多い 時は 2だんに（パーティーの 札の はば〈style.css の .hud-party〉と 分ける） */
