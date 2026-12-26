@@ -241,6 +241,8 @@ export function normalizeTreasure(c) {
   repairTreasureMaps(c); // 第117回: 前の あずかりの 地図も ここで 持って いる 地図に 入る
   if (!c.treasureMaps) return;
   for (const tm of c.treasureMaps) {
+    // 同じ 地図を 持つ 家族と クリアした 時、見つけた しるしが 立たず、自分の 階段が 出なかった（前の セーブの 直し）
+    if (tm.found && c.flags) c.flags[foundFlag(tm.seed)] = true;
     if (tm.found || spotOk(tm)) continue;
     const s = pickDigSpot(tm.seed, tm.map, c.treasureMaps.filter((x) => x !== tm), hasOf(c));
     if (s) Object.assign(tm, { x: s.x, y: s.y });
@@ -407,7 +409,9 @@ function digAt(world, s, owner, rec) {
     rec.found = true;
     owner.char.flags[foundFlag(rec.seed)] = true;
     world.markDirty();
-    // 手伝っている なかまの 画面の 光も けす（party.js の worldTreasure）
+    // 手伝う 人が ほった 時は、リーダーの 画面にも すぐ（自分の 地図が「発見」に・階段）
+    if (owner !== s) world.sendSelf(owner);
+    // 手伝っている なかまの 画面の 光を けして、階段を 出す（party.js の worldTreasure・worldCaves）
     const party = partyOf(world, owner);
     if (party && party.members.length > 1) world.sendParty(party);
     steps = [
@@ -484,7 +488,7 @@ async function bossEvent(run) {
     // おなじ 地図を 持っている 人は みんな「主を たおした」（家族と 入った 時も、あとで ひとりで 来て 主が いない）
     if (rec) {
       if (!rec.cleared) addTmClear(m.char);
-      rec.cleared = true; rec.found = true; m.char.flags[flag] = true;
+      rec.cleared = true; rec.found = true; m.char.flags[flag] = m.char.flags[foundFlag(rec.seed)] = true;
     }
     pruneTreasureData(m.char);
   }

@@ -4,7 +4,7 @@
 // ・大鳥フウラ: サーバー（shared/world/travel.js）が きめた flying を うけて、とぶ・おりる えんしゅつと え を かく
 import { el, toast, ListMenu } from './ui/dom.js';
 import { dayFrac, isNightFrac, darkness } from '../shared/world/clock.js';
-import { SKY_MAPS, FLUTE_ID, RIDE_ASK_MS, edgeAt, regionsFrom, skyBox, clampSkyBox, mountKind, mountOfKind, mountsAt, callBlock, VEIL, veilShown } from '../shared/data/sky.js';
+import { SKY_MAPS, FLUTE_ID, SKY_FLAG, RIDE_ASK_MS, edgeAt, regionsFrom, skyBox, clampSkyBox, mountKind, mountOfKind, mountsAt, callBlock, VEIL, veilShown } from '../shared/data/sky.js';
 import { birdCanvas, birdRideCanvas, BIRD_W, BIRD_H, RIDE_TOP } from './render/sky-art.js';
 import { dragonCanvas, dragonRideCanvas } from './render/dragon-art.js';
 import { starDragonCanvas, starDragonRideCanvas } from './render/ch5-dragon.js';
@@ -86,7 +86,11 @@ export class SkyClient {
   }
 
   // ───────────── 大鳥 ─────────────
-  get hasFlute() { return !!this.game.me?.keyItems?.includes(FLUTE_ID); }
+  // さそわれて 手伝っている ときは、リーダーが 笛を 持って いれば 呼べる（world/travel.js の canCall と 同じ）
+  get hasFlute() {
+    const g = this.game, w = g.visitingLeader?.() && g.worldFlagSet;
+    return !!g.me?.keyItems?.includes(FLUTE_ID) || !!(w && w.has(SKY_FLAG) && w.has('c2_clear'));
+  }
 
   // 入った・つなぎなおした
   onEnter(m) {

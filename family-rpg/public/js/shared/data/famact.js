@@ -4,7 +4,13 @@
 export const SIDE_MAPS = ['famdun_side', 'famdun_side2']; // 遊んで いる 間、人が 立って いる 事に なって いる 小さな 地図（run.slot）
 export const SIDE_NAME = 'かけぬけろ！竜のとりで', SIDE_BOSS_NAME = 'とりでの主 ガオドン';
 export const HEARTS = 3;
-export const DOWN_MS = 5000; // 光の玉から 自分で もどる まで
+export const DOWN_MS = 5000; // 光の玉から 自分で もどる まで（前の 画面の 人の 輪）
+export const DOWN = [9000, 14000, 20000]; // ★ごと。全員 光の玉に なったら、そこで 終わり
+export const RED = [1, 2, 2]; // ボスの 赤い 攻撃（防げない）で へる ハート（★ごと）
+export const HELP_HP = [3, 2, 1]; // 助けて もらった 時の ハート（★ごと。3人からは 1つ 少ない。いちばん 少なくて 1つ）
+// ボスの 強さ: 体力・ひと休みの 長さ（★ごと × 人数ごと）・ひと休み なしで もう 1つ つづける わりあい [はじめ, 半分から]（★ごと）
+export const BOSS_UP = [1.9, 2.4, 3], BOSS_REST = [0.8, 0.68, 0.5], BOSS_REST_N = [1.1, 1, 0.8, 0.55, 0.45], BOSS_CHAIN = [[0.12, 0.25, 0.4], [0.35, 0.5, 0.65]];
+export const LAST_MS = 450; // 最後の 1人が たおれてから、終わりに 決まる まで（ほとんど 同時に 助けた・ボスを たおした を 待つ）
 export const SEND_MS = 72; // 自分の ようすを 送る 間（1秒 14回まで）
 export const SNAP_MS = 100; // サーバーが 全員へ 送る 間
 
@@ -32,6 +38,7 @@ export const FOES = {
 export const HOP = { wait: 720, air: 760, len: 2.1, up: 1.7 }; // しゃがむ（前ぶれ）→ とぶ
 // ばくだん（ミリ秒）: かまえる → なげる → とぶ → 地面で ピカピカ → はじける。どこに 落ちるかは かまえた 時から 見える
 export const BOMB = { raise: 200, throw: 900, fly: 850, fuse: 600, burst: 300, r: 1.1, every: 2900, see: 9 };
+export const PEOPLE_V = [1, 1.1, 1.22, 1.36, 1.46]; // 敵の はやさ（1〜5人）
 const PEOPLE_HP = [0.6, 1, 1.2, 1.5, 1.8]; // 1〜5人
 export const foeHp = (kind, n) => Math.max(1, Math.round(FOES[kind].hp * PEOPLE_HP[Math.max(0, Math.min(4, n - 1))]));
 export const KB_MS = 340, KB_LEN = 1.1; // たたかれて 下がる
@@ -40,11 +47,12 @@ export const KB_MS = 340, KB_LEN = 1.1; // たたかれて 下がる
 //   動きは 3つ（どしん・火の玉・ほのお）。半分に なると「岩おとし」が ふえる。どれも 前ぶれ（wind）が 長い
 export const BOSS = {
   art: 'great_dragon', tall: 6.2, w: 3.4, h: 4.7,
-  hp: [450, 900, 1350, 1750, 2100], // 1〜5人
+  hp: [450, 900, 1500, 2150, 2850], // 1〜5人
   rest: [2100, 1500], // ひと休み（はじめ・半分から）
   stomp: { wind: 950, air: 760, wave: 6.2, after: 1900, w: 0.75, h: 0.85 },
   fire: { wind: 950, gap: 480, fly: 1150, r: 0.95, burst: 280, n: 3 },
   breath: { wind: 1300, on: 1200, h: 2.3, after: 300 },
+  tail: { wind: 700, gap: 620, on: 300, len: 6.4, h: 1.5, n: 2, after: 700 }, // しっぽの なぎはらい（2回 つづけて。防げる）
   rocks: { wind: 800, mark: 1100, drop: 420, r: 0.8, n: 4, after: 500 },
 };
 
@@ -376,25 +384,25 @@ const CHUNKS = {
 // ★ごと: 場面の ならび。theme … 色と 光（render/famact-bg.js）／ sub … 入った 時の 一言
 const FORT = { theme: 'fort', name: '竜のとりで', parts: ['arena'], boss: true };
 export const SIDE_STARS = [
-  { v: 1, stages: [
-    { theme: 'forest', name: 'ざわざわの森', sub: 'みんなで右へ進もう！', parts: ['start', 'hill', 'gap', 'lift', 'flag', 'holes', 'shoulder', 'last'] },
-    { theme: 'bridge', name: '夕やけのつり橋', sub: '下を見ないで進もう！', parts: ['bStart', 'deck', 'crumble', 'tower', 'flag', 'mover', 'bEnd'] },
-    { theme: 'cave', name: 'きらきらの洞窟', sub: '大きな岩は、みんなで押そう！', parts: ['cStart', 'cHop', 'spring', 'flag', 'shield', 'cRock', 'cEnd'] },
-    { theme: 'castle', name: 'とりでの中', sub: '赤い印から、はなれよう！', parts: ['kStart', 'stairs', 'kLift', 'flag', 'kMove', 'hall', 'rest'] },
+  { v: 1, pair: [4, 9], stages: [
+    { theme: 'forest', name: 'ざわざわの森', sub: '右へ進め！とりでは、この先だ', parts: ['start', 'hill', 'gap', 'lift', 'flag', 'holes', 'shoulder', 'last'] },
+    { theme: 'bridge', name: '夕やけのつり橋', sub: '足もとに気をつけろ！', parts: ['bStart', 'deck', 'crumble', 'tower', 'flag', 'mover', 'bEnd'] },
+    { theme: 'cave', name: 'きらきらの洞窟', sub: '大きな岩は、全員で押せ！', parts: ['cStart', 'cHop', 'spring', 'flag', 'shield', 'cRock', 'cEnd'] },
+    { theme: 'castle', name: 'とりでの中', sub: '赤い印から離れろ！', parts: ['kStart', 'stairs', 'kLift', 'flag', 'kMove', 'hall', 'rest'] },
     FORT] },
   // ★2: 朝もやの 橋から。敵が ふえて 少し 速い
-  { v: 1.2, stages: [
-    { theme: 'bridge2', name: '朝もやのつり橋', sub: '板がくずれる！止まらないで！', parts: ['bStart', 'crumble', 'deck', 'crumble2', 'flag', 'tower', 'mover2', 'bEnd'] },
-    { theme: 'cave', name: 'きらきらの洞窟', sub: 'きのこで、高くはねよう！', parts: ['cStart', 'spring2', 'shield', 'cRock', 'flag', 'cHop', 'spring', 'cEnd'] },
-    { theme: 'forest2', name: '夕ぐれの森', sub: '力を合わせて進もう！', parts: ['start', 'holes', 'shoulder', 'flag', 'gap', 'lift', 'hill', 'last'] },
+  { v: 1.2, pair: [3, 5], stages: [
+    { theme: 'bridge2', name: '朝もやのつり橋', sub: '板がくずれる！止まるな！', parts: ['bStart', 'crumble', 'deck', 'crumble2', 'flag', 'tower', 'mover2', 'bEnd'] },
+    { theme: 'cave', name: 'きらきらの洞窟', sub: 'きのこで、高くはねろ！', parts: ['cStart', 'spring2', 'shield', 'cRock', 'flag', 'cHop', 'spring', 'cEnd'] },
+    { theme: 'forest2', name: '夕ぐれの森', sub: '力を合わせて、道を開け！', parts: ['start', 'holes', 'shoulder', 'flag', 'gap', 'lift', 'hill', 'last'] },
     { theme: 'castle', name: 'とりでの中', sub: '上からも、ばくだんが来る！', parts: ['kStart', 'kLift', 'hall2', 'flag', 'stairs', 'kMove', 'hall', 'rest'] },
     FORT] },
   // ★3: 夜。敵は 2ひき組も いる
-  { v: 1.4, twin: true, stages: [
-    { theme: 'cave', name: '深い洞窟', sub: '灯りをたよりに進もう！', parts: ['cStart', 'spring2', 'cHop', 'cRock', 'flag', 'spring', 'shield', 'spring2', 'cEnd'] },
-    { theme: 'forest3', name: 'ほたるの森', sub: '夜の森は、にぎやかだ！', parts: ['start', 'gap', 'holes', 'lift', 'flag', 'shoulder', 'hill', 'last'] },
-    { theme: 'bridge3', name: '星空のつり橋', sub: '走りぬけよう！', parts: ['bStart', 'crumble2', 'mover2', 'deck', 'flag', 'crumble', 'mover', 'bEnd'] },
-    { theme: 'castle', name: 'とりでの中', sub: 'ボスは、もうすぐ！', parts: ['kStart', 'hall2', 'kLift', 'kMove', 'flag', 'hall', 'stairs', 'hall2', 'rest'] },
+  { v: 1.4, pair: [1, 3], stages: [
+    { theme: 'cave', name: '深い洞窟', sub: '灯りをたよりに進め！', parts: ['cStart', 'spring2', 'cHop', 'cRock', 'flag', 'spring', 'shield', 'spring2', 'cEnd'] },
+    { theme: 'forest3', name: 'ほたるの森', sub: '夜の森は、敵だらけだ！', parts: ['start', 'gap', 'holes', 'lift', 'flag', 'shoulder', 'hill', 'last'] },
+    { theme: 'bridge3', name: '星空のつり橋', sub: '一気に走りぬけろ！', parts: ['bStart', 'crumble2', 'mover2', 'deck', 'flag', 'crumble', 'mover', 'bEnd'] },
+    { theme: 'castle', name: 'とりでの中', sub: 'ボスは、もうすぐだ！', parts: ['kStart', 'hall2', 'kLift', 'kMove', 'flag', 'hall', 'stairs', 'hall2', 'rest'] },
     FORT] },
 ];
 export const themeBase = (id) => id.replace(/\d$/, '');
@@ -442,8 +450,8 @@ export function levelOf(star = 1) {
     L.stages.push({ i: L.stages.length, sub: q.sub || '', theme: q.theme, name: q.name, boss: !!q.boss, x0, x1: cols.length });
     if (q !== S.stages[S.stages.length - 1]) for (let i = 0; i < GAP; i++) cols.push(new Array(SIDE_H).fill(1));
   }
-  // ★3: ばくだんの ほかは、1ひき おきに 2ひき組（ぎゃく向きに 歩く）
-  if (S.twin) for (const f of L.foes.slice()) if (f.kind !== 'goblin' && f.id % 2 === 0) L.foes.push({ ...f, id: L.foes.length, twin: true });
+  // ばくだんの ほかは 2ひき組に（ぎゃく向きに 歩く）。from … この 人数から 出る（1ひき おきの 分・のこりの 分）。★3の 1つめは 1人でも
+  const pair = S.pair; for (const f of L.foes.slice()) if (f.kind !== 'goblin') L.foes.push({ ...f, id: L.foes.length, twin: true, from: pair[f.id % 2] });
   for (const l of L.lifts) l.top = tops.find((t) => Math.abs(t.x - l.x0) < 2)?.y ?? l.low - 5;
   L.w = cols.length;
   L.cell = Uint8Array.from({ length: L.w * SIDE_H }, (_, i) => cols[i % L.w][Math.floor(i / L.w)]);

@@ -15,7 +15,7 @@ function rig(o = {}) {
   return { game, boxes, sent, at: (ms, f) => plan.push([ms, f]), run: (m = { from: 'ソラ', sid: 's1' }) => partyInvite(game, m, wait, box, () => t) };
 }
 test('会話・選択・場面・戦い・メニューの 間は、10分 たっても 出さず、終わってから 1回 出す', async () => {
-  for (const [k, on, off] of [['busy', true, false], ['menuOpen', true, false], ['battle', {}, null], ['state', 'battle', 'field'], ['script', { running: true }, { running: false }], ['input', { busy: true }, { busy: false }], ['fdAsk', true, false]]) {
+  for (const [k, on, off] of [['busy', true, false], ['menuOpen', true, false], ['battle', {}, null], ['state', 'battle', 'field'], ['script', { running: true }, { running: false }], ['input', { busy: true }, { busy: false }], ['fdAsk', true, false], ['race', { live: true }, { live: false }]]) {
     const r = rig({ [k]: on }); r.at(600000, () => { assert.equal(r.boxes.length, 0, k); r.game[k] = off; }); r.at(603000, () => r.boxes[0].answer(true)); await r.run();
     assert.equal(r.boxes.length, 1, k); assert.deepEqual(r.sent, ['accept s1'], k);
   }
