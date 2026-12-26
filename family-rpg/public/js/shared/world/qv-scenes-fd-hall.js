@@ -3,7 +3,7 @@
 import { addScenes } from './qv-scenes.js';
 import { FD_HALLS, FD_LOBBY, FD_BOSS, fdOf, starMark, timeText } from '../data/family-dungeon.js';
 import { HALL_ROOM } from '../maps/family-dungeon.js';
-import { fdRunOf, fdPrize } from './family-dungeon.js';
+import { fdRunOf, prizeNow } from './family-dungeon.js';
 
 const CHEER = 7000;
 const dist = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
@@ -32,10 +32,10 @@ const D = {
     if (!b) return false;
     if (h.open[b.i]) { k.world.send(s, { t: 'toast', text: 'からっぽだ' }); return true; }
     if (h.got.has(s.charId)) { k.world.send(s, { t: 'toast', text: '宝箱は、1人1つだよ' }); return true; }
+    if (!run(g)) return false;
     h.open[b.i] = true; h.got.add(s.charId);
-    const r = fdPrize(k.world, s, run(g)?.star || 1, run(g)?.part ?? 1, run(g)?.game);
     k.sfx('chest');
-    k.world.send(s, { t: 'toast', text: `${r.text}${r.look ? `\n見た目の装備「${r.look}」ももらった！` : ''}${r.big ? '\n（今日の大きいごほうび！）' : ''}`, ms: 6000 });
+    prizeNow(k.world, run(g), s, undefined, undefined, true);
     return true;
   },
   objs(g) { const q = at(HALL_ROOM.row); return [...boxes(g.st).map((b) => ({ id: `b${b.i}`, s: g.st.open[b.i] ? 'fd_box_open' : 'fd_box', x: b.x, y: b.y })), { id: 'boss', s: `mon:${fdOf(run(g)?.game)?.art || FD_BOSS}`, x: q.x + 5.2, y: q.y + 2, d: 'left', k: 1.25 }]; },

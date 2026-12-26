@@ -4,12 +4,12 @@
 //   戦い・セーブ・仲間には さわらない（ようすは run.st だけ。サーバーが 入れ直しに なったら、入口の 係が 町へ もどす）
 //
 //   画面 → サーバー { t: 'fa', r: '冒険の 番号.何回目の 挑戦'（ちがう 回の 位置と 出来事は すてる）, c: 画面の 時こく, n: サーバーの 時こく（見つもり）, p: [x, y, vx, vy, 向き, うごき, 乗って いる 物], e: [...] }
-//     e: ['a', x, y, 向き] 攻撃した ／ ['h', 敵か 'B', 向き, 番号] 当てた ／ ['o'] 当たった ／ ['f'] 穴に 落ちた ／ ['r', 番] 助けた
+//     e: ['a', x, y, 向き, 番号, 何回目, 画面の 時こく] 攻撃した ／ ['h', 敵か 'B', 向き, 番号] 当てた ／ ['o'] 当たった ／ ['f'] 穴に 落ちた ／ ['r', 番] 助けた
 //        ['c', 敵, 向き, 番号] たてに はじかれた ／ ['p', くずれる 板] ふんだ ／ ['G'] ゴールの 旗に とびついた
-//        ['S', x, y, 向き] 技 ／ ['H', 敵か 'B', 向き, 番号] 技が 当たった ／ ['B', はじき返したか] 防いだ ／ ['P', 敵か 'B', 向き, 番号] はじき返した ／ ['R'] もう一度（全員 たおれた 後）／ ['V', 2] 新しい 画面
+//        ['S', x, y, 向き] 技 ／ ['H', 敵か 'B', 向き, 番号] 技が 当たった ／ ['B', はじき返したか] 防いだ ／ ['P', 敵か 'B', 向き, 番号] はじき返した ／ ['R'] もう一度（全員 たおれた 後）／ ['V', 3] 画面の 版（3から … 攻撃は 5回で ひと区切り・ハートの 数は 人数ごと）
 //        ['g', 旗] ／ ['i', ハート] ／ ['s'] はじめから 送って ／ ['q'] 外へ 出る
 //   サーバー → 画面 { t: 'fa', k: 'in', … }（はじめ・もどった 時）／ { t: 'fa', k: 's', n, p, f?, l?, v?, b?, e? }（0.1秒ごと）／ { t: 'fa', k: 'pong', c, n }
-import { SIDE_MAPS, SIDE_STARS, sideBoss, ARMS, armOf, foeHp, BOSS, HEARTS, HELP_HP, BOSS_UP, BOSS_REST, BOSS_REST_N, BOSS_CHAIN, RED, CROWD, DOWN, LAST_MS, WAIT_MS, SNAP_MS, PEOPLE_V, FOES, BOMB, CRUM, ROCK, GOAL, levelOf } from '../data/famact.js';
+import { SIDE_MAPS, SIDE_STARS, sideBoss, ARMS, armOf, COMBO5, comboOk, foeHp, BOSS, HEARTS, heartsOf, HELP_HP, BOSS_UP, BOSS_REST, BOSS_REST_N, BOSS_CHAIN, RED, CROWD, DOWN, LAST_MS, WAIT_MS, SNAP_MS, PEOPLE_V, FOES, BOMB, CRUM, ROCK, GOAL, levelOf } from '../data/famact.js';
 import { PH, patrolOf, foePos, bossDur, liftY, vineP, rockAt } from '../famact-phys.js';
 import { powerOf, moveOf, PARRY, WALL, STOP, CHEER, HEAL_AT } from '../data/famact-skills.js';
 import { jobSign } from '../data/job-signs.js';
@@ -54,12 +54,15 @@ const live = (st, now) => [...st.ps.values()].filter((p) => p.s && now - p.last 
 const leader = (st, now, not) => live(st, now).filter((p) => p !== not && p.hp > 0).sort((a, b) => b.x - a.x)[0] || null;
 
 // ───── 入る ─────
+// いま いっしょに 冒険して いる 人数（回線が 切れて いる 人も、待って いる 間は 数える）
+const heads = (run, st, now) => [...st.ps.values()].filter((p) => run.ids.has(p.id) && now - p.last < WAIT_MS).length;
 function seat(world, run, s) {
   const st = run.st, now = world.now();
   let p = st.ps.get(s.charId);
   if (!p) {
     const w = s.char.equip?.weapon, arm = armOf(ITEMS[w]?.cat), start = st.L.starts[0], lead = now - st.t0 > 3000 ? leader(st, now) : null;
-    p = { i: st.ps.size, id: s.charId, arm, x: lead ? lead.gx : start.x + st.ps.size * 0.9, y: lead ? lead.gy : start.y, vx: 0, vy: 0, d: 1, a: 0, on: '', hp: HEARTS, inv: 0, down: 0, seen: 0 };
+    p = { i: st.ps.size, id: s.charId, arm, x: lead ? lead.gx : start.x + st.ps.size * 0.9, y: lead ? lead.gy : start.y, vx: 0, vy: 0, d: 1, a: 0, on: '', hp: 0, inv: 0, down: 0, seen: 0 };
+    p.hp = p.max = heartsOf(now - st.t0 < 500 ? st.n : heads(run, st, now) + 1); // とちゅうで 入った 人は、その 時の 人数の 数
     p.gx = p.x; p.gy = p.y;
     st.ps.set(s.charId, p);
   }
@@ -67,7 +70,7 @@ function seat(world, run, s) {
   return p;
 }
 const who = (st) => [...st.ps.values()].filter((p) => p.s?.char).map((p) => ({ i: p.i, sid: p.s.id, name: p.s.char.name, look: p.s.char.look, job: p.s.char.job, eq: equipLook(p.s.char), arm: p.arm }));
-const pRow = (p, now) => [p.i, r2(p.x), r2(p.y), r2(p.vx), r2(p.vy), p.d, p.a, p.hp, p.stamp - now, p.on || 0, p.down ? now - p.down : 0];
+const pRow = (p, now) => [p.i, r2(p.x), r2(p.y), r2(p.vx), r2(p.vy), p.d, p.a, p.hp, p.stamp - now, p.on || 0, p.down ? now - p.down : 0, p.max];
 const fRow = (f) => [f.id, f.kind, f.hp, f.seg, f.sh];
 const rRow = (st, id) => { const q = st.rocks.get(id); return [id, q.t, r2(q.x), q.v]; };
 function hello(world, run, s) {
@@ -88,6 +91,7 @@ function enter(world, run, s) {
 export const SIDE_GAME = FD_GAMES.side = {
   start(world, run, list) { run.st = newSt(world, run, list.length); for (const s of list) enter(world, run, s); },
   join(world, run, s) { if (run.st) enter(world, run, s); },
+  owed: (world, { st }) => (st.win ? wonOf(st) : null),
   stop() { /* 地図も ようすも run と いっしょに きえる */ },
 };
 export const sideRun = (world, s) => { const run = fdRunOf(world, s); return run?.game === 'side' && run.st && SIDE_MAPS.includes(s.map) ? run : null; };
@@ -117,7 +121,7 @@ function stale(run, st, p, m, now) {
 function onEv(world, run, p, e, now) {
   const st = run.st, out = st.out.e, up = p.hp > 0;
   switch (e[0]) {
-    case 'a': if (up) out.push(['a', p.i, r2(num(e[1], 0, st.L.w)), r2(num(e[2], -10, 30)), e[3] < 0 ? -1 : 1]); break;
+    case 'a': { const k = up ? swing(p, e) : 0; if (k) out.push(['a', p.i, r2(num(e[1], 0, st.L.w)), r2(num(e[2], -10, 30)), e[3] < 0 ? -1 : 1, k]); break; }
     case 'h': if (up || late(p, now)) strike(world, run, p, e[1], e[2] < 0 ? -1 : 1, Number(e[3]) || 0, now); break;
     case 'o': if (up && now >= p.inv && now >= st.wall && !st.win) lose(st, p, now, Math.min(RED[run.star - 1] + CROWD(run.star, st.n), Number(e[1]) || 1)); break;
     case 'S': if (up && !st.win && !st.over && now - (p.cast || -1e9) > 4000) cast(world, run, p, e, now); break;
@@ -125,42 +129,51 @@ function onEv(world, run, p, e, now) {
     case 'B': if (up) out.push(['B', p.i, e[1] ? 1 : 0]); break;
     case 'P': if (up) parry(world, run, p, e[1], e[2] < 0 ? -1 : 1, Number(e[3]) || 0, now); break;
     case 'R': if (st.over) retry(world, run, p); break;
-    case 'V': p.ver = Number(e[1]) || 0; break;
+    case 'V': p.ver = Number(e[1]) || 0; p.cb = null; p.sw = new Map(); break; // 画面を 開き直した: 時計も 番号も 変わる
     case 'f': if (up) lose(st, p, now); break;
     case 'r': { const q = [...st.ps.values()].find((o) => o.i === e[1]); if ((up || late(p, now)) && !st.over && q && q !== p && q.down) back(st, q, now, p); break; }
     case 'g': {
       const i = Number(e[1]);
-      if (st.L.flags[i] && i > st.flag) { st.flag = i; for (const q of st.ps.values()) if (q.hp > 0) q.hp = HEARTS; out.push(['g', i, p.i]); }
+      if (st.L.flags[i] && i > st.flag) { st.flag = i; for (const q of st.ps.values()) if (q.hp > 0) q.hp = q.max; out.push(['g', i, p.i]); }
       break;
     }
-    case 'i': { const i = Number(e[1]); if (up && st.L.items[i] && !st.items.has(i)) { st.items.add(i); p.hp = Math.min(HEARTS, p.hp + 1); out.push(['i', i, p.i]); } break; }
-    case 'x': { const i = Number(e[1]); if (up && st.L.chests[i] && !st.chest.has(i)) { st.chest.add(i); for (const q of st.ps.values()) if (q.hp > 0) q.hp = HEARTS; out.push(['x', i, p.i]); } break; } // 宝箱: 全員 元気に・ゲージ（画面が 足す）
+    case 'i': { const i = Number(e[1]); if (up && st.L.items[i] && !st.items.has(i)) { st.items.add(i); p.hp = Math.min(p.max, p.hp + 1); out.push(['i', i, p.i]); } break; }
+    case 'x': { const i = Number(e[1]); if (up && st.L.chests[i] && !st.chest.has(i)) { st.chest.add(i); for (const q of st.ps.values()) if (q.hp > 0) q.hp = q.max; out.push(['x', i, p.i]); } break; } // 宝箱: 全員 元気に・ゲージ（画面が 足す）
     case 'c': if (up) guard(st, p, e[1], e[2] < 0 ? -1 : 1, Number(e[3]) || 0, now); break;
     case 'p': { const id = String(e[1]); if (st.L.crums.some((c) => c.id === id) && now - (st.crums.get(id) || 0) > CRUM.gone) { st.crums.set(id, now); out.push(['p', id, now]); } break; }
     case 'G': if (st.goal && !st.goal.got.has(p.i) && now >= st.goal.t) { st.goal.got.add(p.i); out.push(['G', p.i, st.goal.got.size]); } break;
     case 's': hello(world, run, p.s); break;
-    case 'q': if (st.win) takeAndLeave(world, run, p.s, { ms: st.win - st.t0, best: !tooFast(st) }); else leaveFd(world, p.s); break;
+    case 'q': if (st.win) takeAndLeave(world, run, p.s, wonOf(st)); else leaveFd(world, p.s); break;
     default:
   }
 }
 // ほとんど 同時に たおれた 人の、最後の 一打・助けた は 数える（自分の 画面では まだ 元気だった）
 const late = (p, now) => p.down && now - p.down < LAST_MS;
+// 攻撃した: 何回目か（0 … 決まりより 多い ＝ なかった 事に する）。前の 版の 画面からは 番号が 来ないので、今までどおり
+function swing(p, e) {
+  const no = Number(e[4]), k = Math.floor(num(e[5], 1, COMBO5.n)), t = Number(e[6]);
+  if (!(p.ver > 2) || !Number.isFinite(no) || !Number.isFinite(t)) return 1;
+  const ok = comboOk(p.cb, k, t, ARMS[p.arm]);
+  (p.sw ||= new Map()).set(no, ok ? k : 0); if (p.sw.size > 12) p.sw.delete(p.sw.keys().next().value);
+  if (ok) p.cb = { k, t };
+  return ok ? k : 0;
+}
 // 当てた（1ふり 1回。力は 武器の 形で きまる）
 function strike(world, run, p, id, d, no, now) {
   const st = run.st, A = ARMS[p.arm];
   if (id === 'B') {
     const B = st.boss;
-    if (!B || st.ph !== 'boss' || no <= (B.seen.get(p.i) || 0)) return;
+    if (!B || st.ph !== 'boss' || no <= (B.seen.get(p.i) || 0) || p.sw?.get(no) === 0) return;
     B.seen.set(p.i, no);
-    hurtBoss(world, run, p, d, power(st, A, now), now);
+    hurtBoss(world, run, p, d, power(st, A, now, p.sw?.get(no)), now);
     return;
   }
   const f = st.foes.get(Number(id));
-  if (!f || f.hp <= 0 || no <= (f.seen.get(p.i) || 0)) return;
+  if (!f || f.hp <= 0 || no <= (f.seen.get(p.i) || 0) || p.sw?.get(no) === 0) return;
   f.seen.set(p.i, no);
-  hurtFoe(st, p, f, d, power(st, A, now), now);
+  hurtFoe(st, p, f, d, power(st, A, now, p.sw?.get(no)), now);
 }
-export const power = (st, A, now) => (now < st.cheer ? Math.round(A.dmg * CHEER.up) : A.dmg); // 応援を もらって いる 間は 強い
+export const power = (st, A, now, k = 1) => { const n = k >= COMBO5.n ? A.fin : A.dmg; return now < st.cheer ? Math.round(n * CHEER.up) : n; }; // 応援を もらって いる 間は 強い
 function hurtBoss(world, run, p, d, dmg, now) {
   const st = run.st, B = st.boss;
   B.hp = Math.max(0, B.hp - dmg);
@@ -224,7 +237,7 @@ function parry(world, run, p, id, d, no, now) {
 // たてに はじかれた（何回か つづけると たてが こわれて、目を 回す）
 function guard(st, p, id, d, no, now) {
   const f = st.foes.get(Number(id));
-  if (!f || f.hp <= 0 || !(f.sh > 0) || no <= (f.seen.get(p.i) || 0)) return;
+  if (!f || f.hp <= 0 || !(f.sh > 0) || no <= (f.seen.get(p.i) || 0) || p.sw?.get(no) === 0) return;
   f.seen.set(p.i, no);
   f.sh--;
   if (!f.sh) { f.seg = { ...f.seg, t: now, x: r2(foePos(f.kind, f.seg, now).x), d: -d, k: d, z: 1 }; st.out.f.add(f.id); }
@@ -238,7 +251,7 @@ function lose(st, p, now, n = 1) {
   st.out.e.push(['d', p.i]);
 }
 function back(st, p, now, by, full = false) { // 助けて もらうと ハートが もどる（★ごと。回復の 技なら いつも 元気いっぱい）・自分で もどると ハート1つ
-  p.down = 0; p.hp = full || st.win ? HEARTS : by ? Math.max(1, HELP_HP[st.L.star - 1] - (st.n > 2 ? 1 : 0)) : 1; p.inv = now + 1500;
+  p.down = 0; p.hp = full || st.win ? p.max : by ? Math.round(Math.max(1, HELP_HP[st.L.star - 1] - (st.n > 2 ? 1 : 0)) * p.max / HEARTS) : 1; p.inv = now + 1500;
   st.out.e.push(['u', p.i, by ? by.i : -1, p.hp]);
 }
 
@@ -249,8 +262,9 @@ export function tickFa(world, dt) {
 function tickRun(world, run, dt) {
   const st = run.st, now = world.now(), inn = new Set(fdInside(world, run));
   for (const p of st.ps.values()) if (p.s && (!inn.has(p.s) || !SIDE_MAPS.includes(p.s.map))) p.s = null; // 外へ 出た・切れた
-  const ps = live(st, now); let up;
-  for (const q of st.todo.filter((k) => now >= k.t)) { st.todo.splice(st.todo.indexOf(q), 1); if (!st.over) for (const p of ps) if (p.down) back(st, p, now, q.by, true); else if (p.hp < HEARTS) { p.hp = HEARTS; st.out.e.push(['+', p.i]); } }
+  const ps = live(st, now), most = heartsOf(heads(run, st, now)); let up;
+  for (const p of ps) if (most > p.max) p.max = most; // 家族が へった: のこりの 人の ハートの 上限が ふえる（回復は しない。人が ふえても へらさない）
+  for (const q of st.todo.filter((k) => now >= k.t)) { st.todo.splice(st.todo.indexOf(q), 1); if (!st.over) for (const p of ps) if (p.down) back(st, p, now, q.by, true); else if (p.hp < p.max) { p.hp = p.max; st.out.e.push(['+', p.i]); } }
   up = ps.filter((p) => p.hp > 0);
   if (st.win) {
     if (goal(world, run, now, ps)) return;
@@ -290,6 +304,7 @@ function end(st, ps, now) {
   st.out.e.push(['E', st.over]);
 }
 // どんなに 速くても、走る だけで かかる 時間の 7割より 短い … 道を とばした。いちばん 速い タイムに 残さない
+const wonOf = (st) => ({ ms: st.win - st.t0, best: !tooFast(st) });
 const tooFast = (st) => st.win - st.t0 < (walked(st.L, st.L.stages[st.L.stages.length - 1].x0) / PH.run) * 700;
 // 場面の 間（見えない 所）を のぞいた 道のり
 const walked = (L, x) => L.stages.reduce((n, z) => n + Math.max(0, Math.min(x, z.x1) - z.x0), 0);
@@ -351,7 +366,7 @@ function gather(st, now, ps) {
   if (now < st.gate || st.over) return;
   const n = Math.max(1, Math.min(5, ps.length)), hp = st.high ? st.high.hp(n) : Math.round(BOSS.hp[n - 1] * BOSS_UP[st.L.star - 1]), floor = st.L.starts[st.L.starts.length - 1].y;
   st.ph = 'boss';
-  for (const p of ps) { p.hp = HEARTS; p.down = 0; } // 元気に して 始める
+  for (const p of ps) { p.hp = p.max; p.down = 0; } // 元気に して 始める
   st.out.e.push(['H']);
   st.boss = { hp, max: hp, seen: new Map(), order: 0, seg: st.high ? st.high.first(Z, floor, now) : { m: 'rest', t: now, x: Z.x1 - 6, y: floor, d: -1, a: Z.x0 + 0.5, b: Z.x1 - 0.5, dur: 1800 } };
   st.out.b = true;

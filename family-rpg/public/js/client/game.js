@@ -26,6 +26,7 @@ import { showTitle, showLogin, showSelect, showCreate, showLoading, saveWhere } 
 import { showServerDown } from './ui/syncui.js';
 import { toast, confirmBox, el } from './ui/dom.js';
 import { pracTag } from './ui/prac-tag.js'; // 家族ダンジョンの 練習中の 札
+import { fdPrizeMsg } from './fd-prize.js'; // 家族ダンジョンの ごほうび（だれが 何を）
 import { fdInvite } from './fd-invite.js'; // 家族ダンジョンの 鐘の 窓
 import { warpAsk, warpAskEnd } from './warp-ask.js'; // 「一緒に行く？」の 窓
 import { partyInvite } from './party-invite.js'; // パーティーの さそいの 窓
@@ -661,6 +662,7 @@ export class Game {
       case 'resultFree':
         if (this.battle && (m.id === undefined || this.battle.id === m.id)) this.battle.leaderFree(m.who);
         break;
+      case 'fdPrize': fdPrizeMsg(this, m, wait); break;
       case 'invite': {
         if (m.fd) { fdInvite(this, m, wait, confirmBox); break; } // 家族ダンジョンの 鐘（client/fd-invite.js）
         partyInvite(this, m, wait, confirmBox); // 話・戦いの 間は 出さず、終わってから（client/party-invite.js）

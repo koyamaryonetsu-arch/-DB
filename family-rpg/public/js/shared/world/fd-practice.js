@@ -36,8 +36,8 @@ export function quitPrac(world, s) {
   endPrac(world, s); // 念の ため（広間へ うつれなかった 時も、印は のこさない）
   return true;
 }
-// 練習の 部屋を、広間への 道 ではない 所から 出た（呼ばれて 飛んだ・空へ 乗った など）: 冒険の 名ぼからも 消す（つぎに 入った 時、部屋の 外で 練習の 印が つかない ように）
-export function dropFromRun(world, s) { for (const r of world.fdRuns?.values() || []) if (r.prac) r.ids.delete(s.charId); }
+// 練習の 部屋を、広間への 道 ではない 所から 出た（呼ばれて 飛んだ・空へ 乗った など）: 冒険の 名ぼからも 消す（つぎに 入った 時、部屋の 外で 練習の 印が つかない ように）。本番も 同じ（名ぼに 残った まま、ほかの 組の 部屋に 立たない ように。また 入る 時は 扉から）
+export function dropFromRun(world, s) { for (const r of world.fdRuns?.values() || []) r.ids.delete(s.charId); }
 // メニュー・店などの 道: 練習中に できない 物なら その 文。できる 物は ''
 const HEAL = new Set(['heal', 'mpHeal', 'cure', 'revive', 'multi']);
 const healOnly = (e) => HEAL.has(e?.type) && (e.parts || []).every(healOnly); // 育つ 効き目（種）が まざった 木の実は だめ

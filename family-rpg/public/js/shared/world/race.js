@@ -56,6 +56,7 @@ function enter(world, run, s) { world.placeSession(s, RACE_MAPS[run.slot], 4.5, 
 export const RACE_GAME = FD_GAMES.race = {
   start(world, run, list) { run.st = newSt(); for (const s of list) enter(world, run, s); run.st.opt.star = Math.max(1, Math.min(run.star, openStar(list.map((s) => s.char), D()) || 1)); all(world, run); },
   join(world, run, s) { if (run.st) { enter(world, run, s); all(world, run, true); } },
+  owed: (world, { st }) => (st.won ? { star: st.won, part: st.part, best: false, recs: st.recs } : null), // タイムは もう end が 書いた
   stop() { /* ようすは run と いっしょに きえる */ },
 };
 export const raceRun = (world, s) => { const run = fdRunOf(world, s); return run?.game === 'race' && run.st && RACE_MAPS.includes(s.map) ? run : null; };
@@ -136,6 +137,7 @@ function end(world, run, now) {
   if (!run.prac) for (const p of humans(st)) if (p.s?.char) { // 練習は 何も 書かない（★・タイム・宝箱）
     const c = p.s.char, was = openStar([c], D());
     if (p.done >= leastMs(st.T) && markBest(c, D(), star, p.done)) { rec[p.i] = 1; newRec.add(p.id); }
+    if (win && clearedOf(c, D()) < star) (run.first ||= new Set()).add(p.id); // 「初めてのクリア」の 印
     if (win) markClear(c, D(), star);
     if (openStar([c], D()) > was && was < COURSES.length) news.push(p.i);
   }
