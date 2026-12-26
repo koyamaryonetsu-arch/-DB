@@ -185,7 +185,7 @@ function blockSpec(id, x, y) {
 export { blockSpec, WALL_TILES, TREE_TILES, SIDE_OF, FLOOR_H, CANAL_WATER_Y, GATE_H };
 
 // タイルの しゅるい: FLOOR / WATER / BLOCK（もの・き は FLOOR の うえに たてる）
-// 番号だけで きまるので 1回 しらべたら おぼえる（人・仲間・影の 足もとの 高さで 毎コマ 何十回も きく。人が ふえるほど 重かった）
+// 番号だけで きまるので 1回 しらべたら おぼえる（足もとの 高さなどで 1コマに 300回ほど きく。一人の 時も 同じ）
 const kinds = new Map();
 function kindOf(id) {
   let k = kinds.get(id);
