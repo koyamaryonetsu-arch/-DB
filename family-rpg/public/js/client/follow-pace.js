@@ -6,7 +6,7 @@ import { FOLLOW_STOP } from '../shared/join-rule.js';
 
 export const GO = FOLLOW_STOP + 0.35; // 止まって いる 時は、ここまで はなれたら 歩きだす（戦いに 入れる きょり JOIN_NEAR 2.4 より 内がわ）
 export const WALK_FULL = FOLLOW_STOP + 0.5, WALK_MIN = 0.4; // ふつうに 歩く きょり・いちばん ゆっくり
-export const RUN_ON = 3.2, RUN_OFF = 2.3; // 走りだす・歩きに もどる
+export const RUN_ON = 3.2, RUN_OFF = 2.0; // 走りだす・歩きに もどる（走って 角を 曲がると 2.3マスくらいまで ちぢむので、それより 近く）
 const RAMP = 2.0, RUN_FULL = 2.8; // 走る 速さが ふえはじめる・いちばん 速く なる きょり（空で いっしょに 乗って いる 絵は 3マス まで。sky.js の ridingAlong）
 
 // st … { on 歩いて いる, far 走って いる }・dl リーダーまでの きょり・run … 走る 速さ（歩く の 何ばい）
