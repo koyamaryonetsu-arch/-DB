@@ -10,7 +10,7 @@ import { MAPS, isBlocked } from '../public/js/shared/maps/index.js';
 import { ITEMS } from '../public/js/shared/data/items.js';
 import { screenOld } from '../public/js/shared/screen-maps.js';
 import { sceneSnap } from '../public/js/shared/world/qv-scenes.js';
-import { midOf, cellOf } from '../public/js/shared/world/qv-scenes-fd-storm.js';
+import { midOf, cellOf, FT } from '../public/js/shared/world/qv-scenes-fd-storm.js';
 import { startFdRun, fdPrize, putAt } from '../public/js/shared/world/family-dungeon.js';
 import { qvScreen } from '../public/js/shared/data/quests-v2.js';
 import { makeRng } from '../public/js/shared/rng.js';
@@ -53,11 +53,21 @@ test('くずれる床: 踏んだ 床は ひび → 穴。相手は 残った 床
   for (let i = 0; i < 80 && o.q.got; i++) await tick(world, bots); for (let i = 0; i < 40 && o.wait > 0; i++) await tick(world, bots); assert.ok(o.f.every((v) => v === 0)); // つぎは 新しい 床
   const c = o.q.c = 24, l = [c - 1, c + 1, c - 7, c + 7]; Object.assign(o.q, midOf(G, c), { to: null }); o.f = o.f.map((_, i) => (i === c || i === c + 1 ? 0 : [...l, c + 2, c - 6, c + 8].includes(i) ? -1 : 0)); o.look = 0; o.wait = 0; const was = o.no; await tick(world, bots, 2); assert.ok(o.f.every((v) => v === 0) && o.no === was, 'とどかない → 床が もどる'); void g;
 });
+test('主: さわられる 前に 1回 とびのく（つぎまで 間が ある）。90秒を すぎると つかれて おそく なる', { skip: !OPEN }, async () => {
+  let leap = 0, n = 0;
+  await playRun(542, 2, { star: 5, skill: 0, speed: 0, rooms: ['sync'], maxMin: 3, on: async (p, k, ph) => {
+    const st = p.run.st; if (ph === 'sync') { st.sy && (st.ph = 'done'); return; } if (ph !== 'chase' || !st.ku) return; const w = st.ku.l[0]; n++;
+    if (n === 2) { w.cool = 0; p.world.placeSession(p.bots[0].s, p.bots[0].s.map, w.x + 1.5, w.y, 'left', true); }
+    if (n > 2 && w.ph === 'leap') leap = w.cool;
+    if (n > 20) p.run.hall = { ph: 'chest' };
+  } });
+  assert.ok(leap > 4000, String(leap)); assert.ok(FT.tired >= 60000 && FT.cool > FT.leap + FT.after);
+});
 test('主: 1ぴき つかまえると 12秒。間に合わないと 2ひきとも もどり、ハートが 1つ へる。両方で 戦いへ（2体）', { skip: !OPEN }, async () => {
   let step = 0, left = 0, foes = 0; const seen = [];
   await playRun(541, 3, { star: 5, skill: 0, speed: 0, rooms: ['sync'], maxMin: 6, on: async (p, k, ph) => {
     const st = p.run.st; if (ph === 'sync') { st.sy && (st.ph = 'done'); return; } if (ph !== 'chase' && ph !== 'fight') return; if (step < 3) st.life ||= 2;
-    const put = (b, w) => p.world.placeSession(b.s, b.s.map, w.x, w.y, 'up', true);
+    const put = (b, w) => { w.cool = 1e9; p.world.placeSession(b.s, b.s.map, w.x, w.y, 'up', true); }; // cool … とびのいた すぐ後（つかまえられる 間）
     if (step === 0 && st.ku) { step = 1; st.guard = 0; put(p.bots[0], st.ku.l[0]); return; }
     if (step === 1 && st.ku.l[0].held) { step = 2; seen.push(Math.round(st.ku.left / 1000)); st.ku.left = 40; st.guard = 0; const E = FD_ROOM.futa; for (const b of p.bots) p.world.placeSession(b.s, b.s.map, E.x + 12.5, E.y + 15.5, 'up', true); st.ku.l[1].x = E.x + 3; st.ku.l[1].y = E.y + 3; return; }
     if (step === 2 && !st.ku.l[0].held) { step = 3; left = st.life; put(p.bots[0], st.ku.l[0]); return; }

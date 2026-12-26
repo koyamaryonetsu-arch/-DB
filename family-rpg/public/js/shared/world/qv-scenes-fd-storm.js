@@ -18,7 +18,7 @@ export const midOf = (G, c) => ({ x: G.x + (c % G.w) * 2 + 1, y: G.y + Math.floo
 const nextTo = (G, c) => D4.map(([a, b]) => [c % G.w + a, Math.floor(c / G.w) + b]).filter(([i, j]) => i >= 0 && j >= 0 && i < G.w && j < G.h).map(([i, j]) => j * G.w + i);
 
 // ───── 声の道案内 ─────  案内役 1人だけに 正しい 床が 見える。案内役が 向いた 方は、先頭の 人の 足もとに 矢印で 出る（声が なくても 伝わる）
-const MI = { limit: 85000, slips: 3 };
+export const MI = { limit: 85000, slips: 3 };
 export const MICHI = {
   start(g, k) {
     const G = gridOf('michi'), way = [], n = here(g).length;
@@ -58,7 +58,7 @@ export const MICHI = {
   },
   hud(g, k, s) {
     const o = g.st.mi, me = s && s.id === o.who, b = { g: o.left / MI.limit, c: o.left < 15000 ? '#ff5a4a' : '#ffd86a', n: `落下 ${o.slip % MI.slips}/${MI.slips}` };
-    if (me) return { ...b, s: '光る道を、声で伝えろ！　向いた方に矢印が出る' };
+    if (me) return { ...b, s: '光る道を伝えろ！　向くと矢印が出る' };
     if (s && o.out[s.id]) return { ...b, s: '渡った！　みんなを待とう' };
     if (o.solo) return { ...b, s: '光る床だけを踏んで進め！' };
     const h = here(g).find((q) => q.id === o.who); return { ...b, s: `${h ? h.char.name : '案内役'}の声を聞いて進め！` };
@@ -74,7 +74,7 @@ export const MICHI = {
 };
 
 // ───── くずれる床 ─────  踏んだ 床は すぐ 消える。鬼火を さわるか、行き止まりへ 追いつめる
-const KZ = { crack: 900, limit: 60000, speed: 5, see: 5.5, touch: 1.05 };
+export const KZ = { crack: 900, limit: 60000, speed: 5, see: 5.5, touch: 1.05 };
 const PREY = (n) => (n > 2 ? 4 : 3);
 export const KUZURE = {
   start(g, k) { g.st.kz = { no: 0, all: PREY(here(g).length), left: KZ.limit, safe: {}, wait: 0 }; this.lay(g, k); k.sfx('bell'); },
@@ -123,7 +123,7 @@ export const KUZURE = {
 };
 
 // ───── 主「ライガとフウガ」─────  2ひきは はなれて 走る。1ぴき つかまえたら、12秒以内に もう 1ぴきも
-const FT = { hold: 12000, solo: 24000, run: 6.8, dash: 4800, more: 1800, rest: 900, far: 4.4, late: 3500, leap: 420, fly: 11, cool: 5200, see: 8, touch: 1.15 };
+export const FT = { hold: 12000, solo: 24000, run: 6.45, more4: 0.35, tired: 90000, dash: 4800, more: 1800, rest: 900, far: 4.4, late: 3500, leap: 420, fly: 11, after: 1900, cool: 5300, see: 8, touch: 1.15 };
 const NEED = (n) => (n >= 4 ? 2 : 1);
 export const FUTA = {
   open(g) { const q = at('futa', FD_ROOM.futa.foe), w = (id, sp, dx) => ({ id, sp, x: q.x + dx, y: q.y, d: dx < 0 ? 'left' : 'right', a: dx < 0 ? 3.14 : 0, ph: 'walk', t: dx < 0 ? 600 : 1500, held: false, by: {}, think: 0 }); g.st.ku = { t: 0, left: 0, l: [w('rai', FD_RAI, -4), w('fuu', FD_FU, 4)] }; },
@@ -138,7 +138,7 @@ export const FUTA = {
       const mate = o.l.find((q) => q !== w), rest = w.ph === 'rest', h = near(ps, w), seen = h && dist(h, w) < FT.see;
       // さわる
       w.cool = Math.max(0, (w.cool || 0) - dt);
-      if (w.ph !== 'leap' && !w.cool && !Object.keys(w.by).length && h && dist(h, w) < FT.touch + 0.75) { w.ph = 'leap'; w.t = FT.leap; w.cool = FT.cool; w.think = 0; k.sfx('jump'); k.pop(w.x, w.y - 2.3, 'とびのいた！', 700); } // さわられる 前に 1回だけ 大きく とびのく（つぎまで 5.2秒）
+      if (w.ph !== 'leap' && !w.cool && !Object.keys(w.by).length && h && dist(h, w) < FT.touch + 0.75) { w.ph = 'leap'; w.t = FT.leap; w.cool = FT.cool; w.think = 0; k.sfx('jump'); k.pop(w.x, w.y - 2.3, 'とびのいた！', 700); } // さわられる 前に 1回だけ 大きく とびのく（つぎまで 5.3秒）
       if (w.ph !== 'leap') for (const s of ps) if (dist(s, w) < FT.touch && !w.by[s.id]) { w.by[s.id] = 1; if (Object.keys(w.by).length < NEED(all.length)) { k.sfx('bat'); k.pop(w.x, w.y - 2.3, 'あと1人！', 800); w.t = Math.max(w.t, 500); } }
       for (const id of Object.keys(w.by)) { const s = ps.find((q) => q.id === id); if (!s || dist(s, w) > 1.9) delete w.by[id]; }
       if (Object.keys(w.by).length >= Math.min(NEED(all.length), Math.max(1, ps.length))) {
@@ -148,7 +148,7 @@ export const FUTA = {
       }
       // 走る → 息を つく（ここが ねらい目）→ 走る
       w.t -= dt;
-      if (w.ph === 'walk') { if (seen) { w.ph = 'run'; w.t = FT.dash; k.sfx('warn'); } } else if (w.t <= 0) { if (w.ph === 'leap') { w.ph = 'run'; w.t = 2200 + k.rng.next() * 1800; } else if (rest) { w.ph = seen ? 'run' : 'walk'; w.t = FT.dash + k.rng.next() * FT.more; } else if (!h || dist(h, w) > FT.far || w.t < -FT.late) { w.ph = 'rest'; w.t = FT.rest; } } // 近くに 人が いる 間は 休まない（長くても late まで）
+      if (w.ph === 'walk') { if (seen) { w.ph = 'run'; w.t = FT.dash; k.sfx('warn'); } } else if (w.t <= 0) { if (w.ph === 'leap') { w.ph = 'run'; w.t = FT.after + k.rng.next() * 1500; } else if (rest) { w.ph = seen ? 'run' : 'walk'; w.t = FT.dash + k.rng.next() * FT.more; } else if (!h || dist(h, w) > FT.far || w.t < -FT.late) { w.ph = 'rest'; w.t = FT.rest; } } // 近くに 人が いる 間は 休まない（長くても late まで）
       if (w.ph === 'rest') continue;
       if ((w.think -= dt) <= 0) {
         w.think = 140; let bs = -99;
@@ -159,7 +159,7 @@ export const FUTA = {
           if (sc > bs) { bs = sc; w.a = a; }
         }
       }
-      const v = (w.ph === 'walk' ? 1.6 : w.ph === 'leap' ? FT.fly : FT.run) * (Object.keys(w.by).length ? 0.35 : 1) * dt / 1000, nx = w.x + Math.cos(w.a) * v, ny = w.y + Math.sin(w.a) * v;
+      const v = (w.ph === 'walk' ? 1.6 : w.ph === 'leap' ? FT.fly : (FT.run + (here(g).length > 3 ? FT.more4 : here(g).length > 2 ? 0.1 : 0)) * (g.st.t > FT.tired ? 0.8 : 1)) * (Object.keys(w.by).length ? 0.35 : 1) * dt / 1000, nx = w.x + Math.cos(w.a) * v, ny = w.y + Math.sin(w.a) * v;
       if (open(nx, w.y)) w.x = nx; else w.think = 0; if (open(w.x, ny)) w.y = ny; else w.think = 0;
       if (Math.abs(Math.cos(w.a)) > 0.2) w.d = Math.cos(w.a) > 0 ? 'right' : 'left';
     }
