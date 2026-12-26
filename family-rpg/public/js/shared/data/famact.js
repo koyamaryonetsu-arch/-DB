@@ -466,7 +466,7 @@ export function levelOf(star = 1, seed = 0) {
       if (P) { const v = L.vines[L.vines.length - 1]; v.bx = P[0]; v.by = P[1]; }
       if (WINDY.has(id)) L.winds.push({ x0: at, x1: at + wide, d: rng() < 0.72 ? -1 : 1, off: Math.floor(rng() * WIND.every), poles: Array.from({ length: Math.ceil((wide - 3) / 10) }, (_, i) => spots(cols, (pole || at + 1.5) - 0.5 + i * 10, at + wide)[0]).filter((p, i, l) => p && !l.slice(0, i).some((q) => q && q[0] === p[0])) }); // ふき流しは、いつも どれかが 見える ように
       if (SKYLY[id]) L.skies.push(skyOf(cols, at, at + wide, up + rows.length - 3, { kinds: SKYLY[id], key: Math.floor(rng() * 1e6), off: Math.floor(rng() * SKY.every * 2) }));
-      if (BOLTY.has(id)) { const n = Math.round(wide / BOLT.slot), slots = Array.from({ length: n }, (_, i) => spots(cols, at + (wide * i) / n, at + (wide * (i + 1)) / n)).filter((l) => l.length); L.bolts.push({ x0: at, x1: at + wide, key: Math.floor(rng() * 1e6), off: Math.floor(rng() * BOLT.every), slots }); }
+      if (BOLTY.has(id)) { const n = Math.round(wide / BOLT.slot), slots = Array.from({ length: n }, (_, i) => spots(cols, at + (wide * i) / n, at + (wide * (i + 1)) / n)).filter((l) => l.length); L.bolts.push({ x0: at, x1: at + wide, key: Math.floor(rng() * 1e6), off: Math.floor(rng() * BOLT.every), slots, w: WINDY.has(id) ? L.winds[L.winds.length - 1] : null }); }
     }
     if (themeBase(q.theme) === 'cave') roof(cols, x0);
     L.stages.push({ i: L.stages.length, sub: q.sub || '', theme: q.theme, name: q.name, boss: !!q.boss, x0, x1: cols.length });

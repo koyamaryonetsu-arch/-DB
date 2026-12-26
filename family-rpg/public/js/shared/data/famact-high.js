@@ -12,7 +12,7 @@ export const FOES_HIGH = {
   shark: { name: '鮫の海賊', art: 'fish_pirate', move: 'walk', hp: 11, v: 1.6, w: 0.95, h: 1.5, tall: 2.3 },
   crow: { name: '嵐ガラス', art: 'gale_crow', move: 'fly', hp: 7, v: 2, w: 1, h: 0.95, tall: 1.75, amp: 0.55 },
   bone: { name: '骨の魚', art: 'bone_fish', move: 'hop', hp: 9, v: 1, w: 1, h: 1, tall: 1.55 },
-  aqua: { name: '海の番人', art: 'prison_guard', move: 'walk', hp: 13, v: 1.1, w: 0.95, h: 1.7, tall: 2.7, guard: 5 },
+  aqua: { name: '海の番人', art: 'prison_guard', move: 'walk', hp: 12, v: 1, w: 0.95, h: 1.7, tall: 2.7, guard: 4 },
   mer: { name: '魚人の兵', art: 'c12b_merman', move: 'stand', hp: 11, v: 0, w: 0.95, h: 1.55, tall: 2.35 },
   shark2: { name: '赤い鮫の頭領', art: 'fish_pirate', tint: { hue: 150, sat: 1.25 }, move: 'walk', hp: 60, v: 2, w: 1.35, h: 2.1, tall: 3.3, ...E },
   bone2: { name: '呪いの骨魚', art: 'bone_fish', tint: { hueTo: 285, sat: 1.9, light: 0.86 }, move: 'hop', hp: 55, v: 1.25, w: 1.5, h: 1.5, tall: 2.4, ...E },
@@ -30,7 +30,7 @@ export const FOES_HIGH = {
 // 突風（ミリ秒）: every ひとまわり ／ rise ふき流しが 上がる ／ warn 真横に なってから 風まで ／ blow ふく 間 ／ v ふきとばされる はやさ
 export const WIND = { every: 7200, rise: 800, warn: 1000, blow: 1150, v: 8 };
 // 落雷: every ひとまわり ／ mark 赤い 輪が 出てから 落ちる まで ／ hit 当たる 間 ／ r 半径 ／ slot この はばに 1つ ／ foe 敵に 入る 力
-export const BOLT = { every: 2900, mark: 1350, hit: 240, r: 1.05, slot: 4.6, foe: 14 };
+export const BOLT = { every: 3300, mark: 1450, hit: 240, r: 1.05, slot: 5.4, foe: 14 };
 
 // ★5 竜の 動き: every ひとまわり ／ warn 前ぶれ ／ かたむき tilt { on, v 鉄球の はやさ, at 転がり はじめる 時, r } ／ 急降下 dive { on, g 重さ（1/3 … 3ばい 高く とべる）, fall いちばん 速く 落ちても }
 export const SKY = { every: 10500, warn: 1300, tilt: { on: 5600, v: 7.4, at: [0, 1050, 2100], r: 0.55 }, dive: { on: 3600, g: 1 / 3, fall: 9 } };
@@ -61,10 +61,10 @@ export const GAR = {
 //   はじき返すと、次に 頭が 乗って いる 時間が のびる（par。1回の 分・most … いちばん 多くて）
 export const NEB = {
   w: 4.2, h: 2.7, roar: 2300, dive: [1150, 850], soft: 2,
-  bite: { wind: 1250, next: 860, hit: 200, r: 1.6, h: 3.6, back: 420, sink: 650 },
+  bite: { wind: 1100, next: 760, hit: 200, r: 1.75, h: 3.6, back: 420, sink: 650 },
   lay: [2900, 2600], layN: [1.1, 1, 0.9, 0.8, 0.72], par: 1100, most: 2200,
   sweep: { wind: 1150, go: 1300, gap: 950, h: 1.55, w: 1.25, after: 450 },
-  hp: [700, 1500, 2300, 3100, 3900], // 1〜5人
+  hp: [700, 1700, 2800, 3900, 5000], // 1〜5人
 };
 
 // ───── 道の 部品 ─────
@@ -139,7 +139,7 @@ export const CHUNKS_HIGH = {
     '..................................',
     '..................................',
     '...h............g.............w...',
-    '======~~~~..~~~~==~~~~..~~~~======',
+    '======~~~~..~~~====~~~..~~~~======',
     '..................................',
     '..................................',
   ],
@@ -431,6 +431,6 @@ function dragon(r) {
 }
 //   v 敵の はやさ ／ pair 2ひき組に なる 人数（data/famact.js と 同じ）／ kind 部品の 記号 → 敵 ／ elite 強敵に かわる 敵
 export const STARS_HIGH = [
-  { v: 1.45, pair: [1, 3], boss: 'neb', kind: { w: 'shark', f: 'crow', h: 'bone', g: 'aqua', b: 'mer' }, elite: { shark: 'shark2', bone: 'bone2' }, make: bridge },
+  { v: 1.25, pair: [3, 4], boss: 'neb', kind: { w: 'shark', f: 'crow', h: 'bone', g: 'aqua', b: 'mer' }, elite: { shark: 'shark2', bone: 'bone2' }, make: bridge },
   { v: 1.5, pair: [1, 3], boss: 'gar', kind: { w: 'knight', f: 'garg', h: 'wolf5', g: 'flame', b: 'imp5' }, elite: { knight: 'knight2', wolf5: 'wolf52' }, make: dragon },
 ];

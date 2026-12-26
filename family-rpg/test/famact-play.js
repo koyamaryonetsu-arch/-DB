@@ -112,16 +112,25 @@ export class SideBot {
     if (s.sky?.h.k === 'dive' && s.sky.h.on && !b.ground && !orb && sk > 0.2) { const col = (x) => { for (let r = Math.floor(b.y); r < SIDE_H; r++) if (cellAt(L, Math.floor(x), r)) return true; return false; }; if (b.vy > -3 && col(b.x) && !col(b.x + 1.2 + b.vx * 0.12)) { i.dx = b.vx > 1 ? -1 : 0; return i; } }
     // 高い 壁: 板を のぼる・急降下なら 高く とぶ
     const H = s.sky?.h, wall = this.wallAt(L, b);
+    if (this.stepX !== undefined && !orb) { if (!b.ground) { i.dx = Math.abs(this.stepX - b.x) > 0.2 ? Math.sign(this.stepX - b.x) : 0; return i; } this.stepX = undefined; }
     if (wall && !orb) {
       if (H?.k === 'dive' && H.on && H.on < 0.5) { if (wall - b.x < 3.5) jump(1100); i.dx = 1; return i; }
-      if (!b.ground) { i.dx = b.y < this.wallTop(L, wall, b) + 0.1 ? 1 : this.stepX === undefined ? 1 : Math.abs(this.stepX - b.x) > 0.2 ? Math.sign(this.stepX - b.x) : 0; return i; }
-      const top = this.wallTop(L, wall, b); if (b.y - top < 3.1 && wall - b.x < 5) { this.stepX = undefined; if (wall - b.x < 4.2) jump(600); i.dx = 1; return i; }
-      const st = this.stepUp(L, b, wall); if (st) { this.stepX = st.x; i.dx = Math.abs(st.x - b.x) > 0.3 ? Math.sign(st.x - b.x) : 0; if (Math.abs(st.x - b.x) < 3) jump(600); return i; }
+      if (!b.ground) { i.dx = 1; return i; }
+      const top = this.wallTop(L, wall, b); if (b.y - top < 3.1 && wall - b.x < 5) { if (wall - b.x < 4.2) jump(600); i.dx = 1; return i; }
+      const st = this.stepUp(L, b, wall); if (st) { i.dx = Math.abs(st.x - b.x) > 0.3 ? Math.sign(st.x - b.x) : 0; if (Math.abs(st.x - b.x) < 3) { this.stepX = st.x; jump(600); } return i; }
     }
     // 突風の 前は、穴を とばない・雷の 輪には 入らない（うまい 人ほど）
     const wd = windOf(L, b.x), gd = wd && gustAt(wd, t);
     if (b.ground && gd && !gd.on && gd.left < 900 && gd.up && sk > 0.2 && this.gustAt < 1.1 && this.holeNear(L, b)) { i.dx = 0; return i; }
-    for (const z of L.bolts) { if (b.x < z.x0 - 4 || b.x > z.x1 + 4) continue; const l = boltsAt(z, t).filter((o) => o.k > 0.12 + (1 - sk) * 0.5), R = BOLT.r + 0.45, on = l.find((o) => Math.abs(o.x - b.x) < R), ahead = l.find((o) => o.x - b.x > 0 && o.x - b.x < R + 0.9 && (1 - o.k) * BOLT.mark < 620); if (on && b.ground) { const d = b.x < on.x ? -1 : 1, safe = this.floorUnder(L, b.x + d * 1.3, b.y); i.dx = safe ? d : -d; return i; } if (ahead && !on && b.ground && b.y > ahead.y - 1.5) { i.dx = 0; if (this.stuck > 0) this.stuck = 0; return i; } }
+    if (wd && gd && b.ground && b.on?.[0] !== 'c' && !b.on) { // くずれる 板・穴の 手前で、風が すぎるのを 待つ
+      const soft = [0.9, 1.6].some((e) => !cellAt(L, Math.floor(b.x + e), Math.floor(b.y + 0.1))), id = `${wd.x0}.${gd.n}`; if (this.waitId !== id) { this.waitId = id; this.waits = this.rng() < sk * 1.05; }
+      if (soft && this.waits && (gd.on || gd.warn || gd.left < 1700)) { i.dx = 0; if (![...s.foes.values()].some((f) => !f.dead && Math.abs(f.seg.x - b.x) < 5)) return i; }
+    }
+    for (const z of L.bolts) { // 雷の 輪: 先に ぬけられるなら ぬける・そうで なければ 手前で 止まる
+      if (b.x < z.x0 - 4 || b.x > z.x1 + 4) continue;
+      const R = BOLT.r + 0.45, l = boltsAt(z, t).filter((o) => { const id = `${o.x}.${o.n}`; if (this.boltId?.[o.x] !== o.n) { (this.boltId ||= {})[o.x] = o.n; (this.boltSee ||= {})[o.x] = this.rng() < 0.5 + sk * 0.5 ? 0.1 + (1 - sk) * 0.5 : 9; } return id && o.k > this.boltSee[o.x]; });
+      for (const o of l) { const left = ((1 - o.k) * BOLT.mark) / 1000, e = o.x - b.x; if (Math.abs(e) < R) { const out = (R + e) / 6.4 < left - 0.05 ? 1 : (R - e) / 6.4 < left ? -1 : e > 0 ? -1 : 1, ok = this.floorUnder(L, b.x + out * 1.3, b.y); if (o.on) continue; i.dx = ok || !b.ground ? out : -out; return i; } if (e > 0 && e < R + 1.5 && (e + R) / 6.4 > left - 0.05 && (b.ground || this.floorUnder(L, b.x, b.y))) { i.dx = b.vx > 3 && e < R + 0.6 ? -1 : 0; this.stuck = 0; return i; } }
+    }
     if (bm && b.ground) { const d = b.x < bm.x1 ? -1 : 1, safe = this.floorUnder(L, b.x + d * 1.2, b.y); i.dx = safe ? d : -d; return i; }
     const foe = [...s.foes.values()].filter((f) => !f.dead).map((f) => ({ f, p: foePos(f.kind, f.seg, t) })).filter((o) => Math.abs(o.p.x - b.x) < 8 && Math.abs(o.p.y - b.y) < 3.5).sort((a, c) => Math.abs(a.p.x - b.x) - Math.abs(c.p.x - b.x))[0];
     if (foe && !orb) {
@@ -131,6 +140,7 @@ export class SideBot {
     }
     const dir = Math.abs(b.vx) > 2 ? Math.sign(b.vx) : Math.sign(i.dx);
     if (dir && b.ground && !s.push && !(this.g.walls || []).some((w) => Math.abs(b.x + 0.32 - w.x0) < 0.2)) {
+      if (dir > 0 && !cellAt(L, Math.floor(b.x + 0.7), Math.floor(b.y + 0.1))) for (let X = Math.floor(b.x + 1); X < b.x + 4.6; X++) if (cellAt(L, X, Math.floor(b.y - 0.5)) === 1 && b.y - this.wallTop(L, X, b) < 3.2) { jump(600); break; } // 板の はしから 高い 所へ
       const foot = Math.floor(b.y + 0.1), gapAt = [0.55, 0.9].some((e) => cellAt(L, Math.floor(b.x + dir * e), foot) === 0 && !this.floorUnder(L, b.x + dir * e, b.y));
       if (solidAt(L, b.x + dir * 0.9, b.y - 0.5) || solidAt(L, b.x + dir * 0.9, b.y - 1.2)) jump(400); else if (gapAt && (!b.on || b.on[0] === 'c')) jump(420);
     }
@@ -153,7 +163,8 @@ export class SideBot {
     if (this.balls(s, jump)) return i;
     if (o.air > 0.4) { if (Math.sign(dx) !== b.face && d > 0.5) go = Math.sign(dx); else if (d > 6) go = Math.sign(dx); if (H?.k === 'dive' && H.on && sk > 0.4) { go = d > 0.8 ? Math.sign(dx) : 0; if (d < 2.5 && H.on < 0.6) jump(900); i.atk = !b.ground && b.y < o.y + 1.5 && this.rng() < 0.3; } } else if (o.pose !== 'raise' && o.pose !== 'fall') { go = d > near ? Math.sign(dx) : 0; i.atk = d < near + 0.5 && Math.sign(dx) === b.face && this.rng() < 0.35 + sk * 0.35; if (!go && Math.sign(dx) !== b.face) go = Math.sign(dx); if (o.swing && !o.lay && !this.plan && this.rng() < 0.4) go = d < 5 ? -Math.sign(dx) : 0; }
     if (orb && !(o.mark && o.mark.k > react)) { go = Math.sign(orb.x - b.x); if (orb.y < b.y - 1 && Math.abs(orb.x - b.x) < 2) jump(); }
-    if (o.mark && o.pose === 'raise' && o.mark.k > react) { if (Math.abs(o.mark.x - b.x) < o.mark.r + 0.6) { if (this.away?.t !== seg.t) this.away = { t: seg.t, d: b.x < seg.a + 3 ? 1 : b.x > seg.b - 3 ? -1 : b.x < o.mark.x ? -1 : 1 }; go = this.away.d; i.atk = false; } else if (Math.abs(o.mark.x - b.x) < o.mark.r + 1.3) go = 0; }
+    if (o.mark && o.pose === 'raise' && this.markId !== seg.t) { this.markId = seg.t; this.sees = this.rng() < 0.55 + sk * 0.45; }
+    if (o.mark && o.pose === 'raise' && o.mark.k > react && this.sees) { if (Math.abs(o.mark.x - b.x) < o.mark.r + 0.6) { if (this.away?.t !== seg.t) this.away = { t: seg.t, d: b.x < seg.a + 3 ? 1 : b.x > seg.b - 3 ? -1 : b.x < o.mark.x ? -1 : 1 }; go = this.away.d; i.atk = false; } else if (Math.abs(o.mark.x - b.x) < o.mark.r + 1.3) go = 0; }
     if (go) i.dx = go;
     if ((b.x < seg.a + 0.8 && i.dx < 0) || (b.x > seg.b - 0.8 && i.dx > 0)) i.dx = 0;
     return i;
@@ -163,7 +174,7 @@ export class SideBot {
     const b = s.b, seg = s.boss.seg, sk = this.skill, dx = o.x - b.x, d = Math.abs(dx), near = A.fly ? 5 : 1.9 + A.reach * 0.6, react = 0.2 + (1 - sk) * 0.55; let go = 0;
     if (o.lay) { go = d > near ? Math.sign(dx) : 0; i.atk = d < near + 0.5 && Math.sign(dx) === b.face && this.rng() < 0.35 + sk * 0.35; if (!go && Math.sign(dx) !== b.face) go = Math.sign(dx); if (o.lay.left < 200) i.atk = false; } else if (o.band) { const at = (b.x - o.x) * o.d; if (o.pose === 'hit' && at > 0 && at < 2.6 && this.rng() < 0.1 * sk) jump(300); else if (Math.sign(o.x - b.x) !== b.face && o.band.k > react) go = Math.sign(o.x - b.x); } else if (o.shade && !o.mark && Math.abs(b.x - (seg.a + seg.b) / 2) > 5) go = Math.sign((seg.a + seg.b) / 2 - b.x);
     if (orb && !(o.mark && o.k > react)) { go = Math.sign(orb.x - b.x); if (orb.y < b.y - 1 && Math.abs(orb.x - b.x) < 2) jump(); }
-    if (o.mark && o.pose === 'wind') { if (o.k > react && Math.abs(o.mark.x - b.x) < o.mark.r + 0.55) { this.away ||= { t: seg.t, i: o.i, d: b.x < seg.a + 3 ? 1 : b.x > seg.b - 3 ? -1 : b.x < o.mark.x ? -1 : 1 }; if (this.away.t !== seg.t || this.away.i !== o.i) this.away = null; else go = this.away.d; } else if (Math.abs(o.mark.x - b.x) < o.mark.r + 1.2) go = 0; }
+    if (o.mark && o.pose === 'wind') { const id = `${seg.t}.${o.i}`; if (this.markId !== id) { this.markId = id; this.sees = this.rng() < 0.55 + sk * 0.45; } if (this.sees && o.k > react && Math.abs(o.mark.x - b.x) < o.mark.r + 0.55) { this.away ||= { t: seg.t, i: o.i, d: b.x < seg.a + 3 ? 1 : b.x > seg.b - 3 ? -1 : b.x < o.mark.x ? -1 : 1 }; if (this.away.t !== seg.t || this.away.i !== o.i) this.away = null; else go = this.away.d; } else if (Math.abs(o.mark.x - b.x) < o.mark.r + 1.2) go = 0; }
     if (go) i.dx = go;
     if ((b.x < seg.a + 0.8 && i.dx < 0) || (b.x > seg.b - 0.8 && i.dx > 0)) i.dx = 0;
     return i;

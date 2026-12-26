@@ -18,6 +18,7 @@ export const windOf = (L, x) => L.winds.find((w) => x > w.x0 && x < w.x1) || nul
 export function boltsAt(z, t) {
   const n = Math.floor((t + z.off) / BOLT.every), u = t + z.off - n * BOLT.every - (BOLT.every - BOLT.mark - BOLT.hit);
   if (u < 0) return [];
+  if (z.w) { const h = t - u + BOLT.mark; if ([h - 250, h + BOLT.hit].some((q) => { const g = gustAt(z.w, q); return g.warn || g.on; })) return []; } // 突風で ふんばって いる 時には 落ちない（どちらかしか よけられない 事が ない ように）
   return z.slots.map((l, i) => { const p = l[Math.floor(hash(z.key, n, i) * l.length)]; return { x: p[0], y: p[1], k: cl(u / BOLT.mark), on: u >= BOLT.mark ? Math.max(0.001, (u - BOLT.mark) / BOLT.hit) : 0, n }; });
 }
 export const boltBox = (o) => ({ x0: o.x - BOLT.r * 0.92, x1: o.x + BOLT.r * 0.92, y0: -9, y1: o.y });
