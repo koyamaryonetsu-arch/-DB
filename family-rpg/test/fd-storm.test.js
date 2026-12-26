@@ -150,3 +150,13 @@ test('ごほうび: ★5の 初めての クリアで、かぶと・称号・乗
   assert.equal(s.char.vehicles.filter((v) => v === FD_STORM_RIDE).length, 1); assert.ok(qvScreen(s.char).done.some((q) => q.title === FD_TITLES[5]));
   for (const id of FD_MAPS_STORM) { const m = MAPS[id]; assert.ok(m.famOnly !== undefined && m.fdStorm); assert.ok(screenOld({ conn: { web: true, maps: 99, fd: true, fdNight: true } }, id) && !screenOld({ conn: { web: true, maps: 99, fd: true, fdNight: true, fdStorm: true } }, id)); for (const r of ['michi', 'kuzure', 'futa']) { const R = FD_ROOM[r]; assert.ok(!isBlocked(m, Math.floor(R.x + R.start[0]), Math.floor(R.y + R.start[1]))); } }
 });
+test('主: 1ぴき目を つかまえた 時に 1人が 画面を 閉じて いても、もどったら のこりは 12秒まで（帯の 目もりも）。1人の ままなら 24秒', { skip: !OPEN }, async () => {
+  for (const how of ['hidden', 'away']) for (const late of [0, 300]) {
+    const { world, bots, run, g } = await room(460, 2, 'michi'), R = FD_ROOM.futa, [a, b] = bots; run.st.room = 'futa'; run.st.ph = 'chase'; run.st.t = 1000; FUTA.open(g); const o = g.st.ku, [w, m] = o.l;
+    cut(world, b, how); Object.assign(w, { ph: 'rest', t: 9000, cool: 1e9, x: R.x + 6, y: R.y + 8 }); Object.assign(m, { ph: 'rest', t: 1e9, x: R.x + R.w - 4, y: R.y + 4 }); world.placeSession(b.s, b.s.map, R.x + 12.5, R.y + 15.5, 'up', true); world.placeSession(a.s, a.s.map, w.x + 0.5, w.y, 'left', true);
+    await tick(world, bots, 2); assert.ok(w.held && o.left > FT.hold); await tick(world, bots, late); const left = o.left, bar = () => FUTA.hud(g, g.k, a.s).g; assert.ok(w.held && Math.abs(bar() - left / FT.solo) < 1e-6, `${late}`);
+    home(b); await tick(world, bots, 1);
+    if (!late) { assert.equal(o.left, FT.hold - 50); assert.ok(bar() > 0.98, '帯は 12秒が いっぱい'); } else { assert.equal(o.left, left - 50, 'もう 12秒より 短い → そのまま'); assert.ok(Math.abs(bar() - o.left / FT.solo) < 1e-6); }
+    const g0 = bar(); cut(world, b, how); await tick(world, bots, 1); assert.ok(bar() <= g0 && bar() > g0 - 0.02, 'また 閉じても 帯は とばない');
+  }
+});

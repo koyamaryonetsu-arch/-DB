@@ -8,7 +8,7 @@ import { putAt, seatOf, fdRunOf } from './family-dungeon.js';
 import { FD_ROOMS } from '../data/family-dungeon.js';
 import { FD_KURO, FD_KURO_NAME, FD_YORU } from '../data/fd-night.js';
 import { FD_ROOM } from '../maps/family-dungeon.js';
-import { at, dist, here, able, awake, bonk, mon, fail, wayStep, inRoom } from './qv-scenes-fd-rooms.js';
+import { at, dist, here, able, awake, backSafe, bonk, mon, fail, wayStep, inRoom } from './qv-scenes-fd-rooms.js';
 
 const rnd = (k, n) => Math.floor(k.rng.next() * n);
 const near = (l, q) => l.slice().sort((a, b) => dist(a, q) - dist(b, q))[0];
@@ -34,6 +34,7 @@ export const YORU = {
   tick(g, dt, k) {
     const st = g.st, o = st.yo, G = gateAt(), ps = able(g).filter((s) => !o.out[s.id]), all = here(g).filter((s) => !o.out[s.id]);
     for (const id of Object.keys(o.safe)) if ((o.safe[id] -= dt) <= 0) delete o.safe[id];
+    backSafe(g, k, o);
     // 明かりの 人（切れた・外へ 出た 時は、いちばん 近い 人へ）
     let h = all.find((s) => s.id === o.who);
     if (!h && all.length) { h = near(all, o); o.who = h.id; o.cool = 1200; o.apart = {}; k.sfx('item'); k.say(`明かりは、${h.char.name}が持った！`, 2000); }

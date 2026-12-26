@@ -17,6 +17,18 @@ export const at = (room, [x, y]) => ({ x: FD_ROOM[room].x + x, y: FD_ROOM[room].
 export const here = (g) => g.people.filter((s) => !s.away); // つながって いる 人
 export const able = (g) => here(g).filter((s) => !s.busy && !s.battleId && !(g.st.diz?.[s.id] > 0)); // 動ける 人
 export const awake = (g, k) => here(g).filter((s) => !ownerGone(k.world, s)); // 画面を 開いて いる 人（★4から: 鬼と 主は この 人だけを ねらう。人数の 決まりも この 数で）
+// ★4から: 画面を 閉じて（切れて）もどった 人は、2びょう 鬼に つかまらない（o.safe）。同じ 人には 10びょうに 1回まで（閉じて 開くを くり返して 得を しない）
+//   みんな 切れて いる 間は 場面が 止まって いて 見えない → つなぎ直した（conn が かわった）でも 分かる
+const BACK = 2000, BACK_AGAIN = 10000;
+export function backSafe(g, k, o) {
+  const l = (g.st.back ||= {}), now = k.world.now();
+  for (const s of g.people) {
+    const b = (l[s.charId] ||= { conn: s.conn });
+    if (ownerGone(k.world, s)) { b.gone = true; continue; }
+    if ((b.gone || b.conn !== s.conn) && !(now < b.next)) { o.safe[s.id] = Math.max(o.safe[s.id] || 0, BACK); b.next = now + BACK_AGAIN; }
+    b.gone = false; b.conn = s.conn;
+  }
+}
 const rnd = (k, n) => Math.floor(k.rng.next() * n);
 export const mon = (o, sp, face, k) => ({ id: o.id, s: `mon:${sp}${face ? `~${face}` : ''}`, x: o.x, y: o.y, d: o.d, z: o.z || 0, ...(k ? { k } : {}) });
 // 少し ダメージ（1は のこる）＋ ms の 間 目を 回す（client … 帯の z で 歩けない）
@@ -195,6 +207,7 @@ const ONIGO = {
   tick(g, dt, k) {
     const st = g.st, o = st.on, G = gateAt(), ps = able(g).filter((s) => !o.out[s.id]);
     for (const id of Object.keys(o.safe)) if ((o.safe[id] -= dt) <= 0) delete o.safe[id];
+    if (night(g)) backSafe(g, k, o);
     // 鍵
     let left = o.k.filter((q) => !q.got);
     if (left.length > Math.max(1, here(g).length)) { left[0].got = true; left = left.slice(1); }

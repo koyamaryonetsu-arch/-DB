@@ -117,3 +117,30 @@ test('ごほうび: ★4の 初めての クリアで 帽子と 称号（1回だ
   assert.ok(qvScreen(s.char).done.some((q) => q.title === FD_TITLES[4])); assert.ok(!qvScreen(bots[1].s.char).done.some((q) => Object.values(FD_TITLES).includes(q.title)));
   for (const id of FD_MAPS_NIGHT) { assert.ok(MAPS[id].famOnly); assert.ok(screenOld({ conn: { web: true, maps: 99, fd: true } }, id) && !screenOld({ conn: { web: true, maps: 99, fd: true, fdNight: true } }, id)); }
 });
+// 鬼の そば（1.5マス）で 始める。star 3 … もどった 人の 守りは なし
+async function oniNear(seed, room, star, n = 1) {
+  const { world, bots } = await crew(seed, n, 167), st = startFdRun(world, bots.map((b) => b.s), 'chase', star).st, key = { yoru: 'yo', oni: 'on' }[room]; st.list = [room, 'sync', 'quiz']; st.room = room; bots.forEach((b, i) => putAt(world, b.s, b.s.map, FD_ROOM[room], i));
+  for (let i = 0; i < 100 && !st[key]; i++) await tick(world, bots);
+  const o = st[key], R = FD_ROOM[room], hits = () => o.hit;
+  const set = () => { st.t = 20000; o.quiet = 0; o.go = true; bots.forEach((b) => world.placeSession(b.s, b.s.map, R.x + 2.5, R.y + 7.5, 'up', true)); o.l.forEach((m, i) => Object.assign(m, { x: R.x + 2.5, y: R.y + 9 + i, hold: 0, calm: 0, t: room === 'yoru' ? 6000 : 0, dash: 1e9, st: 'run', who: bots[0].s.id, was: false, way: null, to: null })); };
+  return { world, bots, st, o, set, hits };
+}
+const shutFor = { hidden: (w, s) => { s.hidden = true; s.hiddenAt = w.now(); }, away: (w, s) => { s.away = true; s.awayAt = w.now(); s.conn0 = s.conn; s.conn = null; } };
+const reopen = (s) => { s.hidden = s.away = false; if (s.conn0) { s.conn = { send: s.conn0.send?.bind(s.conn0) }; s.conn0 = null; } }; // つなぎ直すと conn は 新しい
+test('夜の 鬼: みんな 画面を 閉じて（切れて）もどった 時、そばに 鬼が いても 2びょうは つかまらない。そのあとは つかまる。10びょうに 1回まで', async () => {
+  for (const room of ['yoru', 'oni']) for (const how of ['hidden', 'away']) for (const n of [1, 2]) {
+    const name = `${room} ${how} ${n}人`, { world, bots, o, set, hits, st } = await oniNear(440 + n, room, 4, n), go = (k) => tick(world, bots, k);
+    const blink = async () => { bots.forEach((b) => shutFor[how](world, b.s)); await go(20); set(); bots.forEach((b) => reopen(b.s)); await go(1); };
+    set(); await blink(); assert.ok(bots.every((b) => o.safe[b.s.id] > 1900 && o.safe[b.s.id] <= 2000), `${name} ${JSON.stringify(o.safe)}`);
+    await go(36); assert.equal(hits(), 0, `${name} 2びょうは つかまらない`); assert.equal(st.life, 3);
+    set(); await go(60); assert.ok(hits() > 0, `${name} そのあとは つかまる`);
+    // すぐ また 閉じて 開いても、守りは 付かない → 10びょう たつと また 付く
+    for (const id in o.safe) delete o.safe[id]; st.diz = null; st.guard = 1e15; await blink(); assert.deepEqual(o.safe, {}, `${name} くり返し`);
+    bots.forEach((b) => world.placeSession(b.s, b.s.map, FD_ROOM[room].x + 2.5, FD_ROOM[room].y + 7.5, 'up', true)); o.l.forEach((m) => { m.hold = 1e9; m.st = 'laugh'; m.t = 1e9; }); await go(200); for (const id in o.safe) delete o.safe[id];
+    await blink(); assert.ok(bots.every((b) => o.safe[b.s.id] > 1900), `${name} 10びょう あと`);
+  }
+});
+test('おにごっこ ★3までは 前の まま: 画面を 閉じて もどっても、守りは 付かない', async () => {
+  const { world, bots, st, o, set } = await oniNear(450, 'oni', 3); set(); bots[0].s.hidden = true; await tick(world, bots, 1); bots[0].s.hidden = false; await tick(world, bots, 1);
+  assert.ok(!st.back && !Object.keys(o.safe).length);
+});

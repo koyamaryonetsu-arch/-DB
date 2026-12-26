@@ -161,6 +161,7 @@ export const FUTA = {
   tick(g, dt, k) {
     const o = g.st.ku, ps = able(g), all = awake(g, k), free = inRoom(k, FD_ROOM.futa), open = (x, y) => free(Math.floor(x - 0.4), Math.floor(y)) && free(Math.floor(x + 0.4), Math.floor(y)) && free(Math.floor(x), Math.floor(y - 0.35)), one = o.l.find((w) => w.held);
     if (one) {
+      if (all.length > 1 && o.left > FT.hold) { o.left = o.max = FT.hold; k.say('仲間がもどった！\n12秒以内に、もう1ぴきも！', 2400); } // 1人の 時の 長い 時間（solo）の とちゅうで、起きて いる 人が 2人に もどった
       o.left -= dt; const sec = Math.ceil(o.left / 1000); if (sec !== o.sec && sec < 6 && sec > 0) k.sfx('click'); o.sec = sec;
       if (o.left <= 0) { one.held = false; one.by = {}; one.ph = 'run'; one.t = FT.dash; k.sfx('horn'); const nm = one.sp === FD_RAI ? FD_RAI_NAME : FD_FU_NAME; k.pop(one.x, one.y - 2.6, 'ガウッ！', 1200); fail(g, k, `間に合わない！　${nm}がにげた！`); if (g.st.ph !== 'chase') return; }
     }
@@ -176,7 +177,7 @@ export const FUTA = {
       if (Object.keys(w.by).length >= Math.min(NEED(all.length), Math.max(1, ps.length))) {
         w.held = true; w.by = {}; k.sfx('hit'); k.sfx('shake:240');
         if (mate.held) { k.sfx('dual'); return true; }
-        o.left = all.length < 2 ? FT.solo : FT.hold; o.sec = 0; k.pop(w.x, w.y - 2.5, 'つかまえた！', 1200); k.say(`${Math.round(o.left / 1000)}秒以内に、もう1ぴきも！`, 2400); continue;
+        o.left = o.max = all.length < 2 ? FT.solo : FT.hold; o.sec = 0; k.pop(w.x, w.y - 2.5, 'つかまえた！', 1200); k.say(`${Math.round(o.left / 1000)}秒以内に、もう1ぴきも！`, 2400); continue;
       }
       // 走る → 息を つく（ここが ねらい目）→ 走る
       w.t -= dt;
@@ -203,7 +204,7 @@ export const FUTA = {
   },
   hud(g, k, s) {
     const o = g.st.ku, one = o.l.find((w) => w.held), t = `${FD_RAI_NAME}と${FD_FU_NAME}`, to = one && o.l.find((w) => !w.held), q = s && near(o.l.filter((w) => !w.held), s);
-    if (to) return { t, n: `${Math.max(0, Math.ceil(o.left / 1000))}秒`, g: Math.min(1, o.left / (awake(g, k).length < 2 ? FT.solo : FT.hold)), c: o.left < 5000 ? '#ff5a4a' : '#ffd86a', s: `${s ? `${arrowTo(s, to)}　` : ''}${to.sp === FD_RAI ? FD_RAI_NAME : FD_FU_NAME}もつかまえろ！` };
+    if (to) return { t, n: `${Math.max(0, Math.ceil(o.left / 1000))}秒`, g: Math.min(1, o.left / (o.max || FT.hold)), c: o.left < 5000 ? '#ff5a4a' : '#ffd86a', s: `${s ? `${arrowTo(s, to)}　` : ''}${to.sp === FD_RAI ? FD_RAI_NAME : FD_FU_NAME}もつかまえろ！` };
     return { t, n: '○○', s: `${q && dist(q, s) > 7 ? `${arrowTo(s, q)}　` : ''}二手に分かれて、両方つかまえろ！` };
   },
   objs: (g) => g.st.ku.l.map((w) => mon(w, w.sp, g.st.ph === 'fight' || w.held ? 'dizzy' : w.ph === 'rest' ? 'tired' : (w.ph === 'run' && !w.stay) || w.ph === 'leap' ? 'run' : '', 1.1)),
