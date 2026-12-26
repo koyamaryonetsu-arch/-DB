@@ -37,8 +37,8 @@ const neb = {
     if (s.m !== 'dive' || !up.length) { go({ m: 'dive', to: in_(s.a + 3 + r() * (s.b - s.a - 6)), dur: NEB.dive[late ? 1 : 0] * (0.8 + r() * 0.5) }); return; }
     const l = late ? ['bite', 'sweep', 'bite', 'bite', 'sweep'] : ['bite', 'bite', 'sweep'], m = l[B.order++ % l.length];
     if (m === 'sweep') { go({ m, d: r() < 0.5 ? -1 : 1, n: late ? 2 : 1 }); return; }
-    // かみつく: 人の いる 所を ねらう。半分からは 2〜3回 つづく（頭が 乗るのは 最後だけ）
-    const k = late ? 2 + (r() < 0.45 ? 1 : 0) : 1 + (n > 2 ? 1 : 0), who = up.slice().sort(() => r() - 0.5), pts = Array.from({ length: k }, (_, i) => { const p = who[i % who.length]; return in_(p.x + p.vx * 0.25 + (r() - 0.5) * 1.6); });
+    // かみつく: 人の いる 所を ねらう。半分からは 2〜3回 つづく。5人なら もう 1回（頭が 乗るのは 最後だけ）
+    const k = (late ? 2 + (r() < 0.45 ? 1 : 0) : 1 + (n > 2 ? 1 : 0)) + (n > 4 ? 1 : 0), who = up.slice().sort(() => r() - 0.5), pts = Array.from({ length: k }, (_, i) => { const p = who[i % who.length]; return in_(p.x + p.vx * 0.25 + (r() - 0.5) * 1.6); });
     const lay = NEB.lay[late ? 1 : 0] * NEB.layN[n - 1] + (B.rest || 0), q = pts[k - 1], mid = (s.a + s.b) / 2;
     go({ m, pts, d: q < mid - 5 ? -1 : q > mid + 5 ? 1 : pick([-1, 1], r), lay: Math.round(lay), ...(B.rest ? { z: 1 } : null) }); B.rest = 0;
   },
