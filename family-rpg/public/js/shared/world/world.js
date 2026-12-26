@@ -154,7 +154,7 @@ import { bossHintCheck } from './boss-hints.js';
 // 第137回 T: 'self' を 軽く 送る（かわって いない 仲間は key だけ）
 import { packSelf, noteAll } from '../slim-self.js';
 import { warpAskAgain, answerWarp, tickWarpAsks } from './warp-ask.js';
-import { endPrac, viewOf } from './fd-practice.js'; // 家族ダンジョンの 練習
+import { endPrac, viewOf, dropFromRun, pracMenuNo } from './fd-practice.js'; // 家族ダンジョンの 練習
 import { applyCaps, realChar, realData } from './level-cap.js'; // 家族と 一緒の 時の レベルの 上限
 import { capOf } from '../level-cap.js';
 
@@ -478,7 +478,7 @@ export class GameWorld {
       case 'chat': return this.onChat(s, msg);
       case 'fboard': return boardMessage(this, s, msg);
       case 'dish': return dishMessage(this, s, msg);
-      case 'mission': return missionMessage(this, s, msg);
+      case 'mission': return missionMessage(this, s, s.prac && msg.action === 'claim' ? { t: 'mission' } : msg); // 練習中は 見るだけ（ごほうびは 広間へ 出てから）
       case 'explored': return this.onExplored(s, msg);
       case 'warpTo': return this.onMenu(s, { t: 'menu', action: 'useItem', id: 'return_wing', place: msg.place });
       case 'warpAns': return answerWarp(this, s, msg); // 「一緒に行く？」の 答え
@@ -1008,7 +1008,7 @@ export class GameWorld {
     if (s.map !== mapId && screenOld(s, mapId)) return tellScreenOld(this, s); // 古い 画面: 知らない 章の 地図へは うつさない
     // 洞窟に 入った 場所を おぼえる（みちびきの糸。escape.js）
     const prac = !!s.prac;
-    if (prac && !isFdRunMap(mapId)) endPrac(this, s); // 練習の 部屋を 出た
+    if (prac && !isFdRunMap(mapId)) endPrac(this, s), dropFromRun(this, s); // 練習の 部屋を 出た
     if (!prac) noteDungeonEntry(s, { map: s.map, x: s.x, y: s.y, dir: s.dir }, mapId);
     noteTreasureMove(this, s, mapId); // 第142回 T: クリアした 宝の洞窟から 出た（地図を どうするか 聞く しるし。world/treasure.js）
     // のろいの宝の のろいは ピラミッドの 外に 出ると とける（world/pyramid.js）
@@ -1293,6 +1293,8 @@ export class GameWorld {
 
   // ───────────── メニュー ─────────────
   onMenu(s, msg) {
+    const no = pracMenuNo(s, msg);
+    if (no) { this.send(s, { t: 'menuRes', ok: false, text: no }); return; }
     if (msg.action === 'tmap') return treasureMenu(this, s, msg);
     if (msg.action === 'egg') return eggMenu(this, s, msg);
     // 第94回 A班: メニューを 開いて いる 間は 溶岩が 止まる（world/c10a-steps.js）
@@ -1493,7 +1495,7 @@ export class GameWorld {
       if (s.invuln > 0) s.invuln -= dt;
       stepTrap(this, s); // 立って いる 間に わなが 出た・台本や 戦いの 間は 守る（world/traps.js）
       // 第44回: 戦いの けっかを 読みおわった・台本が おわった あと（ひまな とき）に、進化を まっている 仲間を たずねる（world/evolve.js）
-      if (s.evoCheck && !s.busy && !s.away && !(s.reading && s.invuln > 0)) {
+      if (s.evoCheck && !s.prac && !s.busy && !s.away && !(s.reading && s.invuln > 0)) {
         const afterBattle = s.evoCheck === 'battle';
         s.evoCheck = false;
         checkEvolve(this, s, afterBattle);
@@ -1501,7 +1503,7 @@ export class GameWorld {
       // 第80回 E班: ボスに 負けた あと（いのりの場所で 目を 覚まして、けっかを 読みおわった あと）に ヒント（world/boss-hints.js）
       if (s.bossHint && !s.busy && !s.away && !(s.reading && s.invuln > 0)) bossHintCheck(this, s);
       // 第131回 M: 家族の 冒険で 自分の 酒場が いっぱいだった 魔物（手が あいたら その 人だけに えらぶ まど。world/recruit-share.js）
-      if (s.char?.befriendWait !== undefined) checkBefriendWait(this, s);
+      if (s.char?.befriendWait !== undefined && !s.prac) checkBefriendWait(this, s);
       if (s.char?.tmNote) checkTreasureNote(this, s); // 第142回 T: 宝の地図の 場所を 移した 知らせ
       // 夜か（パーティーの 時計。夜の まものが 見える）
       s.night = isNightFor(this, s);

@@ -426,6 +426,8 @@ function skyOf(cols, x0, x1, y, o) {
 }
 const GAP = 12; // 場面と 場面の 間（見えない）
 const memo = new Map();
+// その ★で 出る ことの ある 敵 ぜんぶ（道を 組まずに。client/famact.js が 先に 絵を 描く）
+export const kindsOf = (star) => { const S = SIDE_STARS[star - 1] || SIDE_STARS[0]; return [...Object.values(S.kind || KIND), ...Object.values(S.elite || {})]; };
 // 1本の 長い 帯に ならべる: { w, h, cell, stages:[{ theme, name, x0, x1, boss }], foes, lifts, vines, flags, items, doors, starts, winds, bolts, chests }
 //   seed … ★4から、道を きめる 種（★3までは いつも 同じ 道）
 export function levelOf(star = 1, seed = 0) {

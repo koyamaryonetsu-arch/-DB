@@ -190,6 +190,7 @@ function syncFavs(world, who) {
 
 // お店などの そうさ
 export function serviceAction(world, s, msg) {
+  if (s.prac && msg.kind !== 'phantomBook') return world.send(s, { t: 'svcRes', ok: false, text: '練習中はできない。\n（広間へ出るとできる）' }); // 家族ダンジョンの 練習: 店・交換・預かり所・教会 など、売り買いの 道は 全部
   const c = s.char;
   // へんじより さきに 新しい じょうたいを おくる（がめんの ゴールドや 装備が すぐ かわるように）
   const reply = (ok, text, extra = {}) => {
@@ -588,7 +589,7 @@ export function menuAction(world, s, msg) {
       if (PRIZE_USE.has(eff.type)) return usePrizeItem(world, s, msg.id, target, reply);
       const r = applyFieldEffect(world, c, target, eff);
       if (!r.ok) return reply(false, r.text);
-      if (s.prac && eff.type !== 'seed') useUp(s, msg.id); else removeItem(c, msg.id, 1); // 練習: 回復の 道具は へらない（種は 本当に 育つので、本当に 使う）
+      if (s.prac) useUp(s, msg.id); else removeItem(c, msg.id, 1); // 練習: 道具は へらない（回復だけ 使える。種 などは pracMenuNo が ことわる）
       return reply(true, `${c.name}は${it.name}を使った！\n${r.text}`);
     }
     // 第6章: 時の砂時計（大事な物。メニューの「道具」から）

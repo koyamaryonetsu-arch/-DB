@@ -13,6 +13,7 @@
 //   ・家族の 対戦 … 両方 満タン。経験値・お金は なし（記録だけ）
 //   ・負けても お金は へらない・ゲームオーバーに ならない（もとの 仲間の HP は へらない）
 //   ・おわりは battles.js の battleTick が ctx.finish（finishMon）を よぶ
+import { quitPrac } from './fd-practice.js';
 import { MonArenaBattle, monFighterChar, monAllyInit, monSnapshot, snapChar, monRankFight, MON_EVEN_LV } from '../battle-monarena.js';
 import { normBattleSettings, waitOn } from '../battle.js';
 import {
@@ -426,6 +427,7 @@ export function makeMonBattle(world, s, spec) {
 }
 
 export function startMonBattle(world, s, spec) {
+  quitPrac(world, s); // 家族ダンジョンの 練習の 印を のこさない
   return new Promise((resolve) => {
     const ctx = makeMonBattle(world, s, spec);
     ctx.resolve = resolve;

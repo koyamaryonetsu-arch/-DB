@@ -15,6 +15,10 @@ import { fdRunOf, fdInside, putAt, seatOf, endFd, healAll, leaveFd, pracOver } f
 import { startFixedBattle } from './battles.js';
 import { setupFd } from '../battle-fd.js';
 
+// 1人の 時（練習・ほかの 人が 切れて いる 時）の 文。2人より 多い 時の 文を、ここで 読みかえる（遊びの 中みは 同じ）
+const SOLO = [['2人ではさんで、さわろう！', '追い詰めて、さわろう！'], ['1人1つ、光る印に乗ろう！', '光る印に乗ろう！'], ['みんなで、同じ絵に乗ろう！', '正しい絵に乗ろう！'], ['みんなで答えよう', '答えよう'], ['みんなで押せ！', '押せ！'], ['二手に分かれて、両方つかまえろ！', '続けて、両方つかまえろ！']];
+const solo = (v) => (typeof v === 'string' ? SOLO.reduce((t, [a, b]) => t.replace(a, b), v) : v);
+
 // 囲む 人数: 2〜3人 … 2人・4〜5人 … 3人。ずっと にげられて いると 1人ずつ へる
 export const needOf = (n, tire = 0) => Math.max(1, Math.min(n, n >= 4 ? 3 : 2) - (tire > 0.6 && n >= 4 ? 1 : 0));
 
@@ -156,7 +160,8 @@ const D = {
   hud(g, k, s) {
     const st = g.st;
     const hp = st.life === undefined ? {} : { hp: [st.life, FD_LIFE[st.star]] };
-    return { ...hp, ...this.line(g, k, s) };
+    const l = this.line(g, k, s);
+    return { ...hp, ...l, ...(here(g).length < 2 ? { ...(l.t ? { t: solo(l.t) } : {}), ...(l.s ? { s: solo(l.s) } : {}) } : {}) };
   },
   line(g, k, s) {
     const st = g.st;
