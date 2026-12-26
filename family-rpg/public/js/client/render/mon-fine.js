@@ -73,6 +73,7 @@ import { NUSHI_KING } from './mon-fine-nushi-king.js';
 import { NUSHI_SKY } from './mon-fine-nushi-sky.js';
 import { NUSHI_DRAGON } from './mon-fine-nushi-dragon.js';
 import { NUSHI_ROBO } from './mon-fine-nushi-robo.js';
+import { SIDE_DARK } from './mon-fine-side-dark.js'; // 横から見る 冒険の ★2・★3 の 主と 手下（図鑑には 出ない ので、MON_FINE には 入れない）
 
 export const MON_FINE = {
   ...PURURINS, ...PURURIN_KNIGHT, ...BEASTS, ...DRAGONS, ...HUMANS, ...MECHS, ...MISC, ...SET2,
@@ -103,6 +104,7 @@ export const MON_FINE = {
   ...D1BOSS, // 第139回 第1部・第2部の ボス
   ...D1C, // 第139回 のこりの 魔物
 };
+export const sideFine = (art) => MON_FINE[art] || SIDE_DARK[art];
 export const hasMonFine = (art) => Object.hasOwn(MON_FINE, art);
 
 export const IDLE = 6; // 立つ 1まわり
@@ -128,14 +130,14 @@ export function monState(f, kind = 'dash') {
 
 // 絵の わく（ドット）: 今の 絵は まわりに 1ドットの よはく
 export function monBox(art) {
-  const A = MON_FINE[art], [px, pt] = A.pad || [0, 0], [w, h] = A.size, u = A.u || 2;
+  const A = sideFine(art), [px, pt] = A.pad || [0, 0], [w, h] = A.size, u = A.u || 2;
   const W = Math.round((w + 2 + px * 2) * u / 2) * 2, H = Math.round((h + 2 + pt) * u);
   return { W, H, foot: u, w: W * 4, h: H * 4, res: (W * 4) / (w + 2 + px * 2) };
 }
 
 // 1まい。{ art, f, tint } → { w, h, res, rgba }。up … もとの 絵より 大きい W×H にも する（装備の 画面だけ）
 export function paintMon({ art, f = 0, tint = null, W, H, res, up = false }) {
-  const A = MON_FINE[art], S = monState(f, A.kind), B = monBox(art);
+  const A = sideFine(art), S = monState(f, A.kind), B = monBox(art);
   const cv = new MonCanvas(B.W, B.H, B.foot);
   A.paint(cv, S);
   let img = thicken(cv.finish({ cast: 0.7 }));

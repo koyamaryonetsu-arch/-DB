@@ -1,6 +1,6 @@
 // 横から見る 冒険（client/famact.js）の 人・魔物の 絵と、旗・乗る 床・つた・光の玉・きらめき
 //   人と 魔物は 今 ある 絵を そのまま 使う（うらの はたらき手 hero-worker.js に、hero-cache.js の 列から たのむ）
-import { MON_FINE, monBox } from './mon-fine.js';
+import { sideFine, monBox } from './mon-fine.js';
 import { heroCanvas, heroLookKey } from './hero.js';
 import { equipKey } from './chars.js';
 
@@ -36,7 +36,7 @@ export class SideArt {
   mon(art, f, tall, first = true) {
     const key = `m|${art}|${f}`, c = this.m.get(key);
     if (c) return c;
-    const A = MON_FINE[art], B = monBox(art), S = Math.min(B.res, (tall * this.k) / A.size[1]), W = Math.round((B.w / B.res) * S), H = Math.round((B.h / B.res) * S);
+    const A = sideFine(art), B = monBox(art), S = Math.min(B.res, (tall * this.k) / A.size[1]), W = Math.round((B.w / B.res) * S), H = Math.round((B.h / B.res) * S);
     this.put(key, { mon: { art, f, W, H, res: S, bmp: true } }, first, (q) => {
       let cv = q.bmp;
       if (!cv) { cv = document.createElement('canvas'); cv.width = q.w; cv.height = q.h; cv.getContext('2d').putImageData(new ImageData(q.rgba, q.w, q.h), 0, 0); }
@@ -241,6 +241,6 @@ export function bossShots(x, o, t, floor) {
   for (const w of o.waves) { x.save(); x.translate(w.x, floor); x.scale(w.d, 1); for (const [k, c] of [[1.25, LINE], [1.1, '#2f8cff'], [0.75, '#c9ecff']]) { x.fillStyle = c; x.beginPath(); x.moveTo(-0.75 * k, 0); x.quadraticCurveTo(-0.1, -0.35 * k, 0.12, -0.95 * k); x.quadraticCurveTo(0.6 * k, -0.6 * k, 0.5 * k, 0); x.fill(); } x.restore(); }
   for (const r of o.rocks) if (r.q > 0) { if (r.q < 1.02) { x.fillStyle = LINE; blobRock(x, r.x, r.y - 0.62, 0.78); x.fillStyle = '#9b91a8'; blobRock(x, r.x, r.y - 0.62, 0.68); x.fillStyle = '#c7bed0'; blobRock(x, r.x - 0.12, r.y - 0.78, 0.36); } }
   if (o.tail?.i >= 0) { const T = o.tail, a = 1 - T.u * 0.35; for (const w of [-1, 1]) { const X = o.x + w * (1.2 + (T.len - 1.2) * T.u); x.save(); x.translate(X, floor); x.scale(w, 1); for (const [k, c] of [[1.12, LINE], [1, '#2f8cff'], [0.62, '#c9ecff']]) { x.globalAlpha = a; x.fillStyle = c; x.beginPath(); x.moveTo(-2.2 * k, 0); x.quadraticCurveTo(-0.6, -0.5 * k, 0.1, -1.75 * k); x.quadraticCurveTo(1.15 * k, -0.95 * k, 0.55 * k, 0); x.fill(); } x.restore(); } x.globalAlpha = 1; }
-  if (o.zone?.on) { const Z = o.zone, d = Z.x0 < o.x ? -1 : 1, X0 = d > 0 ? Z.x0 : Z.x1, L = (Z.x1 - Z.x0) * Math.min(1, Z.on * 5), my = floor - 1.05; const l = []; for (let i = 0; i < 24; i++) { const q = ((i / 24 + t / 420) % 1), r = 0.42 + q * 0.7; if (q * (Z.x1 - Z.x0) <= L) l.push([X0 + d * q * (Z.x1 - Z.x0), my - 2.3 * (1 - q) ** 7 + Math.sin(i * 5 + t / 90) * 0.25, r, i * 77]); } fire(x, l, t); }
+  if (o.zone?.on) { const Z = o.zone, d = Z.x0 < o.x ? -1 : 1, X0 = d > 0 ? Z.x0 : Z.x1, L = (Z.x1 - Z.x0) * Math.min(1, Z.on * 5), my = floor - 1.05; const l = []; for (let i = 0; i < 24; i++) { const q = ((i / 24 + t / 420) % 1), n = o.mouth ? Math.max(0, 1 - (q * (Z.x1 - Z.x0)) / 3.2) : 0, r = (0.42 + q * 0.7) * (1 - n * 0.35); if (q * (Z.x1 - Z.x0) <= L) l.push([X0 + d * q * (Z.x1 - Z.x0), my + n * 0.78 - (o.mouth ? 0 : 2.3 * (1 - q) ** 7) + Math.sin(i * 5 + t / 90) * 0.25 * (1 - n), r, i * 77]); } if (o.mouth) for (let i = 0; i < 6; i++) { const q = (i / 6 + t / 300) % 1, e = q * q; l.push([o.x + d * (o.mouth[0] + q * 2), floor - o.mouth[1] + (o.mouth[1] - 1.1) * e, 0.26 + q * 0.42, i * 91]); } fire(x, l, t); }
 }
 function blobRock(x, X, Y, r) { x.beginPath(); [1, 0.86, 1.02, 0.9, 1, 0.84, 0.98].forEach((q, i) => { const a = (i / 7) * TAU; x.lineTo(X + Math.cos(a) * r * q, Y + Math.sin(a) * r * q); }); x.fill(); }

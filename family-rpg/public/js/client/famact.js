@@ -3,6 +3,7 @@
 //   ・敵と ボスは、サーバーの 札（いつ・どこから・どう 動く）と 時計だけで、どの 画面でも 同じ 時に 同じ 所に いる
 //   ・家族は、とどいた 点の 間を なめらかに つなぐ（少しだけ 前の ようす）
 //   ・送るのは 1秒 14回まで。1回に まとめる
+import { foeLook, bossArt, bossMouth } from '../shared/data/famact-dark.js'; // ★2・★3の 見た目
 import { levelOf, ARMS, FOES, BOSS, HEARTS, RED, DOWN, SEND_MS, SIDE_H, SIDE_BOSS_NAME, SPRING_V, ROCK, GOAL, CRUM, themeBase } from '../shared/data/famact.js';
 import { GAUGE, GUARD, PARRY, RUSH, SWEEP, SHOT, BEAM, STORM, DROP, COMBO, STOP, CHEER, moveOf, powerOf } from '../shared/data/famact-skills.js';
 import { jobSign, HUES } from '../shared/data/job-signs.js';
@@ -174,8 +175,8 @@ export class SideGame {
     for (const [id, t, x, v] of m.r) s.rocks.set(id, { t, x, v });
     if (m.b) this.bossIn(m.b, now);
     s.stage = this.stageOf(b.x);
-    for (const k of new Set(L.foes.map((f) => f.kind))) for (let i = 0; i < IDLE; i++) this.art.mon(FOES[k].art, i, FOES[k].tall, !i);
-    for (const f of [0, MF.wind, MF.hit, MF.hurt, MF.down, 1, 2, 3, 4, 5]) this.art.mon(BOSS.art, f, BOSS.tall, false);
+    for (const k of new Set(L.foes.map((f) => f.kind))) for (let i = 0; i < IDLE; i++) this.art.mon(foeLook(k, m.star).art, i, foeLook(k, m.star).tall, !i);
+    for (const f of [0, MF.wind, MF.hit, MF.hurt, MF.down, 1, 2, 3, 4, 5]) this.art.mon(bossArt(m.star), f, BOSS.tall, false);
     if (m.tries > 1 && old && old.tries !== m.tries) this.banner(`${m.tries}回目の挑戦！`, 2600, this.why && this.why !== s.my?.name ? `${this.why}が「もう一度」を選んだ` : L.stages[s.stage].name); else this.banner(L.stages[s.stage].name, 2600, m.ph === 'play' ? L.stages[s.stage].sub : '');
     this.why = null;
     this.music();
@@ -692,7 +693,7 @@ export class SideGame {
     if (sw < 1 && !o.A.fly) slash(x, o.arm, X, Y, o.face, 0.16 + sw * 1.1, o.sw.n % 2);
   }
   drawFoe(x, f, t, now, cx, vw) {
-    const K = FOES[f.kind];
+    const K = foeLook(f.kind, this.st.star);
     if (f.dead) { const u = (now - f.dead) / 420; if (u < 1 && f.die) { const c = this.art.mon(K.art, MF.hurt, K.tall); if (c) putMon(x, c, f.die.x + f.die.d * u * 3.2, f.die.y - Math.sin(u * 2.4) * 1.6, f.die.d, { rot: f.die.d * u * 7, a: 1 - u, sx: 1 - u * 0.4, sy: 1 - u * 0.4, white: u < 0.2 ? this.art.white(c) : null }); } return; }
     const p = foePos(f.kind, f.seg, t), X = p.x + f.ox, Y = p.y + f.oy; if (X < cx - 2 || X > cx + vw + 2) return;
     const hitU = (now - f.flash) / 240, i = hitU < 1 ? MF.hurt : Math.floor(now / 130 + f.id) % IDLE, c = this.art.mon(K.art, i, K.tall);
@@ -706,9 +707,10 @@ export class SideGame {
     const s = this.st, B = s.boss; this.bo = null;
     if (!B) return;
     const o = this.bo = bossAt(B.seg, t), hitU = (now - B.flash) / 200, rest = B.seg.m === 'rest';
+    o.mouth = bossMouth(s.star);
     if (s.cues?.length && s.cueT === B.seg.t) { const u = t - B.seg.t; while (s.cues.length && u >= s.cues[0][0]) { const c = s.cues.shift(); this.snd(c[1]); s.shake = Math.max(s.shake, c[2]); if (c[1] === 'boom') { s.fx.dust(o.x - 1.4, B.seg.y, 1, 5); s.fx.dust(o.x + 1.4, B.seg.y, -1, 5); } } }
     if (s.ph === 'boss') { o.y0 = B.seg.y; const u = t - B.seg.t; if (B.seg.m === 'stomp' && u < BOSS.stomp.wind + BOSS.stomp.air) o.land = { x: B.seg.to, k: cl(u / (BOSS.stomp.wind + BOSS.stomp.air)) }; bossMarks(x, { ...o, y: B.seg.y }, now); }
-    const f = o.pose === 'down' ? MF.down : o.pose === 'wind' ? MF.wind : o.pose === 'hit' ? MF.hit : o.pose === 'air' ? MF.wind : Math.floor(now / 170) % IDLE, c = this.art.mon(BOSS.art, f, BOSS.tall);
+    const f = o.pose === 'down' ? MF.down : o.pose === 'wind' ? MF.wind : o.pose === 'hit' ? MF.hit : o.pose === 'air' ? MF.wind : Math.floor(now / 170) % IDLE, c = this.art.mon(bossArt(s.star), f, BOSS.tall);
     if (o.pose !== 'down' || now - (s.winAt || now) < 3900) shadow(x, o.x, B.seg.y - 0.02, 2.4 - Math.min(1, (B.seg.y - o.y) / 6));
     if (!c) return;
     let sx = 1, sy = 1, a = 1, X = o.x; if (o.pose === 'wind') { X += Math.sin(now / 22) * 0.07 * o.k; sy = 1 - 0.13 * o.k; sx = 1 + 0.09 * o.k; } else if (o.pose === 'air') { sy = 1.07; sx = 0.95; } else if (B.seg.m === 'stomp' && o.pose === 'hit') { const e = Math.sin(o.k * Math.PI) * 0.2; sy = 1 - e; sx = 1 + e; }
