@@ -10,6 +10,13 @@ import { FAMILY_DUNGEON_OPEN, fdOf, starsOf } from './family-dungeon.js';
 import { PART5_C16A_OPEN } from '../maps/c16a-flags.js';
 
 export const NEWS = [
+  // レースの コントローラー（client/race-ui.js）
+  ...(FAMILY_DUNGEON_OPEN && fdOf('race').ready ? [{
+      id: 'race-pad',
+      date: '2026-12-26',
+      title: 'レースをコントローラーで',
+      text: 'わいわいの門のレースで、遊び方・コース・乗り物を、コントローラーで選べるようになりました。\n十字キーか左スティックで選び、Aで決めて、Bで戻ります。今選んでいる所は、白とオレンジの枠で分かります。\n走る時は、左右で曲がり、Bでブレーキ、Aで技です。',
+  }] : []),
   // 家族ダンジョンの 練習（1人でも。world/fd-practice.js）
   ...(FAMILY_DUNGEON_OPEN ? [{
       id: 'fd-practice',

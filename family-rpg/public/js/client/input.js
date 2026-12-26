@@ -101,11 +101,13 @@ export class Input {
   get busy() { return this.stack.length > 0; }
 
   // hot: どの まどが 出ていても 先に うけとる（第35回: 戦いの SELECT・M。battle-pad.js）。true を かえすと そこで おわり
+  // hotDirs: まどの ない 画面（レースの えらぶ 画面 など）でも、コントローラーの 十字キー・左スティックを hot へ とどけるか（関数。まどと 同じ くりかえし）
   // 第106回: via … どこから 来たか（'pad' コントローラー・'key' キーボード・'touch' 画面の ボタン）。
   //   まどは this.via を 見て、コントローラーの 時だけ 新しい 操作に する（ListMenu の nav。docs/plan-r106-pad.md）
   emit(action, repeat = false, via = this.padTick ? 'pad' : 'key') {
     this.via = via;
     if (!repeat && this.hot?.(action)) return;
+    if (repeat && this.padTick && this.hotDirs?.() && this.hot?.(action)) return;
     const top = this.stack[this.stack.length - 1];
     if (top) {
       top.onNav?.(action, repeat);
@@ -433,7 +435,7 @@ export class Input {
         this.emit(rdir, true);
       }
     } else rs.dir = null;
-    if (this.busy) {
+    if (this.busy || this.hotDirs?.()) {
       const dir = Math.abs(x) > Math.abs(y) ? (x > 0.5 ? 'right' : x < -0.5 ? 'left' : null) : (y > 0.5 ? 'down' : y < -0.5 ? 'up' : null);
       if (dir) {
         const r = this.pad.repeat;

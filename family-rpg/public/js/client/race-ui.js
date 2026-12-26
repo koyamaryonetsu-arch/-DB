@@ -24,6 +24,7 @@ const CSS = `
 #race .seg .sp0{flex:1}#race .ru .go{background:linear-gradient(#f0b040,#c0701c);border-color:#ffe6a0;font-weight:bold;min-width:7.5em;text-align:center;text-shadow:0 1px 2px #502800}#race .ru .go[disabled]{filter:grayscale(1);opacity:.6}
 #race .grid{flex:1.5;display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:minmax(104px,1fr);gap:6px;overflow-y:auto;overscroll-behavior:contain;min-height:0;touch-action:pan-y;-webkit-overflow-scrolling:touch}#race .grid .c{flex-direction:column;align-items:center;justify-content:flex-end;padding-bottom:.25em}#race .grid canvas,#race .info canvas{flex:1;min-height:0;width:92%;object-fit:contain;padding:4px;box-sizing:border-box}#race .grid .nn{font-size:.8em;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
 #race .info{flex:1;flex-direction:column;padding:.6em .9em;gap:.3em}#race .br{display:flex;align-items:center;gap:.6em;font-size:.88em}#race .br span{width:3.2em}#race .br i{flex:1;display:flex;gap:3px}#race .br u{flex:1;height:.6em;background:rgba(255,255,255,.16);transform:skewX(-20deg)}#race .br u.on{background:linear-gradient(#ffe69a,#f0a030)}
+#race .pad-focus{outline:3px solid #fff!important;outline-offset:-1px!important;box-shadow:0 0 0 5px #ff9d2e,0 0 18px 4px rgba(255,190,80,.9)!important;z-index:2}#race .grid .pad-focus{outline-offset:-3px!important;box-shadow:inset 0 0 0 6px #ff9d2e!important}#race .ph{color:#ffe07a;text-align:center;line-height:1.2}
 #race .who{display:flex;gap:6px;font-size:.84em;flex-wrap:wrap}#race .who span{padding:.3em .7em;border-radius:6px;background:rgba(14,10,32,.8);border-left:4px solid var(--k)}#race .who .ok{color:#ffe07a}
 #race .tb{flex:1;min-height:0;display:flex;flex-direction:column;gap:4px;overflow-y:auto;max-width:640px;width:100%;margin:0 auto}#race .tb div{flex:1;max-height:42px;min-height:26px;display:grid;grid-template-columns:2.6em 1fr 6em 4em 4.4em;align-items:center;background:rgba(14,10,32,.8);border-left:5px solid var(--k);padding:0 .7em;font-variant-numeric:tabular-nums}#race .tb div.me{background:rgba(96,74,24,.86)}#race .tb b{font-size:1.15em;font-style:italic}#race .tb .p{text-align:right}#race .tb .t{color:#ffe07a;font-weight:bold;text-align:right}
 #race .hd{text-align:center;font-size:1.7em;font-weight:900;font-style:italic;letter-spacing:.06em;color:#ffd25a;text-shadow:0 2px 0 #120e24,0 0 8px #120e24}#race .hd span{display:inline-block;white-space:nowrap;line-height:1.25}#race .hd.lose{color:#c8d0e8}#race .nw{text-align:center;color:#9ff0c0;font-weight:bold}
@@ -40,12 +41,12 @@ const tms = (ms) => (ms ? `${Math.floor(ms / 60000)}:${((ms % 60000) / 1000).toF
 const HELP = [['左右', 'アクセルは自動。曲がる方を押す'], ['ブレーキ', '曲がり角の前で速さを落とす'], ['ドリフト', '曲がりながらブレーキ。抜けると加速'], ['技', '青い結晶でたまる。満タンで使える']];
 const POS = [0, 330, 190, 230, 150, 130];
 export class RaceUi {
-  constructor(root, g) { this.g = g; this.root = root; this.css = el('style'); this.css.textContent = CSS; this.box = el('div', 'ru'); this.askBox = el('div', 'ask', '広間へ帰る？<br><small>（家族は、続きを遊べる）</small><br>'); this.askBox.hidden = true; const no = el('button', '', '続ける'), yes = el('button', '', '帰る'); no.onclick = () => { this.askBox.hidden = true; }; yes.onclick = () => { this.askBox.hidden = true; g.ev(['q']); g.send(true); }; this.askBox.append(no, yes); root.append(this.css, this.box, this.askBox); this.step = 'mode'; this.th = new Map(); }
+  constructor(root, g) { this.g = g; this.root = root; this.css = el('style'); this.css.textContent = CSS; this.box = el('div', 'ru'); this.askBox = el('div', 'ask', '広間へ帰る？<br><small>（家族は、続きを遊べる）</small><br>'); this.askBox.hidden = true; const no = el('button', '', '続ける'), yes = el('button', '', '帰る'); this.askB = [no, yes]; no.onclick = () => { this.askBox.hidden = true; }; yes.onclick = () => { this.askBox.hidden = true; g.ev(['q']); g.send(true); }; this.askBox.append(no, yes); root.append(this.css, this.box, this.askBox); this.step = 'mode'; this.th = new Map(); this.btns = []; this.cards = []; this.f = null; this.ring = !!g.game.input.pad?.on; this.off = () => { if (this.ring) { this.ring = false; this.mark(); } }; root.addEventListener('pointerdown', this.off, true); }
   close() {}
   ask() {
     const s = this.g.st, alone = s && [...s.ps.values()].filter((o) => !o.cpu).length < 2;
     this.askBox.firstChild.textContent = s?.won && alone ? 'レースを終わる？' : '広間へ帰る？'; this.askBox.querySelector('small').innerHTML = s?.won ? (alone ? '（勝った分の宝箱の部屋へ進む）' : '勝った分の宝箱を、まだ開けていない。<br>（家族が中にいる間は、扉からもどれる）') : alone ? '' : '（家族は、続きを遊べる）';
-    this.askBox.hidden = !this.askBox.hidden;
+    this.askBox.hidden = !this.askBox.hidden; this.askI = 1; this.still = true; this.mark();
   }
   // えらぶ 間に うしろで ながれる 道
   early(s) { return !!s.r && this.g.srv() < s.t0 - 3000; }
@@ -58,15 +59,20 @@ export class RaceUi {
   }
   card(cls, cv, html, fn) { const b = el('button', `c ${cls}`); if (cv) b.append(cv); b.append(el('div', 'tt', html)); if (fn) b.addEventListener('click', fn); return b; }
   show(g) {
-    const s = g.st, key = s.ph === 'menu' ? `menu${this.step}` : s.ph + s.seq; if (this.box.dataset.k !== key) { this.sel = 0; this.pickRide = null; this.top0 = 0; } this.box.dataset.k = key;
-    this.box.hidden = s.ph === 'race' && !this.early(s); if (s.ph === 'race' && !this.box.hidden) { this.box.style.background = 'none'; this.box.textContent = ''; this.bar = null; this.acts = []; this.cards = []; this.load(s); return; } this.bar = null; const gr = this.box.querySelector('.grid'); if (gr) this.top0 = gr.scrollTop; this.box.style.background = s.ph === 'load' ? 'none' : ''; this.box.textContent = ''; this.acts = []; this.cards = [];
+    const s = g.st, key = s.ph === 'menu' ? `menu${this.step}` : s.ph + s.seq; if (this.box.dataset.k !== key) { this.sel = 0; this.pickRide = null; this.top0 = 0; this.f = null; this.still = true; this.at0 = performance.now(); } const fresh = this.box.dataset.k !== key; this.box.dataset.k = key; this.btns = [];
+    if (s.ph === 'menu' && s.host === s.me && this.wantO && performance.now() - this.wantO.at < 1500) s.opt = this.wantO.o; // 早く 動かした 時、おくれて 来た 前の 答えで もどらない
+    this.box.hidden = s.ph === 'race' && !this.early(s); if (s.ph === 'race' && !this.box.hidden) { this.box.style.background = 'none'; this.box.textContent = ''; this.bar = null; this.cards = []; this.load(s); return; } this.bar = null; const gr = this.box.querySelector('.grid'); if (gr) this.top0 = gr.scrollTop; this.box.style.background = s.ph === 'load' ? 'none' : ''; this.box.textContent = ''; this.cards = [];
     if (s.ph === 'menu') (this.step === 'mode' || s.host !== s.me ? this.mode : this.course).call(this, s); else if (s.ph === 'ride') this.ride(s); else if (s.ph === 'load') this.load(s); else if (s.ph === 'result') this.result(s);
-    this.mark();
+    const go = this.btns.findIndex((b) => b.classList.contains('go')), c = this.cards[this.f?.i];
+    if (!this.f) this.f = this.cards.length ? { g: 'c', i: this.sel } : { g: 'b', i: Math.max(0, go) }; else if (this.f.g === 'c' && !c?.classList.contains('off')) this.f.i = this.sel;
+    if (this.g.game.input.pad?.on && this.btns.length) this.box.append(el('div', 'mm ph', 'コントローラー：Aで決める・Bで戻る・STARTでやめる'));
+    if (s.ph === 'ride') this.grid.scrollTop = this.top0 || 0; // 下の ボタンまで ならんで、高さが きまってから
+    this.mark(); if (fresh && this.ring) this.cards[this.sel]?.scrollIntoView?.({ block: 'nearest' });
   }
   H(t, sm) { this.box.append(el('h2', '', `${t}<small>${esc(sm)}</small>`)); }
-  opt(o) { const g = this.g; g.st.opt = { ...g.st.opt, ...o }; g.ev(['o', g.st.opt]); g.send(true); g.snd('cursor'); this.show(g); }
+  opt(o) { const g = this.g; g.st.opt = { ...g.st.opt, ...o }; this.wantO = { o: g.st.opt, at: performance.now() }; g.ev(['o', g.st.opt]); g.send(true); g.snd('cursor'); this.show(g); }
   seg() { const d = el('div', 'seg'); this.box.append(d); return d; }
-  btn(p, t, fn, cls = '') { const b = el('button', cls, t); b.addEventListener('click', fn); p.append(b); return b; }
+  btn(p, t, fn, cls = '') { const b = el('button', cls, t); b.addEventListener('click', fn); p.append(b); this.btns.push(b); return b; }
   mode(s) {
     const host = s.host === s.me, o = s.opt, H = s.ps.get(s.host);
     this.H('レース', host ? '遊び方を選ぶ' : `${H?.name || ''}が選んでいます　${o.mode === 'boss' ? 'ボスを抜く' : `家族で競う・${o.races}レース`}　${'★'.repeat(o.star)} ${COURSES[o.star - 1].name}`);
@@ -83,14 +89,14 @@ export class RaceUi {
   }
   go() { const g = this.g; this.step = 'mode'; g.ev(['go']); g.send(true); g.snd('confirm'); }
   ride(s) {
-    const L = s.rides, my = s.my, cur = L.find((r) => r.id === my.ride) || L[0], ty = TYPES[typeOf(cur.id)], S = jobSign(my.job); this.H('乗り物を選ぶ', L[0].loan ? '馬車を借りて出場' : `持っている乗り物　${L.length}`); const g = el('div', 'grow pick'), gr = el('div', 'grid'); this.stills = [];
+    const L = s.rides, my = s.my; if (this.wantR && !my.ok && performance.now() - this.wantR.at < 1500) my.ride = this.wantR.id; const cur = L.find((r) => r.id === my.ride) || L[0], ty = TYPES[typeOf(cur.id)], S = jobSign(my.job); this.H('乗り物を選ぶ', L[0].loan ? '馬車を借りて出場' : `持っている乗り物　${L.length}`); const g = el('div', 'grow pick'), gr = el('div', 'grid'); this.stills = [];
     L.forEach((r, i) => { const c = el('canvas'), b = el('button', `c${r.id === cur.id ? ' sel' : ''}`); b.append(c, el('div', 'nn', esc(r.name))); b.addEventListener('click', () => this.take(r.id)); gr.append(b); this.cards.push(b); this.stills.push([c, r.id, b]); if (r.id === cur.id) this.sel = i; });
     const info = el('div', 'c info'), big = el('canvas'); info.append(big, el('div', 'nn', esc(cur.name)), el('div', 'mm', `${ty.name}・${ty.line}`)); this.stills.unshift([big, cur.id, null]);
     for (const [l, k] of [['速さ', 'v'], ['加速', 'a'], ['曲がり', 't'], ['重さ', 'w']]) info.append(el('div', 'br', `<span>${l}</span><i>${[1, 2, 3, 4, 5].map((j) => `<u class="${j <= ty[k] ? 'on' : ''}"></u>`).join('')}</i>`));
-    info.append(el('div', 'mm', `<b style="color:${HUES[S.hue][1]}">技　${esc(S.name)}</b><br>${RACE_FORMS[S.form].line}`)); g.append(gr, info); this.box.append(g); gr.scrollTop = this.top0 || 0; this.grid = gr;
-    const d = this.seg(), w = el('div', 'who', [...s.ps.values()].filter((o) => !o.cpu).map((o) => `<span class="${o.ok ? 'ok' : ''}" style="--k:${colorOf(o)}">${esc(o.name)}　${o.ok ? '決定' : '選択中'}</span>`).join('')); d.append(w, el('span', 'sp0')); this.bar = el('span', 'mm'); d.append(this.bar); if (s.host === s.me && !my.ok) this.btn(d, '戻る', () => { this.g.ev(['back']); this.g.send(true); }); const b = this.btn(d, my.ok ? '家族を待っています' : 'これで走る', () => this.ok(), 'go'); b.disabled = !!my.ok;
+    info.append(el('div', 'mm', `<b style="color:${HUES[S.hue][1]}">技　${esc(S.name)}</b><br>${RACE_FORMS[S.form].line}`)); g.append(gr, info); this.box.append(g); this.grid = gr;
+    const d = this.seg(), w = el('div', 'who', [...s.ps.values()].filter((o) => !o.cpu).map((o) => `<span class="${o.ok ? 'ok' : ''}" style="--k:${colorOf(o)}">${esc(o.name)}　${o.ok ? '決定' : '選択中'}</span>`).join('')); d.append(w, el('span', 'sp0')); this.bar = el('span', 'mm'); d.append(this.bar); this.back = null; if (s.host === s.me && !my.ok) this.back = this.btn(d, '戻る', () => { this.g.ev(['back']); this.g.send(true); }); const b = this.btn(d, my.ok ? '家族を待っています' : 'これで走る', () => this.ok(), 'go'); b.disabled = !!my.ok;
   }
-  take(id) { const g = this.g, s = g.st; if (s.my.ok) return; if (s.my.ride === id) { this.ok(); return; } s.my.ride = id; g.ev(['r', id]); g.send(true); g.snd('cursor'); this.show(g); }
+  take(id) { const g = this.g, s = g.st; if (s.my.ok) return; if (s.my.ride === id) { this.ok(); return; } s.my.ride = id; this.wantR = { id, at: performance.now() }; g.ev(['r', id]); g.send(true); g.snd('cursor'); this.show(g); }
   ok() { const g = this.g; if (g.st.my.ok) return; g.st.my.ok = 1; g.ev(['ok']); g.send(true); g.snd('confirm'); this.show(g); }
   // スタート前の 札: コースの 名前と 操作（カウントの 前まで 出す）
   load(s) { const [star, flip] = s.plan[s.no], c = COURSES[star - 1]; this.box.append(el('div', 'ld', `${s.plan.length > 1 ? `<b>${s.no + 1} / ${s.plan.length} レース目</b><br>` : ''}<span class="ss">${'★'.repeat(star)}</span> <b style="font-size:1.4em">${c.name}</b>${flip ? '（逆向き）' : ''}<br><span class="mm">${s.opt.mode === 'boss' ? `${c.boss}を追い抜け` : c.sub}</span><ul>${HELP.map(([k, t]) => `<li><b>${k}</b>${t}</li>`).join('')}</ul>`)); }
@@ -100,22 +106,42 @@ export class RaceUi {
     const hd = (...t) => { const d = el('div', `hd${R.win ? '' : ' lose'}`, `<span>${t.join(innerHeight > innerWidth ? '<br>' : '')}</span>`); this.box.append(d); const w = Math.max(160, d.clientWidth - (innerHeight > innerWidth ? 148 : 170)), n = d.firstChild.offsetWidth; if (n > w) d.style.fontSize = `${Math.floor((parseFloat(getComputedStyle(d).fontSize) * w) / n)}px`; }; hd(...(boss ? (R.win ? [`${name(R.by)}が、`, `${COURSES[R.star - 1].boss}を抜いた！`] : [`${COURSES[R.star - 1].boss}に`, '逃げ切られた…']) : [last && s.plan.length > 1 ? `優勝　${name(sorted[0][0])}` : `1位　${name(R.l[0][0])}`]));
     if (s.prac) this.box.append(el('div', 'nw', '<b>練習　おわり</b>　<span style="color:#cfd6ea">記録とごほうびはなし</span>')); else if (R.news.includes(s.me)) this.box.append(el('div', 'nw', `${'★'.repeat(R.star + 1)}「${COURSES[R.star].name}」が開いた！`)); else if (!boss && !R.win) this.box.append(el('div', 'nw', `<span style="color:#cfd6ea">家族のだれかが1位になると、次のコースが開く</span>`));
     const tb = el('div', 'tb'); sorted.forEach(([i, done, pts, add], k) => { const o = s.ps.get(i); if (!o) return; tb.append(el('div', i === s.me ? 'me' : '', `<b>${k + 1}</b><span>${name(i)}${i === s.me && R.rec[i] ? '　<span class="bb">新記録！</span>' : ''}</span><span class="p">${tms(done)}</span><span class="p">${boss || s.plan.length < 2 ? '' : `+${add}`}</span><span class="t">${boss || s.plan.length < 2 ? '' : `${pts}点`}</span>`)); tb.lastChild.style.setProperty('--k', colorOf(o)); }); this.box.append(tb);
-    const d = this.seg(); this.bar = el('span', 'mm'); d.append(this.bar, el('span', 'sp0')); if (s.host !== s.me) { d.append(el('span', 'mm', `${name(s.host)}を待っています`)); return; } const ev = (e) => () => { this.g.ev([e]); this.g.send(true); this.g.snd('confirm'); }; if (R.more) this.acts.push(this.btn(d, '次のレースへ', ev('N'), 'go')); else { this.btn(d, 'もう一度', ev('M')); this.acts.push(this.btn(d, !s.prac && (s.won || R.win) ? '広間へ（宝箱）' : '広間へ', ev('E'), 'go')); }
+    const d = this.seg(); this.bar = el('span', 'mm'); d.append(this.bar, el('span', 'sp0')); if (s.host !== s.me) { d.append(el('span', 'mm', `${name(s.host)}を待っています`)); return; } const ev = (e) => () => { this.g.ev([e]); this.g.send(true); this.g.snd('confirm'); }; if (R.more) this.btn(d, '次のレースへ', ev('N'), 'go'); else { this.btn(d, 'もう一度', ev('M')); this.btn(d, !s.prac && (s.won || R.win) ? '広間へ（宝箱）' : '広間へ', ev('E'), 'go'); }
   }
   // ───── キーボード・ゲームパッド ─────
-  mark() { this.cards.forEach((b, i) => b.classList.toggle('sel', i === this.sel)); }
+  //   ring … 今 どこに いるかの わく（コントローラーか キーボードを 使った 時だけ。さわると 消える）。f … わくの 所（c 札・b 下の ボタン）
+  //   はしでは 止まる（ボタンの ならぶ ほかの 画面 ui/padnav.js と 同じ）。札へ うごくと それを えらぶ。開いて いない 札は、わくだけ のる（決めると「ブッ」）
+  navs() { const p = this.g.st?.ph; return !this.askBox.hidden || p === 'menu' || p === 'ride' || p === 'result'; }
+  mark() {
+    const f = this.f, wait = this.g.st?.ph === 'ride' && this.g.st.my?.ok, on = this.ring && this.askBox.hidden && !wait;
+    this.cards.forEach((b, i) => { b.classList.toggle('sel', i === this.sel); b.classList.toggle('pad-focus', on && f?.g === 'c' && f.i === i); });
+    this.btns.forEach((b, i) => b.classList.toggle('pad-focus', on && f?.g === 'b' && f.i === i)); this.askB.forEach((b, i) => b.classList.toggle('pad-focus', this.ring && i === this.askI));
+  }
+  cols() { const p = innerHeight > innerWidth, s = this.g.st; return s.ph === 'ride' ? (p ? 3 : 4) : p ? 1 : this.cards.length; }
+  move(a) {
+    const s = this.g.st, f = this.f, n = this.cards.length, m = this.btns.length, d = a === 'left' || a === 'up' ? -1 : 1, side = a === 'left' || a === 'right'; if (!f || (s.ph === 'ride' && s.my.ok)) return;
+    let g = f.g, i = f.i;
+    if (g === 'b') { if (side) i = Math.max(0, Math.min(m - 1, i + d)); else if (a === 'up' && n) { g = 'c'; i = this.sel; } }
+    else if (side) i = Math.max(0, Math.min(n - 1, i + d));
+    else { const c = this.cols(), t = i + d * c; if (t >= 0 && t < n) i = t; else if (d > 0 && Math.floor(i / c) < Math.floor((n - 1) / c)) i = n - 1; else if (d > 0 && m) { g = 'b'; const go = this.btns.findIndex((b) => b.classList.contains('go')); i = go >= 0 ? go : Math.max(0, this.btns.findIndex((b) => b.classList.contains('sel'))); } }
+    if (g === f.g && i === f.i) return;
+    this.f = { g, i };
+    if (g === 'c' && i !== this.sel && !this.cards[i].classList.contains('off')) { if (s.ph === 'ride') this.take(s.rides[i].id); else this.opt(this.step === 'course' ? { star: i + 1 } : { mode: i ? 'boss' : 'family' }); } else { this.g.snd('cursor'); this.mark(); }
+    if (g === 'c') this.cards[i]?.scrollIntoView?.({ block: 'nearest' });
+  }
   key(a) {
-    if (!this.askBox.hidden) { if (a === 'a') this.askBox.lastChild.click(); else if (a === 'b' || a === 'menu') this.askBox.hidden = true; return true; }
-    const s = this.g.st; if (!s || s.ph === 'race' || s.ph === 'load') return false;
-    const n = this.cards.length, cols = s.ph === 'ride' ? (innerHeight > innerWidth ? 3 : 4) : 1, step = { left: -1, right: 1, up: -cols, down: cols }[a];
-    if (step && n) { const i = Math.max(0, Math.min(n - 1, this.sel + step)); if (i === this.sel) return true; this.sel = i; if (s.ph === 'ride') { this.take(s.rides[i].id); this.cards[i]?.scrollIntoView?.({ block: 'nearest' }); } else if (this.step === 'course') { if (i < s.top) this.opt({ star: i + 1 }); else this.sel = s.top - 1; } else this.opt({ mode: i ? 'boss' : 'family' }); return true; }
-    if (a === 'a') { if (this.acts.length) this.acts[0].click(); else if (s.ph === 'ride') this.ok(); else this.cards[this.sel]?.click(); return true; }
-    if (a === 'b') { if (s.ph === 'menu' && this.step === 'course') { this.step = 'mode'; this.show(this.g); } else this.ask(); return true; }
-    if (a === 'menu' || a === 'start') { this.ask(); return true; }
+    const s = this.g.st, I = this.g.game.input, dir = ['left', 'right', 'up', 'down'].includes(a), ask = !this.askBox.hidden; if (!this.ring) { this.ring = true; this.mark(); }
+    if (dir && this.still && I.via === 'pad') return ask || this.navs(); // 前の 画面から たおした ままの スティックでは 動かない
+    if (ask) { if (a === 'a') this.askB[this.askI].click(); else if (a === 'b' || a === 'menu' || a === 'start') this.askBox.hidden = true; else if (dir) { this.askI = a === 'left' || a === 'up' ? 0 : 1; this.g.snd('cursor'); } this.mark(); return true; }
+    if (!s || s.ph === 'race' || s.ph === 'load') return false;
+    if (dir) this.move(a);
+    else if (a === 'a') { if (s.ph === 'result' && performance.now() - this.at0 < 650) return true; if (this.f?.g === 'b') this.btns[this.f.i]?.click(); else if (s.ph === 'ride') this.ok(); else this.cards[this.f?.i]?.click(); } // 走って いた 時の 連打では きめない
+    else if (a === 'b') { if (s.ph === 'menu' && this.step === 'course') { this.step = 'mode'; this.show(this.g); } else if (s.ph === 'ride' && this.back) this.back.click(); else this.ask(); }
+    else if (a === 'menu' || a === 'start') this.ask();
     return true;
   }
   update(g, now) {
-    const s = g.st; if (s.ph === 'race' && !this.box.hidden && !this.early(s)) this.box.hidden = true;
+    const s = g.st, P = g.game.input.pad; if (this.still && !P?.dir?.x && !P?.dir?.y) this.still = false; if (!!P?.on !== !!this.padOn) { this.padOn = !!P?.on; this.ring = this.padOn; if (this.navs() && s.ph !== 'race') this.show(g); this.mark(); } if (s.ph === 'race' && !this.box.hidden && !this.early(s)) this.box.hidden = true;
     if (this.bar && now - (this.at || 0) > 250) { this.at = now; const n = s.untilAt ? Math.max(0, Math.ceil((s.untilAt - now) / 1000)) : 0; this.bar.textContent = n && n < 30 ? `あと${n}秒で${s.ph === 'ride' ? '出発' : '次のレース'}` : ''; }
     if (s.ph === 'ride') for (const o of s.ps.values()) if (o.ok && !o.cpu) g.view.art.frames(o); // 決まった 人の 絵から 先に
     if (s.ph !== 'ride' || !this.stills?.length) return; let n = 0; // 乗り物の 絵: 見えて いる 分だけ、少しずつ
