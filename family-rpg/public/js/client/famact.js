@@ -20,7 +20,7 @@ import { gustAt, windOf, boltsAt, boltBox, biteAt0, softAt, skyAt, skyOn, bossSk
 import { seaBack, seaFront, rain, sockDraw, gustDraw, braceSign, boltMark, boltDraw, chestDraw, nebWarm, NEB_TALL, nebBack, nebFoam, nebFront, nebCues } from './render/famact-storm.js'; // ★4から
 import { ballDraw, ballEdge, skySign, diveDraw, flyLines, garWarm, garDraw, garCues, spearBack } from './render/famact-sky.js'; // ★5
 import { OVER_CSS, SideOver } from './famact-over.js';
-import { SideButtons, BTN_CSS } from './famact-buttons.js';
+import { SideButtons, BTN_CSS, clearY, nameAlpha } from './famact-buttons.js';
 
 const cl = (v, a = 0, b = 1) => (v < a ? a : v > b ? b : v);
 const FAR = 16, SAFE_MS = 1300, FLOAT_MS = 850, LAST_SLOW = 1050; // LAST_SLOW … 最後の 1人が たおれた 所を ゆっくり 見せる 時間
@@ -725,7 +725,7 @@ export class SideGame {
     if (T.storm) { for (const w of L.winds) if (w.x1 > cx - 1 && w.x0 < cx + vw + 1) gustDraw(x, w, gustAt(w, t), cx, cy, vw, vh, now); const g = s.wind?.g; s.slant = (s.slant || 0) + ((g?.on ? s.wind.w.d : 0) - (s.slant || 0)) * Math.min(1, dt / 160); rain(x, cx, cy, vw, vh, now, s.slant); if (g && !s.down && !s.float && s.ph !== 'win') braceSign(x, cl(b.x, cx + 1.4, cx + vw - 1.4), Math.max(cy + 2.2, b.y - 3), g, !!s.gd, now); }
     if (T.dragon) this.drawSky(x, cx, cy, vw, vh, now, t);
     if (T.dark) this.night(x, T, cx, cy, vw, vh, now, bombs);
-    if (!s.fin) this.names(x, now, cy); // ゴールの 文字に 重ならない ように
+    if (!s.fin) this.names(x, now, cx, cy); // ゴールの 文字に 重ならない ように
     for (const q of casts) if (near(q.x, 6)) { const F = q.K.form, w = (q.nw || 6) * 0.31 + 0.7, X = F === 'rush' ? (q.own ? b.x : q.o.x) : q.x; skillName(x, q, now - q.t, cl(X, cx + w, Math.max(cx + w, cx + vw - w)), Math.max(cy + 1.2, q.y - (F === 'shot' ? 4.7 : F === 'heal' || F === 'stop' || F === 'cheer' || q.K.skin === 'ship' || q.K.skin === 'train' ? 5 : 3.7))); }
     s.fx.draw(x, dt);
     this.top(x, now, dt); this.thin(now, cx, cy);
@@ -756,12 +756,12 @@ export class SideGame {
     this.dim = darkness(this.dim, x, T, cx, cy, vw, vh, l, L, now);
   }
   // 名前: 人や 魔物の 上に、重ならない ように つみ上げて 出す。自分は 三角の しるし
-  names(x, now, cy) {
+  names(x, now, cx, cy) {
     const s = this.st, put = [], free = (X, Y, w) => { for (let g = 0; g < 8; g++) { const q = put.find((p) => Math.abs(p.X - X) < (p.w + w) / 2 && Math.abs(p.Y - Y) < 0.52); if (!q) break; Y = q.Y - 0.54; } put.push({ X, Y, w }); return Y; };
     if (s.my && !s.down && !s.sks.some((q) => q.own)) youMark(x, s.my.x, free(s.my.x, Math.max(cy + 0.4, s.my.y - 2.12), 0.6), now, PCOL[s.me % 5]);
     const l = [...s.ps.values()].filter((o) => o !== s.my && o.buf.length && !o.away).sort((a, b) => b.y - a.y || a.i - b.i);
     x.font = `bold 20px ${words.font}`;
-    for (const o of l) { const w = (o.nw ||= x.measureText(o.name).width / 20) * 0.42 + 0.34, Y = free(o.x, Math.max(cy + 0.4, o.y - 2.12), w); x.fillStyle = 'rgba(26,18,44,0.62)'; x.beginPath(); x.roundRect?.(o.x - w / 2, Y - 0.27, w, 0.54, 0.27); x.fill(); words(x, o.name, o.x, Y + 0.01, 0.42, PCOL[o.i % 5]); }
+    for (const o of l) { const w = (o.nw ||= x.measureText(o.name).width / 20) * 0.42 + 0.34, Y = free(o.x, Math.max(cy + 0.4, o.y - 2.12), w); x.globalAlpha = nameAlpha(this.rows, (o.x - w / 2 - cx) * this.u, (Y - cy) * this.u); x.fillStyle = 'rgba(26,18,44,0.62)'; x.beginPath(); x.roundRect?.(o.x - w / 2, Y - 0.27, w, 0.54, 0.27); x.fill(); words(x, o.name, o.x, Y + 0.01, 0.42, PCOL[o.i % 5]); x.globalAlpha = 1; }
   }
   person(x, o, now, me) {
     const s = this.st, X = o.x, Y = o.y;
@@ -838,7 +838,8 @@ export class SideGame {
   top(x, now, dt) {
     const s = this.st, big = this.H > this.W ? 1 : cl(this.H / 540, 1, 1.7), r = this.r * big, W = this.W / big, H = this.H / big; x.setTransform(r, 0, 0, r, 0, 0); // PC の 大きな 画面では 字も 大きく
     const top = (this.safeT ??= parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--safe-t')) || 0) + 10;
-    let Y = top + 12; for (const o of [s.my, ...[...s.ps.values()].filter((q) => q !== s.my && !q.away)]) { if (!o) continue; const me = o === s.my, z = me ? 9 : 6, hp = me ? s.hp : o.hp; words(x, o.name, 12, Y, me ? 15 : 12, PCOL[o.i % 5], 'left'); x.font = `bold 20px ${words.font}`; const w = x.measureText(o.name).width * (me ? 15 : 12) / 20 + 24; const gap = Math.min(z * 2.5, (W - (me ? 96 : 20) - w) / o.max); for (let i = 0; i < o.max; i++) heart(x, w + i * gap + 4, Y, z * (me && i === hp && now - s.hurtT < 200 ? 1.4 : 1), i < hp); Y += me ? 25 : 19; }
+    let Y = top + 12, right = 0; for (const o of [s.my, ...[...s.ps.values()].filter((q) => q !== s.my && !q.away)]) { if (!o) continue; const me = o === s.my, z = me ? 9 : 6, hp = me ? s.hp : o.hp; words(x, o.name, 12, Y, me ? 15 : 12, PCOL[o.i % 5], 'left'); x.font = `bold 20px ${words.font}`; const w = x.measureText(o.name).width * (me ? 15 : 12) / 20 + 24; const gap = Math.min(z * 2.5, (W - (me ? 96 : 20) - w) / o.max); for (let i = 0; i < o.max; i++) heart(x, w + i * gap + 4, Y, z * (me && i === hp && now - s.hurtT < 200 ? 1.4 : 1), i < hp); right = Math.max(right, w + o.max * gap + 4); Y += me ? 25 : 19; }
+    this.rows = { w: right * big, h: (Y - 10) * big }; // ハートの 列の 大きさ（names で つかう）
     if (s.my && !this.game.input.touch) { const w = 92, full = s.gp >= GAUGE.max; words(x, '技', 20, Y + 2, 14, full ? '#ffe45c' : '#fff'); x.fillStyle = '#241a2e'; x.fillRect(34, Y - 5, w + 4, 13); x.fillStyle = '#4a4266'; x.fillRect(36, Y - 3, w, 9); x.fillStyle = full && Math.floor(now / 200) % 2 ? '#fff6b8' : '#ffb52e'; x.fillRect(36, Y - 3, (w * s.gp) / GAUGE.max, 9); words(x, full ? 'V：使える！' : 'V', 138, Y + 2, 12, full ? '#ffe45c' : '#fff', 'left'); Y += 22; } // PC は ボタンが ないので ここに ゲージ
     let by = Math.max(H * 0.2, Y + 40); // 知らせの 帯は、ハートと ボスの 体力の 下
     if (s.boss && (s.ph === 'boss' || (s.ph === 'win' && now - s.winAt < 2600))) { const B = s.boss, w = Math.min(420, W - 40), X = (W - w) / 2, low = H <= W && B.seg.w === 'gar', y = low ? H - (this.safeB ??= parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--safe-b')) || 0) - 34 : Math.max(H > W ? Y + 12 : 0, H > W ? top + 78 : top + 18); if (!low) by = Math.max(by, y + 66); B.show = B.show === undefined ? 0 : B.show + (B.hp - B.show) * Math.min(1, dt / 160); words(x, B.name, W / 2, y - 4, 15, '#ffd0c0'); x.fillStyle = '#241a2e'; x.fillRect(X - 3, y + 7, w + 6, 16); x.fillStyle = '#5a3344'; x.fillRect(X, y + 10, w, 10); x.fillStyle = '#ffe9a0'; x.fillRect(X, y + 10, w * cl(B.show / B.max), 10); x.fillStyle = B.hp > B.max / 2 ? '#ff6a4d' : '#ff3b6b'; x.fillRect(X, y + 10, w * cl(Math.min(B.hp, B.show) / B.max), 10); x.fillStyle = 'rgba(255,255,255,.35)'; x.fillRect(X, y + 10, w * cl(Math.min(B.hp, B.show) / B.max), 3); }
@@ -848,6 +849,6 @@ export class SideGame {
     const b = s.ban; if (b && !s.fin && now - b.at < b.ms) { const u = (now - b.at) / b.ms, e = u < 0.1 ? u * 10 : u > 0.88 ? (1 - u) / 0.12 : 1; x.globalAlpha = cl(e); x.fillStyle = 'rgba(20,14,40,.55)'; x.fillRect(0, by - 36, W, b.sub ? 86 : 66); words(x, b.t, W / 2 + (1 - Math.min(1, u * 9)) * 60, by - 4, Math.min(30, W / 12), '#ffe45c'); if (b.sub) words(x, b.sub, W / 2, by + 28, Math.min(17, W / 20), '#fff'); x.globalAlpha = 1; }
     if (s.ph === 'win') { const u = now - (s.winAt ??= now); if (u > 900 && (u < GOAL.wait || s.fin)) { const z = Math.min(1, (u - 900) / 260); words(x, s.fin ? (s.goal.got.size > 1 ? 'みんなでゴール！' : 'ゴール！') : '勝利！', W / 2, (s.fin ? Math.max(H * 0.19, H > W ? Y + 38 : 0) : H * 0.33), Math.min(56, W / (s.fin ? 9 : 7)) * (z < 1 ? 0.5 + z * 0.65 : 1), '#ffe45c'); const q = Math.round(s.ms / 1000); words(x, `タイム ${Math.floor(q / 60)}分${String(q % 60).padStart(2, '0')}秒`, W / 2, (s.fin ? Math.max(H * 0.19, H > W ? Y + 38 : 0) : H * 0.33) + (s.fin ? 40 : 52), Math.min(20, W / 18), '#fff'); for (let i = 0; i < 26; i++) { const a = (i * i * 37.7 + i * 91 + u * (0.05 + (i % 5) * 0.012)) % (H + 40); star(x, (i * i * 23.3 + i * 67) % W + Math.sin(u / 300 + i) * 14, a - 20, 6 + (i % 3) * 3, u / 300 + i, ['#ffe45c', '#ff8aa5', '#8fe0ff', '#a6f08a'][i % 4], 5, 0.45); } } }
     if (s.wipe) { const u = (now - s.wipe) / 420; if (u >= 1) s.wipe = null; else { x.fillStyle = '#120d24'; x.globalAlpha = 1 - u; x.fillRect(0, 0, W, H); x.globalAlpha = 1; } }
-    if (now - s.start < 12000 && s.stage === 0 && s.tries < 2) { const pc = !this.game.input.touch, i = Math.min(3, Math.floor((now - s.start) / 3000)), y = H * (H > W ? 0.72 : 0.62), l = ['人数が少ないほど、ハートが多い', ...(pc ? ['左右：動く　Z：攻撃　X：ジャンプ', 'C：防御　攻撃の直前に押すと、はじき返す', 'V：技　ゲージが満タンで使える'] : ['防御：前からの攻撃を受け止める', '攻撃の直前に防御を押すと、はじき返す', '技：ゲージが満タンになると使える'])][i]; words(x, l, W / 2, y, Math.min(16, W / 20), '#fff'); } // 遊び方（4枚が じゅん番に）
+    if (now - s.start < 12000 && s.stage === 0 && s.tries < 2) { const pc = !this.game.input.touch, i = Math.min(3, Math.floor((now - s.start) / 3000)), y = H * (H > W ? 0.72 : 0.62), l = ['人数が少ないほど、ハートが多い', ...(pc ? ['左右：動く　Z：攻撃　X：ジャンプ', 'C：防御　攻撃の直前に押すと、はじき返す', 'V：技　ゲージが満タンで使える'] : ['防御：前からの攻撃を受け止める', '攻撃の直前に防御を押すと、はじき返す', '技：ゲージが満タンになると使える'])][i], z = Math.min(16, W / 20); x.font = `bold 20px ${words.font}`; words(x, l, W / 2, pc ? y : clearY(this.btns.put, this.W, this.H, y * big, (x.measureText(l).width * z * big) / 20, z * 1.4 * big) / big, z, '#fff'); } // 遊び方（4枚が じゅん番に）
   }
 }

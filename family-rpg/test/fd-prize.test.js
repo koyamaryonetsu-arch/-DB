@@ -63,3 +63,28 @@ test('画面: ならべる 順・お知らせの 長さ', async () => {
   assert.deepEqual(l.map((e) => e.kind + e.mark), ['ridefirst', 'itemfirst', 'titlefirst', 'itembig', 'item', 'goldbig']); assert.equal(l.at(-1).name, '14,000G'); assert.equal(l[1].name, ITEMS.fdf_kurohat.name);
   const e = NEWS.find((n) => n.id === 'fd-prize'); assert.ok(e && e.title.length <= 14 && e.text.replace(/\n/g, '').length <= 170 && e.text.split('\n').length <= 4);
 });
+test('画面: 待って いる 間に ほかの 人で 始めたら、前の 人の 窓は 出ない（見た 事にも しない）。もとの 人・新しい 人の 分は 出る。出て いる 間に 新しい 分が 来ても 1つずつ', async () => {
+  const { fdPrizeMsg } = await import('../public/js/client/fd-prize.js'), doc = globalThis.document; globalThis.document = { getElementById: () => null, querySelector: () => null, body: { classList: { contains: () => false } } };
+  try {
+    const shown = [], sent = [], g = { state: 'field', input: { busy: false }, lastCharId: 'a', net: { send: (m) => sent.push(m) } }, nap = () => new Promise((r) => setTimeout(r, 1)), open = async (_, o) => { shown.push(`${o.who}:${o.k}`); return true; };
+    const me = (c) => ({ t: 'fdPrize', k: 'me', id: `f1:${c}`, row: { c, it: [] } }), all = { t: 'fdPrize', k: 'all', all: { id: 'f1', rows: [] } };
+    g.state = 'title'; const p = fdPrizeMsg(g, me('a'), nap, open); await fdPrizeMsg(g, all, nap, open); await nap(); g.lastCharId = 'b'; g.state = 'field'; await p; assert.deepEqual([shown, sent], [[], []], '前の 人の 分');
+    // 同じ 組に いた 2人目の 1枚（冒険の id は 同じ）は 出る
+    g.state = 'title'; g.lastCharId = 'a'; const q = fdPrizeMsg(g, all, nap, open); g.lastCharId = 'b'; await fdPrizeMsg(g, me('b'), nap, open); await fdPrizeMsg(g, all, nap, open); g.state = 'field'; await q; assert.deepEqual(shown, ['b:me', 'b:all']); assert.deepEqual(sent.map((m) => m.k), ['me', 'all']);
+    g.lastCharId = 'a'; await fdPrizeMsg(g, all, nap, open); assert.equal(shown.at(-1), 'a:all', 'もとの 人が もどった'); assert.equal(g.fdzOn, false);
+    // 窓が 出て いる 間に 人が かわった: 見た 事に しない
+    const n = sent.length; await fdPrizeMsg(g, all, nap, async () => { g.lastCharId = 'b'; return true; }); assert.equal(sent.length, n);
+  } finally { globalThis.document = doc; }
+});
+test('画面: 終わりの 部屋に 入ると、出るかも しれない 見た目装備の 絵を 先に たのむ（★4からの 帽子・自分が 次に もらう 物が 先）', async () => {
+  const { warmPrizes } = await import('../public/js/client/fd-prize.js'), { FD_LOOKS } = await import('../public/js/shared/data/items-fd.js'), asked = [], w = (l) => asked.push(l);
+  const one = warmPrizes({ me: { quests: { fdLook: 1 } } }, { star: '★' }, w); assert.equal(one[0], FD_LOOKS[1]); assert.deepEqual([...one].sort(), [...FD_LOOKS].sort()); assert.deepEqual(asked, [one]);
+  const five = warmPrizes({ me: {} }, { star: '★★★★★' }, w); assert.deepEqual(five.slice(0, 2), [FD_NIGHT_PRIZES[5], FD_LOOKS[0]]); assert.equal(new Set(five).size, five.length); assert.equal(warmPrizes({ me: { quests: { fdLook: 1023 } } }, null, w).length, FD_LOOKS.length);
+});
+test('とりで: はじめの 案内は 丸い ボタンに かくれない 高さへ・名前は ハートの 列の 所だけ うすく', async () => {
+  const { clearY, nameAlpha } = await import('../public/js/client/famact-buttons.js');
+  assert.equal(clearY([], 360, 800, 576, 340, 22), 576); assert.equal(clearY([{ x: 330, y: 700, r: 37 }], 360, 800, 576, 340, 22), 576, 'かからない 時は そのまま');
+  const put = [{ x: 315, y: 660, r: 39 }, { x: 230, y: 700, r: 39 }, { x: 318, y: 573, r: 37 }, { x: 228, y: 610, r: 33 }], y = clearY(put, 360, 800, 576, 340, 22); assert.ok(y < 576 && put.every((b) => Math.abs(b.y - y) >= 11 + b.r), String(y));
+  assert.equal(clearY(put.slice(2, 3), 360, 800, 576, 60, 22), 576, '細い 文は 横に ならぶ'); assert.equal(clearY([{ x: 180, y: 200, r: 40 }], 360, 800, 210, 340, 22), 210, '上の 列までは 上げない');
+  const box = { w: 150, h: 90 }; assert.deepEqual([nameAlpha(null, 0, 0), nameAlpha(box, 40, 60), nameAlpha(box, 200, 60), nameAlpha(box, 40, 160)], [1, 0.25, 1, 1]);
+});
