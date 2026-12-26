@@ -402,8 +402,10 @@ const wrapAfter = (id, prev, was, add) => (x) => {
 
 const at = (map, p) => ({ map, x: p.x, y: p.y }), up = (l) => [at(IRON, F.door), at(ROOM, R.back), ...l], deep = (l) => up([at(HALL, H.door), ...l]);
 export const CH17B_OBJECTIVE_TARGETS = {
-  [C17B_OBJ.go]: up([]), [C17B_OBJ.found]: up([at(HALL, H.stand)]), [C17B_OBJ.guess]: up([at(HALL, H.last)]), [C17B_OBJ.last]: deep([at(YARD, Y.slab)]), [C17B_OBJ.yard]: deep(Y.moons.map((q) => at(YARD, q))), [C17B_OBJ.voice]: deep([at(YARD, { x: Y.stand.x, y: Y.again.y })]),
-  [C17B_OBJ.calm]: [at(YARD, Y.south[1]), at(HALL, H.south[1]), at(ROOM, R.south[1]), at(IRON, F.doorIn)],
+  [C17B_OBJ.go]: up([{ ...at(HALL, { x: H.stand.x, y: H.scene.y }), need: C17B.start }]), // 戸の 向こうに 着いた 時は、すぐ 前の 場面の 線（なかった 時は、来た 戸を さして 行ったり 来たり した）
+  [C17B_OBJ.found]: up([at(HALL, H.stand)]), [C17B_OBJ.guess]: up([at(HALL, H.last)]), [C17B_OBJ.last]: deep([at(YARD, Y.slab)]), [C17B_OBJ.yard]: deep(Y.moons.map((q) => at(YARD, q))), [C17B_OBJ.voice]: deep([at(YARD, { x: Y.stand.x, y: Y.again.y })]),
+  // 走り出す 前に 切れた 人は、庭の 場面の 線へ（森の とびらを さすと、行っても 何も 起きない）。走り出したら 森へ
+  [C17B_OBJ.calm]: [...deep([at(YARD, { x: Y.stand.x, y: Y.again.y })]).map((q) => ({ ...q, unless: C17B.wake })), ...[at(YARD, Y.south[1]), at(HALL, H.south[1]), at(ROOM, R.south[1]), at(IRON, F.doorIn)].map((q) => ({ ...q, need: C17B.wake }))],
 };
 const T4 = (self, bold, kind, kid) => ({ self, bold, kind, kid });
 export const CH17B_OBJECTIVE_TALK = {
