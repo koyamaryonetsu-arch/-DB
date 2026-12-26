@@ -104,7 +104,6 @@ export const MON_FINE = {
   ...D1BOSS, // 第139回 第1部・第2部の ボス
   ...D1C, // 第139回 のこりの 魔物
 };
-export const sideFine = (art) => MON_FINE[art] || SIDE_DARK[art];
 export const hasMonFine = (art) => Object.hasOwn(MON_FINE, art);
 
 export const IDLE = 6; // 立つ 1まわり
@@ -129,6 +128,7 @@ export function monState(f, kind = 'dash') {
 }
 
 // 絵の わく（ドット）: 今の 絵は まわりに 1ドットの よはく
+export const sideFine = (art) => MON_FINE[art] || SIDE_DARK[art];
 export function monBox(art) {
   const A = sideFine(art), [px, pt] = A.pad || [0, 0], [w, h] = A.size, u = A.u || 2;
   const W = Math.round((w + 2 + px * 2) * u / 2) * 2, H = Math.round((h + 2 + pt) * u);
