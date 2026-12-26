@@ -1,7 +1,8 @@
 // 横から見る 冒険（client/famact.js）の ★4・★5 の ボスの こまかい 絵。mon-fine.js の paintMon・monBox から 読む（図鑑・戦いには 出ない）
 //   kairyu … 嵐の海竜 ネブラス。コマ 0 口を ひらく（ほえる・かみつく・なぎはらう）・1 口を とじる（頭が 橋に 乗って いる）・2 目を とじる（たおれた）
+//   shou … 黒翼の将 ガルザード（コマは 下の WEAPON の 所）
 //   ざひょうは 1ドット = 2マス（x 0 … まん中、y 0 … 足もと）。左を 向く
-import { M6, shape, at, scales, spike, fang, mix, mouthIn, tongue } from './mon-fine-kit.js';
+import { M6, shape, at, curve, batWing, mirror, gem6, scales, spike, fang, mix, mouthIn, tongue } from './mon-fine-kit.js';
 import { tube } from './mon-fine-rig.js';
 
 const flat=(c)=>M6([c,c,c,c,c,c],c);
@@ -75,7 +76,66 @@ const kairyuOver=(g,S)=>{if(S.f===2)return;const Z=(l,c,t)=>{g.line(l,c,.5,t+3);
   Z([[-60,-92],[-66,-84],[-60,-80],[-70,-68],[-66,-64],[-76,-52]],'#ffe98a',2);
   for(const [x,y,r] of [[-88,-150,3],[36,-170,3.4],[-10,-88,2.6],[92,-20,2.6]])g.star(x,y,r,'#bff4ff');};
 
+// ───── ★5 黒翼の将 ─────
+const IRON=M6(['#0c0a16','#1b1828','#2f2b3e','#4b465c','#7d778e','#d6d2e0'],'#05040c',[-0.42,-0.08,0.26,0.62,0.9]),IRON2=M6(['#08070f','#13111d','#221f2e','#363244','#565067','#8e889c'],'#04030a');
+const RUST=M6(['#4a2414','#7a3f1c','#ac6a2c','#d69a48','#f4cd80','#fff4cc'],'#26100c'),CAPE=M6(['#2a0412','#4e0a1c','#7c1426','#a82632','#d44c48','#ff9a80'],'#160208'),WEB5=M6(['#120816','#22102a','#381a40','#542a58','#7c4676','#b884a2'],'#08040c');
+const BLOOD=flat('#ff3a26'),EMB=flat('#ffd06a'),STEEL=M6(['#2c3244','#525c74','#8892a8','#bcc6d4','#e8eef4','#ffffff'],'#12141f');
+// f … 0 かまえ・1 武器を ふり上げる・2 ふり下ろした・3 目を 回す（武器を つく・頭を たれる）・4 つばさを 下げる（はばたき）
+const WEAPON=[[[-86,-8],[-42,-176]],[[-80,-138],[52,-190]],[[30,-108],[-88,-24]],[[-74,-6],[-60,-150]],[[-86,-8],[-42,-176]]];
+const ARMS=[[[-50,-88],[-68,-78]],[[-56,-124],[-50,-150]],[[-54,-90],[-52,-50]],[[-48,-86],[-68,-68]],[[-50,-88],[-68,-78]]];
+const HAND=[[[46,-86],[52,-60]],[[54,-122],[26,-180]],[[44,-84],[8,-92]],[[42,-82],[40,-50]],[[46,-86],[52,-60]]]; // もう かたほうの 手
+function shou(cv,S){const f=S.f>4?0:S.f,low=f===2||f===3||f===4,both=f===1||f===2;
+  // つばさ（やぶれた まく）
+  for(const d of [-1,1]){batWing(cv,[d*12,-104],[d*42,low?-128:-148],[d*66,low?-140:-178],low?[[d*114,-104],[d*114,-68],[d*100,-36],[d*78,-18],[d*52,-22]]:[[d*112,-158],[d*116,-122],[d*104,-88],[d*82,-62],[d*54,-46]],{web:WEB5,bone:IRON2,claw:OLD,end:[d*16,-66],cs:d,dip:.24,bias:d>0?-.05:0});
+    for(const [x,y,r] of [[84,-128,4],[74,-98,3.2],[96,-112,2.6],[58,-84,2.6]]){cv.part({ol:'line',cast:false});const Y=low?y*.55-18:y;cv.poly(smooth([[d*(x-r),Y],[d*x,Y-r*1.7],[d*(x+r*.8),Y-r*.3],[d*(x+r*.2),Y+r*1.5]],3),flat('#1a1626'),{n:[0,0]});}}
+  // うしろの マント
+  cv.part({ol:'line'});cv.poly([[-22,-112],[22,-112],[34,-70],[42,-30],[37,-6],[31,-16],[24,0],[16,-14],[7,-1],[-2,-15],[-12,-2],[-20,-16],[-29,-1],[-34,-14],[-41,-6],[-42,-34],[-34,-72]],CAPE,{n:'sphere',cx:.7});for(const x of [-28,-15,0,15,28])cv.crease([[x*.5,-100],[x*.9,-50],[x*1.1,-14]],1,-.34,{parts:[cv.cur]});
+  // 足
+  for(const d of [-1,1]){const X=d*15;tube(cv,[[d*10,-62],[X+d*4,-40],[X+d*3,-28]],[11.5,10,8.4],IRON2);const g=tube(cv,[[X+d*3,-32],[X+d*5,-16],[X+d*4,-5]],[9.4,8.6,7],IRON);void g;
+    cv.part({ol:'line',cast:true});cv.poly([[X-d*7,-3],[X-d*6,-9],[X+d*8,-10],[X+d*16,-4],[X+d*22,0.6],[X-d*8,0.6]],IRON,{n:'sphere'});
+    cv.part({ol:'line',cast:true});cv.poly([[X+d*4,-49],[X+d*14,-40],[X+d*11,-27],[X+d*3,-21],[X-d*6,-30],[X-d*6,-40]],IRON,{n:'bevel',bw:2.4});spike(cv,[X+d*6,-42],-Math.PI/2+d*.7,13,3.2,OLD);
+    cv.part({ol:'soft',cast:false});cv.stroke(curve([[X-d*4,-13],[X+d*5,-10.5],[X+d*13,-13]],4),Array(9).fill(1.1),RUST);}
+  // 腰ぬの・ベルト
+  cv.part({ol:'line',cast:true});cv.poly([[-13,-68],[13,-68],[16,-40],[11,-22],[6,-32],[1,-16],[-5,-31],[-11,-20],[-16,-40]],CAPE,{n:'sphere'});for(const x of [-6,4])cv.crease([[x,-64],[x*1.3,-34]],.9,-.34,{parts:[cv.cur]});
+  for(const d of [-1,1])for(const [x,y] of [[24,-58],[17,-62]]){cv.part({ol:'line',cast:true});cv.poly([[d*(x-9),y-8],[d*(x+2),y-9],[d*(x+7),y+12],[d*(x-1),y+19],[d*(x-9),y+10]],IRON,{n:'bevel',bw:2});}
+  // どう・むねの よろい
+  cv.part({ol:'line',cast:true});cv.poly(smooth([[0,-122],[18,-118],[28,-106],[26,-88],[17,-72],[14,-62],[-14,-62],[-17,-72],[-26,-88],[-28,-106],[-18,-118]],4),IRON,{n:'sphere',sph:[-3,-98,34,40]});const ch=cv.cur;
+  for(const y of [-78,-71])cv.crease(curve([[-17,y],[0,y+4],[17,y]],4),.9,-.5,{parts:[ch]});cv.crease([[0,-120],[0,-92]],.8,-.4,{parts:[ch]});for(const d of [-1,1]){cv.crease(curve([[d*3,-90],[d*14,-88],[d*24,-96]],4),1,-.5,{parts:[ch]});cv.crease(curve([[d*3,-91.6],[d*14,-89.6],[d*24,-97.6]],4),.5,.34,{parts:[ch]});}
+  cv.part({ol:'line',cast:true});cv.poly([[0,-116],[9,-106],[5,-94],[0,-88],[-5,-94],[-9,-106]],RUST,{n:'bevel',bw:2});cv.part({ol:'line',cast:false});cv.poly([[0,-111],[5,-105],[0,-94],[-5,-105]],gem6('#ff3420'),{n:'bevel',bw:1.6});
+  cv.part({ol:'none',clip:ch,cast:false});for(const l of [[[8,-102],[15,-98],[13,-92],[21,-86]],[[-8,-100],[-14,-104],[-19,-100],[-25,-104]],[[-4,-90],[-9,-84],[-6,-79],[-11,-72]]])cv.stroke(l,l.map((_,i)=>1.3-i*.3),BLOOD);
+  cv.part({ol:'line',cast:true});cv.poly([[-15,-68],[15,-68],[15,-61],[-15,-61]],RUST,{n:'bevel',bw:1.4});cv.part({ol:'line',cast:false});cv.ell(0,-64.6,5.4,5.4,OLD);
+  // 戦斧つきの 槍（左の 手）
+  const [A,B]=WEAPON[f];const pole=()=>{const dx=B[0]-A[0],dy=B[1]-A[1],L=Math.hypot(dx,dy),u=[dx/L,dy/L],v=[-u[1],u[0]],Q=(l,s)=>[A[0]+u[0]*l+v[0]*s,A[1]+u[1]*l+v[1]*s];
+    cv.part({ol:'line',cast:true});cv.stroke([Q(0,0),Q(L-20,0)],[2.6,2.6],IRON2);for(const l of [44,52,60,104,112,120]){cv.part({ol:'soft',cast:false});cv.stroke([Q(l,-3),Q(l,3)],[1.3,1.3],RUST);}
+    spike(cv,Q(2,0),Math.atan2(-u[1],-u[0]),14,3.4,STEEL);
+    for(const d of [-1,1]){cv.part({ol:'line',cast:true});cv.poly(smooth([Q(L-30,d*2),Q(L-34,d*13),Q(L-20,d*25),Q(L+2,d*27),Q(L-9,d*17),Q(L-10,d*9),Q(L-16,d*3)],3),STEEL,{n:'bevel',bw:2.6});}
+    cv.part({ol:'line',cast:true});cv.poly([Q(L-24,-5),Q(L-12,-9),Q(L+34,0),Q(L-12,9),Q(L-24,5)],STEEL,{n:'bevel',bw:4});cv.part({ol:'none',cast:false});cv.stroke([Q(L-12,0),Q(L+20,0)],[1.5,.5],BLOOD);cv.part({ol:'line',cast:false});cv.ell(...Q(L-22,0),5,5,gem6('#ff3420'));};if(f!==2)pole();
+  // うで
+  const arm=(sh,el,ha,d)=>{tube(cv,[sh,[mix(sh[0],el[0],.5)+d*1.5,mix(sh[1],el[1],.5)],el],[9.4,8.6,7.4],IRON2);tube(cv,[el,[mix(el[0],ha[0],.5),mix(el[1],ha[1],.5)],ha],[9,8.6,6.4],IRON);spike(cv,el,Math.atan2(el[1]-ha[1],el[0]-ha[0])+d*-.3,12,3.2,OLD);cv.part({ol:'line',cast:true});cv.ell(ha[0],ha[1],7,6.4,IRON);};
+  const H=ARMS[f],G=HAND[f],grip=(h)=>{for(const k of [-4,0,4]){cv.part({ol:'line',cast:false});cv.lock([h[0]-5,h[1]-2+k],[h[0]+2,h[1]-4+k],[h[0]+7,h[1]+1+k],2.3,.4,IRON,{seg:5,ease:1});}};
+  if(both){arm([28,-108],G[0],G[1],1);if(f===2){pole();grip(G[1]);}}arm([-28,-108],H[0],H[1],-1);grip(H[1]);if(both&&f===1)grip(G[1]);
+  if(!both)arm([28,-108],G[0],G[1],1);if(!both)for(const [a,l] of [[1.0,13],[1.4,15],[1.8,14],[2.3,11]]){const p=[G[1][0]+Math.cos(a)*5,G[1][1]+Math.sin(a)*5];cv.part({ol:'line',cast:true});cv.lock(p,[p[0]+Math.cos(a)*l*.5+2,p[1]+Math.sin(a)*l*.5],[p[0]+Math.cos(a+.24)*l,p[1]+Math.sin(a+.24)*l],2.4,.12,STEEL,{seg:7,ease:1.1});}
+  // かたよろい
+  for(const d of [-1,1]){for(const [x,y,w,h] of [[34,-103,15,11],[32,-111,17,12]]){cv.part({ol:'line',cast:true});cv.poly(smooth([[d*(x-w),y+h*.5],[d*(x-w*.7),y-h*.8],[d*(x+w*.2),y-h],[d*(x+w),y],[d*(x+w*.8),y+h*.8],[d*x,y+h*.6]],4),IRON,{n:'sphere'});cv.crease(curve([[d*(x-w*.8),y+h*.2],[d*x,y+h*.24],[d*(x+w*.8),y+h*.5]],4),.8,.4,{parts:[cv.cur]});}
+    for(const [x,y,a,l] of [[26,-121,-1.25,19],[37,-119,-.85,24],[47,-110,-.35,18]])spike(cv,[d*x,y],d>0?a:Math.PI-a,l,3.8,OLD,{bend:-3*d});}
+  // 毛の えりまき
+  for(let i=0;i<13;i++){const u=i/12,x=mix(-25,25,u),y=-116+Math.sin(u*Math.PI)*8;cv.part({ol:'line',cast:true});cv.lock([x,y-5],[x*1.05,y+2],[x*1.16,y+11+Math.sin(u*Math.PI)*3],3.6,.16,i%2?IRON2:WEB5,{seg:6,ease:1.1});}
+  // かぶと
+  const T=f===3?at(-7,-122,-.3,1.18):f===2?at(-9,-128,-.14,1.18):at(-2,-132,-.03,1.18);for(const d of [-1,1]){cv.part({ol:'line',cast:true});const h=curve([[11,-6],[25,-9],[33,-22],[27,-41],[15,-52]].map(([x,y])=>T([d*x,y])),7);cv.stroke(h,h.map((_,i)=>7*(1-i/(h.length-1))**.75+.4),OLD);const id=cv.cur;for(let i=3;i<h.length-6;i+=3){const a=h[i],b=h[i+1],L=Math.hypot(b[0]-a[0],b[1]-a[1])||1,n=[-(b[1]-a[1])/L*7,(b[0]-a[0])/L*7];cv.crease([[a[0]+n[0],a[1]+n[1]],[a[0]-n[0],a[1]-n[1]]],.8,-.42,{parts:[id]});}}
+  cv.part({ol:'line',cast:true});cv.poly(smooth(T.all(mirror([[0,-20],[9,-18],[15,-9],[15,3],[11,13],[5,19],[0,21]])),4),IRON,{n:'sphere',sph:[...T([-3,-6]),19,22]});
+  cv.part({ol:'none',cast:false});cv.poly(T.all([[-12.6,-3],[-4,1],[0,4],[4,1],[12.6,-3],[11,6],[6.4,12],[4,17],[0,18.6],[-4,17],[-6.4,12],[-11,6]]),NIGHT,{n:[0,0]});
+  for(const d of [-1,1]){cv.part({ol:'none',cast:false});cv.poly(T.all([[d*11.4,-0.8],[d*3.2,3.6],[d*5,6.6],[d*10,4.4]]),f===3?RUST:BLOOD,{n:[0,0]});if(f===3)continue;cv.part({ol:'none',cast:false});cv.poly(T.all([[d*9.6,1.2],[d*4.8,4],[d*6,5.2],[d*9,3.6]]),EMB,{n:[0,0]});}
+  // ほおあて: 下へ とじる くろがね。歯は 上から 下へ・きばは 外へ
+  for(const x of [-6.2,-3.1,0,3.1,6.2])fang(cv,...T([x,8.6+Math.abs(x)*.5]),1.4,x?7:9,1,OLD);
+  for(const d of [-1,1]){cv.part({ol:'line',cast:true});cv.poly(T.all([[d*15.4,0],[d*12.4,6.6],[d*8.4,11.6],[d*5.4,18],[d*2.6,20.4],[d*3.4,28],[d*9.4,23],[d*15,12]]),IRON,{n:'bevel',bw:2});cv.part({ol:'line',cast:true});cv.lock(T([d*8.6,20]),T([d*17,20]),T([d*21,9]),3,.12,OLD,{seg:8,ease:1.1});}
+  cv.part({ol:'line',cast:true});cv.poly(T.all([[0,6],[3,-2],[13.6,-6.6],[14,-11],[5,-9],[2.4,-22],[0,-31],[-2.4,-22],[-5,-9],[-14,-11],[-13.6,-6.6],[-3,-2]]),RUST,{n:'bevel',bw:2});
+}
+const shouOver=(g,S)=>{const f=S.f;for(const [x,y,r] of [[2,-102,15]])g.ell(x,y,r,r,'#ff4a2a',.2,true);
+  if(!f||f===1||f===4)for(const d of [-1,1]){const l=[[d*11-2,-131],[d*22,-136],[d*34,-134]];g.line(l,'#ff5a3a',.5,4);g.line(l,'#ffd08a',.7,1);}
+  for(let i=0;i<26;i++){const a=(i*137.5)%360,x=-104+((i*61)%208),y=-10-((i*47)%168);g.ell(x,y,1+(i%3)*.5,1+(i%3)*.5,i%3?'#ff6a3a':'#ffd890',.8,true);void a;}
+  if(!f||f===4)g.star(-32,-214,6,'#ffb890');else if(f===1)g.star(80,-201,7,'#fff0d0');else if(f===2)g.star(-112,-8,7,'#ffb890');};
 
 export const SIDE_FINE = {
   side_kairyu: { size: [166, 93], u: 2, kind: 'bite', paint: kairyu, over: kairyuOver },
+  side_shou: { size: [123, 109], u: 2, kind: 'swing', paint: shou, over: shouOver },
 };

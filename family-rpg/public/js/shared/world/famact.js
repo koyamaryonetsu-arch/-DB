@@ -164,6 +164,7 @@ export const power = (st, A, now) => (now < st.cheer ? Math.round(A.dmg * CHEER.
 function hurtBoss(world, run, p, d, dmg, now) {
   const st = run.st, B = st.boss;
   B.hp = Math.max(0, B.hp - dmg);
+  st.high?.hurt?.(st, now);
   st.out.e.push(['h', 'B', p.i, d, B.hp, dmg]);
   if (!B.hp) win(world, run, now);
 }
@@ -279,7 +280,7 @@ function tickRun(world, run, dt) {
   st.out = fresh();
   for (const p of ps) world.send(p.s, m);
 }
-const bossRow = ({ boss: b, L }) => b && { hp: b.hp, max: b.max, seg: b.seg, name: sideBoss(L.star) };
+const bossRow = ({ boss: b, L }) => b && { hp: b.hp, max: b.max, seg: b.seg, ...(b.hz ? { hz: b.hz } : null), name: sideBoss(L.star) };
 // 全員 たおれた: そこで 終わり。どこまで 進んだか … p 道の わりあい（0〜100）・b ボスの のこり（0〜100。会って いない … なし）・up 前より のびた
 function end(st, ps, now) {
   const last = ps.slice().sort((a, b) => b.down - a.down)[0], Z = st.L.stages[st.L.stages.length - 1], B = st.boss;
@@ -391,7 +392,7 @@ function bossGo(st, t, m, up = [], world = null) {
 }
 function win(world, run, now) {
   const st = run.st;
-  st.ph = 'win'; st.win = now;
+  st.ph = 'win'; st.win = now; st.boss.hz = null;
   if (st.high) st.boss.seg = { ...st.boss.seg, ...st.high.at(st.boss.seg, now), m: 'down', t: now, dur: 1e9 }; else st.boss.seg = { ...st.boss.seg, m: 'down', t: now, x: r2(st.boss.seg.m === 'stomp' && now > st.boss.seg.t + 1700 ? st.boss.seg.to : st.boss.seg.x), dur: 1e9 };
   st.out.b = true;
   for (const f of st.foes.values()) if (f.hp > 0 && f.id >= 900) { f.hp = 0; st.out.e.push(['k', f.id, -1, 1]); }

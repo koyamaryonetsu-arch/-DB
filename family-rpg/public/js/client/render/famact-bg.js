@@ -3,6 +3,7 @@
 import { cellAt } from '../../shared/famact-phys.js';
 import { SIDE_H, themeBase } from '../../shared/data/famact.js';
 import { stormLayers } from './famact-storm.js';
+import { skyLayers, scaleCell, scaleTop, finDraw, bandDraw, boneBoard } from './famact-sky.js';
 
 const mk = (w, h) => { const c = document.createElement('canvas'); c.width = Math.max(1, Math.round(w)); c.height = Math.max(1, Math.round(h)); return c; };
 // いつも 同じ「でたらめ」
@@ -46,22 +47,24 @@ Object.assign(THEMES, {
   bridge3: { ...THEMES.bridge, sky: [[0, '#080c30'], [0.5, '#1d2560'], [1, '#4a4a90']], tint: 'rgba(16,20,80,0.6)', cap: ['#7a8ad0', '#54609f', '#363f74'], capLight: '#c9d6ff', soil: ['#6a628c', '#4b4569', '#322e4c'], pit: ['rgba(20,24,70,0)', 'rgba(16,18,56,0.8)', '#080a22'], dark: 0.36, night: '#050824', stars: true },
   // ★4: 嵐の夜の 海橋（storm … 海・雨・風。絵は render/famact-storm.js）
   bridge4: { ...THEMES.bridge, bgm: 'danger', sky: [[0, '#05071a'], [0.45, '#141a3c'], [0.8, '#2c3a5e'], [1, '#4a5d7c']], cap: ['#5a6a8c', '#414e70', '#2a3350'], capLight: '#a9bcd8', soil: ['#4d5470', '#363c56', '#232840'], line: '#0c0e1e', stone: '#737c98', deep: '#1a1e32', pit: ['rgba(14,24,50,0)', 'rgba(12,22,48,0.6)', '#070c1e'], wood: ['#5a4a4a', '#8a7568', '#3a2f36'], rope: '#2c2430', storm: true, bare: true },
+  // ★5: 夜明けの 空を 飛ぶ 巨竜の 背中（絵は render/famact-sky.js）
+  dragon5: { bgm: 'danger', sky: [[0, '#150a2a'], [0.35, '#4a1840'], [0.65, '#b03a3e'], [0.85, '#ff9450'], [1, '#ffd088']], cap: ['#c86a58', '#8a3d48', '#5b2a3c'], capLight: '#ffd098', soil: ['#743345', '#4e233b', '#34182c'], line: '#1c0d20', stone: '#743345', deep: '#26101f', pit: ['rgba(255,170,120,0)', 'rgba(214,98,98,0.72)', '#6a2a52'], dragon: true, bare: true },
 });
 
 // ───── 遠くの 景色 ─────
 // 返す: [{ cv, per（くり返す はば・マス）, f（ずれる わりあい）, base（絵の 下が 地面の 線から 何マス 下か）, tall }]
 export function paintLayers(id, u) {
-  const theme = themeBase(id), T0 = THEMES[id], out = [], layer = (per, tall, f, base, q, fn, go = 0) => {
+  const theme = themeBase(id), T0 = THEMES[id], out = [], layer = (per, tall, f, base, q, fn, go = 0, fix = false) => {
     const k = u * q, cv = mk(per * k, tall * k), x = cv.getContext('2d');
     x.scale(cv.width / per, k);
     x.lineJoin = x.lineCap = 'round';
     fn(x, per, tall);
     if (T0.tint) { x.globalCompositeOperation = 'source-atop'; x.fillStyle = T0.tint; x.fillRect(0, 0, per, tall); }
-    out.push({ cv, per, f, base, tall, go });
+    out.push({ cv, per, f, base, tall, go, fix });
   };
   // はしを つなげる: 左右に はみ出した 分も かく
   const wrap = (x, per, fn) => { for (const d of [-per, 0, per]) { x.save(); x.translate(d, 0); fn(); x.restore(); } };
-  if (T0.storm) stormLayers(layer, wrap); else if (theme === 'forest') {
+  if (T0.storm) stormLayers(layer, wrap); else if (T0.dragon) skyLayers(layer, wrap); else if (theme === 'forest') {
     layer(30, 9, 0.1, 1, 0.5, (x, P, H) => {
       const hill = (seed, y, amp, c0, c1) => { x.fillStyle = grad(x, y - amp, H, [[0, c0], [1, c1]]); x.beginPath(); x.moveTo(0, H); for (let i = 0; i <= 60; i++) { const a = (i / 60) * Math.PI * 2; x.lineTo((i / 60) * P, y - amp * (0.5 * Math.sin(a * 2 + seed) + 0.32 * Math.sin(a * 3 + seed * 2.1) + 0.18 * Math.sin(a * 7 + seed * 3))); } x.lineTo(P, H); x.fill(); };
       hill(1.1, 3.6, 1.7, '#8fc7dd', '#c3e6dc');
@@ -189,15 +192,17 @@ export function paintChunk(L, themeOf, cx, k) {
   for (let X = x0 - 1; X <= x0 + CW; X++) xs.push([X, THEMES[themeOf(X)], themeBase(themeOf(X))]);
   let any = false; // 道の はしの 先（X < 0・X ≧ L.w）は かべ（よこ持ちの ボタンの 下に 見える）
   for (const [X, , b] of xs) if (b === 'bridge') for (let y = 0; y < SIDE_H; y++) if (at(X, y) === 2 || (at(X, y) && at(X - 1, y) === 2)) rail(x, THEMES[themeOf(X)], X, y, at);
+  for (const [X, , b] of xs) if (b === 'dragon') for (let y = 2; y < SIDE_H; y++) finDraw(x, X, y, solid);
   for (const [X, T, b] of xs) for (let y = 0; y < SIDE_H; y++) {
     if (!at(X, y)) continue;
     any = true;
-    if (at(X, y) === 1) (b === 'fort' || b === 'castle' ? brick : soil)(x, T, X, y, solid);
+    if (at(X, y) === 1) (b === 'fort' || b === 'castle' ? brick : b === 'dragon' ? scaleCell : soil)(x, T, X, y, solid);
   }
   for (const [X, T, b] of xs) for (let y = 0; y < SIDE_H; y++) {
     const c = at(X, y);
-    if (c === 1 && y > 0 && !solid(X, y - 1)) (b === 'fort' || b === 'castle' ? carpet : grass)(x, T, X, y, solid);
+    if (c === 1 && y > 0 && !solid(X, y - 1)) (b === 'fort' || b === 'castle' ? carpet : b === 'dragon' ? scaleTop : grass)(x, T, X, y, solid);
     if (c === 1 && b === 'cave' && y < SIDE_H - 1 && !solid(X, y + 1)) drip(x, T, X, y);
+    if (b === 'dragon') { if (c === 2) boneBoard(x, X, y, at(X - 1, y) === 2, at(X + 1, y) === 2); else if (c === 1) bandDraw(x, X, y, solid); continue; }
     if (c === 2) (b === 'forest' ? log : b === 'bridge' ? plank : b === 'cave' ? slab : shelf)(x, T, X, y, at(X - 1, y) === 2, at(X + 1, y) === 2);
   }
   for (const [X, T, b] of xs) if (b !== 'fort' && !T.bare) for (let y = 1; y < SIDE_H; y++) if (solid(X, y) && !at(X, y - 1)) { (b === 'castle' ? hallDecor : b === 'cave' ? caveDecor : decor)(x, X, y, solid, b === 'bridge'); break; }

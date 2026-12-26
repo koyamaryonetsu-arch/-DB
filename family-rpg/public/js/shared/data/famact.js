@@ -1,15 +1,15 @@
 // 家族ダンジョンの 2つ目「横から見る 冒険」（移動・ジャンプ・攻撃だけ）の 表。★4・★5の 道と 敵は data/famact-high.js
 //   動きと 当たりの 計算は shared/famact-phys.js・サーバーは world/famact.js・画面は client/famact.js（絵 render/famact-art.js・render/famact-bg.js）
-import { FOES_HIGH, CHUNKS_HIGH, STARS_HIGH, WINDY, BOLTY, BOLT, WIND, rngOf } from './famact-high.js';
+import { FOES_HIGH, CHUNKS_HIGH, STARS_HIGH, WINDY, BOLTY, SKYLY, SKY, BOLT, WIND, rngOf } from './famact-high.js';
 //   長さは マス（1マス = 人の はばくらい）、y は 下向き。強さは レベル・装備で 変わらない（人数と ★ だけ）
 export const SIDE_MAPS = ['famdun_side', 'famdun_side2']; // 遊んで いる 間、人が 立って いる 事に なって いる 小さな 地図（run.slot）
 export const SIDE_NAME = 'かけぬけろ！竜のとりで', SIDE_BOSS_NAME = 'とりでの主 ガオドン';
 export const sideBoss = (star) => ['嵐の海竜 ネブラス', '黒翼の将 ガルザード'][star - 4] || SIDE_BOSS_NAME;
 export const HEARTS = 3;
 export const DOWN_MS = 5000; // 光の玉から 自分で もどる まで（前の 画面の 人の 輪）
-export const DOWN = [9000, 14000, 20000, 22000]; // ★ごと。全員 光の玉に なったら、そこで 終わり
-export const RED = [1, 2, 2, 2]; // ボスの 赤い 攻撃（防げない）で へる ハート（★ごと）
-export const HELP_HP = [3, 2, 1, 1]; // 助けて もらった 時の ハート（★ごと。3人からは 1つ 少ない。いちばん 少なくて 1つ）
+export const DOWN = [9000, 14000, 20000, 22000, 24000]; // ★ごと。全員 光の玉に なったら、そこで 終わり
+export const RED = [1, 2, 2, 2, 2]; // ボスの 赤い 攻撃（防げない）で へる ハート（★ごと）
+export const HELP_HP = [3, 2, 1, 1, 1]; // 助けて もらった 時の ハート（★ごと。3人からは 1つ 少ない。いちばん 少なくて 1つ）
 // ボスの 強さ: 体力・ひと休みの 長さ（★ごと × 人数ごと）・ひと休み なしで もう 1つ つづける わりあい [はじめ, 半分から]（★ごと）
 export const BOSS_UP = [1.9, 2.4, 3], BOSS_REST = [0.8, 0.68, 0.5], BOSS_REST_N = [1.1, 1, 0.8, 0.55, 0.45], BOSS_CHAIN = [[0.12, 0.25, 0.4], [0.35, 0.5, 0.65]];
 export const LAST_MS = 450; // 最後の 1人が たおれてから、終わりに 決まる まで（ほとんど 同時に 助けた・ボスを たおした を 待つ）
@@ -416,6 +416,12 @@ const flies = (kind) => FOES[kind].move === 'fly';
 const topOf = (cols, X) => { const y = cols[X]?.findIndex((c) => c) ?? -1; return y < 0 ? 0 : y; };
 // 雷の 落ちる 所: 足もとが 左右とも ある 所
 const spots = (cols, a, b) => { const l = []; for (let X = Math.ceil(a); X < b - 0.5; X++) { const y = topOf(cols, X); if (y && topOf(cols, X - 1) === y && topOf(cols, X + 1) === y) l.push([X + 0.5, y]); } return l; };
+// 竜の 動きの ある 所: { x0, x1, y 鉄球の 転がる 地面, ups 穴や 台を とびこえる 所 [{ a, b, h }] }
+function skyOf(cols, x0, x1, y, o) {
+  const ups = []; const kind = (X) => (!cols[X][y] ? 1 : cols[X][y - 1] === 1 ? 2 : 0);
+  for (let X = x0; X < x1; X++) { const k = kind(X); if (!k) continue; let e = X; while (e + 1 < x1 && kind(e + 1)) e++; let top = y; for (let q = X; q <= e; q++) { let v = y; while (v > 0 && cols[q][v - 1] === 1) v--; top = Math.min(top, v); } ups.push({ a: X - 0.6, b: e + 1.6, h: 1.3 + (y - top) }); X = e; }
+  return { x0, x1, y, ups, ...o };
+}
 const GAP = 12; // 場面と 場面の 間（見えない）
 const memo = new Map();
 // 1本の 長い 帯に ならべる: { w, h, cell, stages:[{ theme, name, x0, x1, boss }], foes, lifts, vines, flags, items, doors, starts, winds, bolts, chests }
@@ -423,7 +429,7 @@ const memo = new Map();
 export function levelOf(star = 1, seed = 0) {
   const S = SIDE_STARS[star - 1] || SIDE_STARS[0], id = S.make ? `${star}:${seed}` : star, rng = rngOf(seed), kinds = S.kind || KIND;
   if (memo.has(id)) return memo.get(id);
-  const stages = S.make ? S.make(rng) : S.stages, cols = [], L = { h: SIDE_H, star, winds: [], bolts: [], chests: [], parts: [], v: S.v, stages: [], foes: [], lifts: [], vines: [], flags: [], items: [], doors: [], starts: [], moves: [], crums: [], springs: [], rocks: [], fires: [] };
+  const stages = S.make ? S.make(rng) : S.stages, cols = [], L = { h: SIDE_H, star, winds: [], bolts: [], chests: [], parts: [], skies: [], v: S.v, stages: [], foes: [], lifts: [], vines: [], flags: [], items: [], doors: [], starts: [], moves: [], crums: [], springs: [], rocks: [], fires: [] };
   const tops = [];
   for (const q of stages) {
     const x0 = cols.length;
@@ -459,6 +465,7 @@ export function levelOf(star = 1, seed = 0) {
       const P = rows.flatMap((r, j) => { const x = r.indexOf('P'); return x < 0 ? [] : [[at + x + 0.5, up + j + 1]]; })[0];
       if (P) { const v = L.vines[L.vines.length - 1]; v.bx = P[0]; v.by = P[1]; }
       if (WINDY.has(id)) L.winds.push({ x0: at, x1: at + wide, d: rng() < 0.72 ? -1 : 1, off: Math.floor(rng() * WIND.every), poles: Array.from({ length: Math.ceil((wide - 3) / 10) }, (_, i) => spots(cols, (pole || at + 1.5) - 0.5 + i * 10, at + wide)[0]).filter((p, i, l) => p && !l.slice(0, i).some((q) => q && q[0] === p[0])) }); // ふき流しは、いつも どれかが 見える ように
+      if (SKYLY[id]) L.skies.push(skyOf(cols, at, at + wide, up + rows.length - 3, { kinds: SKYLY[id], key: Math.floor(rng() * 1e6), off: Math.floor(rng() * SKY.every * 2) }));
       if (BOLTY.has(id)) { const n = Math.round(wide / BOLT.slot), slots = Array.from({ length: n }, (_, i) => spots(cols, at + (wide * i) / n, at + (wide * (i + 1)) / n)).filter((l) => l.length); L.bolts.push({ x0: at, x1: at + wide, key: Math.floor(rng() * 1e6), off: Math.floor(rng() * BOLT.every), slots }); }
     }
     if (themeBase(q.theme) === 'cave') roof(cols, x0);

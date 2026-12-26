@@ -1,7 +1,7 @@
-// 横から見る 冒険の ★4・★5 の サーバー（world/famact.js から 読む）: ボスの 頭・落雷が 敵に 当たる・宝箱
+// 横から見る 冒険の ★4・★5 の サーバー（world/famact.js から 読む）: ボスの 考え・落雷が 敵に 当たる・宝箱
 //   数は data/famact-high.js・動きの 計算は famact-high.js
-import { BOLT, NEB } from '../data/famact-high.js';
-import { boltsAt, nebDur, nebAt, layAt, softAt } from '../famact-high.js';
+import { BOLT, NEB, GAR, SKY } from '../data/famact-high.js';
+import { boltsAt, nebDur, nebAt, layAt, softAt, garAt, garDur, garAir } from '../famact-high.js';
 import { foePos } from '../famact-phys.js';
 
 const r2 = (v) => Math.round(v * 100) / 100;
@@ -51,4 +51,53 @@ const neb = {
   soft: (st, now) => (softAt(st.boss.seg, now) || softAt(st.boss.seg, now - 350) ? NEB.soft : 1), // 画面からは 少し おくれて とどく
   at: (s, now) => { const o = nebAt(s, now); return { x: o.x, d: o.d }; },
 };
-export const BOSS_HIGH = { neb };
+
+// ───── 黒翼の将 ガルザード ─────
+//   空（うつる → 槍）と 地上（斧・なぎはらい → ひと休み）を くりかえす。槍を はじき返す・技・急降下で とび上がって 当てる と、落ちて 目を 回す
+const gar = {
+  hp: (n) => GAR.hp[n - 1],
+  first: (Z, y, now) => ({ w: 'gar', m: 'roar', t: now, x: r2((Z.x0 + Z.x1) / 2 + 3), y, d: -1, a: Z.x0 + 0.5, b: Z.x1 - 0.5, dur: GAR.roar }),
+  think(st, now, up, r) {
+    const B = st.boss, s = B.seg;
+    if (st.over) return;
+    if (B.late) gar.sky(st, now, r);
+    if (now < s.t + s.dur - LEAD) return;
+    const t = Math.max(now, s.t + s.dur), n = Math.max(1, Math.min(5, st.n)), at = garAt(s, t), in_ = (v, e = 2.4) => r2(Math.max(s.a + e, Math.min(s.b - e, v)));
+    const go = (o) => { B.seg = { w: 'gar', t, x: r2(at.x), y: s.y, d: s.d, a: s.a, b: s.b, ...o }; B.seg.dur = Math.round(o.dur ?? garDur(B.seg)); st.out.b = true; };
+    if (!B.late && B.hp <= B.max / 2) { B.late = true; B.way = Math.floor(r() * GAR.ways.length); B.hzAt = now + 1500; st.out.e.push(['Y', B.way]); }
+    const W = B.late ? GAR.ways[B.way] : null, near = up.slice().sort((a, b) => Math.abs(a.x - at.x) - Math.abs(b.x - at.x))[0], one = () => pick(up, r), face = (x) => (x < at.x ? -1 : 1);
+    const axe = (air, k = 0) => { const p = one(), to = in_(Math.max(at.x - 13, Math.min(at.x + 13, p.x + p.vx * 0.25))); go({ m: 'axe', to, d: face(to), ...(air ? { up: 1 } : null), ...(k ? { n: k } : null) }); };
+    const mow = () => { const d = face(near.x), gap = Math.abs(near.x - at.x); go({ m: 'mow', d, from: r2(at.x), x: in_(gap > 3.4 ? near.x - d * 3 : at.x, 1.6) }); };
+    const rest = () => { go({ m: 'rest', dur: GAR.rest[B.late ? 1 : 0] * (W?.rest ?? 1) * (n > 3 ? 0.8 : 1) + (B.rest || 0), ...(B.rest ? { z: 1 } : null) }); B.rest = 0; B.plan = null; };
+    if (!up.length) { if (garAir(s)) go({ m: 'hover', to: in_(at.x), dur: 1200 }); else go({ m: 'rest', dur: 1200 }); return; }
+    if (s.m === 'roar' || s.m === 'rise' || (s.m === 'spear' && B.vol < GAR.volley[B.late ? 1 : 0])) { if (s.m !== 'spear') B.vol = 0; const p = one(), side = p.x < s.a + 6 ? 1 : p.x > s.b - 6 ? -1 : r() < 0.5 ? -1 : 1, to = in_(p.x + side * (3.4 + r() * 1.4)); go({ m: 'hover', to, d: face(p.x) }); return; }
+    if (s.m === 'hover') { const k = GAR.spears[n - 1] + (B.late ? 1 + (W.more || 0) : 0), l = up.slice().sort(() => r() - 0.5); B.vol = (B.vol || 0) + 1; const pts = Array.from({ length: Math.min(6, k) }, (_, i) => { const p = l[i % l.length]; return in_(p.x + p.vx * 0.2, 0.8); }); go({ m: 'spear', pts, d: face(pts[0]) }); return; }
+    if (s.m === 'spear') { axe(true); B.plan = ['mow']; return; } // 落とされなくても、自分から おりて 来る
+    if (s.m === 'rest') { go({ m: 'rise' }); return; }
+    if (s.m === 'fall') B.plan = r() < 0.5 ? ['axe', 'mow'] : ['mow', 'axe'];
+    if (s.m === 'axe' && W?.axe > 1 && !s.n) { axe(false, 1); return; }
+    const m = B.plan?.shift(); if (m === 'axe') axe(false); else if (m === 'mow') mow(); else rest();
+  },
+  // 半分から: かたむき・急降下
+  sky(st, now, r) {
+    const B = st.boss, W = GAR.ways[B.way]; if (now < B.hzAt) return;
+    B.hz = { k: r() < W.tilt ? 'tilt' : 'dive', d: r() < 0.5 ? -1 : 1, t: Math.round(now + SKY.warn + 250) };
+    B.hzAt = B.hz.t + SKY[B.hz.k].on + (GAR.hz[0] + r() * GAR.hz[1]) * W.wait; st.out.b = true;
+  },
+  // 空に いる 時に 当たった: 落ちる
+  drop(st, now, more = 0) {
+    const B = st.boss, s = B.seg; if (!B.hp || !garAir(s) || now < s.t + 60 && s.m !== 'spear') return false;
+    const o = garAt(s, now), n = Math.max(1, Math.min(5, st.n)); if (s.m === 'axe' && o.y > s.y - 1.2) return false;
+    B.seg = { w: 'gar', m: 'fall', t: now + 120, x: r2(o.x), y0: r2(o.y), y: s.y, d: s.d, a: s.a, b: s.b, lay: Math.round(GAR.lay[B.late ? 1 : 0] * GAR.layN[n - 1] + more + (B.rest || 0)) }; B.seg.dur = garDur(B.seg); B.rest = 0; st.out.b = true;
+    st.out.e.push(['D']); return true;
+  },
+  longer(st, now, ms) { // 足止めの 技
+    const B = st.boss, s = B.seg; if (gar.drop(st, now, ms * 0.5)) return;
+    if (s.m === 'fall' || s.m === 'rest') { B.seg = { ...s, ...(s.lay ? { lay: s.lay + ms } : null), dur: s.dur + ms, z: 1 }; st.out.b = true; } else B.rest = Math.min(GAR.most, (B.rest || 0) + ms);
+  },
+  hurt: (st, now) => gar.drop(st, now),
+  parry(st, now) { if (!gar.drop(st, now, GAR.par)) st.boss.rest = Math.min(GAR.most, (st.boss.rest || 0) + GAR.par); },
+  soft: () => 1,
+  at: (s, now) => { const o = garAt(s, now); return { x: r2(o.x), d: o.d, y0: r2(o.y) }; },
+};
+export const BOSS_HIGH = { neb, gar };
