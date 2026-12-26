@@ -181,8 +181,8 @@ const landed = () => [act('cp', CREW.captain.art, SX + 0.6, SY, 'right'), act('u
 // 船長に くっつく 竜の子 3びき: [船長からの 横, 画面での 高さ]。lift は 船長と 同じ（いっしょに 下りる）
 const kids = (l) => l.map(([d, up], i) => act(`k${i}`, 'c17cx_baby', SX + d, SY + 0.2, 'left', { lift: 3.4, live: `up:${up}`, shadow: false }));
 const shipScene = () => [
-  ['bgm', null], ...ready('c15c_ship'), ...shore([act('sh', 'monf:c15c_ship@96', SX, SY - 1.6, 'down', { lift: 5, live: 'light' }), ...crew()], [B.x, B.y - 3.6]),
-  ...N('船が、空に浮いていた。'), ...S(UK, '船長ー。今日は、空に、\n流されてますー。'), ...S(CA, '見れば、分かるわ！\nいかりを、下ろせーっ！'), ...S(OM, '…下ろした。\nいかりも、浮いた。'),
+  ['bgm', null], ...ready('c15c_ship'), ...shore([act('sh', 'monf:c15c_ship@96', SX, SY - 1.6, 'down', { lift: 5, live: 'light' }), ...crew()], [B.x - 1, B.y - 6.6]), // はじめは 船の ぜんぶが 見える 高さ（横長の 画面でも）→ つぎの せりふで みんなの 所へ
+  ...N('船が、空に浮いていた。'), ['look', B.x, B.y - 3.6], ...S(UK, '船長ー。今日は、空に、\n流されてますー。'), ...S(CA, '見れば、分かるわ！\nいかりを、下ろせーっ！'), ...S(OM, '…下ろした。\nいかりも、浮いた。'),
   ...S(RE, 'そもそも、浮くと申しますのは、\nしずまない事でして…'), ...S(SP, 'オモリさんも、浮いてる！'), ...S(OM, '…生まれて、初めてだ。'), ...N('船の横に、大きな札。\n「荷物　7」'),
   ...S(CA, 'わ、わしが、荷物だと！？', 'しかも、7！\nなぜ、1番ではないのだ！'), ...S(NO, 'そこか。'),
   ...kids([[0.7, 1.95], [1.6, 0.4], [0.1, -0.2]]), ...N('船長の服とぼうしに、竜の子が\n三びき、くっついて寝ている。'), ...S(SP, '…その子たち、守ってくれてたの？'), ...S(CA, 'ちがう！　勝手に、\nくっついてきただけだ！'),
@@ -285,7 +285,8 @@ const wrap = (prev, a, SCRIPTS) => (x) => {
 
 const at = (map, p) => ({ map, x: p.x, y: p.y }), spot = (k) => ({ ...at(CALL17[k].map, CALL17[k].stand), unless: C17C_CALLS[k] }), trip = TRIP17.filter((k) => k !== 'hill1').map(spot), chizu = { map: CALL17.camp.map, npc: 'c15a_chizu', need: TRIP17.filter((k) => CALL17[k].map === CALL17.camp.map).map((k) => C17C_CALLS[k]), unless: C17C.rest }; // チズ … 海岸で よぶ 所が なくなってから（赤い しるしを ふやさない）
 export const CH17C_OBJECTIVE_TARGETS = {
-  [C17C_OBJ.go]: [at(CALL17.camp.map, CALL17.camp.stand)], ...Object.fromEntries([1, 2, 3, 4, 5, 6].map((n) => [C17C_OBJ[`call${n}`], [...trip, spot('hill1'), chizu]])),
+  // 鉄の森では、野営地まで 乗せて くれる 相棒（卵番の となり）。庭・ゆりかごの 間は 外への 出口（ルーラでも 帰れる 所なので、書かないと しるしが 出ない）
+  [C17C_OBJ.go]: [at(CALL17.camp.map, CALL17.camp.stand), { map: 'c17a_iron', npc: 'c17b_keeper3' }, { map: 'c17b_cradle', x: 32, y: 102 }, { map: 'c17b_garden', x: 24, y: 49 }], ...Object.fromEntries([1, 2, 3, 4, 5, 6].map((n) => [C17C_OBJ[`call${n}`], [...trip, spot('hill1'), chizu]])),
   [C17C_OBJ.all]: [at(CALL17.camp.map, CALL17.camp.stand)], [C17C_OBJ.rest]: [at(SHORE17.map, B)], [C17C_OBJ.song]: [at(SHORE17.map, B)], [C17C_OBJ.float]: [{ map: SHORE17.map, npc: 'c17c_neck', need: C17C.float }, { ...at(SHORE17.map, B), unless: C17C.float }, at(C17C_MAP.back, BACK_POS17C.stand)],
 };
 const T4 = (self, bold, kind, kid) => ({ self, bold, kind, kid }), callTalk = T4('好きな所から、回っていいよ。', 'でっかい声なら、だれにも負けないぜ！', '手分けをするのも、いいですね。', 'もしもーし、って、いうの！');
@@ -302,6 +303,6 @@ export function applyCh17c(SCRIPTS, STORY_SCRIPTS, { open = false, next = null }
   if (!open) return;
   for (const [id, a] of Object.entries(C17C_AFTER)) { const prev = SCRIPTS[id], f = wrap(prev, a, SCRIPTS); if (prev?.split) f.split = true; if (prev?.storyIf) f.storyIf = prev.storyIf; if (prev?.was17) f.was17 = prev.was17; SCRIPTS[id] = f; }
   // 第2幕の 白い 空の あと: 相棒が 野営地まで 乗せて くれる（歩いて 帰っても よい）
-  if (next) next.steps = () => [['choice', '{buddy}が、背中を向けて\n待っている。', ['{n:camp}へ、もどろう', '少し、見て回る'], [campScene(), []]]];
+  if (next) next.steps = () => [['choice', '{buddy}が、背中を向けて待っている。', ['{n:camp}へ、もどろう', '少し、見て回る'], [campScene(), []]]];
 }
 mergeBossHints({}, { retry: { [C17C_BATTLE.tsuma]: 'c17c_ship_event' }, who: { [C17C_BATTLE.tsuma]: NO } }); // ヒントの 3つの 文は 戦いの 係（data/boss-hints-c17c.js）

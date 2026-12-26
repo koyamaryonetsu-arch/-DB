@@ -118,25 +118,25 @@ const pose = (p) => act('bd', `c17bx_try_${p}`, C0[0], C0[1], 'down', { shadow: 
 const lastScene = () => {
   const { x, y } = H.stand1, out = C0[0] + 2.6, turn = ['down', 'right', 'up', 'left'];
   return [
-    ['bgm', null], ['fade', 'out'], ['guestHide', true], ['teleport', HALL, x, y + 2, 'up'], ['hideNpc', 'c17b_1024'], fx('hush17', x, y), act('bed', 'c17bx_bed', ...C0), bd(x + 0.5, y + 0.6, 'up'), kp('', x + 5, y + 2.4, 'up'), ['look', C0[0], C0[1] + 2.2], ['fade', 'in'], hush(1300),
+    ['bgm', null], ['fade', 'out'], ['guestHide', true], ['teleport', HALL, x, y + 2, 'up'], ['hideNpc', 'c17b_1024'], fx('hush17', x, y), act('bed', 'c17bx_bed', ...C0), bd(x + 0.5, y + 0.6, 'up'), kp('', x + 5, y + 2.4, 'up'), ['look', C0[0], C0[1] + 2.2], ['fade', 'in'], hush(1000),
     // 歩いて いく。においを かぐ
-    mv('bd', x + 0.5, C0[1] + 2, 1.5), hush(900), mv('bd', out, C0[1] + 0.4, 1.4), ['face', 'bd', 'left'], ['look', C0[0] + 0.4, C0[1] - 0.2], hush(700), bd(out, C0[1] + 0.4, 'left', 'sniff'), sfx('c15d_fun'), hush(1700), bd(out, C0[1] + 0.4, 'left'), hush(1100),
+    mv('bd', x + 0.5, C0[1] + 2, 1.5), hush(900), mv('bd', out, C0[1] + 0.4, 1.4), ['face', 'bd', 'left'], ['look', C0[0] + 0.4, C0[1] - 0.2], hush(700), bd(out, C0[1] + 0.4, 'left', 'sniff'), sfx('c15d_fun'), hush(1200), bd(out, C0[1] + 0.4, 'left'), hush(700),
     // 前足を 1つ。もう 1つ
-    gone('bed')[0], pose('paw1'), sfx('c15c_tap'), hush(1900), pose('paw2'), sfx('c15c_tap'), hush(1700),
+    gone('bed')[0], pose('paw1'), sfx('c15c_tap'), hush(1200), pose('paw2'), sfx('c15c_tap'), hush(1100),
     // おしりが 入らない
-    pose('front'), sfx('c15b_rustle'), hush(1300), pose('push'), hush(1000), pose('front'), hush(700), pose('push'), sfx('c15b_rustle'), hush(1200),
+    pose('front'), sfx('c15b_rustle'), hush(900), pose('push'), sfx('c15b_rustle'), hush(800), pose('front'), hush(500), pose('push'), sfx('c15b_rustle'), hush(900),
     // 向きを かえて、後ろから
-    act('bed', 'c17bx_bed', ...C0), bd(out, C0[1] + 0.4, 'left'), hush(900), ['face', 'bd', 'down'], hush(260), ['face', 'bd', 'right'], hush(700), gone('bed')[0], pose('back'), sfx('c15b_rustle'), hush(1500), pose('sink'), hush(1100), pose('back'), hush(600), pose('sink'), hush(1200),
+    act('bed', 'c17bx_bed', ...C0), bd(out, C0[1] + 0.4, 'left'), hush(600), ['face', 'bd', 'down'], hush(260), ['face', 'bd', 'right'], hush(500), gone('bed')[0], pose('back'), sfx('c15b_rustle'), hush(1000), pose('sink'), hush(800), pose('back'), sfx('c15b_rustle'), hush(500), pose('sink'), hush(900),
     // 三回 くるくる
-    act('bed', 'c17bx_bed', ...C0), bd(out, C0[1] + 0.4, 'right'), hush(500), ...[0, 1, 2].flatMap((n) => turn.flatMap((d) => [['face', 'bd', d], hush(230 + n * 40)])), hush(700),
-    gone('bed')[0], pose('front'), sfx('c15b_rustle'), hush(1500), act('bed', 'c17bx_bed', ...C0), bd(out, C0[1] + 0.4, 'left'), hush(1600), bd(out, C0[1] + 0.4, 'left', 'sit'), hush(1500),
+    act('bed', 'c17bx_bed', ...C0), bd(out, C0[1] + 0.4, 'right'), hush(500), ...[0, 1, 2].flatMap((n) => turn.flatMap((d) => [['face', 'bd', d], hush(170 + n * 30)])), hush(500),
+    gone('bed')[0], pose('front'), sfx('c15b_rustle'), hush(1000), act('bed', 'c17bx_bed', ...C0), bd(out, C0[1] + 0.4, 'left'), hush(900), bd(out, C0[1] + 0.4, 'left', 'sit'), sfx('c15d_fun'), hush(1100),
     // あごだけ
-    gone('bed')[0], pose('chin'), sfx('c15c_tap'), ['look', C0[0] + 0.6, C0[1] - 0.6], hush(6500),
+    gone('bed')[0], pose('chin'), sfx('c15c_tap'), ['look', C0[0] + 0.6, C0[1] - 0.6], hush(1800), sfx('c15d_fun'), hush(2200),
     // ぽう
-    fx('bed17', C0[0], C0[1]), sfx(RING), hush(5200),
+    fx('bed17', C0[0], C0[1]), sfx(RING), hush(3200),
     // 卵番: 手を 上げかけて、下ろす。だまって 次の 戸を 開ける
-    ['look', C0[0] + 1.4, C0[1] + 0.8], mv('kp', x + 3.6, C0[1] + 1.9, 1.4), ['face', 'kp', 'left'], hush(1100), kp('_hand', x + 3.6, C0[1] + 1.9, 'left'), hush(1700), kp('', x + 3.6, C0[1] + 1.9, 'left'), hush(1900),
-    mv('kp', x + 4.4, H.door.y + 3.2, 2), mv('kp', H.door.x + 0.5, H.door.y + 1.9, 2), ['face', 'kp', 'up'], ['look', H.door.x + 0.5, H.door.y + 4], hush(500), ...mark(C17B.last), sfx('door'), hush(1900),
+    ['look', C0[0] + 1.4, C0[1] + 0.8], mv('kp', x + 3.6, C0[1] + 1.9, 1.4), ['face', 'kp', 'left'], hush(800), kp('_hand', x + 3.6, C0[1] + 1.9, 'left'), hush(1300), kp('', x + 3.6, C0[1] + 1.9, 'left'), hush(1100),
+    mv('kp', x + 4.4, H.door.y + 3.2, 2), mv('kp', H.door.x + 0.5, H.door.y + 1.9, 2), ['face', 'kp', 'up'], ['look', H.door.x + 0.5, H.door.y + 4], hush(500), ...mark(C17B.last), sfx('door'), hush(1300),
     ['fade', 'out'], ...gone('kp', 'bd', 'bed', 'bed17', 'hush17'), ['hideNpc', 'c17b_1024', false], ['guestHide', false], ['look'], w(300), ['fade', 'in'], obj(), ['bgm', 'resume'],
   ];
 };
@@ -198,8 +198,8 @@ const yardScene = () => [
 
 // ───── 4 船の 声 ─────
 const voiceScene = () => [
-  ['bgm', null], hush(500), sfx(PON), ['shake'], ...N('ぽーん。'), ...yardStage(bd(...GB, 'down')), ['look', G.x + 0.5, G.y - 3], sfx(PON), fx('white17', G.x + 0.5, G.y - 6), hush(3000),
-  ...S(SV, '見張り星、もどりました。'),
+  ['bgm', null], hush(500), sfx(PON), ['shake'], ...N('ぽーん。'), ...yardStage(bd(...GB, 'down')), ['look', G.x + 0.5, G.y - 6.5], sfx(PON), fx('white17', G.x + 0.5, G.y - 6), hush(3000), // 白く なる 空が、横長の 画面でも 見える 高さ → つぎの せりふで みんなの 所へ
+  ...S(SV, '見張り星、もどりました。'), ['look', G.x + 0.5, G.y - 3],
   ...S(CZ, '見張り星って…\n穴に落ちた、あの星ですか！？'),
   ...S(SV, '1024の声を、聞きました。'),
   ...S(NO, '…骨の谷で、ほえた時か。'),
