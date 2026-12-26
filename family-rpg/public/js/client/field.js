@@ -726,9 +726,9 @@ export class Field {
     // サーバーへ いちを おくる
     this.moveTimer -= dt;
     const tileChanged = Math.floor(me.x) !== Math.floor(this.lastSent.x) || Math.floor(me.y) !== Math.floor(this.lastSent.y);
-    if ((this.moveTimer <= 0 && (Math.abs(me.x - this.lastSent.x) > 0.01 || Math.abs(me.y - this.lastSent.y) > 0.01 || this.lastSent.moving !== me.moving || this.lastSent.running !== !!me.running)) || tileChanged) {
+    if ((this.moveTimer <= 0 && (Math.abs(me.x - this.lastSent.x) > 0.01 || Math.abs(me.y - this.lastSent.y) > 0.01 || this.lastSent.moving !== me.moving || this.lastSent.running !== !!me.running || !this.lastSent.follow !== !this.game.follow)) || tileChanged) { // follow … 止まった まま「ついていく」を かえた 時も 知らせる
       this.moveTimer = 100;
-      this.lastSent = { x: me.x, y: me.y, moving: me.moving, running: !!me.running };
+      this.lastSent = { x: me.x, y: me.y, moving: me.moving, running: !!me.running, follow: !!this.game.follow };
       // run … 走っている（ほかの 人に 乗り物の 絵を 見せる。第37回）
       this.game.net.send({ t: 'move', x: +me.x.toFixed(3), y: +me.y.toFixed(3), dir: me.dir, moving: me.moving, run: !!me.running, seq: this.game.posSeq, follow: !!this.game.follow });
     }

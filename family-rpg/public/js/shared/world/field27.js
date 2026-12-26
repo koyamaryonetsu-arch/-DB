@@ -135,7 +135,7 @@ export function castField27(world, s, caster, id, reply) {
     if (caster.mp < cost) return reply(false, 'MPが足りない！');
     caster.mp -= cost;
     // 「ついていく」なかま・いっしょの 家族も（糸・ルーラと 同じ。travel.js）
-    warpParty(world, s, to);
+    warpParty(world, s, to, { exit: true, name: here.name.split('　')[0] });
     return reply(true, `${head}\nまばゆい光に包まれて、${here.name.split('　')[0]}の外へもどってきた！`);
   }
   if (type === 'repel' || type === 'lure') {
