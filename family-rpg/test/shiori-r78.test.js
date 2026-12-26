@@ -10,7 +10,13 @@ import { C16A, PART5_C16A_OPEN } from '../public/js/shared/maps/c16a-flags.js';
 import { C16B } from '../public/js/shared/maps/c16b-flags.js';
 import { C16C } from '../public/js/shared/maps/c16c-flags.js';
 import { C16D } from '../public/js/shared/maps/c16d-flags.js';
-import { PART5_C17A_OPEN } from '../public/js/shared/maps/c17a-flags.js';
+import { PART5_C17A_OPEN, C17A_LINE } from '../public/js/shared/maps/c17a-flags.js';
+import { C17B_LINE } from '../public/js/shared/maps/c17b-flags.js';
+import { C17C_LINE } from '../public/js/shared/maps/c17c-flags.js';
+import { C17D, C17D_LINE, PART5_C17D_OPEN } from '../public/js/shared/maps/c17d-flags.js';
+import { C17D_OBJ } from '../public/js/shared/data/c17d-objective.js';
+import { C15D_LINE } from '../public/js/shared/maps/c15d-flags.js';
+import { STORY_STEPS } from '../public/js/shared/data/story.js';
 import { shioriOf, shioriTracks, shioriRecs, storyPlace, storyNext, trackCount, trackRate, CHAPTERS, TRACK_IDS, REC_MAX } from '../public/js/shared/world/shiori.js';
 import { newCharacter } from '../public/js/shared/stats.js';
 import { repairChar } from '../public/js/shared/world/save.js';
@@ -229,6 +235,15 @@ test('ネタバレ: 幻の職業は 知って いる 物だけ 名前・ほか�
 });
 
 // ───────────── 3. おすすめの きまり ─────────────
+test('おすすめ: 第5部 第3章の 朝の あとは「続きは アップデートを 待とう」（朝の 前の 段は どれも 続きが ある）。目標が つぎの 章の 文に かわれば また 出る', { skip: !PART5_C17D_OPEN }, () => {
+  const line = [...C17A_LINE, ...C17B_LINE, ...C17C_LINE, ...C17D_LINE], base = [...STORY_STEPS, ...C15D_LINE, ...[C16A, C16B, C16C, C16D].flatMap((x) => Object.values(x))].filter((f) => !line.includes(f));
+  const at = (n) => { const c = adv(); c.flags = { ...c.flags, ...Object.fromEntries([...base, ...line.slice(0, n)].map((f) => [f, true])) }; c.objective = objectiveFromFlags(c); return c; };
+  assert.equal(line.at(-1), C17D.morning);
+  for (let n = 0; n < line.length; n++) { const c = at(n); assert.equal(storyNext(c).end, false, `${line[n - 1]} ${c.objective}`); assert.equal(shioriRecs(c)[0].kind, 'story', line[n - 1]); }
+  const c = at(line.length), s = shioriOf(c);
+  assert.equal(c.objective, C17D_OBJ.walk); assert.equal(s.story.end, true); assert.ok(s.story.hint); assert.ok(s.recs.length && s.recs.every((r) => r.kind === 'side'));
+  c.objective = 'つぎの章へ行こう'; assert.equal(storyNext(c).end, false);
+});
 test('おすすめ: 物語が 先に 終わって いる ときは 寄り道だけ 3つまで・同じ しくみは 1つ', () => {
   const c = adv();
   c.objective = '第3章クリア！自由に冒険しよう（続きはアップデートで！）';
