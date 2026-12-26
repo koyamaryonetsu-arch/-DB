@@ -1,6 +1,6 @@
 // 横から見る 冒険 ★5「空飛ぶ 巨竜の 背中」の 絵: 夜明けの 雲と つばさ・うろこの 地面・鉄球・かたむきと 急降下の しるし・黒翼の将 ガルザード
 //   色は famact-bg.js の THEMES.dragon5、動きは shared/famact-high.js。かたむきは、遠くの 景色だけを 回す（地面と 人は そのまま ＝ 遊びやすさは かわらない）
-import { words, bossSign, shadow, putMon, star, save } from './famact-art.js';
+import { words, bossSign, edgeSign, floorMark, shadow, putMon, star, save } from './famact-art.js';
 import { dizzy } from './famact-props.js';
 import { rnd } from './famact-bg.js';
 import { GAR, SKY } from '../../shared/data/famact-high.js';
@@ -101,14 +101,14 @@ function spear(x, X, Y, a, k = 1, back = false) {
   x.fillStyle = LINE; x.fillRect(-1.35, -0.12, 1.7, 0.24); x.fillStyle = '#5a7ab0'; x.fillRect(-1.28, -0.06, 1.6, 0.12); x.fillStyle = LINE; x.beginPath(); x.moveTo(0.1, -0.34); x.lineTo(1.16, 0); x.lineTo(0.1, 0.34); x.fill(); x.fillStyle = '#cfe6ff'; x.beginPath(); x.moveTo(0.18, -0.22); x.lineTo(0.98, 0); x.lineTo(0.18, 0.22); x.fill(); x.restore();
 }
 export const spearBack = (x, X, Y, a) => spear(x, X, Y, a, 1.6, true);
-export function garDraw(x, art, B, o, y, now, { cx, cy, vw, boss, flash, winAt }) {
+export function garDraw(x, art, B, o, y, now, { cx, cy, vw, vis = [cx, cx + vw], boss, flash, winAt }) {
   const s = B.seg, hu = (now - flash) / 200, fly = o.pose === 'fly' || (o.air > 0.4 && o.pose === 'wind');
   // しるし（足もと）
   if (boss) for (const q of o.spears) if (q.st === 'mark' && q.k > 0) { // 槍の ねらい: 青い 輪と 点線
     x.globalAlpha = 0.35 + 0.65 * q.k; x.strokeStyle = BLUE[1]; x.lineWidth = 0.07; x.setLineDash?.([0.34, 0.3]); x.lineDashOffset = -now / 160; x.beginPath(); x.moveTo(q.x, q.y); x.lineTo(q.to, y - 0.4); x.stroke(); x.setLineDash?.([]);
-    const z = 1.8 - 0.8 * q.k; x.fillStyle = 'rgba(47,140,255,0.35)'; x.beginPath(); x.ellipse(q.to, y - 0.04, 0.8, 0.2, 0, 0, TAU); x.fill(); x.strokeStyle = BLUE[1]; x.lineWidth = 0.09; x.beginPath(); x.ellipse(q.to, y - 0.04, 0.8 * z, 0.2 * z, 0, 0, TAU); x.stroke(); x.globalAlpha = 1;
+    floorMark(x, q.to, y, 0.8, 0.2, q.k, now, true); x.globalAlpha = 1;
   }
-  if (boss && o.mark) { const M = o.mark, z = 1.7 - 0.7 * M.k; x.fillStyle = lg(x, y - 5, y, [[0, 'rgba(255,60,40,0)'], [1, `rgba(255,60,40,${0.14 + 0.3 * M.k})`]]); x.fillRect(M.x - M.r, y - 5, M.r * 2, 5); x.fillStyle = `rgba(255,59,48,${0.35 + 0.35 * M.k})`; x.beginPath(); x.ellipse(M.x, y - 0.05, M.r, 0.3, 0, 0, TAU); x.fill(); x.strokeStyle = RED[1]; x.lineWidth = 0.1; x.stroke(); x.strokeStyle = '#fff'; x.beginPath(); x.ellipse(M.x, y - 0.05, M.r * z, 0.3 * z, 0, 0, TAU); x.stroke(); }
+  if (boss && o.mark) { const M = o.mark; x.fillStyle = lg(x, y - 5, y, [[0, 'rgba(255,60,40,0)'], [1, `rgba(255,60,40,${0.14 + 0.3 * M.k})`]]); x.fillRect(M.x - M.r, y - 5, M.r * 2, 5); floorMark(x, M.x, y, M.r, 0.28, M.k, now, false); }
   if (boss && o.swing) { const w = o.swing, X = w.d > 0 ? o.x : o.x - w.len; x.globalAlpha = w.on ? 0.42 : 0.14 + 0.2 * o.k; x.fillStyle = BLUE[0]; x.fillRect(X, y - w.h, w.len, w.h); x.globalAlpha = 0.95; x.strokeStyle = BLUE[1]; x.lineWidth = 0.1; x.beginPath(); for (let i = 0; i < 3; i++) { const A = X + ((((i / 3 + (w.d * now) / 900) % 1) + 1) % 1) * w.len; x.moveTo(A - w.d * 0.3, y - w.h * 0.85); x.lineTo(A, y - w.h * 0.5); x.lineTo(A - w.d * 0.3, y - w.h * 0.15); } x.stroke(); x.globalAlpha = 1; }
   // 体
   const P = o.pose, f = P === 'raise' || P === 'wind' || P === 'aim' || P === 'mowup' ? 1 : P === 'chop' || P === 'mow' || P === 'throw' ? 2 : P === 'lay' || P === 'down' || P === 'fall' ? 3 : fly || P === 'roar' ? (Math.floor(now / 190) % 2 ? 4 : 0) : 0, c = art.mon('side_shou', f, GAR.tall, f === 0);
@@ -124,8 +124,8 @@ export function garDraw(x, art, B, o, y, now, { cx, cy, vw, boss, flash, winAt }
   // 槍
   for (const q of o.spears) if (q.st === 'mark') { const k = 0.4 + 0.6 * Math.max(0, q.k); x.globalAlpha = k; spear(x, q.x - q.n * 0.42 * o.d + Math.sin(now / 30 + q.n) * 0.03, q.y - 0.5 * (q.n % 3), q.a, 0.3); x.globalAlpha = 1; } else { x.globalAlpha = q.st === 'stuck' ? 1 - q.k ** 3 : 1; spear(x, q.x, q.y + (q.st === 'stuck' ? 0.1 : 0), q.a, q.st === 'air' ? 1 : 0.01); x.globalAlpha = 1; }
   if (!boss) return;
-  const top = Math.max(o.y - GAR.tall - 0.4, cy + 2.7), sx0 = cl(X, cx + 1, cx + vw - 1);
-  if (P === 'raise') bossSign(x, sx0, top, false, o.k, now); else if (P === 'wind' || P === 'aim') bossSign(x, sx0, top, true, o.k, now); else if (P === 'mowup') { bossSign(x, sx0, top, true, 1, now); words(x, `${o.swing.i + 1}／${o.swing.n}`, sx0, top - 1.15, 0.5, '#bfe6ff'); }
+  const top = Math.max(o.y - GAR.tall - 0.4, cy + 2.7), sx0 = cl(X, vis[0] + 1, vis[1] - 1), sign = (ok, k) => edgeSign(x, X, top, ok, k, now, vis);
+  if (P === 'raise') sign(false, o.k); else if (P === 'wind' || P === 'aim') sign(true, o.k); else if (P === 'mowup') { sign(true, 1); words(x, `${o.swing.i + 1}／${o.swing.n}`, sx0, top - 1.15, 0.5, '#bfe6ff'); }
   if (o.lay || P === 'idle') { if (o.lay || s.z) dizzy(x, X - o.d * 0.3, o.y - GAR.tall * 0.88, now); const u = o.lay ? o.lay.left / s.lay : 1 - o.k; words(x, o.lay ? '今だ、攻めろ！' : '', X, top - 0.3, 0.56 + Math.sin(now / 110) * 0.03, '#ffe45c'); if (o.lay) { x.fillStyle = LINE; x.fillRect(X - 1.36, top + 0.14, 2.72, 0.26); x.fillStyle = '#ffe45c'; x.fillRect(X - 1.3, top + 0.2, 2.6 * cl(u), 0.14); } }
 }
 // 音と ゆれ [時こく, 音, ゆれ]

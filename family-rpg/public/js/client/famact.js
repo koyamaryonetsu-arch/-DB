@@ -3,13 +3,13 @@
 //   ・敵と ボスは、サーバーの 札（いつ・どこから・どう 動く）と 時計だけで、どの 画面でも 同じ 時に 同じ 所に いる
 //   ・家族は、とどいた 点の 間を なめらかに つなぐ（少しだけ 前の ようす）
 //   ・送るのは 1秒 14回まで。1回に まとめる
-import { levelOf, ARMS, FOES, BOSS, HEARTS, RED, CROWD, foeLook, bossArt, DOWN, SEND_MS, SIDE_H, sideBoss, SPRING_V, ROCK, GOAL, CRUM, themeBase } from '../shared/data/famact.js';
+import { levelOf, ARMS, FOES, BOSS, HEARTS, RED, CROWD, foeLook, bossArt, DOWN, WAIT_MS, SEND_MS, SIDE_H, sideBoss, SPRING_V, ROCK, GOAL, CRUM, themeBase } from '../shared/data/famact.js';
 import { GAUGE, GUARD, PARRY, RUSH, SWEEP, SHOT, BEAM, STORM, DROP, COMBO, STOP, CHEER, moveOf, powerOf } from '../shared/data/famact-skills.js';
 import { jobSign, HUES } from '../shared/data/job-signs.js';
 import { newBody, stepBody, foePos, foeBox, bodyBox, armBox, hit, bossAt, liftY, vineP, solidAt, cellAt, blocked, bombsOf, bombHurt, moverAt, crumAt, rockAt, floorAt } from '../shared/famact-phys.js';
 import { F as MF, IDLE } from './render/mon-fine.js';
 import { paintLayers, paintChunk, paintDeep, paintSky, paintPit, darkness, CW, THEMES } from './render/famact-bg.js';
-import { save, SideArt, Sparks, putHero, putMon, shadow, slash, shotDraw, heart, flagDraw, liftDraw, vineDraw, doorDraw, signDraw, orbDraw, words, bossMarks, bossSign, bossShots, star } from './render/famact-art.js';
+import { save, SideArt, Sparks, putHero, putMon, shadow, slash, shotDraw, heart, flagDraw, liftDraw, vineDraw, doorDraw, signDraw, orbDraw, words, bossMarks, edgeSign, bossShots, star } from './render/famact-art.js';
 import { moverDraw, crumDraw, springDraw, rockDraw, fireDraw, bombMark, bombDraw, dizzy, guardArc, poleDraw, youMark, PCOL } from './render/famact-props.js';
 import { skillTint, skillName, skillBack, skillFront, shieldDraw, shotAt, dropAt } from './render/famact-skill.js';
 import { wallOn, cheerOn } from './render/famact-skill2.js';
@@ -513,7 +513,7 @@ export class SideGame {
   fall0(now) { const s = this.st; s.hp = 0; s.down = now; s.hold = now + 1200; s.b.vx = s.b.vy = 0; s.b.on = s.push = s.float = null; s.fx.pop(s.b.x, s.b.y - 0.8, ['#ffd95a', '#fff', '#ffb4d0'], 12); s.sks = s.sks.filter((q) => !q.own || q.K.form !== 'rush'); s.rush = null; s.gd = 0; this.snd('down'); this.allDown(now, s.my); }
   // 全員が たおれた? … 最後の 1人の 所を ゆっくり 見せる
   allDown(now, o) {
-    const s = this.st; if (s.ph === 'win' || s.lastAt || !s.down || [...s.ps.values()].some((q) => q !== s.my && !q.away && q.buf.length && !q.down)) return !!s.lastAt;
+    const s = this.st; if (s.ph === 'win' || s.lastAt || !s.down || [...s.ps.values()].some((q) => q !== s.my && q.buf.length && !q.down && (!q.away || (q.hp > 0 && now - q.away < WAIT_MS)))) return !!s.lastAt; // 回線が 切れた 元気な 家族も 待つ（終わりは サーバーが きめる）
     s.lastAt = now; s.lastO = o; s.shake = 12; this.snd('last'); s.ban = null; return true;
   }
   // ゲームオーバーの まど（ゆっくり 見せた 後）
@@ -606,7 +606,7 @@ export class SideGame {
     if (s.lastAt && s.lastO) return cl(s.lastO.x - vw / 2, Z.x0, Math.max(Z.x0, Z.x1 - vw)); // 最後の 1人が たおれた 所
     let gx = b.x + b.face * (tall ? 1.1 : pl + pr ? Math.max(2, see * 0.17) : 2) + cl(b.vx * 0.12, -1, 1) - see / 2; // よこ持ちは 自分を 後ろへ よせて、前を 広く 見せる（敵が ボタンの 下から 急に 出ない）
     if (!tall && s.ph === 'boss' && this.bo) { const X = this.bo.x; gx = cl(gx, X + 2.6 - see, X - 2.6); gx = cl(gx, b.x + 2.5 - see, b.x - 2.5); } // よこ持ちの ボス戦: ボスが 見える 所へ 要る 分だけ よせる（自分は いつも 見える）
-    if (tall && s.ph === 'boss' && s.boss?.seg.w && this.bo) { const X = this.bo.x; gx = cl(gx, X + 1.9 - see, X - 1.9); gx = cl(gx, b.x + 1.4 - see, b.x - 1.4); } // ★4からは たて持ちも
+    if (tall && s.ph === 'boss' && s.boss?.seg.w && this.bo) { const X = this.bo.x, w = s.boss.seg.w === 'neb' ? 2.8 : 1.9; gx = cl(gx, X + w - see, X - w); gx = cl(gx, b.x + 1.4 - see, b.x - 1.4); } // ★4からは たて持ちも
     return (Z.x1 - Z.x0 < see ? (Z.x0 + Z.x1 - see) / 2 : cl(gx, Z.x0, Z.x1 - see)) - pl;
   }
 
@@ -767,16 +767,17 @@ export class SideGame {
     if (hitU < 1) X += (B.push || 1) * 0.1 * (1 - hitU);
     if (o.pose === 'down') { const u = now - (s.winAt || now); X += Math.sin(now / 25) * 0.1; a = u > 3400 ? Math.max(0, 1 - (u - 3400) / 900) : 1; if (u < 3600 && now - (s.popAt || 0) > 190) { s.popAt = now; s.fx.pop(o.x + (Math.random() - 0.5) * 3.6, o.y - Math.random() * 4.8, ['#ffd95a', '#ff8a4c', '#fff'], 9); this.snd('kill', 0.5); s.shake = Math.max(s.shake, 4); } }
     putMon(x, c, X, o.y, o.d, { sx, sy, a, white: hitU < 0.5 ? this.art.white(c) : null, wa: 0.32 });
-    if (o.pose === 'wind' && s.ph === 'boss') bossSign(x, X, Math.max(o.y - BOSS.tall - 0.35, (s.cam?.y ?? -9) + 2.6), B.seg.m === 'fire' || B.seg.m === 'tail', o.k, now);
+    if (o.pose === 'wind' && s.ph === 'boss') edgeSign(x, X, Math.max(o.y - BOSS.tall - 0.35, (s.cam?.y ?? -9) + 2.6), B.seg.m === 'fire' || B.seg.m === 'tail', o.k, now, this.vis(now));
     if (rest && B.seg.z) dizzy(x, o.x + o.d * 0.6, o.y - BOSS.tall * 0.86, now);
     if (rest && !B.seg.z && s.ph === 'boss') for (let i = 0; i < 2; i++) { const u = (now / 900 + i * 0.5) % 1; x.globalAlpha = (1 - u) * 0.8; x.fillStyle = '#e8f6ff'; x.beginPath(); x.arc(o.x + o.d * (1.5 + u), o.y - 4.4 - u * 0.7, 0.16 + u * 0.24, 0, 7); x.fill(); x.globalAlpha = 1; } // ふう…（ひと休み）
   }
+  vis(now) { const [l, r] = this.H > this.W * 1.1 ? [0, 0] : this.hidden(now), x = this.st.cam?.x ?? 0; return [x + l, x + this.W / this.u - r]; } // 見える はば（よこ持ちは ボタンの 所を のぞく）
   // ★4からの ボス（絵は render/famact-storm.js。橋の うしろの 分は draw の はじめに かいて ある）
   drawHigh(x, t, now) {
     const s = this.st, B = s.boss, gar = B.seg.w === 'gar', o = gar ? (this.bo = bossAt(B.seg, t)) : (this.bo ||= bossAt(B.seg, t));
     if (s.cues?.length && s.cueT === B.seg.t) { const u = t - B.seg.t; while (s.cues.length && u >= s.cues[0][0]) { const c = s.cues.shift(); this.snd(c[1]); s.shake = Math.max(s.shake, c[2]); if (c[1] === 'boom' && ['bite', 'axe', 'fall'].includes(B.seg.m)) { s.fx.dust(o.x - 1.4, B.seg.y, 1, 6); s.fx.dust(o.x + 1.4, B.seg.y, -1, 6); } } }
     if (o.pose === 'down') { const u = now - (s.winAt || now); if (u < 3000 && now - (s.popAt || 0) > 190) { s.popAt = now; s.fx.pop(o.x + (Math.random() - 0.5) * 4.4, B.seg.y - Math.random() * 3.4, ['#9fe8ff', '#ffe45c', '#fff'], 9); this.snd('kill', 0.5); s.shake = Math.max(s.shake, 4); } }
-    if (gar) garDraw(x, this.art, B, o, B.seg.y, now, { cx: s.cam.x, cy: s.cam.y, vw: this.W / this.u, boss: s.ph === 'boss', flash: B.flash, winAt: s.winAt }); else nebFront(x, this.art, B, o, B.seg.y, now, { cx: s.cam.x, cy: s.cam.y, vw: this.W / this.u, boss: s.ph === 'boss', flash: B.flash });
+    if (gar) garDraw(x, this.art, B, o, B.seg.y, now, { cx: s.cam.x, cy: s.cam.y, vw: this.W / this.u, vis: this.vis(now), boss: s.ph === 'boss', flash: B.flash, winAt: s.winAt }); else nebFront(x, this.art, B, o, B.seg.y, now, { cx: s.cam.x, cy: s.cam.y, vw: this.W / this.u, vis: this.vis(now), boss: s.ph === 'boss', flash: B.flash });
   }
   // 上に 出す 物（ハート・ボスの 体力・知らせ）
   // 敵や 攻撃が ボタンの 下に ある 間、その ボタンを うすく する
@@ -795,7 +796,7 @@ export class SideGame {
     if (s.boss && (s.ph === 'boss' || (s.ph === 'win' && now - s.winAt < 2600))) { const B = s.boss, w = Math.min(420, W - 40), X = (W - w) / 2, low = H <= W && B.seg.w === 'gar', y = low ? H - (this.safeB ??= parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--safe-b')) || 0) - 34 : Math.max(H > W ? Y + 12 : 0, H > W ? top + 78 : top + 18); if (!low) by = Math.max(by, y + 66); B.show = B.show === undefined ? 0 : B.show + (B.hp - B.show) * Math.min(1, dt / 160); words(x, B.name, W / 2, y - 4, 15, '#ffd0c0'); x.fillStyle = '#241a2e'; x.fillRect(X - 3, y + 7, w + 6, 16); x.fillStyle = '#5a3344'; x.fillRect(X, y + 10, w, 10); x.fillStyle = '#ffe9a0'; x.fillRect(X, y + 10, w * cl(B.show / B.max), 10); x.fillStyle = B.hp > B.max / 2 ? '#ff6a4d' : '#ff3b6b'; x.fillRect(X, y + 10, w * cl(Math.min(B.hp, B.show) / B.max), 10); x.fillStyle = 'rgba(255,255,255,.35)'; x.fillRect(X, y + 10, w * cl(Math.min(B.hp, B.show) / B.max), 3); }
     if (s.my && now - s.usedT < 420) { x.globalAlpha = (1 - (now - s.usedT) / 420) * 0.4; x.fillStyle = '#fff'; x.fillRect(0, 0, W, H); x.globalAlpha = 1; } else if (now - s.just < 130) { x.globalAlpha = 0.28; x.fillStyle = '#fffbe0'; x.fillRect(0, 0, W, H); x.globalAlpha = 1; } // 技・はじき返した 時の 光
     if (now - s.red < 300) { x.globalAlpha = (1 - (now - s.red) / 300) * 0.33; x.fillStyle = '#ff2438'; x.fillRect(0, 0, W, H); x.globalAlpha = 1; }
-    if (s.lastAt && s.ph !== 'win') { const u = cl((now - s.lastAt) / LAST_SLOW), g = x.createRadialGradient(W / 2, H * 0.5, Math.min(W, H) * (0.62 - 0.3 * u), W / 2, H * 0.5, Math.max(W, H) * 0.75); g.addColorStop(0, 'rgba(16,6,28,0)'); g.addColorStop(1, 'rgba(16,6,28,.94)'); x.fillStyle = g; x.fillRect(0, 0, W, H); if (u < 0.12) { x.globalAlpha = 0.6 * (1 - u / 0.12); x.fillStyle = '#fff'; x.fillRect(0, 0, W, H); x.globalAlpha = 1; } } else if (s.down) { words(x, '家族が光の玉にさわると、復活する', W / 2, H * 0.3, Math.min(17, W / 21), '#fff3a0'); words(x, String(Math.max(1, Math.ceil((DOWN[s.star - 1] - (now - s.down)) / 1000))), W / 2, H * 0.3 + 34, 30, '#fff'); }
+    if (s.lastAt && s.ph !== 'win') { const u = cl((now - s.lastAt) / LAST_SLOW), g = x.createRadialGradient(W / 2, H * 0.5, Math.min(W, H) * (0.62 - 0.3 * u), W / 2, H * 0.5, Math.max(W, H) * 0.75); g.addColorStop(0, 'rgba(16,6,28,0)'); g.addColorStop(1, 'rgba(16,6,28,.94)'); x.fillStyle = g; x.fillRect(0, 0, W, H); if (u < 0.12) { x.globalAlpha = 0.6 * (1 - u / 0.12); x.fillStyle = '#fff'; x.fillRect(0, 0, W, H); x.globalAlpha = 1; } } else if (s.down) { const L = [...s.ps.values()].filter((q) => q !== s.my && !q.down && q.hp > 0), lost = L.length && L.every((q) => q.away) && L.find((q) => now - q.away < WAIT_MS); words(x, lost ? `${lost.name}の通信がもどるのを待っている` : '家族が光の玉にさわると、復活する', W / 2, H * 0.3, Math.min(17, W / 21), '#fff3a0'); words(x, String(Math.max(1, Math.ceil((DOWN[s.star - 1] - (now - s.down)) / 1000))), W / 2, H * 0.3 + 34, 30, '#fff'); }
     const b = s.ban; if (b && !s.fin && now - b.at < b.ms) { const u = (now - b.at) / b.ms, e = u < 0.1 ? u * 10 : u > 0.88 ? (1 - u) / 0.12 : 1; x.globalAlpha = cl(e); x.fillStyle = 'rgba(20,14,40,.55)'; x.fillRect(0, by - 36, W, b.sub ? 86 : 66); words(x, b.t, W / 2 + (1 - Math.min(1, u * 9)) * 60, by - 4, Math.min(30, W / 12), '#ffe45c'); if (b.sub) words(x, b.sub, W / 2, by + 28, Math.min(17, W / 20), '#fff'); x.globalAlpha = 1; }
     if (s.ph === 'win') { const u = now - (s.winAt ??= now); if (u > 900 && (u < GOAL.wait || s.fin)) { const z = Math.min(1, (u - 900) / 260); words(x, s.fin ? (s.goal.got.size > 1 ? 'みんなでゴール！' : 'ゴール！') : '勝利！', W / 2, (s.fin ? Math.max(H * 0.19, H > W ? Y + 38 : 0) : H * 0.33), Math.min(56, W / (s.fin ? 9 : 7)) * (z < 1 ? 0.5 + z * 0.65 : 1), '#ffe45c'); const q = Math.round(s.ms / 1000); words(x, `タイム ${Math.floor(q / 60)}分${String(q % 60).padStart(2, '0')}秒`, W / 2, (s.fin ? Math.max(H * 0.19, H > W ? Y + 38 : 0) : H * 0.33) + (s.fin ? 40 : 52), Math.min(20, W / 18), '#fff'); for (let i = 0; i < 26; i++) { const a = (i * i * 37.7 + i * 91 + u * (0.05 + (i % 5) * 0.012)) % (H + 40); star(x, (i * i * 23.3 + i * 67) % W + Math.sin(u / 300 + i) * 14, a - 20, 6 + (i % 3) * 3, u / 300 + i, ['#ffe45c', '#ff8aa5', '#8fe0ff', '#a6f08a'][i % 4], 5, 0.45); } } }
     if (s.wipe) { const u = (now - s.wipe) / 420; if (u >= 1) s.wipe = null; else { x.fillStyle = '#120d24'; x.globalAlpha = 1 - u; x.fillRect(0, 0, W, H); x.globalAlpha = 1; } }

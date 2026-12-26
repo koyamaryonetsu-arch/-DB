@@ -1,7 +1,7 @@
 // 横から見る 冒険の ★4「嵐の夜の 海橋」・★5「空飛ぶ 巨竜の 背中」: 道の 組み立て・しかけ・ボス
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { levelOf, SIDE_STARS, SIDE_H, FOES, ARMS } from '../public/js/shared/data/famact.js';
+import { levelOf, SIDE_STARS, SIDE_H, FOES, ARMS, DOWN } from '../public/js/shared/data/famact.js';
 import { NEB, GAR, SKY, BOLT, SKYLY } from '../public/js/shared/data/famact-high.js';
 import { boltsAt, gustAt, skyAt, ballsAt, garAt, garDur, garAir } from '../public/js/shared/famact-high.js';
 import { cellAt, JUMP_H, newBody, stepBody } from '../public/js/shared/famact-phys.js';
@@ -58,6 +58,20 @@ test('ボスまで 行って 勝てる（絵の 計算も 通す）: 全員に �
   for (const star of HIGH) for (const n of [1, 3]) {
     const r = await playSide({ n, star, seed: 21, skill: 1, again: false, draw: true, up: 60, down: 60, jit: 30, maxMin: 6, on: (k, p) => { if (k === 90) toBoss(p); for (const q of p.run.st?.ps.values() || []) if (q.hp && q.hp < 3) q.hp = 3; for (const q of p.ps) if (q.g.st && !q.g.st.down) q.g.st.hp = 3; } });
     assert.ok(r.ok, `★${star} ${n}人 ${JSON.stringify(r.marks)}`); assert.ok(r.bots.every((b) => (b.s.char.quests.fdStar?.side ?? b.s.char.quests.fdClr) > 0));
+  }
+});
+test('元気な 家族の 回線が 切れて いる 間: のこりが 倒れても 終わらず、自分で もどれる。出て 行った 人・1分 もどらない 人は 待たない', async () => {
+  for (const [kind, star] of [['cut', 1], ['cut', 4], ['quit', 1], ['long', 1]]) {
+    const see = []; let t0 = 0, k0 = 0;
+    await playSide({ n: 2, star, seed: 4, again: false, skill: 0.7, maxMin: 2.5, on: (k, p) => {
+      if (!k) for (const q of p.ps) q.g.read = () => ({ dx: 0 });
+      const st = p.run.st, a = st && [...st.ps.values()][0], fall = () => { a.hp = 1; a.inv = 0; const g = p.ps[0].g; g.st.hp = 1; g.st.inv = 0; g.hurt(performance.now(), -1); };
+      if (k === 120) { if (kind === 'quit') { p.ps[1].g.ev(['q']); p.ps[1].g.send(true); } else p.ps[1].off = true; }
+      const at = kind === 'long' ? 120 + 63 * 60 : 480;
+      if (k === at) { k0 = k; fall(); }
+      if (k > at && k0) { if (st.over) { see.push('over'); return false; } if (a.down) t0 = k; else if (t0) { see.push(Math.round((t0 - k0) / 60)); return false; } }
+    } });
+    assert.deepEqual(see, [kind === 'cut' ? DOWN[star - 1] / 1000 : 'over'], `${kind} ★${star}`);
   }
 });
 test('★3までしか 知らない 前の 画面の 人は、★4からに 入らず、わけが 分かる 文が 出る。★3までは 入れる', async () => {

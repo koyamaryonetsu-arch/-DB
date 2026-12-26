@@ -1,6 +1,6 @@
 // 横から見る 冒険 ★4「嵐の夜の 海橋」の 絵: 雲と 海・雨・ふき流し・突風・落雷・宝箱・海竜 ネブラス
 //   色は famact-bg.js の THEMES.bridge4、動きは shared/famact-high.js。雷の 光は、落ちた 所の まわりだけ（画面 ぜんぶは 光らせない）
-import { star, words, bossSign, shadow, save } from './famact-art.js';
+import { star, words, bossSign, edgeSign, floorMark, shadow, save } from './famact-art.js';
 import { dizzy } from './famact-props.js';
 import { rnd } from './famact-bg.js';
 import { NEB, BOLT } from '../../shared/data/famact-high.js';
@@ -12,13 +12,13 @@ const cloud = (x, X, Y, r, c) => { for (const [k, dy] of [[1, 0.18], [0, 0]]) { 
 
 // ───── 遠くの 景色（famact-bg.js の paintLayers から。いちど かいて、毎コマは はるだけ）─────
 export function stormLayers(layer, wrap) {
-  layer(34, 20, 0.05, 6, 0.4, (x, P, H) => { // 雲の 切れ間の 光・水平線
-    const g = x.createRadialGradient(20, 5, 0.5, 20, 5, 9); g.addColorStop(0, 'rgba(150,190,255,0.55)'); g.addColorStop(0.4, 'rgba(100,130,220,0.22)'); g.addColorStop(1, 'rgba(60,80,160,0)'); x.fillStyle = g; x.fillRect(11, 0, 18, 15);
+  layer(34, 24, 0.05, 6, 0.4, (x, P, H0) => { const H = H0 - 4; x.translate(0, 4); // 雲の 切れ間の 光・水平線（上は 4マス あける … 雲が まっすぐ 切れない）
+    const g = x.createRadialGradient(20, 5, 0.5, 20, 5, 9); g.addColorStop(0, 'rgba(150,190,255,0.55)'); g.addColorStop(0.4, 'rgba(100,130,220,0.22)'); g.addColorStop(1, 'rgba(60,80,160,0)'); x.fillStyle = g; x.fillRect(11, -4, 18, 19);
     wrap(x, P, () => { for (let i = 0; i < 16; i++) cloud(x, rnd(i, 1) * P, 1 + rnd(i, 2) * 4.4, 1.7 + rnd(i, 3) * 1.6, i % 3 ? ['#1c2342', '#0e1230'] : ['#33406a', '#1a2146']); });
     x.fillStyle = lg(x, 12.4, H, [[0, '#38507a'], [0.2, '#22345a'], [1, '#101b36']]); x.fillRect(0, 12.4, P, H);
     x.strokeStyle = 'rgba(150,190,225,0.28)'; x.lineWidth = 0.05; for (let i = 0; i < 40; i++) { const X = rnd(i, 7) * P, Y = 12.6 + rnd(i, 8) * 2.4, w = 0.5 + rnd(i, 9) * 1.4; x.beginPath(); x.moveTo(X, Y); x.lineTo(X + w, Y); x.stroke(); }
   });
-  layer(30, 14, 0.13, 3, 0.45, (x, P) => wrap(x, P, () => { for (let i = 0; i < 9; i++) cloud(x, rnd(i, 61) * P, 1 + rnd(i, 62) * 4.6, 1.2 + rnd(i, 63) * 1.3, ['#2a3560', '#131a3c']); }), 0.5);
+  layer(30, 17, 0.13, 3, 0.45, (x, P) => wrap(x, P, () => { x.translate(0, 3); for (let i = 0; i < 9; i++) cloud(x, rnd(i, 61) * P, 1 + rnd(i, 62) * 4.6, 1.2 + rnd(i, 63) * 1.3, ['#2a3560', '#131a3c']); }), 0.5);
   layer(30, 17, 0.27, 6.4, 0.7, (x, P, H) => wrap(x, P, () => { // くずれた 石の 橋（アーチ）
     const c = ['#2b365c', '#1c2545', '#3c4a76'], top = 8.6;
     for (let i = 0; i < 4; i++) {
@@ -84,8 +84,8 @@ export function braceSign(x, X, Y, g, held, now) {
 
 // ───── 落雷 ─────
 export function boltMark(x, o, now, sky) { // 赤い 輪・上から さす すじ・「！」
-  const r = BOLT.r, z = 1.9 - 0.9 * o.k; x.fillStyle = lg(x, Math.max(sky, o.y - 5), o.y, [[0, 'rgba(255,70,50,0)'], [1, `rgba(255,70,50,${0.16 + 0.3 * o.k})`]]); x.fillRect(o.x - r, Math.max(sky, o.y - 5), r * 2, Math.min(5, o.y - sky));
-  x.fillStyle = `rgba(255,59,48,${0.3 + 0.35 * o.k})`; x.beginPath(); x.ellipse(o.x, o.y - 0.04, r, 0.24, 0, 0, TAU); x.fill(); x.strokeStyle = RED[1]; x.lineWidth = 0.1; x.beginPath(); x.ellipse(o.x, o.y - 0.04, r, 0.24, 0, 0, TAU); x.stroke(); x.strokeStyle = '#fff'; x.lineWidth = 0.07; x.beginPath(); x.ellipse(o.x, o.y - 0.04, r * z, 0.24 * z, 0, 0, TAU); x.stroke();
+  const r = BOLT.r; x.fillStyle = lg(x, Math.max(sky, o.y - 5), o.y, [[0, 'rgba(255,70,50,0)'], [1, `rgba(255,70,50,${0.16 + 0.3 * o.k})`]]); x.fillRect(o.x - r, Math.max(sky, o.y - 5), r * 2, Math.min(5, o.y - sky));
+  floorMark(x, o.x, o.y, r, 0.22, o.k, now, false);
   words(x, '！', o.x, o.y - 1.15 - Math.abs(Math.sin(now / 130)) * 0.12, 0.62 + 0.3 * o.k, '#ff8a6a');
 }
 export function boltDraw(x, o, sky) {
@@ -132,19 +132,20 @@ export function nebFoam(x, o, now) {
   x.globalAlpha = 1;
 }
 // 橋の 手前: しるし・頭（橋に 乗って いる 時）・あたま上の しるし
-export function nebFront(x, art, B, o, y, now, { cx, cy, vw, boss, flash }) {
+export function nebFront(x, art, B, o, y, now, { cx, cy, vw, vis = [cx, cx + vw], boss, flash }) {
   const s = B.seg, f = look(o), hu = (now - flash) / 200;
   if (boss && o.shade) { // もぐって いる: 橋の 上にも 影・ひろがる 波・ふき上がる しぶき（よこ持ちは 海が 見えない）
     const k = o.shade.k, X = o.shade.x + Math.sin(now / 240) * 0.1; x.fillStyle = '#050a1c';
     for (const [Y, w, h, a] of [[y - 0.02, 2.2, 0.3, 0.72], [13.25, 2.9, 0.42, 0.6]]) { x.globalAlpha = a * k; x.beginPath(); x.ellipse(X, Y, w, h, 0, 0, TAU); x.fill(); }
     x.strokeStyle = '#d6ecff'; x.lineWidth = 0.09; for (const Y of [y - 0.02, 13.2]) for (let i = 0; i < 2; i++) { const u = (now / 900 + i * 0.5) % 1; x.globalAlpha = k * (1 - u) * 0.95; x.beginPath(); x.ellipse(X, Y, 1.4 + u * 2, 0.2 + u * 0.22, 0, 0, TAU); x.stroke(); }
     x.fillStyle = '#bfe0ff'; for (let i = 0; i < 8; i++) { const u = (now / 620 + i * 0.29) % 1; x.globalAlpha = k * (1 - u) * 0.9; x.beginPath(); x.arc(X + (rnd(i, 77) - 0.5) * 3.4, y - 0.1 - Math.sin(u * Math.PI * 0.8) * (0.7 + rnd(i, 78) * 0.9), 0.08 + rnd(i, 79) * 0.08, 0, 7); x.fill(); }
+    x.globalAlpha = Math.min(1, k * 1.6); for (let i = 4; i >= 0; i--) { const h = [1.05, 1.5, 1.25, 0.85, 0.5][i], X0 = X - o.d * (i * 0.72 - 1.2), Y = y + 0.02 + Math.sin(now / 170 - i) * 0.08; for (const [c, z] of [[LINE, 1], ['#7a2a78', 0.8]]) { x.fillStyle = c; x.beginPath(); x.moveTo(X0 + o.d * 0.5 * z, Y); x.quadraticCurveTo(X0 + o.d * 0.1, Y - h * 0.8 * z, X0 - o.d * 0.5 * z, Y - h * z); x.quadraticCurveTo(X0 - o.d * 0.28, Y - h * 0.4 * z, X0 - o.d * 0.34 * z, Y); x.fill(); } } // 橋の むこうを 切って すすむ 背びれ
     x.globalAlpha = 1;
   }
-  if (boss && o.mark) { const M = o.mark, z = 1.7 - 0.7 * M.k; x.fillStyle = lg(x, y - 5, y, [[0, 'rgba(255,60,40,0)'], [1, `rgba(255,60,40,${0.14 + 0.3 * M.k})`]]); x.fillRect(M.x - M.r, y - 5, M.r * 2, 5); x.fillStyle = `rgba(255,59,48,${0.35 + 0.35 * M.k})`; x.beginPath(); x.ellipse(M.x, y - 0.05, M.r, 0.3, 0, 0, TAU); x.fill(); x.strokeStyle = RED[1]; x.lineWidth = 0.1; x.stroke(); x.strokeStyle = '#fff'; x.beginPath(); x.ellipse(M.x, y - 0.05, M.r * z, 0.3 * z, 0, 0, TAU); x.stroke(); if (o.pose === 'wind') { bossSign(x, M.x, y - 4, false, Math.min(1, M.k * 3), now); if (s.pts.length > 1) words(x, `${o.i + 1}／${s.pts.length}`, M.x, y - 5.2, 0.5, '#ffd34d'); } }
+  if (boss && o.mark) { const M = o.mark; x.fillStyle = lg(x, y - 5, y, [[0, 'rgba(255,60,40,0)'], [1, `rgba(255,60,40,${0.14 + 0.3 * M.k})`]]); x.fillRect(M.x - M.r, y - 5, M.r * 2, 5); floorMark(x, M.x, y, M.r, 0.28, M.k, now, false); if (o.pose === 'wind') { edgeSign(x, M.x, y - 4, false, Math.min(1, M.k * 3), now, vis); if (s.pts.length > 1) words(x, `${o.i + 1}／${s.pts.length}`, M.x, y - 5.2, 0.5, '#ffd34d'); } }
   if (boss && o.band) { // なぎはらい: 橋の 上に 青い 帯と 矢印
     const q = o.band, k = 0.4 + 0.6 * q.k; x.globalAlpha = 0.14 + 0.2 * k; x.fillStyle = BLUE[0]; x.fillRect(s.a, y - q.h, s.b - s.a, q.h); x.globalAlpha = 0.95; x.strokeStyle = BLUE[1]; x.lineWidth = 0.1; x.beginPath(); for (let i = 0; i < 9; i++) { const X = s.a + (((i / 9 + (q.d * now) / 1900) % 1) + 1) % 1 * (s.b - s.a); x.moveTo(X - q.d * 0.3, y - q.h * 0.85); x.lineTo(X, y - q.h * 0.5); x.lineTo(X - q.d * 0.3, y - q.h * 0.15); } x.stroke(); x.globalAlpha = 1;
-    if (o.pose === 'wind') { const X = cl(o.x, cx + 1.1, cx + vw - 1.1); bossSign(x, X, Math.max(cy + 2.6, y - 3.4), true, q.k, now); words(x, q.d > 0 ? '→' : '←', X + q.d * 1.25, Math.max(cy + 2.6, y - 3.4), 0.9, '#bfe6ff'); }
+    if (o.pose === 'wind') { const X = cl(o.x, vis[0] + 1.9, vis[1] - 1.9); bossSign(x, X, Math.max(cy + 2.6, y - 3.4), true, q.k, now); words(x, q.d > 0 ? '→' : '←', X + q.d * 1.25, Math.max(cy + 2.6, y - 3.4), 0.9, '#bfe6ff'); }
   }
   if (o.up > -1.2 && o.pic && (o.pose === 'lay' || o.pose === 'hit' || o.pose === 'down' || (o.pose === 'back' && o.up > -0.6))) { const c = art.mon('side_kairyu', f, NEB_TALL, f === 0); if (c) { shadow(x, o.x, y - 0.02, 2.2); const xs = [o.x - o.d * 2.1, o.x + o.d * 4]; put(x, c, o.pic.X, o.pic.Y, o.d, { rot: o.pic.rot, white: hu < 0.5 ? art.white(c) : null, cut: { x0: Math.min(...xs), x1: Math.max(...xs), y0: y - 8, y1: y + 0.12 } }); } }
   if (boss && o.lay) { // 今だ: 技が 2倍

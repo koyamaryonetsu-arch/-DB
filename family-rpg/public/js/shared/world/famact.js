@@ -9,7 +9,7 @@
 //        ['S', x, y, 向き] 技 ／ ['H', 敵か 'B', 向き, 番号] 技が 当たった ／ ['B', はじき返したか] 防いだ ／ ['P', 敵か 'B', 向き, 番号] はじき返した ／ ['R'] もう一度（全員 たおれた 後）／ ['V', 2] 新しい 画面
 //        ['g', 旗] ／ ['i', ハート] ／ ['s'] はじめから 送って ／ ['q'] 外へ 出る
 //   サーバー → 画面 { t: 'fa', k: 'in', … }（はじめ・もどった 時）／ { t: 'fa', k: 's', n, p, f?, l?, v?, b?, e? }（0.1秒ごと）／ { t: 'fa', k: 'pong', c, n }
-import { SIDE_MAPS, SIDE_STARS, sideBoss, ARMS, armOf, foeHp, BOSS, HEARTS, HELP_HP, BOSS_UP, BOSS_REST, BOSS_REST_N, BOSS_CHAIN, RED, CROWD, DOWN, LAST_MS, SNAP_MS, PEOPLE_V, FOES, BOMB, CRUM, ROCK, GOAL, levelOf } from '../data/famact.js';
+import { SIDE_MAPS, SIDE_STARS, sideBoss, ARMS, armOf, foeHp, BOSS, HEARTS, HELP_HP, BOSS_UP, BOSS_REST, BOSS_REST_N, BOSS_CHAIN, RED, CROWD, DOWN, LAST_MS, WAIT_MS, SNAP_MS, PEOPLE_V, FOES, BOMB, CRUM, ROCK, GOAL, levelOf } from '../data/famact.js';
 import { PH, patrolOf, foePos, bossDur, liftY, vineP, rockAt } from '../famact-phys.js';
 import { powerOf, moveOf, PARRY, WALL, STOP, CHEER, HEAL_AT } from '../data/famact-skills.js';
 import { jobSign } from '../data/job-signs.js';
@@ -256,7 +256,7 @@ function tickRun(world, run, dt) {
     if (goal(world, run, now, ps)) return;
   } else if (st.over) {
     if (ps.length && !ps.some((p) => p.ver > 1) && now - st.over.t > 3500) { retry(world, run, null); return; } // 前の 画面の 人だけ: 選ぶ まどが 出ないので、そのまま もう一度
-  } else if (ps.length && !up.length) {
+  } else if (ps.length && !up.length && !(st.wait = [...st.ps.values()].some((p) => p.hp > 0 && run.ids.has(p.id) && now - p.last < WAIT_MS))) { // wait … 元気な 家族の 回線が 切れて いる（出て 行った 人は 待たない）
     st.fall ||= now;
     if (now - st.fall >= LAST_MS && !st.todo.length) end(st, ps, now); // 回復の 技が とどく 前なら、待つ
   } else { st.fall = 0; for (const p of ps) if (p.down && now - p.down > DOWN[run.star - 1]) back(st, p, now, null); }

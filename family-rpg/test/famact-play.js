@@ -32,7 +32,7 @@ export class SideBot {
     const game = { input: { dir: { x: 0 }, stack: [], hot: null }, net: { send: (m) => this.toServer(m) }, audio: { play: noop, sfx: noop, tone: noop, noise: noop }, field: { mapId: bot.s.map, heroes: { tick: noop, extra: [], later: [] }, resize: noop }, bgmTimer: 0 };
     const g = this.g = new Game(game);
     g.open = () => { g.el = { remove: noop }; g.art = art; g.keys = new Set(); g.btnJoin = { hidden: true }; g.ask = { hidden: true }; };
-    if (draw) { this.draw = true; game.input.touch = true; g.open = () => { g.el = { remove: noop }; g.art = { ...art, hero: () => pic, mon: () => pic, white: () => ({}) }; g.keys = new Set(); g.btnJoin = { hidden: true }; g.ask = { hidden: true }; g.cv = { width: 800, height: 380 }; g.x = canvas(); Object.assign(g, { W: 800, H: 380, r: 1, u: 39, k: 39, layers: {}, chunks: new Map(), safeT: 0 }); }; }
+    if (draw) { this.draw = true; game.input.touch = true; g.open = () => { g.el = { remove: noop }; g.art = { ...art, hero: () => pic, mon: () => pic, white: () => ({}) }; g.keys = new Set(); g.btnJoin = { hidden: true }; g.ask = { hidden: true }; g.cv = { width: 800, height: 380 }; g.x = canvas(); Object.assign(g, { W: 800, H: 380, r: 1, u: 39, k: 39, layers: {}, chunks: new Map(), safeB: 0, safeT: 0 }); }; }
     g.close = () => { g.el = g.st = null; };
     g.read = () => { const i = this.think(); if (!plain) this.arts(i); if (this.holdG) i.guard = true; if (this.force) { i.skill = true; i.guard = false; this.force = false; } return i; };
     const conn = bot.s.conn, send = conn.send;
