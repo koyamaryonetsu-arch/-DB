@@ -273,5 +273,6 @@ test('お知らせ: ファイルに 書いた 数だけ ある（くっついて
   const { NEWS: list } = await import('../public/js/shared/data/news.js');
   const { FAMILY_DUNGEON_OPEN, fdOf } = await import('../public/js/shared/data/family-dungeon.js'); // 旗が 開いて いる 時だけの 1つ（2つ目の 扉も 開いて いれば 3つ）
   const { PART5_C16A_OPEN } = await import('../public/js/shared/maps/c16a-flags.js'); // 第5部 第2章
-  assert.equal(list.length, (src.match(/^ {4}id: '/gm) || []).length + (FAMILY_DUNGEON_OPEN ? 1 + (fdOf('side').ready ? 2 : 0) + (fdOf('race').ready ? 1 : 0) + Math.max(0, fdOf('chase').lv.length - 3) : 0) + (PART5_C16A_OPEN ? 1 : 0));
+  const { PART5_C17A_OPEN } = await import('../public/js/shared/maps/c17a-flags.js'); // 第5部 第3章
+  assert.equal(list.length, (src.match(/^ {4}id: '/gm) || []).length + (FAMILY_DUNGEON_OPEN ? 1 + (fdOf('side').ready ? 2 : 0) + (fdOf('race').ready ? 1 : 0) + Math.max(0, fdOf('chase').lv.length - 3) : 0) + (PART5_C16A_OPEN ? 1 : 0) + (PART5_C17A_OPEN ? 1 : 0));
 });

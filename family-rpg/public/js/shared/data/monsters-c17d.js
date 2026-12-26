@@ -30,7 +30,7 @@ const act = (a, b, wb = 1, wa = 2) => [{ w: 3, id: a }, { w: wb, id: b, cond: `n
 export const MONSTERS_C17D = {
   // ── 星の 甲板（Lv179）──
   c17d_fuda: {
-    name: 'フダヒラリ', lv: 179, hp: 7420, mp: 320, str: 1040, def: 770, agi: 520, mag: 790, exp: 34600, gold: 6860,
+    name: 'フダヒラリ', lv: 179, hp: 7420, mp: 320, str: 1040, def: 770, agi: 520, mag: 790, exp: 38100, gold: 6860,
     race: 'spirit', size: 'm', hit: 'slash', region: 8,
     resist: el({ light: 0.7, dark: 1.3 }), drops: { common: ['magic_water', 12], rare: ['seed_mag', 160] },
     actions: act('m17d_fd_flap', 'm17d_fd_star'),
