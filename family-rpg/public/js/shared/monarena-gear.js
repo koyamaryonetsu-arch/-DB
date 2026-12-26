@@ -10,6 +10,7 @@
 //
 // 画面（client/ui/monarena-gear.js）と サーバー（world/monarena.js）の 両方で 使う。サーバーは teamWear だけを 信じる
 //   （何を 覚えていても、teamWear を 通ると「持っている 数」を こえて 着る ことは ない）
+import { uncapped } from './level-cap.js';
 import { ITEMS, SLOTS, SLOT_NAMES } from './data/items.js';
 import { SNAP_KEYS, monArenaRecord, setMonArena } from './data/monarena.js';
 import { computeStats, canEquipMonster } from './stats.js';
@@ -110,14 +111,14 @@ const teamOf = (entries) => entries.map((e) => ({ key: e.key, species: e.char.sp
 // 戦い用・写し用: 闘技場の 装備を 着た 魔物（[{ key, real: もとの キャラ, char: 着た 写し }]。もとは かえない）
 export function monDress(c, entries) {
   const { gear } = monArenaRecord(c);
-  if (!entries.some((e) => gear[e.key])) return entries.map((e) => ({ ...e, real: e.char }));
+  if (!entries.some((e) => gear[e.key])) return entries.map((e) => ({ ...e, real: e.char, char: uncapped(e.char) }));
   const { now } = teamWear(gearBook(c), teamOf(entries), gear);
-  return entries.map((e) => ({ ...e, real: e.char, char: { ...e.char, equip: now[e.key] } }));
+  return entries.map((e) => ({ ...e, real: e.char, char: { ...uncapped(e.char), equip: now[e.key] } }));
 }
 
 const countOf = (g) => Object.keys(g || {}).length;
 const statRow = (ch) => {
-  const st = computeStats(ch);
+  const st = computeStats(uncapped(ch)); // 闘技場は 本当の レベルで（level-cap.js）
   return { hp: st.maxHp, mp: st.maxMp, atk: st.atk, def: st.dfn, agi: st.agi };
 };
 

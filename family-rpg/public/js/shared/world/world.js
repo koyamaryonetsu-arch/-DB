@@ -152,6 +152,8 @@ import { stepC11d, tickC11d, c11dSnap, C11D_API } from './c11d-steps.js';
 import { bossHintCheck } from './boss-hints.js';
 // 第137回 T: 'self' を 軽く 送る（かわって いない 仲間は key だけ）
 import { packSelf, noteAll } from '../slim-self.js';
+import { applyCaps, realChar, realData } from './level-cap.js'; // 家族と 一緒の 時の レベルの 上限
+import { capOf } from '../level-cap.js';
 
 export const PROTOCOL_VERSION = 1;
 const SPARKLE_RESPAWN_MS = 20 * 60 * 1000;
@@ -340,7 +342,7 @@ export class GameWorld {
     }
     const p = partyOf(this, t);
     this.send(t, {
-      t: 'enter', sid: t.id, char: t.char, map: t.map, x: t.x, y: t.y, dir: t.dir, posSeq: t.posSeq,
+      t: 'enter', sid: t.id, char: t.char, lvCap: capOf(t.char) || undefined, map: t.map, x: t.x, y: t.y, dir: t.dir, posSeq: t.posSeq,
       party: p ? partyState(this, p) : null, board: this.data.board || [], supportLog: [], tavernNews: takeTavernNews(t.char), serverTime: this.now(), ...landMsg(this),
       players: this.playerList(t), resumed: true, inScript: !!(t.runId && this.runs.get(t.runId)), fly: !!t.flying,
     });
@@ -377,6 +379,7 @@ export class GameWorld {
     s.inWorld = false; s.invitedBy = s.invitedOld = s.fdCall = null;
     s.busy = null;
     this.leaveParty(s, true);
+    applyCaps(this); // ぬけた 人は 元どおり
     this.broadcast({ t: 'left', sid: s.id, name: s.char?.name }, s);
     this.broadcastPlayers();
     this.markDirty();
@@ -535,13 +538,13 @@ export class GameWorld {
     for (const x of this.sessions.values()) {
       if (x.inWorld && x.charId === c.id && !x.busy) c.pos = posOf(x);
     }
-    this.send(s, { t: 'exportCode', ok: true, id: c.id, name: c.name, code: exportCode(c, this.now(), landMsg(this).land) });
+    this.send(s, { t: 'exportCode', ok: true, id: c.id, name: c.name, code: exportCode(realChar(c), this.now(), landMsg(this).land) });
   }
 
   onImportChar(s, msg) {
     const r = parseCode(msg.code);
     if (!r.ok) return this.send(s, { t: 'importResult', ok: false, text: r.reason });
-    const before = JSON.stringify(this.data);
+    const before = JSON.stringify(realData(this.data));
     const res = importChar(this.data, r.char, { online: (id) => [...this.sessions.values()].some((x) => x.inWorld && x.charId === id) });
     if (!res.ok) return this.send(s, { t: 'importResult', ok: false, text: res.reason });
     const text = {
@@ -583,7 +586,7 @@ export class GameWorld {
         this.sessions.delete(x.id);
       }
     }
-    const before = JSON.stringify(this.data);
+    const before = JSON.stringify(realData(this.data));
     const results = applySyncIn(this, r.data, { online: (id) => [...this.sessions.values()].some((x) => x.inWorld && x.charId === id), now: this.now() });
     const changed = results.some((x) => ['new', 'updated', 'merged'].includes(x.mode));
     if (changed) {
@@ -681,6 +684,7 @@ export class GameWorld {
     const back = []; // 石の 上で 待って いた 仲間が もどった 知らせ（ちがう 階から・前の 版の しるし だけ）
     tidyHold(this, p, back);
     syncParty(this, p);
+    applyCaps(this);
     if (c.hp <= 0) c.hp = 1;
     const supportLog = c.supportLog || [];
     c.supportLog = [];
@@ -1361,6 +1365,7 @@ export class GameWorld {
 
   sendParty(p) {
     if (!p) return;
+    applyCaps(this); // 人・リーダー・レベルが かわった → 上限を 合わせてから 知らせる（world/level-cap.js）
     const st = partyState(this, p);
     for (const sid of p.members) this.send(this.sessions.get(sid), { t: 'party', party: st });
     clearTimeout(this.playersTimer);
@@ -1379,8 +1384,12 @@ export class GameWorld {
 
   sendSelf(s) {
     if (!s?.char) return;
+    const up = s.level !== s.char.level;
     s.level = s.char.level;
-    this.send(s, { t: 'self', char: packSelf(s.conn, s.char) });
+    this.send(s, { t: 'self', char: packSelf(s.conn, s.char), lvCap: capOf(s.char) || undefined });
+    // リーダーの レベルが 上がった → その場で 上限も（戦いの 間は 戦いの 後で。world/level-cap.js）
+    const p = up && this.parties.get(s.partyId);
+    if (p && p.leader === s.id && p.members.length > 1) this.sendParty(p);
   }
 
   // ───────────── チャット ─────────────
@@ -1561,7 +1570,7 @@ export class GameWorld {
       if (s.inWorld && s.char && !s.busy) s.char.pos = posOf(s);
     }
     try {
-      this.storage?.save?.(this.data, opts);
+      this.storage?.save?.(realData(this.data), opts); // 上限の 中の HP・MP は 本当の 強さの 時の 数に もどして 書く
     } catch (e) {
       // 書けなかった（ディスクが いっぱい・ほかの ソフトが つかんでいる など）: 3びょう あとに もう一度
       this.dirty = true;

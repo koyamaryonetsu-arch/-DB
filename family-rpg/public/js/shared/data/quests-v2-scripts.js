@@ -7,6 +7,7 @@
 // ・答え（作る 人むけ。家族への 報告には 書かない）: a1 配電盤 … 使う 物を 切ってから 1つずつ 上げる /
 //   a2 雪の 竜 … つららの 角と 青い 氷の 目 / a3 お弁当 … ふわふわ 雲の パンケーキ / a4 合い言葉 … 「せーの！」で みんなで / a5 ブランコ … みんなで 順番を 決めて 交代で（第127回 A班）/
 //   a7 お弁当 … 一口ずつ 分ける / a8 幻灯機 … 筒を そうじして 熱い 空気を 外へ 出す（第140回 A班）
+import { fightLevel } from '../level-cap.js'; // 家族と 一緒の 時の 今の 強さの レベル
 import { askAgain, S, N, proOf } from './fq-common.js';
 import { PART5_C15A_OPEN } from '../maps/c15a-flags.js';
 import { PART5_C15B_OPEN } from '../maps/c15b-flags.js';
@@ -759,7 +760,7 @@ const a8Spot3 = a8Spot(4, (b) => [
 //   えらぶ 物ごとの せつめい（右か 下の まど）に その 段の ごほうび
 //   st … { cleared（クリアした 数）, skip（飛ばした 段の ビット）, lv（いっしょに 戦う 人の 平均Lv）}
 const tierState = (w, x) => {
-  const lvs = (x.partyChars?.() || []).filter((c) => c && !c.species && c.level > 0).map((c) => c.level);
+  const lvs = (x.partyChars?.() || []).filter((c) => c && !c.species && c.level > 0).map(fightLevel);
   return { cleared: tierClearedOf(x.quest(qvKey(w.id, 'c')), x.flag(qvFlag.done(w.id))), skip: x.quest(qvKey(w.id, 'x')) || 0, lv: lvs.length ? lvs.reduce((a, b) => a + b, 0) / lvs.length : 0 };
 };
 const beaten = (st, t) => t < st.cleared && !tierSkipped(st.skip, t);

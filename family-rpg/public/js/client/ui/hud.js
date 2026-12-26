@@ -1,4 +1,5 @@
 // フィールドの がめんの かざり（HP・ばしょ・もくひょう・ちず・チャット）
+import { capOf, shownCap, lvText } from '../../shared/level-cap.js'; // 家族と 一緒の 時の レベルの 上限
 import { fillLand } from '../../shared/land-names.js'; // 第150回: 家族が つけた 名前
 import { el, bar, askText, ListMenu } from './dom.js';
 import { computeStats } from '../../shared/stats.js';
@@ -28,19 +29,19 @@ export function partyRows(g) {
   const people = [];
   const sups = [];
   const guests = [];
-  const add = (to, name, level, hp, maxHp, mp, maxMp, tag, away = false, player = false, ref = null) => {
+  const add = (to, name, level, hp, maxHp, mp, maxMp, tag, away = false, player = false, ref = null, lvCap = 0) => {
     const r = Math.max(0, hp) / Math.max(1, maxHp);
     const hpCls = hp <= 0 ? 'dead' : r <= 0.1 ? 'red' : r <= 0.5 ? 'orange' : '';
-    to.push({ name, level, hp, maxHp, mp, maxMp, tag, away, player, hpCls, ref });
+    to.push({ name, level, lvCap, hp, maxHp, mp, maxMp, tag, away, player, hpCls, ref });
   };
   // 第35回: 短い 職業名（モンスターは なし。shared/job-label.js）
   const jb = (to, x) => { to[to.length - 1].jb = x && !x.species && JOBS[x.job] ? jobShort(x.job, x) : ''; };
   const st = computeStats(c);
-  add(people, c.name, c.level, c.hp, st.maxHp, c.mp, st.maxMp, '', false, true, 'self');
+  add(people, c.name, c.level, c.hp, st.maxHp, c.mp, st.maxMp, '', false, true, 'self', capOf(c));
   jb(people, c);
   people[0].tp = !!g.field?.trapPo; // わなの 毒（しばらく。shared/world/traps.js）
-  for (const m of p?.members || []) if (m.sid !== g.sid) { add(people, m.name, m.level, m.hp, m.maxHp, m.mp, m.maxMp, '家族', m.away, true); jb(people, m); people[people.length - 1].tp = !!m.tp; }
-  for (const s of p?.supports || []) { add(sups, s.name, s.level, s.hp, s.maxHp, s.mp, s.maxMp, s.family ? '家族サポート' : s.species ? 'モンスター' : '仲間', false, false, s.key); jb(sups, s); sups[sups.length - 1].tp = !!s.tp; }
+  for (const m of p?.members || []) if (m.sid !== g.sid) { add(people, m.name, m.level, m.hp, m.maxHp, m.mp, m.maxMp, '家族', m.away, true, null, m.lvCap); jb(people, m); people[people.length - 1].tp = !!m.tp; }
+  for (const s of p?.supports || []) { add(sups, s.name, s.level, s.hp, s.maxHp, s.mp, s.maxMp, s.family ? '家族サポート' : s.species ? 'モンスター' : '仲間', false, false, s.key, s.lvCap); jb(sups, s); sups[sups.length - 1].tp = !!s.tp; }
   for (const gu of p?.guests || []) { add(guests, gu.name, gu.level, gu.hp, gu.maxHp, gu.mp ?? 0, gu.maxMp || 1, 'ゲスト'); jb(guests, gu); guests[guests.length - 1].tp = !!gu.tp; }
   // ならびかえ（リーダーが きめた じゅんばん）
   const pos = Math.max(0, Math.min(sups.length, p?.selfPos || 0));
@@ -144,9 +145,10 @@ export class Hud {
     const rows = partyRows(g);
     // 5人の ときは 小さめに（フィールドが かくれない ように）
     this.party.classList.toggle('many', rows.length >= 5);
+    // 上限の 中の 人は「Lv30（本当は155）」。仲間・魔物は 今の 強さだけ（窓が 広がりすぎない ように。くわしくは メニューの 強さ・仲間）
     for (const m of rows) {
       const box = el('div', { class: `win hud-mem ${m.hp <= 0 ? 'dead' : ''} ${m.away ? 'away' : ''}` },
-        el('div', { class: 'nm' }, el('span', { class: `n ${multi && m.player ? 'player' : ''} ${m.hpCls}`, text: m.name }), m.tp ? el('span', { class: 'tp', text: '毒' }) : null, el('span', { class: 'lv', text: `Lv${m.level}` })),
+        el('div', { class: 'nm' }, el('span', { class: `n ${multi && m.player ? 'player' : ''} ${m.hpCls}`, text: m.name }), m.tp ? el('span', { class: 'tp', text: '毒' }) : null, el('span', { class: 'lv', text: m.player ? lvText(m) : `Lv${shownCap(m) || m.level}` })),
         el('div', { class: `small hn ${m.hpCls}`, text: m.away ? '通信待ち…' : `H${Math.max(0, m.hp)} M${m.mp}` }),
         bar(Math.max(0, m.hp) / Math.max(1, m.maxHp), m.hpCls ? `hp ${m.hpCls}` : 'hp'), bar(m.mp / Math.max(1, m.maxMp), 'mp'));
       if (m.tag) box.title = m.tag;

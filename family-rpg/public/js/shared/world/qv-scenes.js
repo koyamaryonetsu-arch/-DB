@@ -10,6 +10,7 @@
 //         第147回: open(g) … その 間だけ 立てる マス [[x, y]]（空の 上の 凧）・flow(g) … 水の ようす（client/c14c-view.js が かく）・liveFor(g, s) … その 人の 所に 魔物を 出さないか（ない 時は g.live）。objs の ox・oy … on の 人からの ずれ
 //         第151回: light(g) … 場面の 時こく 0〜1・face(g) … のぞきこむ 大きな 顔・tag(g, s) … 近くで できる ことの 札 [x, y, 文]（perHud の 場面だけ）・low / side … 横長の 画面で 上の 帯を 下へ / 左の はしへ・glow(g) … 夜の 明かり [[x, y, 広さ]]。音の 名前 'shake:ミリ秒' … 画面が ゆれる
 //     k … { parts … 手の あいて いる 人, say・sfx・tone・pop, run(steps, s), all(steps), finish(steps), near(x, y, r), put(s, x, y) }
+import { fightLevel } from '../level-cap.js'; // 家族と 一緒の 時の 今の 強さの レベル
 import { MAPS, isBlocked } from '../maps/index.js';
 import { QV_MEET_BY_ID, qvFlag, qvKey, qvStep, qvBits, setQv, racesOf } from '../data/quests-v2.js';
 import { QV_HOOKS, rewardSteps } from '../data/quests-v2-scripts.js';
@@ -116,7 +117,7 @@ function kit(world, g) {
     // いっしょに いる 人（家族・仲間）に、その 系統の 人・その 種族の 魔物が いるか
     line: (...roots) => chars(world, g).find((c) => inLine(c, roots)) || null,
     nowLine: (...roots) => chars(world, g).find((c) => !c.species && jobLine(roots).has(c.job)) || null,
-    avgLv: () => { const l = chars(world, g).filter((c) => !c.species).map((c) => c.level || 1); return l.reduce((a, b) => a + b, 0) / Math.max(1, l.length); },
+    avgLv: () => { const l = chars(world, g).filter((c) => !c.species).map((c) => fightLevel(c) || 1); return l.reduce((a, b) => a + b, 0) / Math.max(1, l.length); },
     race: (...rs) => { const set = racesOf(chars(world, g)); return rs.some((r) => set.has(r)); },
   };
   return k;
