@@ -113,7 +113,7 @@ function opening(g, W, H, t) {
 function veil(g, W, H, a) { if (a < 0.005) return; g.globalAlpha = 1; const z = g.createLinearGradient(0, 0, 0, H); z.addColorStop(0, `rgba(${WHITE},${Math.min(0.85, a * 3.2).toFixed(3)})`); z.addColorStop(0.32, `rgba(${WHITE},${(a * 1.1).toFixed(3)})`); z.addColorStop(1, `rgba(${WHITE},${(a * 0.6).toFixed(3)})`); g.fillStyle = z; g.fillRect(0, 0, W, H); }
 
 export function drawB17(f, g, P) {
-  const m = f.map; if (!m) return; const hush = !!f.actors?.has?.('hush17'); if (hush !== !!f.hush17) { f.hush17 = hush; document.body.classList.toggle('hush17', hush); } { const s = !!((f.names17 && !f.names17.off) || (m.deck17 && f.actors?.has?.('end17_dawn'))); if (s !== !!f.sky17) { f.sky17 = s; document.body.classList.toggle('sky17', s); } } // 文の ない 場面: ボタンや 目標を しまう（css の body.hush17）
+  const m = f.map; if (!m) return; const hush = !!f.actors?.has?.('hush17'); if (hush !== !!f.hush17) { f.hush17 = hush; document.body.classList.toggle('hush17', hush); } { const s = !!((f.names17 && !f.names17.off) || (m.deck17 && f.actors?.has?.('end17_dawn'))); if (s !== !!f.nohud17) { f.nohud17 = s; document.body.classList.toggle('nohud17', s); } } // 文の ない 場面: ボタンや 目標を しまう（css の body.hush17）
   const o = since(f, 'open17'), w = since(f, 'white17'), sky = white17(m, (k) => f.hasFlag(k)); if (!m.cradles17 && !m.sky17 && !m.past17 && !sky && o < 0 && w < 0) return;
   const W = f.vw, H = f.vh, was = g.imageSmoothingEnabled, al = g.globalAlpha, op = g.globalCompositeOperation; g.imageSmoothingEnabled = true;
   if (m.cradles17) hall(f, g, P, W, H); else if (m.sky17) yard(f, g, P, W, H); else if (m.past17) past(f, g, P, W, H);
