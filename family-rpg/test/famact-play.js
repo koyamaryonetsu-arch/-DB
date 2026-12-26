@@ -111,7 +111,7 @@ export class SideBot {
     // 急降下で ういて いる 間: 穴の 手前で おりる
     if (s.sky?.h.k === 'dive' && s.sky.h.on && !b.ground && !orb && sk > 0.2) { const col = (x) => { for (let r = Math.floor(b.y); r < SIDE_H; r++) if (cellAt(L, Math.floor(x), r)) return true; return false; }; if (b.vy > -3 && col(b.x) && !col(b.x + 1.2 + b.vx * 0.12)) { i.dx = b.vx > 1 ? -1 : 0; return i; } }
     // 高い 壁: 板を のぼる・急降下なら 高く とぶ
-    const H = s.sky?.h, wall = this.wallAt(L, b);
+    const H = s.sky?.h, wall = s.star > 3 && this.wallAt(L, b);
     if (this.stepX !== undefined && !orb) { if (!b.ground) { i.dx = Math.abs(this.stepX - b.x) > 0.2 ? Math.sign(this.stepX - b.x) : 0; return i; } this.stepX = undefined; }
     if (wall && !orb) {
       if (H?.k === 'dive' && H.on && H.on < 0.5) { if (wall - b.x < 3.5) jump(1100); i.dx = 1; return i; }
@@ -140,7 +140,7 @@ export class SideBot {
     }
     const dir = Math.abs(b.vx) > 2 ? Math.sign(b.vx) : Math.sign(i.dx);
     if (dir && b.ground && !s.push && !(this.g.walls || []).some((w) => Math.abs(b.x + 0.32 - w.x0) < 0.2)) {
-      if (dir > 0 && !cellAt(L, Math.floor(b.x + 0.7), Math.floor(b.y + 0.1))) for (let X = Math.floor(b.x + 1); X < b.x + 4.6; X++) if (cellAt(L, X, Math.floor(b.y - 0.5)) === 1 && b.y - this.wallTop(L, X, b) < 3.2) { jump(600); break; } // 板の はしから 高い 所へ
+      if (s.star > 3 && dir > 0 && !cellAt(L, Math.floor(b.x + 0.7), Math.floor(b.y + 0.1))) for (let X = Math.floor(b.x + 1); X < b.x + 4.6; X++) if (cellAt(L, X, Math.floor(b.y - 0.5)) === 1 && b.y - this.wallTop(L, X, b) < 3.2) { jump(600); break; } // 板の はしから 高い 所へ
       const foot = Math.floor(b.y + 0.1), gapAt = [0.55, 0.9].some((e) => cellAt(L, Math.floor(b.x + dir * e), foot) === 0 && !this.floorUnder(L, b.x + dir * e, b.y));
       if (solidAt(L, b.x + dir * 0.9, b.y - 0.5) || solidAt(L, b.x + dir * 0.9, b.y - 1.2)) jump(400); else if (gapAt && (!b.on || b.on[0] === 'c')) jump(420);
     }
