@@ -117,7 +117,7 @@ const ashore = ['call', async (run) => {
   }
 }];
 // 品は しるしと いっしょに わたして、「手に入れた」は 話の おわりに 言う（話の とちゅうで 切れても なくならない・2回 もらえない）
-const give16 = (...list) => [share16(list), ['call', (run) => { for (const m of run.everyone) for (const [id, n] of list) addItem(m.char, id, n); run.world.markDirty(); }]];
+const give16 = (...list) => [share16(list), ['call', (run) => { for (const [id, n] of list) for (const m of run.gets(id)) addItem(m.char, id, n); run.world.markDirty(); }]];
 const told16 = (id, n) => ['call', async (run) => { run.batch.push(['sfx', 'item']); run.say(`${run.who()}は${ITEMS[id].name}を${n}個手に入れた！`); }];
 const darkScene = () => [
   ...mark(C16D.dark), ...give16(['star_shard', 16]), ashore, ['look', W.far.x, W.y1 - 2], w(600), sfx('sparkle'),

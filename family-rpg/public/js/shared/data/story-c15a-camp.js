@@ -22,8 +22,8 @@ const pick = (list) => ['call', async (run) => { await run.runSteps(list[Math.fl
 const forMe = (flag, steps) => ['call', async (run) => {
   const me = run.init.char, parts = run.parts;
   if (me.flags[flag]) return;
-  run.parts = [run.init]; // 話しかけた 人だけ（家族は それぞれ もらえる）
-  try { await run.runSteps(steps); if (!run.aborted) me.flags[flag] = true; } finally { run.parts = parts; } // とちゅうで 切れたら また もらえる
+  run.solo = true; run.parts = [run.init]; // 話しかけた 人だけ（家族は それぞれ もらえる）
+  try { await run.runSteps(steps); if (!run.aborted) me.flags[flag] = true; } finally { run.parts = parts; run.solo = false; } // とちゅうで 切れたら また もらえる
 }];
 
 // ───── 相棒（むいて 調べると 遊べる）─────
