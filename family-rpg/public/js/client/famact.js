@@ -130,7 +130,7 @@ export class SideGame {
     const b = s.b, idle = !s.evs.length && s.sentX === b.x && s.sentY === b.y && s.sentF === b.face;
     if (idle && now - s.sentAt < 420) return;
     s.sentAt = now; s.sentX = b.x; s.sentY = b.y; s.sentF = b.face;
-    const f = (v) => Math.round(v * 100) / 100, m = { t: 'fa', n: Math.round(this.srv()), p: [f(b.x), f(b.y), f(b.vx), f(b.vy), b.face, s.act, s.push || b.on || 0] };
+    const f = (v) => Math.round(v * 100) / 100, m = { t: 'fa', r: `${s.run}.${s.tries}`, n: Math.round(this.srv()), p: [f(b.x), f(b.y), f(b.vx), f(b.vy), b.face, s.act, s.push || b.on || 0] };
     if (s.evs.length) { m.e = s.evs; s.evs = []; }
     if (now > s.pingAt) { s.pingAt = now + (s.pings++ < 6 ? 220 : 3000); m.k = 'ping'; m.c = Math.round(now); }
     this.game.net.send(m);

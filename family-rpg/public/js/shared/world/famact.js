@@ -3,22 +3,23 @@
 //   画面が 決める: 自分の 居場所・自分の 攻撃が 当たったか・自分が 当たったか（通信の おくれで 理不尽に ならない）
 //   戦い・セーブ・仲間には さわらない（ようすは run.st だけ。サーバーが 入れ直しに なったら、入口の 係が 町へ もどす）
 //
-//   画面 → サーバー { t: 'fa', c: 画面の 時こく, n: サーバーの 時こく（見つもり）, p: [x, y, vx, vy, 向き, うごき, 乗って いる 物], e: [...] }
+//   画面 → サーバー { t: 'fa', r: '冒険の 番号.何回目の 挑戦'（ちがう 回の 位置と 出来事は すてる）, c: 画面の 時こく, n: サーバーの 時こく（見つもり）, p: [x, y, vx, vy, 向き, うごき, 乗って いる 物], e: [...] }
 //     e: ['a', x, y, 向き] 攻撃した ／ ['h', 敵か 'B', 向き, 番号] 当てた ／ ['o'] 当たった ／ ['f'] 穴に 落ちた ／ ['r', 番] 助けた
 //        ['c', 敵, 向き, 番号] たてに はじかれた ／ ['p', くずれる 板] ふんだ ／ ['G'] ゴールの 旗に とびついた
 //        ['S', x, y, 向き] 技 ／ ['H', 敵か 'B', 向き, 番号] 技が 当たった ／ ['B', はじき返したか] 防いだ ／ ['P', 敵か 'B', 向き, 番号] はじき返した ／ ['R'] もう一度（全員 たおれた 後）／ ['V', 2] 新しい 画面
 //        ['g', 旗] ／ ['i', ハート] ／ ['s'] はじめから 送って ／ ['q'] 外へ 出る
 //   サーバー → 画面 { t: 'fa', k: 'in', … }（はじめ・もどった 時）／ { t: 'fa', k: 's', n, p, f?, l?, v?, b?, e? }（0.1秒ごと）／ { t: 'fa', k: 'pong', c, n }
 import { SIDE_MAPS, SIDE_STARS, sideBoss, ARMS, armOf, foeHp, BOSS, HEARTS, HELP_HP, BOSS_UP, BOSS_REST, BOSS_REST_N, BOSS_CHAIN, RED, DOWN, LAST_MS, SNAP_MS, PEOPLE_V, FOES, BOMB, CRUM, ROCK, GOAL, levelOf } from '../data/famact.js';
-import { patrolOf, foePos, bossDur, liftY, vineP, rockAt } from '../famact-phys.js';
+import { PH, patrolOf, foePos, bossDur, liftY, vineP, rockAt } from '../famact-phys.js';
 import { powerOf, moveOf, PARRY, WALL, STOP, CHEER, HEAL_AT } from '../data/famact-skills.js';
 import { jobSign } from '../data/job-signs.js';
 import { ITEMS } from '../data/items.js';
-import { FD_GAMES, fdRunOf, fdInside, endFd, leaveFd } from './family-dungeon.js';
+import { FD_GAMES, fdRunOf, fdInside, endFd, leaveFd, takeAndLeave } from './family-dungeon.js';
 import { equipLook } from './world.js';
 import { BOSS_HIGH, zap } from './famact-high.js'; // ★4から
 
 const GONE_MS = 4000; // これだけ 何も とどかない 人は 消える（もどると 先頭の 近くに 出る）
+const RETRY_MS = 1500; // 「もう一度」の 直後、番号の ない 前の 版の 画面から とどいた 物を うたがう 間
 const GATHER_MS = 3000, LEAD = 260; // LEAD … ボスの 動きは 少し 先の 時こくで 送る（とどいてから 始まる）
 const num = (v, a, b) => { const n = Number(v); return Number.isFinite(n) ? Math.max(a, Math.min(b, n)) : a; };
 const r2 = (v) => Math.round(v * 100) / 100;
@@ -99,6 +100,8 @@ export function onFa(world, s, m) {
   if (m.k === 'ping') world.send(s, { t: 'fa', k: 'pong', c: Number(m.c) || 0, n: now });
   if (!p || p.s !== s || now - p.last > GONE_MS) { hello(world, run, s); return; }
   p.last = now;
+  // 前の 回の 位置・出来事が、「もう一度」の 後に とどいた（送り直しの 頼みと、外へ 出るだけは 聞く）
+  if (stale(run, st, p, m, now)) { if (Array.isArray(m.e)) for (const e of m.e.slice(0, 12)) if (e?.[0] === 's' || e?.[0] === 'q' || e?.[0] === 'V') onEv(world, run, p, e, now); return; }
   if (Array.isArray(m.p)) {
     const q = m.p;
     p.x = num(q[0], 0, st.L.w); p.y = num(q[1], -10, 30); p.vx = num(q[2], -30, 30); p.vy = num(q[3], -40, 40); p.d = q[4] < 0 ? -1 : 1; p.a = num(q[5], 0, 9) | 0; p.on = String(q[6] || '').slice(0, 6);
@@ -106,6 +109,10 @@ export function onFa(world, s, m) {
     if (p.a < 2 && p.hp > 0 && !p.on) { p.gx = p.x; p.gy = p.y; }
   }
   if (Array.isArray(m.e)) for (const e of m.e.slice(0, 12)) if (Array.isArray(e)) onEv(world, run, p, e, now);
+}
+function stale(run, st, p, m, now) {
+  if (m.r !== undefined) return m.r !== `${run.id}.${st.tries}`;
+  return st.tries > 1 && now - st.t0 < RETRY_MS && !(Array.isArray(m.p) && Math.hypot(num(m.p[0], 0, st.L.w) - p.x, num(m.p[1], -10, 30) - p.y) < 6);
 }
 function onEv(world, run, p, e, now) {
   const st = run.st, out = st.out.e, up = p.hp > 0;
@@ -132,7 +139,7 @@ function onEv(world, run, p, e, now) {
     case 'p': { const id = String(e[1]); if (st.L.crums.some((c) => c.id === id) && now - (st.crums.get(id) || 0) > CRUM.gone) { st.crums.set(id, now); out.push(['p', id, now]); } break; }
     case 'G': if (st.goal && !st.goal.got.has(p.i) && now >= st.goal.t) { st.goal.got.add(p.i); out.push(['G', p.i, st.goal.got.size]); } break;
     case 's': hello(world, run, p.s); break;
-    case 'q': leaveFd(world, p.s); break;
+    case 'q': if (st.win) takeAndLeave(world, run, p.s, { ms: st.win - st.t0, best: !tooFast(st) }); else leaveFd(world, p.s); break;
     default:
   }
 }
@@ -281,6 +288,8 @@ function end(st, ps, now) {
   st.best = Math.max(st.best, score);
   st.out.e.push(['E', st.over]);
 }
+// どんなに 速くても、走る だけで かかる 時間の 7割より 短い … 道を とばした。いちばん 速い タイムに 残さない
+const tooFast = (st) => st.win - st.t0 < (walked(st.L, st.L.stages[st.L.stages.length - 1].x0) / PH.run) * 700;
 // 場面の 間（見えない 所）を のぞいた 道のり
 const walked = (L, x) => L.stages.reduce((n, z) => n + Math.max(0, Math.min(x, z.x1) - z.x0), 0);
 // もう一度: 同じ ★の 始めから、すぐ（だれか 1人が 選べば、みんなで）
@@ -397,6 +406,6 @@ function goal(world, run, now, ps) {
   if (!G.all && (now > G.t + GOAL.max || (ps.length && ps.every((p) => G.got.has(p.i))))) { G.all = now; st.out.e.push(['A', G.got.size]); }
   if (!G.all || now - G.all < GOAL.after) return false;
   for (const p of st.ps.values()) if (p.down) back(st, p, now, null);
-  endFd(world, run, { ms: st.win - st.t0 });
+  endFd(world, run, { ms: st.win - st.t0, own: tooFast(st) ? new Set() : null }); // own … だれも 書かない
   return true;
 }

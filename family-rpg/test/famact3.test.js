@@ -31,11 +31,11 @@ test('記録: ゲームオーバーでは 何も 書かない・前の 印は �
     [90, (p) => { away(p); weak(p, 0); weak(p, 1); fall(p.ps[0]); fall(p.ps[1]); }],
     [900, (p, o) => { assert.ok(p.run.st.over); assert.equal(clearedOf(c(p, 0), d), 1); assert.equal(bestOf(c(p, 0), d, 2), 0); assert.equal(clearedOf(c(p, 1), d), 3); p.ps[1].g.ev(['R']); p.ps[1].g.send(true); }],
     [960, (p) => { assert.equal(p.run.st.tries, 2); toBoss(p); }],
-    [1300, (p) => { assert.equal(p.run.st.ph, 'boss'); p.run.st.boss.hp = 1; p.ps[0].g.ev(['h', 'B', 1, 1e12]); }],
+    [1300, (p) => { assert.equal(p.run.st.ph, 'boss'); p.run.st.t0 -= 1e5; p.run.st.boss.hp = 1; p.ps[0].g.ev(['h', 'B', 1, 1e12]); }], // 道を とばした（100秒 前に 始まった 事に する）
     [1310, (p, o) => { assert.equal(p.run.st.ph, 'win'); o.p = p; }], [9e9, () => 0]]);
   assert.ok(r.ok); const p = r.out.p, b = bestOf(c(p, 0), d, 2);
   assert.equal(clearedOf(c(p, 0), d), 2); assert.equal(c(p, 0).quests.fdStar.side, 2); assert.equal(c(p, 0).quests.fdClr, 1 + 8, '前の 版でも 見える・ほかの 扉の 印は そのまま');
-  assert.ok(b > 0 && b < 30, `前の 回の 時間は 足さない ${b}`);
+  assert.ok(b > 100 && b < 130, `前の 回の 時間は 足さない ${b}`);
   assert.equal(clearedOf(c(p, 1), d), 3); assert.equal(c(p, 1).quests.fdClr, 15); assert.deepEqual(c(p, 1).quests.fdBest, { side2: 1, side3: 200 }, '速い ほうが のこる');
 });
 test('最後の 1人が たおれるのと 同時に 仲間を 助けた … 続く。ボスを たおしたのと 同時 … クリア', async () => {
