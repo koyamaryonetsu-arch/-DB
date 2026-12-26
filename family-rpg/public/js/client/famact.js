@@ -676,7 +676,7 @@ export class SideGame {
     let full = true; for (let X = Math.floor(cx); full && X <= cx + vw; X++) full = solidAt(L, X, 11) && solidAt(L, X, 12) && solidAt(L, X, 13); // 画面の はしから はしまで 地面（その 下の 景色は 見えない）
     const under = full ? line + 2 : Math.ceil(line + (T.pit[1][0] === '#' ? 1.8 : 6) * k); // これより 下は 地面や 穴の 色で かくれる
     x.save(); x.beginPath(); x.rect(0, 0, this.cv.width, Math.max(0, under)); x.clip();
-    const lean = s.leanV = T.dragon ? (s.leanV || 0) + ((s.sky?.h.lean || 0) * -0.105 - (s.leanV || 0)) * Math.min(1, dt / 140) : 0, more = Math.ceil(Math.abs(lean) * ch * 1.1); // ★5: 竜が かたむく ＝ 遠くの 景色が 回る
+    const lean = s.leanV = T.dragon && this.q < 3 ? (s.leanV || 0) + ((s.sky?.h.lean || 0) * -0.105 - (s.leanV || 0)) * Math.min(1, dt / 140) : 0, more = Math.ceil(Math.abs(lean) * ch * 1.1); // ★5: 竜が かたむく ＝ 遠くの 景色が 回る（いちばん 軽い 絵の 時は 回さない。しるしと 鉄球で 分かる）
     for (const l of layers) { if (this.q > 2 && l !== layers[0] && l !== layers[layers.length - 1]) continue; const w = l.per * k, h = l.tall * k, X = -(((cx - Z.x0) * l.f * k + (l.go ? (now / 1000) * l.go * k : 0)) % w + w) % w, Y = Math.round(down * this.cv.height + (line - down * this.cv.height) * (0.25 + l.f * 0.7) + l.base * k - h), turn = lean && !l.fix, e = turn ? more : 0; if (turn) { x.save(); x.translate(cw / 2, line); x.rotate(lean); x.translate(-cw / 2, -line); } for (let q = X - (e ? Math.ceil(e / w) * w : 0); q < this.cv.width + e; q += w) x.drawImage(l.cv, Math.floor(q), Y, Math.ceil(w) + 1, Math.ceil(h)); if (turn) x.restore(); }
     x.restore();
     if (line < ch && !full) { x.drawImage(this.sky.pit, 0, line); const y = line + this.sky.pit.height; if (y < ch) { x.fillStyle = T.pit[2]; x.fillRect(0, y, cw, ch - y); } } // 穴の おく
