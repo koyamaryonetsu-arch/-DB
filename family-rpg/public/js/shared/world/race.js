@@ -56,6 +56,7 @@ function enter(world, run, s) { world.placeSession(s, RACE_MAPS[run.slot], 4.5, 
 export const RACE_GAME = FD_GAMES.race = {
   start(world, run, list) { run.st = newSt(); for (const s of list) enter(world, run, s); run.st.opt.star = Math.max(1, Math.min(run.star, openStar(list.map((s) => s.char), D()) || 1)); all(world, run); },
   join(world, run, s) { if (run.st) { enter(world, run, s); all(world, run, true); } },
+  owed: (world, { st }) => (st.won ? { star: st.won, part: st.part, best: false } : null), // タイムは もう end が 書いた
   stop() { /* ようすは run と いっしょに きえる */ },
 };
 export const raceRun = (world, s) => { const run = fdRunOf(world, s); return run?.game === 'race' && run.st && RACE_MAPS.includes(s.map) ? run : null; };

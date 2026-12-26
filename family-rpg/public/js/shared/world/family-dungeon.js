@@ -159,14 +159,27 @@ function clearOne(d, star, s) {
   return FD_LIST.filter((q) => q.ready).flatMap((q, i) => { const n = openStar([s.char], q); return n > before[i] ? [`「${q.name}」の${starMark(n)}が開いた！`] : []; });
 }
 // 勝った 後、終わりの 部屋へ 行く 前に「やめる」を 選んだ 人: 印・タイム・宝箱の 中身を 先に わたして 広間へ（1回の 冒険で 1つだけ … run.paid）
-export function takeAndLeave(world, run, s, { ms, best = true } = {}) {
-  if (run.prac) { leaveFd(world, s); return; }
-  const d = fdOf(run.game), news = clearOne(d, run.star, s), had = (run.paid ||= new Set()).has(s.charId);
-  if (best) markBest(s.char, d, run.star, ms);
-  if (!had) { run.paid.add(s.charId); const r = fdPrize(world, s, run.star, run.part ?? 1); world.send(s, { t: 'toast', text: `クリア！${r.text}${r.look ? `\n見た目の装備「${r.look}」ももらった！` : ''}`, ms: 6000 }); }
+export function takeAndLeave(world, run, s, o) {
+  if (!run.prac) takeWon(world, run, s, o);
+  leaveFd(world, s);
+}
+//   star・part … レースは 勝った 分（run.star は さいごまで 決まらない）
+function takeWon(world, run, s, { ms, best = true, star = run.star, part = run.part ?? 1 } = {}) {
+  const d = fdOf(run.game), news = clearOne(d, star, s), had = (run.paid ||= new Set()).has(s.charId);
+  if (best) markBest(s.char, d, star, ms);
+  if (!had) { run.paid.add(s.charId); prizeNow(world, run, s, star, part); }
   for (const t of news) world.send(s, { t: 'toast', text: t, ms: 5000 });
   world.markDirty();
-  leaveFd(world, s);
+}
+function prizeNow(world, run, s, star, part) { const r = fdPrize(world, s, star, part, run.game); world.send(s, { t: 'toast', text: `クリア！${r.text}${r.look ? `\n見た目の装備「${r.look}」ももらった！` : ''}`, ms: 6000 }); }
+// 自分で「やめる」では なく 部屋から 出る 時（さそい・鐘・空の さそい・パーティーが 変わって 帰る。world.js の accept と placeSession）: もう 勝って いて、まだ もらって いない 宝箱の 中身を わたす
+//   勝ったか は ダンジョンごとの owed（{ ms, best, star, part } か null）。終わりの 部屋で まだ 開けて いない 人も 同じ。1回の 冒険で 1つ（run.paid・hall.got）
+export function fdSettle(world, s) {
+  const run = isFdRunMap(s.map) && !s.prac && s.char ? fdRunOf(world, s) : null;
+  if (!run || run.prac || !roomsOf(run).includes(s.map)) return;
+  if (run.hall) { if (!run.hall.got.has(s.charId)) { run.hall.got.add(s.charId); prizeNow(world, run, s, run.star, run.part ?? 1); } return; }
+  const o = !run.paid?.has(s.charId) && run.st && FD_GAMES[run.game].owed?.(world, run);
+  if (o) takeWon(world, run, s, o);
 }
 // 練習の 終わり（勝った・ハートが なくなった）: みんな 広間へ。小さな 窓で「もう一度」（練習の まま）か「広間へ」。1人が 選ぶ（ほかの 人には 選んで いると 出る）
 export function pracOver(world, run, line) {

@@ -6,6 +6,10 @@ import { FD_LOBBY, isFdRunMap } from '../public/js/shared/data/family-dungeon.js
 import { FD_IN } from '../public/js/shared/maps/family-dungeon.js';
 import { startFdRun, joinFdRun, fdRunOf, fdInside, leaveFd, endFd, fdOnPlay, fdMayEnter } from '../public/js/shared/world/family-dungeon.js';
 import { answerRide } from '../public/js/shared/world/travel.js';
+import { FD_LIST, clearedOf, bestOf, markClear, fdOf, FD_HALLS } from '../public/js/shared/data/family-dungeon.js';
+import { jstDay } from '../public/js/shared/data/missions.js';
+import { FD_TITLES } from '../public/js/shared/data/fd-night.js';
+import { takeAndLeave, fdSettle } from '../public/js/shared/world/family-dungeon.js';
 import { crew, extra, tick } from './famdun-play.js';
 
 const OUT = 'overworld';
@@ -59,4 +63,53 @@ test('ほかの 道: 空の さそい・1人に なって 帰る・入り直し�
     ra.ids.add(B.s.charId); B.s.map = B2.s.map; fdOnPlay(world, B.s); assert.equal(B.s.map, FD_LOBBY); assert.ok(!ra.ids.has(B.s.charId)); ra.ids.add(B.s.charId); B.s.map = OUT; fdOnPlay(world, B.s); assert.ok(B.s.map === OUT && !ra.ids.has(B.s.charId));
     // 自分の 冒険へは、これまで どおり もどれる
     const map = A.s.map; fdOnPlay(world, A.s); assert.ok(A.s.map === map && ra.ids.has(A.s.charId)); leaveFd(world, A.s); assert.equal(A.s.map, FD_LOBBY); sane(world, [A, A2]); }
+}));
+
+// ───── 勝った 後、宝箱の 前に 部屋から 出る（自分で「やめる」では ない 道）─────
+const clone = (o) => JSON.parse(JSON.stringify(o));
+// 勝った ところに する（中の 数は それぞれの ダンジョンの win・end・after と 同じ 所）
+function win(world, run) { const st = run.st, now = world.now(); if (run.game === 'side') { st.t0 = now - 3e5; st.ph = 'win'; st.win = now; st.boss = { ...(st.boss || {}), seg: { a: 0, b: 10, y: 4, x: 5, m: 'down', t: now, dur: 1e9 } }; } else if (run.game === 'race') { st.won = 1; st.part = 0.6; st.wonMs = 2e5; } else { st.ph = 'won'; st.t = 0; run.t0 = now - 3e5; } }
+const bag = (b) => { const c = b.s.char, q = c.quests || {}; return clone([c.gold, c.items, q.fdDay, q.fdLook, c.vehicles]); };
+const gains = (b) => b.msgs.filter((m) => m.t === 'toast' && /^クリア！/.test(m.text)).length;
+// 部屋から 出る 道: さそい（よそへ・部屋の 中の リーダーへ）・鐘・パーティーが 変わって 帰る・空の さそい
+const ROADS = {
+  accept: (o) => accept(o.B, o.A),
+  room: (o) => { assert.ok(startFdRun(o.world, [o.A.s, o.A2.s], o.game === 'side' ? 'race' : 'side', 1)); accept(o.B, o.A); },
+  bell: (o) => { o.B.s.fdCall = { sid: o.A.s.id, partyId: o.A.s.partyId, at: o.world.now(), inP: false, inv: { sid: o.A.s.id, partyId: o.A.s.partyId, at: o.world.now() } }; o.B.send({ t: 'party', action: 'accept', fd: o.A.s.id }); },
+  home: async (o) => { o.B.s.char.soloPos = { map: OUT, x: 18.5, y: 95.5, dir: 'up' }; o.B2.send({ t: 'party', action: 'leave' }); await tick(o.world, o.bots, 3); },
+  ride: (o) => { const { world, A, B } = o; o.world.parties.get(A.s.partyId).members.push(B.s.id); B.s.partyId = A.s.partyId; world.placeSession(A.s, OUT, 40, 90, 'up', true, { fly: true }); A.s.flying = true; (world.flyAsks ||= new Map()).set(B.s.id, { id: 'r', leader: A.s.id, until: world.now() + 1e5 }); assert.ok(answerRide(world, B.s, { id: 'r', yes: true })); },
+};
+async function wonAt(seed, game, prac = false, day = false) { const o = await four(seed); for (const b of o.bots) b.s.char.quests = { ...(b.s.char.quests || {}), fdSeen: 1, ...(day ? { fdDay: jstDay(o.world.now()) } : {}) }; const run = startFdRun(o.world, prac ? [o.B.s] : [o.B.s, o.B2.s], game, 1, prac); assert.ok(run); await tick(o.world, o.bots, 3); return { ...o, run, game }; }
+
+test('勝った 後、宝箱の 前に 出る 道 ぜんぶ × 3つの ダンジョン: 中身を 1回だけ（やめる と 同じ 数）。残った 家族は 自分の 宝箱・もどって きても 2つ目は ない', () => quiet(async () => {
+  let n = 0;
+  for (const game of ['side', 'race', 'chase']) {
+    // 手本: とりでの「やめる」と 同じ 道
+    const T = await wonAt(700, game), t0 = bag(T.B); win(T.world, T.run); if (game === 'race') { T.run.star = 1; T.run.part = 0.6; } takeAndLeave(T.world, T.run, T.B.s, { ms: 3e5, best: game !== 'race' }); const want = bag(T.B); assert.ok(want[0] > t0[0] && want[2]);
+    for (const [name, road] of Object.entries(ROADS)) {
+      const o = await wonAt(700, game), { world, bots, B, B2, run } = o, k = `${game} ${name}`; n++; assert.deepEqual(bag(B), t0, k); win(world, run); await road(o); assert.ok(!isFdRunMap(B.s.map), k); assert.ok(!run.ids.has(B.s.charId));
+      assert.deepEqual(bag(B), want, k); assert.equal(gains(B), 1, k); assert.equal(clearedOf(B.s.char, fdOf(game)), 1, k); assert.equal(bestOf(B.s.char, fdOf(game), 1) > 0, game !== 'race', k); assert.ok(run.paid.has(B.s.charId));
+      if (name === 'home') continue; // B2は もう いない
+      assert.equal(gains(B2), 0); if (name === 'room' || name === 'ride') continue;
+      // 同じ 冒険へ もどって、もう 一度 同じ 事: 何も ふえない。終わりの 部屋でも 2つ目は ない
+      joinFdRun(world, run, B.s); win(world, run); fdSettle(world, B.s); assert.deepEqual(bag(B), want, k); if (game === 'race') { run.star = 1; run.part = 0.6; } endFd(world, run, { ms: 3e5 }); assert.ok(FD_HALLS.includes(B.s.map)); assert.ok(run.hall.got.has(B.s.charId) && !run.hall.got.has(B2.s.charId)); fdSettle(world, B.s); leaveFd(world, B.s); await tick(world, bots, 3); assert.deepEqual(bag(B), want, k); assert.equal(gains(B), 1);
+      // 残った B2: 終わりの 部屋で 開ける 前に さそわれた → 1回だけ
+      const b0 = bag(B2); o.A2.send({ t: 'party', action: 'invite', sid: B2.s.id }); o.A.send({ t: 'party', action: 'invite', sid: B2.s.id }); accept(B2, o.A); assert.equal(B2.s.partyId, o.A.s.partyId); assert.ok(!isFdRunMap(B2.s.map)); assert.ok(bag(B2)[0] > b0[0]); assert.equal(gains(B2), 1); fdSettle(world, B2.s); assert.equal(gains(B2), 1); sane(world, bots);
+    }
+  }
+  assert.equal(n, 15);
+}));
+test('わたさない 時: まだ 勝って いない・練習・もう 開けた・広間へ 自分で 出た 後。大きい ごほうびは 今まで どおり 1日 1回', () => quiet(async () => {
+  for (const game of ['side', 'race', 'chase']) {
+    for (const how of ['まだ', '練習', '開けた']) for (const name of ['accept', 'room', 'bell', 'ride']) {
+      const o = await wonAt(720, game, how === '練習'), { world, run, B } = o; const was = bag(B), q = clearedOf(B.s.char, fdOf(game)); if (how !== 'まだ') win(world, run); if (how === '開けた') { endFd(world, run, { ms: 3e5 }); run.hall.got.add(B.s.charId); }
+      ROADS[name](o); assert.ok(!isFdRunMap(B.s.map) && !B.s.prac); assert.deepEqual(bag(B), was, `${game} ${how} ${name}`); assert.equal(gains(B), 0); if (how !== '開けた') assert.equal(clearedOf(B.s.char, fdOf(game)), q);
+    }
+    // 今日の 大きい ごほうびを もう もらった 日: 小さい 分だけ・日の 印は そのまま。まだの 日: 印が つき、同じ 日の 次の 冒険は 小さい 分だけ
+    const a = await wonAt(730, game, false, true), b = await wonAt(730, game), g = [a, b].map((o) => { const x = bag(o.B); win(o.world, o.run); accept(o.B, o.A); return [x, bag(o.B)]; });
+    assert.equal(g[0][1][2], g[0][0][2]); assert.deepEqual(g[0][1][3], g[0][0][3], '見た目の 装備は なし'); assert.ok(g[1][1][0] - g[1][0][0] > g[0][1][0] - g[0][0][0]); assert.equal(g[1][1][2], jstDay(b.world.now()));
+    const again = startFdRun(b.world, [b.B.s, b.B2.s], game, 1); win(b.world, again); const x = bag(b.B); fdSettle(b.world, b.B.s); assert.equal(bag(b.B)[0] - x[0], g[0][1][0] - g[0][0][0], '次の 冒険は 小さい 分'); assert.equal(gains(b.B), 2);
+  }
+  // 森の ★4 の 称号の 帽子も、同じ 道で もらえる
+  const o = await wonAt(740, 'chase'); markClear(o.B.s.char, FD_LIST[0], 3); markClear(o.B2.s.char, FD_LIST[0], 3); const r = startFdRun(o.world, [o.B.s, o.B2.s], 'chase', 4); assert.ok(r); win(o.world, r); accept(o.B, o.A); assert.ok(said(o.B, new RegExp(FD_TITLES[4]))); assert.equal(clearedOf(o.B.s.char, FD_LIST[0]), 4);
 }));
