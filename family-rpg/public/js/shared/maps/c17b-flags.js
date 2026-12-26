@@ -1,6 +1,6 @@
 // 第5部「名もない大地」第3章「落ちてきた星」第2幕（ねむる卵の船） の 名前の 約束（第159回。土台だけ 曲の 係が おいた。地図・進みの 印・目標は 物語の 係が 足す）
-// ※ ネタバレ注意（docs/plan-part5-ch3.md）。旗は さいごの まとめで 開けるまで false の まま
-export const PART5_C17B_OPEN = false;
+// ※ ネタバレ注意（docs/plan-part5-ch3.md）。旗は 第3章を 届ける 版で 開けた
+export const PART5_C17B_OPEN = true;
 export function hideC17b(table, add, open = PART5_C17B_OPEN) {
   if (open) return table;
   const ids = new Set(Object.keys(add));

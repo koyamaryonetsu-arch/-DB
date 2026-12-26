@@ -65,4 +65,4 @@ test('幕を 開けた 時: ぜんぶ 出る', async () => {
   assert.ok(o.items >= 15 && o.sources === 1, JSON.stringify(o));
 });
 
-test('今の 旗: まだ 閉じて いる（開ける のは メイン。開けたら この 行を なおす）', () => assert.equal(PART5_C17A_OPEN, false));
+test('今の 旗: 開いて いる', () => assert.equal(PART5_C17A_OPEN, true));

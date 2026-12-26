@@ -35,7 +35,7 @@ const GUESSING = {
   },
   use(g, s, p, k) {
     const q = left(g).find((c) => Math.min(dist(c, s), dist(c, p)) < GUESS.reach); if (!q || !ready(s)) return false;
-    if (g.st.on.has(q.n)) { k.say('ほかの人が、選んでいるよ', 1800); return true; }
+    if (g.st.on.has(q.n)) { k.say('ほかの人が、選んでいる', 1800); return true; }
     const ok = k.run([['look', q.x, q.y + 1.2], ['call', async (run) => {
       for (let i = 0; i < 9 && !run.aborted; i++) {
         let c = -1; await run.runSteps(guessAsk(q.n, (v) => { c = v; }, i > 0)); if (run.aborted) return;
@@ -50,7 +50,7 @@ const GUESSING = {
   tag(g, s) { const q = left(g).find((c) => dist(c, s) < GUESS.reach + 0.4); return q ? [q.x, q.y - 3.1, `${q.n}番　だれの、ご先祖？`] : null; },
   hud(g, k, s) {
     const l = left(g), a = SPOT.length - l.length, h = { t: 'ご先祖当て', n: `${a}／${SPOT.length}`, g: a / SPOT.length, c: '#ffc878' }; if (!s || !l.length) return h;
-    const q = l.reduce((m, c) => (!m || dist(c, s) < dist(m, s) ? c : m), null), t = dist(q, s) < 5 ? 'だれに、似ているかな？' : l.length === 1 ? 'あと一つで、全部の明かりがつく' : '影の形を、よく見よう';
+    const q = l.reduce((m, c) => (!m || dist(c, s) < dist(m, s) ? c : m), null), t = dist(q, s) < 5 ? '影の形から、だれの先祖か当てよう' : l.length === 1 ? 'あと一つで、全部の明かりがつく' : '影の形を、よく見よう';
     return { ...h, s: `${arrowTo(s, q)}　${t}` };
   },
 };

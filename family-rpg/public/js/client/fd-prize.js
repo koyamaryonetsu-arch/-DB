@@ -1,12 +1,15 @@
 // 家族ダンジョンの ごほうび（world/fd-rewards.js）: だれが・何を・いくつ 手に 入れたか
 //   k: 'me' … 自分の 分。大きな 窓（A・B・押す で 閉じる）
-//   k: 'one' … 家族の 分。小さな 札（文の お知らせと 同じ 所に ならぶ。ひとりでに 消える）
+//   k: 'one' … 家族の 分。小さな 札（文の お知らせと 同じ 所に ならぶ。ひとりでに 消える。窓が 出て いる 間は かくす … 1枚の ほうで 分かる）
 //   k: 'all' … 「今回のごほうび」の 1枚。1人 1行。入りきらない 時は 上下で 送る
+//   受けとった 人（who）で ない キャラに かわったら 出さない（タイトルへ もどって、ほかの 人で 始めた 時。もとの 人が もどると、サーバーが もう 一度 送る）
 //   窓は 1つずつ。話・戦い・メニュー・ほかの 窓・横から見る 冒険や レースの 画面の 間は 待って、終わってから 出す（出して いる 間に 始まったら しまって、また 出す）
 import { el } from './ui/dom.js';
 import { ITEMS } from '../shared/data/items.js';
+import { FD_LOOKS } from '../shared/data/items-fd.js';
+import { FD_NIGHT_PRIZES } from '../shared/data/fd-night.js';
 import { VEHICLES } from '../shared/data/vehicles.js';
-import { gearIcon, GEAR_TYPES } from './render/gear-icon.js';
+import { gearIcon, gearIcons, GEAR_TYPES } from './render/gear-icon.js';
 import { itemArtURL } from './render/sugoroku-items.js';
 import { vehicleCanvas } from './render/vehicle-art.js';
 import { heroStill } from './render/hero-preview.js';
@@ -43,6 +46,7 @@ const CSS = `
 .fz-its .fz-pic { width: 1.7em; height: 1.7em; }
 .fz-no { color: var(--muted); }
 #toast .fz-one { display: flex; align-items: center; gap: 0.45em; text-align: left; max-width: min(92vw, 460px); box-sizing: border-box; padding: 0.3em 0.6em; animation-duration: 8s; }
+body.fdz-on #toast .fz-one { display: none; }
 .fz-one .fz-face { flex: none; width: 2.2em; height: 2.7em; display: flex; align-items: center; justify-content: center; }
 @media ${LOW} {
   .fdz { padding: 0.35em 0.7em 0.4em; width: min(calc(100% - 12px), 760px); }
@@ -98,41 +102,51 @@ function oneCard(r) {
   setTimeout(() => t.remove(), 8000);
 }
 
+// 終わりの 部屋に 入った 時（写真の 間）に、出るかも しれない 見た目装備の 絵を 先に かいて おく。返す: 先に かく じゅん番（★4からの 帽子 → 自分が 次に もらう 物 → ほかの 物）
+export function warmPrizes(g, ph, warm = (l) => gearIcons().warm(l)) {
+  const n = (String(ph?.star || '').match(/★/g) || []).length, bits = Number(g.me?.quests?.fdLook) || 0, next = FD_LOOKS.findIndex((_, j) => !(bits & (1 << j)));
+  const l = [...new Set([FD_NIGHT_PRIZES[n], FD_LOOKS[next], ...FD_LOOKS].filter(Boolean))];
+  warm(l);
+  return l;
+}
 const quiet = (g) => g.state === 'field' && !g.battle && !g.busy && !g.menuOpen && !g.script?.running && !document.getElementById('famact') && !document.getElementById('race') && !document.querySelector('.fd-photo') && !document.body.classList.contains('talking');
 // 1つ 出して、閉じるまで 待つ。返す: 見て 閉じたか（false … ほかの 事が 始まって しまった）
 function show(g, o) {
   css();
   return new Promise((resolve) => {
     const at = performance.now(), box = o.k === 'me' ? meBox(o) : allBox(o, g.me?.id), list = box.querySelector('.fz-list');
-    const end = (ok) => { clearInterval(timer); g.input.pop(h); box.remove(); resolve(ok); };
+    const end = (ok) => { clearInterval(timer); g.input.pop(h); box.remove(); document.body.classList.remove('fdz-on'); resolve(ok); };
     const close = () => { if (performance.now() - at < GUARD) return; g.audio.sfx('confirm'); end(true); };
     const h = { el: box, onNav: (a) => { if (a === 'a' || a === 'b') close(); else if (a === 'up' || a === 'down') list.scrollBy({ top: (a === 'up' ? -1 : 1) * Math.max(60, list.clientHeight * 0.5) }); } };
     box.append(el('button', { class: 'btn primary', text: '閉じる', onclick: close }));
     document.getElementById('ui').append(box);
+    document.body.classList.add('fdz-on');
     g.input.push(h);
     g.audio.sfx(o.k === 'me' ? 'item' : 'quest');
-    const timer = setInterval(() => { if (!g.fdzQ.includes(o)) end(true); else if (!box.isConnected || !quiet(g) || g.input.stack.at(-1) !== h) end(false); }, 200);
+    const timer = setInterval(() => { if (!g.fdzQ.includes(o) || o.who !== g.lastCharId) end(true); else if (!box.isConnected || !quiet(g) || g.input.stack.at(-1) !== h) end(false); }, 200);
   });
 }
 const runOf = (o) => (o.k === 'all' ? o.all.id : String(o.id).split(':')[0]);
-export async function fdPrizeMsg(g, m, wait) {
+// open … 窓を 出す 所（test/fd-prize.test.js で 入れかえる）
+export async function fdPrizeMsg(g, m, wait, open = show) {
   if (m.k === 'one') return oneCard(m.row);
+  m = { ...m, who: g.lastCharId };
   const q = (g.fdzQ ||= []), now = g.fdzNow;
-  if (now && now.k === m.k && (m.k === 'me' ? now.id === m.id : now.all.id === m.all.id && !now.all.part)) return; // つなぎ直しで、今 出して いる 物が もう 一度 来た
+  if (now && now.who === m.who && now.k === m.k && (m.k === 'me' ? now.id === m.id : now.all.id === m.all.id && !now.all.part)) return; // つなぎ直しで、今 出して いる 物が もう 一度 来た
   // 同じ 冒険の「まだの 人が いる」1枚は、あとから 来た 1枚に 入れかえる
   if (m.k === 'all') g.fdzQ = q.filter((o) => o.k !== 'all'); else g.fdzQ = q.filter((o) => o.id !== m.id);
   const run = runOf(m);
-  g.fdzQ = g.fdzQ.filter((o) => runOf(o) === run || o.all?.again); // 前の 冒険の 分は、次の 分が 来たら 出さない（ポルカで 見直せる のも 新しい ほう）
+  g.fdzQ = g.fdzQ.filter((o) => o.who === m.who && (runOf(o) === run || o.all?.again)); // 前の 冒険の 分は、次の 分が 来たら 出さない（ポルカで 見直せる のも 新しい ほう）
   g.fdzQ.push(m);
   if (g.fdzOn) return;
   g.fdzOn = true;
   try {
-    while (g.fdzQ.length) {
+    while ((g.fdzQ = g.fdzQ.filter((e) => e.who === g.lastCharId)).length) {
       if (!quiet(g) || g.input.busy) { await wait(150); continue; }
-      const o = (g.fdzNow = g.fdzQ[0]), ok = await show(g, o);
+      const o = (g.fdzNow = g.fdzQ[0]), ok = await open(g, o);
       g.fdzNow = null;
       if (!ok) { await wait(300); continue; }
-      if (!g.fdzQ.includes(o)) continue; // 新しい 分に 入れかわった
+      if (!g.fdzQ.includes(o) || o.who !== g.lastCharId) continue; // 新しい 分に 入れかわった
       g.fdzQ = g.fdzQ.filter((e) => e !== o);
       g.net.send({ t: 'fdSeen', k: o.k, id: o.k === 'all' ? o.all.id : o.id });
     }

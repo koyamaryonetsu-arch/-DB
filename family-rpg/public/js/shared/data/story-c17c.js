@@ -7,6 +7,8 @@ import { share16 } from './story-c16b.js';
 import { SPICA_NAME } from '../maps/c9a-flags.js';
 import { C15A_CHIZU, C15A_ORCA } from '../maps/c15a-names.js';
 import { C15C_FOLK } from '../maps/c15c-names.js';
+import { C17A_MAP } from '../maps/c17a-flags.js';
+import { C17B_MAP } from '../maps/c17b-flags.js';
 import { KP17 } from '../maps/c17a-names.js';
 import { C17C, C17C_CALLS, C17C_NEED, C17C_HOME, C17C_MAP, C17C_BATTLE, C17C_TRACKS, C17C_ACT_TITLE } from '../maps/c17c-flags.js';
 import { C17C_MARK, CALL17, TRIP17, left17, CHIZU17, SHORE17, TSUMA17 } from '../maps/c17c-names.js';
@@ -167,8 +169,9 @@ function restScene(run) {
     ['choice', '海岸へ、行こう。', ['友達に、乗せてもらう', '歩いて行く'], [[['fade', 'out'], ['teleport', SHORE17.map, SHORE17.stand.x + 1, SHORE17.zone.y + SHORE17.zone.h + 2, 'up'], ['fade', 'in']], []]],
   ];
   if (!l.length) return [DAY, sfx('sparkle'), ...N('七つの音が、そろった。\n大地が、鼻歌を歌っている。'), ...end, NOW];
-  const keys = [...l.flatMap((k) => CALL17[k].keys), ...Object.keys(LAND).filter((k) => k !== 'buddy' && k !== 'keeper' && landEntry(k) && !Object.values(CALL17).some((q) => q.keys.includes(k)))].slice(0, 8);
-  const all = [...S(CZ, '残りは、わたしが、\n地図から呼びます。せーのっ！'), ...keys.flatMap((k) => [sfx('c15b_rustle'), ...N(`「{n:${k}}ー！」`)]), sfx('sparkle'), ...N('札が、ぱたぱたぱた、と裏返る。\n遠くで、ぽっ、ぽっ、と色がともる。'), ...S(CZ, '…はあ、はあ。\n全部、言えました！')];
+  const bare = l.includes('river') && !landEntry('river'); // 川に まだ 名前が ない 前の 版の セーブ: よぶ 前に つける
+  const keys = [...l.flatMap((k) => CALL17[k].keys).filter((k) => landEntry(k) || k === 'river'), ...Object.keys(LAND).filter((k) => k !== 'buddy' && k !== 'keeper' && landEntry(k) && !Object.values(CALL17).some((q) => q.keys.includes(k)))].slice(0, 8);
+  const all = [...(bare ? [...S(CZ, 'あっ、川に、まだ名前がないんです。\n…今、付けちゃいましょう！'), ['nameLand', 'river', {}]] : []), ...S(CZ, '残りは、わたしが、\n地図から呼びます。せーのっ！'), ...keys.flatMap((k) => [sfx('c15b_rustle'), ...N(`「{n:${k}}ー！」`)]), sfx('sparkle'), ...N('札が、ぱたぱたぱた、と裏返る。\n遠くで、ぽっ、ぽっ、と色がともる。'), ...S(CZ, '…はあ、はあ。\n全部、言えました！')];
   return [['choice', `あと${KANA[l.length]}。残りは…`, ['チズに、まかせる', '全部、自分たちで呼ぶ'], [[DAY, ...all, ...end, NOW], [...mark(C17C_MARK.own), ...S(CZ, '分かりました！\n行ってらっしゃい！'), obj(), offer(null)]]]];
 }
 
@@ -180,8 +183,8 @@ const landed = () => [act('cp', CREW.captain.art, SX + 0.6, SY, 'right'), act('u
 // 船長に くっつく 竜の子 3びき: [船長からの 横, 画面での 高さ]。lift は 船長と 同じ（いっしょに 下りる）
 const kids = (l) => l.map(([d, up], i) => act(`k${i}`, 'c17cx_baby', SX + d, SY + 0.2, 'left', { lift: 3.4, live: `up:${up}`, shadow: false }));
 const shipScene = () => [
-  ['bgm', null], ...ready('c15c_ship'), ...shore([act('sh', 'monf:c15c_ship@96', SX, SY - 1.6, 'down', { lift: 5, live: 'light' }), ...crew()], [B.x, B.y - 3.6]),
-  ...N('船が、空に浮いていた。'), ...S(UK, '船長ー。今日は、空に、\n流されてますー。'), ...S(CA, '見れば、分かるわ！\nいかりを、下ろせーっ！'), ...S(OM, '…下ろした。\nいかりも、浮いた。'),
+  ['bgm', null], ...ready('c15c_ship'), ...shore([act('sh', 'monf:c15c_ship@96', SX, SY - 1.6, 'down', { lift: 5, live: 'light' }), ...crew()], [B.x - 1, B.y - 6.6]), // はじめは 船の ぜんぶが 見える 高さ（横長の 画面でも）→ つぎの せりふで みんなの 所へ
+  ...N('船が、空に浮いていた。'), ['look', B.x, B.y - 3.6], ...S(UK, '船長ー。今日は、空に、\n流されてますー。'), ...S(CA, '見れば、分かるわ！\nいかりを、下ろせーっ！'), ...S(OM, '…下ろした。\nいかりも、浮いた。'),
   ...S(RE, 'そもそも、浮くと申しますのは、\nしずまない事でして…'), ...S(SP, 'オモリさんも、浮いてる！'), ...S(OM, '…生まれて、初めてだ。'), ...N('船の横に、大きな札。\n「荷物　7」'),
   ...S(CA, 'わ、わしが、荷物だと！？', 'しかも、7！\nなぜ、1番ではないのだ！'), ...S(NO, 'そこか。'),
   ...kids([[0.7, 1.95], [1.6, 0.4], [0.1, -0.2]]), ...N('船長の服とぼうしに、竜の子が\n三びき、くっついて寝ている。'), ...S(SP, '…その子たち、守ってくれてたの？'), ...S(CA, 'ちがう！　勝手に、\nくっついてきただけだ！'),
@@ -200,7 +203,7 @@ const songScene = (cont) => [
   ...(cont ? [] : [['bgm', null], ...shore(landed())]), fx('song17', B.x, B.y), ['bgm', C17C_TRACKS.land], ...N('空から、歌が聞こえる。\n鈴のような、子守り歌だ。', '竜の子たちが、また、\nとろんとした。'), ...S(CA, 'む。…ちがうな。', 'そこは、もっと、ゆっくりだ。\nね〜むれ〜、波の〜…'), hush(700), ...S(CA, '……あっ。'),
   ['look', SX + 0.6, SY - 0.6], hush(3600), ...S(CA, '…今のは、風だ。'), ...S(OM, '毎晩、聞いてた。'), ...S(UK, 'あれがないと、\nねむれませーん。'), ...S(RE, '二番が、特に、名曲でして。'), sfx('hit'), ['shake'], ...S(CA, '知って、おったのかーっ！！'),
   ...S(KP, 'それは、船の歌です。\nどこで、覚えましたか。'), ...S(CA, '…鉄の森だ。\n葉っぱが、そう鳴っておった。', 'こわかったのでな。\n…歌いながら、にげた。'), ...S(KP, '王の卵にも、歌いましたか。'), ...S(CA, '…三番まで歌わんと、\nねむらんのだ、あやつは。'),
-  mv('kp', SX + 2.2, SY + 1, 2.4), ['face', 'kp', 'left'], hush(700), sfx('c15b_rustle'), ...N(`${KP}は、かさを閉じた。\n深く、深く、おじぎをした。`), ...S(KP, 'ありがとう、ございました。'), act('cp', CREW.captain.art, SX + 0.6, SY, 'left'), ...N('船長は、海の方を向いた。'), hush(900), ...S(NO, '耳まで、赤いぞ。'), ...S(CA, '夕日だ！'), ...S(CZ, '空、真っ白です。'), ...gone('song17'), ...mark(C17C.song), obj(),
+  mv('om', SX + 2.6, SY - 1.8, 2.4, { nowait: true }), mv('kp', SX + 2.2, SY + 1, 2.4), ['face', 'kp', 'left'], hush(700), sfx('c15b_rustle'), ...N(`${KP}は、かさを閉じた。\n深く、深く、おじぎをした。`), ...S(KP, 'ありがとう、ございました。'), act('cp', CREW.captain.art, SX + 0.6, SY, 'left'), ...N('船長は、海の方を向いた。'), hush(900), ...S(NO, '耳まで、赤いぞ。'), ...S(CA, '夕日だ！'), ...S(CZ, '空、真っ白です。'), ...gone('song17'), ...mark(C17C.song), obj(),
 ];
 const T0 = [B.x + 0.4, B.y - 0.6], tm = (art, o = {}) => act('tm', MONSTERS[C17C_BATTLE.tsuma] ? `monf:${C17C_BATTLE.tsuma}${art}@84` : 'c17cx_claw', ...T0, 'down', o);
 const clawScene = (cont) => [
@@ -253,7 +256,7 @@ export function c17cScripts(open) {
     c17c_rest_event: on((x) => { const n = left17(x.flag).length; return !x.flag(C17C.start) || x.flag(C17C.rest) || (n && (n > CHIZU17 || x.flag(C17C_MARK.own))) ? [] : [['call', async (run) => { await run.runSteps(restScene(run)); }]]; }),
     c17c_ship_event: on(shoreEvent),
     c17c_climb_event: on((x) => (x.flag(C17C.float) && !x.flag(C17C.act3) ? climb() : [])),
-    c17c_down_event: on((x) => (x.flag(C17C.float) ? [['choice', '砂浜へ、下りる？', ['下りる', 'まだ、いる'], [DOWN, []]]] : [])),
+    c17c_down_event: on((x) => (x.flag(C17C.float) ? [['choice', '砂浜へ、下りる？', ['まだ、いる', '下りる'], [[], DOWN]]] : [])),
     c17c_top_event: on((x) => (x.flag(C17C.float) && !x.flag(C17C.act3) ? topScene() : [])),
     c17c_end_event: on((x) => (x.flag(C17C.act3) ? next17() : [])), // 第3幕の 印の すぐ 後で 切れた 人: 背中の 上から つづきへ
     c17c_guide: on((x) => (x.flag(C17C.start) && !x.flag(C17C.rest) ? [...S(CZ, '次は、どこを呼びましょう！'), offer(null)] : [])),
@@ -274,6 +277,9 @@ export const C17C_AFTER = {
   c15c_v_keeper: { need: C17C_NEED, until: C17C_HOME, say: (x) => (x.flag(C17C.float) ? S(FK('keeper'), 'よくねむる子は、よく育つの。\n起きたら、また大きくなってるわ。') : S(FK('keeper'), '竜の子たちはね、浮かないように、\n一ぴきずつ、だっこしてるの。')) },
   c15d_x_king: { need: C17C.float, until: C17C_HOME, say: () => N('王が、空を見上げている。\n卵も、空の方へ、ころんと向いた。') },
 };
+// 白い 空の あと、鉄の 森から 野営地へ（相棒に 乗る）。場面は 歩いて 着いた 時と 同じ 台本で 始める（家族を 呼ぶ・リーダーを 待つ・二重に 始めない。world/scripts.js の run.next）
+const backAsk = (stay = []) => [['choice', '{buddy}が、背中を向けて待っている。', ['{n:camp}へ、もどろう', '少し、見て回る'], [[['call', (run) => { run.next = 'c17c_camp_event'; }]], stay]]];
+const waits17 = (x) => x.flag(C17C_NEED) && !x.flag(C17C.start) && x.here?.s.map === C17A_MAP.iron;
 const list = (f, x) => (typeof f === 'function' ? f(x) || [] : f || []);
 const plain = (l) => l.length <= 1 && l.every((st) => st[0] === 'call');
 const wrap = (prev, a, SCRIPTS) => (x) => {
@@ -284,7 +290,8 @@ const wrap = (prev, a, SCRIPTS) => (x) => {
 
 const at = (map, p) => ({ map, x: p.x, y: p.y }), spot = (k) => ({ ...at(CALL17[k].map, CALL17[k].stand), unless: C17C_CALLS[k] }), trip = TRIP17.filter((k) => k !== 'hill1').map(spot), chizu = { map: CALL17.camp.map, npc: 'c15a_chizu', need: TRIP17.filter((k) => CALL17[k].map === CALL17.camp.map).map((k) => C17C_CALLS[k]), unless: C17C.rest }; // チズ … 海岸で よぶ 所が なくなってから（赤い しるしを ふやさない）
 export const CH17C_OBJECTIVE_TARGETS = {
-  [C17C_OBJ.go]: [at(CALL17.camp.map, CALL17.camp.stand)], ...Object.fromEntries([1, 2, 3, 4, 5, 6].map((n) => [C17C_OBJ[`call${n}`], [...trip, spot('hill1'), chizu]])),
+  // 鉄の森では、野営地まで 乗せて くれる 相棒（卵番の となり）。庭・ゆりかごの 間は 外への 出口（ルーラでも 帰れる 所なので、書かないと しるしが 出ない）
+  [C17C_OBJ.go]: [at(CALL17.camp.map, CALL17.camp.stand), { map: C17A_MAP.iron, npc: 'c17b_keeper3', tip: '{n:keeper}に話すと、{n:camp}へもどれる。' }, { map: C17B_MAP.cradle, x: 32, y: 102, via: true }, { map: C17B_MAP.garden, x: 24, y: 49, via: true }], ...Object.fromEntries([1, 2, 3, 4, 5, 6].map((n) => [C17C_OBJ[`call${n}`], [...trip, spot('hill1'), chizu]])),
   [C17C_OBJ.all]: [at(CALL17.camp.map, CALL17.camp.stand)], [C17C_OBJ.rest]: [at(SHORE17.map, B)], [C17C_OBJ.song]: [at(SHORE17.map, B)], [C17C_OBJ.float]: [{ map: SHORE17.map, npc: 'c17c_neck', need: C17C.float }, { ...at(SHORE17.map, B), unless: C17C.float }, at(C17C_MAP.back, BACK_POS17C.stand)],
 };
 const T4 = (self, bold, kind, kid) => ({ self, bold, kind, kid }), callTalk = T4('好きな所から、回っていいよ。', 'でっかい声なら、だれにも負けないぜ！', '手分けをするのも、いいですね。', 'もしもーし、って、いうの！');
@@ -296,9 +303,13 @@ export const CH17C_OBJECTIVE_TALK = {
 export function applyCh17c(SCRIPTS, STORY_SCRIPTS, { open = false, next = null } = {}) {
   Object.assign(SCRIPTS, c17cScripts(open));
   for (const id of CH17C_STORY_SCRIPTS) { STORY_SCRIPTS.add(id); SCRIPTS[id].split = true; } // split … 家族が 分かれて 同時に 進めて よい（印は リーダーの 冒険に つく）
+  SCRIPTS.c17c_rest_event.late = () => [DAY, sfx('sparkle'), ...N('七つの音が、そろった。\n大地が、鼻歌を歌っている。'), hush(500), ...S(NO, '…おい、海岸の上を見ろ。\nしましまのが、浮いてるぞ。')]; // 見ないで 終わった リーダーが、後で 見る 形（world/owner-sees.js）
+  SCRIPTS.c17c_ship_event.late = () => [...shipScene(), ...songScene(true), ...clawScene(true), ...calmScene(), ...floatScene()];
   if (!open) return;
   for (const [id, a] of Object.entries(C17C_AFTER)) { const prev = SCRIPTS[id], f = wrap(prev, a, SCRIPTS); if (prev?.split) f.split = true; if (prev?.storyIf) f.storyIf = prev.storyIf; if (prev?.was17) f.was17 = prev.was17; SCRIPTS[id] = f; }
   // 第2幕の 白い 空の あと: 相棒が 野営地まで 乗せて くれる（歩いて 帰っても よい）
-  if (next) next.steps = () => [['choice', '{buddy}が、背中を向けて\n待っている。', ['{n:camp}へ、もどろう', '少し、見て回る'], [campScene(), []]]];
+  if (next) next.steps = () => backAsk();
+  // 「見て回る」の あとも、鉄の 森の 卵番・となりの 相棒に 話せば、何度でも 同じ 窓が 出る（野営地の 場面を 見る まで）
+  for (const [id, f] of [['c17b_x_keeper', (l) => [...l, ...backAsk()]], ['c15a_buddy', (l) => backAsk(l)]]) { const prev = SCRIPTS[id]; SCRIPTS[id] = Object.assign((x) => { const l = list(prev, x); return waits17(x) ? f(l) : l; }, prev); }
 }
 mergeBossHints({}, { retry: { [C17C_BATTLE.tsuma]: 'c17c_ship_event' }, who: { [C17C_BATTLE.tsuma]: NO } }); // ヒントの 3つの 文は 戦いの 係（data/boss-hints-c17c.js）

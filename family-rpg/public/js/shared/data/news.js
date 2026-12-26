@@ -8,6 +8,7 @@
 // { id, date: 'YYYY-MM-DD', title, text }
 import { FAMILY_DUNGEON_OPEN, fdOf, starsOf } from './family-dungeon.js';
 import { PART5_C16A_OPEN } from '../maps/c16a-flags.js';
+import { PART5_C17A_OPEN } from '../maps/c17a-flags.js';
 
 export const NEWS = [
   // 竜のとりでの ★5（data/family-dungeon.js の SIDE_OPEN が 5に なったら 出る）
@@ -16,6 +17,13 @@ export const NEWS = [
       date: '2026-12-26',
       title: '巨竜の背中へ、★5登場',
       text: '「かけぬけろ！竜のとりで」に、★5「空飛ぶ巨竜の背中」が加わりました。★4をクリアすると開きます。\n竜がかたむくと鉄球が転がり、急降下の間は、いつもの3倍高くとべます。\n待つのは、空から攻めて来る主です。攻撃をはじき返すか技を当てて、地上へ落としましょう。',
+  }] : []),
+  // 第5部 第3章（旗が 開いた 版から 出る）
+  ...(PART5_C17A_OPEN ? [{
+      id: 'r172-c17',
+      date: '2026-12-26',
+      title: '第5部の第3章が始まる',
+      text: '「名もない大地」の旅の続きです。第2章を終えた人は、目標を見て進んでください。\n新しい魔物、お店の品、寄り道のクエストも増えました。',
   }] : []),
   // 横から見る 冒険: 攻撃は 5回で ひと区切り・ハートは 人数ごと（data/famact.js の COMBO5・HEARTS_N）
   ...(FAMILY_DUNGEON_OPEN ? [{

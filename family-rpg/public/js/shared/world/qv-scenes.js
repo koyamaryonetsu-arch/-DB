@@ -9,6 +9,7 @@
 //       { area（広い マップの わく）, init(g, k), tick(g, dt, k), objs(g), hud(g), use(g, s, p, k) … しらべた（true で 使った）, cmd(g, name, run, k) … 待って いる 人から, hide(g) … その 間 かくす 人, block(g) … その 間 とおれない マス [[x, y]], look(g) … カメラが すこし 向く 所 { x, y }, perHud … 帯が 人ごとに ちがう }
 //         第147回: open(g) … その 間だけ 立てる マス [[x, y]]（空の 上の 凧）・flow(g) … 水の ようす（client/c14c-view.js が かく）・liveFor(g, s) … その 人の 所に 魔物を 出さないか（ない 時は g.live）。objs の ox・oy … on の 人からの ずれ
 //         第151回: light(g) … 場面の 時こく 0〜1・face(g) … のぞきこむ 大きな 顔・tag(g, s) … 近くで できる ことの 札 [x, y, 文]（perHud の 場面だけ）・low / side … 横長の 画面で 上の 帯を 下へ / 左の はしへ・glow(g) … 夜の 明かり [[x, y, 広さ]]。音の 名前 'shake:ミリ秒' … 画面が ゆれる
+//         objs(g, k, s) … s は 見る 人（人ごとに ちがう 絵に できるのは perHud の 場面だけ。風鈴合わせの 手がかり）
 //     k … { parts … 手の あいて いる 人, say・sfx・tone・pop, run(steps, s), all(steps), finish(steps), near(x, y, r), put(s, x, y) }
 import { fightLevel } from '../level-cap.js'; // 家族と 一緒の 時の 今の 強さの レベル
 import { MAPS, isBlocked } from '../maps/index.js';

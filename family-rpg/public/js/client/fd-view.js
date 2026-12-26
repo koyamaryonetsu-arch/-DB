@@ -2,6 +2,7 @@
 //   さわる 物は ない（見る だけ。7秒で ひとりでに 消える … world/qv-scenes-fd-hall.js）
 import { el } from './ui/dom.js';
 import { personArt, personFine } from './battle-mon-state.js';
+import { warmPrizes } from './fd-prize.js';
 
 // はねるのは 絵だけ（名前は 止めて おく … となりと 重ならない・読みやすい）
 // .tight … 4人から 1列に ならぶ 時: 名前を 3だんずらしに（8文字の 名前どうしが 重ならない）
@@ -67,7 +68,7 @@ export function noteFdPhoto(f, ph) {
   if (!ph || f.game.battle) { if (v) { clearInterval(v.timer); v.box.remove(); f.fdPhoto = null; } return; }
   if (v && v.id === ph.id && v.box.isConnected) return;
   if (v) { clearInterval(v.timer); v.box.remove(); }
-  css();
+  css(); if (!v) warmPrizes(f.game, ph); // 宝箱の 中の 絵を 今の うちに
   const best = ph.bt?.[f.game.me?.id]; // 自分の いちばん 速い タイム（ない 時は 何も 出さない）
   const n = ph.p.length, back = backRow(n, innerWidth, innerHeight), wide = back ? 28 : Math.min(30, 80 / n), slots = [];
   const people = ph.p.map((p) => { const s = slot(p); slots.push(s); return el('div', { class: 'fp-p', style: { width: `${wide}%` } }, s, el('div', { class: 'fp-name', text: p.n })); });

@@ -52,12 +52,13 @@ function buildYard() {
   for (const d of Y.south) warp(m, d, C17B_MAP.cradle, H.doorIn, 'down');
   chests(m, YARD_CHESTS17B, C17B_CHEST_IDS.slice(3), C17B_CHESTS);
   trig(m, 'c17b_garden_event', Y.scene, after(C17B.last, C17B.yard));
-  for (const z of [Y.scene, Y.again]) { trig(m, 'c17b_voice_event', z, after(C17B.yard, C17B.voice)); trig(m, 'c17b_count_event', z, after(C17B.voice, C17B.calm)); trig(m, 'c17b_wake_event', z, after(C17B.calm, C17B.wake)); }
+  for (const z of [Y.scene, Y.again]) { trig(m, 'c17b_count_event', z, after(C17B.voice, C17B.calm)); trig(m, 'c17b_wake_event', z, after(C17B.calm, C17B.wake)); }
   m.npcs.push(keeper('c17b_keeper2', Y.stand.x - 4, Y.stand.y, after(C17B.yard, C17B.wake)));
   m.npcs.push(npc('c17b_tree', '木', [Y.tree.x, Y.tree.y], 'c17bx_armtree', 'c17b_x_tree', { show: after([], C17B_MARK.seen) }), npc('c17b_kazo', KAZO17, [Y.tree.x, Y.tree.y], `monf:${C17B_BATTLE.kazo}~calm@84`, 'c17b_x_kazo', { show: after(C17B.calm) }));
   m.npcs.push(npc('c17b_robo', '庭師のロボ', [Y.robo.x, Y.robo.y], 'c17bx_garden', 'c17b_x_robo'), npc('c17b_bug', '羽虫', [Y.bug.x, Y.bug.y], 'c17bx_bug', 'c17b_x_bug', { wander: 1 }));
   for (const x of [-1, 0, 1]) act(m, Y.slab.x + x, Y.slab.y, 'c17b_x_slab');
-  for (const q of Y.moons) act(m, q.x, q.y, 'c17b_x_moon'); act(m, Y.bump.x, Y.bump.y, 'c17b_x_bump', after(C17B.yard)); act(m, 21, 41, 'c17b_x_grass'); act(m, 18, 30, 'c17b_x_grass'); act(m, 30, 18, 'c17b_x_grass');
+  for (const q of Y.moons) { act(m, q.x, q.y, 'c17b_voice_event', after(C17B.yard, C17B.voice)); act(m, q.x, q.y, 'c17b_x_moon', after([], C17B.yard)); act(m, q.x, q.y, 'c17b_x_moon', after(C17B.voice)); } // 庭の 話の あとは、月に さわると 船の 声
+  act(m, Y.bump.x, Y.bump.y, 'c17b_x_bump', after(C17B.yard)); act(m, 21, 41, 'c17b_x_grass'); act(m, 18, 30, 'c17b_x_grass'); act(m, 30, 18, 'c17b_x_grass');
   const quiet = [Y.arrive, Y.stand, Y.slab, Y.tree, Y.robo];
   m.zoneAt = (x, y) => ('gf'.includes(rows[y]?.[x] || '?') && !near(quiet, x, y, 7) ? tableOr(C17B_TABLE.garden, SAFE) : SAFE);
   if (tableOr(C17B_TABLE.garden, '')) m.spawnCounts = { [C17B_TABLE.garden]: 6 };

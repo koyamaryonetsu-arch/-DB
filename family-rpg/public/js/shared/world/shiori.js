@@ -66,6 +66,7 @@ import { C17A, C17A_ACT_TITLE, PART5_C17A_OPEN } from '../maps/c17a-flags.js';
 import { C17B, C17B_ACT_TITLE, PART5_C17B_OPEN } from '../maps/c17b-flags.js';
 import { C17C, C17C_ACT_TITLE, PART5_C17C_OPEN } from '../maps/c17c-flags.js';
 import { C17D, C17D_ACT_TITLE, PART5_C17D_OPEN } from '../maps/c17d-flags.js';
+import { C17D_OBJ } from '../data/c17d-objective.js';
 
 const flagFn = (c) => (k) => !!c?.flags?.[k];
 const npcWhere = (id) => whereName({ npc: id }) || '';
@@ -259,6 +260,9 @@ export function storyPlace(c) {
 }
 
 // 物語の つぎ（目標の 文・仲間の ひとこと・場所）
+// 物語の ひと区切りの 文（「続きは…」を わざと 付けて いない 物）。第5部 第3章の 朝（c17d_morning）の あと。
+//   つぎの 章を 足すと 目標が その 章の 文に かわる（objective17d の 先・progress.js の PART5_END）ので、ここは さわらなくて よい
+const REST_OBJ = new Set([C17D_OBJ.walk]);
 export function storyNext(c) {
   const obj = String(c?.objective || '');
   const specs = OBJECTIVE_TARGETS[obj];
@@ -267,8 +271,8 @@ export function storyNext(c) {
   const where = obj.includes('\n') ? [...new Set(names)].join('／') : names[0] || '';
   const talk = OBJECTIVE_TALK[obj];
   const hint = talk ? talk.kind || '' : '';
-  // 「続きはアップデートで！」… 今は 物語の 先が ない
-  const end = /アップデート/.test(obj);
+  // 今は 物語の 先が ない（「続きはアップデートで！」か、物語の ひと区切りの 文）
+  const end = /アップデート/.test(obj) || REST_OBJ.has(obj);
   return { objective: obj, where, hint, end };
 }
 

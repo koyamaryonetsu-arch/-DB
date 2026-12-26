@@ -38,11 +38,11 @@ function buildIron() {
   const [rx, ry, rw, rh] = P.plazaRect; trig(m, 'c17a_blanket_event', { x: rx, y: ry, w: rw, h: rh }, after(C17A.keeper, C17A.round)); trig(m, 'c17a_blanket_event', P.plazaScene, after(C17A.keeper, C17A.round));
   trig(m, 'c17a_pika_event', P.pikaScene, after(C17A.blanket, C17A.pika));
   // 人・ロボット
-  m.npcs.push(npc('c17a_first', '眠るロボット', [P.first.x, P.first.y], 'c17x_robo_nest', 'c17a_x_nest'));
-  DECOR17A.forEach((q, i) => m.npcs.push(npc(`c17a_d${i + 1}`, '眠るロボット', [q.x, q.y], roboArt17(i + 1, '_b'), 'c17a_x_robo')));
+  m.npcs.push(npc('c17a_first', 'ねむるロボット', [P.first.x, P.first.y], 'c17x_robo_nest', 'c17a_x_nest'));
+  DECOR17A.forEach((q, i) => m.npcs.push(npc(`c17a_d${i + 1}`, 'ねむるロボット', [q.x, q.y], roboArt17(i + 1, '_b'), 'c17a_x_robo')));
   ROBOS17A.forEach((q, i) => { // 毛布くばりの 間は、遊びの 物（world/qv-scenes-c17a.js）
-    m.npcs.push(npc(`c17a_n${i + 1}`, '眠るロボット', [q.x, q.y], roboArt17(i, '_b'), 'c17a_x_robo', { show: after([], C17A.round) }));
-    m.npcs.push(npc(`c17a_n${i + 1}b`, '眠るロボット', [q.x, q.y], roboArt17(i, '_b'), 'c17a_x_robo', { show: after(C17A.blanket) }));
+    m.npcs.push(npc(`c17a_n${i + 1}`, 'ねむるロボット', [q.x, q.y], roboArt17(i, '_b'), 'c17a_x_robo', { show: after([], C17A.round) }));
+    m.npcs.push(npc(`c17a_n${i + 1}b`, 'ねむるロボット', [q.x, q.y], roboArt17(i, '_b'), 'c17a_x_robo', { show: after(C17A.blanket) }));
   });
   m.npcs.push(npc('c17a_shop', '店番のロボット', [P.shop.x, P.shop.y], 'c17x_shop', 'c17a_x_shop', { show: after([C17A_SHOP_OPEN, C17A.keeper]) }));
   m.npcs.push(npc('c17a_bug', 'さびを食べる虫', [P.bug.x, P.bug.y], 'c17x_bug', 'c17a_x_bug', { wander: 1 }));

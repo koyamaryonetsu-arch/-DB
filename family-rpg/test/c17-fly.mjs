@@ -53,6 +53,7 @@ const finish = async (bots) => { // 今の しるしから 第4幕の 終わり�
   if (!c.flags[C17C.float]) { await G.shore(bots); assert.ok(c.flags[C17C.float]); }
   if (!c.flags[C17C.act3]) { if (b.s.map !== 'c17c_back') { answers(b, G.walkHere); await talkTo(b, SHORE17.map, 'c17c_neck', 0, { bots: o }); await quiet(w, bots); for (const q of o) await place(q, 'c17c_back', Math.floor(b.s.x), Math.floor(b.s.y), 'up', { bots: bots.filter((e) => e !== q) }); } await G.road(bots); }
   if (!c.flags[C17D.land] && b.s.map !== C17D_MAP.deck) { answers(b, [['乗れ」の形', 0]]); await talkTo(b, SHORE17.map, 'c17d_neck', 0, { bots: o }); await quiet(w, bots); }
+  answers(b, [['来ていない家族', 1]]); // 町に いる 家族を 呼ぶ？ … 先に 見る
   if (!c.flags[C17D.land] && b.s.map === C17D_MAP.deck) await H.toDeck(bots);
   if (!c.flags[C17D.morning]) await H.toCamp(bots);
   assert.ok(c.flags[C17D.morning] && c.flags[C17C_HOME], '第4幕の 終わりまで'); assert.ok(bots.every((q) => !q.s.busy) && !w.runs.size, '止まらない');

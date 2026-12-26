@@ -68,13 +68,14 @@ function seamArt() {
 function whiteArt() { if (skies.white) return skies.white; const c = (skies.white = makeCanvas(SW * Z, SH * Z)), x = c.getContext('2d'); x.scale(Z, Z); x.fillStyle = `rgb(${WHITE})`; x.fillRect(0, 0, SW, SH); hills(x, ['#d4d8d8', '#bcc4c8', '#9ca8b0']); return c; }
 // はるかな 草の 丘。下は とけて 消える
 function hills(x, C) { C.forEach((c, i) => { x.fillStyle = c; x.beginPath(); x.moveTo(-4, SH); for (let a = -4; a <= SW + 4; a += 2) x.lineTo(a, SH - 18 + i * 5 - Math.sin(a / (23 - i * 4) + i * 2) * 3 - Math.sin(a / 51 + i) * 4); x.lineTo(SW + 4, SH); x.fill(); }); x.globalCompositeOperation = 'destination-out'; const m = x.createLinearGradient(0, SH - 9, 0, SH); m.addColorStop(0, 'rgba(0,0,0,0)'); m.addColorStop(1, 'rgba(0,0,0,1)'); x.fillStyle = m; x.fillRect(0, SH - 9, SW, 10); }
-function strip(f, g, P, W, H, k, art, a, low) { // 空の 帯: 画面の 上から おりて くる。人の 頭には かからない
-  const s = Math.max(W / 236, (H * low) / SH), w = SW * s, h = SH * s, y = Math.min(0, P(f.me.x, f.me.y).y - 34 - h) - (1 - k) * h; g.globalAlpha = a; g.drawImage(art, (W - w) / 2, y, w, h);
+// 空の 帯: 画面の 上から おりて くる。人の 頭・となりを 歩く 相棒には かからない。北の 石の 板・その前に すわる 相棒にも かからない（下の はしは いつも row の 列より 上。横長の 画面は 帯が 高く なるので、これが ないと 絵が ぜんぶ かくれる）
+function strip(f, g, P, W, H, k, art, a, low, row) {
+  const s = Math.max(W / 236, (H * low) / SH), w = SW * s, h = SH * s, y = Math.min(0, Math.min(P(f.me.x, f.me.y).y - 60, P(f.me.x, row).y) - h) - (1 - k) * h; if (y + h < 1) return; g.globalAlpha = a; g.drawImage(art, (W - w) / 2, y, w, h);
 }
 function yard(f, g, P, W, H) {
   const [a, b] = f.map.sky17, k = ease((a - f.me.y) / (a - b)), w = since(f, 'white17'), u = ease(w / 3.2); g.globalCompositeOperation = 'source-over';
   g.globalAlpha = 1; g.fillStyle = `rgba(52,36,104,${(0.2 * (1 - u)).toFixed(3)})`; g.fillRect(0, 0, W, H); if (u > 0) { g.fillStyle = `rgba(${WHITE},${(0.13 * u).toFixed(3)})`; g.fillRect(0, 0, W, H); }
-  if (k < 0.02) return; const low = W < H ? 0.3 : 0.36, al = Math.min(1, k * 5); strip(f, g, P, W, H, k, skyArt(), al, low); const near = ease((19 - f.me.y) / 9) * (1 - u); if (near > 0.02) strip(f, g, P, W, H, k, seamArt(), al * near, low); if (u > 0) strip(f, g, P, W, H, k, whiteArt(), al * u, low);
+  if (k < 0.02) return; const low = W < H ? 0.3 : 0.36, al = Math.min(1, k * 5), row = 18 + 2 * u; strip(f, g, P, W, H, k, skyArt(), al, low, row); const near = ease((19 - f.me.y) / 9) * (1 - u); if (near > 0.02) strip(f, g, P, W, H, k, seamArt(), al * near, low, row); if (u > 0) strip(f, g, P, W, H, k, whiteArt(), al * u, low, row);
 }
 const spotAt = (g, x, y, r, a, c) => { g.globalAlpha = a; g.drawImage(pool(c), x - r, y - r, r * 2, r * 2); };
 // 昔の 夜: 思い出の 絵の ように、色を うすくする（青じろい もや）。まわりは 紙の ように 白く とける。海には 月の 光の すじが ゆっくり ゆれる
@@ -113,7 +114,7 @@ function opening(g, W, H, t) {
 function veil(g, W, H, a) { if (a < 0.005) return; g.globalAlpha = 1; const z = g.createLinearGradient(0, 0, 0, H); z.addColorStop(0, `rgba(${WHITE},${Math.min(0.85, a * 3.2).toFixed(3)})`); z.addColorStop(0.32, `rgba(${WHITE},${(a * 1.1).toFixed(3)})`); z.addColorStop(1, `rgba(${WHITE},${(a * 0.6).toFixed(3)})`); g.fillStyle = z; g.fillRect(0, 0, W, H); }
 
 export function drawB17(f, g, P) {
-  const m = f.map; if (!m) return; const hush = !!f.actors?.has?.('hush17'); if (hush !== !!f.hush17) { f.hush17 = hush; document.body.classList.toggle('hush17', hush); } // 文の ない 場面: ボタンや 目標を しまう（css の body.hush17）
+  const m = f.map; if (!m) return; const hush = !!f.actors?.has?.('hush17'); if (hush !== !!f.hush17) { f.hush17 = hush; document.body.classList.toggle('hush17', hush); } { const s = !!((f.names17 && !f.names17.off) || (m.deck17 && f.actors?.has?.('end17_dawn'))); if (s !== !!f.nohud17) { f.nohud17 = s; document.body.classList.toggle('nohud17', s); } } // 文の ない 場面: ボタンや 目標を しまう（css の body.hush17）
   const o = since(f, 'open17'), w = since(f, 'white17'), sky = white17(m, (k) => f.hasFlag(k)); if (!m.cradles17 && !m.sky17 && !m.past17 && !sky && o < 0 && w < 0) return;
   const W = f.vw, H = f.vh, was = g.imageSmoothingEnabled, al = g.globalAlpha, op = g.globalCompositeOperation; g.imageSmoothingEnabled = true;
   if (m.cradles17) hall(f, g, P, W, H); else if (m.sky17) yard(f, g, P, W, H); else if (m.past17) past(f, g, P, W, H);

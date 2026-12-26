@@ -306,6 +306,8 @@ body.menu-open #ui > .qs-hud, body.menu-open #ui > .qs-pop, body.menu-open #ui >
   line-height: 1.4;
   cursor: pointer;
   transition: opacity 0.2s;
+  word-break: auto-phrase;
+  text-wrap: balance; /* 折れる 時は 2行を 同じくらいに（「歩こ／う」に しない） */
 }
 .hud-obj b { color: var(--accent); font-weight: normal; }
 .hud-obj.faint { opacity: 0.25; } /* 自分が 下に いる 時（ui/hud.js の fadeObjective） */
@@ -1333,7 +1335,8 @@ img[src$="#hero"] { image-rendering: auto !important; }
 body.talking #touch, body.titling #touch { display: none; }
 /* 文の ない 静かな 場面（役者 hush17。第159回）: ボタン・目標・地図も しまう */
 #hud, #touch { transition: opacity 0.5s; }
-body.hush17 #hud, body.hush17 #touch { opacity: 0; pointer-events: none; }
+body.hush17 #hud, body.hush17 #touch, body.nohud17 #hud, body.nohud17 #touch { opacity: 0; pointer-events: none; }
+body.nohud17 #hud > *, body.nohud17 #touch * { pointer-events: none; } /* 星の 間の 名前・大地に 名前が つく 所: 空の 字を かくさない（render/c17b-air.js） */
 body.hush17 #hud > *, body.hush17 #touch * { pointer-events: none; }
 .talk-catcher { position: absolute; inset: 0; background: transparent; }
 
@@ -1865,6 +1868,9 @@ body.dot-font { --font-ui: 'KizunaDot', 'Hiragino Kaku Gothic ProN', 'Hiragino S
   .b-mem .gn { font-size: 0.92em; }
   .b-mem .grow.hp .gn { min-width: 3.6em; }
   .b-mem .sts { grid-column: 1 / -1; font-size: 0.85em; }
+  /* 「次の技が大！」「ぴかぴか」「まだ」「ぴたっ」の 札は 2だん目の 右へ（HP・MPの 数を かくさない） */
+  .b-status .b-mem:is(.c17-big, .c17-shiny, .c16c-bare, .c16c-safe) .sts { display: block; min-height: 1.4em; }
+  .b-status .b-mem:is(.c17-big, .c17-shiny, .c16c-bare, .c16c-safe)::after { top: auto; right: 6px; bottom: 4px; font-size: 10px; line-height: 12px; }
   .b-mem .atb { position: absolute; left: 0.45em; right: 0.45em; bottom: 2px; height: 2px; margin: 0; }
   .b-bond { grid-area: bond; width: auto; flex-direction: row; align-items: center; padding: 0.05em 0.5em; font-size: calc(var(--fs) * 0.72); }
   .b-bond .bb { flex: 1; height: 0.5em; }

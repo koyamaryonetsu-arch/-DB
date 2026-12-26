@@ -11,7 +11,7 @@ const B = F.c16b.C16B, Bm = mark('c16b'), C = F.c16c.C16C, Cm = mark('c16c'), D 
 const fire = [B.start, B.lamp, Bm.sent, Bm.got, Bm.river, B.ice, B.cross, Bm.root, Bm.calm, B.boss, B.act2], ice = [C.start, C.wool, Cm.sent, Cm.got, Cm.l1, Cm.l2, Cm.l3, Cm.l4, Cm.l5, C.door, C.slope, C.cave, Cm.root, Cm.calm, C.boss, C.act3];
 const put = (l, more) => l.flatMap((f) => [f, ...(more[f] || [])]);
 const before = [...STORY_STEPS, ...['c15a', 'c15b', 'c15c', 'c15d'].flatMap((k) => [...line(k), ...Object.values(mark(k)).filter((f) => f !== N.c15d.C15D_MISSED)])];
-const after = [...put(line('c16d'), { [D.meet]: [Dm.swamp], [D.dark]: [Dm.b1, Dm.b2] }), ...put(line('c17a'), {}), ...line('c17b')];
+const after = [...put(line('c16d'), { [D.meet]: [Dm.swamp], [D.dark]: [Dm.b1, Dm.b2] }), ...put(line('c17a'), { [F.c17a.C17A.pika]: [mark('c17a').told] }), ...line('c17b')];
 const c17 = line('c17c'), calls = c17.filter((f) => /_call_/.test(f) && f !== c17[0]), rest = c17.filter((f) => !/_call_/.test(f));
 const orders = { 火から: [...line('c16a'), ...fire, ...ice, ...after, ...c17, ...line('c17d')], 氷から: [...line('c16a'), ...ice, ...fire, ...after, c17[0], ...calls.slice().reverse(), ...rest, ...line('c17d')] };
 const maps = Object.values(MAPS).filter((m) => /^c1[567]/.test(m.id));

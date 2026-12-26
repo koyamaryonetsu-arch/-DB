@@ -5,6 +5,7 @@
 import { makeCanvas } from './pixel.js';
 import { DECK_C17D, DECK_CUE17D, half17d } from '../../shared/maps/c17d-rows.js';
 import { since } from './c17c-air.js';
+import { viewHalf } from './field-dot.js';
 
 export const U17D = 40, BOX17D = [4, 10, 27, 43]; // 1マスの ドット・絵の 左 上 右 下（マス）
 const TAU = Math.PI * 2, LINE = '#2c2440', rnd = (i, s = 0) => { const v = Math.sin(i * 91.7 + s * 37.3 + 4.3) * 43758.5453; return v - Math.floor(v); };
@@ -61,9 +62,21 @@ const soft = (v) => { const u = Math.max(0, Math.min(1, v)); return u * u * (3 -
 export function deckState17(f) { const o = {}; if (f.map.deck17 === 2) return { land: 1, moss: 1, lamp: 1 }; for (const [k, [id, sec, flag]] of Object.entries(DECK_CUE17D)) { const t = since(f, id); o[k] = t >= 0 ? (k === 'land' ? soft(t / sec) : Math.min(1, t / sec)) : f.hasFlag(flag) ? 1 : 0; } o.land = Math.round(o.land * 72) / 72; o.moss = Math.round(o.moss * 60) / 60; return o; }
 // 入った 時の カメラ: 船の 先へ 動いて 大地を ぜんぶ 見せ、主人公へ もどる。歩き出したら すぐ もどる（台本の look が いつも 先）。12マスより はなすと カメラが とぶ
 const LOOK17 = { x: 15.5, y: 21.6, from: 0.7, to: 4.2 };
+// 丸い 大地の 場所と 大きさ（単位は、甲板の マス。画面の まん中から 右・上）。画面の 形で かえる:
+//   たて長 … 船の 先の むこう（上）/ よこ長 … 船の 左の 空（上には すきまが ない）。せまい よこ長は、カメラを 少し 左へ
+//   look … 台本の ['look', 15.5, 21.6]（EARTH17D）と 入った 時の カメラの、この 形での 所
+const SHIP17 = 5.6, SN = Math.sin(55 * Math.PI / 180), CS = Math.cos(55 * Math.PI / 180), DEEP17 = 28.1, HALFTAN = Math.tan(17.5 * Math.PI / 180); // 船の はばの 半分・カメラの かたむき・大地の 深さ・FOV 35 の 半分
+export function earthView17(three, w, h) { // 2.5D … 画面の 大きさ / 2D … f.vw・f.vh（ドット）
+  const a = w / h, H = three ? viewHalf(w, h) : h / 32, W = H * a, dist = H / HALFTAN;
+  if (a >= 1.15) { const r = Math.min(2.72, W * 0.3, H * 0.475), dx = Math.max(0, Math.min(3.4, SHIP17 + 0.4 + r * 2 - W)); return { side: true, r, x: r + 0.25 - W, y: H * 0.1, look: { x: LOOK17.x - dx, y: LOOK17.y } }; }
+  const r = Math.min(H * 0.316, W * 0.72), up = H * 0.445, t = three ? up * dist / (SN * dist - up * CS) : up + 0.5; return { side: false, r, x: 0, y: H * 0.97 - r, look: { x: LOOK17.x, y: Math.min(LOOK17.y, 14 + t) } };
+}
+const viewOf = (f) => (f.view === '3d' ? earthView17(true, innerWidth, innerHeight) : earthView17(false, f.vw, f.vh));
+// field.js の viewAt から: 大地を 見る カメラだけ、画面の 形に 合わせる
+export const lookEarth17 = (f) => (f.lookAt && f.map?.deck17 === 1 && f.lookAt.x === LOOK17.x && f.lookAt.y === LOOK17.y ? viewOf(f).look : f.lookAt);
 export function deckLook17(f) {
   const m = f.map; if (m?.deck17 !== 1) { f.look17 = null; return null; } const now = performance.now(), l = f.look17?.m === m ? f.look17 : (f.look17 = { m, t: now, s: 0, x: f.me.x, y: f.me.y, off: f.hasFlag(DECK_CUE17D.lamp[2]) });
-  if (l.off) return null; l.s += Math.min(0.1, Math.max(0, now - l.t) / 1000); l.t = now; const t = l.s; /* 重い 時も コマの 数だけ 進む（見のがさない） */ if (t > LOOK17.to || f.game?.battle || Math.hypot(f.me.x - l.x, f.me.y - l.y) > 0.4) { l.off = true; return null; } return t < LOOK17.from ? null : LOOK17;
+  if (l.off) return null; l.s += Math.min(0.1, Math.max(0, now - l.t) / 1000); l.t = now; const t = l.s; /* 重い 時も コマの 数だけ 進む（見のがさない） */ if (t > LOOK17.to || f.game?.battle || Math.hypot(f.me.x - l.x, f.me.y - l.y) > 0.4) { l.off = true; return null; } return t < LOOK17.from ? null : viewOf(f).look;
 }
 
 let deck = null;
@@ -187,7 +200,7 @@ export const twinkAt17 = (f, n) => { const t = since(f, 'stars17'); return t < 0
 
 // ═════ 2.5D ═════
 const NN = [0, Math.sin(55 * Math.PI / 180), Math.cos(55 * Math.PI / 180)], UPV = [0, NN[2], -NN[1]]; // カメラの 方・画面の 上（field3d.js の PITCH）
-const EARTH = { x: X, y: -14.8, z: -6.2, r: 6.9 }, SPEED = 1.5; // 丸い 大地の まん中（せかい）
+const EARTH = { x: X, y: -14.8, z: -6.2 }, SPEED = 1.5; // 谷の けしきの まん中（せかい）。丸い 大地は earthView17
 const clock = (f) => (f.game?.sky?.now?.() ?? f.time ?? 0) / 1000;
 export class Deck3D {
   constructor(THREE) { this.THREE = THREE; }
@@ -198,7 +211,7 @@ export class Deck3D {
     quad(face(X, -52, -14, 90), [0, 6, 0, 0, 6, 0, 6, 6], tx(skySheet17(), true), -9, false);
     if ((this.hill = f.map.deck17 === 2)) { quad(face(EARTH.x, EARTH.y + 1.4 - UPV[1] * 2.1, EARTH.z - UPV[2] * 2.1, 17, 10.6), UV, tx(valleySheet17()), -8); const [a, b, c, d] = HILLBOX17D; quad([[a, -3, b], [a, -3, d], [c, -3, d], [c, -3, b]], UV, tx(hillSheet17()), -7); this.tw = [0, 1].map((n) => { const m = quad(face(X, -51.9 + n * 0.05, -14, 60), [0, 6, 0, 0, 6, 0, 6, 6], tx(twinkSheet17(n), true), -8.5); m.visible = false; return m; }); }
     else {
-      this.et = tx(earthSheet17(0)); quad(face(EARTH.x, EARTH.y, EARTH.z, EARTH.r * C / R), UV, this.et, -8);
+      this.et = tx(earthSheet17(0)); this.em = quad(face(0, 0, 0, C / R), UV, this.et, -8); this.size = '';
       this.fl = tx(flowSheet17(), true); const A = 48, q = A * 2 / 16; quad([[X - A, -3, 24 - A], [X - A, -3, 24 + A], [X + A, -3, 24 + A], [X + A, -3, 24 - A]], [0, q, 0, 0, q, 0, q, q], this.fl, -7);
     }
     const [x0, y0, x1, y1] = BOX17D; quad([[x0, 0.004, y0], [x0, 0.004, y1], [x1, 0.004, y1], [x1, 0.004, y0]], UV, tx(deckSheet17()), -6);
@@ -206,7 +219,12 @@ export class Deck3D {
     const hid = (me) => { me.visible = false; return me; }; this.warm = hid(quad(flat([X - 9, 14, X + 9, 38], 0.007), UV, tx(warmSheet17()), -4)); this.lamp = hid(quad(flat(BOX17D, 0.008), UV, tx(lampSheet17()), -3)); this.to = -1; this.update(f);
   }
   update(f) {
-    if (!this.mt) return; if (this.fl) this.fl.offset.y = (clock(f) * SPEED / 16) % 1; if (this.tw) this.tw.forEach((m, n) => { const a = twinkAt17(f, n); m.visible = a > 0; m.material.opacity = a; }); const s = deckState17(f), o = this.st;
+    if (!this.mt) return; const size = `${innerWidth}x${innerHeight}`;
+    if (this.em && this.size !== size) { // 画面の 所 → せかいの 所（ずっと 下に あるので、歩くと ゆっくり ずれる）
+      this.size = size; const v = earthView17(true, innerWidth, innerHeight), dist = viewHalf(innerWidth, innerHeight) / HALFTAN, k = (dist + DEEP17) / dist; this.em.scale.setScalar(v.r * k);
+      this.em.position.set(v.look.x + v.x * k, UPV[1] * v.y * k - NN[1] * DEEP17, v.look.y + UPV[2] * v.y * k - NN[2] * DEEP17);
+    }
+    if (this.fl) this.fl.offset.y = (clock(f) * SPEED / 16) % 1; if (this.tw) this.tw.forEach((m, n) => { const a = twinkAt17(f, n); m.visible = a > 0; m.material.opacity = a; }); const s = deckState17(f), o = this.st;
     if (this.et && s.land !== o.land) { earthSheet17(o.land = s.land); this.et.needsUpdate = true; } if (s.moss !== o.moss) { mossSheet17(o.moss = s.moss); this.mt.needsUpdate = true; }
     this.warm.visible = this.lamp.visible = s.lamp > 0; if (s.lamp > 0) this.warm.material.opacity = s.lamp;
     const to = lampTo17(s.lamp); if (to !== this.to) { this.to = to; const g = this.lamp.geometry, p = g.attributes.position, u = g.attributes.uv, v = 1 - (to - BOX17D[1]) / (BOX17D[3] - BOX17D[1]); for (const i of [1, 2]) { p.setZ(i, to); u.setY(i, v); } p.needsUpdate = u.needsUpdate = true; }
@@ -215,8 +233,8 @@ export class Deck3D {
 // ═════ 2D ═════
 export function deck2D(f, ctx, camX, camY, vw, vh, TS) {
   const tile = (c, S, ox, oy) => { for (let x = -(((ox % S) + S) % S); x < vw; x += S) for (let y = -(((oy % S) + S) % S); y < vh; y += S) ctx.drawImage(c, x, y, S, S); }, [x0, y0, x1, y1] = BOX17D; ctx.imageSmoothingEnabled = true;
-  tile(skySheet17(), 256, camX * 0.3, camY * 0.3); const r = 5 * TS, S = r * C / R; const st = deckState17(f), hill = f.map.deck17 === 2; if (hill) { for (const n of [0, 1]) { const a = twinkAt17(f, n); if (a > 0) { ctx.globalAlpha = a; tile(twinkSheet17(n), 256, camX * 0.3, camY * 0.3); ctx.globalAlpha = 1; } } const [a, b, c, d] = HILLBOX17D; ctx.drawImage(valleySheet17(), (X - 11) * TS - camX, (9.4 * TS - camY) * 0.8 - 2.4 * TS, 22 * TS, 13.75 * TS); ctx.drawImage(hillSheet17(), a * TS - camX, b * TS - camY, (c - a) * TS, (d - b) * TS); }
-  else ctx.drawImage(earthSheet17(st.land), X * TS - camX - S, (10.6 * TS - camY) * 0.6 - S + 2.2 * TS, S * 2, S * 2);
+  tile(skySheet17(), 256, camX * 0.3, camY * 0.3); const st = deckState17(f), hill = f.map.deck17 === 2; if (hill) { for (const n of [0, 1]) { const a = twinkAt17(f, n); if (a > 0) { ctx.globalAlpha = a; tile(twinkSheet17(n), 256, camX * 0.3, camY * 0.3); ctx.globalAlpha = 1; } } const [a, b, c, d] = HILLBOX17D; ctx.drawImage(valleySheet17(), (X - 11) * TS - camX, (9.4 * TS - camY) * 0.8 - 2.4 * TS, 22 * TS, 13.75 * TS); ctx.drawImage(hillSheet17(), a * TS - camX, b * TS - camY, (c - a) * TS, (d - b) * TS); }
+  else { const v = earthView17(false, vw, vh), S = v.r * TS * C / R, ox = vw / 2 + v.x * TS + (v.look.x * TS - camX - vw / 2) * 0.5, oy = vh / 2 - v.y * TS + ((v.look.y - 0.5) * TS - camY - vh / 2) * 0.5; ctx.drawImage(earthSheet17(st.land), ox - S, oy - S, S * 2, S * 2); }
   if (!hill) tile(flowSheet17(), 256, camX, camY - clock(f) * SPEED * TS); ctx.drawImage(deckSheet17(), x0 * TS - camX, y0 * TS - camY, (x1 - x0) * TS, (y1 - y0) * TS);
   { const [a, b, c, d] = MOSS17D; ctx.drawImage(mossSheet17(st.moss), a * TS - camX, b * TS - camY, (c - a) * TS, (d - b) * TS); }
   if (st.lamp > 0) { ctx.globalAlpha = st.lamp; ctx.drawImage(warmSheet17(), (X - 9) * TS - camX, 14 * TS - camY, 18 * TS, 24 * TS); ctx.globalAlpha = 1; const h = lampTo17(st.lamp) - y0; if (h > 0) ctx.drawImage(lampSheet17(), 0, 0, (x1 - x0) * U17D, h * U17D, x0 * TS - camX, y0 * TS - camY, (x1 - x0) * TS, h * TS); }

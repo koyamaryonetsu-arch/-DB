@@ -1,5 +1,5 @@
 // 第5部 第3章の 攻めの クエスト a29・a30 の だいほん（第159回。quests-v2-scripts.js が まぜる。遊びは world/qv-scenes-c17side.js）※ ネタバレ注意
-// きまり: 船の こと・地図の 名前の こと・この 先の 幕の ことに ふれない。まちがえても 笑って つづく。眠りを じゃましない（ロボは 半分 寝ている）
+// きまり: 船の こと・地図の 名前の こと・この 先の 幕の ことに ふれない。まちがえても 笑って つづく。ねむりを じゃましない（ロボは 半分 寝ている）
 import { S, N } from './fq-common.js';
 import { QV_MEET_C17A, QV_MEET_C17B } from './quests-c17.js';
 import { TUNE_SUB, openTune, toneOf, tuneText } from '../c17side.js';
@@ -26,6 +26,8 @@ export const TALK_C17B = {
 // ───── a29 ─────
 export const playTune = (l, gap = 420) => l.flatMap((i) => [['sfx', toneOf(i)], ['wait', gap]]);
 export const ASK29 = (say, tune) => [['choice', `できた！　${tuneText(tune)}\nこのふしで、いい？`, ['これに決めた！', 'もう一度聞く', '作り直す'], [[['call', () => say('yes')]], [['call', () => say('again')]], [['call', () => say('no')]]]]];
+// まちがえた 時: 鳴らした 人が えらぶ。h … もう 頼んだ 手がかりの 数（0・1）。say(1) … 手がかりを 出す
+export const MISS29 = (h, say) => [['choice', 'ちがう葉だ。どうする？', ['お手本を、もう一度聞く', '手掛かりを聞く'], [[['call', () => say(0)]], [...N(h ? '次に鳴らす葉が、光る。' : '鳴らす順番を、上の帯に出す。'), ['call', () => say(1)]]]]];
 export const END_C17A = {
   a29: (tune, again) => [
     ...playTune(tune),
@@ -36,7 +38,7 @@ export const END_C17A = {
 const during29 = (x, p, b) => S(Q29.who, b >= 7 ? 'あとは、好きに鳴らすだけです。\n六つで、一つのふしです。…すう。' : '目の前の葉っぱを、近くで鳴らしてください。\nわたしが、先にお手本をします。…むにゃ。');
 
 // ───── a30: 影と 札の 裏の 字 ─────
-//   n … 番号・mon … 影の 絵・a … 答え・no … ほかの 2つ・hint … まちがえる たびに 1つ ふえる・tale … 当たった あとに 読める 札の 裏の 字
+//   n … 番号・mon … 影の 絵・a … 答え・no … ほかの 2つ・hint … まちがえた あとに 頼むと 1つずつ 聞ける・tale … 当たった あとに 読める 札の 裏の 字
 //   本筋の ご先祖当て（1番 首長・256番・640番 王・901番）とは べつの 竜だけ
 export const ANC30 = [
   { n: 77, mon: 'c15b_ostrich', a: 'スタコラドリ', no: ['ゴッツンリュウ', 'ユキノコ'], hint: ['足が、とても長い', 'いつも、急いでいる'], tale: ['札の裏に、小さな字があった。\n「77番。生まれて、すぐ走った」', '「どこへ行くのか、と聞いた。\n　まだ決めていない、との事」', '…今も、決めていないらしい。'] },
@@ -45,7 +47,8 @@ export const ANC30 = [
   { n: 512, mon: 'c15c_toucan', a: 'マネシドリュウ', no: ['タイコガエル', 'コブンブン'], hint: ['くちばしと羽がある', '人の声を、まねしそうだ'], tale: ['「512番。鳴き声が、わからない。\n　係の声を、まねするからだ」', '「まねを、まねしてみた。\n　夕方まで、続いた」', '…引き分けだった、と書いてある。'] },
   { n: 777, mon: 'c15a_shellback', a: 'カイガメリュウ', no: ['ガラガラシッポ', 'タタタリュウ'], hint: ['背中が、山みたいに丸い', '雨がふると、中に入るらしい'], tale: ['「777番。からが気に入って\n　せおったまま、歩いている」', '「重いか、と聞いた。\n　落ち着く、という顔をした」', '…今は、貝をせおっている。'] },
 ];
-export const ask30 = (i, no, list, pick) => [['choice', no.size ? `${ANC30[i].hint[no.size - 1]}。\nだれの、ご先祖かな？` : `${ANC30[i].n}番のゆりかごに、影が浮かんだ。\nだれの、ご先祖かな？`, [...list, 'もう少し見る'], [...list.map((o) => [['call', () => pick(o)]]), []]]];
+export const HINT30 = '手掛かりを聞く';
+export const ask30 = (i, h, again, list, pick) => { const l = again ? [...list, HINT30] : list; return [['choice', h ? `${ANC30[i].hint[(h - 1) % ANC30[i].hint.length]}。\nだれの、ご先祖？` : `${ANC30[i].n}番のゆりかごに、影が浮かんだ。\nだれの、ご先祖？`, [...l, 'もう少し見る'], [...l.map((o) => [['call', () => pick(o)]]), []]]]; };
 export const tale30 = (i) => [['sfx', 'sparkle'], ...N(`影が、うれしそうにはねた。\n「${ANC30[i].a}」のご先祖だ！`), ...N(...ANC30[i].tale)];
 export const END_C17B = {
   a30: () => [

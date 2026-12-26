@@ -28,7 +28,7 @@ const act = (a, b, wb = 1, wa = 2) => [{ w: 3, id: a }, { w: wb, id: b, cond: `n
 export const MONSTERS_C17C = {
   // ── 番号の 大地（Lv176）──
   c17c_parcel: {
-    name: 'コヅツミ', lv: 176, hp: 7480, mp: 270, str: 1050, def: 810, agi: 400, mag: 640, exp: 33400, gold: 6640,
+    name: 'コヅツミ', lv: 176, hp: 7480, mp: 270, str: 1050, def: 810, agi: 400, mag: 640, exp: 36700, gold: 6640,
     race: 'material', size: 'm', hit: 'smash', region: 8,
     resist: el({ wind: 0.7, fire: 1.3 }), drops: { common: ['moonherb', 10], rare: ['seed_hp', 160] },
     actions: act('m17c_pk_bump', 'm17c_pk_open'),

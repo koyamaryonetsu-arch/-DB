@@ -419,6 +419,13 @@ export class ScriptRun {
     // 手伝いの 人が リーダーの 世界を かえた（レバー など）: リーダーの 画面も あわせる
     if (this.owner !== this.init && !this.everyone.includes(this.owner) && this.world.sessions.has(this.owner.id)) this.world.sendSelf(this.owner);
     this.world.markDirty();
+    // 台本の さいごに「つぎは この 場面へ」と 決めた 時（run.next）: 歩いて 始まる 時と 同じ 決まり（リーダー・家族を 呼ぶ・二重に 始めない）で 始める
+    //   窓を 開けて いる 間に リーダーが 切れて、パーティーから いなく なった（3分）: 自分の 物語では 始めず、知らせる
+    const i = this.init;
+    if (this.next && !this.aborted && this.world.sessions.has(i.id) && i.inWorld && !i.busy && !i.away) {
+      if ((this.world.hostOf?.(i) || i).charId !== this.owner.charId) this.world.send(i, { t: 'toast', text: `${this.owner.char.name}がもどるまで、少し待とう` });
+      else runScript(this.world, i, this.next);
+    }
   }
 
   abort() {

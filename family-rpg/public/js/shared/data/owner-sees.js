@@ -8,6 +8,11 @@ import { C14D } from '../maps/c14d-flags.js';
 import { C16B } from '../maps/c16b-flags.js';
 import { C16C } from '../maps/c16c-flags.js';
 import { C16D } from '../maps/c16d-flags.js';
+import { C17A, C17A_MAP } from '../maps/c17a-flags.js';
+import { C17A_MARK } from '../maps/c17a-names.js';
+import { C17B } from '../maps/c17b-flags.js';
+import { C17C } from '../maps/c17c-flags.js';
+import { C17D, C17D_MAP } from '../maps/c17d-flags.js';
 
 const inShip = () => (m) => m.map.startsWith('c12a_ship'), inWood = () => (m) => m.map === 'c12a_forest', inWorld = () => (m) => m.map.startsWith('c14c_'); // べつの 所を 進めて いる 人は 待たない
 const NOW = { place: '谷の村', hold: 0, talk: true };
@@ -19,12 +24,15 @@ export const OWNER_SEES = {
   c14c_table_event: { place: '長い食卓' }, c14d_big_event: { place: '谷の一番下' },
   c14d_last_book: {}, c14d_party_event: {}, // 夜明けの 祭りは、自分で「まだほかの所にいる」と 聞く
   c16b_river_event: {}, c16b_cross_event: {}, c16d_forest_event: { place: '下の森' }, c16d_swamp_event: {}, c16d_dark_event: {},
-  c17d_up_event: { place: '砂浜', hold: 0 }, c17d_x_sleep: { place: '星の甲板', hold: 0 }, // 甲板の 場面と 同じ 話が 始まる 人
+  c17b_count_event: {},
+  // 第3章の 最後（甲板）: リーダーが いないと 始まらない（need）。首長で 登る だけなら 待たない（物語は、登った 先で そろってから。free）
+  c17d_up_event: { place: '砂浜', hold: 0, need: true, free: (x) => x.flag(C17D.start) || x.here?.owner?.map === C17D_MAP.deck },
+  c17d_x_sleep: { place: '星の甲板', hold: 0, need: true, all: true, ownerOnly: false }, // 甲板の 場面と 同じ 話が 始まる 人
 };
 export function applyOwnerSees(SCRIPTS) {
   for (const [id, o] of Object.entries(OWNER_SEES)) {
     const f = SCRIPTS[id]; if (!f) continue;
-    if (o.place) SCRIPTS[id] = withCall(id, f, { ...o, ownerOnly: true, off: (x) => !!o.talk && !f.storyIf?.(x) }); else f.sees = o;
+    if (o.place) SCRIPTS[id] = withCall(id, f, { ownerOnly: true, ...o, off: (x) => !!o.talk && !f.storyIf?.(x) }); else f.sees = o;
   }
 }
 
@@ -37,4 +45,10 @@ export const LATER = {
   c16b_start_event: C16B.start, c16b_lamp_event: C16B.lamp, c16b_cross_event: C16B.cross, c16b_boss_event: C16B.act2,
   c16c_start_event: C16C.start, c16c_wool_event: C16C.wool, c16c_crack_event: C16C.cave, c16c_boss_event: C16C.act3,
   c16d_start_event: C16D.start, c16d_meet_event: C16D.meet, c16d_forest_event: C16D.forest, c16d_heart_event: C16D.heart, c16d_boss_event: C16D.boss, c16d_name_event: C16D.name,
+  // 第3章（第4幕の 甲板は need なので、見のがす ことが ない）
+  c17a_knock_event: C17A.start, c17a_forest_event: C17A.forest, c17a_robot_event: C17A.robot, c17a_keeper_event: C17A.keeper, c17a_pika_event: C17A.pika, c17a_work_event: C17A_MARK.told, c17a_tuck_event: C17A.act1,
+  c17b_start_event: C17B.start, c17b_cradle_event: C17B.found, c17b_last_event: C17B.last, c17b_garden_event: C17B.yard, c17b_voice_event: C17B.voice, c17b_count_event: C17B.calm, c17b_wake_event: C17B.wake, c17b_sky_event: C17B.act2,
+  c17c_camp_event: C17C.start, c17c_rest_event: C17C.rest, c17c_ship_event: C17C.ship,
 };
+// 線も 人も ない 場面（遊びの 終わりに 始まる）を、後で 見られる 地図
+export const LATER_AT = { c17a_tuck_event: C17A_MAP.room };

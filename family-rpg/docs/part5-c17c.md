@@ -1,7 +1,7 @@
 # 第5部 第3章 第3幕「名前が消える朝」（c17c）の 約束
 
 ネタバレ注意。設計は `plan-part5-ch3.md`、せりふは `part5-ch3/serifu-c17cd.txt`（ちがう所は台本が正しい）。
-旗は `maps/c17c-flags.js` の `PART5_C17C_OPEN`（最後にまとめて開けるまで `false`）。
+旗は `maps/c17c-flags.js` の `PART5_C17C_OPEN`（第3章を 届ける 版で 開けた）。
 
 ## ファイル
 | ファイル | 中み |

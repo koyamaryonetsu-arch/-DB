@@ -118,25 +118,25 @@ const pose = (p) => act('bd', `c17bx_try_${p}`, C0[0], C0[1], 'down', { shadow: 
 const lastScene = () => {
   const { x, y } = H.stand1, out = C0[0] + 2.6, turn = ['down', 'right', 'up', 'left'];
   return [
-    ['bgm', null], ['fade', 'out'], ['guestHide', true], ['teleport', HALL, x, y + 2, 'up'], ['hideNpc', 'c17b_1024'], fx('hush17', x, y), act('bed', 'c17bx_bed', ...C0), bd(x + 0.5, y + 0.6, 'up'), kp('', x + 5, y + 2.4, 'up'), ['look', C0[0], C0[1] + 2.2], ['fade', 'in'], hush(1300),
+    ['bgm', null], ['fade', 'out'], ['guestHide', true], ['teleport', HALL, x, y + 2, 'up'], ['hideNpc', 'c17b_1024'], fx('hush17', x, y), act('bed', 'c17bx_bed', ...C0), bd(x + 0.5, y + 0.6, 'up'), kp('', x + 5, y + 2.4, 'up'), ['look', C0[0], C0[1] + 2.2], ['fade', 'in'], hush(1000),
     // 歩いて いく。においを かぐ
-    mv('bd', x + 0.5, C0[1] + 2, 1.5), hush(900), mv('bd', out, C0[1] + 0.4, 1.4), ['face', 'bd', 'left'], ['look', C0[0] + 0.4, C0[1] - 0.2], hush(700), bd(out, C0[1] + 0.4, 'left', 'sniff'), sfx('c15d_fun'), hush(1700), bd(out, C0[1] + 0.4, 'left'), hush(1100),
+    mv('bd', x + 0.5, C0[1] + 2, 1.5), hush(900), mv('bd', out, C0[1] + 0.4, 1.4), ['face', 'bd', 'left'], ['look', C0[0] + 0.4, C0[1] - 0.2], hush(700), bd(out, C0[1] + 0.4, 'left', 'sniff'), sfx('c15d_fun'), hush(1200), bd(out, C0[1] + 0.4, 'left'), hush(700),
     // 前足を 1つ。もう 1つ
-    gone('bed')[0], pose('paw1'), sfx('c15c_tap'), hush(1900), pose('paw2'), sfx('c15c_tap'), hush(1700),
+    gone('bed')[0], pose('paw1'), sfx('c15c_tap'), hush(1200), pose('paw2'), sfx('c15c_tap'), hush(1100),
     // おしりが 入らない
-    pose('front'), sfx('c15b_rustle'), hush(1300), pose('push'), hush(1000), pose('front'), hush(700), pose('push'), sfx('c15b_rustle'), hush(1200),
+    pose('front'), sfx('c15b_rustle'), hush(900), pose('push'), sfx('c15b_rustle'), hush(800), pose('front'), hush(500), pose('push'), sfx('c15b_rustle'), hush(900),
     // 向きを かえて、後ろから
-    act('bed', 'c17bx_bed', ...C0), bd(out, C0[1] + 0.4, 'left'), hush(900), ['face', 'bd', 'down'], hush(260), ['face', 'bd', 'right'], hush(700), gone('bed')[0], pose('back'), sfx('c15b_rustle'), hush(1500), pose('sink'), hush(1100), pose('back'), hush(600), pose('sink'), hush(1200),
+    act('bed', 'c17bx_bed', ...C0), bd(out, C0[1] + 0.4, 'left'), hush(600), ['face', 'bd', 'down'], hush(260), ['face', 'bd', 'right'], hush(500), gone('bed')[0], pose('back'), sfx('c15b_rustle'), hush(1000), pose('sink'), hush(800), pose('back'), sfx('c15b_rustle'), hush(500), pose('sink'), hush(900),
     // 三回 くるくる
-    act('bed', 'c17bx_bed', ...C0), bd(out, C0[1] + 0.4, 'right'), hush(500), ...[0, 1, 2].flatMap((n) => turn.flatMap((d) => [['face', 'bd', d], hush(230 + n * 40)])), hush(700),
-    gone('bed')[0], pose('front'), sfx('c15b_rustle'), hush(1500), act('bed', 'c17bx_bed', ...C0), bd(out, C0[1] + 0.4, 'left'), hush(1600), bd(out, C0[1] + 0.4, 'left', 'sit'), hush(1500),
+    act('bed', 'c17bx_bed', ...C0), bd(out, C0[1] + 0.4, 'right'), hush(500), ...[0, 1, 2].flatMap((n) => turn.flatMap((d) => [['face', 'bd', d], hush(170 + n * 30)])), hush(500),
+    gone('bed')[0], pose('front'), sfx('c15b_rustle'), hush(1000), act('bed', 'c17bx_bed', ...C0), bd(out, C0[1] + 0.4, 'left'), hush(900), bd(out, C0[1] + 0.4, 'left', 'sit'), sfx('c15d_fun'), hush(1100),
     // あごだけ
-    gone('bed')[0], pose('chin'), sfx('c15c_tap'), ['look', C0[0] + 0.6, C0[1] - 0.6], hush(6500),
+    gone('bed')[0], pose('chin'), sfx('c15c_tap'), ['look', C0[0] + 0.6, C0[1] - 0.6], hush(1800), sfx('c15d_fun'), hush(2200),
     // ぽう
-    fx('bed17', C0[0], C0[1]), sfx(RING), hush(5200),
+    fx('bed17', C0[0], C0[1]), sfx(RING), hush(3200),
     // 卵番: 手を 上げかけて、下ろす。だまって 次の 戸を 開ける
-    ['look', C0[0] + 1.4, C0[1] + 0.8], mv('kp', x + 3.6, C0[1] + 1.9, 1.4), ['face', 'kp', 'left'], hush(1100), kp('_hand', x + 3.6, C0[1] + 1.9, 'left'), hush(1700), kp('', x + 3.6, C0[1] + 1.9, 'left'), hush(1900),
-    mv('kp', x + 4.4, H.door.y + 3.2, 2), mv('kp', H.door.x + 0.5, H.door.y + 1.9, 2), ['face', 'kp', 'up'], ['look', H.door.x + 0.5, H.door.y + 4], hush(500), ...mark(C17B.last), sfx('door'), hush(1900),
+    ['look', C0[0] + 1.4, C0[1] + 0.8], mv('kp', x + 3.6, C0[1] + 1.9, 1.4), ['face', 'kp', 'left'], hush(800), kp('_hand', x + 3.6, C0[1] + 1.9, 'left'), hush(1300), kp('', x + 3.6, C0[1] + 1.9, 'left'), hush(1100),
+    mv('kp', x + 4.4, H.door.y + 3.2, 2), mv('kp', H.door.x + 0.5, H.door.y + 1.9, 2), ['face', 'kp', 'up'], ['look', H.door.x + 0.5, H.door.y + 4], hush(500), ...mark(C17B.last), sfx('door'), hush(1300),
     ['fade', 'out'], ...gone('kp', 'bd', 'bed', 'bed17', 'hush17'), ['hideNpc', 'c17b_1024', false], ['guestHide', false], ['look'], w(300), ['fade', 'in'], obj(), ['bgm', 'resume'],
   ];
 };
@@ -192,14 +192,14 @@ const yardScene = () => [
   hush(4600),
   ...S(KP, '……いい、お返事です。'),
   bd(...GB, 'right'), ...N('ノクトが、後ろを向いた。\nうその空を、ずっと見ている。'),
-  hush(1300), ...mark(C17B.yard),
+  hush(1300), ...S(SP, 'ねえ。あのお月さま、低いよ。\n…手が、とどくかな。'),
+  ...mark(C17B.yard), ['fade', 'out'], ...gone('kp', 'bd'), ['hideNpc', 'c17b_keeper2', false], ['look'], ['fade', 'in'], obj(), ['bgm', 'resume'], // ここで 一度 手を はなす: 庭を 歩いて、月に さわると 船の 声（見るだけの 時間が 長く ならない ように）
 ];
 
 // ───── 4 船の 声 ─────
-const voiceScene = (cont) => [
-  ...(cont ? [] : [['bgm', null], ...yardStage(bd(...GB, 'down'))]),
-  ['bgm', null], sfx(PON), ['look', G.x + 0.5, G.y - 3], ...N('ぽーん。'), fx('white17', G.x + 0.5, G.y - 6), hush(3000),
-  ...S(SV, '見張り星、もどりました。'),
+const voiceScene = () => [
+  ['bgm', null], hush(500), sfx(PON), ['shake'], ...N('ぽーん。'), ...yardStage(bd(...GB, 'down')), ['look', G.x + 0.5, G.y - 6.5], sfx(PON), fx('white17', G.x + 0.5, G.y - 6), hush(3000), // 白く なる 空が、横長の 画面でも 見える 高さ → つぎの せりふで みんなの 所へ
+  ...S(SV, '見張り星、もどりました。'), ['look', G.x + 0.5, G.y - 3],
   ...S(CZ, '見張り星って…\n穴に落ちた、あの星ですか！？'),
   ...S(SV, '1024の声を、聞きました。'),
   ...S(NO, '…骨の谷で、ほえた時か。'),
@@ -280,7 +280,7 @@ const wakeScene = (cont) => [
   ['fade', 'out'], ...gone('kz', 'kp', 'bd', 'white17'), ...['c17b_tree', 'c17b_kazo', 'c17b_keeper2'].map((k) => ['hideNpc', k, false]), ['look'], ['teleport', HALL, H.run[0].x, H.run[0].y + 5, 'down'], ...mark(C17B.wake), obj(), ['bgm', 'resume'], ['fade', 'in'],
 ];
 const countEvent = (x) => [...(x.flag(C17B_MARK.won) ? calmScene() : [...(x.flag(C17B_MARK.seen) ? countAgain() : countScene(false)), ...fight()]), ...wakeScene(true)];
-// 庭 → 船の 声 → カゾエール → 船が 起きる は、つづけて。どこで 切れても、その 先から
+// 庭の 月に さわる → 船の 声 → カゾエール → 船が 起きる は、つづけて。どこで 切れても、その 先から
 const chain = (first) => [...first, ...countScene(true), ...fight(), ...wakeScene(true)];
 
 // 走る 間の 帯の 文（遊びは world/qv-scenes-c17b.js）
@@ -292,6 +292,8 @@ const aside = (spots, steps) => [['call', async (run) => {
   const s = run.everyone[0], q = spots.find((p) => (s?.x ?? 0) < p.to); if (!s || !ASIDE17.pal(run.world, run.everyone)) return run.runSteps(steps);
   await run.runSteps([['guestHide', true], bd(...q.bd), ...steps, ['remove', 'bd'], ['guestHide', false]]);
 }]];
+
+const touchMoon = () => aside(MOONS, N('手を伸ばすと、さわれた。\n…けっこう、低い。'));
 
 export const C17B_RUN = {
   pon: PON, name: (n) => `${KP}「${n}！　右です！」`, nocto: [`${KP}「ノクト！　上！」`, 'ごつん。', `${NO}「もっと、早く言え！」`], hands: `${KP}「スピカ！　チズ！　手を！」`, pal: `${KP}「{buddy}！　こっちです！」`,
@@ -344,8 +346,8 @@ export function c17bScripts(open) {
     c17b_cradle_event: on((x) => (x.flag(C17B.start) && !x.flag(C17B.found) ? cradleScene() : [])),
     c17b_guess_event: on((x) => (x.flag(C17B.found) && !x.flag(C17B.guess) ? guessEnd() : [])),
     c17b_last_event: on((x) => (x.flag(C17B.guess) && !x.flag(C17B.last) ? lastScene() : [])),
-    c17b_garden_event: on((x) => (x.flag(C17B.last) && !x.flag(C17B.yard) ? chain([...yardScene(), ...voiceScene(true)]) : [])),
-    c17b_voice_event: on((x) => (x.flag(C17B.yard) && !x.flag(C17B.voice) ? chain(voiceScene(false)) : [])),
+    c17b_garden_event: on((x) => (x.flag(C17B.last) && !x.flag(C17B.yard) ? yardScene() : [])),
+    c17b_voice_event: on((x) => (x.flag(C17B.yard) && !x.flag(C17B.voice) ? chain([...touchMoon(), ...voiceScene()]) : [])),
     c17b_count_event: on((x) => (x.flag(C17B.voice) && !x.flag(C17B.calm) ? countEvent(x) : [])),
     c17b_wake_event: on((x) => (x.flag(C17B.calm) && !x.flag(C17B.wake) ? wakeScene(false) : [])),
     c17b_sky_event: on((x) => (!x.flag(C17B.wake) || x.flag(C17B.act2) ? [] : x.flag(C17B_MARK.out) ? skyScene() : [['call', async (run) => { if (!C17B_RUN.busy(run.world, run.owner)) await run.runSteps(skyScene()); }]])), // ルーラで 森へ 出た 時も。家族が まだ 走って いる 間は 待つ
@@ -367,7 +369,7 @@ export function c17bScripts(open) {
     c17b_x_light: hint('丸い明かりが、付いてくる。\n足元を、照らしてくれるらしい。'),
     // 船の 庭
     c17b_x_grass: hint('さわると、ほんの少し温かい。\nふるさとの、におい。…だれかの。'),
-    c17b_x_moon: on(() => aside(MOONS, N('手を伸ばすと、さわれた。\n…けっこう、低い。'))),
+    c17b_x_moon: on(touchMoon),
     c17b_x_bump: on(() => aside(BUMP, [...N('空に、小さなへこみがある。'), ...S(NO, '…見るな。')])),
     c17b_x_robo: hint('花に、水をやっている。\n花も、おじぎをした。'),
     c17b_x_bug: hint('花を一つかかえて、飛んでいる。\nとなりの花壇へ、お引っ越しらしい。'),
@@ -400,17 +402,20 @@ const wrapAfter = (id, prev, was, add) => (x) => {
 
 const at = (map, p) => ({ map, x: p.x, y: p.y }), up = (l) => [at(IRON, F.door), at(ROOM, R.back), ...l], deep = (l) => up([at(HALL, H.door), ...l]);
 export const CH17B_OBJECTIVE_TARGETS = {
-  [C17B_OBJ.go]: up([]), [C17B_OBJ.found]: up([at(HALL, H.stand)]), [C17B_OBJ.guess]: up([at(HALL, H.last)]), [C17B_OBJ.last]: deep([at(YARD, Y.slab)]), [C17B_OBJ.voice]: deep([at(YARD, { x: Y.stand.x, y: Y.again.y })]),
-  [C17B_OBJ.calm]: [at(YARD, Y.south[1]), at(HALL, H.south[1]), at(ROOM, R.south[1]), at(IRON, F.doorIn)],
+  [C17B_OBJ.go]: up([{ ...at(HALL, { x: H.stand.x, y: H.scene.y }), need: C17B.start }]), // 戸の 向こうに 着いた 時は、すぐ 前の 場面の 線（なかった 時は、来た 戸を さして 行ったり 来たり した）
+  [C17B_OBJ.found]: up([at(HALL, H.stand)]), [C17B_OBJ.guess]: up([at(HALL, H.last)]), [C17B_OBJ.last]: deep([at(YARD, Y.slab)]), [C17B_OBJ.yard]: deep(Y.moons.map((q) => at(YARD, q))), [C17B_OBJ.voice]: deep([at(YARD, { x: Y.stand.x, y: Y.again.y })]),
+  // 走り出す 前に 切れた 人は、庭の 場面の 線へ（森の とびらを さすと、行っても 何も 起きない）。走り出したら 森へ
+  [C17B_OBJ.calm]: [...deep([at(YARD, { x: Y.stand.x, y: Y.again.y })]).map((q) => ({ ...q, unless: C17B.wake })), ...[at(YARD, Y.south[1]), at(HALL, H.south[1]), at(ROOM, R.south[1]), at(IRON, F.doorIn)].map((q) => ({ ...q, need: C17B.wake }))],
 };
 const T4 = (self, bold, kind, kid) => ({ self, bold, kind, kid });
 export const CH17B_OBJECTIVE_TALK = {
   [C17B_OBJ.go]: T4('「1から1024」と書いた戸だ。', 'ついに、開くぞ！　一番乗りだ！', '見せたい所が、あるそうです。', `おはよう、${KP}！`),
-  [C17B_OBJ.found]: T4('明かりの下の、影の形を見よう。', '全問正解、いただきだぜ！', 'まちがえても、大丈夫ですよ。', 'だーれの、あかちゃん？'),
+  [C17B_OBJ.found]: T4('明かりの下の、影の形を見よう。', '全問正解、いただきだぜ！', '首や角の形が、手掛かりですね。', 'だーれの、あかちゃん？'),
   [C17B_OBJ.guess]: T4('あと一つだけ、灯りがない。', '…今は、静かに歩くぜ。', '{buddy}が、先に行きましたよ。', '{buddy}、まってー。'),
   [C17B_OBJ.last]: T4('次の戸が、開いている。', '外の風だ！　…外か？', '何か、話してくれそうです。', 'おつきさま、ふたつあるよ！'),
-  [C17B_OBJ.voice]: T4('数えている間に、技を使おう。', '百万！　…どうだ！', 'きっと、とても眠いんですね。', 'いち、に、ご、はち！'),
-  [C17B_OBJ.calm]: T4('来た道を、森までもどろう。', '走れ走れ！　おれが先頭だ！', 'あわてなくても、待ってくれますよ。', 'よーい、どん！　森まで走るよ！'),
+  [C17B_OBJ.yard]: T4('月は、庭の奥の、右と左だ。', '月に、一番乗りだぜ！', '本物より、ずっと近いですね。', 'おつきさま、なでなでする！'),
+  [C17B_OBJ.voice]: T4('数えている間に、技を使おう。', '百万！　…どうだ！', 'きっと、とてもねむいんですね。', 'いち、に、ご、はち！'),
+  [C17B_OBJ.calm]: T4('来た道を、森までもどろう。', '走れ走れ！　おれが先頭だ！', '足元に、気をつけてくださいね。', 'よーい、どん！　森まで走るよ！'),
   [C17B_OBJ.act2]: T4('空の色が、変わってしまった。', '何が来ても、おれがいるぜ。', 'みんな、そばにいてくださいね。', '{buddy}、おてて、つなご。'),
 };
 export function applyCh17b(SCRIPTS, STORY_SCRIPTS, { open = false } = {}) {

@@ -1182,7 +1182,8 @@ export class GameWorld {
     // 宝の地図の 場所（ほる）
     if (tryTreasureDig(this, s, tx, ty)) return;
     // しかけの マス（レバー・かがり火・温泉 など。第3章）
-    const act = map.actionAt?.get(key);
+    let act = map.actionAt?.get(key);
+    if (act?.show && !condOk(act.show, hasFlag)) act = map.actions.find((a) => a.x === act.x && a.y === act.y && condOk(a.show, hasFlag)) || act; // 同じ マスに、時によって ちがう 台本（第3章の 庭の 月）
     if (act && condOk(act.show, hasFlag)) return runScript(this, s, act.script);
     const tile = effectiveTile(map, tx, ty, this.hasFlagFn(s));
     // かんばん

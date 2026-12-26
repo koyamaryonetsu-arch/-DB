@@ -27,7 +27,7 @@ test('ふし: 6つの 音 ↔ 数 1つ（ぜんぶ もどる）・おかしな �
   for (const v of [0, N + 1, -1, 1.5, NaN, undefined, null, 'x', {}]) assert.equal(openTune(v), null); for (const l of [null, [], [0, 1, 2], [0, 1, 2, 3, 4, 5], [0, 0, 0, 0, 0, 'a']]) assert.equal(packTune(l), 0);
   assert.equal(new Set(LEAF29.map((q) => q.mark)).size, 5); assert.equal(new Set(LEAF29.map((q) => q.hz)).size, 5); assert.deepEqual(ROBO29.map((l) => l.length), [3, 4, 5]); assert.equal(tuneText([0, 4]), '● ★');
 });
-test('ご先祖: 5つ・本筋の 4つと べつの 番号と 竜・答えは 3つから 1つ・ヒントは まちがえられる 数だけ', () => {
+test('ご先祖: 5つ・本筋の 4つと べつの 番号と 竜・答えは 3つから 1つ・手がかりは 2つずつ', () => {
   assert.equal(ANC30.length, 5); assert.ok(ANC30.every((q, i) => !i || q.n > ANC30[i - 1].n), '入り口から 奥へ'); const names = new Set(Object.getOwnPropertyNames(MONSTERS).map((k) => MONSTERS[k].name)) /* 閉じて いる 幕の 魔物も */;
   for (const q of ANC30) { assert.ok(!GUESS17B.some((g) => g.n === q.n)); assert.equal(MONSTERS[q.mon].name, q.a); assert.equal(new Set([q.a, ...q.no]).size, 3); assert.ok(q.no.every((n) => names.has(n)), q.no.join()); assert.equal(q.hint.length, 2); }
 });

@@ -6,7 +6,7 @@ import { Field3D } from '../public/js/client/render/field3d.js';
 import * as THREE from '../public/vendor/three.min.js';
 import { MAPS } from '../public/js/shared/maps/index.js';
 import { TILE_INFO } from '../public/js/shared/tiles.js';
-import { shownPart, SEE_UNDER } from '../public/js/client/render/see-through.js';
+import { shownPart, SEE_UNDER, SEE_NPC } from '../public/js/client/render/see-through.js';
 import { c9cBlockSpec } from '../public/js/client/render/tiles-c9c.js';
 
 const src = (f) => fs.readFileSync(new URL(`../public/js/client/${f}`, import.meta.url), 'utf8');
@@ -51,4 +51,10 @@ test('屋根の 下の かべの 中に ある 宝箱は ない（2D でも 2.5D
   const m = MAPS.overworld_past, c = m.chests.find((q) => q.id === 'p6_owx0');
   assert.deepEqual([c.x, c.y, c.item, c.n], [40, 97, 'magic_water', 2]);
   for (const [dx, dy] of [[0, 0], [1, 0], [0, 1], [0, -1]]) assert.ok(!TILE_INFO[m.tiles[(c.y + dy) * m.w + c.x + dx]].solid);
+});
+test('話し合いの 湖の 王さま: 塔の すぐ 北の 2人は 塔に かくれる → すかして 見せる（ほかの 2人は そのまま）', () => {
+  const m = MAPS.c13d_lake, top = (x, y) => (TILE_INFO[m.tiles[y * m.w + x]]?.solid && y >= 23 && y <= 26 && x >= 25 && x <= 31 ? 2 : 0);
+  const kings = m.npcs.filter((n) => n.id.startsWith('c13d_king_')); assert.equal(kings.length, 4);
+  for (const n of kings) assert.equal(shownPart(top, Math.floor(n.x), Math.floor(n.y)) < SEE_UNDER, SEE_NPC.has(n.id), n.id);
+  assert.match(src('field.js'), /see: SEE_NPC\.has\(n\.id\)/); assert.equal(SEE_NPC.size, 2);
 });

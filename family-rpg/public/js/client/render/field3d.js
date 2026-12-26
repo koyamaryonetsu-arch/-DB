@@ -1246,7 +1246,7 @@ export class Field3D {
         gs.position.copy(sp.position);
         gs.visible = true;
       }
-      if (e.see && this.behindWall(e)) { // 宝箱: かくれた 所を、絵の まま すかして 見せる
+      if (e.see && this.behindWall(e)) { // 宝箱（と、塔の かげの 王さま）: かくれた 所を、絵の まま すかして 見せる
         const vk = 'v:' + e.key;
         used.add(vk);
         let vs = this.sprites.get(vk);

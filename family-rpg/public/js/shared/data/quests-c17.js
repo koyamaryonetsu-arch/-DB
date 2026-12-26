@@ -15,7 +15,7 @@ export const QV_MEET_C17A = [
     who: '風鈴係のロボ', npc: 'qv_a29_host', sprite: 'c17sx_chimer', spot: [50, 11],
     cond: '鉄の森のロボットが、みんなねむったあと、森の奥の空き地へ行く（第5部第3章第1幕）',
     reward: { items: [[QV_ITEM.jobSeed, 2]], gold: 12000, title: '風鈴合わせの名人' },
-    text: (p, b) => (b >= 7 ? '好きな葉を鳴らして、ふしを作ろう' : `ロボのふしを、まねしよう ${[1, 2, 4].filter((k) => b & k).length}/3`),
+    text: (p, b) => (b >= 7 ? '好きな葉を鳴らして、ふしを作ろう' : `ロボのふしを、同じ順で鳴らそう ${[1, 2, 4].filter((k) => b & k).length}/3`),
     find: () => null,
   },
 ];

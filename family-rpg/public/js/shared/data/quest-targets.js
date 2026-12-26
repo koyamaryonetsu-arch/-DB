@@ -4,6 +4,7 @@
 // 行き先の 書き方: { npc: 'NPCのID' }（その 人の いる 場所）か { map, x, y }
 //   need: 'フラグ' か ['フラグ', …] … その フラグが（ぜんぶ）たってから 出す（第145回）・away: { from, until: [フラグ] } … from が たってから until が ぜんぶ たつまで 出さない（ほかの 人に 会って きて ほしい 間）
 //   unless: 'フラグ' … その フラグが もう ある 人には 出さない（もう 話を 聞いた 人など。ぜんぶ 消えたら そのまま 出す）
+//   via: true … その 所は 出入り口（外への 道しるべ）/ tip … 「はなす」の 方角の あとに そえる ひとこと（{n:camp} など 使える）
 //   side: [x0, x1] … 自分が 地図の その はば（x）に いる 時だけ 出す（1まいの 地図が 2つに 分かれて いる 所。滝の 外と うら）。いる 所が 分からない 時（pos なし）は どちらも
 // 新しい 目標を 作ったら、ここにも 行き先を 足す
 import { MAPS, condOk } from '../maps/index.js';
@@ -155,9 +156,9 @@ export function npcSpots(id) {
 function resolve(spec) {
   if (spec.npc) {
     const p = npcPos(spec.npc);
-    return p && { ...p, npc: spec.npc };
+    return p && { ...p, npc: spec.npc, tip: spec.tip };
   }
-  return MAPS[spec.map] ? { map: spec.map, x: spec.x, y: spec.y } : null;
+  return MAPS[spec.map] ? { map: spec.map, x: spec.x, y: spec.y, via: spec.via } : null;
 }
 
 // マップの つながり（出入り口・船）
@@ -268,8 +269,9 @@ function hopEdges(c, has, mapId, rura) {
   }
   // ルーラ（行った 町。唱えられる 地図から。rura … ルーラも 使う 時だけ）
   if (rura && m && ruraMapOk(m)) {
+    const table = ruraPlaceTable();
     for (const id of ruraPlaceIds(c?.visited, c?.flags)) {
-      const p = ruraPlaceTable()[id];
+      const p = table[id];
       if (noNameText(mapId, p.map, c?.flags)) continue; // 番号の 大地の 中どうしは 飛べない
       out.push({ to: p.map || 'overworld', how: 'rura', name: p.name, place: id });
     }
@@ -337,7 +339,7 @@ export function questMarks(c, mapId, objective = c?.objective, subs = subQuests(
     if (!spots.length) return;
     const here = spots.filter((p) => p.map === mapId);
     if (here.length) {
-      for (const p of here) out.push({ x: p.x, y: p.y, kind, label, via: false, ...(p.npc ? { npc: p.npc } : {}) });
+      for (const p of here) out.push({ x: p.x, y: p.y, kind, label, via: !!p.via, ...(p.npc ? { npc: p.npc } : {}), ...(p.tip ? { tip: p.tip } : {}) });
       return;
     }
     // 第108回: 行ける 行き先の うち、さいしょの もの（行き先の じゅんが 先の もの）への 出口

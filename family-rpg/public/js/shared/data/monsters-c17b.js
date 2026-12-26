@@ -28,14 +28,14 @@ const act = (a, b, wb = 1, wa = 2) => [{ w: 3, id: a }, { w: wb, id: b, cond: `n
 export const MONSTERS_C17B = {
   // ── ゆりかごの間（Lv173）──
   c17b_lamp: {
-    name: 'ミマワリン', lv: 173, hp: 7060, mp: 310, str: 930, def: 710, agi: 460, mag: 770, exp: 31600, gold: 6330,
+    name: 'ミマワリン', lv: 173, hp: 7060, mp: 310, str: 930, def: 710, agi: 460, mag: 770, exp: 34800, gold: 6330,
     race: 'spirit', size: 'm', hit: 'magic', region: 8,
     resist: el({ light: 0.7, dark: 1.3 }), drops: { common: ['magic_water', 12], rare: ['seed_mag', 160] },
     actions: act('m17b_lp_glow', 'm17b_lp_night'),
     desc: '夜の見回りをする、ふわふわ浮く明かり。ねている子を見つけると、自分の光を、そっと小さくする。闇がよく効く。',
   },
   c17b_dust: {
-    name: 'ホコリン', lv: 173, hp: 7360, mp: 260, str: 1000, def: 790, agi: 350, mag: 640, exp: 31600, gold: 6330,
+    name: 'ホコリン', lv: 173, hp: 7360, mp: 260, str: 1000, def: 790, agi: 350, mag: 640, exp: 34800, gold: 6330,
     race: 'slime', size: 'm', hit: 'smash', region: 8,
     resist: el({ dark: 0.7, wind: 1.3 }), drops: { common: ['jou_herb', 10], rare: ['seed_def', 160] },
     actions: act('m17b_ds_achoo', 'm17b_ds_fluff'),
@@ -43,14 +43,14 @@ export const MONSTERS_C17B = {
   },
   // ── 船の庭（Lv174）──
   c17b_snip: {
-    name: 'カリコット', lv: 174, hp: 7300, mp: 250, str: 1040, def: 780, agi: 440, mag: 610, exp: 32200, gold: 6430,
+    name: 'カリコット', lv: 174, hp: 7300, mp: 250, str: 1040, def: 780, agi: 440, mag: 610, exp: 35400, gold: 6430,
     race: 'material', size: 'm', hit: 'slash', region: 8,
     resist: el({ wind: 0.7, bolt: 1.3 }), drops: { common: ['moonherb', 10], rare: ['seed_str', 160] },
     actions: act('m17b_sn_snip', 'm17b_sn_shape'),
     desc: '船の庭の、庭師ロボット。どんな木も、真ん丸に刈りこむ。丸くない物を見ると、手がむずむずする。雷がよく効く。',
   },
   c17b_petal: {
-    name: 'ハナハコビ', lv: 174, hp: 6900, mp: 300, str: 920, def: 690, agi: 530, mag: 760, exp: 32200, gold: 6430,
+    name: 'ハナハコビ', lv: 174, hp: 6900, mp: 300, str: 920, def: 690, agi: 530, mag: 760, exp: 35400, gold: 6430,
     race: 'beast', size: 'm', hit: 'magic', region: 8,
     resist: el({ light: 0.7, fire: 1.3 }), drops: { common: ['magic_water', 12], rare: ['seed_agi', 160] },
     actions: act('m17b_pt_storm', 'm17b_pt_honey'),

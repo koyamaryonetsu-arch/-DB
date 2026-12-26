@@ -3,6 +3,7 @@
 import { withCall } from '../world/family-call.js';
 import { C16B } from '../maps/c16b-flags.js';
 import { C16C } from '../maps/c16c-flags.js';
+import { C17A_MAP } from '../maps/c17a-flags.js';
 import { C17B_MARK } from '../maps/c17b-names.js';
 import { C17B_RUN } from './story-c17b.js';
 import { C17D } from '../maps/c17d-flags.js';
@@ -39,14 +40,14 @@ export const CALLS16 = {
   c17b_cradle_event: { place: '船の中', at: [32, 99, 'up'] },
   c17b_last_event: { place: '船の奥', at: [32, 22, 'up'] },
   c17b_garden_event: { place: '船の庭', at: YARD },
-  c17b_voice_event: { place: '船の庭', at: YARD },
+  c17b_voice_event: { place: '船の庭', hold: 0 }, // 線では なく、月に さわる（さわる たびに 聞ける）
   c17b_wake_event: { place: '船の庭', at: YARD },
   c17b_sky_event: { place: (s) => (s.map.startsWith('c17b') ? '船の出口' : '森の広場'), off: (x) => !x.flag(C17B_MARK.out) && C17B_RUN.busy(x.here.world, x.here.owner) }, // 家族が まだ 走って いる 間は 始まらない（呼びもどさない）
-  c17c_camp_event: { place: '野営地' },
+  c17c_camp_event: { place: (s) => (s.map === C17A_MAP.iron ? '森の広場' : '野営地') }, // 鉄の 森の 卵番・相棒から 乗る 時も
   c17c_rest_event: { place: '夕ぐれの集まり' },
   c17c_ship_event: { place: '砂浜' },
   c17c_top_event: { place: '首長の背中の上', at: [15, 23, 'up'] },
-  c17d_deck_event: { place: '星の甲板', at: (s, x) => (x.flag(C17D.start) ? null : [15, 33, 'up']) },
-  c17d_home_event: { place: '野営地' },
+  c17d_deck_event: { place: '星の甲板', at: (s, x) => (x.flag(C17D.start) ? null : [15, 33, 'up']), need: true, all: true }, // all … 章の 最後: 町に いる 家族も 呼ぶ
+  c17d_home_event: { place: '野営地', need: true, all: true },
 };
 export function applyCalls16(SCRIPTS) { for (const [id, o] of Object.entries(CALLS16)) if (SCRIPTS[id]) SCRIPTS[id] = withCall(id, SCRIPTS[id], o); }

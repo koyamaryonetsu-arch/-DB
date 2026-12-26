@@ -31,21 +31,21 @@ const act = (a, b, wb = 1, wa = 2) => [{ w: 3, id: a }, { w: wb, id: b, cond: `n
 export const MONSTERS_C17A = {
   // ── 鉄の森（Lv171）──
   c17a_moss: {
-    name: 'コケボット', lv: 171, hp: 7180, mp: 260, str: 980, def: 800, agi: 310, mag: 660, exp: 30400, gold: 6130,
+    name: 'コケボット', lv: 171, hp: 7180, mp: 260, str: 980, def: 800, agi: 310, mag: 660, exp: 33400, gold: 6130,
     race: 'material', size: 'm', hit: 'smash', region: 8,
     resist: el({ wind: 0.7, bolt: 1.3 }), drops: { common: ['jou_herb', 10], rare: ['seed_def', 160] },
     actions: act('m17a_ms_nap', 'm17a_ms_pillow'),
     desc: '頭にこけのふとんを乗せた、四角いロボット。歩きながらねむれる。木にぶつかると、木にあやまる。雷がよく効く。',
   },
   c17a_rust: {
-    name: 'サビマル', lv: 171, hp: 6940, mp: 240, str: 1010, def: 760, agi: 430, mag: 600, exp: 30400, gold: 6130,
+    name: 'サビマル', lv: 171, hp: 6940, mp: 240, str: 1010, def: 760, agi: 430, mag: 600, exp: 33400, gold: 6130,
     race: 'beast', size: 'm', hit: 'claw', region: 8,
     resist: el({ dark: 0.7, fire: 1.3 }), drops: { common: ['moonherb', 10], rare: ['seed_str', 160] },
     actions: act('m17a_rs_munch', 'm17a_rs_polish'),
     desc: 'さびを食べる、まるい虫。通った所は、ぴかぴかになる。食べすぎると、おなかがカランと鳴る。炎がよく効く。',
   },
   c17a_chime: {
-    name: 'チリンバサ', lv: 171, hp: 6780, mp: 310, str: 900, def: 680, agi: 500, mag: 750, exp: 30600, gold: 6160,
+    name: 'チリンバサ', lv: 171, hp: 6780, mp: 310, str: 900, def: 680, agi: 500, mag: 750, exp: 33700, gold: 6160,
     race: 'dragon', size: 'm', hit: 'magic', region: 8,
     resist: el({ light: 0.7, ice: 1.3 }), drops: { common: ['magic_water', 12], rare: ['seed_agi', 160] },
     actions: act('m17a_ch_ring', 'm17a_ch_lull'),

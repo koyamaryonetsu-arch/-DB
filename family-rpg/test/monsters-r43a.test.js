@@ -116,7 +116,8 @@ test('ランクの 散らばり: どの 章にも F〜C が いて、B〜S は �
   for (const b of open) {
     const list = by[b];
     // 第157回: 第2章は、第1幕だけ 開けた 時は F・E まで（D・C は 第2幕 アカリトカゲ・第3幕 フブクロウ から）
-    for (let r = 0; r <= (b === '第5部 第3章' ? 1 : b !== '第5部 第2章' || (PART5_C16B_OPEN && PART5_C16C_OPEN) ? 3 : 1); r++) assert.ok(list.includes(r), `${b}: ${RANKS[r]} が いない`);
+    // 第5部 第3章は 9ひきだけで F5・D3・C1（E は いない。data/monster-ranks.js）
+    for (let r = 0; r <= (b !== '第5部 第2章' || (PART5_C16B_OPEN && PART5_C16C_OPEN) ? 3 : 1); r++) assert.ok((b === '第5部 第3章' && r === 1) || list.includes(r), `${b}: ${RANKS[r]} が いない`);
     const high = list.filter((r) => r >= 4).length;
     // 第53回: 第6章 Step 6 の 時計塔の 魔物は、配合で 足りない B〜S を うめる（docs/plan-r53-breed-more.md の 1）ので 3わりまで
     const cap = b === '第6章' ? 0.34 : 0.2;

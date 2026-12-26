@@ -77,4 +77,16 @@ test('切る 点検: どの 返事待ちで 切れても、その 時の セー�
 test('2人の 場面の とちゅうで リーダーが 切れても、つづきから', () => play('cut'));
 test('ツマミーアに 負けても、もう 一度', () => play('lose'));
 test('相棒が いない 間・背中の 道から 下りられる・曲が もどる', () => play('away'));
+test('白い 空の あと: 鉄の 森の 卵番・相棒に 話せば、何度でも 野営地へ もどれる（家族・切れた 時も）', () => play('back'));
+test('窓を 開けて いる 間に リーダーが 切れた: 4分 たって いても「もどるまで、少し待とう」', () => play('gone'));
+test('野営地の 後の 全滅: 鉄の 森・ゆりかごの 間で なく、野営地で 目を 覚ます（前と 後・ほかの 大地・千年前・家族は 今までどおり）', () => play('wake'));
+test('「話す」の 方角（白い 空の あと）: 鉄の 森は 卵番・ゆりかごの 間と 庭と 部屋は 出入り口', async () => {
+  const code = `const { questDirection } = await import('./public/js/client/ui/menu.js'); const { MAPS } = await import('./public/js/shared/maps/index.js'); const { C17C_OBJ } = await import('./public/js/shared/data/c17c-objective.js');
+    const out = []; for (const [m, x, y] of [['c17a_iron', 31.5, 60], ['c17a_iron', 31.5, 39.5], ['c17a_room', 12.5, 10], ['c17b_cradle', 32.5, 60], ['c17b_garden', 24.5, 20]]) out.push(questDirection({ me: { flags: { c17_act2: true }, quests: {}, objective: C17C_OBJ.go }, field: { map: MAPS[m], mapId: m, me: { x, y }, hasFlag: (f) => f === 'c17_act2' } }));
+    console.log(JSON.stringify(out));`;
+  const r = spawnSync(process.execPath, ['--import', './test/c17c-open-hook.mjs', '--input-type=module', '-e', code], { cwd: new URL('..', import.meta.url), encoding: 'utf8' }); assert.equal(r.status, 0, r.stderr);
+  const [far, near, ...via] = JSON.parse(r.stdout.trim().split('\n').pop());
+  assert.match(far, /^次の行き先は、ここから北のほう。.+に話すと、.+へもどれる。$/); assert.match(near, /^次の行き先は、すぐ近くだ。.+に話すと、.+へもどれる。$/); for (const q of [far, near]) assert.ok(!q.includes('{'), q);
+  assert.equal(via.length, 3); for (const q of via) assert.match(q, /南.*出入り口から行ける。$/);
+});
 test('目標: 第2幕の「続きは…」が なおる・番号の 名前', () => play('goal'));
