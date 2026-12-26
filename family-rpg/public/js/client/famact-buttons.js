@@ -32,9 +32,18 @@ body.famact-on #btn-a,body.famact-on #btn-b,#famact .fb{transition:opacity .15s}
 @keyframes famact-f{from{box-shadow:0 0 4px 1px #ffd95a}to{box-shadow:0 0 18px 7px #ffe88a;transform:scale(1.06)}}
 `;
 
+// まん中に 出す 1行（はば w・高さ h）が 丸い ボタン [{x, y, r}] に かくれない 高さ: かかる 時は、その ボタンの すぐ 上へ（上の 3分の1までは 行かない）
+export function clearY(put, W, H, y, w, h) {
+  const hit = (Y) => put.find((b) => Math.abs(b.x - W / 2) < w / 2 + b.r + 7 && Math.abs(b.y - Y) < h / 2 + b.r + 7);
+  let Y = y; for (let n = 0, b; n < 8 && (b = hit(Y)); n++) Y = b.y - b.r - h / 2 - 8;
+  return Y < H * 0.34 ? y : Y;
+}
+// 頭の 上の 名前（左の はし x・まん中の 高さ y）が、左上の ハートの 列（右の はし w・下の はし h）に かかる 時の こさ
+export const nameAlpha = (box, x, y) => (box && x < box.w + 6 && y < box.h + 10 ? 0.25 : 1);
+
 export class SideButtons {
   constructor(el, tap) {
-    this.on = {}; this.val = -1;
+    this.on = {}; this.val = -1; this.put = [];
     for (const k of ['g', 's']) {
       const b = this[k] = document.createElement('button'); b.className = `fb ${k}`; b.setAttribute('aria-label', NAME[k]);
       const set = (v) => { this.on[k] = v; b.classList.toggle('on', v); };
@@ -58,6 +67,7 @@ export class SideButtons {
     const A = c('btn-a'), B = c('btn-b'), S = c('stick'), key = [W, H, A?.x, A?.y, B?.x, B?.y, A?.r, B?.r].map((v) => Math.round(v || 0)).join();
     if (key === this.key) return; this.key = key;
     for (const k of ['g', 's']) this[k].hidden = !A || !B;
+    this.put = [A, B].filter(Boolean);
     if (!A || !B) return;
     const z = Math.min(1.35, Math.max(0.8, A.r / 39)), put = [A, B], stick = S && !document.getElementById('stick').classList.contains('on') ? S : this.stick; this.stick = stick;
     for (const [k, base, r0] of [['g', B, 33], ['s', A, 37]]) {
@@ -69,6 +79,7 @@ export class SideButtons {
         const v = Math.hypot(x - want.x, y - want.y) + Math.max(0, H - 236 - (y - r)) * 1.5; if (!best || v < best.v) best = { v, x, y };
       }
       const p = best || want; put.push({ ...p, r });
+      this.put = put;
       Object.assign(this[k].style, { width: `${2 * r}px`, height: `${2 * r}px`, left: `${Math.round(p.x - r)}px`, top: `${Math.round(p.y - r)}px` });
     }
   }

@@ -46,7 +46,7 @@ export class RaceUi {
   ask() {
     const s = this.g.st, alone = s && [...s.ps.values()].filter((o) => !o.cpu).length < 2;
     this.askBox.firstChild.textContent = s?.won && alone ? 'レースを終わる？' : '広間へ帰る？'; this.askBox.querySelector('small').innerHTML = s?.won ? (alone ? '（勝った分の宝箱の部屋へ進む）' : '勝った分の宝箱を、まだ開けていない。<br>（家族が中にいる間は、扉からもどれる）') : alone ? '' : '（家族は、続きを遊べる）';
-    this.askBox.hidden = !this.askBox.hidden; this.askI = 1; this.still = true; this.mark();
+    this.askBox.hidden = !this.askBox.hidden; this.askI = 0; this.still = true; this.mark();
   }
   // えらぶ 間に うしろで ながれる 道
   early(s) { return !!s.r && this.g.srv() < s.t0 - 3000; }
