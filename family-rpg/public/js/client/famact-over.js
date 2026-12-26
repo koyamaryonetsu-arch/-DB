@@ -12,14 +12,16 @@ body.famact-over #touch,body.famact-over #famact .fb,body.famact-over #famact .o
 #famact .gover .rail.boss i{background:linear-gradient(#ff9d8a,#e0342e)}
 #famact .gover .num{font-size:17px;margin-top:9px;font-weight:bold}#famact .gover .num b{font-size:28px;color:#ffe45c;padding:0 3px}
 #famact .gover .up{color:#8ff0c0;font-size:15px;min-height:1.3em}
-#famact .gover .tip{color:#cfd6ff;font-size:14px;text-wrap:balance;margin:min(2.4vh,14px) 14px 0;max-width:520px}
+#famact .gover .tip{color:#cfd6ff;font-size:14px;text-wrap:balance;margin:min(2.4vh,14px) 14px 0;max-width:520px}#famact .gover .tip span,#famact .gover .who span{display:inline-block}
 #famact .gover .pick{display:flex;gap:14px;margin-top:min(4vh,26px);flex-wrap:wrap;justify-content:center}
 #famact .gover button{position:static;min-width:150px;padding:13px 18px;font-size:18px;font-weight:bold;border-radius:14px}
 #famact .gover button.re{background:rgba(226,96,24,.95)}#famact .gover button.sel{outline:3px solid #ffe45c;outline-offset:3px}
 #famact .gover .who{font-size:13px;color:#d8d0e8;margin-top:10px;min-height:1.3em}
 @media (max-height:430px){#famact .gover h2{font-size:42px}#famact .gover .way{margin-top:16px}#famact .gover button{padding:9px 18px}}
 `;
-const TIPS = ['青い攻撃は、防御で防げる。赤い攻撃は、動いてよけよう。', '攻撃が当たる直前に防御を押すと、はじき返して技のゲージが大きくたまる。', '防御を続けると、たての力がへる。使い終わったら、すぐ離そう。', '技はボスにもよく効く。ひと休みのすきに使おう。', '後ろからの攻撃は、防御では防げない。囲まれる前に動こう。', '倒れた仲間にさわると、すぐ復活する。だれか1人が立っていれば、まだ終わらない。'];
+// ｜ … ここでだけ 行を かえる（ことばの とちゅうで 折れない ように）
+const TIPS = ['青い攻撃は、｜防御で防げる。｜赤い攻撃は、｜動いてよけよう。', '攻撃が当たる直前に｜防御を押すと、｜はじき返して｜技のゲージが｜大きくたまる。', '防御を続けると、｜たての力がへる。｜使い終わったら、｜すぐ離そう。', '技はボスにも｜よく効く。｜ひと休みのすきに｜使おう。', '後ろからの攻撃は、｜防御では防げない。｜囲まれる前に動こう。', '倒れた仲間にさわると、｜すぐ復活する。｜だれか1人が｜立っていれば、｜まだ終わらない。'];
+const phrases = (el, t) => el.replaceChildren(...t.split('｜').map((w) => { const b = document.createElement('span'); b.textContent = w; return b; }));
 
 export class SideOver {
   constructor(el, pick) {
@@ -36,8 +38,8 @@ export class SideOver {
     q('.num').innerHTML = boss ? '<span></span><b></b>％' : 'ボスの部屋まで、<b></b>％進んだ'; q('.num b').textContent = boss ? o.b : o.p; if (boss) q('.num span').textContent = `${o.boss}の残り体力 `;
     setTimeout(() => { bar.style.width = `${boss ? o.b : o.p}%`; }, 60);
     q('.up').textContent = o.up > 0 ? (boss && o.b <= 30 ? 'あと少し！前の挑戦より進んだ！' : '前の挑戦より進んだ！') : boss && o.b <= 25 ? 'あと少しだった！' : '';
-    const l = o.solo ? TIPS.slice(0, 5) : TIPS; q('.tip').textContent = l[(o.n - 1 + (boss ? 0 : 1)) % l.length];
-    q('.who').textContent = o.solo ? '' : 'だれか1人が「もう一度」を選ぶと、全員で始めから';
+    const l = o.solo ? TIPS.slice(0, 5) : TIPS; phrases(q('.tip'), l[(o.n - 1 + (boss ? 0 : 1)) % l.length]);
+    phrases(q('.who'), o.solo ? '' : 'だれか1人が｜「もう一度」を選ぶと、｜全員で始めから');
   }
   hide() { if (!this.on) return; this.on = false; this.el.hidden = true; document.body.classList.remove('famact-over'); }
   mark() { this.btns.forEach((b, i) => b.classList.toggle('sel', i === this.i)); }

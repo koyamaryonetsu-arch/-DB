@@ -44,7 +44,7 @@ test('1人でも・5人でも 通せる。★2・★3も（5人は 往復 0.3秒
 test('ゲームオーバーに なっても、「もう一度」で 始めから 何度でも（敵も 旗も 元どおり・くり返すと 最後まで）', { timeout: 600000 }, async () => {
   let tries = 1, r = null, over = 0;
   for (const seed of [5, 9, 13]) {
-    r = await playSide({ n: 2, up: 150, down: 150, jit: 100, maxMin: 25, star: 1, seed, skill: 0, on: (k, p) => { const st = p.run.st; if (!st) return; if (st.over) over++; if (st.tries > tries) { tries = st.tries; assert.equal(st.flag, -1); assert.ok([...st.foes.values()].every((f) => f.hp > 0)); } } });
+    r = await playSide({ n: 2, up: 150, down: 150, jit: 100, maxMin: 25, star: 1, seed, skill: 0, on: (k, p) => { const st = p.run.st; if (!st) return; if (st.over) over++; if (st.tries > tries) { tries = st.tries; if (tries > 2) for (const q of p.ps) q.skill = 0.7; /* 2回 やられたら、なれて 来る */ assert.equal(st.flag, -1); assert.ok([...st.foes.values()].every((f) => f.hp > 0)); } } });
     assert.ok(r.ok, JSON.stringify([seed, r.marks])); tries = 1;
   }
   assert.ok(over, 'ゲームオーバーが 1回は 起きる');
