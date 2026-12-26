@@ -1,5 +1,5 @@
 // 横から見る 冒険（client/famact.js）の しかけの 絵: 動く 床・くずれる 板・はねる きのこ・大きな 岩・たき火・ばくだん・目が 回る 星・ゴールの 旗・「自分」の しるし
-import { star, fire } from './famact-art.js';
+import { star, fire, floorMark } from './famact-art.js';
 
 const TAU = Math.PI * 2, LINE = '#241a2e';
 export const PCOL = ['#ffd23f', '#6fd0ff', '#ff9ac4', '#9ce86a', '#c9a2ff']; // 1人ずつの 色（名前・しるし）
@@ -62,7 +62,7 @@ export function fireDraw(x, X, Y, t) {
 export function bombMark(x, o, r, t) {
   if (o.st === 'burst') return;
   const k = o.st === 'fuse' ? 1 : o.k, on = o.st === 'fuse' ? 0.5 + 0.5 * Math.sin(t / 45) : 0;
-  x.globalAlpha = 0.28 + 0.3 * k + on * 0.2; x.fillStyle = '#ff3b30'; x.beginPath(); x.ellipse(o.x1, o.y1 - 0.05, r, 0.25, 0, 0, TAU); x.fill(); x.globalAlpha = 0.95; x.strokeStyle = '#ffd34d'; x.lineWidth = 0.09; x.beginPath(); x.ellipse(o.x1, o.y1 - 0.05, r * (1.7 - 0.7 * k), 0.34, 0, 0, TAU); x.stroke(); x.globalAlpha = 1;
+  floorMark(x, o.x1, o.y1, r, 0.25, Math.min(1, k + on * 0.3), t, false);
 }
 export function bombDraw(x, o, X, Y, t) {
   if (o.st === 'burst') { x.globalAlpha = 1 - o.b * 0.8; const r = 0.5 + o.b * 0.5; fire(x, [[o.x1, o.y1 - 0.55, r], [o.x1 - 0.6, o.y1 - 0.4, r * 0.7, 40], [o.x1 + 0.6, o.y1 - 0.4, r * 0.7, 80], [o.x1, o.y1 - 1.1, r * 0.6, 20]], t); x.globalAlpha = 1; return; }

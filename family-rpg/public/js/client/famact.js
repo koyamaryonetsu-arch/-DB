@@ -178,7 +178,7 @@ export class SideGame {
     for (const [id, t, x, v] of m.r) s.rocks.set(id, { t, x, v });
     if (m.b) this.bossIn(m.b, now);
     s.stage = this.stageOf(b.x);
-    for (const k of new Set(L.foes.map((f) => f.kind))) for (let i = 0; i < IDLE; i++) this.art.mon(foeLook(k, m.star).art, i, foeLook(k, m.star).tall, !i, FOES[k].tint);
+    for (const k of new Set(L.foes.map((f) => f.kind))) for (let i = 0; i < IDLE; i++) this.art.mon(foeLook(k, m.star).art, i, foeLook(k, m.star).tall, !i, foeLook(k, m.star).tint);
     if (m.star === 4) nebWarm(this.art); else if (m.star === 5) garWarm(this.art); else for (const f of [0, MF.wind, MF.hit, MF.hurt, MF.down, 1, 2, 3, 4, 5]) this.art.mon(bossArt(m.star), f, BOSS.tall, false);
     if (m.tries > 1 && old && old.tries !== m.tries) this.banner(`${m.tries}回目の挑戦！`, 2600, this.why && this.why !== s.my?.name ? `${this.why}が「もう一度」を選んだ` : L.stages[s.stage].name); else this.banner(L.stages[s.stage].name, 2600, m.ph === 'play' ? L.stages[s.stage].sub : '');
     this.why = null;
