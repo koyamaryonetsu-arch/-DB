@@ -49,7 +49,7 @@ export function ruraPlaceTable() {
 // been … 行った ことの ある 場所の id の 集まり（Set か c.visited の 表）
 export function ruraShown(id, been, flags) {
   if (id === 'shrine') return false;
-  const p = ruraPlaceTable()[id];
+  const p = VILLAGES[id] ?? SEA_PLACES[id] ?? PLACES[id]; // 表を 作らずに 見る（しるしの 道さがしが 1秒に 1回、何千回も よぶ）
   if (!p) return false;
   if (p.need) return !!flags?.[p.need];
   return been instanceof Set ? been.has(id) : !!been?.[id];

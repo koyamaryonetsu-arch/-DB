@@ -268,8 +268,9 @@ function hopEdges(c, has, mapId, rura) {
   }
   // ルーラ（行った 町。唱えられる 地図から。rura … ルーラも 使う 時だけ）
   if (rura && m && ruraMapOk(m)) {
+    const table = ruraPlaceTable();
     for (const id of ruraPlaceIds(c?.visited, c?.flags)) {
-      const p = ruraPlaceTable()[id];
+      const p = table[id];
       if (noNameText(mapId, p.map, c?.flags)) continue; // 番号の 大地の 中どうしは 飛べない
       out.push({ to: p.map || 'overworld', how: 'rura', name: p.name, place: id });
     }

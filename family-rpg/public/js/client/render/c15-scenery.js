@@ -4,7 +4,7 @@
 //   ・草は ゆれる。人の まわりは 左右に たおれて、低く なる（かき分ける・頭だけ 見える）。2.5D では 画面の 部品（GPU）が うごかす ＝ 重く ならない
 //   ・大足あと: map.prints = [{ x, y（まん中）, s（はばの マス数）, rot, dry? }] … 1まいの 絵を 地面に
 //   ・2.5D の 動く 地面（海・川・水たまり）: AnimFloor（となりの 形が ちがう マスも 4コマで 動く）
-import { paleAt, paleCopy } from './c17c-pale.js';
+import { paleAt, paleBoth, paleCopy, palePart } from './c17c-pale.js';
 import { land16 } from './c16a-ground.js';
 import { ironSheet, kingNestSheet, shadeSheet } from './c15d-ground.js'; // 第154回 第4幕
 import { rootJoinSheet } from './c16d-ground.js'; // 第158回
@@ -256,12 +256,12 @@ export function sceneObjs2D(f, ctx, objs, camX, camY, vw, vh) {
     objs.push({ y: LOW.has(e.k) ? e.y - 0.9 : OPEN.test(e.k) ? e.y - 0.6 : e.y, draw: () => {
       const [ax, ay, w, h] = A.at[k], K = A.k, z = e.s, [l0, low] = bend(e, folk, now), gl = P.glint ? glint(ring, e.x, e.y, now / 1000) : 0, lean = l0 + glintLean(gl, e.x, now / 1000);
       ctx.save(); const see = SEE.test(e.k) ? seeThrough(X, Y, P, z, f.me.x * TS - camX, f.me.y * TS - camY) : 1; if (see < 1) ctx.globalAlpha = see;
-      ctx.transform(e.flip ? -z : z, 0, -lean * z, low * z, X, Y); ctx.drawImage(A.canvas, ax * K, ay * K, w * K, h * K, -P.x, -P.y, w, h); if (pal) { const v = paleAt(pal, e.x, e.y); if (v > 0.02) { ctx.globalAlpha = see * v; ctx.drawImage(paleCopy(A.canvas, A.ver), ax * K, ay * K, w * K, h * K, -P.x, -P.y, w, h); ctx.globalAlpha = see; } }
+      ctx.transform(e.flip ? -z : z, 0, -lean * z, low * z, X, Y); const v = pal ? paleAt(pal, e.x, e.y) : 0; if (v >= 1 && see >= 1) ctx.drawImage(paleBoth(A.canvas, ax * K, ay * K, w * K, h * K), -P.x, -P.y, w, h); else { ctx.drawImage(A.canvas, ax * K, ay * K, w * K, h * K, -P.x, -P.y, w, h); if (v > 0.02) { ctx.globalAlpha = see * v; ctx.drawImage(palePart(A.canvas, ax * K, ay * K, w * K, h * K), -P.x, -P.y, w, h); ctx.globalAlpha = see; } }
       if (gl > 0.03) { const g = (A.gold ||= new Map()); let o = g.get(k); if (!o) g.set(k, o = goldLeaf(A.canvas, ax * K, ay * K, w * K, h * K)); ctx.globalAlpha = Math.min(1, gl) * see; ctx.drawImage(o, -P.x, -P.y, w, h); } // 光る 葉
       ctx.restore();
     } });
   };
-  const palHay = (c, x, y, draw) => { const v = pal ? paleAt(pal, x, y) : 0; if (v > 0.02) { ctx.globalAlpha = v; draw(); ctx.globalAlpha = 1; } };
+  const palHay = (c, x, y, draw) => { const v = pal ? paleAt(pal, x, y) : 0; if (v >= 1) return draw(paleBoth(c)); draw(c); if (v > 0.02) { ctx.globalAlpha = v; draw(paleCopy(c)); ctx.globalAlpha = 1; } };
   let nh = 0, nb = 0;
   for (const B of S.blocks) {
     const X = B.x * TS - camX, Y = (B.y + 3.72) * TS - camY;
@@ -272,7 +272,7 @@ export function sceneObjs2D(f, ctx, objs, camX, camY, vw, vh) {
     if (!c) continue;
     B.on = true;
     const lean = Math.sin(now * 0.0014 + B.x * 0.5 + B.y * 0.4) * 0.03;
-    objs.push({ y: B.y + 3.72, draw: () => { swayDraw(ctx, c, X, Y, 48 + hayTop({ b: B.thick }), lean); palHay(c, B.x + 2, B.y + 3, () => swayDraw(ctx, paleCopy(c), X, Y, 48 + hayTop({ b: B.thick }), lean)); } });
+    objs.push({ y: B.y + 3.72, draw: () => palHay(c, B.x + 2, B.y + 3, (q) => swayDraw(ctx, q, X, Y, 48 + hayTop({ b: B.thick }), lean)) });
   }
   for (let r = y0; r <= Math.min(y1, y0 + Math.ceil(vh / TS) + 6); r++) for (const b of S.hays[r]) {
     const X = b.x * TS - camX, Y = (b.y + 0.72) * TS - camY;
@@ -281,7 +281,7 @@ export function sceneObjs2D(f, ctx, objs, camX, camY, vw, vh) {
     const c = b.lie || folk.some((p) => p.x > b.x - 2 && p.x < b.x + 6 && Math.abs(p.y - b.y - 0.72) < 2) || (f.me.x > b.x - 1.6 && f.me.x < b.x + 5.6 && f.me.y < b.y && f.me.y > b.y + 0.72 - FRONT) ? null : hayCanvas(A, b);
     if (!c) { for (const e of b.items) one(e); continue; }
     const lean = Math.sin(now * 0.0014 + b.x * 0.7 + b.y * 0.5) * 0.06 + Math.sin(now * 0.0031 + b.x * 1.9) * 0.02;
-    objs.push({ y: b.y + 0.72, draw: () => { swayDraw(ctx, c, X, Y, hayTop(b), lean); palHay(c, b.x + 2, b.y, () => swayDraw(ctx, paleCopy(c), X, Y, hayTop(b), lean)); } });
+    objs.push({ y: b.y + 0.72, draw: () => palHay(c, b.x + 2, b.y, (q) => swayDraw(ctx, q, X, Y, hayTop(b), lean)) });
   }
   for (let r = y0; r <= y1; r++) for (const e of S.rows[r]) if (!e.hay) one(e);
   // 大足あとの 水に 入って いる 人: こしまで 水
