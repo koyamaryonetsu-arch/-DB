@@ -225,7 +225,7 @@ export async function playSide(opt = {}) {
   } finally { Object.defineProperty(globalThis, 'performance', { value: perf, configurable: true, writable: true }); globalThis.document = doc; }
 }
 // 本当に 回線を 切る → もう一度 入る（新しい つなぎ・新しい 画面）
-export function cutLine(play, i) { const q = play.ps[i]; q.off = true; q.g.st = q.g.el = null; q.bot.gone = true; play.world.disconnect(q.bot.s, q.bot.s.conn); }
+export function cutLine(play, i) { const q = play.ps[i]; q.off = true; q.g.st = q.g.el = null; q.bot.gone = true; play.world.offline = false; play.world.disconnect(q.bot.s, q.bot.s.conn); } // offline=false … 本物の サーバーと 同じ（3分は パーティーに のこる）
 export async function comeBack(play, i, opt) {
   const old = play.ps[i].bot, b = new Bot(play.world, old.name);
   await b.login(); b.send({ t: 'play', id: old.s.charId || old.char.id }); await b.settle();

@@ -1,7 +1,7 @@
 // 横から見る 冒険の ★4「嵐の夜の 海橋」・★5「空飛ぶ 巨竜の 背中」: 道の 組み立て・しかけ・ボス
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { levelOf, SIDE_STARS, SIDE_H, FOES, ARMS, DOWN } from '../public/js/shared/data/famact.js';
+import { levelOf, SIDE_STARS, SIDE_H, FOES, ARMS, DOWN, SIDE_MAPS } from '../public/js/shared/data/famact.js';
 import { NEB, GAR, SKY, BOLT, SKYLY } from '../public/js/shared/data/famact-high.js';
 import { boltsAt, gustAt, skyAt, ballsAt, garAt, garDur, garAir } from '../public/js/shared/famact-high.js';
 import { cellAt, JUMP_H, newBody, stepBody } from '../public/js/shared/famact-phys.js';
@@ -9,7 +9,7 @@ import { BOSS_HIGH } from '../public/js/shared/world/famact-high.js';
 import { fdOf } from '../public/js/shared/data/family-dungeon.js';
 import { startFdRun } from '../public/js/shared/world/family-dungeon.js';
 import { crew } from './famdun-play.js';
-import { playSide } from './famact-play.js';
+import { playSide, cutLine, comeBack } from './famact-play.js';
 
 const HIGH = SIDE_STARS.map((s, i) => (s.make ? i + 1 : 0)).filter(Boolean), seeds = Array.from({ length: 40 }, (_, i) => i * 7919 + 3);
 const toBoss = (p) => { for (const q of p.ps) { const s = q.g.st, z = s.L.starts.at(-1); q.g.warp(z.x + s.me * 0.8, z.y, true); } };
@@ -72,6 +72,21 @@ test('元気な 家族の 回線が 切れて いる 間: のこりが 倒れて
       if (k > at && k0) { if (st.over) { see.push('over'); return false; } if (a.down) t0 = k; else if (t0) { see.push(Math.round((t0 - k0) / 60)); return false; } }
     } });
     assert.deepEqual(see, [kind === 'cut' ? DOWN[star - 1] / 1000 : 'over'], `${kind} ★${star}`);
+  }
+});
+test('本当に 回線を 切る（さそった 側・さそわれた 側）: のこった 人は とりでに のこり、倒れても 続く。もどれば いっしょに 続き', async () => {
+  for (const who of [0, 1]) {
+    let ok = false;
+    await playSide({ n: 2, star: 4, seed: 4, again: false, skill: 0.7, maxMin: 1, on: async (k, p) => {
+      if (!k) for (const q of p.ps) q.g.read = () => ({ dx: 0 });
+      const st = p.run.st, o = 1 - who, a = st && [...st.ps.values()][o]; if (!st) return true;
+      if (k === 120) cutLine(p, who);
+      if (k === 480) { a.hp = 1; a.inv = 0; const g = p.ps[o].g; g.st.hp = 1; g.st.inv = 0; g.hurt(performance.now(), -1); }
+      if (k === 600) { assert.equal(a.hp, 0); assert.equal(st.over, null); assert.ok(SIDE_MAPS.includes(p.bots[o].s.map), p.bots[o].s.map); await comeBack(p, who, {}); }
+      if (k === 720) { assert.ok(p.ps.every((q) => q.g.st && SIDE_MAPS.includes(q.bot.s.map))); assert.equal([...st.ps.values()].filter((q) => q.s).length, 2); ok = true; return false; }
+      return true;
+    } });
+    assert.ok(ok, `${who}`);
   }
 });
 test('★3までしか 知らない 前の 画面の 人は、★4からに 入らず、わけが 分かる 文が 出る。★3までは 入れる', async () => {

@@ -43,8 +43,8 @@ test('最後の 1人が たおれるのと 同時に 仲間を 助けた … 続
   const r = await play({ maxMin: 3 }, [[60, toBoss], [400, (p) => { assert.equal(p.run.st.ph, 'boss'); weak(p, 0); weak(p, 1); fall(p.ps[0]); }], [420, (p) => { p.run.st.boss.hp = 1; fall(p.ps[1]); p.ps[1].g.ev(['h', 'B', 1, 1e12]); }], [470, (p) => { assert.equal(p.run.st.ph, 'win'); assert.equal(p.run.st.over, null); }], [600, (p) => { assert.ok(p.ps.every((q) => q.g.st.hp > 0 && !q.g.st.over), 'みんな 立って 喜ぶ'); }], [1700, (p, o) => { o.hall = !!p.run.hall; }]]);
   assert.ok(r.out.hall);
 });
-test('回線が 切れて のこった 人が 全員 たおれても 終わり。もどって 来た 人も「もう一度」に 入れる・広間へは 1人で もどれる', async () => {
-  await play({ n: 3 }, [[90, (p) => { cutLine(p, 0); }], [120, (p) => { weak(p, 1); weak(p, 2); fall(p.ps[1]); fall(p.ps[2]); }], [420, (p) => { assert.ok(p.run.st.over); p.ps[1].g.ev(['q']); p.ps[1].g.send(true); }], [480, (p) => { assert.equal(p.bots[1].s.map, FD_LOBBY); p.ps[2].g.ev(['R']); p.ps[2].g.send(true); }], [540, (p) => { assert.equal(p.run.st.tries, 2); assert.equal(p.run.st.over, null); assert.equal(p.ps[2].g.st.hp, HEARTS); assert.equal(p.run.st.n, 1, '残った 人数で 始まる'); }]]);
+test('たおれた まま 回線が 切れた 人は 待たない: のこった 人が 全員 たおれたら 終わり。もどって 来た 人も「もう一度」に 入れる・広間へは 1人で もどれる', async () => {
+  await play({ n: 3 }, [[90, (p) => { away(p); p.ps[2].g.st.b.x += 6; weak(p, 0); fall(p.ps[0]); }], [100, (p) => { assert.equal([...p.run.st.ps.values()][0].hp, 0); cutLine(p, 0); }], [120, (p) => { weak(p, 1); weak(p, 2); fall(p.ps[1]); fall(p.ps[2]); }], [420, (p) => { assert.ok(p.run.st.over); p.ps[1].g.ev(['q']); p.ps[1].g.send(true); }], [480, (p) => { assert.equal(p.bots[1].s.map, FD_LOBBY); p.ps[2].g.ev(['R']); p.ps[2].g.send(true); }], [540, (p) => { assert.equal(p.run.st.tries, 2); assert.equal(p.run.st.over, null); assert.equal(p.ps[2].g.st.hp, HEARTS); assert.equal(p.run.st.n, 1, '残った 人数で 始まる'); }]]);
 });
 test('前の 画面の 人だけの 時（「もう一度」の まどが ない）は、ひとりでに 始めから', async () => {
   await play({}, [[90, (p) => { for (const q of p.run.st.ps.values()) q.ver = 0; weak(p, 0); weak(p, 1); fall(p.ps[0]); fall(p.ps[1]); }], [200, (p) => { assert.ok(p.run.st.over); }], [420, (p) => { assert.equal(p.run.st.tries, 2); assert.ok(!p.run.st.over); }]]);

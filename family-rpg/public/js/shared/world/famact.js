@@ -295,7 +295,7 @@ const tooFast = (st) => st.win - st.t0 < (walked(st.L, st.L.stages[st.L.stages.l
 const walked = (L, x) => L.stages.reduce((n, z) => n + Math.max(0, Math.min(x, z.x1) - z.x0), 0);
 // もう一度: 同じ ★の 始めから、すぐ（だれか 1人が 選べば、みんなで）
 function retry(world, run, p) {
-  const old = run.st, list = fdInside(world, run), st = run.st = newSt(world, run, Math.max(1, list.length));
+  const old = run.st, list = fdInside(world, run), st = run.st = newSt(world, run, Math.max(1, list.filter((s) => !s.away).length)); // 回線が 切れて いる 人は 数えない
   st.tries = old.tries + 1; st.best = old.best;
   for (const s of list) { const q = seat(world, run, s); q.ver = old.ps.get(s.charId)?.ver || 0; q.job = 0; }
   for (const s of list) { world.send(s, { t: 'fa', k: 's', n: world.now(), p: [], e: [['M', p?.s?.char?.name || '']] }); hello(world, run, s); }
