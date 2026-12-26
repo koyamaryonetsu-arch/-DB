@@ -18,7 +18,7 @@ export const TYPES = {
 };
 const LIST = {
   horse: 'horse armor_horse pegasus water_horse white_horse hero_pegasus gold_mane_horse lucky_pegasus galaxy_pegasus zenmai_horse',
-  beast: 'yoshi slime big_tiger twin_cat panda white_dog sun_toad sky_hippo kin_kaba hippo_stage c15_buddy_ride c15_buddy_ride_ao c15_buddy_ride_mi panda_amagumo',
+  beast: 'yoshi slime big_tiger twin_cat panda white_dog sun_toad sky_hippo kin_kaba hippo_stage c15_buddy_ride c15_buddy_ride_ao c15_buddy_ride_mi panda_amagumo fd_storm_wolf',
   dragon: 'baby_dragon thunder_dragon fire_dragon twin_dragons kagebunshin_ryu tenkakeru_ryu rei_bird patolamp_bird sky_bird sky_dragon star_dragon',
   car: 'taxi limo open_car relief_car patrol_car spy_car kart gold_open_car kei_truck kitchen_car qv_lamp_car qv_kinoko_car hover_pod',
   cycle: 'kickboard unicycle bicycle tricycle mamachari police_bike delivery_bike skateboard pogo big_ball gold_bicycle galaxy_bicycle star_bicycle teacher_bike qv_family_bike rocket_mamachari pta_sanrinsha roll_chair',

@@ -89,7 +89,7 @@ const SYNC = {
     const st = g.st, sy = st.sy, R = FD_ROOM.sync;
     if (sy.wait > 0) { sy.wait -= dt; if (sy.wait <= 0) { if (sy.no >= SYNC_N) return Math.max(0.4, 1 - 0.2 * sy.late); marks(g, k); k.sfx('confirm'); } return; }
     sy.t += dt;
-    const r = [0, 0, 1.1, 1.7, 2][st.star] || 0, w = [0, 0, 0.9, 1.2, 1.35][st.star] || 0;
+    const r = [0, 0, 1.1, 1.7, 2, 2.2][st.star] || 0, w = [0, 0, 0.9, 1.2, 1.35, 1.45][st.star] || 0;
     for (const m of sy.m) { const a = m.a + sy.t / 1000 * w; m.x = Math.max(R.x + 1.8, Math.min(R.x + R.w - 1.8, m.x0 + Math.cos(a) * r)); m.y = Math.max(R.y + 3.8, Math.min(R.y + R.h - 2.4, m.y0 + Math.sin(a) * r)); }
     // 人が へった・長く かかった: 印を へらす
     if (sy.t > sy.next) { sy.cut++; sy.next = sy.t + (night(g) ? SLOW4 : AGAIN); sy.slow = true; fail(g, k, 'おそい！'); if (st.ph !== 'play') return; }
@@ -167,7 +167,7 @@ const QUIZ = {
 };
 
 // ───── D「おにごっこ」─────  人数分の 鍵を 3回 集めると 門が 開く。★2 … ときどき 走る・★3 … 鬼が 2人
-const WAVES = 3, ONI = { speed: [0, 3.7, 4.1, 3.9, 4], dash: 6.6, laugh: 1500, safe: 5000, tired: 80000 };
+const WAVES = 3, ONI = { speed: [0, 3.7, 4.1, 3.9, 4, 4.15], dash: 6.6, laugh: 1500, safe: 5000, tired: 80000 };
 const KEYS = [[2.5, 2], [18.5, 2], [7.5, 2], [13.5, 2], [1.8, 6], [19.2, 6], [1.8, 12.6], [19.2, 12.6], [6.5, 6], [14.5, 6], [6.5, 12.8], [14.5, 12.8], [10.5, 9.6], [2.4, 16.4], [18.6, 16.4], [8.6, 14.4], [12.4, 14.4]];
 const gateAt = () => at('oni', FD_ROOM.oni.gate);
 function keys(g, k) {
