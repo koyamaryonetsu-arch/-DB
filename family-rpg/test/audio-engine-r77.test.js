@@ -155,7 +155,8 @@ test('第77回: 古い チャンネル（w だけ）を 役わりで 新しい �
   for (const [id, tr] of Object.entries(_TRACKS)) {
     const c = compileTrack(tr);
     assert.equal(c.parts.filter((p) => p.role === 'lead').length, 1, id);
-    assert.equal(c.parts[c.leadIdx], c.parts.find((p) => !p.drums), `${id}: 最初の メロディが リード`);
+    // 第5部 第3章の c17c（色の ない 大地）と c17_end（おわり）だけは、七つの 音を ならべる 曲（SEVEN5 の 順）。ふしは 川の 笛（role: 'lead' と 書いて ある）
+    assert.equal(c.parts[c.leadIdx], c.parts.find((p) => !p.drums && (!['c17c', 'c17_end'].includes(id) || p.inst === 'wood_flute')), `${id}: 最初の メロディが リード`);
     for (const p of c.parts) if (!p.drums) assert.ok(INSTRUMENTS[p.inst], `${id}: ${p.inst}`);
     assert.ok(c.bar === 16 || c.bar === 12, id);
     assert.ok(c.tonic >= 0 && c.tonic < 12, id);
