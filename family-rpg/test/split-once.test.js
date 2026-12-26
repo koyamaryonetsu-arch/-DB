@@ -2,16 +2,12 @@
 //   前は、リーダーが 場面の 中（「呼ぶ？」と 聞かれて いる 間・戦いの 間も）に、後から 来た 家族が 同じ 線を ふむと、もう 1つ 始まって、ボスも ごほうびも 2回分に なった
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { player15 } from './c15a-play.js';
-import { fixedWorld, place } from './c9a-play.js';
-import { step, quiet, joinParty } from './qb-helpers.js';
+import { place } from './c9a-play.js';
+import { step, quiet } from './qb-helpers.js';
 import { Bot, tickN } from './helpers.js';
 import { SCRIPTS, STORY_SCRIPTS } from '../public/js/shared/data/story.js';
 import { MAPS } from '../public/js/shared/maps/index.js';
-import { runScript, WAIT_AWAY_MS, WAIT_HIDDEN_MS } from '../public/js/shared/world/scripts.js';
-import { C15C_LINE } from '../public/js/shared/maps/c15c-flags.js';
-import { C15D_LINE } from '../public/js/shared/maps/c15d-flags.js';
-import { C16A_LINE } from '../public/js/shared/maps/c16a-flags.js';
+import { runScript, ScriptRun, WAIT_AWAY_MS, WAIT_HIDDEN_MS } from '../public/js/shared/world/scripts.js';
 import { C16B_LINE } from '../public/js/shared/maps/c16b-flags.js';
 import { C16C_LINE } from '../public/js/shared/maps/c16c-flags.js';
 import { C16B_MARK } from '../public/js/shared/maps/c16b-names.js';
@@ -22,44 +18,8 @@ import { questMarks, questHop } from '../public/js/shared/data/quest-targets.js'
 import { objective16a } from '../public/js/shared/data/story-c16a.js';
 import { objective16 } from '../public/js/shared/data/c16bc-objective.js';
 import { answers } from './qb-helpers.js';
+import { FL, A, SCENES, FAR, ASK, family, steps, said, says, toasts, bag, running, put, tread, free } from './split-play.js';
 
-const FL = [...C15C_LINE, ...C15D_LINE, 'c15b_start', 'c15b_boss', 'c15_act2', 'c15c_w9', ...[1, 2, 3, 4, 5].map((n) => `c15c_sig${n}`), 'c15c_j1', 'c15c_j5'];
-const A = [...C16A_LINE], up = (l, f) => l.slice(0, l.indexOf(f) + 1), B = (f) => [...A, ...up(C16B_LINE, f), C16B_MARK.river], C = (f) => [...A, ...up(C16C_LINE, f)], D = (...l) => [...A, ...C16B_LINE, ...C16C_LINE, C16B_MARK.river, ...l];
-// [台本, 地図, 線の 上, 線の 手前, もう 立って いる しるし, 終わると 立つ しるし, 戦いの 数]
-const SCENES = [
-  ['c16b_start_event', 'c16b_1', [27, 53], [27, 55], A, 'c16b_start', 0],
-  ['c16b_lamp_event', 'c16b_1', [27, 40], [27, 43], B('c16b_start'), 'c16b_lamp', 0],
-  ['c16b_boss_event', 'c16b_3', [21, 32], [21, 34], B('c16b_cross'), 'c16_act2', 1],
-  ['c16c_start_event', 'c16c_1', [6, 14], [3, 14], A, 'c16c_start', 0],
-  ['c16c_wool_event', 'c16c_1', [24, 14], [21, 14], C('c16c_start'), 'c16c_wool_met', 0],
-  ['c16c_crack_event', 'c16c_2', [24, 34], [21, 34], C('c16c_slope'), 'c16c_cave', 0],
-  ['c16c_boss_event', 'c16c_3', [22, 33], [22, 36], C('c16c_cave'), 'c16_act3', 1],
-  ['c16d_start_event', 'c16d_1', [9, 6], [9, 4], D(), 'c16d_start', 0],
-  ['c16d_meet_event', 'c16d_1', [18, 37], [18, 34], D('c16d_start'), 'c16d_meet', 0],
-  ['c16d_door_event', 'c16d_4', [15, 24], [15, 28], D('c16d_start', 'c16d_meet', 'c16d_forest', 'c16d_m1', 'c16d_dark', 'c16d_heart', 'c16d_beat', 'c16d_side', 'c16d_boss', 'c16d_name'), 'c16_act4', 0],
-];
-const FAR = ['c16a_valley', 36, 44], ASK = /来ていない家族/;
-let seed = 26000;
-async function family(n, flags, off = []) {
-  const world = fixedWorld(++seed), bots = [];
-  for (let i = 0; i < n; i++) {
-    const { bot, c } = await player15(world, ['ソラ', 'ハナ', 'リク'][i], 'c15_act2', [...FL, ...flags]);
-    for (const f of off) delete c.flags[f];
-    bot.s.repelUntil = world.now() + 1e9; bots.push(bot);
-  }
-  for (const b of bots.slice(1)) await joinParty(world, bots[0], b);
-  const fights = new Set(), set0 = world.battles.set.bind(world.battles); world.battles.set = (k, v) => { fights.add(k); return set0(k, v); };
-  return { world, bots, a: bots[0], b: bots[1], r: bots[2], c: bots[0].s.char, fights };
-}
-const steps = (q, from = 0) => q.msgs.slice(from).filter((m) => m.t === 'script').flatMap((m) => m.steps);
-const said = (q, re, from = 0) => steps(q, from).some((st) => re.test(st[0] === 'say' ? st[2] : st[0] === 'choice' ? st[1] : ''));
-const says = (q) => steps(q).filter((st) => st[0] === 'say').length;
-const toasts = (q, re) => q.msgs.filter((m) => m.t === 'toast' && re.test(m.text)).length;
-const bag = (q) => JSON.stringify([...(q.s.char.items || [])].map((e) => [e.id ?? e[0], e.n ?? e[1]]).sort());
-const running = (o, id) => [...o.world.runs.values()].filter((r) => r.meta.scriptId === id).length;
-const put = async (o, q, map, [x, y]) => { o.world.placeSession(q.s, map, x + 0.5, y + 0.5, 'up', true); await tickN(o.world, 1); };
-const tread = async (o, q, [x, y]) => { q.x = x + 0.5; q.y = y + 0.5; q.send({ t: 'move', x: q.x, y: q.y, dir: 'up', moving: true, seq: q.seq }); await tickN(o.world, 2); };
-const free = (o) => o.bots.every((q) => !q.s.busy && !q.s.runId);
 // はじめから みんな そろって 見た 時の もち物
 const together = new Map();
 async function normal(sc, n) {
@@ -107,16 +67,16 @@ test('答える 前に リーダーが 切れた: 後から 来た 家族が 始
     const [id, map, on, before, flags, flag, fight] = sc, o = await family(2, flags), { a, b, world } = o;
     await put(o, b, FAR[0], FAR.slice(1)); await put(o, a, map, before); await tread(o, a, on); assert.ok(said(a, ASK));
     world.offline = false; world.goAway(a.s); world.offline = true; a.queue = [];
-    await put(o, b, map, before); await tread(o, b, on); assert.equal(running(o, id), 1); assert.equal([...world.runs.values()][0].init, b.s, `${id} ハナが 始めた`);
+    await put(o, b, map, before); await tread(o, b, on); assert.equal(running(o, id), 0, `${id} すぐには 始まらない`); b.choice = 1; await sec(o, 31); b.flushQueue(); b.choice = 0; await tickN(world, 2); assert.equal(running(o, id), 1); assert.equal([...world.runs.values()][0].init, b.s, `${id} ハナが 始めた`);
     assert.ok(await quiet(world, [b]), id); assert.ok(o.c.flags[flag], id); assert.equal(o.fights.size, fight); assert.ok(!a.s.busy && !a.s.runId, `${id} リーダーも 自由`);
-    a.s.away = false; await tread(o, a, before); await tread(o, a, on); await quiet(world, o.bots); assert.equal(o.fights.size, fight, `${id} 2回目は ない`); assert.ok(free(o));
+    a.s.away = false; a.s.conn = a.conn; await tread(o, a, before); await tread(o, a, on); await quiet(world, o.bots); await sec(o, 1); await quiet(world, o.bots); assert.equal(o.fights.size, fight, `${id} 2回目は ない`); assert.ok(free(o));
   }
 });
 test('いっしょに 見て いる 家族が いる 時に リーダーが 切れた: しばらくで 放されて、家族が 始められる', async () => {
   const sc = SCENES[1], [id, map, on, before, flags, flag] = sc, o = await family(2, flags), { a, b, world } = o;
   await put(o, b, FAR[0], FAR.slice(1)); await put(o, a, map, before); await tread(o, a, on); await put(o, b, map, before); await tread(o, b, on); assert.equal(b.s.runId, a.s.runId);
   world.offline = false; world.goAway(a.s); a.queue = []; b.queue = []; for (let i = 0; i < 30 * 20 && b.s.busy; i++) await tickN(world, 1); assert.ok(!b.s.busy, '放された');
-  world.offline = true; await put(o, b, map, before); await tread(o, b, on); assert.ok(await quiet(world, [b])); assert.ok(o.c.flags[flag], id);
+  world.offline = true; answers(b, PICK); await sec(o, 10); await put(o, b, map, before); await tread(o, b, on); assert.ok(await quiet(world, [b])); assert.ok(o.c.flags[flag], id);
 });
 
 test('主・モフ大王: 聞かれて いない 時も、会話の 間・戦いの 間に 来た 家族は 同じ 戦いに 入る。ボスも ごほうびも 1回分', { timeout: 300000 }, async () => {
@@ -207,6 +167,7 @@ test('第2章の 間は、村・森・滝では 見張り（24,7）・ほかの 
 // ───── 進めて いた 人の 画面が 閉じた・通信が 切れた: 30秒ほどで、ほかの 家族が 続きを 引きつぐ ─────
 //   k … 進める 人の 何回目の 返事の 前で いなく なるか（'戦い' … 戦いの さいちゅう）。どこで いなく なっても、ボスは 1回・ごほうびは はじめから そろって 見た 時と 同じ
 const FULL = !!process.env.FULL;
+const PICK = [['来ていない家族', 1], ['待つ？', 1]]; // いつも「先に見る」（リーダーが いない 時。world/owner-sees.js）
 const sec = async (o, s) => { for (let i = 0; i < s * 10; i++) { for (const c of o.world.battles.values()) if (!c.battle.over && !c.battle.pendingEnd) { for (const e of c.battle.enemies) if (e.alive) c.battle.kill(e); c.battle.checkEnd(); } await tickN(o.world, 1, 100); } };
 const gone = (o, q, mode) => { if (mode === '閉じる') q.send({ t: 'vis', hidden: true }); else { q.queue = []; o.world.disconnect(q.s, q.conn); } };
 async function comeBack(o, q, mode) {
@@ -216,12 +177,13 @@ async function comeBack(o, q, mode) {
 // story … { id, map, before, tread(o, q) … 線を ふむ・話す, flags, off, flag }
 async function away1(sc, { lead, mode, k, late = false }) {
   const o = await family(2, sc.flags, sc.off), { world } = o; world.offline = false; let [x, y] = lead ? [o.a, o.b] : [o.b, o.a]; const how = `${sc.id} ${lead ? 'リーダー' : '手伝い'}が ${mode} ${k}${late ? ' 後から 来た' : ''}`;
+  for (const q of o.bots) answers(q, PICK);
   await put(o, y, 'overworld', [18, 94]); await put(o, x, sc.map, sc.before); await sc.tread(o, x); assert.equal(running(o, sc.id), 1, how); const run = [...world.runs.values()].find((r) => r.meta.scriptId === sc.id); assert.equal(run.init, x.s, how);
   const come = async () => { await put(o, y, sc.map, sc.before); if (!y.s.busy) await sc.tread(o, y); };
   if (!late) { await come(); assert.equal(y.s.runId, x.s.runId, `${how} いっしょに`); }
   let n = 0, hit = false;
   for (let i = 0; i < 6000 && world.runs.size; i++) {
-    if (k === '戦い' ? x.s.busy === 'battle' : run.waiting && x.queue.length && !x.inBattle && ++n === k) { hit = true; break; }
+    if (k === '戦い' ? x.s.busy === 'battle' : run.waiting && !run.asking && x.queue.length && !x.inBattle && ++n === k) { hit = true; break; }
     for (const c of world.battles.values()) if (!c.battle.over && !c.battle.pendingEnd) { for (const e of c.battle.enemies) if (e.alive) c.battle.kill(e); c.battle.checkEnd(); }
     for (const q of o.bots) q.flushQueue(); await tickN(world, 1);
   }
@@ -231,6 +193,7 @@ async function away1(sc, { lead, mode, k, late = false }) {
   if (!late) assert.ok(!y.s.busy || (run.init === y.s && run.waiting), `${how} 30秒で 動ける か 続きを 進められる`);
   if (!y.s.busy && !(late && closed)) { await come(); assert.ok(running(o, sc.id) <= 1, how); assert.ok(y.s.busy || closed || o.c.flags[sc.flag], `${how} 続きが 始まる`); }
   for (let i = 0; i < 3000 && (y.s.busy || y.queue.length); i++) await step(world, [y]);
+  const need = SCRIPTS[sc.id].needOwner && lead && !o.c.flags[sc.flag]; if (need) { x = await comeBack(o, x, mode); await quiet(world, o.bots); await put(o, x, sc.map, sc.before); if (!x.s.busy) await sc.tread(o, x); assert.ok(await quiet(world, o.bots)); gone(o, x, mode); } // リーダーが もどって から いっしょに
   assert.ok(!y.s.busy, `${how} さいごまで`); if (!(late && closed)) assert.ok(sc.flag ? o.c.flags[sc.flag] : true, `${how} しるし`);
   x = await comeBack(o, x, mode); assert.ok(await quiet(world, o.bots), `${how} もどった 人`); assert.ok(free(o), how);
   // もどった 人が もう一度 ふんでも、2回目は ない
@@ -239,10 +202,10 @@ async function away1(sc, { lead, mode, k, late = false }) {
 }
 async function matrix(sc, ks0) {
   const base = await family(2, sc.flags, sc.off); for (const q of base.bots) await put(base, q, sc.map, sc.before); await sc.tread(base, base.a); if (!base.a.s.busy) return 0; await quiet(base.world, base.bots); sc.fights = base.fights.size; sc.flag ||= sc.off.find((f) => base.c.flags[f]);
-  const probe = await away1(sc, { lead: false, mode: '閉じる', k: 1e9 }); let count = 0;
+  const alone = !SCRIPTS[sc.id].needOwner, probe = await away1(sc, { lead: !alone, mode: '閉じる', k: 1e9 }); let count = 0;
   const all = [...Array(probe.n).keys()].map((i) => i + 1), ks = [...(FULL ? all : [...new Set(ks0 || [1, Math.ceil(probe.n / 2), probe.n])]), ...(sc.fights ? ['戦い'] : [])];
   for (const k of ks) for (const lead of [false, true]) for (const mode of ['閉じる', '切れる']) for (const late of [false, true]) {
-    if (!FULL && late && (lead || mode === '切れる')) continue;
+    if (!FULL && late && (lead || mode === '切れる')) continue; if (!lead && !alone) continue; // リーダーが いないと 始まらない
     const r = await away1(sc, { lead, mode, k, late }); if (!r.hit) continue; count++;
     // 後から 来た 人は、来る 前の 分は もらわない ことが ある（おすそわけの ある 所は 同じ）。どちらも 2回分には ならない
     r.o.bots.forEach((q, i) => { const w = new Map(JSON.parse(bag(base.bots[i]))), h = new Map(JSON.parse(bag(q)));
@@ -262,7 +225,7 @@ test('第4部・第5部 第1章の 分かれて 進める 場面でも、続き�
   assert.ok(n > 40, `${n}`); if (FULL) console.log('part4', n);
 });
 test('すぐ もどった 時は 今までどおり 一緒に 続き・手伝いの 人が 3分 もどらず 抜けても、リーダーは ボスの 後の 続きから', async () => {
-  const sc = ofLine(SCENES[2]), start = async () => { const o = await family(3, sc.flags), { a, b, world } = o; world.offline = false; await put(o, a, 'overworld', [18, 94]); await put(o, o.r, 'overworld', [18, 94]); await put(o, b, sc.map, sc.before); await sc.tread(o, b);
+  const sc = ofLine(SCENES[2]), start = async () => { const o = await family(3, sc.flags), { a, b, world } = o; world.offline = false; for (const q of o.bots) answers(q, PICK); await put(o, a, 'overworld', [18, 94]); await put(o, o.r, 'overworld', [18, 94]); await put(o, b, sc.map, sc.before); await sc.tread(o, b);
     for (let i = 0; i < 900 && !o.c.flags.c16b_m4 && !(o.fights.size && !world.battles.size && b.s.busy === 'script'); i++) await step(world, [b]); assert.equal(o.fights.size, 1); await put(o, a, sc.map, sc.before); await tread(o, a, [21, 32]); assert.equal(a.s.runId, b.s.runId); return o; };
   { const o = await start(), { a, b, world } = o, run = [...world.runs.values()][0]; gone(o, b, '閉じる'); await sec(o, 20); assert.equal(a.s.busy, 'script', 'まだ 待つ'); b.send({ t: 'vis', hidden: false }); assert.equal(run.init, b.s); assert.ok(await quiet(world, o.bots)); assert.ok(o.c.flags.c16_act2); assert.equal(o.fights.size, 1); }
   { const o = await start(), { a, b, world } = o; gone(o, b, '切れる'); await sec(o, 25); a.flushQueue(); assert.ok(!a.s.busy); assert.ok(toasts(a, /ハナの通信が切れました。\n同じ所へ行くと、続きを見られます/), '案内'); await put(o, a, 'c16b_1', [27, 45]); await sec(o, 200); assert.ok(!world.sessions.has(b.s.id), '抜けた');
@@ -273,13 +236,13 @@ test('すぐ もどった 時は 今までどおり 一緒に 続き・手伝い
 test('でたらめに 閉じる・切れる・もどる・線を ふむ（3人）: 動けない 人も 二重の 戦いも 出ない', { timeout: 3600000 }, async () => {
   const { makeRng } = await import('../public/js/shared/rng.js');
   for (let i = 0; i < (FULL ? 400 : 40); i++) {
-    const sc = ofLine(SCENES[i % SCENES.length]), fight = SCENES[i % SCENES.length][6], rnd = makeRng(9000 + i), o = await family(3, sc.flags), { world } = o, log = []; world.offline = false; const st = o.bots.map(() => 'いる'); const D = (n) => rnd.int(0, n - 1);
+    const sc = ofLine(SCENES[i % SCENES.length]), fight = SCENES[i % SCENES.length][6], rnd = makeRng(9000 + i), o = await family(3, sc.flags), { world } = o, log = []; world.offline = false; const st = o.bots.map(() => 'いる'); const D = (n) => rnd.int(0, n - 1); const pick = (q) => answers(q, [['来ていない家族', () => D(2)], ['待つ？', () => D(2)], ['呼んでいる', () => D(2)]]); o.bots.forEach(pick);
     for (const q of o.bots) await put(o, q, ...(D(2) ? [sc.map, sc.before] : ['overworld', [18, 94]]));
     for (let k = 0; k < 40; k++) {
       const j = D(3), q = o.bots[j], a = D(6);
       if (st[j] === 'いる') {
-        if (a === 0) { gone(o, q, '閉じる'); st[j] = '閉じる'; } else if (a === 1) { gone(o, q, '切れる'); st[j] = '切れる'; } else if (a < 4 && !q.s.busy) { await put(o, q, sc.map, sc.before); if (!q.s.busy) await sc.tread(o, q); } else for (let z = 0; z < 6; z++) await step(world, [q]);
-      } else if (a < 2 && world.sessions.has(q.s.id)) { await comeBack(o, q, st[j]); st[j] = 'いる'; } else await sec(o, 1 + D(15));
+        if (a === 0) { gone(o, q, '閉じる'); st[j] = '閉じる'; } else if (a === 1) { gone(o, q, '切れる'); st[j] = '切れる'; } else if (a < 4 && !q.s.busy) { await put(o, q, sc.map, sc.before); if (!q.s.busy) await sc.tread(o, q); } else if (a === 4 && !q.s.busy && D(2)) new ScriptRun(world, q.s, [q.s], [['say', null, '別の話']], { owner: q.s }).start(); /* 手が ふさがる */ else for (let z = 0; z < 6; z++) await step(world, [q]);
+      } else if (a < 2 && world.sessions.has(q.s.id)) { pick(await comeBack(o, q, st[j])); st[j] = 'いる'; } else await sec(o, 1 + D(15));
       log.push(`${j}${st[j]}${a}`); assert.ok(running(o, sc.id) <= 1, `${sc.id} ${i} ${log}`);
     }
     for (let j = 0; j < 3; j++) if (st[j] !== 'いる' && world.sessions.has(o.bots[j].s.id)) await comeBack(o, o.bots[j], st[j]);
