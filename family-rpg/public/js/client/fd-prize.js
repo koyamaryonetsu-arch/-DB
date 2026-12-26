@@ -4,7 +4,7 @@
 //   k: 'all' … 「今回のごほうび」の 1枚。1人 1行。入りきらない 時は 上下で 送る
 //   受けとった 人（who）で ない キャラに かわったら 出さない（タイトルへ もどって、ほかの 人で 始めた 時。もとの 人が もどると、サーバーが もう 一度 送る）
 //   窓は 1つずつ。話・戦い・メニュー・ほかの 窓・横から見る 冒険や レースの 画面の 間は 待って、終わってから 出す（出して いる 間に 始まったら しまって、また 出す）
-import { el } from './ui/dom.js';
+import { el, holdToasts } from './ui/dom.js';
 import { ITEMS } from '../shared/data/items.js';
 import { FD_LOOKS } from '../shared/data/items-fd.js';
 import { FD_NIGHT_PRIZES } from '../shared/data/fd-night.js';
@@ -120,7 +120,7 @@ function show(g, o) {
     const h = { el: box, onNav: (a) => { if (a === 'a' || a === 'b') close(); else if (a === 'up' || a === 'down') list.scrollBy({ top: (a === 'up' ? -1 : 1) * Math.max(60, list.clientHeight * 0.5) }); } };
     box.append(el('button', { class: 'btn primary', text: '閉じる', onclick: close }));
     document.getElementById('ui').append(box);
-    document.body.classList.add('fdz-on');
+    document.body.classList.add('fdz-on'); holdToasts(true); // 「★★が開いた！」などの お知らせは、窓を 閉じた 後に
     g.input.push(h);
     g.audio.sfx(o.k === 'me' ? 'item' : 'quest');
     const timer = setInterval(() => { if (!g.fdzQ.includes(o) || o.who !== g.lastCharId) end(true); else if (!box.isConnected || !quiet(g) || g.input.stack.at(-1) !== h) end(false); }, 200);
@@ -145,10 +145,11 @@ export async function fdPrizeMsg(g, m, wait, open = show) {
       if (!quiet(g) || g.input.busy) { await wait(150); continue; }
       const o = (g.fdzNow = g.fdzQ[0]), ok = await open(g, o);
       g.fdzNow = null;
+      if (!ok || g.fdzQ.every((e) => e === o)) holdToasts(false); // 次の 窓が つづく 間は まだ しまって おく
       if (!ok) { await wait(300); continue; }
       if (!g.fdzQ.includes(o) || o.who !== g.lastCharId) continue; // 新しい 分に 入れかわった
       g.fdzQ = g.fdzQ.filter((e) => e !== o);
       g.net.send({ t: 'fdSeen', k: o.k, id: o.k === 'all' ? o.all.id : o.id });
     }
-  } finally { g.fdzOn = false; g.fdzNow = null; }
+  } finally { holdToasts(false); g.fdzOn = false; g.fdzNow = null; }
 }

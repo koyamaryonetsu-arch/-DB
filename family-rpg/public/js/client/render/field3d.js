@@ -39,6 +39,8 @@ import { kingHere } from '../c15d-view.js';
 import { King3D } from './c15d-king.js'; // 第154回: 大あごの王
 import { C15C_WALLS } from './tiles-c15c.js';
 import { C15D_WALLS } from './tiles-c15d.js';
+import { buddyFront } from './buddy-front.js';
+import { SPRITE_KEEP, staleSprites } from './sprite-keep.js';
 import { snow3D, snowOf } from './c16a-snow.js';
 import { C16A_WALLS } from './tiles-c16a.js'; // 第156回 第5部 第2章
 import { Scene3D, AnimFloor, C15A_OUTSIDE, sceneOf, dipCanvases, inPool, landSig } from './c15-scenery.js';
@@ -1181,7 +1183,9 @@ export class Field3D {
       const mtx = new THREE.Matrix4().makeScale(s, 1, s).setPosition(x, this.floorAt(x, y) + 0.02, y);
       this.shadows.setMatrixAt(ns++, mtx);
     };
-    for (const e of f.entities3d()) {
+    const ents = f.entities3d();
+    if (f.map?.c15) buddyFront(ents, sceneOf(f), this.topH, PULL);
+    for (const e of ents) {
       if (!e.canvas) continue;
       if (!e.air && this.hiddenByRoof(e.x, e.y)) continue;
       used.add(e.key);
@@ -1220,8 +1224,9 @@ export class Field3D {
       else sp.center.set(0.5, (e.anchor ?? 3) / lh);
       // あしもと → カメラの ほうへ すこし ちかづける（がめんの いちは かわらない）
       const base = this.tmp.set(e.x, this.floorAt(e.x, e.y) + (e.lift || 0), e.y);
-      const dir = this.camera.position.clone().sub(base).normalize();
-      sp.position.copy(base).addScaledVector(dir, PULL);
+      const dir = this.camera.position.clone().sub(base), far = dir.length(), pull = PULL + (e.front || 0);
+      sp.position.copy(base).addScaledVector(dir, pull / far);
+      if (e.front) { const q = (far - pull) / (far - PULL); sp.scale.x *= q; sp.scale.y *= q; } // 近づけた 分だけ 小さく ＝ 画面の 上の 大きさは おなじ
       sp.visible = true;
       if (e.shadow !== false) shadowAt(e.x, e.y, e.shadowScale || 1);
       // じぶん・なかまは かべや やまの うしろでも シルエットで みえる
@@ -1261,12 +1266,24 @@ export class Field3D {
         vs.scale.copy(sp.scale); vs.center.copy(sp.center); vs.position.copy(sp.position); vs.visible = true;
       }
     }
+    const now = performance.now();
     for (const [key, sp] of this.sprites) {
-      if (!used.has(key)) sp.visible = false;
+      if (used.has(key)) { sp.off = 0; continue; }
+      sp.visible = false;
+      sp.off ||= now;
     }
+    if (this.sprites.size > SPRITE_KEEP) this.pruneSprites(now);
     for (const [key, q] of this.lays || []) if (!used.has(key)) { this.scene.remove(q); q.material.dispose(); this.lays.delete(key); }
     this.shadows.count = ns;
     this.shadows.instanceMatrix.needsUpdate = true;
+  }
+
+  // 使って いない 絵の 板を かたづける（2びょうに 1回）: まわりの 魔物は 出る たびに 新しい 名前なので、前は 遊んで いる 間 ずっと ふえつづけた
+  //   しばらく（10びょう）出て いない 物を、古い じゅんに。よく 出入りする 分（SPRITE_KEEP まい）は のこす。絵（テクスチャ）は 持ちぬしが すてる
+  pruneSprites(now) {
+    if (now < (this.pruneAt || 0)) return;
+    this.pruneAt = now + 2000;
+    for (const [key, sp] of staleSprites(this.sprites, now)) { this.scene.remove(sp); sp.material.dispose(); this.sprites.delete(key); }
   }
 
   // すぐ 手前の 高い 物に、半分より 多く かくれるか（topH は 地形を 作りなおすと かわる → その 時に 計算しなおす）

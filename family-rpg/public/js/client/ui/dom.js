@@ -881,7 +881,19 @@ export function scrollerOf(node) {
 // ───────────── おしらせ ─────────────
 // ms … 出して おく 長さ（第155回: 前は 長く しても、CSS の 動きで 3.2びょうで 見えなく なって いた）
 // tap … 大事な お知らせ: 右上の ボタンの 下に 出す・押すと すぐ 消える
+//   大きな 窓が 出て いる 間（holdToasts）は しまって おき、閉じた 後に 出す（右上の 大事な お知らせは そのまま）
+let held = null;
+export function holdToasts(on) {
+  if (!on) { const l = held || []; held = null; for (const [text, ms] of l) toast(text, ms); return; }
+  if (held) return;
+  held = [];
+  for (const t of document.querySelectorAll('#toast > .t[data-ms]')) { // 窓の すぐ 前に 出た お知らせも、まだ 読めて いない 分は あとで もう 一度
+    if (performance.now() - t.dataset.at < Math.min(2000, t.dataset.ms * 0.6)) held.push([t.textContent, Number(t.dataset.ms)]);
+    t.remove();
+  }
+}
 export function toast(text, ms = 3200, { tap = false } = {}) {
+  if (held && !tap) { if (!held.some(([q]) => q === text)) held.push([text, ms]); if (held.length > 6) held.shift(); return; }
   const box = document.getElementById('toast');
   const t = el('div', { class: 'win t', text });
   if (ms > 3200 && !tap) t.style.animationDuration = `${ms}ms`;
@@ -893,6 +905,7 @@ export function toast(text, ms = 3200, { tap = false } = {}) {
     t.addEventListener('click', (e) => { e.stopPropagation(); t.remove(); });
     box.after(t);
   } else {
+    t.dataset.ms = ms; t.dataset.at = performance.now();
     besideButtons(box);
     box.append(t);
   }

@@ -931,7 +931,7 @@ export class SceneAudio {
     const hasFlag = (fl) => f.hasFlag(fl);
     const areaTrack = f.areaBgm();
     const sky = game.sky;
-    const night = f.nightOverride !== null && f.nightOverride !== undefined ? !!f.nightOverride : !!sky?.isNight?.();
+    const night = f.nightOverride !== null && f.nightOverride !== undefined ? !!f.nightOverride : !map.ride15 && !!sky?.isNight?.(); // ride15 … いつも 朝の 地図
     let hasNightTrack = false;
     if (map.bgmAt) {
       try { hasNightTrack = map.bgmAt(x, y, true, hasFlag) !== map.bgmAt(x, y, false, hasFlag); } catch { /* */ }
