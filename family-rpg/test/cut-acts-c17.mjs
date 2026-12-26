@@ -72,7 +72,8 @@ export const C17B_ACT = {
       await h.until(() => h.f(C17B.guess), null, 1500);
     } },
     { name: '1024番', done: B(C17B.last), run: (h) => h.enter(HALL, { x: H.stand1.x, y: 21 }, { x: H.stand1.x, y: H.lastScene.y }) },
-    { name: '船の 庭', done: B(C17B.wake), run: (h) => h.enter(YARD, { x: 24, y: 41 }, { x: 24, y: Y.scene.y }) },
+    { name: '船の 庭', done: B(C17B.yard), run: (h) => h.enter(YARD, { x: 24, y: 41 }, { x: 24, y: Y.scene.y }) },
+    { name: '庭の 月', done: B(C17B.wake), run: async (h) => { if (h.f(C17B.voice)) return h.enter(YARD, { x: 24, y: 41 }, { x: 24, y: Y.scene.y }); await h.touch(YARD, Y.moons[0]); } },
     { name: '走りぬける', done: (f) => f(C17B_MARK.out) || B(C17B.act2)(f), run: async (h) => { if (h.s.map !== HALL) await h.place(HALL, H.run[0].x, H.run[0].y + 5); await h.steps(3); await goRun(h, () => H.goal, 'c17b_run', C17B_MARK.out); } },
     { name: '白い 空', done: B(C17B.act2), run: async (h) => { if (h.s.map !== HALL && h.s.map !== IRON) await h.place(HALL, 32, 40); if (h.s.map === IRON) await h.enter(IRON, { x: 31, y: 44 }, { x: 31, y: 42 }); await h.until(() => h.f(C17B.act2), null, 1500); } },
   ],

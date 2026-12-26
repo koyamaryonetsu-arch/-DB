@@ -300,7 +300,7 @@ const workScene = () => [
   w(900), sfx('c15b_rustle'), ...N(`${KP}は、線の一番後ろに\n丸を、一つ書いた。`),
   ...S(KP, '今夜は、数えなくても、\nいい夜です。'),
   kp('_sleep', LN[0] + 1.4, LN[1]), w(1200), ...N('すう。…すう。'),
-  w(1400), ['fade', 'out'], ['remove', 'bd'], ['remove', 'um'], ['remove', 'kp'], ['teleport', ROOM, R.seat.x, R.seat.y + 2, 'up'], ...mark(C17A_MARK.told), ['look'], ['fade', 'in'],
+  w(1400), ['fade', 'out'], ['remove', 'bd'], ['remove', 'um'], ['remove', 'kp'], ['teleport', ROOM, R.seat.x, R.seat.y + 2, 'up'], ...mark(C17A_MARK.told), ['look'], ['fade', 'in'], obj(),
 ];
 // みんなで すみを 持った あと（world/qv-scenes-c17a.js の c17a_tuck から）
 const tuckScene = () => [
@@ -390,7 +390,7 @@ const at = (map, p) => ({ map, x: p.x, y: p.y }), dr = at(DOOR, { x: O.door.x, y
 const way = [at('c16d_1', { x: 23, y: 65 }), at('c16d_2', { x: 57, y: 59 }), at('c16d_3', { x: 22, y: 0 })];
 export const CH17A_OBJECTIVE_TARGETS = {
   [C17A_OBJ.go]: [...way, dr], [C17A_OBJ.start]: [...way, dr, at(IRON, P.plaza)], [C17A_OBJ.round]: [...way, dr, at(IRON, P.plaza)],
-  [C17A_OBJ.blanket]: [...way, dr, at(ROOM, R.south[1]), at(IRON, { x: P.pikaStand.x, y: P.pikaScene.y })], [C17A_OBJ.pika]: [...way, dr, at(IRON, P.door), at(ROOM, R.stand)],
+  [C17A_OBJ.blanket]: [...way, dr, at(ROOM, R.south[1]), at(IRON, { x: P.pikaStand.x, y: P.pikaScene.y })], [C17A_OBJ.pika]: [...way, dr, at(IRON, P.door), at(ROOM, R.stand)], [C17A_OBJ.tuck]: [...way, dr, at(IRON, P.door), at(ROOM, R.seat)],
 };
 const T4 = (self, bold, kind, kid) => ({ self, bold, kind, kid });
 export const CH17A_OBJECTIVE_TALK = {
@@ -399,6 +399,7 @@ export const CH17A_OBJECTIVE_TALK = {
   [C17A_OBJ.round]: T4('こけの山で、毛布をもらえる。', '行列、最長記録を目指すぜ！', '起こしても、大丈夫ですからね。', 'ねんね、とんとん。'),
   [C17A_OBJ.blanket]: T4('かけた毛布が、なくなっている。', '毛布泥棒、見つけたぜ！', 'とても、きれい好きな音ですね。', 'おみみ、ちゃんとあらったよ？'),
   [C17A_OBJ.pika]: T4('広場の奥の、明かりの部屋だ。', 'ぴかぴかの、おれを見せるぜ！', '何か、見せたい物があるようです。', 'おてて、ぴかぴか！'),
+  [C17A_OBJ.tuck]: T4('毛布のすみを、みんなで持つんだ。', 'せーの、でかけるぞ！', 'そうっと、そうっとですよ。', 'ねんね、して、いいよ。'),
   [C17A_OBJ.act1]: T4('「1から1024」。何の数だろう。', '早く開けてくれ！　気になる！', '今夜は、ゆっくり寝かせてあげましょう。', 'おやすみ、{n:keeper}。'),
 };
 export function applyCh17a(SCRIPTS, STORY_SCRIPTS, { open = false } = {}) {

@@ -201,7 +201,7 @@ const songScene = (cont) => [
   ...(cont ? [] : [['bgm', null], ...shore(landed())]), fx('song17', B.x, B.y), ['bgm', C17C_TRACKS.land], ...N('空から、歌が聞こえる。\n鈴のような、子守り歌だ。', '竜の子たちが、また、\nとろんとした。'), ...S(CA, 'む。…ちがうな。', 'そこは、もっと、ゆっくりだ。\nね〜むれ〜、波の〜…'), hush(700), ...S(CA, '……あっ。'),
   ['look', SX + 0.6, SY - 0.6], hush(3600), ...S(CA, '…今のは、風だ。'), ...S(OM, '毎晩、聞いてた。'), ...S(UK, 'あれがないと、\nねむれませーん。'), ...S(RE, '二番が、特に、名曲でして。'), sfx('hit'), ['shake'], ...S(CA, '知って、おったのかーっ！！'),
   ...S(KP, 'それは、船の歌です。\nどこで、覚えましたか。'), ...S(CA, '…鉄の森だ。\n葉っぱが、そう鳴っておった。', 'こわかったのでな。\n…歌いながら、にげた。'), ...S(KP, '王の卵にも、歌いましたか。'), ...S(CA, '…三番まで歌わんと、\nねむらんのだ、あやつは。'),
-  mv('kp', SX + 2.2, SY + 1, 2.4), ['face', 'kp', 'left'], hush(700), sfx('c15b_rustle'), ...N(`${KP}は、かさを閉じた。\n深く、深く、おじぎをした。`), ...S(KP, 'ありがとう、ございました。'), act('cp', CREW.captain.art, SX + 0.6, SY, 'left'), ...N('船長は、海の方を向いた。'), hush(900), ...S(NO, '耳まで、赤いぞ。'), ...S(CA, '夕日だ！'), ...S(CZ, '空、真っ白です。'), ...gone('song17'), ...mark(C17C.song), obj(),
+  mv('om', SX + 2.6, SY - 1.8, 2.4, { nowait: true }), mv('kp', SX + 2.2, SY + 1, 2.4), ['face', 'kp', 'left'], hush(700), sfx('c15b_rustle'), ...N(`${KP}は、かさを閉じた。\n深く、深く、おじぎをした。`), ...S(KP, 'ありがとう、ございました。'), act('cp', CREW.captain.art, SX + 0.6, SY, 'left'), ...N('船長は、海の方を向いた。'), hush(900), ...S(NO, '耳まで、赤いぞ。'), ...S(CA, '夕日だ！'), ...S(CZ, '空、真っ白です。'), ...gone('song17'), ...mark(C17C.song), obj(),
 ];
 const T0 = [B.x + 0.4, B.y - 0.6], tm = (art, o = {}) => act('tm', MONSTERS[C17C_BATTLE.tsuma] ? `monf:${C17C_BATTLE.tsuma}${art}@84` : 'c17cx_claw', ...T0, 'down', o);
 const clawScene = (cont) => [

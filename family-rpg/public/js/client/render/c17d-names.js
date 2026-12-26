@@ -23,10 +23,10 @@ export function steps17(land = landNow(), family = []) {
 }
 // 時こく（秒）: 組ごとの はじまり t と 見せる 長さ d
 export function times17(steps, total = NAMES_SEC17) { const s = steps.reduce((a, b) => a + b.w, 0) || 1; let t = 0; return steps.map((q) => { const d = q.w / s * total, r = { ...q, t, d }; t += d; return r; }); }
-// 札が 止まる 所: 空の 中の ます目（しるしと ボタンの 所を さける）。数が 多い ほど 小さい ますに
+// 札が 止まる 所: 空の 中の ます目（この 間は HPの 窓・地図・ボタンを しまう。css の body.sky17）。数が 多い ほど 小さい ますに
 export function slots17(n, W, H) {
-  const cols = n > 30 ? 4 : 3, bad = (x, y) => (H > W && ((x + 0.5 / cols > 0.62 && y < 0.255) || (x - 0.5 / cols < 0.27 && y < 0.075)));
-  for (let h = 0.062; h > 0.012; h -= 0.002) { const l = []; for (let y = 0.03, r = 0; y < 0.56; y += h, r++) for (let c = 0; c < cols; c++) { const x = (c + 0.5) / cols; if (!bad(x, y)) l.push([x + ((r & 1) - 0.5) * 0.03 / cols, y, h]); } if (l.length >= n) { const step = l.length / n; return Array.from({ length: n }, (_, i) => l[Math.floor(i * step)]); } } return Array.from({ length: n }, (_, i) => [0.5, 0.03 + i / n * 0.5, 0.012]);
+  const cols = n > 30 ? 4 : 3;
+  for (let h = 0.062; h > 0.012; h -= 0.002) { const l = []; for (let y = 0.03, r = 0; y < 0.56; y += h, r++) for (let c = 0; c < cols; c++) { const x = (c + 0.5) / cols; l.push([x + ((r & 1) - 0.5) * 0.03 / cols, y, h]); } if (l.length >= n) { const step = l.length / n; return Array.from({ length: n }, (_, i) => l[Math.floor(i * step)]); } } return Array.from({ length: n }, (_, i) => [0.5, 0.03 + i / n * 0.5, 0.012]);
 }
 const COL = { place: '#ffe9a0', find: '#c8f4b0', friend: '#bfe4ff', family: '#ffd0dc', crew: '#e4d4ff', keeper: '#d8f4c0', buddy: '#ffc470' };
 const TAU = Math.PI * 2, cl = (v) => Math.max(0, Math.min(1, v)), ez = (v) => { const u = cl(v); return u * u * (3 - 2 * u); };

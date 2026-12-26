@@ -30,7 +30,9 @@ const names = (w) => { w.data.names = { ...(w.data.names || {}), keeper: { n: '�
 const person = async (w, name, flags = []) => { const q = await player15(w, name, 'c15_act2', [...BEFORE, ...flags]); q.bot.s.repelUntil = w.now() + 1e9; names(w); q.bot.s.char.objective = objective17a((k) => !!q.bot.s.char.flags[k]); return q.bot; };
 const others = (bots, b) => bots.filter((q) => q !== b);
 const all = async (bots, map, x, y, dir = 'up') => { for (const [i, b] of bots.entries()) await place(b, map, x + [0, -1, 1, 0][i % 4], y + (i > 2 ? 1 : 0), dir, { bots: others(bots, b) }); };
-const go = async (bots, map, near, p, opts = {}) => { await all(bots, map, near.x, near.y); await stepOn(bots[0], p.x, p.y, { bots: bots.slice(1), ...opts }); assert.ok(await quiet(bots[0].world, bots), `${map} ${p.x},${p.y} 静かに なる`); };
+const go = async (bots, map, near, p, opts = {}) => { await all(bots, map, near.x, near.y); await stepOn(bots[0], p.x, p.y, { bots: bots.slice(1), ...opts }); assert.ok(await quiet(bots[0].world, bots), `${map} ${p.x},${p.y} 静かに なる`); if (map === YARD) await moon(bots, opts); };
+// 庭の 話の あと: 手が はなれて いる → 月に さわると 船の 声（切れた 所からの 時も）
+const moon = async (bots, opts = {}, i = 1) => { const f = bots[0].s.char.flags; if (!f[C17B.yard] || f[C17B.voice]) return; assert.ok(bots.every((b) => !b.s.busy && b.s.map === YARD)); obj(bots[0].s.char); await all(bots, YARD, Y.moons[i].x, Y.moons[i].y + 1); await examine(bots[0], Y.moons[i].x, Y.moons[i].y, { bots: bots.slice(1), ...opts }); assert.ok(await quiet(bots[0].world, bots), '月'); };
 const obj = (c) => assert.equal(c.objective, objective17b((k) => !!c.flags[k]));
 const steps = (b, from = 0) => b.msgs.slice(from).filter((m) => m.t === 'script').flatMap((m) => m.steps), says = (b, from) => steps(b, from).filter((q) => q[0] === 'say');
 const saw = (b, txt, from) => says(b, from).some((q) => String(q[2]).includes(txt)), who = (b, txt) => says(b).find((q) => String(q[2]).includes(txt))?.[1];
@@ -128,13 +130,13 @@ async function main(mode) {
     // ウ 2人: 場面の いろいろな 所で リーダーが 切れる → 家族は 自由に → もどったら つづき
     for (const [fl, map, near, p, txt, end] of [
       [[], ROOM, { x: 13, y: 8 }, { x: 13, y: 5 }, '92回', C17B.start], [upto(C17B.start), HALL, H.arrive, { x: 32, y: 95 }, '真っ暗だった', C17B.found], [upto(C17B.last), YARD, { x: 24, y: 41 }, { x: 24, y: 39 }, 'うその空だ', C17B.wake],
-      [upto(C17B.last), YARD, { x: 24, y: 41 }, { x: 24, y: 39 }, 'ごはんだよー', C17B.wake], [upto(C17B.last), YARD, { x: 24, y: 41 }, { x: 24, y: 39 }, '見張り星', C17B.wake], [upto(C17B.last), YARD, { x: 24, y: 41 }, { x: 24, y: 39 }, '全部、腕だ', C17B.wake], [upto(C17B.last), YARD, { x: 24, y: 41 }, { x: 24, y: 39 }, '船が、起きます', C17B.wake],
+      [upto(C17B.last), YARD, { x: 24, y: 41 }, { x: 24, y: 39 }, 'ごはんだよー', C17B.wake], [upto(C17B.yard), YARD, { x: 13, y: 6 }, null, '見張り星', C17B.wake], [upto(C17B.yard), YARD, { x: 13, y: 6 }, null, '全部、腕だ', C17B.wake], [upto(C17B.yard), YARD, { x: 13, y: 6 }, null, '船が、起きます', C17B.wake],
       [[...upto(C17B.wake), C17B_MARK.out], IRON, { x: 31, y: 44 }, { x: 31, y: 42 }, '100回です', C17B.act2],
     ]) {
       const w = fixedWorld(17216, { offline: false }); let a = await person(w, 'ソラ', fl); const b = await person(w, 'ママ'); await joinParty(w, a, b);
-      await all([a, b], map, near.x, near.y); a.send({ t: 'move', x: p.x + 0.5, y: p.y + 0.5, dir: 'up', moving: true, seq: a.s.posSeq }); assert.ok(await until(w, [a, b], () => saw(a, txt)), txt); cut(a);
+      await all([a, b], map, near.x, near.y); if (p) a.send({ t: 'move', x: p.x + 0.5, y: p.y + 0.5, dir: 'up', moving: true, seq: a.s.posSeq }); else a.send({ t: 'interact', kind: 'tile', ...Y.moons[0] }); assert.ok(await until(w, [a, b], () => saw(a, txt)), txt); cut(a);
       await until(w, [b], () => !b.s.busy, 1500); assert.ok(!b.s.busy, `${txt}: 家族は 自由に`); a = await back(a); await quiet(w, [a, b]);
-      if (!a.s.char.flags[end]) { await all([a, b], map, near.x, near.y); await stepOn(a, p.x, p.y, { bots: [b] }); await quiet(w, [a, b]); }
+      if (!a.s.char.flags[end]) await go([a, b], map, p ? near : { x: 24, y: 36 }, p || { x: 24, y: 34 });
       assert.ok(a.s.char.flags[end], `${txt}: つづき`); assert.ok(!a.s.busy && !b.s.busy && !w.runs.size, txt);
     }
     // 一番 奥の ゆりかごの とちゅう（文が ないので 時間で）
@@ -152,7 +154,7 @@ async function main(mode) {
     ]); print({ saves: list.length, tries: n });
   }
   if (mode === 'lose') {
-    const w = fixedWorld(17220), b = await person(w, 'ソラ', upto(C17B.last)); let n = 0; await place(b, YARD, 24, 41); await stepOn(b, 24, 39, { lose: (k) => k === BOSS && n++ === 0 }); await quiet(w, [b]); const c = b.s.char; assert.ok(c.flags[C17B_MARK.seen] && !c.flags[C17B.calm], '負けた'); assert.equal(c.objective, C17B_OBJ.voice);
+    const w = fixedWorld(17220), b = await person(w, 'ソラ', upto(C17B.last)); let n = 0; await place(b, YARD, 24, 41); await stepOn(b, 24, 39); await quiet(w, [b]); await moon([b], { lose: (k) => k === BOSS && n++ === 0 }, 0); const c = b.s.char; assert.ok(c.flags[C17B_MARK.seen] && !c.flags[C17B.calm], '負けた'); assert.equal(c.objective, C17B_OBJ.voice);
     const from = b.msgs.length; await go([b], YARD, { x: 24, y: 36 }, { x: 24, y: 34 }); assert.ok(saw(b, 'でたらめな数を言う', from) && !saw(b, '庭の木が、立ち上がった', from)); assert.ok(c.flags[C17B.wake]); print({ lose: 1 });
   }
   if (mode === 'goal') {
