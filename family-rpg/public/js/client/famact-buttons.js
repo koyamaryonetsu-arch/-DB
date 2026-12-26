@@ -16,12 +16,15 @@ body.famact-on #btn-a::after,body.famact-on #btn-b::after,#famact .fb::after{con
 body.famact-on #btn-b::after{content:'ジャンプ';font-size:12px}
 body.famact-on #btn-a{background-image:${ICON.a};background-color:rgba(196,54,44,.62)}
 body.famact-on #btn-b{background-image:${ICON.b};background-color:rgba(38,104,196,.62)}
+body.famact-on #btn-a.thin{background-color:rgba(196,54,44,.52)}body.famact-on #btn-b.thin{background-color:rgba(38,104,196,.52)}
 body.famact-on #btn-a.on{background-color:rgba(255,150,96,.9)}body.famact-on #btn-b.on{background-color:rgba(130,196,255,.9)}
-body.famact-on #btn-a,body.famact-on #btn-b,#famact .fb{transition:opacity .15s}body.famact-on #btn-a.thin,body.famact-on #btn-b.thin,#famact .fb.thin{opacity:.34}
+body.famact-on #btn-a,body.famact-on #btn-b,#famact .fb{transition:opacity .15s}body.famact-on #btn-a.thin,body.famact-on #btn-b.thin,#famact .fb.thin{opacity:.92}
 #famact .fb{border-radius:50%;border:3px solid rgba(255,255,255,.75);-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
 #famact .fb.g{background-image:${ICON.g};background-color:rgba(24,122,104,.66);background-size:32px 32px}#famact .fb.g::after{content:'防御'}
+#famact .fb.g.thin{background-color:rgba(24,122,104,.54)}
 #famact .fb.g.on{background-color:rgba(110,226,196,.92);border-color:#fff}
 #famact .fb.s{background-image:${ICON.s};background-color:rgba(44,38,70,.72);border-color:transparent}#famact .fb.s::after{content:'技'}
+#famact .fb.s.thin{background-color:rgba(44,38,70,.58)}#famact .fb.s.thin:not(.full)::after{color:#fff}
 #famact .fb.s::before{content:'';position:absolute;inset:-5px;border-radius:50%;background:conic-gradient(#ffcf3d calc(var(--g,0)*1%),rgba(255,255,255,.26) 0);-webkit-mask:radial-gradient(closest-side,transparent calc(100% - 7px),#000 calc(100% - 6px));mask:radial-gradient(closest-side,transparent calc(100% - 7px),#000 calc(100% - 6px))}
 #famact .fb.s:not(.full){color:#c9c4d8}#famact .fb.s:not(.full)::after{color:#d5d0e2}
 #famact .fb.s.full{background-color:rgba(236,128,22,.95);animation:famact-f .55s ease-in-out infinite alternate}

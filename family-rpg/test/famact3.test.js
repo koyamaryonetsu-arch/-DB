@@ -5,7 +5,7 @@ import { HEARTS, DOWN, LAST_MS, HELP_HP, BOSS, SIDE_STARS } from '../public/js/s
 import { GAUGE, GUARD, powerOf, moveOf } from '../public/js/shared/data/famact-skills.js';
 import { jobSign } from '../public/js/shared/data/job-signs.js';
 import { bossAt, bossDur } from '../public/js/shared/famact-phys.js';
-import { FD_LOBBY } from '../public/js/shared/data/family-dungeon.js';
+import { FD_LOBBY, fdOf, clearedOf, bestOf } from '../public/js/shared/data/family-dungeon.js';
 import { playSide, cutLine } from './famact-play.js';
 import { jobRun } from './famact-jobs.js';
 
@@ -24,6 +24,19 @@ test('全員 たおれたら 終わり。だれか 1人の「もう一度」で�
     [156, (p) => { assert.ok(p.ps[1].g.st.lastAt, '最後の 1人の 所は ゆっくり'); }],
     [250, (p) => { const O = p.run.st.over; assert.ok(O && O.p >= 0 && O.p < 10 && O.b === undefined, JSON.stringify(O)); assert.ok(p.ps.every((q) => q.g.st.over)); for (const f of p.run.st.foes.values()) f.hp = 0; p.ps[0].g.ev(['R']); p.ps[0].g.send(true); }],
     [320, (p, o) => { const st = p.run.st; assert.equal(st.tries, 2); assert.equal(st.L.star, 2); assert.ok(!st.over && [...st.ps.values()].every((q) => q.hp === HEARTS) && [...st.foes.values()].every((f) => f.hp > 0)); assert.ok(p.ps.every((q) => q.g.st.tries === 2 && !q.g.st.over && !q.g.st.down && q.g.st.hp === HEARTS && q.g.st.stage === 0)); assert.deepEqual(bag(p), o.bag); }]]);
+});
+test('記録: ゲームオーバーでは 何も 書かない・前の 印は へらない。「もう一度」の 後の クリアは、★と その 回だけの タイム', async () => {
+  const d = fdOf('side'), c = (p, i) => p.bots[i].s.char;
+  const r = await play({ star: 2, maxMin: 3 }, [[60, (p) => { c(p, 0).quests = { ...c(p, 0).quests, fdClr: 1 + 4 }; c(p, 1).quests = { ...c(p, 1).quests, fdClr: 3 + 12, fdStar: { side: 3 }, fdBest: { side2: 1, side3: 200 } }; }],
+    [90, (p) => { away(p); weak(p, 0); weak(p, 1); fall(p.ps[0]); fall(p.ps[1]); }],
+    [900, (p, o) => { assert.ok(p.run.st.over); assert.equal(clearedOf(c(p, 0), d), 1); assert.equal(bestOf(c(p, 0), d, 2), 0); assert.equal(clearedOf(c(p, 1), d), 3); p.ps[1].g.ev(['R']); p.ps[1].g.send(true); }],
+    [960, (p) => { assert.equal(p.run.st.tries, 2); toBoss(p); }],
+    [1300, (p) => { assert.equal(p.run.st.ph, 'boss'); p.run.st.boss.hp = 1; p.ps[0].g.ev(['h', 'B', 1, 1e12]); }],
+    [1310, (p, o) => { assert.equal(p.run.st.ph, 'win'); o.p = p; }], [9e9, () => 0]]);
+  assert.ok(r.ok); const p = r.out.p, b = bestOf(c(p, 0), d, 2);
+  assert.equal(clearedOf(c(p, 0), d), 2); assert.equal(c(p, 0).quests.fdStar.side, 2); assert.equal(c(p, 0).quests.fdClr, 1 + 8, '前の 版でも 見える・ほかの 扉の 印は そのまま');
+  assert.ok(b > 0 && b < 30, `前の 回の 時間は 足さない ${b}`);
+  assert.equal(clearedOf(c(p, 1), d), 3); assert.equal(c(p, 1).quests.fdClr, 15); assert.deepEqual(c(p, 1).quests.fdBest, { side2: 1, side3: 200 }, '速い ほうが のこる');
 });
 test('最後の 1人が たおれるのと 同時に 仲間を 助けた … 続く。ボスを たおしたのと 同時 … クリア', async () => {
   await play({}, [[90, (p) => { away(p); weak(p, 0); weak(p, 1); fall(p.ps[0]); }], [150, (p) => { fall(p.ps[1]); p.ps[1].g.ev(['r', 0]); }], [300, (p) => { assert.equal(p.run.st.over, null); assert.equal([...p.run.st.ps.values()][0].hp, HELP_HP[0]); assert.ok(p.ps.every((q) => !q.g.st.lastAt || !q.g.st.over)); }]]);
