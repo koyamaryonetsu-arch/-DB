@@ -39,7 +39,7 @@ export const CALLS16 = {
   c17b_cradle_event: { place: '船の中', at: [32, 99, 'up'] },
   c17b_last_event: { place: '船の奥', at: [32, 22, 'up'] },
   c17b_garden_event: { place: '船の庭', at: YARD },
-  c17b_voice_event: { place: '船の庭', at: YARD },
+  c17b_voice_event: { place: '船の庭', hold: 0 }, // 線では なく、月に さわる（さわる たびに 聞ける）
   c17b_wake_event: { place: '船の庭', at: YARD },
   c17b_sky_event: { place: (s) => (s.map.startsWith('c17b') ? '船の出口' : '森の広場'), off: (x) => !x.flag(C17B_MARK.out) && C17B_RUN.busy(x.here.world, x.here.owner) }, // 家族が まだ 走って いる 間は 始まらない（呼びもどさない）
   c17c_camp_event: { place: '野営地' },
