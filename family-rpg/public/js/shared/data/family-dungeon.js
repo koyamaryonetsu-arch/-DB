@@ -24,7 +24,7 @@ export const FD_MAX = 5;
 //   map … はじめの 地図（それを 知らない 古い 画面の 人は 入れない）／ lines … ★ごとの 1行（なし … めやすの レベル）
 export const FD_LIST = [
   { no: 0, id: 'chase', name: 'おいかけっこの森', line: 'すばやい主を、つかまえよう！', art: 'fd_nushi', lv: [30, 90, 150], need: null, map: 'famdun', ready: true },
-  { no: 1, id: 'side', name: 'かけぬけろ！竜のとりで', line: '走って、ジャンプして、みんなでボスをたおそう！', art: 'great_dragon', lv: [1, 1, 1], need: ['chase', 1], map: 'famdun_side', lines: ['初めてでも、だいじょうぶ！', '敵もしかけも、少し手ごわい！', '敵がすばやい！力を合わせよう！'], ready: true },
+  { no: 1, id: 'side', name: 'かけぬけろ！竜のとりで', line: '走って、とんで、技を決めろ！とりでの主にいどむ冒険', art: 'great_dragon', lv: [1, 1, 1], need: ['chase', 1], map: 'famdun_side', lines: ['全員が倒れたら終わり。まずは腕だめし！', '敵が速く、数も多い。防御と技を使いこなせ！', '強敵が次々におそう。はじき返して、すきを作れ！'], ready: true },
   { no: 2, id: 'race', name: '疾走！大陸グランプリ', line: '自分の乗り物で走り、ブレーキと技で勝て！', art: 'ikazuchi_tiger', lv: [1, 1, 1, 1, 1], need: ['side', 1], map: 'famdun_race', pick: 'in', ready: false },
 ];
 export const FD_STARS = 3;
