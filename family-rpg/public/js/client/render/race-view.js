@@ -12,12 +12,14 @@ import { HUES } from '../../shared/data/job-signs.js';
 
 export const COLORS = ['#ffd95a', '#6fd0ff', '#ff8a7a', '#9be86a', '#c8a0ff', '#ffb35a', '#7ff0d8', '#f0a0d0'], CPUC = ['#c9d2e6', '#e0b070', '#90a8ff', '#a0a0b8', '#e8c890', '#d89080'];
 export const colorOf = (o) => (o.cpu ? CPUC[(o.i - 10) % 6] : COLORS[o.i % 8]);
-const MAXQ = 4, N = 6, SCALE = 1.5 / 128; // 絵の 1ドット（res 8）= 何m
+// 物語の 乗り物は これまでの 絵が ない: できるまで、形の 近い 物で
+const NEAR = { wagon: 'big_cart', ship: 'sky_galleon', sand_ship: 'sky_galleon', sky_bird: 'rei_bird', sky_dragon: 'thunder_dragon', star_dragon: 'thunder_dragon' };
+const NONE = { l: [] }, MAXQ = 4, N = 6, SCALE = 1.5 / 128; // 絵の 1ドット（res 8）= 何m
 const copy = (c, max) => { const k = Math.min(1, max / c.height), o = document.createElement('canvas'); o.width = Math.max(1, Math.round(c.width * k)); o.height = Math.max(1, Math.round(c.height * k)); const x = o.getContext('2d'); x.imageSmoothingQuality = 'high'; x.drawImage(c, 0, 0, o.width, o.height); o.m = c.height * SCALE * (8 / (c.res || 8)); return o; };
 
 // 人と 乗り物の 絵（後ろ むき 6コマ・よこ むき 1まい）
 export class RideArt {
-  constructor(field) { this.heroes = field.heroes; this.mounts = field.mounts; this.m = new Map(); this.side = new Map(); }
+  constructor(field) { this.field = field; this.heroes = field.heroes; this.mounts = field.mounts; this.m = new Map(); this.side = new Map(); }
   key(o) { return `${o.ride}|${o.stage || 0}|${heroLookKey(o.look)}|${o.job}|${o.eq}`; }
   rider(o) { const ek = o.cpu || !o.eq ? equipKey({}, o.job) : o.eq, H = this.heroes; if (![['up', 0], ['up', 1], ['down', 0]].map(([d, f]) => H.pose(o.look, o.job, ek, d, f)).every(Boolean)) return null; const of = (d, f) => H.pose(o.look, o.job, ek, d, f % 2); of.run = (d, i) => H.dash(o.look, o.job, ek, d, i); of.key = `${heroLookKey(o.look)}:${o.job}:${ek}`; return of; }
   // 1コマずつ 作る。そろったら 配列（まだの 所は 前の コマ）
@@ -26,10 +28,12 @@ export class RideArt {
     if (a.n < N) { const of = this.rider(o), id = grownRide(o.ride, o.stage || 0), F = FINE[id]; if (of && F) for (let f = 0; f < N; f++) if (!a.l[f]) { const c = this.mounts.ride(id, of.key, of, 'up', f * (F.ms || 72) + 1); if (c && !a.n && !a.tmp) a.tmp = copy(c, 300); const got = c && this.mounts.rides.get(`${id}|${of.key}|up|${f}`); if (got || (c && (a.try = (a.try || 0) + 1) > 240)) { a.l[f] = copy(c, 300); a.n++; } else break; } }
     return a;
   }
-  // 人の 絵が まだ できて いない 間の かわり（読みこみ直した すぐ後など。いつでも 何かは 見える）
+  // こまかい 絵が まだの 間の かわり（読みこみ直した すぐ後・じゅんびの とちゅうで 始まった 時）: その場で すぐ かける、これまでの 絵（乗り物に 乗った 本人）
   plain(o) {
-    const g = grownRide(o.ride, o.stage || 0), k = `${g}|up`; let c = this.side.get(k); if (c) return c; const r = FINE[g] && this.mounts.ride(g, '', null, 'up', 1); if (r) { this.side.set(k, c = copy(r, 260)); return c; }
-    const col = colorOf(o), j = `ball|${col}`; c = this.side.get(j); if (!c) { c = document.createElement('canvas'); c.width = c.height = 64; c.m = 2.4; const x = c.getContext('2d'), q = x.createRadialGradient(32, 34, 2, 32, 34, 28); q.addColorStop(0, '#fff'); q.addColorStop(0.45, col); q.addColorStop(1, `${col}00`); x.fillStyle = q; x.fillRect(0, 0, 64, 64); this.side.set(j, c); } return c;
+    const k = `now|${this.key(o)}`; let c = this.side.get(k); if (c) return c; const id = grownRide(o.ride, o.stage || 0), eq = o.cpu ? {} : o.eq || {};
+    try { const r = this.field.quickRide?.(NEAR[id] || id, o.look, o.job, eq, 'up'); if (r) c = copy(r, 300); } catch (e) { console.error('[kizuna] レースの かわりの 絵', id, e); }
+    if (!c) { const col = colorOf(o), x = (c = document.createElement('canvas')).getContext('2d'); c.width = c.height = 64; c.m = 2.4; const q = x.createRadialGradient(32, 34, 2, 32, 34, 28); q.addColorStop(0, '#fff'); q.addColorStop(0.45, col); q.addColorStop(1, `${col}00`); x.fillStyle = q; x.fillRect(0, 0, 64, 64); }
+    this.side.set(k, c); return c;
   }
   still(id, stage = 0) { const k = `${id}|${stage}`; let c = this.side.get(k); if (!c) { const g = grownRide(id, stage), r = FINE[g] && this.mounts.ride(g, '', null, 'left', 1); if (r) { this.side.set(k, c = copy(r, 260)); if (this.side.size > 60) this.side.delete(this.side.keys().next().value); } } return c || null; }
 }
@@ -66,12 +70,12 @@ export class RaceView {
     const cam = this.now = { s: cs, X: p.X + Math.cos(p.a) * (C.x + sh), Z: p.Z - Math.sin(p.a) * (C.x + sh), Y: Math.max(p.Y + 2, at.Y * 0.6 + p.Y * 0.4 + up + Math.max(0, me.y) * 0.45 + Math.abs(sh)), a: C.a, hor: tall ? 0.36 : 0.37, f: C.f };
     if (T.got !== me.got && me.got) { T.got = me.got; } // 取った 結晶は、自分の 画面だけ 消える
     for (const e of g.st.fx) if (e.k === 'gem' && !e.did) { e.did = 1; for (const o of me.got) o.gone = true; }
-    const things = []; if (s.my && s.r) this.art.frames(s.my); // 自分の 絵を 先に
+    const things = [], mineA = s.my && s.r ? this.art.frames(s.my) : null, wait = mineA && !mineA.l[0] && !mineA.tmp; // 自分の 絵を 先に（できるまで、ほかの 人の 分は たのまない）
     for (const o of s.ps.values()) {
       if (!(o.net || (o === s.my && s.r))) continue; const mine = o === s.my, r = mine ? me : o, F = o.f || 0, spin = mine ? me.spin > 0 : F & 8, gone = mine ? me.gone > 0 : F & 16; if (gone || (!mine && Math.abs(o.s - me.s) > 420)) continue;
       const behind = me.s - o.s; if (!mine && behind > 1.4) continue; // 後ろの 人は、画面を ふさがないように 出さない（下の 印で 知らせる）
       const side = mine ? (me.slide ? me.side : 0) : F & 1 ? 1 : F & 2 ? -1 : 0; o.lean = (o.lean || 0) + (cl(side * 1.5 + (mine ? (me.hand || 0) * 0.55 : cl((o.net?.vx || 0) / 12, -0.6, 0.6)), -2, 2) - (o.lean || 0)) * Math.min(1, d * 7);
-      const a = this.art.frames(o), c = a.l[(Math.floor(now / 72) + o.i * 2) % N] || a.l[0] || a.tmp || this.art.plain(o); // まだの 間は、乗り物だけの 絵 → 光る 玉
+      const a = mine ? mineA : wait ? NONE : this.art.frames(o), c = a.l[(Math.floor(now / 72) + o.i * 2) % N] || a.l[0] || a.tmp || this.art.plain(o);
       things.push({ s: r.s, x: r.x, y: r.y, c, h: c ? c.m : 0, rot: spin ? Math.sin(now / 70) * 0.55 : o.lean * 0.17, sq: 1 + Math.sin(now / 70 + o.i) * 0.01, shadow: 1.35, foot: 0.03, al: !mine && behind > 0 ? cl(1 - behind / 1.4, 0, 1) : 1, under: this.q < 3 ? (x, u) => this.trail(x, u, { boost: mine ? me.boost > 0 : F & 4, slide: side, good: mine ? me.good : 0.6 }, now) : null, over: (x, u, ht) => this.aura(x, u, ht, o, mine ? { guard: me.guard, slow: me.slow, ram: me.ram, cheer: me.cheer, safe: me.safe } : { guard: F & 128, slow: F & 256, ram: F & 64, cheer: F & 512 }, now) });
     }
     // ボス: 近すぎて 顔が 画面の 上へ 切れる 時は、その分だけ 小さく（顔は いつも 見える）
