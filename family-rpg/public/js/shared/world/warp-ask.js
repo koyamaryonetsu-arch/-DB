@@ -105,11 +105,17 @@ export function answerWarp(world, m, msg) {
     if (L) world.send(L, { t: 'toast', text: `${m.char.name}は残った。` });
     return true;
   }
-  if (!L) { world.warpAsks.delete(m.id); world.send(m, { t: 'toast', text: 'リーダーは、もういない。' }); return false; }
+  if (!L) { world.warpAsks.delete(m.id); world.send(m, { t: 'toast', text: whyStay(world, m, a) }); return false; }
   a.go = true;
   a.until = world.now() + GO_MS;
   if (!tryGo(world, m, a, L)) world.send(m, { t: 'toast', text: `${L.char.name}の手があいたら、そばへ行く。` });
   return true;
+}
+// もう ついていけない わけ（leaderOf が null の 時）。1人に なった 人は、この あと 自分の 冒険の 場所へ もどる（world.js の returnHome）ので「その場に残った」とは 言わない
+function whyStay(world, m, a) {
+  const p = partyOf(world, m), same = p?.id === a.party;
+  const why = !same ? 'パーティーからはなれた' : !p.members.includes(a.leader) ? 'リーダーがぬけた' : p.leader !== a.leader ? 'リーダーが代わった' : 'リーダーがいなくなった';
+  return `${why}ので、${same && p.members.length > 1 ? 'その場に残った' : 'ついていくのを取りやめた'}。`;
 }
 // まだ その人が リーダーで、つながって いるか
 function leaderOf(world, m, a) {
@@ -128,7 +134,7 @@ function tryGo(world, m, a, L) {
   world.warpAsks.delete(m.id);
   m.follow = true;
   if (!near(m, L)) {
-    const at = world.besideSpot(L, partyOf(world, m).members.indexOf(m.id));
+    const at = world.besideSpot(L, partyOf(world, m).members.indexOf(m.id), L, m);
     world.placeSession(m, L.map, at.x, at.y, L.dir, true);
     if (m.map !== L.map) return true; // 画面が 古い（placeSession が 知らせる）
     world.broadcastPlayers();
@@ -145,6 +151,8 @@ export function tickWarpAsks(world) {
     const m = world.sessions.get(sid);
     if (!m?.inWorld) { world.warpAsks.delete(sid); continue; }
     const L = leaderOf(world, m, a);
+    // 「ついていく」と 答えて 待つ 間に、リーダーが 代わった・いなくなった: だまって 消さずに 知らせる
+    if (!L && a.go) world.send(m, { t: 'toast', text: whyStay(world, m, a) });
     // リーダーが いない・もう そばに いる・空の「一緒に乗る？」に かわった
     if (!L || near(m, L) || (!a.go && world.flyAsks?.get(sid)?.leader === a.leader && L.flying)) { drop(world, m, a); continue; }
     if (a.go && tryGo(world, m, a, L)) continue;
