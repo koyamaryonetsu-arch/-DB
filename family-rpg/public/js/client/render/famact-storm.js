@@ -134,7 +134,13 @@ export function nebFoam(x, o, now) {
 // 橋の 手前: しるし・頭（橋に 乗って いる 時）・あたま上の しるし
 export function nebFront(x, art, B, o, y, now, { cx, cy, vw, boss, flash }) {
   const s = B.seg, f = look(o), hu = (now - flash) / 200;
-  if (boss && o.shade) { x.globalAlpha = 0.5 * o.shade.k; x.fillStyle = '#050a1c'; for (const [Y, w, h] of [[y + 0.02, 1.9, 0.26], [13.25, 2.9, 0.42]]) { x.beginPath(); x.ellipse(o.shade.x + Math.sin(now / 240) * 0.1, Y, w, h, 0, 0, TAU); x.fill(); } x.globalAlpha = 0.9 * o.shade.k; x.strokeStyle = '#bfe0ff'; x.lineWidth = 0.06; for (const w of [2.1, 2.7]) { x.beginPath(); x.ellipse(o.shade.x, 13.2, w + Math.sin(now / 160) * 0.15, 0.4, 0, 0.2, Math.PI - 0.2); x.stroke(); } x.globalAlpha = 1; }
+  if (boss && o.shade) { // もぐって いる: 橋の 上にも 影・ひろがる 波・ふき上がる しぶき（よこ持ちは 海が 見えない）
+    const k = o.shade.k, X = o.shade.x + Math.sin(now / 240) * 0.1; x.fillStyle = '#050a1c';
+    for (const [Y, w, h, a] of [[y - 0.02, 2.2, 0.3, 0.72], [13.25, 2.9, 0.42, 0.6]]) { x.globalAlpha = a * k; x.beginPath(); x.ellipse(X, Y, w, h, 0, 0, TAU); x.fill(); }
+    x.strokeStyle = '#d6ecff'; x.lineWidth = 0.09; for (const Y of [y - 0.02, 13.2]) for (let i = 0; i < 2; i++) { const u = (now / 900 + i * 0.5) % 1; x.globalAlpha = k * (1 - u) * 0.95; x.beginPath(); x.ellipse(X, Y, 1.4 + u * 2, 0.2 + u * 0.22, 0, 0, TAU); x.stroke(); }
+    x.fillStyle = '#bfe0ff'; for (let i = 0; i < 8; i++) { const u = (now / 620 + i * 0.29) % 1; x.globalAlpha = k * (1 - u) * 0.9; x.beginPath(); x.arc(X + (rnd(i, 77) - 0.5) * 3.4, y - 0.1 - Math.sin(u * Math.PI * 0.8) * (0.7 + rnd(i, 78) * 0.9), 0.08 + rnd(i, 79) * 0.08, 0, 7); x.fill(); }
+    x.globalAlpha = 1;
+  }
   if (boss && o.mark) { const M = o.mark, z = 1.7 - 0.7 * M.k; x.fillStyle = lg(x, y - 5, y, [[0, 'rgba(255,60,40,0)'], [1, `rgba(255,60,40,${0.14 + 0.3 * M.k})`]]); x.fillRect(M.x - M.r, y - 5, M.r * 2, 5); x.fillStyle = `rgba(255,59,48,${0.35 + 0.35 * M.k})`; x.beginPath(); x.ellipse(M.x, y - 0.05, M.r, 0.3, 0, 0, TAU); x.fill(); x.strokeStyle = RED[1]; x.lineWidth = 0.1; x.stroke(); x.strokeStyle = '#fff'; x.beginPath(); x.ellipse(M.x, y - 0.05, M.r * z, 0.3 * z, 0, 0, TAU); x.stroke(); if (o.pose === 'wind') { bossSign(x, M.x, y - 4, false, Math.min(1, M.k * 3), now); if (s.pts.length > 1) words(x, `${o.i + 1}／${s.pts.length}`, M.x, y - 5.2, 0.5, '#ffd34d'); } }
   if (boss && o.band) { // なぎはらい: 橋の 上に 青い 帯と 矢印
     const q = o.band, k = 0.4 + 0.6 * q.k; x.globalAlpha = 0.14 + 0.2 * k; x.fillStyle = BLUE[0]; x.fillRect(s.a, y - q.h, s.b - s.a, q.h); x.globalAlpha = 0.95; x.strokeStyle = BLUE[1]; x.lineWidth = 0.1; x.beginPath(); for (let i = 0; i < 9; i++) { const X = s.a + (((i / 9 + (q.d * now) / 1900) % 1) + 1) % 1 * (s.b - s.a); x.moveTo(X - q.d * 0.3, y - q.h * 0.85); x.lineTo(X, y - q.h * 0.5); x.lineTo(X - q.d * 0.3, y - q.h * 0.15); } x.stroke(); x.globalAlpha = 1;

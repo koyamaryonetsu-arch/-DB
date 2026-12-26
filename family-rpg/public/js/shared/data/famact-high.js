@@ -33,7 +33,7 @@ export const WIND = { every: 7200, rise: 800, warn: 1000, blow: 1150, v: 8 };
 export const BOLT = { every: 3300, mark: 1450, hit: 240, r: 1.05, slot: 5.4, foe: 14 };
 
 // ★5 竜の 動き: every ひとまわり ／ warn 前ぶれ ／ かたむき tilt { on, v 鉄球の はやさ, at 転がり はじめる 時, r } ／ 急降下 dive { on, g 重さ（1/3 … 3ばい 高く とべる）, fall いちばん 速く 落ちても }
-export const SKY = { every: 11000, warn: 1300, tilt: { on: 6600, v: 6.9, at: [0, 1200, 2400], r: 0.55 }, dive: { on: 3600, g: 1 / 3, fall: 9 } };
+export const SKY = { every: 11000, warn: 1300, tilt: { on: 6900, v: 6.9, at: [0, 1200, 2400], r: 0.55 }, dive: { on: 3600, g: 1 / 3, fall: 9 } };
 
 // ───── ★5の ボス 黒翼の将 ガルザード ─────
 //   空: hover うつる → spear 槍を なげる（青）。はじき返す・技・（急降下で とび上がって）当てる → fall 落ちて 目を 回す

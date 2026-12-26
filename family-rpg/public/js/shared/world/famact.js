@@ -9,7 +9,7 @@
 //        ['S', x, y, 向き] 技 ／ ['H', 敵か 'B', 向き, 番号] 技が 当たった ／ ['B', はじき返したか] 防いだ ／ ['P', 敵か 'B', 向き, 番号] はじき返した ／ ['R'] もう一度（全員 たおれた 後）／ ['V', 2] 新しい 画面
 //        ['g', 旗] ／ ['i', ハート] ／ ['s'] はじめから 送って ／ ['q'] 外へ 出る
 //   サーバー → 画面 { t: 'fa', k: 'in', … }（はじめ・もどった 時）／ { t: 'fa', k: 's', n, p, f?, l?, v?, b?, e? }（0.1秒ごと）／ { t: 'fa', k: 'pong', c, n }
-import { SIDE_MAPS, SIDE_STARS, sideBoss, ARMS, armOf, foeHp, BOSS, HEARTS, HELP_HP, BOSS_UP, BOSS_REST, BOSS_REST_N, BOSS_CHAIN, RED, DOWN, LAST_MS, SNAP_MS, PEOPLE_V, FOES, BOMB, CRUM, ROCK, GOAL, levelOf } from '../data/famact.js';
+import { SIDE_MAPS, SIDE_STARS, sideBoss, ARMS, armOf, foeHp, BOSS, HEARTS, HELP_HP, BOSS_UP, BOSS_REST, BOSS_REST_N, BOSS_CHAIN, RED, CROWD, DOWN, LAST_MS, SNAP_MS, PEOPLE_V, FOES, BOMB, CRUM, ROCK, GOAL, levelOf } from '../data/famact.js';
 import { PH, patrolOf, foePos, bossDur, liftY, vineP, rockAt } from '../famact-phys.js';
 import { powerOf, moveOf, PARRY, WALL, STOP, CHEER, HEAL_AT } from '../data/famact-skills.js';
 import { jobSign } from '../data/job-signs.js';
@@ -34,7 +34,7 @@ function newSt(world, run, n) {
 const fresh = () => ({ f: new Set(), l: new Set(), v: new Set(), r: new Set(), b: false, e: [] });
 const foeSeg = (st, f, now) => { const [a, b] = patrolOf(st.L, f.x, f.y, f.kind, FOES[f.kind].move === 'stand' ? 1 : 4); return { t: now, x: f.x, y: f.y, d: FOES[f.kind].move === 'stand' ? -1 : (f.id % 2 ? 1 : -1), a, b, k: 0, q: r2(st.L.v * PEOPLE_V[Math.max(0, Math.min(4, st.n - 1))]) }; };
 function putFoe(st, f, now) {
-  st.foes.set(f.id, { id: f.id, kind: f.kind, hp: foeHp(f.kind, st.n), sh: FOES[f.kind].guard || 0, seg: foeSeg(st, f, now), seen: new Map() });
+  st.foes.set(f.id, { id: f.id, kind: f.kind, hp: foeHp(f.kind, st.n, st.L.star), sh: FOES[f.kind].guard || 0, seg: foeSeg(st, f, now), seen: new Map() });
   st.out.f.add(f.id);
 }
 function putFoes(st, now, fromX) {
@@ -119,7 +119,7 @@ function onEv(world, run, p, e, now) {
   switch (e[0]) {
     case 'a': if (up) out.push(['a', p.i, r2(num(e[1], 0, st.L.w)), r2(num(e[2], -10, 30)), e[3] < 0 ? -1 : 1]); break;
     case 'h': if (up || late(p, now)) strike(world, run, p, e[1], e[2] < 0 ? -1 : 1, Number(e[3]) || 0, now); break;
-    case 'o': if (up && now >= p.inv && now >= st.wall && !st.win) lose(st, p, now, Math.min(RED[run.star - 1], Number(e[1]) || 1)); break;
+    case 'o': if (up && now >= p.inv && now >= st.wall && !st.win) lose(st, p, now, Math.min(RED[run.star - 1] + CROWD(run.star, st.n), Number(e[1]) || 1)); break;
     case 'S': if (up && !st.win && !st.over && now - (p.cast || -1e9) > 4000) cast(world, run, p, e, now); break;
     case 'H': if (up || late(p, now)) skillHit(world, run, p, e[1], e[2] < 0 ? -1 : 1, Number(e[3]) || 0, now); break;
     case 'B': if (up) out.push(['B', p.i, e[1] ? 1 : 0]); break;
