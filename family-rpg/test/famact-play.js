@@ -151,7 +151,7 @@ export class SideBot {
   // 鉄球: とびこえる（気づかない ことも ある）
   balls(s, jump) {
     const b = s.b, H = s.sky; if (H?.h.k !== 'tilt') return false;
-    for (const o of ballsAt(H.z, H.h)) { const dx = b.x - o.x; if (dx * H.h.d < -0.3 || Math.abs(o.y - b.y) > 1.6) continue; const v = 7.4 - b.vx * H.h.d, time = Math.abs(dx) / Math.max(1, v), id = `${H.h.n}.${o.i}`; this.ballSee ||= new Map(); if (!this.ballSee.has(id)) this.ballSee.set(id, this.rng() < 0.3 + this.skill * 0.7 ? 0.25 + (this.rng() - 0.5) * (1 - this.skill) * 0.3 : 0); if (v > 1 && time < this.ballSee.get(id)) { jump(360); return b.ground; } }
+    for (const o of ballsAt(H.z, H.h)) { const dx = b.x - o.x; if (dx * H.h.d < -0.3 || Math.abs(o.y - b.y) > 1.6) continue; const v = 6.9 - b.vx * H.h.d, time = Math.abs(dx) / Math.max(1, v), id = `${H.h.n}.${o.i}`; this.ballSee ||= new Map(); if (!this.ballSee.has(id)) this.ballSee.set(id, this.rng() < 0.3 + this.skill * 0.7 ? 0.25 + (this.rng() - 0.5) * (1 - this.skill) * 0.3 : 0); if (v > 1 && time < this.ballSee.get(id)) { jump(360); return b.ground; } }
     return false;
   }
   wallAt(L, b) { for (let X = Math.floor(b.x + 0.4); X < b.x + 11; X++) if (cellAt(L, X, Math.floor(b.y - 0.5)) === 1 && b.y - this.wallTop(L, X, b) > 3.2) return X; return 0; }
