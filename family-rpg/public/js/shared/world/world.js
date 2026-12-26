@@ -154,6 +154,7 @@ import { stepC11d, tickC11d, c11dSnap, C11D_API } from './c11d-steps.js';
 import { bossHintCheck } from './boss-hints.js';
 // 第137回 T: 'self' を 軽く 送る（かわって いない 仲間は key だけ）
 import { packSelf, noteAll } from '../slim-self.js';
+import { rewardsAgain, rewardsSeen } from './fd-rewards.js';
 import { warpAskAgain, answerWarp, tickWarpAsks } from './warp-ask.js';
 import { endPrac, viewOf, dropFromRun, pracMenuNo } from './fd-practice.js'; // 家族ダンジョンの 練習
 import { applyCaps, realChar, realData } from './level-cap.js'; // 家族と 一緒の 時の レベルの 上限
@@ -371,6 +372,7 @@ export class GameWorld {
     for (const inv of invitesOf(t)) if (this.sessions.get(inv.sid)?.inWorld && this.parties.has(inv.partyId)) this.send(t, { t: 'invite', from: this.sessions.get(inv.sid).char.name, sid: inv.sid });
     bellAgain(this, t);
     warpAskAgain(this, t); // 「一緒に行く？」の 窓
+    rewardsAgain(this, t); // 家族ダンジョンの ごほうび（まだ 見て いない 時）
     if (p && p.members.length > 1) {
       for (const sid of p.members) if (sid !== t.id) this.send(this.sessions.get(sid), { t: 'toast', text: `${t.char.name}がもどってきた！` });
       this.sendParty(p);
@@ -462,6 +464,7 @@ export class GameWorld {
       case 'race16': return raceMsg16(this, s, msg);
       case 'fa': return onFa(this, s, msg);
       case 'rc': return onRace(this, s, msg);
+      case 'fdSeen': return rewardsSeen(this, s, msg);
       case 'touch': return this.onTouch(s, msg);
       case 'interact': return this.onInteract(s, msg);
       case 'ack': {
@@ -518,6 +521,7 @@ export class GameWorld {
     if (s.conn) s.conn.fdSide = msg.side === 1; // その 2つ目（横から見る 冒険）も 知って いる 画面
     if (s.conn) s.conn.sideLv = Number(msg.sideLv) || 3; // 横から見る 冒険の、★いくつまで 知って いる 画面か
     if (s.conn) s.conn.fdRace = msg.race === 1; // その 3つ目（レース）も
+    if (s.conn) s.conn.fdz = msg.fdz === 1; // 家族ダンジョンの ごほうびの 窓（client/fd-prize.js）
     if (s.conn) s.conn.warpAsk = msg.warpAsk === 1; // 「一緒に行く？」の 窓を 知って いる 画面（world/warp-ask.js）
     if (s.conn) s.conn.fdNight = msg.night >= 1, s.conn.fdStorm = msg.night >= 2; // おいかけっこの森の ★4（夜の遊園地）・★5（あらしの森）も
     if (s.conn) s.conn.maps = Number(msg.maps) || 0; // 画面が 知って いる 章（shared/screen-maps.js）
@@ -716,6 +720,7 @@ export class GameWorld {
       players: this.playerList(s), fly: !!s.flying,
     });
     for (const text of back) this.send(s, { t: 'toast', text });
+    rewardsAgain(this, s);
     this.broadcast({ t: 'joined', sid: s.id, name: c.name }, s);
     this.broadcast({ t: 'chars', chars: this.charList() });
     this.broadcastPlayers();

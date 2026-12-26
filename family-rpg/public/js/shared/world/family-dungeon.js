@@ -26,6 +26,7 @@ import { tellAll } from './party-hurt.js';
 import { screenOld, tellScreenOld } from '../screen-maps.js';
 import { FD_HOOKS, FD_GAMES } from '../data/story-fd.js';
 import { startPrac, endPrac, setLeave } from './fd-practice.js';
+import { noteReward, notePeople, tickRewards, endRewards, lastSheet } from './fd-rewards.js'; // だれが 何を 手に 入れたか
 import { ScriptRun } from './scripts.js';
 
 const SLOTS = 2;
@@ -82,7 +83,7 @@ export function startFdRun(world, list, id = 'chase', star = 1, prac = false) {
   tellAll(world, ok);
   return run;
 }
-function drop(world, run) { FD_GAMES[run.game]?.stop?.(world, run); world.fdRuns.delete(run.id); }
+function drop(world, run) { endRewards(world, run); FD_GAMES[run.game]?.stop?.(world, run); world.fdRuns.delete(run.id); }
 // その 人の 画面が、この 冒険を 知らないか（★4から … ★3までしか 知らない 画面の 人も）
 const oldFor = (run, m) => screenOld(m, run.game === 'chase' && run.star > 3 ? (run.star > 4 ? FD_MAPS_STORM : FD_MAPS_NIGHT)[0] : fdOf(run.game).map) || (run.game === 'side' && run.star > 3 && !!m.conn?.web && (m.conn.sideLv || 3) < run.star);
 function ready(world, run, m) {
@@ -143,7 +144,8 @@ export function tickFd(world, dt) {
     for (const m of ok) { const p = partyOf(world, m); if (isFdRunMap(m.map) && p?.leader === m.id && p.supports.length) world.send(m, { t: 'toast', text: '仲間たちは、広間で待っている' }); }
   }
   for (const r of [...(world.fdRuns?.values() || [])]) {
-    r.idle = fdInside(world, r).length ? 0 : r.idle + dt;
+    const inn = fdInside(world, r); tickRewards(world, r, inn, dt);
+    r.idle = inn.length ? 0 : r.idle + dt;
     if (r.idle > EMPTY_MS) drop(world, r);
   }
   // 地図に いるのに 冒険が ない 人（ふつうは おきない）: 広間へ
@@ -152,7 +154,8 @@ export function tickFd(world, dt) {
 
 // ───── 終わり（クリア）─────
 // クリアの 印を つける。返す: 新しく 開いた ★の 知らせ
-function clearOne(d, star, s) {
+function clearOne(d, star, s, run = null) {
+  if (run && clearedOf(s.char, d) < star) (run.first ||= new Set()).add(s.charId);
   const before = FD_LIST.filter((q) => q.ready).map((q) => openStar([s.char], q));
   markClear(s.char, d, star);
   fullHeal(s.char);
@@ -164,14 +167,20 @@ export function takeAndLeave(world, run, s, o) {
   leaveFd(world, s);
 }
 //   star・part … レースは 勝った 分（run.star は さいごまで 決まらない）
-function takeWon(world, run, s, { ms, best = true, star = run.star, part = run.part ?? 1 } = {}) {
-  const d = fdOf(run.game), news = clearOne(d, star, s), had = (run.paid ||= new Set()).has(s.charId);
-  if (best) markBest(s.char, d, star, ms);
+function takeWon(world, run, s, { ms, best = true, star = run.star, part = run.part ?? 1, recs = null } = {}) {
+  if (recs?.has(s.charId)) (run.rec ||= new Set()).add(s.charId);
+  const d = fdOf(run.game), news = clearOne(d, star, s, run), had = (run.paid ||= new Set()).has(s.charId);
+  if (best && markBest(s.char, d, star, ms)) (run.rec ||= new Set()).add(s.charId);
   if (!had) { run.paid.add(s.charId); prizeNow(world, run, s, star, part); }
   for (const t of news) world.send(s, { t: 'toast', text: t, ms: 5000 });
   world.markDirty();
 }
-function prizeNow(world, run, s, star, part) { const r = fdPrize(world, s, star, part, run.game); world.send(s, { t: 'toast', text: `クリア！${r.text}${r.look ? `\n見た目の装備「${r.look}」ももらった！` : ''}`, ms: 6000 }); }
+// 1人分を わたして、本人と 家族へ 知らせる（大きな 窓を 知らない 画面には 文で）
+export function prizeNow(world, run, s, star = run.star, part = run.part ?? 1, tail = false) {
+  run.rwStar = star;
+  const r = fdPrize(world, s, star, part, run.game);
+  if (!noteReward(world, run, s, r, FD_HOOKS.look) && r.text) world.send(s, { t: 'toast', text: `${tail ? '' : 'クリア！'}${r.text}${r.look ? `\n見た目の装備「${r.look}」ももらった！` : ''}${tail && r.big ? '\n（今日の大きいごほうび！）' : ''}`, ms: 6000 });
+}
 // 自分で「やめる」では なく 部屋から 出る 時（さそい・鐘・空の さそい・パーティーが 変わって 帰る。world.js の accept と placeSession）: もう 勝って いて、まだ もらって いない 宝箱の 中身を わたす
 //   勝ったか は ダンジョンごとの owed（{ ms, best, star, part } か null）。終わりの 部屋で まだ 開けて いない 人も 同じ。1回の 冒険で 1つ（run.paid・hall.got）
 export function fdSettle(world, s) {
@@ -198,12 +207,13 @@ export function endFd(world, run, { ms, own = null } = {}) {
   if (run.prac) { pracOver(world, run, `タイム　${timeText(Math.round(Math.max(0, ms ?? world.now() - run.t0) / 1000))}`); return; }
   const d = fdOf(run.game), list = fdInside(world, run), news = [];
   for (const s of list) {
-    for (const t of clearOne(d, run.star, s)) if (!news.includes(t)) news.push(t);
+    for (const t of clearOne(d, run.star, s, run)) if (!news.includes(t)) news.push(t);
   }
   world.markDirty();
   const T = Math.max(0, Math.round(ms ?? world.now() - run.t0));
   run.hall = { ph: 'cheer', t: 0, ms: T, news, boxes: Math.max(1, list.length), open: {}, got: new Set(run.paid || []), people: list.map((s) => ({ n: s.char.name, look: s.char.look, job: s.char.job, eq: FD_HOOKS.look(s.char) })) };
   run.hall.best = Object.fromEntries(list.map((s) => { const rec = own ? own.has(s.charId) : markBest(s.char, d, run.star, T); return [s.charId, [bestOf(s.char, d, run.star), rec ? 1 : 0]]; })); // [いちばん 速い 秒, 新記録]
+  notePeople(run, list, FD_HOOKS.look);
   FD_GAMES[run.game].stop?.(world, run);
   list.forEach((s, i) => {
     const R = HALL_ROOM;
@@ -214,28 +224,29 @@ export function endFd(world, run, { ms, own = null } = {}) {
 // 宝箱（1人 1つ）。大きい ごほうびは 1日 1回（c.quests.fdDay … さいごに もらった 日）
 export function fdPrize(world, s, star, part = 1, game = '') {
   if (s.prac) return { big: false, look: '', text: '' }; // 練習（ここへは 来ないが、念の ため）
-  const P = prizeOf(star, part), c = s.char, day = jstDay(world.now()), big = Number(c.quests?.fdDay) !== day, got = [];
-  const give = (id, n) => { addItem(c, id, n); got.push(`${ITEMS[id].name}${n > 1 ? `×${n}` : ''}`); };
+  const P = prizeOf(star, part), c = s.char, day = jstDay(world.now()), big = Number(c.quests?.fdDay) !== day, got = [], row = { g: 0, bg: big ? P.big.gold : 0, it: [] };
+  const give = (id, n, mark = '') => { row.it.push([id, n, mark]); addItem(c, id, n); got.push(`${ITEMS[id].name}${n > 1 ? `×${n}` : ''}`); };
   const gold = P.gold + (big ? P.big.gold : 0);
+  row.g = gold;
   c.gold = Math.min(9999999, (c.gold || 0) + gold);
   got.push(`${gold}G`);
   for (const [id, n] of P.mats) give(id, n);
   let look = '', title = '';
   const hat = game === 'chase' && FD_NIGHT_PRIZES[star]; // ★4の 初めての クリア（消えた・売った 時は、また もらえる。強くない）
-  if (hat && !ownsItem(c, hat) && !(c.stash?.items || []).some((e) => e?.id === hat)) { give(hat, 1); title = `\n称号「${FD_TITLES[star]}」も手に入れた！`; }
-  if (game === 'chase' && star > 4 && !(c.vehicles || []).includes(FD_STORM_RIDE)) { (c.vehicles ||= []).push(FD_STORM_RIDE); title += `\n乗り物「${VEHICLES[FD_STORM_RIDE].name}」が、仲間になった！`; } // ★5の 初めての クリア
+  if (hat && !ownsItem(c, hat) && !(c.stash?.items || []).some((e) => e?.id === hat)) { give(hat, 1, 'first'); row.ttl = FD_TITLES[star]; title = `\n称号「${FD_TITLES[star]}」も手に入れた！`; }
+  if (game === 'chase' && star > 4 && !(c.vehicles || []).includes(FD_STORM_RIDE)) { (c.vehicles ||= []).push(FD_STORM_RIDE); row.ride = FD_STORM_RIDE; title += `\n乗り物「${VEHICLES[FD_STORM_RIDE].name}」が、仲間になった！`; } // ★5の 初めての クリア
   if (big) {
-    give(...P.big.item);
+    give(...P.big.item, 'big');
     const bits = Number(c.quests?.fdLook) || 0, i = FD_LOOKS.findIndex((_, j) => !(bits & (1 << j))); // まだ ない 見た目装備を 1つ
     // もらった 記録が あるのに 持って いない 物（前の 版へ もどした 時に 消えた など）は、もう 一度 わたす。売っても 1つ 440G までで、大きい ごほうびの 時（1日 1回）だけなので 得に ならない
     const kept = (id) => ownsItem(c, id) || (c.stash?.items || []).some((e) => e?.id === id);
     FD_LOOKS.forEach((id, j) => { if (bits & (1 << j) && !kept(id)) give(id, 1); });
     c.quests = { ...(c.quests || {}), fdDay: day, ...(i >= 0 ? { fdLook: bits | (1 << i) } : {}) };
-    if (i >= 0) { addItem(c, FD_LOOKS[i], 1); look = ITEMS[FD_LOOKS[i]].name; }
+    if (i >= 0) { addItem(c, FD_LOOKS[i], 1); row.it.push([FD_LOOKS[i], 1, 'big']); look = ITEMS[FD_LOOKS[i]].name; }
   }
   world.sendSelf(s);
   world.markDirty();
-  return { big, look, text: `${got.join('・')}を手に入れた！${title}` };
+  return { big, look, row, text: `${got.join('・')}を手に入れた！${title}` };
 }
 
 // ───── 広間の 扉・鐘・出口の 話（data/story-fd.js）─────
@@ -369,6 +380,11 @@ export function fdCame(world, s) {
   if (s.map === FD_LOBBY) world.send(t, { t: 'toast', text: `${s.char.name}が来た！` });
   world.broadcastPlayers();
 }
+// 案内人の 話の あと: 前の「今回のごほうび」を もう 一度（知って いる 画面・もらった 事が ある 人だけ）
+FD_HOOKS.guide = async (run) => {
+  const w = run.world, s = run.init, all = lastSheet(w, s);
+  if (all) await run.runSteps([['choice', '前のごほうびを、もう一度見る？', ['見る', 'やめる'], [[['call', () => w.send(s, { t: 'fdPrize', k: 'all', all: { ...all, again: 1 } })]], []]]]);
+};
 // 門を 初めて 見つけた 時の 短い 案内（1人 1回。c.quests.fdSeen）
 function noteGate(world, s) {
   if (s.map !== FD_OUT.map || s.busy || s.flying || s.char.quests?.fdSeen || Math.hypot(s.x - FD_OUT.x, s.y - FD_OUT.y) > 7) return;

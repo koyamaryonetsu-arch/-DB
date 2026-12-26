@@ -10,6 +10,13 @@ import { FAMILY_DUNGEON_OPEN, fdOf, starsOf } from './family-dungeon.js';
 import { PART5_C16A_OPEN } from '../maps/c16a-flags.js';
 
 export const NEWS = [
+  // 家族ダンジョンの ごほうびの 見せ方（client/fd-prize.js）
+  ...(FAMILY_DUNGEON_OPEN ? [{
+      id: 'fd-prize',
+      date: '2026-12-26',
+      title: 'ごほうびが、見やすく',
+      text: '家族ダンジョンの宝箱を開けると、手に入れた物が絵つきで大きく出ます。家族が手に入れた物も分かります。\n全員が開け終わると、だれが何を手に入れたかの一覧が出ます。\n広間の案内人ポルカに話すと、もう一度見られます。',
+  }] : []),
   // 家族ダンジョンの 練習（1人でも。world/fd-practice.js）
   ...(FAMILY_DUNGEON_OPEN ? [{
       id: 'fd-practice',
