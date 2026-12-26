@@ -32,7 +32,7 @@ const CSS = `
 #famact .join{top:22%;left:50%;transform:translateX(-50%);padding:10px 18px;font-size:18px;background:rgba(255,140,40,.92);animation:famact-j .7s ease-in-out infinite alternate}
 @keyframes famact-j{to{transform:translateX(-50%) scale(1.07)}}
 #famact .ask{position:absolute;left:50%;top:40%;transform:translate(-50%,-50%);background:rgba(16,14,44,.94);border:3px solid #fff;border-radius:14px;padding:16px;text-align:center;pointer-events:auto;font-size:17px;width:min(300px,84%)}
-#famact .ask button{position:static;margin:12px 6px 0;padding:9px 16px;font-size:16px}
+#famact .ask button{position:static;margin:12px 6px 0;padding:9px 16px;font-size:16px}#famact .ask .pad-focus,#famact .gover button.sel{outline:3px solid #fff!important;outline-offset:-1px!important;box-shadow:0 0 0 5px #ff9d2e,0 0 18px 4px rgba(255,190,80,.9)!important}
 #famact [hidden]{display:none}
 body.famact-on #hud,body.famact-on #labels,body.famact-on #btn-run{display:none!important}
 ${BTN_CSS}${OVER_CSS}`;
@@ -85,14 +85,14 @@ export class SideGame {
     this.cv = el.querySelector('canvas'); this.x = this.cv.getContext('2d', { alpha: false });
     const on = (q, fn) => { const b = el.querySelector(q); for (const ev of ['touchstart', 'mousedown']) b.addEventListener(ev, (e) => { e.preventDefault(); fn(); }, { passive: false }); };
     this.btnJoin = el.querySelector('.join'); this.ask = el.querySelector('.ask');
-    on('.join', () => this.toLead()); on('.out', () => { this.askOut(); }); on('.no', () => { this.ask.hidden = true; }); on('.yes', () => { this.ask.hidden = true; this.ev(['q']); this.send(true); });
+    on('.join', () => this.toLead()); on('.out', () => { this.askOut(); }); on('.no', () => this.askEnd(0)); on('.yes', () => this.askEnd(1)); this.askB = [el.querySelector('.no'), el.querySelector('.yes')];
     this.btns = new SideButtons(el, (k) => { if (k === 's') this.sklQ = true; });
     this.over = new SideOver(el, (k) => { if (k === 'q') this.ev(['q']); else this.ev(['R']); this.send(true); });
     this.keys = new Set(); this.jumpQ = this.atkQ = this.sklQ = false;
     this.onDown = (e) => { if (e.code === 'KeyV' && !e.repeat) this.sklQ = true; this.keys.add(e.code); }; this.onUp = (e) => { this.keys.delete(e.code); }; this.onBlur = () => { this.keys.clear(); this.btns.off(); }; this.onSize = () => this.resize();
     addEventListener('keydown', this.onDown); addEventListener('keyup', this.onUp); addEventListener('blur', this.onBlur); addEventListener('resize', this.onSize);
     this.oldHot = this.game.input.hot;
-    this.game.input.hot = (a) => this.key(a);
+    this.game.input.hot = (a) => this.key(a); this.game.input.hotDirs = () => !this.ask.hidden || !!this.over?.on; // まどの 間だけ、十字キー・スティックも key へ
     words.font = getComputedStyle(document.body).fontFamily;
     this.game.field.heroes.wake();
     this.art = this.pre || new SideArt(this.game.field.heroes); this.pre = null;
@@ -101,11 +101,18 @@ export class SideGame {
   }
   askOut() { // 「外へ出る？」: 1人の 時は「家族は…」を 出さない
     this.ask.querySelector('small').hidden = [...(this.st?.ps.values() || [])].filter((o) => !o.away).length < 2;
-    this.ask.hidden = !this.ask.hidden;
+    this.ask.hidden = !this.ask.hidden; this.askI = 0; this.askMark(); this.lean();
+  }
+  // まどが 出た 時に もう たおして いた スティックは、はなす まで 数えない（右へ 走りながら 開いて、「外へ出る」が 選ばれない ように）
+  lean() { const p = this.game.input.pad, x = p?.dir?.x || 0, y = p?.dir?.y || 0, d = Math.abs(x) > Math.abs(y) ? (x > 0.5 ? 'right' : x < -0.5 ? 'left' : null) : y > 0.5 ? 'down' : y < -0.5 ? 'up' : null; if (p?.repeat && d) { p.repeat.dir = d; p.repeat.at = Infinity; } }
+  askMark() { const see = !this.game.input.touch || this.game.input.padTick; this.askB.forEach((b, i) => b.classList.toggle('pad-focus', see && i === this.askI)); }
+  askEnd(i) { this.ask.hidden = true; if (this.st) this.st.held = true; if (i) { this.ev(['q']); this.send(true); } } // held … 決めた 時の ボタンで、そのまま 攻撃しない
+  askKey(a) { // 左右・上下で 選ぶ・Aで 決める・B と START で 閉じる
+    if (a === 'left' || a === 'up' || a === 'right' || a === 'down') { this.askI = a === 'left' || a === 'up' ? 0 : 1; this.askMark(); this.snd('tick'); } else if (a === 'a') this.askEnd(this.askI); else if (a === 'b' || a === 'menu' || a === 'start') this.askEnd(0);
   }
   close() {
     removeEventListener('keydown', this.onDown); removeEventListener('keyup', this.onUp); removeEventListener('blur', this.onBlur); removeEventListener('resize', this.onSize);
-    this.game.input.hot = this.oldHot || null;
+    this.game.input.hot = this.oldHot || null; this.game.input.hotDirs = null;
     this.btns.close(); this.over.close(); this.el.remove(); this.art.close(); this.el = this.st = this.art = null; this.layers = null; this.chunks = null;
     document.body.classList.remove('famact-on');
     this.game.bgmTimer = 0; this.game.field.resize?.();
@@ -139,7 +146,8 @@ export class SideGame {
   // ───── そうさ（左右・攻撃 A/Z・ジャンプ B/X・防御 C・技 V。コントローラーは A・B・X・Y）─────
   key(a) {
     if (this.game.input.stack.length) return false; // まどが 出て いる
-    if (this.over?.on && this.ask.hidden) { this.over.key(a); return true; } // 「ゲームオーバー」の まど
+    if (!this.ask.hidden) { this.askKey(a); return true; } // 「外へ出る？」
+    if (this.over?.on) { this.over.key(a); return true; } // 「ゲームオーバー」の まど
     if (a === 'b' && this.game.input.padTick && this.pad(3) && !this.pad(1)) this.sklQ = true; else if (a === 'a') this.atkQ = true; else if (a === 'b' || a === 'up') { this.jumpQ = true; this.tapAt = performance.now(); } else if (a === 'menu' || a === 'start') this.askOut();
     return true;
   }
@@ -149,6 +157,7 @@ export class SideGame {
     const d = this.game.input.dir.x, k = this.keys;
     const i = { dx: Math.abs(d) > 0.28 ? Math.sign(d) : 0, jump: this.jumpQ, held: k.has('KeyX') || k.has('Escape') || k.has('Backspace') || k.has('ArrowUp') || k.has('KeyW') || this.btn('btn-b') || this.pad(1) || now - (this.tapAt || 0) < 70, atk: this.atkQ || k.has('KeyZ') || k.has('Enter') || k.has('Space') || this.btn('btn-a') || this.pad(0), guard: k.has('KeyC') || !!this.btns.on.g || this.pad(2) || this.pad(5), skill: this.sklQ };
     this.jumpQ = this.atkQ = this.sklQ = false;
+    if (!this.ask.hidden) return { dx: 0, jump: false, held: false, atk: false, guard: false, skill: false }; // まどの 間は 動かない（家族の 遊びは 止まらない）
     return i;
   }
 
@@ -554,7 +563,7 @@ export class SideGame {
   // ゲームオーバーの まど（ゆっくり 見せた 後）
   overTick(now) {
     const s = this.st; if (!s.over || this.over?.on || now - s.lastAt < LAST_SLOW + 250 || s.ph === 'win') return;
-    this.over?.show({ ...s.over, boss: sideBoss(s.star), name: s.ps.get(s.over.i)?.name || '', solo: [...s.ps.values()].filter((o) => !o.away).length < 2, pc: !this.game.input.touch }); this.ask.hidden = true; this.game.audio.play?.(null); s.bgm = null; this.snd('over');
+    if (!this.over?.on) this.lean(); this.over?.show({ ...s.over, boss: sideBoss(s.star), name: s.ps.get(s.over.i)?.name || '', solo: [...s.ps.values()].filter((o) => !o.away).length < 2, pc: !this.game.input.touch }); this.ask.hidden = true; this.game.audio.play?.(null); s.bgm = null; this.snd('over');
   }
   // 光の玉: 家族の 近くへ ふわふわ ついて 行く
   orb(dt) {

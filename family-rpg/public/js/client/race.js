@@ -37,11 +37,11 @@ export class RaceGame {
     this.keys = new Set(); this.skillQ = false; this.prevAt = 0;
     this.on = [['keydown', (e) => this.keys.add(e.code)], ['keyup', (e) => this.keys.delete(e.code)], ['blur', () => { this.keys.clear(); this.hud.off(); }], ['resize', () => this.view.fit()]];
     for (const [k, f] of this.on) addEventListener(k, f);
-    this.oldHot = this.game.input.hot; this.game.input.hot = (a) => this.key(a); this.askAt = performance.now();
+    this.oldHot = this.game.input.hot; this.game.input.hot = (a) => this.key(a); this.game.input.hotDirs = () => !!this.ui?.navs(); this.askAt = performance.now();
   }
   close() {
     for (const [k, f] of this.on || []) removeEventListener(k, f);
-    this.game.input.hot = this.oldHot || null; this.view.close(); this.hud.close(); this.ui.close(); this.el.remove(); this.el = this.st = null;
+    this.game.input.hot = this.oldHot || null; this.game.input.hotDirs = null; this.view.close(); this.hud.close(); this.ui.close(); this.el.remove(); this.el = this.st = null;
     document.body.classList.remove('race-on'); this.game.bgmTimer = 0; this.game.field.resize?.();
   }
 
@@ -54,7 +54,8 @@ export class RaceGame {
   }
   pad() { return navigator.getGamepads ? [...navigator.getGamepads()].find((p) => p?.connected) : null; }
   read() {
-    const k = this.keys, d = this.game.input.dir?.x || 0, h = this.hud.on, g = this.pad(), b = (i) => !!g?.buttons[i]?.pressed;
+    if (!this.ui.askBox.hidden) { const h = this.hud.on; this.skillQ = false; return { x: (h.R ? 1 : 0) - (h.L ? 1 : 0), brake: !!h.B, skill: !!h.S }; } // 「帰る？」を えらんで いる 間、キーと コントローラーでは 曲がらない
+    const k = this.keys, d = this.game.input.dir?.x || 0, h = this.hud.on, g = this.pad(), b = (i) => !!g?.buttons[i]?.pressed; if (g && (g.buttons.some((q) => q?.pressed) || Math.abs(g.axes[0]) > 0.4)) this.padUse = true; // 画面の ボタンを しまう（さわると また 出る）
     const x = cl((k.has('ArrowRight') || k.has('KeyD') || h.R || b(15) ? 1 : 0) - (k.has('ArrowLeft') || k.has('KeyA') || h.L || b(14) ? 1 : 0) || (Math.abs(d) > 0.25 ? cl(d * 1.2, -1, 1) : 0), -1, 1);
     const i = { x, brake: k.has('KeyX') || k.has('ArrowDown') || k.has('KeyS') || k.has('ShiftLeft') || h.B || b(1) || b(6), skill: this.skillQ || h.S || k.has('KeyZ') || k.has('Space') || k.has('Enter') || b(0) || b(7) };
     this.skillQ = false; return i;
