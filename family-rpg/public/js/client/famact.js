@@ -708,6 +708,7 @@ export class SideGame {
     for (const q of L.springs) if (near(q.x0)) l.push([q.x0 + 1, q.y, 2.6]);
     for (const r of L.rocks) { const q = s.rocks.get(r.id); if (near(q.xx ?? q.x)) l.push([(q.xx ?? q.x) + 1.5, r.y - 1.5, 3]); }
     for (const m of L.moves) if (near(m.x0)) { const q = moverAt(m, this.srv()); l.push([q.x + 1.5, q.y, 2.4]); }
+    if (s.star === 3) for (const f of s.foes.values()) if (!f.dead && near(f.seg.x)) { const p = foePos(f.kind, f.seg, this.srv()); l.push([p.x, p.y - 0.8, 2.3]); } // ★3の 敵は、暗い 所でも 形が 見える
     for (const [, o] of bombs) l.push([o.x, o.y, o.st === 'burst' ? 4 : 1.6]);
     for (const q of s.shots) l.push([q.x + (q.d * q.A.fly.v * (now - q.t)) / 1000, q.y, 2]);
     this.dim = darkness(this.dim, x, T, cx, cy, vw, vh, l, L, now);
@@ -752,7 +753,9 @@ export class SideGame {
     if (K.move === 'fly') { if (f.floor === undefined || f.fx !== Math.floor(X)) { f.fx = Math.floor(X); f.floor = Math.floor(f.seg.y); while (f.floor < SIDE_H && !cellAt(this.st.L, Math.floor(X), f.floor)) f.floor++; } if (f.floor < SIDE_H) shadow(x, X, f.floor - 0.02, 0.42); } else shadow(x, X, f.seg.y - 0.02, 0.5);
     if (!c) return;
     const hop = K.move === 'walk' && !p.kb && !f.seg.z ? Math.abs(Math.sin(p.step * 4.2)) : 0, air = p.air || 0, sq = air < 0 ? Math.max(0, -air - 0.45) * 0.5 : air > 0 && air < 1 ? -0.14 * Math.sin(air * Math.PI) : 0, throwU = f.seg.p ? (t - f.seg.t) / 900 : 9; // はねる 前に しゃがむ・なげる 前に のけぞる
-    putMon(x, c, X + (hitU < 0.4 ? Math.sin(now / 9) * 0.08 : 0), Y - hop * 0.13, p.d, { rot: K.move === 'walk' ? Math.sin(p.step * 4.2) * 0.07 : 0, sx: 1 + sq, sy: (1 + hop * 0.05) * (1 - sq), ...(K.move === 'stand' ? { rot: throwU < 1 ? -0.22 * throwU * p.d : throwU < 1.25 ? 0.25 * p.d : 0 } : f.seg.z ? { rot: Math.sin(now / 130) * 0.12 } : null), white: hitU < 0.42 ? this.art.white(c) : null });
+    const pose = { rot: K.move === 'walk' ? Math.sin(p.step * 4.2) * 0.07 : 0, sx: 1 + sq, sy: (1 + hop * 0.05) * (1 - sq), ...(K.move === 'stand' ? { rot: throwU < 1 ? -0.22 * throwU * p.d : throwU < 1.25 ? 0.25 * p.d : 0 } : f.seg.z ? { rot: Math.sin(now / 130) * 0.12 } : null) };
+    if (this.st.star === 3 && hitU >= 0.42) putMon(x, this.art.rim(c), X, Y - hop * 0.13, p.d, pose);
+    putMon(x, c, X + (hitU < 0.4 ? Math.sin(now / 9) * 0.08 : 0), Y - hop * 0.13, p.d, { ...pose, white: hitU < 0.42 ? this.art.white(c) : null });
     if (f.seg.z) dizzy(x, X, Y - K.tall - 0.05, now); else if (K.guard) guardArc(x, X, Y - 1, p.d, (now - (f.ward || 0)) / 260);
   }
   drawBoss(x, t, now) {

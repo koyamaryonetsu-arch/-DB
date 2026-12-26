@@ -2,6 +2,7 @@
 //   ならんで 喜ぶ（家族の 大きな 絵 … client/fd-view.js）→ 宝箱（1人 1つ）→ 下の とびらから 町へ
 import { addScenes } from './qv-scenes.js';
 import { FD_HALLS, FD_LOBBY, FD_BOSS, fdOf, starMark, timeText } from '../data/family-dungeon.js';
+import { hallBoss } from '../data/famact-dark.js';
 import { HALL_ROOM } from '../maps/family-dungeon.js';
 import { fdRunOf, fdPrize } from './family-dungeon.js';
 
@@ -11,6 +12,8 @@ const at = ([x, y]) => ({ x: HALL_ROOM.x + x, y: HALL_ROOM.y + y });
 export const clock = (ms) => timeText(Math.max(0, Math.round(ms / 1000)));
 const boxes = (h) => { const q = at(HALL_ROOM.chest); return Array.from({ length: h.boxes }, (_, i) => ({ i, x: q.x + (i - (h.boxes - 1) / 2) * 1.6, y: q.y })); };
 const run = (g) => fdRunOf(g.k.world, g.os);
+const looks = (r) => (r?.game === 'side' && hallBoss(r.star)) || null; // 竜のとりで: ★ごとの 主
+const hallMon = (g, q) => { const r = run(g), l = looks(r), o = { s: `mon:${fdOf(r?.game)?.art || FD_BOSS}`, x: q.x + 5.2, y: q.y + 2, d: 'left', k: 1.25 }; return l ? l.map(([, , dx], i) => ({ ...o, id: `boss${r.star}${i ? 'b' : ''}`, x: o.x + dx, y: o.y - i * 0.8, k: 1 })) : [{ ...o, id: 'boss' }]; };
 const D = {
   perHud: true, low: true, // low … 横長の 画面では 帯を 下に（qv-scene-view.js）
   want: (c, os) => FD_HALLS.includes(os.map),
@@ -38,14 +41,14 @@ const D = {
     k.world.send(s, { t: 'toast', text: `${r.text}${r.look ? `\n見た目の装備「${r.look}」ももらった！` : ''}${r.big ? '\n（今日の大きいごほうび！）' : ''}`, ms: 6000 });
     return true;
   },
-  objs(g) { const q = at(HALL_ROOM.row); return [...boxes(g.st).map((b) => ({ id: `b${b.i}`, s: g.st.open[b.i] ? 'fd_box_open' : 'fd_box', x: b.x, y: b.y })), { id: 'boss', s: `mon:${fdOf(run(g)?.game)?.art || FD_BOSS}`, x: q.x + 5.2, y: q.y + 2, d: 'left', k: 1.25 }]; },
+  objs(g) { const q = at(HALL_ROOM.row); return [...boxes(g.st).map((b) => ({ id: `b${b.i}`, s: g.st.open[b.i] ? 'fd_box_open' : 'fd_box', x: b.x, y: b.y })), ...hallMon(g, q)]; },
   block: (g) => boxes(g.st).map((b) => [Math.floor(b.x), Math.floor(b.y)]),
   hud(g, k, s) {
     const h = g.st;
     return { t: 'クリア！', n: clock(h.ms), s: h.ph === 'cheer' ? '' : s && h.got.has(s.charId) ? '下のとびらから、帰れるよ' : '宝箱を、1人1つ開けよう！' };
   },
   // 家族の 絵（画面いっぱい。だれが 見ても 同じ。bt … 人ごとの いちばん 速い タイム { charId: [文, 新記録] }）
-  photo: (g) => { const r = run(g), d = fdOf(r?.game); return g.st.ph === 'cheer' && d ? { id: r.id, name: d.name, star: starMark(r.star), time: clock(g.st.ms), art: d.art, p: g.st.people, bt: Object.fromEntries(Object.entries(g.st.best || {}).filter(([, b]) => b[0]).map(([id, [sec, rec]]) => [id, [timeText(sec), rec]])) } : null; },
+  photo: (g) => { const r = run(g), d = fdOf(r?.game); return g.st.ph === 'cheer' && d ? { id: r.id, name: d.name, star: starMark(r.star), time: clock(g.st.ms), art: d.art, ...(looks(r) ? { arts: looks(r).map(([a]) => a) } : null), p: g.st.people, bt: Object.fromEntries(Object.entries(g.st.best || {}).filter(([, b]) => b[0]).map(([id, [sec, rec]]) => [id, [timeText(sec), rec]])) } : null; },
 };
 // 門の 広間: だれかが 扉の 前で ★を 選んで いる 間、ほかの 家族の 帯に（歩くのは 止めない）
 addScenes({ [FD_LOBBY]: {

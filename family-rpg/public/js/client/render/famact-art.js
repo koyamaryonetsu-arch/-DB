@@ -45,6 +45,11 @@ export class SideArt {
     });
     return f ? this.m.get(`m|${id}|0`) || null : null;
   }
+  // 暗い 場面（★3）で 敵の ふちに 細く 入る 光: 絵の うしろに 重ねる 1まい（絵ごとに 1回だけ 作る）
+  rim(c, col = '#ffc09a') {
+    if (!c.rim) { const p = Math.max(1, Math.round(this.k * 0.045)), v = document.createElement('canvas'); v.width = c.cv.width + p * 2; v.height = c.cv.height + p * 2; const x = v.getContext('2d'); for (let i = 0; i < 8; i++) x.drawImage(c.cv, p + Math.round(Math.cos(i * 0.785) * p), p + Math.round(Math.sin(i * 0.785) * p)); x.globalCompositeOperation = 'source-in'; x.fillStyle = col; x.fillRect(0, 0, v.width, v.height); const z = c.w / c.cv.width; c.rim = { ...c, cv: v, w: v.width * z, h: v.height * z, foot: c.foot + p * z, rim: null, white: null }; }
+    return c.rim;
+  }
   // まっ白な 影絵（当たった 時に 光る）
   white(c) {
     if (!c.white) { const v = document.createElement('canvas'); v.width = c.cv.width; v.height = c.cv.height; const x = v.getContext('2d'); x.drawImage(c.cv, 0, 0); x.globalCompositeOperation = 'source-atop'; x.fillStyle = '#fff'; x.fillRect(0, 0, v.width, v.height); c.white = v; }

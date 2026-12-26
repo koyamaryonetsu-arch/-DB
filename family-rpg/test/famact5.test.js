@@ -79,6 +79,21 @@ test('元気な 家族の 回線が 切れて いる 間: のこりが 倒れて
     assert.deepEqual(see, [kind === 'cut' ? DOWN[star - 1] / 1000 : 'over'], `${kind} ★${star}`);
   }
 });
+test('切れては もどる くり返し: 切れて いた 時間の 合計が 90秒を こえたら、もう 待たない。1回目が 短ければ、2回目も 今までどおり 待つ', async () => {
+  for (const [first, end] of [[58, 'over'], [15, DOWN[3] / 1000]]) {
+    const see = [], on1 = 120 + first * 60, off2 = on1 + 300, at = off2 + 30 * 60; let t0 = 0;
+    await playSide({ n: 2, star: 4, seed: 4, again: false, skill: 0.7, maxMin: 3.5, on: (k, p) => {
+      if (!k) for (const q of p.ps) q.g.read = () => ({ dx: 0 });
+      const st = p.run.st, a = st && [...st.ps.values()][0];
+      if (k === 120 || k === off2) p.ps[1].off = true; if (k === on1) p.ps[1].off = false;
+      if (k === off2 - 1) assert.ok([...st.ps.values()][1].hp > 0 && p.ps[1].g.st, 'もどって いる');
+      if (k === at) { a.hp = 1; a.inv = 0; const g = p.ps[0].g; g.st.hp = 1; g.st.inv = 0; g.hurt(performance.now(), -1); }
+      if (k > at) { if (st.over) { see.push('over'); return false; } if (a.down) t0 = k; else if (t0) { see.push(Math.round((t0 - at) / 60)); return false; } }
+      return true;
+    } });
+    assert.deepEqual(see, [end], `1回目 ${first}秒`);
+  }
+});
 test('本当に 回線を 切る（さそった 側・さそわれた 側）: のこった 人は とりでに のこり、倒れても 続く。もどれば いっしょに 続き', async () => {
   for (const who of [0, 1]) {
     let ok = false;

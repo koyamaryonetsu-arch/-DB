@@ -19,6 +19,10 @@ const CSS = `
 .fd-photo .fp-p:nth-child(3n) canvas { animation-delay: -0.46s; }
 .fd-photo .fp-row.back canvas { animation-delay: -0.6s; }
 .fd-photo .fp-boss { position: absolute; right: 0; bottom: 34%; width: 27%; transform: rotate(-8deg); z-index: 1; }
+.fd-photo .fp-boss.side { width: 42%; bottom: 46%; right: 1%; z-index: 0; transform: none; }
+.fd-photo .fp-boss.side_kairyu { width: 62%; bottom: 45%; right: -3%; -webkit-mask: linear-gradient(#000 84%, transparent 97%); mask: linear-gradient(#000 84%, transparent 97%); }
+.fd-photo .fp-boss.side_shou { width: 38%; bottom: 49%; }
+.fd-photo .fp-boss.big { right: auto; left: -4%; width: 50%; bottom: 40%; transform: scaleX(-1); }
 .fd-photo.many .fp-card { aspect-ratio: 0.76; }
 .fd-photo.many .fp-row.back { bottom: 45%; z-index: 1; }
 .fd-photo.many .fp-row.two .fp-p { margin: 0 4%; }
@@ -27,6 +31,9 @@ const CSS = `
 .fd-photo.many .fp-row:not(.two) { bottom: 7%; }
 .fd-photo.many .fp-title { top: 6%; }
 .fd-photo.many .fp-boss { width: 23%; bottom: 47%; }
+.fd-photo.many .fp-boss.side { width: 44%; bottom: 66%; }
+.fd-photo.many .fp-boss.side_kairyu { width: 62%; }
+.fd-photo.many .fp-boss.big { width: 54%; bottom: 62%; }
 .fd-photo .fp-boss canvas { width: 100%; height: auto; }
 .fd-photo .fp-name { margin-top: 4%; padding: 0 0.5em; border-radius: 1em; background: #fff; color: #4a3520; font-size: clamp(11px, 3.4vmin, 18px); font-weight: bold; white-space: nowrap; }
 .fd-photo .fp-foot { flex: none; display: flex; align-items: center; justify-content: space-between; gap: 0.6em; padding: 2.2% 1.5% 0; color: #4a3520; font-weight: bold; font-size: clamp(13px, 4vmin, 22px); }
@@ -64,8 +71,8 @@ export function noteFdPhoto(f, ph) {
   const best = ph.bt?.[f.game.me?.id]; // 自分の いちばん 速い タイム（ない 時は 何も 出さない）
   const n = ph.p.length, back = backRow(n, innerWidth, innerHeight), wide = back ? 28 : Math.min(30, 80 / n), slots = [];
   const people = ph.p.map((p) => { const s = slot(p); slots.push(s); return el('div', { class: 'fp-p', style: { width: `${wide}%` } }, s, el('div', { class: 'fp-name', text: p.n })); });
-  const boss = slot({ mon: ph.art }); slots.push(boss);
-  const pic = el('div', { class: 'fp-pic' }, el('div', { class: 'fp-sun' }), el('div', { html: flags() }), el('div', { class: 'fp-boss' }, boss),
+  const boss = slot({ mon: ph.arts?.[0] || ph.art }), big = ph.arts?.[1] && slot({ mon: ph.arts[1] }); slots.push(boss); // arts … 竜のとりでの ★ごとの 主（2つ目は うしろの 巨竜）
+  const pic = el('div', { class: 'fp-pic' }, el('div', { class: 'fp-sun' }), el('div', { html: flags() }), ...(big ? [el('div', { class: 'fp-boss side big' }, big)] : []), el('div', { class: `fp-boss${ph.arts ? ` side ${ph.arts[0]}` : ''}` }, boss),
     ...Array.from({ length: 34 }, (_, i) => el('i', { class: 'fp-c', style: { left: `${(i * 37) % 100}%`, background: COLORS[i % 6], animationDuration: `${2.6 + (i * 7 % 10) / 5}s`, animationDelay: `${-(i * 13 % 30) / 10}s` } })),
     ...(back ? [el('div', { class: 'fp-row back two' }, ...people.slice(0, back))] : []), el('div', { class: `fp-row${n - back === 2 ? ' two' : ''}` }, ...people.slice(back)), el('div', { class: 'fp-title', text: 'クリア！' }));
   const box = el('div', { class: `fd-photo${back ? ' many' : n > 3 ? ' tight' : ''}` }, el('div', { class: 'fp-card' }, pic, el('div', { class: 'fp-foot' }, el('span', {}, ph.name, el('b', { text: ph.star })), el('span', { class: 'fp-tm' }, ph.time, best ? el('small', best[1] ? { class: 'rec', text: '新記録！' } : { text: `ベストタイム ${best[0]}` }) : null))));

@@ -5,7 +5,7 @@
 //     入りきらない しゅぞくは これまでの 絵に きめる（第139回 V10: 14MB で すてては かき直す くり返し → 絵が 行ったり来たり・うらが 休まない、を 直した）
 //   ・かお・図鑑: フィールドとは べつの 場所（図鑑を いくら めくっても フィールドの 絵は のこる）。たのんだ じゅんばんの 先頭に 入る（PRI）
 //   ・おそい きかい（絵を 4 に した・戦いで 重かった）では 出さない
-import { MON_FINE, monBox, IDLE, F, FRAMES, paintMon } from './mon-fine.js';
+import { MON_FINE, sideFine, monBox, IDLE, F, FRAMES, paintMon } from './mon-fine.js';
 import { makeCanvas, flipCanvas } from './pixel.js';
 import { CanvasLru } from './rider.js';
 import { MONSTER_ART } from './monsters.js';
@@ -34,6 +34,8 @@ const has = (a) => Object.hasOwn(MON_FINE, a) && !MON_FINE_OFF.has(a);
 const memo = new Map();
 // 地図に 立つ ボスの 名前（render/monsters.js の bigNpcCanvas）→ 絵・色がえ。shut … 目を とじた 絵だけ（ねむって いる）
 const STAND = { treant: ['dark_treant'], squid_boss: ['giant_squid'], storm_general: ['storm_general'], treant_calm: ['dark_treant', { hue: 60, sat: 1.3, light: 1.15 }], goldoon_sleep: ['goldoon', { sat: 0.3, light: 0.8 }, true] };
+// 横から見る 冒険の 主（広間・家族の 絵だけ。data/famact-dark.js の hallBoss）。巨竜 … 竜の 絵を 黒い 赤に
+const SIDE = { side_gaodon2: ['side_gaodon2'], side_gaodon3: ['side_gaodon3'], side_kairyu: ['side_kairyu'], side_shou: ['side_shou'], side_kyoryu: ['great_dragon', { hueTo: 345, sat: 0.9, light: 0.62 }] };
 export const standKind = (kind) => (Object.hasOwn(STAND, kind) ? kind : null);
 export const standShut = (kind) => !!STAND[kind]?.[2];
 // これまでの 絵の 色ちがい（第3部の 章の 絵: { ...ART.ice_bat, tint } など）: 親に こまかい 絵が あれば、おなじ 色がえ・大きさで つかう
@@ -49,6 +51,7 @@ export function fineOf(sp) {
   let o = memo.get(sp);
   if (o) return o;
   if (Object.hasOwn(STAND, sp)) { const [art, tint = null] = STAND[sp]; if (!has(art)) return null; o = { art, tint, k: 1 }; o.key = art + (tint ? JSON.stringify(tint) : ''); memo.set(sp, o); return o; }
+  if (Object.hasOwn(SIDE, sp)) { const [art, tint = null] = SIDE[sp]; o = { art, tint, k: 1, key: art + (tint ? JSON.stringify(tint) : '') }; memo.set(sp, o); return o; }
   const m = MONSTERS[sp] || MONSTERS_JQ[sp];
   if (MON_FINE_OFF.has(sp)) return null;
   if (has(sp)) o = { art: sp, tint: null, k: 1 };
@@ -261,7 +264,7 @@ export class MonCache {
   // ───── ちいさい 絵 ─────
   // lim … いちばん 長い 辺（ドット）。monsterCanvas の small と おなじ 大きさに。scale … ボスの すがた（そのままの 大きさの ばい）
   dims(o, lim, scale) {
-    const A = MON_FINE[o.art], B = monBox(o.art), [px] = A.pad || [0, 0], [w, h] = A.size;
+    const A = sideFine(o.art), B = monBox(o.art), [px] = A.pad || [0, 0], [w, h] = A.size;
     const k = scale || Math.min(1, lim / Math.max(w, h) / o.k) * o.k;
     const W = Math.min(B.w, Math.round((w + 2 + px * 2) * k * 8)), H = Math.round(W * B.h / B.w);
     return { W, H, res: W / ((w + 2 + px * 2) * k), sw: (w + 2) * k }; // sw … かげの はば
