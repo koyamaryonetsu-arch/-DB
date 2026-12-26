@@ -154,7 +154,7 @@ const D = {
   line(g, k, s) {
     const st = g.st;
     if (st.fresh) return { t: FD_ROOMS[st.room].t, s: FD_ROOMS[st.room].s };
-    if (st.ph === 'over') return { t: '全滅…', s: '広間へもどる' };
+    if (st.ph === 'over') return { t: 'ハートがなくなった…', s: '広間へもどる' };
     if (st.ku && st.ph === 'chase') return { ...KURO.hud(g, k, s), ...(s && st.diz?.[s.id] > 0 ? { z: 1 } : {}) };
     if (st.ph === 'play') return { t: FD_ROOMS[st.room].t, ...GAMES[st.room].hud(g, k, s), ...(s && st.diz?.[s.id] > 0 ? { z: 1 } : {}) }; // z … 目を 回して いて 歩けない
     if (st.ph === 'chase') {

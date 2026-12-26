@@ -31,8 +31,8 @@ const eyeHole = (H, S, x, y, w, h, tilt, col = '#ff3a2a', big = 1) => {
 // ═════ 夜回りの鬼 ═════
 function yoru(k = '') {
   return (cv, S) => {
-    const run = k === 'run', tir = k === 'tired', K = stand(cv, S, { go: 12 }), t = S.t * TAU, w = S.sway, st = S.idle && run ? Math.sin(t) : 0;
-    const by = (run ? -Math.abs(st) * 4 + 5 : tir ? 9 : 0) - S.breath * 1.1 + S.wind * 4 + S.down * 14, lean = (run ? -0.2 : -0.05) - S.hit * 0.16 + S.wind * 0.1, B = K.sub(0, by, lean);
+    const run = k === 'run', tir = k === 'tired', K = stand(cv, S, { go: run ? 0 : 4 }), t = S.t * TAU, w = S.sway, st = S.idle && run ? Math.sin(t) : 0;
+    const by = (run ? -Math.abs(st) * 4 + 5 : tir ? 9 : 0) - S.breath * 1.1 + S.wind * 4 + S.down * 14, lean = (run ? -0.2 : -0.05) - S.hit * 0.16 + S.wind * 0.1, B = K.sub(run ? 4 + S.hit * 8 : S.hit * 3, by, lean);
     // うしろの 腕
     { const h = run ? [4 + st * 6, -44] : [36 + w * 2, -31]; B.tube([[14, -82], [run ? 34 : 38, -56], h], [6, 4.8, 4], SKIND, { root: true }); hand(B, h[0], h[1], (run ? 1.0 : 0.1) - lean, 0.9, SKIND); B.poly([[6, -90], [22, -88], [34, -66], [36, -52, 1], [29, -56, 1], [27, -46, 1], [20, -54, 1], [16, -46, 1], [10, -60]], ROBED, {}, 3); }
     // 足（すその かげから）
@@ -46,7 +46,7 @@ function yoru(k = '') {
     for (let i = 0; i < 7; i++) { const q = i / 6; B.ball(-17 + q * 34, -52 + Math.sin(q * 3.14) * 9 + w, 3.2, 2.4, HORN, { cast: false, ol: 'soft' }); }
     { const L = B.sub(1, -42 + w, w * 0.08); L.ball(0, 4, 4.6, 5.2, GOLD, { cast: false }); L.dot(0, 6.6, 1.3, 1.8, LINE); } // 鈴（近づく 音）
     // 前の 腕（長い。地面に とどく）
-    { const h = tir ? [-36, -30] : run ? [-50, -74 + st * 7] : [-39 - S.hit * 14 + w, -33 - S.hit * 30 - S.wind * 22]; B.tube([[-15, -82], [run ? -38 : -36, run ? -60 : -52 - S.wind * 14], h], [6.6, 5.2, 4.4], SKIN, { root: true }); hand(B, h[0], h[1], (run ? 1.35 : 0.12 + S.hit * 1) - lean, 1.06, SKIN, run ? 1.3 : 1); B.poly([[-6, -86], [-22, -84], [-36, -66], [-41, -50, 1], [-33, -55, 1], [-29, -43, 1], [-23, -54, 1], [-17, -46, 1], [-11, -62]], ROBE, {}, 3); }
+    { const h = tir ? [-36, -30] : run ? [-50, -74 + st * 7] : [-39 - S.hit * 9 + w, -33 - S.hit * 30 - S.wind * 22]; B.tube([[-15, -82], [run ? -38 : -36, run ? -60 : -52 - S.wind * 14], h], [6.6, 5.2, 4.4], SKIN, { root: true }); hand(B, h[0], h[1], (run ? 1.35 : 0.12 + S.hit * 1) - lean, 1.06, SKIN, run ? 1.3 : 1); B.poly([[-6, -86], [-22, -84], [-36, -66], [-41, -50, 1], [-33, -55, 1], [-29, -43, 1], [-23, -54, 1], [-17, -46, 1], [-11, -62]], ROBE, {}, 3); }
     // 頭
     const H = B.sub(-13, -102 + (tir ? 7 : 0), (run ? 0.22 : 0.05) + w * 0.03 + (tir ? -0.24 : 0) + S.hit * -0.1, 1.04), op = run ? 0.75 + Math.abs(st) * 0.25 : tir ? 0.45 : 0.22 + S.open * 0.7;
     for (const [x, a, s] of [[13, 0.42, 1], [-9, -0.34, -1]]) { const T = H.sub(x, -17, a); const hn = T.poly([[-5.4, 4], [-4.6, -12], [-1 + s * 2, -27], [s * 9, -42, 1], [3.6 + s * 2, -24], [5, -10], [5.6, 4]], HORN, {}, 4); for (const y of [-5, -13, -21]) T.crease([[-6, y], [0, y + 2], [6, y - 1]], 0.9, -0.42, [hn]); }
@@ -64,8 +64,8 @@ function yoru(k = '') {
 // ═════ クロマク ═════
 function kuro(k = '') {
   return (cv, S) => {
-    const run = k === 'run', diz = k === 'dizzy' || S.down, tir = k === 'tired', pan = k === 'panic', K = stand(cv, S, { go: 13, fall: 0.1 }), t = S.t * TAU, w = S.sway, st = S.idle ? Math.sin(t) : 0;
-    const by = (run ? st * 3 - 5 : diz ? 15 : tir ? 9 : st * 1.4) + S.wind * 5 + S.down * 9, lean = (run ? -0.24 : diz ? 0.08 : 0) - S.hit * 0.2 + S.wind * 0.12 + (pan ? Math.sin(t * 3) * 0.03 : 0), B = K.sub(run ? 6 : 0, by, lean);
+    const run = k === 'run', diz = k === 'dizzy' || S.down, tir = k === 'tired', pan = k === 'panic', K = stand(cv, S, { go: run ? 2 : 13, fall: 0.1 }), t = S.t * TAU, w = S.sway, st = S.idle ? Math.sin(t) : 0;
+    const by = (run ? st * 3 - 5 : diz ? 15 : tir ? 9 : st * 1.4) + S.wind * 5 + S.down * 9, lean = (run ? -0.24 : diz ? 0.08 : 0) - S.hit * 0.2 + S.wind * 0.12 + (pan ? Math.sin(t * 3) * 0.03 : 0), B = K.sub(run ? 6 + S.hit * 3 : 0, by, lean);
     // うしろの 幕（大きく 広がる 黒い 幕。裏は 赤い）
     const sp = run ? 14 : S.hit * 12, up = run ? 26 : S.hit * 18;
     B.poly([[-14, -110], [14, -112], [36 + sp, -92 - up * 0.8], [58 + sp + w * 2, -58 - up], [54 + sp, -34 - up * 0.5], ...rag(62 + sp + w * 3, -48 + w * 2, -6 - by, 9, -13, w), [-46, -40], [-38, -80]], RED, { sph: [10, -60, 74, 70] }, 3);
