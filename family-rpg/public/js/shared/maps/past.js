@@ -284,7 +284,7 @@ function pastNpcs() {
 const PAST_CHEST_SPOTS = [[44, 15], [LAKE.x, LAKE.y], [SH.x - 6, SH.y + 2], [24, 72], [100, 60], [33, 21]];
 function pastChests() {
   const list = (PAST_TREASURE.overworld_past || []).slice(0, PAST_CHEST_SPOTS.length).map((item, i) => ({ id: `p6_ow${i}`, x: PAST_CHEST_SPOTS[i][0], y: PAST_CHEST_SPOTS[i][1], item }));
-  return [...list, { id: 'p6_owx0', x: HAMLET.x + 24, y: HAMLET.y + 2, item: 'magic_water', n: 2 }];
+  return [...list, { id: 'p6_owx0', x: HAMLET.x + 25, y: HAMLET.y + 2, item: 'magic_water', n: 2 }]; // 里の 家の 東どなり（前は 家の かべの マスの 中で、屋根に かくれて いた）
 }
 
 // どの ちいきか（魔物の 出現表 t6_past_field は B）

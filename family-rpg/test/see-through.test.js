@@ -44,3 +44,11 @@ test('すけた 宝箱: かくれた 時だけ 足す・やねの 下は 出さ�
   at = draw(chest('c:a', 3, open)); assert.equal(at('v:c:a').material.map, open.t, '開けたら 開いた 絵');
   roof = true; at = draw(chest('c:a', 3)); assert.ok(!at('v:c:a').visible && !at('c:a').visible, 'やねの 下');
 });
+test('屋根の 下の かべの 中に ある 宝箱は ない（2D でも 2.5D でも 見えない）。千年前の 里の 宝箱は 家の 外の 歩ける 地面', () => {
+  const bad = [];
+  for (const m of Object.values(MAPS)) for (const c of m.chests) if ((m.roofs || []).some((r) => c.x >= r.x && c.y >= r.y && c.x < r.x + r.w && c.y < r.y + r.h) && TILE_INFO[m.tiles[c.y * m.w + c.x]]?.solid) bad.push(`${m.id} ${c.id}`);
+  assert.deepEqual(bad, []);
+  const m = MAPS.overworld_past, c = m.chests.find((q) => q.id === 'p6_owx0');
+  assert.deepEqual([c.x, c.y, c.item, c.n], [40, 97, 'magic_water', 2]);
+  for (const [dx, dy] of [[0, 0], [1, 0], [0, 1], [0, -1]]) assert.ok(!TILE_INFO[m.tiles[(c.y + dy) * m.w + c.x + dx]].solid);
+});
