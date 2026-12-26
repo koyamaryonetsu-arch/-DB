@@ -32,11 +32,11 @@ test('2つ目の 扉: まだの 間は「？？？」・1つ目の ★1を ク�
   assert.equal(FD_LIST[1], side);
   assert.equal(NEWS.some((n) => n.id === 'fd-side'), FAMILY_DUNGEON_OPEN && side.ready);
   const { world, bots } = await crew(4, 2), [A, B] = bots; for (const b of bots) world.placeSession(b.s, FD_LOBBY, FD_IN.x, FD_IN.y - 1, 'up', true);
-  await withReady(false, async () => { markClear(A.s.char, FD_LIST[0], 1); assert.match(await press(world, bots, A, 9, 0), /準備している所/); assert.equal(world.fdRuns?.size || 0, 0); A.s.char.quests.fdClr = 0; });
+  await withReady(false, async () => { markClear(A.s.char, FD_LIST[0], 1); assert.match(await press(world, bots, A, 9, 0), /準備している所/); assert.equal(world.fdRuns?.size || 0, 0); Object.assign(A.s.char.quests, { fdClr: 0, fdStar: {} }); });
   await withReady(true, async () => {
     assert.match(await press(world, bots, A, 9, 0), /おいかけっこの森.*★をクリアすると開く/); assert.equal(world.fdRuns?.size || 0, 0);
     markClear(B.s.char, FD_LIST[0], 1); // 家族の 1人が 開いて いれば よい
-    const t = await press(world, bots, A, 9, 0); assert.match(t, /初めてでも、だいじょうぶ/); assert.ok(!t.includes('めやす'));
+    const t = await press(world, bots, A, 9, 0); assert.match(t, /まずは腕だめし/); assert.ok(!t.includes('めやす'));
     await tick(world, bots, 4); assert.ok(bots.every((b) => SIDE_MAPS.includes(b.s.map)));
   });
 });
@@ -54,7 +54,7 @@ test('はじめから おわりまで: 広間 → 鐘で 家族を 呼ぶ → 2�
   await press(world, bots, A, 9, 0); await tick(world, bots, 4);
   const run = [...world.fdRuns.values()][0]; assert.deepEqual([run.game, run.star, fdInside(world, run).length], ['side', 1, 2]);
   const r = await playSide({ crew: { world, bots }, run, up: 60, down: 60 }); assert.ok(r.ok, JSON.stringify(r.marks));
-  assert.ok(bots.every((b) => FD_HALLS.includes(b.s.map) && clearedOf(b.s.char, side) === 1)); assert.deepEqual(run.hall.news, ['「かけぬけろ！竜のとりで」の★★が開いた！']);
+  assert.ok(bots.every((b) => FD_HALLS.includes(b.s.map) && clearedOf(b.s.char, side) === 1)); assert.deepEqual(run.hall.news, ['「かけぬけろ！竜のとりで」の★★が開いた！', ...(fdOf('race')?.ready ? ['「疾走！大陸グランプリ」の★が開いた！'] : [])]);
   assert.deepEqual(bots.map((b) => story(b.s.char)), keep, '物語は そのまま');
   for (let i = 0; i < 300 && run.hall.ph !== 'chest'; i++) await tick(world, bots);
   for (const [i, b] of bots.entries()) { const x = HALL_ROOM.x + 6.7 + i * 1.6, y = HALL_ROOM.y + 4.6; await go(world, bots, b, x, y, () => Math.hypot(b.s.x - x, b.s.y - y) < 0.2); b.send({ t: 'interact', kind: 'tile', x: b.s.x, y: b.s.y - 1 }); await tick(world, bots, 2); }

@@ -1,5 +1,5 @@
 // パーティーの さそいの 窓（game.js の 'invite'。家族ダンジョンの 鐘は fd-invite.js）
-//   ・話・選択・場面・戦い・メニュー・お店の とちゅうでは 出さない。何分 かかっても 待って、終わってから 出す（さそいは なくならない）
+//   ・話・選択・場面・戦い・メニュー・お店・レースの とちゅうでは 出さない。何分 かかっても 待って、終わってから 出す（さそいは なくならない）
 //   ・出て いる 間に 場面や 戦いが 始まったら いったん しまって、終わってから もう 一度 出す
 //   ・つなぎ直しなどで 窓が 画面ごと 消えた 時も、もう 一度 出す（消えた 窓の 答えを 待ち続けない）
 //   ・窓は 1つずつ。同じ 人から 何回 来ても 1つ・ちがう 人からは、じゅんばんに
@@ -12,7 +12,7 @@ export async function partyInvite(game, m, wait, confirmBox, now = () => perform
   if (old) { old.from = m.from; return; }
   list.push({ sid: m.sid, from: m.from, who: game.lastCharId });
   if (list.length > 1) return; // もう まわって いる 輪が、つづけて 出す
-  const quiet = () => game.state === 'field' && !game.battle && !game.busy && !game.menuOpen && !game.fdAsk && !game.script?.running && !document.body.classList.contains('talking');
+  const quiet = () => game.state === 'field' && !game.battle && !game.busy && !game.menuOpen && !game.fdAsk && !game.race?.live && !game.script?.running && !document.body.classList.contains('talking');
   const inParty = (a) => (game.party?.members || []).some((x) => x.sid === a.sid); // もう いっしょ
   let out = 0; // out … 冒険の 外に いる 間（たたかいは 外では ない）
   try {

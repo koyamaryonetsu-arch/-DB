@@ -129,11 +129,12 @@ const FORMS = [
 const PLAIN = { c15c_cage: { c15cKind15: 'cage' } }; // ふだんの しるし（おりは いつも 大きい）
 const SCENE = ['c17a_pikapikan~sleep', 'c15d_king~egg', 'c15c_barrel~back']; // 場面の 絵（戦いの 姿では ない）
 // 家族ダンジョン: 戦いで かわるのは 主の「目を 回す」だけ
-FORMS.push(...['fd_nushi', 'fd_nushi2'].map((sp) => [sp, { fdDizzy: 1 }, `${sp}~dizzy`]));
+FORMS.push(...['fd_nushi', 'fd_nushi2', 'fd_kuro'].map((sp) => [sp, { fdDizzy: 1 }, `${sp}~dizzy`]));
 // 残りは 森の 中（追いかけっこ・鬼ごっこ。world/qv-scenes-fd*.js の 役者）で つかう 姿。下の テストで、重い 機械の 森でも かわって 見えるか 見る
 const SCENE_FD = [
   ...['run', 'panic', 'tease', 'tired'].flatMap((k) => ['fd_nushi', 'fd_nushi2'].map((sp) => `${sp}~${k}`)), 'fd_nushi~fake', 'fd_mame~panic', 'fd_mame2~panic',
   ...['run', 'dash', 'laugh', 'tired'].flatMap((k) => ['fd_oni', 'fd_oni2'].map((sp) => `${sp}~${k}`)),
+  'fd_yoru~run', 'fd_yoru~tired', 'fd_kuro~run', 'fd_kuro~panic', 'fd_kuro~tired', // ★4
 ];
 const { NOTE_COLORS } = await import('../public/js/shared/battle-c10d.js');
 const foe = (sp, o) => { const { veil, ...r } = o; return { id: 'e0', species: sp, side: 'enemy', alive: true, dead: 0, slot: 0, ...r, ...(veil ? { veil10: [NOTE_COLORS.findIndex((q) => q?.id === veil)] } : {}) }; };
@@ -213,4 +214,5 @@ test('家族ダンジョンの 森: こまかい 絵を 出さない 機械で�
     assert.equal(MONSTER_ART[art].field, fdFieldMax(sp), art); assert.deepEqual(monsterBox(art), monsterBox(sp), art);
   }
   assert.deepEqual(['fd_nushi', 'fd_oni2', 'fd_mame'].map(fdFieldMax), [34, 42, 20]);
+  assert.deepEqual(['fd_yoru', 'fd_kuro'].map(fdFieldMax), [46, 54]);
 });

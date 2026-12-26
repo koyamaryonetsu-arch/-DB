@@ -3,15 +3,21 @@
 //   ・敵と ボスは、サーバーの 札（いつ・どこから・どう 動く）と 時計だけで、どの 画面でも 同じ 時に 同じ 所に いる
 //   ・家族は、とどいた 点の 間を なめらかに つなぐ（少しだけ 前の ようす）
 //   ・送るのは 1秒 14回まで。1回に まとめる
-import { levelOf, ARMS, FOES, BOSS, HEARTS, DOWN_MS, SEND_MS, SIDE_H, SIDE_NAME, SPRING_V, ROCK, GOAL, CRUM, themeBase } from '../shared/data/famact.js';
+import { levelOf, ARMS, FOES, BOSS, HEARTS, RED, DOWN, SEND_MS, SIDE_H, SIDE_BOSS_NAME, SPRING_V, ROCK, GOAL, CRUM, themeBase } from '../shared/data/famact.js';
+import { GAUGE, GUARD, PARRY, RUSH, SWEEP, SHOT, BEAM, STORM, DROP, COMBO, STOP, CHEER, moveOf, powerOf } from '../shared/data/famact-skills.js';
+import { jobSign, HUES } from '../shared/data/job-signs.js';
 import { newBody, stepBody, foePos, foeBox, bodyBox, armBox, hit, bossAt, liftY, vineP, solidAt, cellAt, blocked, bombsOf, bombHurt, moverAt, crumAt, rockAt, floorAt } from '../shared/famact-phys.js';
 import { F as MF, IDLE } from './render/mon-fine.js';
 import { paintLayers, paintChunk, paintDeep, paintSky, paintPit, darkness, CW, THEMES } from './render/famact-bg.js';
-import { save, SideArt, Sparks, putHero, putMon, shadow, slash, shotDraw, heart, flagDraw, liftDraw, vineDraw, doorDraw, signDraw, orbDraw, words, bossMarks, bossShots, star } from './render/famact-art.js';
+import { save, SideArt, Sparks, putHero, putMon, shadow, slash, shotDraw, heart, flagDraw, liftDraw, vineDraw, doorDraw, signDraw, orbDraw, words, bossMarks, bossSign, bossShots, star } from './render/famact-art.js';
 import { moverDraw, crumDraw, springDraw, rockDraw, fireDraw, bombMark, bombDraw, dizzy, guardArc, poleDraw, youMark, PCOL } from './render/famact-props.js';
+import { skillTint, skillName, skillBack, skillFront, shieldDraw, shotAt, dropAt } from './render/famact-skill.js';
+import { wallOn, cheerOn } from './render/famact-skill2.js';
+import { OVER_CSS, SideOver } from './famact-over.js';
+import { SideButtons, BTN_CSS } from './famact-buttons.js';
 
 const cl = (v, a = 0, b = 1) => (v < a ? a : v > b ? b : v);
-const FAR = 16, SAFE_MS = 1300, FLOAT_MS = 850;
+const FAR = 16, SAFE_MS = 1300, FLOAT_MS = 850, LAST_SLOW = 1050; // LAST_SLOW … 最後の 1人が たおれた 所を ゆっくり 見せる 時間
 const CSS = `
 #famact{position:absolute;inset:0;pointer-events:none;overflow:hidden}
 #famact canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
@@ -23,10 +29,7 @@ const CSS = `
 #famact .ask button{position:static;margin:12px 6px 0;padding:9px 16px;font-size:16px}
 #famact [hidden]{display:none}
 body.famact-on #hud,body.famact-on #labels,body.famact-on #btn-run{display:none!important}
-body.famact-on #touch .tbtn{width:78px;height:78px}
-body.famact-on #btn-a::after,body.famact-on #btn-b::after{content:'攻撃';position:absolute;left:0;right:0;bottom:7px;font-size:11px}
-body.famact-on #btn-b::after{content:'ジャンプ'}
-`;
+${BTN_CSS}${OVER_CSS}`;
 
 export class SideGame {
   constructor(game) { this.game = game; this.st = null; this.el = null; this.q = 0; }
@@ -56,8 +59,10 @@ export class SideGame {
     const on = (q, fn) => { const b = el.querySelector(q); for (const ev of ['touchstart', 'mousedown']) b.addEventListener(ev, (e) => { e.preventDefault(); fn(); }, { passive: false }); };
     this.btnJoin = el.querySelector('.join'); this.ask = el.querySelector('.ask');
     on('.join', () => this.toLead()); on('.out', () => { this.ask.hidden = !this.ask.hidden; }); on('.no', () => { this.ask.hidden = true; }); on('.yes', () => { this.ask.hidden = true; this.ev(['q']); this.send(true); });
-    this.keys = new Set(); this.jumpQ = this.atkQ = false;
-    this.onDown = (e) => { this.keys.add(e.code); }; this.onUp = (e) => { this.keys.delete(e.code); }; this.onBlur = () => this.keys.clear(); this.onSize = () => this.resize();
+    this.btns = new SideButtons(el, (k) => { if (k === 's') this.sklQ = true; });
+    this.over = new SideOver(el, (k) => { if (k === 'q') this.ev(['q']); else this.ev(['R']); this.send(true); });
+    this.keys = new Set(); this.jumpQ = this.atkQ = this.sklQ = false;
+    this.onDown = (e) => { if (e.code === 'KeyV' && !e.repeat) this.sklQ = true; this.keys.add(e.code); }; this.onUp = (e) => { this.keys.delete(e.code); }; this.onBlur = () => { this.keys.clear(); this.btns.off(); }; this.onSize = () => this.resize();
     addEventListener('keydown', this.onDown); addEventListener('keyup', this.onUp); addEventListener('blur', this.onBlur); addEventListener('resize', this.onSize);
     this.oldHot = this.game.input.hot;
     this.game.input.hot = (a) => this.key(a);
@@ -69,7 +74,7 @@ export class SideGame {
   close() {
     removeEventListener('keydown', this.onDown); removeEventListener('keyup', this.onUp); removeEventListener('blur', this.onBlur); removeEventListener('resize', this.onSize);
     this.game.input.hot = this.oldHot || null;
-    this.el.remove(); this.art.close(); this.el = this.st = this.art = null; this.layers = null; this.chunks = null;
+    this.btns.close(); this.over.close(); this.el.remove(); this.art.close(); this.el = this.st = this.art = null; this.layers = null; this.chunks = null;
     document.body.classList.remove('famact-on');
     this.game.bgmTimer = 0; this.game.field.resize?.();
   }
@@ -96,23 +101,25 @@ export class SideGame {
   lighten(q) { const k = this.k; this.q = save.q = q; this.size(); if (k !== this.k) { this.layers = {}; this.chunks = new Map(); } }
   blank() { this.x.fillStyle = '#1a1740'; this.x.fillRect(0, 0, this.cv.width, this.cv.height); }
 
-  // ───── そうさ（左右・ジャンプ B・攻撃 A だけ）─────
+  // ───── そうさ（左右・攻撃 A/Z・ジャンプ B/X・防御 C・技 V。コントローラーは A・B・X・Y）─────
   key(a) {
     if (this.game.input.stack.length) return false; // まどが 出て いる
-    if (a === 'a') this.atkQ = true; else if (a === 'b' || a === 'up') { this.jumpQ = true; this.tapAt = performance.now(); } else if (a === 'menu' || a === 'start') this.ask.hidden = !this.ask.hidden;
+    if (this.over?.on && this.ask.hidden) { this.over.key(a); return true; } // 「ゲームオーバー」の まど
+    if (a === 'b' && this.game.input.padTick && this.pad(3) && !this.pad(1)) this.sklQ = true; else if (a === 'a') this.atkQ = true; else if (a === 'b' || a === 'up') { this.jumpQ = true; this.tapAt = performance.now(); } else if (a === 'menu' || a === 'start') this.ask.hidden = !this.ask.hidden;
     return true;
   }
   pad(i) { const g = navigator.getGamepads ? [...navigator.getGamepads()].find((p) => p?.connected) : null; return !!g?.buttons[i]?.pressed; }
   btn(id) { return !!document.getElementById(id)?.classList.contains('on'); }
   read(now) {
     const d = this.game.input.dir.x, k = this.keys;
-    const i = { dx: Math.abs(d) > 0.28 ? Math.sign(d) : 0, jump: this.jumpQ, held: k.has('KeyX') || k.has('Escape') || k.has('Backspace') || k.has('ArrowUp') || k.has('KeyW') || this.btn('btn-b') || this.pad(1) || now - (this.tapAt || 0) < 70, atk: this.atkQ || k.has('KeyZ') || k.has('Enter') || k.has('Space') || this.btn('btn-a') || this.pad(0) };
-    this.jumpQ = this.atkQ = false;
+    const i = { dx: Math.abs(d) > 0.28 ? Math.sign(d) : 0, jump: this.jumpQ, held: k.has('KeyX') || k.has('Escape') || k.has('Backspace') || k.has('ArrowUp') || k.has('KeyW') || this.btn('btn-b') || this.pad(1) || now - (this.tapAt || 0) < 70, atk: this.atkQ || k.has('KeyZ') || k.has('Enter') || k.has('Space') || this.btn('btn-a') || this.pad(0), guard: k.has('KeyC') || !!this.btns.on.g || this.pad(2) || this.pad(5), skill: this.sklQ };
+    this.jumpQ = this.atkQ = this.sklQ = false;
     return i;
   }
 
   // ───── 通信 ─────
   srv() { return performance.now() + (this.st?.off || 0); }
+  see() { return this.srv() - (this.st?.lagT || 0); } // 絵の 時こく（最後の 1人が たおれた 時だけ、少し おくれる ＝ ゆっくり 見える）
   ev(e) { this.st?.evs.push(e); }
   send(now0 = false) {
     const s = this.st, now = performance.now();
@@ -120,7 +127,7 @@ export class SideGame {
     const b = s.b, idle = !s.evs.length && s.sentX === b.x && s.sentY === b.y && s.sentF === b.face;
     if (idle && now - s.sentAt < 420) return;
     s.sentAt = now; s.sentX = b.x; s.sentY = b.y; s.sentF = b.face;
-    const f = (v) => Math.round(v * 100) / 100, m = { t: 'fa', n: Math.round(this.srv()), p: [f(b.x), f(b.y), f(b.vx), f(b.vy), b.face, s.act, s.push || b.on || 0] };
+    const f = (v) => Math.round(v * 100) / 100, m = { t: 'fa', r: `${s.run}.${s.tries}`, n: Math.round(this.srv()), p: [f(b.x), f(b.y), f(b.vx), f(b.vy), b.face, s.act, s.push || b.on || 0] };
     if (s.evs.length) { m.e = s.evs; s.evs = []; }
     if (now > s.pingAt) { s.pingAt = now + (s.pings++ < 6 ? 220 : 3000); m.k = 'ping'; m.c = Math.round(now); }
     this.game.net.send(m);
@@ -154,11 +161,13 @@ export class SideGame {
     const L = levelOf(m.star), old = this.st, b = newBody(m.at[0], m.at[1]);
     if (old && old.L !== L) this.chunks = new Map(); // ちがう ★の 道の 絵が のこらない ように
     const s = this.st = {
-      L, star: m.star, me: m.me, off: old?.off ?? m.n - now, want: old?.want ?? m.n - now, rtts: old?.rtts || [], pings: 0, pingAt: 0, rtt: 0, sentAt: 0, evs: [], b, act: 0, safe: { x: b.x, y: b.y }, hp: HEARTS, inv: now + 1500, down: 0, hold: 0,
-      ps: new Map(), foes: new Map(), lifts: new Map(), vines: new Map(), rocks: new Map(), crums: new Map(m.c || []), springs: new Map(), goal: m.goal ? { ...m.goal, got: new Set(m.goal.got), order: [...m.goal.got] } : null, float: null, cling: null, push: null, items: new Set(m.items), flag: m.flag, boss: null, ph: m.ph, gate: m.gate, shots: [], fx: new Sparks(), no: Math.floor(Date.now() / 100) % 1e9, atk: null, cd: 0, stop: 0, shake: 0, red: 0, wipe: null, cam: null, banner: null, start: now, farAt: 0, my: null, hurtT: 0, land: 0, dist: 0,
+      L, star: m.star, me: m.me, off: old?.off ?? m.n - now, want: old?.want ?? m.n - now, rtts: old?.rtts || [], pings: 0, pingAt: 0, rtt: 0, sentAt: 0, evs: [['V', 2]], b, act: 0, safe: { x: b.x, y: b.y }, hp: HEARTS, inv: now + 1500, down: 0, hold: 0,
+      ps: new Map(), foes: new Map(), lifts: new Map(), vines: new Map(), rocks: new Map(), crums: new Map(m.c || []), springs: new Map(), goal: m.goal ? { ...m.goal, got: new Set(m.goal.got), order: [...m.goal.got] } : null, float: null, cling: null, push: null, items: new Set(m.items), flag: m.flag, boss: null, ph: m.ph, gate: m.gate, shots: [], fx: new Sparks(), no: Math.floor(Date.now() / 100) % 1e9, atk: null, cd: 0, stop: 0, shake: 0, red: 0, wipe: null, cam: null, banner: null, start: now, farAt: 0, my: null, sks: [], run: m.run, tries: m.tries, gp: old && old.run === m.run && old.tries === m.tries ? old.gp : 0, gd: 0, gdOff: -1e9, sh: 1, broke: 0, cheer: m.cheer || 0, wall: m.wall || 0, buffC: null, lastAt: 0, lagT: 0, over: null, hurtT: 0, land: 0, dist: 0,
     };
+    this.over?.hide(); if (old && old.tries !== m.tries) { this.chunks = this.chunks || new Map(); s.wipe = now; }
     this.roster(m.who);
     for (const r of m.p) this.row(r, m.n);
+    if (m.over) { s.over = { ...m.over, at: now - 9e3 }; s.lastAt = now - 9e3; }
     for (const r of m.f) this.foe(r, now);
     for (const [id, t, y, v] of m.l) s.lifts.set(id, { t, y, v });
     for (const [id, t, p, v] of m.v) s.vines.set(id, { t, p, v });
@@ -167,7 +176,8 @@ export class SideGame {
     s.stage = this.stageOf(b.x);
     for (const k of new Set(L.foes.map((f) => f.kind))) for (let i = 0; i < IDLE; i++) this.art.mon(FOES[k].art, i, FOES[k].tall, !i);
     for (const f of [0, MF.wind, MF.hit, MF.hurt, MF.down, 1, 2, 3, 4, 5]) this.art.mon(BOSS.art, f, BOSS.tall, false);
-    this.banner(L.stages[s.stage].name, 2600, m.ph === 'play' ? L.stages[s.stage].sub : '');
+    if (m.tries > 1 && old && old.tries !== m.tries) this.banner(`${m.tries}回目の挑戦！`, 2600, this.why && this.why !== s.my?.name ? `${this.why}が「もう一度」を選んだ` : L.stages[s.stage].name); else this.banner(L.stages[s.stage].name, 2600, m.ph === 'play' ? L.stages[s.stage].sub : '');
+    this.why = null;
     this.music();
   }
   roster(list) {
@@ -179,7 +189,7 @@ export class SideGame {
   row(r, n) {
     const s = this.st, o = s.ps.get(r[0]), now = performance.now();
     if (!o) return;
-    if (o === s.my) { if (now > s.hold) { if (r[7] > 0 && s.down) this.up(null); else if (!r[7] && !s.down) this.fall0(now); s.hp = r[7]; } o.hp = s.hp; return; }
+    if (o === s.my) { if (now > s.hold) { if (r[7] > 0 && s.down) this.up(null, r[7]); else if (!r[7] && !s.down) this.fall0(now); s.hp = r[7]; } o.hp = s.hp; return; }
     o.hp = r[7]; o.down = r[10] ? now - r[10] : 0; o.on = r[9];
     const t = n + r[8], last = o.buf[o.buf.length - 1];
     if (last && t <= last.t) return;
@@ -207,17 +217,17 @@ export class SideGame {
       case 'a': if (o && !mine) { o.sw = { t: now, n: (o.sw?.n || 0) + 1, f: e[4] }; if (o.A.fly) s.shots.push({ t: now, x: e[2] + e[4] * 0.6, y: e[3] - 0.85, d: e[4], A: o.A, own: false }); } break;
       case 'h': {
         const d = e[3];
-        if (e[1] === 'B') { const B = s.boss; if (!B) break; if (mine) B.pend = Math.max(0, B.pend - s.my.A.dmg); B.hp = Math.max(0, e[4] - B.pend); if (!mine) { B.flash = now; const p = bossAt(B.seg, this.srv()); s.fx.hit(p.x - d * 0.9, p.y - 1 - Math.random() * 2, d, 0.8); this.snd('hit', 0.5); } break; }
+        if (e[1] === 'B') { const B = s.boss; if (!B) break; if (mine) B.pend = Math.max(0, B.pend - (e[5] || s.my.A.dmg)); B.hp = Math.max(0, e[4] - B.pend); if (!mine) { B.flash = now; const p = bossAt(B.seg, this.srv()); s.fx.hit(p.x - d * 0.9, p.y - 1 - Math.random() * 2, d, 0.8); this.snd('hit', 0.5); } break; }
         const f = s.foes.get(e[1]); if (!f || mine) break;
         f.hp = Math.min(f.hp, e[4]); f.flash = now; const p = foePos(f.kind, f.seg, this.srv()); s.fx.hit(p.x, p.y - 0.6, d, 0.7); this.snd('hit', 0.5); break;
       }
       case 'k': { const f = s.foes.get(e[1]); if (f) { if (!f.dead) this.kill(f, e[3], !mine); f.gone = true; } break; }
       case 'o': if (o && !mine) { o.hurt = now; this.snd('ouch', 0.4); } break;
-      case 'd': if (o && !mine) { o.down = now; o.hp = 0; s.fx.pop(o.x, o.y - 0.8, ['#ffd95a', '#fff', '#ffb4d0'], 9); this.snd('down', 0.7); this.banner(`${o.name}を助けよう！`, 1500, '光の玉にさわってね'); } break;
+      case 'd': if (o && !mine) { o.down = now; o.hp = 0; s.fx.pop(o.x, o.y - 0.8, ['#ffd95a', '#fff', '#ffb4d0'], 9); this.snd('down', 0.7); if (!this.allDown(now, o)) this.banner(`${o.name}が倒れた！`, 1500, s.down ? '' : '光の玉にさわって助けよう'); } break;
       case 'u': {
         const by = s.ps.get(e[2]);
-        if (mine) { if (s.down) this.up(by); } else if (o) { o.down = 0; o.hp = HEARTS; s.fx.pop(o.x, o.y - 0.8, ['#fff', '#ffe45c', '#8ff0c0'], 10, true); this.snd('up', 0.8); }
-        if (by) s.fx.text(by === s.my ? s.b.x : by.x, (by === s.my ? s.b.y : by.y) - 2, 'ありがとう！', '#8ff0c0');
+        s.lastAt = 0; if (mine) { if (s.down) this.up(by, e[3]); } else if (o) { o.down = 0; o.hp = e[3] ?? HEARTS; s.fx.pop(o.x, o.y - 0.8, ['#fff', '#ffe45c', '#8ff0c0'], 10, true); this.snd('up', 0.8); }
+        if (by) s.fx.text(by === s.my ? s.b.x : by.x, (by === s.my ? s.b.y : by.y) - 2, '復活！', '#8ff0c0');
         break;
       }
       case 'g': if (e[1] > s.flag) { s.flag = e[1]; this.snd('flag'); } s.hp = s.down ? 0 : HEARTS; { const q = s.L.flags[e[1]]; s.fx.pop(q.x + 0.6, q.y - 2.4, ['#ffe45c', '#ff7a8a', '#fff'], 14); } break;
@@ -231,11 +241,16 @@ export class SideGame {
       case 'A': s.fin = now; s.shake = 6; this.game.audio.play('levelup'); this.snd('up'); break;
       case 'l': this.snd('lift'); break;
       case 'v': { const v = s.L.vines.find((q) => q.id === e[1]); if (v) s.fx.pop((v.x0 + v.x1) / 2, v.y, ['#8fdf60', '#fff'], 9); this.snd('lift'); break; }
-      case 'w': this.banner('もう一度！', 1700, '近くの旗から'); break;
-      case 'z': s.down = 0; s.hp = HEARTS; s.hold = now + 500; this.warp(e[1] + s.me * 0.8, e[2], true); break;
+      case 'E': s.over = { ...e[1], at: now }; s.lastAt ||= now; break;
+      case 'M': this.why = e[1]; break;
+      case 'S': if (o && !mine) this.cast(o, e[2], e[3], e[4], now); break;
+      case 'W': s.wall = e[1]; break;
+      case 'C': s.cheer = e[1]; if (s.my) this.fill(GAUGE.cheer); break;
+      case '+': if (mine) { if (!s.down) s.hp = HEARTS; s.hold = now + 500; s.fx.pop(s.b.x, s.b.y - 1, ['#8ff0c0', '#fff', '#ff8aa5'], 9, true); } else if (o) o.hp = HEARTS; break;
+      case 'B': if (o && !mine) { if (e[2]) { o.just = now; s.fx.pop(o.x + o.face, o.y - 1, ['#fff', '#ffe45c'], 7, true); this.snd('parry', 0.4); } else { o.bump = now; this.snd('clang', 0.35); } } break;
       case 'H': if (!s.down) s.hp = HEARTS; s.hold = now + 500; this.snd('up'); break;
       case 'b': s.gate = e[1]; s.ph = 'gather'; break;
-      case 'win': s.ph = 'win'; s.winAt = now; s.ms = e[1]; s.stop = 260; s.shake = 14; this.game.audio.play('victory'); this.snd('boom'); break;
+      case 'win': s.ph = 'win'; s.winAt = now; s.lastAt = 0; s.over = null; this.over?.hide(); s.ms = e[1]; s.stop = 260; s.shake = 14; this.game.audio.play('victory'); this.snd('boom'); break;
       default:
     }
   }
@@ -252,6 +267,10 @@ export class SideGame {
     else if (id === 'up') [523, 659, 784, 1047].forEach((f, i) => T(f, 0.13, { type: 'triangle', vol: 0.12, delay: i * 0.06 }));
     else if (id === 'flag') [784, 988, 1319].forEach((f, i) => T(f, 0.16, { type: 'triangle', vol: 0.12, delay: i * 0.08 }));
     else if (id === 'lift') [392, 494, 587].forEach((f, i) => T(f, 0.12, { type: 'triangle', vol: 0.11, delay: i * 0.07 }));
+    else if (id === 'full') [784, 1047, 1319, 1568].forEach((f, i) => T(f, 0.12, { type: 'triangle', vol: 0.13, delay: i * 0.055 }));
+    else if (id === 'parry') { T(2093, 0.3, { type: 'triangle', vol: 0.2, slide: 2637 }); T(3136, 0.24, { type: 'square', vol: 0.05, delay: 0.02 }); T(130, 0.16, { type: 'triangle', vol: 0.28, slide: 60 }); N(0.08, { vol: 0.35, type: 'highpass', from: 4000, to: 8000 }); } else if (id === 'break') { N(0.35, { vol: 0.5, from: 5000, to: 300 }); [900, 620, 400].forEach((f, i) => T(f, 0.14, { type: 'square', vol: 0.09, delay: i * 0.07, slide: f * 0.6 })); } else if (id === 'cast') { T(196, 0.5, { type: 'sawtooth', vol: 0.11, slide: 784 }); N(0.42, { vol: 0.22, type: 'bandpass', from: 400, to: 4200, q: 1.5 }); T(1568, 0.3, { type: 'triangle', vol: 0.13, delay: 0.1 }); } else if (id === 'over') [392, 370, 330, 262, 196].forEach((f, i) => T(f, i === 4 ? 0.9 : 0.26, { type: 'triangle', vol: 0.16, delay: i * 0.22 })); else if (id === 'last') { T(220, 0.9, { type: 'sawtooth', vol: 0.12, slide: 55 }); N(0.8, { vol: 0.3, from: 1600, to: 90 }); }
+    else if (id === 'sk_sweep') { N(0.32, { vol: 0.42, type: 'bandpass', from: 500, to: 5200, q: 1.2 }); T(740, 0.26, { type: 'triangle', vol: 0.13, slide: 1480, delay: 0.1 }); } else if (id === 'sk_storm') { N(1, { vol: 0.5, from: 2400, to: 80 }); [98, 87, 73].forEach((f, i) => T(f, 0.34, { type: 'sawtooth', vol: 0.16, delay: 0.38 + i * 0.2, slide: f * 0.5 })); } else if (id === 'sk_combo') for (let i = 0; i < 6; i++) { T(i === 5 ? 330 : 180 + i * 22, 0.08, { type: 'square', vol: 0.13, delay: 0.16 + i * 0.095, slide: 80 }); N(0.06, { vol: 0.3, from: 4200, to: 600, delay: 0.16 + i * 0.095 }); } else if (id === 'sk_guard') [392, 523, 659, 784].forEach((f) => T(f, 0.8, { type: 'triangle', vol: 0.09 })); else if (id === 'sk_stop') { [1245, 988, 784, 622].forEach((f, i) => T(f, 0.2, { type: 'sine', vol: 0.15, delay: i * 0.09, slide: f * 0.85 })); N(0.3, { vol: 0.15, type: 'bandpass', from: 2600, to: 500, q: 3 }); } else if (id === 'sk_cheer') [523, 523, 659, 784, 1047].forEach((f, i) => T(f, i === 4 ? 0.5 : 0.12, { type: 'square', vol: 0.08, delay: [0, 0.13, 0.26, 0.39, 0.52][i] }));
+    else if (id === 'sk_rush') { N(0.7, { vol: 0.32, from: 300, to: 2600 }); [440, 554].forEach((f) => T(f, 0.5, { type: 'square', vol: 0.06 })); } else if (id === 'sk_shot') { N(0.5, { vol: 0.3, from: 500, to: 3200 }); T(180, 0.4, { type: 'sawtooth', vol: 0.09, slide: 620 }); } else if (id === 'sk_drop') [1568, 1319, 1047, 784, 523].forEach((f, i) => T(f, 0.16, { type: 'triangle', vol: 0.11, delay: i * 0.07, slide: f * 0.7 })); else if (id === 'sk_heal') [523, 659, 784, 1047, 1319].forEach((f, i) => T(f, 0.3, { type: 'sine', vol: 0.12, delay: i * 0.08 }));
     else if (id === 'warn') T(880, 0.09, { vol: 0.07 });
     else if (id === 'boom') { N(0.55, { vol: 0.6, from: 1400, to: 50 }); T(80, 0.42, { type: 'triangle', vol: 0.3, slide: 32 }); } else if (id === 'fire') N(0.4, { vol: 0.3, from: 600, to: 2600 });
     else A.sfx?.(id);
@@ -264,15 +283,19 @@ export class SideGame {
   tick(dt, now) {
     const s = this.st, inp = this.read(now);
     s.off += cl(s.want - s.off, -dt * 0.06, dt * 0.06); // 時計は 少しずつ 合わせる
+    if (s.lastAt && !s.my?.away) { const u = now - s.lastAt; s.lagT = u < LAST_SLOW ? s.lagT + dt * 0.8 : s.lagT; } else if (s.lagT) s.lagT = Math.max(0, s.lagT - dt * 1.5);
     const t = this.srv();
-    this.others(t, dt);
+    this.others(s.lagT ? this.see() : t, dt);
+    this.overTick(now);
     for (const f of s.foes.values()) { const k = Math.exp(-dt / 90); f.ox *= k; f.oy *= k; if (f.dead && !f.gone && now - f.dead > 3000) { f.dead = 0; f.hp = Math.max(1, f.hp); } } // サーバーが まだ 生きて いると 言う
     const B = s.boss;
     if (B?.next && (B.next.t <= t || B.next.m === 'down')) { B.seg = B.next; B.next = null; this.bossCue(B.seg); }
+    if (B?.pend && now - (B.pendT || 0) > 2500) B.pend = 0; // とどかなかった 分は、サーバーの 数に もどす
     if (s.stop > 0) s.stop -= dt; else if (s.down) this.orb(dt); else if (s.float) this.floatUp(now); else if (s.cling) this.climb(dt, now); else this.mine(dt, now, t, inp);
     this.send();
     this.follow(now);
-    s.act = s.down ? 0 : s.float ? 5 : s.cling ? 6 : s.push ? 4 : s.b.ground ? (Math.abs(s.b.vx) > 0.6 ? 1 : 0) : s.b.vy < 0 ? 2 : 3;
+    this.btns?.gauge(s.gp);
+    s.act = s.gd && !s.down ? 7 : s.down ? 0 : s.float ? 5 : s.cling ? 6 : s.push ? 4 : s.b.ground ? (Math.abs(s.b.vx) > 0.6 ? 1 : 0) : s.b.vy < 0 ? 2 : 3;
   }
   // 動く 床: 乗る 床・つたの 段・立って いる 家族の 肩
   plats(t, dt) {
@@ -288,9 +311,10 @@ export class SideGame {
     return out;
   }
   mine(dt, now, t, inp) {
-    const s = this.st, b = s.b, n = Math.max(1, Math.ceil(dt / 17)), h = dt / n / 1000, stop = inp;
+    const s = this.st, b = s.b, n = Math.max(1, Math.ceil(dt / 17)), h = dt / n / 1000, stop = this.stance(inp, now);
     let ps = this.plats(t, dt);
     for (let i = 0; i < n; i++) {
+      if (s.rush) { b.vx = s.rush.f * RUSH.v * (1 + 1 / 16); b.vy = Math.min(0, b.vy); }
       const air = b.vy, ev = stepBody(b, i ? { ...stop, jump: false } : stop, h, s.L, ps, this.walls);
       if (ev === 'spring') { this.snd('spring'); s.land = now; s.pop = 'up'; s.fx.dust(b.x, b.y, 0, 5); for (const q of s.L.springs) if (Math.abs(b.x - q.x0 - 1) < 1.5) s.springs.set(q.id, now); }
       if (ev === 'jump') { this.snd('jump'); s.fx.dust(b.x, b.y, 0, 4); s.land = now; s.pop = 'up'; } else if (ev === 'land' && air > 6) { this.snd('land'); s.fx.dust(b.x, b.y, 0, 4); s.land = now; s.pop = 'down'; }
@@ -310,7 +334,7 @@ export class SideGame {
       if (s.hp <= 0) { b.x = s.safe.x; b.y = s.safe.y; this.fall0(now); } else { s.float = { t: now, x: b.x, y: SIDE_H + 0.6 }; s.push = null; this.snd('up', 0.6); } // 光の玉で、近くの 地面へ
       return;
     }
-    if (s.ph !== 'win') { this.attack(now, t, inp); this.touch(now, t); } else s.atk = s.atk && now - s.atk.t < 400 ? s.atk : null;
+    if (s.ph !== 'win') { this.attack(now, t, s.gd || now < s.broke ? { ...inp, atk: false } : inp); this.skills(now, t); this.touch(now, t); } else s.atk = s.atk && now - s.atk.t < 400 ? s.atk : null;
     this.things(now);
   }
   floatUp(now) {
@@ -322,6 +346,74 @@ export class SideGame {
   climb(dt, now) {
     const s = this.st, G = s.goal, b = s.b, i0 = G.order.indexOf(s.me), i = i0 < 0 ? G.order.length : i0, y = G.y - 1 - i * 1.18;
     b.vx = b.vy = 0; b.x += (G.x + (i % 2 ? 0.42 : -0.42) - b.x) * Math.min(1, dt / 90); b.y += cl(y - b.y, -dt * 0.006, dt * 0.006); b.face = i % 2 ? -1 : 1;
+  }
+  // ───── 防御・技 ─────
+  // かまえて いる 間は ゆっくり 歩く・技の はじめは 止まる・たての 力が なくなると、少しの 間 目を 回す
+  stance(inp, now) {
+    const s = this.st, q = s.sks.find((k) => k.own), dt = Math.min(100, now - (s.gdT || now)) / 1000; s.gdT = now;
+    if (q && q.K.form === 'rush' && now - q.t > RUSH.wind + RUSH.go - 20 && now - q.t < RUSH.wind + RUSH.go + 160 && (q.more || 0) < 24 && floorAt(s.L, s.b.x, s.b.y - 1) > s.b.y + 2.5) { q.more = (q.more || 0) + 1; q.t = now - RUSH.wind - RUSH.go + 20; } // 穴の 上では おわらない（少しだけ のびる）
+    const u = q ? now - q.t : 9e9;
+    s.rush = q && q.K.form === 'rush' && u >= RUSH.wind && u < RUSH.wind + RUSH.go ? q : null;
+    const busy = q && u < q.busy, out = now < s.broke, was = s.gd;
+    if (inp.guard && !busy && !out && s.b.ground) { if (!s.gd) { s.gd = now; s.sharp = now - s.gdOff > GUARD.again; } s.sh -= GUARD.hold * dt; if (s.sh <= 0) this.crush(now); } else { if (s.gd) s.gdOff = now; s.gd = 0; if (now - s.gdOff > GUARD.rest) s.sh = Math.min(1, s.sh + GUARD.back * dt); }
+    if (was && !s.gd) s.gdOff = now;
+    if (inp.skill && s.gp >= GAUGE.max && !q && !out && s.ph !== 'win') { this.cast(s.my, s.b.x, s.b.y, s.b.face, now); return { ...inp, dx: 0 }; }
+    if (inp.skill && s.gp < GAUGE.max && now - (s.noT || 0) > 900) { s.noT = now; this.snd('creak'); s.fx.text(s.b.x, s.b.y - 2.6, `ゲージ ${Math.floor(s.gp)}％`, '#c9c4d8'); }
+    if (busy || out) return { ...inp, dx: 0, jump: false };
+    return s.gd ? { ...inp, dx: inp.dx * GUARD.slow } : inp;
+  }
+  crush(now) { const s = this.st; s.sh = 0; s.gd = 0; s.gdOff = now; s.broke = now + GUARD.break; s.shake = Math.max(s.shake, 7); this.snd('break'); s.fx.pop(s.b.x + s.b.face * 0.7, s.b.y - 0.9, ['#ff9d7a', '#fff', '#6cc8ff'], 14); s.fx.text(s.b.x, s.b.y - 2.6, '防御がくずれた！', '#ff9d7a'); }
+  // 受けとめる: 前から 来た、防げる 物だけ。x … どこから・id … はじき返す 相手。true … 防いだ
+  block(now, x, id, back = 0) {
+    const s = this.st, b = s.b;
+    if (!s.gd || (x - b.x) * b.face < -0.15) return false;
+    const d = b.face, just = s.sharp && now - s.gd < GUARD.just;
+    s.inv = Math.max(s.inv, now + (just ? 520 : 400));
+    if (just) {
+      this.ev(['B', 1]); s.sharp = false; s.sh = Math.min(1, s.sh + 0.35); s.just = now; s.stop = 130; s.shake = Math.max(s.shake, 7); this.snd('parry');
+      s.fx.hit(b.x + d * 1, b.y - 0.95, d, 1.5); s.fx.pop(b.x + d, b.y - 0.95, ['#fff', '#ffe45c', '#6cc8ff'], 12, true); s.fx.text(b.x, b.y - 2.5, 'はじき返した！', '#ffe45c');
+      if (id !== null) this.ev(['P', id, d, ++s.no]);
+      const f = id !== 'B' && s.foes.get(id);
+      if (f && !f.dead) { const p = foePos(f.kind, f.seg, this.srv()); f.hp -= PARRY.foe; f.mine = f.flash = now; if (f.hp <= 0) this.kill(f, d); else f.seg = { ...f.seg, t: this.srv(), x: p.x + f.ox, d: FOES[f.kind].guard ? d : -d, k: d, p: undefined, z: 2 }; }
+      if (id === 'B' && s.boss) { s.boss.hp = Math.max(0, s.boss.hp - PARRY.boss); s.boss.pend += PARRY.boss; s.boss.pendT = now; if (back) { s.back = { t: now, x: b.x + d, y: b.y - 1 }; } else s.boss.flash = now; }
+      this.fill(GAUGE.parry); return true;
+    }
+    this.ev(['B', 0]); s.bump = now; s.sh -= GUARD.block; s.stop = 35; s.shake = Math.max(s.shake, 3.5); this.snd('clang'); s.fx.hit(b.x + d * 0.9, b.y - 0.9, -d, 0.6); b.vx = -d * 6.5; b.lock = Math.max(b.lock, 0.12);
+    this.fill(GAUGE.block); if (s.sh <= 0) this.crush(now);
+    return true;
+  }
+  // 技を 出す（だれの 技でも 同じ 絵）
+  cast(o, x, y, f, now) {
+    const s = this.st, K = jobSign(o.job), own = o === s.my, B = s.boss && s.ph === 'boss' ? bossAt(s.boss.seg, this.srv()) : null, M = moveOf(K), F = K.form;
+    const q = { K, C: HUES[K.hue], o, own, x, y, f, t: now, M, hit: new Set(), n: 0, ms: M.ms, busy: F === 'rush' ? RUSH.wind + RUSH.go : F === 'combo' ? COMBO.wind + COMBO.gap * COMBO.n : M === BEAM ? BEAM.wind + BEAM.go : 420 };
+    if (F === 'drop') { const c = B && Math.abs(B.x - x) < 14 ? B.x : x + f * 5.2; q.pts = Array.from({ length: DROP.n }, (_, i) => { const X = c + ((((i * 3) % DROP.n) - (DROP.n - 1) / 2) * 7.4) / DROP.n; return [X, Math.min(SIDE_H, floorAt(s.L, X, y - 3) || y)]; }); }
+    if (F === 'heal') q.to = [...s.ps.values()].filter((p) => p !== o && !p.away && (p === s.my ? s.down : p.down)).map((p) => ({ i: p.i, x: p.x, y: p.y }));
+    s.sks = s.sks.filter((k) => k.o !== o); s.sks.push(q); this.snd(`sk_${F}`, own ? 1 : 0.6); if (F === 'guard' || F === 'cheer') s.buffC = { ...s.buffC, [F]: q.C };
+    if (own) { s.gp = 0; s.usedT = now; s.gd = 0; s.stop = 90; this.snd('cast'); s.shake = Math.max(s.shake, 6); s.inv = Math.max(s.inv, now + (F === 'rush' ? q.ms : q.busy + 250)); this.ev(['S', Math.round(x * 100) / 100, Math.round(y * 100) / 100, f]); } else s.fx.pop(o.x, o.y - 0.9, q.C, 8, true);
+  }
+  // 技の 当たり（自分の 技だけ。強さは サーバーも 同じ 表で 決める）
+  skills(now, t) {
+    const s = this.st, b = s.b;
+    this.fill((GAUGE.sec * Math.min(100, now - (s.gpAt || now))) / 1000); s.gpAt = now;
+    s.sks = s.sks.filter((q) => now - q.t < q.ms);
+    for (const q of s.sks) {
+      const u = now - q.t, F = q.K.form, M = q.M, wave = (i, box, d = q.f) => { while ((q.n || 0) <= i) { q.n = (q.n || 0) + 1; q.hit = new Set(); } return this.reach(box, q, d, t, now); }; // i … 何発めか（1発ごとに、また 当たる）
+      if (F === 'drop') q.pts.forEach(([X, Y], i) => { if (dropAt(q, i, u) >= 1 && !(q.done ||= {})[i]) { q.done[i] = 1; this.snd('boom', 0.35); s.shake = Math.max(s.shake, 6); if (q.own) this.reach({ x0: X - DROP.r, x1: X + DROP.r, y0: Y - 2.6, y1: Y + 0.1 }, { sk: q, hit: new Set() }, q.f, t, now); } });
+      if (F === 'storm') { const i = Math.floor((u - M.wind) / M.gap); if (u >= M.wind && i < M.n && i !== q.boom) { q.boom = i; s.shake = Math.max(s.shake, q.own ? 9 : 5); } }
+      if (!q.own) continue;
+      if (F === 'rush' && s.rush === q) { this.reach({ x0: b.x - 1.6, x1: b.x + 1.6, y0: b.y - 2.4, y1: b.y }, q, q.f, t, now); if (now - (s.dustAt || 0) > 60) { s.dustAt = now; s.fx.dust(b.x - q.f, b.y, q.f, 1); } }
+      if (F === 'sweep' && u > SWEEP.wind && u < SWEEP.wind + SWEEP.go) this.reach({ x0: q.x - SWEEP.r, x1: q.x + SWEEP.r, y0: q.y - 3.8, y1: q.y + 0.3 }, q, 0, t, now);
+      if (M === SHOT && u > SHOT.wind && u < SHOT.wind + SHOT.go && !q.end) { const p = shotAt(q, u), r = SHOT.r; this.reach({ x0: p.x - r, x1: p.x + r, y0: p.y - r, y1: p.y + r }, q, q.f, t, now); if (q.hit.has('B')) { q.end = true; this.snd('boom'); s.shake = 9; s.fx.pop(p.x, p.y, q.C, 16); } }
+      if (M === BEAM && u > BEAM.wind && u < BEAM.wind + BEAM.go) { const L = BEAM.len * cl((u - BEAM.wind) / 130); wave(Math.min(BEAM.n, Math.floor((u - BEAM.wind) / BEAM.gap)), { x0: q.f > 0 ? q.x + 0.5 : q.x - L, x1: q.f > 0 ? q.x + L : q.x - 0.5, y0: q.y - 1.9, y1: q.y - 0.1 }); }
+      if (F === 'storm' && u > STORM.wind && u < STORM.wind + STORM.go) wave(Math.min(STORM.n - 1, Math.floor((u - STORM.wind) / STORM.gap)), { x0: q.x - STORM.r, x1: q.x + STORM.r, y0: q.y - 9, y1: q.y + 5 }, 0);
+      if (F === 'combo' && u > COMBO.wind && u < COMBO.wind + COMBO.gap * COMBO.n) wave(Math.min(COMBO.n - 1, Math.floor((u - COMBO.wind) / COMBO.gap)), { x0: q.f > 0 ? q.x - 0.4 : q.x - COMBO.r, x1: q.f > 0 ? q.x + COMBO.r : q.x + 0.4, y0: q.y - 2.7, y1: q.y + 0.2 });
+      if (F === 'stop' && u > STOP.wind) { const R = STOP.r * cl((u - STOP.wind) / 400); this.reach({ x0: q.x - R, x1: q.x + R, y0: q.y - 8, y1: q.y + 4 }, q, 0, t, now); }
+    }
+  }
+  fill(v) {
+    const s = this.st; if (!(v > 0) || s.sks.some((q) => q.own)) return;
+    const was = s.gp; s.gp = Math.min(GAUGE.max, s.gp + v);
+    if (s.gp >= GAUGE.max && was < GAUGE.max) { this.snd('full'); s.fx.text(s.b.x, s.b.y - 2.7, '技が使える！', '#ffe45c'); s.fx.pop(s.b.x, s.b.y - 0.9, ['#ffe45c', '#fff', '#ffae3d'], 9, true); }
   }
   // ───── 攻撃（おした 時に すぐ）─────
   attack(now, t, inp) {
@@ -338,27 +430,28 @@ export class SideGame {
     for (const q of s.shots) if (q.own && now - q.t < q.A.fly.life) { const x = q.x + (q.d * q.A.fly.v * (now - q.t)) / 1000, r = q.A.fly.r; if (this.reach({ x0: x - r, x1: x + r, y0: q.y - r - 0.15, y1: q.y + r + 0.15 }, q, q.d, t, now)) q.t = -1e9; }
   }
   reach(box, k, d, t, now) {
-    const s = this.st, dmg = s.my.A.dmg; let got = false;
+    const s = this.st, sk = k.sk || (k.K ? k : null), hot = !sk && t < s.cheer, dF = sk ? powerOf(sk.K, false) : hot ? Math.round(s.my.A.dmg * CHEER.up) : s.my.A.dmg, dB = sk ? powerOf(sk.K, true) : dF, d0 = d; let got = false;
     for (const f of s.foes.values()) {
       if (f.dead || k.hit.has(f.id)) continue;
       const p = foePos(f.kind, f.seg, t), q = foeBox(f.kind, { x: p.x + f.ox, y: p.y + f.oy });
       if (!hit(box, q)) continue;
-      k.hit.add(f.id); got = true;
-      if (blocked(f.kind, p, f.sh, d)) { // たてに はじかれた
+      k.hit.add(f.id); got = true; d = d0 || Math.sign(p.x - s.b.x) || 1;
+      if (!sk && blocked(f.kind, p, f.sh, d)) { // たてに はじかれた
         f.sh--; f.ward = now; this.ev(['c', f.id, d, k.n]); this.snd('clang'); s.fx.hit(d > 0 ? q.x0 : q.x1, (box.y0 + box.y1) / 2, -d, 0.55); s.stop = 40;
         if (!f.sh) this.crack(f, d); else if (!k.own) { s.b.vx = -d * 6; s.b.lock = Math.max(s.b.lock, 0.09); if (now - (s.tipT || 0) > 6000) { s.tipT = now; s.fx.text(p.x, p.y - 2.7, 'うしろからなら、当たる！', '#a9ecff'); } }
         if (k.own) break; continue;
       }
-      f.hp -= dmg; f.mine = now; f.flash = now;
-      this.ev(['h', f.id, d, k.n]);
+      f.hp -= dF; f.mine = now; f.flash = now;
+      this.ev(sk ? ['H', f.id, d] : ['h', f.id, d, k.n]);
       s.fx.hit(cl((box.x0 + box.x1) / 2, q.x0, q.x1), cl((box.y0 + box.y1) / 2, q.y0, q.y1), d);
-      if (f.hp <= 0) this.kill(f, d); else { f.seg = { ...f.seg, t, x: p.x + f.ox, d: FOES[f.kind].guard ? d : -d, k: d, p: undefined }; f.ox = 0; this.snd('hit'); s.stop = 55; s.shake = Math.max(s.shake, 3); }
-      if (k.own) break;
+      if (f.hp <= 0) this.kill(f, d); else { f.seg = { ...f.seg, t, x: p.x + f.ox, d: FOES[f.kind].guard ? d : -d, k: d, p: undefined, ...(sk?.K.form === 'stop' ? { z: 2 } : null) }; f.ox = 0; this.snd('hit'); s.stop = 55; s.shake = Math.max(s.shake, 3); }
+      if (!sk) this.fill(GAUGE.hit);
+      if (k.own && !sk) break;
     }
     const B = s.boss;
-    if (B && s.ph === 'boss' && !k.hit.has('B') && !(got && k.own)) {
+    if (B && s.ph === 'boss' && !k.hit.has('B') && !(got && k.own && !sk)) {
       const o = bossAt(B.seg, t);
-      if (hit(box, o.box)) { k.hit.add('B'); got = true; B.hp = Math.max(0, B.hp - dmg); B.pend += dmg; B.flash = now; B.push = d; this.ev(['h', 'B', d, k.n]); s.fx.hit(cl((box.x0 + box.x1) / 2, o.box.x0 + 0.4, o.box.x1 - 0.4), (box.y0 + box.y1) / 2, d, 1.15); this.snd('hit'); s.stop = 50; s.shake = Math.max(s.shake, 3.5); }
+      if (hit(box, o.box)) { k.hit.add('B'); got = true; d = d0 || Math.sign(o.x - s.b.x) || 1; B.hp = Math.max(0, B.hp - dB); B.pend += dB; B.pendT = now; B.flash = now; B.push = d; this.ev(sk ? ['H', 'B', d] : ['h', 'B', d, k.n]); s.fx.hit(cl((box.x0 + box.x1) / 2, o.box.x0 + 0.4, o.box.x1 - 0.4), (box.y0 + box.y1) / 2, d, 1.15); this.snd('hit'); s.stop = 50; s.shake = Math.max(s.shake, 3.5); if (!sk) this.fill(GAUGE.hit); }
     }
     return got;
   }
@@ -376,20 +469,30 @@ export class SideGame {
   // ───── 自分が 当たったか（自分の 画面で 決める）─────
   touch(now, t) {
     const s = this.st, b = s.b;
-    if (now < s.inv) return;
+    if (now < s.inv || t < s.wall) return;
     const me = bodyBox(b);
-    for (const f of s.foes.values()) { if (f.dead || now - f.flash < 480) continue; const p = foePos(f.kind, f.seg, t); if (p.kb) continue; const q = foeBox(f.kind, { x: p.x + f.ox, y: p.y + f.oy }); q.x0 += 0.12; q.x1 -= 0.12; q.y0 += 0.15; if (hit(me, q)) { this.hurt(now, p.x > b.x ? -1 : 1); return; } }
+    for (const f of s.foes.values()) { if (f.dead || now - f.flash < 480 || f.seg.z === 2) continue; const p = foePos(f.kind, f.seg, t); if (p.kb) continue; const q = foeBox(f.kind, { x: p.x + f.ox, y: p.y + f.oy }); q.x0 += 0.12; q.x1 -= 0.12; q.y0 += 0.15; if (hit(me, q)) { if (!this.block(now, p.x + f.ox, f.id)) this.hurt(now, p.x > b.x ? -1 : 1); return; } }
     for (const f of s.foes.values()) if (f.seg.p && !f.dead && Math.abs(f.seg.x - b.x) < 14) for (const o of bombsOf(s.L, f.seg, t)) if (o.st === 'burst' && hit(me, bombHurt(o))) { this.hurt(now, o.x1 > b.x ? -1 : 1); return; }
-    if (s.boss && s.ph === 'boss') { const o = bossAt(s.boss.seg, t); for (const q of o.hurt) if (hit(me, q)) { this.hurt(now, (q.x0 + q.x1) / 2 > b.x ? -1 : 1); return; } }
+    if (s.boss && s.ph === 'boss') { const o = bossAt(s.boss.seg, t); for (const q of o.hurt) if (hit(me, q)) { const x = (q.x0 + q.x1) / 2; if (!q.g || !this.block(now, q.g[0] === 'b' ? o.x : q.g[0] === 't' ? o.x : x - (o.waves.find((w) => Math.abs(w.x - x) < 0.01)?.d || 0) * 0.6, 'B', q.g[0] === 'b')) this.hurt(now, x > b.x ? -1 : 1, q.g ? 1 : RED[s.star - 1]); return; } }
   }
-  hurt(now, d) {
+  hurt(now, d, n = 1) {
     const s = this.st, b = s.b;
-    s.hp--; s.hold = now + 1200; s.inv = now + SAFE_MS; s.red = now; s.hurtT = now; s.shake = Math.max(s.shake, 8); s.stop = 70;
-    this.ev(['o']); this.snd('ouch'); s.fx.hit(b.x, b.y - 0.8, d, 0.8);
+    s.hp = Math.max(0, s.hp - n); s.gd = 0; s.hold = now + 1200; s.inv = now + SAFE_MS; s.red = now; s.hurtT = now; s.shake = Math.max(s.shake, 8); s.stop = 70;
+    this.ev(n > 1 ? ['o', n] : ['o']); this.snd('ouch'); s.fx.hit(b.x, b.y - 0.8, d, 0.8);
     if (s.hp <= 0) { this.fall0(now); return; }
     Object.assign(b, { vx: d * 7.5, vy: -7.5, ground: false, on: null, lock: 0.26, rise: false });
   }
-  fall0(now) { const s = this.st; s.hp = 0; s.down = now; s.hold = now + 1200; s.b.vx = s.b.vy = 0; s.b.on = s.push = s.float = null; s.fx.pop(s.b.x, s.b.y - 0.8, ['#ffd95a', '#fff', '#ffb4d0'], 12); this.snd('down'); }
+  fall0(now) { const s = this.st; s.hp = 0; s.down = now; s.hold = now + 1200; s.b.vx = s.b.vy = 0; s.b.on = s.push = s.float = null; s.fx.pop(s.b.x, s.b.y - 0.8, ['#ffd95a', '#fff', '#ffb4d0'], 12); s.sks = s.sks.filter((q) => !q.own || q.K.form !== 'rush'); s.rush = null; s.gd = 0; this.snd('down'); this.allDown(now, s.my); }
+  // 全員が たおれた? … 最後の 1人の 所を ゆっくり 見せる
+  allDown(now, o) {
+    const s = this.st; if (s.ph === 'win' || s.lastAt || !s.down || [...s.ps.values()].some((q) => q !== s.my && !q.away && q.buf.length && !q.down)) return !!s.lastAt;
+    s.lastAt = now; s.lastO = o; s.shake = 12; this.snd('last'); s.ban = null; return true;
+  }
+  // ゲームオーバーの まど（ゆっくり 見せた 後）
+  overTick(now) {
+    const s = this.st; if (!s.over || this.over?.on || now - s.lastAt < LAST_SLOW + 250 || s.ph === 'win') return;
+    this.over?.show({ ...s.over, boss: SIDE_BOSS_NAME, name: s.ps.get(s.over.i)?.name || '', solo: [...s.ps.values()].filter((o) => !o.away).length < 2, pc: !this.game.input.touch }); this.ask.hidden = true; this.game.audio.play?.(null); s.bgm = null; this.snd('over');
+  }
   // 光の玉: 家族の 近くへ ふわふわ ついて 行く
   orb(dt) {
     const s = this.st, b = s.b, o = this.near(b.x);
@@ -397,10 +500,10 @@ export class SideGame {
     s.stage = this.stageOf(b.x);
   }
   near(x) { return [...this.st.ps.values()].filter((o) => o !== this.st.my && !o.down && !o.away && o.buf.length).sort((a, b) => Math.abs(a.x - x) - Math.abs(b.x - x))[0] || null; }
-  up(by) {
+  up(by, hp = HEARTS) {
     const s = this.st, now = performance.now(), o = by && by !== s.my ? by : this.near(s.b.x);
     const at = o ? { x: o.gx, y: o.gy } : s.safe;
-    Object.assign(s, { down: 0, hp: HEARTS, inv: now + 1700, hold: now + 500 });
+    Object.assign(s, { down: 0, lastAt: 0, hp, inv: now + 1700, hold: now + 500 });
     Object.assign(s.b, newBody(at.x, at.y)); s.stage = this.stageOf(at.x); s.safe = { ...at };
     s.fx.pop(at.x, at.y - 0.8, ['#fff', '#ffe45c', '#8ff0c0'], 14, true); this.snd('up');
   }
@@ -419,23 +522,23 @@ export class SideGame {
     if (gap > FAR && now - s.farAt > (gap > 34 ? 3500 : 8000)) this.toLead();
     const last = s.L.stages.length - 1;
     if (s.ph === 'gather' && s.stage !== last && !s.down && this.srv() > s.gate - 900) { const q = s.L.starts[s.L.starts.length - 1]; this.warp(q.x + s.me * 0.8, q.y, true); }
-    if (s.ph === 'gather' && !s.told) { s.told = true; this.banner('ボスが来る！', 2600, 'みんな、集まれ！'); this.snd('rumble'); }
+    if (s.ph === 'gather' && !s.told) { s.told = true; this.banner('ボスが来る！', 2600, '青い攻撃は防げる。赤い攻撃は、よけろ！'); this.snd('rumble'); }
   }
   // ───── 旗・ハート・門・助ける ─────
   things(now) {
     const s = this.st, b = s.b;
-    for (const f of s.L.flags) if (f.i > s.flag && b.x > f.x && b.x < f.x + 40 && this.stageOf(f.x) === s.stage) { s.flag = f.i; this.ev(['g', f.i]); this.snd('flag'); s.fx.text(f.x + 0.4, f.y - 3.8, 'ここまで来た！', '#ffe45c'); }
+    for (const f of s.L.flags) if (f.i > s.flag && b.x > f.x && b.x < f.x + 40 && this.stageOf(f.x) === s.stage) { s.flag = f.i; this.ev(['g', f.i]); this.snd('flag'); s.fx.text(f.x + 0.4, f.y - 3.8, '全員、体力回復！', '#ffe45c'); }
     for (const q of s.L.items) if (!s.items.has(q.i) && Math.hypot(q.x - b.x, q.y - b.y + 0.7) < 1) { s.items.add(q.i); this.ev(['i', q.i]); s.hp = Math.min(HEARTS, s.hp + 1); s.hold = now + 1200; this.snd('up'); s.fx.pop(q.x, q.y, ['#ff8aa5', '#fff'], 9); }
     for (const d of s.L.doors) if (b.x > d.x - 0.7 && b.x < d.x + 3 && b.y > d.y - 4 && this.stageOf(d.x) === s.stage) { const q = s.L.starts[d.to]; this.warp(q.x + s.me * 0.8, q.y, true); this.banner(s.L.stages[s.stage].name, 2400, s.L.stages[s.stage].sub); return; }
     const fire = s.L.fires.some((q) => Math.abs(q.x - b.x) < 9 && this.stageOf(q.x) === s.stage); if (fire !== !!s.fires) { s.fires = fire; this.music(); if (fire && !s.rested) { s.rested = true; this.banner('ひと休み', 2200, '門の先に、ボスがいる'); } }
-    const G = s.goal; if (G && this.srv() >= G.t) { if (!s.goalTold) { s.goalTold = true; this.banner('ゴールの旗にとびつこう！', 3200, 'みんなでジャンプ！'); this.snd('flag'); } if (!b.ground && Math.abs(b.x - G.x) < 0.8 && b.y > G.y - GOAL.tall) { s.cling = { t: now }; this.ev(['G']); G.got.add(s.me); this.snd('up'); s.fx.pop(b.x, b.y - 1, ['#ffe45c', '#ff8aa5', '#8fe0ff'], 14, true); b.on = null; } }
-    for (const o of s.ps.values()) if (o !== s.my && o.down && now - (o.helped || 0) > 1500 && Math.hypot(o.x - b.x, o.y - b.y) < 1.35) { o.helped = now; this.ev(['r', o.i]); s.fx.pop(o.x, o.y - 0.8, ['#fff', '#ffe45c', '#8ff0c0'], 12, true); this.snd('up'); }
+    const G = s.goal; if (G && this.srv() >= G.t) { if (!s.goalTold) { s.goalTold = true; this.banner('ゴールの旗にとびつこう！', 3200, '全員でつかまって、旗を上まで上げよう'); this.snd('flag'); } if (!b.ground && Math.abs(b.x - G.x) < 0.8 && b.y > G.y - GOAL.tall) { s.cling = { t: now }; this.ev(['G']); G.got.add(s.me); this.snd('up'); s.fx.pop(b.x, b.y - 1, ['#ffe45c', '#ff8aa5', '#8fe0ff'], 14, true); b.on = null; } }
+    for (const o of s.ps.values()) if (o !== s.my && o.down && now - (o.helped || 0) > 1500 && Math.hypot(o.x - b.x, o.y - b.y) < 1.35) { o.helped = now; this.ev(['r', o.i]); this.fill(GAUGE.help); s.fx.pop(o.x, o.y - 0.8, ['#fff', '#ffe45c', '#8ff0c0'], 12, true); this.snd('up'); }
   }
   bossCue(seg) {
     const s = this.st;
     if (seg.m === 'rest') return;
     if (seg.m === 'down') { s.shake = 12; return; }
-    this.snd('warn'); s.cues = seg.m === 'stomp' ? [[BOSS.stomp.wind, 'jump', 0], [BOSS.stomp.wind + BOSS.stomp.air, 'boom', 11]] : seg.m === 'fire' ? seg.pts.flatMap((_, i) => [[BOSS.fire.wind + i * BOSS.fire.gap, 'fire', 0], [BOSS.fire.wind + i * BOSS.fire.gap + BOSS.fire.fly, 'boom', 4]]) : seg.m === 'breath' ? [[BOSS.breath.wind, 'fire', 6], [BOSS.breath.wind + 350, 'fire', 4], [BOSS.breath.wind + 750, 'fire', 4]] : [[200, 'rumble', 9], [BOSS.rocks.wind + BOSS.rocks.mark + BOSS.rocks.drop, 'boom', 9]];
+    this.snd('warn'); s.cues = seg.m === 'stomp' ? [[BOSS.stomp.wind, 'jump', 0], [BOSS.stomp.wind + BOSS.stomp.air, 'boom', 11]] : seg.m === 'fire' ? seg.pts.flatMap((_, i) => [[BOSS.fire.wind + i * BOSS.fire.gap, 'fire', 0], [BOSS.fire.wind + i * BOSS.fire.gap + BOSS.fire.fly, 'boom', 4]]) : seg.m === 'breath' ? [[BOSS.breath.wind, 'fire', 6], [BOSS.breath.wind + 350, 'fire', 4], [BOSS.breath.wind + 750, 'fire', 4]] : seg.m === 'tail' ? [0, 1].map((i) => [BOSS.tail.wind + i * BOSS.tail.gap, 'swing', 6]) : [[200, 'rumble', 9], [BOSS.rocks.wind + BOSS.rocks.mark + BOSS.rocks.drop, 'boom', 9]];
     s.cueT = seg.t;
   }
   others(t, dt) {
@@ -449,7 +552,7 @@ export class SideGame {
       if (o.ready && Math.hypot(x - o.x, y - o.y) < 4) { const k = 1 - Math.exp(-dt / 45); x = o.x + (x - o.x) * k; y = o.y + (y - o.y) * k; } // 小さな がたつきを ならす
       const lift = o.on && s.lifts.get(o.on); if (lift?.yy !== undefined && Math.abs(y - lift.yy) < 3) y = lift.yy; // 乗る 床の 上の 人は、床に ぴったり
       o.vx = (x - o.x) / Math.max(1, dt) * 1000; o.x = x; o.y = y; o.ready = true; o.face = b.f; o.act = b.a;
-      if (o.act === 1) o.dist += Math.min(8, Math.abs(o.vx)) * dt / 1000;
+      if (o.act === 1 || o.act === 7) o.dist += Math.min(8, Math.abs(o.vx)) * dt / 1000;
       o.vy = b.vy;
     }
   }
@@ -458,8 +561,9 @@ export class SideGame {
   hidden(now) {
     const P = this.hide ||= { t: -9e9, l: 0, r: 0 };
     if (now - P.t > 500 || P.w !== this.W) {
-      Object.assign(P, { t: now, w: this.W, l: 0, r: 0 });
-      for (const id of ['btn-a', 'btn-b']) { const q = document.getElementById(id)?.getBoundingClientRect(); if (!q?.width) continue; if (q.left + q.width / 2 > this.W / 2) P.r = Math.max(P.r, this.W - q.left); else P.l = Math.max(P.l, q.right); }
+      Object.assign(P, { t: now, w: this.W, l: 0, r: 0, up: 0 });
+      this.btns?.place(this.W, this.H);
+      for (const e of [document.getElementById('btn-a'), document.getElementById('btn-b'), this.btns?.g, this.btns?.s]) { const q = e?.getBoundingClientRect(); if (!q?.width) continue; P.up = Math.max(P.up, this.H - q.top); if (q.left + q.width / 2 > this.W / 2) P.r = Math.max(P.r, this.W - q.left); else P.l = Math.max(P.l, q.right); }
     }
     const max = this.W * 0.4; return [Math.min(max, P.l) / this.u, Math.min(max, P.r) / this.u];
   }
@@ -469,16 +573,17 @@ export class SideGame {
     const s = this.st, b = s.b, Z = s.L.stages[s.stage];
     // よこ持ちは、A・B ボタンの ある はしを「見えない 所」と 数えて、のこりの まん中に
     const [pl, pr] = tall ? [0, 0] : this.hidden(now), see = vw - pl - pr;
-    let gx = b.x + b.face * (tall ? 1.1 : 2) + cl(b.vx * 0.12, -1, 1) - see / 2;
+    if (s.lastAt && s.lastO) return cl(s.lastO.x - vw / 2, Z.x0, Math.max(Z.x0, Z.x1 - vw)); // 最後の 1人が たおれた 所
+    let gx = b.x + b.face * (tall ? 1.1 : pl + pr ? Math.max(2, see * 0.17) : 2) + cl(b.vx * 0.12, -1, 1) - see / 2; // よこ持ちは 自分を 後ろへ よせて、前を 広く 見せる（敵が ボタンの 下から 急に 出ない）
     if (!tall && s.ph === 'boss' && this.bo) { const X = this.bo.x; gx = cl(gx, X + 2.6 - see, X - 2.6); gx = cl(gx, b.x + 2.5 - see, b.x - 2.5); } // よこ持ちの ボス戦: ボスが 見える 所へ 要る 分だけ よせる（自分は いつも 見える）
     return (Z.x1 - Z.x0 < see ? (Z.x0 + Z.x1 - see) / 2 : cl(gx, Z.x0, Z.x1 - see)) - pl;
   }
 
   // ───── 絵 ─────
   draw(dt, now) {
-    const s = this.st, x = this.x, k = this.k, L = s.L, Z = L.stages[s.stage], b = s.b, t = this.srv(), T = THEMES[Z.theme];
-    const vw = this.W / this.u, vh = this.H / this.u, tall = this.H > this.W * 1.1, down = tall ? Math.min(0.64, 1 - 235 / this.H) : 0.8; // 足もとを 画面の どこに おくか（たて持ちは ボタンの 上）
-    const gx = this.camX(vw, tall, now);
+    const s = this.st, x = this.x, k = this.k, L = s.L, Z = L.stages[s.stage], b = s.b, t = this.see(), T = THEMES[Z.theme];
+    const vw = this.W / this.u, vh = this.H / this.u, tall = this.H > this.W * 1.1, down = tall ? Math.min(0.64, 1 - cl((this.hidden(now), this.hide.up + 4), 235, this.H * 0.48) / this.H) : 0.8; // 足もとを 画面の どこに おくか（たて持ちは ボタンの 上）
+    const gx = this.camX(vw, tall, now), V = { x: s.cam?.x ?? gx, y: s.cam?.y ?? 0, w: vw, h: vh };
     const foot = b.ground || s.down ? b.y : Math.max(b.y, Math.min(s.cam?.f ?? b.y, b.y + 3.2)); let gy = foot - vh * down;
     gy = cl(gy, -vh * 0.5, SIDE_H - 3 + (1 - down) * vh - vh + 0.0);
     if (!tall && Z.boss) gy = Math.min(Math.max(gy, floorAt(L, (Z.x0 + Z.x1) / 2, 0) + 0.9 - vh), b.y - 2.6); // よこ持ちの ボス戦: 高い 台に 乗っても 床まで 見える（下の 家族や ボスの 足もと）。自分の 頭も 切れない
@@ -524,17 +629,22 @@ export class SideGame {
     for (const q of L.items) if (!s.items.has(q.i) && near(q.x)) heart(x, q.x, q.y + Math.sin(now / 260) * 0.12, 0.42);
     if (s.goal && t > s.goal.t - 500) { const G = s.goal, up = cl((t - G.t + 500) / 700); G.k = (G.k || 0) + (G.got.size / Math.max(1, [...s.ps.values()].filter((o) => !o.away).length) - (G.k || 0)) * Math.min(1, dt / 260); poleDraw(x, G.x, G.y, GOAL.tall, 1 - (1 - up) ** 3, G.k, now); }
     const bombs = []; for (const f of s.foes.values()) if (f.seg.p && !f.dead && near(f.seg.x, 12)) { const l = bombsOf(L, f.seg, t); for (const o of l) { bombs.push([f, o]); bombMark(x, o, 1.1, now); if (o.st === 'burst' && f.boom !== f.seg.t) { f.boom = f.seg.t; this.snd('boom', 0.6); s.shake = Math.max(s.shake, 5); s.fx.pop(o.x1, o.y1 - 0.7, ['#ffd95a', '#ff8a4c', '#fff'], 8); } else if (o.st === 'fuse' && now - (f.tick || 0) > 190) { f.tick = now; this.snd('tick'); } } }
+    const casts = s.sks.filter((q) => now - q.t < q.ms); for (const q of casts) if (q.own || near(q.x, 10)) { x.save(); x.setTransform(1, 0, 0, 1, 0, 0); skillTint(x, q, now - q.t, cw, ch); x.restore(); }
     this.drawBoss(x, t, now);
     for (const f of s.foes.values()) this.drawFoe(x, f, t, now, cx, vw);
+    for (const q of casts) if (near(q.o.x, 16)) skillBack(x, q, now - q.t, now, { x: q.own ? b.x : q.o.x, y: q.own ? b.y : q.o.y, floor: q.own ? b.y : q.o.y, cv: q.K.skin === 'shadow' ? this.art.hero(q.o, 'swing', 3) : null }, V);
     for (const o of s.ps.values()) if (o !== s.my && o.buf.length && !o.away) this.person(x, o, now, false);
     if (s.my) this.person(x, Object.assign(s.my, { x: b.x, y: b.y, vx: b.vx, vy: b.vy, face: b.face, act: s.act, down: s.down, dist: s.dist, sw: s.atk && { t: s.atk.t, n: s.atk.n, f: s.atk.f }, hurt: s.hurtT }), now, true);
     for (const [f, o] of bombs) { const hold = o.st === 'mark', p = hold && foePos(f.kind, f.seg, t); bombDraw(x, o, hold ? p.x + p.d * 0.1 : o.x, hold ? p.y - 2.15 : o.y, now); }
     if (s.boss) { const o = this.bo; if (o && s.ph === 'boss') bossShots(x, o, now, s.boss.seg.y); }
     s.shots = s.shots.filter((q) => now - q.t < q.A.fly.life); for (const q of s.shots) shotDraw(x, q.x + (q.d * q.A.fly.v * (now - q.t)) / 1000, q.y, q.d, now);
+    for (const q of casts) if (near(q.x, 16)) skillFront(x, q, now - q.t, now, V);
+    if (s.back) { const u = (now - s.back.t) / 330, o = this.bo; if (u >= 1 || !o) { if (o) { s.boss.flash = now; s.boss.push = Math.sign(o.x - s.back.x) || 1; this.snd('boom', 0.7); s.fx.pop(o.x, o.y - 2, ['#fff', '#6cc8ff', '#ffe45c'], 14); } s.back = null; } else shotDraw(x, s.back.x + (o.x - s.back.x) * u, s.back.y + (o.y - 2.2 - s.back.y) * u, Math.sign(o.x - s.back.x) || 1, now); } // はじき返した 火の玉
     if (T.dark) this.night(x, T, cx, cy, vw, vh, now, bombs);
     if (!s.fin) this.names(x, now, cy); // ゴールの 文字に 重ならない ように
+    for (const q of casts) if (near(q.x, 6)) { const F = q.K.form, w = (q.nw || 6) * 0.31 + 0.7, X = F === 'rush' ? (q.own ? b.x : q.o.x) : q.x; skillName(x, q, now - q.t, cl(X, cx + w, Math.max(cx + w, cx + vw - w)), Math.max(cy + 1.2, q.y - (F === 'shot' ? 4.7 : F === 'heal' || F === 'stop' || F === 'cheer' || q.K.skin === 'ship' || q.K.skin === 'train' ? 5 : 3.7))); }
     s.fx.draw(x, dt);
-    this.over(x, now, dt);
+    this.top(x, now, dt); this.thin(now, cx, cy);
   }
   // 暗い 場面: 人・旗・火・光る 物の まわりだけ 明るい
   night(x, T, cx, cy, vw, vh, now, bombs) {
@@ -553,7 +663,7 @@ export class SideGame {
   // 名前: 人や 魔物の 上に、重ならない ように つみ上げて 出す。自分は 三角の しるし
   names(x, now, cy) {
     const s = this.st, put = [], free = (X, Y, w) => { for (let g = 0; g < 8; g++) { const q = put.find((p) => Math.abs(p.X - X) < (p.w + w) / 2 && Math.abs(p.Y - Y) < 0.52); if (!q) break; Y = q.Y - 0.54; } put.push({ X, Y, w }); return Y; };
-    if (s.my && !s.down) youMark(x, s.my.x, free(s.my.x, Math.max(cy + 0.4, s.my.y - 2.12), 0.6), now, PCOL[s.me % 5]);
+    if (s.my && !s.down && !s.sks.some((q) => q.own)) youMark(x, s.my.x, free(s.my.x, Math.max(cy + 0.4, s.my.y - 2.12), 0.6), now, PCOL[s.me % 5]);
     const l = [...s.ps.values()].filter((o) => o !== s.my && o.buf.length && !o.away).sort((a, b) => b.y - a.y || a.i - b.i);
     x.font = `bold 20px ${words.font}`;
     for (const o of l) { const w = (o.nw ||= x.measureText(o.name).width / 20) * 0.42 + 0.34, Y = free(o.x, Math.max(cy + 0.4, o.y - 2.12), w); x.fillStyle = 'rgba(26,18,44,0.62)'; x.beginPath(); x.roundRect?.(o.x - w / 2, Y - 0.27, w, 0.54, 0.27); x.fill(); words(x, o.name, o.x, Y + 0.01, 0.42, PCOL[o.i % 5]); }
@@ -561,15 +671,24 @@ export class SideGame {
   person(x, o, now, me) {
     const s = this.st, X = o.x, Y = o.y;
     if (me ? s.float : o.act === 5 && !o.down) { const c = this.art.hero(o, 'idle', 0); orbDraw(x, X, Y, 0, now, c); return; }
-    if (o.down) { const c = this.art.hero(o, 'idle', 0); orbDraw(x, X, Y, (now - o.down) / DOWN_MS, now, c); return; }
+    if (o.down) { const c = this.art.hero(o, 'idle', 0); orbDraw(x, X, Y, (now - o.down) / DOWN[s.star - 1], now, c); return; }
+    const T1 = this.srv(); if (T1 < s.cheer) cheerOn(x, X, Y, s.buffC?.cheer || HUES.gold, s.cheer - T1, now, o.i);
+    const sk = s.sks.find((q) => q.o === o && now - q.t < (q.K.form === 'rush' ? q.ms - 200 : Math.max(q.busy, 420))), ride = sk && (sk.K.skin === 'train' || sk.K.skin === 'ship');
+    if (sk) { // 技の かまえ（電車の 技は、屋根に 乗る）
+      const u = (now - sk.t) / 420, c = this.art.hero(o, ride && u > 1 ? 'idle' : 'swing', ride ? (u > 1 ? 0 : 1) : sk.K.form === 'rush' ? 5 : sk.K.form === 'combo' ? Math.floor((now - sk.t) / 48) % 6 : u < 0.45 ? 1 : u < 0.6 ? 3 : 5), up = ride ? 1.68 * Math.min(1, u * 3) : sk.K.form === 'rush' ? 0 : Math.sin(Math.min(1, u * 1.2) * Math.PI) * 0.35;
+      if (!ride) shadow(x, X, Y - 0.02, 0.5); putHero(x, c, X, Y - up, o.face, { rot: sk.K.form === 'rush' && u > 0.5 ? 0.14 * o.face : 0, sx: u < 0.12 ? 1.12 : 1, sy: u < 0.12 ? 0.88 : 1 }); return;
+    }
     const sw = o.sw && now - o.sw.t < o.A.cd * 0.95 ? (now - o.sw.t) / (o.A.cd * 0.95) : 1;
-    const act = sw < 1 ? 'swing' : o.act >= 1 ? 'run' : 'idle', i = sw < 1 ? Math.min(5, Math.floor(0.6 + sw * 6)) : act === 'run' ? (o.act === 4 ? Math.floor(now / 110) % 8 : o.act === 6 ? 2 : o.act === 1 ? Math.floor(o.dist * 2.7) % 8 : o.act === 2 ? 2 : 0) : Math.floor(now / 160 + o.i * 3) % 8, c = this.art.hero(o, act, i);
+    const act = sw < 1 ? 'swing' : o.act === 7 ? (Math.abs(o.vx) > 0.4 ? 'run' : 'idle') : o.act >= 1 ? 'run' : 'idle', i = sw < 1 ? Math.min(5, Math.floor(0.6 + sw * 6)) : act === 'run' ? (o.act === 4 ? Math.floor(now / 110) % 8 : o.act === 6 ? 2 : o.act === 1 || o.act === 7 ? Math.floor(o.dist * 2.7) % 8 : o.act === 2 ? 2 : 0) : Math.floor(now / 160 + o.i * 3) % 8, c = this.art.hero(o, act, i);
     let sx = 1, sy = 1, rot = 0; if (me) { const q = (now - s.land) / 150; if (q < 1) { const e = Math.sin(q * Math.PI) * 0.16; sx = s.pop === 'up' ? 1 - e : 1 + e; sy = s.pop === 'up' ? 1 + e : 1 - e; } }
     if (o.act === 2) rot = -0.1 * o.face; else if (o.act === 3) rot = 0.09 * o.face; else if (o.act === 4) rot = 0.2; else if (o.act === 6) rot = Math.sin(now / 150 + o.i) * 0.1;
     if (o.hurt && now - o.hurt < 260) rot = -0.4 * o.face;
     const blink = me && now < s.inv && now > s.start + 1600 ? (Math.floor(now / 70) % 2 ? 0.35 : 1) : 1;
-    if (o.act < 2 || o.act === 4) shadow(x, X, Y - 0.02, 0.5);
+    if (o.act < 2 || o.act === 4 || o.act === 7) shadow(x, X, Y - 0.02, 0.5);
     putHero(x, c, X, Y, o.face, { sx, sy, rot, a: blink });
+    if (o.act === 7) { const j = me ? s.just : o.just, p = me ? s.bump : o.bump; shieldDraw(x, X - (now - (p || 0) < 120 ? o.face * 0.14 : 0), Y, o.face, me ? s.sh : 1, me && !s.sharp ? 999 : now - (me ? s.gd : (o.gdAt ||= now)), now, GUARD.just); if (now - (j || 0) < 320) { const u = (now - j) / 320; x.globalAlpha = 1 - u; x.strokeStyle = '#fff6b8'; x.lineWidth = 0.4 * (1 - u) + 0.05; x.beginPath(); x.arc(X + o.face * 0.8, Y - 0.95, 0.6 + u * 3.2, 0, 7); x.stroke(); star(x, X + o.face, Y - 0.95, 2.6 * (1 - u), u, '#fff', 4, 0.16); x.globalAlpha = 1; } } else o.gdAt = 0;
+    if (me && now < s.broke) dizzy(x, X, Y - 1.75, now);
+    if (T1 < s.wall) wallOn(x, X, Y, s.buffC?.guard || HUES.light, s.wall - T1, now);
     if (sw < 1 && !o.A.fly) slash(x, o.arm, X, Y, o.face, 0.16 + sw * 1.1, o.sw.n % 2);
   }
   drawFoe(x, f, t, now, cx, vw) {
@@ -588,7 +707,7 @@ export class SideGame {
     if (!B) return;
     const o = this.bo = bossAt(B.seg, t), hitU = (now - B.flash) / 200, rest = B.seg.m === 'rest';
     if (s.cues?.length && s.cueT === B.seg.t) { const u = t - B.seg.t; while (s.cues.length && u >= s.cues[0][0]) { const c = s.cues.shift(); this.snd(c[1]); s.shake = Math.max(s.shake, c[2]); if (c[1] === 'boom') { s.fx.dust(o.x - 1.4, B.seg.y, 1, 5); s.fx.dust(o.x + 1.4, B.seg.y, -1, 5); } } }
-    if (s.ph === 'boss') { o.y0 = B.seg.y; bossMarks(x, { ...o, y: B.seg.y }, now); }
+    if (s.ph === 'boss') { o.y0 = B.seg.y; const u = t - B.seg.t; if (B.seg.m === 'stomp' && u < BOSS.stomp.wind + BOSS.stomp.air) o.land = { x: B.seg.to, k: cl(u / (BOSS.stomp.wind + BOSS.stomp.air)) }; bossMarks(x, { ...o, y: B.seg.y }, now); }
     const f = o.pose === 'down' ? MF.down : o.pose === 'wind' ? MF.wind : o.pose === 'hit' ? MF.hit : o.pose === 'air' ? MF.wind : Math.floor(now / 170) % IDLE, c = this.art.mon(BOSS.art, f, BOSS.tall);
     if (o.pose !== 'down' || now - (s.winAt || now) < 3900) shadow(x, o.x, B.seg.y - 0.02, 2.4 - Math.min(1, (B.seg.y - o.y) / 6));
     if (!c) return;
@@ -596,20 +715,31 @@ export class SideGame {
     if (hitU < 1) X += (B.push || 1) * 0.1 * (1 - hitU);
     if (o.pose === 'down') { const u = now - (s.winAt || now); X += Math.sin(now / 25) * 0.1; a = u > 3400 ? Math.max(0, 1 - (u - 3400) / 900) : 1; if (u < 3600 && now - (s.popAt || 0) > 190) { s.popAt = now; s.fx.pop(o.x + (Math.random() - 0.5) * 3.6, o.y - Math.random() * 4.8, ['#ffd95a', '#ff8a4c', '#fff'], 9); this.snd('kill', 0.5); s.shake = Math.max(s.shake, 4); } }
     putMon(x, c, X, o.y, o.d, { sx, sy, a, white: hitU < 0.5 ? this.art.white(c) : null, wa: 0.32 });
-    if (rest && s.ph === 'boss') for (let i = 0; i < 2; i++) { const u = (now / 900 + i * 0.5) % 1; x.globalAlpha = (1 - u) * 0.8; x.fillStyle = '#e8f6ff'; x.beginPath(); x.arc(o.x + o.d * (1.5 + u), o.y - 4.4 - u * 0.7, 0.16 + u * 0.24, 0, 7); x.fill(); x.globalAlpha = 1; } // ふう…（ひと休み）
+    if (o.pose === 'wind' && s.ph === 'boss') bossSign(x, X, Math.max(o.y - BOSS.tall - 0.35, (s.cam?.y ?? -9) + 2.6), B.seg.m === 'fire' || B.seg.m === 'tail', o.k, now);
+    if (rest && B.seg.z) dizzy(x, o.x + o.d * 0.6, o.y - BOSS.tall * 0.86, now);
+    if (rest && !B.seg.z && s.ph === 'boss') for (let i = 0; i < 2; i++) { const u = (now / 900 + i * 0.5) % 1; x.globalAlpha = (1 - u) * 0.8; x.fillStyle = '#e8f6ff'; x.beginPath(); x.arc(o.x + o.d * (1.5 + u), o.y - 4.4 - u * 0.7, 0.16 + u * 0.24, 0, 7); x.fill(); x.globalAlpha = 1; } // ふう…（ひと休み）
   }
   // 上に 出す 物（ハート・ボスの 体力・知らせ）
-  over(x, now, dt) {
+  // 敵や 攻撃が ボタンの 下に ある 間、その ボタンを うすく する
+  thin(now, cx, cy) {
+    if (now - (this.thinT || 0) < 120 || !this.btns) return; this.thinT = now;
+    const s = this.st, t = this.srv(), l = [];
+    for (const f of s.foes.values()) if (!f.dead) { const p = foePos(f.kind, f.seg, t); l.push([p.x + f.ox, p.y + f.oy - 0.7, 0.8]); } if (this.bo && s.ph === 'boss') { for (const q of this.bo.hurt) if (q.x1 - q.x0 < 4) l.push([(q.x0 + q.x1) / 2, (q.y0 + q.y1) / 2, 0.8]); }
+    this.btns.thin(l.map(([X, Y, r]) => [(X - cx) * this.u, (Y - cy) * this.u, r * this.u]));
+  }
+  top(x, now, dt) {
     const s = this.st, big = this.H > this.W ? 1 : cl(this.H / 540, 1, 1.7), r = this.r * big, W = this.W / big, H = this.H / big; x.setTransform(r, 0, 0, r, 0, 0); // PC の 大きな 画面では 字も 大きく
     const top = (this.safeT ??= parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--safe-t')) || 0) + 10;
     let Y = top + 12; for (const o of [s.my, ...[...s.ps.values()].filter((q) => q !== s.my && !q.away)]) { if (!o) continue; const me = o === s.my, z = me ? 9 : 6, hp = me ? s.hp : o.hp; words(x, o.name, 12, Y, me ? 15 : 12, PCOL[o.i % 5], 'left'); x.font = `bold 20px ${words.font}`; const w = x.measureText(o.name).width * (me ? 15 : 12) / 20 + 24; for (let i = 0; i < HEARTS; i++) heart(x, w + i * z * 2.5 + 4, Y, z * (me && i === hp && now - s.hurtT < 200 ? 1.4 : 1), i < hp); Y += me ? 25 : 19; }
+    if (s.my && !this.game.input.touch) { const w = 92, full = s.gp >= GAUGE.max; words(x, '技', 20, Y + 2, 14, full ? '#ffe45c' : '#fff'); x.fillStyle = '#241a2e'; x.fillRect(34, Y - 5, w + 4, 13); x.fillStyle = '#4a4266'; x.fillRect(36, Y - 3, w, 9); x.fillStyle = full && Math.floor(now / 200) % 2 ? '#fff6b8' : '#ffb52e'; x.fillRect(36, Y - 3, (w * s.gp) / GAUGE.max, 9); words(x, full ? 'V：使える！' : 'V', 138, Y + 2, 12, full ? '#ffe45c' : '#fff', 'left'); Y += 22; } // PC は ボタンが ないので ここに ゲージ
     let by = Math.max(H * 0.2, Y + 40); // 知らせの 帯は、ハートと ボスの 体力の 下
     if (s.boss && (s.ph === 'boss' || (s.ph === 'win' && now - s.winAt < 2600))) { const B = s.boss, w = Math.min(420, W - 40), X = (W - w) / 2, y = Math.max(H > W ? Y + 12 : 0, H > W ? top + 78 : top + 18); by = Math.max(by, y + 66); B.show = B.show === undefined ? 0 : B.show + (B.hp - B.show) * Math.min(1, dt / 160); words(x, B.name, W / 2, y - 4, 15, '#ffd0c0'); x.fillStyle = '#241a2e'; x.fillRect(X - 3, y + 7, w + 6, 16); x.fillStyle = '#5a3344'; x.fillRect(X, y + 10, w, 10); x.fillStyle = '#ffe9a0'; x.fillRect(X, y + 10, w * cl(B.show / B.max), 10); x.fillStyle = B.hp > B.max / 2 ? '#ff6a4d' : '#ff3b6b'; x.fillRect(X, y + 10, w * cl(Math.min(B.hp, B.show) / B.max), 10); x.fillStyle = 'rgba(255,255,255,.35)'; x.fillRect(X, y + 10, w * cl(Math.min(B.hp, B.show) / B.max), 3); }
+    if (s.my && now - s.usedT < 420) { x.globalAlpha = (1 - (now - s.usedT) / 420) * 0.4; x.fillStyle = '#fff'; x.fillRect(0, 0, W, H); x.globalAlpha = 1; } else if (now - s.just < 130) { x.globalAlpha = 0.28; x.fillStyle = '#fffbe0'; x.fillRect(0, 0, W, H); x.globalAlpha = 1; } // 技・はじき返した 時の 光
     if (now - s.red < 300) { x.globalAlpha = (1 - (now - s.red) / 300) * 0.33; x.fillStyle = '#ff2438'; x.fillRect(0, 0, W, H); x.globalAlpha = 1; }
-    if (s.down) { words(x, '家族が光の玉にさわると、すぐもどれる！', W / 2, H * 0.3, Math.min(17, W / 21), '#fff3a0'); words(x, String(Math.max(1, Math.ceil((DOWN_MS - (now - s.down)) / 1000))), W / 2, H * 0.3 + 34, 30, '#fff'); }
+    if (s.lastAt && s.ph !== 'win') { const u = cl((now - s.lastAt) / LAST_SLOW), g = x.createRadialGradient(W / 2, H * 0.5, Math.min(W, H) * (0.62 - 0.3 * u), W / 2, H * 0.5, Math.max(W, H) * 0.75); g.addColorStop(0, 'rgba(16,6,28,0)'); g.addColorStop(1, 'rgba(16,6,28,.94)'); x.fillStyle = g; x.fillRect(0, 0, W, H); if (u < 0.12) { x.globalAlpha = 0.6 * (1 - u / 0.12); x.fillStyle = '#fff'; x.fillRect(0, 0, W, H); x.globalAlpha = 1; } } else if (s.down) { words(x, '家族が光の玉にさわると、復活する', W / 2, H * 0.3, Math.min(17, W / 21), '#fff3a0'); words(x, String(Math.max(1, Math.ceil((DOWN[s.star - 1] - (now - s.down)) / 1000))), W / 2, H * 0.3 + 34, 30, '#fff'); }
     const b = s.ban; if (b && !s.fin && now - b.at < b.ms) { const u = (now - b.at) / b.ms, e = u < 0.1 ? u * 10 : u > 0.88 ? (1 - u) / 0.12 : 1; x.globalAlpha = cl(e); x.fillStyle = 'rgba(20,14,40,.55)'; x.fillRect(0, by - 36, W, b.sub ? 86 : 66); words(x, b.t, W / 2 + (1 - Math.min(1, u * 9)) * 60, by - 4, Math.min(30, W / 12), '#ffe45c'); if (b.sub) words(x, b.sub, W / 2, by + 28, Math.min(17, W / 20), '#fff'); x.globalAlpha = 1; }
-    if (s.ph === 'win') { const u = now - (s.winAt ??= now); if (u > 900 && (u < GOAL.wait || s.fin)) { const z = Math.min(1, (u - 900) / 260); words(x, s.fin ? (s.goal.got.size > 1 ? 'みんなでゴール！' : 'ゴール！') : 'やったー！', W / 2, (s.fin ? Math.max(H * 0.19, H > W ? Y + 38 : 0) : H * 0.33), Math.min(56, W / (s.fin ? 9 : 7)) * (z < 1 ? 0.5 + z * 0.65 : 1), '#ffe45c'); const q = Math.round(s.ms / 1000); words(x, `タイム ${Math.floor(q / 60)}分${String(q % 60).padStart(2, '0')}秒`, W / 2, (s.fin ? Math.max(H * 0.19, H > W ? Y + 38 : 0) : H * 0.33) + (s.fin ? 40 : 52), Math.min(20, W / 18), '#fff'); for (let i = 0; i < 26; i++) { const a = (i * i * 37.7 + i * 91 + u * (0.05 + (i % 5) * 0.012)) % (H + 40); star(x, (i * i * 23.3 + i * 67) % W + Math.sin(u / 300 + i) * 14, a - 20, 6 + (i % 3) * 3, u / 300 + i, ['#ffe45c', '#ff8aa5', '#8fe0ff', '#a6f08a'][i % 4], 5, 0.45); } } }
+    if (s.ph === 'win') { const u = now - (s.winAt ??= now); if (u > 900 && (u < GOAL.wait || s.fin)) { const z = Math.min(1, (u - 900) / 260); words(x, s.fin ? (s.goal.got.size > 1 ? 'みんなでゴール！' : 'ゴール！') : '勝利！', W / 2, (s.fin ? Math.max(H * 0.19, H > W ? Y + 38 : 0) : H * 0.33), Math.min(56, W / (s.fin ? 9 : 7)) * (z < 1 ? 0.5 + z * 0.65 : 1), '#ffe45c'); const q = Math.round(s.ms / 1000); words(x, `タイム ${Math.floor(q / 60)}分${String(q % 60).padStart(2, '0')}秒`, W / 2, (s.fin ? Math.max(H * 0.19, H > W ? Y + 38 : 0) : H * 0.33) + (s.fin ? 40 : 52), Math.min(20, W / 18), '#fff'); for (let i = 0; i < 26; i++) { const a = (i * i * 37.7 + i * 91 + u * (0.05 + (i % 5) * 0.012)) % (H + 40); star(x, (i * i * 23.3 + i * 67) % W + Math.sin(u / 300 + i) * 14, a - 20, 6 + (i % 3) * 3, u / 300 + i, ['#ffe45c', '#ff8aa5', '#8fe0ff', '#a6f08a'][i % 4], 5, 0.45); } } }
     if (s.wipe) { const u = (now - s.wipe) / 420; if (u >= 1) s.wipe = null; else { x.fillStyle = '#120d24'; x.globalAlpha = 1 - u; x.fillRect(0, 0, W, H); x.globalAlpha = 1; } }
-    if (now - s.start < 6500 && s.stage === 0) { const pc = !this.game.input.touch; words(x, pc ? '左右：動く　X：ジャンプ　Z：攻撃' : 'B：ジャンプ　A：攻撃', W / 2, H * (H > W ? 0.72 : 0.62), 15, '#fff'); }
+    if (now - s.start < 9000 && s.stage === 0 && s.tries < 2) { const pc = !this.game.input.touch, i = Math.min(2, Math.floor((now - s.start) / 3000)), y = H * (H > W ? 0.72 : 0.62), l = (pc ? ['左右：動く　Z：攻撃　X：ジャンプ', 'C：防御　攻撃の直前に押すと、はじき返す', 'V：技　ゲージが満タンで使える'] : ['防御：前からの攻撃を受け止める', '攻撃の直前に防御を押すと、はじき返す', '技：ゲージが満タンになると使える'])[i]; words(x, l, W / 2, y, Math.min(16, W / 20), '#fff'); } // 遊び方（3枚が じゅん番に）
   }
 }

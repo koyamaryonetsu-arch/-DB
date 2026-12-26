@@ -95,6 +95,7 @@ import { holdObj2D, holdEntity3D, holdFacing } from './hold-view.js';
 import { FD_LIST } from '../shared/data/family-dungeon.js';
 import { fdProp, isFdProp } from './render/fd-props.js'; // 家族ダンジョン
 import { fdFieldMax } from './render/fd-art.js';
+import { drawFdDark2D, drawFdDark3D, drawFdFace } from './render/fd-dark.js';
 import { noteQs, clearQs, updateQs, drawQs2D, addQs3D, drawQsPops, qsHides, qsBlocks, qsOpens, qsLook, drawLit2D, drawLit3D } from './qv-scene-view.js'; // 第142回 Q: サブクエストの その場で 遊ぶ 場面
 import { noteC14c, lights14c } from './c14c-view.js'; // 第147回 A役: 第4部 第3章 第3幕の 明かり・組の ようす
 import { updateTraps, trapSlowRate, noteTraps, drawTraps2D, drawTrapMarks } from './trap-view.js'; // 時間の わな: 合図・おそい・毒の しるし
@@ -1262,6 +1263,7 @@ export class Field {
   // くらさ: サーバーの 時計（パーティーの 時間。shared/world/clock.js）。どうくつ・塔の 中は かわらない
   nightAlpha() {
     if (this.nightOverride !== null) return this.nightOverride ? 0.5 : 0;
+    if (this.map.fdNight) return this.qs?.dk ? 0 : 0.42; // 夜の遊園地（家族ダンジョン）
     if (this.map.nightWhen && this.hasFlag(this.map.nightWhen)) return 0.5; // その しるしの 間は いつも 夜（50年前の 村の 夕方から。第146回 A班）
     if (this.map.kind !== 'field') return 0;
     return (this.game.sky?.darkness() || 0) * 0.5;
@@ -1474,6 +1476,7 @@ export class Field {
     else if (m.c9b) drawC9bDark2D(this, camX, camY); // 第91回 A班: 大地の下（柱・こけ・スピカの 光）
     else if (m.c9cDark) drawC9cDark2D(this, camX, camY); // 第92回 A班: 地下の川（スピカの 光・さんばしの 明かり）
     else if (m.c9a) drawC9aDark2D(this, camX, camY, x0, y0, x1, y1); // 第90回 A班: 光の輪
+    else if (this.qs?.dk) drawFdDark2D(this, camX, camY); // 夜の遊園地
     else if (m.dark) this.drawDark(camX, camY, x0, y0, x1, y1);
     if (m.c9bDecor) drawC9bDecor2D(this, camX, camY); // 第91回 A班: 天じょうから ぶら下がる ダンジョンの 底
     if (m.c9cPyr) drawC9cFlip2D(this); // 第92回 A班: さかさの 時の 画面
@@ -1526,6 +1529,7 @@ export class Field {
     }
     // 雪・ふぶき・火の粉（第3章）・砂ぼこり・砂嵐（第4章。夜は かすみを くらく）。render/weather.js
     this.drawWeather(ctx, (x, y) => ({ x: x * TS - camX, y: y * TS - camY, k: TS }), camX, camY, na, true);
+    if (this.map.fdNight && this.qs?.id) drawFdFace(this, ctx, (x, y, h = 0) => ({ x: x * TS - camX, y: (y - h) * TS - camY })); // 止まれ！の 像の 顔
     drawTrapMarks(this, ctx, (x, y) => ({ x: x * TS - camX, y: y * TS - 26 - camY, k: 1 }));
     this.renderLabels(camX, camY);
   }
@@ -1650,6 +1654,7 @@ export class Field {
     else if (m.c9cDark) drawC9cDark3D(this, ctx, P); // 第92回 A班: 地下の川
     else if (m.c9a) drawC9aDark3D(this, ctx, P);
     else if (m.c9aCrater) drawC9aCrater3D(this, ctx, P); // 第90回 A班: ながれ星のくぼ地
+    else if (this.qs?.dk) drawFdDark3D(this, ctx, P); // 夜の遊園地
     else if (m.dark) {
       const d = this.darkCanvas;
       const x = ctxOf(d);
@@ -1739,6 +1744,7 @@ export class Field {
       ctx.globalCompositeOperation = 'source-over';
     }
     this.drawWeather(ctx, P, this.me.x * TS, this.me.y * TS, na, false);
+    if (this.map.fdNight && this.qs?.id) drawFdFace(this, ctx, P); // 止まれ！の 像の 顔
     this.renderLabels(0, 0);
   }
 

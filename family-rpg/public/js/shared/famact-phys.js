@@ -127,10 +127,12 @@ export function bossDur(m, late, n = 3) {
   if (m === 'stomp') return B.stomp.wind + B.stomp.air + B.stomp.after;
   if (m === 'fire') return B.fire.wind + B.fire.gap * (n - 1) + B.fire.fly + B.fire.burst + 200;
   if (m === 'breath') return B.breath.wind + B.breath.on + B.breath.after;
+  if (m === 'tail') return B.tail.wind + B.tail.gap * (B.tail.n - 1) + B.tail.on + B.tail.after;
   if (m === 'rocks') return B.rocks.wind + B.rocks.mark + B.rocks.drop + B.rocks.after;
   return 1500;
 }
-// t の 時の ようす: { x, y, d, pose: 'idle'|'wind'|'hit'|'air', k, hurt: [四角], balls, rocks, zone, waves }
+// t の 時の ようす: { x, y, d, pose: 'idle'|'wind'|'hit'|'air', k, hurt: [四角], balls, rocks, zone, waves, tail }
+//   四角の g … 防御で 防げる（名前。しるしは 青。ない 物は 赤 … よけるしか ない）
 export function bossAt(s, t) {
   const u = t - s.t, B = BOSS, o = { x: s.x, y: s.y, d: s.d, pose: 'idle', k: 0, hurt: [], balls: [], rocks: [], waves: [], zone: null };
   if (s.m === 'stomp') {
@@ -144,7 +146,7 @@ export function bossAt(s, t) {
       o.x = s.to; o.pose = q < 0.35 ? 'hit' : 'idle'; o.k = cl(q / 0.35);
       for (const w of [-1, 1]) {
         const x = s.to + w * (1.3 + S.wave * q);
-        if (x > s.a && x < s.b && q < S.after / 1000) { o.waves.push({ x, d: w }); o.hurt.push({ x0: x - S.w / 2, x1: x + S.w / 2, y0: s.y - S.h, y1: s.y }); }
+        if (x > s.a && x < s.b && q < S.after / 1000) { o.waves.push({ x, d: w }); o.hurt.push({ x0: x - S.w / 2, x1: x + S.w / 2, y0: s.y - S.h, y1: s.y, g: `w${w}` }); }
       }
     }
   } else if (s.m === 'fire') {
@@ -156,9 +158,13 @@ export function bossAt(s, t) {
       const f = cl(q / S.fly), X0 = s.x + s.d * 1.2, Y0 = s.y - 3.9;
       const ball = { i, to: x, f, x: X0 + (x - X0) * f, y: Y0 + (s.y - 0.3 - Y0) * f - Math.sin(f * Math.PI) * 3.2, burst: q > S.fly ? (q - S.fly) / S.burst : 0 };
       o.balls.push(ball);
-      if (ball.burst) o.hurt.push({ x0: x - S.r, x1: x + S.r, y0: s.y - 1.2, y1: s.y });
-      else o.hurt.push({ x0: ball.x - 0.32, x1: ball.x + 0.32, y0: ball.y - 0.32, y1: ball.y + 0.32 });
+      if (ball.burst) o.hurt.push({ x0: x - S.r, x1: x + S.r, y0: s.y - 1.2, y1: s.y, g: `b${i}` });
+      else o.hurt.push({ x0: ball.x - 0.32, x1: ball.x + 0.32, y0: ball.y - 0.32, y1: ball.y + 0.32, g: `b${i}` });
     });
+  } else if (s.m === 'tail') { // 左右へ 走る 風の 輪が 2回。青い しるし … 防げる
+    const S = B.tail, q = u - S.wind, i = Math.floor(q / S.gap), v = q - i * S.gap;
+    o.tail = { len: S.len, h: S.h, k: cl(u / S.wind), i: -1, u: 0 };
+    if (q < 0) { o.pose = 'wind'; o.k = o.tail.k; } else if (i < S.n) { o.pose = 'hit'; o.k = cl(v / S.on); if (v < S.on) { o.tail.i = i; o.tail.u = v / S.on; for (const w of [-1, 1]) { const x = s.x + w * (1.2 + (S.len - 1.2) * o.tail.u); if (x > s.a && x < s.b) o.hurt.push({ x0: x - 0.6, x1: x + 0.6, y0: s.y - S.h, y1: s.y, g: `t${i}` }); } } } else o.tail = null;
   } else if (s.m === 'breath') {
     const S = B.breath, x0 = s.d > 0 ? s.x + 0.9 : s.a, x1 = s.d > 0 ? s.b : s.x - 0.9;
     o.zone = { x0, x1, y0: s.y - S.h, y1: s.y, k: cl(u / S.wind), on: u >= S.wind && u < S.wind + S.on ? (u - S.wind) / S.on : 0 };

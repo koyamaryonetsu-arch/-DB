@@ -25,6 +25,8 @@ export const CHAPTER_START = { 15: C15A.start, 16: C16A.start, 17: C17A.start };
 // その 人の 画面が、その 地図・台本を まだ 知らないか
 export function screenOld(s, id) {
   if (/^famdun_side/.test(String(id || ''))) return !!s?.conn?.web && !s.conn.fdSide; // その 2つ目（1つ目だけ 先に 届けても、古い 画面の 人を 入れない）
+  if (/^famdun_race/.test(String(id || ''))) return !!s?.conn?.web && !s.conn.fdRace; // 3つ目（レース）も 同じ
+  if (/^famdun_n/.test(String(id || ''))) return !!s?.conn?.web && !s.conn.fdNight; // おいかけっこの森の ★4（夜の遊園地）も 同じ
   if (/^famdun/.test(String(id || ''))) return !!s?.conn?.web && !s.conn.fd; // 家族ダンジョン（章の 番号が ない 地図）
   const need = chapterOfId(id);
   return need >= SCREEN_FROM && !!s?.conn?.web && !((s.conn.maps || 0) >= need);

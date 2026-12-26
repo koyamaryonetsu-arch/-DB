@@ -12,7 +12,7 @@ import { vehicleSnap } from './vehicles.js';
 import { makeRng } from '../rng.js';
 // 第53回 D: 色ちがいの 仲間の 絵（data/variants.js）
 import { colorMon } from '../data/variants.js';
-import { MAPS, isBlocked, effectiveTile, condOk, searchLoot, sparkleLoot, tileAt, POS, SEA_PLACES, standSpot } from '../maps/index.js';
+import { MAPS, isBlocked, effectiveTile, condOk, searchLoot, sparkleLoot, tileAt, POS, SEA_PLACES, canStand, standSpot, trapGate } from '../maps/index.js';
 import { PLACES } from '../maps/overworld.js';
 import { startNews } from '../data/news.js';
 import { noteWake, wakeSpot } from './wake.js';
@@ -49,6 +49,7 @@ import './qv-scenes-fd.js'; import './qv-scenes-fd-hall.js'; // 家族ダンジ�
 import { fdOnPlay, tickFd, fdCame, bellAgain, fdBack } from './family-dungeon.js';
 import { FD_HOOKS } from '../data/story-fd.js';
 import { onFa, tickFa } from './famact.js'; // 家族ダンジョン 2つ目（横から見る 冒険）
+import { onRace, tickRace } from './race.js'; // その 3つ目（レース）
 import './qv-scenes-c15b.js'; // 第151回: 首長の 群れ・背中の 上の 1日
 import { tickC15b } from './c15b-steps.js'; // 第151回: かき分けた 草の 道
 import { tickC16 } from './c16-steps.js'; // 第158回: 湯だまりの 中に 立って いる 人を 岸へ
@@ -66,7 +67,7 @@ import { checkEvolve } from './scripts.js';
 import { tickOwnerSees } from './owner-sees.js';
 import { serviceAction, menuAction } from './services.js';
 import { addInvite, takeInvite, invitesOf, forBell, dropInvite } from './invites.js'; // とどいた さそい
-import { newParty, partyOf, partyState, syncParty, ensureCompanions, companionWait, PARTY_MAX, befriendLevel, rosterFull, nameOfKey, dropMissingFam, companionOf } from './party.js';
+import { newParty, partyOf, partyState, syncParty, ensureCompanions, companionWait, PARTY_MAX, befriendLevel, rosterFull, nameOfKey, dropMissingFam, companionOf, treasureSig } from './party.js';
 import { rosterIsFull, befriendFullSteps } from './farewell.js';
 import { hasWagon, dropGoneFamily } from '../data/wagon.js';
 import { takeTavernNews, checkBefriendWait } from './recruit-share.js';
@@ -163,6 +164,16 @@ const BATTLE_ERROR_LIMIT = 20;
 const START_POS = POS.heroHome;
 
 let sessSeq = 1;
+
+// 「ついていく」人を 置く 所（besideSpot）: リーダーから 歩いて 何歩までか
+const BESIDE_STEPS = 4;
+// 置いて よい ゆかか（tile … その マス、from … リーダーの マス）。落ちる 穴・流れる ゆか・時間の わなは だめ。
+// 水の 上・乗り物で だけ 通れる マス・熱い 地面は、リーダーも 同じ 所に いる 時だけ
+function safeFloor(map, x, y, tile, from) {
+  const info = TILE_INFO[tile] || {}, base = TILE_INFO[from] || {};
+  if (info.pit || info.flow || tile === T.C9A_HOLE || trapGate(map, x, y)) return false;
+  return !(info.solid && !base.solid) && !(info.sail && !base.sail) && !(info.hurt && !base.hurt);
+}
 
 export class GameWorld {
   constructor(opts = {}) {
@@ -447,6 +458,7 @@ export class GameWorld {
       case 'move': return this.onMove(s, msg);
       case 'race16': return raceMsg16(this, s, msg);
       case 'fa': return onFa(this, s, msg);
+      case 'rc': return onRace(this, s, msg);
       case 'touch': return this.onTouch(s, msg);
       case 'interact': return this.onInteract(s, msg);
       case 'ack': {
@@ -501,7 +513,9 @@ export class GameWorld {
     if (s.conn) s.conn.note = !!msg.note; // 長く 出る・押すと 消える お知らせを 出せる 画面
     if (s.conn) s.conn.fd = msg.fd === 1; // 家族ダンジョンを 知って いる 画面
     if (s.conn) s.conn.fdSide = msg.side === 1; // その 2つ目（横から見る 冒険）も 知って いる 画面
+    if (s.conn) s.conn.fdRace = msg.race === 1; // その 3つ目（レース）も
     if (s.conn) s.conn.warpAsk = msg.warpAsk === 1; // 「一緒に行く？」の 窓を 知って いる 画面（world/warp-ask.js）
+    if (s.conn) s.conn.fdNight = msg.night === 1; // おいかけっこの森の ★4（夜の遊園地）も
     if (s.conn) s.conn.maps = Number(msg.maps) || 0; // 画面が 知って いる 章（shared/screen-maps.js）
     if (s.conn) s.conn.slim = msg.slim === 1; // 'self' を 軽い 形で 読める 画面（shared/slim-self.js）
     this.send(s, {
@@ -940,20 +954,36 @@ export class GameWorld {
       const m = this.sessions.get(sid);
       if (!m || m === s || skip?.has(m) || !m.follow || m.busy || m.away || !m.inWorld || m.map !== fromMap) continue;
       if (Math.hypot(m.x - fx, m.y - fy) > 12) continue;
-      const at = this.besideSpot(to, i++);
+      const at = this.besideSpot(to, i++, s, m);
       this.placeSession(m, to.map, at.x, at.y, to.dir, true);
     }
   }
-  // to の そばの、立てる 所（i … 何人目か）
-  besideSpot(to, i = 0) {
+  // to（リーダー s の 着いた 所）の そばの、m が 立てる 所（i … 何人目か）。なければ to と 同じ マス
+  //   リーダーの マスから 数歩で 歩いて 行ける 所だけ（かべの 向こう・囲まれた マスに 置かない）。立てるかは、今の 物語の 印で、リーダーと 本人の 両方で 見る
+  besideSpot(to, i = 0, s = null, m = null) {
     // 第57回: 出入り口（ワープ）の 上には 置かない（すごろく場で 上り階だんの 上に 置かれ、ふみ直せず 出られなかった）
     const offs = [[0, 1], [-1, 1], [1, 1], [0, 2], [-1, 0], [1, 0], [-1, 2], [1, 2], [0, -1]];
-    const map = MAPS[to.map];
-    const onWarp = (x, y) => (map?.warps || []).some((w) => w.x === Math.floor(x) && w.y === Math.floor(y));
-    const ok = (x, y) => map && !isBlocked(map, Math.floor(x), Math.floor(y), () => false) && !onWarp(x, y);
+    const map = MAPS[to.map], sx = Math.floor(to.x), sy = Math.floor(to.y);
+    if (!map) return { x: to.x, y: to.y };
+    // その 人が to の 地図に いる ことに して 聞く（印には、今 いる 地図で かわる 物が ある）
+    const hass = [s, m].filter(Boolean).map((p) => this.hasFlagFn(Object.create(p, { map: { value: to.map }, x: { value: to.x }, y: { value: to.y } })));
+    if (!hass.length) hass.push(() => false);
+    const from = hass.map((has) => effectiveTile(map, sx, sy, has));
+    const ok = (x, y) => hass.every((has, k) => canStand(map, x + 0.5, y + 0.5, has) && safeFloor(map, x, y, effectiveTile(map, x, y, has), from[k]));
+    const seen = new Set([`${sx},${sy}`]);
+    for (let q = [[sx, sy]], n = 0; n < BESIDE_STEPS; n++) {
+      const next = [];
+      for (const [x, y] of q) for (const [dx, dy] of [[0, 1], [-1, 0], [1, 0], [0, -1]]) {
+        const key = `${x + dx},${y + dy}`;
+        if (!seen.has(key) && ok(x + dx, y + dy)) { seen.add(key); next.push([x + dx, y + dy]); }
+      }
+      q = next;
+    }
     for (let k = 0; k < offs.length; k++) {
       const [ox, oy] = offs[(i + k) % offs.length];
-      if (ok(to.x + ox, to.y + oy)) return { x: to.x + ox, y: to.y + oy };
+      if (!seen.has(`${sx + ox},${sy + oy}`)) continue;
+      const x = to.x + ox, y = to.y + oy;
+      return hass.every((has) => canStand(map, x, y, has)) ? { x, y } : { x: sx + ox + 0.5, y: sy + oy + 0.5 }; // 体が かべに かかる 時は マスの まん中
     }
     return { x: to.x, y: to.y };
   }
@@ -1376,6 +1406,7 @@ export class GameWorld {
     if (!p) return;
     applyCaps(this); // 人・リーダー・レベルが かわった → 上限を 合わせてから 知らせる（world/level-cap.js）
     const st = partyState(this, p);
+    p.tmSig = treasureSig(this.sessions.get(p.leader)?.char);
     for (const sid of p.members) this.send(this.sessions.get(sid), { t: 'party', party: st });
     clearTimeout(this.playersTimer);
     this.playersTimer = setTimeout(() => {
@@ -1397,8 +1428,9 @@ export class GameWorld {
     s.level = s.char.level;
     this.send(s, { t: 'self', char: packSelf(s.conn, s.char), lvCap: capOf(s.char) || undefined });
     // リーダーの レベルが 上がった → その場で 上限も（戦いの 間は 戦いの 後で。world/level-cap.js）
-    const p = up && this.parties.get(s.partyId);
-    if (p && p.leader === s.id && p.members.length > 1) this.sendParty(p);
+    // リーダーの 宝の地図が かわった（ほった・クリア・捨てた・もらった）→ 手伝う 人の 画面の 光と 階段も
+    const p = this.parties.get(s.partyId);
+    if (p && p.leader === s.id && p.members.length > 1 && (up || p.tmSig !== treasureSig(s.char))) this.sendParty(p);
   }
 
   // ───────────── チャット ─────────────
@@ -1500,6 +1532,7 @@ export class GameWorld {
     tickC16(this);
     tickFd(this, dt); // 家族ダンジョン
     tickFa(this, dt);
+    tickRace(this, dt);
     sceneTick(this, byMap, dt);
     pruneTreasureStates(this, byMap);
     pruneSecretStates(this, byMap);

@@ -8,7 +8,7 @@ import { jobChar } from '../tools/sim-jobs.mjs';
 import { isBlocked } from '../public/js/shared/maps/index.js';
 import { MAPS } from '../public/js/shared/maps/index.js';
 import { FD_ROOM } from '../public/js/shared/maps/family-dungeon.js';
-import { isFdMap } from '../public/js/shared/data/family-dungeon.js';
+import { isFdMap, isFdRunMap } from '../public/js/shared/data/family-dungeon.js';
 
 export const FD_MAPS_ALL = Object.keys(MAPS).filter(isFdMap);
 export const NAMES = ['ソラ', 'ママ', 'パパ', 'ハナ', 'リク'], JOBS = ['warrior', 'priest', 'mage', 'monk', 'performer'], SUPER = ['hero', 'high_priest', 'daikenja', 'god_hand', 'guardian'];
@@ -59,9 +59,43 @@ const ROOMS = {
   quiz(world, bots, g, skill, v) { const q = g.st.qz, o = q.list[q.no]?.o; if (!o) return; if (q.pickNo !== `${q.no}_${q.miss}`) { q.pickNo = `${q.no}_${q.miss}`; const l = [0, 1, 2].filter((i) => !q.off[i]); q.pickAt = world.rng.next() < 0.45 + skill * 0.5 ? o.findIndex((x) => x.ok) : l[Math.floor(world.rng.next() * l.length)]; } if (q.t < 2500 / Math.max(0.3, skill)) return; bots.forEach((b, i) => walk(world, b, FD_ROOM.quiz.x + q.x[q.pickAt] + (i % 3 - 1) * 0.9, FD_ROOM.quiz.y + 4.4 + Math.floor(i / 3), v)); },
   oni(world, bots, g, skill, v) { const o = g.st.on, G = { x: FD_ROOM.oni.x + 10.5, y: FD_ROOM.oni.y + 1.5 }, l = o.k.filter((q) => !q.got); for (const b of bots) { if (g.st.diz?.[b.s.id] > 0 || o.out[b.s.id]) continue; if (o.open) { route(world, b, G.x, G.y, v, o.l); continue; } const q = near(l, b.s) || near(o.k.filter((x) => !x.got), b.s); if (l.length) l.splice(l.indexOf(q), 1); if (q) route(world, b, q.x, q.y, v, skill > 0.5 ? o.l : []); } },
 };
+// ★4「夜の遊園地」の 人の まね（skill 0.5 … ふつう・0.9 … 上手。気づくのが おそい・持ち場が 甘い ほど ふつう）
+const D2 = (a, b) => Math.hypot(a.x - b.x, a.y - b.y), late = (world, m, key, skill) => { if (m.lateKey !== key) { m.lateKey = key; m.lateAt = world.now() + (0.3 + world.rng.next() * 0.9 * (1.35 - skill) + (world.rng.next() < 0.16 * (1 - skill) ? 0.9 : 0)) * 1000; } return world.now() < m.lateAt; };
+const flee = (world, b, foe, v) => { const R = FD_ROOM.yoru, l = [2, 8, 15, 21].flatMap((x) => [2, 7, 12, 17].map((y) => ({ x: R.x + x, y: R.y + y }))).filter((q) => D2(q, b.s) > 2), q = l.sort((a, c) => (D2(c, foe) - D2(c, b.s) * 0.9) - (D2(a, foe) - D2(a, b.s) * 0.9))[0]; route(world, b, q.x, q.y, v, [foe]); };
+Object.assign(ROOMS, {
+  yoru(world, bots, g, skill, v) {
+    const o = g.st.yo, G = { x: FD_ROOM.yoru.x + 11.5, y: FD_ROOM.yoru.y + 1.6 }, H = bots.find((b) => b.s.id === o.who), left = o.k.filter((q) => !q.got);
+    for (const b of bots) {
+      if (g.st.diz?.[b.s.id] > 0 || o.out[b.s.id]) continue;
+      const foe = o.l.find((m) => (m.st === 'run' || m.st === 'see') && m.who === b.s.id), seen = o.l.filter((m) => D2(m, H?.s || b.s) < 4.6 && skill > 0.6);
+      if (foe && !late(world, b, `${foe.id}${o.hit}${Math.round(foe.t / 7000)}`, skill)) { const pal = H === b && skill > 0.6 && near(bots.filter((x) => x !== b && !o.out[x.s.id] && D2(x.s, foe) > 1.5).map((x) => x.s), b.s); if (pal && D2(pal, b.s) < 6) route(world, b, pal.x, pal.y, v); else flee(world, b, foe, v); continue; }
+      if (o.open) { route(world, b, G.x, G.y, v, seen); continue; }
+      const q = near(left, b.s);
+      if (H === b || !H) { if (q) route(world, b, q.x, q.y, v, seen); } else if (skill > 0.6 && bots.length > 2 && bots.indexOf(b) % 2 && q) { if (D2(q, b.s) > 0.4) route(world, b, q.x, q.y, v, seen); } else if (D2(H.s, b.s) > 2.2) route(world, b, H.s.x, H.s.y, v); else { const k = left.find((x) => D2(x, b.s) < 3); if (k) walk(world, b, k.x, k.y, v); }
+    }
+  },
+  tomare(world, bots, g, skill, v) {
+    const o = g.st.tm; if (o.done > 0) return;
+    if (o.ph !== b0(o)) o.turnNo = (o.turnNo || 0) + 1;
+    bots.forEach((b, i) => { if (g.st.diz?.[b.s.id] > 0) return; if (o.ph !== 'b' && !late(world, b, `t${o.turnNo}`, skill)) return; if (o.ph === 'b' && late(world, b, `b${o.turnNo}`, skill)) return; walk(world, b, o.x + (i - (bots.length - 1) / 2) * 0.8, o.y + 1.15, v); });
+  },
+});
+const b0 = (o) => { const p = o.was; o.was = o.ph; return o.ph === 't' && p !== 't' ? '' : o.ph === 'b' && p !== 'b' ? '' : o.ph; };
+function kuro(world, bots, g, skill, v) {
+  const o = g.st.ku, R = FD_ROOM.kuro, C = { x: R.x + 9.5, y: R.y + 8.5 }, to = bots.find((b) => b.s.id === o.who), no = `${o.hit}_${o.miss}_${o.who}_${o.ph}`;
+  bots.forEach((b, i) => {
+    if (g.st.diz?.[b.s.id] > 0 || late(world, b, no, skill)) return;
+    const a = i / bots.length * 6.28, away = skill > 0.6 ? 1.3 : 2.4;
+    if (o.ph === 'tired') return walk(world, b, o.x, o.y, v);
+    if (o.ph === 'rush') { if (b === to) { const f = bots.filter((x) => x !== b).map((x) => x.s), dx = b.s.x - o.x, dy = b.s.y - o.y, q = Math.hypot(dx, dy) || 1; void f; const side = { x: b.s.x + dx / q * 2 + (C.x - b.s.x) * 0.25, y: b.s.y + dy / q * 2 + (C.y - b.s.y) * 0.25 }; return walk(world, b, side.x, side.y, v); } return walk(world, b, o.x, o.y, v); }
+    if (o.ph === 'mark' && to) return b === to ? walk(world, b, C.x, C.y, v) : walk(world, b, to.s.x + Math.cos(a) * away, to.s.y + Math.sin(a) * away, v);
+    walk(world, b, C.x + Math.cos(a) * 1.8, C.y + Math.sin(a) * 1.8, v);
+  });
+}
 // 人の まね: いちばん 近い 物を みんなで 追う。ひとりずつ ちがう 角度から（skill 0 … ただ まっすぐ 追う・1 … まわりこむ）
 export function hunt(world, bots, g, skill, speed) {
   const st = g.st; if (st.ph === 'play' && ROOMS[st.room]) { ROOMS[st.room](world, bots, g, skill, speed); return; }
+  if (st.ku) { if (st.ph === 'chase') kuro(world, bots, g, skill, speed); return; }
   const list = st.ph === 'play' ? st.run.filter((r) => !r.got) : st.ph === 'chase' ? [st.boss] : [];
   if (!list.length) return;
   const c = bots.reduce((a, b) => ({ x: a.x + b.s.x / bots.length, y: a.y + b.s.y / bots.length }), { x: 0, y: 0 });
@@ -73,16 +107,18 @@ export function hunt(world, bots, g, skill, speed) {
 }
 // 通す: { ok, sec, log … 段階ごとの 秒 }
 export async function playRun(seed, n, { star = 1, lv, skill = 0.8, speed = 5.2, game = 'chase', maxMin = 25, on = null, rooms = null } = {}) {
-  const { world, bots } = await crew(seed, n, lv ?? [34, 92, 152][star - 1]), t0 = world.now(), run = startFdRun(world, bots.map((b) => b.s), game, star), log = [];
+  const { world, bots } = await crew(seed, n, lv ?? [34, 92, 152, 167][star - 1]), t0 = world.now(), run = startFdRun(world, bots.map((b) => b.s), game, star), log = [];
   if (rooms) { run.st.list = rooms; run.st.room = rooms[0]; for (const b of bots) putAt(world, b.s, b.s.map, FD_ROOM[rooms[0]], bots.indexOf(b)); }
-  let last = '';
-  const play = { world, bots, run, live: () => bots.filter((b) => b.s.inWorld && !b.gone && isFdMap(b.s.map)) };
+  let last = '', life = run.st.life, over = false; const lost = [];
+  const play = { world, bots, run, live: () => bots.filter((b) => b.s.inWorld && !b.gone && isFdRunMap(b.s.map)) };
   for (let k = 0; k < maxMin * 1200; k++) {
     const live = play.live(), g = live[0] && sceneOf(world, live[0]), ph = run.hall ? run.hall.ph : g?.st?.ph === 'play' ? g.st.room : g?.st?.ph;
     if (ph && ph !== last) { log.push([ph, Math.round((world.now() - t0) / 1000)]); last = ph; }
+    if (run.st?.life < life) { life = run.st.life; lost.push(g?.st?.ku ? (g.st.ph === 'chase' ? 'kuro' : g.st.ph) : g?.st?.room); }
+    if (star > 3 && !live.length) { over = true; break; }
     if (on) await on(play, k, ph);
     if (run.hall) { if (ph === 'chest') break; } else if (g) hunt(world, live, g, skill, speed);
     await tick(world, bots);
   }
-  return { ...play, ok: !!run.hall, sec: Math.round((world.now() - t0) / 1000), log };
+  return { ...play, ok: !!run.hall, sec: Math.round((world.now() - t0) / 1000), log, lost, over };
 }
