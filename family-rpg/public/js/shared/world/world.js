@@ -814,6 +814,7 @@ export class GameWorld {
     // 走っている（乗り物の 絵。world/vehicles.js）
     s.running = !!msg.run && s.moving;
     s.follow = !!msg.follow;
+    s.moveAt = Number.isFinite(msg.at) ? Math.round(msg.at) : undefined; // その 人の 画面の 時計（そのまま 配る だけ。client/mate-pos.js）
     const tx = Math.floor(x), ty = Math.floor(y);
     // こうふくのくつ: 歩いた マスを 数える（world/perks.js）
     if (tx !== oldTx || ty !== oldTy) walkSteps(this, s, Math.abs(tx - oldTx) + Math.abs(ty - oldTy));
@@ -1543,7 +1544,7 @@ export class GameWorld {
         const syms = { day: symbolSnapshot(ms, false), night: symbolSnapshot(ms, true) };
         const ps = players.map((p) => ({
           sid: p.id, name: p.char.name, look: p.char.look, job: p.char.job, eq: equipLook(p.char), x: Math.round(p.x * 100) / 100, y: Math.round(p.y * 100) / 100,
-          dir: p.dir, mv: p.moving ? 1 : 0, b: p.busy === 'battle' ? 1 : 0, pid: p.partyId, aw: p.away ? 1 : 0,
+          dir: p.dir, ...(p.moveAt === undefined ? {} : { at: p.moveAt }), mv: p.moving ? 1 : 0, b: p.busy === 'battle' ? 1 : 0, pid: p.partyId, aw: p.away ? 1 : 0,
           fl: this.followerLooks(p), wg: wagonLook(this, p),
           // 第92回 A班: さかさのピラミッドで さかさの 人（ちがう 向きの 家族は うすく 見える）
           ...(c9cFlipSnap(p) ? { fp: 1 } : {}),
