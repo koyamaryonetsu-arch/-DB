@@ -1,6 +1,6 @@
 // 家族と 一緒の 冒険の レベルの 上限（きまりと 計算は shared/level-cap.js）を、パーティーの 人に つける・はずす
 //   ・人が 2人 いじょうの パーティー: リーダー いがいの 人と、リーダーの 仲間（酒場・魔物・家族の うつし。馬車・石で 待つ 人も）は、
-//     リーダーの 本当の レベルの 1.5倍（切り上げ）まで。リーダー・上限より 下の 人・ゲストは そのまま
+//     リーダーの 本当の レベルまで。リーダー・リーダーより 下の 人・ゲストは そのまま
 //   ・1人の 時・パーティーを ぬけた 時・待っている 酒場の 仲間は 上限なし
 //   ・applyCaps は「今 こう なって いる はず」を ぜんぶの パーティーから 作りなおして 合わせる。いつ・何回 呼んでも 同じ
 //     （sendParty・戦いの はじめと 終わり・ワールドに 入る 時・出る 時に 呼ぶ）
@@ -102,7 +102,7 @@ export function applyCaps(world, { quiet = false } = {}) {
     if (mine || (s.char.companions || []).some((e) => moved.has(e?.char))) world.sendSelf(s);
     if (!mine || quiet) continue;
     const now = capOf(s.char);
-    world.send(s, { t: 'toast', text: now ? `リーダーに合わせて、\n今はレベル${now}の強さで冒険するよ` : `レベル${s.char.level}の強さにもどったよ` });
+    world.send(s, { t: 'toast', text: now ? `リーダーに合わせて、\nレベル${now}になった` : `元のレベル${s.char.level}にもどった` });
   }
 }
 

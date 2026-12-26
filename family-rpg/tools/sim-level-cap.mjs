@@ -1,7 +1,7 @@
 // 家族と 一緒の 時の レベルの 上限（shared/level-cap.js）: 手伝う 人が まだ 強すぎないかを はかる
 //   つかいかた: node tools/sim-level-cap.mjs [回数]
 //   手伝う 人 … Lv155・手に 入る いちばん よい 装備（鍛えられる だけ 鍛えた 物）・全部の 職業を マスター（今の 職業は 突破3）
-//   前 … 上限 なし（Lv155）／後 … リーダーの 1.5倍／ふつう … リーダーと 同じ レベルの 人（その ころの 店の 装備・その 職業の 系統だけ）
+//   前 … 上限 なし（Lv155）／後 … リーダーと 同じ レベル／ふつう … リーダーと 同じ レベルの 人（その ころの 店の 装備・その 職業の 系統だけ）
 //   数 … その 敵 1体を 倒すまでの 回数（ふつうの 攻撃・その 人の いちばん 強い 技）と、敵の ふつうの 攻撃 1回で へる HP の わりあい
 import { Battle } from '../public/js/shared/battle.js';
 import { makeRng } from '../public/js/shared/rng.js';
@@ -33,7 +33,6 @@ function helper(job) {
   return c;
 }
 const capped = (c, L) => { const x = { ...c, [CAP]: capFor(L) }; fullHeal(x); return x; };
-const plain = (c, L) => capped({ ...c, equip: bestOf(c.job, shopIdsAt(L)) }, L); // 決める 時の 目安（ゲームには 入れて いない）
 const normal = (i, job, L) => (L <= 50 ? eraParty(L)[i] : kitChar(jobChar, job, L, 'shop', 'ふつう'));
 
 function perform(char, sp, cmd, seed) {
@@ -64,7 +63,7 @@ for (const L of [10, 30, 60, 100]) {
     console.log(`\n■ リーダー Lv${L}・${kind} ${MONSTERS[sp].name}（Lv${MONSTERS[sp].lv}）　手伝いの 上限 Lv${capFor(L)}`);
     for (const [label, job, i] of PAIRS) {
       const h = helper(job);
-      for (const [who, c] of [['前  ', h], ['後  ', capped(h, L)], ['ふつう', normal(i, job, L)], ['参考: 後＋装備も その ころの 店の 物', plain(h, L)]]) {
+      for (const [who, c] of [['前  ', h], ['後  ', capped(h, L)], ['ふつう', normal(i, job, L)]]) {
         const [id, d] = best(c, sp), st = computeStats(c);
         console.log(`  ${label} ${who}（${JOBS[c.job].name}） 攻撃 ${times(mean((s) => perform(c, sp, { type: 'attack' }, s))).padStart(5)}回　技 ${times(d).padStart(5)}回〔${ABILITIES[id]?.name || id}〕　受ける ${(mean((s) => perform(c, sp, 'hit', s)) * 100).toFixed(1)}%　HP${st.maxHp} 攻${st.atk} 魔${st.mag} 守${st.dfn}`);
       }

@@ -2958,7 +2958,7 @@ export function allyFromCharacter(char, init = {}) {
     // 顔の 絵は 見た目装備で（shared/look-equip.js。強さは char.equip）
     eq: char.equip ? shownEquipKey(char) : '',
     mon: colorMon(char.species, char.color),
-    lv: fightLevel(char), // 家族と 一緒の 時は リーダーの 1.5倍まで（level-cap.js）
+    lv: fightLevel(char), // 家族と 一緒の 時は リーダーの レベルまで（level-cap.js）
     maxHp: st.maxHp,
     hp: Math.max(0, Math.min(st.maxHp, char.hp ?? st.maxHp)),
     maxMp: st.maxMp,

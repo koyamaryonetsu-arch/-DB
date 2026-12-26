@@ -1,5 +1,5 @@
 // お店・転職・酒場・でんごんばん・ほしのかけら・きょうかい の がめん
-import { lvText } from '../../shared/level-cap.js';
+import { lvText, nameWith } from '../../shared/level-cap.js';
 import { statBox, skillLine } from './mon-stats.js';
 import './r135-f4-css.js';
 import { el, ListMenu, toast, askText, confirmBox, esc } from './dom.js';
@@ -663,7 +663,7 @@ function tavernUI(game, data) {
       }
       const e = (key && entries.get(key)) || A;
       if (e && e.species) {
-        main.append(el('div', { class: 'small gold', text: `${e.name}${e.plus ? ` ＋${e.plus}` : ''}（${who(e)}）` }));
+        main.append(el('div', { class: 'small gold', text: nameWith(`${e.name}${e.plus ? ` ＋${e.plus}` : ''}`, who(e)) }));
         main.append(statBox(e), skillLine(e));
         main.append(...monLines(e).map((t) => el('div', { class: 'small muted', text: t })));
         main.append(el('div', { class: 'small muted', text: A ? '2ひきめにカーソルを合わせると、生まれる子がここに出る' : '選ぶと1ぴきめになる' }));
@@ -930,8 +930,8 @@ function tavernUI(game, data) {
       const wg = (info.wagon?.keys || []).map((k) => entries.get(k)).filter(Boolean);
       const where = (w) => (info.wagon ? `・${w}` : '');
       return ask(`${info.wagon ? 'パーティーも馬車もいっぱい！' : 'パーティーがいっぱい！'}\n${name}と入れ替わりにだれが酒場で待つ？`, [
-        ...cur.map((e) => ({ face: face(e), label: `${e.name}（${who(e)}${where('パーティー')}）`, value: e.key })),
-        ...wg.map((e) => ({ face: face(e), label: `${e.name}（${who(e)}${where('馬車')}）`, value: e.key })),
+        ...cur.map((e) => ({ face: face(e), label: nameWith(e.name, `${who(e)}${where('パーティー')}`), value: e.key })),
+        ...wg.map((e) => ({ face: face(e), label: nameWith(e.name, `${who(e)}${where('馬車')}`), value: e.key })),
         { label: 'やめる', value: null },
       ]);
     };
@@ -944,7 +944,7 @@ function tavernUI(game, data) {
       const busy = (x) => (x.inParty || x.inWagon ? 1 : 0);
       const list = info.roster.map((x, i) => ({ x, i })).sort((p, q) => busy(p.x) - busy(q.x) || p.x.level - q.x.level || p.i - q.i).map(({ x }) => x);
       const key = await ask(`仲間がいっぱい！（${info.roster.length}/${info.rosterMax}）\nだれかとさよならして、${name}を仲間にする？`, [
-        ...list.map((x) => ({ face: face(x), label: `${x.name}（${who(x)}${busy(x) ? '・いっしょ' : ''}）`, value: x.key })),
+        ...list.map((x) => ({ face: face(x), label: nameWith(x.name, `${who(x)}${busy(x) ? '・いっしょ' : ''}`), value: x.key })),
         { label: 'やめる', value: null },
       ]);
       const x = key && entries.get(key);
@@ -1227,7 +1227,7 @@ function tavernUI(game, data) {
       const busy = (x) => (x.inParty || x.inWagon ? 1 : 0);
       const list = info.roster.filter((x) => x.species).map((x, i) => ({ x, i })).sort((p, q) => busy(p.x) - busy(q.x) || p.x.level - q.x.level || p.i - q.i).map(({ x }) => x);
       const key = await ask('だれを預かり所へ送る？\n（預かり所の魔物は、後で酒場にもどせる）', [
-        ...list.map((x) => ({ face: face(x), label: `${x.name}（${who(x)}${busy(x) ? '・いっしょ' : ''}）`, value: x.key })),
+        ...list.map((x) => ({ face: face(x), label: nameWith(x.name, `${who(x)}${busy(x) ? '・いっしょ' : ''}`), value: x.key })),
         { label: 'もどる', value: null },
       ]);
       return (key && entries.get(key)) || null;

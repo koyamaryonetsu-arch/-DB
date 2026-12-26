@@ -1384,8 +1384,12 @@ export class GameWorld {
 
   sendSelf(s) {
     if (!s?.char) return;
+    const up = s.level !== s.char.level;
     s.level = s.char.level;
     this.send(s, { t: 'self', char: packSelf(s.conn, s.char), lvCap: capOf(s.char) || undefined });
+    // リーダーの レベルが 上がった → その場で 上限も（戦いの 間は 戦いの 後で。world/level-cap.js）
+    const p = up && this.parties.get(s.partyId);
+    if (p && p.leader === s.id && p.members.length > 1) this.sendParty(p);
   }
 
   // ───────────── チャット ─────────────

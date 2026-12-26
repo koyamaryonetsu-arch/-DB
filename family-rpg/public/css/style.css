@@ -864,7 +864,10 @@ img.face { image-rendering: pixelated; }
 /* 人の こまかい 顔の 絵（field.js の faceURL）は なめらかに ちぢめる（第136回） */
 img[src$="#hero"] { image-rendering: auto !important; }
 .party-row .face { height: 1.8em; width: auto; vertical-align: middle; margin-right: 0.35em; }
-.party-row > span:first-child { display: flex; align-items: center; }
+.party-row > span:first-child { display: flex; align-items: center; flex: 1 1 auto; min-width: 0; }
+.party-row .nm { flex: 1 1 auto; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.party-row .face, .party-row .ord, .party-row .tag { flex: none; }
+.party-row .tag { white-space: nowrap; }
 .party-row .ord { display: inline-block; min-width: 1.3em; color: var(--muted); font-size: 0.85em; }
 
 /* 神殿（転職） */

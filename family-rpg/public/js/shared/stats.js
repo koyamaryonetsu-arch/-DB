@@ -135,7 +135,7 @@ function equipBonus(char) {
 export function computeStats(char) {
   if (char.species) return monsterCompanionStats(char);
   const job = JOBS[char.job];
-  const lv = fightLevel(char); // 家族と 一緒の 時は リーダーの 1.5倍まで（level-cap.js）
+  const lv = fightLevel(char); // 家族と 一緒の 時は リーダーの レベルまで（level-cap.js）
   const b = baseStats(lv);
   // 得意な 強さ（職業の 倍率が 1いじょう）は キャラの レベルで のびる（Lv21 で 1.3倍）
   const aff = Math.min(LEVEL_AFFINITY_MAX, LEVEL_AFFINITY * (lv - 1));

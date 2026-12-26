@@ -1,4 +1,4 @@
-// 家族と 一緒の 冒険: レベル差が 大きい 時は、リーダーの レベルの 1.5倍までの 強さで 冒険する（shared/level-cap.js・world/level-cap.js）
+// 家族と 一緒の 冒険: リーダーより レベルが 高い 人は、リーダーと 同じ レベルの 強さで 冒険する（shared/level-cap.js・world/level-cap.js）
 //   いちばん 大事: レベル・経験値・セーブは どこで 切れても かわらない
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
@@ -19,7 +19,7 @@ const FIELD = { x: PLACES.village.x + 40, y: PLACES.village.y + 12 };
 const setLv = (c, lv) => { c.level = lv; c.exp = expForLevel(lv); fullHeal(c); };
 const toasts = (b, re) => b.msgs.filter((m) => m.t === 'toast' && re.test(m.text));
 
-async function family(lvs = [10, 155, 12]) {
+async function family(lvs = [15, 155, 12]) {
   const saves = [];
   const storage = { load: () => null, save: (d) => saves.push(JSON.stringify(d)), backup() {}, backupOnce() {} };
   const world = new GameWorld({ offline: false, storage, rng: makeRng(7), checkPassword: () => true, rateLimit: false });
@@ -47,17 +47,17 @@ function startFight(world, bot) {
 }
 const runFight = async (world, bots) => { for (let i = 0; i < 600 && bots.some((b) => b.s.busy === 'battle'); i++) { world.tick(50); for (const b of bots) b.flushQueue?.(); await new Promise((r) => setImmediate(r)); } };
 
-test('上限の 計算: 1.5倍を 切り上げ・下の 人は そのまま・レベルの 数は かわらない', () => {
-  assert.deepEqual([10, 30, 60, 100, 1, 7].map(capFor), [15, 45, 90, 150, 2, 11]);
+test('上限の 計算: リーダーと 同じ・下の 人は そのまま・レベルの 数は かわらない', () => {
+  assert.deepEqual([10, 30, 155, 1].map(capFor), [10, 30, 155, 1]);
   const c = { level: 155 };
   assert.equal(fightLevel(withCap(c, 45)), 45);
   assert.equal(c.level, 155);
-  assert.equal(lvText(c), 'Lv45（本当は155）');
+  assert.equal(lvText(c), 'Lv45（155）');
   assert.equal(JSON.stringify(c), '{"level":155}', 'しるしは JSON に 出ない');
   assert.equal(capOf({ ...c }), 45, '写しには ついて 来る');
   assert.equal(fightLevel(uncapped(c)), 155);
   assert.equal(lvText(withCap({ level: 12 }, 15)), 'Lv12');
-  assert.equal(lvText({ level: 155, lvCap: 45 }), 'Lv45（本当は155）');
+  assert.equal(lvText({ level: 155, lvCap: 45 }), 'Lv45（155）');
   assert.equal(capOf(withCap(c, 0)), 0);
 });
 
@@ -77,18 +77,18 @@ test('入ると 下がり、ぬけると 元どおり（レベル・経験値・
   assert.equal(capOf(yui.s.char), 0, 'リーダーは そのまま');
   assert.equal(capOf(mama.s.char), 0, '上限より 下の 人は そのまま');
   assert.deepEqual(pools(mama.s.char), full);
-  assert.equal(toasts(papa, /レベル15の強さで冒険するよ/).length, 1);
-  assert.equal(toasts(yui, /の強さ/).length + toasts(mama, /の強さ/).length, 0);
+  assert.equal(toasts(papa, /レベル15になった/).length, 1);
+  assert.equal(toasts(yui, /レベル\d+に/).length + toasts(mama, /レベル\d+に/).length, 0);
   // 画面へ: 自分の 'self' と パーティーの 知らせに 今の 強さの レベル
   assert.equal(papa.msgs.filter((m) => m.t === 'self').at(-1).lvCap, 15);
   const row = yui.msgs.filter((m) => m.t === 'party').at(-1).party.members.find((m) => m.sid === papa.s.id);
   assert.deepEqual([row.level, row.lvCap, row.maxHp], [155, 15, now[1]]);
   world.sendParty(partyOf(world, yui.s)); world.sendParty(partyOf(world, yui.s));
-  assert.equal(toasts(papa, /の強さ/).length, 1, '何回 知らせても 1回だけ');
+  assert.equal(toasts(papa, /レベル\d+に/).length, 1, '何回 知らせても 1回だけ');
   papa.send({ t: 'party', action: 'leave' });
   assert.equal(fightLevel(c), 155);
   assert.deepEqual(pools(c), before, 'HP・MP も 1も かわらない');
-  assert.equal(toasts(papa, /レベル155の強さにもどったよ/).length, 1);
+  assert.equal(toasts(papa, /元のレベル155にもどった/).length, 1);
   assert.equal(papa.msgs.filter((m) => m.t === 'self').at(-1).lvCap, undefined);
   assert.ok(!(CAP in c));
   world.stop?.();
@@ -119,13 +119,14 @@ test('リーダー交代・リーダーの レベルアップで 決めなおす
   const { world, bots: [yui, papa, mama] } = await family();
   join(yui, papa); join(yui, mama);
   yui.send({ t: 'party', action: 'leader', sid: papa.s.id });
-  assert.deepEqual([yui, papa, mama].map((b) => fightLevel(b.s.char)), [10, 155, 12], 'レベル155が リーダー → だれも 下がらない');
+  assert.deepEqual([yui, papa, mama].map((b) => fightLevel(b.s.char)), [15, 155, 12], 'レベル155が リーダー → だれも 下がらない');
   papa.send({ t: 'party', action: 'leader', sid: mama.s.id });
-  assert.equal(fightLevel(papa.s.char), 18, 'リーダー Lv12 → 18');
+  assert.equal(fightLevel(papa.s.char), 12, 'リーダー Lv12');
+  assert.equal(fightLevel(yui.s.char), 12);
   gainExp(mama.s.char, expForLevel(20) - mama.s.char.exp, { raw: true });
   world.sendParty(partyOf(world, mama.s));
-  assert.equal(fightLevel(papa.s.char), 30, 'リーダーが Lv20 → 30');
-  // リーダーが ぬける → 次の 人（ユイ Lv10）
+  assert.equal(fightLevel(papa.s.char), 20, 'リーダーが Lv20');
+  // リーダーが ぬける → 次の 人（ユイ Lv15）
   mama.send({ t: 'party', action: 'leave' });
   assert.equal(partyOf(world, papa.s).leader, yui.s.id);
   assert.equal(fightLevel(papa.s.char), 15);
@@ -222,8 +223,51 @@ test('戦いの とちゅうで ぬけても、終わるまで 同じ 強さ。�
   assert.ok(c.exp >= exp && c.level >= 155);
 });
 
+test('リーダーの レベルアップで その場で 上がる（戦いの ごほうび・それ いがい）。戦いの とちゅうの リーダー交代は 戦いの 後から', { timeout: 60000 }, async () => {
+  const { world, bots: [yui, papa, mama] } = await family([15, 155, 12]);
+  const c = papa.s.char;
+  join(yui, papa); join(yui, mama);
+  // 戦い いがい（クエストの ごほうび など）: 画面へ 知らせる 時に すぐ
+  gainExp(yui.s.char, expForLevel(18) - yui.s.char.exp, { raw: true });
+  world.sendSelf(yui.s);
+  assert.equal(fightLevel(c), 18);
+  const rowOf = () => mama.msgs.filter((m) => m.t === 'party').at(-1).party.members.find((m) => m.sid === papa.s.id);
+  assert.equal(rowOf().lvCap, 18);
+  assert.equal(toasts(papa, /リーダーに合わせて、\nレベル18になった/).length, 1);
+  let p = pools(c);
+  assert.equal(p[0], p[1], '満タンは 満タンの まま');
+  // 戦いの ごほうびで 上がる
+  for (const b of [papa, mama]) { b.s.map = 'overworld'; b.s.x = FIELD.x + 1; b.s.y = FIELD.y; }
+  yui.s.char.exp = expForLevel(19) - 1;
+  startFight(world, yui);
+  const end = async () => {
+    const b = world.battles.get(papa.s.battleId).battle;
+    for (const x of b.combatants) if (x.side === 'enemy') { x.hp = 1; x.atk = 0; } else { x.atk = 9999; x.controller = null; b.setAuto(x.id, true); }
+    await runFight(world, [yui, papa, mama]);
+    assert.equal(world.battles.size, 0);
+  };
+  await end();
+  assert.ok(yui.s.char.level >= 19);
+  assert.equal(fightLevel(c), yui.s.char.level);
+  assert.equal(rowOf().lvCap, yui.s.char.level);
+  // 戦いの とちゅうで リーダーが ママ（低い）に
+  const lv = yui.s.char.level;
+  for (const b of [yui, papa, mama]) { b.s.invuln = 0; b.s.x = FIELD.x; b.s.y = FIELD.y; }
+  startFight(world, yui);
+  assert.equal(papa.s.busy, 'battle');
+  const a = world.battles.get(papa.s.battleId).battle.allies.find((x) => x.charId === c.id), hp = a.maxHp;
+  yui.send({ t: 'party', action: 'leader', sid: mama.s.id });
+  assert.equal(partyOf(world, papa.s).leader, mama.s.id);
+  assert.deepEqual([fightLevel(c), a.lv, a.maxHp, capOf(yui.s.char)], [lv, lv, hp, 0], '戦いの 間は かわらない');
+  await end();
+  assert.equal(fightLevel(c), mama.s.char.level);
+  assert.equal(fightLevel(yui.s.char), Math.min(yui.s.char.level, mama.s.char.level));
+  assert.equal(rowOf().lvCap, mama.s.char.level);
+  assert.deepEqual([c.level, capOf(mama.s.char)], [155, 0]);
+});
+
 test('レベルアップ: 本当の レベルで 上がり、のびた 数も 本当の 数。今の 強さ・HP は かわらない', async () => {
-  const { bots: [yui, papa] } = await family([10, 60]);
+  const { bots: [yui, papa] } = await family([15, 60]);
   const c = papa.s.char;
   join(yui, papa);
   c.hp -= 5;
@@ -239,10 +283,10 @@ test('レベルアップ: 本当の レベルで 上がり、のびた 数も �
 test('平均レベルで 敵を 合わせる 所は 今の 強さで（二重に 強く しない）・すごろくは 上限を はずす', async () => {
   const { world, bots: [yui, papa] } = await family([60, 155]);
   join(yui, papa);
-  assert.equal(jqPartyLv([yui.s.char, papa.s.char], 58), 75, '(60+90)/2');
-  const hp = pools(papa.s.char), n = toasts(papa, /の強さ/).length;
+  assert.equal(jqPartyLv([yui.s.char, papa.s.char], 58), 60, '(60+60)/2');
+  const hp = pools(papa.s.char), n = toasts(papa, /レベル\d+に/).length;
   await withoutCap(world, papa.s, async () => assert.equal(fightLevel(papa.s.char), 155));
-  assert.equal(fightLevel(papa.s.char), 90);
+  assert.equal(fightLevel(papa.s.char), 60);
   assert.deepEqual(pools(papa.s.char), hp);
-  assert.equal(toasts(papa, /の強さ/).length, n);
+  assert.equal(toasts(papa, /レベル\d+に/).length, n);
 });
