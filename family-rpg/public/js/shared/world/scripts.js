@@ -419,6 +419,8 @@ export class ScriptRun {
     // 手伝いの 人が リーダーの 世界を かえた（レバー など）: リーダーの 画面も あわせる
     if (this.owner !== this.init && !this.everyone.includes(this.owner) && this.world.sessions.has(this.owner.id)) this.world.sendSelf(this.owner);
     this.world.markDirty();
+    // 台本の さいごに「つぎは この 場面へ」と 決めた 時（run.next）: 歩いて 始まる 時と 同じ 決まり（リーダー・家族を 呼ぶ・二重に 始めない）で 始める
+    const i = this.init; if (this.next && !this.aborted && this.world.sessions.has(i.id) && i.inWorld && !i.busy && !i.away) runScript(this.world, i, this.next);
   }
 
   abort() {

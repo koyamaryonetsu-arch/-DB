@@ -2854,10 +2854,11 @@ export function questDirection(game) {
   if (m.sky) return `次の行き先へは、この地方の${m.sky === 'north' ? '北' : '南'}のはしから、空をとんで行ける。`;
   const dx = m.x + 0.5 - f.me.x, dy = m.y + 0.5 - f.me.y;
   const dist = Math.hypot(dx, dy);
-  if (dist < 3) return m.via ? '次の行き先へは、すぐそこの出入り口から行ける。' : '次の行き先は、すぐ近くだ。';
+  const tip = m.tip ? fillLand(m.tip) : '';
+  if (dist < 3) return m.via ? '次の行き先へは、すぐそこの出入り口から行ける。' : `次の行き先は、すぐ近くだ。${tip}`;
   const i = ((Math.round(Math.atan2(dy, dx) / (Math.PI / 4)) % 8) + 8) % 8;
   const where = `ここから${DIR8[i]}${dist > 40 ? 'のずっと先' : 'のほう'}`;
-  return m.via ? `次の行き先へは、${where}にある出入り口から行ける。` : `次の行き先は、${where}。`;
+  return m.via ? `次の行き先へは、${where}にある出入り口から行ける。` : `次の行き先は、${where}。${tip}`;
 }
 export async function partyTalk(game) {
   const g = game;

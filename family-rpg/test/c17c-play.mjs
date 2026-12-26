@@ -1,5 +1,6 @@
-// 第5部 第3章 第3幕を 幕を 開けた 形で 通す（node --import ./test/c17c-open-hook.mjs test/c17c-play.mjs [one|own|two|split|cut|cuts|lose|away|goal]。test/c17c-a.test.js から べつの node で）
+// 第5部 第3章 第3幕を 幕を 開けた 形で 通す（node --import ./test/c17c-open-hook.mjs test/c17c-play.mjs [one|own|two|split|cut|cuts|lose|away|back|goal]。test/c17c-a.test.js から べつの node で）
 import assert from 'node:assert/strict';
+import { realBuddy } from './buddy-talk.mjs'; // c15a-play.js より 先に
 import { player15 } from './c15a-play.js';
 import { place, stepOn, talkTo, fixedWorld } from './c9a-play.js';
 import { step, quiet, joinParty, answers, stride, pathTo } from './qb-helpers.js';
@@ -11,9 +12,12 @@ import { C16A_LINE } from '../public/js/shared/maps/c16a-flags.js';
 import { C16B_LINE } from '../public/js/shared/maps/c16b-flags.js';
 import { C16C_LINE } from '../public/js/shared/maps/c16c-flags.js';
 import { C16D_LINE } from '../public/js/shared/maps/c16d-flags.js';
-import { C17A_LINE } from '../public/js/shared/maps/c17a-flags.js';
-import { C17B_LINE } from '../public/js/shared/maps/c17b-flags.js';
+import { C17A_LINE, C17A_MAP } from '../public/js/shared/maps/c17a-flags.js';
+import { C17B_LINE, C17B_MAP } from '../public/js/shared/maps/c17b-flags.js';
+import { IRON_POS17A } from '../public/js/shared/maps/c17a-rows.js';
+import { questMarks } from '../public/js/shared/data/quest-targets.js';
 import { C17C, C17C_CALLS, C17C_LINE, C17C_MAP, C17C_HOME, C17C_BATTLE, C17C_TRACKS } from '../public/js/shared/maps/c17c-flags.js';
+import { C17B_MARK } from '../public/js/shared/maps/c17b-names.js';
 import { C17C_MARK, CALL17, TRIP17, SHORE17, left17, number17, pale17 } from '../public/js/shared/maps/c17c-names.js';
 import { BACK_POS17C as P } from '../public/js/shared/maps/c17c-rows.js';
 import { C17C_OBJ, objective17c } from '../public/js/shared/data/c17c-objective.js';
@@ -108,6 +112,47 @@ async function main(mode) {
     answers(b, walkHere); await talkTo(b, SHORE17.map, 'c17c_neck'); assert.equal(b.s.map, BACK); await place(b, BACK, P.arrive.x, P.arrive.y); answers(b, [['下りる', 1]]); await stepOn(b, P.arrive.x, P.arrive.y + 3); await quiet(w, [b]); assert.equal(b.s.map, SHORE17.map, '下りられる');
     { const w2 = fixedWorld(17331), q = await person(w2, 'ソラ', upto(C17C.act3)); await place(q, BACK, P.stand.x, P.top.y + 3); await nudge(q); assert.equal(q.s.map, SHORE17.map, '第3幕の 印の すぐ 後で 切れた 人も、背中の 上に のこらない'); assert.ok(!q.s.busy); }
     const has = (f) => !!c.flags[f], beach = MAPS[SHORE17.map]; assert.equal(beach.bgmAt(26, 16, false, has), C17C_TRACKS.land); assert.notEqual(beach.bgmAt(26, 16, false, (f) => has(f) || f === C17C_HOME), C17C_TRACKS.land); print({ away: 1 });
+  }
+  if (mode === 'back') {
+    realBuddy();
+    // 白い 空の あと「見て回る」→ 鉄の 森の 卵番・相棒に 話せば、何度でも 野営地へ もどれる
+    const IRON = C17A_MAP.iron, K = IRON_POS17A.land, ASK = '少し、見て回る', camps = (m) => steps(m).filter((q) => q[0] === 'say' && String(q[2]).includes('「拠点　002」')).length, asks = (m, from = 0) => steps(m, from).filter((q) => q[0] === 'choice' && q[2].includes(ASK)).length;
+    const mark = (m) => { const l = questMarks(m.s.char, m.s.map, m.s.char.objective, []).filter((q) => q.kind === 'main'); assert.equal(l.length, 1, m.s.map); return l[0]; };
+    { // しるしを 追って 庭 → ゆりかごの 間 → 部屋 → 鉄の 森の 卵番
+      const w = fixedWorld(17360), b = await person(w, 'ソラ'), c = b.s.char, road = []; await place(b, C17B_MAP.garden, 24, 44);
+      for (let i = 0; i < 5 && b.s.map !== IRON; i++) { const q = mark(b); road.push(b.s.map); assert.ok(q.via, `${b.s.map} 出入り口`); await place(b, b.s.map, ...beside(b, b.s.map, [q.x, q.y])); await stepOn(b, q.x, q.y); await quiet(w, [b]); }
+      assert.deepEqual(road, [C17B_MAP.garden, C17B_MAP.cradle, C17A_MAP.room]); const q = mark(b); assert.ok(b.s.map === IRON && q.npc === 'c17b_keeper3' && !q.via && q.tip); assert.ok(pathTo(w, b.s, ...beside(b, IRON, [q.x, q.y]))?.length, '歩いて 行ける');
+      answers(b, [[ASK, 1]]); for (let i = 1; i <= 3; i++) { await talkTo(b, IRON, 'c17b_keeper3'); assert.ok(await quiet(w, [b])); assert.equal(asks(b), i, '見て回る の あとも また 出る'); assert.ok(b.s.map === IRON && !c.flags[C17C.start]); }
+      await place(b, IRON, K.x, K.y + 2); await step(w, [b], 5); let from = b.msgs.length; b.send({ t: 'interact', kind: 'buddy' }); assert.ok(await quiet(w, [b])); assert.equal(asks(b, from), 1, '相棒に 話した 時も'); assert.ok(steps(b, from).some((e) => e[0] === 'choice' && e[2].includes('なでる')), '見て回る → いつもの 遊び');
+      answers(b, [[ASK, 0]]); await talkTo(b, IRON, 'c17b_keeper3'); assert.ok(await quiet(w, [b])); assert.ok(c.flags[C17C.start] && b.s.map === CALL17.camp.map); obj(c); assert.equal(camps(b), 1);
+      from = b.msgs.length; await talkTo(b, IRON, 'c17b_keeper3'); await quiet(w, [b]); await place(b, IRON, K.x, K.y + 2); await step(w, [b], 5); b.send({ t: 'interact', kind: 'buddy' }); await quiet(w, [b]); assert.equal(asks(b, from), 0, '野営地の あとは 今までの 会話'); assert.ok(steps(b, from).length > 1 && b.s.map === IRON);
+    }
+    { // 相棒から もどろう
+      const w = fixedWorld(17361), b = await person(w, 'ソラ'); await place(b, IRON, K.x, K.y + 2); await step(w, [b], 5); answers(b, [[ASK, 0]]); b.send({ t: 'interact', kind: 'buddy' }); assert.ok(await quiet(w, [b])); assert.ok(b.s.char.flags[C17C.start]);
+    }
+    { // 白い 空の 場面の 終わりの 窓から そのまま: 野営地の 場面は 1回
+      const w = fixedWorld(17367), b = await person(w, 'ソラ'), c = b.s.char; delete c.flags.c17_act2; for (const f of Object.values(C17B_MARK)) c.flags[f] = true; answers(b, [[ASK, 0]]); await place(b, IRON, 31, 44); await stepOn(b, 31, 42); assert.ok(await quiet(w, [b])); assert.ok(saw(b, '100回です') && asks(b) === 1 && c.flags.c17_act2 && c.flags[C17C.start]); assert.equal(camps(b), 1); obj(c);
+    }
+    const pair = async (seed, bf = []) => { const w = fixedWorld(seed, { offline: false }), a = await person(w, 'ソラ'), b = await person(w, 'ママ', bf); await joinParty(w, a, b); return [w, a, b]; };
+    for (const bf of [[], [C17C.start]]) { // リーダーで ない 人が 話す（自分の 物語が 先でも、リーダーの 物語で）: いっしょに 見る・印は リーダーに
+      const [w, a, b] = await pair(17362, bf); await all([a, b], IRON, K.x, K.y + 2); answers(b, [[ASK, 0]]); await talkTo(b, IRON, 'c17b_keeper3', 0, { bots: [a] }); assert.ok(await quiet(w, [a, b])); assert.equal(asks(a), 0, '窓は 話した 人だけ'); assert.ok(a.s.char.flags[C17C.start] && !!b.s.char.flags[C17C.start] === !!bf.length); assert.ok(camps(a) === 1 && camps(b) === 1 && a.s.map === b.s.map); obj(a.s.char);
+    }
+    { // リーダーの 物語が もう 先: 窓は 出ない
+      const w = fixedWorld(17363), a = await person(w, 'ソラ', [C17C.start]), b = await person(w, 'ママ'); await joinParty(w, a, b); await all([a, b], IRON, K.x, K.y + 2); await talkTo(b, IRON, 'c17b_keeper3', 0, { bots: [a] }); await quiet(w, [a, b]); assert.ok(!asks(b) && b.s.map === IRON);
+    }
+    { // リーダーが 庭に いる: 「呼ぶ？」→ 呼んで 待つ → 着いたら、また 話して いっしょに
+      const [w, a, b] = await pair(17364); await place(a, C17B_MAP.garden, 24, 44, 'up', { bots: [b] }); answers(b, [[ASK, 0], ['呼ぶ？', 0]]); answers(a, [['呼んでいる', 0]]); await talkTo(b, IRON, 'c17b_keeper3', 0, { bots: [a] }); assert.ok(await until(w, [a, b], () => a.s.map === IRON), '呼ばれて 来た'); assert.ok(await quiet(w, [a, b])); assert.ok(steps(a).some((e) => e[0] === 'choice' && e[1].includes('森の広場で呼んで')));
+      assert.ok(!a.s.char.flags[C17C.start] || camps(a) === 1, 'リーダーぬきで 進まない'); if (!a.s.char.flags[C17C.start]) { await talkTo(b, IRON, 'c17b_keeper3', 0, { bots: [a] }); await quiet(w, [a, b]); } assert.ok(a.s.char.flags[C17C.start] && camps(a) === 1 && camps(b) === 1);
+    }
+    { // 2人が 同時に 話して、2人とも「もどろう」: 場面は 1回
+      const [w, a, b] = await pair(17365); await all([a, b], IRON, K.x, K.y + 1); for (const m of [a, b]) { answers(m, [[ASK, 0]]); m.send({ t: 'interact', kind: 'npc', id: 'c17b_keeper3' }); } assert.ok(a.s.busy && b.s.busy); assert.ok(await quiet(w, [a, b])); assert.equal(camps(a), 1); assert.equal(camps(b), 1); assert.ok(a.s.char.flags[C17C.start] && !w.runs.size);
+    }
+    for (const txt of [ASK, '手伝え']) { // 窓・場面の とちゅうで リーダーが 切れる → もどって もう 一度
+      const [w, a0, b] = await pair(17366); let a = a0; await all([a, b], IRON, K.x, K.y + 1); if (txt !== ASK) answers(a, [[ASK, 0]]); a.send({ t: 'interact', kind: 'npc', id: 'c17b_keeper3' });
+      if (txt === ASK) for (let i = 0; i < 200 && !steps(a).some((e) => e[0] === 'choice'); i++) await step(w, [b]); else assert.ok(await until(w, [a, b], () => saw(a, txt))); cut(a); await until(w, [b], () => !b.s.busy, 1500); assert.ok(!b.s.busy); a = await back(a); await quiet(w, [a, b]); answers(a, [[ASK, 0]]);
+      if (!a.s.char.flags[C17C.start]) { await talkTo(a, IRON, 'c17b_keeper3', 0, { bots: [b] }); assert.ok(await quiet(w, [a, b])); } assert.ok(a.s.char.flags[C17C.start], `${txt}: つづき`); assert.ok(!a.s.busy && !b.s.busy && !w.runs.size); obj(a.s.char);
+    }
+    print({ back: 1 });
   }
   if (mode === 'goal') {
     const { repairObjective } = await import('../public/js/shared/data/progress.js'), { C17B_OBJ } = await import('../public/js/shared/data/c17b-objective.js'), w = fixedWorld(17340), b = await person(w, 'ソラ'), c = b.s.char;
