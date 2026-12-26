@@ -451,7 +451,7 @@ export class GameWorld {
         s.hidden = !!msg.hidden;
         if (!s.hidden) sceneWake(this, s);
         return;
-      case 'ping': return this.send(s, { t: 'pong', at: msg.at });
+      case 'ping': if (msg.rtt >= 0) s.rtt = Math.min(2000, Number(msg.rtt) || 0); return this.send(s, { t: 'pong', at: msg.at }); // rtt … 前の 往復に かかった ms（遅い 人の さわり方。qv-scenes-fd-storm.js）
     }
     if (!s.inWorld) return;
     switch (msg.t) {
@@ -811,6 +811,7 @@ export class GameWorld {
     s.y = y;
     s.dir = ['up', 'down', 'left', 'right'].includes(msg.dir) ? msg.dir : s.dir;
     s.moving = !!msg.moving;
+    if (msg.turn) s.turnN = (s.turnN || 0) + 1; // その場で 向きだけ 入れた 回数（家族ダンジョンの 案内役。client/turn-only.js）
     // 走っている（乗り物の 絵。world/vehicles.js）
     s.running = !!msg.run && s.moving;
     s.follow = !!msg.follow;

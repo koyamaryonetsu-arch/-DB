@@ -28,7 +28,7 @@ const FUTA = [
   '############D############',
 ];
 export const STORM_ROOM = {
-  michi: { x: 146, y: 8, rows: MICHI, start: [7, 21.4], tower: [16.5, 10.7], grid: [2, 4, 5, 8], props: [p('stump', 4, 0.4), p('stump', 10, 0.4, 0.8), n('tree', 1, 6.9, 0.7), n('tree', 12.7, 5.9, 0.7), n('tree', 12.7, 14.9, 0.7), n('tree', 1, 15.9, 0.7), p('totem', 15.3, 8.8, 0.8), p('totem', 17.7, 8.8, 0.8), n('arch', 6.5, 22.95, 0.55)] },
-  kuzure: { x: 147, y: 46, rows: KUZURE, start: [8.5, 16.4], grid: [2, 3, 7, 6], props: [n('tree', 2.4, 0.3, 0.9), n('tree', 15.4, 0.3, 0.9), p('stump', 5, 0.4, 0.8), p('stump', 12.8, 0.4, 0.8), n('arch', 8.5, 18.95, 0.55)] },
+  michi: { x: 146, y: 8, rows: MICHI, start: [7, 21.4], gap: 2, tower: [16.5, 10.7], grid: [2, 4, 5, 8], props: [p('stump', 4, 0.4), p('stump', 10, 0.4, 0.8), n('tree', 1, 6.9, 0.7), n('tree', 12.7, 5.9, 0.7), n('tree', 12.7, 14.9, 0.7), n('tree', 1, 15.9, 0.7), p('totem', 15.3, 8.8, 0.8), p('totem', 17.7, 8.8, 0.8), n('arch', 6.5, 22.95, 0.55)] },
+  kuzure: { x: 147, y: 46, rows: KUZURE, start: [9, 16.4], gap: 2, grid: [2, 3, 7, 6], props: [n('tree', 2.4, 0.3, 0.9), n('tree', 15.4, 0.3, 0.9), p('stump', 5, 0.4, 0.8), p('stump', 12.8, 0.4, 0.8), n('arch', 8.5, 18.95, 0.55)] },
   futa: { x: 54, y: 11, rows: FUTA, start: [12.5, 14.6], foe: [12.5, 4.6], props: [p('oak', 12.5, 8.95), n('tree', 4, 0.4, 0.9), n('tree', 20.6, 0.4, 0.9), p('stump', 9, 0.4), p('stump', 16.4, 0.4, 0.8), n('arch', 12.5, 17.95, 0.55)] },
 };

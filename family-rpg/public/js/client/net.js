@@ -91,6 +91,7 @@ export class Net {
       } catch {
         return;
       }
+      if (msg.t === 'pong' && msg.at > 0) this.rtt = Math.max(0, Date.now() - msg.at); // つぎの ping で サーバーへ
       this.deliver(msg);
     };
     ws.onclose = () => {
@@ -105,7 +106,7 @@ export class Net {
     ws.onerror = () => {};
     // こまめに ping（スマホの スリープ たいさく）
     clearInterval(this.pingTimer);
-    this.pingTimer = setInterval(() => this.send({ t: 'ping', at: Date.now() }), 10000);
+    this.pingTimer = setInterval(() => this.send({ t: 'ping', at: Date.now(), ...(this.rtt >= 0 ? { rtt: this.rtt } : {}) }), 10000);
   }
 
   onVisible() {

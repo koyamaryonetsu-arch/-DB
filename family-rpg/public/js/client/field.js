@@ -23,6 +23,7 @@ import { heroCanvas, heroLookKey } from './render/hero.js';
 // 第136回: 人の なめらかな うごき（8コマ・息・まばたき）と 絵の こまかさ
 import { HeroCache } from './render/hero-cache.js';
 import { heroFace } from './render/hero-preview.js';
+import { turnOnly } from './turn-only.js';
 import { shownEquip } from '../shared/look-equip.js';
 import { monsterCanvas, bigNpcCanvas, bigNpcScale } from './render/monsters.js';
 // より道 2.0: 手配の 魔物の 光（render/qv-art.js）
@@ -643,7 +644,7 @@ export class Field {
     const sky = this.game.sky;
     const flying = !!sky?.flying;
     const race = stepRace16(this, dt, controls); // 第158回: カメの 背中（窓が 開いて いても、川は 進む）
-    const canMove = controls.canMove && !sky?.blocksMove() && !race && !this.qs?.h?.z; // z … 目を 回して いる（家族ダンジョンの 鬼ごっこ）
+    const canMove = controls.canMove && !sky?.blocksMove() && !race && !this.qs?.h?.z && !turnOnly(this, controls, ix, iy); // z … 目を 回して いる（家族ダンジョンの 鬼ごっこ）
     if (!canMove || this.riding) { ix = 0; iy = 0; }
     // 第100回 A班: 星座の 星の 上で 線の 向きを 入れた → うかんで 進む（client/c11a-view.js）
     if (c11aInput(this, ix, iy, canMove)) { ix = 0; iy = 0; }

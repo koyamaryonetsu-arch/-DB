@@ -167,7 +167,7 @@ const QUIZ = {
 };
 
 // ───── D「おにごっこ」─────  人数分の 鍵を 3回 集めると 門が 開く。★2 … ときどき 走る・★3 … 鬼が 2人
-const WAVES = 3, ONI = { speed: [0, 3.7, 4.1, 3.9, 4, 4.15], dash: 6.6, laugh: 1500, safe: 5000, tired: 80000 };
+const WAVES = 3, ONI = { speed: [0, 3.7, 4.1, 3.9, 4, 4.15], dash: 6.6, laugh: 1500, safe: 5000, tired: 80000, hold: 5000, quiet: 10500, calm: 4000 }; // ★4から: hold … 始めは 動かない・quiet … 始めは 追わない・calm … つかまえた 後、はなれて いく 間
 const KEYS = [[2.5, 2], [18.5, 2], [7.5, 2], [13.5, 2], [1.8, 6], [19.2, 6], [1.8, 12.6], [19.2, 12.6], [6.5, 6], [14.5, 6], [6.5, 12.8], [14.5, 12.8], [10.5, 9.6], [2.4, 16.4], [18.6, 16.4], [8.6, 14.4], [12.4, 14.4]];
 const gateAt = () => at('oni', FD_ROOM.oni.gate);
 function keys(g, k) {
@@ -187,6 +187,7 @@ const ONIGO = {
   start(g, k) {
     const st = g.st, f = at('oni', FD_ROOM.oni.foe);
     st.on = { wave: 0, k: [], out: {}, first: 0, hit: 0, safe: {}, l: Array.from({ length: st.star > 2 ? 2 : 1 }, (_, i) => ({ id: `o${i}`, x: f.x + (st.star > 2 ? i * 2.4 - 1.2 : 0), y: f.y, d: 'left', st: 'wake', t: 1600 + i * 900, dash: 6000 + i * 3000 })) };
+    if (night(g)) st.on.l.forEach((m, i) => Object.assign(m, at('oni', i ? [19, 1.7] : [2, 1.7]), { d: i ? 'left' : 'right', t: ONI.hold, dash: ONI.quiet + 2000 + i * 3000 })); // ★4から: 入口から いちばん 遠い 左右の おくで 待つ
     keys(g, k); k.sfx('horn');
   },
   tick(g, dt, k) {
@@ -207,14 +208,16 @@ const ONIGO = {
       if (some && (!inn.length || o.first > 15000)) return Math.max(0.4, 1 - 0.1 * o.hit);
     }
     // 鬼
-    const tired = st.t > ONI.tired, foes = ps.filter((s) => !o.safe[s.id]);
+    const tired = st.t > ONI.tired, foes = ps.filter((s) => !o.safe[s.id]), early = night(g) && st.t < ONI.quiet;
+    if (night(g) && !early && !o.go) { o.go = true; k.sfx('warn'); for (const m of o.l) { m.st = 'wake'; m.t = 1100; m.way = null; k.pop(m.x, m.y - 2.6, '！', 1100); } } // ここから 追いはじめる（1秒 前に 知らせる）
     for (const m of o.l) {
-      m.t -= dt; m.dash -= dt;
+      m.t -= dt; m.dash -= dt; if (m.calm > 0) m.calm -= dt;
       if (m.st === 'wake' || m.st === 'laugh') { if (m.t <= 0) m.st = 'run'; continue; }
       if (m.st === 'wind') { if (m.t <= 0) { m.st = 'dash'; m.t = 1000; } continue; }
       if (m.st === 'dash' && m.t <= 0) { m.st = 'run'; m.dash = 8000; }
-      if (m.st === 'run' && st.star > 1 && m.dash <= 0 && !tired && foes.some((s) => dist(s, m) < 8)) { m.st = 'wind'; m.t = 700; k.sfx('c15_horn'); k.pop(m.x, m.y - 2.2, night(g) ? '！' : 'ふんがー！', 900); continue; }
-      const near = foes.slice().sort((a, b) => dist(a, m) - dist(b, m)), other = o.l.find((q) => q !== m)?.to, to = (near.length > 1 && near[0].id === other ? near[1] : near.find((s) => s.id === m.to && dist(s, m) < dist(near[0], m) + 2)) || near[0];
+      if (m.st === 'run' && st.star > 1 && m.dash <= 0 && !tired && !early && !(m.calm > 0) && foes.some((s) => dist(s, m) < 8)) { m.st = 'wind'; m.t = 700; k.sfx('c15_horn'); k.pop(m.x, m.y - 2.2, night(g) ? '！' : 'ふんがー！', 900); continue; }
+      const near = foes.slice().sort((a, b) => dist(a, m) - dist(b, m)), other = o.l.find((q) => q !== m)?.to, to = (near.length > 1 && near[0].id === other ? near[1] : near.find((s) => s.id === m.to && dist(s, m) < dist(near[0], m) + 2)) || near[0], off = early ? at('oni', [m === o.l[0] ? 6.5 : 14.5, 1.7]) : m.calm > 0 ? m.off : null; // off … 追わないで 行く 所
+      if (off) { m.to = null; m.go = dist(off, m) > 0.3; if (m.go) { if (!m.way || dist(m, m.way) < 0.12 || (m.think = (m.think || 0) - dt) <= 0) { m.think = 500; m.way = dist(off, m) < 1.3 ? off : wayStep(k, m, off); } const q = dist(m, m.way) || 1, f = Math.min(1, ONI.speed[st.star] * (early ? 0.6 : 1) * dt / 1000 / q), fr = inRoom(k, FD_ROOM.oni), nx = m.x + (m.way.x - m.x) * f, ny = m.y + (m.way.y - m.y) * f; if (Math.abs(m.way.x - m.x) > 0.1) m.d = m.way.x > m.x ? 'right' : 'left'; if (fr(Math.floor(nx), Math.floor(m.y))) m.x = nx; if (fr(Math.floor(m.x), Math.floor(ny))) m.y = ny; } continue; }
       m.to = to?.id; m.go = !!to;
       if (!to) continue;
       const d = dist(to, m), v = (m.st === 'dash' ? ONI.dash : ONI.speed[st.star] * (tired ? 0.6 : 1)) * dt / 1000;
@@ -222,7 +225,7 @@ const ONIGO = {
       const w = d < 1.3 ? to : m.way, q = dist(m, w) || 1, f = Math.min(1, v / q), fr = inRoom(k, FD_ROOM.oni), nx = m.x + (w.x - m.x) * f, ny = m.y + (w.y - m.y) * f;
       if (fr(Math.floor(nx), Math.floor(m.y))) m.x = nx; if (fr(Math.floor(m.x), Math.floor(ny))) m.y = ny;
       if (Math.abs(w.x - m.x) > 0.1) m.d = w.x > m.x ? 'right' : 'left';
-      if (dist(to, m) < 0.85) { o.hit++; m.st = 'laugh'; m.t = ONI.laugh; o.safe[to.id] = 2000 + ONI.safe; bonk(g, k, to, 2000); k.sfx('miss'); k.pop(to.x, to.y - 1.6, 'つかまった～！', 1500); if (night(g)) fail(g, k, `${to.char.name}がつかまった！`); else k.pop(m.x, m.y - 3.4, 'わっはっは！', 1300); if (st.ph !== 'play') return; }
+      if (dist(to, m) < 0.85) { o.hit++; m.st = 'laugh'; m.t = ONI.laugh; o.safe[to.id] = 2000 + ONI.safe; bonk(g, k, to, 2000); k.sfx('miss'); k.pop(to.x, to.y - 1.6, 'つかまった～！', 1500); if (night(g)) { for (const q of o.l) { q.calm = ONI.laugh + ONI.calm; q.way = null; q.off = KEYS.map((p) => at('oni', p)).sort((a, b) => dist(b, to) - dist(a, to))[q === m ? 0 : 1]; if (q.st === 'wind' || q.st === 'dash') { q.st = 'run'; q.dash = 8000; } } fail(g, k, `${to.char.name}がつかまった！`); } else k.pop(m.x, m.y - 3.4, 'わっはっは！', 1300); if (st.ph !== 'play') return; }
     }
   },
   hud(g, k, s) {

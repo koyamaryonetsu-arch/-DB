@@ -121,6 +121,7 @@ const D = {
     const st = g.st;
     if (st.fresh) { st.fresh = false; begin(g, k); }
     st.t += dt;
+    { const R = FD_ROOM[st.room]; for (const s of g.people) if (!s.busy && !s.battleId && !s.away && (s.x < R.x || s.y < R.y || s.x > R.x + R.w || s.y > R.y + R.h)) putAt(k.world, s, s.map, R, Math.max(0, seatOf(fdRun(g) || { ids: new Set() }, s))); } // 長く 切れて いて、前の 部屋に もどって きた 人
     dizTick(g, dt);
     if (st.star > 4 && (st.th = (st.th ?? 5000) - dt) <= 0) { st.th = 9000 + k.rng.next() * 8000; st.fl = (st.fl || 1) + 1; k.sfx('thunder'); } // 雷
     if (st.ph === 'play') { const r = GAMES[st.room].tick(g, dt, k); if (r !== undefined) endRoom(g, k, r); return; }

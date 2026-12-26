@@ -41,11 +41,11 @@ export function fdHost(world, s) {
   return n;
 }
 const partyIn = (world, s) => (partyOf(world, s)?.members || [s.id]).map((id) => world.sessions.get(id)).filter((m) => m?.inWorld && m.char);
-// 部屋の はじめの 所に 立つ（i 番目の 人）
+// 部屋の はじめの 所に 立つ（i 番目の 人。R.gap … 人の 間。床の 板の まん中に 立つ 部屋は 2）
 const SPOTS = [[0, 0], [-1, 0], [1, 0], [-2, 0], [2, 0]];
 export function putAt(world, s, map, R, i, key = 'start', dir = 'up') {
   const [ox, oy] = SPOTS[Math.max(0, i) % SPOTS.length];
-  world.placeSession(s, map, R.x + R[key][0] + ox, R.y + R[key][1] + oy, dir, true);
+  world.placeSession(s, map, R.x + R[key][0] + ox * (R.gap || 1), R.y + R[key][1] + oy, dir, true);
 }
 // 全快して、本人と 家族の 画面の HP・MPも 新しく
 export function healAll(world, list) { for (const s of list) fullHeal(s.char); tellAll(world, list); }
