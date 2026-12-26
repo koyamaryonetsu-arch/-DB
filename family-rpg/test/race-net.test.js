@@ -8,6 +8,8 @@ import { BOSSES, WIND, bossEnts, tailHits } from '../public/js/shared/data/race-
 import { FORMS } from '../public/js/shared/data/job-signs.js';
 import { FD_LOBBY, clearedOf, bestOf, fdOf } from '../public/js/shared/data/family-dungeon.js';
 import { screenOld } from '../public/js/shared/screen-maps.js';
+import { leastMs, trackOf, RACE_GAME } from '../public/js/shared/world/race.js';
+import { COURSES } from '../public/js/shared/data/race.js';
 import { playRace, withClock, cutLine, comeBack } from './race-play.js';
 
 const D = fdOf('race'), kept = (c) => JSON.stringify([c.items, c.equip, c.gold, c.level, c.exp, c.flags, c.partyKeys, c.companions, c.job]);
@@ -57,3 +59,30 @@ test('古い 画面の 人は 入れない。相手役は 人数の 分だけ �
 test('ボタンを 荒く 押す 人（初めての 腕前）でも、★1〜5 ぜんぶ 走り切れる。大きく おくれても 締めきりの 前', async () => {
   for (let star = 1; star <= 5; star++) { const p = await playRace({ n: 2, star, skill: 0, seed: 40 + star, stay: true }); for (const q of p.res[0].l.filter((x) => x[0] < 2)) { assert.ok(q[1] > 0, `★${star} ゴール`); assert.ok(q[1] < 190000, `★${star} ${q[1]}`); } }
 });
+test('乗り物を えらぶ 所で やめた 人は、レースに 出ない（相手役が 8人まで うめる）。ボスの 時も', () => withClock(async () => {
+  for (const mode of ['family', 'boss']) {
+    let step = 0; await playRace({ n: 3, star: 1, mode, seed: 21, maxMin: 2, on: (k, play) => {
+      const st = play.run.st; if (!step && st.ph === 'ride') { step = 1; play.ps[1].g.ev(['q']); play.ps[1].g.send(true); return; }
+      if (st.ph !== 'race') return; const on = [...st.ps.values()].filter((p) => p.r); step = 2; assert.ok(!on.some((p) => p.i === 1), mode); assert.equal(on.length, mode === 'boss' ? 2 : RACERS); assert.equal(play.bots[1].s.map, FD_LOBBY); if (mode === 'boss') assert.equal(st.boss.pace, BOSSES[0].pace); const g = play.ps[0].g; if (!g.st?.ps) return; assert.ok(!g.st.ps.has(1)); return false;
+    } }); assert.equal(step, 2);
+  }
+}));
+test('とちゅうで はじめて 入った 人: 家族の 走りを 見る。自分は 走らず、だれの 妨げにも ならず、次の レースから 出る', () => withClock(async () => {
+  let at = 0, seen = 0, next = 0; await playRace({ n: 3, star: 2, races: 3, seed: 12, skill: 0.8, up: 40, down: 40, maxMin: 6, on: (k, play) => {
+    const st = play.run.st, g = play.ps[2].g; if (!at && st.ph === 'ride') { at = k; play.ps[2].g.ev(['q']); play.ps[2].g.send(true); return; }
+    if (at > 0 && st.ph === 'race' && st.ps.get(0)?.r?.s > 300 && !seen) { seen = k; const s = play.bots[2].s; play.run.ids.add(s.charId); RACE_GAME.join(play.world, play.run, s); g.game.field.mapId = s.map; return; }
+    if (seen && st.no === 0 && k > seen + 60 && st.ph === 'race' && g.st?.ph === 'race') { assert.ok(!g.st.r, '走らない'); const e = g.eye(), w = g.st.watch; assert.ok(w && (!w.cpu || [0, 1].every((i) => st.ps.get(i).done)), `家族を うつす ${w?.i}`); if (!w.done) assert.ok(Math.abs(e.s - w.s) < 0.01 && e.s > 250); next = 1; }
+    if (next && st.no === 1 && st.ph === 'race' && g.st?.r) { assert.ok(st.ps.get(g.st.me).r); next = 2; return false; }
+  } }); assert.equal(next, 2);
+}));
+test('ありえない 速さの ゴールは、記録にも ★にも ならない。上手な 人の 時間は その 上', async () => {
+  for (const C of COURSES) { const T = trackOf(C.star, false), least = leastMs(T); assert.ok(least > 60000 && least < (T.len / 48) * 1000, `★${C.star} ${least}`); }
+  const p = await playRace({ n: 2, star: 1, seed: 3, stay: true, on: (k, play) => { const st = play.run.st, q = st.ph === 'race' && st.ps.get(0); if (q && !q.done && play.world.now() > st.t0 + 20000) { q.r.s = st.T.len; play.world.handle(play.bots[0].s, { t: 'rc', no: 0, e: [['F', 20000]] }, play.bots[0].conn); } } });
+  assert.ok(p.res[0].l[0][1] < 21000 && !p.res[0].win && !p.res[0].rec[0]); assert.equal(bestOf(p.bots[0].s.char, D, 1), 0); assert.equal(clearedOf(p.bots[0].s.char, D), 0);
+});
+test('コマの 少ない 機械（1秒に 2枚）でも、時間の とおりに 進む', () => withClock(async () => {
+  let done = 0, sum = 0, n = 0; await playRace({ n: 2, star: 1, seed: 4, skill: 1, on: (k, play) => {
+    const q = play.ps[1], st = play.run.st; if (!q.slow) { q.slow = q.step.bind(q); q.step = (dt) => { if (play.run.st?.ph !== 'race' || play.ps[1].g.st?.ph !== 'race') { q.slow(dt); return; } sum += dt; if (++n % 30 === 0) { q.slow(sum); sum = 0; } }; }
+    const a = play.ps[0].g.st, b = q.g.st; if (st.ph === 'race' && a?.r && b?.r && n % 30 === 0 && play.world.now() > st.t0 + 4000) { done = 1; assert.ok(a.r.s > 60 && Math.abs(a.r.s - b.r.s) < 16, `${a.r.s} ${b.r.s}`); return false; }
+  } }); assert.ok(done);
+}));
