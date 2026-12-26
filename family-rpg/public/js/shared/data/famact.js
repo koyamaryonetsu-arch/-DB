@@ -9,7 +9,7 @@ export const HEARTS = 3;
 export const DOWN_MS = 5000; // 光の玉から 自分で もどる まで（前の 画面の 人の 輪）
 export const DOWN = [9000, 14000, 20000, 22000, 24000]; // ★ごと。全員 光の玉に なったら、そこで 終わり
 export const RED = [1, 2, 2, 2, 2]; // ボスの 赤い 攻撃（防げない）で へる ハート（★ごと）
-export const CROWD = (star, n) => (star > 3 && n > 3 ? 1 : 0); // ★4から: 4人・5人だと、しかけと ボスの 一撃が ハート1つ分 重い（すぐ 助け合えて、楽に なりすぎない ように）
+export const CROWD = (star, n) => (star > 3 && n > 3 ? 1 : 0); // ★4から: 4人・5人だと、敵・しかけ・ボスの 一撃が ハート1つ分 重い（すぐ 助け合えて、楽に なりすぎない ように）
 export const HELP_HP = [3, 2, 1, 1, 1]; // 助けて もらった 時の ハート（★ごと。3人からは 1つ 少ない。いちばん 少なくて 1つ）
 // ボスの 強さ: 体力・ひと休みの 長さ（★ごと × 人数ごと）・ひと休み なしで もう 1つ つづける わりあい [はじめ, 半分から]（★ごと）
 export const BOSS_UP = [1.9, 2.4, 3], BOSS_REST = [0.8, 0.68, 0.5], BOSS_REST_N = [1.1, 1, 0.8, 0.55, 0.45], BOSS_CHAIN = [[0.12, 0.25, 0.4], [0.35, 0.5, 0.65]];
@@ -485,7 +485,7 @@ export function levelOf(star = 1, seed = 0) {
   // ばくだんの ほかは 2ひき組に（ぎゃく向きに 歩く）。from … この 人数から 出る（1ひき おきの 分・のこりの 分）。★3の 1つめは 1人でも
   if (S.elite) { const l = L.foes.filter((f) => S.elite[f.kind] && f.x > 40 && !f.more), f = l[Math.floor(rng() * l.length)]; if (f) { f.kind = S.elite[f.kind]; L.elite = f.id; } } // 色ちがいの 強敵が 1体だけ
   const pair = S.pair; for (const f of L.foes.slice()) if (FOES[f.kind].move !== 'stand' && !FOES[f.kind].elite) L.foes.push({ ...f, id: L.foes.length, twin: true, from: pair[f.id % 2] });
-  if (S.make) for (const f of L.foes.slice()) if (f.twin && f.id % 2) L.foes.push({ ...f, id: L.foes.length, x: f.x + 0.6, from: 5 }); // ★4から: 5人なら もう 少し
+  if (S.make) for (const f of L.foes.slice()) if (f.twin && f.id % 2) L.foes.push({ ...f, id: L.foes.length, x: f.x + 0.6, from: 4 }); // ★4から: 4人・5人なら もう 少し
   for (const l of L.lifts) l.top = tops.find((t) => Math.abs(t.x - l.x0) < 2)?.y ?? l.low - 5;
   L.w = cols.length;
   L.cell = Uint8Array.from({ length: L.w * SIDE_H }, (_, i) => cols[i % L.w][Math.floor(i / L.w)]);
