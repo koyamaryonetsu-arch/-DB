@@ -12,6 +12,8 @@ import { addItem, ownsItem, fullHeal } from '../stats.js';
 import { jstDay } from '../data/missions.js';
 import { FAMILY_DUNGEON_OPEN, FD_GATE_NAME, FD_LOBBY, FD_MAX, FD_LIST, starsOf, FD_HALLS, fdOf, isFdMap, isFdRunMap, openStar, clearedOf, markClear, bestOf, markBest, timeText, needText, starMark, prizeOf } from '../data/family-dungeon.js';
 import { FD_MAPS_NIGHT, FD_NIGHT_PRIZES, FD_TITLES } from '../data/fd-night.js';
+import { VEHICLES } from '../data/vehicles.js';
+import { FD_MAPS_STORM, FD_STORM_RIDE } from '../data/fd-storm.js';
 import { MAPS, isBlocked } from '../maps/index.js';
 import { FD_OUT, FD_IN, HALL_ROOM } from '../maps/family-dungeon.js';
 import { noRuraText, escapeMapOk } from '../data/warp-kinds.js';
@@ -39,11 +41,11 @@ export function fdHost(world, s) {
   return n;
 }
 const partyIn = (world, s) => (partyOf(world, s)?.members || [s.id]).map((id) => world.sessions.get(id)).filter((m) => m?.inWorld && m.char);
-// 部屋の はじめの 所に 立つ（i 番目の 人）
+// 部屋の はじめの 所に 立つ（i 番目の 人。R.gap … 人の 間。床の 板の まん中に 立つ 部屋は 2）
 const SPOTS = [[0, 0], [-1, 0], [1, 0], [-2, 0], [2, 0]];
 export function putAt(world, s, map, R, i, key = 'start', dir = 'up') {
   const [ox, oy] = SPOTS[Math.max(0, i) % SPOTS.length];
-  world.placeSession(s, map, R.x + R[key][0] + ox, R.y + R[key][1] + oy, dir, true);
+  world.placeSession(s, map, R.x + R[key][0] + ox * (R.gap || 1), R.y + R[key][1] + oy, dir, true);
 }
 // 全快して、本人と 家族の 画面の HP・MPも 新しく
 export function healAll(world, list) { for (const s of list) fullHeal(s.char); tellAll(world, list); }
@@ -65,7 +67,7 @@ export function startFdRun(world, list, id = 'chase', star = 1) {
 }
 function drop(world, run) { FD_GAMES[run.game]?.stop?.(world, run); world.fdRuns.delete(run.id); }
 // その 人の 画面が、この 冒険を 知らないか（★4から … ★3までしか 知らない 画面の 人も）
-const oldFor = (run, m) => screenOld(m, run.game === 'chase' && run.star > 3 ? FD_MAPS_NIGHT[0] : fdOf(run.game).map) || (run.game === 'side' && run.star > 3 && !!m.conn?.web && (m.conn.sideLv || 3) < run.star);
+const oldFor = (run, m) => screenOld(m, run.game === 'chase' && run.star > 3 ? (run.star > 4 ? FD_MAPS_STORM : FD_MAPS_NIGHT)[0] : fdOf(run.game).map) || (run.game === 'side' && run.star > 3 && !!m.conn?.web && (m.conn.sideLv || 3) < run.star);
 function ready(world, run, m) {
   if (oldFor(run, m)) { tellScreenOld(world, m); return false; }
   for (const r of runsOf(world).values()) if (r !== run) r.ids.delete(m.charId);
@@ -171,6 +173,7 @@ export function fdPrize(world, s, star, part = 1, game = '') {
   let look = '', title = '';
   const hat = game === 'chase' && FD_NIGHT_PRIZES[star]; // ★4の 初めての クリア（消えた・売った 時は、また もらえる。強くない）
   if (hat && !ownsItem(c, hat) && !(c.stash?.items || []).some((e) => e?.id === hat)) { give(hat, 1); title = `\n称号「${FD_TITLES[star]}」も手に入れた！`; }
+  if (game === 'chase' && star > 4 && !(c.vehicles || []).includes(FD_STORM_RIDE)) { (c.vehicles ||= []).push(FD_STORM_RIDE); title += `\n乗り物「${VEHICLES[FD_STORM_RIDE].name}」が、仲間になった！`; } // ★5の 初めての クリア
   if (big) {
     give(...P.big.item);
     const bits = Number(c.quests?.fdLook) || 0, i = FD_LOOKS.findIndex((_, j) => !(bits & (1 << j))); // まだ ない 見た目装備を 1つ

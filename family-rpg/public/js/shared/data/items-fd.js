@@ -10,9 +10,10 @@ export const ITEMS_FD = {
   fdf_ears: { type: 'head', ...F, def: 7, name: 'チョロマルの耳ぼうし', bonus: { agi: 6 }, sell: 410, desc: 'チョロマルそっくりの耳がついた、ふかふかのぼうし。遠くの足音まで、聞こえる気がする。' },
   fdf_suit: { type: 'armor', armorType: 'cloth', ...F, def: 17, name: 'チョロマルのきぐるみ', bonus: { hp: 12, agi: 4 }, sell: 440, desc: 'チョロマルになりきれる、ふかふかのきぐるみ。着ると、にげ回りたくなる。' },
   // ★4（おいかけっこの森）を 初めて クリアした 時の 物（data/fd-night.js の FD_NIGHT_PRIZES。1日 1回の じゅんばんには 入れない）
+  fdf_raihelm: { type: 'head', ...F, def: 7, name: 'ライガの角かぶと', bonus: { mp: 6 }, sell: 410, desc: 'ライガの折れた角で作った、黒いかぶと。雷が近づくと、角の先が小さく鳴る。' },
   fdf_kurohat: { type: 'head', ...F, def: 7, name: 'クロマクのシルクハット', bonus: { mp: 6 }, sell: 410, desc: '夜の遊園地の座長が落としていった、古いシルクハット。暗い所でかぶると、赤い帯だけがよく見える。' },
 };
-export const FD_LOOKS = Object.keys(ITEMS_FD).filter((id) => id !== 'fdf_kurohat');
+export const FD_LOOKS = Object.keys(ITEMS_FD).filter((id) => !['fdf_kurohat', 'fdf_raihelm'].includes(id));
 export const FD_ITEM_KANA = {
-  fdf_scarf: 'ちょろまるのまふらー', fdf_horns: 'おにごっこのつの', fdf_mill: 'くるくるふうしゃのぼうし', fdf_wand: 'せーののすてっき', fdf_ears: 'ちょろまるのみみぼうし', fdf_suit: 'ちょろまるのきぐるみ', fdf_kurohat: 'くろまくのしるくはっと',
+  fdf_scarf: 'ちょろまるのまふらー', fdf_horns: 'おにごっこのつの', fdf_mill: 'くるくるふうしゃのぼうし', fdf_wand: 'せーののすてっき', fdf_ears: 'ちょろまるのみみぼうし', fdf_suit: 'ちょろまるのきぐるみ', fdf_kurohat: 'くろまくのしるくはっと', fdf_raihelm: 'らいがのつのかぶと',
 };

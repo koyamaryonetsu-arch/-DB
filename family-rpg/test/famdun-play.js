@@ -92,9 +92,63 @@ function kuro(world, bots, g, skill, v) {
     walk(world, b, C.x + Math.cos(a) * 1.8, C.y + Math.sin(a) * 1.8, v);
   });
 }
+// ★5「あらしの森」の 人の まね
+const step5 = (w, h, from, goal, bad) => { // 板の 地図（まわりの ふち つき）で 次の 1まい。from・goal … [i, j]
+  const key = ([i, j]) => `${i},${j}`, seen = new Map([[key(goal), 0]]), q = [goal]; if (key(from) === key(goal)) return goal;
+  while (q.length) { const c = q.shift(); for (const [a, b] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { const n = [c[0] + a, c[1] + b]; if (n[0] < -1 || n[1] < -1 || n[0] > w || n[1] > h || seen.has(key(n))) continue; if (key(n) === key(from)) return c; if (bad(n)) continue; seen.set(key(n), 1); q.push(n); } }
+  return null;
+};
+const G5 = (room) => { const R = FD_ROOM[room], [x, y, w, h] = R.grid; return { x: R.x + x, y: R.y + y, w, h, at: (s) => [Math.floor((s.x - R.x - x) / 2), Math.floor((s.y - R.y - y) / 2)], mid: ([i, j]) => ({ x: R.x + x + i * 2 + 1, y: R.y + y + j * 2 + 1.1 }) }; };
+Object.assign(ROOMS, {
+  michi(world, bots, g, skill, v) {
+    const o = g.st.mi, G = G5('michi'), top = { y: G.y - 1.4 }, walkers = bots.filter((b) => b.s.id !== o.who && !o.out[b.s.id]).sort((a, b) => a.s.y - b.s.y);
+    walkers.forEach((b, i) => {
+      if (g.st.diz?.[b.s.id] > 0) { b.go = null; return; }
+      if (b.go) { if (D2(b.go, b.s) > 0.1) return walk(world, b, b.go.x, b.go.y, v); b.go = null; }
+      const c = G.at(b.s), n = o.way.indexOf(c[1] * G.w + c[0]), on = c[0] >= 0 && c[0] < G.w && c[1] >= 0 && c[1] < G.h && n >= 0;
+      if (on && n === o.way.length - 1) return walk(world, b, G.mid(c).x, top.y, v);
+      if (c[1] < 0) return walk(world, b, G.x + 5, top.y, v);
+      let to = o.way[on ? n + 1 : 0]; const known = o.on.includes(to);
+      if (!on && b.s.y < G.y + G.h * 2 - 0.2) return walk(world, b, b.s.x, G.y + G.h * 2 + 1, v);
+      if (!known) { // 先頭: 声を 聞いて から 1まい 進む。ときどき 聞きまちがえる
+        if (i) return;
+        if (late(world, b, `w${to}_${o.slip}`, skill)) return;
+        if (b.aim !== `${to}_${o.slip}`) { b.aim = `${to}_${o.slip}`; b.miss = world.rng.next() < 0.115 - skill * 0.09; }
+        if (b.miss) { const l = [[1, 0], [-1, 0], [0, -1]].map(([a, d]) => [on ? c[0] + a : to % G.w + a, on ? c[1] + d : G.h - 1]).filter(([x, y]) => x >= 0 && x < G.w && y >= 0 && y < G.h && !o.way.includes(y * G.w + x)); b.miss = false; if (l.length) { b.go = G.mid(l[Math.floor(world.rng.next() * l.length)]); return; } }
+      }
+      const m = G.mid([to % G.w, Math.floor(to / G.w)]);
+      if (!on && Math.abs(b.s.x - m.x) > 0.3) return walk(world, b, m.x, G.y + G.h * 2 + 0.9, v);
+      walk(world, b, m.x, m.y, v);
+    });
+  },
+  kuzure(world, bots, g, skill, v) {
+    const o = g.st.kz, G = G5('kuzure'), q = o.q; if (o.wait > 0 || q.got) return;
+    const hole = ([i, j]) => i >= 0 && j >= 0 && i < G.w && j < G.h && (o.f[j * G.w + i] < 0 || (o.f[j * G.w + i] > 0 && o.f[j * G.w + i] < 450)), qc = [q.c % G.w, Math.floor(q.c / G.w)];
+    const ways = [[1, 0], [-1, 0], [0, 1], [0, -1]].map(([a, b]) => [qc[0] + a, qc[1] + b]).filter((c) => !hole(c));
+    bots.forEach((b, i) => {
+      if (g.st.diz?.[b.s.id] > 0) return;
+      if (!(b.think5 > world.now())) { b.think5 = world.now() + (skill > 0.6 ? 180 : 420) + world.rng.next() * 200; const c = G.at(b.s), side = skill > 0.6 && i && ways.length ? ways[i % ways.length] : qc; b.to5 = Math.hypot(q.x - b.s.x, q.y - b.s.y) < 2.4 ? q : ((n) => n && G.mid(n))(step5(G.w, G.h, c, side, hole) || step5(G.w, G.h, c, qc, hole)); }
+      if (b.to5) walk(world, b, b.to5.x, b.to5.y, v);
+    });
+  },
+});
+function futa(world, bots, g, skill, v) {
+  const o = g.st.ku, l = o.l.filter((w) => !w.held), R = FD_ROOM.futa; if (!l.length) return;
+  l.forEach((w) => {
+    const team = l.length < 2 ? bots : bots.filter((_, i) => (bots.length < 2 ? 0 : i % 2) === o.l.indexOf(w)), near5 = team.slice().sort((a, b) => D2(a.s, w) - D2(b.s, w));
+    near5.forEach((b, i) => {
+      if (g.st.diz?.[b.s.id] > 0) return;
+      if (!(b.think5 > world.now())) { b.think5 = world.now() + (skill > 0.6 ? 160 : 420) + world.rng.next() * 160;
+        const rest = w.ph === 'rest', lead = rest ? 0 : 0.4, a = Math.atan2(near5[0].s.y - w.y, near5[0].s.x - w.x) + Math.PI + (i > 1 ? (i % 2 ? 1 : -1) * 1.2 : 0), out = i && !rest ? 1.6 : 0;
+        b.to5 = { x: Math.max(R.x + 1.6, Math.min(R.x + 23.4, w.x + Math.cos(w.a) * lead * (out ? 0 : 1) + Math.cos(a) * out)), y: Math.max(R.y + 1.6, Math.min(R.y + 16.4, w.y + Math.sin(w.a) * lead * (out ? 0 : 1) + Math.sin(a) * out)) }; }
+      walk(world, b, b.to5.x, b.to5.y, v);
+    });
+  });
+}
 // 人の まね: いちばん 近い 物を みんなで 追う。ひとりずつ ちがう 角度から（skill 0 … ただ まっすぐ 追う・1 … まわりこむ）
 export function hunt(world, bots, g, skill, speed) {
   const st = g.st; if (st.ph === 'play' && ROOMS[st.room]) { ROOMS[st.room](world, bots, g, skill, speed); return; }
+  if (st.ku?.l) { if (st.ph === 'chase') futa(world, bots, g, skill, speed); return; }
   if (st.ku) { if (st.ph === 'chase') kuro(world, bots, g, skill, speed); return; }
   const list = st.ph === 'play' ? st.run.filter((r) => !r.got) : st.ph === 'chase' ? [st.boss] : [];
   if (!list.length) return;
@@ -107,7 +161,7 @@ export function hunt(world, bots, g, skill, speed) {
 }
 // 通す: { ok, sec, log … 段階ごとの 秒 }
 export async function playRun(seed, n, { star = 1, lv, skill = 0.8, speed = 5.2, game = 'chase', maxMin = 25, on = null, rooms = null } = {}) {
-  const { world, bots } = await crew(seed, n, lv ?? [34, 92, 152, 167][star - 1]), t0 = world.now(), run = startFdRun(world, bots.map((b) => b.s), game, star), log = [];
+  const { world, bots } = await crew(seed, n, lv ?? [34, 92, 152, 167, 177][star - 1]), t0 = world.now(), run = startFdRun(world, bots.map((b) => b.s), game, star), log = [];
   if (rooms) { run.st.list = rooms; run.st.room = rooms[0]; for (const b of bots) putAt(world, b.s, b.s.map, FD_ROOM[rooms[0]], bots.indexOf(b)); }
   let last = '', life = run.st.life, over = false; const lost = [];
   const play = { world, bots, run, live: () => bots.filter((b) => b.s.inWorld && !b.gone && isFdRunMap(b.s.map)) };

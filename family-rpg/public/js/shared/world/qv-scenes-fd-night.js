@@ -3,6 +3,7 @@
 //   ・暗い 所（dark … 画面が 黒く ぬる 形。client/render/fd-dark.js）で 見えない 物は、画面へ 送らない（objs で けずる）
 //   ・明かりを 持つ 人・ねらわれた 人が 切れたら、すぐ ほかの 人へ うつる。1人に なっても 続けられる
 import { arrowTo } from './qv-scenes.js';
+import { ownerGone } from './owner-state.js';
 import { putAt, seatOf, fdRunOf } from './family-dungeon.js';
 import { FD_ROOMS } from '../data/family-dungeon.js';
 import { FD_KURO, FD_KURO_NAME, FD_YORU } from '../data/fd-night.js';
@@ -108,7 +109,8 @@ export const TOMARE = {
     o.t -= dt; o.left -= dt;
     if (o.left <= 0) { o.left = TM.limit; fail(g, k, '時間切れだ！'); if (g.st.ph !== 'play') return; }
     if (o.ph === 'b') {
-      const by = ps.filter((s) => Math.abs(s.x - o.x) < 2.2 && s.y - o.y > 0.1 && s.y - o.y < 2.1), wall = here(g).some((s) => Math.abs(s.x - o.x) < 1.8 && o.y - s.y > 0.3 && o.y - s.y < 1.9);
+      const by = ps.filter((s) => Math.abs(s.x - o.x) < 2.2 && s.y - o.y > 0.1 && s.y - o.y < 2.1), wall = here(g).some((s) => !ownerGone(k.world, s) && Math.abs(s.x - o.x) < 1.8 && o.y - s.y > 0.3 && o.y - s.y < 1.9); // 切れた・画面を 閉じた 人は じゃまに ならない
+    for (const s of g.people) if (ownerGone(k.world, s)) (o.off ||= {})[s.id] = 1; else if (o.off?.[s.id]) { delete o.off[s.id]; if (this.block(g).some(([x, y]) => Math.floor(s.x) === x && Math.floor(s.y) === y)) back(g, k, s); } // もどったら 荷車の 中だった 人は 入口へ
       o.c = by.length; o.wall = wall && by.length > 0;
       if (by.length && !wall) { o.y -= TM.speed * (0.25 + 0.75 * by.length / n) * dt / 1000; o.roll = (o.roll || 0) + dt; if (o.roll > 700) { o.roll = 0; k.sfx('steps'); } }
       if (o.y <= R.y + R.goal) { o.done = 1900; k.sfx('smash'); k.sfx('shake:420'); k.pop(S.x, S.y - 3, 'グオオ…！', 1500); k.say('像をこわした！', 2000); return; }
@@ -153,7 +155,7 @@ export const KURO = {
     let to = all.find((s) => s.id === o.who);
     if (o.ph === 'hide') {
       if (o.t > 0 || !ps.length) return;
-      const l = ps.length > 1 ? ps.filter((s) => s.id !== o.last) : ps; to = l[rnd(k, l.length)];
+      const l = ps.length > 1 ? ps.filter((s) => s.id !== o.last) : ps; const awake = l.filter((s) => !ownerGone(k.world, s)); to = (awake.length ? awake : l)[rnd(k, (awake.length ? awake : l).length)]; // 画面を 閉じて いる 人は ねらわない
       Object.assign(o, { ph: 'mark', t: KU.mark, who: to.id, last: to.id, by: {} }); k.sfx('warn'); k.pop(to.x, to.y - 2.3, 'ねらわれた！', 1300); return;
     }
     if (o.ph === 'mark') {

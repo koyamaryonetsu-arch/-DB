@@ -3,6 +3,7 @@
 //   読むのは client/field.js の npcSprite と client/qv-scene-view.js だけ
 import { FD_LIST } from '../../shared/data/family-dungeon.js';
 import { NIGHT } from './fd-props-night.js'; // ★4「夜の遊園地」
+import { STORM } from './fd-props-storm.js'; // ★5
 const LINE = '#3a2838', TAU = Math.PI * 2;
 const RED = ['#ff8a7a', '#ea4a48', '#b02c3c'], BLUE = ['#8ad0ff', '#3f94e4', '#2760b0'], YEL = ['#fff0a0', '#ffcc3c', '#d8902a'], GRN = ['#b4ec8c', '#62bc50', '#35803c'], WOOD = ['#eabf84', '#c08a50', '#855630'], WHITE = ['#ffffff', '#f6f0e4', '#cfc4bc'], PUR = ['#d8b4ff', '#9a6ae0', '#6640a8'], PINK = ['#ffc8dc', '#f48ab4', '#c05484'], STONE = ['#d8dce4', '#a4a8b8', '#6e7286'];
 const HUES = [RED, YEL, BLUE, GRN, PUR, PINK];
@@ -148,7 +149,7 @@ P.bell = [30, 44, 1, (g) => { g.rod([[-11, 0], [-11, -32]], WOOD, 2.4); g.rod([[
 // dk_… … 同じ 物の 夜の 姿（暗い 色を かぶせる）
 const dark = ([w, h, k, draw]) => [w, h, k, (g, f) => { draw(g, f); const c = g.c; c.globalCompositeOperation = 'source-atop'; c.fillStyle = 'rgba(26, 14, 40, 0.58)'; c.fillRect(-w, -h - 9, w * 2, h * 2 + 9); c.globalCompositeOperation = 'source-over'; }];
 function spec(n) {
-  if (NIGHT[n]) return NIGHT[n];
+  if (NIGHT[n] || STORM[n]) return NIGHT[n] || STORM[n];
   if (n.startsWith('dk_')) { const s = spec(n.slice(3)); return s && dark(s); }
   if (n.startsWith('p_')) return P[n.slice(2)];
   if (n.startsWith('l_q')) return [68, 72, 1, qfloor(+n[3], n[4] === '1')];

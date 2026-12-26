@@ -41,6 +41,20 @@ function paint(f, ctx, P) { // P(x, y, 高さ) → { x, y, k（1マスの ドッ
   for (const id of E.keys()) if (!now.has(id)) E.delete(id);
   ctx.restore();
 }
+// ★5 あらしの森: 雨と 雷（dk.rain … 数が 変わると 光る）。雨は 画面の 上に かく（54本。1回の stroke で）
+export function drawFdRain(f, ctx) {
+  const q = f.qs?.dk, v = f.fdRain ||= { n: 0, t: -1e9 }, t = f.time || 0, W = f.vw, H = f.vh;
+  if (!q?.rain) return;
+  if (v.n && q.rain !== v.n) v.t = t;
+  v.n = q.rain;
+  const e = t - v.t;
+  ctx.save();
+  if (e < 420 && !(typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches)) { ctx.fillStyle = `rgba(214,226,255,${e < 90 ? 0.34 : e < 160 ? 0.08 : 0.24 * (1 - (e - 160) / 260)})`; ctx.fillRect(0, 0, W, H); }
+  ctx.strokeStyle = 'rgba(176,200,232,0.34)'; ctx.lineWidth = 0.6; ctx.beginPath();
+  for (let i = 0; i < 54; i++) { const s = 0.36 + (i % 5) * 0.05, y = ((i * 71.3 + t * s) % (H + 30)) - 20, x = (((i * 47.7 - t * s * 0.28) % (W + 30)) + W + 30) % (W + 30) - 10, l = 8 + (i % 4) * 2; ctx.moveTo(x, y); ctx.lineTo(x - l * 0.28, y + l); }
+  ctx.stroke();
+  ctx.restore();
+}
 export const drawFdDark3D = (f, ctx, P) => paint(f, ctx, P);
 export const drawFdDark2D = (f, camX, camY) => paint(f, f.ctx, (x, y, h = 0) => ({ x: x * 16 - camX, y: (y - h) * 16 - camY, k: 16 }));
 // 止まれ！の 像の 顔: 像の 頭が 画面の 外（上）に ある 間は、画面の 上に 丸い 窓で 顔を 出す（どこに いても、見て いるか どうか わかる）

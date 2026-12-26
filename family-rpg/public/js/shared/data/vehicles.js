@@ -85,6 +85,7 @@ import { QV_VEHICLES } from './qv-items.js'; Object.assign(VEHICLES, QV_VEHICLES
 import { VEHICLES_C15D } from './vehicles-c15d.js'; import { hideC15d } from '../maps/c15d-flags.js'; Object.assign(VEHICLES, VEHICLES_C15D); hideC15d(VEHICLES, VEHICLES_C15D); // 第154回: 相棒（くら 3色。幕が 開くまで 一覧に 出さない）
 // 第50回 D3: 景品の 乗り物券で しか もらえない 乗り物（data/vehicles-prize.js）
 import { PRIZE_VEHICLES } from './vehicles-prize.js'; Object.assign(VEHICLES, PRIZE_VEHICLES);
+import { VEHICLES_STORM } from './fd-storm.js'; Object.assign(VEHICLES, VEHICLES_STORM); // おいかけっこの森 ★5の 初クリア
 // 第2部 第6章 Step 6: 千年前でも 乗れる ぜんまい馬（data/vehicles-tokei.js。past: true）
 import { TOKEI_VEHICLES } from './vehicles-tokei.js'; Object.assign(VEHICLES, TOKEI_VEHICLES);
 // 第148回: 第4部 クリアの ごほうび「大皿のふね」（data/vehicles-c14d.js。幕が 開くまで 一覧に 出ない）
