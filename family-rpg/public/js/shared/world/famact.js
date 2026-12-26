@@ -88,6 +88,7 @@ function enter(world, run, s) {
 export const SIDE_GAME = FD_GAMES.side = {
   start(world, run, list) { run.st = newSt(world, run, list.length); for (const s of list) enter(world, run, s); },
   join(world, run, s) { if (run.st) enter(world, run, s); },
+  owed: (world, { st }) => (st.win ? wonOf(st) : null),
   stop() { /* 地図も ようすも run と いっしょに きえる */ },
 };
 export const sideRun = (world, s) => { const run = fdRunOf(world, s); return run?.game === 'side' && run.st && SIDE_MAPS.includes(s.map) ? run : null; };
@@ -139,7 +140,7 @@ function onEv(world, run, p, e, now) {
     case 'p': { const id = String(e[1]); if (st.L.crums.some((c) => c.id === id) && now - (st.crums.get(id) || 0) > CRUM.gone) { st.crums.set(id, now); out.push(['p', id, now]); } break; }
     case 'G': if (st.goal && !st.goal.got.has(p.i) && now >= st.goal.t) { st.goal.got.add(p.i); out.push(['G', p.i, st.goal.got.size]); } break;
     case 's': hello(world, run, p.s); break;
-    case 'q': if (st.win) takeAndLeave(world, run, p.s, { ms: st.win - st.t0, best: !tooFast(st) }); else leaveFd(world, p.s); break;
+    case 'q': if (st.win) takeAndLeave(world, run, p.s, wonOf(st)); else leaveFd(world, p.s); break;
     default:
   }
 }
@@ -290,6 +291,7 @@ function end(st, ps, now) {
   st.out.e.push(['E', st.over]);
 }
 // どんなに 速くても、走る だけで かかる 時間の 7割より 短い … 道を とばした。いちばん 速い タイムに 残さない
+const wonOf = (st) => ({ ms: st.win - st.t0, best: !tooFast(st) });
 const tooFast = (st) => st.win - st.t0 < (walked(st.L, st.L.stages[st.L.stages.length - 1].x0) / PH.run) * 700;
 // 場面の 間（見えない 所）を のぞいた 道のり
 const walked = (L, x) => L.stages.reduce((n, z) => n + Math.max(0, Math.min(x, z.x1) - z.x0), 0);

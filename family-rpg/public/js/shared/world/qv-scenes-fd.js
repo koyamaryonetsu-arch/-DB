@@ -34,6 +34,7 @@ FD_GAMES.chase = {
     run.st = newSt(run.star, l); for (const m of list) this.join(world, run, m);
   },
   join(world, run, s) { putAt(world, s, mapsOf(run.star)[run.slot], FD_ROOM[run.st.room], seatOf(run, s)); },
+  owed: (world, run) => (run.st.ph === 'won' ? { ms: world.now() - run.t0 } : null), // さいごの 戦いに 勝って、終わりの 部屋を 待って いる 間
 };
 function toRoom(g, k, room) {
   const st = g.st;
