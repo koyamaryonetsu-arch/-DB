@@ -17,4 +17,4 @@ export function shownPart(topH, cx, cy, foot = 0.8, tall = 0.9) {
   }
   return n / N;
 }
-export const SEE_UNDER = 0.5;
+export const SEE_UNDER = 0.55; // 計算で ちょうど 半分の 物は、画面では 4分の1ほどしか 見えない（north の n_temple）

@@ -1,7 +1,9 @@
-// 2.5D で 手前の かべに かくれる 宝箱: さかさのピラミッドの 天じょうの 宝箱が 見える ように、かくれた 所を すかして 見せる（render/see-through.js・field3d.js の see）
+// 2.5D で 手前の かべに かくれる 宝箱（全部の 地図）: かくれた 所を すかして 見せる（render/see-through.js・field3d.js の see）
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
+import { Field3D } from '../public/js/client/render/field3d.js';
+import * as THREE from '../public/vendor/three.min.js';
 import { MAPS } from '../public/js/shared/maps/index.js';
 import { TILE_INFO } from '../public/js/shared/tiles.js';
 import { shownPart, SEE_UNDER } from '../public/js/client/render/see-through.js';
@@ -19,5 +21,26 @@ test('さかさのピラミッドの 宝箱は、置き場所も 番号も そ�
     for (const c of m.chests) { ids.push([c.id, c.x, c.y, c.c9cSide].join()); if (c.c9cSide === 'ceil') assert.ok(shownPart(top, c.x, c.y) < SEE_UNDER, `${c.id} は 手前の かべに かくれて いる`); }
   }
   assert.deepEqual(ids, ['c9c_q2,16,7,floor', 'c9c_q3,1,21,floor', 'c9c_q4,17,21,ceil', 'c9c_q5,17,1,floor', 'c9c_q6,1,17,ceil', 'c9c_q7,25,17,floor']);
-  assert.match(src('field.js'), /see: !!m\.c9cPyr/); assert.match(src('render/field3d.js'), /if \(e\.see && this\.behindWall\(e\)\)/);
+});
+test('全部の 地図の 宝箱が すけて 見える。宝箱だけ（人・かんばんは そのまま）・出て いない 宝箱は 出さない', () => {
+  const f = src('field.js'), body = f.slice(f.indexOf('entities3d() {')), at = body.slice(0, body.indexOf('hideMe'));
+  assert.equal((at.match(/see: true/g) || []).length, 2, '置いて ある 宝箱と、フィールドの 宝箱'); assert.doesNotMatch(f, /see: !!m/);
+  assert.match(at, /if \(!condOk\(ch\.show, hasF\) \|\| this\.chestGone\(ch\)\) continue;\n\s*out\.push\(\{ key: 'c:'/);
+  assert.match(at, /chestCanvas3d\(!!this\.game\.me\?\.chests\?\.\[ch\.id\]\)/); // 開けた 宝箱は 開いた 絵
+});
+test('すけた 宝箱: かくれた 時だけ 足す・やねの 下は 出さない・手前の 人より 先に かく・かすみの 遠くでは うすれる', () => {
+  let list = [], roof = false;
+  const r = {
+    field: { map: {}, entities3d: () => list }, sprites: new Map(), scene: new THREE.Scene(), tmp: new THREE.Vector3(), camera: new THREE.PerspectiveCamera(), topH: (x, y) => (x === 3 && y === 6 ? 1.6 : 0),
+    shadows: { count: 0, setMatrixAt() {}, instanceMatrix: {} }, floorAt: () => 0, hiddenByRoof: () => roof, behindWall: Field3D.prototype.behindWall, tex: (c) => (c.t ||= {}),
+  };
+  r.camera.position.set(0, 10, 10);
+  const canvas = { width: 16, height: 16 }, open = { width: 16, height: 18 }, chest = (key, x, c = canvas) => ({ key, canvas: c, x: x + 0.5, y: 5.8, anchor: 1, see: true });
+  const draw = (...l) => { list = l; Field3D.prototype.updateSprites.call(r); return (k) => r.sprites.get(k); };
+  let at = draw(chest('c:a', 3), chest('c:b', 8), { key: 'n:x', canvas, x: 3.5, y: 5.8 }, { key: 'me', canvas, x: 3.5, y: 7.2 });
+  const v = at('v:c:a'), m = v.material;
+  assert.ok(v.visible && m.opacity === 0.9 && m.fog && !m.transparent && !m.depthWrite && m.depthFunc === 6, 'かくれた 所だけ・人と 同じ 組で かく');
+  assert.ok(v.renderOrder > 0 && at('me').renderOrder > v.renderOrder, '地形の 後・人の 前'); assert.ok(!at('v:c:b') && !at('v:n:x') && !at('v:me'), 'かくれて いない 宝箱と、人には 足さない');
+  at = draw(chest('c:a', 3, open)); assert.equal(at('v:c:a').material.map, open.t, '開けたら 開いた 絵');
+  roof = true; at = draw(chest('c:a', 3)); assert.ok(!at('v:c:a').visible && !at('c:a').visible, 'やねの 下');
 });

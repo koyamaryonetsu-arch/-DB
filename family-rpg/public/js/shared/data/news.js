@@ -10,6 +10,12 @@ import { FAMILY_DUNGEON_OPEN, fdOf } from './family-dungeon.js';
 import { PART5_C16A_OPEN } from '../maps/c16a-flags.js';
 
 export const NEWS = [
+  {
+    id: 'r161-chest',
+    date: '2026-12-26',
+    title: '壁の後ろの宝箱が見える',
+    text: '壁のすぐ後ろにかくれていた宝箱が、壁ごしに、すけて見えるようになりました。\n話や戦いの間に来たパーティーのさそいは、終わってから出ます。\n職業クエストの人が、川の水の中に立つことがなくなりました。\n装備の画面の名前と、わいわいの門の★の窓が、小さいスマホでも読みやすくなりました。',
+  },
   // 第5部 第2章（旗が 開いた 版から 出る）
   ...(PART5_C16A_OPEN ? [{
       id: 'r160-c16',
