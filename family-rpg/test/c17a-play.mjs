@@ -51,12 +51,12 @@ async function forest(bots, name) {
   return sec(w, t0);
 }
 // ───── 毛布配り ─────
-//   'walk' … 近い ロボットから かける（なくなったら 山へ）・'ring' … 板ばかり ふんで 起こして、後ろの 列に かける・'idle' … 何も しない
+//   'walk' … 近い ロボットから かける（なくなったら 山へ）・'ring' … 板ばかり ふんで 起こして、後ろの 列に かける・'ask' … 広場の 卵番に 頼むだけ
 async function round(bots, mode = 'walk', max = 30000) {
   const w = bots[0].world, c = bots[0].s.char, t0 = w.now(); await all(bots, IRON, P.plaza.x, P.plaza.y); await step(w, bots, 3); const g = scene(w, c, 'c17a_blanket'); assert.ok(g, '毛布配りの 場面');
   const st = g.st, at = new Map(), rung = new Set(); let k = 0, most = 0; const next = new Map();
   for (; k < max && !c.flags[C17A.blanket]; k++) {
-    if (!c.flags[C17A_MARK.done] && mode !== 'idle') for (const b of bots) {
+    if (mode === 'ask') { const b = bots[0]; if (!c.flags[C17A_MARK.done] && !b.s.busy && !st.kp) { await place(b, IRON, P.land.x, P.land.y + 1, 'up', { bots: bots.slice(1) }); b.send({ t: 'interact', kind: 'tile', x: P.land.x, y: P.land.y }); } } else if (!c.flags[C17A_MARK.done]) for (const b of bots) {
       if (b.s.busy || (at.get(b)?.p.length && (at.get(b).p.done))) continue;
       const s = b.s; let job = next.get(b);
       if (!job) {
@@ -95,9 +95,10 @@ async function main(mode) {
   if (mode === 'two') { const w = fixedWorld(17103), a = await person(w, 'ソラ'), b = await person(w, 'ママ'); await joinParty(w, a, b); const r = await whole([a, b], { name: 'トントン', pressers: [b] }); assert.ok(saw(a, '2番。上手です') && says(b).some((q) => q[2] === '2番。')); assert.ok(!saw(a, '3番。上手です')); print(r); }
   if (mode === 'four') { const w = fixedWorld(17104), L = []; for (const n of ['ソラ', 'ママ', 'ハナ', 'リク']) L.push(await person(w, n)); for (const b of L.slice(1)) await joinParty(w, L[0], b); const r = await whole(L, {}); assert.ok(saw(L[3], '4番。上手です') && r.round.on === 10, JSON.stringify(r)); print(r); }
   if (mode === 'round') {
-    // 何も しなくても 卵番が 終わらせて くれる・起こして ばかりでも 終わる・1人は 村に いても 進む
-    const out = {}; for (const m of ['idle', 'ring', 'walk']) { const w = fixedWorld(17105), b = await person(w, 'ソラ', upto(C17A.round)); w.data.names = { keeper: { n: 'もこけ', by: 'ソラ', t: 1, ch: 0 } }; out[m] = await round([b], m); }
-    assert.ok(out.idle.sec < 320 && out.walk.sec < 130 && out.ring.woke >= 3, JSON.stringify(out));
+    // 何も しない 時は かってに 進まない（頼める ことだけ 1回 知らせる）・頼めば 何度でも かけて くれる・起こして ばかりでも 終わる・1人は 村に いても 進む
+    const out = {}; for (const m of ['ask', 'ring', 'walk']) { const w = fixedWorld(17105), b = await person(w, 'ソラ', upto(C17A.round)); w.data.names = { keeper: { n: 'もこけ', by: 'ソラ', t: 1, ch: 0 } }; out[m] = await round([b], m); }
+    { const w = fixedWorld(17107), b = await person(w, 'ソラ', upto(C17A.round)); await place(b, IRON, P.plaza.x, P.plaza.y); await step(w, [b], 3); const g = scene(w, b.s.char, 'c17a_blanket'), said = new Set(); for (let i = 0; i < 2400; i++) { await step(w, [b]); if (g.line) said.add(g.line); } assert.equal(g.st.r.filter((r) => r.on).length, 0); assert.equal([...said].filter((t) => t.includes('手伝いを頼める')).length, 1, [...said].join()); }
+    assert.ok(out.ask.on === 7 && out.walk.sec < 130 && out.ring.woke >= 3, JSON.stringify(out));
     const w = fixedWorld(17106), a = await person(w, 'ソラ', upto(C17A.round)), b = await person(w, 'ママ'); await joinParty(w, a, b); await place(a, 'c15a_beach', MAPS.c15a_beach.w >> 1, 60, 'up', { bots: [b] }); await place(b, IRON, P.plaza.x, P.plaza.y, 'up', { bots: [a] }); await step(w, [a, b], 3);
     const g = scene(w, a.s.char, 'c17a_blanket'); assert.ok(g && g.people.length === 1, '分かれて いても 遊べる'); const r = g.st.r[4]; await place(b, IRON, Math.floor(r.x), Math.floor(r.y) + 1, 'up', { bots: [a] }); await examine(b, Math.floor(r.x), Math.floor(r.y), { bots: [a] }); assert.ok(a.s.char.flags[C17A_ROBOS[4]] && !b.s.char.flags[C17A_ROBOS[4]], '印は リーダーの 冒険に');
     // 毛布は 3枚まで。なくなったら 山で もらう

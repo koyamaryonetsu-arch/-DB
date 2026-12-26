@@ -268,6 +268,8 @@ const pikaEvent = (x) => (x.flag(C17A_MARK.calm) ? cleanScene() : [...(x.flag(C1
 
 // ───── 5 卵番の 部屋 ─────
 const E = { x: R.seat.x + 0.5, y: R.seat.y + 0.5 }, BK = [R.basket.x + 0.5, R.basket.y + 0.5], LN = [R.lines.x + 0.5, R.lines.y + 2.4], HO = [R.hole.x + 0.5, R.hole.y + 0.5];
+// 毛布配り: 広場の 卵番に 頼むと、1台 かけて くれる（頼んだ 時だけ。world/qv-scenes-c17a.js）
+export const HELP17 = (go) => [['choice', `${KP}に…`, ['毛布を、一枚頼む', 'やめておく'], [[...S(KP, 'はい。一枚、かけます。'), ['call', go]], []]]];
 export const TUCK17 = { seat: E, umb: [E.x - 2.7, E.y + 0.3], buddy: [E.x + 2.4, E.y + 0.2] }; // 毛布を かける 所（world/qv-scenes-c17a.js も つかう）
 const fly = (up) => [kp('_fly', ...HO), mv('kp', ...HO, 3, { lift: up ? 8 : 0, keepDir: true })];
 const workScene = () => [
@@ -396,7 +398,7 @@ const T4 = (self, bold, kind, kid) => ({ self, bold, kind, kid });
 export const CH17A_OBJECTIVE_TALK = {
   [C17A_OBJ.go]: T4('星の穴の、底のとびらへ行こう。', 'ノックなら、任せろ！　強いぞ！', 'ごあいさつは、大事ですよね。', 'とんとん、だれかいますかー？'),
   [C17A_OBJ.start]: T4('足跡が、森の奥へ続いている。', '全部の葉っぱを、鳴らしてやるぜ！', '寝ている方が、いるようです。', 'ちりんちりんの、もり！'),
-  [C17A_OBJ.round]: T4('こけの山で、毛布をもらえる。', '行列、最長記録を目指すぜ！', '起こしても、大丈夫ですからね。', 'ねんね、とんとん。'),
+  [C17A_OBJ.round]: T4('こけの山で、毛布をもらえる。', '行列、最長記録を目指すぜ！', '起きても、また寝るみたいですね。', 'ねんね、とんとん。'),
   [C17A_OBJ.blanket]: T4('かけた毛布が、なくなっている。', '毛布泥棒、見つけたぜ！', 'とても、きれい好きな音ですね。', 'おみみ、ちゃんとあらったよ？'),
   [C17A_OBJ.pika]: T4('広場の奥の、明かりの部屋だ。', 'ぴかぴかの、おれを見せるぜ！', '何か、見せたい物があるようです。', 'おてて、ぴかぴか！'),
   [C17A_OBJ.tuck]: T4('毛布のすみを、みんなで持つんだ。', 'せーの、でかけるぞ！', 'そうっと、そうっとですよ。', 'ねんね、して、いいよ。'),

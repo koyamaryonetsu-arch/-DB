@@ -2,7 +2,7 @@
 import assert from 'node:assert/strict';
 import { player15 } from './c15a-play.js';
 import { place, talkTo, fixedWorld } from './c9a-play.js';
-import { step, quiet, joinParty } from './qb-helpers.js';
+import { step, quiet, joinParty, answers } from './qb-helpers.js';
 import { Bot } from './helpers.js';
 import { C15D_LINE } from '../public/js/shared/maps/c15d-flags.js';
 import { C16A_LINE } from '../public/js/shared/maps/c16a-flags.js';
@@ -36,6 +36,7 @@ async function accept(E, id) {
 }
 // 葉の 南に 立って 押す
 const ring = async (E, b, i) => { const x = Math.floor(SPOT29[i].x), y = Math.floor(SPOT29[i].y) + 1; if (Math.floor(b.s.x) !== x || Math.floor(b.s.y) !== y) await place(b, IRON, x, y, 'up', { bots: others(E, b) }); b.send({ t: 'interact', kind: 'tile', x, y: y - 1 }); await step(E.world, E.bots, 2); };
+const glow = (E, b) => (sceneSnap(E.world, b.s)?.o || []).some((o) => /_glow$/.test(o[1]));
 const tones = (E, b) => (sceneSnap(E.world, b.s)?.x || []).filter(([, n]) => n.startsWith('tone:')).length;
 
 // ───── a29 風鈴合わせ: 1人（まちがえてから）・2人・5人（1音ずつ） ─────
@@ -45,10 +46,18 @@ for (const n of [1, 2, 5]) {
   let miss = 0;
   for (let r = 0; r < 3; r++) {
     await until(E, () => st(E, 'a29').ph === 'play'); assert.equal(st(E, 'a29').r, r);
-    if (n === 1) { // 3回 まちがえる: 1・2回めは もう一度 お手本・3回めからは 続きから
-      const bad = (ROBO29[r][0] + 1) % 5; await ring(E, bot, bad); assert.equal(st(E, 'a29').ph, 'demo'); await until(E, () => st(E, 'a29').ph === 'play'); await ring(E, bot, bad); await until(E, () => st(E, 'a29').ph === 'play');
-      await ring(E, bot, ROBO29[r][0]); await ring(E, bot, ROBO29[r][0] === ROBO29[r][1] ? 4 : ROBO29[r][0]); assert.equal(st(E, 'a29').ph, 'play', 'お手本に もどらない'); assert.equal(st(E, 'a29').j, 1, '続きから'); assert.ok(sceneSnap(E.world, bot.s).o.some((o) => /_glow$/.test(o[1])), '次の 葉が 光る'); miss += 3;
+    if (n === 1) { // 5回 まちがえても 手がかりは 出ない → 頼むと しるし → もう一度 頼むと 葉が 光って、続きから
+      const bad = (ROBO29[r][0] + 1) % 5, mark = () => sceneSnap(E.world, bot.s).h.s.split('\n')[0].includes('・'), wrong = async (v, h) => {
+        bot.choice = v; const from = bot.msgs.length; await ring(E, bot, bad); await until(E, () => st(E, 'a29').ph === 'play'); await quiet(E.world, E.bots); bot.choice = 0; miss++;
+        const q = steps(bot, from).find((o) => o[0] === 'choice'); assert.deepEqual(q[2], ['お手本を、もう一度聞く', '手掛かりを聞く']); assert.equal(st(E, 'a29').j, 0); assert.equal(mark(), h < 1, `しるし ${h}`); assert.equal(glow(E, bot), h > 1, `光 ${h}`);
+      };
+      for (let i = 0; i < (r ? 1 : 5); i++) await wrong(0, 0); await wrong(1, 1); await wrong(0, 1); await wrong(1, 2);
+      await ring(E, bot, ROBO29[r][0]); await ring(E, bot, ROBO29[r][0] === ROBO29[r][1] ? 4 : ROBO29[r][0]); assert.equal(st(E, 'a29').ph, 'play', 'お手本に もどらない'); assert.equal(st(E, 'a29').j, 1, '続きから'); assert.ok(glow(E, bot), '次の 葉が 光る'); miss++;
       for (const i of ROBO29[r].slice(1)) await ring(E, bot, i);
+    } else if (n === 2 && r === 0) { // 頼んだ 人の 画面にだけ 出る
+      const [a, b] = E.bots, bad = (ROBO29[r][0] + 1) % 5, seen = (q) => !sceneSnap(E.world, q.s).h.s.split('\n')[0].includes('・'); b.choice = 1;
+      for (const h of [1, 2]) { await ring(E, b, bad); await until(E, () => st(E, 'a29').ph === 'play'); await quiet(E.world, E.bots); assert.ok(seen(b) && !seen(a), `しるしは 頼んだ 人だけ ${h}`); assert.equal(glow(E, b), h > 1); assert.ok(!glow(E, a)); }
+      b.choice = 0; for (const i of ROBO29[r]) await ring(E, a, i);
     } else for (const [j, i] of ROBO29[r].entries()) await ring(E, E.bots[j % n], i);
     assert.ok(c.quests.qa29b & (1 << r), `${r + 1}つめの しるし`);
     if (n === 2 && r === 1) { // とちゅうで 森を はなれる → もどると 続きから
@@ -73,6 +82,14 @@ for (const n of [1, 2, 5]) {
   }
   out[`a29 ${n}人`] = `${miss}回 まちがえ`;
 }
+// えらぶ 人が 手を はなす（40びょう）・切れる: のこった 人は お手本から 続けられる。おそい 答えは 何も しない
+for (const mode of ['wait', 'cut']) {
+  const E = await family(15910, 2, FL1), [a, b] = E.bots; await accept(E, 'a29'); await until(E, () => st(E, 'a29').ph === 'play'); const l = ROBO29[0], x = Math.floor(SPOT29[(l[0] + 1) % 5].x), y = Math.floor(SPOT29[0].y) + 1;
+  await place(b, IRON, x, y, 'up', { bots: [a] }); b.queue = []; b.choice = 1; b.send({ t: 'interact', kind: 'tile', x, y: y - 1 }); await step(E.world, [a], 3); assert.equal(st(E, 'a29').ph, 'miss'); await ring({ ...E, bots: [a] }, a, l[0]); assert.equal(st(E, 'a29').ph, 'miss', '選んで いる 間は 鳴らない');
+  if (mode === 'cut') { E.world.disconnect(b.s, b.conn); E.bots = [a]; } let i = 0; for (; i < 1200 && st(E, 'a29').ph !== 'play'; i++) await step(E.world, [a]); assert.ok(i < (mode === 'cut' ? 200 : 1000), `${mode} ${i}`);
+  await ring({ ...E, bots: [a] }, a, l[0]); assert.equal(st(E, 'a29').j, 1); if (mode === 'wait') { await quiet(E.world, E.bots); assert.equal(st(E, 'a29').ph, 'play'); assert.equal(st(E, 'a29').j, 1, 'おそい 答え'); }
+  for (const q of l.slice(1)) await ring(E, a, q); assert.ok(E.c.quests.qa29b & 1, mode); out[`a29 ${mode}`] = i;
+}
 // ───── a30 ご先祖さがし ─────
 const REACH = { l: null }; // 歩いて 行ける 所（1つの かたまり）
 { const m = MAPS[HALL], seen = new Set(), q = [[32, 92]]; while (q.length) { const [x, y] = q.pop(), k = y * m.w + x; if (x < 0 || y < 0 || x >= m.w || y >= m.h || seen.has(k) || isBlocked(m, x, y, () => true)) continue; seen.add(k); q.push([x + 1, y], [x - 1, y], [x, y + 1], [x, y - 1]); } REACH.l = seen; }
@@ -84,16 +101,25 @@ for (const q of SPOT30) {
   for (; n < 900 && Math.hypot(p.x - q.x, p.y - q.y) > 2.4; n++) { const t = way17(p, q), D = new Map(), k = (x, y) => y * m.w + x; const T = [Math.floor(t.x), Math.floor(t.y)]; const qd = REACH.l.has(k(...T)) ? [T] : [[-1, 0], [1, 0], [0, 1], [0, -1]].map(([a, b]) => [T[0] + a, T[1] + b]).filter((c) => REACH.l.has(k(...c))); for (const c of qd) D.set(k(...c), 0); for (let i = 0; i < qd.length; i++) { const [x, y] = qd[i]; for (const [a, b] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { const c = k(x + a, y + b); if (!D.has(c) && REACH.l.has(c)) { D.set(c, D.get(k(x, y)) + 1); qd.push([x + a, y + b]); } } } const [x, y] = [Math.floor(p.x), Math.floor(p.y)], o = [[1, 0], [-1, 0], [0, 1], [0, -1]].map(([a, b]) => [x + a, y + b]).filter((c) => D.has(k(...c))).sort((a, b) => D.get(k(...a)) - D.get(k(...b)))[0]; p = { x: o[0] + 0.5, y: o[1] + 0.5 }; }
   assert.ok(n < 900, `${q.n}番へ ${n}歩`); void dist; void goal;
 }
-const guess = async (E, b, i, right) => { const [x, y, d] = beside(SPOT30[i]); await place(b, HALL, x, y, d, { bots: others(E, b) }); await step(E.world, E.bots, 3); const S = st(E, 'a30'), l = S.opts[i].filter((o) => !S.no[i].has(o)); b.choice = l.findIndex((o) => (o === ANC30[i].a) === right); b.send({ t: 'interact', kind: 'tile', x: Math.floor(SPOT30[i].x), y: Math.floor(SPOT30[i].y) }); await quiet(E.world, E.bots); b.choice = 0; await step(E.world, E.bots, 6); await quiet(E.world, E.bots); };
+const guess = async (E, b, i, right) => { const [x, y, d] = beside(SPOT30[i]); await place(b, HALL, x, y, d, { bots: others(E, b) }); await step(E.world, E.bots, 3); const S = st(E, 'a30'), l = S.opts[i]; assert.equal(l.length, 3); b.choice = l.findIndex((o) => (o === ANC30[i].a) === right); b.send({ t: 'interact', kind: 'tile', x: Math.floor(SPOT30[i].x), y: Math.floor(SPOT30[i].y) }); await quiet(E.world, E.bots); b.choice = 0; await step(E.world, E.bots, 6); await quiet(E.world, E.bots); };
 for (const n of [1, 2, 5]) {
   const E = await family(15920 + n, n, FL2), { bot, c } = E; const gold = c.gold; await accept(E, 'a30'); assert.ok(sceneSnap(E.world, bot.s).h.s.includes('77番'), JSON.stringify(sceneSnap(E.world, bot.s).h));
   for (let i = 0; i < 5; i++) {
-    const b = E.bots[i % n]; if (n === 1) { await guess(E, b, i, false); await guess(E, b, i, false); assert.equal(st(E, 'a30').no[i].size, 2); assert.ok(sceneSnap(E.world, bot.s).o.some((o) => o[1] === `shade17:${ANC30[i].mon}`), '影'); }
+    const b = E.bots[i % n]; if (n === 1) { for (let j = 0; j < 4; j++) await guess(E, b, i, false); assert.equal(st(E, 'a30').miss.has(i), true); assert.ok(sceneSnap(E.world, bot.s).o.some((o) => o[1] === `shade17:${ANC30[i].mon}`), '影'); }
     await guess(E, b, i, true); assert.ok(st(E, 'a30')?.done.has(i) || c.flags[qvFlag.done('a30')], `${i}`);
     if (i === 2) { for (const o of E.bots) await place(o, 'c15a_beach', 40, 46, 'down', { bots: others(E, o) }); await step(E.world, E.bots, 60); assert.ok(!st(E, 'a30')); for (const o of E.bots) await place(o, HALL, 32, 92, 'up', { bots: others(E, o) }); await step(E.world, E.bots, 5); assert.equal(st(E, 'a30').done.size, 3, '当てた 分は のこる'); }
   }
   for (let i = 0; i < 60 && !c.flags[qvFlag.done('a30')]; i++) { await step(E.world, E.bots, 3); await quiet(E.world, E.bots); }
   assert.ok(c.flags[qvFlag.done('a30')]); assert.ok(c.gold >= gold + 12000 && !c.quests.qa30b); await step(E.world, E.bots, 60); assert.ok(!st(E, 'a30') && E.bots.every((b) => !b.s.busy)); out[`a30 ${n}人`] = 'ok';
+}
+// 手がかりは 頼んだ 時だけ: はじめは 選べない・まちがえても 文に 出ない・頼むと 1つずつ・何度でも・ほかの 人には 出ない
+{
+  const E = await family(15929, 2, FL2), [a, b] = E.bots; await accept(E, 'a30'); const q = ANC30[0], asks = (w, from) => steps(w, from).filter((o) => o[0] === 'choice'), any = (l) => l.some((o) => q.hint.some((h) => String(o[1]).includes(h)));
+  let from = b.msgs.length; await guess(E, b, 0, false); let l = asks(b, from); assert.equal(l.length, 1); assert.ok(!l[0][2].includes('手掛かりを聞く')); from = b.msgs.length; await guess(E, b, 0, false); l = asks(b, from); assert.ok(l[0][2].includes('手掛かりを聞く') && !any(l)); assert.ok(!JSON.stringify(sceneSnap(E.world, b.s)).includes(q.hint[0]));
+  let n = 0; const pick = (o) => (n++ < 3 ? o[2].indexOf('手掛かりを聞く') : o[2].findIndex((t) => q.no.includes(t))), plain = b.onMsg; answers(b, [['だれの、ご先祖', pick]]); from = b.msgs.length;
+  const [x, y, d] = beside(SPOT30[0]); await place(b, HALL, x, y, d, { bots: [a] }); b.send({ t: 'interact', kind: 'tile', x: Math.floor(SPOT30[0].x), y: Math.floor(SPOT30[0].y) }); await quiet(E.world, E.bots); await step(E.world, E.bots, 6); b.onMsg = plain; b.choice = 0;
+  l = asks(b, from); assert.deepEqual(l.map((o) => q.hint.findIndex((h) => o[1].includes(h))), [-1, 0, 1, 0]); assert.ok(!st(E, 'a30').done.has(0) && !st(E, 'a30').busy.size);
+  from = a.msgs.length; await guess(E, a, 0, true); assert.ok(!any(asks(a, from)), 'ほかの 人には 出ない'); assert.ok(st(E, 'a30').done.has(0)); out['a30 手がかり'] = l.length;
 }
 // えらんで いる 人が 切れても、つなぎ直して 続きから・ほかの 人は 同じ ゆりかごを 当てられる
 {

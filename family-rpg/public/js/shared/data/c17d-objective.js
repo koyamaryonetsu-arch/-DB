@@ -4,7 +4,7 @@ import { C17D } from '../maps/c17d-flags.js';
 export const C17D_OBJ = {
   wake: '星の甲板で、{buddy}を起こそう', // はじめと、名前の 一覧の あと（起きる まで）
   zero: 'ゼロバンに、名前を聞かせよう',
-  names: 'みんなの名前を、見せてあげよう',
+  names: 'みんなの名前を、見せよう',
   land: 'この大地に、名前を付けよう',
   back: '{n:camp}へ、帰ろう',
   walk: '{n:land}を、好きに歩こう', // 物語の ひと区切り。「続きは…」は 付けない
