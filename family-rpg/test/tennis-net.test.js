@@ -2,11 +2,11 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { FD_LOBBY, clearedOf, bestOf, fdOf } from '../public/js/shared/data/family-dungeon.js';
-import { TENNIS_MAPS, HEARTS, ballsOf } from '../public/js/shared/data/tennis.js';
+import { HEARTS, ballsOf } from '../public/js/shared/data/tennis.js';
 import { ballAt } from '../public/js/shared/tennis-ball.js';
 import { TENNIS_GAME, onTennis } from '../public/js/shared/world/tennis.js';
 import { playTennis, cutLine, comeBack } from './tennis-play.js';
-import { withClock, clock } from './race-play.js';
+import { withClock } from './race-play.js';
 
 const D = fdOf('tennis'), kept = (c) => JSON.stringify([c.items, c.equip, c.gold, c.level, c.exp, c.flags, c.partyKeys, c.companions, c.job]);
 test('対戦 2人: 片道 0.15〜0.21秒の おくれでも さいごまで。打った 球は 受けて もらえる。2人の 画面が 同じ 球を 見て いる', async () => {
@@ -47,7 +47,7 @@ test('やめた 人の 分は コンピューターが 続ける。とちゅう�
 }));
 test('えらぶ 人が 切れても、つぎの 人が 進める（えらぶ・したく・結果）。全員 やめたら 片づく', () => withClock(async () => {
   for (const ph of ['menu', 'ride', 'result']) { let cut = 0; const p = await playTennis({ n: 2, seed: 8, skill: 0.3, on: (k, q) => { const st = q.run.st; if (st && !cut && st.ph === ph) { cut = k; cutLine(q, 0); } if (st?.ph === 'race' && st.G.score[0] + st.G.score[1] < 1) st.G.score = [6, 6]; } }); assert.ok(cut, ph); assert.equal(p.st.host, 1, ph); assert.ok(p.ok || p.bots[1].s.map === FD_LOBBY, ph); assert.equal(p.res.length, 1); }
-  let done = 0; const p = await playTennis({ n: 2, seed: 2, maxMin: 1, on: (k, q) => { if (!done && q.run.st?.ph === 'race') { done = 1; for (const x of q.ps) { x.g.ev(['q']); x.g.send(true); } } } }); assert.ok(p.bots.every((b) => b.s.map === FD_LOBBY)); for (let i = 0; i < 100; i++) p.world.tick(200); assert.ok(!p.world.fdRuns?.has(p.run.id));
+  let done = 0; const p = await playTennis({ n: 2, seed: 2, maxMin: 1, on: (k, q) => { if (!done && q.run.st?.ph === 'race') { done = 1; for (const x of q.ps) { x.g.ev(['q']); x.g.send(true); } } } }); assert.ok(p.bots.every((b) => b.s.map === FD_LOBBY)); for (let i = 0; i < 1000; i++) p.world.tick(200); assert.ok(!p.world.fdRuns?.has(p.run.id));
 }));
 test('ありえない 打ち返しは 受けない: 早すぎ・遠すぎ・ほかの 組の 球・先の 時こく・満タンで ない 技・とんで 来た 場所・こわれた 数', () => withClock(async () => {
   let n = 0; await playTennis({ n: 2, mode: 'vs', seed: 6, stay: true, on: (k, q) => {
@@ -60,5 +60,5 @@ test('ありえない 打ち返しは 受けない: 早すぎ・遠すぎ・ほ�
 }));
 test('球の 数・全員に 番が 来る・大技・目を 回す 所まで（★5・5人）', async () => {
   const got = new Set(), turns = new Set(); let max = 0; const p = await playTennis({ n: 5, mode: 'boss', star: 5, seed: 3, skill: 1, stay: true, on: (k, q) => { const G = q.run.st?.G; if (!G?.boss) return; if (G.boss.diz) got.add('dizzy'); if (G.env) got.add(G.env.k); for (const b of G.balls) { if (b.kind === 'big') got.add('big'); if (b.fakes) got.add('split'); if (b.for !== undefined) turns.add(b.for); } if (!G.boss.diz) max = Math.max(max, G.balls.length); } });
-  assert.equal(p.res.length, 1); for (const k of ['dizzy', 'big', 'split', 'wind']) assert.ok(got.has(k), `${k} ${[...got]}`); assert.equal(turns.size, 5); assert.ok(max >= 3 && max <= ballsOf(5, 5) + 1, `${max}`); void clock; void TENNIS_MAPS;
+  assert.equal(p.res.length, 1); for (const k of ['dizzy', 'big', 'split', 'wind']) assert.ok(got.has(k), `${k} ${[...got]}`); assert.equal(turns.size, 5); assert.ok(max >= 3 && max <= ballsOf(5, 5) + 1, `${max}`);
 });

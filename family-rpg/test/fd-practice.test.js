@@ -69,11 +69,11 @@ test('竜のとりで: 勝ち → 広間の 窓・負け → もう一度 → �
   }
 });
 test('3つの 扉: やめる・切れて もどる・長く 切れる・読みこみ直す・キャラを 終わる・サーバーの 入れ直し。いつでも セーブは 同じで、もどれば 練習の 続き', async () => {
-  for (const [id, star] of [['chase', 1], ['chase', 4], ['chase', 5], ['side', 1], ['race', 1]]) for (const how of ['quit', 'cut', 'long', 'reload', 'restart']) {
+  for (const [id, star] of [['chase', 1], ['chase', 4], ['chase', 5], ['side', 1], ['race', 1], ['tennis', 1]]) for (const how of ['quit', 'cut', 'long', 'reload', 'restart']) {
     const o = await lobby(330, 1, star > 3 ? 170 : 34), { world, bots } = o, was = now(world), run = startFdRun(world, [bots[0].s], id, star, true), t = `${id}${star} ${how}`; let b = bots[0];
     await tick(world, bots, 30); await mess(world, b); if (id === 'chase') bonk(sceneOf(world, b), sceneOf(world, b).k, b.s, 100, 0.3); assert.deepEqual(now(world), was, `${t} 中`);
     const login = async (w) => { const q = new Bot(w, b.name); await q.login(); q.send({ t: 'play', id: b.s.charId || b.char.id }); await q.settle(); bots[0] = q; answers(q, [['もう一度', 1]]); return q; };
-    if (how === 'quit') { if (id === 'chase') fdEscape(world, b.s); else world.handle(b.s, id === 'side' ? { t: 'fa', e: [['q']] } : { t: 'rc', no: 0, e: [['q']] }, b.conn); }
+    if (how === 'quit') { if (id === 'chase') fdEscape(world, b.s); else world.handle(b.s, id === 'side' ? { t: 'fa', e: [['q']] } : { t: id === 'tennis' ? 'tn' : 'rc', no: 0, e: [['q']] }, b.conn); }
     else if (how === 'cut') { world.offline = false; world.disconnect(b.s, b.s.conn); assert.ok(b.s.away); await tick(world, bots, 40); assert.deepEqual(now(world), was); b = await login(world); assert.ok(b.s.prac && fdRunOf(world, b.s) === run && b.msgs.some((m) => m.t === 'enter' && m.prac), `${t} 続き`); leaveFd(world, b.s); }
     else if (how === 'long') { world.offline = false; world.awayMs = 500; world.disconnect(b.s, b.s.conn); await tick(world, [], 30); assert.ok(!b.s.inWorld); assert.deepEqual(now(world), was); await tick(world, [], 3700); assert.equal(world.fdRuns.size, 0); b = await login(world); assert.ok(!b.s.prac); }
     else if (how === 'reload') { b.send({ t: 'quit' }); assert.ok(!b.s.prac); assert.deepEqual(now(world), was); b.send({ t: 'play', id: b.char.id }); await b.settle(); assert.ok(b.s.prac && isFdRunMap(b.s.map) && fdRunOf(world, b.s) === run, `${t} 続き`); assert.deepEqual(now(world), was, `${t} もどった`); leaveFd(world, b.s); }
