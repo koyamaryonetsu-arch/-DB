@@ -33,7 +33,7 @@ export const FD_LIST = [
   { no: 2, id: 'race', name: '疾走！大陸グランプリ', line: '自分の乗り物で走り、ブレーキと技で勝て！', art: 'ikazuchi_tiger', lv: [1, 1, 1, 1, 1], need: ['side', 1], map: 'famdun_race', pick: 'in', ready: true },
   // 謎解きの扉（1つの 扉で 2つの 遊び。★と 記録は べつべつ）。twin … 同じ 扉の もう 1つ（一覧の いちばん 下に 置く。扉の 番号が ずれない）
   { no: 4, id: 'escape', name: '脱出ゲーム', door: MY_DOOR, line: '閉じこめられた場所から、仕掛けを解いて抜け出せ！', art: 'my_g1', lv: MY_LV, need: ['chase', 1], map: myMap('e1'), lines: ['古い洋館（仕掛け3つ）　めやす　レベル30', '海の底の研究所（仕掛け4つ）　めやす　レベル90', '止まった歯車の塔（仕掛け5つ）　めやす　レベル150', '砂にうもれた王の墓（仕掛け6つ）　めやす　レベル165', '空にうかぶ牢獄（仕掛け7つ）　めやす　レベル175'], ready: true },
-  { no: 5, id: 'case', name: '名探偵', twin: 'escape', line: '証拠と証言を集めて、犯人を見ぬけ！', art: 'my_g1', lv: MY_LV, need: ['chase', 1], map: myMap('c1'), lines: MY_CASES, ready: Object.keys(PLACES_C).length > 0 },
+  { no: 5, id: 'case', name: '名探偵', twin: 'escape', line: 'この中に、犯人がいる。証拠を集めて、うそを見やぶれ！', art: 'my_k1', lv: MY_LV, need: ['chase', 1], map: myMap('c1'), lines: MY_CASES, ready: Object.keys(PLACES_C).length > 0 },
 ];
 export const twinOf = (d) => FD_LIST.find((q) => q.twin === d?.id && q.ready) || null; // 同じ 扉の もう 1つの 遊び
 export const FD_STARS = 3;

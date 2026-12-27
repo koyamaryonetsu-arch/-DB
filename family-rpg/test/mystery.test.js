@@ -65,7 +65,9 @@ test('2人で 始めから 終わりまで: 台は だれでも 試せる・ま�
 test('ボス戦に 負けたら: 謎は そのまま、みんな 全快で もう 一度。勝った 後に 帰っても 宝箱の 分は もらえる', async () => {
   const { world, bots, run } = await begin(24, 2), M = myKit(world, run); M.boss(); await tick(world, bots, 60); assert.equal(run.st.ph, 'fight');
   for (const c of world.battles.values()) for (const a of c.battle.allies) { a.maxHp = a.hp = 1; } for (const c of world.battles.values()) for (const e of c.battle.enemies) { e.atk = 1e6; e.mag = 1e6; }
+  for (const c of world.battles.values()) for (const e of c.battle.enemies) e.hp = Math.round(e.maxHp / 2);
   for (let i = 0; i < 200 && run.st.fightNo < 2; i++) await tick(world, bots, 20);
+  for (const c of world.battles.values()) for (const e of c.battle.enemies) assert.ok(e.hp <= e.maxHp / 2, '減った 体力は そのまま');
   assert.equal(run.st.fightNo, 2, 'もう 一度'); assert.ok(bots.every((b) => b.s.char.hp > 1));
   for (let i = 0; i < 300 && !['won'].includes(run.st.ph); i++) { for (const c of world.battles.values()) for (const e of c.battle.enemies) e.hp = Math.min(e.hp, 1); await tick(world, bots, 5); }
   const g0 = bots[0].s.char.gold; leaveFd(world, bots[0].s); assert.ok(bots[0].s.char.gold > g0); assert.equal(clearedOf(bots[0].s.char, fdOf('escape')), 1); assert.ok(await finish(world, bots.slice(1), run));

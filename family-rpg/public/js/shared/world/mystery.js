@@ -117,10 +117,12 @@ const looking = (st, id) => { const p = st.who.get(id); return !!p && (!!p.card 
 
 // ───── 話の 場面・ボス戦（どちらの 遊びも 同じ）─────
 const strong = (b) => { for (const e of b.enemies) { e.maxHp = Math.round(e.maxHp * STRONG); e.hp = e.maxHp; for (const k of ['atk', 'mag']) e[k] = Math.round(e[k] * STRONG); } };
+// 負けても、主の 減った 体力は そのまま 続きから（おいかけっこの森と 同じ。力が 足りない 家族でも、いつかは 勝てる）
+function wound(st, b) { const all = (k) => st.foe.enemies.reduce((a, e) => a + Math.max(0, e[k]), 0); if (st.foe) { st.left = all('hp') / (all('maxHp') || 1); for (const e of b.enemies) e.hp = Math.max(1, Math.round(e.maxHp * st.left)); } st.foe = b; }
 function fight(M, list) {
   const { world, run, st } = M, no = (st.fightNo = (st.fightNo || 0) + 1);
   st.ph = 'fight'; st.t = 0; st.gap = 0;
-  startFixedBattle(world, list[0], list, `my_${st.key[0]}${run.star}`, { prac: !!run.prac, setup: (b) => { if (st.strong) strong(b); } })
+  startFixedBattle(world, list[0], list, `my_${st.key[0]}${run.star}`, { prac: !!run.prac, setup: (b) => { if (st.strong) strong(b); wound(st, b); } })
     .then((res) => { if (st.ph !== 'fight' || st.fightNo !== no) return; st.t = 0; st.ph = res === 'win' ? 'won' : 'again'; });
 }
 const busy = (M) => M.sess().some((s) => !s.away && (s.battleId || s.busy || (s.reading && s.invuln > 0)));
@@ -141,7 +143,7 @@ const PH = {
   again(M) {
     if (busy(M) && M.st.t < 15000) return;
     const P = M.place; M.sess().forEach((s, i) => M.put(s.charId, P.boss[0] + SEATS[i % 5][0], P.boss[1] + SEATS[i % 5][1]));
-    healAll(M.world, M.sess()); M.say('みんな元気になった！　もう一度、いどもう！', 3200); M.st.ph = 'ready'; M.st.t = -1500;
+    healAll(M.world, M.sess()); M.say('みんな元気になった！　相手は弱っているぞ。もう一度！', 3200); M.st.ph = 'ready'; M.st.t = -1500;
   },
   won(M) {
     const st = M.st; if (busy(M) && st.t < 15000) return;
