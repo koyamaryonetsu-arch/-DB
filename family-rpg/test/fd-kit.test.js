@@ -155,3 +155,27 @@ test('見た目装備: ふだんと ちがう 品を 選んだ 場所だけ、�
   }
 });
 
+test('広間へ 出た 後: 家族の パーティー情報も 本物の 職業・HPに もどる。送るのは 1回だけ（何人 出ても・毎こまに ならない）。練習・戦いの 後でも', async () => {
+  const parties = (b) => b.msgs.filter((m) => m.t === 'party'), of = (b, x) => parties(b).at(-1).party.members.find((m) => m.sid === x.s.id), real = (b, x, t) => { const m = of(b, x), c = x.s.char; assert.deepEqual([m.job, m.equip.weapon, m.hp, m.maxHp], [c.job, c.equip.weapon, c.hp, computeStats(c).maxHp], t); };
+  for (const [id, prac] of [['chase', false], ['side', false], ['race', false], ['side', true]]) {
+    const t = `${id} ${prac}`, { world, bots: [a, b] } = await lobby(60, 2), picks = new Map([[a.s.charId, PICK], [b.s.charId, PICK]]); startFdRun(world, [a.s, b.s], id, 1, prac, picks); await tick(world, [a, b], 3); assert.equal(of(b, a).job, 'mage', t); assert.equal(of(b, a).equip.weapon, SPEAR, t);
+    leaveFd(world, a.s); await tick(world, [a, b], 3); real(b, a, t); real(a, a, t); assert.equal(of(a, b).job, 'mage', '中の 人は まだ');
+    let n = parties(b).length; await tick(world, [a, b], 60); assert.equal(parties(b).length, n, `${t} 毎こまに 送らない`);
+    leaveFd(world, b.s); await tick(world, [a, b], 3); real(a, b, t);
+    // 同じ こまに 2人が 出ても 1回
+    startFdRun(world, [a.s, b.s], id, 1, prac, picks); await tick(world, [a, b], 3); n = parties(a).length; leaveFd(world, a.s); leaveFd(world, b.s); await tick(world, [a, b], 60); real(a, b, t); real(b, a, t); assert.equal(parties(a).length, n + 1, t);
+  }
+  // 戦いの とちゅうで 部屋の 外へ → 終わって はずれた 時に
+  const { world, bots: [a, b] } = await lobby(61, 2); startFdRun(world, [a.s, b.s], 'chase', 1, false, new Map([[a.s.charId, PICK]])); await tick(world, [a, b], 3); startFixedBattle(world, a.s, [a.s, b.s], fdEnc(1, true), {}); const x = [...world.battles.values()][0];
+  leaveFd(world, a.s); await tick(world, [a, b], 2); assert.ok(a.s.char[KIT]); x.battle.endBattle({ outcome: 'win' }); x.battle.over = true; await tick(world, [a, b], 5); assert.ok(!a.s.char[KIT]); real(b, a, '戦いの 後');
+});
+
+test('冒険の 間の「全部今の装備と同じにする」: 装備を 選んだ 人は 断る（見た目装備は 消えない）。職業だけ 選んだ 人・広間では できる', async () => {
+  const L = { weapon: 'none', head: firstOf('head') }, run = async (pick) => {
+    const { world, bots: [a, b] } = await lobby(62, 2), c = a.s.char; c.lookEquip = { ...L }; startFdRun(world, [a.s, b.s], 'chase', 1, false, new Map([[a.s.charId, pick]])); await tick(world, [a, b], 3);
+    const all = () => { a.s.busy = null; const n = a.msgs.length; a.send({ t: 'menu', action: 'lookEquip', who: 'self', slot: 'all', id: null }); return a.msgs.slice(n).find((q) => q.t === 'menuRes'); }; return { world, a, c, all };
+  };
+  const x = await run(PICK), r = x.all(); assert.ok(!r.ok && r.text.includes('広間へ出ると')); assert.deepEqual(x.c.lookEquip, L); leaveFd(x.world, x.a.s); assert.ok(x.all().ok); assert.ok(!Object.keys(x.c.lookEquip || {}).length);
+  const y = await run({ j: 'mage', e: {} }); assert.ok(y.all().ok); assert.ok(!Object.keys(y.c.lookEquip || {}).length);
+});
+

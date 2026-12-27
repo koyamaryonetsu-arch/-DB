@@ -36,26 +36,33 @@ export const wearAgain = (world, run, s) => put(world, s, run.kits?.get(s.charId
 // 冒険の 部屋を 出た・ゲームを やめた: すぐ はずす。戦いの 人の まま なら、終わってから（tidyKits）
 export function takeOff(world, s, tell = true) {
   if (!s.char?.[KIT] || fighting(world, s.char)) return;
-  put(world, s, null);
+  put(world, s, null); tellParty(world, s);
   if (tell && s.inWorld) world.sendSelf(s);
+}
+// 家族の 画面の パーティー情報（職業・HP）も 本物へ: はずした 後の つぎの こまに、1つの パーティーへ 1回だけ（同じ こまに 何人 出ても 1回。地図や HPが 決まって から）
+const tellParty = (world, s) => { if (s?.partyId) (world.kitParty ||= new Set()).add(s.partyId); };
+function flushParty(world) {
+  const l = world.kitParty; if (!l?.size) return;
+  world.kitParty = null;
+  for (const id of l) world.sendParty(world.parties.get(id));
 }
 // 重ねた まま 残って いる 人が いないか、いつも 見る（どの 道で 出ても、部屋の 外に 残らない ように）
 export function tidyKits(world) {
-  if (!world.kitted?.size) return;
-  for (const ch of [...world.kitted]) {
+  for (const ch of world.kitted?.size ? [...world.kitted] : []) {
     const s = [...world.sessions.values()].find((m) => m.char === ch && m.inWorld);
     if ((s && isFdRunMap(s.map)) || fighting(world, ch)) continue;
     setKit(ch, null); world.kitted.delete(ch);
-    if (s) world.sendSelf(s);
+    if (s) { tellParty(world, s); world.sendSelf(s); }
     world.markDirty();
   }
+  flushParty(world);
 }
 // 冒険の 間は、本物の 装備を かえる メニューを 止める（画面に 出て いるのは 選んだ 装備なので、まちがえない ように）
 const SELF = (who) => !who || who === 'self';
 export function kitMenuNo(s, msg) {
   const k = s.char?.[KIT];
   if (!k) return '';
-  const a = msg.action, no = a === 'swapEquip' ? SELF(msg.who) || SELF(msg.from) : a === 'bestEquip' ? SELF(msg.who) || msg.who === 'all' : (a === 'equip' || a === 'unequip' || a === 'shapeShift' || (a === 'favorite' && k.favorites) || (a === 'lookEquip' && k.bare?.includes(msg.slot))) && SELF(msg.who);
+  const a = msg.action, no = a === 'swapEquip' ? SELF(msg.who) || SELF(msg.from) : a === 'bestEquip' ? SELF(msg.who) || msg.who === 'all' : (a === 'equip' || a === 'unequip' || a === 'shapeShift' || (a === 'favorite' && k.favorites) || (a === 'lookEquip' && (msg.slot === 'all' ? k.bare?.length : k.bare?.includes(msg.slot)))) && SELF(msg.who);
   return no ? `今は、出発の前に選んだ${a === 'favorite' ? '職業' : '装備'}で冒険中。\n（広間へ出ると変えられる）` : '';
 }
 
