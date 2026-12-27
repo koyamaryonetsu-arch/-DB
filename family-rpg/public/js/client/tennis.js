@@ -45,6 +45,7 @@ export class TennisGame {
     this.V = makeView(w, h, { portrait: port, safe: { top: (port ? 62 : 6) + sf.t, bottom: (port ? (touch ? 176 : 54) : touch ? 4 : 40) + sf.b, left: port ? 0 : (touch ? 118 : 10) + sf.l, right: port ? 0 : (touch ? 132 : 10) + sf.r }, boss: !!this.st?.G?.boss });
   }
   ready() { const s = this.st; return this.men.warm([...s.ps.values()], (p) => (p.team === s.my.team ? 'up' : 'down')); }
+  artOk() { const G = this.st.G, a = this.ready(); return (!G.boss || this.bossOk || (this.bossOk = warmBoss(G.star, bossNeed(this.V, G.star, this.r)))) && a; } // 始まる 前に、絵の 部品を そろえる
   // 古い 機械: コマが おそい 時だけ、絵を 少し 粗く
   pace(now) { const P = this.pc ||= { n: 0, from: 0, prev: now }, gap = now - P.prev; P.prev = now; if (this.st.ph !== 'race' || gap > 250) { P.n = 0; return; } if (!P.n++) { P.from = now; return; } if (now - P.from < 2500) return; const ms = (now - P.from) / (P.n - 1); P.n = 0; if (ms > 21 && this.q < 3) { this.q++; this.fit(); } }
 
@@ -115,7 +116,7 @@ export class TennisGame {
   // ───── 1コマの 計算 ─────
   tick(dt, now) {
     const s = this.st, G = s.G; this.off += cl(this.want - this.off, -dt * 0.05, dt * 0.05); const t = this.srv();
-    if (s.ph === 'load' && !s.loaded) { const a = this.ready(), b = !G.boss || this.bossOk || (this.bossOk = warmBoss(G.star, bossNeed(this.V, G.star, this.r))); if (a && b) { s.loaded = true; this.ev(['L']); } }
+    if (s.ph === 'load' && !s.loaded && this.artOk()) { s.loaded = true; this.ev(['L']); }
     if (s.ph === 'race' && G) {
       s.count = t < G.t0 ? Math.ceil((G.t0 - t) / 1000) : 0; const d = this.read(), P = this.press; this.press = [];
       const sh = s.sh = shapeAt(G.env, t); if (!s.rest) { const n = Math.max(1, Math.ceil(dt / 17)), w = { x: d.x * s.f, y: d.y * s.f }, busy = now - (s.swAt || 0) < 170; for (let k = 0; k < n; k++) moveOf(s.my, G.over ? { x: 0, y: 0 } : w, dt / 1000 / n, { team: s.my.team, fast: s.my.f & 1, slow: s.my.f & 4, ice: onIce(sh.ice, s.my.x, s.my.y), wind: sh.wind, half: sh.half, k: busy ? 0.45 : 1 }); }
@@ -160,7 +161,7 @@ export class TennisGame {
     L.sort((a, b) => b[0] - a[0]); let net = false; for (const [y, fn] of L) { if (!net && y < 0) { drawNet(c, V, { star: G.star, t: now }); net = true; } fn(); } if (!net) drawNet(c, V, { star: G.star, t: now });
     for (const k of [0, 1]) if (G.wall[k]) this.wall(c, V, k === s.my.team ? -1 : 1, now);
     s.fx = s.fx.filter((q) => drawFx(c, V, { ...q, x: q.x * f, y: q.y * f, tx: q.tx * f, ty: q.ty * f, t: now }));
-    for (const n of s.nums || []) { const u = (now - n.at) / 900; if (u > 1) continue; const [X, Y, k] = V.pt(n.x, BOSS_Y, 5 + u * 2); this.text(c, String(Math.round(n.d * 10)), X, Y, Math.max(15, k * (n.d > 3 ? 1.7 : 1.05)), n.d > 3 ? '#ffe45c' : '#fff', 1 - Math.max(0, u - 0.6) * 2.5); }
+    for (const n of s.nums || []) { const u = (now - n.at) / 900; if (u > 1) continue; const [X, Y, k] = V.pt(n.x, BOSS_Y, 3 + u * 2); this.text(c, String(Math.round(n.d * 10)), X, Y, Math.max(15, k * (n.d > 3 ? 1.7 : 1.05)), n.d > 3 ? '#ffe45c' : '#fff', 1 - Math.max(0, u - 0.6) * 2.5); }
   }
   text(c, t, X, Y, px, col, a = 1) { c.save(); c.globalAlpha = Math.max(0, a); c.font = `900 ${px.toFixed(1)}px sans-serif`; c.textAlign = 'center'; c.lineWidth = Math.max(3, px * 0.2); c.lineJoin = 'round'; c.strokeStyle = 'rgba(18,14,36,.92)'; c.strokeText(t, X, Y); c.fillStyle = col; c.fillText(t, X, Y); c.restore(); }
   tag(c, t, x, y, col) { const [X, Y] = this.V.pt(x, y, 0); this.text(c, t, X, Y + 4, 12, col, 0.9); }
@@ -168,7 +169,7 @@ export class TennisGame {
   man(c, V, o, x, y, S, now) {
     const s = this.st, w = o.sw && now - o.sw.at < SWING && now >= o.sw.at ? cl((now - o.sw.at) / SWING) : null, sp = Math.hypot(o.vx, o.vy), vx = o.vx * s.f, mood = o.mood && now - o.mood[1] < 1500 && now > o.mood[1] - 2000 ? o.mood[0] : null, up = S > 0 ? 'up' : 'down';
     let lean; let act = w !== null ? o.sw.kind : mood || (sp > 0.9 && !o.out ? 'run' : 'idle'), dir = act === 'run' && Math.abs(vx) > Math.abs(o.vy) * 1.1 ? (vx > 0 ? 'right' : 'left') : up; if (act === 'dive') { const l = o.lean, k = l && now - l[2] < 300 ? Math.sin(cl((now - l[2]) / 300) * 3.14) * 0.5 : 0; if (l) lean = l[0] * s.f < o.x * s.f ? -1 : 1; if (k) { x += (l[0] * s.f - x) * k; y += (l[1] * s.f - y) * k; } }
-    this.men.draw(c, V, o, { x, y, z: 0, dir, act, u: w || 0, t: now, hue: this.hueOf(o), lean }); const [X, Y] = V.pt(x, y, 2.55); this.text(c, o.cpu ? 'CPU' : o.name, X, Y, o === s.my ? 13 : 11.5, o === s.my ? '#ffe45c' : colorOf(o), o.f & 8 ? 0.55 : 1);
+    this.men.draw(c, V, o, { x, y, z: 0, dir, act, u: w || 0, t: now, hue: this.hueOf(o), lean }); const [X, Y] = V.pt(x, y, 3.05); this.text(c, o.cpu ? 'CPU' : o.name, X, Y, o === s.my ? 13 : 11.5, o === s.my ? '#ffe45c' : colorOf(o), o.f & 8 ? 0.55 : 1);
     if (o.f & 7) { const [a, b, k] = V.pt(x, y, 0); c.save(); c.globalAlpha = 0.55; c.strokeStyle = o.f & 4 ? '#b678ff' : o.f & 1 ? '#ffcf3d' : '#8ff0b8'; c.lineWidth = 2.5; c.beginPath(); c.ellipse(a, b, k * (o.f & 2 ? REACH + LONG : 0.8), k * (o.f & 2 ? REACH + LONG : 0.8) * V.tilt, 0, 0, 7); c.stroke(); c.restore(); }
   }
   bossPose(t, now) {

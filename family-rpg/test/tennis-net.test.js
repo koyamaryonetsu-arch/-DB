@@ -1,0 +1,64 @@
+// テニス（家族ダンジョンの 4つ目）を 本物の 世界で 通す: 対戦・ボス・おくれ・とぎれ・切れて もどる・とちゅうから・やめる・ありえない 打ち返し
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { FD_LOBBY, clearedOf, bestOf, fdOf } from '../public/js/shared/data/family-dungeon.js';
+import { TENNIS_MAPS, HEARTS, ballsOf } from '../public/js/shared/data/tennis.js';
+import { ballAt } from '../public/js/shared/tennis-ball.js';
+import { TENNIS_GAME, onTennis } from '../public/js/shared/world/tennis.js';
+import { playTennis, cutLine, comeBack } from './tennis-play.js';
+import { withClock, clock } from './race-play.js';
+
+const D = fdOf('tennis'), kept = (c) => JSON.stringify([c.items, c.equip, c.gold, c.level, c.exp, c.flags, c.partyKeys, c.companions, c.job]);
+test('対戦 2人: 片道 0.15〜0.21秒の おくれでも さいごまで。打った 球は 受けて もらえる。2人の 画面が 同じ 球を 見て いる', async () => {
+  let before = null, same = 0, off = 0; const p = await playTennis({ n: 2, mode: 'vs', up: 150, down: 150, jit: 60, seed: 4, skill: 0.8, on: (k, q) => {
+    if (!k) before = q.bots.map((b) => kept(b.s.char)); if (q.run.st?.ph !== 'race' || k % 20) return; const [a, b] = q.ps.map((x) => x.g); if (!a.st?.G || !b.st?.G) return;
+    for (const u of a.st.G.balls) { const v = b.st.G.balls.find((o) => o.id === u.id); if (!v) continue; same++; const m = ballAt(u, a.srv()), n = ballAt(v, b.srv()); off = Math.max(off, Math.hypot(m.x - n.x, m.y - n.y)); }
+  } });
+  const r = p.res[0]; assert.equal(r.mode, 'vs'); assert.equal(Math.max(...r.score), 7); assert.ok(same > 100 && off < 1.2, `${same} ${off}`); const sent = p.ps.reduce((n, q) => n + q.sent, 0), no = p.ps.reduce((n, q) => n + q.no, 0); assert.ok(sent > 20 && no <= sent * 0.03, `${no}/${sent}`);
+  for (const q of p.ps) { assert.ok(q.jump < 0.4, `自分は とばない ${q.jump}`); assert.ok(q.bytes / p.sec < 2000 && q.gotBytes / p.sec < 5000); } p.bots.forEach((b, i) => { assert.equal(kept(b.s.char), before[i]); assert.equal(clearedOf(b.s.char, D), 0, '対戦では ★は 開かない'); assert.ok(b.s.map.startsWith('famdun_hall'), '宝箱の 部屋へ'); }); assert.equal(p.run.part, 0.5);
+});
+test('ボス 3人: おくれが あっても 勝てる。勝つと ★と タイム。負けた だけなら 何も つかない', async () => {
+  let win = null, lose = null; for (let seed = 1; seed < 16 && !(win && lose); seed++) { const p = await playTennis({ n: 3, mode: 'boss', star: 2, up: 120, down: 120, jit: 60, seed, skill: seed % 2 ? 1 : 0, stay: false }); if (p.res[0].win) win ||= p; else lose ||= p; }
+  assert.ok(win && lose); for (const b of win.bots) { assert.equal(clearedOf(b.s.char, D), 2); assert.ok(bestOf(b.s.char, D, 2) > 60); assert.ok(b.s.map.startsWith('famdun_hall')); } for (const b of lose.bots) { assert.equal(clearedOf(b.s.char, D), 1); assert.equal(b.s.map, FD_LOBBY); } assert.equal(win.run.part, 0.8); assert.equal(win.res[0].l.length, 3);
+});
+test('対戦の 人数: 1人・3人は コンピューターが 入る。5人は 2対2で、1点ごとに 3人の 組が 順に 1人 交代', async () => {
+  for (const n of [1, 3, 4, 5]) {
+    const seen = new Set(), pairs = []; let score = '', cpu = 0; const p = await playTennis({ n, mode: 'vs', seed: 10 + n, skill: 0.6, stay: true, on: (k, q) => { const G = q.run.st?.G; if (q.run.st?.ph !== 'race') return; cpu = [...q.run.st.ps.values()].filter((o) => !o.id).length; assert.ok(G.on.every((l) => l.length === (n < 2 ? 1 : 2)), `${n}人 ${JSON.stringify(G.on)}`); for (const i of G.on.flat()) seen.add(i); if (G.score.join() !== score && G.serveAt) { score = G.score.join(); pairs.push(JSON.stringify(G.on)); } } });
+    assert.equal(p.res.length, 1, `${n}人`); assert.equal(cpu, n % 2 && n < 5 ? 1 : 0); assert.equal(seen.size, n + cpu, '全員 出る'); if (n === 5) for (let i = 1; i < pairs.length; i++) assert.notEqual(pairs[i], pairs[i - 1], '交代'); assert.ok(p.res[0].l.every((q) => q[0] === undefined || q[1] >= 0));
+  }
+});
+test('切れた 人: コンピューターが かわりに 打ち、もどると 続き。だれも 待たない。短い とぎれ（1.2秒）でも 止まらない', () => withClock(async () => {
+  for (const mode of ['vs', 'boss']) {
+    let cut = 0, back = 0, hits = 0, more = 0, stall = 0; const p = await playTennis({ n: 2, mode, seed: 5, skill: 0.8, up: 60, down: 60, jit: 30, stay: true, on: async (k, q) => {
+      const st = q.run.st; if (st.ph !== 'race') return; const o = st.ps.get(1), t = q.world.now() - st.G.t0;
+      if (!stall && t > 4000) { stall = k; q.ps[0].up = q.ps[0].down = 1200; } if (stall && k === stall + 72) q.ps[0].up = q.ps[0].down = 60;
+      if (!cut && t > 12000) { cut = k; hits = o.hits; cutLine(q, 1); } else if (cut && !back && k === cut + 60 * 15) { more = o.hits - hits; back = k; await comeBack(q, 1, { up: 60, down: 60 }); } else if (back && k === back + 150) { const g = q.ps[1].g.st; assert.ok(g?.G && g.my.i === 1, '続き'); assert.ok(Math.hypot(g.my.x - o.x, g.my.y - o.y) < 2.5); }
+    } }); assert.ok(back && more > 0, `${mode} かわりに ${more}`); assert.equal(p.res.length, 1, mode);
+  }
+}));
+test('やめた 人の 分は コンピューターが 続ける。とちゅうから 来た 人は 席に つく（いっぱいなら 3人目・ボスは 人数が ふえる）', () => withClock(async () => {
+  for (const mode of ['vs', 'boss']) {
+    let step = 0, at = 0; const p = await playTennis({ n: 4, mode, seed: 9, skill: 0.8, stay: true, on: (k, q) => {
+      const st = q.run.st, G = st?.G, s3 = q.bots[3].s; if (!step && st.ph === 'ride') { step = 1; q.ps[3].g.ev(['q']); q.ps[3].g.send(true); return; } if (st.ph !== 'race') return; const t = q.world.now() - G.t0;
+      if (step === 1 && t > 3000) { assert.equal(q.bots[3].s.map, FD_LOBBY); assert.equal([...st.ps.values()].filter((o) => o.id).length, 3); const n = G.boss?.hmax; step = 2; q.run.ids.add(s3.charId); TENNIS_GAME.join(q.world, q.run, s3); q.ps[3].g.game.field.mapId = s3.map; if (mode === 'boss') { assert.equal(G.boss.hmax, n + HEARTS[0][3] - HEARTS[0][2]); assert.equal(G.n, 4); } else assert.ok(![...st.ps.values()].some((o) => !o.id), 'コンピューターの 席に'); at = k; }
+      if (step === 2 && k > at + 60 * 8) { const o = [...st.ps.values()].find((x) => x.id === s3.charId); assert.ok(G.teams.flat().includes(o.i) && q.ps[3].g.st?.G, '入って いる'); step = 3; q.ps[1].g.ev(['q']); q.ps[1].g.send(true); } else if (step === 3 && k > at + 60 * 20) { step = 4; assert.equal(q.bots[1].s.map, FD_LOBBY); assert.ok(G.teams.flat().includes(1), '席は のこる'); }
+    } }); assert.ok(step >= 3, `${mode} ${step}`); assert.equal(p.res.length, 1);
+  }
+}));
+test('えらぶ 人が 切れても、つぎの 人が 進める（えらぶ・したく・結果）。全員 やめたら 片づく', () => withClock(async () => {
+  for (const ph of ['menu', 'ride', 'result']) { let cut = 0; const p = await playTennis({ n: 2, seed: 8, skill: 0.3, on: (k, q) => { const st = q.run.st; if (st && !cut && st.ph === ph) { cut = k; cutLine(q, 0); } if (st?.ph === 'race' && st.G.score[0] + st.G.score[1] < 1) st.G.score = [6, 6]; } }); assert.ok(cut, ph); assert.equal(p.st.host, 1, ph); assert.ok(p.ok || p.bots[1].s.map === FD_LOBBY, ph); assert.equal(p.res.length, 1); }
+  let done = 0; const p = await playTennis({ n: 2, seed: 2, maxMin: 1, on: (k, q) => { if (!done && q.run.st?.ph === 'race') { done = 1; for (const x of q.ps) { x.g.ev(['q']); x.g.send(true); } } } }); assert.ok(p.bots.every((b) => b.s.map === FD_LOBBY)); for (let i = 0; i < 100; i++) p.world.tick(200); assert.ok(!p.world.fdRuns?.has(p.run.id));
+}));
+test('ありえない 打ち返しは 受けない: 早すぎ・遠すぎ・ほかの 組の 球・先の 時こく・満タンで ない 技・とんで 来た 場所・こわれた 数', () => withClock(async () => {
+  let n = 0; await playTennis({ n: 2, mode: 'vs', seed: 6, stay: true, on: (k, q) => {
+    const st = q.run.st, G = st?.G; if (st?.ph !== 'race') return; const b = G.balls.find((o) => o.kind === 'serve'); if (!b) return; const w = q.world, now = w.now(), me = st.ps.get(G.on[b.side][0]), he = st.ps.get(G.on[1 - b.side][0]), say = (p, ...e) => { const l = G.balls.slice(); onTennis(w, p.s, { t: 'tn', no: st.no, n: now, e: [['h', ...e]] }); return G.balls.length !== l.length || G.balls.some((o, i) => o !== l[i]); };
+    if (now < b.t0 + 400) return; if (!n) { n = 1; me.x = b.to[0]; me.y = b.to[1]; me.at = now; assert.ok(!say(me, b.id, now, 'hit', 0, 0, me.x, me.y), '早すぎ'); assert.ok(!say(me, b.id, b.t1, 'hit', 0, 0, me.x, me.y), '先の 時こく'); q.ps.forEach((x) => { x.off = true; }); return; }
+    me.last = he.last = now; if (now < b.t1 - 20) { me.x = b.to[0]; me.y = b.to[1]; me.at = now; me.plan = he.plan = { id: b.id, no: true }; return; }
+    assert.ok(!say(he, b.id, now, 'hit', 0, 0, me.x, me.y), 'ほかの 組'); assert.ok(!say(me, b.id, now, 'hit', 0, 0, me.x + 5, me.y), '遠い'); assert.ok(!say(me, b.id, now, 'skill', 0, 0, me.x, me.y), 'ゲージ'); assert.ok(!say(me, 9999, now, 'hit', 0, 0, me.x, me.y)); for (const v of [NaN, null, 'x', {}, 1e99, undefined]) { assert.ok(!say(me, b.id, v, 'hit', 0, 0, me.x, me.y)); assert.ok(!say(me, b.id, now, 'hit', 0, 0, v === null ? 'z' : v, me.y)); } for (const e of [[null], [['h']], ['x'], [['o', null]], [['t', 'a']], [['c', 99]], [['k', 5]]]) onTennis(w, me.s, { t: 'tn', no: st.no, e, p: ['a', {}, null] });
+    me.x = b.to[0]; me.y = b.to[1]; me.at = now; assert.ok(say(me, b.id, now, 'hit', 1, 0, me.x, me.y), 'ふつうの 打ち返しは 受ける'); assert.ok(!say(me, b.id, now, 'hit', 1, 0, me.x, me.y), '同じ 球は 1回'); n = 2; return false;
+  } }); assert.equal(n, 2);
+}));
+test('球の 数・全員に 番が 来る・大技・目を 回す 所まで（★5・5人）', async () => {
+  const got = new Set(), turns = new Set(); let max = 0; const p = await playTennis({ n: 5, mode: 'boss', star: 5, seed: 3, skill: 1, stay: true, on: (k, q) => { const G = q.run.st?.G; if (!G?.boss) return; if (G.boss.diz) got.add('dizzy'); if (G.env) got.add(G.env.k); for (const b of G.balls) { if (b.kind === 'big') got.add('big'); if (b.fakes) got.add('split'); if (b.for !== undefined) turns.add(b.for); } if (!G.boss.diz) max = Math.max(max, G.balls.length); } });
+  assert.equal(p.res.length, 1); for (const k of ['dizzy', 'big', 'split', 'wind']) assert.ok(got.has(k), `${k} ${[...got]}`); assert.equal(turns.size, 5); assert.ok(max >= 3 && max <= ballsOf(5, 5) + 1, `${max}`); void clock; void TENNIS_MAPS;
+});
