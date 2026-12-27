@@ -1,8 +1,8 @@
 // 謎解きの扉「脱出ゲーム」の 謎の 作り方（計算だけ。画面も サーバーも 知らない）
 //   TYPES[種類].make(r, 星) → { ans … 答え（画面へは 送らない）, ui … さわる 仕掛け（だれでも 見える）, say … 仕掛けの 前の 文,
-//                              clues: [{ lines, view, words, d }] … 手がかり（1まい＝1人が 気づく 分）, hints: [考え方, 一部, 答え] }
-//   TYPES[種類].check(p, v) → 合って いるか ／ TYPES[種類].solve(ui, ds) → 手がかりの d だけから 出した 答えの 全部（解ける 事の 確かめ。tools/sim-mystery.mjs）
-//   ・手がかりは 1まいも むだが ない（どれか 1まい なくすと、答えが 決まらない）
+//                              clues: [{ lines, view, words, d }] … 手掛かり（1まい＝1人が 気づく 分）, hints: [考え方, 一部, 答え] }
+//   TYPES[種類].check(p, v) → 合って いるか ／ TYPES[種類].solve(ui, ds) → 手掛かりの d だけから 出した 答えの 全部（解ける 事の 確かめ。tools/sim-mystery.mjs）
+//   ・手掛かりは 1まいも むだが ない（どれか 1まい なくすと、答えが 決まらない）
 export const SYM = ['月', '太陽', '星', '花', 'しずく', '炎', '葉', '鳥'];
 export const COL = ['赤', '青', '黄', '緑', '紫', '白'];
 export const AZ = ['A', 'B', 'C', 'D', 'E', 'F', 'G'];
@@ -32,7 +32,7 @@ function pickFacts(r, all, ok, pool, min, max) {
   }
   return null;
 }
-// 文を n まいの 手がかりに 分ける
+// 文を n まいの 手掛かりに 分ける
 function deal(r, facts, n, make) { const l = mix(r, facts), out = Array.from({ length: Math.min(n, l.length) }, () => []); l.forEach((f, i) => out[i % out.length].push(f)); return out.map(make); }
 const solveAll = (all, ok, ds) => { const fs = ds.flatMap((d) => d.f); return all.filter((c) => fs.every((f) => ok(f, c))); };
 const again = (make) => (r, star, area) => { for (let i = 0; i < 4000; i++) { const p = make(r, star, area); if (p) return p; } throw new Error('謎が作れない'); };
@@ -71,7 +71,7 @@ TYPES.book = {
     return {
       ans, ui: { k: 'order', n }, say: ['本を並べる台だ。', '左から順番に、正しく並べよう。'],
       clues: deal(r, fs, star > 2 ? 4 : 3, (f) => ({ lines: f.map(ordSay), words: [...COL.slice(0, n), '左', '右', 'すぐ右', '間', '端', '端ではない'], d: { f } })),
-      hints: ['端にある本と、となり合う本から決めると早い。', `一番左は、${COL[ans[0]]}。`, `答えは、左から${ans.map((x) => COL[x]).join('・')}。`],
+      hints: ['端にある本と、隣り合う本から決めると早い。', `一番左は、${COL[ans[0]]}。`, `答えは、左から${ans.map((x) => COL[x]).join('・')}。`],
     };
   }),
   check: (p, v) => same(p.ans, v), solve: (ui, ds) => solveAll(permOf(ui.n), ordOk, ds),
@@ -80,7 +80,7 @@ TYPES.book = {
 // ───── レバーの 組 ─────
 const bitAll = (n) => range(2 ** n).map((v) => range(n).map((i) => (v >> i) & 1));
 const levOk = (f, c) => { switch (f.o) { case 'cnt': return c.filter(Boolean).length === f.k; case 'eq': return c[f.a] === c[f.b]; case 'ne': return c[f.a] !== c[f.b]; case 'if': return !c[f.a] || c[f.b] === f.k; case 'nif': return !!c[f.a] || c[f.b] === f.k; case 'top': return c[f.a] === 1 && c.slice(f.a + 1).every((x) => !x); default: return c.every((x, i) => !x || !c[i + 1]); } };
-const UD = ['下', '上'], levSay = (f) => ({ cnt: `上がっているレバーは、${f.k}本`, eq: `${f.a + 1}番と${f.b + 1}番は、同じ向き`, ne: `${f.a + 1}番と${f.b + 1}番は、反対の向き`, if: `${f.a + 1}番が上なら、${f.b + 1}番は${UD[f.k]}`, nif: `${f.a + 1}番が下なら、${f.b + 1}番は${UD[f.k]}`, top: `上がっているレバーのうち、一番右は${f.a + 1}番`, sep: '上がっているレバーは、となり合っていない' })[f.o];
+const UD = ['下', '上'], levSay = (f) => ({ cnt: `上がっているレバーは、${f.k}本`, eq: `${f.a + 1}番と${f.b + 1}番は、同じ向き`, ne: `${f.a + 1}番と${f.b + 1}番は、反対の向き`, if: `${f.a + 1}番が上なら、${f.b + 1}番は${UD[f.k]}`, nif: `${f.a + 1}番が下なら、${f.b + 1}番は${UD[f.k]}`, top: `上がっているレバーのうち、一番右は${f.a + 1}番`, sep: '上がっているレバーは、隣り合っていない' })[f.o];
 TYPES.lever = {
   name: 'レバー', dev: 'dev_lever',
   make: again((r, star) => {
@@ -107,7 +107,7 @@ TYPES.lamp = {
     const [a, b] = mix(r, range(k)), o = one(r, star > 1 ? ['rev', 'swap', 'skip'] : ['rev', 'swap']), rule = { o, a, b }, ans = lampRule(rule, s);
     if (same(ans, s) || ans.length < 4) return null;
     const parts = star > 2 ? 3 : 2, slots = mix(r, range(n)), own = Array.from({ length: parts }, (_, i) => slots.filter((_, j) => j % parts === i)), words = [...range(n, 1).map((x) => `${x}つ目`), ...COL.slice(0, k), '見えない', '逆の順'];
-    const text = { rev: '灯は、光った順の逆に押せ。', swap: `${COL[a]}と${COL[b]}は、入れかえて押せ。`, skip: `${COL[a]}は、数えずに押せ。` }[o];
+    const text = { rev: '灯は、光った順の逆に押せ。', swap: `${COL[a]}と${COL[b]}は、入れ替えて押せ。`, skip: `${COL[a]}は、数えずに押せ。` }[o];
     return {
       ans, ui: { k: 'seq', by: 'col', btns: range(k), n: ans.length }, say: ['色のボタンが並んでいる。', `正しい順に、${ans.length}回押そう。`],
       clues: [...own.map((l) => ({ lines: [`明かりが、${n}回光る。`, '（自分には見えない光もある）'], view: { k: 'lamp', s: s.map((c, i) => (l.includes(i) ? c : -1)) }, words, d: { n, at: Object.fromEntries(l.map((i) => [i, s[i]])) } })), { lines: ['札に、こう書いてある。', `「${text}」`], words, d: { rule } }],
@@ -121,7 +121,7 @@ TYPES.lamp = {
 // ───── 時計の 針: 日記の できごとを たどる ─────
 const DAYS = [
   ['夕食が始まった', '夕食は', 'ピアノの演奏は', '夕食のすぐ後に、ピアノの演奏が始まった', '演奏が終わった', '読書の時間は', '演奏のすぐ後に、読書の時間が始まった', '読書の時間が終わった'],
-  ['当番が交代した', '見回りは', 'そうじは', '見回りのすぐ後に、そうじが始まった', 'そうじが終わった', '点検は', 'そうじのすぐ後に、点検が始まった', '点検が終わった'],
+  ['当番が交代した', '見回りは', '掃除は', '見回りのすぐ後に、掃除が始まった', '掃除が終わった', '点検は', '掃除のすぐ後に、点検が始まった', '点検が終わった'],
 ];
 const tm = (t) => `${Math.floor(t / 60) % 12 || 12}時${t % 60 ? `${t % 60}分` : ''}`;
 TYPES.clock = {
@@ -198,19 +198,19 @@ TYPES.mirror = {
   solve: (ui, ds) => (ds.some((d) => d.out) ? beams(ui).filter((b) => mirOk(ui, ds, b.v)).map((b) => b.v) : []),
 };
 
-// ───── 天びん: 重さを わり出して、ちょうどに する ─────
+// ───── 天秤: 重さを わり出して、ちょうどに する ─────
 const WT = {}, wtAll = (n) => (WT[n] ||= (() => { let l = [[]]; for (let i = 0; i < n; i++) l = l.flatMap((a) => range(9, 1).filter((x) => !a.includes(x)).map((x) => [...a, x])); return l; })());
 const wtOk = (f, c) => f.l.reduce((a, i) => a + c[i], 0) === f.r.reduce((a, i) => a + c[i], 0) + f.k;
 const subsets = (n) => range(2 ** n).map((v) => range(n).filter((i) => (v >> i) & 1));
 TYPES.scale = {
-  name: '天びん', dev: 'dev_scale',
+  name: '天秤', dev: 'dev_scale',
   make: again((r, star) => {
     const n = star > 2 ? 5 : 4, w = one(r, wtAll(n)), pool = [], L = range(n);
     for (const a of L) { if (star < 3) pool.push({ o: 'n1', l: [a], r: [], k: w[a] }); for (const b of L) if (a !== b) { if (a < b) pool.push({ o: 'n2', l: [a, b], r: [], k: w[a] + w[b] }); if (w[a] > w[b]) pool.push({ o: 'd', l: [a], r: [b], k: w[a] - w[b] }); for (const c of L) if (a < b && c !== a && c !== b) { if (w[a] + w[b] === w[c]) pool.push({ o: 'e', l: [a, b], r: [c], k: 0 }); for (const d of L) if (c < d && d !== a && d !== b && a < c && w[a] + w[b] === w[c] + w[d]) pool.push({ o: 'e', l: [a, b], r: [c, d], k: 0 }); } } }
     const fs = pickFacts(r, wtAll(n), wtOk, pool, n - 1, n); if (!fs || !fs.some((f) => f.o === 'e')) return null;
     const sum = (s) => s.reduce((a, i) => a + w[i], 0), all = subsets(n), goal = mix(r, all.filter((s) => s.length > 1 && s.length < n)).find((s) => all.filter((q) => sum(q) === sum(s)).length === 1); if (!goal) return null;
     const S = mix(r, range(8)).slice(0, n), nm = (i) => `${SYM[S[i]]}の石`, ui = { k: 'scale', items: S, goal: sum(goal) }, p = {
-      ans: goal, ui, say: ['大きな天びんだ。', `石を選んで、合わせてちょうど${sum(goal)}の重さにしよう。`],
+      ans: goal, ui, say: ['大きな天秤だ。', `石を選んで、合わせてちょうど${sum(goal)}の重さにしよう。`],
       clues: deal(r, fs, star > 2 ? 4 : 3, (f) => ({ lines: ['つり合っている絵がかいてある。'], view: { k: 'scale', l: f.map((q) => ({ l: q.l.map((i) => S[i]), r: q.r.map((i) => S[i]), k: q.k })) }, words: [...S.map((s) => SYM[s]), ...range(10).map(String), 'と', '同じ重さ'], d: { f } })),
       hints: ['まず、1つ1つの石の重さを出そう。数字の付いた絵から始めると早い。', `${nm(goal[0])}は、のせる。`, `答えは、${goal.map(nm).join('と')}。`],
     };
@@ -229,7 +229,7 @@ TYPES.bell = {
     const cut = Math.ceil(n / 2), ans = notes.map((p) => pitch.indexOf(p)), words = [...range(n, 1).map((x) => `${x}つ目`), ...range(k, 1).map((x) => `下から${x}番目`), ...S.map((s) => SYM[s]), '高い', '低い'], score = (a, b) => ({ k: 'score', n: k, from: a, l: notes.slice(a, b) }), rank = range(k).map((p) => S[pitch.indexOf(p)]);
     return {
       ans, ui: { k: 'seq', by: 'sym', btns: S, tone: pitch, n }, say: ['模様の付いた鐘が並んでいる。', `正しい順に、${n}回鳴らそう。`],
-      clues: [{ lines: ['楽譜の前半だ。', '（音も聞ける）'], view: score(0, cut), d: { a: 0, l: notes.slice(0, cut) } }, { lines: ['楽譜の後半だ。', '（音も聞ける）'], view: score(cut, n), d: { a: cut, l: notes.slice(cut) } }, { lines: ['鐘の大きさをくらべた絵だ。', '大きい鐘ほど、低い音が出る。'], view: { k: 'bells', l: rank }, d: { rank } }].map((c) => ({ ...c, words })),
+      clues: [{ lines: ['楽譜の前半だ。', '（音も聞ける）'], view: score(0, cut), d: { a: 0, l: notes.slice(0, cut) } }, { lines: ['楽譜の後半だ。', '（音も聞ける）'], view: score(cut, n), d: { a: cut, l: notes.slice(cut) } }, { lines: ['鐘の大きさを比べた絵だ。', '大きい鐘ほど、低い音が出る。'], view: { k: 'bells', l: rank }, d: { rank } }].map((c) => ({ ...c, words })),
       hints: ['楽譜は、前半と後半に分かれている。下の線の音ほど、大きい鐘。', `最初は、${SYM[S[ans[0]]]}の鐘。`, `答えは、${ans.map((i) => SYM[S[i]]).join('・')}。`],
     };
   }),
@@ -300,7 +300,7 @@ TYPES.star = {
     return {
       ans, ui, say: ['丸い星空の台だ。', `星座の星を、${n}つ選ぼう。`],
       clues: [A, B].map((l, i) => ({ lines: [`古い星座の図の${i ? '後半' : '前半'}。`, `星座の星は、全部で${n}つ。図の向きは、空と違うかもしれない。`], view: { k: 'const', l: l.map((j) => [...cells[j], j === order[m] ? 1 : 0]) }, words, d: { l: l.map((j) => cells[j]) } })),
-      hints: ['2枚の図は、大きい星で重なる。重ねた形を回して、空にある形をさがそう。', `図を右に${k * 90}度回すと、空と同じ向きになる。`, `答え：光っている${n}つの星を選ぼう。`],
+      hints: ['2枚の図は、大きい星で重なる。重ねた形を回して、空にある形を探そう。', `図を右に${k * 90}度回すと、空と同じ向きになる。`, `答え：光っている${n}つの星を選ぼう。`],
     };
   }),
   check: (p, v) => setSame(p.ans, v),
@@ -384,7 +384,7 @@ TYPES.gem = {
     return {
       ans, ui: { k: 'latin', cols: C }, say: ['16のくぼみがある台だ。4色の宝石をはめる。', 'どの列にも、どの段にも、4色が1つずつ入る。'],
       clues: deal(r, use, star > 2 ? 3 : 2, (f) => ({ lines: ['宝石が残っている、古い絵だ。'], view: { k: 'grid', w: 4, h: 4, az: 1, gem: range(16).map((i) => { const q = f.find((x) => x.i === i); return q ? C[q.v] : -1; }) }, words, d: { f } })),
-      hints: ['手がかりの宝石を全部入れてから、1つしか入らないくぼみをさがそう。', `1段目は、${ans.slice(0, 4).map((v) => COL[C[v]]).join('・')}。`, `答えは、上の段から${range(4).map((y) => ans.slice(y * 4, y * 4 + 4).map((v) => COL[C[v]]).join('')).join('／')}。`],
+      hints: ['手掛かりの宝石を全部入れてから、1つしか入らないくぼみを探そう。', `1段目は、${ans.slice(0, 4).map((v) => COL[C[v]]).join('・')}。`, `答えは、上の段から${range(4).map((y) => ans.slice(y * 4, y * 4 + 4).map((v) => COL[C[v]]).join('')).join('／')}。`],
     };
   }),
   check: (p, v) => same(p.ans, v), solve: (ui, ds) => solveAll(latAll(), latOk, ds),

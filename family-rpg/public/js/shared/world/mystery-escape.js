@@ -2,7 +2,7 @@
 //   G（この 冒険の 秘密。ふつうの データだけ）
 //     gates … { 扉の id: { type 謎, mark 印, layer 段, p 謎の 中み（答えも）, open, miss まちがえた 数, till つぎに 試せる 時こく } }
 //     clues … [{ id, gate, i 何まい目, spot 置いた 所, own 気づく 人, seen 見つけた 人 }]
-//   ・気づく 人: 1つの 謎の 手がかりは、2人 いじょう いれば かならず 2人 いじょうに 分かれる。抜けた 人の 分は すぐ 残った 人へ（seats）
+//   ・気づく 人: 1つの 謎の 手掛かりは、2人 いじょう いれば かならず 2人 いじょうに 分かれる。抜けた 人の 分は すぐ 残った 人へ（seats）
 import { TYPES, WINDOW_TYPES, makePuzzle, mix, AZ } from '../mystery-puzzles.js';
 import { MARKS } from '../data/mystery.js';
 import { MONSTERS } from '../data/monsters.js';
@@ -14,7 +14,7 @@ const range = (n) => Array.from({ length: n }, (_, i) => i);
 const layerOf = (P, id) => P.flow.findIndex((l) => l.includes(id));
 // いま 入れる 部屋（開いた 扉の 先も）
 export const openRooms = (P, G) => [...P.first, ...P.gates.filter((g) => g.to && G.gates[g.id].open).map((g) => g.to)];
-const ready = (P, G, id) => P.flow.slice(0, layerOf(P, id)).every((l) => l.every((q) => G.gates[q].open)); // その 謎の 手がかりが、もう 全部 手の とどく 所に ある
+const ready = (P, G, id) => P.flow.slice(0, layerOf(P, id)).every((l) => l.every((q) => G.gates[q].open)); // その 謎の 手掛かりが、もう 全部 手の とどく 所に ある
 
 // ───── くじ ─────
 export function makeEscape({ star, ids, rng, place: P, past = new Set() }) {
@@ -61,7 +61,7 @@ const doorName = (g, P) => (g.to ? `${P.rooms[g.to].name}の扉` : P.exitName);
 function devCard(M, g, more = []) {
   const G = M.G, q = G.gates[g.id], T = TYPES[q.type], wait = Math.max(0, q.till - M.now());
   if (q.open) return { id: devId(g.id), title: T.name, mark: q.mark, art: [T.dev, { place: M.st.key, open: true }], lines: ['もう解けている。', `${doorName(g, M.place)}は、開いている。`] };
-  const far = ready(M.place, G, g.id) ? [] : ['（手がかりは、まだ開いていない部屋にもありそうだ）'];
+  const far = ready(M.place, G, g.id) ? [] : ['（手掛かりは、まだ開いていない部屋にもありそうだ）'];
   return { id: devId(g.id), title: T.name, mark: q.mark, art: [T.dev, { place: M.st.key }], lines: [...q.p.say, ...far], sub: `${doorName(g, M.place)}の仕掛け`, ui: { ...q.p.ui, ...(wait ? { wait } : {}), miss: q.miss }, ...(more.length ? { say: more } : {}), words: q.p.clues[0].words };
 }
 const clueCard = (G, c) => { const q = G.gates[c.gate], k = q.p.clues[c.i]; return { id: c.id, mark: q.mark, note: 1, lines: k.lines, ...(k.view ? { view: k.view } : {}), words: k.words }; };
@@ -91,7 +91,7 @@ function tickPlates(M, dt) {
   const now = M.now(), ids = M.ids(), hold = ids.length >= q.p.pub.need ? 2500 : 10000, ps = ids.map((id) => M.at(id)).filter(Boolean);
   A.at.forEach(([x, y], i) => {
     const b = (G.plate[i] ||= { on: 0, till: 0 }), at = ps.some((p) => Math.hypot(p[0] - x, p[1] - y) < 0.85);
-    b.on = at ? b.on + dt : 0; // 通りすぎた だけでは しずまない
+    b.on = at ? b.on + dt : 0; // 通り過ぎた だけでは しずまない
     if (now < q.till) { b.till = 0; return; }
     if (b.on > 450) { if (b.till < now) M.sfx('switch'); b.till = now + hold; }
   });
@@ -107,13 +107,13 @@ function hint(M, id, lv) {
   const G = M.G, P = M.place, g = P.gates.filter((x) => !G.gates[x.id].open && ready(P, G, x.id)).sort((a, b) => layerOf(P, a.id) - layerOf(P, b.id))[0]; if (!g) return null;
   const q = G.gates[g.id], left = G.clues.find((c) => c.gate === g.id && c.own === id && !c.seen.includes(id)), spot = left && P.spots.find((s) => s.id === left.spot), t = `${MARKS[q.mark]}の印の仕掛け`;
   if (lv < 3 && spot) return { title: t, lines: lv < 2 ? [`${P.rooms[spot.room].name}に、自分だけが気づける物が、まだある。`] : [`${P.rooms[spot.room].name}の「${spot.name}」を調べてみよう。`] };
-  if (lv < 2) return { title: t, lines: ['自分の手がかりは、もう全部見つけた。', 'みんなの手がかりを、チャットで集めよう。'] };
+  if (lv < 2) return { title: t, lines: ['自分の手掛かりは、もう全部見つけた。', 'みんなの手掛かりを、チャットで集めよう。'] };
   return { title: t, lines: [q.p.hints[lv - 2]] };
 }
 
 MY_MODES.escape = {
   make: makeEscape,
-  seats(M, ids) { const first = !M.G.told; for (const id of share(M.G, ids)) if (!first) M.tell(id, '新しく気づける物が、ふえたようだ'); M.G.told = 1; },
+  seats(M, ids) { const first = !M.G.told; for (const id of share(M.G, ids)) if (!first) M.tell(id, '新しく気づける物が、増えたようだ'); M.G.told = 1; },
   spots(M) {
     const G = M.G, P = M.place, l = [];
     for (const g of P.gates) {

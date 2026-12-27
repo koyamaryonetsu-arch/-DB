@@ -82,7 +82,7 @@ export const MY_UIS = {
     const m = h.mem; m.v ||= range(ui.n); m.p = -1; const row = h.el('div', { class: 'my-books' });
     const paint = () => row.replaceChildren(...m.v.map((c, i) => { const b = btn(h, m.p === i ? 'on' : '', [h.el('span', { text: COL[c] })], () => { if (m.p < 0) { m.p = i; h.sfx('cursor'); } else { [m.v[m.p], m.v[i]] = [m.v[i], m.v[m.p]]; m.p = -1; h.sfx('click'); } paint(); h.focus(row.children[i]); }, `左から${i + 1}冊目　${COL[c]}`); b.style.setProperty('--c', COLS[c][1]); b.style.setProperty('--t', c === 2 || c === 5 ? '#2a1c08' : '#fff'); return b; }));
     paint(); h.go('この並びにする', () => [...m.v]);
-    return h.el('div', { class: 'my-col' }, row, label(h, '2冊を順に選ぶと、入れかわる'));
+    return h.el('div', { class: 'my-col' }, row, label(h, '2冊を順に選ぶと、入れ替わる'));
   },
   lever(ui, h) {
     const v = (h.mem.v ||= range(ui.n).map(() => 0)), l = range(ui.n).map((i) => btn(h, '', [h.el('small', { text: `${i + 1}番` }), h.el('i'), h.el('b')], () => { v[i] ^= 1; h.sfx('click'); paint(); }, `${i + 1}番のレバー`));

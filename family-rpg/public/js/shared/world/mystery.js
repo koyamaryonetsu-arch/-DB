@@ -154,7 +154,7 @@ const PH = {
 
 // ───── 地図の 場面（qv-scenes.js）─────
 const MOF = (g) => { const r = fdRunOf(g.k.world, g.os); return r?.st?.who && MY_MODES[r.game] ? myKit(g.k.world, r) : null; };
-// 向いて いる 所か 足もとの、いちばん 近い 物（横に 広い 物は、その はばで 見る）
+// 向いて いる 所か 足元の、いちばん 近い 物（横に 広い 物は、その はばで 見る）
 function near(M, s, p) {
   const l = [...M.place.spots, ...(MY_MODES[M.mode].spots?.(M, s.charId) || [])];
   return pick(l.map((o) => { const [x, y] = off(o.at), h = Math.max(0, (o.w || 1) / 2 - 0.4), q = (a) => Math.max(x - h, Math.min(x + h, a)); return { ...o, x: Math.abs(p.x - q(p.x)) <= Math.abs(s.x - q(s.x)) ? q(p.x) : q(s.x), y: o.wall ? y + 0.3 : y - 0.2 }; }), s, p, 1.15);
@@ -203,7 +203,7 @@ const D = {
   hud(g, k, s) {
     const M = MOF(g); if (!M || !s) return {};
     const st = M.st, sec = Math.floor((['play', 'scene'].includes(st.ph) ? M.now() - M.run.t0 : st.clear || 0) / 1000), n = `${Math.floor(sec / 60)}:${String(sec % 60).padStart(2, '0')}`;
-    if (st.ph === 'fight') return { t: '戦っている！', s: '「戦いに入る」で、いっしょに戦おう' };
+    if (st.ph === 'fight') return { t: '戦っている！', s: '「戦いに入る」で、一緒に戦おう' };
     return { t: M.place.name, n, ...(st.ph === 'play' ? MY_MODES[M.mode].hud?.(M, s.charId) || {} : {}) };
   },
 };

@@ -23,7 +23,7 @@ const clone = (o) => JSON.parse(JSON.stringify(o)), KEYS = Object.keys(MY_PLACES
 const my = (b, k, from = 0) => b.msgs.slice(from).filter((m) => m.t === 'my' && (!k || m.k === k));
 const last = (b, k) => my(b, k).pop();
 
-test('謎 16種: どの ★でも 手がかりだけから 答えが 1つに 決まり、手がかりは 1枚も むだが ない', () => {
+test('謎 16種: どの ★でも 手掛かりだけから 答えが 1つに 決まり、手掛かりは 1枚も むだが ない', () => {
   assert.ok(Object.keys(TYPES).length >= 12);
   for (const [k, T] of Object.entries(TYPES)) for (let star = 1; star <= 5; star++) for (let i = 0; i < 6; i++) {
     const p = T.make(rngOf(i * 97 + star), star, k === 'path' ? { w: 4, h: 4 } : { n: 6 }), ds = p.clues.map((c) => c.d), t = `${k} ★${star} ${i}`;
@@ -32,7 +32,7 @@ test('謎 16種: どの ★でも 手がかりだけから 答えが 1つに 決
     assert.ok(p.clues.length >= 2 && p.hints.length === 3, t); if (!T.floor) for (const bad of [null, undefined, [], '', {}, 'x', [99], -1, [[1]]]) assert.ok(!T.check(p, bad), `${t}: へんな 答え`);
   }
 });
-test('くじ: ★×人数で、手がかりは 入れる 部屋に あり、2人 いじょうに 分かれ、抜けても 入っても 全部 気づける', () => { for (const star of [1, 2, 3, 4, 5]) for (const n of [1, 2, 3, 5]) for (let i = 0; i < 4; i++) assert.deepEqual(tryOne(star, n, 900 + i).bad, []); });
+test('くじ: ★×人数で、手掛かりは 入れる 部屋に あり、2人 いじょうに 分かれ、抜けても 入っても 全部 気づける', () => { for (const star of [1, 2, 3, 4, 5]) for (const n of [1, 2, 3, 5]) for (let i = 0; i < 4; i++) assert.deepEqual(tryOne(star, n, 900 + i).bad, []); });
 test('地図: 5つとも、どの 物・台・扉の 前にも 立てる', () => { assert.equal(KEYS.length, 5); for (const k of KEYS) assert.deepEqual(checkPlace(k), [], k); });
 
 test('自分が 調べた 事は、ほかの 人の 通信に 1文字も 出ない。答え・気づく 人・ヒントは だれにも 送らない', async () => {
@@ -91,14 +91,14 @@ test('話の とちゅうで みんな 切れても 進む。サーバーを 入
   world.saveNow({ urgent: true }); const data = clone(world.data), w2 = fixedWorld(1, { data: clone(data) });
   for (const [i, b] of back.entries()) { const q = new Bot(w2, b.name); await q.login(); q.send({ t: 'play', id: b.s.charId }); await q.settle(); assert.equal(q.s.map, home[i]?.map || FD_LOBBY); assert.deepEqual(compareChar(data.characters[b.s.charId], q.s.char), []); q.send({ t: 'my', k: 'in' }); assert.ok(!my(q, 'st').length, '中には もどらない'); }
 });
-test('練習: 1人で 全部の 手がかりに 気づけて、終わりまで。記録も ごほうびも 付かない', async () => {
+test('練習: 1人で 全部の 手掛かりに 気づけて、終わりまで。記録も ごほうびも 付かない', async () => {
   const { world, bots, run, P } = await begin(27, 1, 1, { prac: true }), b = bots[0]; answers(b, [['もう一度', 1]]); const was = clone(realData(world.data).characters[b.s.charId]); assert.ok(run.st.G.clues.every((c) => c.own === b.s.charId));
   await solveAll(world, bots, run, P); for (let i = 0; i < 900 && !run.st.ph.startsWith('won') && b.s.map !== FD_LOBBY; i++) await tick(world, bots, 20);
   await tick(world, bots, 200); assert.equal(b.s.map, FD_LOBBY); const c = realData(world.data).characters[b.s.charId]; assert.equal(clearedOf(c, fdOf('escape')), 0); assert.deepEqual([c.gold, c.items, c.exp], [was.gold, was.items, was.exp]);
 });
 test('ヒント: 3分 進まないと 自分だけに 1つ。4つ目は 答え。だれかが 扉を 開けると 数え直し', async () => {
   const { world, bots, run, P } = await begin(28, 2), [A, B] = bots, G = run.st.G; run.st.who.get(A.s.charId).stall = STALL[0] - 100; await tick(world, bots, 4);
-  assert.equal(last(A, 'hint').hints.length, 1); assert.equal(my(B, 'hint').length, 0); assert.ok(/だけが気づける物|自分の手がかり/.test(last(A, 'hint').hint.lines[0]));
+  assert.equal(last(A, 'hint').hints.length, 1); assert.equal(my(B, 'hint').length, 0); assert.ok(/だけが気づける物|自分の手掛かり/.test(last(A, 'hint').hint.lines[0]));
   for (let i = 1; i < 5; i++) { run.st.who.get(A.s.charId).stall = STALL[1]; await tick(world, bots, 4); }
   const h = last(A, 'hint').hints; assert.equal(h.length, 4); assert.ok(Object.values(G.gates).some((q) => q.p.hints[2] === h[3].lines[0]), '答え');
   findAll(world, bots, run, P, P.flow[0]); await solveGate(world, bots, run, P, P.flow[0][0]); assert.equal(run.st.who.get(A.s.charId).lv, 0);
