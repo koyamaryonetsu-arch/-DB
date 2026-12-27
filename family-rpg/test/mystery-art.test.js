@@ -72,6 +72,13 @@ test('ボス 10体が 戦いと 地図に とうろくされて いる', () => {
   for (const id of Object.keys(BOSS)) assert.equal(fineOf(id)?.art, id);
   assert.match(readFileSync(new URL('../public/js/client/render/fd-art.js', import.meta.url), 'utf8'), /MYS_TRUE/);
 });
+test('待って いる 姿が 並べる わくに 入る（軽い 絵で 切れない・上の 札に 頭が かくれない）', () => {
+  for (const id of Object.keys(BOSS)) {
+    const m = paintMon({ art: id, f: 0 }), [w, h] = BOSS[id].size, W = w + 2 + 2 * BOSS[id].pad[0], res = m.w / W; let half = 0, top = 0;
+    for (let y = 0; y < m.h; y += 3) for (let x = 0; x < m.w; x += 3) if (m.rgba[(y * m.w + x) * 4 + 3] >= 250) { half = Math.max(half, Math.abs(x / res - W / 2)); top = Math.max(top, (m.h - y) / res); }
+    assert.ok(half <= w / 2 + 1, `${id} はば ${half}`); assert.ok(top <= h + 2 && top <= 116, `${id} 高さ ${top}`);
+  }
+});
 for (const id of Object.keys(BOSS)) test(`ボス ${id}: どの コマも わくの はしで 切れない`, () => {
   for (let f = 0; f < FRAMES; f++) {
     const m = paintMon({ art: id, f }), at = (x, y) => +(m.rgba[(y * m.w + x) * 4 + 3] >= 250); let cut = 0;
