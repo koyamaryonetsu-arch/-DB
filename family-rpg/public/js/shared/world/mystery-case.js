@@ -56,7 +56,7 @@ function talkCard(M, id, who, say, o = {}) {
   const G = M.G, p = personOf(G, who), about = caseOf(G).people.find((x) => x.motive.by === who), more = G.clues.some((c) => c.by === who && G.own[c.id] === id && !found(G, id).includes(c.id));
   const acts = [
     { a: 'claim', label: '昨夜の事' }, { a: 'why', label: `${about.name}の事` },
-    { a: 'more', label: more ? '気になる事 ！' : '気になる事' }, { a: 'show', label: '証拠を見せる', off: !found(G, id).length },
+    { a: 'more', label: more ? '気になる事！' : '気になる事' }, { a: 'show', label: '証拠を見せる', off: !found(G, id).length },
   ];
   return { id: cardId(who), title: man(G, who), sub: roomOf(M, p.at), face: [who, o.mood || 'norm'], lines: Array.isArray(say) ? say : [say], acts, words: o.words || [p.name, p.o.place, ...slots(G)] };
 }
@@ -100,9 +100,13 @@ const ready = (M, id) => ({ id: 'ready', title: '推理を始める', lines: M.G
 function voteCard(M, id) {
   const G = M.G, v = G.votes[id], ids = M.ids(), n = ids.filter((x) => G.votes[x]).length;
   if (v) return { id: 'vote', title: '犯人は、だれだ', lines: ['自分の答えを決めた。', `ほかの人を待っている…（${n}／${ids.length}人）`] };
-  return { id: 'vote', title: '犯人は、だれだ', sub: '答えは、全員が決めるまで見えない', ui: { k: 'accuse', who: caseOf(G).people.map((p) => ({ id: p.id, n: p.name, j: p.mask ? `${p.mask}の仮面` : p.job })), l: evid(M, id) } };
+  return { id: 'vote', title: '犯人は、だれだ', sub: '答えは、全員が決めるまで見えない', lines: [], ui: { k: 'accuse', who: caseOf(G).people.map((p) => ({ id: p.id, n: p.name, j: p.mask ? `${p.mask}の仮面` : p.job })), l: evid(M, id) } };
 }
-function toVote(M) { M.G.ph = 'vote'; M.G.t = 0; M.G.votes = {}; M.sfx('encounter'); M.refresh(); }
+// 集まって、答えを 選ぶ（みんなは 容疑者の 前に 並ぶ）
+function toVote(M) {
+  const [x, y] = M.place.start; M.ids().forEach((id, i) => M.put(id, x + [0, -1, 1, -2, 2][i % 5], y + 0.3));
+  M.G.ph = 'vote'; M.G.t = 0; M.G.votes = {}; M.sfx('encounter'); M.refresh();
+}
 function check(M) {
   const G = M.G, ids = M.ids(); if (!ids.length) return;
   if (G.ph === 'ask' && ids.every((id) => G.yes[id])) toVote(M);
@@ -112,7 +116,8 @@ function reveal(M) {
   const G = M.G, C = caseOf(G), v = verdict(G, G.votes), c = personOf(G, G.c), ids = Object.keys(G.votes).filter((id) => G.votes[id].who), nm = (x) => personOf(G, x).name;
   G.ph = 'end'; G.right = v.right;
   const good = ids.filter((id) => G.votes[id].who === G.c && fits(G, G.votes[id].clue, G.c));
-  const lines = [[null, `みんなの答えが出た。\n${ids.map((id) => `${M.name(id)}：${nm(G.votes[id].who)}`).join('\n')}`], [null, `みんなで名指しするのは…${v.who ? `${nm(v.who)}！` : 'だれもいない。'}`]];
+  const said = ids.map((id) => `${M.name(id)}：${nm(G.votes[id].who)}`), pages = []; for (let i = 0; i < said.length; i += 3) pages.push([null, said.slice(i, i + 3).join('\n')]);
+  const lines = [[null, 'みんなの答えが出た。'], ...pages, [null, `みんなで名指しするのは…${v.who ? `${nm(v.who)}！` : 'だれもいない。'}`]];
   if (v.right) lines.push([null, `推理は、当たっていた！${good.length ? `\n決め手の証拠も合っていた人：${good.map((id) => M.name(id)).join('・')}` : ''}`]);
   else lines.push([null, `${v.who ? `${nm(v.who)}は、静かに首をふった。\n` : ''}…その時、後ろで、だれかが笑った。`], [c.name, C.wrong[c.id] || '…残念。見る目のない探偵さんたちだ。']);
   M.scene([...lines, ...truthLines(G)], () => M.boss({ strong: !v.right }));
@@ -146,12 +151,12 @@ MY_MODES.case = {
   },
   spots(M) {
     const G = M.G, P = M.place;
-    return [...caseOf(G).people.map((p) => ({ id: cardId(p.id), at: P.seats[p.at], name: p.name, room: p.at })), { id: TABLE, at: P.table, w: 1.6, name: '推理を始める', room: 'way' }];
+    return [...caseOf(G).people.map((p) => ({ id: cardId(p.id), at: P.seats[p.at], name: p.name, room: p.at })), { id: TABLE, at: P.table, w: 1.6, name: '集合のベル', room: 'way' }];
   },
   look(M, id, s) {
     if (s.id === TABLE) {
       const n = mine(M.G, id).length;
-      return { id: TABLE, title: '推理を始める', art: ['board', { place: M.st.key }], lines: ['全員が、自分の画面で犯人と決め手の証拠を選ぶ。一番多い答えに決まる。', n ? '（自分だけが気づける手がかりが、まだ残っていそうだ）' : '自分の手がかりは、もう全部見つけた。'], acts: [{ a: 'go', label: '推理を始める', main: 1 }] };
+      return { id: TABLE, title: '集合のベル', art: ['dev_bell', { place: M.st.key }], lines: ['鳴らすと、容疑者が集まり、推理が始まる。全員が、自分の画面で犯人と決め手の証拠を選ぶ。一番多い答えに決まる。', n ? '（自分だけが気づける手がかりが、まだ残っていそうだ）' : '自分の手がかりは、もう全部見つけた。'], acts: [{ a: 'go', label: '推理を始める', main: 1 }] };
     }
     if (s.id.startsWith('man:')) { const who = s.id.slice(4); return talkCard(M, id, who, q(personOf(M.G, who).hello)); }
     return lookSpot(M, id, s);
@@ -174,10 +179,11 @@ MY_MODES.case = {
   },
   force(M, id) { return M.G.ph === 'ask' ? ready(M, id) : M.G.ph === 'vote' ? voteCard(M, id) : null; },
   objs(M) {
-    const G = M.G, P = M.place;
-    return [...caseOf(G).people.map((p) => ({ id: cardId(p.id), s: `mysman:${p.id}`, x: P.seats[p.at][0], y: P.seats[p.at][1], d: 'down' })), { id: TABLE, s: 'mys_board', x: P.table[0], y: P.table[1] }];
+    const G = M.G, P = M.place, l = caseOf(G).people;
+    if (G.ph === 'vote' || G.ph === 'end') return l.map((p, i) => ({ id: cardId(p.id), s: `mysman:${p.id}`, x: P.start[0] + (i - (l.length - 1) / 2) * (l.length > 5 ? 1.15 : 1.4), y: P.start[1] - 1.25, d: 'down' })); // 集まった 容疑者
+    return [...caseOf(G).people.map((p) => ({ id: cardId(p.id), s: `mysman:${p.id}`, x: P.seats[p.at][0], y: P.seats[p.at][1], d: 'down' })), { id: TABLE, s: 'mys_dev_bell', x: P.table[0], y: P.table[1] }];
   },
-  block(M) { const P = M.place, at = ([x, y]) => [Math.floor(x), Math.floor(y - 0.01)]; return [...caseOf(M.G).people.map((p) => at(P.seats[p.at])), at(P.table)]; },
+  block(M) { if (M.G.ph === 'vote' || M.G.ph === 'end') return []; const P = M.place, at = ([x, y]) => [Math.floor(x), Math.floor(y - 0.01)]; return [...caseOf(M.G).people.map((p) => at(P.seats[p.at])), at(P.table)]; },
   hud(M, id) { const G = M.G, n = found(G, id).length; return { s: G.ph === 'look' ? `自分の手がかり　${n}／${n + mine(G, id).length}` : '推理の時間' }; },
   hint,
   tick(M, dt) {

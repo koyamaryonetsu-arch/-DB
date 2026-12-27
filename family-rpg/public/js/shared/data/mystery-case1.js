@@ -40,7 +40,7 @@ export const CASE1 = {
       pills: { name: '薬の小箱', art: 'pills', line: '主人が毎晩飲んでいた薬。飲み方を書いた紙が入っている。' },
       glass: { name: 'ガラス戸の棚', art: 'glasscase', line: '山で見つけた石の置物が並んでいる。棚にはかぎがかかっている。' },
       window: { name: '書斎の窓', art: 'window', line: '内側からかぎがかかっている。外は、のき下まで雪が積もっている。' },
-      door: { name: '書斎の戸', art: 'door', line: '内側にかんぬきのある、厚い戸だ。' },
+      door: { name: '書斎の戸', art: 'door1', line: '内側にかんぬきのある、厚い戸だ。' },
     } },
     hall: { name: '広間', spots: {
       diary: { name: '主人の日記', art: 'book', line: '山の天気と、客の好みが書いてある。まめな人だったようだ。' },

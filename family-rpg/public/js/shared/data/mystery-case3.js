@@ -55,7 +55,7 @@ export const CASE3 = {
     } },
     gate: { name: '楽屋口', spots: {
       guard: { name: '番人の日誌', art: 'notebook', line: '人の出入りが書いてある。『劇の間、外から入った者はなし』' },
-      word: { name: '座長室の戸', art: 'door', line: '小さなのぞき窓のある戸。合言葉を言わないと、座長は開けなかった。' },
+      word: { name: '座長室の戸', art: 'door1', line: '小さなのぞき窓のある戸。合言葉を言わないと、座長は開けなかった。' },
       care: { name: '救護室の記録', art: 'notebook', line: '劇場の者の、けがや病気の記録。' },
     } },
     stage: { name: '舞台のそで', spots: {

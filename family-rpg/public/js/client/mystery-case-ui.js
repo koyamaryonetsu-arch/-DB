@@ -9,8 +9,10 @@ export { MY_VIEWS, MY_UIS };
 const CSS = `
 .myc { width: 100%; display: grid; gap: 7px; } .myc h3 { margin: 2px 0 0; font-size: 0.95em; font-weight: bold; color: var(--accent); }
 .myc-ev { display: grid; gap: 5px; } .myc-ev button { font: inherit; color: #fff; text-align: left; padding: 6px 10px; min-height: 48px; border: 2px solid rgba(255, 255, 255, 0.25); border-radius: 8px; background: #14162e; line-height: 1.35; touch-action: manipulation; } .myc-ev small { display: block; color: #cdd0ee; font-size: 0.86em; }
-.myc-who { display: grid; gap: 6px; grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); } .myc-who button { font: inherit; color: #fff; padding: 4px; border: 2px solid rgba(255, 255, 255, 0.25); border-radius: 8px; background: #14162e; display: grid; justify-items: center; line-height: 1.25; touch-action: manipulation; } .myc-who canvas { width: 64px; height: 64px; border-radius: 6px; background: #20234a; } .myc-who small { color: #cdd0ee; font-size: 0.76em; }
-.myc button.on { border-color: var(--accent); background: #3a3664; } .myc .none { color: #aeb0cc; }`;
+.myc-who { display: grid; gap: 6px; grid-template-columns: repeat(auto-fill, minmax(6.4em, 1fr)); } .myc-who button { font: inherit; color: #fff; padding: 4px; border: 2px solid rgba(255, 255, 255, 0.25); border-radius: 8px; background: #14162e; display: grid; justify-items: center; line-height: 1.25; touch-action: manipulation; } .myc-who canvas { width: 64px; height: 64px; border-radius: 6px; background: #20234a; } .myc-who small { color: #cdd0ee; font-size: 0.76em; }
+.myc button.on { border-color: var(--accent); background: #3a3664; } .myc .none { color: #aeb0cc; } .myc.acc > div { display: grid; gap: 6px; align-content: start; min-width: 0; }
+.my-body:has(.myc.acc) { grid-template-columns: minmax(0, 1fr); } .my-body:has(.myc.acc) .my-look { display: none; }
+@media (orientation: landscape) { .myc.acc { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 14px; } }`;
 const css = () => { if (!document.getElementById('myc-css')) document.head.append(el('style', { id: 'myc-css', text: CSS })); };
 const stop = (fn) => (e) => { e.stopPropagation(); fn(); };
 function face(id) {
@@ -34,5 +36,5 @@ MY_UIS.accuse = (ui, h) => {
   const [box, ev] = evidence(h, ui.l, 'clue');
   const paint = () => { [...who.children].forEach((b, i) => { const on = m.who === ui.who[i].id; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); }); ev(); };
   h.go('この答えに決める', () => (m.who && (m.clue || !ui.l.length) ? { who: m.who, clue: m.clue || '' } : null)); paint();
-  return el('div', { class: 'myc' }, el('h3', { text: '犯人' }), who, el('h3', { text: '決め手の証拠' }), box);
+  return el('div', { class: 'myc acc' }, el('div', {}, el('h3', { text: '犯人' }), who), el('div', {}, el('h3', { text: '決め手の証拠' }), box));
 };

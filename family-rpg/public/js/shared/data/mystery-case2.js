@@ -77,7 +77,7 @@ export const CASE2 = {
       slip: { name: '酒場の伝票', art: 'paper', line: '注文を書いた伝票の束。' },
       ices: { name: '台所への注文票', art: 'orders', line: '船の中から台所へ届いた、注文の紙。' },
       basket: { name: '編み物のかご', art: 'basket', line: 'オルガの編み物のかご。あめ玉も入っている。' },
-      punch: { name: '図書室の入口', art: 'door', line: '戸が開くと、機械が紙に時刻を打つ。' },
+      punch: { name: '図書室の入口', art: 'door1', line: '戸が開くと、機械が紙に時刻を打つ。' },
       warm: { name: '湯たんぽ係のメモ', art: 'notebook', line: '客室を回る係のメモが置いてある。' },
     } },
     hold: { name: '船倉と機関室', spots: {
