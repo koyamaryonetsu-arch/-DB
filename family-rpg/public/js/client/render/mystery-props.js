@@ -4,6 +4,8 @@
 import { brush, mark, M, TAU, LINE, MARK_COL, mixC, alpha } from './mystery-kit.js';
 import { ROOM } from './mystery-props2.js';
 import { PLACE } from './mystery-props3.js';
+import { CASE } from './mystery-props4.js';
+import { CASE2 } from './mystery-props5.js';
 
 const { gold: GOLD, brass: BRASS, iron: IRON, stone: STONE, wood: WOOD, dark: DARK, paper: PAPER, silver: SILVER, glass: GLASS, night: NIGHT, black: BLACK } = M;
 const done = (st) => st === 'done' || st === 'open';
@@ -64,7 +66,7 @@ const LAY = {
 };
 
 // ───── 名前 → 絵 ─────
-const ALL = { ...ROOM, ...PLACE, ...DOORS, ...FLOAT, ...Object.fromEntries(Object.entries(DEV).map(([k, v]) => [`dev_${k}`, v])), ...Object.fromEntries(Object.entries(LAY).map(([k, v]) => [`l_${k}`, v])) };
+const ALL = { ...DOORS, ...ROOM, ...PLACE, ...CASE, ...CASE2, ...FLOAT, ...Object.fromEntries(Object.entries(DEV).map(([k, v]) => [`dev_${k}`, v])), ...Object.fromEntries(Object.entries(LAY).map(([k, v]) => [`l_${k}`, v])) };
 export const addMysProps = (o) => Object.assign(ALL, o);
 export const mysSpec = (name) => (Object.hasOwn(ALL, name) ? ALL[name] : null);
 export const mysNames = () => Object.keys(ALL);

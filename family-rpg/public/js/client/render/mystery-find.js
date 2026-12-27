@@ -37,11 +37,22 @@ const alias = {}; // 証拠の 名前 → 部屋の物の 名前（ちがう 時
 export const addFindAlias = (o) => Object.assign(alias, o);
 const nameOf = (n) => { const s = String(n || '').replace(/^mys_/, ''); return alias[s] || s; };
 export const isFind = (name) => !!mysSpec(nameOf(name));
+// 外に ある 物の うしろ（[空の 上, 空の 下], 遠くの かげ, 地面 [おく, 手前], 月か 日の 色）
+const SKY = { c1: [['#5c78a8', '#c4d4e8'], '#7c98b8', ['#dce8f4', '#ffffff'], '#ffffff'], c2: [['#1c2c5c', '#6c84b0'], '#24406c', ['#80522f', '#b8804c'], '#fff4c8'], c3: [['#1c2448', '#5c4c78'], '#241c38', ['#4c3c48', '#6c5860'], '#fff4c8'], c4: [['#7c94a4', '#d4dcd8'], '#6c8490', ['#5c7c64', '#8ca884'], '#fffbe0'], c5: [['#1c1840', '#5c4488'], '#241c44', ['#2c4838', '#4c7050'], '#fff0c0'] };
+const OUT = new Set(['boat', 'rail', 'soil', 'grave', 'cave', 'flowers', 'arbor', 'coach', 'telescope', 'lens', 'wall']);
+function outside(c, w, h, pl, seed) {
+  const [sky, far, gr, sun] = SKY[pl] || SKY.c4, u = w / 100, hz = h * 0.62, r = rnd(seed); let q = c.createLinearGradient(0, 0, 0, hz); q.addColorStop(0, sky[0]); q.addColorStop(1, sky[1]); c.fillStyle = q; c.fillRect(0, 0, w, hz + 1);
+  const g = brush(c, true); g.glow(w * 0.8, h * 0.18, w * 0.2, sun, 0.5); c.fillStyle = sun; c.beginPath(); c.arc(w * 0.8, h * 0.18, w * 0.045, 0, 7); c.fill(); if (pl !== 'c4' && pl !== 'c1') for (let i = 0; i < 26; i++) g.spark(r() * w, r() * hz * 0.7, (0.5 + r()) * u, '#ffffff', 0.7);
+  c.fillStyle = far; if (pl === 'c2') { c.fillRect(0, hz * 0.8, w, hz * 0.22); c.strokeStyle = 'rgba(200,225,255,0.4)'; c.lineWidth = 0.4 * u; for (let i = 0; i < 16; i++) { const a = r() * w, b = hz * (0.82 + r() * 0.14); c.beginPath(); c.moveTo(a, b); c.lineTo(a + 7 * u, b); c.stroke(); } } else { c.beginPath(); c.moveTo(0, hz + 2); for (let i = 0; i <= 20; i++) c.lineTo(i * 5 * u, hz - (4 + Math.abs(Math.sin(i * 1.3 + seed)) * (pl === 'c1' ? 16 : 9)) * u); c.lineTo(w, hz + 2); c.fill(); }
+  if (pl === 'c4') for (const k of [0.8, 0.94]) { q = c.createLinearGradient(0, hz * (k - 0.1), 0, hz * (k + 0.1)); q.addColorStop(0, 'rgba(236,242,242,0)'); q.addColorStop(0.5, 'rgba(236,242,242,0.6)'); q.addColorStop(1, 'rgba(236,242,242,0)'); c.fillStyle = q; c.fillRect(0, hz * (k - 0.1), w, hz * 0.2); }
+  q = c.createLinearGradient(0, hz, 0, h); q.addColorStop(0, gr[0]); q.addColorStop(1, gr[1]); c.fillStyle = q; c.fillRect(0, hz, w, h - hz); c.fillStyle = 'rgba(16,10,30,0.3)'; c.fillRect(0, hz - 0.3 * u, w, 0.7 * u);
+  if (pl === 'c2') { c.strokeStyle = 'rgba(50,24,10,0.5)'; c.lineWidth = 0.4 * u; for (let i = -14; i <= 14; i++) { c.beginPath(); c.moveTo(w / 2 + i * 6 * u, hz); c.lineTo(w / 2 + i * 14 * u, h); c.stroke(); } } else for (let i = 0; i < 46; i++) { const a = r() * w, b = hz + 2 * u + r() * (h - hz), k = 0.6 + (b - hz) / h; c.strokeStyle = pl === 'c1' ? 'rgba(130,160,200,0.35)' : alpha(gr[i % 2], 0.9); c.lineWidth = 0.5 * u * k; c.beginPath(); c.moveTo(a, b); c.lineTo(a + (pl === 'c1' ? 4 : 1) * u * k, b - (pl === 'c1' ? 0 : 3) * u * k); c.stroke(); }
+}
 const cache = new Map();
 const SMALL = new Set(); // 小さな 物は 台（丸い 机の 上）に のせて うつす
 export const addSmall = (l) => { for (const n of l) SMALL.add(n); };
 addSmall(['paper', 'box', 'bucket']);
-const WALL = new Set(['window', 'painting', 'porthole', 'relief', 'mark']); // 壁に かかっている 物
+const WALL = new Set(['window', 'painting', 'porthole', 'relief', 'mark', 'look', 'vent', 'plan', 'poster', 'portrait', 'bell', 'bellpull', 'lamp', 'snow', 'planks']); // 壁に かかっている 物
 export const addWall = (l) => { for (const n of l) WALL.add(n); };
 export function drawFind(ctx, name, st, r, ms = 0) {
   const s0 = st || {}, n = nameOf(name), spec = mysSpec(n) || mysSpec('look'), s = s0.st ?? (s0.done ? 'done' : s0.open ? 'open' : ''), pl = P[s0.place] ? s0.place : 'e1';
@@ -49,14 +60,15 @@ export function drawFind(ctx, name, st, r, ms = 0) {
   let e = cache.get(key); if (!e) { if (cache.size > 5) cache.delete(cache.keys().next().value); e = { bg: null, fr: [] }; cache.set(key, e); }
   const mk = (w, h, fn) => { const c = document.createElement('canvas'); c.width = w; c.height = h; fn(c.getContext('2d')); return c; }, p = P[pl], lay = mysLays(`mys_${n}`), small = SMALL.has(n), hang = WALL.has(n);
   e.bg ||= mk(W, H, (c) => {
-    mysScene(c, W, H, pl, n.length * 7 + 3);
+    if (OUT.has(n)) outside(c, W, H, pl, n.length * 7 + 3); else mysScene(c, W, H, pl, n.length * 7 + 3);
     let q = c.createRadialGradient(W * 0.46, H * 0.4, 0, W * 0.46, H * 0.4, W * 0.62); q.addColorStop(0, alpha(p.light, 0.42)); q.addColorStop(0.5, alpha(p.light, 0.12)); q.addColorStop(1, alpha(p.light, 0)); c.fillStyle = q; c.fillRect(0, 0, W, H);
     if (small) { const g = brush(c, true), u = W / 60; c.save(); c.translate(W / 2, H * 0.97); c.scale(u, u); g.E(0, -7, 27, 8.6, M.dark); g.E(0, -9, 27, 8.6, ['#b07848', '#84502c', '#573018']); g.E(0, -9.4, 20, 5.8, [mixC(p.wall[1], '#ffffff', 0.35), p.wall[1], p.wall[0]], { lw: 0.6 }); g.E(0, -9.4, 18.6, 5.2, null, { line: p.ln, lw: 0.7 }); c.restore(); }
   });
   e.fr[f] ||= mk(W, H, (c) => {
     c.drawImage(e.bg, 0, 0); const [w, h, N, draw] = spec, z = small ? 0.52 : hang ? 0.6 : 0.84, u = Math.min((W * 0.86) / w, (H * z) / h), g = brush(c, true); c.save();
     if (lay) { c.translate(W / 2, H * 0.52); c.fillStyle = 'rgba(8,4,16,0.5)'; c.beginPath(); c.ellipse(0, h * u * 0.44, w * u * 0.52, h * u * 0.1, 0, 0, 7); c.fill(); } else c.translate(W / 2, H * (small ? 0.83 : hang ? 0.64 : 0.93));
-    c.scale(u, u); draw(g, s, f / N); c.restore();
+    if (spec[4] === 'on') { const v = Math.min(W / 24, H / 19, (H * 0.91) / (h - 11)); c.translate(0, v * 8.6); c.scale(v, v); } else c.scale(u, u); // 小さな 机の 上の 物は 近くから
+    draw(g, s, f / N); c.restore();
     const q = c.createRadialGradient(W / 2, H * 0.46, H * 0.46, W / 2, H * 0.5, W * 0.7); q.addColorStop(0, 'rgba(10,4,20,0)'); q.addColorStop(1, 'rgba(10,4,20,0.62)'); c.fillStyle = q; c.fillRect(0, 0, W, H);
   });
   ctx.drawImage(e.fr[f], r.x, r.y, r.w, r.h);
