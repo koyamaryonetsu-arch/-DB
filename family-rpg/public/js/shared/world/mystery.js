@@ -80,7 +80,7 @@ const GAME = {
     seats(M, true);
   },
   join(world, run, s) { if (run.st) enter(world, run, s); },
-  owed: (world, run) => (run.st.ph === 'won' ? { ms: world.now() - run.t0 } : null),
+  owed: (world, run) => (run.st.ph === 'won' || run.st.outro ? { ms: world.now() - run.t0 } : null),
   stop(world, run) { if (run.st) for (const s of fdInside(world, run)) world.send(s, { t: 'my', k: 'end' }); },
   maps: (run) => [0, 1].map((slot) => myMap(placeOf(run.game, run.star), slot)), // family-dungeon.js の roomsOf
 };
@@ -143,7 +143,11 @@ const PH = {
     const P = M.place; M.sess().forEach((s, i) => M.put(s.charId, P.boss[0] + SEATS[i % 5][0], P.boss[1] + SEATS[i % 5][1]));
     healAll(M.world, M.sess()); M.say('みんな元気になった！　もう一度、いどもう！', 3200); M.st.ph = 'ready'; M.st.t = -1500;
   },
-  won(M) { if (busy(M) && M.st.t < 15000) return; endFd(M.world, M.run); },
+  won(M) {
+    const st = M.st; if (busy(M) && st.t < 15000) return;
+    if (MY_MODES[M.mode].outro && !st.outro) { st.outro = 1; M.scene(MY_MODES[M.mode].outro(M), () => { st.ph = 'won'; st.t = 0; }); return; } // 勝った あとの 短い 話
+    endFd(M.world, M.run);
+  },
 };
 
 // ───── 地図の 場面（qv-scenes.js）─────

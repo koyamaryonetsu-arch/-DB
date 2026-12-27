@@ -134,8 +134,8 @@ MY_MODES.escape = {
     const c = G.clues.find((x) => x.spot === s.id);
     if (!c) return { lines: [s.line] };
     if (c.own !== id && !c.seen.includes(id)) return G.gates[c.gate].open ? { lines: ['もう、気になる所はない。'] } : { lines: FOG, fog: 1 };
-    if (!c.seen.includes(id)) { c.seen.push(id); M.sfx(`quest@${''}`); }
-    return clueCard(G, c);
+    const fresh = !c.seen.includes(id); if (fresh) c.seen.push(id);
+    return { ...clueCard(G, c), ...(fresh ? { fresh: 1 } : {}) };
   },
   act(M, id, a, v, cid) {
     const g = cid.startsWith('dev:') && M.place.gates.find((x) => devId(x.id) === cid), q = g && M.G.gates[g.id];
