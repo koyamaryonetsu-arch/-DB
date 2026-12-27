@@ -23,6 +23,7 @@ import { OVER_CSS, SideOver } from './famact-over.js';
 import { SideButtons, BTN_CSS, clearY, nameAlpha } from './famact-buttons.js';
 
 const cl = (v, a = 0, b = 1) => (v < a ? a : v > b ? b : v);
+const roofAt = (L, x, y) => solidAt(L, x - 0.3, y - 1.45) || solidAt(L, x + 0.3, y - 1.45); // 頭が 天井に つかえる
 const FAR = 16, SAFE_MS = 1300, FLOAT_MS = 850, LAST_SLOW = 1050; // LAST_SLOW … 最後の 1人が たおれた 所を ゆっくり 見せる 時間
 const CSS = `
 #famact{position:absolute;inset:0;pointer-events:none;overflow:hidden}
@@ -238,7 +239,7 @@ export class SideGame {
     o.hp = r[7]; o.down = r[10] ? now - r[10] : 0; o.on = r[9];
     const t = n + r[8], last = o.buf[o.buf.length - 1];
     if (last && t <= last.t) return;
-    o.buf.push({ t, x: r[1], y: r[2], vx: r[3], vy: r[4], f: r[5], a: r[6] }); if (o.buf.length > 12) o.buf.shift();
+    o.buf.push({ t, x: r[1], y: r[2], vx: r[3], vy: r[4], f: r[5], a: r[6], on: r[9] }); o.now = r[6]; if (o.buf.length > 12) o.buf.shift();
     if (r[6] < 2 && !r[9] && r[7]) { o.gx = r[1]; o.gy = r[2]; }
     const lag = this.srv() - t; o.lag = lag > o.lag ? lag : o.lag * 0.985 + lag * 0.015;
   }
@@ -358,8 +359,19 @@ export class SideGame {
     for (const q of s.L.springs) if (Math.abs(q.x0 - s.b.x) < 9) out.push({ id: q.id, x0: q.x0 + 0.1, x1: q.x1 - 0.1, y: q.y, dx: 0, dy: 0, step: 0.4, boost: SPRING_V });
     this.walls = [];
     for (const r of s.L.rocks) { const q = s.rocks.get(r.id), at = rockAt(r, q, t), mx = dt * 0.0055; q.xx = q.xx === undefined || Math.abs(at.x - q.xx) > 3 ? at.x : q.xx + cl(at.x - q.xx, -mx, mx); q.y = at.y; q.in = at.in; if (at.in >= 1) out.push({ id: `k${r.id}`, x0: r.tx - 0.05, x1: r.tx + ROCK.w + 0.05, y: r.y, dx: 0, dy: 0, step: 0.34 }); else this.walls.push({ id: r.id, x0: q.xx, x1: q.xx + ROCK.w, y0: at.y - ROCK.h, y1: at.y }); }
-    for (const o of s.ps.values()) { if (o === s.my || o.down || o.away || !o.buf.length) continue; const y = o.y - 1.42, on = s.b.on === `p${o.i}`; if (on || o.act === 0 || o.act === 4) out.push({ id: `p${o.i}`, x0: o.x - 0.42, x1: o.x + 0.42, y, dx: on ? o.x - (o.px ?? o.x) : 0, dy: y - (o.py ?? y) }); o.px = o.x; o.py = y; }
+    for (const o of s.ps.values()) {
+      if (o === s.my || !o.buf.length) continue;
+      const y = o.y - 1.42, dx = o.x - (o.px ?? o.x), dy = y - (o.py ?? y), on = s.b.on === `p${o.i}`; o.px = o.x; o.py = y;
+      if (o.down || o.away || Math.abs(dx) > 1 || Math.abs(dy) > 1 || this.onMe(o)) continue; // 向こうへ とんだ 人からは おりる
+      if (on ? o.act !== 5 && o.act !== 6 && !roofAt(s.L, s.b.x, y) : (o.act === 0 || o.act === 4) && (o.now === 0 || o.now === 4)) out.push({ id: `p${o.i}`, x0: o.x - 0.42, x1: o.x + 0.42, y, dx: on ? dx : 0, dy });
+    }
     return out;
+  }
+  // その 人の 足もとを たどると、自分に もどる?（自分の 肩の 上の 人には 乗れない。乗り合うと、おたがいの 頭まで 持ち上げ合って、どこまでも 上がって しまう）
+  //   絵は 少し 前の 所なので、いま 乗って いる 物と、絵の 時こくから 後に 乗って いた 物の、両方を 見る
+  onMe(o, d = 0) {
+    const s = this.st, me = `p${s.me}`, l = [o.on, ...o.buf.filter((q) => q.t > o.at - 120).map((q) => q.on)].filter((v) => typeof v === 'string' && v[0] === 'p');
+    return l.includes(me) || (d < 4 && l.some((v) => { const q = s.ps.get(+v.slice(1)); return q && q !== o && q !== s.my && this.onMe(q, d + 1); }));
   }
   mine(dt, now, t, inp) {
     const s = this.st, b = s.b, n = Math.max(1, Math.ceil(dt / 17)), h = dt / n / 1000, stop = { ...this.stance(inp, now) };
@@ -625,7 +637,7 @@ export class SideGame {
       const mv = o.on && s.L.moves.find((k) => k.id === o.on); if (mv) { const p1 = moverAt(mv, t), p0 = moverAt(mv, Math.max(t - 1500, q)); x += p1.x - p0.x; y += p1.y - p0.y; } // 動く 床の 上の 人は、床と いっしょに
       if (o.ready && Math.hypot(x - o.x, y - o.y) < 4) { const k = 1 - Math.exp(-dt / 45); x = o.x + (x - o.x) * k; y = o.y + (y - o.y) * k; } // 小さな がたつきを ならす
       const lift = o.on && s.lifts.get(o.on); if (lift?.yy !== undefined && Math.abs(y - lift.yy) < 3) y = lift.yy; // 乗る 床の 上の 人は、床に ぴったり
-      o.vx = (x - o.x) / Math.max(1, dt) * 1000; o.x = x; o.y = y; o.ready = true; o.face = b.f; o.act = b.a;
+      o.vx = (x - o.x) / Math.max(1, dt) * 1000; o.x = x; o.y = y; o.ready = true; o.face = b.f; o.act = b.a; o.at = q;
       if (o.act === 1 || o.act === 7) o.dist += Math.min(8, Math.abs(o.vx)) * dt / 1000;
       o.vy = b.vy;
     }
