@@ -25,7 +25,7 @@ export function qualityOf(b, t, x, y, { long = 0, combo = 0, skill = false } = {
 //   長い 打ち合いは だんだん 速く なる（いつまでも 終わらない 試合に しない）
 //   c … { fast 球の 速さ, wind [横, 前], boss: ボス戦か, id 新しい 球の 番号, n 何回目の 打ち合い }。乱数は つかわない（どの 画面でも 同じ 球）
 export function shotOf(h, c) {
-  const S = sgn(h.team), ax = cl(h.ax || 0, -1, 1), ay = cl(h.ay || 0, -1, 1), t0 = Math.round(h.t), from = [r2(h.x), r2(h.y), 1], q = h.kind === 'skill' ? 'just' : h.q, N = c.n || 0, sp = (c.fast || 1) * (1 + Math.min(0.2, N * 0.01) + cl((N - 16) * 0.02, 0, 0.5)), least = 900 - cl((N - 16) * 12, 0, 240), f = h.kind === 'skill' ? h.form : '';
+  const S = sgn(h.team), ax = cl(h.ax || 0, -1, 1), ay = cl(h.ay || 0, -1, 1), t0 = Math.round(h.t), from = [r2(h.x), r2(h.y), 1], q = h.kind === 'skill' ? 'just' : h.q, N = c.n || 0, sp = (c.fast || 1) * (1 + Math.min(0.2, N * 0.01) + cl((N - 16) * 0.02, 0, 0.5) + cl((N - 40) * 0.02, 0, 0.6)), least = 900 - cl((N - 16) * 12, 0, 240) - cl((N - 40) * 6, 0, 200), f = h.kind === 'skill' ? h.form : '';
   const mk = ({ d, ...o }) => ({ id: c.id, by: h.i, side: 1 - h.team, t0, t1: t0 + Math.round(cl(d, least, 1900)), from, curve: 0, pow: { just: 2, good: 1, weak: 0 }[q], kind: q === 'weak' ? 'weak' : h.kind, n: c.n || 0, ...(f ? { form: f, pow: 3 } : {}), ...o, to: o.to.map(r2), h: r2(o.h) });
   if (c.boss) { // ボスへ: 方向で 右・左を ねらう。落ちずに 体へ とどく
     const to = [ax * 3.9, BOSS_Y];
