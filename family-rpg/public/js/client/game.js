@@ -27,6 +27,7 @@ import { showServerDown } from './ui/syncui.js';
 import { toast, confirmBox, el } from './ui/dom.js';
 import { pracTag } from './ui/prac-tag.js'; // 家族ダンジョンの 練習中の 札
 import { fdPrizeMsg } from './fd-prize.js'; // 家族ダンジョンの ごほうび（自分の 分だけ）
+import { MysteryView } from './mystery.js';
 import { FdKitWindow } from './fd-kit.js'; // 家族ダンジョンの 出発の 前に 選ぶ 職業と 装備
 import { fdInvite } from './fd-invite.js'; // 家族ダンジョンの 鐘の 窓
 import { warpAsk, warpAskEnd } from './warp-ask.js'; // 「一緒に行く？」の 窓
@@ -76,6 +77,7 @@ export class Game {
     this.side = new SideGame(this);
     this.race = new RaceGame(this);
     this.fdKit = new FdKitWindow(this);
+    this.myst = new MysteryView(this); // 謎解きの扉（client/mystery.js）
     this.hud = new Hud(this);
     // 昼・夜の 時計と 大鳥フウラ（sky.js）
     this.sky = new SkyClient(this);
@@ -262,6 +264,7 @@ export class Game {
     if (inField && this.side.frame(dt)) return; // 家族ダンジョン 2つ目: 横から見る 冒険（client/famact.js）
     if (!inField && this.race.el) this.race.close();
     if (inField && this.race.frame(dt)) return; // 3つ目: レース（client/race.js）
+    this.myst.frame();
     if (inField) {
       const canMove = !this.busy && !this.menuOpen && !this.input.busy;
       this.watchStuck(dt, canMove);
@@ -364,6 +367,8 @@ export class Game {
     if (this.state !== 'field' || this.busy || this.menuOpen) return;
     if (a === 'a') this.field.interact();
     else if (a === 'b' || a === 'menu') this.openMenu();
+    else if (this.myst.on && (a === 'map' || a === 'quick')) this.myst.book();
+    else if (this.myst.on && a === 'chat') this.myst.openTell();
     else if (a === 'map') openWorldMap(this);
     else if (a === 'chat') this.hud.chatInput();
     else if (a === 'fly') this.sky.toggle();
@@ -447,6 +452,7 @@ export class Game {
     clearBack15(this.field);
     this.hud.show(false);
     document.getElementById('ui').innerHTML = '';
+    this.myst.reset();
     this.me = null;
     this.keepAwake(false);
   }
@@ -558,6 +564,7 @@ export class Game {
       case 'fa':
         this.side.onMsg(m);
         break;
+      case 'my': this.myst.onMsg(m); break;
       case 'rc':
         this.race.onMsg(m);
         break;
@@ -683,7 +690,7 @@ export class Game {
         }
         break;
       case 'chat':
-        this.hud.addChat(m.from, m.text, m.stamp);
+        this.hud.addChat(m.from, m.text, m.stamp); this.myst.onChat(m.from, m.stamp ? `「${m.stamp}」` : m.text);
         if (this.state === 'field') this.field.bubble(m.sid === this.sid ? this.sid : m.sid, m.stamp || m.text);
         this.audio.sfx('stamp');
         break;

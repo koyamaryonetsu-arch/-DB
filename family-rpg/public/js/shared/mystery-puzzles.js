@@ -361,7 +361,7 @@ TYPES.kana = {
     const w = one(r, L), cs = [...w].map((c, i) => { const [q, a] = one(r, RIDDLES[c]); return { i, q, a, c }; }), words = [...range(len, 1).map((x) => `${x}番`), '頭の文字', '分からない'];
     return {
       ans: w, ui: { k: 'kana', n: len }, say: ['ひらがなの錠だ。', `「${len}つの答えの、頭の文字を順に並べよ」`],
-      clues: cs.map(({ i, q, a, c }) => ({ lines: [`なぞなぞの札だ。「${i + 1}番」とある。`, `「${q}。これは何？（${a.length}文字）」`], words: [...words, a], d: { i, c } })),
+      clues: cs.map(({ i, q, a, c }) => ({ lines: [`なぞなぞの札だ。「${i + 1}番」とある。`, `「${q}。これは何？（${a.length}文字）」`], words, d: { i, c } })),
       hints: ['なぞなぞの答えの、最初の1文字だけを使う。札の番号が、並ぶ順番。', `${cs[0].i + 1}番の答えは「${cs[0].a}」。`, `答えは「${w}」。`],
     };
   }),
