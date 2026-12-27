@@ -233,7 +233,7 @@ const jailUn = (g, S) => { for (const [x, y, r, p] of [[-54, -10, 30, 0], [0, -7
 const jailFx = (g, S) => { const y = -8 - S.breath * 3 + S.wind * 5 + S.down * 26; g.ell(0, -112 + y, 34, 38, '#6ac0ff', 0.13 + S.sway * 0.04 + S.wind * 0.12, true); g.ell(78 + S.sway * 3, -66 + y, 30, 30, '#a0dcff', 0.2 + S.sway2 * 0.04, true); for (const [x, q, r, p] of [[-66, -6, 26, 0.2], [-22, -3, 30, 0.5], [26, -4, 30, 0.8], [68, -7, 26, 0]]) g.ell(x + Math.sin((S.t + p) * TAU) * 4, q, r, r * 0.34, '#c4d4ec', 0.62, true); if (S.hit) g.line(curve([[-60, -200], [-118, -150], [-128, -70]], 8), '#d0ecff', 0.7 * S.hit, 5); };
 
 export const MYS_GUARD = {
-  mys_g1: boss([100, 112], 1.34, 'swing', [28, 22], lockButler, butlerFx),
+  mys_g1: boss([100, 112], 1.34, 'swing', [36, 22], lockButler, butlerFx),
   mys_g2: boss([112, 112], 1.3, 'swing', [24, 16], diver, diverFx),
   mys_g3: boss([116, 112], 1.28, 'cast', [24, 16], clockOwl, owlFx),
   mys_g4: boss([112, 112], 1.3, 'swing', [20, 14], coffin, coffinFx),
