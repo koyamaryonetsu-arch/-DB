@@ -1,0 +1,114 @@
+// 謎解きの扉（土台と 脱出ゲーム）: 自分だけの 事が ほかの 人へ 出ない・どの くじでも 解ける・切れる／抜ける／入る／入れ直しで 止まらない・記録は 小さく
+//   大きい 確かめは 道具で: tools/sim-escape.mjs（★×人数×くじ）・sim-mystery.mjs（謎ごと）・sim-mystery-boss.mjs（ボス戦）・check-mystery-map.mjs（地図）
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { FD_LIST, FD_LOBBY, fdOf, isFdRunMap, clearedOf, bestOf } from '../public/js/shared/data/family-dungeon.js';
+import { startFdRun, joinFdRun, leaveFd, fdRunOf } from '../public/js/shared/world/family-dungeon.js';
+import { realData } from '../public/js/shared/world/level-cap.js';
+import { STALL, myKit } from '../public/js/shared/world/mystery.js';
+import { FOG } from '../public/js/shared/world/mystery-escape.js';
+import { TYPES, WINDOW_TYPES } from '../public/js/shared/mystery-puzzles.js';
+import { MY_PLACES } from '../public/js/shared/maps/mystery-maps.js';
+import { MONSTERS } from '../public/js/shared/data/monsters.js';
+import { tryOne, rngOf } from '../tools/sim-escape.mjs';
+import { checkPlace } from '../tools/check-mystery-map.mjs';
+import { compareChar } from '../tools/save-compat.mjs';
+import { fixedWorld } from './c9a-play.js';
+import { answers } from './qb-helpers.js';
+import { Bot } from './helpers.js';
+import { crew, extra } from './famdun-play.js';
+import { begin, tick, look, spotOf, findAll, solveGate, solveAll, finish } from './mystery-play.js';
+
+const clone = (o) => JSON.parse(JSON.stringify(o)), KEYS = Object.keys(MY_PLACES).filter((k) => k[0] === 'e');
+const my = (b, k, from = 0) => b.msgs.slice(from).filter((m) => m.t === 'my' && (!k || m.k === k));
+const last = (b, k) => my(b, k).pop();
+
+test('謎 16種: どの ★でも 手がかりだけから 答えが 1つに 決まり、手がかりは 1枚も むだが ない', () => {
+  assert.ok(Object.keys(TYPES).length >= 12);
+  for (const [k, T] of Object.entries(TYPES)) for (let star = 1; star <= 5; star++) for (let i = 0; i < 6; i++) {
+    const p = T.make(rngOf(i * 97 + star), star, k === 'path' ? { w: 4, h: 4 } : { n: 6 }), ds = p.clues.map((c) => c.d), t = `${k} ★${star} ${i}`;
+    const v = T.solve(p.ui, ds, p.pub); assert.equal(v.length, 1, t); if (!T.floor) assert.ok(T.check(p, v[0]), t);
+    for (let j = 0; j < ds.length; j++) assert.notEqual(T.solve(p.ui, ds.filter((_, q) => q !== j), p.pub).length, 1, `${t}: ${j}枚目が なくても 解ける`);
+    assert.ok(p.clues.length >= 2 && p.hints.length === 3, t); if (!T.floor) for (const bad of [null, undefined, [], '', {}, 'x', [99], -1, [[1]]]) assert.ok(!T.check(p, bad), `${t}: へんな 答え`);
+  }
+});
+test('くじ: ★×人数で、手がかりは 入れる 部屋に あり、2人 いじょうに 分かれ、抜けても 入っても 全部 気づける', () => { for (const star of [1, 2, 3, 4, 5]) for (const n of [1, 2, 3, 5]) for (let i = 0; i < 4; i++) assert.deepEqual(tryOne(star, n, 900 + i).bad, []); });
+test('地図: 5つとも、どの 物・台・扉の 前にも 立てる', () => { assert.equal(KEYS.length, 5); for (const k of KEYS) assert.deepEqual(checkPlace(k), [], k); });
+
+test('自分が 調べた 事は、ほかの 人の 通信に 1文字も 出ない。答え・気づく 人・ヒントは だれにも 送らない', async () => {
+  const { world, bots, run, P } = await begin(21, 3), G = run.st.G, sent = bots.map(() => []);
+  for (const [c, b, card] of findAll(world, bots, run, P, P.flow[0])) {
+    const text = G.gates[c.gate].p.clues[c.i], q = JSON.stringify(text.lines); assert.deepEqual(card.lines, text.lines); assert.equal(card.mark, G.gates[c.gate].mark);
+    await tick(world, bots, 3); b.send({ t: 'my', k: 'book', v: 1 }); await tick(world, bots, 3);
+    bots.forEach((o) => { const mine = JSON.stringify(o.msgs); if (o !== b) { assert.ok(!mine.includes(q), `${o.name} に ${q}`); if (text.view) assert.ok(!mine.includes(JSON.stringify(text.view)), '図'); assert.ok(!my(o, 'note').some((m) => m.note.id === c.id)); } });
+    assert.ok(my(b, 'note').some((m) => m.note.id === c.id), '自分の 手帳には 残る');
+    // ほかの 人が 同じ 物を 見ると「自分には 分からない」
+    const o = bots.find((x) => x !== b), s = spotOf(P, c.spot), f = look(world, o, s.at, s.wall); assert.deepEqual(f.lines, FOG); assert.equal(f.fog, 1); assert.equal(f.mark, undefined);
+  }
+  for (const g of P.gates) { const c = P.flow[0].includes(g.id) && !TYPES[G.gates[g.id].type].floor ? look(world, bots[2], g.dev) : null; if (c) assert.ok(c.ui && !('ans' in c) && !('hints' in c) && !('d' in c)); }
+  for (const b of bots) { const all = JSON.stringify(b.msgs); sent.push(all.length); for (const q of Object.values(G.gates)) { for (const h of q.p.hints) assert.ok(!all.includes(h), 'ヒント'); assert.ok(!all.includes('"ans"') && !all.includes('"own"') && !all.includes('"clues"')); } }
+});
+test('画面の 印: 調べて いる 人の 頭の 上に 虫めがね だけ（何を 見て いるかは 出ない）。窓を 閉じると 消える', async () => {
+  const { sceneSnap } = await import('../public/js/shared/world/qv-scenes.js'), { world, bots, run, P } = await begin(22, 2), s = P.spots.find((q) => q.room === 'hall');
+  look(world, bots[0], s.at, s.wall); await tick(world, bots, 2);
+  const see = () => (sceneSnap(world, bots[1].s)?.o || []).filter((o) => o[1] === 'mys_look').map((o) => o[7]);
+  assert.deepEqual(see(), [bots[0].s.id]); bots[0].send({ t: 'my', k: 'shut' }); await tick(world, bots, 2); assert.deepEqual(see(), []); assert.ok(run);
+});
+
+test('2人で 始めから 終わりまで: 台は だれでも 試せる・まちがえると みんな 少し 待つ・ボス戦・★と タイムが 脱出だけに 付く・宝箱', async () => {
+  const { world, bots, run, P } = await begin(23, 2), G = run.st.G, id = P.flow[0].find((q) => !TYPES[G.gates[q].type].floor) || P.flow[1][0], g = P.gates.find((q) => q.id === id), c = look(world, bots[0], g.dev);
+  if (P.flow[0].includes(id)) { bots[0].send({ t: 'my', k: 'act', id: c.id, a: 'try', v: null }); assert.ok(last(bots[0], 'card').card.ui.wait > 0); const d = look(world, bots[1], g.dev); assert.ok(d.ui.wait > 0, 'みんな 待つ'); await tick(world, bots, 120); }
+  await solveAll(world, bots, run, P); assert.ok(await finish(world, bots, run)); assert.equal(run.hall.people.length, 2);
+  for (const b of bots) { assert.equal(clearedOf(b.s.char, fdOf('escape')), 1); assert.equal(clearedOf(b.s.char, fdOf('case')), 0); assert.ok(bestOf(b.s.char, fdOf('escape'), 1) > 0); }
+  await tick(world, bots, 300); const q = { ...realData(world.data).characters[bots[0].s.charId], dungeonFrom: 0 }; assert.ok(!JSON.stringify(q).includes('mys_') && !JSON.stringify(q).includes('my_e'), 'セーブに 残るのは ★と タイムだけ');
+});
+test('ボス戦に 負けたら: 謎は そのまま、みんな 全快で もう 一度。勝った 後に 帰っても 宝箱の 分は もらえる', async () => {
+  const { world, bots, run } = await begin(24, 2), M = myKit(world, run); M.boss(); await tick(world, bots, 60); assert.equal(run.st.ph, 'fight');
+  for (const c of world.battles.values()) for (const a of c.battle.allies) { a.maxHp = a.hp = 1; } for (const c of world.battles.values()) for (const e of c.battle.enemies) { e.atk = 1e6; e.mag = 1e6; }
+  for (let i = 0; i < 200 && run.st.fightNo < 2; i++) await tick(world, bots, 20);
+  assert.equal(run.st.fightNo, 2, 'もう 一度'); assert.ok(bots.every((b) => b.s.char.hp > 1));
+  for (let i = 0; i < 300 && !['won'].includes(run.st.ph); i++) { for (const c of world.battles.values()) for (const e of c.battle.enemies) e.hp = Math.min(e.hp, 1); await tick(world, bots, 5); }
+  const g0 = bots[0].s.char.gold; leaveFd(world, bots[0].s); assert.ok(bots[0].s.char.gold > g0); assert.equal(clearedOf(bots[0].s.char, fdOf('escape')), 1); assert.ok(await finish(world, bots.slice(1), run));
+});
+
+test('切れる → 8秒で 残った 人が 気づける・もどると 手帳は そのまま。抜ける・とちゅうから 入る', async () => {
+  const { world, bots, run, P } = await begin(25, 2), G = run.st.G, [A, B] = bots; findAll(world, bots, run, P, P.flow[0]);
+  const notes = run.st.who.get(B.s.charId).notes.map((n) => n.id), id = B.s.charId, more = P.flow.flat().filter((g) => !P.flow[0].includes(g)); assert.ok(notes.length);
+  world.offline = false; world.awayMs = 1e7; world.disconnect(B.s, B.s.conn); await tick(world, [A], 60); assert.ok(G.clues.some((c) => c.own === id), 'すぐには うつさない');
+  await tick(world, [A], 140); assert.ok(G.clues.filter((c) => !G.gates[c.gate].open).every((c) => c.own === A.s.charId), '8秒で うつる');
+  const B2 = new Bot(world, B.name); await B2.login(); B2.send({ t: 'play', id }); await B2.settle(); world.offline = true; bots[1] = B2; await tick(world, bots, 10);
+  assert.ok(isFdRunMap(B2.s.map) && fdRunOf(world, B2.s) === run); assert.deepEqual(last(B2, 'st').notes.map((n) => n.id), notes, '手帳'); for (const g of more) assert.ok(new Set(G.clues.filter((c) => c.gate === g).map((c) => c.own)).size > 1, 'もどった 人にも 分ける');
+  B2.send({ t: 'my', k: 'quit' }); assert.equal(B2.s.map, FD_LOBBY); await tick(world, bots, 5); assert.ok(G.clues.filter((c) => !G.gates[c.gate].open).every((c) => c.own === A.s.charId));
+  const C = await extra(world, 2); joinFdRun(world, run, C.s); await tick(world, [A, C], 5); assert.ok(last(C, 'st')); assert.equal(last(C, 'st').notes.length, 0); for (const g of more) assert.ok(new Set(G.clues.filter((c) => c.gate === g).map((c) => c.own)).size > 1);
+  await solveAll(world, [A, C], run, P); assert.ok(await finish(world, [A, C], run));
+});
+test('話の とちゅうで みんな 切れても 進む。サーバーを 入れ直すと、持ち物は そのまま 広間から', async () => {
+  const { world, bots, run } = await begin(26, 2), home = bots.map((b) => b.s.char.soloPos), M = myKit(world, run); let ok = 0; M.scene([[null, 'あ'], [null, 'い']], () => { ok = 1; });
+  world.offline = false; world.awayMs = 1e7; for (const b of bots) world.disconnect(b.s, b.s.conn); await tick(world, [], 40);
+  const back = []; for (const b of bots) { const q = new Bot(world, b.name); await q.login(); q.send({ t: 'play', id: b.s.charId }); await q.settle(); back.push(q); } world.offline = true; await tick(world, back, 200); assert.equal(ok, 1); assert.equal(run.st.ph, 'play');
+  world.saveNow({ urgent: true }); const data = clone(world.data), w2 = fixedWorld(1, { data: clone(data) });
+  for (const [i, b] of back.entries()) { const q = new Bot(w2, b.name); await q.login(); q.send({ t: 'play', id: b.s.charId }); await q.settle(); assert.equal(q.s.map, home[i]?.map || FD_LOBBY); assert.deepEqual(compareChar(data.characters[b.s.charId], q.s.char), []); q.send({ t: 'my', k: 'in' }); assert.ok(!my(q, 'st').length, '中には もどらない'); }
+});
+test('練習: 1人で 全部の 手がかりに 気づけて、終わりまで。記録も ごほうびも 付かない', async () => {
+  const { world, bots, run, P } = await begin(27, 1, 1, { prac: true }), b = bots[0]; answers(b, [['もう一度', 1]]); const was = clone(realData(world.data).characters[b.s.charId]); assert.ok(run.st.G.clues.every((c) => c.own === b.s.charId));
+  await solveAll(world, bots, run, P); for (let i = 0; i < 900 && !run.st.ph.startsWith('won') && b.s.map !== FD_LOBBY; i++) await tick(world, bots, 20);
+  await tick(world, bots, 200); assert.equal(b.s.map, FD_LOBBY); const c = realData(world.data).characters[b.s.charId]; assert.equal(clearedOf(c, fdOf('escape')), 0); assert.deepEqual([c.gold, c.items, c.exp], [was.gold, was.items, was.exp]);
+});
+test('ヒント: 3分 進まないと 自分だけに 1つ。4つ目は 答え。だれかが 扉を 開けると 数え直し', async () => {
+  const { world, bots, run, P } = await begin(28, 2), [A, B] = bots, G = run.st.G; run.st.who.get(A.s.charId).stall = STALL[0] - 100; await tick(world, bots, 4);
+  assert.equal(last(A, 'hint').hints.length, 1); assert.equal(my(B, 'hint').length, 0); assert.ok(/だけが気づける物|自分の手がかり/.test(last(A, 'hint').hint.lines[0]));
+  for (let i = 1; i < 5; i++) { run.st.who.get(A.s.charId).stall = STALL[1]; await tick(world, bots, 4); }
+  const h = last(A, 'hint').hints; assert.equal(h.length, 4); assert.ok(Object.values(G.gates).some((q) => q.p.hints[2] === h[3].lines[0]), '答え');
+  findAll(world, bots, run, P, P.flow[0]); await solveGate(world, bots, run, P, P.flow[0][0]); assert.equal(run.st.who.get(A.s.charId).lv, 0);
+});
+test('へんな 送り物では 何も おきない。知らない 古い 画面の 人は 入れない', async () => {
+  const { world, bots, run, P } = await begin(29, 2), b = bots[0], G = run.st.G, open = () => Object.values(G.gates).filter((q) => q.open).length;
+  for (const m of [{}, { k: 'act' }, { k: 'act', id: 'dev:g1', a: 'try', v: G.gates.g1.p.ans }, { k: 'act', id: 'dev:zz', a: 'try' }, { k: 'mark', id: 'zz' }, { k: 'x' }, { k: 'act', id: {}, a: [], v: {} }]) { b.send({ t: 'my', k: 'shut' }); b.send({ t: 'my', ...m }); }
+  await tick(world, bots, 3); assert.equal(open(), 0, '窓を 開いて いない 人の 答えは 受けない');
+  const later = P.gates.find((g) => g.id === P.flow[1][0]); assert.ok(later);
+  const o = await crew(30, 2); for (const q of o.bots) q.s.conn.web = true; assert.equal(startFdRun(o.world, o.bots.map((q) => q.s), 'escape', 1), null); for (const q of o.bots) q.s.conn.fdMy = true; assert.ok(startFdRun(o.world, o.bots.map((q) => q.s), 'escape', 1)); 
+});
+test('決まり: 記録の 場所 4・5・★5つ・番人は 5体とも 絵と 話が ある・窓の 謎は 14種', () => {
+  assert.deepEqual([fdOf('escape').no, fdOf('case').no], [4, 5]); assert.equal(fdOf('escape').lv.length, 5); assert.equal(FD_LIST.at(-1).id, 'case'); assert.equal(WINDOW_TYPES.length, 14);
+  for (let i = 1; i <= 5; i++) { const m = MONSTERS[`my_g${i}`]; assert.equal(m.art, `mys_g${i}`); assert.ok(m.desc.length < 70 && m.boss); }
+});

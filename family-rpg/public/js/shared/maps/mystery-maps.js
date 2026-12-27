@@ -38,7 +38,7 @@ function build(key, P, id) {
   for (const g of P.gates) if (g.dev) fdSolid.add(`${M + Math.floor(g.dev[0])},${M + Math.floor(g.dev[1] - 0.01)}`);
   if (P.path) for (const [x, y] of [P.path.lever, P.path.board]) fdSolid.add(`${M + x},${M + y}`); // 奥の レバーと、手前の 案内板
   return {
-    id, name: P.name, kind: 'dungeon', bgm: P.bgm || 'c11b_back', dark: false, indoor: true, famOnly: true, warpKind: 'dungeon', noEscape: true, noEscapeHint: '手帳の「広間へ帰る」か、導きの糸で帰れるよ',
+    id, name: P.name, kind: 'dungeon', bgm: P.bgm || 'c11b_back', dark: false, indoor: true, famOnly: true, warpKind: 'dungeon', noEscape: true, noExplore: true, c9dShowAll: true, noEscapeHint: '手帳の「広間へ帰る」か、導きの糸で帰れるよ',
     fdProps, fdSolid, w: W, h: H, tiles, gates: [], npcs: [], chests: [], signs: [], warps: [], triggers: [], actions: [], sparkles: [], roofs: [],
     zoneAt: () => 'safe:famdun', areaName: () => P.name, bgmAt: () => P.bgm || 'c11b_back', spawnCounts: {},
   };
