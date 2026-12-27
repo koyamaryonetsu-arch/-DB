@@ -669,6 +669,6 @@ test('試練の 言葉: 新しい ファイルも 使えない漢字なし（kan
   // Lv10 を 前提に した ところ: 「マスター」は Lv10 に なった 時だけ（Lv11〜 で 何回も 出ない）
   assert.ok(src('js/shared/world/growth.js').includes('u.lv === JOB_MAX_LEVEL'));
   // 職業の 上限の チェックは 試練の 上限で（battles.js）
-  assert.ok(src('js/shared/world/battles.js').includes('jobLevelCap(c, c.job)'));
+  assert.ok(src('js/shared/world/battles.js').includes('jobLevelCap(c, job)'));
   assert.ok(ALL_JOBS.length >= 49);
 });
