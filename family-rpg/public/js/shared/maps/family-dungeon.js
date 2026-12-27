@@ -153,7 +153,7 @@ export const FD_ROOM = {
 const DAY_ROOMS = Object.values(FD_ROOM);
 Object.assign(FD_ROOM, NIGHT_ROOM, STORM_ROOM);
 export const HALL_ROOM = { x: 8, y: 9, rows: PRIZE, start: [7.5, 8.6], row: [7.5, 5.6], chest: [7.5, 3.6], props: [p('flags', 4, 0.3), p('star', 7.5, 0.35), p('flags', 11, 0.3), p('balloon_r', 1, 0.3), p('balloon_y', 14, 0.3), p('arch', 7.5, 10.95, 0.55)] };
-const DOOR_X = [5.5, 9.5, 13.5].slice(0, FD_DOORS);
+const DOOR_X = [3.5, 7.5, 11.5, 15.5].slice(0, FD_DOORS);
 // 広間: door … 扉（絵は 見る 人の ★で かわる）・need … その 数の ★から いる 豆たち（client/qv-scene-view.js）
 export const LOBBY_ROOM = { x: 9, y: 16, rows: LOBBY, start: [9.5, 8.6], props: [
   ...DOOR_X.map((x, i) => ({ s: '', x, y: 0.98, k: 1, door: i })),

@@ -2,6 +2,7 @@
 //   p.rows: [{ name, line, art … 魔物の 絵, star … クリアした ★ / of, done, best … いちばん 速い タイム, off … まだ（？？？）}]・さいごの 行は やめる／もどる
 import { el, ListMenu } from './dom.js';
 import { LOW } from './land-css.js';
+import { pickMys } from '../render/mystery-pick.js';
 import { personArt, personFine } from '../battle-mon-state.js';
 
 // @media … スマホの 横持ち: ★3つと「やめる」を 送らずに 見せる（ベストタイムは ★の 行の 右。行を ふやさない）
@@ -18,6 +19,7 @@ const CSS = `
 .fd-pop .menu .item.fd-row.end .l { justify-content: center; }
 .fd-pop .fd-ic { flex: none; width: 4.4em; height: 4.4em; display: flex; align-items: center; justify-content: center; border-radius: 10px; background: linear-gradient(#8fd6ff, #a6e07a); font-size: 1em; overflow: hidden; }
 .fd-pop .fd-ic canvas { max-width: 108%; max-height: 108%; }
+.fd-pop .fd-ic.mys { width: 5.9em; background: none; } .fd-pop .fd-ic.mys canvas { width: 100%; }
 .fd-pop .fd-ic.q { background: rgba(255, 255, 255, 0.1); font-size: 1em; font-weight: bold; color: #fff; }
 .fd-pop .fd-ic.q span { font-size: 2em; }
 .fd-pop .fd-t { min-width: 0; line-height: 1.4; }
@@ -50,9 +52,10 @@ function icon(art) {
   if (!personFine({ mon: art })) { let n = 0; const t = setInterval(() => { put(); if (personFine({ mon: art }) || ++n > 20 || !w.isConnected) clearInterval(t); }, 300); }
   return w;
 }
+const copy = (c) => { const d = document.createElement('canvas'); d.width = c.width; d.height = c.height; d.getContext('2d').drawImage(c, 0, 0); return d; };
 function row(r) {
   const star = r.of ? '★'.repeat(r.star || 0) + '☆'.repeat(r.of - (r.star || 0)) : r.done ? 'クリア' : '';
-  return el('span', { class: 'l', style: { padding: 0 } }, r.off ? el('span', { class: 'fd-ic q' }, el('span', { text: '？' })) : r.art ? icon(r.art) : null,
+  return el('span', { class: 'l', style: { padding: 0 } }, r.off ? el('span', { class: 'fd-ic q' }, el('span', { text: '？' })) : r.mys ? el('span', { class: 'fd-ic mys' }, copy(pickMys(r.mys[0], r.mys[1], 176, 132))) : r.art ? icon(r.art) : null,
     el('span', { class: 'fd-t' }, el('div', { class: 'fd-n' }, r.name, star ? el('span', { class: 'fd-s', text: star }) : null), el('div', { class: 'fd-l', text: r.line || '' }), r.best ? el('div', { class: 'fd-b', text: `ベストタイム ${r.best}` }) : null));
 }
 export function fdPop(sp, p, title, options, spectator, who) {

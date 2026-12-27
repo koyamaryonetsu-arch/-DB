@@ -44,9 +44,10 @@ export const ABILITIES_MY = {
 };
 // 人数の 倍（1〜5人）×段の ちょうせい（1回 1〜2分。tools/sim-mystery-boss.mjs）
 export const MY_LV = [30, 90, 150, 165, 175];
-const PEOPLE = { hp: [0.42, 1, 1.7, 2.1, 2.4], atk: [0.75, 1, 1.05, 1.1, 1.15] }, FIT = { e: [[1.7, 1.05], [1, 1.15], [1, 1.1], [1.6, 1.4], [2, 1.35]], c: [[1.7, 1.05], [1, 1.15], [1, 1.1], [1.6, 1.4], [2, 1.35]] };
+const PEOPLE = { hp: [0.42, 1, 1.7, 2.1, 2.4], atk: [0.75, 1, 1.05, 1.1, 1.15] }, FIT = [[2.7, 1.7], [1.2, 1.5], [0.95, 2.1], [1.15, 2.5], [1.25, 2.4]];
+export const MY_CASES = ['雪に閉ざされた山荘（容疑者4人）　めやす　レベル30', '夜の豪華客船（容疑者5人）　めやす　レベル90', '古い劇場（容疑者5人）　めやす　レベル150', '霧の島の灯台屋敷（容疑者6人）　めやす　レベル165', '仮面舞踏会の城（容疑者7人）　めやす　レベル175']; // 名探偵の ★ごとの 1行
 export const STRONG = 1.25; // 名探偵で 外した 時（体力と 攻撃）
 export const FIXED_MY = Object.fromEntries(['e', 'c'].flatMap((k) => MY_LV.map((lv, i) => [`my_${k}${i + 1}`, {
   group: [[`my_${k === 'e' ? 'g' : 'k'}${i + 1}`, 1, 1]], bg: `mys_${k}${i + 1}`, bgm: 'boss', canFlee: false, boss: true, loseOk: true, famOnly: true, enemyLv: lv, enemyCurve: true,
-  people: { hp: PEOPLE.hp.map((v) => v * FIT[k][i][0]), atk: PEOPLE.atk.map((v) => v * FIT[k][i][1]) },
+  people: { hp: PEOPLE.hp.map((v) => v * FIT[i][0]), atk: PEOPLE.atk.map((v) => v * FIT[i][1]) },
 }]).filter(([, e]) => MONSTERS_MY[e.group[0][0]])));
