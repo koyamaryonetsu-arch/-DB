@@ -4,7 +4,7 @@
 //   mys_g3 … 止まった時計塔: 目が 止まった 時計の 真ちゅうの ふくろう   mys_g4 … 王の墓: 金の 棺（てんびんと 砂の 腕）
 //   mys_g5 … 空の牢獄: 胸が 鳥かごの 看守（くさりと 灯）
 import { boss, M6, shape, curve, at, ink, dot, mix, ouch, body, lump, limb, slab, rnd, crack, grain, folds } from './mon-fine-mystery-kit.js';
-import { ball, sheen, rivet, fist, DARK } from './mon-fine-d2-kit.js';
+import { scaledFx, ball, sheen, rivet, fist, DARK } from './mon-fine-d2-kit.js';
 import { gear, clock } from './mon-fine-d1-kit.js';
 import { soft } from './mon-fine-d3.js';
 
@@ -236,10 +236,12 @@ const jailFx = (g, S) => { const y = -8 - S.breath * 3 + S.wind * 5 + S.down * 2
 
 // 地面の 線で 切れない ように 少し 持ち上げる
 export const up = (n, fn) => (cv, S) => { cv.T.ay = -n; fn(cv, S); };
+// 戦いの 画面の 上の「だれの 技」の 札に 頭が かくれない ように、まるごと k ばいに 縮める（足もとは そのまま）
+export const fit = (k, size, u, kind, pad, paint, fx, un) => boss(size, u, kind, pad, (cv, S) => { cv.T.sx *= k; cv.T.sy *= k; cv.T.r *= k; paint(cv, S); }, fx && scaledFx(fx, k), un && scaledFx(un, k));
 export const MYS_GUARD = {
-  mys_g1: boss([100, 112], 1.34, 'swing', [36, 22], lockButler, butlerFx),
-  mys_g2: boss([112, 112], 1.3, 'swing', [24, 16], diver, diverFx),
-  mys_g3: boss([116, 112], 1.28, 'cast', [24, 16], clockOwl, owlFx),
-  mys_g4: boss([112, 112], 1.3, 'swing', [34, 14], coffin, coffinFx),
-  mys_g5: boss([116, 114], 1.28, 'swing', [16, 14], up(4, jailer), jailFx, jailUn),
+  mys_g1: fit(0.92, [100, 114], 1.34, 'swing', [34, 14], lockButler, butlerFx),
+  mys_g2: fit(0.93, [112, 114], 1.3, 'swing', [24, 12], diver, diverFx),
+  mys_g3: fit(0.91, [142, 114], 1.28, 'cast', [14, 12], clockOwl, owlFx),
+  mys_g4: fit(0.95, [110, 114], 1.3, 'swing', [32, 12], coffin, coffinFx),
+  mys_g5: fit(0.92, [116, 114], 1.28, 'swing', [18, 12], up(4, jailer), jailFx, jailUn),
 };
