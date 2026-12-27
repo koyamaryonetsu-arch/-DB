@@ -47,6 +47,11 @@ const neb = {
     const B = st.boss, s = B.seg, l = layAt(s);
     if (l && now - s.t < l[1]) { B.seg = { ...s, lay: s.lay + ms, dur: s.dur + ms, z: 1 }; st.out.b = true; } else B.rest = Math.min(NEB.most, (B.rest || 0) + ms);
   },
+  // 絆技の 間: 頭が 橋に 乗った まま（かみついた 後の 所から はじめる）
+  still(st, now, ms) {
+    const B = st.boss, s = B.seg, x = r2(Math.max(s.a + 2.6, Math.min(s.b - 2.6, nebAt(s, now).x))), mid = (s.a + s.b) / 2;
+    B.seg = { w: 'neb', m: 'bite', t: 0, x, y: s.y, d: layAt(s) && now - s.t > layAt(s)[0] ? s.d : x < mid ? 1 : -1, a: s.a, b: s.b, pts: [x], lay: ms, z: 1 }; B.seg.t = Math.round(now - layAt(B.seg)[0] - 40); B.seg.dur = nebDur(B.seg);
+  },
   parry(st, now) { neb.longer(st, now, NEB.par); },
   soft: (st, now) => (softAt(st.boss.seg, now) || softAt(st.boss.seg, now - 350) ? NEB.soft : 1), // 画面からは 少し おくれて とどく
   at: (s, now) => { const o = nebAt(s, now); return { x: o.x, d: o.d }; },
@@ -96,6 +101,12 @@ const gar = {
     if (s.m === 'fall' || s.m === 'rest') { B.seg = { ...s, ...(s.lay ? { lay: s.lay + ms } : null), dur: s.dur + ms, z: 1 }; st.out.b = true; } else B.rest = Math.min(GAR.most, (B.rest || 0) + ms);
   },
   hurt: (st, now) => gar.drop(st, now),
+  // 絆技の 間: 地面で 目を 回して いる（空に いたら 落ちる）。竜の かたむき・急降下も お休み
+  still(st, now, ms) {
+    const B = st.boss, s = B.seg, o = garAt(s, now), x = r2(Math.max(s.a + 2.4, Math.min(s.b - 2.4, o.x))), up = o.y < s.y - 0.3;
+    B.seg = { w: 'gar', m: 'fall', t: up ? now : Math.round(now - GAR.fall), x, y0: up ? r2(o.y) : s.y, y: s.y, d: s.d, a: s.a, b: s.b, lay: ms, z: 1 }; B.seg.dur = garDur(B.seg);
+    B.hz = null; if (B.late) B.hzAt = Math.max(B.hzAt || 0, now + ms + 800);
+  },
   parry(st, now) { if (!gar.drop(st, now, GAR.par)) st.boss.rest = Math.min(GAR.most, (st.boss.rest || 0) + GAR.par); },
   soft: () => 1,
   at: (s, now) => { const o = garAt(s, now); return { x: r2(o.x), d: o.d, y0: r2(o.y) }; },

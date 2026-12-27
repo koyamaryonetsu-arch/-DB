@@ -41,11 +41,11 @@ export const SKY = { every: 11000, warn: 1300, tilt: { on: 6900, v: 6.9, at: [0,
 export const GAR = {
   tall: 5.4, w: 2.5, h: 4.2, up: 3.9, roar: 2600, hover: 820,
   spear: { wind: 950, gap: 600, fly: 560, r: 0.85, stuck: 900, after: 420 },
-  volley: [3, 2], spears: [2, 2, 3, 4, 5], // 1〜5人（半分から 1本 ふえる）
-  fall: 420, lay: [3300, 2900], layN: [1.15, 1, 0.88, 0.78, 0.7],
+  volley: [2, 2], spears: [2, 2, 3, 4, 5], // 1〜5人（半分から 1本 ふえる）
+  fall: 420, lay: [3900, 3500], layN: [1.15, 1, 0.95, 0.9, 0.85],
   axe: { wind: 1150, next: 900, hit: 230, r: 2.05, h: 3.4, after: 760 },
   mow: { wind: 820, gap: 660, on: 210, len: 4.5, h: 1.7, step: 1.3, n: 3, after: 520 },
-  rest: [1500, 1100], rise: 800, par: 450, most: 1500,
+  rest: [2300, 1800], rise: 800, par: 450, most: 1500,
   hz: [3200, 2600], // 竜の 動きの あと、次まで [いちばん 短く, ＋ふれはば]
   // 半分からの 戦い方（1つが えらばれる）: tilt かたむきの わりあい・wait 次までの 長さ・rest ひと休みの 長さ・axe 斧の 数・more 槍 ＋何本
   ways: [
@@ -62,7 +62,7 @@ export const GAR = {
 export const NEB = {
   w: 4.2, h: 2.7, roar: 2300, dive: [1150, 850], soft: 2,
   bite: { wind: 1100, next: 700, hit: 200, r: 1.75, h: 3.6, back: 420, sink: 650 },
-  lay: [2700, 2300], layN: [1.15, 1, 0.9, 0.8, 0.7], par: 1100, most: 2200,
+  lay: [3600, 3100], layN: [1.15, 1, 0.95, 0.9, 0.85], par: 1100, most: 2200,
   sweep: { wind: 1150, go: 1300, gap: 950, h: 1.55, w: 1.25, after: 450 },
   hp: [800, 2800, 4100, 5000, 7600], // 1〜5人
 };

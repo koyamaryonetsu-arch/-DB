@@ -6,12 +6,12 @@
 //   画面 → サーバー { t: 'fa', r: '冒険の 番号.何回目の 挑戦'（ちがう 回の 位置と 出来事は すてる）, c: 画面の 時こく, n: サーバーの 時こく（見つもり）, p: [x, y, vx, vy, 向き, うごき, 乗って いる 物], e: [...] }
 //     e: ['a', x, y, 向き, 番号, 何回目, 画面の 時こく] 攻撃した ／ ['h', 敵か 'B', 向き, 番号] 当てた ／ ['o'] 当たった ／ ['f'] 穴に 落ちた ／ ['r', 番] 助けた
 //        ['c', 敵, 向き, 番号] たてに はじかれた ／ ['p', くずれる 板] ふんだ ／ ['G'] ゴールの 旗に とびついた
-//        ['S', x, y, 向き] 技 ／ ['H', 敵か 'B', 向き, 番号] 技が 当たった ／ ['B', はじき返したか] 防いだ ／ ['P', 敵か 'B', 向き, 番号] はじき返した ／ ['R'] もう一度（全員 たおれた 後）／ ['V', 3] 画面の 版（3から … 攻撃は 5回で ひと区切り・ハートの 数は 人数ごと）
+//        ['S', x, y, 向き] 技 ／ ['H', 敵か 'B', 向き, 番号] 技が 当たった ／ ['B', はじき返したか] 防いだ ／ ['P', 敵か 'B', 向き, 番号] はじき返した ／ ['R'] もう一度（全員 たおれた 後）／ ['V', 4] 画面の 版（3から … 攻撃は 5回で ひと区切り・ハートの 数は 人数ごと ／ 4から … 絆技が ある）／ ['Z'] 絆技の ボタン（はじめる・参加する）
 //        ['g', 旗] ／ ['i', ハート] ／ ['s'] はじめから 送って ／ ['q'] 外へ 出る
-//   サーバー → 画面 { t: 'fa', k: 'in', … }（はじめ・もどった 時）／ { t: 'fa', k: 's', n, p, f?, l?, v?, b?, e? }（0.1秒ごと）／ { t: 'fa', k: 'pong', c, n }
-import { SIDE_MAPS, SIDE_STARS, sideBoss, ARMS, armOf, COMBO5, comboOk, foeHp, BOSS, HEARTS, heartsOf, HELP_HP, BOSS_UP, BOSS_REST, BOSS_REST_N, BOSS_CHAIN, RED, CROWD, DOWN, LAST_MS, WAIT_MS, WAIT_SUM, SNAP_MS, peopleV, FOES, BOMB, CRUM, ROCK, GOAL, levelOf } from '../data/famact.js';
-import { PH, patrolOf, foePos, bossDur, liftY, vineP, rockAt } from '../famact-phys.js';
-import { powerOf, moveOf, PARRY, WALL, STOP, CHEER, HEAL_AT } from '../data/famact-skills.js';
+//   サーバー → 画面 { t: 'fa', k: 'in', … }（はじめ・もどった 時）／ { t: 'fa', k: 's', n, p, f?, l?, v?, b?, z?: 絆ゲージと 絆技, e? }（0.1秒ごと）／ { t: 'fa', k: 'pong', c, n }
+import { SIDE_MAPS, SIDE_STARS, sideBoss, ARMS, armOf, COMBO5, comboOk, foeHp, BOSS, HEARTS, heartsOf, HELP_HP, BOSS_UP, BOSS_REST, BOSS_REST_N, BOSS_CHAIN, BOSS_CHAIN_N, RED, CROWD, DOWN, LAST_MS, WAIT_MS, WAIT_SUM, SNAP_MS, peopleV, FOES, BOMB, CRUM, ROCK, GOAL, levelOf } from '../data/famact.js';
+import { PH, patrolOf, foePos, bossAt, bossDur, liftY, vineP, rockAt } from '../famact-phys.js';
+import { powerOf, moveOf, PARRY, WALL, STOP, CHEER, HEAL_AT, BOND, bondPower } from '../data/famact-skills.js';
 import { jobSign } from '../data/job-signs.js';
 import { ITEMS } from '../data/items.js';
 import { FD_GAMES, fdRunOf, fdInside, endFd, leaveFd, takeAndLeave } from './family-dungeon.js';
@@ -27,12 +27,12 @@ const r2 = (v) => Math.round(v * 100) / 100;
 
 function newSt(world, run, n) {
   const L = levelOf(run.star, (run.seed ??= SIDE_STARS[run.star - 1].make ? Math.floor((world.rng?.next?.() ?? Math.random()) * 1e6) : 0)), now = world.now(); // 種は「もう一度」でも 同じ（同じ 道）
-  const st = { ph: 'play', L, t0: now, n, foes: new Map(), ps: new Map(), lifts: new Map(), vines: new Map(), rocks: new Map(), crums: new Map(), goal: null, items: new Set(), chest: new Set(), high: BOSS_HIGH[SIDE_STARS[run.star - 1].boss] || null, flag: -1, boss: null, fall: 0, over: null, todo: [], cheer: 0, wall: 0, far: 0, best: 0, tries: 1, gate: 0, win: 0, acc: 0, out: fresh() };
+  const st = { ph: 'play', L, t0: now, n, foes: new Map(), ps: new Map(), lifts: new Map(), vines: new Map(), rocks: new Map(), crums: new Map(), goal: null, items: new Set(), chest: new Set(), high: BOSS_HIGH[SIDE_STARS[run.star - 1].boss] || null, flag: -1, boss: null, fall: 0, over: null, todo: [], cheer: 0, wall: 0, bond: { v: 0, on: null }, far: 0, best: 0, tries: 1, gate: 0, win: 0, acc: 0, out: fresh() };
   putFoes(st, now, -1);
   putMoves(st, now);
   return st;
 }
-const fresh = () => ({ f: new Set(), l: new Set(), v: new Set(), r: new Set(), b: false, e: [] });
+const fresh = () => ({ f: new Set(), l: new Set(), v: new Set(), r: new Set(), b: false, z: false, e: [] });
 const foeSeg = (st, f, now) => { const [a, b] = patrolOf(st.L, f.x, f.y, f.kind, FOES[f.kind].move === 'stand' ? 1 : 4); return { t: now, x: f.x, y: f.y, d: FOES[f.kind].move === 'stand' ? -1 : (f.id % 2 ? 1 : -1), a, b, k: 0, q: r2(st.L.v * peopleV(st.L.star, st.n)) }; };
 function putFoe(st, f, now) {
   st.foes.set(f.id, { id: f.id, kind: f.kind, hp: foeHp(f.kind, st.n, st.L.star), sh: FOES[f.kind].guard || 0, seg: foeSeg(st, f, now), seen: new Map() });
@@ -82,7 +82,7 @@ function hello(world, run, s) {
   if (lead && Math.abs(lead.x - p.x) > 6) { p.x = p.gx = lead.gx; p.y = p.gy = lead.gy; }
   world.send(s, {
     t: 'fa', k: 'in', n: now, run: run.id, tries: st.tries, star: run.star, seed: run.seed, chest: [...st.chest], over: st.over, cheer: st.cheer, wall: st.wall, me: p.i, at: [p.gx, p.gy], who: who(st), ph: st.ph, flag: st.flag, items: [...st.items], gate: st.gate,
-    p: live(st, now).map((q) => pRow(q, now)), f: [...st.foes.values()].filter((f) => f.hp > 0).map(fRow), l: [...st.lifts].map(([id, q]) => [id, q.t, q.y, q.v]), v: [...st.vines].map(([id, q]) => [id, q.t, q.p, q.v]), r: [...st.rocks.keys()].map((id) => rRow(st, id)), c: [...st.crums].filter(([, t]) => now - t < CRUM.gone), goal: st.goal && { t: st.goal.t, x: st.goal.x, y: st.goal.y, got: [...st.goal.got] }, b: bossRow(st),
+    p: live(st, now).map((q) => pRow(q, now)), f: [...st.foes.values()].filter((f) => f.hp > 0).map(fRow), l: [...st.lifts].map(([id, q]) => [id, q.t, q.y, q.v]), v: [...st.vines].map(([id, q]) => [id, q.t, q.p, q.v]), r: [...st.rocks.keys()].map((id) => rRow(st, id)), c: [...st.crums].filter(([, t]) => now - t < CRUM.gone), goal: st.goal && { t: st.goal.t, x: st.goal.x, y: st.goal.y, got: [...st.goal.got] }, b: bossRow(st), z: bondRow(st),
   });
   for (const q of st.ps.values()) if (q !== p && q.s?.inWorld) world.send(q.s, { t: 'fa', k: 'who', who: who(st) });
 }
@@ -128,12 +128,13 @@ function onEv(world, run, p, e, now) {
     case 'o': if (up && now >= p.inv && now >= st.wall && !st.win) lose(st, p, now, Math.min(RED[run.star - 1] + CROWD(run.star, st.n), Number(e[1]) || 1)); break;
     case 'S': if (up && !st.win && !st.over && now - (p.cast || -1e9) > 4000) cast(world, run, p, e, now); break;
     case 'H': if (up || late(p, now)) skillHit(world, run, p, e[1], e[2] < 0 ? -1 : 1, Number(e[3]) || 0, now); break;
-    case 'B': if (up) out.push(['B', p.i, e[1] ? 1 : 0]); break;
+    case 'B': if (up) { out.push(['B', p.i, e[1] ? 1 : 0]); if (!e[1] && now - (p.blk || 0) > 250) { p.blk = now; bondUp(st, BOND.block / st.n); } } break;
+    case 'Z': bondPress(st, p, now); break;
     case 'P': if (up) parry(world, run, p, e[1], e[2] < 0 ? -1 : 1, Number(e[3]) || 0, now); break;
     case 'R': if (st.over) retry(world, run, p); break;
     case 'V': p.ver = Number(e[1]) || 0; p.cb = null; p.sw = new Map(); break; // 画面を 開き直した: 時計も 番号も 変わる
     case 'f': if (up) lose(st, p, now); break;
-    case 'r': { const q = [...st.ps.values()].find((o) => o.i === e[1]); if ((up || late(p, now)) && !st.over && q && q !== p && q.down) back(st, q, now, p); break; }
+    case 'r': { const q = [...st.ps.values()].find((o) => o.i === e[1]); if ((up || late(p, now)) && !st.over && q && q !== p && q.down) { back(st, q, now, p); bondUp(st, BOND.help / st.n); } break; }
     case 'g': {
       const i = Number(e[1]);
       if (st.L.flags[i] && i > st.flag) { st.flag = i; for (const q of st.ps.values()) if (q.hp > 0) q.hp = q.max; out.push(['g', i, p.i]); }
@@ -179,7 +180,7 @@ export const power = (st, A, now, k = 1) => { const n = k >= COMBO5.n ? A.fin : 
 function hurtBoss(world, run, p, d, dmg, now) {
   const st = run.st, B = st.boss;
   B.hp = Math.max(0, B.hp - dmg);
-  st.high?.hurt?.(st, now);
+  if (!st.bond.on) { st.high?.hurt?.(st, now); bondUp(st, (BOND.hit * dmg) / B.max); }
   st.out.e.push(['h', 'B', p.i, d, B.hp, dmg]);
   if (!B.hp) win(world, run, now);
 }
@@ -197,6 +198,7 @@ function cast(world, run, p, e, now) {
   const st = run.st, K = jobSign(worn(p.s.char).job), x = r2(num(e[1], 0, st.L.w)), y = r2(num(e[2], -10, 30));
   p.cast = now; p.K = K; p.done = new Map();
   st.out.e.push(['S', p.i, x, y, e[3] < 0 ? -1 : 1]);
+  bondUp(st, BOND.skill / st.n);
   if (K.form === 'heal') st.todo.push({ t: now + HEAL_AT, by: p, heal: 1 });
   if (K.form === 'guard') { st.wall = now + WALL.wind + WALL.last; st.out.e.push(['W', st.wall]); }
   if (K.form === 'cheer') { st.cheer = now + CHEER.wind + CHEER.last; st.out.e.push(['C', st.cheer, p.i]); }
@@ -211,7 +213,7 @@ function skillHit(world, run, p, id, d, no, now) {
     const B = st.boss;
     if (!B || st.ph !== 'boss') return;
     p.done.set(id, n + 1);
-    if (K.form === 'stop') { if (st.high) st.high.longer(st, now, STOP.boss * 0.6); else hold(st, now); }
+    if (K.form === 'stop' && !st.bond.on) { if (st.high) st.high.longer(st, now, STOP.boss * 0.6); else hold(st, now); }
     hurtBoss(world, run, p, d, dmg * (st.high?.soft(st, now) || 1), now);
     return;
   }
@@ -230,7 +232,7 @@ function hold(st, now) {
 function parry(world, run, p, id, d, no, now) {
   const st = run.st;
   if (now - (p.par || 0) < 200) return;
-  if (id === 'B') { if (st.boss && st.ph === 'boss') { p.par = now; st.high?.parry(st, now); hurtBoss(world, run, p, d, PARRY.boss, now); } return; }
+  if (id === 'B') { if (st.boss && st.ph === 'boss') { p.par = now; if (!st.bond.on) { st.high?.parry(st, now); bondUp(st, BOND.parry / st.n); } hurtBoss(world, run, p, d, PARRY.boss, now); } return; }
   const f = st.foes.get(Number(id));
   if (!f || f.hp <= 0) return;
   p.par = now; f.seen.set(p.i, Math.max(no, f.seen.get(p.i) || 0));
@@ -244,6 +246,40 @@ function guard(st, p, id, d, no, now) {
   f.sh--;
   if (!f.sh) { f.seg = { ...f.seg, t: now, x: r2(foePos(f.kind, f.seg, now).x), d: -d, k: d, z: 1 }; st.out.f.add(f.id); }
   st.out.e.push(['c', f.id, p.i, d, f.sh]);
+}
+// ───── 絆技（数と 流れは data/famact-skills.js の BOND）─────
+//   st.bond = { v: たまった 量, on: { t: 押した 時, by, who: 参加した 人, go: 技が はじまる 時, done: 当てた } }
+const bondRow = ({ bond: q, ph }) => (ph === 'boss' ? [Math.floor(q.v), q.on ? { t: q.on.t, by: q.on.by, who: q.on.who, go: q.on.go } : 0] : null);
+function bondUp(st, v) {
+  const q = st.bond; if (st.ph !== 'boss' || q.on || !(v > 0) || q.v >= BOND.max) return;
+  const was = Math.floor(q.v); q.v = Math.min(BOND.max, q.v + v); if (Math.floor(q.v) !== was) st.out.z = true;
+}
+function bondPress(st, p, now) {
+  const q = st.bond, B = st.boss; if (st.ph !== 'boss' || !B?.hp || st.over) return;
+  if (q.on) { if (!q.on.go && !q.on.who.includes(p.i)) { q.on.who.push(p.i); st.out.z = true; } return; } // たおれて いる 人も 参加できる
+  if (q.v < BOND.max || p.hp <= 0) return;
+  q.v = 0; q.on = { t: now, by: p.i, who: [p.i], go: 0, done: false }; st.out.z = true;
+  bondStill(st, now, BOND.join + BOND.cut + BOND.fly + BOND.after + BOND.daze);
+}
+// 家族は 当たらない・ボスは 止まる（ms の 間）
+function bondStill(st, now, ms) {
+  const B = st.boss, s = B.seg;
+  st.wall = Math.max(st.wall, now + ms - 500); st.out.e.push(['W', st.wall]);
+  B.rest = 0; if (st.high) st.high.still(st, now, ms); else { const x = bossAt(s, now).x; B.seg = { m: 'rest', t: now, x: r2(Math.max(s.a + 2, Math.min(s.b - 2, x))), y: s.y, d: s.d, a: s.a, b: s.b, z: 1, dur: ms }; }
+  st.out.b = true;
+}
+function bondTick(world, run, now, ps) {
+  const st = run.st, q = st.bond.on; if (!q) return;
+  if (st.ph !== 'boss') { st.bond.on = null; return; }
+  if (!q.go) { // 全員 押したら すぐ・3秒 たったら、押した 人だけで（前の 版の 画面の 人は 待たない）
+    if (now < q.t + BOND.join && ps.some((p) => p.ver > 3 && !q.who.includes(p.i))) return;
+    q.go = now + 120; st.out.z = true; bondStill(st, now, 120 + BOND.cut + BOND.fly + BOND.after + BOND.daze); return;
+  }
+  if (!q.done && now >= q.go + BOND.cut + BOND.fly) {
+    q.done = true; const B = st.boss, l = [...st.ps.values()].filter((p) => q.who.includes(p.i)), signs = l.map((p) => jobSign(p.s?.char ? worn(p.s.char).job : ''));
+    hurtBoss(world, run, { i: -1 }, 1, Math.ceil(B.max * bondPower(signs, Math.max(l.length, ps.length))), now);
+  }
+  if (st.bond.on && now >= q.go + BOND.cut + BOND.fly + BOND.after) { st.bond.on = null; st.out.z = true; }
 }
 function lose(st, p, now, n = 1) {
   p.hp = Math.max(0, p.hp - n);
@@ -273,7 +309,7 @@ function tickRun(world, run, dt) {
     if (goal(world, run, now, ps)) return;
   } else if (st.over) {
     if (ps.length && !ps.some((p) => p.ver > 1) && now - st.over.t > 3500) { retry(world, run, null); return; } // 前の 画面の 人だけ: 選ぶ まどが 出ないので、そのまま もう一度
-  } else if (ps.length && !up.length && !(st.wait = off && st.off < WAIT_SUM)) { // wait … 元気な 家族の 回線が 切れて いる
+  } else if (ps.length && !up.length && !st.bond.on && !(st.wait = off && st.off < WAIT_SUM)) { // wait … 元気な 家族の 回線が 切れて いる
     st.fall ||= now;
     if (now - st.fall >= LAST_MS && !st.todo.length) end(st, ps, now); // 回復の 技が とどく 前なら、待つ
   } else { st.fall = 0; for (const p of ps) if (p.down && now - p.down > DOWN[run.star - 1]) back(st, p, now, null); }
@@ -283,6 +319,7 @@ function tickRun(world, run, dt) {
   if (st.L.bolts.length && !st.over && !st.win) zap(st, now, up, (f, d, n) => hurtFoe(st, { i: -1 }, f, d, n, now));
   bombers(st, now, up);
   if (st.ph === 'play' || st.ph === 'gather') gather(st, now, ps);
+  if (st.ph === 'boss') bondTick(world, run, now, ps);
   if (st.ph === 'boss') { if (st.high) st.high.think(st, now, up, () => world.rng?.next?.() ?? Math.random()); else bossThink(world, st, now, up); }
   st.acc += dt;
   if (st.acc < SNAP_MS || !ps.length) return;
@@ -292,6 +329,7 @@ function tickRun(world, run, dt) {
   if (o.l.size) m.l = [...o.l].map((id) => { const q = st.lifts.get(id); return [id, q.t, r2(q.y), q.v]; });
   if (o.v.size) m.v = [...o.v].map((id) => { const q = st.vines.get(id); return [id, q.t, r2(q.p), q.v]; });
   if (o.r.size) m.r = [...o.r].map((id) => rRow(st, id));
+  if (o.z) m.z = bondRow(st);
   if (o.b) m.b = bossRow(st);
   if (o.e.length) m.e = o.e;
   st.out = fresh();
@@ -385,7 +423,7 @@ function bossThink(world, st, now, up) {
   const B = st.boss, s = B.seg;
   if (st.over || now < s.t + s.dur - LEAD) return;
   const t = Math.max(now, s.t + s.dur);
-  const late = B.hp <= B.max / 2, chain = s.m !== 'rest' && !B.rest && up.length && !B.chain && (world.rng?.next?.() ?? Math.random()) < BOSS_CHAIN[late ? 1 : 0][st.L.star - 1] + Math.max(0, st.n - 2) * 0.15; // つづけて もう 1つ（ひと休み なし）
+  const late = B.hp <= B.max / 2, chain = s.m !== 'rest' && !B.rest && up.length && !B.chain && (world.rng?.next?.() ?? Math.random()) < BOSS_CHAIN[late ? 1 : 0][st.L.star - 1] + Math.max(0, st.n - 2) * BOSS_CHAIN_N; // つづけて もう 1つ（ひと休み なし）
   B.chain = chain;
   if ((s.m !== 'rest' && !chain) || !up.length) { bossGo(st, t, 'rest'); return; }
   if (late && !B.late) { B.late = true; B.order = 0; if (st.L.star > 1 || st.n > 2) friends(st, now, s); }
@@ -410,7 +448,7 @@ function bossGo(st, t, m, up = [], world = null) {
 }
 function win(world, run, now) {
   const st = run.st;
-  st.ph = 'win'; st.win = now; st.boss.hz = null;
+  st.ph = 'win'; st.win = now; st.boss.hz = null; st.bond.on = null;
   if (st.high) st.boss.seg = { ...st.boss.seg, ...st.high.at(st.boss.seg, now), m: 'down', t: now, dur: 1e9 }; else st.boss.seg = { ...st.boss.seg, m: 'down', t: now, x: r2(st.boss.seg.m === 'stomp' && now > st.boss.seg.t + 1700 ? st.boss.seg.to : st.boss.seg.x), dur: 1e9 };
   st.out.b = true;
   for (const f of st.foes.values()) if (f.hp > 0 && f.id >= 900) { f.hp = 0; st.out.e.push(['k', f.id, -1, 1]); }

@@ -26,18 +26,18 @@ const sheet = () => ({ width: 40, height: 40, getContext: () => canvas() }), pic
 const art = { mon: noop, hero: noop, warmHero: noop, white: noop, size: noop, close: noop };
 
 export class SideBot {
-  constructor(world, bot, { up = 5, down = 5, jit = 0, skill = 0.7, rng = Math.random, plain = false, hold = false, saw = null, draw = false, Game = SideGame } = {}) { // plain … 防御と 技を 使わない・hold … 防御を 押しっぱなし・saw(名前, 値) … 出来事を 見る
-    Object.assign(this, { plain, holdG: hold, casts: 0, parry: 0, block: 0, seen: new Map(), plan: null });
+  constructor(world, bot, { up = 5, down = 5, jit = 0, skill = 0.7, rng = Math.random, plain = false, hold = false, saw = null, draw = false, folk = false, bond = true, Game = SideGame } = {}) { // folk … ふつうの 家族（ボス戦で、気づくのが おそい・連打が ゆっくり・ときどき 手が 止まる）・bond … 絆技の ボタンを 押す ／ plain … 防御と 技を 使わない・hold … 防御を 押しっぱなし・saw(名前, 値) … 出来事を 見る
+    Object.assign(this, { plain, folk, useBond: bond, late: [], bonds: 0, holdG: hold, casts: 0, parry: 0, block: 0, seen: new Map(), plan: null });
     Object.assign(this, { world, bot, up, down, jit, skill, rng, out: [], inn: [], sent: 0, bytes: 0, gotBytes: 0, hurts: 0, falls: 0, downs: 0, helps: 0, fix: 0, raised: 0, off: false, log: [], calm: 0 });
     const game = { input: { dir: { x: 0 }, stack: [], hot: null }, net: { send: (m) => this.toServer(m) }, audio: { play: noop, sfx: noop, tone: noop, noise: noop }, field: { mapId: bot.s.map, heroes: { tick: noop, extra: [], later: [] }, resize: noop }, bgmTimer: 0 };
     const g = this.g = new Game(game);
     g.open = () => { g.el = { remove: noop }; g.art = art; g.keys = new Set(); g.btnJoin = { hidden: true }; g.ask = { hidden: true }; };
     if (draw) { this.draw = true; game.input.touch = true; g.open = () => { g.el = { remove: noop }; g.art = { ...art, hero: () => pic, mon: () => pic, white: () => ({}) }; g.keys = new Set(); g.btnJoin = { hidden: true }; g.ask = { hidden: true }; g.cv = { width: 800, height: 380 }; g.x = canvas(); Object.assign(g, { W: 800, H: 380, r: 1, u: 39, k: 39, layers: {}, chunks: new Map(), safeB: 0, safeT: 0 }); }; }
     g.close = () => { g.el = g.st = null; };
-    g.read = () => { const i = this.think(); this.land(i); if (!plain) this.arts(i); if (this.holdG) i.guard = true; if (this.force) { i.skill = true; i.guard = false; this.force = false; } return i; };
+    g.read = () => { const i = this.think(); this.land(i); if (!plain) this.arts(i); if (this.holdG) i.guard = true; if (this.force) { i.skill = true; i.guard = false; this.force = false; } if (this.useBond && !plain) this.bond(i); return folk && g.st.ph === 'boss' ? this.slow(i) : i; };
     const conn = bot.s.conn, send = conn.send;
     conn.send = (m) => { send(m); if (this.off) return; if (m.t === 'fa' || m.t === 'setPos') { const c = JSON.parse(JSON.stringify(m)); this.gotBytes += JSON.stringify(m).length; this.inn.push([T + down + rng() * jit, c]); } };
-    const ev = g.ev.bind(g); g.ev = (e) => { if (e[0] === 'o') { this.hurts++; this.log.push([Math.round(T), 'o', this.why(), g.st.b.x.toFixed(1)]); } if (e[0] === 'f') { this.falls++; this.log.push([Math.round(T), 'f', g.st.b.x.toFixed(1)]); } if (e[0] === 'r') this.helps++; if (e[0] === 'S') this.casts++; if (e[0] === 'B') this[e[1] ? 'parry' : 'block']++; saw?.(e, this); ev(e); };
+    const ev = g.ev.bind(g); g.ev = (e) => { if (e[0] === 'o') { this.hurts++; this.log.push([Math.round(T), 'o', this.why(), g.st.b.x.toFixed(1)]); } if (e[0] === 'f') { this.falls++; this.log.push([Math.round(T), 'f', g.st.b.x.toFixed(1)]); } if (e[0] === 'r') this.helps++; if (e[0] === 'S') this.casts++; if (e[0] === 'Z') this.bonds++; if (e[0] === 'B') this[e[1] ? 'parry' : 'block']++; saw?.(e, this); ev(e); };
     const f0 = g.fall0.bind(g); g.fall0 = (n) => { this.downs++; f0(n); };
   }
   why() { const s = this.g.st, b = s.b, H = s.sky; if (H && ballsAt(H.z, H.h).some((o) => Math.abs(o.x - b.x) < 1.2 && Math.abs(o.y - b.y) < 1.6)) return 'ball'; if (s.boss) return s.boss.seg.m; const f = [...s.foes.values()].filter((q) => !q.dead).sort((p, q) => Math.abs(p.seg.x - b.x) - Math.abs(q.seg.x - b.x))[0]; return f?.kind || 'foe'; } // 何に 当たったか
@@ -54,6 +54,24 @@ export class SideBot {
     g.tick(dt, T); if (this.draw) { g.draw(dt, T); if (g.x.depth) throw new Error('save と restore の 数が ちがう'); } else g.st.fx.l.length = 0;
     this.raised += dead.filter((f) => !f.dead).length; // たおしたのに 生きて いた（ずれ）
     for (const f of g.st.foes.values()) if (!f.dead && Math.abs(f.seg.x - g.st.b.x) < 9) this.fix = Math.max(this.fix, Math.abs(f.ox)); // 敵の 位置の 直しの いちばん 大きい 物
+  }
+  // 絆技: たまったら 少しして 押す・家族が さそったら、気づいた 人から 参加する
+  bond(i) {
+    const s = this.g.st, q = s.bond; if (!q || s.ph !== 'boss') return;
+    const id = q.on ? (q.on.go ? 0 : q.on.t) : q.v >= 100 ? 'v' : 0; if (id !== this.bdId) { this.bdId = id; const sl = 1.3 - this.skill; this.bdAt = T + (id === 'v' ? 500 + this.rng() * 3500 * sl : 350 + this.rng() * 2200 * sl); this.bdOk = id === 'v' || this.rng() < 0.92; }
+    if (id && this.bdOk && T >= this.bdAt) { i.bond = true; this.bdAt = T + 700; }
+  }
+  // ふつうの 家族の 手: 気づいてから 押すまで さらに 0.05〜0.15秒・攻撃は 0.3〜0.6秒に 1回で、続かない（2〜4回 ふると 様子を 見る）・技は 気づいてから・ときどき 0.3〜0.9秒 手が 止まる
+  slow(i) {
+    if (T >= (this.lagAt || 0)) { this.lagAt = T + 1500 + this.rng() * 2500; this.lagMs = 50 + this.rng() * 100; }
+    if (T >= (this.idleAt || 0)) { this.idleAt = T + 7000 + this.rng() * 7000; this.idleTo = T + 300 + this.rng() * 600; }
+    this.late.push([T + this.lagMs, i]); let o = null, tap = {};
+    while (this.late.length && this.late[0][0] <= T) { o = this.late.shift()[1]; for (const k of ['jump', 'atk', 'skill', 'bond']) if (o[k]) tap[k] = true; }
+    o = { ...(o || this.lastI || { dx: 0 }), jump: false, atk: false, skill: false, bond: false, ...tap }; this.lastI = o;
+    if (T < this.idleTo) return { dx: 0, held: false, guard: o.guard, bond: tap.bond };
+    if (o.atk) { if (T < (this.tapAt || 0)) o.atk = false; else { this.taps = (this.taps || 0) - 1; if (this.taps < 0) this.taps = 2 + Math.floor(this.rng() * 3); this.tapAt = T + (this.taps ? 300 + this.rng() * 300 : 900 + this.rng() * 900); } }
+    if (o.skill && T < (this.gpAt || 0)) o.skill = false; if (this.g.st.gp < 100) this.gpAt = T + 400 + this.rng() * 1800;
+    return o;
   }
   // 防御と 技の まね。うまい 人ほど、当たる 直前に 押す（へた … 早すぎ・おそすぎ・気づかない）
   arts(i) {
@@ -226,7 +244,7 @@ export class SideBot {
 
 // 通す。opt: { n, up, down, jit, skill:[…], jobs, seed, maxMin, on(k, play) }
 export async function playSide(opt = {}) {
-  const { n = 2, up = 5, down = 5, jit = 0, skill = 0.7, seed = 1, star = 1, maxMin = 25, on = null, plain = false, hold = false, saw = null, again = true, draw = false, jobs = null, games = null } = opt; // games … 人ごとの 画面（前の 版を まぜる 時） // again … ゲームオーバーの 後、1人が「もう一度」を 選ぶ
+  const { n = 2, up = 5, down = 5, jit = 0, skill = 0.7, seed = 1, star = 1, maxMin = 25, on = null, plain = false, hold = false, saw = null, again = true, draw = false, jobs = null, games = null, folk = false, bond = true } = opt; // games … 人ごとの 画面（前の 版を まぜる 時） // again … ゲームオーバーの 後、1人が「もう一度」を 選ぶ
   const perf = globalThis.performance, doc = globalThis.document; let r = (seed * 2654435761) >>> 0;
   const rng = () => { r = (Math.imul(r, 1664525) + 1013904223) >>> 0; return r / 4294967296; };
   Object.defineProperty(globalThis, 'performance', { value: { now: () => T }, configurable: true, writable: true });
@@ -234,7 +252,7 @@ export async function playSide(opt = {}) {
   try {
     for (const l = fdOf('side').lv; l.length < star;) l.push(1); // まだ 閉じて いる ★も ためせる
     const { world, bots } = opt.crew || await crew(seed, n), t0 = (jobs?.slice(0, bots.length).forEach((j, i) => { bots[i].s.char.job = j; }), world.now()), run = opt.run || startFdRun(world, bots.map((b) => b.s), 'side', star); // crew・run … もう 広間の 扉から 始まって いる 時
-    const ps = bots.map((b, i) => new SideBot(world, b, { up, down, jit, skill: Array.isArray(skill) ? skill[i] : skill, rng, plain, hold, saw, draw, Game: games?.[i] || SideGame }));
+    const ps = bots.map((b, i) => new SideBot(world, b, { up, down, jit, skill: Array.isArray(skill) ? skill[i] : skill, rng, plain, hold, saw, draw, folk, bond, Game: games?.[i] || SideGame }));
     ps.forEach((p, i) => { p.g.game.field.mapId = bots[i].s.map; });
     const play = { world, bots, ps, run, rng, marks: [] }; let ph = '', end = 0;
     for (let k = 0; k < maxMin * 3600; k++) {
