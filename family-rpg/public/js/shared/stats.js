@@ -2,6 +2,7 @@
 import { gearFxStats } from './data/gear-fx.js';
 import { clearTrapPoison } from './trap-poison.js';
 import { fightLevel, uncapped, capOf } from './level-cap.js'; // 家族と 一緒の 時の レベルの 上限
+import { worn } from './worn.js'; // 家族ダンジョンの「職業と装備」（その 冒険の 間だけ 重ねる）
 import { noteGot } from './got-order.js'; // 第144回: 本当の 入手順
 import { JOBS, ALL_JOBS, JOB_MAX_LEVEL, JOB_EASY_RATE, jobBattlesForLevel, jobBases, jobAncestry, jobReqSets, jobBodyOk, superMasteredCount } from './data/jobs.js';
 import { ITEMS, SLOTS, baseItemId } from './data/items.js';
@@ -134,6 +135,7 @@ function equipBonus(char) {
 // キャラクターの いまの つよさ
 export function computeStats(char) {
   if (char.species) return monsterCompanionStats(char);
+  char = worn(char);
   const job = JOBS[char.job];
   const lv = fightLevel(char); // 家族と 一緒の 時は リーダーの レベルまで（level-cap.js）
   const b = baseStats(lv);
@@ -707,17 +709,17 @@ export function jobTrainMult(oneBlow) {
   return oneBlow ? JOB_EASY_RATE : 1;
 }
 
-// かった たたかいの かずを たす。もどりち: [{ job, lv, learned, unlocked }]
-export function gainJobBattles(char, n = 1) {
+// かった たたかいの かずを たす。もどりち: [{ job, lv, learned, unlocked }]（jobId … 修行する 職業。ふつうは 今の 職業）
+export function gainJobBattles(char, n = 1, jobId = char.job) {
   const ups = [];
-  const j = JOBS[char.job];
+  const j = JOBS[jobId];
   if (n <= 0 || char.species || !j) return ups;
-  const info = char.jobs[char.job] || (char.jobs[char.job] = { lv: 1, b: 0 });
+  const info = char.jobs[jobId] || (char.jobs[jobId] = { lv: 1, b: 0 });
   // 上限（ふつうは Lv10。超級職からは 職業の試練で 15・20。data/job-trials.js）
-  const cap = jobLevelCap(char, char.job);
+  const cap = jobLevelCap(char, jobId);
   if (info.lv >= cap) return ups;
   // のびざかり（小学生など）は 1回の 勝ちが 1.25回ぶん
-  info.b = (info.b || 0) + n * jobTrainRate(char.job);
+  info.b = (info.b || 0) + n * jobTrainRate(jobId);
   while (info.lv < cap && info.b >= jobBattlesForLevel(info.lv + 1, j.tier || 0)) {
     const learnedBefore = new Set(learnedAbilities(char));
     // 幻の職業（tier 4）の 知らせは world/phantom.js の phantomAfterBattle（2回 出さない）
@@ -737,7 +739,7 @@ export function gainJobBattles(char, n = 1) {
     // ふえた つよさ（職業の 得意な つよさ・ずっと残る ボーナス）
     const gains = {};
     for (const k of ['maxHp', 'maxMp', 'str', 'def', 'agi', 'mag', 'heal']) if (after[k] > before[k]) gains[k] = after[k] - before[k];
-    ups.push({ job: char.job, lv: info.lv, learned, unlocked, hinted, gains });
+    ups.push({ job: jobId, lv: info.lv, learned, unlocked, hinted, gains });
   }
   return ups;
 }

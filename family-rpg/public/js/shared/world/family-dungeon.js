@@ -27,6 +27,8 @@ import { screenOld, tellScreenOld } from '../screen-maps.js';
 import { FD_HOOKS, FD_GAMES } from '../data/story-fd.js';
 import { startPrac, endPrac, setLeave } from './fd-practice.js';
 import { noteReward, notePeople, tickRewards, endRewards, lastSheet } from './fd-rewards.js'; // だれが 何を 手に 入れたか
+import { wearPick, wearAgain, lastPick, startPrep, tickPreps, tidyKits, inPrep } from './fd-kit.js'; // 出発の 前に 選ぶ 職業と 装備
+import { worn } from '../worn.js';
 import { ScriptRun } from './scripts.js';
 
 const SLOTS = 2;
@@ -65,7 +67,8 @@ export const seatOf = (run, s) => [...run.ids].indexOf(s.charId);
 // ───── 始める・入る・出る ─────
 //   prac … 練習。本番は 終わりの 部屋も 使うので、どの ダンジョンでも 1組 1つの slot。練習は 同じ 地図の 組とだけ ぶつからなければ よい（本番の 場所を ふさがない）
 const mapKey = (r) => (r.game === 'chase' ? `chase${Math.max(3, r.star)}` : r.game);
-export function startFdRun(world, list, id = 'chase', star = 1, prac = false) {
+//   picks … 出発の 前に 選んだ 職業と 装備（charId → shared/fd-kit.js の 形）。ない 人は、今のまま
+export function startFdRun(world, list, id = 'chase', star = 1, prac = false, picks = null) {
   const d = fdOf(id), want = d && { game: id, star: Math.max(1, Math.min(starsOf(d), star)) }, hits = (r) => (!prac && !r.prac) || (!!want && mapKey(r) === mapKey(want));
   const used = new Set([...runsOf(world).values()].filter((r) => hits(r) && fdInside(world, r).length).map((r) => r.slot));
   const slot = Array.from({ length: SLOTS }, (_, i) => i).find((i) => !used.has(i));
@@ -77,7 +80,7 @@ export function startFdRun(world, list, id = 'chase', star = 1, prac = false) {
   for (const r of [...runsOf(world).values()]) if (r.slot === slot && hits(r)) drop(world, r);
   const run = { id: `f${(world.fdSeq = (world.fdSeq || 0) + 1)}`, game: id, star: want.star, slot, ...(prac ? { prac: true } : {}), ids: new Set(), t0: world.now(), st: null, hall: null, host: list[0].id, idle: 0 };
   runsOf(world).set(run.id, run);
-  const ok = list.filter((m) => ready(world, run, m));
+  const ok = list.filter((m) => ready(world, run, m, picks?.get(m.charId)));
   if (!ok.length) { drop(world, run); return null; }
   FD_GAMES[id].start(world, run, ok);
   tellAll(world, ok);
@@ -86,17 +89,18 @@ export function startFdRun(world, list, id = 'chase', star = 1, prac = false) {
 function drop(world, run) { endRewards(world, run); FD_GAMES[run.game]?.stop?.(world, run); world.fdRuns.delete(run.id); }
 // その 人の 画面が、この 冒険を 知らないか（★4から … ★3までしか 知らない 画面の 人も）
 const oldFor = (run, m) => screenOld(m, run.game === 'chase' && run.star > 3 ? (run.star > 4 ? FD_MAPS_STORM : FD_MAPS_NIGHT)[0] : fdOf(run.game).map) || (run.game === 'side' && run.star > 3 && !!m.conn?.web && (m.conn.sideLv || 3) < run.star);
-function ready(world, run, m) {
+function ready(world, run, m, pick = null) {
   if (oldFor(run, m)) { tellScreenOld(world, m); return false; }
   if (run.prac && (m.battleId || m.busy === 'battle')) return false; // 本番の 戦いの とちゅうの 人に、練習の 印を つけない
   for (const r of runsOf(world).values()) if (r !== run) r.ids.delete(m.charId);
   run.ids.add(m.charId);
   if (run.prac) startPrac(world, m); else endPrac(world, m); // 練習: 今の HP・MPを 取って おく（出る 時に もどす）
+  wearPick(world, run, m, pick);
   fullHeal(m.char);
   return true;
 }
-export function joinFdRun(world, run, m) {
-  if (!world.fdRuns?.has(run.id) || !ready(world, run, m)) return;
+export function joinFdRun(world, run, m, pick = null) {
+  if (!world.fdRuns?.has(run.id) || !ready(world, run, m, pick)) return;
   if (run.hall) putAt(world, m, FD_HALLS[run.slot], HALL_ROOM, seatOf(run, m));
   else FD_GAMES[run.game].join(world, run, m);
   tellAll(world, [m]);
@@ -123,7 +127,7 @@ export function fdOnPlay(world, s) {
   let r = fdRunOf(world, s);
   if (r && !roomsOf(r).includes(s.map)) { r.ids.delete(s.charId); r = null; } // その 冒険の 部屋に いない 人（広間・外・ほかの 組の 部屋）は、もう 入って いない
   if (!isFdMap(s.map)) return;
-  if (r && !screenOld(s, s.map) && !oldFor(r, s)) { if (r.prac) startPrac(world, s); return; }
+  if (r && !screenOld(s, s.map) && !oldFor(r, s)) { if (r.prac) startPrac(world, s); wearAgain(world, r, s); return; }
   r?.ids.delete(s.charId); // 冒険の とちゅうで、古い 画面の 機械に かえた 人
   if (FAMILY_DUNGEON_OPEN && !screenOld(s, FD_LOBBY)) { if (s.map !== FD_LOBBY) Object.assign(s, { map: FD_IN.map, x: FD_IN.x, y: FD_IN.y, dir: 'up' }); return; }
   Object.assign(s, { map: FD_OUT.map, x: FD_OUT.x, y: FD_OUT.y, dir: FD_OUT.dir });
@@ -132,6 +136,7 @@ export function tickFd(world, dt) {
   for (const s of world.sessions.values()) if (s.fdOut && s.busy !== 'script') { const o = s.fdOut; s.fdOut = null; if (isFdRunMap(s.map)) leaveFd(world, s, o.text); }
   if (FAMILY_DUNGEON_OPEN && (world.fdLook = (world.fdLook || 0) + dt) > 700) { world.fdLook = 0; for (const s of world.sessions.values()) if (s.inWorld && s.char) noteGate(world, s); }
   for (const s of world.sessions.values()) if (s.fdFrom && s.inWorld && !isFdMap(s.map)) forgetFrom(world, s);
+  tidyKits(world); if (world.fdPreps?.length) tickPreps(world, dt);
   if (!world.fdGo?.length && !world.fdRuns?.size) return;
   // 話を 読み終わった 人から 中へ
   for (const g of world.fdGo?.splice(0) || []) {
@@ -139,8 +144,10 @@ export function tickFd(world, dt) {
     if (g.wait < 4000 && g.list[0]?.busy === 'script') { world.fdGo.push(g); continue; }
     const ok = g.list.filter((m) => world.sessions.get(m.id) === m && m.inWorld && !m.away && m.busy !== 'battle' && !m.flying && (!(g.prac || g.run?.prac) || m.map === FD_LOBBY)); // 練習は 広間に いる 人だけ（待って いる 間に よそへ 行った 人を 引っぱらない）
     if (!ok.length || isFdRunMap(g.list[0].map)) continue; // 2人が 同時に 扉を 押して、先の 人の 冒険が もう 始まって いる: あとの 人が えらんでも、やり直しに しない
-    if (g.run) for (const m of ok) joinFdRun(world, g.run, m);
-    else startFdRun(world, ok, g.id, g.star, g.prac);
+    if (startPrep(world, g, ok)) continue; // 職業と 装備を 選んでから（全員が よしに なると、kits つきで また ここへ）
+    const kits = g.kits || new Map(ok.map((m) => [m.charId, lastPick(m)]));
+    if (g.run) for (const m of ok) joinFdRun(world, g.run, m, kits.get(m.charId));
+    else startFdRun(world, ok, g.id, g.star, g.prac, kits);
     for (const m of ok) { const p = partyOf(world, m); if (isFdRunMap(m.map) && p?.leader === m.id && p.supports.length) world.send(m, { t: 'toast', text: '仲間たちは、広間で待っている' }); }
   }
   for (const r of [...(world.fdRuns?.values() || [])]) {
@@ -192,13 +199,13 @@ export function fdSettle(world, s) {
 }
 // 練習の 終わり（勝った・ハートが なくなった）: みんな 広間へ。小さな 窓で「もう一度」（練習の まま）か「広間へ」。1人が 選ぶ（ほかの 人には 選んで いると 出る）
 export function pracOver(world, run, line) {
-  const list = fdInside(world, run), { game: id, star } = run;
+  const list = fdInside(world, run), { game: id, star, picks: kits } = run;
   if (world.fdRuns?.has(run.id)) drop(world, run);
   for (const s of list) leaveFd(world, s);
   world.broadcastPlayers();
   const free = list.filter((s) => s.map === FD_LOBBY && !s.away && !s.busy), lead = free.find((s) => partyOf(world, s)?.leader === s.id) || free[0];
   if (!lead) return;
-  new ScriptRun(world, lead, [lead, ...free.filter((s) => s !== lead)], [['choice', `練習　おわり\n${line}`, ['もう一度', '広間へ'], [[['call', () => { (world.fdGo ||= []).push({ list: free.filter((m) => m.map === FD_LOBBY), id, star, prac: true, wait: 0 }); }]], []]]]).start();
+  new ScriptRun(world, lead, [lead, ...free.filter((s) => s !== lead)], [['choice', `練習　おわり\n${line}`, ['もう一度', '広間へ'], [[['call', () => { (world.fdGo ||= []).push({ list: free.filter((m) => m.map === FD_LOBBY), id, star, prac: true, wait: 0, kits }); }]], []]]]).start(); // もう一度は、同じ 組合せで すぐ
 }
 //   いっしょに クリアした 全員に 記録 → 終わりの 部屋（qv-scenes-fd-hall.js … ならんで 喜ぶ・家族の 絵・1人 1つの 宝箱）
 //   own … もう 自分で タイムを 書いた ダンジョン（レースは 1人ずつ 時間が ちがう）: 新記録だった 人の charId の 集まり
@@ -211,9 +218,9 @@ export function endFd(world, run, { ms, own = null } = {}) {
   }
   world.markDirty();
   const T = Math.max(0, Math.round(ms ?? world.now() - run.t0));
-  run.hall = { ph: 'cheer', t: 0, ms: T, news, boxes: Math.max(1, list.length), open: {}, got: new Set(run.paid || []), people: list.map((s) => ({ n: s.char.name, look: s.char.look, job: s.char.job, eq: FD_HOOKS.look(s.char) })) };
+  run.hall = { ph: 'cheer', t: 0, ms: T, news, boxes: Math.max(1, list.length), open: {}, got: new Set(run.paid || []), people: list.map((s) => ({ n: s.char.name, look: s.char.look, job: worn(s.char).job, eq: FD_HOOKS.look(s.char) })) };
   run.hall.best = Object.fromEntries(list.map((s) => { const rec = own ? own.has(s.charId) : markBest(s.char, d, run.star, T); return [s.charId, [bestOf(s.char, d, run.star), rec ? 1 : 0]]; })); // [いちばん 速い 秒, 新記録]
-  notePeople(run, list, FD_HOOKS.look);
+  notePeople(run, list.map((s) => ({ charId: s.charId, char: worn(s.char) })), FD_HOOKS.look);
   FD_GAMES[run.game].stop?.(world, run);
   list.forEach((s, i) => {
     const R = HALL_ROOM;
@@ -260,9 +267,10 @@ async function pick(run, title, rows, last = 'やめる') {
 // 広間の 扉（i … FD_LIST の 番号）: 前で 押すと ★を 選ぶ。1人の 時・まだの 時は、どう すれば よいかを 短く
 FD_HOOKS.door = async (run, i) => {
   const w = run.world, s = run.init, d = FD_LIST[i], note = (t) => run.runSteps([['say', null, t]]);
+  if (inPrep(w, s)) return undefined; // 職業と 装備を 選んで いる 所
   if (!d?.ready || !FD_GAMES[d.id]) return note('？？？\n（新しい遊びを、準備している所。お楽しみに！）');
   const ps = partyIn(w, s).filter((m) => !m.away), top = openStar(ps.map((m) => m.char), d);
-  const near = () => [s, ...ps.filter((m) => m !== s && w.sessions.has(m.id) && !m.away && m.map === s.map)].slice(0, FD_MAX);
+  const near = () => [s, ...ps.filter((m) => m !== s && w.sessions.has(m.id) && !m.away && m.map === s.map && !inPrep(w, m))].slice(0, FD_MAX);
   const mine = [...runsOf(w).values()].sort((a, b) => (a.prac ? 1 : 0) - (b.prac ? 1 : 0)).find((r) => r.game === d.id && fdInside(w, r).some((m) => m !== s && ps.includes(m)));
   if (mine?.prac) { // 練習中の 家族: いっしょに 練習するか、自分で 始めるか
     const k = await ask(run, `「${d.name}」\n${fdInside(w, mine).map((m) => m.char.name).join('と')}が練習中。\nとちゅうから入る？`, ['練習に入る', 'べつに始める', 'やめる']);

@@ -156,9 +156,11 @@ import { bossHintCheck } from './boss-hints.js';
 import { packSelf, noteAll } from '../slim-self.js';
 import { rewardsAgain, rewardsSeen } from './fd-rewards.js';
 import { warpAskAgain, answerWarp, tickWarpAsks } from './warp-ask.js';
+import { takeOff, onFdKit, kitMenuNo } from './fd-kit.js'; // 家族ダンジョンの 出発の 前に 選ぶ 職業と 装備
 import { endPrac, viewOf, dropFromRun, pracMenuNo } from './fd-practice.js'; // 家族ダンジョンの 練習
 import { applyCaps, realChar, realData } from './level-cap.js'; // 家族と 一緒の 時の レベルの 上限
 import { capOf } from '../level-cap.js';
+import { worn } from '../worn.js'; // 家族ダンジョンで 選んだ 職業と 装備
 
 export const PROTOCOL_VERSION = 1;
 const SPARKLE_RESPAWN_MS = 20 * 60 * 1000;
@@ -389,7 +391,7 @@ export class GameWorld {
       else if (run.owner === s && !run.init.inWorld) run.abort(); // のこして いた 続きの もちぬしも 抜けた
       else run.turnGone(s);
     }
-    endPrac(this, s);
+    takeOff(this, s, false); endPrac(this, s);
     if (s.char) {
       if (!s.busy || s.busy === 'battle') s.char.pos = posOf(s);
       s.char.lastPlayed = this.now();
@@ -464,6 +466,7 @@ export class GameWorld {
       case 'race16': return raceMsg16(this, s, msg);
       case 'fa': return onFa(this, s, msg);
       case 'rc': return onRace(this, s, msg);
+      case 'fdKit': return onFdKit(this, s, msg);
       case 'fdSeen': return rewardsSeen(this, s, msg);
       case 'touch': return this.onTouch(s, msg);
       case 'interact': return this.onInteract(s, msg);
@@ -521,6 +524,7 @@ export class GameWorld {
     if (s.conn) s.conn.fdSide = msg.side === 1; // その 2つ目（横から見る 冒険）も 知って いる 画面
     if (s.conn) s.conn.sideLv = Number(msg.sideLv) || 3; // 横から見る 冒険の、★いくつまで 知って いる 画面か
     if (s.conn) s.conn.fdRace = msg.race === 1; // その 3つ目（レース）も
+    if (s.conn) s.conn.fdKit = msg.kit === 1; // 出発の 前の「職業と装備」の 窓（client/fd-kit.js）
     if (s.conn) s.conn.fdz = msg.fdz === 1; // 家族ダンジョンの ごほうびの 窓（client/fd-prize.js）
     if (s.conn) s.conn.warpAsk = msg.warpAsk === 1; // 「一緒に行く？」の 窓を 知って いる 画面（world/warp-ask.js）
     if (s.conn) s.conn.fdNight = msg.night >= 1, s.conn.fdStorm = msg.night >= 2; // おいかけっこの森の ★4（夜の遊園地）・★5（あらしの森）も
@@ -798,7 +802,7 @@ export class GameWorld {
   }
 
   playerList(except) {
-    return [...this.sessions.values()].filter((x) => x.inWorld && x !== except).map((x) => ({ sid: x.id, name: x.char.name, level: x.char.level, job: x.char.job, map: x.map, partyId: x.partyId, away: !!x.away }));
+    return [...this.sessions.values()].filter((x) => x.inWorld && x !== except).map((x) => ({ sid: x.id, name: x.char.name, level: x.char.level, job: worn(x.char).job, map: x.map, partyId: x.partyId, away: !!x.away }));
   }
 
   // ───────────── いどう ─────────────
@@ -1017,7 +1021,7 @@ export class GameWorld {
     if (isFdRunMap(mapId) && !fdMayEnter(this, s, mapId)) return s.map === FD_LOBBY ? undefined : leaveFd(this, s);
     // 洞窟に 入った 場所を おぼえる（みちびきの糸。escape.js）
     const prac = !!s.prac;
-    if (!isFdRunMap(mapId) && (prac || isFdRunMap(s.map))) endPrac(this, s), dropFromRun(this, s); // 家族ダンジョンの 部屋を 出た（練習なら、練習も 終わり）
+    if (!isFdRunMap(mapId) && (prac || isFdRunMap(s.map))) takeOff(this, s, !prac), endPrac(this, s), dropFromRun(this, s); // 家族ダンジョンの 部屋を 出た（練習なら、練習も 終わり）
     if (!prac) noteDungeonEntry(s, { map: s.map, x: s.x, y: s.y, dir: s.dir }, mapId);
     noteTreasureMove(this, s, mapId); // 第142回 T: クリアした 宝の洞窟から 出た（地図を どうするか 聞く しるし。world/treasure.js）
     // のろいの宝の のろいは ピラミッドの 外に 出ると とける（world/pyramid.js）
@@ -1302,7 +1306,7 @@ export class GameWorld {
 
   // ───────────── メニュー ─────────────
   onMenu(s, msg) {
-    const no = pracMenuNo(s, msg);
+    const no = pracMenuNo(s, msg) || kitMenuNo(s, msg);
     if (no) { this.send(s, { t: 'menuRes', ok: false, text: no }); return; }
     if (msg.action === 'tmap') return treasureMenu(this, s, msg);
     if (msg.action === 'egg') return eggMenu(this, s, msg);
@@ -1572,7 +1576,7 @@ export class GameWorld {
         // 昼の 人・夜の 人で 見える まものが ちがう
         const syms = { day: symbolSnapshot(ms, false), night: symbolSnapshot(ms, true) };
         const ps = players.map((p) => ({
-          sid: p.id, name: p.char.name, look: p.char.look, job: p.char.job, eq: equipLook(p.char), x: Math.round(p.x * 100) / 100, y: Math.round(p.y * 100) / 100,
+          sid: p.id, name: p.char.name, look: p.char.look, job: worn(p.char).job, eq: equipLook(p.char), x: Math.round(p.x * 100) / 100, y: Math.round(p.y * 100) / 100,
           dir: p.dir, ...(p.moveAt === undefined ? {} : { at: p.moveAt }), mv: p.moving ? 1 : 0, b: p.busy === 'battle' ? 1 : 0, pid: p.partyId, aw: p.away ? 1 : 0,
           fl: this.followerLooks(p), wg: wagonLook(this, p),
           // 第92回 A班: さかさのピラミッドで さかさの 人（ちがう 向きの 家族は うすく 見える）

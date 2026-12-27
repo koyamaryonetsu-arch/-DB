@@ -11,6 +11,12 @@ import { PART5_C16A_OPEN } from '../maps/c16a-flags.js';
 import { PART5_C17A_OPEN } from '../maps/c17a-flags.js';
 
 export const NEWS = [
+  ...(FAMILY_DUNGEON_OPEN ? [{
+      id: 'fd-kit',
+      date: '2026-12-27',
+      title: '職業と装備を選んで出発',
+      text: '家族ダンジョンの出発前に、職業と装備の組合せを選べるようになりました。\nマスターした職業なら、転職しなくてもその職業の技で冒険できます。\nレースは「乗り物を選ぶ」画面の「職業と装備」から。練習でも選べます。\n選んだ組合せは次も出ます。元の職業と装備は変わりません。',
+  }] : []),
   // 竜のとりでの ★5（data/family-dungeon.js の SIDE_OPEN が 5に なったら 出る）
   ...(FAMILY_DUNGEON_OPEN && fdOf('side').ready && starsOf(fdOf('side')) > 4 ? [{
       id: 'fd-side-sky',

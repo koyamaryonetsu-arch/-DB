@@ -26,6 +26,7 @@ import { showTitle, showLogin, showSelect, showCreate, showLoading, saveWhere } 
 import { showServerDown } from './ui/syncui.js';
 import { toast, confirmBox, el } from './ui/dom.js';
 import { pracTag } from './ui/prac-tag.js'; // 家族ダンジョンの 練習中の 札
+import { FdKitWindow } from './fd-kit.js'; // 家族ダンジョンの 出発の 前に 選ぶ 職業と 装備
 import { fdPrizeMsg } from './fd-prize.js'; // 家族ダンジョンの ごほうび（だれが 何を）
 import { fdInvite } from './fd-invite.js'; // 家族ダンジョンの 鐘の 窓
 import { warpAsk, warpAskEnd } from './warp-ask.js'; // 「一緒に行く？」の 窓
@@ -74,6 +75,7 @@ export class Game {
     this.field = new Field(this);
     this.side = new SideGame(this);
     this.race = new RaceGame(this);
+    this.fdKit = new FdKitWindow(this);
     this.hud = new Hud(this);
     // 昼・夜の 時計と 大鳥フウラ（sky.js）
     this.sky = new SkyClient(this);
@@ -662,6 +664,7 @@ export class Game {
       case 'resultFree':
         if (this.battle && (m.id === undefined || this.battle.id === m.id)) this.battle.leaderFree(m.who);
         break;
+      case 'fdKit': this.fdKit.onMsg(m); break;
       case 'fdPrize': fdPrizeMsg(this, m, wait); break;
       case 'invite': {
         if (m.fd) { fdInvite(this, m, wait, confirmBox); break; } // 家族ダンジョンの 鐘（client/fd-invite.js）
@@ -940,6 +943,7 @@ export class Game {
   // がめんの じょうたいを まっさらに する（つなぎなおし など）
   resetUI() {
     this.menu.close();
+    this.fdKit.reset();
     this.script.reset();
     this.input.stack.length = 0;
     if (this.battle) {

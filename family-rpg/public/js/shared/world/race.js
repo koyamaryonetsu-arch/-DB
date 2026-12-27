@@ -6,7 +6,7 @@
 //
 //   画面 → サーバー { t: 'rc', k?: 'ping', c, n: サーバーの 時こく（見つもり）, no: 何レース目, p: [s, x, y, v, vx, しるし, ゲージ], e: [...] }
 //     e: ['s', 何回目, 時こく, s, x, v, 前の 相手] 技 ／ ['h', 物の id, 'spin'|'slow'|'block'] 当たった ／ ['B'] 突進が ボスに 当たった ／ ['F', ミリ秒] ゴール
-//        ['o', { mode, star, races }] えらぶ ／ ['go'] 乗り物へ ／ ['r', 乗り物] ／ ['ok'] ／ ['L'] 絵の じゅんびが できた ／ ['N'] つぎへ ／ ['M'] もう一度 ／ ['E'] 広間へ ／ ['in'] はじめから 送って ／ ['q'] 自分だけ やめる
+//        ['o', { mode, star, races }] えらぶ ／ ['go'] 乗り物へ ／ ['r', 乗り物] ／ ['k', 職業と 装備] ／ ['ok'] ／ ['L'] 絵の じゅんびが できた ／ ['N'] つぎへ ／ ['M'] もう一度 ／ ['E'] 広間へ ／ ['in'] はじめから 送って ／ ['q'] 自分だけ やめる
 //   サーバー → 画面 { t: 'rc', k: 'in', … 全部 }（はじめ・もどった 時・場面が かわった 時）／ { k: 's', n, p, b?, e? }（0.1秒ごと）／ { k: 'pong', c, n }
 import { COURSES, SEG, planOf, POINTS, RACERS, RACE_MAPS, RIVALS } from '../data/race.js';
 import { raceRides, statOf } from '../data/race-rides.js';
@@ -18,7 +18,10 @@ import { fdOf, openStar } from '../data/family-dungeon.js';
 import { bestOf, markBest, markClear, clearedOf } from '../data/fd-record.js';
 import { FD_GAMES, fdRunOf, fdInside, endFd, leaveFd } from './family-dungeon.js';
 import { equipLook } from './world.js';
+import { worn } from '../worn.js'; // 出発の 前に 選んだ 職業と 装備
 import { rideStage } from './c15a-steps.js';
+import { wearPick, kitKnows } from './fd-kit.js';
+import { notePick, NO_PICK } from '../fd-kit.js';
 
 export const RIDE_MS = 60000, LOAD_MS = 12000, LONG_MS = 7000, START_MS = 4200, SNAP = 100, GONE = 1500, LOST = 6000, AFTER_MS = 40000, NEXT_MS = 25000;
 const DT = 1 / 30, r2 = (v) => Math.round(v * 100) / 100, D = () => fdOf('race');
@@ -36,7 +39,7 @@ function seat(world, run, s) {
   if (!p) { const no = new Set(humans(st).map((q) => q.i)); let i = 0; while (no.has(i)) i++; p = { i, id: s.charId, pts: 0, ok: false, loaded: false, r: null, done: 0, uses: 0, late: st.ph !== 'menu' && st.ph !== 'ride' }; st.ps.set(p.i, p); }
   const c = s.char; p.rides = raceRides(c); if (!p.rides.some((q) => q.id === p.ride)) p.ride = p.rides[0].id;
   if (p.s !== s) p.last = now; // 返事の ない 人を、だれかへの 知らせの ついでに「いる」に しない
-  Object.assign(p, { s, name: c.name, look: c.look, job: c.job, eq: equipLook(c), stage: rideStage(c.flags) });
+  Object.assign(p, { s, name: c.name, look: c.look, job: worn(c).job, eq: equipLook(c), stage: rideStage(c.flags) });
   return p;
 }
 const who = (p) => ({ i: p.i, sid: p.s?.id || 0, name: p.name, look: p.look, job: p.job, eq: p.eq || null, ride: p.ride, stage: p.stage || 0, ok: p.ok ? 1 : 0, cpu: p.id ? 0 : 1 });
@@ -46,7 +49,7 @@ const bossRow = (b, now) => b && [r2(b.r.s), r2(b.r.x), r2(b.r.v), r2(b.r.vx), M
 function hello(world, run, s, take = 1) { // take … 走りを サーバーの 続きから（0 … 画面の 走りは そのまま。だれかが 入った 時など）
   const st = run.st, now = world.now(), p = seat(world, run, s), cs = here(st, now).map((q) => q.s.char);
   world.send(s, {
-    t: 'rc', k: 'in', n: now, take, run: run.id, ...(run.prac ? { prac: 1 } : {}), me: p.i, ph: st.ph, seq: st.seq, won: st.won, opt: st.opt, host: st.host, top: Math.max(1, openStar(cs, D())), clr: clearedOf(s.char, D()), best: COURSES.map((c) => bestOf(s.char, D(), c.star)), rides: p.rides, until: st.until ? st.until - now : 0,
+    t: 'rc', k: 'in', n: now, take, run: run.id, ...(run.prac ? { prac: 1 } : {}), me: p.i, ph: st.ph, seq: st.seq, won: st.won, opt: st.opt, host: st.host, top: Math.max(1, openStar(cs, D())), clr: clearedOf(s.char, D()), best: COURSES.map((c) => bestOf(s.char, D(), c.star)), rides: p.rides, ...(st.ph === 'ride' && kitKnows(s) ? { kit: { job: s.char.job, equip: s.char.equip, pick: run.picks?.get(s.charId) || NO_PICK } } : {}), until: st.until ? st.until - now : 0,
     who: [...st.ps.values()].filter((q) => q.s || q.r).map(who), long: st.long ? 1 : 0, no: st.no, plan: st.plan, t0: st.t0, res: st.res,
     ...(st.ph === 'race' || st.ph === 'load' ? { p: [...st.ps.values()].filter((q) => q.r).map((q) => row(q, now)), g: r2(p.r?.gauge || 0), ents: st.ents.filter((e) => e.t1 > now), b: bossRow(st.boss, now) } : {}),
   });
@@ -87,6 +90,7 @@ function onEv(world, run, p, e, now, same) {
     case 'go': if (host && st.ph === 'menu') { st.ph = 'ride'; st.until = now + RIDE_MS; for (const q of humans(st)) { q.ok = false; q.pts = 0; q.late = false; } st.no = 0; st.plan = planOf(st.opt.star, st.opt.races); all(world, run); } break;
     case 'back': if (host && st.ph === 'ride') { st.ph = 'menu'; st.until = 0; all(world, run); } break;
     case 'r': if (st.ph === 'ride' && !p.ok && p.rides.some((q) => q.id === e[1])) { p.ride = String(e[1]); all(world, run, true); } break;
+    case 'k': if (st.ph === 'ride' && !p.ok && p.s && kitKnows(p.s)) { wearPick(world, run, p.s, e[1]); notePick(p.s.char, run.picks.get(p.id)); world.markDirty(); world.sendSelf(p.s); all(world, run, true); } break; // 職業と 装備（出発の 前の 窓と 同じ 物。乗り物の 画面から）
     case 'ok': if (st.ph === 'ride') { p.ok = true; all(world, run, true); } break;
     case 'L': p.loaded = same; break;
     case 's': if (same && st.ph === 'race' && p.r && !p.done && p.uses < 60) { p.uses++; cast(world, st, p, num(e[2], now - 1500, now + 200), e, now); } break;

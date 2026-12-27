@@ -5,6 +5,7 @@ import { FD_HALLS, FD_LOBBY, FD_BOSS, fdOf, starMark, timeText } from '../data/f
 import { hallBoss } from '../data/famact-dark.js';
 import { HALL_ROOM } from '../maps/family-dungeon.js';
 import { fdRunOf, prizeNow } from './family-dungeon.js';
+import { inPrep } from './fd-kit.js';
 
 const CHEER = 7000;
 const dist = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
@@ -56,6 +57,6 @@ addScenes({ [FD_LOBBY]: {
   want: () => true,
   init() {},
   tick(g) { for (const s of g.people) if (s.fdPick && !s.busy) s.fdPick = null; }, // 話が とちゅうで 切れた
-  hud(g, k, s) { const p = g.people.find((m) => m !== s && m.fdPick && m.busy && !m.away); return p ? { t: p.fdPick, s: `${p.char.name}が選んでいます…` } : {}; },
+  hud(g, k, s) { const p = g.people.find((m) => m !== s && m.fdPick && m.busy && !m.away), q = !p && !inPrep(k.world, s) && g.people.find((m) => m !== s && !m.away && inPrep(k.world, m)); return p ? { t: p.fdPick, s: `${p.char.name}が選んでいます…` } : q ? { t: '職業と装備', s: `${q.char.name}が選んでいます…` } : {}; },
 } });
 addScenes(Object.fromEntries(FD_HALLS.map((map) => [map, { ...D, map }])));

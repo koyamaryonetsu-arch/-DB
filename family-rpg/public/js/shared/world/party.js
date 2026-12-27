@@ -5,6 +5,7 @@
 //   c.partyKeys  … いま いっしょに ぼうけんしている なかま（じゅんばん）。'fam:ID' は 家族の キャラ
 //   c.guests     … ものがたりで いっしょに いる ゲスト（ルカ など）
 // パーティーには リーダーの なかまが ついてくる（にんげんが ふえると、はいりきらない なかまは いったん まつ）
+import { worn } from '../worn.js';
 import { capOf } from '../level-cap.js'; // 家族と 一緒の 時の レベルの 上限
 import { offList } from '../cmd-off.js';
 import { trapPoisonLeft } from '../trap-poison.js';
@@ -704,7 +705,7 @@ export function partyState(world, p) {
       const m = world.sessions.get(sid);
       if (!m) return null;
       const st = computeStats(m.char);
-      return { sid, charId: m.charId, name: m.char.name, job: m.char.job, level: m.char.level, lvCap: capOf(m.char) || undefined, hp: m.char.hp, maxHp: st.maxHp, mp: m.char.mp, maxMp: st.maxMp, st: statsOf(st), look: m.char.look, equip: m.char.equip, lookEquip: m.char.lookEquip, map: m.map, follow: !!m.follow, away: !!m.away, tp: trapPoisonLeft(m.char) ? 1 : undefined, mjobs: masteredJobs(m.char) };
+      return { sid, charId: m.charId, name: m.char.name, job: worn(m.char).job, level: m.char.level, lvCap: capOf(m.char) || undefined, hp: m.char.hp, maxHp: st.maxHp, mp: m.char.mp, maxMp: st.maxMp, st: statsOf(st), look: m.char.look, equip: worn(m.char).equip, lookEquip: m.char.lookEquip, map: m.map, follow: !!m.follow, away: !!m.away, tp: trapPoisonLeft(m.char) ? 1 : undefined, mjobs: masteredJobs(m.char) };
     }).filter(Boolean),
     supports: p.supports.map(supportInfo),
     // リーダーの 馬車の 仲間（馬車が なければ null。world/wagon.js）

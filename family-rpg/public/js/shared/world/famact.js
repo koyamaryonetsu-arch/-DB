@@ -16,6 +16,7 @@ import { jobSign } from '../data/job-signs.js';
 import { ITEMS } from '../data/items.js';
 import { FD_GAMES, fdRunOf, fdInside, endFd, leaveFd, takeAndLeave } from './family-dungeon.js';
 import { equipLook } from './world.js';
+import { worn } from '../worn.js'; // 出発の 前に 選んだ 職業と 装備
 import { BOSS_HIGH, zap } from './famact-high.js'; // ★4から
 
 const GONE_MS = 4000; // これだけ 何も とどかない 人は 消える（もどると 先頭の 近くに 出る）
@@ -60,16 +61,17 @@ function seat(world, run, s) {
   const st = run.st, now = world.now();
   let p = st.ps.get(s.charId);
   if (!p) {
-    const w = s.char.equip?.weapon, arm = armOf(ITEMS[w]?.cat), start = st.L.starts[0], lead = now - st.t0 > 3000 ? leader(st, now) : null;
+    const w = worn(s.char).equip?.weapon, arm = armOf(ITEMS[w]?.cat), start = st.L.starts[0], lead = now - st.t0 > 3000 ? leader(st, now) : null;
     p = { i: st.ps.size, id: s.charId, arm, x: lead ? lead.gx : start.x + st.ps.size * 0.9, y: lead ? lead.gy : start.y, vx: 0, vy: 0, d: 1, a: 0, on: '', hp: 0, inv: 0, down: 0, seen: 0 };
     p.hp = p.max = heartsOf(now - st.t0 < 500 ? st.n : heads(run, st, now) + 1); // とちゅうで 入った 人は、その 時の 人数の 数
     p.gx = p.x; p.gy = p.y;
     st.ps.set(s.charId, p);
   }
+  p.arm = armOf(ITEMS[worn(s.char).equip?.weapon]?.cat); // 出て、ちがう 装備で 入り直した 人も
   p.s = s; p.last = now; p.stamp = now;
   return p;
 }
-const who = (st) => [...st.ps.values()].filter((p) => p.s?.char).map((p) => ({ i: p.i, sid: p.s.id, name: p.s.char.name, look: p.s.char.look, job: p.s.char.job, eq: equipLook(p.s.char), arm: p.arm }));
+const who = (st) => [...st.ps.values()].filter((p) => p.s?.char).map((p) => ({ i: p.i, sid: p.s.id, name: p.s.char.name, look: p.s.char.look, job: worn(p.s.char).job, eq: equipLook(p.s.char), arm: p.arm }));
 const pRow = (p, now) => [p.i, r2(p.x), r2(p.y), r2(p.vx), r2(p.vy), p.d, p.a, p.hp, p.stamp - now, p.on || 0, p.down ? now - p.down : 0, p.max];
 const fRow = (f) => [f.id, f.kind, f.hp, f.seg, f.sh];
 const rRow = (st, id) => { const q = st.rocks.get(id); return [id, q.t, r2(q.x), q.v]; };
@@ -192,7 +194,7 @@ function hurtFoe(st, p, f, d, dmg, now, z = 0) {
 }
 // ───── 技・はじき返す ─────
 function cast(world, run, p, e, now) {
-  const st = run.st, K = jobSign(p.s.char.job), x = r2(num(e[1], 0, st.L.w)), y = r2(num(e[2], -10, 30));
+  const st = run.st, K = jobSign(worn(p.s.char).job), x = r2(num(e[1], 0, st.L.w)), y = r2(num(e[2], -10, 30));
   p.cast = now; p.K = K; p.done = new Map();
   st.out.e.push(['S', p.i, x, y, e[3] < 0 ? -1 : 1]);
   if (K.form === 'heal') st.todo.push({ t: now + HEAL_AT, by: p, heal: 1 });

@@ -8,6 +8,7 @@
 //   ・HP・MP は 割合で 合わせ、もどす 時は 前の 数に。セーブには 本当の 強さの 時の 数を 書く（realData）
 import { computeStats } from '../stats.js';
 import { CAP, capFor, capOf, uncapped } from '../level-cap.js';
+import { KIT, unworn } from '../worn.js';
 import { wagonEntries } from './wagon.js';
 import { heldEntry } from './hold.js';
 
@@ -16,15 +17,18 @@ const kept = new WeakMap();
 // 割合で 合わせる（満タンは 満タンの まま・生きて いる 人は 1 いじょう）
 const part = (v, a, b, min) => (v >= a ? b : v <= 0 ? 0 : Math.max(min, Math.min(b, Math.round((v * b) / Math.max(1, a)))));
 
-function setCap(ch, cap) {
-  const was = ch[CAP] || 0, want = cap > 0 && ch.level > cap ? cap : 0;
-  if (was === want) return false;
+//   kit … 家族ダンジョンで 選んだ 職業と 装備（shared/worn.js の KIT。なければ null）。レベルの 上限と 同じ しくみで 重ねる
+const setCap = (ch, cap) => setMarks(ch, cap, ch[KIT] || null);
+function setMarks(ch, cap, kit) {
+  const was = ch[CAP] || 0, want = cap > 0 && ch.level > cap ? cap : 0, old = ch[KIT] || null;
+  if (was === want && old === kit) return false;
   const a = computeStats(ch);
-  if (!was) kept.set(ch, { hp: ch.hp, mp: ch.mp });
+  if (!was && !old) kept.set(ch, { hp: ch.hp, mp: ch.mp });
   const real = realPools(ch, a); // 本当の 強さの 時の HP・MP（もとが 分かれば その まま）
   if (want) ch[CAP] = want; else delete ch[CAP];
+  if (kit) ch[KIT] = kit; else delete ch[KIT];
   const b = computeStats(ch);
-  if (!want) {
+  if (!want && !kit) {
     if (Number.isFinite(ch.hp)) ch.hp = real.hp;
     if (Number.isFinite(ch.mp)) ch.mp = real.mp;
     kept.delete(ch);
@@ -37,16 +41,20 @@ function setCap(ch, cap) {
 }
 // 本当の 強さの 時の HP・MP: 上限の 中で 1度も かわって いなければ もとの 数、かわって いれば 割合
 function realPools(ch, now = computeStats(ch)) {
-  if (!ch[CAP]) return { hp: ch.hp, mp: ch.mp };
-  const r = computeStats(uncapped(ch)), k = kept.get(ch);
+  if (!ch[CAP] && !ch[KIT]) return { hp: ch.hp, mp: ch.mp };
+  const r = computeStats(uncapped(unworn(ch))), k = kept.get(ch);
   const back = (v, seen, before, max, rmax, min) => (v >= max ? rmax : k && v === seen && before <= rmax ? before : part(v, max, rmax, min));
   return { hp: back(ch.hp, k?.h, k?.hp, now.maxHp, r.maxHp, 1), mp: back(ch.mp, k?.m, k?.mp, now.maxMp, r.maxMp, 0) };
 }
+
+// 家族ダンジョンの 職業と 装備を 重ねる・はずす（kit … shared/fd-kit.js の kitOf。null で はずす。いつ・何回 呼んでも 同じ）。かわったら true
+export const setKit = (ch, kit) => setMarks(ch, ch[CAP] || 0, kit || null);
 
 // ───── 家族ダンジョンの 練習（world/fd-practice.js）: 入る 前の HP・MP・毒を 取って おく。その 間の セーブには 前の 数を 書く ─────
 const held = new WeakMap(), POOL = ['status'];
 export function holdPools(ch) {
   if (!ch || held.has(ch)) return;
+  setKit(ch, null); // 取って おくのは、重ねて いない 時の 数
   const k = kept.get(ch);
   held.set(ch, { cap: ch[CAP] || 0, hp: ch.hp, mp: ch.mp, real: realPools(ch), k: k && { ...k }, more: Object.fromEntries(POOL.filter((x) => ch[x] !== undefined).map((x) => [x, structuredClone(ch[x])])) });
 }
@@ -58,6 +66,7 @@ function heldPools(ch, h) {
 export function freePools(ch) {
   const h = held.get(ch);
   if (!h) return;
+  setKit(ch, null);
   held.delete(ch);
   for (const x of POOL) if (x in h.more) ch[x] = h.more[x]; else delete ch[x];
   const cap = ch[CAP] || 0;
@@ -72,9 +81,9 @@ export function freePools(ch) {
 export function realChar(ch) {
   const inList = (l) => Array.isArray(l) && l.some((e) => e?.char?.[CAP]);
   const h = ch && held.get(ch);
-  if (!ch || (!h && !ch[CAP] && !inList(ch.companions) && !inList(ch.storage))) return ch;
-  const out = h ? heldPools(ch, h) : { ...ch, ...(ch[CAP] ? realPools(ch) : {}) };
-  delete out[CAP];
+  if (!ch || (!h && !ch[CAP] && !ch[KIT] && !inList(ch.companions) && !inList(ch.storage))) return ch;
+  const out = h ? heldPools(ch, h) : { ...ch, ...(ch[CAP] || ch[KIT] ? realPools(ch) : {}) };
+  delete out[CAP]; delete out[KIT];
   for (const k of ['companions', 'storage']) if (inList(ch[k])) out[k] = ch[k].map((e) => (e?.char?.[CAP] ? { ...e, char: realChar(e.char) } : e));
   return out;
 }
