@@ -1,0 +1,63 @@
+// テニス（家族ダンジョンの 4つ目）を、本物の サーバーの 世界と 本物の 画面の 計算（client/tennis.js。絵だけ なし）で 通す 道具
+//   通信の おくれ（片道 up・down ミリ秒 ＋ ゆれ jit）を まねる。人の まねは、おくれて 見て、印へ 走り、少し ずれて ボタンを 押す（skill 0 … 初めて・0.5 … ふつう・1 … 上手）
+import { crew, tick as worldTick } from './famdun-play.js';
+import { Bot } from './helpers.js';
+import { startFdRun } from '../public/js/shared/world/family-dungeon.js';
+import { TennisGame } from '../public/js/client/tennis.js';
+import { sgn } from '../public/js/shared/tennis-ball.js';
+import { clock, withClock, mul } from './race-play.js';
+
+const noop = () => {}, lerp = (a, b, k) => a + (b - a) * k;
+export class TennisBot {
+  constructor(world, bot, { up = 5, down = 5, jit = 0, skill = 0.5, rng = Math.random, plan = {} } = {}) {
+    Object.assign(this, { world, bot, up, down, jit, skill, rng, plan, out: [], inn: [], bytes: 0, gotBytes: 0, off: false, says: [], jump: 0, no: 0, sent: 0, minds: new Map() });
+    const game = { input: { dir: { x: 0, y: 0 }, stack: [], hot: null }, net: { send: (m) => this.toServer(m) }, audio: { play: noop, sfx: noop, tone: noop, noise: noop }, field: { mapId: bot.s.map, heroes: { tick: noop }, resize: noop }, bgmTimer: 0 }, g = this.g = new TennisGame(game);
+    g.open = () => { g.el = { remove: noop }; g.press = []; g.men = { warm: () => true }; g.hud = { say: (t) => this.says.push(t), off: noop, skill: noop, judge: noop, stamp: noop }; g.ui = { show: noop, askBox: { hidden: true } }; g.bossOk = true; }; g.close = () => { g.el = g.st = null; }; g.fx = noop;
+    g.read = () => this.think(); const ev = g.ev.bind(g); g.ev = (e) => { if (e[0] === 'h') this.sent++; ev(e); }; const event = g.event.bind(g); g.event = (e, n) => { if (e[0] === 'n') this.no++; event(e, n); };
+    const conn = bot.s.conn, send = conn.send; conn.send = (m) => { send(m); if (this.off) return; if (m.t === 'tn' || m.t === 'setPos') { const c = JSON.stringify(m); this.gotBytes += c.length; this.inn.push([Math.max(this.inn.at(-1)?.[0] || 0, clock.now + down + rng() * jit), JSON.parse(c)]); } };
+  }
+  toServer(m) { if (this.off) return; const c = JSON.stringify(m); this.bytes += c.length; this.out.push([Math.max(this.out.at(-1)?.[0] || 0, clock.now + this.up + this.rng() * this.jit), JSON.parse(c)]); }
+  step(dt) {
+    while (this.out.length && this.out[0][0] <= clock.now) this.world.handle(this.bot.s, this.out.shift()[1], this.bot.conn);
+    while (this.inn.length && this.inn[0][0] <= clock.now) { const m = this.inn.shift()[1]; if (m.t === 'setPos') this.g.game.field.mapId = m.map; else this.g.onMsg(m); }
+    const g = this.g; if (this.off) return; if (!g.here) { if (g.el) g.close(); return; } if (!g.el) g.open();
+    if (!g.st) { if (clock.now - (g.askAt || 0) > 900) { g.askAt = clock.now; g.game.net.send({ t: 'tn', e: [['in']] }); } return; }
+    const m = g.st.my, was = [m.x, m.y], rest = g.st.rest; g.tick(dt, clock.now); const s = g.st; if (s.ph === 'race' && !rest && !s.rest) this.jump = Math.max(this.jump, Math.hypot(s.my.x - was[0], s.my.y - was[1]));
+    const key = `${s.seq}|${s.host}`; if (this.phs !== key) { this.phs = key; this.act = clock.now + 300 + this.rng() * 900; if (s.ph !== 'race') this.minds.clear(); } if (this.act && clock.now > this.act) { this.act = 0; this.tap(s); }
+  }
+  tap(s) { // えらぶ 画面の ボタン
+    const g = this.g, P = this.plan, host = s.host === s.me; if (s.ph === 'menu' && host) { g.ev(['o', { mode: P.mode || 'vs', star: P.star || 1 }]); g.ev(['go']); } else if (s.ph === 'ride') g.ev(['ok']); else if (s.ph === 'result' && host) { if (P.stay) return; g.ev(['E']); this.act = clock.now + 1500; } g.send(true);
+  }
+  // 人の まね: 印へ 走る・ずれて 押す・相手の いない 方を ねらう
+  think() {
+    const g = this.g, s = g.st, G = s.G, me = s.my, t = g.srv(), k = this.skill, r = this.rng, S = sgn(me.team || 0), late = lerp(420, 230, k), gs = () => (r() + r() + r() + r() - 2) * 1.73; if (s.rest) { if (r() < 0.03) g.push('hit'); return { x: 0, y: 0 }; }
+    const see = (b) => t > b.t0 + late + (b.fakes ? 0.42 : b.form === 'drop' ? 0.6 : 0) * (b.t1 - b.t0), mine = (b) => { if (b.only) return b.for === s.me; if (g.mineOf(b)) return true; if (!G.boss) return false; const o = s.ps.get(b.for); return k > 0.7 && o && Math.hypot(o.x - b.to[0], o.y - b.to[1]) > 5 && b.t1 - t < 500 && Math.hypot(me.x - b.to[0], me.y - b.to[1]) < 1.5; };
+    const l = G.balls.filter((b) => !b.fly && !b.tmp && !b.miss && b.side === me.team && t < b.t1 + 430 && see(b) && mine(b)).sort((a, b) => a.t1 - b.t1), b = l[0];
+    let gx = 0, gy = -8.2; if (!G.boss && G.on[me.team].length > 1) { const o = s.ps.get(G.on[me.team].find((i) => i !== s.me)); gx = o && o.x * S > 0 ? -2.5 : 2.5; } else if (G.boss) { gx = G.on[0].length > 1 ? (G.on[0].indexOf(s.me) / (G.on[0].length - 1) - 0.5) * 6 : 0; gy = -7; }
+    if (b) {
+      let m = this.minds.get(b.id); if (!m) this.minds.set(b.id, m = { at: b.t1 + gs() * lerp(150, 62, k) + lerp(25, 0, k), no: r() < lerp(0.13, 0.012, k) + (b.curve ? lerp(0.05, 0.004, k) : 0) + (b.fakes ? lerp(0.1, 0.015, k) : 0) + (b.t1 - b.t0 < 1000 ? lerp(0.08, 0.01, k) : 0), ex: gs() * lerp(0.6, 0.2, k), ey: gs() * lerp(0.6, 0.2, k), r: r(), u: r() });
+      gx = (b.to[0] + m.ex) * S; gy = (b.to[1] + m.ey) * S;
+      if (!m.done && !m.no && t >= m.at) { m.done = 1; let ax = 0, ay = 0; if (G.boss) ax = m.u < lerp(0.3, 0.9, k) ? (G.boss.x > 0 ? -1 : 1) : m.r * 2 - 1; else { const f = G.on[1 - me.team].map((i) => s.ps.get(i)).filter(Boolean), sp = [-1, 0, 1].sort((p, q) => Math.min(...f.map((o) => Math.abs(o.x * S - q * 4))) - Math.min(...f.map((o) => Math.abs(o.x * S - p * 4)))); ax = m.u < lerp(0.3, 0.85, k) ? sp[0] : sp[Math.floor(m.r * 3)]; if (m.r > 0.9) ay = -1; }
+        this.aim = [ax, ay]; const big = b.only, sk = me.g >= 1 && !big && r() < lerp(0.35, 0.8, k); g.push(sk ? 'skill' : m.r < 0.1 && !G.boss ? 'high' : 'hit'); return { x: ax, y: ay }; }
+    }
+    const dx = gx - me.x * S, dy = gy - me.y * S, d = Math.hypot(dx, dy); return d < 0.35 ? { x: 0, y: 0 } : { x: dx / d, y: dy / d };
+  }
+}
+// 通す。opt: { n, mode, star, up, down, jit, skill:[…], jobs:[…], seed, maxMin, stay, on(k, play) }
+export const playTennis = (opt = {}) => withClock(async () => {
+  const { n = 2, up = 5, down = 5, jit = 0, skill = 0.5, seed = 1, star = 1, maxMin = 12, on = null, mode = 'vs', stay = false } = opt, rng = mul(seed), { world, bots } = opt.crew || await crew(seed, n), t0 = world.now();
+  for (const [i, b] of bots.entries()) { if (star > 1) b.s.char.quests = { ...(b.s.char.quests || {}), fdStar: { tennis: star - 1 } }; if (opt.jobs) b.s.char.job = opt.jobs[i % opt.jobs.length]; }
+  const run = opt.run || startFdRun(world, bots.map((b) => b.s), 'tennis', star), ps = bots.map((b, i) => new TennisBot(world, b, { up, down, jit, skill: Array.isArray(skill) ? skill[i] : skill, rng, plan: { mode, star, stay } })); ps.forEach((p, i) => { p.g.game.field.mapId = bots[i].s.map; });
+  const play = { world, bots, ps, run, rng, marks: [], res: [] }; let ph = '', end = 0;
+  for (let k = 0; k < maxMin * 3600; k++) {
+    clock.step(1000 / 60); if (k % 3 === 0) await worldTick(world, bots); for (const p of ps) p.step(1000 / 60);
+    const st = run.st; if (st && `${st.ph}${st.seq}` !== ph) { ph = `${st.ph}${st.seq}`; play.marks.push([st.ph, Math.round((world.now() - t0) / 1000)]); if (st.ph === 'result') { play.res.push(structuredClone(st.res)); if (stay) break; } }
+    if (on && await on(k, play) === false) break; if (run.hall || bots.every((b) => b.gone || !/^famdun_tennis/.test(b.s.map))) { if (!end) end = k; if (k - end > 60) break; }
+  }
+  return { ...play, ok: !!run.hall, sec: Math.round((world.now() - t0) / 1000), st: run.st };
+});
+// 本当に 回線を 切る → もう一度 入る（新しい つなぎ・新しい 画面）
+export function cutLine(play, i) { const q = play.ps[i]; q.off = true; q.g.st = q.g.el = null; q.bot.gone = true; play.world.offline = false; play.world.disconnect(q.bot.s, q.bot.s.conn); }
+export async function comeBack(play, i, opt) {
+  const old = play.ps[i].bot, b = new Bot(play.world, old.name); await b.login(); b.send({ t: 'play', id: old.s.charId || old.char.id }); await b.settle(); b.s.repelUntil = 1e15; play.bots[i] = b; const q = play.ps[i] = new TennisBot(play.world, b, { rng: play.rng, plan: play.ps[i].plan, skill: play.ps[i].skill, ...opt }); q.g.game.field.mapId = b.s.map; return b;
+}

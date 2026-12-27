@@ -87,7 +87,7 @@ export function warmPrizes(g, ph, warm = (l) => gearIcons().warm(l)) {
   warm(l);
   return l;
 }
-const quiet = (g) => g.state === 'field' && !g.battle && !g.busy && !g.menuOpen && !g.script?.running && !document.getElementById('famact') && !document.getElementById('race') && !document.querySelector('.fd-photo') && !document.body.classList.contains('talking');
+const quiet = (g) => g.state === 'field' && !g.battle && !g.busy && !g.menuOpen && !g.script?.running && !document.getElementById('famact') && !document.getElementById('race') && !document.getElementById('tennis') && !document.querySelector('.fd-photo') && !document.body.classList.contains('talking');
 // 出して、閉じるまで 待つ。返す: 見て 閉じたか（false … ほかの 事が 始まって しまった）
 function show(g, o) {
   css();

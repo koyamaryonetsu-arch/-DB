@@ -35,17 +35,19 @@ const CSS = `
 @media(orientation:portrait) and (max-height:720px){#race .info canvas{display:none}#race .ru{font-size:14px}}
 @media(orientation:landscape) and (max-height:520px){#race .ld{bottom:5%;line-height:1.5}#race .ru{font-size:14px;gap:6px}#race .five .mm{line-height:1.35}#race .seg button,#race .go{padding:.42em .9em}}
 `;
-const el = (tag, cls = '', html = '') => { const e = document.createElement(tag); e.className = cls; if (html) e.innerHTML = html; return e; };
-const esc = (t) => String(t ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+export const el = (tag, cls = '', html = '') => { const e = document.createElement(tag); e.className = cls; if (html) e.innerHTML = html; return e; };
+export const esc = (t) => String(t ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const tms = (ms) => (ms ? `${Math.floor(ms / 60000)}:${((ms % 60000) / 1000).toFixed(2).padStart(5, '0')}` : '—');
 const HELP = [['左右', 'アクセルは自動。曲がる方を押す'], ['ブレーキ', '曲がり角の前で速さを落とす'], ['ドリフト', '曲がりながらブレーキ。抜けると加速'], ['技', '青い結晶でたまる。満タンで使える']];
 const POS = [0, 330, 190, 230, 150, 130];
 export class RaceUi {
-  constructor(root, g) { this.g = g; this.root = root; this.css = el('style'); this.css.textContent = CSS; this.box = el('div', 'ru'); this.askBox = el('div', 'ask', '広間へ帰る？<br><small>（家族は、続きを遊べる）</small><br>'); this.askBox.hidden = true; const no = el('button', '', '続ける'), yes = el('button', '', '帰る'); this.askB = [no, yes]; no.onclick = () => { this.askBox.hidden = true; }; yes.onclick = () => { this.askBox.hidden = true; g.ev(['q']); g.send(true); }; this.askBox.append(no, yes); root.append(this.css, this.box, this.askBox); this.step = 'mode'; this.th = new Map(); this.btns = []; this.cards = []; this.f = null; this.ring = !!g.game.input.pad?.on; this.off = () => { if (this.ring) { this.ring = false; this.mark(); } }; root.addEventListener('pointerdown', this.off, true); }
+  constructor(root, g) { this.g = g; this.root = root; this.css = el('style'); this.css.textContent = this.cssText; this.box = el('div', 'ru'); this.askBox = el('div', 'ask', '広間へ帰る？<br><small>（家族は、続きを遊べる）</small><br>'); this.askBox.hidden = true; const no = el('button', '', '続ける'), yes = el('button', '', '帰る'); this.askB = [no, yes]; no.onclick = () => { this.askBox.hidden = true; }; yes.onclick = () => { this.askBox.hidden = true; g.ev(['q']); g.send(true); }; this.askBox.append(no, yes); root.append(this.css, this.box, this.askBox); this.step = 'mode'; this.th = new Map(); this.btns = []; this.cards = []; this.f = null; this.ring = !!g.game.input.pad?.on; this.off = () => { if (this.ring) { this.ring = false; this.mark(); } }; root.addEventListener('pointerdown', this.off, true); }
+  get cssText() { return CSS; }
+  get word() { return 'レース'; }
   close() {}
   ask() {
     const s = this.g.st, alone = s && [...s.ps.values()].filter((o) => !o.cpu).length < 2;
-    this.askBox.firstChild.textContent = s?.won && alone ? 'レースを終わる？' : '広間へ帰る？'; this.askBox.querySelector('small').innerHTML = s?.won ? (alone ? '（勝った分の宝箱の部屋へ進む）' : '勝った分の宝箱を、まだ開けていない。<br>（家族が中にいる間は、扉からもどれる）') : alone ? '' : '（家族は、続きを遊べる）';
+    this.askBox.firstChild.textContent = s?.won && alone ? `${this.word}を終わる？` : '広間へ帰る？'; this.askBox.querySelector('small').innerHTML = s?.won ? (alone ? '（勝った分の宝箱の部屋へ進む）' : '勝った分の宝箱を、まだ開けていない。<br>（家族が中にいる間は、扉からもどれる）') : alone ? '' : '（家族は、続きを遊べる）';
     this.askBox.hidden = !this.askBox.hidden; this.askI = 0; this.still = true; this.mark();
   }
   // えらぶ 間に うしろで ながれる 道
@@ -67,7 +69,7 @@ export class RaceUi {
     const go = this.btns.findIndex((b) => b.classList.contains('go')), c = this.cards[this.f?.i];
     if (!this.f) this.f = this.cards.length ? { g: 'c', i: this.sel } : { g: 'b', i: Math.max(0, go) }; else if (this.f.g === 'c' && !c?.classList.contains('off')) this.f.i = this.sel;
     if (this.g.game.input.pad?.on && this.btns.length) this.box.append(el('div', 'mm ph', 'コントローラー：Aで決める・Bで戻る・STARTでやめる'));
-    if (s.ph === 'ride') this.grid.scrollTop = this.top0 || 0; // 下の ボタンまで ならんで、高さが きまってから
+    if (s.ph === 'ride' && this.grid) this.grid.scrollTop = this.top0 || 0; // 下の ボタンまで ならんで、高さが きまってから
     this.mark(); if (fresh && this.ring) this.cards[this.sel]?.scrollIntoView?.({ block: 'nearest' });
   }
   H(t, sm) { this.box.append(el('h2', '', `${t}<small>${esc(sm)}</small>`)); }

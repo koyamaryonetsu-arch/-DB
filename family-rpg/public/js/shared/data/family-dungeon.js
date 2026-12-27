@@ -1,6 +1,7 @@
 // 家族ダンジョン（家族 2〜5人で 遊ぶ、5〜10分の 小さな ダンジョン）の データ。記録の ファイルの ほかは 読まない
 import { clearedOf, markClear, bestOf, markBest, timeText, starsOf } from './fd-record.js';
 import { FD_ROOMS_STORM, FD_RAI, FD_FU, MONSTERS_STORM, ABILITIES_STORM } from './fd-storm.js'; // 同 ★5
+import { TENNIS_OPEN } from './tennis.js';
 import { FD_ROOMS_NIGHT, FD_KURO, MONSTERS_NIGHT, ABILITIES_NIGHT } from './fd-night.js'; // おいかけっこの森 ★4
 //   入口（ルミナの町の 南門の 外の「わいわいの門」→ 広間の 扉）→ 部屋 2つ（毎回 ちがう）→ 主「チョロマル」（追いかけて 囲む → 戦う → にげる → もう一度）→ 宝箱
 //   遊びの 中みは world/qv-scenes-fd.js・にげる 動きは fd-chase.js・戦いの しかけは battle-fd.js・地図は maps/family-dungeon.js
@@ -13,7 +14,7 @@ export const FD_HALLS = ['famdun_hall', 'famdun_hall2']; // 終わりの 部屋�
 export const FD_LOBBY = 'famdun_gate'; // わいわいの門の 広間（ダンジョンごとの 扉。1人でも 入れる）
 export const isFdRunMap = (id) => isFdMap(id) && id !== FD_LOBBY; // 冒険の 中（広間は ちがう）
 export const FD_NAME = '家族ダンジョン', FD_GATE_NAME = 'わいわいの門';
-export const FD_DOORS = 3; // 広間の 扉の 数（FD_LIST の 上から。まだ ない 分は「？」）
+export const FD_DOORS = 4; // 広間の 扉の 数（FD_LIST の 上から。まだ ない 分は「？」）
 export const FD_BOSS = 'fd_nushi', FD_BOSS_NAME = 'チョロマル', FD_MAME = 'fd_mame', FD_MAME2 = 'fd_mame2';
 export const FD_MAX = 5;
 
@@ -22,13 +23,14 @@ export const FD_MAX = 5;
 //   no … 記録（c.quests.fdClr）の 場所。あとから 変えない ／ art … 一覧の 絵（魔物の 種）／ lv … ★ごとの めやす（数が ★の 数。おいかけっこの森の ★4は、4つ目の 165 を 消すと 閉じる）
 //   need … ★1が ひらく 条件 [ダンジョン, ★]（なし … はじめから）。★2・★3は 同じ ダンジョンの 1つ 下の ★で ひらく
 //   ready … false の 間は、扉は「？？？」の まま（お知らせも 出ない）。届ける 時は その 行の ready を true に する だけ
-//   pick … ★を 扉の 前で 選ばず、中の 画面で 選ぶ（レース）
+//   pick … ★を 扉の 前で 選ばず、中の 画面で 選ぶ（レース・テニス）
 //   map … はじめの 地図（それを 知らない 古い 画面の 人は 入れない）／ lines … ★ごとの 1行（なし … めやすの レベル）
 const SIDE_OPEN = 5; // かけぬけろ！竜のとりでを、★いくつまで 開くか（3〜5。4 … 嵐の夜の海橋・5 … 空飛ぶ巨竜の背中）。広げると、お知らせも 出る
 export const FD_LIST = [
   { no: 0, id: 'chase', name: 'おいかけっこの森', line: 'すばやい主を、つかまえよう！', art: 'fd_nushi', lv: [30, 90, 150, 165, 175], need: null, map: 'famdun', ready: true },
   { no: 1, id: 'side', name: 'かけぬけろ！竜のとりで', line: '走って、とんで、技を決めろ！とりでの主にいどむ冒険', art: 'great_dragon', lv: Array(SIDE_OPEN).fill(1), need: ['chase', 1], map: 'famdun_side', lines: ['全員が倒れたら終わり。まずは腕だめし！', '敵が速く、数も多い。防御と技を使いこなせ！', '強敵が次々におそう。はじき返して、すきを作れ！', '嵐の海橋。風は防御でふんばれ！相手は、骨の面の大海竜', '空飛ぶ巨竜の背中。槍をはじき返して、黒翼の将を落とせ！'], ready: true },
   { no: 2, id: 'race', name: '疾走！大陸グランプリ', line: '自分の乗り物で走り、ブレーキと技で勝て！', art: 'ikazuchi_tiger', lv: [1, 1, 1, 1, 1], need: ['side', 1], map: 'famdun_race', pick: 'in', ready: true },
+  { no: 3, id: 'tennis', name: '打ち返せ！大陸テニス', line: '家族で打ち合うか、力を合わせてボスに勝つか！', art: 'king_slime', lv: Array(TENNIS_OPEN).fill(1), need: ['chase', 1], map: 'famdun_tennis', pick: 'in', ready: true },
 ];
 export const FD_STARS = 3;
 export const fdOf = (id) => FD_LIST.find((d) => d.id === id) || null;
