@@ -2,8 +2,10 @@
 //   大きい 確かめは 道具で: tools/sim-escape.mjs（★×人数×くじ）・sim-mystery.mjs（謎ごと）・sim-mystery-boss.mjs（ボス戦）・check-mystery-map.mjs（地図）
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { FD_LIST, FD_LOBBY, fdOf, isFdRunMap, clearedOf, bestOf } from '../public/js/shared/data/family-dungeon.js';
+import { FD_LIST, FD_LOBBY, fdOf, isFdRunMap, clearedOf, bestOf, markClear } from '../public/js/shared/data/family-dungeon.js';
+import { MAPS } from '../public/js/shared/maps/index.js';
 import { startFdRun, joinFdRun, leaveFd, fdRunOf } from '../public/js/shared/world/family-dungeon.js';
+import { FD_IN } from '../public/js/shared/maps/family-dungeon.js';
 import { realData } from '../public/js/shared/world/level-cap.js';
 import { STALL, myKit } from '../public/js/shared/world/mystery.js';
 import { FOG } from '../public/js/shared/world/mystery-escape.js';
@@ -14,7 +16,7 @@ import { tryOne, rngOf } from '../tools/sim-escape.mjs';
 import { checkPlace } from '../tools/check-mystery-map.mjs';
 import { compareChar } from '../tools/save-compat.mjs';
 import { fixedWorld } from './c9a-play.js';
-import { answers } from './qb-helpers.js';
+import { answers, joinParty } from './qb-helpers.js';
 import { Bot } from './helpers.js';
 import { crew, extra } from './famdun-play.js';
 import { begin, tick, look, spotOf, findAll, solveGate, solveAll, finish } from './mystery-play.js';
@@ -113,4 +115,14 @@ test('へんな 送り物では 何も おきない。知らない 古い 画面
 test('決まり: 記録の 場所 4・5・★5つ・番人は 5体とも 絵と 話が ある・窓の 謎は 14種', () => {
   assert.deepEqual([fdOf('escape').no, fdOf('case').no], [4, 5]); assert.equal(fdOf('escape').lv.length, 5); assert.equal(FD_LIST.at(-1).id, 'case'); assert.equal(WINDOW_TYPES.length, 14);
   for (let i = 1; i <= 5; i++) { const m = MONSTERS[`my_g${i}`]; assert.equal(m.art, `mys_g${i}`); assert.ok(m.desc.length < 70 && m.boss); }
+});
+test('扉: 1つの 扉で 遊びを 選ぶ → 練習（1人）／挑戦（2人）→ ★。★は 遊びごと。家族が 中に いれば、とちゅうから 入る', async () => {
+  const { world, bots } = await crew(31, 2), [A, B] = bots, q = MAPS[FD_LOBBY].fdProps.find((o) => o.door !== undefined && FD_LIST[o.door].id === 'escape');
+  const door = async (b, pick) => { answers(b, pick); world.placeSession(b.s, FD_LOBBY, q.x, Math.ceil(q.y) + 0.5, 'up', true); await tick(world, bots, 3); const n = b.msgs.length; b.send({ t: 'interact', kind: 'tile', x: Math.floor(q.x), y: Math.ceil(q.y) - 1 }); for (let k = 0; k < 80 && b.s.busy; k++) await tick(world, bots); await tick(world, bots, 6); return JSON.stringify(b.msgs.slice(n).filter((m) => m.t === 'script')); };
+  let t = await door(A, []); assert.match(t, /クリアすると開く/); assert.ok(!world.fdRuns?.size);
+  for (const b of bots) markClear(b.s.char, fdOf('chase'), 1);
+  t = await door(A, [['謎解きの扉', 1], ['練習する', 0]]); assert.match(t, /脱出ゲーム/); assert.match(t, /名探偵/); let run = fdRunOf(world, A.s); assert.ok(run?.prac && run.game === 'case', '名探偵の 練習'); leaveFd(world, A.s);
+  world.placeSession(B.s, FD_LOBBY, FD_IN.x, FD_IN.y, 'up', true); await joinParty(world, A, B); await tick(world, bots, 5);
+  await door(A, []); run = fdRunOf(world, A.s); assert.ok(run && !run.prac && run.game === 'escape' && run.star === 1 && run.ids.size === 2, '2人で 挑戦');
+  leaveFd(world, B.s); await tick(world, bots, 3); t = await door(B, []); assert.match(t, /とちゅうから入る/); assert.ok(isFdRunMap(B.s.map) && fdRunOf(world, B.s) === run);
 });
