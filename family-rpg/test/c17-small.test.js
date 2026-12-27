@@ -59,9 +59,9 @@ test('ごほうびの 窓: 出て いる 間の お知らせは しまい、閉�
   const texts = () => kids.map((t) => t.textContent), g = { state: 'field', input: { busy: false }, net: { send() {} }, lastCharId: 'a' }, seen = [];
   try {
     toast('先の お知らせ', 5000);
-    const open = async (_, o) => { dom.holdToasts(true); toast('「横から見る冒険」の★★が開いた！', 5000); toast('「横から見る冒険」の★★が開いた！', 5000); seen.push([o.k, texts().length]); if (o.k === 'me') fdPrizeMsg(g, { k: 'all', all: { id: 'r', rows: [] } }, async () => {}, open); return true; };
+    const open = async (_, o) => { dom.holdToasts(true); toast('「横から見る冒険」の★★が開いた！', 5000); toast('「横から見る冒険」の★★が開いた！', 5000); seen.push([o.id, texts().length]); if (o.id === 'r:1') fdPrizeMsg(g, { k: 'me', id: 's:1', row: {} }, async () => {}, open); return true; };
     await fdPrizeMsg(g, { k: 'me', id: 'r:1', row: {} }, async () => {}, open);
-    assert.deepEqual(seen, [['me', 0], ['all', 0]]); // 2つの 窓の 間も 出ない
+    assert.deepEqual(seen, [['r:1', 0], ['s:1', 0]]); // 2つの 窓の 間も 出ない
     assert.deepEqual(texts(), ['先の お知らせ', '「横から見る冒険」の★★が開いた！']); // 閉じた 後に、1回ずつ
     // 窓が ほかの 事で しまわれた 時（ok = false）は、待たせずに 出す
     kids.length = 0; let n = 0; const cut = async () => { dom.holdToasts(true); if (n++) return true; toast('とちゅう'); return false; }, during = [];

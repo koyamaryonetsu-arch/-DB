@@ -26,7 +26,7 @@ import { showTitle, showLogin, showSelect, showCreate, showLoading, saveWhere } 
 import { showServerDown } from './ui/syncui.js';
 import { toast, confirmBox, el } from './ui/dom.js';
 import { pracTag } from './ui/prac-tag.js'; // 家族ダンジョンの 練習中の 札
-import { fdPrizeMsg } from './fd-prize.js'; // 家族ダンジョンの ごほうび（だれが 何を）
+import { fdPrizeMsg } from './fd-prize.js'; // 家族ダンジョンの ごほうび（自分の 分だけ）
 import { fdInvite } from './fd-invite.js'; // 家族ダンジョンの 鐘の 窓
 import { warpAsk, warpAskEnd } from './warp-ask.js'; // 「一緒に行く？」の 窓
 import { partyInvite } from './party-invite.js'; // パーティーの さそいの 窓

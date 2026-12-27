@@ -168,9 +168,9 @@ test('鐘: 答えて いない 人へは 重ねて 送らない。同じ パー�
 });
 test('見た目装備が 消えて いたら、次の 大きい ごほうびで もう 一度（持って いる・着て いる・しまって ある 時は 出ない）', async () => {
   const { world, bots } = await crew(8, 1), s = bots[0].s, c = s.char, t0 = world.now, day = (d) => { world.now = () => t0.call(world) + d * 86400000; return fdPrize(world, s, 1); };
-  day(0); day(1); const [a, b] = FD_LOOKS, n = (id) => itemCount(c, id); assert.deepEqual([n(a), n(b)], [1, 1]);
+  const [a, b] = [day(0), day(1)].map((r) => FD_LOOKS.find((id) => ITEMS[id].name === r.look)), n = (id) => itemCount(c, id); assert.deepEqual([n(a), n(b)], [1, 1]);
   c.items = c.items.filter((e) => e.id !== a && e.id !== b); c.equip.head = b; // a は 消えた・b は 着て いる
-  const r = day(2); assert.ok(r.text.includes(ITEMS[a].name) && !r.text.includes(ITEMS[b].name)); assert.deepEqual([n(a), n(b), n(FD_LOOKS[2])], [1, 0, 1]);
+  const r = day(2); assert.ok(r.text.includes(ITEMS[a].name) && !r.text.includes(ITEMS[b].name)); assert.deepEqual([n(a), n(b), n(FD_LOOKS.find((id) => ITEMS[id].name === r.look))], [1, 0, 1]);
   c.items = c.items.filter((e) => e.id !== a); assert.equal(n(a), 0); fdPrize(world, s, 1); assert.equal(n(a), 0, '同じ 日には 出ない');
   c.stash = { ...(c.stash || {}), items: [{ id: a, n: 1 }] }; day(3); assert.equal(n(a), 0, 'しまって ある');
 });

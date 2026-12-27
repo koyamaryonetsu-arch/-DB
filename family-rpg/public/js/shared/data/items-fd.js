@@ -1,5 +1,5 @@
 // 家族ダンジョンの 見た目装備（FD_LOOKS … 6こ。src: 'fdf'）: 強くない・着て 楽しい 物。店には 出ない
-// ・大きい ごほうび（1日 1回）の 時に、まだ ない 物を じゅんばんに 1つずつ（world/family-dungeon.js の fdPrize。c.quests.fdLook … もらった ビット）
+// ・大きい ごほうび（1日 1回）の 時に、まだ ない 物を 1つずつ（家族と なるべく ちがう 物）（world/family-dungeon.js の fdPrize。c.quests.fdLook … もらった ビット）
 // ・じゅんばんは 変えない（ビットの 場所）。旗が 閉じて いる 間は 一覧に 出ない（data/family-dungeon.js の hideFd）
 const F = { src: 'fdf', price: 0, rank: 5, rarity: 2 };
 export const ITEMS_FD = {

@@ -11,6 +11,13 @@ import { PART5_C16A_OPEN } from '../maps/c16a-flags.js';
 import { PART5_C17A_OPEN } from '../maps/c17a-flags.js';
 
 export const NEWS = [
+  // 家族ダンジョンの 宝箱は 1人ずつ 別の くじ（world/fd-loot.js）
+  ...(FAMILY_DUNGEON_OPEN ? [{
+      id: 'fd-loot',
+      date: '2026-12-27',
+      title: '宝箱の中身は、1人ずつ',
+      text: '家族ダンジョンの宝箱の品が、1人ずつ別のくじになりました。何が出たかは、自分の画面にだけ出ます。\nまだ持っていないガチャガチャの品や、魔物の卵が入っていることもあります。★が多いほど出やすくなります。\n今日の大きいごほうびには、くじがもう1つ付きます。',
+  }] : []),
   // 竜のとりでの ★5（data/family-dungeon.js の SIDE_OPEN が 5に なったら 出る）
   ...(FAMILY_DUNGEON_OPEN && fdOf('side').ready && starsOf(fdOf('side')) > 4 ? [{
       id: 'fd-side-sky',
@@ -44,7 +51,7 @@ export const NEWS = [
       id: 'fd-prize',
       date: '2026-12-26',
       title: 'ごほうびが、見やすく',
-      text: '家族ダンジョンの宝箱を開けると、手に入れた物が絵つきで大きく出ます。家族が手に入れた物も分かります。\n全員が開け終わると、だれが何を手に入れたかの一覧が出ます。\n広間の案内人ポルカに話すと、もう一度見られます。',
+      text: '家族ダンジョンの宝箱を開けると、手に入れた物が絵つきで大きく出ます。\n広間の案内人ポルカに話すと、もう一度見られます。',
   }] : []),
   // 家族ダンジョンの 練習（1人でも。world/fd-practice.js）
   ...(FAMILY_DUNGEON_OPEN ? [{

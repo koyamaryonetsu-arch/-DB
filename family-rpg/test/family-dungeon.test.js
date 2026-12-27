@@ -144,7 +144,7 @@ test('見た目装備 6つ: 大きい ごほうび（1日 1回）の 時だけ�
   assert.ok(FD_LOOKS.every((id) => ITEMS[id]?.src === 'fdf') && Object.keys(ITEMS).some((id) => id.startsWith('fdf_')) === FAMILY_DUNGEON_OPEN, '旗が 閉じて いる 間は 一覧に 出ない');
   const got = [];
   for (let d = 0; d < 8; d++) { world.now = () => t0.call(world) + d * 86400000; const a = fdPrize(world, s, 1), b = fdPrize(world, s, 1); assert.ok(a.big && !b.big && !b.look, `${d}日目`); if (a.look) got.push(a.look); }
-  assert.deepEqual(got, FD_LOOKS.map((id) => ITEMS[id].name));
+  assert.deepEqual([...got].sort(), FD_LOOKS.map((id) => ITEMS[id].name).sort());
   assert.equal(s.char.quests.fdLook, 63);
   assert.ok(FD_LOOKS.every((id) => JSON.stringify(s.char).includes(id)));
 });
