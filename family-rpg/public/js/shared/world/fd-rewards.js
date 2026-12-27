@@ -5,6 +5,7 @@
 //   row: { c 自分の charId, look・job・eq 乗り物に 乗る 姿, g お金, bg 大きい分の お金, it: [[id, 数, 印, 'g' … ガチャガチャの 品]], egg: [{ id, theme, rar, mark, box }], ttl 称号, ride 乗り物, f 初めての クリア, rec 新記録 }
 //     印 … '' ふだん / 'big' 今日の 大きいごほうび / 'first' 初めての クリア
 import { fdOf, starMark, timeText } from '../data/family-dungeon.js';
+import { worn } from '../worn.js'; // 出発の 前に 選んだ 職業
 
 export const FDZ = 2; // 今の 窓（client/net.js の hello の fdz）
 const knows = (s) => s?.conn?.fdz >= FDZ;
@@ -15,7 +16,7 @@ export function noteReward(world, run, s, r, look) {
   const id = s.charId, c = s.char, b = run.hall?.best?.[id], sec = Math.max(0, Math.round((run.hall ? run.hall.ms : run.rwMs || 0) / 1000)), time = sec ? timeText(sec) : '';
   const me = {
     id: `${run.id}:${id}`, name: fdOf(run.game).name, star: starMark(run.hall ? run.star : run.rwStar), time,
-    row: { c: id, look: c.look, job: c.job, eq: look(c), ...r.row, ...(run.first?.has(id) ? { f: 1 } : {}), ...(b?.[1] || run.rec?.has(id) ? { rec: b?.[0] ? timeText(b[0]) : time } : {}) },
+    row: { c: id, look: c.look, job: worn(c).job, eq: look(c), ...r.row, ...(run.first?.has(id) ? { f: 1 } : {}), ...(b?.[1] || run.rec?.has(id) ? { rec: b?.[0] ? timeText(b[0]) : time } : {}) },
   };
   (world.fdLast ||= new Map()).set(id, me);
   (world.fdWait ||= new Map()).set(id, me);

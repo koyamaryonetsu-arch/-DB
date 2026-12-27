@@ -41,6 +41,7 @@ export class RaceGame {
   }
   close() {
     for (const [k, f] of this.on || []) removeEventListener(k, f);
+    if (this.game.fdKit?.w?.race) this.game.fdKit.close();
     this.game.input.hot = this.oldHot || null; this.game.input.hotDirs = null; this.view.close(); this.hud.close(); this.ui.close(); this.el.remove(); this.el = this.st = null;
     document.body.classList.remove('race-on'); this.game.bgmTimer = 0; this.game.field.resize?.();
   }

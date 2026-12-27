@@ -8,6 +8,7 @@
 // サーバー（家族サーバー）でも ブラウザ（ひとりモード）でも おなじ コードが うごく
 
 import { fightLevel } from './level-cap.js'; // 家族と 一緒の 時の 今の 強さの レベル
+import { worn } from './worn.js';
 import { fdHeld, fdDamage, fdPhase, fdPub } from './battle-fd.js'; // 家族ダンジョン
 import { makeRng } from './rng.js';
 // 第53回 D: 色ちがいの 仲間の 絵（data/variants.js）
@@ -2931,6 +2932,7 @@ export function cmdOffFor(char, abilities) {
   return sameNameOff(offList(char), abilities);
 }
 export function allyFromCharacter(char, init = {}) {
+  char = worn(char); // 家族ダンジョンで 選んだ 職業と 装備（その 間だけ。worn.js）
   const st = computeStats(char);
   const abilities = init.abilities || learnedAbilities(char);
   return {

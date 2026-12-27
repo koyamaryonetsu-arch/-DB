@@ -1,5 +1,6 @@
 // たたかいの はじまりと おわり（ほうしゅう・ぜんめつ）
 import { applyCaps } from './level-cap.js';
+import { worn } from '../worn.js';
 import { palAway17, C17C_TABLE } from '../maps/c17c-flags.js';
 import { parcel17 } from '../maps/c17c-names.js';
 import { rollGroup } from './monsters.js';
@@ -358,7 +359,7 @@ function makeBattle(world, sessions, party, enemies, opts) {
     if (ruled[j]) scaleGuestActor(a, ruled[j].plan.k);
   });
   // モンスターマスターが いると なかまの まものが つよくなる
-  const boost = Math.max(1, ...sessions.map((m) => JOBS[m.char.job]?.passive?.monsterBoost || 1));
+  const boost = Math.max(1, ...sessions.map((m) => JOBS[worn(m.char).job]?.passive?.monsterBoost || 1));
   if (boost > 1) {
     for (const a of b.allies) if (a.mon) { a.atk = Math.round(a.atk * boost); a.dfn = Math.round(a.dfn * boost); }
   }
@@ -639,7 +640,7 @@ function finishBattle(world, ctx) {
     gold += bonus.gold;
     // 海賊・会社員など: お金が ふえる 職業が いると ゴールドが ふえる
     //   第45回: ゴールドぷるりん（魔物の 仲間）も（いちばん 大きい 倍率だけ）
-    const goldMult = Math.max(1, ...Object.values(ctx.actorMap).map((w) => JOBS[w?.char?.job]?.passive?.gold || MONSTER_FRIENDS[w?.char?.species]?.passive?.gold || 1));
+    const goldMult = Math.max(1, ...Object.values(ctx.actorMap).map((w) => JOBS[worn(w?.char)?.job]?.passive?.gold || MONSTER_FRIENDS[w?.char?.species]?.passive?.gold || 1));
     // きほんの 倍率（経験値 0.6・お金 0.7。data/difficulty.js。設定の「もらえる経験値」は この あとの scaleExp）
     exp = rewardExp(exp);
     gold = rewardGold(Math.round(gold * goldMult));
@@ -703,8 +704,9 @@ function finishBattle(world, ctx) {
       }
       const ups = gainExp(c, myExp, { catchLv });
       let jups = [];
-      if (JOBS[c.job] && (c.jobs[c.job]?.lv || 1) < jobLevelCap(c, c.job)) {
-        jups = gainJobBattles(c, trainN);
+      const job = worn(c).job; // 家族ダンジョンで 職業を 選んで いる 時は、その 職業の 修行に
+      if (JOBS[job] && (c.jobs[job]?.lv || 1) < jobLevelCap(c, job)) {
+        jups = gainJobBattles(c, trainN, job);
         if (oneBlow) lines.push('（一撃で終わったので、職業の修行は半分）');
       }
       own[m.id] = growthSummary(c.name, ups, jups, c, { self: true });

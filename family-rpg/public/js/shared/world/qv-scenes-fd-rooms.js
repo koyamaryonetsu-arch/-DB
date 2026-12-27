@@ -9,6 +9,7 @@ import { FD_YORU } from '../data/fd-night.js';
 import { drawQuiz } from '../data/fd-quiz.js';
 import { computeStats } from '../stats.js';
 import { JOBS } from '../data/jobs.js';
+import { worn } from '../worn.js';
 import { tellHurt } from './party-hurt.js';
 import { ownerGone } from './owner-state.js';
 
@@ -137,7 +138,7 @@ function ask(g, k) { const q = g.st.qz; q.no++; Object.assign(q, { t: 0, hold: 0
 const QUIZ = {
   start(g, k) {
     const w = k.world, list = here(g).length ? here(g) : g.people, seen = (w.fdSeen ||= []);
-    g.st.qz = { no: -1, score: [], list: drawQuiz({ n: Math.max(1, list.length), names: list.map((s) => s.char.name), jobs: list.map((s) => [s.char.name, JOBS[s.char.job]?.name]), rnd: (n) => rnd(k, n) }, g.st.star, seen) };
+    g.st.qz = { no: -1, score: [], list: drawQuiz({ n: Math.max(1, list.length), names: list.map((s) => s.char.name), jobs: list.map((s) => [s.char.name, JOBS[worn(s.char).job]?.name]), rnd: (n) => rnd(k, n) }, g.st.star, seen) };
     ask(g, k);
   },
   tick(g, dt, k) {

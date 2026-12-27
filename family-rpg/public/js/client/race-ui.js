@@ -59,6 +59,7 @@ export class RaceUi {
   }
   card(cls, cv, html, fn) { const b = el('button', `c ${cls}`); if (cv) b.append(cv); b.append(el('div', 'tt', html)); if (fn) b.addEventListener('click', fn); return b; }
   show(g) {
+    if (g.game.fdKit?.w?.race && (g.st.ph !== 'ride' || g.st.my?.ok)) g.game.fdKit.close();
     const s = g.st, key = s.ph === 'menu' ? `menu${this.step}` : s.ph + s.seq; if (this.box.dataset.k !== key) { this.sel = 0; this.pickRide = null; this.top0 = 0; this.f = null; this.still = true; this.at0 = performance.now(); } const fresh = this.box.dataset.k !== key; this.box.dataset.k = key; this.btns = [];
     if (s.ph === 'menu' && s.host === s.me && this.wantO && performance.now() - this.wantO.at < 1500) s.opt = this.wantO.o; // 早く 動かした 時、おくれて 来た 前の 答えで もどらない
     this.box.hidden = s.ph === 'race' && !this.early(s); if (s.ph === 'race' && !this.box.hidden) { this.box.style.background = 'none'; this.box.textContent = ''; this.bar = null; this.cards = []; this.load(s); return; } this.bar = null; const gr = this.box.querySelector('.grid'); if (gr) this.top0 = gr.scrollTop; this.box.style.background = s.ph === 'load' ? 'none' : ''; this.box.textContent = ''; this.cards = [];
@@ -94,8 +95,10 @@ export class RaceUi {
     const info = el('div', 'c info'), big = el('canvas'); info.append(big, el('div', 'nn', esc(cur.name)), el('div', 'mm', `${ty.name}・${ty.line}`)); this.stills.unshift([big, cur.id, null]);
     for (const [l, k] of [['速さ', 'v'], ['加速', 'a'], ['曲がり', 't'], ['重さ', 'w']]) info.append(el('div', 'br', `<span>${l}</span><i>${[1, 2, 3, 4, 5].map((j) => `<u class="${j <= ty[k] ? 'on' : ''}"></u>`).join('')}</i>`));
     info.append(el('div', 'mm', `<b style="color:${HUES[S.hue][1]}">技　${esc(S.name)}</b><br>${RACE_FORMS[S.form].line}`)); g.append(gr, info); this.box.append(g); this.grid = gr;
-    const d = this.seg(), w = el('div', 'who', [...s.ps.values()].filter((o) => !o.cpu).map((o) => `<span class="${o.ok ? 'ok' : ''}" style="--k:${colorOf(o)}">${esc(o.name)}　${o.ok ? '決定' : '選択中'}</span>`).join('')); d.append(w, el('span', 'sp0')); this.bar = el('span', 'mm'); d.append(this.bar); this.back = null; if (s.host === s.me && !my.ok) this.back = this.btn(d, '戻る', () => { this.g.ev(['back']); this.g.send(true); }); const b = this.btn(d, my.ok ? '家族を待っています' : 'これで走る', () => this.ok(), 'go'); b.disabled = !!my.ok;
+    const d = this.seg(), w = el('div', 'who', [...s.ps.values()].filter((o) => !o.cpu).map((o) => `<span class="${o.ok ? 'ok' : ''}" style="--k:${colorOf(o)}">${esc(o.name)}　${o.ok ? '決定' : '選択中'}</span>`).join('')); d.append(w, el('span', 'sp0')); this.bar = el('span', 'mm'); d.append(this.bar); this.back = null; if (s.host === s.me && !my.ok) this.back = this.btn(d, '戻る', () => { this.g.ev(['back']); this.g.send(true); }); if (s.kit && !my.ok) this.btn(d, '職業と装備', () => this.kit()); const b = this.btn(d, my.ok ? '家族を待っています' : 'これで走る', () => this.ok(), 'go'); b.disabled = !!my.ok;
   }
+  // 職業と 装備（出発の 前の 窓と 同じ 物。client/fd-kit.js）。s.kit … サーバーが 送る 本物の 職業・装備と、今 選んで いる 物
+  kit() { const g = this.g, k = g.st.kit; g.snd('confirm'); g.game.fdKit.openRace({ base: { ...g.game.me, job: k.job, equip: k.equip }, pick: k.pick, leftMs: () => (g.st?.untilAt || 0) - performance.now(), send: (pick) => { g.ev(['k', pick]); g.send(true); } }); }
   take(id) { const g = this.g, s = g.st; if (s.my.ok) return; if (s.my.ride === id) { this.ok(); return; } s.my.ride = id; this.wantR = { id, at: performance.now() }; g.ev(['r', id]); g.send(true); g.snd('cursor'); this.show(g); }
   ok() { const g = this.g; if (g.st.my.ok) return; g.st.my.ok = 1; g.ev(['ok']); g.send(true); g.snd('confirm'); this.show(g); }
   // スタート前の 札: コースの 名前と 操作（カウントの 前まで 出す）

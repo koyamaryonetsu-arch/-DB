@@ -11,6 +11,7 @@ import { itemCount, computeStats } from '../stats.js';
 import { ITEMS } from '../data/items.js';
 import { ABILITIES } from '../data/abilities.js';
 import { SCREEN_FREE } from './fd-practice-ok.js';
+import { worn } from '../worn.js';
 
 export function startPrac(world, s) {
   if (s.prac) return;
@@ -52,9 +53,9 @@ export function pracMenuNo(s, msg) {
 export const leftOf = (s, id) => (s.prac ? Math.max(0, itemCount(s.char, id) - (s.prac.used[id] || 0)) : itemCount(s.char, id));
 export function useUp(s, id) { if (leftOf(s, id) < 1) return false; s.prac.used[id] = (s.prac.used[id] || 0) + 1; return true; }
 export const goldOf = (s) => Math.max(0, (s.char.gold || 0) + (s.prac?.gold || 0));
-// 画面に 送る キャラ（使った 分を へらして 見せる）
+// 画面に 送る キャラ（使った 分を へらして 見せる。家族ダンジョンで 選んだ 職業と 装備も 重ねる … worn.js）
 export function viewOf(s) {
-  const c = s.char, p = s.prac;
+  const c = worn(s.char), p = s.prac;
   if (!p || (!p.gold && !Object.keys(p.used).length)) return c;
   return { ...c, gold: goldOf(s), items: (c.items || []).map((e) => (p.used[e.id] ? { ...e, n: e.n - p.used[e.id] } : e)).filter((e) => e.n > 0) };
 }
