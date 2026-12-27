@@ -4,7 +4,7 @@
 import { BOND, BOND_NAMES, STORM, RUSH, DROP, moveOf } from '../shared/data/famact-skills.js';
 import { jobSign, HUES } from '../shared/data/job-signs.js';
 import { bossAt } from '../shared/famact-phys.js';
-import { playDualCutin } from './render/dualfx.js';
+import { playDualCutin, cutMs } from './render/dualfx.js';
 import { skillBack, skillFront } from './render/famact-skill.js';
 import { star, words, save } from './render/famact-art.js';
 import { PCOL } from './render/famact-props.js';
@@ -44,7 +44,7 @@ function cutin(g) {
   const mk = (tag, o = {}, ...c) => { const e = document.createElement(tag); if (o.class) e.className = o.class; if (o.text) e.textContent = o.text; if (o.src) e.src = o.src; if ('alt' in o) e.alt = o.alt; e.append(...c); return e; };
   import('./field.js').then(({ faceURL }) => {
     if (!g.el || g.st !== s || s.bond.on?.go !== at.go) return;
-    playDualCutin(g.el, { id: 'dt_finale', name: BOND_NAMES[l.length - 1] || BOND_NAMES[4], people: l.map((o) => ({ name: o.name, face: faceURL({ look: o.look, job: o.job, eq: o.eq }) })), el: mk });
+    playDualCutin(g.el, { tempo: (cutMs(Math.max(2, Math.min(4, l.length))) + 450) / (BOND.cut + 100), id: 'dt_finale', name: BOND_NAMES[l.length - 1] || BOND_NAMES[4], people: l.map((o) => ({ name: o.name, face: faceURL({ look: o.look, job: o.job, eq: o.eq }) })), el: mk });
     const root = g.el.lastChild, C = l.map((o) => HUES[jobSign(o.job).hue]); root.classList.add('bond'); root.style.setProperty('--t', `${BOND.cut + 150}ms`);
     root.querySelector('.dfx-title small').textContent = l.length > 1 ? `${l.length}人の絆技！` : '絆技！';
     root.querySelectorAll('.dfx-p').forEach((e, i) => { e.style.setProperty('--c1', C[i][1]); e.append(mk('em', { text: jobSign(l[i].job).name })); });
