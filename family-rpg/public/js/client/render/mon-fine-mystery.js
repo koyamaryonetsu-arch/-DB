@@ -129,7 +129,9 @@ function clockOwl(cv, S) {
   // 尾羽
   for (const x of [-18, 18, -9, 9, 0]) plume(cv, U(x * 0.8, -52), -x * 0.012, 38, 8, Math.abs(x) === 9 ? BRW : SLT);
   // とまり木（止まった 大歯車）
-  gear(cv, [0, 8], 45, { n: 18, m: IRON, hub: BRASS, hole: '#2e343e', rot: -Math.PI / 2, depth: 0.14 });
+  slab(cv, [[-52, -1], [52, -1], [47, -11], [-47, -11]], IRON, { r: 1.6, bw: 2.6 }); for (const x of [-42, 42]) rivet(cv, [x, -6], 2, BRASS);
+  for (const [x, r, n, m, h] of [[-27, 16, 11, IRON, BRASS], [27, 16, 11, IRON, BRASS], [0, 17, 12, GOLD, IRON]]) gear(cv, [x, -20], r, { n, m, hub: h, hole: '#2e343e', rot: 0.13, depth: 0.16 });
+  limb(cv, [[-46, -37], [46, -37]], 4.4, BRASS); for (const x of [-46, 46]) ball(cv, [x, -37], 6, 6, GOLD);
   // 胴
   { lump(cv, A([[0, -170], [30, -162], [47, -134], [49, -100], [40, -66], [22, -48], [0, -43], [-22, -48], [-40, -66], [-49, -100], [-47, -134], [-30, -162]]), SLT, { k: 5, sph: [...U(-12, -118), 62, 70] });
     for (let r = 0; r < 6; r++) { const y = -146 + r * 15, hw = [36, 42, 45, 43, 36, 25][r], n = [6, 7, 8, 7, 6, 4][r]; for (let i = 0; i < n; i++) { const x = mix(-hw, hw, (i + 0.5) / n); if (Math.abs(x) < 23 && y > -128 && y < -62) continue; slab(cv, A([[x - 5.4, y - 6], [x + 5.4, y - 6], [x + 5.6, y + 4], [x, y + 11], [x - 5.6, y + 4]]), (i + r) % 3 ? SLT : BRW, { r: 2, bw: 2, cast: false }); } }
@@ -232,10 +234,12 @@ function jailer(cv, S) {
 const jailUn = (g, S) => { for (const [x, y, r, p] of [[-54, -10, 30, 0], [0, -7, 40, 0.3], [54, -11, 30, 0.6], [-28, -20, 26, 0.45], [30, -20, 26, 0.15]]) g.ell(x + Math.sin((S.t + p) * TAU) * 3, y, r, r * 0.36, '#8ea6cc', 0.5, true); };
 const jailFx = (g, S) => { const y = -8 - S.breath * 3 + S.wind * 5 + S.down * 26; g.ell(0, -112 + y, 34, 38, '#6ac0ff', 0.13 + S.sway * 0.04 + S.wind * 0.12, true); g.ell(78 + S.sway * 3, -66 + y, 30, 30, '#a0dcff', 0.2 + S.sway2 * 0.04, true); for (const [x, q, r, p] of [[-66, -6, 26, 0.2], [-22, -3, 30, 0.5], [26, -4, 30, 0.8], [68, -7, 26, 0]]) g.ell(x + Math.sin((S.t + p) * TAU) * 4, q, r, r * 0.34, '#c4d4ec', 0.62, true); if (S.hit) g.line(curve([[-60, -200], [-118, -150], [-128, -70]], 8), '#d0ecff', 0.7 * S.hit, 5); };
 
+// 地面の 線で 切れない ように 少し 持ち上げる
+export const up = (n, fn) => (cv, S) => { cv.T.ay = -n; fn(cv, S); };
 export const MYS_GUARD = {
   mys_g1: boss([100, 112], 1.34, 'swing', [36, 22], lockButler, butlerFx),
   mys_g2: boss([112, 112], 1.3, 'swing', [24, 16], diver, diverFx),
   mys_g3: boss([116, 112], 1.28, 'cast', [24, 16], clockOwl, owlFx),
-  mys_g4: boss([112, 112], 1.3, 'swing', [20, 14], coffin, coffinFx),
-  mys_g5: boss([116, 114], 1.28, 'swing', [16, 14], jailer, jailFx, jailUn),
+  mys_g4: boss([112, 112], 1.3, 'swing', [34, 14], coffin, coffinFx),
+  mys_g5: boss([116, 114], 1.28, 'swing', [16, 14], up(4, jailer), jailFx, jailUn),
 };
