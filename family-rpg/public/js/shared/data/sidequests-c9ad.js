@@ -10,6 +10,7 @@
 // ・物語の 先（星の子・3人組 など）と、第1部・第2部の ひみつには ふれない
 // クエストの 画面・地図の しるしは data/sidequests-c7.js の c7SubQuests・c7DoneQuests から、だいほんは applyC7Side から まぜる
 // （第8章 第4幕の data/sidequests-c8rd.js と おなじ 形）
+import { vehicleSteps } from './fq-common.js';
 import { C9AD_OPEN, LOST9, LOST9_FOUND, LOST9_BACK } from '../maps/c9ad-side.js';
 
 const S = (who, ...lines) => lines.map((l) => ['say', who, l]);
@@ -17,14 +18,14 @@ const N = (...lines) => lines.map((l) => ['say', null, l]);
 const nOf = (x, list) => list.filter((k) => x.flag(k)).length;
 const cnt = (f, list) => list.filter((k) => f(k)).length;
 const accept = (ask, yes, no, flag) => [['choice', ask, ['引き受ける', 'またこんど'], [[...yes, ['flag', flag], ['sync']], no]]];
-const reward = (r, done) => [...r.goods.map(([id, n]) => ['item', id, n]), ['gold', r.gold], ['flag', done], ['sync']];
+const reward = (r, done) => [...r.goods.map(([id, n]) => ['item', id, n]), ['gold', r.gold], ...(r.vehicle ? vehicleSteps(r.vehicle) : []), ['flag', done], ['sync']];
 // いっしょに いる 人（魔物の 仲間は 入れない）
 const people = (x) => (x.partyChars ? x.partyChars() : [x.c]).filter((c) => c && !c.species);
 
 // ───────────── 一らん（クエストの 画面の 名前・ごほうび）─────────────
 export const C9AD_SIDE_QUESTS = [
   { id: 'c9ad_lost', name: '星ふるえで、迷子になった物', start: LOST9.start, done: LOST9.done, npc: 'c9ad_host', who: '落とし物預かり所のおねえさん',
-    reward: { gold: 2500, goods: [['seed_heal', 2], ['hoshi_konpeito', 3]] } },
+    reward: { vehicle: 'sr_kite', gold: 2500, goods: [['seed_heal', 2], ['hoshi_konpeito', 3]] } },
 ];
 const Q = Object.fromEntries(C9AD_SIDE_QUESTS.map((q) => [q.id, q]));
 
@@ -57,7 +58,7 @@ const hostSteps = (x) => {
     return [
       ...S(CLERK, 'ピコくんのたこも、もどったのね！', '星ふるえで、迷子になった物が、みんな、おうちに帰れたわ。'),
       ...S(CLERK, 'みんなの思い出、聞けた？\n…去年の星祭りも、すてきな夜だったのね。'),
-      ...S(CLERK, 'これは、預かり所からの、お礼よ。'),
+      ...S(CLERK, 'これは、預かり所からの、お礼よ。', 'こっちの大だこは、町のたこ職人さんから。\n人が乗れる大きさなんですって。'),
       ...reward(Q.c9ad_lost.reward, LOST9.done),
     ];
   }

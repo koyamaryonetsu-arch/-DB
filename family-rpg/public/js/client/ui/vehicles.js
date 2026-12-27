@@ -15,7 +15,7 @@ import { equipKey } from '../render/chars.js';
 import { playerSprite } from '../field.js';
 import { heroPreview, heroStill, heroRunStill } from '../render/hero-preview.js';
 import { shownEquip } from '../../shared/look-equip.js';
-import { VEHICLES, vehicleShelf, ownedVehicles, chosenVehicle } from '../../shared/data/vehicles.js';
+import { VEHICLES, vehicleShelf, vehicleBy, ownedVehicles, chosenVehicle } from '../../shared/data/vehicles.js';
 
 const DIRS = ['down', 'left', 'up', 'right'];
 const RIDE_NOTE = '走っている時だけ乗る（歩く時はいつもの絵）。速さは同じ。\n乗っている間は、仲間も一緒に乗っている。';
@@ -29,6 +29,9 @@ function styles() {
 .veh-pv canvas { width: 100%; max-width: 200px; background: linear-gradient(#3d6b3a 0 70%, #335a31 70%); border-radius: 6px; }
 .veh-pv .nm { color: #ffd66b; }
 .veh-pv .ds { white-space: pre-wrap; font-size: var(--fs-small); }
+.veh-pv .by { font-size: var(--fs-small); color: #ffb0d8; }
+.veh-pv .by:empty { display: none; }
+.veh-pv .nb { display: flex; flex-wrap: wrap; justify-content: center; align-items: baseline; column-gap: 0.7em; }
 .veh-pv .nt { white-space: pre-wrap; font-size: var(--fs-small); color: #a8a6c0; }
 .menu .tag.veh-now { color: #9fe8a8; border-color: rgba(159, 232, 168, 0.6); }
 .menu .tag.veh-job { color: #ffb0d8; border-color: rgba(255, 176, 216, 0.55); }
@@ -46,8 +49,9 @@ export function vehiclePreview(game) {
   const cv = el('canvas', { width: W * 2, height: H * 2 });
   const nm = el('div', { class: 'nm' });
   const ds = el('div', { class: 'ds' });
+  const by = el('div', { class: 'by' }); // 乗り物屋: 仲間の 職業で ならんだ 物だけ「○○の職業で解放」
   const nt = el('div', { class: 'nt', text: RIDE_NOTE });
-  const box = el('div', { class: 'veh-pv' }, cv, nm, ds, nt);
+  const box = el('div', { class: 'veh-pv' }, cv, el('div', { class: 'nb' }, nm, by), ds, nt);
   let id = null, t = 0;
   const live = heroPreview(40);
   // 生き物の 乗り物の こまかい 絵（フィールドと おなじ おぼえがき）
@@ -96,7 +100,8 @@ export function vehiclePreview(game) {
   const timer = setInterval(() => { t++; draw(); }, 60);
   return {
     box,
-    set(v) {
+    set(v, mate = '') {
+      by.textContent = mate ? `${mate}の職業で解放` : '';
       id = v && VEHICLES[v] ? v : null;
       since = t * 60;
       nm.textContent = id ? VEHICLES[id].name : '乗らない';
@@ -117,6 +122,7 @@ export async function vehicleShopUI(game, data) {
   ct.hook(() => pv.stop());
   let shelf = data.shelf || vehicleShelf(game.me);
   let owned = new Set(data.owned || ownedVehicles(game.me));
+  let by = data.by || vehicleBy(game.me);
   let line = data.hello || 'いらっしゃい！';
   let last = 0;
   const AGAIN = 'ほかにも見ていくかい？';
@@ -132,14 +138,14 @@ export async function vehicleShopUI(game, data) {
       })),
       { label: 'やめる', value: 'exit' },
     ];
-    pv.set(shelf[Math.min(last, shelf.length - 1)] || null);
+    { const at = shelf[Math.min(last, shelf.length - 1)] || null; pv.set(at, by[at]); }
     ct.info(pv.box);
-    const pick = await ct.pick(items, { back: null, start: last, onMove: (it) => { if (it?.value && it.value !== 'exit') pv.set(it.value); } });
+    const pick = await ct.pick(items, { back: null, start: last, onMove: (it) => { if (it?.value && it.value !== 'exit') pv.set(it.value, by[it.value]); } });
     if (ct.closed) return;
     if (!pick || pick.value === 'exit') break;
     last = items.findIndex((x) => x.value === pick.value);
     const id = pick.value, v = VEHICLES[id];
-    pv.set(id);
+    pv.set(id, by[id]);
     if (owned.has(id)) {
       const yes = await ct.ask(`${v.name}は、もう持っているね。\n今から、これに乗っていくかい？`);
       if (ct.closed) return;
@@ -169,6 +175,7 @@ export async function vehicleShopUI(game, data) {
     game.audio.sfx('buff');
     if (res.shelf) shelf = res.shelf;
     if (res.owned) owned = new Set(res.owned);
+    if (res.by) by = res.by;
     const ride = await ct.ask(`まいどあり！${v.name}は、ずっと君の物だよ。\nさっそく乗っていくかい？`);
     if (ct.closed) return;
     if (ride === 0) {

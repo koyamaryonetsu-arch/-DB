@@ -20,7 +20,7 @@ const hash = (m) => ['lo', 'hi'].map((k) => { const l = m[k]; if (!l) return '';
 test('乗り物・空の 乗り物・船に ぜんぶ こまかい 絵が ある（乗り物屋の 名前と 合う）', () => {
   assert.deepEqual(Object.keys(FINE).sort(), [...IDS, ...TOOLS, ...SKY, ...SHIPS, 'c15_buddy_run', ...['run', 'ride', 'ride_ao', 'ride_mi'].flatMap((k) => [`c15_buddy_${k}_5`, `c15_buddy_${k}_6`])].sort());
   // c15_buddy_run … くらの ない 相棒が 走る（台本の 役者だけ。乗り物屋には ない。第154回）
-  assert.equal(TOOLS.length, 92); // 第148回 B班: 大皿のふね・ 第146回 A班: 大男の おさじ・ 第140回 A班: 大なべの ふたの そり・第142回 Q: サブクエストの 4つ
+  assert.equal(TOOLS.length, 104); // たのまれごと・より道の ごほうび 8（vehicle-fine-side2.js）・第148回 B班: 大皿のふね・ 第146回 A班: 大男の おさじ・ 第140回 A班: 大なべの ふたの そり・第142回 Q: サブクエストの 4つ
   for (const id of IDS) assert.ok(VEHICLES[id] && VEHICLE_ART[id], id);
   assert.equal(hasFine('no_such_ride'), false);
   assert.equal(hasFine('toString'), false);

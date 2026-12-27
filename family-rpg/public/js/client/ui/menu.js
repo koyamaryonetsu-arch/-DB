@@ -110,6 +110,7 @@ import { askSection, askView } from './subquest-hints.js';
 // より道 2.0: 出会い・手配書の クエストの 画面（受けている・見つけた・おわった・やめる。ui/quests-v2.js）
 import { qvSection, qvView } from './quests-v2.js';
 import { qvHasList, QV_PREP_NAMES } from '../../shared/data/quests-v2.js';
+import { rideOfQuest } from '../../shared/data/vehicles-side.js';
 import { hasNewAsk, availableSubQuests } from '../../shared/data/subquest-hints.js';
 import { hasUnreadNews } from '../../shared/data/news.js';
 import { vehicleMenuView } from './vehicles.js';
@@ -2455,6 +2456,8 @@ export class FieldMenu {
     if (!active.length && !done.length) box.append(el('div', { class: 'muted small', text: 'まだない。町の人の話を聞くと、たのまれごとが見つかることがある。' }));
     for (const q of active) {
       box.append(el('div', { class: 'kv' }, el('span', {}, el('i', { class: `qdot ${q.ready ? 'ready' : 'sub'}` }), q.name), el('span', { class: q.ready ? 'good' : 'muted', text: q.text })));
+      const ride = rideOfQuest(q.name); // ごほうびに 乗り物が ある 物だけ
+      if (ride) box.append(el('div', { class: 'small muted', text: `　ごほうび：乗り物「${ride}」` }));
     }
     for (const [, n] of done) box.append(el('div', { class: 'kv' }, el('span', { class: 'muted', text: n }), el('span', { class: 'good', text: 'クリア！' })));
     // より道 2.0: 受けている・見つけた（あとで）・おわった（ui/quests-v2.js）

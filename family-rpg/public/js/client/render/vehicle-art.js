@@ -49,6 +49,7 @@ import { addR86aVehicleArt } from './vehicle-r86a.js';
 import { addKizunaVehicleArt } from './kizuna-art.js';
 // 第131回 V: 乗り物の 絵の 直し（赤い電車・追加で 乗れる 乗り物。vehicle-r131.js。いちばん さいごに 上書き）
 import { addR131VehicleArt } from './vehicle-r131.js';
+import { addSideVehicleArt } from './vehicle-side.js'; // たのまれごと・より道の ごほうび 12
 
 const OUT = '#1b1330';
 export const RIDER_W = 32;
@@ -1660,6 +1661,7 @@ addR86aVehicleArt(ART, { seg, poly, shade, seat, rgba, twinkle });
 addKizunaVehicleArt(ART, { box, seg, poly, shade, seat, rgba, twinkle });
 // 第131回 V: 乗り物の 絵の 直し（render/vehicle-r131.js）
 addR131VehicleArt(ART, { horseArt, bikeArt, carArt, deckArt, carpetPaint, cloudPaint, box, seg, poly, wheel, wheelEdge, rgba, shade, twinkle, seat, stand });
+addSideVehicleArt(ART);
 
 export const VEHICLE_ART = ART;
 

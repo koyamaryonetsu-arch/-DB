@@ -135,7 +135,7 @@ export const QV_MEET = [
     need: C14A.start, wait: C14A.start, night: false, roots: ['elem_teacher'], job: '小学校の先生',
     who: '遠足の子ハヤテ', npc: 'qv_a7_host', sprite: 'boy', spot: [13, 24],
     cond: '小学校の先生の系統の人がパーティーにいて、昼にウィンデルに入る（第4部第3章第1幕が始まったあと）',
-    reward: { items: [[QV_ITEM.jobSeed, 2]], gold: 5000, title: '遠足の先生' },
+    reward: { vehicle: 'sr_windmill', items: [[QV_ITEM.jobSeed, 2]], gold: 5000, title: '遠足の先生' },
   },
   {
     id: 'a8', part: 4, name: 'ランプールの、消える幻灯会', place: 'c13b_town', map: 'c13b_town', town: 'ランプール',
@@ -387,9 +387,10 @@ export function qvScreen(c) {
   const f = (k) => !!c?.flags?.[k];
   const active = [], found = [], done = [];
   for (const q of QV_MEET) {
-    if (f(qvFlag.done(q.id))) done.push({ id: q.id, name: q.name, title: q.reward.title });
-    else if (f(qvFlag.on(q.id))) active.push({ id: q.id, name: q.name, text: meetText(q, c), quit: true });
-    else if (f(qvFlag.met(q.id))) found.push({ id: q.id, name: q.name, text: `${q.town}の${q.who}が「！」で待っている${qvStep(c, q.id) >= QV_TAKEN ? '（やめたところから、続きができる）' : ''}` });
+    const ride = q.reward.vehicle ? { ride: q.reward.vehicle } : {}; // ごほうびの 乗り物（data/vehicles.js の id）
+    if (f(qvFlag.done(q.id))) done.push({ id: q.id, name: q.name, title: q.reward.title, ...ride });
+    else if (f(qvFlag.on(q.id))) active.push({ id: q.id, name: q.name, text: meetText(q, c), quit: true, ...ride });
+    else if (f(qvFlag.met(q.id))) found.push({ id: q.id, name: q.name, text: `${q.town}の${q.who}が「！」で待っている${qvStep(c, q.id) >= QV_TAKEN ? '（やめたところから、続きができる）' : ''}`, ...ride });
   }
   // 先回り（うわさを 聞いた あと。品を 持って いれば おわった）
   for (const p of QV_PREP) {

@@ -341,7 +341,7 @@ export function gameFiles() {
     // めずらしい 強い 魔物（ぷるりん騎士・ヴァルドラゴン など）
     'public/js/shared/data/monsters-rare.js', 'public/js/client/render/rare-art.js',
     // 第50回 D3: 景品を 豪華に（カジノ・小さなメダル・星のかけら）
-    'public/js/shared/data/prizes-r50.js', 'public/js/shared/data/items-prize-r50.js', 'public/js/shared/data/vehicles-prize.js',
+    'public/js/shared/data/prizes-r50.js', 'public/js/shared/data/items-prize-r50.js', 'public/js/shared/data/vehicles-prize.js', 'public/js/shared/data/vehicles-side.js', 'public/js/shared/world/side-rides.js',
     'public/js/shared/data/monsters-prize.js', 'public/js/shared/world/prizes-r50.js', 'public/js/client/ui/prizes.js',
     // 第139回 M1: はじめの 仲間の 進化 12しゅ
     'public/js/shared/data/monsters-evo.js', 'public/js/shared/data/monsters-breed8.js', 'public/js/shared/data/monsters-nushi.js',

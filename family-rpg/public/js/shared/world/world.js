@@ -155,6 +155,7 @@ import { bossHintCheck } from './boss-hints.js';
 // 第137回 T: 'self' を 軽く 送る（かわって いない 仲間は key だけ）
 import { packSelf, noteAll } from '../slim-self.js';
 import { rewardsAgain, rewardsSeen } from './fd-rewards.js';
+import { giveSideRides } from './side-rides.js'; // クリアずみの クエストの 乗り物
 import { warpAskAgain, answerWarp, tickWarpAsks } from './warp-ask.js';
 import { takeOff, onFdKit, kitMenuNo } from './fd-kit.js'; // 家族ダンジョンの 出発の 前に 選ぶ 職業と 装備
 import { endPrac, viewOf, dropFromRun, pracMenuNo } from './fd-practice.js'; // 家族ダンジョンの 練習
@@ -711,6 +712,7 @@ export class GameWorld {
     setFlying(s, canFlyMap(pos.map) && (home ? !!home.fly : pos === c.pos && !!c.riding));
     const p = newParty(this, s.id);
     s.partyId = p.id;
+    const rides = giveSideRides(c); // もう 終えて いる クエストの 乗り物（1つの 知らせに まとめる）
     const back = []; // 石の 上で 待って いた 仲間が もどった 知らせ（ちがう 階から・前の 版の しるし だけ）
     tidyHold(this, p, back);
     syncParty(this, p);
@@ -724,6 +726,7 @@ export class GameWorld {
       players: this.playerList(s), fly: !!s.flying,
     });
     for (const text of back) this.send(s, { t: 'toast', text });
+    if (rides) this.send(s, { t: 'toast', text: rides, ms: 8000 });
     rewardsAgain(this, s);
     this.broadcast({ t: 'joined', sid: s.id, name: c.name }, s);
     this.broadcast({ t: 'chars', chars: this.charList() });
