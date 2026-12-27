@@ -4,7 +4,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { FD_LOBBY, fdEnc, isFdRunMap } from '../public/js/shared/data/family-dungeon.js';
 import { FD_IN } from '../public/js/shared/maps/family-dungeon.js';
-import { startFdRun, fdRunOf, leaveFd, endFd } from '../public/js/shared/world/family-dungeon.js';
+import { startFdRun, fdRunOf, leaveFd, endFd, fdSettle } from '../public/js/shared/world/family-dungeon.js';
 import { startFixedBattle } from '../public/js/shared/world/battles.js';
 import { realData, applyCaps } from '../public/js/shared/world/level-cap.js';
 import { PREP_MS, LAST_MS, inPrep } from '../public/js/shared/world/fd-kit.js';
@@ -139,3 +139,19 @@ test('画面: どの 職業にも、どの 扉でも 技の 1行の 説明が �
   // 窓を 知らない 時・もう 閉じた 時に 知らせが 来ても、何も おきない
   const w = new FdKitWindow({ me: null }); w.onMsg({ k: 'close' }); w.onMsg({ k: 'st', who: [] }); w.onMsg({ k: 'open' }); w.reset(); w.close(); assert.ok(!w.open);
 });
+
+test('見た目装備: ふだんと ちがう 品を 選んだ 場所だけ、選んだ 品が 姿に 出る（窓・自分・家族・ごほうびの 窓が 同じ）。本物の 見た目装備は そのまま', async () => {
+  for (const id of ['chase', 'side', 'race']) {
+    const { world, bots: [a, b] } = await lobby(50, 2), c = a.s.char, L = { weapon: 'none', head: firstOf('head', (x) => x !== c.equip.head), armor: firstOf('armor', (x) => x !== c.equip.armor) };
+    c.lookEquip = { ...L }; const own = shownEquipKey(c), win = kitLook(c, kitClean(c, PICK)), want = [SPEAR, L.armor, c.equip.shield || '', L.head].join(','); assert.equal(own, ['', L.armor, c.equip.shield || '', L.head].join(',')); assert.equal(shownEquipKey(win), want, '窓の 絵');
+    const run = startFdRun(world, [a.s, b.s], id, 1, false, new Map([[a.s.charId, PICK]])); await tick(world, [a, b], 3); assert.deepEqual(c.lookEquip, L);
+    assert.equal(shownEquipKey(c), want); assert.equal(shownEquipKey(a.char), want, '自分の 画面'); const mate = b.msgs.findLast((m) => m.t === 'party').party.members.find((m) => m.sid === a.s.id); assert.equal(shownEquipKey(mate), want, '家族の 画面');
+    const st = [...(run.st.ps?.values() || [])].find((p) => p.s === a.s); if (st) assert.equal(st.eq || want, want);
+    // 選んだ 場所の 見た目装備は、冒険の 間は かえられない。ほかの 場所は かえられて、すぐ 出る
+    const menu = (m) => { const n = a.msgs.length; a.send({ t: 'menu', ...m }); return a.msgs.slice(n).find((q) => q.t === 'menuRes'); }; a.s.busy = null; if (id === 'chase') { const r = menu({ action: 'lookEquip', slot: 'weapon', id: null }); assert.ok(!r.ok && r.text.includes('広間へ出ると')); assert.equal(c.lookEquip.weapon, 'none'); }
+    if (id === 'race') { const rc = (x, ...e) => x.send({ t: 'rc', no: 0, e }); rc([a, b].find((x) => [...run.st.ps.values()].find((q) => q.id === x.s.charId).i === run.st.host), ['go']); const kit = a.msgs.findLast((m) => m.t === 'rc' && m.kit).kit; assert.deepEqual(kit.lookEquip, L); assert.equal(shownEquipKey(kitLook({ ...a.char, job: kit.job, equip: kit.equip, lookEquip: kit.lookEquip }, kit.pick)), want); rc(a, ['k', NO_PICK]); assert.equal(shownEquipKey(a.char), own, '元に 戻すと、見た目装備も もどる'); rc(a, ['k', PICK]); assert.equal(shownEquipKey(a.char), want); }
+    a.s.conn.fdz = 2; endFd(world, run, { ms: 1000 }); assert.equal(run.hall.people.find((p) => p.n === c.name).eq, want, '家族の 絵'); fdSettle(world, a.s); assert.equal(a.msgs.findLast((m) => m.t === 'fdPrize').row.eq, want, 'ごほうびの 窓');
+    const d = realData(world.data).characters[a.s.charId]; assert.deepEqual(d.lookEquip, L); leaveFd(world, a.s); assert.equal(shownEquipKey(c), own); assert.equal(shownEquipKey(a.char), own); assert.deepEqual(c.lookEquip, L);
+  }
+});
+

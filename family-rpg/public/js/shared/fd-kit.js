@@ -9,7 +9,7 @@ import { JOBS, jobBodyOk } from './data/jobs.js';
 import { masteredJobs, itemCount, computeStats, learnedAbilities, battleAbilityOk, jobPower } from './stats.js';
 import { favSetOf, favRecommend, favStatMod, favCap } from './favorites.js';
 import { skillStdPower } from './skill-sort.js';
-import { unworn } from './worn.js';
+import { unworn, bareLook } from './worn.js';
 
 export const KIT_NONE = 'none', KIT_KEY = 'fdKit';
 export const NO_PICK = { j: '', e: {} };
@@ -61,7 +61,7 @@ export function notePick(c, p) {
 export function kitLook(c, p) {
   const b = unworn(c), equip = { ...(b.equip || {}) };
   for (const [s, id] of Object.entries(p.e)) equip[s] = id === KIT_NONE ? null : id;
-  return { ...b, job: p.j || b.job, equip };
+  return bareLook({ ...b, job: p.j || b.job, equip }, Object.keys(p.e)); // ふだんと ちがう 品を 選んだ 場所は、見た目装備より 選んだ 品
 }
 // サーバー: 重ねる 物（char[KIT] に 入れる）。ぜんぶ「今のまま」なら null
 //   職業が ちがう 時は、お気に入りの 技も その 職業の セットで（まだ ない 時は、転職した 時と 同じ おすすめ。覚えない）
@@ -69,7 +69,7 @@ export function kitOf(c, raw) {
   const p = kitClean(c, raw);
   if (isPlain(p)) return null;
   c = unworn(c);
-  const { job, equip } = kitLook(c, p), out = { job, equip };
+  const { job, equip } = kitLook(c, p), out = { job, equip, bare: Object.keys(p.e) };
   if (job !== c.job) {
     const set = favSetOf(c, job);
     if (set) out.favorites = favCap(set);

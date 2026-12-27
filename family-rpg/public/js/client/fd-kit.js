@@ -192,7 +192,7 @@ export class FdKitWindow {
     const r = await pickTile(w.host, {
       title: `${SLOT_NAMES[slot]}を選ぶ`, sub: 'この冒険の間だけ。元の装備は変わらない', c, slot, cur,
       lead: now ? [{ value: 'off', id: null, word: '外す' }, now] : [], rows,
-      eqOf: (q) => (!q || q.same ? shownEquip(c) : shownEquip({ ...c, equip: { ...c.equip, [slot]: q.id || null }, lookEquip: { ...(c.lookEquip || {}), [slot]: undefined } })),
+      eqOf: (q) => shownEquip(!q || q.same ? c : this.look(kitClean(base, { ...w.pick, e: { ...w.pick.e, [slot]: q.id || KIT_NONE } }))),
       sorts: ['got', 'power', 'rare', 'type'], rank: got, start: cur ? 'now' : undefined, now: { id: cur }, empty: 'この場所の装備を、持っていない。',
     });
     if (!r || this.w !== w) return;

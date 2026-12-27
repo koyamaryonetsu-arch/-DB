@@ -6,7 +6,7 @@ import { ITEMS } from '../public/js/shared/data/items.js';
 import { FD_NIGHT_PRIZES, FD_TITLES } from '../public/js/shared/data/fd-night.js';
 import { FD_STORM_RIDE } from '../public/js/shared/data/fd-storm.js';
 import { FD_IN, HALL_ROOM, LOBBY_ROOM } from '../public/js/shared/maps/family-dungeon.js';
-import { startFdRun, endFd, leaveFd, fdInside, takeAndLeave, FD_GAMES } from '../public/js/shared/world/family-dungeon.js';
+import { startFdRun, endFd, leaveFd, fdInside, takeAndLeave, FD_GAMES, fdEscape, joinFdRun } from '../public/js/shared/world/family-dungeon.js';
 import { rewardsAgain } from '../public/js/shared/world/fd-rewards.js';
 import { rollGoods, rollBig } from '../public/js/shared/world/fd-loot.js';
 import { FD_GOODS, FD_SEEDS, FD_LUCK, luckOf, worthOf, goodsFor, eggLvOf } from '../public/js/shared/data/fd-loot.js';
@@ -17,6 +17,7 @@ import { EGG_BOX_MAX, eggPool } from '../public/js/shared/data/eggs.js';
 import { MONSTERS } from '../public/js/shared/data/monsters.js';
 import { makeRng } from '../public/js/shared/rng.js';
 import { NEWS } from '../public/js/shared/data/news.js';
+import { addItem } from '../public/js/shared/stats.js';
 import { answers } from './qb-helpers.js';
 import { crew, tick } from './famdun-play.js';
 
@@ -152,3 +153,30 @@ test('とりで: はじめの 案内は 丸い ボタンに かくれない 高�
   const left = yoko.map((b) => ({ ...b, x: 844 - b.x })); assert.ok(Math.abs(besides(left, 33, 307, 34, 1) - (844 - bx)) < 1e-6, '左手用');
   const box = { w: 150, h: 90 }; assert.deepEqual([nameAlpha(null, 0, 0), nameAlpha(box, 40, 60), nameAlpha(box, 200, 60), nameAlpha(box, 40, 160)], [1, 0.25, 1, 1]);
 });
+
+// ───── 宝箱を 開けずに 部屋を 出る ─────
+const outs = { // 出る 道: 下の 扉（または「帰る」）・糸・リレミト・その場で 出される（どれも leaveFd を 通る）
+  door: async (o, b) => { const { FD_HOOKS } = await import('../public/js/shared/data/story-fd.js'); await FD_HOOKS.out({ world: o.world, init: b.s, runSteps: async ([[, , , [, home]]]) => home[0][1]() }); await tick(o.world, o.bots, 2); },
+  thread: async (o, b) => { addItem(b.s.char, 'guide_thread', 1); b.s.busy = null; b.send({ t: 'menu', action: 'useItem', id: 'guide_thread' }); await tick(o.world, o.bots, 2); },
+  exit: async (o, b) => { fdEscape(o.world, b.s); await tick(o.world, o.bots, 2); }, // リレミト（world/field27.js）
+  leave: async (o, b) => { leaveFd(o.world, b.s); await tick(o.world, o.bots, 2); },
+};
+test('終わりの 部屋で 宝箱を 開けずに 出ても、中身は 1回だけ もらえて 窓も 出る（3つの 扉・どの 道でも）。開けた 人・入り直した 人は 二重に ならない', async () => {
+  for (const game of ['chase', 'side', 'race']) for (const [how, go] of Object.entries(outs)) {
+    const o = await hall(900, 2, game), { world, bots: [A, B] } = o, t = `${game} ${how}`; await finish(o); await open(o, B); const was = clone(A.s.char), b0 = clone(B.s.char); await go(o, A);
+    assert.equal(A.s.map, FD_LOBBY, t); assert.equal(got(A, 'me').length, 1, t); const { row } = got(A, 'me')[0]; same(row, was, A.s.char); assert.ok(row.g > 0 && row.bg > 0 && row.f === 1, t); assert.ok(o.run.hall.got.has(A.s.charId));
+    const a1 = clone(A.s.char); joinFdRun(world, o.run, A.s); await tick(world, o.bots, 2); assert.notEqual(A.s.map, FD_LOBBY); await go(o, A); assert.equal(got(A, 'me').length, 1, t); assert.deepEqual([A.s.char.gold, bag(A.s.char), eggs(A.s.char).length], [a1.gold, bag(a1), eggs(a1).length], t);
+    await go(o, B); assert.equal(got(B, 'me').length, 1, t); assert.deepEqual([B.s.char.gold, bag(B.s.char)], [b0.gold, bag(b0)], `${t} 開けた 人`);
+  }
+});
+test('勝った すぐ 後（終わりの 部屋の 前）に 帰っても もらえる。負けた・とちゅうの 時と 練習は、どの 道でも 何も なし', async () => {
+  const win = { chase: (r) => { r.st.ph = 'won'; }, side: (r, now) => { Object.assign(r.st, { t0: now - 3e5, ph: 'win', win: now, boss: { ...(r.st.boss || {}), seg: { a: 0, b: 10, y: 4, x: 5, m: 'down', t: now, dur: 1e9 } } }); }, race: (r) => { Object.assign(r.st, { won: 1, part: 1, recs: new Set() }); } };
+  for (const game of ['chase', 'side', 'race']) for (const [how, go] of Object.entries(outs)) {
+    const t = `${game} ${how}`, o = await hall(930, 2, game), [A] = o.bots, was = clone(A.s.char), none = (b, c) => { assert.equal(got(b, 'me').length, 0, t); assert.deepEqual([b.s.char.gold, bag(b.s.char), b.s.char.quests.fdDay], [c.gold, bag(c), c.quests.fdDay], t); };
+    await go(o, A); assert.equal(A.s.map, FD_LOBBY, t); none(A, was);
+    joinFdRun(o.world, o.run, A.s); win[game](o.run, o.world.now()); await go(o, A); assert.equal(got(A, 'me').length, 1, `${t} 勝った`); same(got(A, 'me')[0].row, was, A.s.char); assert.ok(o.run.paid.has(A.s.charId));
+    const { world, bots } = await crew(960, 2), [P] = bots; P.s.conn.fdz = 2; P.s.char.vehicles = ['horse']; world.placeSession(P.s, FD_LOBBY, FD_IN.x, FD_IN.y - 1, 'up', true); addItem(P.s.char, 'guide_thread', 1); const p0 = clone(P.s.char), run = startFdRun(world, [P.s], game, 1, true); await tick(world, bots, 3); assert.ok(P.s.prac); win[game](run, world.now()); await go({ world, bots, run }, P);
+    assert.equal(P.s.map, FD_LOBBY, t); if (how === 'thread') assert.ok(bag(P.s.char).guide_thread >= 1); else none(P, p0); assert.equal(got(P, 'me').length, 0); assert.equal(P.s.char.gold, p0.gold);
+  }
+});
+

@@ -108,6 +108,7 @@ export function joinFdRun(world, run, m, pick = null) {
   tellAll(world, [m]);
 }
 export function leaveFd(world, s, text = '') {
+  fdSettle(world, s); // もう 勝って いて、宝箱が まだなら、名ぼから 外す 前に わたす（下の 扉・糸・リレミト・「帰る」・やめる の どれでも）
   for (const r of runsOf(world).values()) r.ids.delete(s.charId);
   world.placeSession(s, FD_IN.map, FD_IN.x, FD_IN.y - 2, 'down', true); // 広間へ 帰る
   if (text) world.send(s, { t: 'toast', text });
@@ -190,7 +191,7 @@ export function prizeNow(world, run, s, star = run.star, part = run.part ?? 1, t
   const r = fdPrize(world, s, star, part, run.game, (run.loot ||= new Set()));
   if (!noteReward(world, run, s, r, FD_HOOKS.look) && r.text) world.send(s, { t: 'toast', text: `${tail ? '' : 'クリア！'}${r.text}${r.look ? `\n見た目の装備「${r.look}」ももらった！` : ''}${tail && r.big ? '\n（今日の大きいごほうび！）' : ''}`, ms: 6000 });
 }
-// 自分で「やめる」では なく 部屋から 出る 時（さそい・鐘・空の さそい・パーティーが 変わって 帰る。world.js の accept と placeSession）: もう 勝って いて、まだ もらって いない 宝箱の 中身を わたす
+// 部屋から 出る どの 道でも（下の 扉・糸・リレミト・やめる・さそい・鐘・パーティーが 変わって 帰る。leaveFd と world.js の placeSession）: もう 勝って いて、まだ もらって いない 宝箱の 中身を わたす
 //   勝ったか は ダンジョンごとの owed（{ ms, best, star, part } か null）。終わりの 部屋で まだ 開けて いない 人も 同じ。1回の 冒険で 1つ（run.paid・hall.got）
 export function fdSettle(world, s) {
   const run = isFdRunMap(s.map) && !s.prac && s.char ? fdRunOf(world, s) : null;
