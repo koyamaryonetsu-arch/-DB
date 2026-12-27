@@ -20,7 +20,7 @@ const CSS = `
 .my .btn { min-height: 42px; padding: 0.1em 0.8em; touch-action: manipulation; }
 .my-body { min-height: 0; overflow-y: auto; overscroll-behavior: contain; display: grid; gap: 10px; grid-template-columns: minmax(0, 1fr); align-content: start; }
 .my-look { display: grid; gap: 10px; align-content: start; min-width: 0; }
-.my-art { width: 100%; border-radius: 8px; background: #14142a; display: block; aspect-ratio: 4 / 3; max-height: 34vh; object-fit: contain; }
+.my-art { width: 100% !important; border-radius: 8px; background: #14142a; display: block; aspect-ratio: 4 / 3; max-height: 34vh; object-fit: contain; }
 .my.ui .my-art { display: none; }
 .my-txt { font-size: 1.06em; line-height: 1.65; white-space: pre-line; } .my-txt.fog { color: #aeb0cc; } .my-txt .bad { color: #ffb0a0; font-weight: bold; }
 .my-main { min-width: 0; display: grid; justify-items: center; align-content: start; gap: 8px; }
@@ -30,7 +30,7 @@ const CSS = `
 .my-talk { font-size: 0.86em; line-height: 1.4; color: #dfe2fa; max-height: 4.2em; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-end; border-top: 1px solid rgba(255, 255, 255, 0.18); padding-top: 5px; } .my-talk:empty { display: none; } .my-talk b, .my-log b { color: var(--accent); font-weight: normal; }
 .my-bd { display: block; max-width: 100%; } .my-cap { font-size: 0.9em; color: #cdd0ee; text-align: center; line-height: 1.45; }
 .my-col { display: grid; gap: 8px; justify-items: center; } .my-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: center; } .my-eqs { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
-.my-ov { position: relative; aspect-ratio: var(--ar); height: min(46vh, 330px); max-width: 100%; } .my-ov > canvas { width: 100%; height: 100%; }
+.my-ov { position: relative; aspect-ratio: var(--ar); width: min(100%, calc(var(--ar) * var(--oh, min(46vh, 340px)))); } .my-ov > canvas { width: 100% !important; height: 100%; }
 .my-hit { position: absolute; padding: 0; border: 0; background: none; border-radius: 6px; touch-action: manipulation; }
 .my-btns { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
 .my-key { font: inherit; color: #fff; min-width: 54px; min-height: 54px; padding: 4px; border: 2px solid rgba(255, 255, 255, 0.35); border-radius: 10px; background: #1a1c3c; display: grid; justify-items: center; align-content: center; touch-action: manipulation; } .my-key.on { border-color: var(--accent); background: #3a3664; }
@@ -39,7 +39,7 @@ const CSS = `
 .my-lev { display: flex; gap: 6px; } .my-lev button { font: inherit; color: #fff; width: 42px; padding: 4px 0; display: grid; justify-items: center; gap: 2px; border: 1px solid rgba(255, 255, 255, 0.35); border-radius: 8px; background: #1a1c3c; touch-action: manipulation; } .my-lev i { position: relative; width: 12px; height: 78px; border-radius: 6px; background: #05060f; border: 1px solid #55597c; } .my-lev i::before { content: ''; position: absolute; left: -8px; width: 26px; height: 26px; border-radius: 50%; bottom: 0; background: radial-gradient(circle at 35% 30%, #ffb0a8, #c03038 55%, #60101c); } .my-lev .up i::before { bottom: 50px; } .my-lev .up { background: #3a3664; border-color: var(--accent); }
 .my-seq { display: flex; flex-wrap: wrap; gap: 4px; justify-content: center; } .my-seq span { min-width: 34px; height: 34px; display: grid; place-items: center; border: 1px dashed rgba(255, 255, 255, 0.4); border-radius: 6px; color: #9a9ec4; } .my-seq span.in { border-style: solid; background: #2a2c54; } .my-seq.kana span { font-size: 1.4em; min-width: 46px; height: auto; min-height: 46px; color: #fff; } .my-seq em { display: flex; gap: 2px; padding: 3px 0; } .my-seq em canvas { width: 24px !important; }
 .my-ctl { display: grid; gap: 8px; } .my-ctl .r { display: flex; gap: 6px; align-items: center; } .my-ctl small { width: 4em; } .my-ctl .btn { width: 3.4em; } .my-now { font-size: 1.4em; text-align: center; }
-.my-row > canvas { width: 170px; }
+.my-row > canvas { width: 170px !important; }
 .my-kana { display: flex; flex-direction: row; gap: 3px; } .my-kana > div { display: grid; gap: 3px; } .my-kana button { font: inherit; width: 34px; height: 38px; padding: 0; color: #fff; border: 1px solid rgba(255, 255, 255, 0.35); border-radius: 6px; background: #1a1c3c; touch-action: manipulation; }
 .my-pairs { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; } .my-pairs span { display: flex; align-items: center; gap: 6px; padding: 5px 12px 5px 8px; border-radius: 8px; background: #20234a; font-size: 1.1em; }
 .my.bk { grid-template-rows: auto auto minmax(0, 1fr) auto; } .my-tabs { display: flex; gap: 5px; overflow-x: auto; } .my-tabs button { font: inherit; flex: none; color: #fff; min-width: 46px; min-height: 38px; padding: 2px 8px; border: 1px solid rgba(255, 255, 255, 0.35); border-radius: 8px; background: #14162e; display: flex; align-items: center; justify-content: center; } .my-tabs button.sel { border-color: var(--accent); background: #3a3664; }
@@ -50,7 +50,7 @@ const CSS = `
 .my .pad-focus, .my-tell .pad-focus { outline: 3px solid #fff !important; outline-offset: 0 !important; box-shadow: 0 0 0 5px #ff9d2e !important; }
 .my-hud.new::after { content: ''; display: inline-block; width: 0.55em; height: 0.55em; margin-left: 0.3em; border-radius: 50%; background: #ff6a4c; }
 @media (orientation: landscape) { .my-body.two { grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr); } .my-body.one .my-look { grid-template-columns: minmax(0, 0.9fr) minmax(0, 1fr); align-items: start; } .my-art { max-height: 60vh; } .my.ui .my-art { display: block; max-height: 30vh; } .my-bk { grid-template-rows: minmax(0, 1fr); grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr); } .my-foot .btn { flex: 1 1 20%; } }
-@media ${LOW} { .my { gap: 5px; padding: 7px 9px; } .my .btn { min-height: 36px; } .my-top small { display: inline; margin-left: 0.7em; } .my.ui .my-art { display: none; } .my-ov { height: calc(100vh - 128px); } .my-talk { max-height: 2.8em; } .my-txt { font-size: 1em; line-height: 1.5; } .my-key { min-width: 46px; min-height: 46px; } .my-books button { height: 92px; width: 38px; } .my-lev button { width: 37px; } .my-kana button { width: 33px; height: 32px; } .my-log { max-height: 3em; } .my-tabs button { min-height: 34px; } .my-row > canvas { width: 140px; } .my-lev i { height: 66px; } .my-lev .up i::before { bottom: 39px; } }
+@media ${LOW} { .my { gap: 5px; padding: 7px 9px; } .my .btn { min-height: 36px; } .my-top small { display: inline; margin-left: 0.7em; } .my.ui .my-art { display: none; } .my-ov { --oh: calc(100vh - 132px); } .my-talk { max-height: 2.8em; } .my-txt { font-size: 1em; line-height: 1.5; } .my-key { min-width: 46px; min-height: 46px; } .my-books button { height: 92px; width: 38px; } .my-lev button { width: 37px; } .my-kana button { width: 33px; height: 32px; } .my-log { max-height: 3em; } .my-tabs button { min-height: 34px; } .my-row > canvas { width: 140px !important; } .my-lev i { height: 66px; } .my-lev .up i::before { bottom: 39px; } }
 @media (orientation: portrait) and (max-width: 380px) { .my-books button { width: 40px; } .my-lev button { width: 38px; } .my-kana button { width: 31px; } .my-kana { gap: 2px; } }`;
 const QUICK = ['だれか分かる？', 'これ、見てほしい', '分かった！', 'もう一度言って', '試してみるね', '少し待って', 'ありがとう！'];
 const NUM = '0123456789'.split('');
@@ -109,7 +109,7 @@ export class MysteryView {
   card(c) {
     const same = this.w?.kind === 'card' && this.w.id === c.id, w = same ? this.w : this.shell('card', '', c.title || '調べる', () => { if (!this.w?.force) this.shut(); }, () => this.w.go || this.w.root.querySelector('.my-foot .btn') || this.w.x);
     Object.assign(w, { id: c.id, force: !!c.force, c, go: null }); clearInterval(w.timer); cancelAnimationFrame(w.raf);
-    if (!same && !c.ui) this.sfx('confirm'); if (c.say) this.sfx('buzz');
+    if (!same) this.sfx(c.fresh ? 'item' : 'confirm'); if (c.say) this.sfx('buzz');
     const cur = same && w.nav.current ? w.nav.current.getAttribute('aria-label') || w.nav.current.textContent : null, foot = el('div', { class: 'my-foot' }), art = this.art(c), h = this.tools(w, c, foot);
     const main = c.ui && MY_UIS[c.ui.k] ? MY_UIS[c.ui.k](c.ui, h) : c.view && MY_VIEWS[c.view.k] ? MY_VIEWS[c.view.k](c.view, h) : null;
     const lines = el('div', { class: `my-txt ${c.fog ? 'fog' : ''}` }, (c.lines || []).join('\n'), c.say ? el('div', { class: 'bad', text: c.say.join('\n') }) : null);

@@ -13,7 +13,7 @@ const LINE = '#1a1220';
 // w×h の ざひょうで かく 板（ぼやけない ように、2〜3倍で かく）
 export function board(w, h, draw, cls = '') {
   const c = el('canvas', { class: `my-bd ${cls}` }), k = Math.min(3, Math.max(2, globalThis.devicePixelRatio || 1));
-  c.width = Math.round(w * k); c.height = Math.round(h * k); c.style.aspectRatio = `${w} / ${h}`;
+  c.width = Math.round(w * k); c.height = Math.round(h * k); c.style.aspectRatio = `${w} / ${h}`; c.style.width = `${Math.round(w * 1.15)}px`;
   const x = c.getContext('2d'); c.redraw = () => { x.setTransform(k, 0, 0, k, 0, 0); x.clearRect(0, 0, w, h); x.lineJoin = x.lineCap = 'round'; draw(x); }; c.redraw();
   return c;
 }
