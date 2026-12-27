@@ -22,7 +22,7 @@ export function tryOne(star, n, seed, past = new Set()) {
       for (const c of l) if (!rooms.has(spot(c.spot).room)) bad.push(`${tag} まだ 入れない 部屋に 手がかり`);
       own(l, who, tag);
       const ds = l.map((c) => q.p.clues[c.i].d), v = T.solve(q.p.ui, ds, q.p.pub); if (v.length !== 1) bad.push(`${tag} 答えが ${v.length}こ`); else if (!T.floor && !T.check(q.p, v[0])) bad.push(`${tag} 答えが 合わない`);
-      for (const p of who) if (who.length > 1 && T.solve(q.p.ui, l.filter((c) => c.own === p).map((c) => q.p.clues[c.i].d), q.p.pub).length === 1) solo++;
+      for (const p of who) { const my = l.filter((c) => c.own === p).map((c) => q.p.clues[c.i].d); if (who.length > 1 && my.length && T.solve(q.p.ui, my, q.p.pub).length === 1) solo++; }
     }
     // 1段目の あと: 1人 抜ける（3人からは、かわりに 1人 入る 時も）
     if (L === 0) { for (const c of G.clues) if (layer.includes(c.gate)) c.seen.push(c.own); for (const id of layer) G.gates[id].open = true; if (n > 1) { who = seed % 2 && n < 5 ? [...ids, 'new'] : ids.slice(1); share(G, who); } } else for (const id of layer) G.gates[id].open = true;
@@ -33,9 +33,9 @@ export function tryOne(star, n, seed, past = new Set()) {
 if (process.argv[1]?.endsWith('sim-escape.mjs')) {
   const N = Number(process.argv[2]) || 200; let err = 0;
   for (const star of [1, 2, 3, 4, 5]) {
-    const cnt = {}, t0 = performance.now(); let solo = 0, tot = 0, clues = 0;
+    const cnt = {}, t0 = performance.now(); let solo = 0, tot = 0;
     for (const n of [1, 2, 3, 4, 5]) { let past = new Set(); for (let i = 0; i < N; i++) { const r = tryOne(star, n, i, past); if (i % 2) past = new Set(r.memo); if (r.bad.length) { err++; if (err < 12) console.log(r.bad.join(' ／ ')); } solo += n > 1 ? r.solo : 0; if (n > 1) tot += r.types.length; for (const t of r.types) cnt[t] = (cnt[t] || 0) + 1; } }
-    void clues; console.log(`★${star} ${MY_PLACES[`e${star}`].name}　${N * 5}回　ひとりの 手がかりだけで 解ける 謎 ${solo}/${tot}　${Math.round((performance.now() - t0) / (N * 5) * 10) / 10}ms／回　${Object.entries(cnt).sort((a, b) => b[1] - a[1]).map(([k, v]) => `${TYPES[k].name}${v}`).join(' ')}`);
+    console.log(`★${star} ${MY_PLACES[`e${star}`].name}　${N * 5}回　ひとりの 手がかりだけで 解ける 謎 ${solo}/${tot}　${Math.round((performance.now() - t0) / (N * 5) * 10) / 10}ms／回　${Object.entries(cnt).sort((a, b) => b[1] - a[1]).map(([k, v]) => `${TYPES[k].name}${v}`).join(' ')}`);
   }
   console.log(err ? `× ${err}回` : '○ 全部 解ける'); process.exit(err ? 1 : 0);
 }
