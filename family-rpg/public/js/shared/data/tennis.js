@@ -14,19 +14,19 @@ export const SPEED = 6.4, FAST = 1.3, SLOW = 0.55;
 //   b … ボス戦 { hp 体力（2人の 時）, dur ボスの 球が 着くまで, run 動く 人から ねらう 所までの 遠さ, wind 打つ 前の 動き, rest 打ち返す までの 間, more 球の 数を 足す, acts [打ち方, 重み]…, env しかけの 順, big 大技の 間 }
 export const COURTS = [
   { star: 1, id: 'grass', name: '草原の村のコート', sub: 'まずは、打ち合いを楽しもう', boss: '岩角のドルガン', vs: { fast: 1, env: [] },
-    b: { hp: 100, dur: 1750, run: 2.6, wind: 800, rest: 260, more: 0, acts: [['hit', 5], ['high', 1]], env: [], big: 0 } },
+    b: { hp: 260, dur: 1750, run: 2.6, wind: 800, rest: 260, more: 0, acts: [['hit', 5], ['high', 1]], env: [], big: 0 } },
   { star: 2, id: 'shore', name: '夕なぎの浜辺', sub: '曲がる球と、手前に落ちる球', boss: '鬼甲羅のガザン', vs: { fast: 1.04, env: [] },
-    b: { hp: 105, dur: 1620, run: 3.1, wind: 720, rest: 220, more: 0, acts: [['hit', 3], ['curve', 4], ['drop', 2], ['high', 1]], env: [], big: 0 } },
+    b: { hp: 270, dur: 1620, run: 3.1, wind: 720, rest: 220, more: 0, acts: [['hit', 3], ['curve', 4], ['drop', 2], ['high', 1]], env: [], big: 0 } },
   { star: 3, id: 'ruin', name: '月夜の遺跡', sub: '球が増える。分身を見分けろ', boss: '月影のネムラ', vs: { fast: 1.08, env: [] },
-    b: { hp: 120, dur: 1600, run: 3.1, wind: 680, rest: 200, more: 1, acts: [['hit', 3], ['curve', 2], ['split', 4], ['drop', 1], ['high', 1]], env: [], big: 0 } },
+    b: { hp: 330, dur: 1540, run: 3.3, wind: 660, rest: 200, more: 1, acts: [['hit', 3], ['curve', 2], ['split', 4], ['drop', 1], ['high', 1]], env: [], big: 0 } },
   { star: 4, id: 'ice', name: '白い峰の氷の庭', sub: '氷と風。せまくなる足場に注意', boss: '氷牙のグラモス', vs: { fast: 1.08, env: ['ice', 'wind'] },
-    b: { hp: 120, dur: 1540, run: 3.3, wind: 640, rest: 180, more: 1, acts: [['hit', 3], ['curve', 3], ['drop', 2], ['high', 1]], env: ['ice', 'wind', 'half'], big: 0 } },
+    b: { hp: 330, dur: 1450, run: 3.7, wind: 610, rest: 180, more: 1, acts: [['hit', 3], ['curve', 3], ['drop', 2], ['high', 1]], env: ['ice', 'wind', 'half'], big: 0 } },
   { star: 5, id: 'sky', name: '雲海の闘技場', sub: 'すべてのしかけと、全員で返す大技', boss: '天輪のレグナード', vs: { fast: 1.12, env: ['wind', 'ice'] },
-    b: { hp: 125, dur: 1500, run: 3.4, wind: 620, rest: 170, more: 1, acts: [['hit', 3], ['curve', 3], ['split', 3], ['drop', 2], ['high', 1]], env: ['wind', 'ice', 'half'], big: 45000 } },
+    b: { hp: 350, dur: 1340, run: 4.1, wind: 560, rest: 170, more: 1, acts: [['hit', 3], ['curve', 3], ['split', 3], ['drop', 2], ['high', 1]], env: ['wind', 'ice', 'half'], big: 45000 } },
 ];
 // 人数ごと（1〜5人）: 球の 数・ボスの 体力（2人を 1と して）・ハート
-export const BALLS = [1, 2, 2, 3, 3], HP_N = [0.55, 1, 1.15, 1.5, 1.6], HEARTS_N = [6, 8, 10, 12, 14];
-export const ballsOf = (star, n) => Math.min(4, BALLS[n - 1] + (n > 1 ? COURTS[star - 1].b.more : 0));
+export const BALLS = [1, 2, 3, 3, 4], HP_N = [0.5, 1, 1.35, 1.5, 1.85], HEARTS_N = [6, 8, 10, 12, 14];
+export const ballsOf = (star, n) => Math.min(5, BALLS[n - 1] + (n > 1 ? COURTS[star - 1].b.more : 0));
 export const ENV_MS = 12000, ENV_GAP = 6000, ENV_WARN = 2000, NARROW = 3.5; // しかけ: 出て いる 時間・間・前ぶれ・せまい 時の はば
 export const DIZZY_MS = 7500, DIZZY_AT = [0.66, 0.33]; // ボスが 目を 回す 所（体力の わりあい）
 export const DMG = { weak: 0.5, good: 1, just: 1.5, open: 1.5, dizzy: 1.4, big: 5 }; // open … ボスの いない 方へ 打った 時の 倍・big … 大技を 返した 時（1人分）

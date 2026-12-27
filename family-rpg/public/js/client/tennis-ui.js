@@ -12,12 +12,12 @@ export const TEAMS = [['青組', '#5c94ff'], ['赤組', '#ff5a4a']];
 const MORE = `
 #tennis .tm2{flex:1;min-height:0;display:flex;gap:8px}#tennis .tm2 .c{flex:1;flex-direction:column;padding:.6em .8em;gap:.45em;border-color:var(--k)}#tennis .tm2 .c>b{color:var(--k);font-size:1.15em;text-shadow:0 1px 0 #000}
 #tennis .tm2 button{font:inherit;color:#fff;text-align:left;padding:.5em .7em;border:2px solid rgba(255,255,255,.3);border-left:5px solid var(--p);border-radius:8px;background:rgba(40,34,72,.85);display:flex;justify-content:space-between;gap:.5em;white-space:nowrap;touch-action:manipulation}#tennis .tm2 button i{font-style:normal;color:#ffe07a;font-size:.86em}#tennis .tm2 button.me{background:rgba(96,74,24,.86)}
-#tennis .skl{padding:.6em .8em;flex-direction:column;gap:.2em}
+#tennis .ru .go{margin-left:auto}#tennis .skl{padding:.6em .8em;flex-direction:column;gap:.2em}
 #tennis .tb div{grid-template-columns:.8em 1fr 6em 8em;max-height:46px}#tennis .sc{font-size:2.6em;font-weight:900;font-style:italic;text-align:center;line-height:1.1;text-shadow:0 2px 0 #120e24}#tennis .sc i{font-size:.5em;margin:0 .5em;color:#cfd6ea}
 @media(orientation:portrait){#tennis .tm2.boss{flex:none}#tennis .tb div{grid-template-columns:.6em 1fr 4.6em 6.4em}#tennis .seg .who{flex-basis:100%}}
 `;
 const HELP = [['動く', '球の落ちる印へ走る'], ['打つ', '印の輪が重なる時に押すと、強い球'], ['ねらう', '打つ時に、左右や前後を入れる'], ['高く打つ', '相手の頭の上をこえる、ゆっくりの球'], ['技', '打つとたまる。満タンで使える']];
-const LINES = { vs: '落としたら相手の1点', boss: '家族全員で、1つの大きな相手に勝つ' };
+const LINES = { vs: '落としたら相手の1点', boss: '自分の名前の印へ走って、球を打ち返す。落とすとハートが減る' };
 export class TennisUi extends RaceUi {
   get cssText() { return super.cssText.replaceAll('#race', '#tennis') + MORE; }
   get word() { return 'テニス'; }
@@ -42,10 +42,10 @@ export class TennisUi extends RaceUi {
   }
   // したく: 組分け（えらぶ 人が、名前を おして うつす）・自分の 技・職業と 装備
   ride(s) {
-    const my = s.my, host = s.host === s.me, o = s.opt, C = COURTS[o.star - 1], boss = o.mode === 'boss', S = jobSign(my.job), hs = [...s.ps.values()].filter((p) => !p.cpu && !p.away); this.H(boss ? C.boss : '組分け', `${'★'.repeat(o.star)} ${C.name}　${boss ? LINES.boss : host && hs.length > 2 ? '名前を押すと、組を移せる' : LINES.vs}`);
+    const my = s.my, host = s.host === s.me, o = s.opt, C = COURTS[o.star - 1], boss = o.mode === 'boss', S = jobSign(my.job), hs = [...s.ps.values()].filter((p) => !p.cpu && !p.away); this.H(boss ? C.boss : '組分け', `${'★'.repeat(o.star)} ${C.name}`);
     const box = el('div', `tm2${boss ? ' boss' : ''}`), chip = (p, tap) => { const b = el('button', p === my ? 'me' : '', `<span>${esc(p.name)}</span><i>${p.ok ? '決定' : ''}</i>`); b.style.setProperty('--p', colorOf(p)); if (tap) { b.addEventListener('click', () => this.move1(p.i)); this.btns.push(b); } else b.disabled = true; return b; };
     const T = boss ? [hs.map((p) => p.i)] : o.teams; T.forEach((l, k) => { const c = el('div', 'c', boss ? '<b>挑む仲間</b>' : `<b>${TEAMS[k][0]}</b>`); c.style.setProperty('--k', boss ? '#ffd25a' : TEAMS[k][1]); for (const i of l) { const p = s.ps.get(i); if (p) c.append(chip(p, host && !boss && hs.length > 2)); } if (!boss && l.length < T[1 - k].length && hs.length < 5) c.append(el('div', 'mm', 'コンピューター')); if (!boss && l.length > 2) c.append(el('div', 'mm', '1点ごとに1人交代')); box.append(c); }); this.box.append(box);
-    const k = el('div', 'c skl', `<div><b style="color:${HUES[S.hue][1]}">技　${esc(S.name)}</b></div><div class="mm">${TENNIS_FORMS[S.form].line}</div>`); this.box.append(k);
+    this.box.append(el('div', 'mm', boss ? LINES.boss : host && hs.length > 2 ? '名前を押すと、組を移せる' : LINES.vs)); const k = el('div', 'c skl', `<div><b style="color:${HUES[S.hue][1]}">技　${esc(S.name)}</b></div><div class="mm">${TENNIS_FORMS[S.form].line}</div>`); this.box.append(k);
     const d = this.seg(); this.bar = el('span', 'mm'); d.append(this.bar, el('span', 'sp0')); this.back = null; if (host && !my.ok) this.back = this.btn(d, '戻る', () => { this.g.ev(['back']); this.g.send(true); }); if (host && !boss && hs.length > 1) this.btn(d, 'くじで決める', () => { this.g.ev(['T']); this.g.send(true); this.g.snd('cursor'); }); if (s.kit && !my.ok) this.btn(d, '職業と装備', () => this.kit()); const b = this.btn(d, my.ok ? '家族を待っています' : '準備よし', () => this.ok(), 'go'); b.disabled = !!my.ok;
   }
   move1(i) { this.g.ev(['t', i]); this.g.send(true); this.g.snd('cursor'); }

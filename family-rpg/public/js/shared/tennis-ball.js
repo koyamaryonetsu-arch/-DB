@@ -22,10 +22,11 @@ export function reachOf(b, x, y, more = 0) { const d = Math.hypot(b.to[0] - x, b
 export function qualityOf(b, t, x, y, { long = 0, combo = 0, skill = false } = {}) { const q = timingOf(b, t), r = reachOf(b, x, y, long); return !q || !r ? null : skill || combo ? 'just' : b.heavy || r === 'far' ? 'weak' : q; }
 
 // 打った 球。h … { i 番, team, x, y, t 打った 時こく, kind 'hit'|'high'|'skill', ax, ay 方向（自分から 見て 右・前が プラス）, q 'just'|'good'|'weak', form }
+//   長い 打ち合いは だんだん 速く なる（いつまでも 終わらない 試合に しない）
 //   c … { fast 球の 速さ, wind [横, 前], boss: ボス戦か, id 新しい 球の 番号, n 何回目の 打ち合い }。乱数は つかわない（どの 画面でも 同じ 球）
 export function shotOf(h, c) {
-  const S = sgn(h.team), ax = cl(h.ax || 0, -1, 1), ay = cl(h.ay || 0, -1, 1), t0 = Math.round(h.t), from = [r2(h.x), r2(h.y), 1], q = h.kind === 'skill' ? 'just' : h.q, sp = (c.fast || 1) * (1 + Math.min(0.25, (c.n || 0) * 0.012)), f = h.kind === 'skill' ? h.form : '';
-  const mk = ({ d, ...o }) => ({ id: c.id, by: h.i, side: 1 - h.team, t0, t1: t0 + Math.round(cl(d, 900, 1900)), from, curve: 0, pow: { just: 2, good: 1, weak: 0 }[q], kind: q === 'weak' ? 'weak' : h.kind, n: c.n || 0, ...(f ? { form: f, pow: 3 } : {}), ...o, to: o.to.map(r2), h: r2(o.h) });
+  const S = sgn(h.team), ax = cl(h.ax || 0, -1, 1), ay = cl(h.ay || 0, -1, 1), t0 = Math.round(h.t), from = [r2(h.x), r2(h.y), 1], q = h.kind === 'skill' ? 'just' : h.q, N = c.n || 0, sp = (c.fast || 1) * (1 + Math.min(0.2, N * 0.01) + cl((N - 16) * 0.02, 0, 0.5)), least = 900 - cl((N - 16) * 12, 0, 240), f = h.kind === 'skill' ? h.form : '';
+  const mk = ({ d, ...o }) => ({ id: c.id, by: h.i, side: 1 - h.team, t0, t1: t0 + Math.round(cl(d, least, 1900)), from, curve: 0, pow: { just: 2, good: 1, weak: 0 }[q], kind: q === 'weak' ? 'weak' : h.kind, n: c.n || 0, ...(f ? { form: f, pow: 3 } : {}), ...o, to: o.to.map(r2), h: r2(o.h) });
   if (c.boss) { // ボスへ: 方向で 右・左を ねらう。落ちずに 体へ とどく
     const to = [ax * 3.9, BOSS_Y];
     if (f) return mk({ fly: 1, to, h: f === 'drop' ? 7 : 0.9, curve: f === 'sweep' ? (ax < 0 ? -3 : 3) : 0, d: f === 'drop' ? 1500 : 900, ...(f === 'storm' ? { fakes: [-2.2, 2.2] } : {}) });

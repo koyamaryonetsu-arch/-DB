@@ -258,7 +258,7 @@ function bossStep(world, st, now) {
   if (C.big && now > B.bigAt && !B.big) { B.big = 1; B.q = []; } // 大技: ほかの 球が なくなってから
   if (B.big === 1) { if (G.balls.length) return; B.big = 2; B.wind = { act: 'big', t0: Math.round(now), t1: Math.round(now + 1700), x: 0 }; st.out.push(['W', B.wind]); return; }
   const k = B.q.findIndex((t) => t <= now); if (k < 0 || B.big) return; B.q.splice(k, 1);
-  const act = pick(world, C.acts), w = C.wind * mad * slow * (act === 'high' ? 1.15 : 1); B.wind = { act, t0: Math.round(now), t1: Math.round(now + w), x: r2(cl(B.tx * 0.8 + (rnd(world) * 2 - 1) * 1.6, -3.6, 3.6)) }; st.out.push(['W', B.wind]);
+  const act = pick(world, C.acts), w = C.wind * mad * slow * (act === 'high' ? 1.15 : 1) * (1 - 0.13 * Math.max(0, ballsOf(G.star, G.n) - 2)); B.wind = { act, t0: Math.round(now), t1: Math.round(now + w), x: r2(cl(B.tx * 0.8 + (rnd(world) * 2 - 1) * 1.6, -3.6, 3.6)) }; st.out.push(['W', B.wind]);
 }
 function throwBall(world, st, w, now, live, mad) {
   const G = st.G, B = G.boss, C = COURTS[G.star - 1].b, slow = B.slow > now ? 1.35 : 1, late = cl((now - G.t0 - 300000) / 600000, 0, 0.3), t0 = Math.round(now), from = [r2(B.x), BOSS_Y - 0.6, 4.2];
