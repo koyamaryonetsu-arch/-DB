@@ -20,7 +20,7 @@ body.famact-over #touch,body.famact-over #famact .fb,body.famact-over #famact .o
 @media (max-height:430px){#famact .gover h2{font-size:42px}#famact .gover .way{margin-top:16px}#famact .gover button{padding:9px 18px}}
 `;
 // ｜ … ここでだけ 行を かえる（ことばの とちゅうで 折れない ように）
-const TIPS = ['青い攻撃は、｜防御で防げる。｜赤い攻撃は、｜動いてよけよう。', '攻撃が当たる直前に｜防御を押すと、｜はじき返して｜技のゲージが｜大きくたまる。', '防御を続けると、｜たての力がへる。｜使い終わったら、｜すぐ離そう。', '技はボスにも｜よく効く。｜ひと休みのすきに｜使おう。', '後ろからの攻撃は、｜防御では防げない。｜囲まれる前に動こう。', '倒れた仲間にさわると、｜すぐ復活する。｜だれか1人が｜立っていれば、｜まだ終わらない。'];
+const TIPS = ['ボス戦では、｜絆ゲージがたまると｜「絆技」が使える。｜みんなで押すほど強い。', '青い攻撃は、｜防御で防げる。｜赤い攻撃は、｜動いてよけよう。', '攻撃が当たる直前に｜防御を押すと、｜はじき返して｜技のゲージが｜大きくたまる。', '防御を続けると、｜たての力がへる。｜使い終わったら、｜すぐ離そう。', '技はボスにも｜よく効く。｜ひと休みのすきに｜使おう。', '後ろからの攻撃は、｜防御では防げない。｜囲まれる前に動こう。', '倒れた仲間にさわると、｜すぐ復活する。｜だれか1人が｜立っていれば、｜まだ終わらない。'];
 const phrases = (el, t) => el.replaceChildren(...t.split('｜').map((w) => { const b = document.createElement('span'); b.textContent = w; return b; }));
 
 export class SideOver {

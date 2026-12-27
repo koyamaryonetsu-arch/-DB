@@ -47,6 +47,11 @@ const neb = {
     const B = st.boss, s = B.seg, l = layAt(s);
     if (l && now - s.t < l[1]) { B.seg = { ...s, lay: s.lay + ms, dur: s.dur + ms, z: 1 }; st.out.b = true; } else B.rest = Math.min(NEB.most, (B.rest || 0) + ms);
   },
+  // 絆技の 間: 頭が 橋に 乗った まま（かみついた 後の 所から はじめる）
+  still(st, now, ms) {
+    const B = st.boss, s = B.seg, x = r2(Math.max(s.a + 2.6, Math.min(s.b - 2.6, nebAt(s, now).x))), mid = (s.a + s.b) / 2;
+    B.seg = { w: 'neb', m: 'bite', t: 0, x, y: s.y, d: layAt(s) && now - s.t > layAt(s)[0] ? s.d : x < mid ? 1 : -1, a: s.a, b: s.b, pts: [x], lay: ms, z: 1 }; B.seg.t = Math.round(now - layAt(B.seg)[0] - 40); B.seg.dur = nebDur(B.seg);
+  },
   parry(st, now) { neb.longer(st, now, NEB.par); },
   soft: (st, now) => (softAt(st.boss.seg, now) || softAt(st.boss.seg, now - 350) ? NEB.soft : 1), // 画面からは 少し おくれて とどく
   at: (s, now) => { const o = nebAt(s, now); return { x: o.x, d: o.d }; },
@@ -67,10 +72,10 @@ const gar = {
     if (!B.late && B.hp <= B.max / 2) { B.late = true; B.way = Math.floor(r() * GAR.ways.length); B.hzAt = now + 1500; st.out.e.push(['Y', B.way]); }
     const W = B.late ? GAR.ways[B.way] : null, near = up.slice().sort((a, b) => Math.abs(a.x - at.x) - Math.abs(b.x - at.x))[0], one = () => pick(up, r), face = (x) => (x < at.x ? -1 : 1);
     const axe = (air, k = 0) => { const p = one(), to = in_(Math.max(at.x - 13, Math.min(at.x + 13, p.x + p.vx * 0.25))); go({ m: 'axe', to, d: face(to), ...(air ? { up: 1 } : null), ...(k ? { n: k } : null) }); };
-    const mow = () => { const d = face(near.x), gap = Math.abs(near.x - at.x); go({ m: 'mow', d, from: r2(at.x), x: in_(gap > 3.4 ? near.x - d * 3 : at.x, 1.6) }); };
+    const mow = () => { const d = face(near.x), gap = Math.abs(near.x - at.x); go({ m: 'mow', ...(n < 3 ? { c: GAR.mow.few } : null), d, from: r2(at.x), x: in_(gap > 3.4 ? near.x - d * 3 : at.x, 1.6) }); };
     const rest = () => { go({ m: 'rest', dur: GAR.rest[B.late ? 1 : 0] * (W?.rest ?? 1) * (n > 3 ? 0.8 : 1) + (B.rest || 0), ...(B.rest ? { z: 1 } : null) }); B.rest = 0; B.plan = null; };
     if (!up.length) { if (garAir(s)) go({ m: 'hover', to: in_(at.x), dur: 1200 }); else go({ m: 'rest', dur: 1200 }); return; }
-    if (s.m === 'roar' || s.m === 'rise' || (s.m === 'spear' && B.vol < GAR.volley[B.late ? 1 : 0])) { if (s.m !== 'spear') B.vol = 0; const p = one(), side = p.x < s.a + 6 ? 1 : p.x > s.b - 6 ? -1 : r() < 0.5 ? -1 : 1, to = in_(p.x + side * (3.4 + r() * 1.4)); go({ m: 'hover', to, d: face(p.x) }); return; }
+    if (s.m === 'roar' || s.m === 'rise' || (s.m === 'spear' && B.vol < GAR.volley[n - 1])) { if (s.m !== 'spear') B.vol = 0; const p = one(), side = p.x < s.a + 6 ? 1 : p.x > s.b - 6 ? -1 : r() < 0.5 ? -1 : 1, to = in_(p.x + side * (3.4 + r() * 1.4)); go({ m: 'hover', to, d: face(p.x) }); return; }
     if (s.m === 'hover') { const k = GAR.spears[n - 1] + (B.late ? 1 + (W.more || 0) : 0), l = up.slice().sort(() => r() - 0.5); B.vol = (B.vol || 0) + 1; const pts = Array.from({ length: Math.min(6, k) }, (_, i) => { const p = l[i % l.length]; return in_(p.x + p.vx * 0.2, 0.8); }); go({ m: 'spear', pts, d: face(pts[0]) }); return; }
     if (s.m === 'spear') { axe(true); B.plan = ['mow']; return; } // 落とされなくても、自分から おりて 来る
     if (s.m === 'rest') { go({ m: 'rise' }); return; }
@@ -96,6 +101,12 @@ const gar = {
     if (s.m === 'fall' || s.m === 'rest') { B.seg = { ...s, ...(s.lay ? { lay: s.lay + ms } : null), dur: s.dur + ms, z: 1 }; st.out.b = true; } else B.rest = Math.min(GAR.most, (B.rest || 0) + ms);
   },
   hurt: (st, now) => gar.drop(st, now),
+  // 絆技の 間: 地面で 目を 回して いる（空に いたら 落ちる）。竜の かたむき・急降下も お休み
+  still(st, now, ms) {
+    const B = st.boss, s = B.seg, o = garAt(s, now), x = r2(Math.max(s.a + 2.4, Math.min(s.b - 2.4, o.x))), up = o.y < s.y - 0.3;
+    B.seg = { w: 'gar', m: 'fall', t: up ? now : Math.round(now - GAR.fall), x, y0: up ? r2(o.y) : s.y, y: s.y, d: s.d, a: s.a, b: s.b, lay: ms, z: 1 }; B.seg.dur = garDur(B.seg);
+    B.hz = null; if (B.late) B.hzAt = Math.max(B.hzAt || 0, now + ms + 800);
+  },
   parry(st, now) { if (!gar.drop(st, now, GAR.par)) st.boss.rest = Math.min(GAR.most, (st.boss.rest || 0) + GAR.par); },
   soft: () => 1,
   at: (s, now) => { const o = garAt(s, now); return { x: r2(o.x), d: o.d, y0: r2(o.y) }; },

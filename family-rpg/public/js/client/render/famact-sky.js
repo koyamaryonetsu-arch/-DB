@@ -137,7 +137,7 @@ export function garCues(s) {
   if (s.m === 'spear') return [[G.spear.wind - 420, 'warn', 0], ...s.pts.flatMap((_, i) => [[G.spear.wind + i * G.spear.gap, 'shot', 2], [G.spear.wind + i * G.spear.gap + G.spear.fly, 'clang', 2]])].sort((a, b) => a[0] - b[0]);
   if (s.m === 'fall') return [[G.fall, 'boom', 12]];
   if (s.m === 'axe') { const w = s.n ? G.axe.next : G.axe.wind; return [[w * 0.55, 'swing', 2], [w + 20, 'boom', 11]]; }
-  if (s.m === 'mow') return Array.from({ length: G.mow.n }, (_, i) => [G.mow.wind + i * G.mow.gap, 'swing', 5]);
+  if (s.m === 'mow') return Array.from({ length: s.c || G.mow.n }, (_, i) => [G.mow.wind + i * G.mow.gap, 'swing', 5]);
   if (s.m === 'rise') return [[60, 'gust', 2]];
   return [];
 }

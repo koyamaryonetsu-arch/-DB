@@ -11,12 +11,14 @@ export const heartsOf = (n) => HEARTS_N[Math.max(1, Math.min(5, n)) - 1];
 export const DOWN_MS = 5000; // 光の玉から 自分で もどる まで（前の 画面の 人の 輪）
 export const DOWN = [9000, 14000, 20000, 22000, 24000]; // ★ごと。全員 光の玉に なったら、そこで 終わり
 export const RED = [1, 2, 2, 2, 2]; // ボスの 赤い 攻撃（防げない）で へる ハート（★ごと）
-const CROWD_FOE = [0, 0, 0, 0, 1], CROWD_TRAP = [[0, 0, 0, 1, 1], [0, 1, 1, 1, 1]]; // 1〜5人（道の 敵の 体当たり ／ しかけと ボス: ★4・★5）
-export const CROWD = (star, n, foe = false) => (star > 3 ? (foe ? CROWD_FOE : CROWD_TRAP[star > 4 ? 1 : 0])[Math.max(0, Math.min(4, n - 1))] : 0);
+const CROWD_FOE = [0, 0, 0, 0, 1], CROWD_TRAP = [[0, 0, 0, 1, 1], [0, 1, 1, 1, 1]], CROWD_BOSS = [[0, 0, 0, 0, 1], [0, 0, 0, 1, 1]]; // 1〜5人（道の 敵の 体当たり ／ しかけ: ★4・★5 ／ ボス: ★4・★5）
+export const CROWD = (star, n, foe = false) => (star > 3 ? (foe === 'B' ? CROWD_BOSS[star > 4 ? 1 : 0] : foe ? CROWD_FOE : CROWD_TRAP[star > 4 ? 1 : 0])[Math.max(0, Math.min(4, n - 1))] : 0);
 // CROWD … ★4から: 一撃が ハート いくつ分 重くなるか。人数が 多いと すぐ 助け合えて 楽なので、その分
 export const HELP_HP = [3, 2, 1, 1, 1]; // 助けて もらった 時の ハート（★ごと。3人からは 1つ 少ない。いちばん 少なくて 1つ）
 // ボスの 強さ: 体力・ひと休みの 長さ（★ごと × 人数ごと）・ひと休み なしで もう 1つ つづける わりあい [はじめ, 半分から]（★ごと）
-export const BOSS_UP = [1.9, 2.4, 3], BOSS_REST = [0.8, 0.68, 0.5], BOSS_REST_N = [1.1, 1, 0.8, 0.55, 0.45], BOSS_CHAIN = [[0.12, 0.25, 0.4], [0.35, 0.5, 0.65]];
+// BOSS_HP … ★1〜3 の ボスの 体力（1〜5人。★4・★5 は data/famact-high.js）。ふつうの 家族（操作が 少し おそい ロボット。test/famact-play.js の folk）で、★1 95％・★2 85％・★3 70％・★4 55％・★5 40％ くらい 勝てて、60〜100秒 くらい かかる 数
+export const BOSS_HP = [[1000, 2100, 3700, 4900, 6000], [800, 2200, 2900, 4200, 5300], [830, 1800, 3000, 5200, 8000]];
+export const BOSS_REST = [1.9, 1.6, 1.25], BOSS_REST_N = [1.15, 1, 0.95, 0.82, 0.65], BOSS_CHAIN = [[0, 0.1, 0.2], [0.12, 0.25, 0.4]], BOSS_CHAIN_N = 0.05;
 export const WAIT_SUM = 90000; // 同 1つの 冒険で 待つ 合計（だれの 分も 足す。切れては もどる くり返しで 終わらない、を ふせぐ）
 export const WAIT_MS = 60000; // 回線が 切れた 家族（元気な まま）を 待つ 長さ（1回）。この 間は、のこりの 人が 倒れても 終わりに しない（自分で もどれる）
 export const LAST_MS = 450; // 最後の 1人が たおれてから、終わりに 決まる まで（ほとんど 同時に 助けた・ボスを たおした を 待つ）
@@ -66,7 +68,6 @@ export const KB_MS = 340, KB_LEN = 1.1; // たたかれて 下がる
 //   動きは 3つ（どしん・火の玉・ほのお）。半分に なると「岩おとし」が ふえる。どれも 前ぶれ（wind）が 長い
 export const BOSS = {
   art: 'great_dragon', tall: 6.2, w: 3.4, h: 4.7,
-  hp: [450, 900, 1500, 2150, 2850], // 1〜5人
   rest: [2100, 1500], // ひと休み（はじめ・半分から）
   stomp: { wind: 950, air: 760, wave: 6.2, after: 1900, w: 0.75, h: 0.85 },
   fire: { wind: 950, gap: 480, fly: 1150, r: 0.95, burst: 280, n: 3 },

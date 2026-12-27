@@ -1,7 +1,16 @@
 // 横から見る 冒険（famact）の 技・ゲージ・防御の 数（形・色・名前は どの ゲームでも 同じ 表 data/job-signs.js）。画面と サーバーで 同じ 物を 使う
-// ゲージ（目安: 1回の 冒険で 1人 3〜5回）。満タンの 時だけ 使えて、使うと 0
-//   hit 当てた・block 受けとめた・parry はじき返した・help 助けた・sec 1秒ごと・cheer 応援を もらった
-export const GAUGE = { max: 100, hit: 2, block: 4, parry: 15, help: 12, sec: 0.7, cheer: 15 };
+// ゲージ。満タンの 時だけ 使えて、使うと 0
+//   hit 当てた・block 受けとめた・parry はじき返した・help 助けた・sec 1秒ごと・cheer 応援を もらった ／ boss … ボス戦では さらに 何倍
+export const GAUGE = { max: 100, hit: 4, block: 8, parry: 28, help: 22, sec: 1.4, cheer: 25, boss: 1.35 };
+
+// 絆技（ボス戦だけ）: 家族 みんなで 1つの 絆ゲージ。満タンの 時に だれか 1人が 押す → join ミリ秒 の 間に、ほかの 人も 押すと 参加 → 合わせた 1つの 大きな 技
+//   たまり方: hit … ボスの 体力を 全部 けずる 間に たまる 量（わりあいなので、★や 人数で かわらない）・block・parry・help・skill（技を 使った）は 1回ごと（人数で わる）
+//   go からの 時間: cut カットイン → fly みんなの 技が 集まる → （当たる）→ after。この 間と 押してから ずっと、家族は 当たらない・ボスは 止まる。daze … 終わった 後も、ボスは 少し 目を 回して いる。heal … 当たると、みんなの ハートが もどる わりあい（光の玉の 人も 起きる）
+export const BOND = { max: 100, hit: 210, block: 3, parry: 9, help: 12, skill: 8, join: 3000, cut: 1750, fly: 950, after: 900, daze: 1500, heal: 0.34 };
+export const BOND_NAMES = ['絆の一撃', '絆の二連撃', '絆の三連撃', '絆の大連携', '家族の絆・全開'];
+// 力（ボスの 体力の わりあい）: signs … 参加した 人の 技の 表（jobSign）・n … いま いっしょに いる 人数。1人だけ 0.15 〜 全員 0.3
+//   （上級職などの「段」で 強く する 時は、ここと 下の powerOf で signs・K の job から 足す）
+export const bondPower = (signs, n) => (n < 2 ? 0.22 : 0.15 + (0.15 * (Math.min(n, signs.length) - 1)) / (n - 1));
 
 // 防御: just … かまえてから この 間に 受けると はじき返す ／ hold・block … たての 力の へり（1秒・1回）／ back … もどる 力（1秒・はなして rest ミリ秒 たってから）
 //   break … 力が なくなると 目を 回す 時間 ／ again … はなしてから もう 一度 はじき返せる まで（連打では はじき返せない）
