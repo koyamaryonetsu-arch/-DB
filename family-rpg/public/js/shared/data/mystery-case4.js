@@ -72,7 +72,7 @@ export const CASE4 = {
       doctor: { name: '島の医者の記録', art: 'notebook', line: '屋敷の人たちの、体の具合の記録。' },
     } },
     pantry: { name: '食器室', spots: {
-      plates: { name: '銀の皿', art: 'plates', line: '銀の皿がずらりと並んでいる。みがくのは大変そうだ。' },
+      plates: { name: '銀の皿', art: 'plates', line: '銀の皿がずらりと並んでいる。みがくのは大変だろう。' },
       silver: { name: '銀のさじの引き出し', art: 'dresser', line: '客用と家の者用に、分けてしまってある。' },
       signs: { name: 'ベルの合図の表', art: 'board', line: 'ベルの鳴らし方で、用事が分かるらしい。' },
       boots: { name: 'げた箱', art: 'shoes', line: '屋敷の者のくつが並んでいる。' },
