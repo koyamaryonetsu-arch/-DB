@@ -11,6 +11,13 @@ import { PART5_C16A_OPEN } from '../maps/c16a-flags.js';
 import { PART5_C17A_OPEN } from '../maps/c17a-flags.js';
 
 export const NEWS = [
+  // 竜のとりで: ボスの 体力・技の ゲージ・絆技（data/famact-skills.js の BOND）
+  ...(FAMILY_DUNGEON_OPEN && fdOf('side').ready ? [{
+      id: 'fd-side-bond',
+      date: '2026-12-27',
+      title: '竜のとりでに「絆技」',
+      text: 'ボス戦でみんなの絆ゲージがたまると、「絆技」が使えます。だれかが押したら、続けて押して参加しましょう。人数が多いほど強く、ハートも少しもどります。\n技のゲージは、前の2倍の速さでたまります。ボスの体力も大きく減らしました。\n肩に乗ってとぶと上がり続けてしまうのも、直しました。',
+  }] : []),
   // 家族ダンジョンの 宝箱は 1人ずつ 別の くじ（world/fd-loot.js）
   ...(FAMILY_DUNGEON_OPEN ? [{
       id: 'fd-loot',

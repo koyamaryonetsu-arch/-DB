@@ -53,7 +53,7 @@ export function garDur(s) {
   const G = GAR;
   if (s.m === 'spear') return G.spear.wind + (s.pts.length - 1) * G.spear.gap + G.spear.fly + G.spear.after;
   if (s.m === 'axe') return (s.n ? G.axe.next : G.axe.wind) + G.axe.hit + G.axe.after;
-  if (s.m === 'mow') return G.mow.wind + (G.mow.n - 1) * G.mow.gap + G.mow.on + G.mow.after;
+  if (s.m === 'mow') return G.mow.wind + ((s.c || G.mow.n) - 1) * G.mow.gap + G.mow.on + G.mow.after;
   if (s.m === 'fall') return G.fall + s.lay;
   return G[s.m] ?? 900;
 }
@@ -81,7 +81,7 @@ export function garAt(s, t) {
     o.x = at; const h = u - w; o.pose = 'chop'; o.k = cl(h / A.hit); if (h < A.hit) { o.hurt.push({ x0: s.to - A.r, x1: s.to + A.r, y0: s.y - A.h, y1: s.y }); o.mark = { x: s.to, r: A.r, k: 1 }; } body(); return o;
   }
   if (s.m === 'mow') {
-    const M = G.mow; let i = Math.floor((u - M.wind) / M.gap); i = cl(i, -1, M.n - 1); const v = u - M.wind - Math.max(0, i) * M.gap, X = (n) => Math.max(s.a + 1.6, Math.min(s.b - 1.6, s.x + s.d * M.step * n));
+    const M = s.c ? { ...G.mow, n: s.c } : G.mow; let i = Math.floor((u - M.wind) / M.gap); i = cl(i, -1, M.n - 1); const v = u - M.wind - Math.max(0, i) * M.gap, X = (n) => Math.max(s.a + 1.6, Math.min(s.b - 1.6, s.x + s.d * M.step * n));
     if (i < 0) { o.pose = 'mowup'; o.k = cl(u / M.wind); o.x = (s.from ?? s.x) + (X(0) - (s.from ?? s.x)) * ease(cl(o.k * 1.5)); } else { const next = cl((v - M.on - 60) / (M.gap - M.on - 60)); o.x = X(i + (i < M.n - 1 ? ease(next) : 0)); o.pose = v < M.on ? 'mow' : i < M.n - 1 ? 'mowup' : 'chop'; o.k = v < M.on ? v / M.on : i < M.n - 1 ? next : 1; if (v < M.on) o.hurt.push({ x0: s.d > 0 ? o.x : o.x - M.len, x1: s.d > 0 ? o.x + M.len : o.x, y0: s.y - M.h, y1: s.y, g: `m${i}`, from: o.x }); }
     o.swing = { i: Math.max(0, o.pose === 'mowup' && i >= 0 ? i + 1 : i), n: M.n, d: s.d, len: M.len, h: M.h, on: o.pose === 'mow' }; body(); return o;
   }

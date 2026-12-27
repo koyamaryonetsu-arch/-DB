@@ -72,10 +72,10 @@ const gar = {
     if (!B.late && B.hp <= B.max / 2) { B.late = true; B.way = Math.floor(r() * GAR.ways.length); B.hzAt = now + 1500; st.out.e.push(['Y', B.way]); }
     const W = B.late ? GAR.ways[B.way] : null, near = up.slice().sort((a, b) => Math.abs(a.x - at.x) - Math.abs(b.x - at.x))[0], one = () => pick(up, r), face = (x) => (x < at.x ? -1 : 1);
     const axe = (air, k = 0) => { const p = one(), to = in_(Math.max(at.x - 13, Math.min(at.x + 13, p.x + p.vx * 0.25))); go({ m: 'axe', to, d: face(to), ...(air ? { up: 1 } : null), ...(k ? { n: k } : null) }); };
-    const mow = () => { const d = face(near.x), gap = Math.abs(near.x - at.x); go({ m: 'mow', d, from: r2(at.x), x: in_(gap > 3.4 ? near.x - d * 3 : at.x, 1.6) }); };
+    const mow = () => { const d = face(near.x), gap = Math.abs(near.x - at.x); go({ m: 'mow', ...(n < 3 ? { c: GAR.mow.few } : null), d, from: r2(at.x), x: in_(gap > 3.4 ? near.x - d * 3 : at.x, 1.6) }); };
     const rest = () => { go({ m: 'rest', dur: GAR.rest[B.late ? 1 : 0] * (W?.rest ?? 1) * (n > 3 ? 0.8 : 1) + (B.rest || 0), ...(B.rest ? { z: 1 } : null) }); B.rest = 0; B.plan = null; };
     if (!up.length) { if (garAir(s)) go({ m: 'hover', to: in_(at.x), dur: 1200 }); else go({ m: 'rest', dur: 1200 }); return; }
-    if (s.m === 'roar' || s.m === 'rise' || (s.m === 'spear' && B.vol < GAR.volley[B.late ? 1 : 0])) { if (s.m !== 'spear') B.vol = 0; const p = one(), side = p.x < s.a + 6 ? 1 : p.x > s.b - 6 ? -1 : r() < 0.5 ? -1 : 1, to = in_(p.x + side * (3.4 + r() * 1.4)); go({ m: 'hover', to, d: face(p.x) }); return; }
+    if (s.m === 'roar' || s.m === 'rise' || (s.m === 'spear' && B.vol < GAR.volley[n - 1])) { if (s.m !== 'spear') B.vol = 0; const p = one(), side = p.x < s.a + 6 ? 1 : p.x > s.b - 6 ? -1 : r() < 0.5 ? -1 : 1, to = in_(p.x + side * (3.4 + r() * 1.4)); go({ m: 'hover', to, d: face(p.x) }); return; }
     if (s.m === 'hover') { const k = GAR.spears[n - 1] + (B.late ? 1 + (W.more || 0) : 0), l = up.slice().sort(() => r() - 0.5); B.vol = (B.vol || 0) + 1; const pts = Array.from({ length: Math.min(6, k) }, (_, i) => { const p = l[i % l.length]; return in_(p.x + p.vx * 0.2, 0.8); }); go({ m: 'spear', pts, d: face(pts[0]) }); return; }
     if (s.m === 'spear') { axe(true); B.plan = ['mow']; return; } // 落とされなくても、自分から おりて 来る
     if (s.m === 'rest') { go({ m: 'rise' }); return; }

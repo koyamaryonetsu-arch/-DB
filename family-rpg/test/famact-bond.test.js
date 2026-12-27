@@ -3,6 +3,8 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { BOND, bondPower } from '../public/js/shared/data/famact-skills.js';
 import { JOB_SIGNS, FORMS } from '../public/js/shared/data/job-signs.js';
+import { BOSS_HP } from '../public/js/shared/data/famact.js';
+import { NEB, GAR } from '../public/js/shared/data/famact-high.js';
 import { bossAt } from '../public/js/shared/famact-phys.js';
 import { playSide, cutLine, comeBack } from './famact-play.js';
 
@@ -62,6 +64,17 @@ test('絆技の とちゅうで 回線が 切れても・もどっても 続く�
 test('ゲージは 当てる・技・助けるで たまり、1回の ボス戦で 1回は 使える。技は 何回も 回る', { timeout: 200000 }, async () => {
   let bonds = 0, on = false; const r = await playSide({ n: 3, seed: 8, skill: 0.7, up: 40, down: 40, on: (k, p) => { const q = p.run.st?.bond?.on; if (q && !on) bonds++; on = !!q; } });
   assert.ok(r.ok && bonds >= 1 && bonds <= 4, `${bonds}`);
+});
+test('絆技が 当たると、光の玉の 人は 起きて、ほかの 人の ハートも 少し もどる（画面の 数も 同じ）', { timeout: 200000 }, async () => {
+  let ok = false; await play({ n: 3 }, (k, p, st) => {
+    const l = [...st.ps.values()]; if (k === 100) { l[2].hp = 0; l[2].down = p.world.now(); st.out.e.push(['d', l[2].i]); l[1].max = 4; l[1].hp = 1; st.out.e.push(['o', l[1].i, 1]); full(st); }
+    if (k === 130) for (const q of p.ps) q.g.ev(['Z']); if (!st.bond.on?.done) return k < 900;
+    assert.ok(l[2].hp >= 1 && !l[2].down); assert.equal(l[1].hp, 2); ok ||= k; if (k < ok + 20) return true; assert.equal(p.ps[1].g.st.hp, 2); assert.ok(!p.ps[2].g.st.down); return false;
+  });
+  assert.ok(ok);
+});
+test('ボスの 体力: 人数が 多いほど 多い・前より ずっと 少ない', () => {
+  for (const l of [...BOSS_HP, NEB.hp, GAR.hp]) assert.ok(l.length === 5 && l.every((v, i) => !i || v > l[i - 1])); assert.ok(GAR.hp[4] < 10800 && BOSS_HP[2][4] < 8550);
 });
 test('絵: 全部の 形の 技が まざっても、1人でも 5人でも かける', { timeout: 200000 }, async () => {
   for (const jobs of [ONE.slice(0, 5), ONE.slice(5, 10), [ONE[3]]]) for (const star of [1, 4, 5]) { let done = 0; await play({ n: jobs.length, jobs, draw: true, star }, (k, p, st) => { if (k === 30) full(st); if (st.bond.on?.done) done++; return !(done && !st.bond.on) && k < 900; }); assert.ok(done, `${jobs} ${star}`); }

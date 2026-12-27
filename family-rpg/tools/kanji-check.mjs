@@ -45,8 +45,8 @@ function jisLevel1() {
   return set;
 }
 export const JIS1_KANJI = jisLevel1();
-// 第1水準に ないが、ふつうの 大人が 書く ことばに 使う 字（完璧・処方箋・隕石 など）
-export const HARD_OK = '璧箋隕丼';
+// 第1水準に ないが、ふつうの 大人が 書く ことばに 使う 字（完璧・処方箋・隕石・絆 など）
+export const HARD_OK = '璧箋隕丼絆';
 const EASY = new Set([...JIS1_KANJI, ...SCHOOL_KANJI, ...HARD_OK, '々']);
 
 // まぜ書きの 表を 正規表現に（長い ことばから 先）

@@ -297,7 +297,7 @@ export class SideGame {
       case 'S': if (o && !mine) this.cast(o, e[2], e[3], e[4], now); break;
       case 'W': s.wall = e[1]; break;
       case 'C': s.cheer = e[1]; if (s.my) this.fill(GAUGE.cheer); break;
-      case '+': if (mine) { if (!s.down) s.hp = s.max; s.hold = now + 500; s.fx.pop(s.b.x, s.b.y - 1, ['#8ff0c0', '#fff', '#ff8aa5'], 9, true); } else if (o) o.hp = o.max; break;
+      case '+': if (mine) { if (!s.down) s.hp = e[2] ?? s.max; s.hold = now + 500; s.fx.pop(s.b.x, s.b.y - 1, ['#8ff0c0', '#fff', '#ff8aa5'], 9, true); } else if (o) o.hp = e[2] ?? o.max; break;
       case 'B': if (o && !mine) { if (e[2]) { o.just = now; s.fx.pop(o.x + o.face, o.y - 1, ['#fff', '#ffe45c'], 7, true); this.snd('parry', 0.4); } else { o.bump = now; this.snd('clang', 0.35); } } break;
       case 'H': if (!s.down) s.hp = s.max; s.hold = now + 500; this.snd('up'); break;
       case 'b': s.gate = e[1]; s.ph = 'gather'; break;
@@ -560,7 +560,7 @@ export class SideGame {
     for (const f of s.foes.values()) if (f.seg.p && !f.dead && Math.abs(f.seg.x - b.x) < 14) for (const o of bombsOf(s.L, f.seg, t)) if (o.st === 'burst' && hit(me, bombHurt(o))) { this.hurt(now, o.x1 > b.x ? -1 : 1); return; }
     for (const z of s.L.bolts) if (b.x > z.x0 - 2 && b.x < z.x1 + 2) for (const o of boltsAt(z, t)) if (o.on && hit(me, boltBox(o))) { this.hurt(now, o.x > b.x ? -1 : 1, 1 + this.crowd()); return; }
     if (s.sky?.h.k === 'tilt') for (const o of ballsAt(s.sky.z, s.sky.h)) if (hit(me, ballBox(o))) { this.hurt(now, s.sky.h.d, 1 + this.crowd()); return; }
-    if (s.boss && s.ph === 'boss') { const o = bossAt(s.boss.seg, t); for (const q of o.hurt) if (hit(me, q)) { const x = q.from ?? (q.x0 + q.x1) / 2; if (!q.g || !this.block(now, q.g[0] === 'b' ? o.x : q.g[0] === 't' ? o.x : x - (o.waves.find((w) => Math.abs(w.x - x) < 0.01)?.d || 0) * 0.6, 'B', q.g[0] === 'b')) this.hurt(now, x > b.x ? -1 : 1, (q.g ? 1 : RED[s.star - 1]) + this.crowd()); return; } }
+    if (s.boss && s.ph === 'boss') { const o = bossAt(s.boss.seg, t); for (const q of o.hurt) if (hit(me, q)) { const x = q.from ?? (q.x0 + q.x1) / 2; if (!q.g || !this.block(now, q.g[0] === 'b' ? o.x : q.g[0] === 't' ? o.x : x - (o.waves.find((w) => Math.abs(w.x - x) < 0.01)?.d || 0) * 0.6, 'B', q.g[0] === 'b')) this.hurt(now, x > b.x ? -1 : 1, (q.g ? 1 : RED[s.star - 1]) + this.crowd('B')); return; } }
   }
   crowd(foe) { return CROWD(this.st.star, [...this.st.ps.values()].filter((o) => !o.away).length, foe); }
   hurt(now, d, n = 1) {

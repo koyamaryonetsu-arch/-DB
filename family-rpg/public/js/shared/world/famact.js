@@ -9,7 +9,7 @@
 //        ['S', x, y, 向き] 技 ／ ['H', 敵か 'B', 向き, 番号] 技が 当たった ／ ['B', はじき返したか] 防いだ ／ ['P', 敵か 'B', 向き, 番号] はじき返した ／ ['R'] もう一度（全員 たおれた 後）／ ['V', 4] 画面の 版（3から … 攻撃は 5回で ひと区切り・ハートの 数は 人数ごと ／ 4から … 絆技が ある）／ ['Z'] 絆技の ボタン（はじめる・参加する）
 //        ['g', 旗] ／ ['i', ハート] ／ ['s'] はじめから 送って ／ ['q'] 外へ 出る
 //   サーバー → 画面 { t: 'fa', k: 'in', … }（はじめ・もどった 時）／ { t: 'fa', k: 's', n, p, f?, l?, v?, b?, z?: 絆ゲージと 絆技, e? }（0.1秒ごと）／ { t: 'fa', k: 'pong', c, n }
-import { SIDE_MAPS, SIDE_STARS, sideBoss, ARMS, armOf, COMBO5, comboOk, foeHp, BOSS, HEARTS, heartsOf, HELP_HP, BOSS_UP, BOSS_REST, BOSS_REST_N, BOSS_CHAIN, BOSS_CHAIN_N, RED, CROWD, DOWN, LAST_MS, WAIT_MS, WAIT_SUM, SNAP_MS, peopleV, FOES, BOMB, CRUM, ROCK, GOAL, levelOf } from '../data/famact.js';
+import { SIDE_MAPS, SIDE_STARS, sideBoss, ARMS, armOf, COMBO5, comboOk, foeHp, BOSS, HEARTS, heartsOf, HELP_HP, BOSS_HP, BOSS_REST, BOSS_REST_N, BOSS_CHAIN, BOSS_CHAIN_N, RED, CROWD, DOWN, LAST_MS, WAIT_MS, WAIT_SUM, SNAP_MS, peopleV, FOES, BOMB, CRUM, ROCK, GOAL, levelOf } from '../data/famact.js';
 import { PH, patrolOf, foePos, bossAt, bossDur, liftY, vineP, rockAt } from '../famact-phys.js';
 import { powerOf, moveOf, PARRY, WALL, STOP, CHEER, HEAL_AT, BOND, bondPower } from '../data/famact-skills.js';
 import { jobSign } from '../data/job-signs.js';
@@ -278,6 +278,7 @@ function bondTick(world, run, now, ps) {
   if (!q.done && now >= q.go + BOND.cut + BOND.fly) {
     q.done = true; const B = st.boss, l = [...st.ps.values()].filter((p) => q.who.includes(p.i)), signs = l.map((p) => jobSign(p.s?.char ? worn(p.s.char).job : ''));
     hurtBoss(world, run, { i: -1 }, 1, Math.ceil(B.max * bondPower(signs, Math.max(l.length, ps.length))), now);
+    if (!st.win) for (const p of ps) if (p.down) back(st, p, now, l[0] || p); else if (p.hp < p.max) { p.hp = Math.min(p.max, p.hp + Math.max(1, Math.round(p.max * BOND.heal))); st.out.e.push(['+', p.i, p.hp]); }
   }
   if (st.bond.on && now >= q.go + BOND.cut + BOND.fly + BOND.after) { st.bond.on = null; st.out.z = true; }
 }
@@ -405,7 +406,7 @@ function gather(st, now, ps) {
     return;
   }
   if (now < st.gate || st.over) return;
-  const n = Math.max(1, Math.min(5, ps.length)), hp = st.high ? st.high.hp(n) : Math.round(BOSS.hp[n - 1] * BOSS_UP[st.L.star - 1]), floor = st.L.starts[st.L.starts.length - 1].y;
+  const n = Math.max(1, Math.min(5, ps.length)), hp = st.high ? st.high.hp(n) : BOSS_HP[st.L.star - 1][n - 1], floor = st.L.starts[st.L.starts.length - 1].y;
   st.ph = 'boss';
   for (const p of ps) { p.hp = p.max; p.down = 0; } // 元気に して 始める
   st.out.e.push(['H']);

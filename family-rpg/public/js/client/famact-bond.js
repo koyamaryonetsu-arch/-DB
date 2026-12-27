@@ -53,7 +53,7 @@ function cutin(g) {
   });
 }
 export const BOND_CSS = `
-#famact .dfx.bond{z-index:6}#famact .dfx.bond .dfx-row{gap:1.5%;padding:0 3%}#famact .dfx.bond .dfx-p{flex:0 1 26%;min-width:0;max-width:9em}#famact .dfx.bond .dfx-p img{height:auto;max-height:66%;max-width:100%}
+#famact .dfx.bond{z-index:6}#famact .dfx.bond .dfx-row{gap:1.5%;padding:0 3%}#famact .dfx.bond .dfx-p{flex:0 1 26%;min-width:0;max-width:9em}#famact .dfx.bond .dfx-p img{width:100%;height:62%;object-fit:contain;object-position:50% 100%}
 @media (orientation:portrait){#famact .dfx.bond .dfx-band,#famact .dfx.bond .dfx-row{top:26%;height:27%}#famact .dfx.bond .dfx-title{bottom:22%}#famact .dfx.bond .dfx-band2{top:21%;height:2%}#famact .dfx.bond .dfx-band2.b{top:auto;bottom:41%}}
 #famact .dfx.bond .dfx-p span{font-size:14px}#famact .dfx.bond .dfx-p em{font:bold 12px/1.25 inherit;font-style:normal;font-size:12px;font-weight:bold;color:var(--c1);text-shadow:1px 1px 0 #000,-1px -1px 0 #000,1px -1px 0 #000,-1px 1px 0 #000;transform:skewX(10deg) skewY(7deg);text-align:center;padding:0 0 5px;max-width:100%;overflow-wrap:anywhere}
 #famact .dfx.bond .dfx-title small{font-size:18px}#famact .dfx.bond .dfx-title b{font-size:min(44px,11vw)}
