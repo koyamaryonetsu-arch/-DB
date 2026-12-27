@@ -16,6 +16,7 @@ import { ABILITIES } from '../shared/data/abilities.js';
 import { FORMS, HUES, jobSign, signOf } from '../shared/data/job-signs.js';
 import { TENNIS_FORMS } from '../shared/data/tennis.js';
 import { RACE_FORMS } from '../shared/data/race-skills.js';
+import { tierLines, tierOf } from '../shared/data/job-tier.js';
 import { armOf } from '../shared/data/famact.js';
 import { fdOf, starMark } from '../shared/data/family-dungeon.js';
 import { computeStats } from '../shared/stats.js';
@@ -34,6 +35,9 @@ const LINES = {
   race: (q) => RACE_FORMS[q.form]?.line,
   tennis: (q) => TENNIS_FORMS[q.form]?.line,
 };
+// 上の 段の 職業の 技に つく 追加の 効き目（基本職・段の 効き目が ない ゲームは 空）
+export const tierText = (game, job) => tierLines(game, job).join('・');
+export const TIER_COLORS = ['', '#cfe0ff', '#ffe27a', '#ffc46a', '#ffc46a'];
 export const lineOf = (game, job) => (LINES[game] || ((q) => FORMS[q.form]))({ ...jobSign(job), job }) || '';
 const ARMS = { sword: '前を広く切る', spear: '遠くまで届く', claw: '速く攻撃できる', shot: '遠くへ飛ばす' };
 const STATS = [['atk', '攻撃'], ['dfn', '守備'], ['agi', '素早さ'], ['mag', '魔力'], ['heal', '回復'], ['maxHp', 'HP']];
@@ -59,6 +63,8 @@ const CSS = `
 .fk-job .j { font-size: 1.3em; font-weight: bold; line-height: 1.25; }
 .fk-job .s { font-weight: bold; color: var(--h, #fff); line-height: 1.3; }
 .fk-job .d { font-size: 0.95em; line-height: 1.45; color: #eceeff; min-height: 0; overflow: hidden; }
+/* 上の段の効き目 */
+.fk-job .tr { font-size: 0.88em; font-weight: bold; line-height: 1.4; }
 .fk-job .ch { margin-top: auto; align-self: flex-end; padding: 0.15em 0.8em; border: 1px solid rgba(255, 255, 255, 0.6); border-radius: 6px; background: rgba(6, 8, 26, 0.6); font-size: 0.9em; }
 .fk-gear { grid-area: gear; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 5px; }
 .fk-gear button { font: inherit; color: #fff; padding: 0; border: 0; background: none; height: 112px; min-width: 0; border-radius: 8px; touch-action: manipulation; --tw: min(100%, 72px); }
@@ -77,7 +83,7 @@ const CSS = `
 @media (orientation: portrait) { .fk { max-height: 660px; } .fkj { max-height: 760px; } }
 @media (orientation: portrait) and (max-height: 720px) { .fk { gap: 6px; padding: 8px; grid-template-rows: auto minmax(120px, 1fr) auto auto auto auto; } .fk-gear button { height: 98px; } .fk-foot .btn { min-height: 42px; } .fk-job { padding: 0.45em 0.6em; gap: 0.15em; } .fk .gs-stage { --u: 0.8; } }
 @media (orientation: landscape) { .fk { grid-template-columns: minmax(0, 0.62fr) minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr) auto auto auto auto; grid-template-areas: 'top top' 'stage job' 'stage gear' 'stage note' 'stage who' 'foot foot'; } }
-@media ${LOW} { .fk { gap: 5px; padding: 7px 9px; } .fk-top small { display: inline; margin-left: 0.8em; } .fk-gear button { height: 88px; --tw: min(100%, 64px); } .fk-foot .btn { min-height: 38px; } .fk-job { display: grid; grid-template-columns: auto 1fr auto; align-content: center; align-items: center; gap: 0 0.8em; padding: 0.3em 0.7em; } .fk-job .fk-lab { display: none; } .fk-job .d { grid-column: 1 / -1; font-size: 0.9em; line-height: 1.35; } .fk-job .ch { margin: 0; grid-row: 1; grid-column: 3; } .fk-note { font-size: 0.86em; line-height: 1.4; } .fk-who { font-size: 0.84em; } }
+@media ${LOW} { .fk { gap: 5px; padding: 7px 9px; } .fk-top small { display: inline; margin-left: 0.8em; } .fk-gear button { height: 88px; --tw: min(100%, 64px); } .fk-foot .btn { min-height: 38px; } .fk-job { display: grid; grid-template-columns: auto 1fr auto; align-content: center; align-items: center; gap: 0 0.8em; padding: 0.3em 0.7em; } .fk-job .fk-lab { display: none; } .fk-job .d { grid-column: 1 / -1; font-size: 0.9em; line-height: 1.35; } .fk-job .tr { grid-column: 1 / -1; font-size: 0.84em; line-height: 1.3; } .fk-job .ch { margin: 0; grid-row: 1; grid-column: 3; } .fk-note { font-size: 0.86em; line-height: 1.4; } .fk-who { font-size: 0.84em; } }
 @media (orientation: landscape) and (min-width: 900px) and (min-height: 600px) { .fk { max-height: 660px; gap: 12px; padding: 16px; } .fk .gs-stage { --u: 1.4; } .fk-gear button { height: 132px; --tw: min(100%, 88px); } .fk-gear .gt-star, .fk-gear .gt-slot, .fk-gear .gt-nm { font-size: 13px !important; } }
 
 .fkj { z-index: 5; grid-template-rows: auto minmax(120px, 0.55fr) minmax(0, 1fr) auto; grid-template-areas: 'top top' 'stage job' 'list list' 'foot foot'; }
@@ -90,7 +96,7 @@ const CSS = `
 .fkj .menu .item .e { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: 0.86em; color: #cfd2f0; } .fkj .fk-tag { font-size: 0.74em; margin-left: 0.6em; padding: 0 0.5em; border-radius: 3px; background: #fff; color: #0b0e2a; font-weight: bold; }
 .fkj .menu .hdr { color: var(--muted); padding: 0.4em; }
 @media (orientation: landscape) { .fkj { grid-template-rows: auto minmax(0, 0.9fr) minmax(0, 1fr) auto; grid-template-areas: 'top top' 'stage list' 'job list' 'foot foot'; } }
-@media ${LOW} { .fkj { grid-template-rows: auto minmax(0, 1.5fr) auto auto; } .fkj .fk-job { display: block; } .fkj .fk-job .j { font-size: 1.05em; margin-right: 0.7em; } .fkj .fk-job .d { display: block; } }`;
+@media ${LOW} { .fkj { grid-template-rows: auto minmax(0, 1.5fr) auto auto; } .fkj .fk-job { display: block; } .fkj .fk-job .j { font-size: 1.05em; margin-right: 0.7em; } .fkj .fk-job .d, .fkj .fk-job .tr { display: block; } }`;
 function css() { gearCss(); if (!document.getElementById('fk-css')) document.head.append(el('style', { id: 'fk-css', text: CSS })); }
 const hue = (job) => HUES[jobSign(job).hue]?.[1] || '#fff';
 const uiRoot = () => document.getElementById('ui');
@@ -158,9 +164,9 @@ export class FdKitWindow {
   }
   figure(c) { return gearStage(this.game, c, shownEquip(c)).el; }
   jobCard(box, job, change = false) {
-    const S = jobSign(job);
+    const S = jobSign(job), more = tierText(this.w.game, job);
     box.style.setProperty('--h', hue(job));
-    box.replaceChildren(el('span', { class: 'fk-lab', text: '職業' }), el('span', { class: 'j', text: jobLabel(job, this.w.base) }), el('span', { class: 's', text: `技　${S.name}` }), el('span', { class: 'd', text: lineOf(this.w.game, job) }), change ? el('span', { class: 'ch', text: '職業を変える' }) : '');
+    box.replaceChildren(el('span', { class: 'fk-lab', text: '職業' }), el('span', { class: 'j', text: jobLabel(job, this.w.base) }), el('span', { class: 's', text: `技　${S.name}` }), el('span', { class: 'd', text: lineOf(this.w.game, job) }), more ? el('span', { class: 'tr', style: { color: TIER_COLORS[tierOf(job)] }, text: more }) : '', change ? el('span', { class: 'ch', text: '職業を変える' }) : '');
   }
   paintWho() {
     const w = this.w, me = this.mine(), ok = !!me?.[2], l = w.st?.who || [];

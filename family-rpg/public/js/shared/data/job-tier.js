@@ -11,7 +11,7 @@ export const tierFx = (job) => TIER_FX[tierOf(job)];
 
 // 選ぶ 窓に 出す 短い 文（段が 上がるごとに 1つずつ ふえる）。新しい ゲームは ここに 1行 足す
 export const TIER_LINES = {
-  side: ['技が一回り大きく強い', '使った後もゲージが3割残る', '近くの家族のハートが1つ回復'],
-  race: ['技が一回り大きく長い', '使うと少し長く加速', '妨害を1回防ぐ'],
+  side: ['技が大きく強い', '使った後もゲージが3割残る', '近くの家族のハートが1つ回復'],
+  race: ['技が大きく長い', '使うとさらに加速', '次の妨害を1回防ぐ'],
 };
 export const tierLines = (game, job) => (TIER_LINES[game] || []).slice(0, tierOf(job));

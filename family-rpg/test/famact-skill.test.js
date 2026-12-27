@@ -3,6 +3,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { JOB_SIGNS, jobSign, HUES } from '../public/js/shared/data/job-signs.js';
 import { moveOf, powerOf, DROP } from '../public/js/shared/data/famact-skills.js';
+import { TIER_FX } from '../public/js/shared/data/job-tier.js';
 import { skillTint, skillName, skillBack, skillFront, shieldDraw } from '../public/js/client/render/famact-skill.js';
 import { wallOn, cheerOn } from '../public/js/client/render/famact-skill2.js';
 import { THINGS, thing } from '../public/js/client/render/famact-things.js';
@@ -21,8 +22,8 @@ const V = { x: 3, y: 0, w: 20, h: 9.6 }, cv = { cv: {}, w: 1, h: 2, ax: 0.5, ay:
 test('全部の 職業の 技の 絵: 始まりから 終わりまで、どの 軽さの 段でも かける', () => {
   const kinds = new Map(); for (const j of Object.keys(JOB_SIGNS)) { const K = jobSign(j); kinds.set(`${K.form}.${K.skin}.${K.hue}`, K); }
   assert.ok(kinds.size > 100);
-  for (const [id, K] of kinds) for (const f of [1, -1]) {
-    const M = moveOf(K), q = { K, C: HUES[K.hue], own: f > 0, o: {}, x: 12, y: 11, f, t: 0, M, ms: M.ms, hit: new Set(), pts: Array.from({ length: DROP.n }, (_, i) => [10 + i, 11]), to: [{ i: 1, x: 20, y: 7 }] };
+  for (const [id, K] of kinds) for (const [f, T] of [[1, TIER_FX[0]], [-1, TIER_FX[1]], [1, TIER_FX[2]], [-1, TIER_FX[4]], [1, undefined]]) {
+    const M = moveOf(K), q = { K, T, z: T?.up, C: HUES[K.hue], own: f > 0, o: {}, x: 12, y: 11, f, t: 0, M, ms: M.ms, hit: new Set(), pts: Array.from({ length: DROP.n }, (_, i) => [10 + i, 11]), to: [{ i: 1, x: 20, y: 7 }] };
     for (const sq of [0, 3]) { save.q = sq; const x = canvas(); for (let u = 0; u <= M.ms + 60; u += sq ? 37 : 11) { skillTint(x, q, u, 400, 300); skillBack(x, q, u, 5000 + u, { x: 12, y: 11, floor: 11, cv }, V); skillFront(x, q, u, 5000 + u, V); skillName(x, q, u, 12, 8); } assert.equal(x.depth, 0, id); assert.ok(x.n > 50, id); }
     assert.ok(M.ms > 600 && (['heal', 'guard', 'cheer'].includes(K.form) || (powerOf(K, false) > 0 && powerOf(K, true) > 0)), id);
   }

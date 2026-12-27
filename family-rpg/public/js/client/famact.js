@@ -7,6 +7,7 @@ import { foeLook, bossArt, bossMouth } from '../shared/data/famact-dark.js'; // 
 import { levelOf, kindsOf, ARMS, FOES, BOSS, HEARTS, COMBO5, comboNext, RED, CROWD, DOWN, WAIT_MS, SEND_MS, SIDE_H, sideBoss, SPRING_V, ROCK, GOAL, CRUM, themeBase } from '../shared/data/famact.js';
 import { GAUGE, GUARD, PARRY, RUSH, SWEEP, SHOT, BEAM, STORM, DROP, COMBO, STOP, CHEER, moveOf, powerOf } from '../shared/data/famact-skills.js';
 import { jobSign, HUES } from '../shared/data/job-signs.js';
+import { tierFx } from '../shared/data/job-tier.js';
 import { newBody, stepBody, foePos, foeBox, bodyBox, armBox, hit, bossAt, liftY, vineP, solidAt, cellAt, blocked, bombsOf, bombHurt, moverAt, crumAt, rockAt, floorAt } from '../shared/famact-phys.js';
 import { F as MF, IDLE } from './render/mon-fine.js';
 import { paintLayers, paintChunk, paintDeep, paintSky, paintPit, darkness, CW, THEMES } from './render/famact-bg.js';
@@ -25,6 +26,7 @@ import { BOND_CSS, bondIn, bondTick, bondU, bondBack, bondFront, bondBar, bondCa
 
 const cl = (v, a = 0, b = 1) => (v < a ? a : v > b ? b : v);
 const roofAt = (L, x, y) => solidAt(L, x - 0.3, y - 1.45) || solidAt(L, x + 0.3, y - 1.45); // 頭が 天井に つかえる
+const grown = (o, q) => (q.z > 1 ? { x0: q.x + (o.x0 - q.x) * q.z, x1: q.x + (o.x1 - q.x) * q.z, y0: q.y + (o.y0 - q.y) * q.z, y1: q.y + (o.y1 - q.y) * q.z } : o); // 段の 高い 職業の 技は 一回り 大きい（絵 famact-skill.js の sized と 同じ）
 const FAR = 16, SAFE_MS = 1300, FLOAT_MS = 850, LAST_SLOW = 1050; // LAST_SLOW … 最後の 1人が たおれた 所を ゆっくり 見せる 時間
 const CSS = `
 #famact{position:absolute;inset:0;pointer-events:none;overflow:hidden}
@@ -382,7 +384,7 @@ export class SideGame {
     let ps = this.plats(t, dt); const wind = this.gust(now, t), H = s.sky?.h; if (H?.k === 'dive' && H.on) { stop.g = SKY.dive.g; stop.fall = SKY.dive.fall; } // 急降下の 間は、体が うく
     for (let i = 0; i < n; i++) {
       if (wind) { b.vx = wind * WIND.v; b.lock = Math.max(b.lock, 0.05); }
-      if (s.rush) { b.vx = s.rush.f * RUSH.v * (1 + 1 / 16); b.vy = Math.min(0, b.vy); }
+      if (s.rush) { b.vx = s.rush.f * RUSH.v * s.rush.z * (1 + 1 / 16); b.vy = Math.min(0, b.vy); }
       const air = b.vy, ev = stepBody(b, i ? { ...stop, jump: false } : stop, h, s.L, ps, this.walls);
       if (ev === 'spring') { this.snd('spring'); s.land = now; s.pop = 'up'; s.fx.dust(b.x, b.y, 0, 5); for (const q of s.L.springs) if (Math.abs(b.x - q.x0 - 1) < 1.5) s.springs.set(q.id, now); }
       if (ev === 'jump') { this.snd('jump'); s.fx.dust(b.x, b.y, 0, 4); s.land = now; s.pop = 'up'; } else if (ev === 'land' && air > 6) { this.snd('land'); s.fx.dust(b.x, b.y, 0, 4); s.land = now; s.pop = 'down'; }
@@ -467,12 +469,15 @@ export class SideGame {
   }
   // 技を 出す（だれの 技でも 同じ 絵）
   cast(o, x, y, f, now) {
-    const s = this.st, K = jobSign(o.job), own = o === s.my, B = s.boss && s.ph === 'boss' ? bossAt(s.boss.seg, this.srv()) : null, M = moveOf(K), F = K.form;
-    const q = { K, C: HUES[K.hue], o, own, x, y, f, t: now, M, hit: new Set(), n: 0, ms: M.ms, busy: F === 'rush' ? RUSH.wind + RUSH.go : F === 'combo' ? COMBO.wind + COMBO.gap * COMBO.n : M === BEAM ? BEAM.wind + BEAM.go : 420 };
-    if (F === 'drop') { const c = B && Math.abs(B.x - x) < 14 ? B.x : x + f * 5.2; q.pts = Array.from({ length: DROP.n }, (_, i) => { const X = c + ((((i * 3) % DROP.n) - (DROP.n - 1) / 2) * 7.4) / DROP.n; return [X, Math.min(SIDE_H, floorAt(s.L, X, y - 3) || y)]; }); }
+    const s = this.st, K = jobSign(o.job), own = o === s.my, B = s.boss && s.ph === 'boss' ? bossAt(s.boss.seg, this.srv()) : null, M = moveOf(K), F = K.form, T = tierFx(o.job);
+    const q = { K, C: HUES[K.hue], T, z: T.up, o, own, x, y, f, t: now, M, hit: new Set(), n: 0, ms: M.ms, busy: F === 'rush' ? RUSH.wind + RUSH.go : F === 'combo' ? COMBO.wind + COMBO.gap * COMBO.n : M === BEAM ? BEAM.wind + BEAM.go : 420 };
+    if (F === 'drop') { // ボス → 体の 上に 集める。敵 → 近い じゅんに 1体ずつ（前を 先に）。いなければ 前の 方へ
+      const boss = B && Math.abs(B.x - x) < 14, foes = boss ? [] : [...s.foes.values()].filter((e) => !e.dead).map((e) => foePos(e.kind, e.seg, this.srv() + 550)).filter((p) => (p.x - x) * f > -5 && Math.abs(p.x - x) < 12.5 && Math.abs(p.y - y) < 7).sort((a, b) => Math.abs(a.x - x) - Math.abs(b.x - x)).slice(0, DROP.n), c = boss ? B.x : x + f * 5.2, w = (boss ? DROP.bw : DROP.w) * q.z;
+      q.pts = Array.from({ length: DROP.n }, (_, i) => { const e = foes.length && foes[i % foes.length], X = e ? e.x + [0, 0.9, -0.9, 1.7, -1.7, 2.5, -2.5][Math.floor(i / foes.length)] : c + ((((i * 3) % DROP.n) - (DROP.n - 1) / 2) * w) / DROP.n; return [X, Math.min(SIDE_H, floorAt(s.L, X, (e ? e.y : y) - 3) || y)]; });
+    }
     if (F === 'heal') q.to = [...s.ps.values()].filter((p) => p !== o && !p.away && (p === s.my ? s.down : p.down)).map((p) => ({ i: p.i, x: p.x, y: p.y }));
     s.sks = s.sks.filter((k) => k.o !== o); s.sks.push(q); this.snd(`sk_${F}`, own ? 1 : 0.6); if (F === 'guard' || F === 'cheer') s.buffC = { ...s.buffC, [F]: q.C };
-    if (own) { s.gp = 0; s.usedT = now; s.gd = 0; s.stop = 90; this.snd('cast'); s.shake = Math.max(s.shake, 6); s.inv = Math.max(s.inv, now + (F === 'rush' ? q.ms : q.busy + 250)); this.ev(['S', Math.round(x * 100) / 100, Math.round(y * 100) / 100, f]); } else s.fx.pop(o.x, o.y - 0.9, q.C, 8, true);
+    if (own) { s.gp = GAUGE.max * T.keep; s.usedT = now; s.gd = 0; s.stop = 90; this.snd('cast'); s.shake = Math.max(s.shake, 6); s.inv = Math.max(s.inv, now + (F === 'rush' ? q.ms : q.busy + 250)); this.ev(['S', Math.round(x * 100) / 100, Math.round(y * 100) / 100, f]); } else s.fx.pop(o.x, o.y - 0.9, q.C, 8, true);
   }
   // 技の 当たり（自分の 技だけ。強さは サーバーも 同じ 表で 決める）
   skills(now, t) {
@@ -480,17 +485,17 @@ export class SideGame {
     this.fill((GAUGE.sec * Math.min(100, now - (s.gpAt || now))) / 1000); s.gpAt = now;
     s.sks = s.sks.filter((q) => now - q.t < q.ms);
     for (const q of s.sks) {
-      const u = now - q.t, F = q.K.form, M = q.M, wave = (i, box, d = q.f) => { while ((q.n || 0) <= i) { q.n = (q.n || 0) + 1; q.hit = new Set(); } return this.reach(box, q, d, t, now); }; // i … 何発めか（1発ごとに、また 当たる）
-      if (F === 'drop') q.pts.forEach(([X, Y], i) => { if (dropAt(q, i, u) >= 1 && !(q.done ||= {})[i]) { q.done[i] = 1; this.snd('boom', 0.35); s.shake = Math.max(s.shake, 6); if (q.own) this.reach({ x0: X - DROP.r, x1: X + DROP.r, y0: Y - 2.6, y1: Y + 0.1 }, { sk: q, hit: new Set() }, q.f, t, now); } });
+      const u = now - q.t, F = q.K.form, M = q.M, wave = (i, box, d = q.f) => { while ((q.n || 0) <= i) { q.n = (q.n || 0) + 1; q.hit = new Set(); } return this.reach(grown(box, q), q, d, t, now); }; // i … 何発めか（1発ごとに、また 当たる）
+      if (F === 'drop') q.pts.forEach(([X, Y], i) => { if (dropAt(q, i, u) >= 1 && !(q.done ||= {})[i]) { q.done[i] = 1; this.snd('boom', 0.35); s.shake = Math.max(s.shake, 6); if (q.own) this.reach({ x0: X - DROP.r * q.z, x1: X + DROP.r * q.z, y0: Y - 2.6 * q.z, y1: Y + 0.1 }, { sk: q, hit: new Set() }, q.f, t, now); } });
       if (F === 'storm') { const i = Math.floor((u - M.wind) / M.gap); if (u >= M.wind && i < M.n && i !== q.boom) { q.boom = i; s.shake = Math.max(s.shake, q.own ? 9 : 5); } }
       if (!q.own) continue;
-      if (F === 'rush' && s.rush === q) { this.reach({ x0: b.x - 1.6, x1: b.x + 1.6, y0: b.y - 2.4, y1: b.y }, q, q.f, t, now); if (now - (s.dustAt || 0) > 60) { s.dustAt = now; s.fx.dust(b.x - q.f, b.y, q.f, 1); } }
-      if (F === 'sweep' && u > SWEEP.wind && u < SWEEP.wind + SWEEP.go) this.reach({ x0: q.x - SWEEP.r, x1: q.x + SWEEP.r, y0: q.y - 3.8, y1: q.y + 0.3 }, q, 0, t, now);
-      if (M === SHOT && u > SHOT.wind && u < SHOT.wind + SHOT.go && !q.end) { const p = shotAt(q, u), r = SHOT.r; this.reach({ x0: p.x - r, x1: p.x + r, y0: p.y - r, y1: p.y + r }, q, q.f, t, now); if (q.hit.has('B')) { q.end = true; this.snd('boom'); s.shake = 9; s.fx.pop(p.x, p.y, q.C, 16); } }
+      if (F === 'rush' && s.rush === q) { this.reach({ x0: b.x - 1.6 * q.z, x1: b.x + 1.6 * q.z, y0: b.y - 2.4 * q.z, y1: b.y }, q, q.f, t, now); if (now - (s.dustAt || 0) > 60) { s.dustAt = now; s.fx.dust(b.x - q.f, b.y, q.f, 1); } }
+      if (F === 'sweep' && u > SWEEP.wind && u < SWEEP.wind + SWEEP.go) this.reach(grown({ x0: q.x - SWEEP.r, x1: q.x + SWEEP.r, y0: q.y - 3.8, y1: q.y + 0.3 }, q), q, 0, t, now);
+      if (M === SHOT && u > SHOT.wind && u < SHOT.wind + SHOT.go && !q.end) { const p = shotAt(q, u), r = SHOT.r; this.reach(grown({ x0: p.x - r, x1: p.x + r, y0: p.y - r, y1: p.y + r }, q), q, q.f, t, now); if (q.hit.has('B')) { q.end = true; this.snd('boom'); s.shake = 9; s.fx.pop(q.x + (p.x - q.x) * q.z, q.y + (p.y - q.y) * q.z, q.C, 16); } }
       if (M === BEAM && u > BEAM.wind && u < BEAM.wind + BEAM.go) { const L = BEAM.len * cl((u - BEAM.wind) / 130); wave(Math.min(BEAM.n, Math.floor((u - BEAM.wind) / BEAM.gap)), { x0: q.f > 0 ? q.x + 0.5 : q.x - L, x1: q.f > 0 ? q.x + L : q.x - 0.5, y0: q.y - 1.9, y1: q.y - 0.1 }); }
       if (F === 'storm' && u > STORM.wind && u < STORM.wind + STORM.go) wave(Math.min(STORM.n - 1, Math.floor((u - STORM.wind) / STORM.gap)), { x0: q.x - STORM.r, x1: q.x + STORM.r, y0: q.y - 9, y1: q.y + 5 }, 0);
       if (F === 'combo' && u > COMBO.wind && u < COMBO.wind + COMBO.gap * COMBO.n) wave(Math.min(COMBO.n - 1, Math.floor((u - COMBO.wind) / COMBO.gap)), { x0: q.f > 0 ? q.x - 0.4 : q.x - COMBO.r, x1: q.f > 0 ? q.x + COMBO.r : q.x + 0.4, y0: q.y - 2.7, y1: q.y + 0.2 });
-      if (F === 'stop' && u > STOP.wind) { const R = STOP.r * cl((u - STOP.wind) / 400); this.reach({ x0: q.x - R, x1: q.x + R, y0: q.y - 8, y1: q.y + 4 }, q, 0, t, now); }
+      if (F === 'stop' && u > STOP.wind) { const R = STOP.r * cl((u - STOP.wind) / 400); this.reach(grown({ x0: q.x - R, x1: q.x + R, y0: q.y - 8, y1: q.y + 4 }, q), q, 0, t, now); }
     }
   }
   fill(v) {
@@ -514,7 +519,7 @@ export class SideGame {
     for (const q of s.shots) if (q.own && now - q.t < q.A.fly.life) { const x = q.x + (q.d * q.A.fly.v * (now - q.t)) / 1000, r = q.A.fly.r; if (this.reach({ x0: x - r, x1: x + r, y0: q.y - r - 0.15, y1: q.y + r + 0.15 }, q, q.d, t, now)) q.t = -1e9; }
   }
   reach(box, k, d, t, now) {
-    const s = this.st, sk = k.sk || (k.K ? k : null), hot = !sk && t < s.cheer, one = k.k === COMBO5.n ? s.my.A.fin : s.my.A.dmg, dF = sk ? powerOf(sk.K, false) : hot ? Math.round(one * CHEER.up) : one, dB = sk ? powerOf(sk.K, true) * (s.boss && softAt(s.boss.seg, t) ? NEB.soft : 1) : dF, d0 = d; let got = false;
+    const s = this.st, sk = k.sk || (k.K ? k : null), hot = !sk && t < s.cheer, one = k.k === COMBO5.n ? s.my.A.fin : s.my.A.dmg, dF = sk ? powerOf(sk.K, false, sk.z) : hot ? Math.round(one * CHEER.up) : one, dB = sk ? powerOf(sk.K, true, sk.z) * (s.boss && softAt(s.boss.seg, t) ? NEB.soft : 1) : dF, d0 = d; let got = false;
     for (const f of s.foes.values()) {
       if (f.dead || k.hit.has(f.id)) continue;
       const p = foePos(f.kind, f.seg, t), q = foeBox(f.kind, { x: p.x + f.ox, y: p.y + f.oy });

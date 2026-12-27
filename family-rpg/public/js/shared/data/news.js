@@ -11,6 +11,12 @@ import { PART5_C16A_OPEN } from '../maps/c16a-flags.js';
 import { PART5_C17A_OPEN } from '../maps/c17a-flags.js';
 
 export const NEWS = [
+  // 上の 段の 職業の 技（data/job-tier.js）
+  ...(FAMILY_DUNGEON_OPEN && fdOf('side').ready ? [{
+      id: 'fd-tier',
+      date: '2026-12-27',
+      title: '上級職の技がもっと強く',
+      text: '竜のとりでとレースで、上級職より上の職業の技に、追加の力がつきました。技が大きくなり、超級職からはゲージが残ったり、さらに加速したりします。職業を選ぶ窓に、くわしく出ています。\n空から落とす技と、広い範囲の技も、どの職業でも強くなりました。',
   // 家族ダンジョンの 4つ目の 扉（data/tennis.js）
   ...(FAMILY_DUNGEON_OPEN && fdOf('tennis').ready ? [{
       id: 'fd-tennis',

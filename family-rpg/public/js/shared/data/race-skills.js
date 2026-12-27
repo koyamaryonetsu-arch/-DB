@@ -14,9 +14,10 @@ export const RACE_FORMS = {
   guard: { t: '守り', line: '5秒間、妨害を受けない。はね返すと加速' },
   cheer: { t: '鼓舞', line: '8秒間、最高の速さが上がる' },
 };
-export const BOLT_V = 34, HOLD_S = 2.4;
-// 使った 時の 物。m … { i 番, n 何回目, form, t 今（サーバーの 時こく）, s, x, v, foes … 前の 相手 [[番, s, x]…]（近い じゅん。先頭なら 空） }
-export function entsOf({ i, n, form, t, s, x, v, foes = [] }, w, hue = 'gold') {
+export const BOLT_V = 34, HOLD_S = 2.4, WARD_S = 20; // WARD_S … 伝説・幻の 技の 守り（1回 防ぐと 消える。使わなくても この 秒で 消える）
+// 使った 時の 物（T … 段の 効き目 data/job-tier.js の tierFx(職業)。一回り 大きく・足止めは 長く）。m … { i 番, n 何回目, form, t 今（サーバーの 時こく）, s, x, v, foes … 前の 相手 [[番, s, x]…]（近い じゅん。先頭なら 空） }
+export function entsOf(m, w, hue = 'gold', T = null) { const l = plain(m, w, hue), z = T?.up || 1; return z > 1 ? l.map((e) => ({ ...e, z, rx: e.rx * z, rs: e.rs * z, ...(e.kind === 'slow' ? { hold: HOLD_S * z } : null) })) : l; }
+function plain({ i, n, form, t, s, x, v, foes = [] }, w, hue) {
   const mk = (j, o) => ({ id: `${i}_${n}_${j}`, by: i, f: form, hue, t, x, v, rx: 1.7, rs: 2.6, kind: 'spin', ...o }), near = foes[0], top = foes[foes.length - 1];
   switch (form) {
     case 'shot': return [mk(0, { k: 'bolt', t0: t, t1: t + 3000, s: s + 4, v: v + BOLT_V, tx: near ? near[2] : x })];
@@ -41,8 +42,9 @@ export function entHits(e, t, i, r) {
   const p = entAt(e, t); return Math.abs(p.s - r.s) < e.rs && Math.abs(p.x - r.x) < e.rx;
 }
 // 使った 人 自身に かかる 物。gap … 1つ 前の 人までの 間（m）
-export function selfSkill(r, form, gap = 0) {
-  r.gauge = 0;
-  const up = (s) => { r.boost = Math.max(r.boost, s); };
-  if (form === 'rush') { up(1.7); r.ram = 1.7; } else if (form === 'combo') up(1.3); else if (form === 'heal') { r.spin = r.slow = 0; r.safe = Math.max(r.safe, 2.5); up(1.4 + Math.min(1.1, gap / 110)); } else if (form === 'guard') { r.guard = 5; up(0.5); } else if (form === 'cheer') { r.cheer = 8; up(0.8); } else up(form === 'drop' ? 0.75 : 0.45);
+//   T … 段の 効き目: 長さが up 倍・加速が again 秒 のびる・ward … 次の 妨害を 1回 防ぐ
+export function selfSkill(r, form, gap = 0, T = null) {
+  const z = T?.up || 1; r.gauge = 0; if (T?.ward) r.ward = WARD_S;
+  const up = (s) => { r.boost = Math.max(r.boost, s * z + (T?.again || 0)); };
+  if (form === 'rush') { up(1.7); r.ram = 1.7 * z; } else if (form === 'combo') up(1.3); else if (form === 'heal') { r.spin = r.slow = 0; r.safe = Math.max(r.safe, 2.5); up(1.4 + Math.min(1.1, gap / 110)); } else if (form === 'guard') { r.guard = 5 * z; up(0.5); } else if (form === 'cheer') { r.cheer = 8 * z; up(0.8); } else up(form === 'drop' ? 0.75 : 0.45);
 }

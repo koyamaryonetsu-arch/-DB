@@ -9,6 +9,7 @@ import { entsOf, entHits, selfSkill, HOLD_S } from '../shared/data/race-skills.j
 import { BOSSES, tailHits } from '../shared/data/race-boss.js';
 import { buildTrack, newRacer, stepRacer, hitRacer, slowRacer, bumpRacer, drive, cl } from '../shared/race-phys.js';
 import { jobSign } from '../shared/data/job-signs.js';
+import { tierFx } from '../shared/data/job-tier.js';
 import { RaceView } from './render/race-view.js';
 import { RaceHud } from './render/race-hud.js';
 import { RaceUi } from './race-ui.js';
@@ -69,7 +70,7 @@ export class RaceGame {
     const s = this.st, now = performance.now(); if (!s || (!force && now - s.sentAt < SEND_MS)) return;
     const live = s.ph === 'race' && s.r && this.srv() > s.t0 - 500 && !s.done, ping = now > s.pingAt; if (!live && !s.evs.length && !ping && now - s.sentAt < 1000) return;
     s.sentAt = now; const m = { t: 'rc', n: Math.round(this.srv()), no: s.no }, f = (v) => Math.round(v * 100) / 100, r = s.r;
-    if (live) m.p = [f(r.s), f(r.x), f(r.y), f(r.v), f(r.vx), (r.slide ? (r.side > 0 ? 1 : 2) : 0) | (r.boost ? 4 : 0) | (r.spin ? 8 : 0) | (r.gone ? 16 : 0) | (r.safe ? 32 : 0) | (r.ram ? 64 : 0) | (r.guard ? 128 : 0) | (r.slow ? 256 : 0) | (r.cheer ? 512 : 0), f(r.gauge)];
+    if (live) m.p = [f(r.s), f(r.x), f(r.y), f(r.v), f(r.vx), (r.slide ? (r.side > 0 ? 1 : 2) : 0) | (r.boost ? 4 : 0) | (r.spin ? 8 : 0) | (r.gone ? 16 : 0) | (r.safe ? 32 : 0) | (r.ram ? 64 : 0) | (r.guard ? 128 : 0) | (r.slow ? 256 : 0) | (r.cheer ? 512 : 0) | (r.ward ? 1024 : 0), f(r.gauge)];
     if (s.evs.length) { m.e = s.evs; s.evs = []; }
     if (ping) { s.pingAt = now + (this.pings++ < 6 ? 220 : 3000); m.k = 'ping'; m.c = Math.round(now); }
     this.game.net.send(m);
@@ -90,7 +91,7 @@ export class RaceGame {
     if (this.off === undefined) { this.off = this.want = m.n - now; this.pings = 0; }
     this.drawn = false;
     const s = this.st = { ...m, ps: same ? old.ps : new Map(), evs: same ? old.evs : [], sentAt: same ? old.sentAt : 0, pingAt: same ? old.pingAt : 0, uses: old?.uses || 0, r: same ? old.r : null, done: same ? old.done : 0, T: same ? old.T : null, boss: same ? old.boss : null, fx: same ? old.fx : [], loaded: same ? old.loaded : false, untilAt: m.until ? now + m.until : 0 };
-    for (const w of m.who) { const o = s.ps.get(w.i) || { i: w.i, s: 0, x: 0, y: 0, v: 0, vx: 0, f: 0, st: statOf(w.ride) }; Object.assign(o, w, { st: statOf(w.ride), form: jobSign(w.job) }); s.ps.set(w.i, o); }
+    for (const w of m.who) { const o = s.ps.get(w.i) || { i: w.i, s: 0, x: 0, y: 0, v: 0, vx: 0, f: 0, st: statOf(w.ride) }; Object.assign(o, w, { st: statOf(w.ride), form: jobSign(w.job), T: tierFx(w.cpu ? '' : w.job) }); s.ps.set(w.i, o); }
     for (const i of [...s.ps.keys()]) if (!m.who.some((w) => w.i === i)) s.ps.delete(i);
     s.my = s.ps.get(m.me);
     if ((s.ph === 'load' || s.ph === 'race') && m.p) {
@@ -172,14 +173,14 @@ export class RaceGame {
     const n = ++s.uses, f = (v) => Math.round(v * 100) / 100, F = foes.map((q) => [q[0], f(q[1]), f(q[2])]);
     this.ev(['s', n, Math.round(t), f(r.s), f(r.x), f(r.v), F]); this.send(true);
     // すぐ 見える ように、とどくまでは 自分の 画面の 物を 出す（サーバーの 物が 来たら 入れかえる）
-    s.ents = s.ents.filter((e) => !e.tmp); s.ents.push(...entsOf({ i: s.me, n: `t${n}`, form: S.form, t, s: r.s, x: r.x, v: r.v, foes: F }, s.T.w, S.hue).map((e) => ({ ...e, tmp: 1, t1: Math.min(e.t1, t + 700) })));
-    selfSkill(r, S.form, foes[0] ? foes[0][1] - r.s : 0); this.fx('skill', s.my); this.snd('skill'); this.hud.skill(S);
+    s.ents = s.ents.filter((e) => !e.tmp); s.ents.push(...entsOf({ i: s.me, n: `t${n}`, form: S.form, t, s: r.s, x: r.x, v: r.v, foes: F }, s.T.w, S.hue, s.my.T).map((e) => ({ ...e, tmp: 1, t1: Math.min(e.t1, t + 700) })));
+    selfSkill(r, S.form, foes[0] ? foes[0][1] - r.s : 0, s.my.T); this.fx('skill', s.my); this.snd('skill'); this.hud.skill(S);
   }
   // 当たったか・ぶつかったか（自分だけ）
   near(t, now, dt) {
     const s = this.st, r = s.r; if (s.done || r.gone) return;
     for (const e of s.ents) if (e.by !== s.me && !e.seen && !(s.boss && e.by !== 'B') && (e.k === 'tail' ? tailHits(e, t, r) : entHits(e, t, s.me, r))) {
-      const h = e.kind === 'slow' ? slowRacer(r, HOLD_S) : hitRacer(r); if (!h) continue;
+      const h = e.kind === 'slow' ? slowRacer(r, e.hold || HOLD_S) : hitRacer(r); if (!h) continue;
       e.seen = 1; if (['bolt', 'trap', 'hold'].includes(e.k)) e.dead = true; this.ev(['h', e.id, h === 'block' ? 'block' : e.kind]); this.mine(h === 'block' ? 'block' : e.kind === 'slow' ? 'held' : 'hit', now, this.from(e.id) + (h === 'block' ? 'を' : 'が'));
     }
     for (const o of s.ps.values()) if (o !== s.my && o.net && !o.done && !(o.f & 16)) { const b = bumpRacer(r, { ...o, ram: !s.boss && o.f & 64 }, dt); if (b === 'ram') { this.mine('ram', now, this.from(`r${o.i}`).replace(/$/, 'に')); this.ev(['h', `r${o.i}`, 'spin']); } else if (b && now - (this.bumpAt || 0) > 350) { this.bumpAt = now; this.snd('bump'); this.fx('bump', s.my, now); } }

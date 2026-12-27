@@ -4,6 +4,8 @@ import { COURSES, planOf } from '../shared/data/race.js';
 import { TYPES, typeOf } from '../shared/data/race-rides.js';
 import { RACE_FORMS } from '../shared/data/race-skills.js';
 import { jobSign, HUES } from '../shared/data/job-signs.js';
+import { tierOf } from '../shared/data/job-tier.js';
+import { tierText, TIER_COLORS } from './fd-kit.js';
 import { buildTrack, posAt } from '../shared/race-phys.js';
 import { timeText } from '../shared/data/fd-record.js';
 import { Race2D } from './render/race-2d.js';
@@ -92,11 +94,11 @@ export class RaceUi {
   }
   go() { const g = this.g; this.step = 'mode'; g.ev(['go']); g.send(true); g.snd('confirm'); }
   ride(s) {
-    const L = s.rides, my = s.my; if (this.wantR && !my.ok && performance.now() - this.wantR.at < 1500) my.ride = this.wantR.id; const cur = L.find((r) => r.id === my.ride) || L[0], ty = TYPES[typeOf(cur.id)], S = jobSign(my.job); this.H('乗り物を選ぶ', L[0].loan ? '馬車を借りて出場' : `持っている乗り物　${L.length}`); const g = el('div', 'grow pick'), gr = el('div', 'grid'); this.stills = [];
+    const L = s.rides, my = s.my; if (this.wantR && !my.ok && performance.now() - this.wantR.at < 1500) my.ride = this.wantR.id; const cur = L.find((r) => r.id === my.ride) || L[0], ty = TYPES[typeOf(cur.id)], S = jobSign(my.job), more = tierText('race', my.job); this.H('乗り物を選ぶ', L[0].loan ? '馬車を借りて出場' : `持っている乗り物　${L.length}`); const g = el('div', 'grow pick'), gr = el('div', 'grid'); this.stills = [];
     L.forEach((r, i) => { const c = el('canvas'), b = el('button', `c${r.id === cur.id ? ' sel' : ''}`); b.append(c, el('div', 'nn', esc(r.name))); b.addEventListener('click', () => this.take(r.id)); gr.append(b); this.cards.push(b); this.stills.push([c, r.id, b]); if (r.id === cur.id) this.sel = i; });
     const info = el('div', 'c info'), big = el('canvas'); info.append(big, el('div', 'nn', esc(cur.name)), el('div', 'mm', `${ty.name}・${ty.line}`)); this.stills.unshift([big, cur.id, null]);
     for (const [l, k] of [['速さ', 'v'], ['加速', 'a'], ['曲がり', 't'], ['重さ', 'w']]) info.append(el('div', 'br', `<span>${l}</span><i>${[1, 2, 3, 4, 5].map((j) => `<u class="${j <= ty[k] ? 'on' : ''}"></u>`).join('')}</i>`));
-    info.append(el('div', 'mm', `<b style="color:${HUES[S.hue][1]}">技　${esc(S.name)}</b><br>${RACE_FORMS[S.form].line}`)); g.append(gr, info); this.box.append(g); this.grid = gr;
+    info.append(el('div', 'mm', `<b style="color:${HUES[S.hue][1]}">技　${esc(S.name)}</b><br>${RACE_FORMS[S.form].line}${more ? `<br><b style="color:${TIER_COLORS[tierOf(my.job)]}">${more}</b>` : ''}`)); g.append(gr, info); this.box.append(g); this.grid = gr;
     const d = this.seg(), w = el('div', 'who', [...s.ps.values()].filter((o) => !o.cpu).map((o) => `<span class="${o.ok ? 'ok' : ''}" style="--k:${colorOf(o)}">${esc(o.name)}　${o.ok ? '決定' : '選択中'}</span>`).join('')); d.append(w, el('span', 'sp0')); this.bar = el('span', 'mm'); d.append(this.bar); this.back = null; if (s.host === s.me && !my.ok) this.back = this.btn(d, '戻る', () => { this.g.ev(['back']); this.g.send(true); }); if (s.kit && !my.ok) this.btn(d, '職業と装備', () => this.kit()); const b = this.btn(d, my.ok ? '家族を待っています' : 'これで走る', () => this.ok(), 'go'); b.disabled = !!my.ok;
   }
   // 職業と 装備（出発の 前の 窓と 同じ 物。client/fd-kit.js）。s.kit … サーバーが 送る 本物の 職業・装備と、今 選んで いる 物

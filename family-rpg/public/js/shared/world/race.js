@@ -14,6 +14,7 @@ import { entsOf, entAt, entHits, selfSkill, HOLD_S } from '../data/race-skills.j
 import { BOSSES, bossEnts, WIND, STAGGER, ANGRY } from '../data/race-boss.js';
 import { buildTrack, newRacer, stepRacer, hitRacer, slowRacer, bumpRacer, drive, topOf, cl } from '../race-phys.js';
 import { jobSign } from '../data/job-signs.js';
+import { tierFx } from '../data/job-tier.js';
 import { fdOf, openStar } from '../data/family-dungeon.js';
 import { bestOf, markBest, markClear, clearedOf } from '../data/fd-record.js';
 import { FD_GAMES, fdRunOf, fdInside, endFd, leaveFd } from './family-dungeon.js';
@@ -43,7 +44,7 @@ function seat(world, run, s) {
   return p;
 }
 const who = (p) => ({ i: p.i, sid: p.s?.id || 0, name: p.name, look: p.look, job: p.job, eq: p.eq || null, ride: p.ride, stage: p.stage || 0, ok: p.ok ? 1 : 0, cpu: p.id ? 0 : 1 });
-const bits = (r) => (r.slide ? (r.side > 0 ? 1 : 2) : 0) | (r.boost ? 4 : 0) | (r.spin ? 8 : 0) | (r.gone ? 16 : 0) | (r.safe ? 32 : 0) | (r.ram ? 64 : 0) | (r.guard ? 128 : 0) | (r.slow ? 256 : 0) | (r.cheer ? 512 : 0);
+const bits = (r) => (r.slide ? (r.side > 0 ? 1 : 2) : 0) | (r.boost ? 4 : 0) | (r.spin ? 8 : 0) | (r.gone ? 16 : 0) | (r.safe ? 32 : 0) | (r.ram ? 64 : 0) | (r.guard ? 128 : 0) | (r.slow ? 256 : 0) | (r.cheer ? 512 : 0) | (r.ward ? 1024 : 0);
 const row = (p, now) => [p.i, r2(p.r.s), r2(p.r.x), r2(p.r.y), r2(p.r.v), r2(p.r.vx), bits(p.r), Math.round((p.stamp || now) - now), p.done];
 const bossRow = (b, now) => b && [r2(b.r.s), r2(b.r.x), r2(b.r.v), r2(b.r.vx), Math.max(0, Math.round(b.hurt - now)), Math.max(0, Math.round(b.angry - now)), b.hits, b.over ? 1 : 0];
 function hello(world, run, s, take = 1) { // take … 走りを サーバーの 続きから（0 … 画面の 走りは そのまま。だれかが 入った 時など）
@@ -75,9 +76,9 @@ export function onRace(world, s, m) {
   if (Array.isArray(m.e)) for (const e of m.e.slice(0, 16)) if (Array.isArray(e)) { onEv(world, run, p, e, now, m.no === st.no); if (!world.fdRuns?.has(run.id) || p.s !== s) return; }
   if (st.ph !== 'race' || !Array.isArray(m.p) || m.no !== st.no || !p.r || p.done) return;
   if (gap > GONE) { hello(world, run, s); return; } // 切れて いた 間は かわりに 走って いた: その 続きから
-  const q = m.p, r = p.r, f = num(q[5], 0, 1023) | 0, s0 = num(q[0], 0, 1e5);
+  const q = m.p, r = p.r, f = num(q[5], 0, 2047) | 0, s0 = num(q[0], 0, 1e5);
   r.s = Math.min(s0, r.s + 60 + (gap / 1000) * 90); r.x = num(q[1], -20, 20); r.y = num(q[2], -20, 20); r.v = num(q[3], 0, 80); r.vx = num(q[4], -40, 40); r.gauge = num(q[6], 0, 1);
-  Object.assign(r, { slide: f & 3 ? 1 : 0, side: f & 1 ? 1 : -1, boost: f & 4 ? 0.3 : 0, spin: f & 8 ? 0.3 : 0, gone: f & 16 ? 0.3 : 0, safe: f & 32 ? 0.3 : 0, ram: f & 64 ? 0.3 : 0, guard: f & 128 ? 0.3 : 0, slow: f & 256 ? 0.3 : 0, cheer: f & 512 ? 0.3 : 0 });
+  Object.assign(r, { slide: f & 3 ? 1 : 0, side: f & 1 ? 1 : -1, boost: f & 4 ? 0.3 : 0, spin: f & 8 ? 0.3 : 0, gone: f & 16 ? 0.3 : 0, safe: f & 32 ? 0.3 : 0, ram: f & 64 ? 0.3 : 0, guard: f & 128 ? 0.3 : 0, slow: f & 256 ? 0.3 : 0, cheer: f & 512 ? 0.3 : 0, ward: f & 1024 ? 0.3 : 0 });
   p.stamp = num(m.n, now - 3000, now + 200);
 }
 function onEv(world, run, p, e, now, same) {
@@ -186,7 +187,7 @@ function step(world, run, now) {
     const g = stepRacer(T, r, drive(T, r, p.id ? 0.6 : 0.9, p.lane || 0), DT, { tail: cl((lead - r.s - 40) / 160) });
     for (const e of g) if (e === 'hit') st.out.push(['h', p.i, 'rock', 'spin']);
     for (const q of run0) if (q !== p && bumpRacer(r, q.r, DT) === 'ram') st.out.push(['h', p.i, `r${q.i}`, 'spin']);
-    for (const e of st.ents) if (e.by !== p.i && !(st.boss && e.by !== 'B') && entHits(e, now, p.i, r)) { const h = e.kind === 'slow' ? slowRacer(r, HOLD_S) : hitRacer(r); if (h) { if (e.k !== 'sky' && e.k !== 'ring' && e.k !== 'slash') e.dead = true; st.out.push(['h', p.i, e.id, h === 'block' ? 'block' : e.kind]); } }
+    for (const e of st.ents) if (e.by !== p.i && !(st.boss && e.by !== 'B') && entHits(e, now, p.i, r)) { const h = e.kind === 'slow' ? slowRacer(r, e.hold || HOLD_S) : hitRacer(r); if (h) { if (e.k !== 'sky' && e.k !== 'ring' && e.k !== 'slash') e.dead = true; st.out.push(['h', p.i, e.id, h === 'block' ? 'block' : e.kind]); } }
     if (r.gauge >= 1 && !p.id) { p.think ||= now + 600 + rnd(world) * 3500; const f = foesOf(st, p), form = jobSign(p.job).form, use = form === 'sweep' ? run0.some((q) => q !== p && Math.abs(q.r.s - r.s) < 11) : form === 'shot' || form === 'combo' ? f[0] && f[0][1] - r.s < (form === 'shot' ? 70 : 12) : true; if (now > p.think && (use || now > p.think + 9000) && !r.spin && !r.gone) { p.think = 0; cast(world, st, p, now, null, now); } }
     if (r.s >= T.len) goal(world, run, p, now - st.t0, now);
   }
@@ -197,11 +198,12 @@ function step(world, run, now) {
   if (!left.length && !st.endAt) st.endAt = now + 2200;
   if ((st.endAt && now > st.endAt) || (st.first && now > st.first + AFTER_MS)) end(world, run, now);
 }
+// 相手役の 技は、どの 職業でも 段の 効き目なし（前と 同じ 強さ）
 // 技を 使った（画面の 人は、自分に かかる 分は もう 画面で すんで いる）
 function cast(world, st, p, t, e, now) {
-  const { form, hue } = jobSign(p.job), r = p.r, foes = e && Array.isArray(e[6]) ? e[6].slice(0, 7).filter(Array.isArray).map((q) => [q[0] === 'B' ? 'B' : Number(q[0]), num(q[1], 0, 1e5), num(q[2], -20, 20)]) : foesOf(st, p);
-  const m = { i: p.i, n: ++p.n, form, t, s: e ? num(e[3], r.s - 120, r.s + 120) : r.s, x: e ? num(e[4], -20, 20) : r.x, v: e ? num(e[5], 0, 80) : r.v, foes }, l = entsOf(m, st.T.w, hue);
-  if (!e || !p.s) selfSkill(r, form, foes[0] ? foes[0][1] - r.s : 0);
+  const { form, hue } = jobSign(p.job), F = tierFx(p.id ? p.job : ''), r = p.r, foes = e && Array.isArray(e[6]) ? e[6].slice(0, 7).filter(Array.isArray).map((q) => [q[0] === 'B' ? 'B' : Number(q[0]), num(q[1], 0, 1e5), num(q[2], -20, 20)]) : foesOf(st, p);
+  const m = { i: p.i, n: ++p.n, form, t, s: e ? num(e[3], r.s - 120, r.s + 120) : r.s, x: e ? num(e[4], -20, 20) : r.x, v: e ? num(e[5], 0, 80) : r.v, foes }, l = entsOf(m, st.T.w, hue, F);
+  if (!e || !p.s) selfSkill(r, form, foes[0] ? foes[0][1] - r.s : 0, F);
   if (st.boss && (form === 'cheer' || form === 'heal')) for (const q of st.ps.values()) if (q.r && !q.s) q.r.cheer = 5;
   st.ents.push(...l.map((o) => ({ ...o })));
   st.out.push(['s', p.i, e ? Number(e[1]) || 0 : -1, Math.round(t), l, form]);

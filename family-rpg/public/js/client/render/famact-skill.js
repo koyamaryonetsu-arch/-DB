@@ -4,6 +4,7 @@
 import { save, star, fire, words, heart } from './famact-art.js';
 import { thing } from './famact-things.js';
 import { RUSH, SHOT, DROP, HEAL } from '../../shared/data/famact-skills.js';
+import { tierGlow, EDGE } from './famact-tier.js';
 import { sweepFront, beamFront, stormBack, stormFront, comboFront, comboGhosts, wallFront, stopFront, cheerFront } from './famact-skill2.js';
 
 const TAU = Math.PI * 2, LINE = '#241a2e';
@@ -24,7 +25,7 @@ export function skillName(x, q, u, X, Y, size = 0.62) {
   const e = out(u / 160), a = cl((1150 - u) / 220), s = q.K.name, h = size;
   x.font = `bold 20px ${words.font || 'sans-serif'}`; const w = (q.nw ||= x.measureText(s).width / 20) * h + 1;
   x.save(); x.globalAlpha = a; x.translate(X - q.f * (1 - e) * 2.4, Y);
-  x.fillStyle = LINE; slant(x, w * e + 0.16, h * 1.62); x.fillStyle = q.C[2]; slant(x, w * e, h * 1.42); x.fillStyle = q.C[1]; x.save(); x.translate(0, h * 0.52); slant(x, w * e, h * 0.2); x.restore();
+  if (q.T?.glow) { x.fillStyle = EDGE[q.T.glow][1]; slant(x, w * e + 0.3, h * 1.86); } x.fillStyle = LINE; slant(x, w * e + 0.16, h * 1.62); x.fillStyle = q.C[2]; slant(x, w * e, h * 1.42); x.fillStyle = q.C[1]; x.save(); x.translate(0, h * 0.52); slant(x, w * e, h * 0.2); x.restore();
   words(x, s, 0, -0.02, h, '#fff'); x.restore();
 }
 function slant(x, w, h) { x.beginPath(); x.moveTo(-w / 2 + h * 0.18, -h / 2); x.lineTo(w / 2 + h * 0.18, -h / 2); x.lineTo(w / 2 - h * 0.18, h / 2); x.lineTo(-w / 2 - h * 0.18, h / 2); x.fill(); }
@@ -97,12 +98,14 @@ function ball(x, X, Y, r, C, hue, t, skin = 'ball', f = 1) {
 // ───── 空から 落ちる ─────
 export const dropAt = (q, i, u) => (u - DROP.wind - i * DROP.gap) / DROP.fly; // 0 … 空・1 … 地面
 function dropBack(x, q, u) {
-  q.pts.forEach(([X, Y], i) => { const k = dropAt(q, i, u); if (k < -0.6 || k > 1) return; const s = cl((k + 0.6) / 1.6); x.globalAlpha = 0.75 * s; x.strokeStyle = q.C[1]; x.lineWidth = 0.1; x.beginPath(); x.ellipse(X, Y - 0.05, 1.15 * (1.5 - 0.5 * s), 0.3 * (1.5 - 0.5 * s), 0, 0, TAU); x.stroke(); x.globalAlpha = 0.25 * s; x.fillStyle = q.C[1]; x.fill(); x.globalAlpha = 1; });
+  q.pts.forEach(([X, Y], i) => { const k = dropAt(q, i, u); if (k < -0.6 || k > 1) return; const s = cl((k + 0.6) / 1.6), z = q.z || 1; x.globalAlpha = 0.75 * s; x.strokeStyle = q.C[1]; x.lineWidth = 0.1; x.beginPath(); x.ellipse(X, Y - 0.05, 1.15 * z * (1.5 - 0.5 * s), 0.3 * z * (1.5 - 0.5 * s), 0, 0, TAU); x.stroke(); x.globalAlpha = 0.25 * s; x.fillStyle = q.C[1]; x.fill(); x.globalAlpha = 1; });
 }
 function dropFront(x, q, u, t) {
   const C = q.C;
   q.pts.forEach(([X, Y], i) => {
-    const k = dropAt(q, i, u); if (k < 0) return;
+    const k = dropAt(q, i, u); if (k < 0) return; if (q.z > 1) { x.save(); x.translate(X, Y); x.scale(q.z, q.z); x.translate(-X, -Y); one(X, Y, i, k); x.restore(); } else one(X, Y, i, k);
+  });
+  function one(X, Y, i, k) {
     if (q.K.skin === 'spike') { const e = (k - 0.75) / 0.25, z = cl((k - 1) * DROP.fly / 460); if (e > 0 && z < 1) for (const [d, h] of [[-0.75, 0.8], [0.75, 0.85], [0, 1.35]]) thing(x, 'spike', X + d, Y + 0.3 + h - h * 2 * out(e) + z * h * 2, h, C, t); if (k < 1) return; } // 大地の やりは 下から つき出る
     if (k < 1) {
       const d = (1 - k) * 12, px = X - q.f * d * 0.55, py = Y - 0.5 - d, dx = q.f * 0.48, dy = 0.877; // ななめに 落ちる 星と 長い 尾
@@ -115,7 +118,7 @@ function dropFront(x, q, u, t) {
       for (let j = 0; j < few(7); j++) { const a = Math.PI * (0.1 + 0.8 * rnd(j, i)), v = 1.2 + rnd(j, i + 9) * 2; star(x, X + Math.cos(a) * v * out(e), Y - Math.sin(a) * v * out(e) + e * e * 1.2, 0.24 * (1 - e) + 0.05, j + e * 5, j % 2 ? C[0] : C[1], 5, 0.5); }
       x.globalAlpha = 1;
     }
-  });
+  }
 }
 // ───── 回復と 助ける ─────
 function healBack(x, q, u, t) {
@@ -141,13 +144,17 @@ function plus(x, X, Y, r, w) { x.fillRect(X - r, Y - w, r * 2, w * 2); x.fillRec
 
 // ───── まとめ ─────
 const beam = (q) => q.K.form === 'shot' && q.K.skin === 'beam';
-export function skillBack(x, q, u, t, at, V) {
+// 段の 高い 職業の 技は 一回り 大きい（z 倍）。画面 ぜんぶに かかる 絵・仲間へ のびる 帯は そのまま。落ちる 物は 1つずつ（dropBack・dropFront の 中）
+const WIDE = { storm: 1, cheer: 1, drop: 1, heal: 1 };
+const sized = (x, q, X, Y, draw) => { if (!(q.z > 1) || WIDE[q.K.form]) { draw(); return; } x.save(); x.translate(X, Y); x.scale(q.z, q.z); x.translate(-X, -Y); draw(); x.restore(); };
+export function skillBack(x, q, u, t, at, V) { const run = q.K.form === 'rush'; sized(x, q, run ? at.x : q.x, run ? at.floor : q.y, () => back(x, q, u, t, at, V)); }
+function back(x, q, u, t, at, V) {
   const F = q.K.form;
-  aura(x, q.x, q.y, q.C, u);
+  aura(x, q.x, q.y, q.C, u); if (q.T?.glow) tierGlow(x, q, u, t);
   if (F === 'rush') { const k = cl((u - 60) / 120) * cl((q.ms - u) / 160); if (k > 0) speed(x, at.x - q.f * 1.2, at.y, q.f, q.C, 16, 6, k); if (q.K.skin === 'train') { const go = u < RUSH.wind ? -q.f * (1 - out(u / RUSH.wind)) * 9 : u > RUSH.wind + RUSH.go ? q.f * ((u - RUSH.wind - RUSH.go) / 1000) * RUSH.v * 1.2 : 0; train(x, at.x + go, at.floor, q.f, q.C, u, t); } else rushThing(x, q, u, t, at); } else if (F === 'shot') { if (!beam(q)) shotBack(x, q, u, t); } else if (F === 'drop') { if (q.K.skin !== 'spike' || u > 0) dropBack(x, q, u); } else if (F === 'heal') healBack(x, q, u, t); else if (F === 'storm') stormBack(x, q, u, t, V); else if (F === 'combo') comboGhosts(x, q, u, at.cv);
 }
 const FRONT = { shot: (x, q, u, t) => (beam(q) ? beamFront : shotFront)(x, q, u, t), drop: dropFront, heal: healFront, sweep: sweepFront, storm: stormFront, combo: comboFront, guard: wallFront, stop: stopFront, cheer: cheerFront };
-export function skillFront(x, q, u, t, V) { FRONT[q.K.form]?.(x, q, u, t, V); }
+export function skillFront(x, q, u, t, V) { sized(x, q, q.x, q.y, () => FRONT[q.K.form]?.(x, q, u, t, V)); }
 
 // ───── かまえの たて（光の たて）─────
 // k … たての 力（1 … 元気・0 … もう ふせげない）、u … かまえてから 何ミリ秒（はじめの 少しは はじき返せる）

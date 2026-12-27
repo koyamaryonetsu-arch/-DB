@@ -76,7 +76,7 @@ export class RaceView {
       const behind = me.s - o.s; if (!mine && behind > 1.4) continue; // 後ろの 人は、画面を ふさがないように 出さない（下の 印で 知らせる）
       const side = mine ? (me.slide ? me.side : 0) : F & 1 ? 1 : F & 2 ? -1 : 0; o.lean = (o.lean || 0) + (cl(side * 1.5 + (mine ? (me.hand || 0) * 0.55 : cl((o.net?.vx || 0) / 12, -0.6, 0.6)), -2, 2) - (o.lean || 0)) * Math.min(1, d * 7);
       const a = mine ? mineA : wait ? NONE : this.art.frames(o), c = a.l[(Math.floor(now / 72) + o.i * 2) % N] || a.l[0] || a.tmp || this.art.plain(o);
-      things.push({ s: r.s, x: r.x, y: r.y, c, h: c ? c.m : 0, rot: spin ? Math.sin(now / 70) * 0.55 : o.lean * 0.17, sq: 1 + Math.sin(now / 70 + o.i) * 0.01, shadow: 1.35, foot: 0.03, al: !mine && behind > 0 ? cl(1 - behind / 1.4, 0, 1) : 1, under: this.q < 3 ? (x, u) => this.trail(x, u, { boost: mine ? me.boost > 0 : F & 4, slide: side, good: mine ? me.good : 0.6 }, now) : null, over: (x, u, ht) => this.aura(x, u, ht, o, mine ? { guard: me.guard, slow: me.slow, ram: me.ram, cheer: me.cheer, safe: me.safe } : { guard: F & 128, slow: F & 256, ram: F & 64, cheer: F & 512 }, now) });
+      things.push({ s: r.s, x: r.x, y: r.y, c, h: c ? c.m : 0, rot: spin ? Math.sin(now / 70) * 0.55 : o.lean * 0.17, sq: 1 + Math.sin(now / 70 + o.i) * 0.01, shadow: 1.35, foot: 0.03, al: !mine && behind > 0 ? cl(1 - behind / 1.4, 0, 1) : 1, under: this.q < 3 ? (x, u) => this.trail(x, u, { boost: mine ? me.boost > 0 : F & 4, slide: side, good: mine ? me.good : 0.6 }, now) : null, over: (x, u, ht) => this.aura(x, u, ht, o, mine ? { guard: me.guard, slow: me.slow, ram: me.ram, cheer: me.cheer, safe: me.safe, ward: me.ward } : { guard: F & 128, slow: F & 256, ram: F & 64, cheer: F & 512, ward: F & 1024 }, now) });
     }
     // ボス: 近すぎて 顔が 画面の 上へ 切れる 時は、その分だけ 小さく（顔は いつも 見える）
     if (s.boss) { const b = s.boss, wind = b.wind && t < b.wind.t + 1300 ? cl((t - b.wind.t) / 700) : 0, m = BOSS_H[b.id], c = bossFrame(b.id, { now, wind, act: wind ? b.wind.act : '', hurt: b.hurt > now, angry: b.angry > now, hit: b.hitAt && now - b.hitAt < 140 }), sink = b.s < me.s - 2; const P0 = this.proj(b.s, b.x, 0), hh = P0 ? Math.max(m * (b.id === 'ghost' ? 0.88 : 0.66), Math.min(m, (P0.y + P0.u * 0.3 - 26 * this.k) / P0.u)) : m; if (c && !sink) things.push({ s: b.s, x: b.x, y: 0, c, h: hh, shadow: b.bw * T.w, foot: c.foot || 0.02, rot: b.hurt > now ? Math.sin(now / 50) * 0.07 : cl((b.net?.vx || 0) / 60, -0.08, 0.08), al: b.s < me.s + 1 ? 0.45 : 1 }); }
@@ -94,10 +94,10 @@ export class RaceView {
       if (e.k === 'hold' || e.dead) continue; const p = entAt(e, t), H = HUES[e.hue] || HUES.gold, mine = e.by === s.me, foe = s.boss ? e.by === 'B' : !mine, on = t >= e.t0;
       if (e.k === 'bolt' && !on) continue; if (e.k === 'slash' && !on) continue;
       if (e.k === 'sky') l.push({ s: p.s, x: p.x, shadow: 0, h: 0, under: null, c: null, over: (x, u) => skyMark(x, u, e, t, now, H, foe) });
-      else if (e.k === 'trap') l.push({ s: p.s, x: p.x, shadow: 0, h: 0, c: null, over: (x, u) => trapDraw(x, u, now, H, foe, Math.min(1, (t - e.t0) / 250)) });
-      else if (e.k === 'bolt') l.push({ s: p.s, x: p.x, shadow: 0.9, h: 0, c: null, over: (x, u) => boltDraw(x, u, now, H, e.v < 20 ? 1 : -1, e.by === 'B') });
-      else if (e.k === 'slash') l.push({ s: p.s, x: p.x, shadow: 0, h: 0, c: null, over: (x, u) => slashDraw(x, u, (t - e.t0) / (e.t1 - e.t0), H, e.id.endsWith('1')) });
-      else if (e.k === 'ring') l.push({ s: p.s + 0.1, x: p.x, shadow: 0, h: 0, c: null, over: (x, u) => ringDraw(x, u, cl((t - e.t) / 620), H) });
+      else if (e.k === 'trap') l.push({ s: p.s, x: p.x, shadow: 0, h: 0, c: null, over: (x, u) => trapDraw(x, u * (e.z || 1), now, H, foe, Math.min(1, (t - e.t0) / 250)) });
+      else if (e.k === 'bolt') l.push({ s: p.s, x: p.x, shadow: 0.9, h: 0, c: null, over: (x, u) => boltDraw(x, u * (e.z || 1), now, H, e.v < 20 ? 1 : -1, e.by === 'B') });
+      else if (e.k === 'slash') l.push({ s: p.s, x: p.x, shadow: 0, h: 0, c: null, over: (x, u) => slashDraw(x, u * (e.z || 1), (t - e.t0) / (e.t1 - e.t0), H, e.id.endsWith('1')) });
+      else if (e.k === 'ring') l.push({ s: p.s + 0.1, x: p.x, shadow: 0, h: 0, c: null, over: (x, u) => ringDraw(x, u * (e.z || 1), cl((t - e.t) / 620), H) });
       else if (e.k === 'tail') l.push({ s: p.s - 3, x: 0, shadow: 0, h: 0, c: null, over: (x, u) => tailDraw(x, u, e, p, t, now, H, T.w) });
     }
     for (const q of l) if (!q.c) q.c = BLANK;
@@ -114,6 +114,7 @@ export class RaceView {
     if (a.guard) { x.strokeStyle = 'rgba(255,240,170,.9)'; x.lineWidth = Math.max(1, u * 0.1); x.fillStyle = 'rgba(255,236,150,.16)'; x.beginPath(); for (let i = 0; i < 6; i++) { const r = (i / 6) * 6.283 + 0.52; x.lineTo(Math.cos(r) * u * 1.8, -h * 0.5 + Math.sin(r) * Math.max(h * 0.62, u * 1.8)); } x.closePath(); x.fill(); x.stroke(); }
     if (a.ram && u > 4) { x.globalCompositeOperation = 'lighter'; x.strokeStyle = '#ffb04a'; x.lineWidth = u * 0.12; for (let i = 0; i < 4; i++) { const q = (now / 260 + i / 4) % 1; x.globalAlpha = 1 - q; x.beginPath(); x.ellipse(0, -h * 0.45, u * (0.5 + q * 1.4), h * (0.25 + q * 0.4), 0, 0, 7); x.stroke(); } x.globalAlpha = 1; x.globalCompositeOperation = 'source-over'; }
     if (a.cheer && u > 4) { x.fillStyle = '#ffe07a'; for (let i = 0; i < 6; i++) { const q = (now / 900 + i / 6) % 1; x.globalAlpha = 1 - q; const X = Math.sin(i * 2.4) * u * 1.1, Y = -q * h * 1.15; x.beginPath(); x.moveTo(X, Y - u * 0.3); x.lineTo(X + u * 0.16, Y); x.lineTo(X, Y + u * 0.1); x.lineTo(X - u * 0.16, Y); x.fill(); } x.globalAlpha = 1; }
+    if (a.ward && !a.guard && u > 4) { const q = now / 420, X = Math.cos(q) * u * 1.25, Y = -h * 0.55 + Math.sin(q) * u * 0.35, r = Math.max(4, u * 0.34); x.fillStyle = '#6a4a08'; crest(x, X, Y, r * 1.2); x.fillStyle = '#ffd84a'; crest(x, X, Y, r); x.fillStyle = '#fffbe0'; crest(x, X, Y, r * 0.5); } // 次の 妨害を 1回 防ぐ 小さい たて
     if (a.slow && u > 4) { x.strokeStyle = '#b678ff'; x.lineWidth = u * 0.13; for (let i = 0; i < 3; i++) { x.globalAlpha = 0.85; x.beginPath(); x.ellipse(0, -h * (0.2 + i * 0.24), u * 1.15, u * 0.3, Math.sin(now / 300 + i) * 0.12, 0, 7); x.stroke(); } x.globalAlpha = 1; }
   }
   // 道の 上の 点 → 画面（canvas の 画素）
@@ -124,7 +125,9 @@ export class RaceView {
     for (const f of s.fx) {
       const e = (now - f.t) / 1000, o = f.o; if (!['skill', 'hit', 'block', 'ram', 'bump', 'exit1', 'exit2'].includes(f.k) || !o || e > (f.k === 'skill' ? 0.9 : 0.5)) continue; const r = o === s.my ? me : o, p = this.proj(r.s, r.x, r.y); if (!p || o.s < me.s - 1.4) continue;
       const u = p.u, Q = f.k === 'skill' ? HUES[o.form.hue] : f.k === 'block' ? HUES.light : f.k === 'hit' || f.k === 'ram' ? HUES.red : HUES.gold, q = e / (f.k === 'skill' ? 0.9 : 0.5), n = f.k === 'skill' ? 12 : 8, Y = p.y - u * 1.1; x.globalCompositeOperation = 'lighter'; x.globalAlpha = 1 - q; x.lineWidth = Math.max(1, u * 0.13);
-      for (let i = 0; i < n; i++) { const a = (i / n) * 6.283 + q * 1.4; x.strokeStyle = Q[(i % 2) + 1]; x.beginPath(); x.moveTo(p.x + Math.cos(a) * u * (0.8 + q * 2), Y + Math.sin(a) * u * (0.8 + q * 2)); x.lineTo(p.x + Math.cos(a) * u * (1.4 + q * 3.2), Y + Math.sin(a) * u * (1.4 + q * 3.2)); x.stroke(); } x.globalAlpha = 1; x.globalCompositeOperation = 'source-over';
+      for (let i = 0; i < n; i++) { const a = (i / n) * 6.283 + q * 1.4; x.strokeStyle = Q[(i % 2) + 1]; x.beginPath(); x.moveTo(p.x + Math.cos(a) * u * (0.8 + q * 2), Y + Math.sin(a) * u * (0.8 + q * 2)); x.lineTo(p.x + Math.cos(a) * u * (1.4 + q * 3.2), Y + Math.sin(a) * u * (1.4 + q * 3.2)); x.stroke(); }
+      const G = f.k === 'skill' ? o.T?.glow || 0 : 0; for (let i = 0; i < G; i++) { x.strokeStyle = ['#ffffff', '#ffd84a', '#ffb43a'][i]; x.lineWidth = Math.max(1, u * 0.09); x.beginPath(); x.ellipse(p.x, p.y, u * (1.2 + i * 0.6 + q * 3), u * (0.4 + i * 0.2 + q), 0, 0, 7); x.stroke(); } // 段の 高い 職業: 足もとの 輪が ふえる
+      x.globalAlpha = 1; x.globalCompositeOperation = 'source-over';
     }
     const fs = Math.max(11, Math.min(15, this.h / 32)) * k, used = []; x.font = `800 ${fs}px ${this.font ||= getComputedStyle(document.body).fontFamily}`; x.textAlign = 'center';
     for (const o of [...s.ps.values()].filter((o) => o !== s.my && o.net && o.s > me.s - 1 && o.s < me.s + 70).sort((a, b) => a.s - b.s)) {
@@ -135,6 +138,7 @@ export class RaceView {
     if (me.boost && this.q < 2) { x.strokeStyle = 'rgba(255,255,255,.4)'; for (let i = 0; i < 20; i++) { const a = (i / 20) * 6.283 + (Math.floor(now / 70) % 7) * 0.21, r0 = Math.hypot(W, H) * (0.36 + ((i * 37 + Math.floor(now / 55) * 13) % 17) / 60); x.lineWidth = (1 + (i % 3)) * k; x.beginPath(); x.moveTo(W / 2 + Math.cos(a) * r0, H * 0.5 + Math.sin(a) * r0); x.lineTo(W / 2 + Math.cos(a) * (r0 + 90 * k), H * 0.5 + Math.sin(a) * (r0 + 90 * k)); x.stroke(); } }
   }
 }
+const crest = (x, X, Y, r) => { x.beginPath(); x.moveTo(X, Y - r); x.lineTo(X + r * 0.85, Y - r * 0.6); x.quadraticCurveTo(X + r * 0.8, Y + r * 0.5, X, Y + r); x.quadraticCurveTo(X - r * 0.8, Y + r * 0.5, X - r * 0.85, Y - r * 0.6); x.fill(); };
 const BLANK = typeof document === 'undefined' ? null : Object.assign(document.createElement('canvas'), { width: 1, height: 1 });
 
 // ───── 技の 絵（足もとが 原点・u … 1m の 画素）─────
