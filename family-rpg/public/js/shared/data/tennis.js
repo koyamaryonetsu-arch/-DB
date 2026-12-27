@@ -14,22 +14,22 @@ export const SPEED = 6.4, FAST = 1.3, SLOW = 0.55;
 //   b … ボス戦 { hp 体力（2人の 時）, dur ボスの 球が 着くまで, run 動く 人から ねらう 所までの 遠さ, wind 打つ 前の 動き, rest 打ち返す までの 間, more 球の 数を 足す, acts [打ち方, 重み]…, env しかけの 順, big 大技の 間 }
 export const COURTS = [
   { star: 1, id: 'grass', name: '草原の村のコート', sub: 'まずは、打ち合いを楽しもう', boss: '岩角のドルガン', vs: { fast: 1, env: [] },
-    b: { hp: 260, dur: 1750, run: 2.6, wind: 800, rest: 260, more: 0, acts: [['hit', 5], ['high', 1]], env: [], big: 0 } },
+    b: { hp: 205, dur: 1800, run: 2.5, wind: 840, rest: 260, more: 0, acts: [['hit', 5], ['high', 1]], env: [], big: 0 } },
   { star: 2, id: 'shore', name: '夕なぎの浜辺', sub: '曲がる球と、手前に落ちる球', boss: '鬼甲羅のガザン', vs: { fast: 1.04, env: [] },
-    b: { hp: 270, dur: 1620, run: 3.1, wind: 720, rest: 220, more: 0, acts: [['hit', 3], ['curve', 4], ['drop', 2], ['high', 1]], env: [], big: 0 } },
+    b: { hp: 210, dur: 1720, run: 2.9, wind: 800, rest: 220, more: 0, acts: [['hit', 3], ['curve', 4], ['drop', 2], ['high', 1]], env: [], big: 0 } },
   { star: 3, id: 'ruin', name: '月夜の遺跡', sub: '球が増える。分身を見分けろ', boss: '夢幻のネムラ', vs: { fast: 1.08, env: [] },
-    b: { hp: 330, dur: 1540, run: 3.3, wind: 660, rest: 200, more: 1, acts: [['hit', 3], ['curve', 2], ['split', 4], ['drop', 1], ['high', 1]], env: [], big: 0 } },
+    b: { hp: 235, dur: 1700, run: 3.0, wind: 760, rest: 260, more: 1, acts: [['hit', 4], ['curve', 2], ['split', 3], ['drop', 1], ['high', 1]], env: [], big: 0 } },
   { star: 4, id: 'ice', name: '白い峰の氷の庭', sub: '氷と風。せまくなる足場に注意', boss: '氷牙のグラモス', vs: { fast: 1.08, env: ['ice', 'wind'] },
-    b: { hp: 330, dur: 1450, run: 3.7, wind: 610, rest: 180, more: 1, acts: [['hit', 3], ['curve', 3], ['drop', 2], ['high', 1]], env: ['ice', 'wind', 'half'], big: 0 } },
+    b: { hp: 245, dur: 1640, run: 3.3, wind: 730, rest: 240, more: 1, acts: [['hit', 3], ['curve', 3], ['drop', 2], ['high', 1]], env: ['ice', 'wind', 'half'], big: 0 } },
   { star: 5, id: 'sky', name: '雲海の闘技場', sub: 'すべてのしかけと、全員で返す大技', boss: '天輪のソルヴァン', vs: { fast: 1.12, env: ['wind', 'ice'] },
-    b: { hp: 350, dur: 1340, run: 4.1, wind: 560, rest: 170, more: 1, acts: [['hit', 3], ['curve', 3], ['split', 3], ['drop', 2], ['high', 1]], env: ['wind', 'ice', 'half'], big: 45000 } },
+    b: { hp: 260, dur: 1580, run: 3.6, wind: 700, rest: 230, more: 1, acts: [['hit', 3], ['curve', 3], ['split', 3], ['drop', 2], ['high', 1]], env: ['wind', 'ice', 'half'], big: 45000 } },
 ];
 // 人数ごと（1〜5人）: 球の 数・ボスの 体力（2人を 1と して）
-export const BALLS = [1, 2, 3, 3, 4], HP_N = [0.5, 1, 1.35, 1.5, 1.85];
-export const HEARTS = [[7, 12, 16, 16, 19], [6, 11, 16, 16, 19], [8, 16, 19, 19, 24], [5, 11, 13, 13, 17], [4, 11, 12, 13, 16]]; // ★ごと・人数ごと（球の 数が ちがう ので。自動で 遊ぶ 人で はかった 数: test/tennis-play.js）
+export const BALLS = [1, 2, 3, 3, 4], HP_N = [0.42, 1, 1.35, 1.5, 1.85];
+export const HEARTS = [[8, 14, 19, 19, 23], [8, 15, 19, 21, 25], [9, 22, 28, 28, 35], [7, 17, 21, 21, 23], [9, 25, 33, 31, 38]]; // ★ごと・人数ごと（球の 数が ちがう ので。自動で 遊ぶ 人で はかった 数: test/tennis-play.js）
 export const ballsOf = (star, n) => Math.min(5, BALLS[n - 1] + (n > 1 ? COURTS[star - 1].b.more : 0));
 export const ENV_MS = 12000, ENV_GAP = 6000, ENV_WARN = 2000, NARROW = 3.5; // しかけ: 出て いる 時間・間・前ぶれ・せまい 時の はば
-export const DIZZY_MS = 7500, DIZZY_AT = [0.66, 0.33]; // ボスが 目を 回す 所（体力の わりあい）
+export const DIZZY_MS = 9000, DIZZY_AT = [0.66, 0.33]; // ボスが 目を 回す 所（体力の わりあい）
 export const DMG = { weak: 0.5, good: 1, just: 1.5, open: 1.5, dizzy: 1.4, big: 5 }; // open … ボスの いない 方へ 打った 時の 倍・big … 大技を 返した 時（1人分）
 
 // 看板技の 働き（形 10種類。職業 → 形・色・名前は data/job-signs.js）。ゲージが 満タンの 時に 1回
@@ -48,7 +48,7 @@ export const TENNIS_FORMS = {
 };
 export const BUFF_MS = 8000, STOP_MS = 4500;
 // ゲージの たまり方（1回 打つ ごと）・休みの 人の 応援（1回 おす ごと。1秒に 4回まで）
-export const GAUGE = { just: 0.17, good: 0.11, weak: 0.06, cheer: 0.02 };
+export const GAUGE = { just: 0.19, good: 0.13, weak: 0.08, cheer: 0.03, vs: 1.8 }; // vs … 対戦の 時の 倍（打つ 数が 少ない ので）
 // 休みの 人が 送れる 声えん
 export const CHEERS = ['がんばれ！', 'ナイス！', 'いける！', 'ドンマイ！'];
 // 足りない 所に 入る コンピューター（強さは 真ん中 くらい）

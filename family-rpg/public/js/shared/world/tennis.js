@@ -115,7 +115,7 @@ function onHit(world, st, p, e, now) {
 function strike(world, st, p, b, h) {
   const G = st.G, now = world.now(), sk = h.kind === 'skill', S = jobSign(p.job), id = ++G.ids;
   G.balls = G.balls.filter((q) => q !== b); p.hitAt = h.t; p.hits++; if (h.q === 'just') p.justs++; G.rally++; G.top = Math.max(G.top, G.rally);
-  if (sk) p.gauge = 0; else { fill(p, GAUGE[h.q]); if (p.combo) p.combo--; }
+  if (sk) p.gauge = 0; else { fill(p, GAUGE[h.q] * (G.boss ? 1 : GAUGE.vs)); if (p.combo) p.combo--; }
   let nb;
   if (b.chain) { // 大技の 球: 順に 打ちつなぐ
     const next = b.chain[0], q = st.ps.get(next), base = { id, by: p.i, t0: Math.round(h.t), from: [r2(p.x), r2(p.y), 1], curve: 0, pow: 2, kind: 'big', big: b.big, n: 0 };
@@ -154,7 +154,7 @@ function comeIn(world, st, p) {
   if (c) { for (const l of [...G.teams, ...G.on]) { const k = l.indexOf(c.i); if (k >= 0) l[k] = p.i; } for (const b of G.balls) { if (b.for === c.i) b.for = p.i; if (b.chain) b.chain = b.chain.map((i) => (i === c.i ? p.i : i)); } st.ps.delete(c.i); return; }
   const k = G.mode === 'boss' || G.teams[0].length <= G.teams[1].length ? 0 : 1; p.team = k; G.teams[k].push(p.i); if (G.boss) { onCourt(G); grow(G); } else if (G.on[k].length < 2) onCourt(G); place(st, p);
 }
-function grow(G) { const n = cl(G.teams[0].length, 1, 5), b = G.boss, was = G.n; G.n = n; const max = Math.round(COURTS[G.star - 1].b.hp * HP_N[n - 1]), H = HEARTS[G.star - 1], add = H[n - 1] - H[was - 1]; b.hp = (b.hp / b.max) * max; b.max = max; b.hmax += add; b.hearts = Math.max(1, b.hearts + add); for (let k = ballsOf(G.star, n) - ballsOf(G.star, was); k > 0; k--) b.q.push(0); }
+function grow(G) { const n = cl(G.teams[0].length, 1, 5), b = G.boss, was = G.n; G.n = n; const max = Math.round(COURTS[G.star - 1].b.hp * HP_N[n - 1]), H = HEARTS[G.star - 1], add = Math.max(0, H[n - 1] - H[was - 1]); b.hp = (b.hp / b.max) * max; b.max = max; b.hmax += add; b.hearts = Math.max(1, b.hearts + add); for (let k = ballsOf(G.star, n) - ballsOf(G.star, was); k > 0; k--) b.q.push(0); }
 
 // ───── おわり ─────
 export const LEAST_MS = 40000; // これより 早い 勝ちは、記録に しない（ふつうは 3分より 長い）
@@ -221,13 +221,13 @@ function point(world, st, k, now, b) {
 }
 
 // ───── コンピューター（強さは 真ん中 くらい）─────
-const LV = { sd: 105, flub: 0.05, k: 0.9, react: 300 };
+const LV = { sd: 105, flub: 0.05, vs: 0.13, k: 0.9, react: 300 }; // vs … 対戦では、もう少し 落とす（家族の ふつうの 人と 半々 くらい）
 function brain(world, st, p, now) {
   const G = st.G, team = p.team, S = sgn(team), mates = G.on[team].map((i) => st.ps.get(i)), sh = shapeAt(G.env, now), cost = (q, b) => Math.max(0, Math.hypot(b.to[0] - q.x, b.to[1] - q.y) - REACH) / SPEED - (q !== p && !auto(q, now) ? 0.15 : 0);
   const mine = (b) => (b.only || (G.boss && b.for !== undefined) ? b.for === p.i || (!b.only && !auto(st.ps.get(b.for) || {}, now) && cost(st.ps.get(b.for), b) > (b.t1 + 200 - now) / 1000 && mates.every((q) => q === p || cost(q, b) >= cost(p, b))) : mates.every((q) => q === p || cost(p, b) < cost(q, b) || (cost(p, b) === cost(q, b) && p.i < q.i)));
   const b = G.balls.filter((q) => !q.fly && q.side === team && now > q.t0 + LV.react && mine(q)).sort((a, c) => a.t1 - c.t1)[0]; let [gx, gy] = spot(G, team, p.i);
   if (!G.boss && mates.length > 1 && !b) { const o = mates.find((q) => q !== p); gx = o.x * S > 0 ? -2.5 * S : 2.5 * S; }
-  if (b) { gx = b.to[0]; gy = b.to[1] - 0.2 * S; if (p.plan?.id !== b.id) { const bad = LV.flub + (b.pow > 1 ? 0.05 : 0) + (b.pow > 2 ? 0.14 : 0) + (b.t1 - b.t0 < 1000 ? 0.06 : 0) + Math.min(0.08, G.rally * 0.004); p.plan = { id: b.id, at: b.t1 + gauss(world) * LV.sd + 15, no: rnd(world) < bad, ax: cl((rnd(world) * 2 - 1) * 1.3, -1, 1), r: rnd(world), u: rnd(world) }; } }
+  if (b) { gx = b.to[0]; gy = b.to[1] - 0.2 * S; if (p.plan?.id !== b.id) { const bad = LV.flub + (G.boss ? 0 : LV.vs) + (b.pow > 1 ? 0.05 : 0) + (b.pow > 2 ? 0.14 : 0) + (b.t1 - b.t0 < 1000 ? 0.06 : 0) + Math.min(0.08, G.rally * 0.004); p.plan = { id: b.id, at: b.t1 + gauss(world) * LV.sd + 15, no: rnd(world) < bad, ax: cl((rnd(world) * 2 - 1) * 1.3, -1, 1), r: rnd(world), u: rnd(world) }; } }
   const dx = gx - p.x, dy = gy - p.y, d = Math.hypot(dx, dy), v = Math.min(1, d / 0.5); moveOf(p, d > 0.15 ? { x: (dx / d) * v, y: (dy / d) * v } : { x: 0, y: 0 }, DT, { team, fast: p.fast > now, slow: p.slow > now, k: LV.k, wind: sh.wind, half: sh.half }); p.at = now;
   const P = p.plan; if (!b || P?.id !== b.id || P.no || now < P.at) return;
   const q = qualityOf(b, now, p.x, p.y, { long: p.long > now ? LONG : 0, combo: p.combo }); if (!q) { if (now > b.t1 + 300) P.no = true; return; }

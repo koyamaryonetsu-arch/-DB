@@ -13,7 +13,7 @@ export class TennisBot {
     Object.assign(this, { world, bot, up, down, jit, skill, rng, plan, out: [], inn: [], bytes: 0, gotBytes: 0, off: false, says: [], jump: 0, no: 0, sent: 0, minds: new Map() });
     const game = { input: { dir: { x: 0, y: 0 }, stack: [], hot: null }, net: { send: (m) => this.toServer(m) }, audio: { play: noop, sfx: noop, tone: noop, noise: noop }, field: { mapId: bot.s.map, heroes: { tick: noop }, resize: noop }, bgmTimer: 0 }, g = this.g = new TennisGame(game);
     g.open = () => { g.el = { remove: noop }; g.press = []; g.men = { warm: () => true, draw() {} }; g.hud = { say: (t) => this.says.push(t), off: noop, skill: noop, judge: noop, stamp: noop }; g.ui = { show: noop, askBox: { hidden: true } }; g.bossOk = true; g.fit = noop; g.artOk = () => true; }; g.close = () => { g.el = g.st = null; }; g.fx = noop;
-    g.read = () => this.think(); const ev = g.ev.bind(g); g.ev = (e) => { if (e[0] === 'h') this.sent++; ev(e); }; const event = g.event.bind(g); g.event = (e, n) => { if (e[0] === 'n') this.no++; event(e, n); };
+    g.read = () => this.think(); const ev = g.ev.bind(g); g.ev = (e) => { if (e[0] === 'h') { this.sent++; if (e[3] === 'skill') this.uses = (this.uses || 0) + 1; } ev(e); }; const event = g.event.bind(g); g.event = (e, n) => { if (e[0] === 'n') this.no++; event(e, n); };
     const conn = bot.s.conn, send = conn.send; conn.send = (m) => { send(m); if (this.off) return; if (m.t === 'tn' || m.t === 'setPos') { const c = JSON.stringify(m); this.gotBytes += c.length; this.inn.push([Math.max(this.inn.at(-1)?.[0] || 0, clock.now + down + rng() * jit), JSON.parse(c)]); } };
   }
   toServer(m) { if (this.off) return; const c = JSON.stringify(m); this.bytes += c.length; this.out.push([Math.max(this.out.at(-1)?.[0] || 0, clock.now + this.up + this.rng() * this.jit), JSON.parse(c)]); }
@@ -30,19 +30,23 @@ export class TennisBot {
   }
   // 人の まね: 印へ 走る・ずれて 押す・相手の いない 方を ねらう
   think() {
-    const g = this.g, s = g.st, G = s.G, me = s.my, t = g.srv(), k = this.skill, r = this.rng, S = sgn(me.team || 0), late = lerp(420, 230, k), gs = () => (r() + r() + r() + r() - 2) * 1.73; if (s.rest) { if (r() < 0.03) g.push('hit'); return { x: 0, y: 0 }; }
-    const see = (b) => t > b.t0 + late + (b.fakes ? 0.42 : b.form === 'drop' ? 0.6 : 0) * (b.t1 - b.t0), mine = (b) => { if (b.only) return b.for === s.me; if (g.mineOf(b)) return true; if (!G.boss) return false; const o = s.ps.get(b.for); return k > 0.7 && o && Math.hypot(o.x - b.to[0], o.y - b.to[1]) > 5 && b.t1 - t < 500 && Math.hypot(me.x - b.to[0], me.y - b.to[1]) < 1.5; };
-    const l = G.balls.filter((b) => !b.fly && !b.tmp && !b.miss && b.side === me.team && t < b.t1 + 430 && see(b) && mine(b)).sort((a, b) => a.t1 - b.t1), b = l[0];
+    const g = this.g, s = g.st, G = s.G, me = s.my, t = g.srv(), K = this.kind, r = this.rng, S = sgn(me.team || 0), gs = () => (r() + r() + r() + r() - 2) * 1.73; if (s.rest) { if (r() < 0.03) g.push('hit'); return { x: 0, y: 0 }; }
+    const mind = (b) => { let m = this.minds.get(b.id); if (!m) { const odd = b.fakes || b.form === 'drop' || b.curve, lost = !!odd && r() < K.lost; this.minds.set(b.id, m = { see: b.t0 + K.late * (0.8 + r() * 0.4) + (lost ? 380 : 0) + (r() < K.lapse ? 450 : 0) + (b.fakes ? 0.42 : b.form === 'drop' ? 0.6 : 0) * (b.t1 - b.t0), at: b.t1 + gs() * K.sd + K.bias, no: r() < K.no + (b.curve ? K.curve : 0) + (b.fakes ? K.fakes : 0) + (b.t1 - b.t0 < 1000 ? K.fast : 0), ex: gs() * K.off, ey: gs() * K.off, r: r(), u: r() }); } return m; };
+    const mine = (b) => { if (b.only) return b.for === s.me; if (g.mineOf(b)) return true; if (!G.boss) return false; const o = s.ps.get(b.for); return K.help && o && Math.hypot(o.x - b.to[0], o.y - b.to[1]) > 5 && b.t1 - t < 500 && Math.hypot(me.x - b.to[0], me.y - b.to[1]) < 1.5; };
+    const l = G.balls.filter((b) => !b.fly && !b.tmp && !b.miss && b.side === me.team && t < b.t1 + 430 && t > mind(b).see && mine(b)).sort((a, b) => a.t1 - b.t1), b = l[0];
     let gx = 0, gy = -8.2; if (!G.boss && G.on[me.team].length > 1) { const o = s.ps.get(G.on[me.team].find((i) => i !== s.me)); gx = o && o.x * S > 0 ? -2.5 : 2.5; } else if (G.boss) { gx = G.on[0].length > 1 ? (G.on[0].indexOf(s.me) / (G.on[0].length - 1) - 0.5) * 6 : 0; gy = -7; }
     if (b) {
-      let m = this.minds.get(b.id); if (!m) this.minds.set(b.id, m = { at: b.t1 + gs() * lerp(150, 62, k) + lerp(25, 0, k), no: r() < lerp(0.13, 0.012, k) + (b.curve ? lerp(0.05, 0.004, k) : 0) + (b.fakes ? lerp(0.1, 0.015, k) : 0) + (b.t1 - b.t0 < 1000 ? lerp(0.08, 0.01, k) : 0), ex: gs() * lerp(0.6, 0.2, k), ey: gs() * lerp(0.6, 0.2, k), r: r(), u: r() });
-      gx = (b.to[0] + m.ex) * S; gy = (b.to[1] + m.ey) * S;
-      if (!m.done && !m.no && t >= m.at) { m.done = 1; let ax = 0, ay = 0; if (G.boss) ax = m.u < lerp(0.3, 0.9, k) ? (G.boss.x > 0 ? -1 : 1) : m.r * 2 - 1; else { const f = G.on[1 - me.team].map((i) => s.ps.get(i)).filter(Boolean), sp = [-1, 0, 1].sort((p, q) => Math.min(...f.map((o) => Math.abs(o.x * S - q * 4))) - Math.min(...f.map((o) => Math.abs(o.x * S - p * 4)))); ax = m.u < lerp(0.3, 0.85, k) ? sp[0] : sp[Math.floor(m.r * 3)]; if (m.r > 0.9) ay = -1; }
-        this.aim = [ax, ay]; const big = b.only, sk = me.g >= 1 && !big && r() < lerp(0.35, 0.8, k); g.push(sk ? 'skill' : m.r < 0.1 && !G.boss ? 'high' : 'hit'); return { x: ax, y: ay }; }
-    }
-    const dx = gx - me.x * S, dy = gy - me.y * S, d = Math.hypot(dx, dy); return d < 0.35 ? { x: 0, y: 0 } : { x: dx / d, y: dy / d };
+      const m = mind(b); gx = (b.to[0] + m.ex) * S; gy = (b.to[1] + m.ey) * S;
+      if (!m.done && !m.no && t >= m.at) { m.done = 1; this.idle = t + K.idle; let ax = 0, ay = 0; if (G.boss) ax = m.u < K.aim ? (G.boss.x > 0 ? -1 : 1) : m.r * 2 - 1; else { const f = G.on[1 - me.team].map((i) => s.ps.get(i)).filter(Boolean), sp = [-1, 0, 1].sort((p, q) => Math.min(...f.map((o) => Math.abs(o.x * S - q * 4))) - Math.min(...f.map((o) => Math.abs(o.x * S - p * 4)))); ax = m.u < K.aim ? sp[0] : sp[Math.floor(m.r * 3)]; if (m.r > 0.9) ay = -1; }
+        this.aim = [ax, ay]; const big = b.only, sk = me.g >= 1 && !big && r() < K.skill; g.push(sk ? 'skill' : m.r < 0.1 && !G.boss ? 'high' : 'hit'); return { x: ax, y: ay }; }
+    } else if (t < (this.idle || 0)) return { x: 0, y: 0 }; // 打った 後、少し 見とれる
+    const dx = gx - me.x * S, dy = gy - me.y * S, d = Math.hypot(dx, dy); return d < (b ? 0.35 : K.lazy) ? { x: 0, y: 0 } : { x: dx / d, y: dy / d };
   }
+  // 腕前: 0〜1 の 数（1 … とても 上手）か、'home' … 家族の ふつうの 人（気づくのが おそい・立つ 所が ずれる・前ぶれを よく 見落とす・技を ためた まま 忘れる）
+  get kind() { return this.kind_ ||= kindOf(this.skill); }
 }
+export const HOME = { late: 520, sd: 130, bias: 30, no: 0.085, curve: 0.05, fakes: 0.09, fast: 0.07, off: 0.75, lost: 0.4, lapse: 0.12, idle: 700, lazy: 1.6, aim: 0.3, skill: 0.22, help: false };
+const kindOf = (k) => (k === 'home' ? HOME : { late: lerp(420, 230, k), sd: lerp(150, 62, k), bias: lerp(25, 0, k), no: lerp(0.13, 0.012, k), curve: lerp(0.05, 0.004, k), fakes: lerp(0.1, 0.015, k), fast: lerp(0.08, 0.01, k), off: lerp(0.6, 0.2, k), lost: 0, lapse: 0, idle: 0, lazy: 0.35, aim: lerp(0.3, 0.88, k), skill: lerp(0.35, 0.8, k), help: k > 0.7 });
 // 通す。opt: { n, mode, star, up, down, jit, skill:[…], jobs:[…], seed, maxMin, stay, on(k, play) }
 export const playTennis = (opt = {}) => withClock(async () => {
   const { n = 2, up = 5, down = 5, jit = 0, skill = 0.5, seed = 1, star = 1, maxMin = 12, on = null, mode = 'vs', stay = false } = opt, rng = mul(seed), { world, bots } = opt.crew || await crew(seed, n), t0 = world.now();
