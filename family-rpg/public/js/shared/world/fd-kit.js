@@ -55,7 +55,7 @@ const SELF = (who) => !who || who === 'self';
 export function kitMenuNo(s, msg) {
   const k = s.char?.[KIT];
   if (!k) return '';
-  const a = msg.action, no = a === 'swapEquip' ? SELF(msg.who) || SELF(msg.from) : a === 'bestEquip' ? SELF(msg.who) || msg.who === 'all' : (a === 'equip' || a === 'unequip' || a === 'shapeShift' || (a === 'favorite' && k.favorites)) && SELF(msg.who);
+  const a = msg.action, no = a === 'swapEquip' ? SELF(msg.who) || SELF(msg.from) : a === 'bestEquip' ? SELF(msg.who) || msg.who === 'all' : (a === 'equip' || a === 'unequip' || a === 'shapeShift' || (a === 'favorite' && k.favorites) || (a === 'lookEquip' && k.bare?.includes(msg.slot))) && SELF(msg.who);
   return no ? `今は、出発の前に選んだ${a === 'favorite' ? '職業' : '装備'}で冒険中。\n（広間へ出ると変えられる）` : '';
 }
 

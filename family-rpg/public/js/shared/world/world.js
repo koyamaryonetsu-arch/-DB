@@ -1020,7 +1020,7 @@ export class GameWorld {
   placeSession(s, mapId, x, y, dir, notify = true, opts = {}) {
     if (s.map !== mapId && screenOld(s, mapId)) return tellScreenOld(this, s); // 古い 画面: 知らない 章の 地図へは うつさない
     // 家族ダンジョンの 部屋へは、その 冒険に 入って いる 人だけ（家族を 追う どの 道から 来ても、広間へ。部屋へは 扉から）
-    if (isFdRunMap(s.map) && !(isFdRunMap(mapId) && fdMayEnter(this, s, mapId))) fdSettle(this, s); // 勝って いて、宝箱が まだの 人へ（leaveFd から 来た 時は、もう 名ぼに ないので 何も しない）
+    if (isFdRunMap(s.map) && !(isFdRunMap(mapId) && fdMayEnter(this, s, mapId))) fdSettle(this, s); // 勝って いて、宝箱が まだの 人へ（leaveFd から 来た 時は、そこで もう わたして いる）
     if (isFdRunMap(mapId) && !fdMayEnter(this, s, mapId)) return s.map === FD_LOBBY ? undefined : leaveFd(this, s);
     // 洞窟に 入った 場所を おぼえる（みちびきの糸。escape.js）
     const prac = !!s.prac;
@@ -1345,7 +1345,7 @@ export class GameWorld {
         if (target.members.length >= PARTY_MAX) return this.send(s, { t: 'toast', text: `パーティーがいっぱいです（${PARTY_MAX}人まで）` });
         // 家族ダンジョンの 部屋に いる 人（本番・練習）は、先に 広間へ（リーダーと 同じ 冒険の 中なら、そのまま 続ける）
         const together = sameRun(this, s, this.sessions.get(target.leader));
-        if (isFdRunMap(s.map) && !together) { fdSettle(this, s); leaveFd(this, s); }
+        if (isFdRunMap(s.map) && !together) leaveFd(this, s);
         // じぶんの パーティーを ぬける
         this.leaveParty(s, true);
         // 自分の 冒険の 場所を おぼえておく（パーティーが おわったら ここへ もどる）

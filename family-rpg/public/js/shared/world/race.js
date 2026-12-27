@@ -49,7 +49,7 @@ const bossRow = (b, now) => b && [r2(b.r.s), r2(b.r.x), r2(b.r.v), r2(b.r.vx), M
 function hello(world, run, s, take = 1) { // take … 走りを サーバーの 続きから（0 … 画面の 走りは そのまま。だれかが 入った 時など）
   const st = run.st, now = world.now(), p = seat(world, run, s), cs = here(st, now).map((q) => q.s.char);
   world.send(s, {
-    t: 'rc', k: 'in', n: now, take, run: run.id, ...(run.prac ? { prac: 1 } : {}), me: p.i, ph: st.ph, seq: st.seq, won: st.won, opt: st.opt, host: st.host, top: Math.max(1, openStar(cs, D())), clr: clearedOf(s.char, D()), best: COURSES.map((c) => bestOf(s.char, D(), c.star)), rides: p.rides, ...(st.ph === 'ride' && kitKnows(s) ? { kit: { job: s.char.job, equip: s.char.equip, pick: run.picks?.get(s.charId) || NO_PICK } } : {}), until: st.until ? st.until - now : 0,
+    t: 'rc', k: 'in', n: now, take, run: run.id, ...(run.prac ? { prac: 1 } : {}), me: p.i, ph: st.ph, seq: st.seq, won: st.won, opt: st.opt, host: st.host, top: Math.max(1, openStar(cs, D())), clr: clearedOf(s.char, D()), best: COURSES.map((c) => bestOf(s.char, D(), c.star)), rides: p.rides, ...(st.ph === 'ride' && kitKnows(s) ? { kit: { job: s.char.job, equip: s.char.equip, lookEquip: s.char.lookEquip, pick: run.picks?.get(s.charId) || NO_PICK } } : {}), until: st.until ? st.until - now : 0,
     who: [...st.ps.values()].filter((q) => q.s || q.r).map(who), long: st.long ? 1 : 0, no: st.no, plan: st.plan, t0: st.t0, res: st.res,
     ...(st.ph === 'race' || st.ph === 'load' ? { p: [...st.ps.values()].filter((q) => q.r).map((q) => row(q, now)), g: r2(p.r?.gauge || 0), ents: st.ents.filter((e) => e.t1 > now), b: bossRow(st.boss, now) } : {}),
   });

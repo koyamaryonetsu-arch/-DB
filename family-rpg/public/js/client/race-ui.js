@@ -98,7 +98,7 @@ export class RaceUi {
     const d = this.seg(), w = el('div', 'who', [...s.ps.values()].filter((o) => !o.cpu).map((o) => `<span class="${o.ok ? 'ok' : ''}" style="--k:${colorOf(o)}">${esc(o.name)}　${o.ok ? '決定' : '選択中'}</span>`).join('')); d.append(w, el('span', 'sp0')); this.bar = el('span', 'mm'); d.append(this.bar); this.back = null; if (s.host === s.me && !my.ok) this.back = this.btn(d, '戻る', () => { this.g.ev(['back']); this.g.send(true); }); if (s.kit && !my.ok) this.btn(d, '職業と装備', () => this.kit()); const b = this.btn(d, my.ok ? '家族を待っています' : 'これで走る', () => this.ok(), 'go'); b.disabled = !!my.ok;
   }
   // 職業と 装備（出発の 前の 窓と 同じ 物。client/fd-kit.js）。s.kit … サーバーが 送る 本物の 職業・装備と、今 選んで いる 物
-  kit() { const g = this.g, k = g.st.kit; g.snd('confirm'); g.game.fdKit.openRace({ base: { ...g.game.me, job: k.job, equip: k.equip }, pick: k.pick, leftMs: () => (g.st?.untilAt || 0) - performance.now(), send: (pick) => { g.ev(['k', pick]); g.send(true); } }); }
+  kit() { const g = this.g, k = g.st.kit; g.snd('confirm'); g.game.fdKit.openRace({ base: { ...g.game.me, job: k.job, equip: k.equip, lookEquip: k.lookEquip }, pick: k.pick, leftMs: () => (g.st?.untilAt || 0) - performance.now(), send: (pick) => { g.ev(['k', pick]); g.send(true); } }); }
   take(id) { const g = this.g, s = g.st; if (s.my.ok) return; if (s.my.ride === id) { this.ok(); return; } s.my.ride = id; this.wantR = { id, at: performance.now() }; g.ev(['r', id]); g.send(true); g.snd('cursor'); this.show(g); }
   ok() { const g = this.g; if (g.st.my.ok) return; g.st.my.ok = 1; g.ev(['ok']); g.send(true); g.snd('confirm'); this.show(g); }
   // スタート前の 札: コースの 名前と 操作（カウントの 前まで 出す）
