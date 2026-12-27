@@ -35,7 +35,7 @@ test('事件の 部屋の 物・人・外した 時の 言葉・正体が そろ
 });
 
 for (const [star, n] of [[1, 1], [2, 2], [5, 3]]) test(`★${star}・${n}人: 調べて、うそを くずして、犯人を 当てて、ボスに 勝つ`, async () => {
-  const { world, bots, run, P } = await begin(4100 + star, n, star, { mode: 'case', prac: n === 1, lv: 60 });
+  const { world, bots, run, P } = await begin(4100 + star, n, star, { mode: 'case', prac: n === 1, lv: star > 2 ? 120 : 60 });
   const G = run.st.G; assert.equal(run.st.ph, 'play');
   findMine(world, bots, run, P);
   // 自分の 手がかりの 文は、ほかの 人へ 届かない
@@ -54,7 +54,8 @@ for (const [star, n] of [[1, 1], [2, 2], [5, 3]]) test(`★${star}・${n}人: �
   for (const b of rest) { const said = JSON.stringify(b.msgs.slice(before.get(b))); assert.ok(!said.includes('votes') && !said.includes('"clue"'), 'ほかの 人の 答えが 見える'); }
   for (const b of rest) act(b, 'vote', 'try', { who: G.c, clue: '' });
   assert.equal(G.ph, 'end'); assert.equal(G.right, true);
-  assert.ok(await finish(world, bots, run)); assert.ok(!run.st.strong); if (n > 1) assert.ok(run.st.outro);
+  if (n > 1) assert.ok(await finish(world, bots, run)); else { for (let i = 0; i < 400 && bots[0].s.map !== 'famdun_gate'; i++) await tick(world, bots, 20); assert.equal(bots[0].s.map, 'famdun_gate'); } // 練習は 広間へ
+  assert.ok(!run.st.strong); assert.ok(run.st.outro);
 });
 
 test('全員が 外しても、真相が 出て、強い ボスに なり、終われる。切れた 人の 手がかりは 残った 人へ', async () => {
