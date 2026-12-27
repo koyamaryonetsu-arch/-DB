@@ -14,7 +14,7 @@ import { crew, dress, tick, walk } from './famdun-play.js';
 import { Bot } from './helpers.js';
 import { playRace, withClock, cutLine } from './race-play.js';
 
-const race = fdOf('race'), side = fdOf('side'), R = LOBBY_ROOM, X = 13;
+const race = fdOf('race'), side = fdOf('side'), R = LOBBY_ROOM, X = 11;
 const withReady = async (v, fn) => { const old = race.ready; race.ready = v; try { return await fn(); } finally { race.ready = old; } };
 const LOGIN = ['tm_spread', 'monster_bond'];
 const story = (c) => JSON.stringify([c.objective, Object.keys(c.flags).filter((k) => c.flags[k] && !LOGIN.includes(k)), c.chests, c.equip, c.guests, c.partyKeys, c.wagonKeys, c.companions, c.level, c.exp, c.job, c.respawn, c.visited, c.items]);

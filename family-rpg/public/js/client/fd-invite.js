@@ -11,14 +11,14 @@ const WAIT = 120000, OPEN = 180000;
 export async function fdInvite(game, m, wait, confirmBox, now = () => performance.now()) {
   if (game.fdAsk) { game.fdNext = m; return; }
   let until = now() + WAIT;
-  const quiet = () => game.state === 'field' && !game.battle && !game.busy && !game.menuOpen && !game.script?.running && !game.race?.live && !document.body.classList.contains('talking');
+  const quiet = () => game.state === 'field' && !game.battle && !game.busy && !game.menuOpen && !game.script?.running && !game.race?.live && !game.tennis?.live && !document.body.classList.contains('talking');
   // 待って いる 間に 来た 鐘: 同じ 人なら そのまま・ちがう 人なら（前の 鐘は もう 切れて いる）入れかえる
   const swap = () => { const n = game.fdNext; game.fdNext = null; if (!n || n.sid === m.sid) return false; m = n; until = now() + WAIT; return true; };
   const reply = (action) => game.net.send({ t: 'party', action, fd: m.sid });
   game.fdAsk = true; game.fdNext = null;
   try {
     while ((swap() || now() < until) && game.field?.mapId !== FD_LOBBY) {
-      if (game.race?.live) until = Math.max(until, now() + 20000); // 練習の レース中に 呼ばれた: 終わって から 出す
+      if (game.race?.live || game.tennis?.live) until = Math.max(until, now() + 20000); // 練習の レース中に 呼ばれた: 終わって から 出す
       if (!quiet() || game.input.busy) { await wait(200); continue; }
       await wait(300); // 話の 終わりと 次の 話の 間で 出さない
       if (!quiet() || game.input.busy) continue;

@@ -11,6 +11,13 @@ import { PART5_C16A_OPEN } from '../maps/c16a-flags.js';
 import { PART5_C17A_OPEN } from '../maps/c17a-flags.js';
 
 export const NEWS = [
+  // 家族ダンジョンの 4つ目の 扉（data/tennis.js）
+  ...(FAMILY_DUNGEON_OPEN && fdOf('tennis').ready ? [{
+      id: 'fd-tennis',
+      date: '2026-12-27',
+      title: '4つ目の扉は、テニス',
+      text: 'わいわいの門に「打ち返せ！大陸テニス」の扉ができました。1つ目の扉の★をクリアすると開きます。\n家族で打ち合う「対戦」と、全員で挑む「ボス」。コートは5つです。\n球の印へ走り、輪が重なる時に打つと強い球。職業の技も使えます。\nレベルと装備は関係ありません。',
+  }] : []),
   // 竜のとりで: ボスの 体力・技の ゲージ・絆技（data/famact-skills.js の BOND）
   ...(FAMILY_DUNGEON_OPEN && fdOf('side').ready ? [{
       id: 'fd-side-bond',
