@@ -21,7 +21,7 @@ globalThis.document = { createElement: () => new Cv() };
 
 const { makeView, drawCourt, drawNet, drawMark, COURTS } = await import('../public/js/client/render/tennis-court.js');
 const { drawBoss, BOSSES, warmBoss } = await import('../public/js/client/render/tennis-boss.js');
-const { drawBall, drawRacket, drawFx, FX_MS, BALLS, RACKETS } = await import('../public/js/client/render/tennis-fx.js');
+const { drawBall, drawRacket, drawFx, FX_MS, BALLS, RACKETS, TennisMen } = await import('../public/js/client/render/tennis-fx.js');
 const { FORMS, JOB_SIGNS } = await import('../public/js/shared/data/job-signs.js');
 
 const SCREENS = [[390, 844, { top: 60, bottom: 190 }], [844, 390, { top: 40, bottom: 10, left: 130, right: 150 }], [320, 568, { top: 50, bottom: 170 }], [1280, 800, { top: 60, bottom: 40 }]];
@@ -60,4 +60,11 @@ test('球・ラケット・当たり・10の 技の 形', () => {
   }
   assert.equal(Object.keys(FORMS).length, 10);
   const seen = new Set(); for (const q of Object.values(JOB_SIGNS)) { const id = `${q.form}|${q.skin}|${q.hue}`; if (seen.has(id)) continue; seen.add(id); for (const u of [0, 0.2, 0.5, 0.9]) drawFx(pen(), views[0], { k: 'skill', ...q, x: -2, y: -8, tx: 1, ty: 9, t0: 0, t: FX_MS.skill * u }); }
+});
+test('人: 全部の 動きと 向き（絵が まだ 無い 間も・できた 後も）', () => {
+  globalThis.ImageData ||= class { constructor(d, w, h) { this.data = d; this.width = w; this.height = h; } };
+  const heroes = { extra: [], later: [] }, men = new TennisMen(heroes), O = [{ i: 0, look: { body: 0, style: 'spiky', hcol: 'brown', tone: 'light', face: 'brave', color: 0 }, job: 'warrior' }, { i: 1, look: { body: 1, style: 'long', hcol: 'blonde', tone: 'deep', face: 'smile', color: 2 }, job: 'archmage' }];
+  const all = () => { for (const V of views) for (const o of O) for (const dir of ['up', 'down', 'left', 'right']) for (const act of ['idle', 'run', 'swing', 'high', 'dive', 'joy', 'sad']) for (const u of [0, 0.13, 0.25, 0.5, 0.9, 1]) men.draw(pen(), V, o, { x: 1, y: dir === 'down' ? 8 : -8, dir, act, u, t: 333 * u, hue: 'red' }); };
+  assert.equal(men.warm(O), false); for (const j of heroes.extra) assert.match(j.hero.ek, /^chalk,[^,]*,,/, 'ラケットの ために、武器と 盾は 持たない'); all();
+  const paint = (l) => { while (l.length) l.shift().done({ w: 80, h: 100, res: 4, ax: 10, ay: 22, rgba: new Uint8ClampedArray(80 * 100 * 4).fill(200) }); }; paint(heroes.extra); assert.equal(men.warm(O), true); assert.ok(heroes.later.length, '残りは 後まわし'); paint(heroes.later); all(); men.close();
 });

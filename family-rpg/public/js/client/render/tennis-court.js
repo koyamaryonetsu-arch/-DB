@@ -6,11 +6,11 @@ import { LOOK, TORCH, paintBase, crowd, cloud } from './tennis-scene.js';
 export const COURTS = [null, { id: 'grass', name: '草原の村のコート' }, { id: 'shore', name: '夕なぎの浜辺' }, { id: 'ruin', name: '月夜の遺跡' }, { id: 'ice', name: '白い峰の氷の庭' }, { id: 'sky', name: '雲海の闘技場' }];
 export const NET_H = 0.9;
 
-// 手前の 後ろ上から 奥を 見る 目（遠くが 小さい）。safe … 点数・ボタンに かくれる ふち（px）
-export function makeView(w, h, { portrait = h > w, safe = {} } = {}) {
+// 手前の 後ろ上から 奥を 見る 目（遠くが 小さい）。safe … 点数・ボタンに かくれる ふち（px）・boss … ボス戦（奥の 上を 広く あける）
+export function makeView(w, h, { portrait = h > w, safe = {}, boss = false } = {}) {
   const S = { top: 0, bottom: 0, left: 0, right: 0, ...safe }, aw = w - S.left - S.right, ah = h - S.top - S.bottom;
   const Y0 = -11.6, Y1 = 11, ratio = portrait ? 0.6 : 0.56; // 奥の 線が 手前の 何ばいか
-  const yN = h - S.bottom - Math.max(6, ah * 0.015), yF = S.top + ah * (portrait ? 0.24 : 0.3); // 手前・奥の 線の 画面の 高さ（上は ボスと 空）
+  const yN = h - S.bottom - Math.max(6, ah * 0.015), yF = S.top + ah * (portrait ? (boss ? 0.27 : 0.2) : boss ? 0.4 : 0.26); // 手前・奥の 線の 画面の 高さ（上は ボスと 空）
   const len = Y1 - Y0, half = portrait ? 5.5 : 5.9;
   const at = (th, wide) => { const c = Math.cos(th), s = Math.sin(th), a = len * c * ratio / (1 - ratio), F = (wide / 2 / half) * a; return { c, s, a, F, dy: F * ((len * s) / (a + len * c)) }; }; // 手前の 線から 奥の 線までの 高さ（まん中の 目で）
   let wide = aw * (portrait ? 0.985 : 0.8), lo = 0.12, hi = 1.45;
@@ -139,7 +139,8 @@ export function drawMark(ctx, V, { x, y, u = 0, mine = false, just = false, t = 
 // ───── ★を 選ぶ 札の 絵（1まいの canvas。mode 'vs' … 対戦・'boss' … ボス）─────
 let bossPaint = null; export const useBoss = (f) => { bossPaint = f; }; // tennis-boss.js が わたす（たがいに 読みこまない ため）
 export function pickArt(star, w = 240, h = 170, mode = 'vs', d = 2) {
-  const c = mk(w * d, h * d), x = c.getContext('2d'); x.setTransform(d, 0, 0, d, 0, 0); const V = makeView(w, h * (mode === 'boss' ? 1.25 : 1.1), { portrait: false, safe: { top: 0 } });
-  x.save(); drawCourt(x, V, { star, t: 1800 }); if (mode === 'boss' && bossPaint) bossPaint(x, V, { star, x: 0, y: 11, t: 700, pose: 'idle', big: 1.25 }); drawNet(x, V, { star, t: 0 }); x.restore();
+  const c = mk(w * d, h * d), x = c.getContext('2d'); x.setTransform(d, 0, 0, d, 0, 0); const V = makeView(w, h * (mode === 'boss' ? 1.25 : 1.1), { portrait: false, boss: mode === 'boss' });
+  x.save(); if (mode === 'boss') { const [X, Y] = V.pt(0, 11), z = 1.65; x.translate(w * 0.53, h * 0.93); x.scale(z, z); x.translate(-X, -Y); } // ボスは 大きく
+  drawCourt(x, V, { star, t: 1800 }); if (mode === 'boss' && bossPaint) bossPaint(x, V, { star, x: 0, y: 11, t: 700, pose: 'idle' }); drawNet(x, V, { star, t: 0 }); x.restore();
   x.fillStyle = ver(x, 0, h, 'rgba(10,6,30,0)', [0.6, 'rgba(10,6,30,0)'], [1, 'rgba(10,6,30,.55)']); x.fillRect(0, 0, w, h); return c;
 }
