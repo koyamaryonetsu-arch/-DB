@@ -11,6 +11,13 @@ import { PART5_C16A_OPEN } from '../maps/c16a-flags.js';
 import { PART5_C17A_OPEN } from '../maps/c17a-flags.js';
 
 export const NEWS = [
+  // 謎解きの扉（world/mystery.js）
+  ...(FAMILY_DUNGEON_OPEN && fdOf('escape').ready ? [{
+      id: 'fd-mystery',
+      date: '2026-12-28',
+      title: '謎解きの扉が開いた',
+      text: '家族ダンジョンに、脱出ゲームと名探偵の扉が増えました。\n調べて分かった事は、自分の画面にだけ出ます。チャットで伝え合って解こう。\n最後はボス戦です。1人でも、練習なら遊べます。',
+  }] : []),
   // 家族ダンジョンの 宝箱は 1人ずつ 別の くじ（world/fd-loot.js）
   ...(FAMILY_DUNGEON_OPEN ? [{
       id: 'fd-loot',
