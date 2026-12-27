@@ -153,11 +153,11 @@ export const FD_ROOM = {
 const DAY_ROOMS = Object.values(FD_ROOM);
 Object.assign(FD_ROOM, NIGHT_ROOM, STORM_ROOM);
 export const HALL_ROOM = { x: 8, y: 9, rows: PRIZE, start: [7.5, 8.6], row: [7.5, 5.6], chest: [7.5, 3.6], props: [p('flags', 4, 0.3), p('star', 7.5, 0.35), p('flags', 11, 0.3), p('balloon_r', 1, 0.3), p('balloon_y', 14, 0.3), p('arch', 7.5, 10.95, 0.55)] };
-const DOOR_X = [3.5, 7.5, 11.5, 15.5].slice(0, FD_DOORS);
+const DOOR_X = [5.5, 9.5, 13.5, 1.5].slice(0, FD_DOORS); // 前からの 3つは 同じ 場所の まま（前の 画面でも、見えて いる 扉に 入る）。謎解きは 左の はし
 // 広間: door … 扉（絵は 見る 人の ★で かわる）・need … その 数の ★から いる 豆たち（client/qv-scene-view.js）
 export const LOBBY_ROOM = { x: 9, y: 16, rows: LOBBY, start: [9.5, 8.6], props: [
   ...DOOR_X.map((x, i) => ({ s: '', x, y: 0.98, k: 1, door: i })),
-  p('balloon_r', 1.7, 0.7, 0.6), p('balloon_y', 17.3, 0.7, 0.6), p('mill', 2.9, 0.75, 0.55), p('mill', 16.1, 0.75, 0.55), p('bell', 3.5, 6.9, 0.65), p('arch', 9.5, 10.95, 0.55),
+  p('balloon_r', 3.5, 0.7, 0.6), p('balloon_y', 15.5, 0.7, 0.6), p('mill', 16.6, 0.75, 0.55), p('bell', 3.5, 6.9, 0.65), p('arch', 9.5, 10.95, 0.55),
   ...[[13.4, 5.2], [16.4, 6.6], [12.6, 7.9], [15.2, 8.3], [16.6, 4.2], [13.6, 9.2]].map(([x, y], i) => ({ s: `mon:fd_mame${i % 2 ? 2 : ''}`, x, y, k: 0.8, need: i + 1, hop: 0.3 + i * 0.17 })) ] };
 for (const r of [...Object.values(FD_ROOM), HALL_ROOM, LOBBY_ROOM]) { r.w = r.rows[0].length; r.h = r.rows.length; }
 export const FD_GATE = { x: SD_DOOR.x + 5, y: SD_DOOR.y }; // ルミナの町の 南門の 外（秘密のダンジョンの 右どなり。2つの 入口が 同じ 画面に ならぶ）
