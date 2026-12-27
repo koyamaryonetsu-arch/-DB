@@ -194,7 +194,7 @@ test('第85回 A の 職業: 能力の 合計（設計の 7.3・8.4・9.7）・�
   assert.equal(JOBS.doramata.passive.gold, 1.2);
   assert.ok(!JOBS.lina.passive && !JOBS.tabi_madoshi.passive);
   const battles = readFileSync(new URL('../public/js/shared/world/battles.js', import.meta.url), 'utf8');
-  assert.match(battles, /Math\.max\(1, \.\.\.Object\.values\(ctx\.actorMap\)\.map\(\(w\) => JOBS\[w\?\.char\?\.job\]\?\.passive\?\.gold/);
+  assert.match(battles, /Math\.max\(1, \.\.\.Object\.values\(ctx\.actorMap\)\.map\(\(w\) => JOBS\[worn\(w\?\.char\)\?\.job\]\?\.passive\?\.gold/);
 });
 
 // ───────────── 技 ─────────────
