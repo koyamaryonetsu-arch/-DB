@@ -128,7 +128,7 @@ function hint(M, id, lv) {
   const said = G.said[id] || {}, b = found(G, id).flatMap((cid) => breaks(G, cid).map((who) => [clueOf(G, cid), who])).find(([, who]) => !said[who]);
   if (b) return { title: t, lines: [lv < 2 ? '話と合わない記録を、持っているようだ。本人に見せてみよう。' : `「${b[0].title}」を、${personOf(G, b[1]).name}に見せてみよう。`] };
   if (lv < 2) return { title: t, lines: ['自分の手がかりは、もう全部見つけた。', M.ids().length > 1 ? 'みんなと伝え合って、事件の時刻に居場所の分からない人を探そう。' : '事件の時刻に、居場所の分からない人を探そう。'] };
-  if (lv < 3) return { title: t, lines: [`事件が起きたのは、${slots(G)[G.t]}。`, G.swap ? '見られていたのは、仮面だけ。中の人が、同じとはかぎらない。' : 'その時の居場所を、1人ずつ確かめよう。'] };
+  if (lv < 3) return { title: t, lines: [`事件が起きたのは、${slots(G)[G.t]}。`, G.swap ? '見られていたのは、仮面だけ。中の人が、同じとは限らない。' : 'その時の居場所を、1人ずつ確かめよう。'] };
   const other = C.people.filter((p) => p.id !== G.c && G.role[p.id] !== 'plain')[0] || C.people.find((p) => p.id !== G.c), two = C.people.filter((p) => p.id === G.c || p === other);
   return { title: t, lines: [lv < 4 ? '現場に残った決め手が、だれの物、だれの事か。2つをつなげてみよう。' : `疑いが残るのは、${two.map((p) => p.name).join('か')}だ。`] };
 }
@@ -141,7 +141,7 @@ MY_MODES.case = {
   },
   seats(M, ids) {
     const G = M.G, moved = new Set(moveClues(G, ids).map(([, to]) => to));
-    for (const id of ids) { if (G.begun) baseNotes(M, id); if (moved.has(id)) M.tell(id, '新しく気づける物が、ふえたようだ'); }
+    for (const id of ids) { if (G.begun) baseNotes(M, id); if (moved.has(id)) M.tell(id, '新しく気づける物が、増えたようだ'); }
     if (OK.includes(G.ph)) check(M);
   },
   spots(M) {
