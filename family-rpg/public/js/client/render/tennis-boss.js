@@ -3,12 +3,12 @@
 //     打つ 前（u 0→1 で ためて、1で 打つ 所）: 'wind' ふつう・'high' 高い 球・'curve' 曲がる 球・'split' 分身の 球・'big' 大技
 //     'hit' … ふりぬき（u 0→1。from: 'high' などを わたすと、その ためから つながる）
 //   部品の かき方は tennis-boss-a.js（★1〜3）・tennis-boss-b.js（★4・5）。部品の ざひょうは、足もとの まん中が (0, 0)・上が マイナス
-import { TAU, INK, sin, cos, cl, mix, ease, out, rnd, mk, dprOf, glow, ell, hexA, starPath, store, rad } from './tennis-kit.js';
+import { TAU, INK, sin, cos, cl, mix, ease, out, dprOf, ell, hexA, starPath, store, rad } from './tennis-kit.js';
 import { useBoss } from './tennis-court.js';
 import { HORN, CRAB, MASK } from './tennis-boss-a.js';
 import { TUSK, LION } from './tennis-boss-b.js';
 
-export const BOSSES = [null, { id: 'horn', name: '岩角のドルガン' }, { id: 'crab', name: '鬼甲羅のガザン' }, { id: 'mask', name: '月影のネムラ' }, { id: 'tusk', name: '氷牙のグラモス' }, { id: 'lion', name: '天輪のレグナード' }];
+export const BOSSES = [null, { id: 'horn', name: '岩角のドルガン' }, { id: 'crab', name: '鬼甲羅のガザン' }, { id: 'mask', name: '夢幻のネムラ' }, { id: 'tusk', name: '氷牙のグラモス' }, { id: 'lion', name: '天輪のソルヴァン' }];
 export const BOSS_TALL = 8; // 高さ（マス）の めやす
 const RIG = [null, HORN, CRAB, MASK, TUSK, LION], TALL = 560; // 部品の 絵の 高さ（ドット）
 // 次の 球の 色（ラケットの 光。見分けの 合図）
@@ -54,11 +54,11 @@ export function poseOf(pose, u, t, face, from) {
 }
 
 // ───── 部品を おく どうぐ ─────
-const kept = store(150); let tint = null;
+const kept = store(150);
 const EYES = ['n', 'glare', 'roar', 'hurt', 'dizzy', 'shut'];
 // 部品の 名前の 後ろの '@' は 顔（EYES）で かわる
 const partKey = (B, n, s) => `${B.id}|${n}|${s}`;
-function sprite(B, name, s) { const [n, e] = name.split('@'), P = B.parts[n], [x0, y0, x1, y1] = P.box; return kept(partKey(B, name, s), (x1 - x0) * s, (y1 - y0) * s, (x) => { x.setTransform(s, 0, 0, s, -x0 * s, -y0 * s); P.draw(x, e || 'n'); }); }
+function sprite(B, name, s) {  const [n, e] = name.split('@'), P = B.parts[n], [x0, y0, x1, y1] = P.box; return kept(partKey(B, name, s), (x1 - x0) * s, (y1 - y0) * s, (x) => { x.setTransform(s, 0, 0, s, -x0 * s, -y0 * s); P.draw(x, e || 'n'); }); }
 const levels = [0.3, 0.45, 0.65, 0.9, 1.2];
 const level = (need) => levels.find((l) => l >= need * 0.92) || levels.at(-1);
 class Hand {
@@ -77,20 +77,23 @@ class Hand {
 }
 const lamp = (c) => kept(`lamp${c}`, 128, 128, (x) => { x.fillStyle = rad(x, 64, 64, 64, [0, 'rgba(255,255,255,.95)'], [0.22, hexA(c, 0.8)], [0.6, hexA(c, 0.28)], [1, hexA(c, 0)]); x.fillRect(0, 0, 128, 128); });
 
-// 部品を 先に 作る（1回で 数こ。できたら true）
-export function warmBoss(star, need = 0.45, ms = 7) {
-  const B = RIG[star]; if (!B) return true; const s = level(need), t0 = globalThis.performance ? performance.now() : 0;
-  for (const n in B.parts) for (const e of B.parts[n].face ? EYES : ['']) { const name = e ? `${n}@${e}` : n; if (kept.has(partKey(B, name, s))) continue; sprite(B, name, s); if (globalThis.performance && performance.now() - t0 > ms) return false; }
-  return true;
+// 部品を 先に 作る（1回で 数こ。できたら true）。need … 細かさ（bossNeed）。走る 間に 画面の 大きさが 変わっても、少しずつ 作り直す
+const ready = new Map(); // ★ → できて いる 細かさ
+export function warmBoss(star, need = 0.5, ms = 7) {
+  const B = RIG[star]; if (!B) return true; const s = level(need), now = () => (globalThis.performance ? performance.now() : 0), t0 = now();
+  for (const n in B.parts) for (const e of B.parts[n].face ? EYES : ['']) { const name = e ? `${n}@${e}` : n; if (kept.has(partKey(B, name, s))) continue; sprite(B, name, s); if (now() - t0 > ms) return false; }
+  ready.set(star, s); return true;
 }
-// ★と 見え方に 合う 細かさ（warmBoss の 2つ目に わたす）
-export const bossNeed = (V, d = 1, y = 12) => (V.pt(0, y)[2] * BOSS_TALL * d) / TALL;
+const TOP = 640; // ラケットを 上げた 時の 高さ（ドット）。画面の 上に 入る 大きさに する
+const zoomOf = (V, B, Y, k, big) => { const z = (k * BOSS_TALL * big * (B.k || 1)) / TALL; return Math.max(z * 0.45, Math.min(z, (Y - 2) / TOP)); };
+// ★と 見え方に 合う 細かさ（warmBoss の 2つ目に わたす）。d … canvas の 1px が 何ドットか
+export const bossNeed = (V, star = 1, d = 1, y = 12) => { const [, Y, k] = V.pt(0, y); return zoomOf(V, RIG[star], Y, k, 1) * d; };
 
 export function drawBoss(ctx, V, { star = 1, x = 0, y = 12, t = 0, pose = 'idle', u = 0, face = 0, hp = 1, from, big = 1 } = {}) {
-  star = cl(Math.round(star), 1, 5); const B = RIG[star], [X, Y, k] = V.pt(x, y), z = (k * BOSS_TALL * big * (B.k || 1)) / TALL, s = level(z * dprOf(ctx)), q = poseOf(pose, u, t, Math.sign(face), from); q.hp = hp;
+  star = cl(Math.round(star), 1, 5); const B = RIG[star], [X, Y, k] = V.pt(x, y), z = zoomOf(V, B, Y, k, big), need = z * dprOf(ctx), q = poseOf(pose, u, t, Math.sign(face), from); q.hp = hp; let s = level(need); const r0 = ready.get(star); if (r0 && r0 !== s && !warmBoss(star, need, 3)) s = r0;
   // かげ
   ctx.save(); ctx.fillStyle = 'rgba(12,6,30,.38)'; ell(ctx, X, Y, (B.wide || 190) * z, (B.wide || 190) * z * Math.max(0.16, V.tilt * 0.3), 'rgba(12,6,30,.38)');
-  ctx.translate(X, Y); ctx.scale(z, z); const flip = TELL[pose] || pose === 'hit' ? (face < 0 ? 1 : -1) : -1; void tint; // ラケットの 手: ふだんは 画面の 左
+  ctx.translate(X, Y); ctx.scale(z, z); const flip = TELL[pose] || pose === 'hit' ? (face < 0 ? 1 : -1) : -1; // ラケットの 手: ふだんは 画面の 左
   const one = (dx, al) => { ctx.save(); if (al < 1) ctx.globalAlpha *= al; ctx.translate(dx, -q.rise); ctx.scale(1 / Math.sqrt(q.sq), q.sq); const d = new Hand(ctx, B, s, q, t); if (flip > 0) ctx.scale(-1, 1); B.rig(d, q, t); ctx.restore(); };
   if (q.tell === TELL.split && pose !== 'hit') for (const e of [-1, 1]) one(e * 150 * ease(u) + sin(t / 90 + e) * 4, 0.34 * ease(u)); // 分身
   one(0, 1);
@@ -103,12 +106,12 @@ export function drawBoss(ctx, V, { star = 1, x = 0, y = 12, t = 0, pose = 'idle'
 }
 // 大技の 玉: 頭の 上で ふくらむ
 function orb(x, u, t, B) {
-  const Y = (B.topY || -520) - 70, r = 20 + ease(u) * 92, R = r * 2.4; x.save(); x.globalCompositeOperation = 'lighter'; x.drawImage(lamp(B.orb || '#ffd84a'), -R, Y - R, R * 2, R * 2); x.globalCompositeOperation = 'source-over'; ell(x, 0, Y, r * 1.1, r * 1.1, rad(x, 0, Y, r * 1.1, [0, '#ffffff'], [0.45, '#fffbe0'], [0.75, B.orb || '#ffd84a'], [1, hexA(B.orb || '#ffd84a', 0.2)]));
+  const Y = Math.max((B.topY || -520) - 70, -TOP + 50), r = 20 + ease(u) * 92, R = r * 2.4; x.save(); x.globalCompositeOperation = 'lighter'; x.drawImage(lamp(B.orb || '#ffd84a'), -R, Y - R, R * 2, R * 2); x.globalCompositeOperation = 'source-over'; ell(x, 0, Y, r * 1.1, r * 1.1, rad(x, 0, Y, r * 1.1, [0, '#ffffff'], [0.45, '#fffbe0'], [0.75, B.orb || '#ffd84a'], [1, hexA(B.orb || '#ffd84a', 0.2)]));
   x.lineCap = 'round'; for (let i = 0; i < 8; i++) { const q = (t / 500 + i / 8) % 1, a = i * 2.4 + t / 900, d = r * (3.2 - q * 2.2); x.globalAlpha = q; x.strokeStyle = '#fff6d0'; x.lineWidth = 7; x.beginPath(); x.moveTo(cos(a) * d, Y + sin(a) * d); x.lineTo(cos(a) * (d + 34), Y + sin(a) * (d + 34)); x.stroke(); } x.restore();
 }
 // ふった あとの 光の おび: ラケットが 通った 所（少し 前からの ポーズを たどる）
-function arc(x, { f, u }, c, B, flip, t, q0) {
-  const L = [], M = [], n = 9, a = cl((0.62 - u) / 0.3); if (a <= 0) return; for (let i = 0; i <= n; i++) { const w = u - 0.2 * (1 - i / n); if (w < 0) continue; const q = poseOf('hit', w, t, 0, f), g = (q.R[2] * Math.PI) / 180, [X, Y] = B.grip(q.R); L.push([X + cos(g) * 262, Y + sin(g) * 262]); M.push([X + cos(g) * mix(250, 120, i / n), Y + sin(g) * mix(250, 120, i / n)]); } if (L.length < 3) return; void q0;
+function arc(x, { f, u }, c, B, flip, t) {
+  const L = [], M = [], n = 9, a = cl((0.62 - u) / 0.3); if (a <= 0) return; for (let i = 0; i <= n; i++) { const w = u - 0.2 * (1 - i / n); if (w < 0) continue; const q = poseOf('hit', w, t, 0, f), g = (q.R[2] * Math.PI) / 180, [X, Y] = B.grip(q.R); L.push([X + cos(g) * 262, Y + sin(g) * 262]); M.push([X + cos(g) * mix(250, 120, i / n), Y + sin(g) * mix(250, 120, i / n)]); } if (L.length < 3) return;
   x.save(); if (flip < 0) x.scale(-1, 1); x.globalAlpha = a; for (const [k, col] of [[1, hexA(c, 0.5)], [0.6, hexA(c, 0.85)], [0.26, '#ffffff']]) { x.beginPath(); for (const p of L) x.lineTo(p[0], p[1]); for (let i = L.length - 1; i >= 0; i--) x.lineTo(mix(L[i][0], M[i][0], k), mix(L[i][1], M[i][1], k)); x.closePath(); x.fillStyle = col; x.fill(); } x.restore();
 }
 // 次の 球の 印（色だけで なく 形でも 分かる）: ラケットの まわりに 出る
@@ -120,4 +123,3 @@ function sign(x, X, Y, tell, u, t) {
   x.restore();
 }
 useBoss(drawBoss);
-void glow; void mk; void rnd;

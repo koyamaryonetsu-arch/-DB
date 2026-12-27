@@ -1,4 +1,4 @@
-// テニスの ボスの 部品: ★4 氷牙のグラモス・★5 天輪のレグナード（組み立ては tennis-boss.js）
+// テニスの ボスの 部品: ★4 氷牙のグラモス・★5 天輪のソルヴァン（組み立ては tennis-boss.js）
 import { TAU, INK, sin, cos, mix, rnd, lin, ver, rad, glow, form, furry, mass, horn, crack, tube, ell, line, poly, hexA } from './tennis-kit.js';
 import { eye, tooth, racketArm } from './tennis-boss-a.js';
 
@@ -49,7 +49,7 @@ export const TUSK = {
   },
 };
 
-// ═════ ★5 天輪のレグナード（金の よろいと 4まいの つばさの 獅子の 王。背中に 日の 輪。太陽の ラケット）═════
+// ═════ ★5 天輪のソルヴァン（金の よろいと 4まいの つばさの 獅子の 王。背中に 日の 輪。太陽の ラケット）═════
 const GOLD = ['#fff8d0', '#f0bc42', '#8a5418'], IV = ['#ffffff', '#dcd6ea', '#7d7698'], BLUE = ['#4a72d8', '#23368e', '#0f1648'], G5 = 'rgba(255,240,190,.9)', PELT = ['#ffd890', '#d8924a', '#7a4226'];
 const gem = (x, X, Y, r) => { mass(x, form([[X, Y - r * 1.3, 1], [X + r, Y, 1], [X, Y + r * 1.3, 1], [X - r, Y, 1]]), ver(x, Y - r, Y + r, '#d8fbff', '#3ac8ff', '#1258b0'), { sh: 3, lw: 4 }); ell(x, X - r * 0.25, Y - r * 0.4, r * 0.22, r * 0.3, '#ffffff'); };
 export const LION = {

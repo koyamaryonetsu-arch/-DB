@@ -1,4 +1,4 @@
-// テニスの ボスの 部品: ★1 岩角のドルガン・★2 鬼甲羅のガザン・★3 月影のネムラ（組み立ては tennis-boss.js）
+// テニスの ボスの 部品: ★1 岩角のドルガン・★2 鬼甲羅のガザン・★3 夢幻のネムラ（組み立ては tennis-boss.js）
 import { TAU, INK, sin, cos, cl, mix, rnd, lin, ver, rad, glow, form, furry, mass, horn, crack, tube, ell, line, poly, hexA, mixC } from './tennis-kit.js';
 
 const two = (l) => [...l, ...l.slice().reverse().filter(([a]) => a).map(([a, c, q]) => [-a, c, q])]; // 右半分の 点 → 左右 同じ 形
@@ -113,7 +113,7 @@ export const CRAB = {
   },
 };
 
-// ═════ ★3 月影のネムラ（夜の 衣と 月の 面。体は なく、大きな 手が うく。三日月の ラケット）═════
+// ═════ ★3 夢幻のネムラ（夜の 衣と 月の 面。体は なく、大きな 手が うく。三日月の ラケット）═════
 const CL = ['#6a5ab8', '#352a72', '#130c34'], G3 = 'rgba(190,170,255,.8)', BONE = ['#ffffff', '#d4cbe6', '#7c7098'];
 export const MASK = {
   id: 'mask', grip: (r) => [96 + r[0] * 198, -318 + r[1] * 198], k: 1.08, wide: 150, topY: -560, arcY: -290, orb: '#b48aff',
