@@ -32,8 +32,9 @@ const CSS = `
 .fdz .fz-t { min-width: 0; line-height: 1.35; }
 .fdz .fz-t b { font-size: 1.1em; }
 .fdz .fz-k { font-size: 0.8em; color: #c8d4f0; }
+@media (orientation: landscape) and (min-width: 760px) { .fdz.many { width: min(calc(100% - 20px), 800px); } .fdz.many .fz-list { display: grid; grid-template-columns: 1fr 1fr; } }
 @media ${LOW} {
-  .fdz { padding: 0.35em 0.7em 0.4em; width: min(calc(100% - 20px), 620px); }
+  .fdz, .fdz.many { padding: 0.35em 0.7em 0.4em; width: min(calc(100% - 20px), 620px); }
   .fdz h2 { font-size: 1.05em; margin-bottom: 0.2em; }
   .fdz h2 small { display: inline; margin-left: 0.8em; }
   .fdz .fz-list { display: grid; grid-template-columns: 1fr 1fr; }
@@ -75,7 +76,7 @@ function pic(e, r) {
 const MARK = { big: '今日の大きいごほうび', first: '初めてのクリア' };
 function meBox(o) {
   const r = o.row, l = prizeList(r), marks = [r.f || r.ttl ? el('span', { class: 'fz-mark first', text: MARK.first }) : null, r.rec === undefined ? null : el('span', { class: 'fz-mark rec', text: r.rec ? `新記録 ${r.rec}` : '新記録' })].filter(Boolean), where = [o.name, o.star, r.rec ? '' : o.time].filter(Boolean).join('　');
-  return el('div', { class: 'win fdz' }, el('h2', {}, o.again ? '前のごほうび' : 'ごほうび', where ? el('small', { text: where }) : null, marks.length ? el('small', {}, ...marks) : null),
+  return el('div', { class: `win fdz${l.length > 4 ? ' many' : ''}` }, el('h2', {}, o.again ? '前のごほうび' : 'ごほうび', where ? el('small', { text: where }) : null, marks.length ? el('small', {}, ...marks) : null),
     el('div', { class: 'fz-list' }, ...l.map((e) => el('div', { class: `fz-it k-${e.kind}` }, pic(e, r), el('div', { class: 'fz-t' }, e.mark && !(e.mark === 'first' && marks.length && e.kind === 'title') ? el('span', { class: `fz-mark ${e.mark}`, text: MARK[e.mark] }) : null, el('div', {}, el('b', { text: `${e.name}${e.n > 1 ? `×${e.n}` : ''}` })), el('div', { class: 'fz-k', text: [e.sub, e.note].filter(Boolean).join('　') }))))));
 }
 
