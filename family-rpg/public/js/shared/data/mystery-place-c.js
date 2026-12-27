@@ -9,8 +9,9 @@ const LAY = {
   4: { top: ['light', 'master', 'living', 'pantry', 'archive'], low: ['dock', 'garden', 'hut', 'studio'], way: '屋敷の廊下', bgm: 'c11b_back', start: 1 },
   5: { top: ['tower', 'front', 'duke', 'study', 'salon'], low: ['gate', 'garden', 'hall', 'kitchen'], way: '城の大廊下', bgm: 'c11b_back', start: 1 },
 };
-const WIDE = new Set('desk shelf bed piano fireplace glasscase roses planks boat press beam cave armory coach arbor hidden tracks snow table trophy masks'.split(' ')); // 2マスの 物
+const WIDE = new Set('desk shelf bed piano fireplace glasscase roses planks boat press beam cave armory coach arbor hidden tracks snow table trophy masks door1'.split(' ')); // 2マスの 物
 const HANG = new Set('window painting board poster vent plan wall orders'.split(' ')); // 壁に かかる 物（前は 歩ける）
+const front = (q) => (HANG.has(q.art) || q.art === 'door1' ? 1 : 0);
 const TOP = 2, ROOM_H = 8, WAY = TOP + ROOM_H + 2, WAY_H = 4, LOW = WAY + WAY_H + 2;
 
 function lay(n) {
@@ -29,7 +30,7 @@ function lay(n) {
       let at = x;
       const back = [], rest = [];
       const wOf = (q) => (WIDE.has(q.art) || HANG.has(q.art) ? 2 : 1), keep = new Set(); let sum = -2; // 上の 部屋: 2マスずつ 空けて 入る 分だけ おくへ（壁に かかる 物が 先）
-      for (const [sid, q] of [...all].sort((a, b) => HANG.has(b[1].art) - HANG.has(a[1].art))) if (low || sum + wOf(q) + 2 <= W) { keep.add(sid); sum += wOf(q) + 2; }
+      for (const [sid, q] of [...all].sort((a, b) => front(b[1]) - front(a[1]))) if (low || sum + wOf(q) + 2 <= W) { keep.add(sid); sum += wOf(q) + 2; }
       for (const [sid, q] of all) { // おくの 壁ぎわ（となりと 1マス 以上 はなす）
         const w = wOf(q); if (!keep.has(sid)) { rest.push([sid, q, w]); continue; }
         while (at < x + W && !Array.from({ length: w }, (_, i) => free.includes(at + i)).every(Boolean)) at++;

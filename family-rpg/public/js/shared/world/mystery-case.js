@@ -1,6 +1,6 @@
 // 謎解きの扉の「名探偵」: 調べる・話を聞く・証拠を つきつける・全員で 犯人を 選ぶ・真相（土台は mystery.js・くじと 計算は shared/mystery-logic.js・文は data/mystery-case1〜5.js）
 //   G（この 事件の 秘密。ふつうの データだけ）= makeCase の 形 ＋
-//     found … { 人: [見つけた 手がかりの id] } ／ said … { 人: { 容疑者: 1 } } 「本当は」を 聞いた ／ ph … 'look' 調べる・'ask' 推理を 始めて よいか・'vote' 答えを 選ぶ
+//     found … { 人: [見つけた 手掛かりの id] } ／ said … { 人: { 容疑者: 1 } } 「本当は」を 聞いた ／ ph … 'look' 調べる・'ask' 推理を 始めて よいか・'vote' 答えを 選ぶ
 //     votes … { 人: { who, clue } }（全員の 答えが 出るまで、だれにも 送らない）
 import { CASE_RULES, CASE_RULE_SOLO } from '../data/mystery-cases.js';
 import { makeCase, moveClues, present, breaks, verdict, fits, openingLines, truthLines, endLines, caseOf, personOf, clueOf, caseWords } from '../mystery-logic.js';
@@ -128,11 +128,11 @@ function hint(M, id, lv) {
   const G = M.G, C = caseOf(G), left = mine(G, id)[0], t = '推理のヒント';
   if (left) {
     const who = left.by && personOf(G, left.by), s = left.spot && spotOf(M, left.spot), room = roomOf(M, who ? who.at : s.room);
-    return { title: t, lines: [lv < 2 ? `${room}に、自分だけが気づける手がかりが、まだある。` : who ? `${room}の${who.name}に「気になる事」を聞いてみよう。` : `${room}の「${s.name}」を調べてみよう。`] };
+    return { title: t, lines: [lv < 2 ? `${room}に、自分だけが気づける手掛かりが、まだある。` : who ? `${room}の${who.name}に「気になる事」を聞いてみよう。` : `${room}の「${s.name}」を調べてみよう。`] };
   }
   const said = G.said[id] || {}, b = found(G, id).flatMap((cid) => breaks(G, cid).map((who) => [clueOf(G, cid), who])).find(([, who]) => !said[who]);
   if (b) return { title: t, lines: [lv < 2 ? '話と合わない記録を、持っているようだ。本人に見せてみよう。' : `「${b[0].title}」を、${personOf(G, b[1]).name}に見せてみよう。`] };
-  if (lv < 2) return { title: t, lines: ['自分の手がかりは、もう全部見つけた。', M.ids().length > 1 ? 'みんなと伝え合って、事件の時刻に居場所の分からない人を探そう。' : '事件の時刻に、居場所の分からない人を探そう。'] };
+  if (lv < 2) return { title: t, lines: ['自分の手掛かりは、もう全部見つけた。', M.ids().length > 1 ? 'みんなと伝え合って、事件の時刻に居場所の分からない人を探そう。' : '事件の時刻に、居場所の分からない人を探そう。'] };
   if (lv < 3) return { title: t, lines: [`事件が起きたのは、${slots(G)[G.t]}。`, G.swap ? '見られていたのは、仮面だけ。中の人が、同じとは限らない。' : 'その時の居場所を、1人ずつ確かめよう。'] };
   const other = C.people.filter((p) => p.id !== G.c && G.role[p.id] !== 'plain')[0] || C.people.find((p) => p.id !== G.c), two = C.people.filter((p) => p.id === G.c || p === other);
   return { title: t, lines: [lv < 4 ? '現場に残った決め手が、だれの物、だれの事か。2つをつなげてみよう。' : `疑いが残るのは、${two.map((p) => p.name).join('か')}だ。`] };
@@ -156,7 +156,7 @@ MY_MODES.case = {
   look(M, id, s) {
     if (s.id === TABLE) {
       const n = mine(M.G, id).length;
-      return { id: TABLE, title: '集合のベル', art: ['dev_bell', { place: M.st.key }], lines: ['鳴らすと、容疑者が集まり、推理が始まる。全員が、自分の画面で犯人と決め手の証拠を選ぶ。一番多い答えに決まる。', n ? '（自分だけが気づける手がかりが、まだ残っていそうだ）' : '自分の手がかりは、もう全部見つけた。'], acts: [{ a: 'go', label: '推理を始める', main: 1 }] };
+      return { id: TABLE, title: '集合のベル', art: ['dev_bell', { place: M.st.key }], lines: ['鳴らすと、容疑者が集まり、推理が始まる。全員が、自分の画面で犯人と決め手の証拠を選ぶ。一番多い答えに決まる。', n ? '（自分だけが気づける手掛かりが、まだ残っていそうだ）' : '自分の手掛かりは、もう全部見つけた。'], acts: [{ a: 'go', label: '推理を始める', main: 1 }] };
     }
     if (s.id.startsWith('man:')) { const who = s.id.slice(4); return talkCard(M, id, who, q(personOf(M.G, who).hello)); }
     return lookSpot(M, id, s);
@@ -184,7 +184,7 @@ MY_MODES.case = {
     return [...caseOf(G).people.map((p) => ({ id: cardId(p.id), s: `mysman:${p.id}`, x: P.seats[p.at][0], y: P.seats[p.at][1], d: 'down' })), { id: TABLE, s: 'mys_dev_bell', x: P.table[0], y: P.table[1] }];
   },
   block(M) { if (M.G.ph === 'vote' || M.G.ph === 'end') return []; const P = M.place, at = ([x, y]) => [Math.floor(x), Math.floor(y - 0.01)]; return [...caseOf(M.G).people.map((p) => at(P.seats[p.at])), at(P.table)]; },
-  hud(M, id) { const G = M.G, n = found(G, id).length; return { s: G.ph === 'look' ? `自分の手がかり　${n}／${n + mine(G, id).length}` : '推理の時間' }; },
+  hud(M, id) { const G = M.G, n = found(G, id).length; return { s: G.ph === 'look' ? `自分の手掛かり　${n}／${n + mine(G, id).length}` : '推理の時間' }; },
   hint,
   tick(M, dt) {
     const G = M.G;
