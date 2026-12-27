@@ -1,6 +1,7 @@
 // 家族ダンジョンの かざり・遊びの 物（木馬・風車・旗・切り株・大岩・光る印・答えの 札 など）。canvas に じかに かく
 //   ざひょうは 1ドット（16 = 1マス）。(0, 0) … 足もとの まん中・上が マイナス。fd_l_… は 地面に ねかせる 絵（(0, 0) … まん中）
 //   読むのは client/field.js の npcSprite と client/qv-scene-view.js だけ
+import { mysWin } from './mystery-kit.js'; // 謎解きの扉
 import { FD_LIST } from '../../shared/data/family-dungeon.js';
 import { NIGHT } from './fd-props-night.js'; // ★4「夜の遊園地」
 import { STORM } from './fd-props-storm.js'; // ★5
@@ -143,6 +144,7 @@ const fdDoor = (n) => { const [, c, st, k = '0', name = ''] = n.split('_'), m = 
   g.ell(0, -20.6, 8.8, 8.4, ['#c8f0ff', '#9adcff', '#a6e07a'], { lw: 0.8 }); // 絵の 窓（主が かさなる）
   g.box(-29, -47, 58, 10.6, WOOD, { rad: 2.6, lw: 0.9 }); g.text(name, 0, -41.4, 7.6, '#ffffff', 54, { line: '#4a2814' });
   const N = FD_LIST[+c]?.lv.length || 3; for (let i = 0; i < N; i++) g.star((i - (N - 1) / 2) * 9.4, -52, 4.2, i < +k ? YEL : ['#e4e0ea', '#b4b0c0', '#8a8698'], { lw: 0.7 });
+  if (c === '4') mysWin(g.c); // 謎解きの扉: 魔物の 代わりに、かぎ穴と 虫めがね
 }; };
 P.bell = [30, 44, 1, (g) => { g.rod([[-11, 0], [-11, -32]], WOOD, 2.4); g.rod([[11, 0], [11, -32]], WOOD, 2.4); g.rod([[-14, -34], [14, -34]], WOOD, 3); g.c.beginPath(); g.c.moveTo(-8, -12); g.c.quadraticCurveTo(-5, -16, -5, -22); g.c.arc(0, -24, 5, Math.PI, 0); g.c.quadraticCurveTo(5, -16, 8, -12); g.c.closePath(); g.go(YEL, [-8, -30, 8, -12], { lw: 1.1 }); g.ell(0, -11, 2.2, 2.2, YEL); g.ell(-2, -22, 1, 3, 'rgba(255,255,255,0.7)', { lw: 0 }); }];
 // 名前 → [はば, 高さ, コマ, かき方, 置き方]

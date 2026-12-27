@@ -54,3 +54,14 @@ export function mark(g, i, x, y, r, m = MARK_COL[i], o = {}) {
   if (i === 6) { c.beginPath(); c.moveTo(x - r * 0.72, y + r * 0.86); c.bezierCurveTo(x - r * 1.1, y - r * 0.5, x + r * 0.1, y - r * 1.02, x + r * 0.9, y - r * 0.9); c.bezierCurveTo(x + r * 1.04, y - r * 0.1, x + r * 0.5, y + r * 0.96, x - r * 0.72, y + r * 0.86); g.end(m, [x - r, y - r, x + r, y + r], q); g.L([[x - r * 0.72, y + r * 0.86], [x, y], [x + r * 0.52, y - r * 0.56]], q.line || LINE, r * 0.1); for (const [a, b] of [[-0.3, 0.32], [0.06, -0.08]]) { g.L([[x + a * r, y + b * r], [x + a * r + r * 0.06, y + b * r - r * 0.42]], q.line || LINE, r * 0.07); g.L([[x + a * r, y + b * r], [x + a * r + r * 0.42, y + b * r + r * 0.06]], q.line || LINE, r * 0.07); } return; }
   g.S([[-1, -0.2], [-0.55, -0.5], [-0.1, -0.1], [0.3, -0.95], [0.75, -0.9], [0.4, -0.1], [1, 0.35], [0.95, 0.6], [0.3, 0.5], [-0.2, 0.66], [-0.6, 0.3]].map(([a, b]) => [x + a * r, y + b * r]), m, q); g.P([[-0.86, -0.3], [-1.24, -0.12], [-0.84, -0.04]].map(([a, b]) => [x + a * r, y + b * r]), M.gold, { lw: q.lw * 0.6, line: q.line }); g.E(x - r * 0.62, y - r * 0.2, r * 0.07, r * 0.07, q.line || LINE, { lw: 0 });
 }
+// 虫めがね（(x, y) … ガラスの まん中・k … 大きさ・a … 向き）
+export function lens(g, x, y, k = 1, a = 0.75, glass = ['rgba(255,255,255,0.75)', 'rgba(190,228,248,0.35)', 'rgba(110,160,200,0.45)']) {
+  g.at(x, y, a, k, () => { g.R(6.4, -1.7, 9.4, 3.4, M.wood, { rad: 1.4 }); g.R(5.2, -1.2, 2.2, 2.4, M.brass, { rad: 0.4, lw: 0.7 }); g.E(0, 0, 6, 6, glass, { lw: 0 }); g.E(0, 0, 6, 6, null, { line: LINE, lw: 3.2 }); g.E(0, 0, 6, 6, null, { line: '#e0a840', lw: 1.7 }); }); g.L([[x - 3.6 * k, y - 0.6 * k], [x - 2.6 * k, y - 2.8 * k], [x - 0.6 * k, y - 3.8 * k]], 'rgba(255,255,255,0.95)', 0.9 * k, { s: 1 });
+}
+export function keyhole(g, x, y, k = 1, m = ['#fffbe0', '#ffd860', '#f0a030']) { g.c.beginPath(); g.c.arc(x, y - 2.4 * k, 3 * k, 0.32 * Math.PI, 0.68 * Math.PI, true); g.c.lineTo(x - 2.9 * k, y + 5.4 * k); g.c.lineTo(x + 2.9 * k, y + 5.4 * k); g.c.closePath(); g.end(m, [x - 3 * k, y - 5 * k, x + 3 * k, y + 5 * k], { lw: 0.8 }); }
+// 広間の 5つ目の 扉（謎解きの扉）の 窓: むらさきの 霧の 中に、光る かぎ穴と 虫めがね
+export function mysWin(c) {
+  const g = brush(c); c.save(); c.beginPath(); c.ellipse(0, -20.6, 8.4, 8, 0, 0, TAU); c.clip(); const q = c.createLinearGradient(0, -29, 0, -12); q.addColorStop(0, '#2c1c54'); q.addColorStop(1, '#7c58b0'); c.fillStyle = q; c.fillRect(-9, -29, 18, 18);
+  g.glow(-1.6, -20.6, 9, '#ffe080', 0.9); for (const [x, y] of [[-6, -25], [5.6, -26], [6.6, -17]]) g.spark(x, y, 1.1, '#ffffff', 0.9); for (const [x, y, w] of [[-5, -13.4, 6], [4, -13.8, 7]]) g.E(x, y, w, 1.5, 'rgba(230,215,255,0.35)', { lw: 0 }); c.restore();
+  keyhole(g, -1.8, -21, 0.98); lens(g, 3, -19.4, 0.5, 0.8);
+}
