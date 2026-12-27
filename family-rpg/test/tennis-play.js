@@ -12,7 +12,7 @@ export class TennisBot {
   constructor(world, bot, { up = 5, down = 5, jit = 0, skill = 0.5, rng = Math.random, plan = {} } = {}) {
     Object.assign(this, { world, bot, up, down, jit, skill, rng, plan, out: [], inn: [], bytes: 0, gotBytes: 0, off: false, says: [], jump: 0, no: 0, sent: 0, minds: new Map() });
     const game = { input: { dir: { x: 0, y: 0 }, stack: [], hot: null }, net: { send: (m) => this.toServer(m) }, audio: { play: noop, sfx: noop, tone: noop, noise: noop }, field: { mapId: bot.s.map, heroes: { tick: noop }, resize: noop }, bgmTimer: 0 }, g = this.g = new TennisGame(game);
-    g.open = () => { g.el = { remove: noop }; g.press = []; g.men = { warm: () => true }; g.hud = { say: (t) => this.says.push(t), off: noop, skill: noop, judge: noop, stamp: noop }; g.ui = { show: noop, askBox: { hidden: true } }; g.bossOk = true; }; g.close = () => { g.el = g.st = null; }; g.fx = noop;
+    g.open = () => { g.el = { remove: noop }; g.press = []; g.men = { warm: () => true, draw() {} }; g.hud = { say: (t) => this.says.push(t), off: noop, skill: noop, judge: noop, stamp: noop }; g.ui = { show: noop, askBox: { hidden: true } }; g.bossOk = true; g.fit = noop; }; g.close = () => { g.el = g.st = null; }; g.fx = noop;
     g.read = () => this.think(); const ev = g.ev.bind(g); g.ev = (e) => { if (e[0] === 'h') this.sent++; ev(e); }; const event = g.event.bind(g); g.event = (e, n) => { if (e[0] === 'n') this.no++; event(e, n); };
     const conn = bot.s.conn, send = conn.send; conn.send = (m) => { send(m); if (this.off) return; if (m.t === 'tn' || m.t === 'setPos') { const c = JSON.stringify(m); this.gotBytes += c.length; this.inn.push([Math.max(this.inn.at(-1)?.[0] || 0, clock.now + down + rng() * jit), JSON.parse(c)]); } };
   }

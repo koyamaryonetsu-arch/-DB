@@ -4,8 +4,7 @@ import { COURTS, TENNIS_FORMS, GOAL } from '../shared/data/tennis.js';
 import { jobSign, HUES } from '../shared/data/job-signs.js';
 import { timeText } from '../shared/data/fd-record.js';
 import { colorOf } from './render/race-view.js';
-import { makeView, drawCourt, drawNet } from './render/tennis-court.js';
-import { drawBoss, warmBoss } from './render/tennis-boss.js';
+import { pickArt } from './render/tennis-court.js';
 import { RaceUi, el, esc } from './race-ui.js';
 
 export const TEAMS = [['青組', '#5c94ff'], ['赤組', '#ff5a4a']];
@@ -22,10 +21,7 @@ export class TennisUi extends RaceUi {
   get cssText() { return super.cssText.replaceAll('#race', '#tennis') + MORE; }
   get word() { return 'テニス'; }
   scene() { return null; }
-  pic(star, boss, w = 300, h = 210) {
-    const c = document.createElement('canvas'); c.width = w; c.height = h; const x = c.getContext('2d'), V = makeView(w, h, { portrait: false }); drawCourt(x, V, { star, t: 0, mode: boss ? 'boss' : 'vs', shape: {} }); if (boss) { for (let k = 0; k < 60 && !warmBoss(star); k++); drawBoss(x, V, { star, x: 0, y: 12, t: 0, pose: 'idle', u: 0, face: 0, hp: 1 }); } drawNet(x, V, { star, t: 0 }); return c;
-  }
-  thumb(star, boss) { const k = `${star}${boss ? 'b' : ''}`; let c = this.th.get(k); if (!c) this.th.set(k, c = this.pic(star, boss)); const o = document.createElement('canvas'); o.width = c.width; o.height = c.height; o.getContext('2d').drawImage(c, 0, 0); return o; }
+  thumb(star, boss) { const k = `${star}${boss ? 'b' : ''}`; let c = this.th.get(k); if (!c) this.th.set(k, c = pickArt(star, 300, 210, boss ? 'boss' : 'vs', 1)); const o = document.createElement('canvas'); o.width = c.width; o.height = c.height; o.getContext('2d').drawImage(c, 0, 0); return o; }
   mode(s) {
     const host = s.host === s.me, o = s.opt, H = s.ps.get(s.host), n = [...s.ps.values()].filter((p) => !p.away).length;
     this.H('テニス', host ? '遊び方を選ぶ' : `${H?.name || ''}が選んでいます　${o.mode === 'boss' ? 'ボスに挑む' : '家族で対戦'}　${'★'.repeat(o.star)} ${COURTS[o.star - 1].name}`);

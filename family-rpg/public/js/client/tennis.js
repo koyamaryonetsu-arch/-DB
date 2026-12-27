@@ -8,7 +8,7 @@ import { cl, sgn, ballAt, bounceAt, qualityOf, reachOf, shotOf, moveOf, bound, o
 import { jobSign } from '../shared/data/job-signs.js';
 import { colorOf } from './render/race-view.js';
 import { makeView, drawCourt, drawNet, drawMark } from './render/tennis-court.js';
-import { drawBoss, warmBoss } from './render/tennis-boss.js';
+import { drawBoss, warmBoss, bossNeed } from './render/tennis-boss.js';
 import { drawBall, drawFx, TennisMen, RACKETS } from './render/tennis-fx.js';
 import { TennisHud } from './tennis-hud.js';
 import { TennisUi, TEAMS } from './tennis-ui.js';
@@ -25,7 +25,7 @@ export class TennisGame {
     const now = performance.now(), d = Math.min(600, now - (this.prevAt || now - dt)); this.prevAt = now;
     if (!this.st) { if (now - (this.askAt || 0) > 900) { this.askAt = now; this.game.net.send({ t: 'tn', e: [['in']] }); } return true; }
     this.tick(d, now); this.pace(now); this.draw(now); this.hud.update(this, now); this.ui.update(this, now);
-    if (this.st.ph !== 'race' || !this.drawn) { this.game.field.heroes.tick(); this.drawn = this.st.ph === 'race' && this.men.warm([...this.st.ps.values()]); }
+    if (this.st.ph !== 'race' || !this.drawn) { this.game.field.heroes.tick(); this.drawn = this.st.ph === 'race' && this.ready(); }
     return true;
   }
   open() {
@@ -42,8 +42,9 @@ export class TennisGame {
   fit() {
     const w = this.el.clientWidth || innerWidth, h = this.el.clientHeight || innerHeight, r = Math.max(0.7, Math.min([2, 1.5, 1.1, 0.8][this.q], globalThis.devicePixelRatio || 1, Math.sqrt(2.4e6 / (w * h)))), port = h > w, touch = this.hud.touchy(), sf = this.hud.safe();
     Object.assign(this, { W: w, H: h, r }); this.cv.width = Math.round(w * r); this.cv.height = Math.round(h * r);
-    this.V = makeView(w, h, { portrait: port, safe: { top: (port ? 62 : 6) + sf.t, bottom: (port ? (touch ? 176 : 54) : touch ? 4 : 40) + sf.b, left: port ? 0 : (touch ? 118 : 10) + sf.l, right: port ? 0 : (touch ? 132 : 10) + sf.r } });
+    this.V = makeView(w, h, { portrait: port, safe: { top: (port ? 62 : 6) + sf.t, bottom: (port ? (touch ? 176 : 54) : touch ? 4 : 40) + sf.b, left: port ? 0 : (touch ? 118 : 10) + sf.l, right: port ? 0 : (touch ? 132 : 10) + sf.r }, boss: !!this.st?.G?.boss });
   }
+  ready() { const s = this.st; return this.men.warm([...s.ps.values()], (p) => (p.team === s.my.team ? 'up' : 'down')); }
   // 古い 機械: コマが おそい 時だけ、絵を 少し 粗く
   pace(now) { const P = this.pc ||= { n: 0, from: 0, prev: now }, gap = now - P.prev; P.prev = now; if (this.st.ph !== 'race' || gap > 250) { P.n = 0; return; } if (!P.n++) { P.from = now; return; } if (now - P.from < 2500) return; const ms = (now - P.from) / (P.n - 1); P.n = 0; if (ms > 21 && this.q < 3) { this.q++; this.fit(); } }
 
@@ -81,7 +82,7 @@ export class TennisGame {
       this.sides(); s.star = s.G.star; s.f = sgn(s.my.team || 0); s.G.balls.forEach((b) => { b.at = 0; }); if (same && old.G?.boss && s.G.boss) Object.assign(s.G.boss, { act: old.G.boss.act, hurtAt: old.G.boss.hurtAt }); if (s.G.boss) s.G.boss.nx = s.G.boss.x;
       for (const q of m.p || []) { const o = s.ps.get(q[0]); if (!o) continue; if (o === s.my ? m.take || o.fresh : o.fresh || !same) Object.assign(o, { x: q[1], y: q[2], vx: 0, vy: 0 }); o.fresh = 0; this.row(q, m.n); }
     }
-    if (!same) this.hud.off(); if (!same) { this.press = []; this.bossOk = false; } this.ui.show(this); this.music();
+    if (!same) this.hud.off(); if (!same) { this.press = []; this.bossOk = false; this.fit(); } this.ui.show(this); this.music();
   }
   sides() { const s = this.st, G = s.G; for (const o of s.ps.values()) { o.team = G.teams[1].includes(o.i) ? 1 : 0; o.out = !G.on.some((l) => l.includes(o.i)); } s.rest = s.my.out; }
   row(q, n) { const s = this.st, o = s.ps.get(q[0]); if (!o) return; o.f = q[5]; o.combo = q[7]; if (o !== s.my) { o.net = { t: n, x: q[1], y: q[2], vx: q[3], vy: q[4] }; o.g = q[6]; } else if (this.srv() > (s.gHold || 0)) o.g = q[6]; }
@@ -114,7 +115,7 @@ export class TennisGame {
   // ───── 1コマの 計算 ─────
   tick(dt, now) {
     const s = this.st, G = s.G; this.off += cl(this.want - this.off, -dt * 0.05, dt * 0.05); const t = this.srv();
-    if (s.ph === 'load' && !s.loaded) { const a = this.men.warm([...s.ps.values()]), b = !G.boss || this.bossOk || (this.bossOk = warmBoss(G.star)); if (a && b) { s.loaded = true; this.ev(['L']); } }
+    if (s.ph === 'load' && !s.loaded) { const a = this.ready(), b = !G.boss || this.bossOk || (this.bossOk = warmBoss(G.star, bossNeed(this.V, G.star, this.r))); if (a && b) { s.loaded = true; this.ev(['L']); } }
     if (s.ph === 'race' && G) {
       s.count = t < G.t0 ? Math.ceil((G.t0 - t) / 1000) : 0; const d = this.read(), P = this.press; this.press = [];
       const sh = s.sh = shapeAt(G.env, t); if (!s.rest) { const n = Math.max(1, Math.ceil(dt / 17)), w = { x: d.x * s.f, y: d.y * s.f }, busy = now - (s.swAt || 0) < 170; for (let k = 0; k < n; k++) moveOf(s.my, G.over ? { x: 0, y: 0 } : w, dt / 1000 / n, { team: s.my.team, fast: s.my.f & 1, slow: s.my.f & 4, ice: onIce(sh.ice, s.my.x, s.my.y), wind: sh.wind, half: sh.half, k: busy ? 0.45 : 1 }); }
@@ -151,7 +152,7 @@ export class TennisGame {
     drawCourt(c, V, { star: G.star, t: now, mode: G.mode, shape: { half: sh.half, ice: f < 0 ? sh.ice.map(([x, y, r]) => [-x, -y, r]) : sh.ice, wind: [sh.wind[0] * f, sh.wind[1] * f] }, big: this.bigU });
     const L = [], P = new Map(); // [奥ゆき, かく]
     for (const b of G.balls) { const a = ballAt(b, t), k = b.off ? 1 - cl((now - b.offAt) / 170) : 0; if (k > 0) { a.x += b.off[0] * k; a.y += b.off[1] * k; a.z = Math.max(0, a.z + b.off[2] * k); } P.set(b, a); if (t < b.t0 - 30 && b.kind !== 'serve') continue;
-      if (!b.fly && b.side === s.my.team && t < b.t1 + TIMING.late && !b.tmp) { const show = b.fakes ? 0.42 : b.form === 'drop' ? 0.6 : 0; if (a.u > show && a.u >= 0) { const mine = this.mineOf(b); drawMark(c, V, { x: b.to[0] * f, y: b.to[1] * f, u: a.u, mine, just: Math.abs(t - b.t1) < TIMING.just }); if (!mine && b.for !== undefined && s.ps.get(b.for)) this.tag(c, s.ps.get(b.for).name, b.to[0] * f, b.to[1] * f, colorOf(s.ps.get(b.for))); } }
+      if (!b.fly && b.side === s.my.team && t < b.t1 + TIMING.late && !b.tmp) { const show = b.fakes ? 0.42 : b.form === 'drop' ? 0.6 : 0; if (a.u > show && a.u >= 0) { const mine = this.mineOf(b); drawMark(c, V, { x: b.to[0] * f, y: b.to[1] * f, u: a.u, mine, just: Math.abs(t - b.t1) < TIMING.just, t: now }); if (!mine && b.for !== undefined && s.ps.get(b.for)) this.tag(c, s.ps.get(b.for).name, b.to[0] * f, b.to[1] * f, colorOf(s.ps.get(b.for))); } }
       const tr = []; for (let j = 5; j > 0; j--) { const q = t - j * 28; if (q > b.t0) { const p = ballAt(b, q); tr.push([p.x * f, p.y * f, p.z]); } } const hue = b.form ? s.ps.get(b.by)?.form?.hue || 'gold' : s.ps.has(b.by) ? this.hueOf(s.ps.get(b.by)) : 'red', y = a.y * f, one = (dx, fake) => L.push([y, () => drawBall(c, V, { x: (a.x + dx) * f, y, z: a.z, kind: b.form ? 'skill' : b.kind, hue, t: now, trail: dx ? tr.map(([p, q, r]) => [p + dx * f, q, r]) : tr, fake })]);
       const sp = Math.sin(Math.PI * cl(a.u * 0.5)); for (const d of b.fakes || []) if (a.u < 0.97) one(d * sp, true); one(0, false); }
     if (B) { const pose = this.bossPose(t, now); L.push([BOSS_Y + 0.5, () => drawBoss(c, V, { star: G.star, x: B.x, y: BOSS_Y, t: now, face: 0, hp: B.hp / B.max, ...pose })]); }
@@ -166,8 +167,8 @@ export class TennisGame {
   wall(c, V, S, now) { const a = V.pt(-HALF, 10.4 * S, 0), b = V.pt(HALF, 10.4 * S, 0), d = V.pt(HALF, 10.4 * S, 2), e = V.pt(-HALF, 10.4 * S, 2); c.save(); c.globalAlpha = 0.3 + 0.1 * Math.sin(now / 400); c.fillStyle = '#fff3a6'; c.beginPath(); for (const p of [a, b, d, e]) c.lineTo(p[0], p[1]); c.closePath(); c.fill(); c.globalAlpha = 0.9; c.strokeStyle = '#fff'; c.lineWidth = 1.5; c.stroke(); c.restore(); }
   man(c, V, o, x, y, S, now) {
     const s = this.st, w = o.sw && now - o.sw.at < SWING && now >= o.sw.at ? cl((now - o.sw.at) / SWING) : null, sp = Math.hypot(o.vx, o.vy), vx = o.vx * s.f, mood = o.mood && now - o.mood[1] < 1500 && now > o.mood[1] - 2000 ? o.mood[0] : null, up = S > 0 ? 'up' : 'down';
-    let act = w !== null ? o.sw.kind : mood || (sp > 0.9 && !o.out ? 'run' : 'idle'), dir = act === 'run' && Math.abs(vx) > Math.abs(o.vy) * 1.1 ? (vx > 0 ? 'right' : 'left') : up; if (act === 'dive') { const l = o.lean, k = l && now - l[2] < 300 ? Math.sin(cl((now - l[2]) / 300) * 3.14) * 0.5 : 0; if (k) { x += (l[0] * s.f - x) * k; y += (l[1] * s.f - y) * k; } }
-    this.men.draw(c, V, o, { x, y, z: 0, dir, act, u: w || 0, t: now, hue: this.hueOf(o) }); const [X, Y] = V.pt(x, y, 2.55); this.text(c, o.cpu ? 'CPU' : o.name, X, Y, o === s.my ? 13 : 11.5, o === s.my ? '#ffe45c' : colorOf(o), o.f & 8 ? 0.55 : 1);
+    let lean; let act = w !== null ? o.sw.kind : mood || (sp > 0.9 && !o.out ? 'run' : 'idle'), dir = act === 'run' && Math.abs(vx) > Math.abs(o.vy) * 1.1 ? (vx > 0 ? 'right' : 'left') : up; if (act === 'dive') { const l = o.lean, k = l && now - l[2] < 300 ? Math.sin(cl((now - l[2]) / 300) * 3.14) * 0.5 : 0; if (l) lean = l[0] * s.f < o.x * s.f ? -1 : 1; if (k) { x += (l[0] * s.f - x) * k; y += (l[1] * s.f - y) * k; } }
+    this.men.draw(c, V, o, { x, y, z: 0, dir, act, u: w || 0, t: now, hue: this.hueOf(o), lean }); const [X, Y] = V.pt(x, y, 2.55); this.text(c, o.cpu ? 'CPU' : o.name, X, Y, o === s.my ? 13 : 11.5, o === s.my ? '#ffe45c' : colorOf(o), o.f & 8 ? 0.55 : 1);
     if (o.f & 7) { const [a, b, k] = V.pt(x, y, 0); c.save(); c.globalAlpha = 0.55; c.strokeStyle = o.f & 4 ? '#b678ff' : o.f & 1 ? '#ffcf3d' : '#8ff0b8'; c.lineWidth = 2.5; c.beginPath(); c.ellipse(a, b, k * (o.f & 2 ? REACH + LONG : 0.8), k * (o.f & 2 ? REACH + LONG : 0.8) * V.tilt, 0, 0, 7); c.stroke(); c.restore(); }
   }
   bossPose(t, now) {

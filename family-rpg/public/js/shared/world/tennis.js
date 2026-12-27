@@ -7,7 +7,7 @@
 //   画面 → サーバー { t: 'tn', k?: 'ping', c, n: サーバーの 時こく（見つもり）, no: 何回目の 試合, p: [x, y, vx, vy], e: [...] }
 //     e: ['h', 球, 時こく, 'hit'|'high'|'skill', 横, 前, x, y] 打った ／ ['c', 番] 声えん ／ ['o', { mode, star }] ／ ['t', 番] 組を うつす ／ ['T'] くじ ／ ['go'] ／ ['back'] ／ ['k', 職業と 装備] ／ ['ok'] ／ ['L'] 絵の じゅんびが できた ／ ['M'] もう一度 ／ ['E'] 広間へ ／ ['in'] はじめから 送って ／ ['q'] 自分だけ やめる
 //   サーバー → 画面 { k: 'in', … 全部 } ／ { k: 's', n, no, p: 人の 列, e: 出来事 }（0.1秒ごと。球が 動いた 時は すぐ）／ { k: 'pong' }
-import { COURTS, TENNIS_MAPS, GOAL, LIMIT_MS, HALF, BOSS_Y, SPEED, FAST, TIMING, REACH, LONG, CPU, GAUGE, DMG, TENNIS_FORMS, BUFF_MS, STOP_MS, HP_N, HEARTS_N, ballsOf, ENV_MS, ENV_GAP, ENV_WARN, DIZZY_MS, DIZZY_AT, CHEERS } from '../data/tennis.js';
+import { COURTS, TENNIS_MAPS, GOAL, LIMIT_MS, BOSS_Y, SPEED, FAST, TIMING, REACH, LONG, CPU, GAUGE, DMG, TENNIS_FORMS, BUFF_MS, STOP_MS, HP_N, HEARTS, ballsOf, ENV_MS, ENV_GAP, ENV_WARN, DIZZY_MS, DIZZY_AT, CHEERS } from '../data/tennis.js';
 import { cl, sgn, qualityOf, reachOf, shotOf, moveOf, bound, shapeAt } from '../tennis-ball.js';
 import { jobSign } from '../data/job-signs.js';
 import { fdOf, openStar } from '../data/family-dungeon.js';
@@ -139,7 +139,7 @@ function load(world, run, now) {
   const G = st.G = { mode, star, t0: 0, teams, on: [[], []], rest: [0, 0], score: [0, 0], balls: [], ids: 0, env: null, envK: Math.floor(rnd(world) * 3), envAt: 0, wall: [0, 0], rally: 0, top: 0, srv: rnd(world) < 0.5 ? 0 : 1, serveAt: 0, over: 0, boss: null };
   for (const p of st.ps.values()) Object.assign(p, { loaded: !p.id, gauge: 0, hits: 0, justs: 0, combo: 0, fast: 0, long: 0, slow: 0, hitAt: 0, plan: null, team: teams[1].includes(p.i) ? 1 : 0, vx: 0, vy: 0, at: now });
   onCourt(G); for (const k of [0, 1]) G.teams[k].forEach((i) => place(st, st.ps.get(i)));
-  if (mode === 'boss') { const n = hs.length, max = Math.round(COURTS[star - 1].b.hp * HP_N[n - 1]); G.n = n; G.boss = { hp: max, max, hearts: HEARTS_N[n - 1], hmax: HEARTS_N[n - 1], x: 0, tx: 0, q: [], busy: 0, wind: null, diz: 0, dizN: 0, slow: 0, bigAt: 0, big: null, last: new Map() }; }
+  if (mode === 'boss') { const n = hs.length, max = Math.round(COURTS[star - 1].b.hp * HP_N[n - 1]); G.n = n; G.boss = { hp: max, max, hearts: HEARTS[star - 1][n - 1], hmax: HEARTS[star - 1][n - 1], x: 0, tx: 0, q: [], busy: 0, wind: null, diz: 0, dizN: 0, slow: 0, bigAt: 0, big: null, last: new Map() }; }
   const long = !run.prac && hs.some((p) => p.s.char && !clearedOf(p.s.char, D())) && !st.no; // はじめての 人が いる: 説明を 少し 長く
   Object.assign(st, { ph: 'load', no: st.no + 1, until: now + LOAD_MS, from: now + (long ? LONG_MS : READ_MS), out: [], res: null }); all(world, run);
 }
@@ -154,13 +154,13 @@ function comeIn(world, st, p) {
   if (c) { for (const l of [...G.teams, ...G.on]) { const k = l.indexOf(c.i); if (k >= 0) l[k] = p.i; } for (const b of G.balls) { if (b.for === c.i) b.for = p.i; if (b.chain) b.chain = b.chain.map((i) => (i === c.i ? p.i : i)); } st.ps.delete(c.i); return; }
   const k = G.mode === 'boss' || G.teams[0].length <= G.teams[1].length ? 0 : 1; p.team = k; G.teams[k].push(p.i); if (G.boss) { onCourt(G); grow(G); } else if (G.on[k].length < 2) onCourt(G); place(st, p);
 }
-function grow(G) { const n = cl(G.teams[0].length, 1, 5), b = G.boss, was = G.n; G.n = n; const max = Math.round(COURTS[G.star - 1].b.hp * HP_N[n - 1]), add = HEARTS_N[n - 1] - HEARTS_N[was - 1]; b.hp = (b.hp / b.max) * max; b.max = max; b.hmax += add; b.hearts = Math.max(1, b.hearts + add); for (let k = ballsOf(G.star, n) - ballsOf(G.star, was); k > 0; k--) b.q.push(0); }
+function grow(G) { const n = cl(G.teams[0].length, 1, 5), b = G.boss, was = G.n; G.n = n; const max = Math.round(COURTS[G.star - 1].b.hp * HP_N[n - 1]), H = HEARTS[G.star - 1], add = H[n - 1] - H[was - 1]; b.hp = (b.hp / b.max) * max; b.max = max; b.hmax += add; b.hearts = Math.max(1, b.hearts + add); for (let k = ballsOf(G.star, n) - ballsOf(G.star, was); k > 0; k--) b.q.push(0); }
 
 // ───── おわり ─────
-export const leastMs = (star, n) => 40000 + n * 0 + star * 0; // これより 早い 勝ちは、記録に しない
+export const LEAST_MS = 40000; // これより 早い 勝ちは、記録に しない（ふつうは 3分より 長い）
 function end(world, run, now) {
   const st = run.st, G = st.G, boss = G.mode === 'boss', win = boss ? (G.boss.hp <= 0 ? 1 : 0) : G.score[0] > G.score[1] ? 0 : 1, ms = Math.max(1, Math.round((G.endT || now) - G.t0)), rec = {}, news = [], recs = new Set();
-  if (!run.prac && boss && win && ms >= leastMs(G.star, G.n)) for (const p of humans(st)) if (p.s?.char && G.teams[0].includes(p.i)) { // ★と タイムは ボスに 勝った 時だけ。練習は 何も 書かない
+  if (!run.prac && boss && win && ms >= LEAST_MS) for (const p of humans(st)) if (p.s?.char && G.teams[0].includes(p.i)) { // ★と タイムは ボスに 勝った 時だけ。練習は 何も 書かない
     const c = p.s.char, was = openStar([c], D());
     if (markBest(c, D(), G.star, ms)) { rec[p.i] = 1; recs.add(p.id); }
     if (clearedOf(c, D()) < G.star) (run.first ||= new Set()).add(p.id);
@@ -268,4 +268,3 @@ function throwBall(world, st, w, now, live, mad) {
   const b = { id: ++G.ids, by: 'B', side: 0, kind: w.act === 'split' ? 'hit' : w.act, t0, t1: Math.round(t0 + d), from, to, h: w.act === 'high' ? 5 : w.act === 'drop' ? 2.4 : 0.6, curve: w.act === 'curve' ? r2(side * (1.8 + rnd(world) * 1.4)) : 0, pow: 1, for: p.i, ...(w.act === 'split' ? { fakes: [side * 2.4, side * -2.4].slice(0, G.star > 4 ? 2 : 1 + (rnd(world) < 0.5 ? 1 : 0)) } : {}) };
   G.balls.push(b); st.out.push(['b', b, 0, 'boss']);
 }
-export { REACH, HALF };

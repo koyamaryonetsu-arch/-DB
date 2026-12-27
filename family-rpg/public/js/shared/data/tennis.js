@@ -17,15 +17,16 @@ export const COURTS = [
     b: { hp: 260, dur: 1750, run: 2.6, wind: 800, rest: 260, more: 0, acts: [['hit', 5], ['high', 1]], env: [], big: 0 } },
   { star: 2, id: 'shore', name: '夕なぎの浜辺', sub: '曲がる球と、手前に落ちる球', boss: '鬼甲羅のガザン', vs: { fast: 1.04, env: [] },
     b: { hp: 270, dur: 1620, run: 3.1, wind: 720, rest: 220, more: 0, acts: [['hit', 3], ['curve', 4], ['drop', 2], ['high', 1]], env: [], big: 0 } },
-  { star: 3, id: 'ruin', name: '月夜の遺跡', sub: '球が増える。分身を見分けろ', boss: '月影のネムラ', vs: { fast: 1.08, env: [] },
+  { star: 3, id: 'ruin', name: '月夜の遺跡', sub: '球が増える。分身を見分けろ', boss: '夢幻のネムラ', vs: { fast: 1.08, env: [] },
     b: { hp: 330, dur: 1540, run: 3.3, wind: 660, rest: 200, more: 1, acts: [['hit', 3], ['curve', 2], ['split', 4], ['drop', 1], ['high', 1]], env: [], big: 0 } },
   { star: 4, id: 'ice', name: '白い峰の氷の庭', sub: '氷と風。せまくなる足場に注意', boss: '氷牙のグラモス', vs: { fast: 1.08, env: ['ice', 'wind'] },
     b: { hp: 330, dur: 1450, run: 3.7, wind: 610, rest: 180, more: 1, acts: [['hit', 3], ['curve', 3], ['drop', 2], ['high', 1]], env: ['ice', 'wind', 'half'], big: 0 } },
-  { star: 5, id: 'sky', name: '雲海の闘技場', sub: 'すべてのしかけと、全員で返す大技', boss: '天輪のレグナード', vs: { fast: 1.12, env: ['wind', 'ice'] },
+  { star: 5, id: 'sky', name: '雲海の闘技場', sub: 'すべてのしかけと、全員で返す大技', boss: '天輪のソルヴァン', vs: { fast: 1.12, env: ['wind', 'ice'] },
     b: { hp: 350, dur: 1340, run: 4.1, wind: 560, rest: 170, more: 1, acts: [['hit', 3], ['curve', 3], ['split', 3], ['drop', 2], ['high', 1]], env: ['wind', 'ice', 'half'], big: 45000 } },
 ];
-// 人数ごと（1〜5人）: 球の 数・ボスの 体力（2人を 1と して）・ハート
-export const BALLS = [1, 2, 3, 3, 4], HP_N = [0.5, 1, 1.35, 1.5, 1.85], HEARTS_N = [6, 8, 10, 12, 14];
+// 人数ごと（1〜5人）: 球の 数・ボスの 体力（2人を 1と して）
+export const BALLS = [1, 2, 3, 3, 4], HP_N = [0.5, 1, 1.35, 1.5, 1.85];
+export const HEARTS = [[8, 8, 11, 14, 16], [6, 11, 13, 15, 17], [8, 14, 17, 18, 20], [6, 11, 13, 14, 17], [5, 9, 11, 13, 15]]; // ★ごと・人数ごと（球の 数が ちがう ので。自動で 遊ぶ 人で はかった 数: test/tennis-play.js）
 export const ballsOf = (star, n) => Math.min(5, BALLS[n - 1] + (n > 1 ? COURTS[star - 1].b.more : 0));
 export const ENV_MS = 12000, ENV_GAP = 6000, ENV_WARN = 2000, NARROW = 3.5; // しかけ: 出て いる 時間・間・前ぶれ・せまい 時の はば
 export const DIZZY_MS = 7500, DIZZY_AT = [0.66, 0.33]; // ボスが 目を 回す 所（体力の わりあい）
