@@ -98,6 +98,7 @@ import { holdObj2D, holdEntity3D, holdFacing } from './hold-view.js';
 import { FD_LIST } from '../shared/data/family-dungeon.js';
 import { fdProp, isFdProp } from './render/fd-props.js'; // 家族ダンジョン
 import { mysProp, isMysProp } from './render/mystery-props.js'; // 謎解きの扉
+import { mysMan, isMysMan } from './render/mystery-face.js';
 import { fdFieldMax } from './render/fd-art.js';
 import { drawFdDark2D, drawFdDark3D, drawFdFace, drawFdRain } from './render/fd-dark.js';
 import { noteQs, clearQs, updateQs, drawQs2D, addQs3D, drawQsPops, qsHides, qsBlocks, qsOpens, qsLook, drawLit2D, drawLit3D } from './qv-scene-view.js'; // 第142回 Q: サブクエストの その場で 遊ぶ 場面
@@ -304,6 +305,7 @@ export function npcSprite(kind, dir, frame) {
   if (kind.startsWith('fd_d_')) return fdDoorSprite(kind);
   if (kind.startsWith('fd_') && isFdProp(kind)) return fdProp(kind, performance.now()); // 家族ダンジョンの かざり・遊びの 物
   if (kind.startsWith('mys_') && isMysProp(kind)) return mysProp(kind, performance.now()); // 謎解きの扉の 部屋の物
+  if (isMysMan(kind)) return mysMan(kind, dir, performance.now()); // 名探偵の 人
   if (kind.startsWith('monf:')) {
     const c = monActor(kind) || monsterCanvas(kind.slice(5).split('@')[0], 0, true);
     if (dir !== 'right' || !kind.startsWith('monf:c16')) return c; // 第157回: 走り回る 主は 右向きも
