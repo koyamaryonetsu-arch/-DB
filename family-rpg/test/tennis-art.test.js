@@ -19,7 +19,7 @@ class Cv { constructor() { this.width = 300; this.height = 150; } getContext() {
 globalThis.Path2D = P2;
 globalThis.document = { createElement: () => new Cv() };
 
-const { makeView, drawCourt, drawNet, drawMark, COURTS } = await import('../public/js/client/render/tennis-court.js');
+const { makeView, drawCourt, drawNet, drawMark, pickArt, COURTS } = await import('../public/js/client/render/tennis-court.js');
 const { drawBoss, BOSSES, warmBoss } = await import('../public/js/client/render/tennis-boss.js');
 const { drawBall, drawRacket, drawFx, FX_MS, BALLS, RACKETS, TennisMen } = await import('../public/js/client/render/tennis-fx.js');
 const { FORMS, JOB_SIGNS } = await import('../public/js/shared/data/job-signs.js');
@@ -67,4 +67,8 @@ test('人: 全部の 動きと 向き（絵が まだ 無い 間も・できた 
   const all = () => { for (const V of views) for (const o of O) for (const dir of ['up', 'down', 'left', 'right']) for (const act of ['idle', 'run', 'swing', 'high', 'dive', 'joy', 'sad']) for (const u of [0, 0.13, 0.25, 0.5, 0.9, 1]) men.draw(pen(), V, o, { x: 1, y: dir === 'down' ? 8 : -8, dir, act, u, t: 333 * u, hue: 'red' }); };
   assert.equal(men.warm(O), false); for (const j of heroes.extra) assert.match(j.hero.ek, /^chalk,[^,]*,,/, 'ラケットの ために、武器と 盾は 持たない'); all();
   const paint = (l) => { while (l.length) l.shift().done({ w: 80, h: 100, res: 4, ax: 10, ay: 22, rgba: new Uint8ClampedArray(80 * 100 * 4).fill(200) }); }; paint(heroes.extra); assert.equal(men.warm(O), true); assert.ok(heroes.later.length, '残りは 後まわし'); paint(heroes.later); all(); men.close();
+});
+test('選ぶ札・広間の 4つ目の 扉', async () => {
+  for (let star = 1; star <= 5; star++) for (const mode of ['vs', 'boss']) for (const [w, h] of [[300, 210], [110, 150]]) assert.equal(pickArt(star, w, h, mode, 1).width, w);
+  const { fdProp } = await import('../public/js/client/render/fd-props.js'); for (const k of ['fd_d_3_o_2_テニス', 'fd_d_3_q']) assert.ok(fdProp(k).width > 0);
 });

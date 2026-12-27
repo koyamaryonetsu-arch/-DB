@@ -70,13 +70,13 @@ function ground(x, V, star, L) {
   // まわりの 地面
   if (star === 1) { for (let y = -13; y < yB; y += 2) cell(x, V, -big, y, big, y + 1, 'rgba(255,255,220,.06)'); for (let i = 0; i < 240; i++) { const [X, Y, u] = V.pt((rnd(i, 1) - 0.5) * 40, -14 + rnd(i, 2) * 29); x.strokeStyle = i % 2 ? 'rgba(50,90,40,.55)' : 'rgba(180,210,110,.6)'; x.lineWidth = u * 0.05; for (const d of [-0.1, 0, 0.1]) { x.beginPath(); x.moveTo(X, Y); x.lineTo(X + d * u, Y - u * 0.18); x.stroke(); } if (i % 9 === 0) ell(x, X, Y - u * 0.2, u * 0.07, u * 0.07, ['#fff4c0', '#ffb0b8', '#ffffff'][i % 3]); } }
   if (star === 2) for (let i = 0; i < 150; i++) { const [X, Y, u] = V.pt((rnd(i, 1) - 0.5) * 40, -14 + rnd(i, 2) * 29); if (i % 3) { x.strokeStyle = 'rgba(140,84,60,.28)'; x.lineWidth = u * 0.05; x.beginPath(); x.moveTo(X - u * 0.8, Y); x.quadraticCurveTo(X, Y - u * 0.16, X + u * 0.8, Y); x.stroke(); } else ell(x, X, Y, u * 0.09, u * 0.06, ['#ffe8c8', '#e8a088', '#9a6a58'][i % 7 % 3]); }
-  if (star === 3) for (let y = -17; y < yB; y += 1.5) for (let a = -18; a < 18; a += 2) { const o = (Math.round(y / 1.5) & 1) * 1, r = rnd(a, y); cell(x, V, a + o + 0.04, y + 0.04, a + o + 1.96, y + 1.46, r < 0.16 ? '#3a4a4a' : mixC('#24223c', '#3a3858', r)); }
+  if (star === 3) for (let y = -26; y < yB; y += 1.5) for (let a = -18; a < 18; a += 2) { const o = (Math.round(y / 1.5) & 1) * 1, r = rnd(a, y); cell(x, V, a + o + 0.04, y + 0.04, a + o + 1.96, y + 1.46, r < 0.16 ? '#3a4a4a' : mixC('#24223c', '#3a3858', r)); }
   if (star === 4) for (let i = 0; i < 130; i++) { const [X, Y, u] = V.pt((rnd(i, 1) - 0.5) * 40, -14 + rnd(i, 2) * 29); ell(x, X, Y, u * (0.4 + rnd(i, 3) * 1.2), u * (0.1 + rnd(i, 4) * 0.12), i % 2 ? 'rgba(255,255,255,.6)' : 'rgba(130,170,210,.24)'); }
   if (star === 5) { // 台の 外は 雲の 海
     x.fillStyle = ver(x, L, h, '#8fb0e4', '#4f7cc8'); x.fillRect(0, L, w, h - L); for (let i = 0; i < 46; i++) { const y = 15 - i * 0.66, [, Y, u] = V.pt(0, y), sd = i % 2 ? 1 : -1, X = V.cx + sd * u * (9 + rnd(i, 1) * 7); cloud(x, X, Y, u * (0.9 + rnd(i, 2) * 0.7), i % 3 ? '#f4f4ff' : '#ffeedd', '#b0bce4'); }
-    const e = [[-8, -17], [8, -17], [8, 15.8], [-8, 15.8]]; poly(x, P3(V, [[-8, -17], [-8, 15.8], [-8, 15.8, -1.2], [-8, -17, -1.2]]), '#8a8098'); poly(x, P3(V, [[8, -17], [8, 15.8], [8, 15.8, -1.2], [8, -17, -1.2]]), '#8a8098'); poly(x, P3(V, e), '#cfc6ba');
-    for (let y = -18; y < 15; y += 2) for (let a = -8; a < 8; a += 2) cell(x, V, a + 0.05, y + 0.05, a + 1.95, Math.min(15.7, y + 1.95), mixC('#c4bab2', '#e4dccf', rnd(a, y)));
-    for (const s of [-1, 1]) { cell(x, V, s * 7.4, -17, s * 7.7, 15.8, '#d8aa44'); }
+    const e = [[-8, -26], [8, -26], [8, 15.8], [-8, 15.8]]; poly(x, P3(V, [[-8, -26], [-8, 15.8], [-8, 15.8, -1.2], [-8, -26, -1.2]]), '#8a8098'); poly(x, P3(V, [[8, -26], [8, 15.8], [8, 15.8, -1.2], [8, -26, -1.2]]), '#8a8098'); poly(x, P3(V, e), '#cfc6ba');
+    for (let y = -26; y < 15; y += 2) for (let a = -8; a < 8; a += 2) cell(x, V, a + 0.05, y + 0.05, a + 1.95, Math.min(15.7, y + 1.95), mixC('#c4bab2', '#e4dccf', rnd(a, y)));
+    for (const s of [-1, 1]) { cell(x, V, s * 7.4, -26, s * 7.7, 15.8, '#d8aa44'); }
   }
   // コートの 台と 地面
   cell(x, V, -5.9, -12.1, 5.9, 12.1, mixC(C.court[0], '#08061a', star === 5 ? 0.3 : 0.22)); poly(x, P3(V, [[-5.9, -12.1], [5.9, -12.1], [5.9, -12.1, -0.2], [-5.9, -12.1, -0.2]]), 'rgba(10,6,20,.35)');
