@@ -1,5 +1,5 @@
 // 乗り物屋と「乗り物」の メニュー（サーバー。きまりは data/vehicles.js）
-import { VEHICLE_SHOP, vehicleShelf, ownedVehicles, chosenVehicle, buyVehicle, chooseVehicle, cleanVehicles } from '../data/vehicles.js';
+import { VEHICLE_SHOP, vehicleShelf, vehicleBy, ownedVehicles, chosenVehicle, buyVehicle, chooseVehicle, cleanVehicles } from '../data/vehicles.js';
 import { MAPS } from '../maps/index.js';
 import { saddleOf } from '../maps/c15d-names.js';
 
@@ -9,14 +9,14 @@ export function vehicleShopInfo(world, s) {
   if (!c || c.species) return null;
   cleanVehicles(c);
   s.openVehicleShop = true;
-  return { name: VEHICLE_SHOP.name, keeper: VEHICLE_SHOP.keeper, hello: VEHICLE_SHOP.hello, shelf: vehicleShelf(c), owned: ownedVehicles(c), chosen: chosenVehicle(c) };
+  return { name: VEHICLE_SHOP.name, keeper: VEHICLE_SHOP.keeper, hello: VEHICLE_SHOP.hello, shelf: vehicleShelf(c), by: vehicleBy(c), owned: ownedVehicles(c), chosen: chosenVehicle(c) };
 }
 
 // 店で 買う（reply(ok, text, extra)）。買ったら すぐ 乗るか（msg.ride）
 export function vehicleShopAction(world, s, msg, reply) {
   const c = s.char;
   if (!c || c.species || !s.openVehicleShop) return reply(false, '');
-  const extra = () => ({ shelf: vehicleShelf(c), owned: ownedVehicles(c), chosen: chosenVehicle(c) });
+  const extra = () => ({ shelf: vehicleShelf(c), by: vehicleBy(c), owned: ownedVehicles(c), chosen: chosenVehicle(c) });
   // 持っている 物に 乗る（買った あとの「さっそく 乗る？」）
   if (msg.action === 'ride') {
     const r = chooseVehicle(c, msg.id ?? null);

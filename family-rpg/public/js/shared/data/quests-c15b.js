@@ -18,7 +18,7 @@ export const QV_MEET_C15B = [
     id: 'a22', ...PLACE, name: 'スタコラドリとかけっこ', need: C15B.view, wait: C15B.view,
     who: 'スタコラドリ', npc: 'qv_a22_host', sprite: 'mon:c15b_ostrich', spot: [47, 73],
     cond: '見晴らし岩に登ったあと、草の海に入る（第5部第1章第2幕）',
-    reward: { items: [[QV_ITEM.jobSeed, 2]], gold: 10000, title: '草の海の風' },
+    reward: { vehicle: 'sr_dash_bird', items: [[QV_ITEM.jobSeed, 2]], gold: 10000, title: '草の海の風' },
     text: () => '南の空き地のスタコラドリと、かけっこをしよう',
     find: () => null,
   },

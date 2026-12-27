@@ -11,6 +11,13 @@ import { PART5_C16A_OPEN } from '../maps/c16a-flags.js';
 import { PART5_C17A_OPEN } from '../maps/c17a-flags.js';
 
 export const NEWS = [
+  // 乗り物屋の 棚に 仲間の 職業・サブクエストの ごほうびの 乗り物 12（data/vehicles.js・vehicles-side.js）
+  {
+    id: 'side-rides',
+    date: '2026-12-27',
+    title: 'クエストで乗り物',
+    text: 'サブクエストのごほうびに、乗り物が12個増えました。もう終えたクエストの分は、次に遊ぶ時に届きます。レースでも使えます。\n乗り物屋には、仲間がなった事のある職業の乗り物も並びます。',
+  },
   // 竜のとりでの ★5（data/family-dungeon.js の SIDE_OPEN が 5に なったら 出る）
   ...(FAMILY_DUNGEON_OPEN && fdOf('side').ready && starsOf(fdOf('side')) > 4 ? [{
       id: 'fd-side-sky',

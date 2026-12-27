@@ -11,6 +11,7 @@
 //   jobs が ない 物（ふつうの 乗り物）… いつでも
 //   jobs が ある 物（職業に ちなんだ 乗り物）… その 職業の どれかに 1度でも なった 人だけ
 //   （かくれた 職業の ネタバレを さけるため。もう 持っている 物は いつでも 出る）
+//   自分の 仲間（連れて いる 人も 酒場で 待って いる 人も）が なった 事の ある 職業も 数える
 // 絵は client/render/vehicle-art.js（4方向・2〜3コマ）
 
 // id: { name, price, jobs?, desc }
@@ -86,6 +87,8 @@ import { VEHICLES_C15D } from './vehicles-c15d.js'; import { hideC15d } from '..
 // 第50回 D3: 景品の 乗り物券で しか もらえない 乗り物（data/vehicles-prize.js）
 import { PRIZE_VEHICLES } from './vehicles-prize.js'; Object.assign(VEHICLES, PRIZE_VEHICLES);
 import { VEHICLES_STORM } from './fd-storm.js'; Object.assign(VEHICLES, VEHICLES_STORM); // おいかけっこの森 ★5の 初クリア
+// たのまれごと・より道の ごほうびの 乗り物 12（data/vehicles-side.js）
+import { SIDE_VEHICLES } from './vehicles-side.js'; Object.assign(VEHICLES, SIDE_VEHICLES);
 // 第2部 第6章 Step 6: 千年前でも 乗れる ぜんまい馬（data/vehicles-tokei.js。past: true）
 import { TOKEI_VEHICLES } from './vehicles-tokei.js'; Object.assign(VEHICLES, TOKEI_VEHICLES);
 // 第148回: 第4部 クリアの ごほうび「大皿のふね」（data/vehicles-c14d.js。幕が 開くまで 一覧に 出ない）
@@ -165,9 +168,33 @@ export function jobsEver(c) {
   return out;
 }
 
+// 仲間が なった 事の ある 職業 → その 仲間の 名前（c.companions の みんな。先に いる 人の 名前。まものは 職業が ないので 数えない）
+//   「あと 少しで なれる」だけの 職業は 入れない（かくれた 職業の 名前が 先に 見えて しまう）
+export function mateJobs(c) {
+  const out = new Map();
+  for (const m of Array.isArray(c?.companions) ? c.companions : []) {
+    const mc = m?.char;
+    if (!mc || typeof mc !== 'object' || m.kind === 'monster' || m.species || mc.species) continue;
+    for (const j of jobsEver(mc)) if (!out.has(j)) out.set(j, String(mc.name || '仲間'));
+  }
+  return out;
+}
+
+// 仲間の おかげで たなに ある 乗り物 → その 仲間の 名前（自分の 職業で 出る 物・もう 持っている 物は 入れない）
+export function vehicleBy(c) {
+  const ever = jobsEver(c), mates = mateJobs(c), own = new Set(ownedVehicles(c)), out = {};
+  for (const id of VEHICLE_ORDER) {
+    const v = VEHICLES[id];
+    if (!v.jobs || own.has(id) || v.jobs.some((j) => ever.has(j))) continue;
+    const j = v.jobs.find((x) => mates.has(x));
+    if (j) out[id] = mates.get(j);
+  }
+  return out;
+}
+
 // たなに 出す 乗り物（ID の ならび）。もう 持っている 物も 出す
 export function vehicleShelf(c) {
-  const ever = jobsEver(c);
+  const ever = new Set([...jobsEver(c), ...mateJobs(c).keys()]);
   const own = new Set(ownedVehicles(c));
   return VEHICLE_ORDER.filter((id) => {
     const v = VEHICLES[id];

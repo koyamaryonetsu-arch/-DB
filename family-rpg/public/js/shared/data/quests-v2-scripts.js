@@ -25,6 +25,7 @@ import { ITEMS } from './items.js';
 import { MONSTERS } from './monsters.js';
 import { colorMon, VARIANT_KINDS } from './variants.js';
 import { QV_VEHICLES } from './qv-items.js';
+import { SIDE_VEHICLES } from './vehicles-side.js';
 import {
   QV_MEET_BY_ID, QV_WANTED, QV_SNOOZE, QV_NEVER, QV_TAKEN, qvFlag, qvKey, qvStep, qvBits, setQv, bitCount, racesOf, needJobText, meetText, wantedOpen,
   QV_TIERS, QV_TIER_TOP, tierName, tierClearedOf, tierOpen, tierSkipped, tierLv, TIER_SKIP_LV, wantedEnc, wantedTierReward, QV_MEET_C14B,
@@ -64,6 +65,7 @@ export const laterSteps = (q) => [
   ['sync'],
 ];
 
+const rideName = (id) => (QV_VEHICLES[id] || SIDE_VEHICLES[id]).name;
 // 乗り物を もらう（いっしょに いる みんな。もう 持って いたら そのまま）
 function vehicleGift(id, to) {
   return ['call', (run) => {
@@ -73,7 +75,7 @@ function vehicleGift(id, to) {
       if (!c.vehicles.includes(id)) c.vehicles.push(id);
     }
     run.batch.push(['sfx', 'key']);
-    run.say(`${run.who()}は${QV_VEHICLES[id].name}をもらった！\n（メニューの「乗り物」で、走る時に乗れる）`);
+    run.say(`${run.who()}は${rideName(id)}をもらった！\n（メニューの「乗り物」で、走る時に乗れる）`);
   }];
 }
 // ごほうび（お金・品・乗り物・卵・しょうごう）。q … QV_MEET か QV_WANTED の 1つ・to 'away' … 遊びの 終わりに ちょうど 切れて いた 人にも（world/scripts.js の owed）
@@ -99,7 +101,7 @@ export const rewardText = (q) => {
   const r = q.reward;
   return [
     ...(r.items || []).map(([id, n]) => `${ITEMS[id]?.name || id}${n > 1 ? `×${n}` : ''}`),
-    ...(r.vehicle ? [`乗り物「${QV_VEHICLES[r.vehicle].name}」`] : []),
+    ...(r.vehicle ? [`乗り物「${rideName(r.vehicle)}」`] : []),
     ...(r.egg ? ['めずらしい魔物の卵'] : []),
     `${r.gold}ゴールド`, `称号「${r.title}」`,
   ].join('・');

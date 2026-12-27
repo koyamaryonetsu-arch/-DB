@@ -11,7 +11,7 @@ export const QV_MEET_C16B = [
     name: '溶岩すべり大会', need: C16B.act2, wait: C16B.act2,
     who: '溶岩ガメのツルリ', npc: 'qv_a27_host', sprite: 'c16b_turtle', spot: [17, 62],
     cond: '火の山の主が元気になったあと、火の山の川に入る（第5部第2章第2幕）',
-    reward: { items: [[QV_ITEM.jobSeed, 2]], gold: 11000, title: '溶岩すべりの名人' },
+    reward: { vehicle: 'sr_lava_board', items: [[QV_ITEM.jobSeed, 2]], gold: 11000, title: '溶岩すべりの名人' },
     text: () => '溶岩ガメのツルリと、川をすべろう',
     find: () => null,
   },
