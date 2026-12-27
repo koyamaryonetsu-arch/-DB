@@ -34,6 +34,7 @@ const LINES = {
   race: (q) => RACE_FORMS[q.form]?.line,
   tennis: (q) => TENNIS_FORMS[q.form]?.line,
 };
+LINES.escape = LINES.case = LINES.chase; // 謎解きの扉: 選んだ 職業と 装備は、終わりの ボス戦で 使う
 export const lineOf = (game, job) => (LINES[game] || ((q) => FORMS[q.form]))({ ...jobSign(job), job }) || '';
 const ARMS = { sword: '前を広く切る', spear: '遠くまで届く', claw: '速く攻撃できる', shot: '遠くへ飛ばす' };
 const STATS = [['atk', '攻撃'], ['dfn', '守備'], ['agi', '素早さ'], ['mag', '魔力'], ['heal', '回復'], ['maxHp', 'HP']];
@@ -43,6 +44,7 @@ const NOTES = {
   race: () => '<span class="fk-lab">装備</span>レースでは見た目だけが変わる',
   tennis: () => '<span class="fk-lab">装備</span>テニスでは見た目だけが変わる',
 };
+NOTES.escape = NOTES.case = NOTES.chase;
 
 const CSS = `
 .fk-back { z-index: 2; }
