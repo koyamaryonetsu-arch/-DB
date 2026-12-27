@@ -6,6 +6,7 @@ import { checkOne } from '../tools/mystery-case-check.mjs';
 import { CASES } from '../public/js/shared/data/mystery-cases.js';
 import { breaks, clueOf, personOf } from '../public/js/shared/mystery-logic.js';
 import { MY_PLACES } from '../public/js/shared/maps/mystery-maps.js';
+import { MY_MODES } from '../public/js/shared/world/mystery.js';
 import { MONSTERS } from '../public/js/shared/data/monsters.js';
 
 const man = (P, G, who) => P.seats[personOf(G, who).at];
@@ -69,4 +70,12 @@ test('全員が 外しても、真相が 出て、強い ボスに なり、終�
   for (const x of bots) act(x, 'vote', 'try', { who: wrong, clue: '' });
   assert.equal(G.right, false); for (let i = 0; i < 200 && !run.st.strong; i++) await tick(world, bots, 10);
   assert.equal(run.st.strong, true); assert.ok(clueOf(G, 'b')); assert.ok(await finish(world, bots, run));
+});
+
+test('ヒント: 何も 見つけて いない 時も、全部 見つけた あとも、4だん とも 文が 出る（犯人の 名前だけを 言わない）', async () => {
+  const { world, bots, run, P } = await begin(4301, 2, 5, { mode: 'case' }), M = run.st.M, G = run.st.G;
+  const all = () => { for (const b of bots) for (let lv = 1; lv <= 4; lv++) { const h = MY_MODES.case.hint(M, b.s.charId, lv); assert.ok(h.title && h.lines.length && h.lines.every((t) => t && !/undefined|\{/.test(t)), JSON.stringify(h)); const names = CASES[5].people.filter((p) => h.lines.join().includes(p.name)); assert.ok(!h.lines.join().includes('疑い') || names.length === 2, h.lines.join()); } };
+  all(); findMine(world, bots, run, P); all();
+  for (const b of bots) for (const cid of G.found[b.s.charId]) for (const who of breaks(G, cid)) { look(world, b, man(P, G, who)); act(b, `man:${who}`, 'show'); act(b, `man:${who}`, 'try', cid); }
+  all();
 });

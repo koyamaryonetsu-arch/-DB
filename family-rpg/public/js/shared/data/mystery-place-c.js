@@ -28,8 +28,10 @@ function lay(n) {
       const side = [[x, y + 3], [x + W - 1, y + 3], [x, y + 6], [x + W - 1, y + 6]];
       let at = x;
       const back = [], rest = [];
+      const wOf = (q) => (WIDE.has(q.art) || HANG.has(q.art) ? 2 : 1), keep = new Set(); let sum = -2; // 上の 部屋: 2マスずつ 空けて 入る 分だけ おくへ（壁に かかる 物が 先）
+      for (const [sid, q] of [...all].sort((a, b) => HANG.has(b[1].art) - HANG.has(a[1].art))) if (low || sum + wOf(q) + 2 <= W) { keep.add(sid); sum += wOf(q) + 2; }
       for (const [sid, q] of all) { // おくの 壁ぎわ（となりと 1マス 以上 はなす）
-        const w = WIDE.has(q.art) || HANG.has(q.art) ? 2 : 1;
+        const w = wOf(q); if (!keep.has(sid)) { rest.push([sid, q, w]); continue; }
         while (at < x + W && !Array.from({ length: w }, (_, i) => free.includes(at + i)).every(Boolean)) at++;
         if (at + w <= x + W) { back.push([sid, q, [at, y], w]); at += w + 1; } else rest.push([sid, q, w]);
       }
