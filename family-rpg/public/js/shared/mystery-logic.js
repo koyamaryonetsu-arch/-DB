@@ -30,7 +30,7 @@ export function makeCase({ star, rng, ids = ['solo'], force = {} }) {
     writeClues(G, rng, ids.length);
     if (shareClues(G, ids, rng)) return G;
   }
-  throw new Error('mystery-case: くじが 作れない ★' + star);
+  throw new Error('mystery-case: くじが作れない ★' + star);
 }
 
 function draw(star, rng, force) {
