@@ -49,6 +49,9 @@ import './qv-scenes-fd.js'; import './qv-scenes-fd-hall.js'; // 家族ダンジ�
 import { fdOnPlay, tickFd, fdCame, bellAgain, fdBack, leaveFd, fdMayEnter, sameRun, fdSettle } from './family-dungeon.js';
 import { FD_HOOKS } from '../data/story-fd.js';
 import { onFa, tickFa } from './famact.js'; // 家族ダンジョン 2つ目（横から見る 冒険）
+import { onMy } from './mystery.js'; // 同 謎解きの扉
+import './mystery-escape.js';
+import './mystery-case.js';
 import { onRace, tickRace } from './race.js'; // その 3つ目（レース）
 import './qv-scenes-c15b.js'; // 第151回: 首長の 群れ・背中の 上の 1日
 import { tickC15b } from './c15b-steps.js'; // 第151回: かき分けた 草の 道
@@ -467,6 +470,7 @@ export class GameWorld {
       case 'race16': return raceMsg16(this, s, msg);
       case 'fa': return onFa(this, s, msg);
       case 'rc': return onRace(this, s, msg);
+      case 'my': return onMy(this, s, msg);
       case 'fdKit': return onFdKit(this, s, msg);
       case 'fdSeen': return rewardsSeen(this, s, msg);
       case 'touch': return this.onTouch(s, msg);
@@ -525,6 +529,7 @@ export class GameWorld {
     if (s.conn) s.conn.fdSide = msg.side === 1; // その 2つ目（横から見る 冒険）も 知って いる 画面
     if (s.conn) s.conn.sideLv = Number(msg.sideLv) || 3; // 横から見る 冒険の、★いくつまで 知って いる 画面か
     if (s.conn) s.conn.fdRace = msg.race === 1; // その 3つ目（レース）も
+    if (s.conn) s.conn.fdMy = msg.my === 1; // 謎解きの扉を 知って いる 画面
     if (s.conn) s.conn.fdz = Number(msg.fdz) || 0; // 家族ダンジョンの ごほうびの 窓（client/fd-prize.js）
     if (s.conn) s.conn.fdKit = msg.kit === 1; // 出発の 前の「職業と装備」の 窓（client/fd-kit.js）
     if (s.conn) s.conn.warpAsk = msg.warpAsk === 1; // 「一緒に行く？」の 窓を 知って いる 画面（world/warp-ask.js）

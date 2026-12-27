@@ -218,7 +218,7 @@ function holder(f, o) {
 }
 const hall = (o) => { const [, n, i] = /^boss(\d)(b?)$/.exec(o.id) || [], q = n && hallBoss(Number(n))?.[i ? 1 : 0]; return q ? monActor(`monf:${q[0]}@${q[1]}`) : null; }; // 竜のとりでの 主（★ごと。前の 版の 画面は これまでの 竜）
 const spr = (f, o) => (o.id.startsWith?.('boss') && hall(o)) || (o.s.startsWith('step16:') ? step16Sprite(o.s, o.d) : npcSprite(o.s, o.d, Math.floor(f.time / 300 + o.id.length) % 2));
-const lay = (o) => o.s.startsWith('c14cx_f_') || o.s.startsWith('c16x_stone') || /^c16sx_r(ide|acer)/.test(o.s) || o.s === 'c14dx_ring' || o.s.startsWith('step16:') || o.s.startsWith('fd_l_'); // 地面に ねかせる 絵（水路の 水・空の 凧。第147回 A役）
+const lay = (o) => o.s.startsWith('c14cx_f_') || o.s.startsWith('c16x_stone') || /^c16sx_r(ide|acer)/.test(o.s) || o.s === 'c14dx_ring' || o.s.startsWith('step16:') || o.s.startsWith('fd_l_') || o.s.startsWith('mys_l_'); // 地面に ねかせる 絵（水路の 水・空の 凧。第147回 A役）
 const under = (o) => /^c15bx_(ring|goal)$|^c15cx_(lamp|shade)/.test(o.s); // 第151回: 地面の 大きな 輪
 const flat = (o) => lay(o) || o.s.startsWith('mon:qv_f_') || under(o); // 地面の 物（矢印の 板・光の 輪）は かげなし・人の 下
 // 光の 線 → 小さな 光の つぶ（0.55マスごと）
@@ -253,7 +253,7 @@ export function drawQs2D(f, objs, camX, camY) {
     if (!f.inSight(p.x, p.y, 7) || hid16(f, o.id)) continue;
     if (o.s === 'mon:qv_f_dot') { objs.push({ y: p.y + 0.4, draw: () => { f.ctx.fillStyle = '#fff0a8'; f.ctx.fillRect(Math.round(p.x * 16 - camX) - 1, Math.round((p.y - o.z) * 16 - camY) - 1, 2, 2); } }); continue; }
     if (lay(o)) { const c = spr(f, o), w = c.width / (c.res || 1), h = c.height / (c.res || 1); objs.push({ y: p.y - 40, draw: () => f.ctx.drawImage(c, Math.round(p.x * 16 - camX - w / 2), Math.round(p.y * 16 - camY - h / 2), w, h) }); continue; } // まん中が (x, y)。人・石の 下
-    objs.push({ y: under(o) ? p.y - 4 : flat(o) ? p.y - 0.6 : p.y + (o.on ? 0.02 : 0), draw: () => { const k = o.k && o.k !== 1 && o.s.includes('fd_') ? o.k : 0, X = p.x * 16 - camX, Y = p.y * 16 - camY; if (k) { f.ctx.save(); f.ctx.translate(X, Y); f.ctx.scale(k, k); f.ctx.translate(-X, -Y); } f.drawAt(spr(f, o), p.x, p.y - (o.z || 0) * (o.s === 'c14bx_fire' && !o.on ? 0.4 : 1) / (k || 1), camX, camY, !flat(o) && !o.on && o.z < 0.2 && o.s !== 'c16sx_arch'); if (k) f.ctx.restore(); } });
+    objs.push({ y: under(o) ? p.y - 4 : flat(o) ? p.y - 0.6 : p.y + (o.on ? 0.02 : 0), draw: () => { const k = o.k && o.k !== 1 && (o.s.includes('fd_') || o.s.startsWith('mys_')) ? o.k : 0, X = p.x * 16 - camX, Y = p.y * 16 - camY; if (k) { f.ctx.save(); f.ctx.translate(X, Y); f.ctx.scale(k, k); f.ctx.translate(-X, -Y); } f.drawAt(spr(f, o), p.x, p.y - (o.z || 0) * (o.s === 'c14bx_fire' && !o.on ? 0.4 : 1) / (k || 1), camX, camY, !flat(o) && !o.on && o.z < 0.2 && o.s !== 'c16sx_arch'); if (k) f.ctx.restore(); } });
   }
 }
 // 2.5D: たてて かく 物

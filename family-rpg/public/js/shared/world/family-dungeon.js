@@ -37,7 +37,7 @@ const SLOTS = 2;
 const EMPTY_MS = 3 * 60 * 1000; // だれも いなく なってから 忘れる まで
 export { FD_GAMES };
 // その 冒険の 部屋か（遊ぶ 地図と 終わりの 部屋。組ごとに べつ）
-const roomsOf = (r) => [FD_HALLS, r.game === 'chase' ? (r.star > 4 ? FD_MAPS_STORM : r.star > 3 ? FD_MAPS_NIGHT : FD_MAPS) : r.game === 'race' ? RACE_MAPS : SIDE_MAPS].map((l) => l[r.slot]);
+const roomsOf = (r) => [FD_HALLS, FD_GAMES[r.game]?.maps ? FD_GAMES[r.game].maps(r) : r.game === 'chase' ? (r.star > 4 ? FD_MAPS_STORM : r.star > 3 ? FD_MAPS_NIGHT : FD_MAPS) : r.game === 'race' ? RACE_MAPS : SIDE_MAPS].map((l) => l[r.slot]);
 // その 地図に 立って よい 人か（自分の 名前が ある 冒険の 部屋だけ）。world.js の placeSession の さいごの 守り
 export const fdMayEnter = (world, s, map) => { const r = fdRunOf(world, s); return !!r && roomsOf(r).includes(map); };
 export const sameRun = (world, a, b) => { const r = fdRunOf(world, a); return !!r && isFdRunMap(a.map) && isFdRunMap(b?.map) && r === fdRunOf(world, b); };
@@ -68,7 +68,7 @@ export const seatOf = (run, s) => [...run.ids].indexOf(s.charId);
 
 // ───── 始める・入る・出る ─────
 //   prac … 練習。本番は 終わりの 部屋も 使うので、どの ダンジョンでも 1組 1つの slot。練習は 同じ 地図の 組とだけ ぶつからなければ よい（本番の 場所を ふさがない）
-const mapKey = (r) => (r.game === 'chase' ? `chase${Math.max(3, r.star)}` : r.game);
+const mapKey = (r) => (r.game === 'chase' ? `chase${Math.max(3, r.star)}` : FD_GAMES[r.game]?.maps ? r.game + r.star : r.game);
 //   picks … 出発の 前に 選んだ 職業と 装備（charId → shared/fd-kit.js の 形）。ない 人は、今のまま
 export function startFdRun(world, list, id = 'chase', star = 1, prac = false, picks = null) {
   const d = fdOf(id), want = d && { game: id, star: Math.max(1, Math.min(starsOf(d), star)) }, hits = (r) => (!prac && !r.prac) || (!!want && mapKey(r) === mapKey(want));

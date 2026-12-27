@@ -67,7 +67,7 @@ export class Hud {
     this.mapBox.append(this.mini, this.clock.el, this.powder, this.aura);
     this.btns = el('div', { class: 'hud-btns' },
       el('button', { class: 'win hud-btn', text: 'メニュー', onclick: () => game.openMenu() }),
-      el('button', { class: 'win hud-btn', text: 'チャット', onclick: () => this.chatInput() }),
+      el('button', { class: 'win hud-btn', text: 'チャット', onclick: () => (game.myst?.on ? game.myst.openTell() : this.chatInput()) }),
       el('button', { class: 'win hud-btn', text: 'スタンプ', onclick: () => this.stampMenu() }));
     this.chat = el('div', { class: 'hud-chat' });
     this.status = el('div', { class: 'win', style: { position: 'absolute', left: '50%', bottom: '40%', transform: 'translateX(-50%)', display: 'none' } });
