@@ -37,6 +37,7 @@ import { attachFamilyDungeon } from './family-dungeon.js';
 import { attachSide } from './famdun-side.js';
 import { attachRace } from './famdun-race.js';
 import { attachMystery } from './mystery-maps.js'; // 謎解きの扉
+import { attachTennis } from './famdun-tennis.js';
 import { attachMonArena } from './monarena-a.js';
 // 第88回 G4班: 作品の ガチャガチャ（maps/gacha-r88.js）
 import { attachGachaR88 } from './gacha-r88.js';
@@ -414,6 +415,7 @@ function buildMaps() {
   attachSide(maps); // 横から見る 冒険
   attachRace(maps); // レース
   attachMystery(maps);
+  attachTennis(maps); // テニス
   // 第88回 G4班: 作品の ガチャガチャ・七つの玉の 宝箱・竜神の ほこら（maps/gacha-r88.js）
   attachGachaR88(maps);
   // 第88回 G3班: まぼろしの回廊（maps/rivals-r88.js。星の神殿の 試練の番人の となりの 階段から）

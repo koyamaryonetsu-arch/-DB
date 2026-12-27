@@ -9,27 +9,10 @@ import { RaceGame } from '../public/js/client/race.js';
 import { RaceUi } from '../public/js/client/race-ui.js';
 import { crew, tick } from './famdun-play.js';
 import { answers } from './qb-helpers.js';
-import { RaceBot, withClock, clock } from './race-play.js';
+import { RaceBot, clock } from './race-play.js';
+import { El, hands, size, dom } from './fd-dom.js';
 
-const R = LOBBY_ROOM, B = { a: 0, b: 1, x: 2, y: 3, start: 9, up: 12, down: 13, left: 14, right: 15 }, RIDES = ['horse', 'carpet', 'bicycle', 'unicycle', 'cloud', 'pegasus', 'book', 'taxi'];
-// えらぶ 画面が 使う 分だけの、小さな DOM
-class El {
-  constructor(tag) { this.tag = tag; this.kids = []; this.dataset = {}; this.style = { setProperty() {} }; this.on = {}; this.hidden = false; this.disabled = false; this.c = new Set(); this.html = ''; const c = this.c; this.classList = { contains: (k) => c.has(k), add: (k) => c.add(k), remove: (k) => c.delete(k), toggle: (k, v = !c.has(k)) => (v ? c.add(k) : c.delete(k), v) }; }
-  set className(v) { this.c.clear(); for (const k of v.split(/\s+/)) if (k) this.c.add(k); }
-  set innerHTML(v) { this.html = v; this.kids = [new El('t')]; }
-  get innerHTML() { return this.html; }
-  set textContent(v) { this.html = v; this.kids = []; }
-  get text() { return this.html.replace(/<[^>]*>/g, ' ') + this.kids.map((k) => (typeof k === 'string' ? k : k.text)).join(' '); }
-  get firstChild() { return this.kids[0]; } get lastChild() { return this.kids.at(-1); } get offsetWidth() { return 0; } get clientWidth() { return 360; }
-  append(...l) { this.kids.push(...l); }
-  all() { return this.kids.flatMap((k) => (k instanceof El ? [k, ...k.all()] : [])); }
-  querySelector(q) { return this.all().find((k) => k.c.has(q.slice(1)) || k.tag === q) || (q === 'small' ? new El('small') : null); }
-  addEventListener(k, f) { this.on[k] = f; }
-  click() { if (!this.disabled) { this.onclick?.(); this.on.click?.(); } }
-  scrollIntoView() { El.seen = (El.seen || 0) + 1; }
-  getBoundingClientRect() { return { top: 0, bottom: 0, left: 0, right: 0 }; }
-  getContext() { return new Proxy({}, { get: () => () => {}, set: () => true }); }
-}
+const R = LOBBY_ROOM, RIDES = ['horse', 'carpet', 'bicycle', 'unicycle', 'cloud', 'pegasus', 'book', 'taxi'];
 class PadBot extends RaceBot { // 走りは 人の まねの 指を コントローラーで。えらぶ のは press だけ
   constructor(world, bot, opt = {}) {
     super(world, bot, { skill: 1, ...opt }); const g = this.g, down = this.down_ = new Set(), I = Object.create(Input.prototype); this.snds = [];
@@ -44,20 +27,9 @@ class PadBot extends RaceBot { // 走りは 人の まねの 指を コントロ
   get ring() { const u = this.g.ui; return [...u.cards, ...u.btns, ...u.askB].filter((b) => b.c.has('pad-focus') && (u.askB.includes(b) ? !u.askBox.hidden : true)).map((b) => b.text.replace(/\s+/g, ' ').trim()); }
 }
 const world_ = async (seed, n) => { const o = await crew(seed, n); for (const b of o.bots) { b.s.char.vehicles = RIDES.slice(); o.world.placeSession(b.s, FD_LOBBY, FD_IN.x, FD_IN.y - 1, 'up', true); markClear(b.s.char, fdOf('side'), 1); } return o; };
-function hands(world, bots, ps) {
-  const run = async (n = 1) => { for (let k = 0; k < n; k++) { clock.step(1000 / 60); if (k % 3 === 0) await tick(world, bots); for (const p of ps) p.step(1000 / 60); } };
-  return { run,
-    push: async (p, k, n = 5) => { p.down_.add(B[k]); await run(n); p.down_.delete(B[k]); await run(8); },
-    stick: async (p, x, y, n = 5) => { p.gp.axes[0] = x; p.gp.axes[1] = y; await run(n); p.gp.axes[0] = p.gp.axes[1] = 0; await run(8); },
-    until: async (fn, max = 40000, t = '') => { let k = 0; for (; k < max && !fn(); k += 10) await run(10); assert.ok(fn(), t); } };
-}
-globalThis.innerWidth ??= 844; globalThis.innerHeight ??= 390;
-const size = (w, h) => { globalThis.innerWidth = w; globalThis.innerHeight = h; };
-const dom = async (fn) => { const d = globalThis.document; globalThis.document = { createElement: (t) => new El(t), getElementById: () => null, body: new El('body') }; try { return await withClock(fn); } finally { globalThis.document = d; } };
-
 for (const [name, w, h] of [['横', 844, 390], ['縦', 390, 844]]) test(`${name}の 画面: 扉から 結果まで、コントローラーだけで 通る`, { timeout: 600000 }, () => dom(async () => {
   size(w, h); const wide = w > h, { world, bots } = await world_(7, 1), b = bots[0];
-  answers(b, [['練習する', (l) => l[2].findIndex((o) => String(o.label ?? o).includes('練習する'))], ['', 0]]); world.placeSession(b.s, FD_LOBBY, R.x + 13.5, R.y + 1.5, 'up', true); b.send({ t: 'interact', kind: 'tile', x: R.x + 13, y: R.y }); for (let i = 0; i < 80 && b.s.map === FD_LOBBY; i++) await tick(world, bots); assert.match(b.s.map, /^famdun_race/, '扉 → 中'); answers(b, []);
+  answers(b, [['練習する', (l) => l[2].findIndex((o) => String(o.label ?? o).includes('練習する'))], ['', 0]]); world.placeSession(b.s, FD_LOBBY, R.x + 11.5, R.y + 1.5, 'up', true); b.send({ t: 'interact', kind: 'tile', x: R.x + 11, y: R.y }); for (let i = 0; i < 80 && b.s.map === FD_LOBBY; i++) await tick(world, bots); assert.match(b.s.map, /^famdun_race/, '扉 → 中'); answers(b, []);
   const p = new PadBot(world, b), H = hands(world, bots, [p]), g = p.g; g.game.field.mapId = b.s.map; await H.until(() => g.st, 600, '始まる'); await H.run(20);
   const next = wide ? 'right' : 'down', prev = wide ? 'left' : 'up';
   // 遊び方: スティックでも 十字キーでも。はしでは 止まる

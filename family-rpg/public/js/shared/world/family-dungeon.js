@@ -15,6 +15,7 @@ import { FAMILY_DUNGEON_OPEN, FD_GATE_NAME, FD_LOBBY, FD_MAX, FD_LIST, starsOf, 
 import { MY_KEYS } from '../data/mystery.js';
 import { SIDE_MAPS } from '../data/famact.js';
 import { RACE_MAPS } from '../data/race.js';
+import { TENNIS_MAPS } from '../data/tennis.js';
 import { FD_MAPS_NIGHT, FD_NIGHT_PRIZES, FD_TITLES } from '../data/fd-night.js';
 import { VEHICLES } from '../data/vehicles.js';
 import { FD_MAPS_STORM, FD_STORM_RIDE } from '../data/fd-storm.js';
@@ -38,7 +39,7 @@ const SLOTS = 2;
 const EMPTY_MS = 3 * 60 * 1000; // だれも いなく なってから 忘れる まで
 export { FD_GAMES };
 // その 冒険の 部屋か（遊ぶ 地図と 終わりの 部屋。組ごとに べつ）
-const roomsOf = (r) => [FD_HALLS, FD_GAMES[r.game]?.maps ? FD_GAMES[r.game].maps(r) : r.game === 'chase' ? (r.star > 4 ? FD_MAPS_STORM : r.star > 3 ? FD_MAPS_NIGHT : FD_MAPS) : r.game === 'race' ? RACE_MAPS : SIDE_MAPS].map((l) => l[r.slot]);
+const roomsOf = (r) => [FD_HALLS, FD_GAMES[r.game]?.maps ? FD_GAMES[r.game].maps(r) : r.game === 'chase' ? (r.star > 4 ? FD_MAPS_STORM : r.star > 3 ? FD_MAPS_NIGHT : FD_MAPS) : r.game === 'race' ? RACE_MAPS : r.game === 'tennis' ? TENNIS_MAPS : SIDE_MAPS].map((l) => l[r.slot]);
 // その 地図に 立って よい 人か（自分の 名前が ある 冒険の 部屋だけ）。world.js の placeSession の さいごの 守り
 export const fdMayEnter = (world, s, map) => { const r = fdRunOf(world, s); return !!r && roomsOf(r).includes(map); };
 export const sameRun = (world, a, b) => { const r = fdRunOf(world, a); return !!r && isFdRunMap(a.map) && isFdRunMap(b?.map) && r === fdRunOf(world, b); };
@@ -166,9 +167,9 @@ export function tickFd(world, dt) {
 // ───── 終わり（クリア）─────
 // クリアの 印を つける。返す: 新しく 開いた ★の 知らせ
 function clearOne(d, star, s, run = null) {
-  if (run && clearedOf(s.char, d) < star) (run.first ||= new Set()).add(s.charId);
+  if (run && !run.noMark && clearedOf(s.char, d) < star) (run.first ||= new Set()).add(s.charId);
   const before = FD_LIST.filter((q) => q.ready).map((q) => openStar([s.char], q));
-  markClear(s.char, d, star);
+  if (!run?.noMark) markClear(s.char, d, star); // noMark … ★は もう ゲームの 中で 書いた（テニス。対戦では ★は 開かない）
   fullHeal(s.char);
   return FD_LIST.filter((q) => q.ready).flatMap((q, i) => { const n = openStar([s.char], q); return n > before[i] ? [`「${q.name}」の${starMark(n)}が開いた！`] : []; });
 }

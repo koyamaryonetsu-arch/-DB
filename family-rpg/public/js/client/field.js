@@ -278,7 +278,7 @@ const doorCache = new Map();
 function fdDoorSprite(kind) {
   if (kind.startsWith('fd_d_4_')) return fdProp(kind); // 謎解きの扉は 魔物を かさねない
   if (doorCache.has(kind)) return doorCache.get(kind);
-  const base = fdProp(kind), art = kind.split('_')[3] === 'o' && FD_LIST[+kind.split('_')[2]]?.art, m = art && (monSmall(art, 34, false) || monsterCanvas(art, 0, true));
+  const base = fdProp(kind), art = kind.split('_')[3] === 'o' && kind.split('_')[2] !== '3' && FD_LIST[+kind.split('_')[2]]?.art, m = art && (monSmall(art, 34, false) || monsterCanvas(art, 0, true));
   if (!m) return base;
   const c = makeCanvas(base.width, base.height), x = c.getContext('2d'), r = base.res, k = Math.min(17 / m.width, 15.6 / m.height) * r;
   Object.assign(c, { res: r, sw: base.sw });

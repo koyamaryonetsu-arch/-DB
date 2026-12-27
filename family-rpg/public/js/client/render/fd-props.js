@@ -134,6 +134,15 @@ P.gate = [40, 42, 4, (g, f) => {
   g.star(0, -29.6, 5.6, YEL, { lw: 0.8 }); g.ell(-1.4, -30, 0.5, 0.85, LINE, { lw: 0 }); g.ell(1.4, -30, 0.5, 0.85, LINE, { lw: 0 }); g.line([[-1.2, -28.4], [0, -27.8], [1.2, -28.4]], LINE, 0.5);
 }];
 const DOOR = [PINK, BLUE, GRN, YEL, PUR];
+// 4つ目の 扉（テニス）の 窓: 芝の コート・ネット・ラケットと 球（field.js の fdDoorSprite は、ここに 魔物を かさねない）
+function courtWin(g) {
+  const c = g.c; c.save(); c.beginPath(); c.ellipse(0, -20.6, 8.4, 8, 0, 0, TAU); c.clip();
+  c.fillStyle = '#58b45c'; c.fillRect(-9, -21.6, 18, 10); c.fillStyle = '#4aa352'; for (let i = 0; i < 3; i++) c.fillRect(-9, -20.4 + i * 3.2, 18, 1.6); c.strokeStyle = 'rgba(255,255,255,0.9)'; c.lineWidth = 0.5; c.beginPath(); c.moveTo(-6.6, -21); c.lineTo(-9.4, -12); c.moveTo(6.6, -21); c.lineTo(9.4, -12); c.moveTo(0, -18.6); c.lineTo(0, -12); c.stroke();
+  c.fillStyle = 'rgba(40,40,70,0.32)'; c.fillRect(-9, -21.6, 18, 3); c.strokeStyle = 'rgba(255,255,255,0.75)'; c.lineWidth = 0.22; c.beginPath(); for (let x = -9; x <= 9; x += 1.1) { c.moveTo(x, -21.6); c.lineTo(x, -18.6); } for (const y of [-20.6, -19.6]) { c.moveTo(-9, y); c.lineTo(9, y); } c.stroke(); c.fillStyle = '#ffffff'; c.fillRect(-9, -22.2, 18, 0.9); c.restore();
+  c.save(); c.translate(-4.4, -14.6); c.rotate(-0.86); c.lineCap = 'round'; const hoop = (w, q) => { c.strokeStyle = q; c.lineWidth = w; c.beginPath(); c.moveTo(-0.6, 0); c.lineTo(4.4, 0); c.stroke(); c.beginPath(); c.ellipse(7.8, 0, 3.7, 3, 0, 0, TAU); c.stroke(); };
+  c.fillStyle = 'rgba(255,255,255,0.45)'; c.beginPath(); c.ellipse(7.8, 0, 3.6, 2.9, 0, 0, TAU); c.fill(); c.save(); c.clip(); c.strokeStyle = '#ffffff'; c.lineWidth = 0.3; c.beginPath(); for (let i = -3; i < 4; i++) { c.moveTo(7.8 + i, -4); c.lineTo(7.8 + i, 4); c.moveTo(3, i); c.lineTo(12, i); } c.stroke(); c.restore(); hoop(1.9, LINE); hoop(1.1, '#ff5a4a'); c.restore();
+  g.ell(4.2, -16.4, 2.7, 2.7, ['#fbffb0', '#dcf23c', '#9ab82a'], { lw: 0.6 }); c.strokeStyle = '#ffffff'; c.lineWidth = 0.5; for (const s of [-1, 1]) { c.beginPath(); c.arc(4.2 + s * 3, -16.4, 2, s < 0 ? -0.75 : Math.PI - 0.75, s < 0 ? 0.75 : Math.PI + 0.75); c.stroke(); }
+}
 // 広間の 扉: d_色_o_クリアした★_名前 ／ d_色_q（まだ）
 //   とびらは 人の 1.5倍ほど。名前の 札は 読める 大きさの まま、上に
 const fdDoor = (n) => { const [, c, st, k = '0', name = ''] = n.split('_'), m = st === 'q' ? ['#b8b4c8', '#8a869c', '#5e5a72'] : DOOR[+c]; return (g) => {
@@ -142,6 +151,7 @@ const fdDoor = (n) => { const [, c, st, k = '0', name = ''] = n.split('_'), m = 
   if (st === 'q') { g.text('？', 0, -18, 14, '#ffffff', 99, { line: '#3a3450' }); g.rod([[-10.6, -7], [10.6, -7]], STONE, 1.3); g.box(-3.2, -8.6, 6.4, 6, YEL, { rad: 1, lw: 0.7 }); g.ell(0, -5.6, 0.9, 0.9, LINE, { lw: 0 }); return; }
   for (const s of [-1, 1]) { g.box(s * 5.4 - 3.4, -9.4, 6.8, 7.4, null, { rad: 1, lw: 0.5, line: 'rgba(255,255,255,0.75)' }); g.ell(s * 1.9, -11, 1, 1, YEL, { lw: 0.4 }); }
   g.ell(0, -20.6, 8.8, 8.4, ['#c8f0ff', '#9adcff', '#a6e07a'], { lw: 0.8 }); // 絵の 窓（主が かさなる）
+  if (c === '3') courtWin(g); // テニス: 魔物の 代わりに、球と ラケット
   g.box(-29, -47, 58, 10.6, WOOD, { rad: 2.6, lw: 0.9 }); g.text(name, 0, -41.4, 7.6, '#ffffff', 54, { line: '#4a2814' });
   const N = FD_LIST[+c]?.lv.length || 3; for (let i = 0; i < N; i++) g.star((i - (N - 1) / 2) * 9.4, -52, 4.2, i < +k ? YEL : ['#e4e0ea', '#b4b0c0', '#8a8698'], { lw: 0.7 });
   if (c === '4') mysWin(g.c); // 謎解きの扉: 魔物の 代わりに、かぎ穴と 虫めがね

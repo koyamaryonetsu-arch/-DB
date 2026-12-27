@@ -14,6 +14,7 @@ import { ITEMS, SLOT_NAMES, WEAPON_CAT_NAMES } from '../shared/data/items.js';
 import { JOBS } from '../shared/data/jobs.js';
 import { ABILITIES } from '../shared/data/abilities.js';
 import { FORMS, HUES, jobSign, signOf } from '../shared/data/job-signs.js';
+import { TENNIS_FORMS } from '../shared/data/tennis.js';
 import { RACE_FORMS } from '../shared/data/race-skills.js';
 import { armOf } from '../shared/data/famact.js';
 import { fdOf, starMark } from '../shared/data/family-dungeon.js';
@@ -31,6 +32,7 @@ const LINES = {
   chase: (q) => first(ABILITIES[signOf(q.job)]?.desc),
   side: (q) => SIDE[q.form === 'shot' && q.skin === 'beam' ? 'beam' : q.form],
   race: (q) => RACE_FORMS[q.form]?.line,
+  tennis: (q) => TENNIS_FORMS[q.form]?.line,
 };
 export const lineOf = (game, job) => (LINES[game] || ((q) => FORMS[q.form]))({ ...jobSign(job), job }) || '';
 const ARMS = { sword: '前を広く切る', spear: '遠くまで届く', claw: '速く攻撃できる', shot: '遠くへ飛ばす' };
@@ -39,6 +41,7 @@ const NOTES = {
   chase: (c, base) => { const a = computeStats(c), b = computeStats(base); return `<span class="fk-lab">終わりの戦いでの強さ</span>${STATS.map(([k, n]) => `<span class="st">${n} <b>${a[k]}</b>${a[k] === b[k] ? '' : `<i class="${a[k] > b[k] ? 'up' : 'dn'}">${a[k] > b[k] ? '↑' : '↓'}${Math.abs(a[k] - b[k])}</i>`}</span>`).join('')}`; },
   side: (c) => { const cat = ITEMS[c.equip?.weapon]?.cat; return `<span class="fk-lab">攻撃の動き</span>${esc(cat ? WEAPON_CAT_NAMES[cat] || '武器' : '素手')}…${ARMS[armOf(cat)]}（ほかは見た目だけ）`; },
   race: () => '<span class="fk-lab">装備</span>レースでは見た目だけが変わる',
+  tennis: () => '<span class="fk-lab">装備</span>テニスでは見た目だけが変わる',
 };
 
 const CSS = `
@@ -109,7 +112,7 @@ export class FdKitWindow {
 
   // ───── レースの 乗り物の 画面から ─────
   //   o … { base: 本物の 職業と 装備の キャラ, pick, send(pick), leftMs() … 残り ミリ秒 }
-  openRace(o) { this.make({ ...o, game: 'race', race: true, sub: '決めると、乗り物の画面へ戻る', send: (k, pick) => { if (k === 'set') o.send(pick); } }); }
+  openRace(o) { this.make({ game: 'race', sub: '決めると、乗り物の画面へ戻る', ...o, race: true, send: (k, pick) => { if (k === 'set') o.send(pick); } }); }
 
   make(o) {
     this.close(); css(); warmGear([o.base]);

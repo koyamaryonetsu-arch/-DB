@@ -12,7 +12,7 @@ export async function partyInvite(game, m, wait, confirmBox, now = () => perform
   if (old) { old.from = m.from; return; }
   list.push({ sid: m.sid, from: m.from, who: game.lastCharId });
   if (list.length > 1) return; // もう まわって いる 輪が、つづけて 出す
-  const quiet = () => game.state === 'field' && !game.battle && !game.busy && !game.menuOpen && !game.fdAsk && !game.race?.live && !game.script?.running && !document.body.classList.contains('talking');
+  const quiet = () => game.state === 'field' && !game.battle && !game.busy && !game.menuOpen && !game.fdAsk && !game.race?.live && !game.tennis?.live && !game.script?.running && !document.body.classList.contains('talking');
   const inParty = (a) => (game.party?.members || []).some((x) => x.sid === a.sid); // もう いっしょ
   let out = 0; // out … 冒険の 外に いる 間（たたかいは 外では ない）
   try {
