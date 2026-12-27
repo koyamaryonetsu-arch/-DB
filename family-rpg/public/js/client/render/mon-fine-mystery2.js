@@ -1,10 +1,10 @@
 // 謎解きの扉「名探偵」の 犯人の 正体 5体（はじめから こまかい 絵。前むき）。登録は mon-fine.js。ひび割れた 仮面が 5体とも おなじ しるし（だれだったかは 分からない）
 //   mys_c1 … 氷雪の 仮面鬼（つららの 角と つめ）   mys_c2 … 渦潮の 亡霊（船乗りの 外とう・いかり）   mys_c3 … 千の 顔の 怪人（黒い マントの まわりに 仮面）
 //   mys_c4 … 霧笛の 巨人（霧の 体・胸の 灯・角笛の 頭）   mys_c5 … 黒き 舞踏王（黒い つばさの マント・王冠・足もとの 影の 手）
-import { boss, M6, shape, curve, at, ink, dot, mix, ouch, body, lump, limb, slab, crack, folds } from './mon-fine-mystery-kit.js';
+import { M6, shape, curve, at, ink, dot, mix, ouch, body, lump, limb, slab, crack, folds } from './mon-fine-mystery-kit.js';
 import { ball, sheen, rivet, fist, DARK } from './mon-fine-d2-kit.js';
 import { soft } from './mon-fine-d3.js';
-import { rad, tubeOf, GOLD, BRASS, IRON, GLOVE, INKY, flat, glowDot, elbow, sw3, chain, up as lift } from './mon-fine-mystery.js';
+import { rad, tubeOf, GOLD, BRASS, IRON, GLOVE, INKY, flat, glowDot, elbow, sw3, chain, up as lift, fit } from './mon-fine-mystery.js';
 
 const TAU = Math.PI * 2;
 const ICE = M6(['#2c5c9c', '#4a8ccc', '#7cbcec', '#b4e2fc', '#ecfaff', '#ffffff'], '#1c3c70', [-0.36, -0.02, 0.34, 0.68, 0.92]), FUR = soft(['#5c7cac', '#88a8d0', '#b8d0ea', '#dcebf8', '#ffffff', '#ffffff'], '#28406c'), FURD = soft(['#38548c', '#5474a8', '#7c9cc8', '#a4c0e0', '#cce0f4', '#f4faff'], '#1c3058');
@@ -148,9 +148,9 @@ const kingUn = (g, S) => { for (const [x, r, p] of [[-58, 40, 0], [0, 54, 0.3], 
 const kingFx = (g, S) => { for (let i = 0; i < 8; i++) { const k = (S.t + i * 0.27) % 1; g.ell(-92 + i * 26 + Math.sin(k * 6) * 5, -14 - k * 150, 2, 3, i % 2 ? '#ffe08c' : '#c8a0ff', 0.75 * Math.sin(k * Math.PI)); } if (S.hit) { g.line(curve([[-44, -210], [-118, -170], [-124, -80]], 8), '#ffe08c', 0.8 * S.hit, 5); g.line(curve([[-40, -200], [-104, -164], [-110, -84]], 8), '#c8a0ff', 0.6 * S.hit, 3); } };
 
 export const MYS_TRUE = {
-  mys_c1: boss([116, 116], 1.28, 'swing', [24, 22], lift(1.6, iceOni), iceFx),
-  mys_c2: boss([114, 116], 1.28, 'swing', [24, 22], lift(3, seaGhost), seaFx),
-  mys_c3: boss([116, 118], 1.28, 'swing', [22, 26], lift(1, manyFaces), facesFx),
-  mys_c4: boss([118, 116], 1.28, 'swing', [24, 20], lift(3, fogHorn), fogFx, fogUn),
-  mys_c5: boss([118, 118], 1.28, 'swing', [26, 24], lift(1.6, danceKing), kingFx, kingUn),
+  mys_c1: fit(0.88, [116, 114], 1.28, 'swing', [24, 14], lift(1.6, iceOni), iceFx),
+  mys_c2: fit(0.91, [114, 114], 1.28, 'swing', [24, 14], lift(3, seaGhost), seaFx),
+  mys_c3: fit(0.92, [116, 114], 1.28, 'swing', [22, 20], lift(1, manyFaces), facesFx),
+  mys_c4: fit(0.88, [118, 114], 1.28, 'swing', [24, 18], lift(3, fogHorn), fogFx, fogUn),
+  mys_c5: fit(0.92, [122, 114], 1.28, 'swing', [24, 14], lift(1.6, danceKing), kingFx, kingUn),
 };
