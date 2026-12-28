@@ -28,9 +28,9 @@ function lane18(f, ctx, P, l, st, t) {
     ctx.lineWidth = Math.max(1, k * 0.8); for (const i of [2, 4]) { ctx.strokeStyle = i === 2 ? '#d48870' : '#7e2e26'; ctx.beginPath(); ctx.moveTo(A[i][0], A[i][1] + k); ctx.lineTo(B[i][0], B[i][1] - k); ctx.stroke(); }
   }
   if (st !== 2) return;
-  for (let i = 0; i < 12; i++) { // 筋と、飛ぶ 木くず
+  for (let i = 0; i < 18; i++) { // 筋と、飛ぶ 木くず
     const u = (t * (1.5 + H(i, 1, 11) * 0.5) + H(i, 2, 11)) % 1, X = d > 0 ? l.x + u * l.w : l.x + (1 - u) * l.w, Y = l.y + 0.15 + H(i, 3, 11) * (l.h - 0.3), a = P(X, Y), b = P(X - d * (1.4 + H(i, 4, 11) * 1.8), Y + 0.05), up = (0.2 + H(i, 5, 11) * 1.1) * a.k; if (a.x < -80 || a.x > f.vw + 80 || a.y < -20 || a.y > f.vh + 60) continue;
-    ctx.globalAlpha = Math.min(1, u * 6, (1 - u) * 6) * 0.8; ctx.strokeStyle = i % 4 ? 'rgba(236,242,242,0.9)' : 'rgba(150,132,110,0.95)'; ctx.lineWidth = i % 4 ? Math.max(1, a.k * 0.05) : a.k * 0.12; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(b.x, b.y - up); ctx.quadraticCurveTo((a.x + b.x) / 2, (a.y + b.y) / 2 - up - a.k * 0.14, a.x, a.y - up); if (i % 4 === 0) { ctx.beginPath(); ctx.moveTo(a.x - d * a.k * 0.18, a.y - up); ctx.lineTo(a.x, a.y - up); } ctx.stroke();
+    ctx.globalAlpha = Math.min(1, u * 6, (1 - u) * 6) * 0.8; ctx.strokeStyle = i % 4 ? 'rgba(236,242,242,0.9)' : 'rgba(150,132,110,0.95)'; ctx.lineWidth = i % 4 ? Math.max(1, a.k * 0.085) : a.k * 0.12; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(b.x, b.y - up); ctx.quadraticCurveTo((a.x + b.x) / 2, (a.y + b.y) / 2 - up - a.k * 0.14, a.x, a.y - up); if (i % 4 === 0) { ctx.beginPath(); ctx.moveTo(a.x - d * a.k * 0.18, a.y - up); ctx.lineTo(a.x, a.y - up); } ctx.stroke();
   }
   ctx.globalAlpha = 1;
 }
