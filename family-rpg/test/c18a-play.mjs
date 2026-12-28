@@ -91,6 +91,15 @@ async function main(mode) {
     for (const id of Object.values(C18A_BATTLE)) { const w = fixedWorld(18120), b = await person(w, 'ソラ'); let n = 0; const r = await whole([b], { lose: (k) => k === id && n++ === 0 }); assert.equal(r.stop, id === C18A_BATTLE.ikari ? A.wreck : A.eater); assert.ok(!r.c.flags[r.stop]); obj(r.c); await quiet(w, [b]); const q = await whole([b]); assert.ok(q.c.flags[A.act1]); }
     print({ lose: 1 });
   }
+  if (mode === 'stay') {
+    // 戦いの 前の「準備をしてから」: 同じ 階で 少し 手前へ。何も へらない・印も かわらない・また 始められる
+    for (const [f, map] of [[A.wreck, M.w3], [A.eater, M.top]]) {
+      const w = fixedWorld(18125), i = NEXT.findIndex(([k]) => k === f), b = await person(w, 'ソラ', NEXT.slice(0, i).map(([k]) => k)), c = b.s.char, keep = () => JSON.stringify([c.flags, c.items, c.gold, c.equip]); answers(b, [['行く', 1], ['準備をしてから', 1]]);
+      const line = f === A.wreck ? WP[2].line : TP.line; await all([b], map, line.x + (f === A.wreck ? 2 : TP.stand.x - line.x), line.y + 3); const before = keep(); await on([b], f === A.wreck ? line.x + 2 : TP.stand.x, line.y);
+      assert.ok(used(b, 'choice').length || steps(b).some((q) => q[0] === 'choice'), f); assert.equal(b.s.map, map); assert.ok(b.s.y > line.y + 1); assert.equal(keep(), before); assert.ok(!b.s.busy); const r = await whole([b]); assert.ok(r.c.flags[A.act1]);
+    }
+    print({ stay: 1 });
+  }
   if (mode === 'free') {
     // 布の 名前: 放って おいた・切れた 人は ハギレ。選んだ 人は その 名前
     const up = [A.start, K.bird, A.bird, K.pier, A.port, A.wall], names = (b) => steps(b).filter((q) => q[0] === 'say' && String(q[2]).startsWith('おかえりなさい、')).at(-1)?.[2], asked = (b) => b.msgs.some((m) => m.t === 'script' && m.steps.at(-1)?.[0] === 'choice' && JSON.stringify(m.steps.at(-1)).includes('ノクト二号'));
