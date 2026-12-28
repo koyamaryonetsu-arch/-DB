@@ -32,6 +32,7 @@ import { eggCanvas } from './eggs.js';
 import { ensureVariantId } from '../../shared/data/variants.js';
 // 第94回 A班: 見はらし台で 画面を 広く 引く（client/c10a-view.js）
 import { setWide10a } from '../c10a-view.js';
+import { seatMates } from '../mate-seat.js'; // 台本の 間の 家族の 立つ 所
 import { pic18, voice18, closePic18, clear18 } from './pic18.js'; // 第6部: 画面 いっぱいの 絵・遠くの 声
 
 const TYPE_MS = 28;
@@ -320,7 +321,7 @@ export class ScriptPlayer {
       case 'teleport': {
         g.field.lookAt = null;
         const mine = (a[4] || []).find((e) => e[0] === g.sid);
-        if (mine) g.applyPos(a[0], mine[1], mine[2], a[3], mine[3]);
+        if (mine) { g.applyPos(a[0], mine[1], mine[2], a[3], mine[3]); if (g.field.hasFlag('c18a_start')) seatMates(g.field, a[0], a[4], a[3], g.sid); } // 第6部から（前の 部の 場面は、できた 時の 見え方の まま）
         return null;
       }
       case 'objective':
