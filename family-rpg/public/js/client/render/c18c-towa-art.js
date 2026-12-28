@@ -114,7 +114,8 @@ function tegami(K, dir, f, S) {
 }
 
 // ───── 大きい 顔 ─────  おなじ 顔で、目の むき・まぶた・まゆ・手もとの 糸だけ ちがう。悪い 人に 見せない・泣かせない
-const FACE = { n: 'pale', hollow: 0, jw: 0.99, cl: 0.2, ew: 1.02, eh: 0.92, iris: ['#20262e', '#5c6870', '#bcc8cc'], lid: 0.3, tilt: -0.04, br: 1.25, bm: KURO, bc: '#77747c', by: 0.4, bt: -0.2, nw: 0.96, age: 0, blush: 0.2, noMouth: 1, mt: -0.5, look: [0.02, 0.2],
+const BROW = so(['#5e5c66', '#74727c', '#8c8a92', '#a4a2a8', '#bcbabe', '#d6d4d6'], '#4a4852');
+const FACE = { n: 'pale', hollow: 0, jw: 0.99, cl: 0.2, ew: 1.02, eh: 0.92, iris: ['#20262e', '#5c6870', '#bcc8cc'], lid: 0.3, tilt: -0.04, br: 0.84, bm: BROW, bc: '#9a969c', nb: 0, soft: 1, by: 0.4, bt: -0.2, nw: 0.96, age: 0, blush: 0.2, noMouth: 1, mt: -0.5, look: [0.02, 0.2],
   back(K) { K.ball(18, 20, 7.4, 7.6, SILV, { sph: [15.6, 17.6, 9, 9] }); K.crease([[13, 17], [18, 15.6], [22.6, 19], [19, 23]], 0.9, -0.3); K.crease([[16, 21], [19, 19.4]], 0.8, 0.24); K.poly([[-19, -10], [-19.6, 2], [-17, 14], [17, 14], [19.6, 2], [19, -10]], SILV, { bias: -0.26 }); },
   wear(K) {
     const b = shoulders(K, AI, 32); CR(K, [[[-27, 35], [-23, 40], [-25, 44]], [[27, 35], [23, 40], [25, 44]]], 1, -0.24, b); K.poly([[-11, 28], [0, 34], [11, 28], [13.6, 34], [0, 42], [-13.6, 34]], AI, { cast: true, bias: 0.14 }, 3); K.crease([[0, 35], [0.2, 41]], 0.7, -0.4);
@@ -132,7 +133,7 @@ const FACE = { n: 'pale', hollow: 0, jw: 0.99, cl: 0.2, ew: 1.02, eh: 0.92, iris
     LK(K, [[[16.6, -6], [18.4, 2], [16.4 , 9.6], 0.9]], SILV); void S;
   } };
 const LIPS = so(['#7e4238', '#9a584a', '#b4705e', '#c88a76', '#dca694', '#f2ccba'], '#5c2c26');
-const FM = { '': {}, tomaru: { lid: 0.24, look: [0.4, -0.4], by: -1.3, bt: -0.5, mt: 0 }, yomu: { lid: 0.5, eh: 0.86, look: [-0.36, 0.95], by: 0.5, bt: -0.6, mt: 0 }, yomu1: { lid: 0.5, eh: 0.86, look: [0.2, 0.95], by: 0.5, bt: -0.6, mt: 0 }, tojiru: {} };
+const FM = { '': {}, tomaru: { lid: 0.24, look: [0.4, -0.4], by: -1.3, bt: -0.5, mt: 0 }, yomu: { lid: 0.56, eh: 0.86, look: [-0.36, 1.5], by: 0.5, bt: -0.6, mt: 0 }, yomu1: { lid: 0.56, eh: 0.86, look: [0.2, 1.5], by: 0.5, bt: -0.6, mt: 0 }, tojiru: {} };
 const FP = Object.fromEntries(Object.entries(FM).map(([k, v]) => [k, { ...FACE, ...v }]));
 export function towaFace(K, S = {}) { const m = S.mood || ''; const P = FP[m === 'yomu' && S.f ? 'yomu1' : m] || FP['']; face(K, P, { ...S, mt: P.mt, mood: m === 'tojiru' ? m : '' }); if (m === 'yomu') { const T = K.sub(0, 41, 0.02); const p = T.poly([[-15, -3.4], [15, -3.8], [16, 12], [-16, 12]], PAPR, { cast: true }, 0); T.crease([[0, -3.4], [0, 8]], 0.8, -0.24, [p]); K.glow(0, 24, 12, 5, '#fff2d0', 0.26); } }
 
