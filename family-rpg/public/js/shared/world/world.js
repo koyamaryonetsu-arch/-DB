@@ -52,6 +52,7 @@ import { onFa, tickFa } from './famact.js'; // 家族ダンジョン 2つ目（�
 import { onMy } from './mystery.js'; // 同 謎解きの扉
 import './mystery-escape.js';
 import './mystery-case.js';
+import './mystery-story.js'; // 名探偵の ★1（物語）
 import { onRace, tickRace } from './race.js'; // その 3つ目（レース）
 import { onTennis, tickTennis } from './tennis.js'; // その 4つ目（テニス）
 import './qv-scenes-c15b.js'; // 第151回: 首長の 群れ・背中の 上の 1日
@@ -534,6 +535,7 @@ export class GameWorld {
     if (s.conn) s.conn.sideLv = Number(msg.sideLv) || 3; // 横から見る 冒険の、★いくつまで 知って いる 画面か
     if (s.conn) s.conn.fdRace = msg.race === 1; // その 3つ目（レース）も
     if (s.conn) s.conn.fdMy = msg.my === 1; // 謎解きの扉を 知って いる 画面
+    if (s.conn) s.conn.fdStory = msg.mys === 1; // 名探偵の ★1（物語。client/mystery-story-ui.js）を 知って いる 画面
     if (s.conn) s.conn.fdTennis = msg.tennis === 2; // その 4つ目（テニス）も（2 … 作り直した 後の 計算。1 の 画面は 読みこみ直す まで 入れない）
     if (s.conn) s.conn.fdz = Number(msg.fdz) || 0; // 家族ダンジョンの ごほうびの 窓（client/fd-prize.js）
     if (s.conn) s.conn.fdKit = msg.kit === 1; // 出発の 前の「職業と装備」の 窓（client/fd-kit.js）

@@ -5,7 +5,7 @@ import { logs, planks, win, rope, candle, flame, bowl, spoon, bread, chairBack, 
 import { mysSpec } from './mystery-props.js';
 const prop = (g, n, x, y, k, st = '', a = 0) => { const s = mysSpec(n); if (s) g.at(x, y, 0, k, () => s[3](g, st, a)); };
 // 夕食の 席の 場所（x は f.sp で 広がる）。グスタフの 右（画面の 左）に ヴィクトル。左（画面の 右）は 空いた いす・ロザリー・エルザ・ヨナス
-const SEAT = (f) => { const q = 1 + (f.sp - 1) * 0.55; return { q, vic: -34 * q, gus: -6 * q, gap: 15.5 * q, elsa: 39 * q, jon: 41 * q }; };
+const SEAT = (f) => { const q = 1 + (f.sp - 1) * 0.55; return { q, vic: -36 * q, gus: -10.5 * q, gap: 10 * q, elsa: 32.6 * q, jon: 35.4 * q }; };
 const tag = (g, s, x, y) => { g.R(x - 9, y - 4, 18, 8, ['#2c3c78', '#1c2858', '#101838'], { rad: 2, lw: 1.4, line: '#ffe08a' }); text(g, s, x, y + 0.3, 4.6, '#ffffff'); };
 function hallBack(g, f, o = {}) {
   logs(g, f.x0, f.y0, f.x1, 34, 9.4, { seed: 7 }); planks(g, f.x0, 34, f.x1, f.y1); const c = g.c, S = SEAT(f), wx = -20 * S.q; g.glow(0, -10, 80, '#ffc070', 0.34, 60);
@@ -54,6 +54,7 @@ function dinner(f, o = {}) {
       if (o.tags) { tag(g, '右', S.vic + 2, Y + 27); tag(g, '左', S.gap + 6, Y + 27); }
     } };
 }
+export const dinnerDef = dinner;
 export const PICS = {
   dinner: (f, o) => dinner(f, o),
 };
