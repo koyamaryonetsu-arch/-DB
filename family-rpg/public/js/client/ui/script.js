@@ -185,7 +185,7 @@ export class ScriptPlayer {
         g.field.finishMoves();
         return;
       case 'look':
-        g.field.lookAt = a.length >= 2 ? { x: a[0], y: a[1] } : null;
+        g.field.lookAt = a.length >= 2 ? { x: a[0], y: a[1], fit: a[2] || null } : null;
         return;
       case 'c10Wide':
         setWide10a(g.field, !!a[0]);
@@ -378,7 +378,7 @@ export class ScriptPlayer {
         setWide10a(g.field, !!a[0]);
         return wait(a[0] ? 400 : 100);
       case 'look':
-        g.field.lookAt = a.length >= 2 ? { x: a[0], y: a[1] } : null;
+        g.field.lookAt = a.length >= 2 ? { x: a[0], y: a[1], fit: a[2] || null } : null;
         return wait(a.length >= 2 ? 650 : 250);
       default:
         return null;

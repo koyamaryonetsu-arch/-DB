@@ -113,6 +113,7 @@ import { dishSeat, dishSprite, dishSpriteOf } from './dish-field.js'; // 第147�
 // 第150回: 第5部の 相棒（恐竜の 子。client/c15-view.js）
 import { noteBuddy, buddyObjs2D, buddyObjs3D, buddyFacing } from './c15-view.js';
 import { drawNames17 } from './render/c17d-names.js';
+import { lookFit } from './render/look-fit.js'; // 第6部: 見せたい 物を 画面に 入れる カメラ
 import { deckLook17, lookEarth17 } from './render/c17d-deck.js'; // 第159回: 星の 甲板へ 入った 時
 import { updateFar, updateFace, stepTrail, trailSlow, trailGround2D, updateDrum, drift2D, far2D, HIDDEN15 } from './c15b-view.js'; // 第151回: 草の 道・太鼓の 方・流れる けしき
 import { seaShade2D, SHADE_SPRITE } from './render/c15ax-shade.js';
@@ -530,7 +531,7 @@ export class Field {
   }
 
   // カメラが 見る 所: だいほんの ['look', x, y] の 間は その 場所・遊びの 場面では 相手の ほうへ すこし
-  viewAt() { return lookEarth17(this) || qsLook(this) || deckLook17(this) || this.me; }
+  viewAt() { return lookFit(this, lookEarth17(this)) || qsLook(this) || deckLook17(this) || this.me; }
 
   targetCam() {
     const mw = this.map.w * TS, mh = this.map.h * TS;
