@@ -66,7 +66,7 @@ export class Hud {
     this.aura = el('div', { class: 'hud-powder hud-aura', hidden: true });
     this.mapBox.append(this.mini, this.clock.el, this.powder, this.aura);
     this.btns = el('div', { class: 'hud-btns' },
-      el('button', { class: 'win hud-btn', text: 'メニュー', onclick: () => game.openMenu() }),
+      (this.menuBtn = el('button', { class: 'win hud-btn', text: 'メニュー', onclick: () => game.openMenu() })), // 上に ほかの ボタン（謎解きの扉の「手帳」）が 入っても、●は ここへ
       el('button', { class: 'win hud-btn', text: 'チャット', onclick: () => (game.myst?.on ? game.myst.openTell() : this.chatInput()) }),
       el('button', { class: 'win hud-btn', text: 'スタンプ', onclick: () => this.stampMenu() }));
     this.chat = el('div', { class: 'hud-chat' });
@@ -94,9 +94,9 @@ export class Hud {
       this.aura.classList.toggle('lure', au?.kind === 'lure');
       this.aura.style.top = pw ? `${this.powder.offsetHeight + 4}px` : '';
       // 第35回: まだ 読んでいない お知らせが あると メニューボタンに ●（data/news.js）
-      this.btns.firstChild?.classList.toggle('has-new', hasUnreadNews(this.game.me));
+      this.menuBtn.classList.toggle('has-new', hasUnreadNews(this.game.me));
       // 第50回 N4: 新しく 困っている人が いる 時も（クエストの 画面を 見るまで）
-      if (hasNewAsk(this.game.me)) this.btns.firstChild?.classList.add('has-new');
+      if (hasNewAsk(this.game.me)) this.menuBtn.classList.add('has-new');
       this.ask.update();
       this.fadeObjective();
       document.body.classList.toggle('fd-on', isFdRunMap(this.game.field.map?.id)); // 家族ダンジョンの 中（ui/land-css.js … 横持ちで 答えの 札を かくさない）

@@ -104,7 +104,8 @@ test('画面の 印: 調べて いる 人の 頭の 上に 虫めがね だけ�
 test('2人で 始めから 終わりまで: 台は だれでも 試せる・まちがえると みんな 少し 待つ・ボス戦・★と タイムが 脱出だけに 付く・宝箱', async () => {
   const { world, bots, run, P } = await begin(23, 2), G = run.st.G, id = P.flow[0].find((q) => !TYPES[G.gates[q].type].floor) || P.flow[1][0], g = P.gates.find((q) => q.id === id), c = look(world, bots[0], g.dev);
   if (P.flow[0].includes(id)) { bots[0].send({ t: 'my', k: 'act', id: c.id, a: 'try', v: null }); assert.ok(last(bots[0], 'card').card.ui.wait > 0); const d = look(world, bots[1], g.dev); assert.ok(d.ui.wait > 0, 'みんな 待つ'); await tick(world, bots, 120); }
-  await solveAll(world, bots, run, P); assert.ok(await finish(world, bots, run)); assert.equal(run.hall.people.length, 2);
+  await solveAll(world, bots, run, P); for (const b of bots) { const l = run.st.who.get(b.s.charId).notes; assert.ok(l.length && l.every((n) => n.done), '解けた 謎の 手掛かりは、手帳で「解けた」'); }
+  assert.ok(await finish(world, bots, run)); assert.equal(run.hall.people.length, 2);
   for (const b of bots) { assert.equal(clearedOf(b.s.char, fdOf('escape')), 1); assert.equal(clearedOf(b.s.char, fdOf('case')), 0); assert.ok(bestOf(b.s.char, fdOf('escape'), 1) > 0); }
   await tick(world, bots, 300); const q = { ...realData(world.data).characters[bots[0].s.charId], dungeonFrom: 0 }; assert.ok(!JSON.stringify(q).includes('mys_') && !JSON.stringify(q).includes('my_e'), 'セーブに 残るのは ★と タイムだけ');
 });
@@ -147,6 +148,7 @@ test('放って おく 人が いても 止まらない: 話は、ほかの 全�
   M.boss(); await tick(world, bots, 60); assert.equal(run.st.ph, 'fight'); const auto = (b) => { for (const m of b.msgs.splice(0)) if (m.t === 'script' && m.spectator) b.send({ t: 'my', k: 'read', run: m.runId }); };
   for (let i = 0; i < 300 && !run.hall; i++) { for (const c of world.battles.values()) for (const e of c.battle.enemies) e.hp = Math.min(e.hp, 1); await tick(world, bots, 20); auto(B); auto(C); } assert.ok(run.hall, `止まった: ${run.st.ph}`); assert.ok(bots.every((b) => !b.s.reading), '結果の 窓は 閉じてから 宝箱の 部屋へ');
 });
+test('「手帳」の ボタンに、メニューの ●は 付かない', async () => { const { readFileSync } = await import('node:fs'), h = readFileSync(new URL('../public/js/client/ui/hud.js', import.meta.url), 'utf8'); assert.ok(!h.includes('btns.firstChild')); assert.equal(h.match(/menuBtn\.classList\.(toggle|add)\('has-new'/g).length, 2); });
 test('放って おく 人の 気づける 物は、2分で ほかの 人も 気づける。もどって きても その 人の 分は そのまま。結果の 窓は 30秒で みんなの 分を 閉じる', async () => {
   const { world, bots, run, P } = await begin(29, 2), M = myKit(world, run), G = run.st.G, [A, B] = bots, own = (b) => G.clues.filter((c) => !G.gates[c.gate].open && c.own === b.s.charId).length; assert.ok(own(A) && own(B)); leave(B);
   const c = G.clues.find((q) => !G.gates[q.gate].open && q.own === B.s.charId), s = spotOf(P, c.spot), n0 = own(B); assert.equal(look(world, A, s.at, s.wall).fog, 1); await tick(world, bots, 3); assert.match(JSON.stringify(run.st.M.st.who.get(A.s.charId).seen.has(c.spot)), /true/);

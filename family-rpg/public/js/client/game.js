@@ -695,7 +695,7 @@ export class Game {
         });
         else {
           if (m.sfx) this.audio.sfx(m.sfx);
-          toast(m.text, m.afterBattle ? 6000 : m.ms, { tap: !!m.tap });
+          if (!this.myst.notice(m.text)) toast(m.text, m.afterBattle ? 6000 : m.ms, { tap: !!m.tap });
         }
         break;
       case 'chat':
