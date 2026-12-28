@@ -35,8 +35,7 @@ const LINES = {
   race: (q) => RACE_FORMS[q.form]?.line,
   tennis: (q) => TENNIS_FORMS[q.form]?.line,
 };
-// 上の 段の 職業の 技に つく 追加の 効き目（基本職・段の 効き目が ない ゲームは 空）
-export const tierText = (game, job) => tierLines(game, job).join('・');
+// 上の 段の 職業の 技に つく 追加の 効き目の 色（文は data/job-tier.js の tierLines）
 export const TIER_COLORS = ['', '#cfe0ff', '#ffe27a', '#ffc46a', '#ffc46a'];
 export const lineOf = (game, job) => (LINES[game] || ((q) => FORMS[q.form]))({ ...jobSign(job), job }) || '';
 const ARMS = { sword: '前を広く切る', spear: '遠くまで届く', claw: '速く攻撃できる', shot: '遠くへ飛ばす' };
@@ -64,7 +63,7 @@ const CSS = `
 .fk-job .s { font-weight: bold; color: var(--h, #fff); line-height: 1.3; }
 .fk-job .d { font-size: 0.95em; line-height: 1.45; color: #eceeff; min-height: 0; overflow: hidden; }
 /* 上の段の効き目 */
-.fk-job .tr { font-size: 0.88em; font-weight: bold; line-height: 1.4; }
+.fk-job .tr { font-size: 0.88em; font-weight: bold; line-height: 1.4; } .fk-job .tr span { display: inline-block; margin-right: 0.8em; }
 .fk-job .ch { margin-top: auto; align-self: flex-end; padding: 0.15em 0.8em; border: 1px solid rgba(255, 255, 255, 0.6); border-radius: 6px; background: rgba(6, 8, 26, 0.6); font-size: 0.9em; }
 .fk-gear { grid-area: gear; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 5px; }
 .fk-gear button { font: inherit; color: #fff; padding: 0; border: 0; background: none; height: 112px; min-width: 0; border-radius: 8px; touch-action: manipulation; --tw: min(100%, 72px); }
@@ -164,9 +163,9 @@ export class FdKitWindow {
   }
   figure(c) { return gearStage(this.game, c, shownEquip(c)).el; }
   jobCard(box, job, change = false) {
-    const S = jobSign(job), more = tierText(this.w.game, job);
+    const S = jobSign(job), more = tierLines(this.w.game, job);
     box.style.setProperty('--h', hue(job));
-    box.replaceChildren(el('span', { class: 'fk-lab', text: '職業' }), el('span', { class: 'j', text: jobLabel(job, this.w.base) }), el('span', { class: 's', text: `技　${S.name}` }), el('span', { class: 'd', text: lineOf(this.w.game, job) }), more ? el('span', { class: 'tr', style: { color: TIER_COLORS[tierOf(job)] }, text: more }) : '', change ? el('span', { class: 'ch', text: '職業を変える' }) : '');
+    box.replaceChildren(el('span', { class: 'fk-lab', text: '職業' }), el('span', { class: 'j', text: jobLabel(job, this.w.base) }), el('span', { class: 's', text: `技　${S.name}` }), el('span', { class: 'd', text: lineOf(this.w.game, job) }), more.length ? el('span', { class: 'tr', style: { color: TIER_COLORS[tierOf(job)] } }, ...more.map((t) => el('span', { text: `＋${t}` }))) : '', change ? el('span', { class: 'ch', text: '職業を変える' }) : '');
   }
   paintWho() {
     const w = this.w, me = this.mine(), ok = !!me?.[2], l = w.st?.who || [];

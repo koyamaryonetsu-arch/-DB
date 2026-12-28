@@ -13,12 +13,12 @@ import { playRace } from './race-play.js';
 
 const pick = (form, t) => Object.keys(JOB_SIGNS).find((j) => jobSign(j).form === form && tierOf(j) === t); // その 形・その 段の 本物の 職業
 test('表: 上の 段ほど 多く、下の 段の 物は 全部 持つ。基本職・知らない 職業は そのまま', () => {
-  assert.deepEqual(TIER_FX[0], { up: 1, keep: 0, again: 0, heart: 0, ward: 0, glow: 0 }); assert.equal(TIER_FX.length, 5);
+  assert.deepEqual(TIER_FX[0], { up: 1, pow: 1, keep: 0, again: 0, heart: 0, ward: 0, glow: 0 }); assert.equal(TIER_FX.length, 5);
   for (let t = 1; t < 5; t++) for (const k of Object.keys(TIER_FX[0])) assert.ok(TIER_FX[t][k] >= TIER_FX[t - 1][k], `${t} ${k}`);
   for (const j of Object.keys(JOBS)) assert.equal(tierOf(j), JOBS[j].tier || 0, j); for (const j of ['', undefined, null, 'nai', '__proto__', 'constructor']) assert.equal(tierFx(j), TIER_FX[0]);
   for (const g of Object.keys(TIER_LINES)) { assert.equal(TIER_LINES[g].length, 3); assert.deepEqual([0, 1, 2, 3].map((t) => tierLines(g, Object.keys(JOBS).find((j) => tierOf(j) === t)).length), [0, 1, 2, 3]); } assert.deepEqual(tierLines('chase', 'maou'), []);
 });
-test('力: 基本職は 表の まま・上の 段は 15％ほど 上', () => { for (const form of Object.keys(FORMS)) for (const b of [true, false]) { const K = { form, skin: 'ball' }, a = powerOf(K, b), c = powerOf(K, b, TIER_FX[1].up); assert.equal(powerOf(K, b, TIER_FX[0].up), a); assert.ok(a ? c > a && c / a < 1.25 : c === 0, `${form} ${a} ${c}`); } });
+test('力: 基本職は 表の まま・上の 段は 25％ほど 上', () => { for (const form of Object.keys(FORMS)) for (const b of [true, false]) { const K = { form, skin: 'ball' }, a = powerOf(K, b), c = powerOf(K, b, TIER_FX[1].pow); assert.equal(powerOf(K, b, TIER_FX[0].pow), a); assert.ok(a ? c > a && Math.abs(c - a * TIER_FX[1].pow) <= 0.5 : c === 0, `${form} ${a} ${c}`); } });
 
 // 竜のとりでの はじめの 所で、1人目だけが 1回 使う
 async function once(jobs, fn, o = {}) {
@@ -51,6 +51,11 @@ test('竜のとりで: 伝説の 回復の 技は、満タンの 後に もう 1
   await once([j, 'warrior'], (k, a, b, st) => { const l = [...st.ps.values()], ms = (k * 1000) / 60; if (!hit && ms > HEAL_AT + 200) { hit = true; assert.deepEqual(l.map((q) => q.hp), [6, 6]); for (const q of l) q.hp = 3; } if (ms > HEART.late + 200) { back = true; assert.deepEqual(l.map((q) => q.hp), [4, 4]); return false; } return true; });
   assert.ok(hit && back);
 });
+test('竜のとりで: 何人・何回 使っても、同じ 人の ハートは 決まった 間に 1つまで（たおれなく ならない）', { timeout: 100000 }, async () => {
+  const j = pick('storm', 3); let n = 0;
+  await once([j, j], (k, a, b, st) => { for (const q of [a, b]) if (k > 0 && k % 40 === 0) q.g.ev(['S', q.g.st.b.x, q.g.st.b.y, 1]); if (k < 400) return true; n++; assert.deepEqual([...st.ps.values()].map((q) => q.hp), [3, 3]); return false; });
+  assert.ok(n);
+});
 test('竜のとりで: 空から 落とす 技は、近くの 敵の 上に 落ちる（いない 時は 前の 方）', { timeout: 100000 }, async () => {
   const j = pick('drop', 1), T = tierFx(j); let ok = 0;
   await once([j, 'warrior'], (k, a, b, st) => {
@@ -81,6 +86,6 @@ test('レース: 伝説の 職業で 走り切れる。守りの しるしは �
   assert.ok(ward > 30 && far > 20 && cpu > 0, `${ward} ${far} ${cpu}`); assert.ok(p.res[0].l.filter((q) => q[0] < 2).every((q) => q[1] > 0));
 });
 test('窓の 説明: 段の 効き目が 短く 出る（基本職・ほかの 扉は 空）', async () => {
-  const { tierText, TIER_COLORS } = await import('../public/js/client/fd-kit.js');
-  for (const j of Object.keys(JOBS)) for (const g of ['side', 'race']) { const s = tierText(g, j); assert.equal(!!s, tierOf(j) > 0, j); assert.ok(s.length <= 44, s); assert.equal(!!TIER_COLORS[tierOf(j)], !!s); } assert.equal(tierText('chase', 'maou'), '');
+  const { TIER_COLORS } = await import('../public/js/client/fd-kit.js');
+  for (const j of Object.keys(JOBS)) for (const g of ['side', 'race']) { const s = tierLines(g, j); assert.equal(s.length > 0, tierOf(j) > 0, j); assert.ok(s.every((t) => t.length <= 16), s); assert.equal(!!TIER_COLORS[tierOf(j)], s.length > 0); }
 });

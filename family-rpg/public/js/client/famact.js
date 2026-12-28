@@ -519,7 +519,7 @@ export class SideGame {
     for (const q of s.shots) if (q.own && now - q.t < q.A.fly.life) { const x = q.x + (q.d * q.A.fly.v * (now - q.t)) / 1000, r = q.A.fly.r; if (this.reach({ x0: x - r, x1: x + r, y0: q.y - r - 0.15, y1: q.y + r + 0.15 }, q, q.d, t, now)) q.t = -1e9; }
   }
   reach(box, k, d, t, now) {
-    const s = this.st, sk = k.sk || (k.K ? k : null), hot = !sk && t < s.cheer, one = k.k === COMBO5.n ? s.my.A.fin : s.my.A.dmg, dF = sk ? powerOf(sk.K, false, sk.z) : hot ? Math.round(one * CHEER.up) : one, dB = sk ? powerOf(sk.K, true, sk.z) * (s.boss && softAt(s.boss.seg, t) ? NEB.soft : 1) : dF, d0 = d; let got = false;
+    const s = this.st, sk = k.sk || (k.K ? k : null), hot = !sk && t < s.cheer, one = k.k === COMBO5.n ? s.my.A.fin : s.my.A.dmg, dF = sk ? powerOf(sk.K, false, sk.T?.pow) : hot ? Math.round(one * CHEER.up) : one, dB = sk ? powerOf(sk.K, true, sk.T?.pow) * (s.boss && softAt(s.boss.seg, t) ? NEB.soft : 1) : dF, d0 = d; let got = false;
     for (const f of s.foes.values()) {
       if (f.dead || k.hit.has(f.id)) continue;
       const p = foePos(f.kind, f.seg, t), q = foeBox(f.kind, { x: p.x + f.ox, y: p.y + f.oy });

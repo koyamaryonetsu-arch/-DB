@@ -197,20 +197,20 @@ function hurtFoe(st, p, f, d, dmg, now, z = 0) {
 // ───── 技・はじき返す ─────
 function cast(world, run, p, e, now) {
   const st = run.st, job = worn(p.s.char).job, K = jobSign(job), F = tierFx(job), x = r2(num(e[1], 0, st.L.w)), y = r2(num(e[2], -10, 30));
-  p.cast = now; p.K = K; p.up = F.up; p.done = new Map();
+  p.cast = now; p.K = K; p.up = F.up; p.pow = F.pow; p.done = new Map();
   st.out.e.push(['S', p.i, x, y, e[3] < 0 ? -1 : 1]);
   bondUp(st, BOND.skill / st.n);
   if (K.form === 'heal') st.todo.push({ t: now + HEAL_AT, by: p, heal: 1 });
   if (K.form === 'guard') { st.wall = Math.round(now + WALL.wind + WALL.last * F.up); st.out.e.push(['W', st.wall]); }
   if (K.form === 'cheer') { st.cheer = Math.round(now + CHEER.wind + CHEER.last * F.up); st.out.e.push(['C', st.cheer, p.i]); }
-  if (F.heart && K.form === 'heal') st.todo.push({ t: now + HEART.late, by: p, one: F.heart }); else if (F.heart) for (const q of st.ps.values()) if (q.s && Math.abs(q.x - p.x) < HEART.r) heart(st, q, F.heart);
+  if (F.heart && K.form === 'heal') st.todo.push({ t: now + HEART.late, by: p, one: F.heart }); else if (F.heart) for (const q of st.ps.values()) if (q.s && Math.abs(q.x - p.x) < HEART.r) heart(st, q, F.heart, now);
 }
-function heart(st, p, n) { if (p.hp > 0 && p.hp < p.max) { p.hp = Math.min(p.max, p.hp + n); st.out.e.push(['+', p.i, p.hp]); } }
+function heart(st, p, n, now) { if (p.hp > 0 && p.hp < p.max && !(now < p.heartAt)) { p.heartAt = now + HEART.gap; p.hp = Math.min(p.max, p.hp + n); st.out.e.push(['+', p.i, p.hp]); } }
 // 技が 当たった（使ってから 少しの 間だけ・1つの 相手に 決まった 回数まで）
 function skillHit(world, run, p, id, d, no, now) {
   const st = run.st, K = p.K, boss = id === 'B';
   if (!K || now - p.cast > 3500) return;
-  const M = moveOf(K), dmg = powerOf(K, boss, p.up), n = p.done.get(id) || 0;
+  const M = moveOf(K), dmg = powerOf(K, boss, p.pow), n = p.done.get(id) || 0;
   if (!dmg || n >= (M.n || 1)) return;
   if (boss) {
     const B = st.boss;
@@ -306,7 +306,7 @@ function tickRun(world, run, dt) {
   for (const p of st.ps.values()) if (p.s && (!inn.has(p.s) || !SIDE_MAPS.includes(p.s.map))) p.s = null; // 外へ 出た・切れた
   const ps = live(st, now), most = heartsOf(heads(run, st, now)); let up;
   for (const p of ps) if (most > p.max) p.max = most; // 家族が へった: のこりの 人の ハートの 上限が ふえる（回復は しない。人が ふえても へらさない）
-  for (const q of st.todo.filter((k) => now >= k.t)) { st.todo.splice(st.todo.indexOf(q), 1); if (q.one) { if (!st.over) for (const p of ps) heart(st, p, q.one); } else if (!st.over) for (const p of ps) if (p.down) back(st, p, now, q.by, true); else if (p.hp < p.max) { p.hp = p.max; st.out.e.push(['+', p.i]); } }
+  for (const q of st.todo.filter((k) => now >= k.t)) { st.todo.splice(st.todo.indexOf(q), 1); if (q.one) { if (!st.over) for (const p of ps) heart(st, p, q.one, now); } else if (!st.over) for (const p of ps) if (p.down) back(st, p, now, q.by, true); else if (p.hp < p.max) { p.hp = p.max; st.out.e.push(['+', p.i]); } }
   up = ps.filter((p) => p.hp > 0);
   const off = !st.win && !st.over && [...st.ps.values()].some((p) => p.hp > 0 && !ps.includes(p) && run.ids.has(p.id) && now - p.last < WAIT_MS); if (off) st.off = (st.off || 0) + dt; // 元気な まま 回線が 切れて いる 人が いる 時間の 合計（出て 行った 人・1分 もどらない 人は 数えない）
   if (st.win) {

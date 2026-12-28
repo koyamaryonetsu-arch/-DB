@@ -18,12 +18,12 @@ export const GUARD = { just: 170, hold: 0.34, block: 0.3, back: 0.5, rest: 450, 
 export const PARRY = { foe: 8, boss: 26 }; // はじき返した 時の 力
 
 // 技の 動き（ミリ秒・マス）: ms 絵の 長さ ／ foe・boss 1発の 力 ／ n 何発 まで
-export const RUSH = { wind: 200, go: 560, v: 17, ms: 1020, foe: 30, boss: 84, n: 1 };
+export const RUSH = { wind: 200, go: 560, v: 17, ms: 1020, foe: 30, boss: 98, n: 1 };
 export const SWEEP = { wind: 170, go: 260, r: 4.3, ms: 700, foe: 30, boss: 90, n: 1 };
 export const SHOT = { wind: 330, v: 13.5, go: 900, r: 0.95, ms: 1330, foe: 30, boss: 90, n: 1 };
 export const BEAM = { wind: 330, go: 750, len: 15, ms: 1250, foe: 30, boss: 18, n: 5, gap: 140 };
 export const STORM = { wind: 420, go: 620, r: 11, ms: 1350, foe: 30, boss: 30, n: 3, gap: 200 };
-export const DROP = { wind: 300, gap: 95, fly: 330, n: 7, r: 1.35, ms: 1720, foe: 30, boss: 17, w: 7.4, bw: 5 }; // w・bw … 落ちる 所の はば（敵が いない 時・ボスの 上）
+export const DROP = { wind: 300, gap: 95, fly: 330, n: 7, r: 1.35, ms: 1720, foe: 30, boss: 14, w: 7.4, bw: 5 }; // w・bw … 落ちる 所の はば（敵が いない 時・ボスの 上）
 export const COMBO = { wind: 160, gap: 95, r: 3.1, ms: 1050, foe: 12, boss: 16, n: 6 };
 export const HEAL = { wind: 220, wave: 650, fly: 520, ms: 1450 };
 export const WALL = { wind: 160, last: 6000, ms: 1100 }; // 家族 全員が、この間 当たらない
@@ -33,7 +33,7 @@ export const MOVES = { rush: RUSH, sweep: SWEEP, shot: SHOT, storm: STORM, drop:
 // 「まっすぐ 飛ぶ」のうち、光線は 出つづける
 export const moveOf = (K) => (K.form === 'shot' && K.skin === 'beam' ? BEAM : MOVES[K.form] || SWEEP);
 // サーバー: 1回の 技で、1つの 相手に 入る 力の 上（数えまちがい・古い 知らせで ふえない）
-//   up … 段の 効き目（data/job-tier.js の tierFx(job).up）
+//   up … 段の 効き目（data/job-tier.js の tierFx(job).pow）
 export const powerOf = (K, boss, up = 1) => { const M = moveOf(K); return Math.round((boss ? (K.form === 'stop' ? M.hit : M.boss || 0) : M.foe || 0) * up); };
-export const HEART = { r: 9, late: 4500 }; // 伝説・幻の 技: この きょりの 家族（自分も）の ハートが 1つ もどる。回復の 技は もう 満タンなので、late ミリ秒 後に 全員へ もう 1つ
+export const HEART = { r: 9, late: 4500, gap: 25000 }; // 伝説・幻の 技: この きょりの 家族（自分も）の ハートが 1つ もどる（同じ 人は gap ミリ秒に 1つまで。何人も 使うと たおれなく なるため）。回復の 技は もう 満タンなので、late ミリ秒 後に 全員へ もう 1つ
 export const HEAL_AT = HEAL.wind + HEAL.fly; // 使ってから 助かる まで

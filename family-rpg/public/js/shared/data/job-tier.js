@@ -1,10 +1,10 @@
 // 職業の 段（JOBS[job].tier … 0 基本・1 上級・2 超級・3 伝説・4 幻）で、家族ダンジョンの ゲームの「技」に つく 追加の 効き目。どの ゲームも この 1つの 表を 使う
 //   効き目は 積み重ね（上の 段は、下の 段の 物も 全部 持つ）。基本職は そのまま（弱く しない）
-//   up … 技の 大きさ・長さ・力（1 … そのまま） ／ keep … 使った 後に 残る ゲージ（満タンを 1と して） ／ again … 使った 後の もう ひと押し（レース: 加速が のびる 秒）
+//   up … 技の 大きさ・長さ（1 … そのまま） ／ pow … 技の 力（敵・ボスを へらす 数の 倍。大きさと 同じ 15％だけでは、上級職に なっても 勝ちやすさが かわらなかった） ／ keep … 使った 後に 残る ゲージ（満タンを 1と して） ／ again … 使った 後の もう ひと押し（レース: 加速が のびる 秒）
 //   heart … 近くの 家族に もどる ハート ／ ward … 妨害を 防ぐ 回数 ／ glow … 見た目の ごうかさ（0 なし・1 色の ふち・2 光の すじ・3 金の 星も）
 import { JOBS } from './jobs.js';
 
-const BASE = { up: 1, keep: 0, again: 0, heart: 0, ward: 0, glow: 0 }, HIGH = { ...BASE, up: 1.15, glow: 1 }, SUPER = { ...HIGH, keep: 0.3, again: 0.6, glow: 2 }, LEGEND = { ...SUPER, heart: 1, ward: 1, glow: 3 };
+const BASE = { up: 1, pow: 1, keep: 0, again: 0, heart: 0, ward: 0, glow: 0 }, HIGH = { ...BASE, up: 1.15, pow: 1.25, glow: 1 }, SUPER = { ...HIGH, keep: 0.3, again: 0.6, glow: 2 }, LEGEND = { ...SUPER, heart: 1, ward: 1, glow: 3 };
 export const TIER_FX = [BASE, HIGH, SUPER, LEGEND, LEGEND];
 export const tierOf = (job) => Math.max(0, Math.min(TIER_FX.length - 1, Math.floor(JOBS[job]?.tier) || 0));
 export const tierFx = (job) => TIER_FX[tierOf(job)];
