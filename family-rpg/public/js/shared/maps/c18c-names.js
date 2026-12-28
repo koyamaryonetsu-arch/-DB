@@ -19,6 +19,7 @@ export const C18C_MARK = {
   n1: 'c18c_m_n1', n2: 'c18c_m_n2', n3: 'c18c_m_n3', n4: 'c18c_m_n4', // 9-3 船の 名前（1回ずつ）
   try1: 'c18c_m_try1', won1: 'c18c_m_won1', // 中ボス
   hand: 'c18c_m_hand', try2: 'c18c_m_try2', // 10 両手を 見た・ボス（勝った 印は C18C.tear）
+  ichi: 'c18c_m_ichi', // 町の 市で、初めて 買った
   ya: 'c18c_l_ya', y1: 'c18c_l_1', y2: 'c18c_l_2', y3: 'c18c_l_3', yend: 'c18c_l_end', // より道1 三つの 返事
   h1: 'c18c_h_1', h2: 'c18c_h_2', h3: 'c18c_h_3', h4: 'c18c_h_4', h5: 'c18c_h_5', // より道2 引っ越し屋（しかけの 係）
   yane: 'c18c_m_yane', // より道3 夜の 屋根番（初めて 全部 守れた）

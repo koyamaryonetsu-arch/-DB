@@ -130,7 +130,7 @@ const night = new WeakMap(), NIGHT_GAP = 12 * 60000;
 const nightVoice = (x) => {
   const w = x.here?.world, now = w?.now?.() ?? 0, f = x.flag; if (!x.c || !w || (night.has(x.c) && now - night.get(x.c) < NIGHT_GAP)) return [];
   night.set(x.c, now);
-  const far = [[B.call, 'お弁当、できてますよ。'], [K.flown, 'かさ、持って来ました。'], [B.eater, '全船、もどれ。……以上。'], [B.act2, '茶が、入っとるぞ。']].filter(([k]) => f(k)), l = [[`……${x.c.name}。`], ['スピカ。……ノクト。'], ...far.map(([, t]) => [t, FAR])];
+  const far = QUIET18.night.map((g) => g(x)).find(Boolean) || [[B.call, 'お弁当、できてますよ。'], [K.flown, 'かさ、持って来ました。'], [B.eater, '全船、もどれ。……以上。'], [B.act2, '茶が、入っとるぞ。']].filter(([k]) => f(k)), l = [[`……${x.c.name}。`], ['スピカ。……ノクト。'], ...far.map(([, t, own]) => (own ? [t] : [t, FAR]))];
   return [['call', (run) => { run.batch.push(sfx('c18a_call'), ...l.map(([t, name], i) => voice(t, { delay: 1500 + i * 2400, ...(name ? { name } : {}) }))); }]];
 };
 
@@ -176,15 +176,16 @@ export const SIDE18B_STORY = []; // どれも、話した 人から 始まる �
 
 // 前からの 人: より道 → 前の 場面（印が つく 物）→ 今の 一言 ＋ 前の 用事（選ぶ 所・店 など）→ 前の 話
 const BUSY = (st) => !['say', 'sfx', 'wait', 'call'].includes(st[0]), OLDSCREEN = (x) => screenOld(x.here?.s, 'c18b_side'), TELL = ['call', (run) => tellScreenOld(run.world, run.init)];
+export const QUIET18 = { on: false, night: [] }; // 第3幕（story-c18c-side.js）: on … この 幕の 一言を 言わない（新しい 一言に かわる 時）・night … 夜の 声の つづき
 const wrap = (prev, id) => (x) => {
   const q = QUEST[id]?.(x); if (q && !OLDSCREEN(x)) return q;
   const l = list(prev, x); if (q) return [TELL, ...l]; if (l.some((s) => s[0] === 'flag') && id !== 'c18a_x_door7') return l;
-  const say = TALK18B[id]?.(x); if (!say) return l; if (id === 'c18a_x_door7') return OLDSCREEN(x) ? [TELL, ...l] : say;
+  const say = QUIET18.on ? null : TALK18B[id]?.(x); if (!say) return l; if (id === 'c18a_x_door7') return OLDSCREEN(x) ? [TELL, ...l] : say;
   return l.some(BUSY) ? [...say, ...l] : say;
 };
 // ただいま号（丘）: 「おかえりなさい」の 所だけ 入れかえて、前からの 用事（甲板へ 上がる・行き先）は そのまま
 const ship = (x) => stage(x, [[B.act2, () => S(SV, '呼んでほしい方のお名前が、\nありましたら、うかがいます。')], [B.eater, () => next(x, 'svb', [S(SV, 'ゆうべ、上の方から、声が、\nたくさん通って行きました。'), S(SV, 'お名前が分からず、\nおかえりなさい、とだけ。')])], [B.call, () => S(SV, '港の皆さんの声も、お預かりして、\n夜に、お届けしています。')]]);
-const shipWrap = (prev) => (x) => { const l = list(prev, x), say = ship(x); return !say || l.some((s) => s[0] === 'flag') ? l : [...say, ...l.filter((s) => !(s[0] === 'say' && s[1] === SV))]; };
+const shipWrap = (prev) => (x) => { const l = list(prev, x), say = QUIET18.on ? null : ship(x); return !say || l.some((s) => s[0] === 'flag') ? l : [...say, ...l.filter((s) => !(s[0] === 'say' && s[1] === SV))]; };
 export const questNow18b = (id) => (x) => !!QUEST[id]?.(x) && !OLDSCREEN(x); // より道の 場面が 今 始まるか（data/c18b-sees.js）
 export function applySide18b(SCRIPTS) {
   OLD = SCRIPTS.c18a_x_haruka;

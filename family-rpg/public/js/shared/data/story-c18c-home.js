@@ -4,7 +4,7 @@
 import { ED, PIERC as Q } from '../maps/c18c-spots.js';
 import { C18C_OBJ as OB } from './c18c-objective.js';
 import { S, SP, NO, HN, GM, IS, ME, KO, HH, SH, PT, MA, C, K, W, M, mark, hush, sfx, act, mv, gone, call, obj, toTime, NIGHT, DAY, NOW, pic, names18, sp, no, hk, man, set, c, fadeOut, fadeIn, hideN, far, ship, T4, at } from './story-c18c-kit.js';
-import { SEAT, EDGEN, seatAll, chairs, chairGone, nightAsk, REPLY } from './story-c18c-guest.js';
+import { SEAT, EDGEALL, seatAll, chairs, chairGone, nightAsk, REPLY } from './story-c18c-guest.js';
 
 const tap = sfx('c15c_tap'), cloth = sfx('c18a_cloth'), rustle = sfx('c15b_rustle'), wind = sfx('wind');
 const V = (t, ms = 2100) => [far(t), hush(ms)]; // 遠くの 声が 1つ → 間
@@ -17,7 +17,7 @@ const home1 = ['bgm', M.home, { level: 1 / 6 }]; // 初めの 音だけ
 
 // ───── 4 返事 ─────
 const replyScene = () => [
-  ['bgm', null], fadeOut, ['guestHide', false], toTime('night'), NIGHT, ['teleport', W.edge, WX, WY + 0.2, 'down'], ...hideN([...EDGEN, 'c18c_seto_e']), ...chairs(), ...seatAll(), set('_hi', ZX, ZY + 0.6, 'down'), hk('', WX + 4.6, WY + 0.4, 'down'), sp(WX - 1.4, WY + 0.3, 'down'), no(WX + 1.6, WY + 0.3, 'down'), ['look', seat('mebaru')[0], Y0], fadeIn, wind, hush(4000),
+  ['bgm', null], fadeOut, ['guestHide', false], toTime('night'), NIGHT, ['teleport', W.edge, WX, WY + 0.2, 'down'], ...hideN(EDGEALL), ...chairs(), ...seatAll(), set('_hi', ZX, ZY + 0.6, 'down'), hk('', WX + 4.6, WY + 0.4, 'down'), sp(WX - 1.4, WY + 0.3, 'down'), no(WX + 1.6, WY + 0.3, 'down'), ['look', seat('mebaru')[0], Y0], fadeIn, wind, hush(4000),
   sfx('c18a_call'), hush(1700), names18(), ship('スピカ。……ノクト。'), hush(2300), ['look', seat('inada')[0] + 1, Y0], ...S(SH.kasago, '……今の。'), ...S(NO, 'うちの船だ。'), ...S(SH.kasago, '呼ばれてるぞ。行かないのか。'), ...S(SP, 'まだ、だよ。'), ship('フウラ。'), hush(3000), cloth, hush(1300), ['look', seat('kanna')[0], Y0], ...S(SH.kanna, '……うちのは、来ないかもね。'), hush(900),
   // 4-2 弁当
   ['look', seat('yohei')[0] + 1.4, Y0], ...V('……ヨヘイさん。', 2000), ...S(SH.yohei, '風だ。'), ...V('お弁当、できてますよ。'), ['face', 'yohei', 'left'], hush(300), ['face', 'yohei', 'right'], hush(300), ['face', 'yohei', 'down'], ...S(SH.yohei, '風が、そう聞こえるんだ。'), hush(3000), ...V('ヨヘイさん。', 1600), ...V('……今日も、豆ですよ。', 1700), man('yohei', seat('yohei')[0], Y0 + 0.4, 'down'), act('is0', 'c18x_isu2', seat('yohei')[0] - 0.3, Y0 - 0.1, 'down', { shadow: false }), sfx('hit'), ...S(SH.yohei, 'なんで、豆を入れるんだ！'), ...leave('yohei'), hush(4000), ...S(SH.kasago, '……行った。'), ['look', ZX, ZY + 1.4], hush(1900),
@@ -36,7 +36,7 @@ const replyScene = () => [
   ...V('冷めるぞ。', 1500), man('yonaga', seat('yonaga')[0], Y0 + 0.5, 'down'), hush(900), ...S(SH.yonaga, '……はい。ただいま。'), ...leave('yonaga', { even: 1, mofu: false }), hush(1700), pic('cut_c_isu'), hush(5000), pic(), hush(3000), // 終わった 後、3秒 何も 鳴らさない
   // 4-7 残った 所
   ['look', seat('yonaga')[0] - 1, Y0], hush(1500), mv('sp', seat('yonaga')[0] - 2.8, Y0 - 1.4, 1.5), ['face', 'sp', 'down'], ...S(SP, 'ハルカ。'), ...S(HN, 'いいから。'), hush(900), ...S(HN, '……見て来てよ。どんな顔するか。'), ['look', seat('taizou')[0], Y0], mv('seto', seat('yohei')[0] + 0.3, Y0 + 0.7, 1.8), act('is0', 'c18x_isu', seat('yohei')[0], Y0 - 0.05, 'down', { shadow: false }), tap, hush(500), ...['yohei', 'inada', 'kasago'].flatMap((k) => [mv('seto', seat(k)[0] + 0.4, Y0 + 1, 1.6), rustle, hush(500), ...gone(`mf_${k}`), hush(300)]), cloth, hush(1500),
-  ...mark(K.went), fadeOut, ...gone('seto', 'hk', 'sp', 'no', 'nf', 'tu', 'yonaga', ...TRACE), ...chairGone(), ...hideN([...EDGEN, 'c18c_seto_e'], true), ['look'], NOW, ['bgm', 'resume'], fadeIn, obj(), ['choice', '', ['カモメ港へ行く', '準備をしてから'], [[call(() => pierScene())], []]],
+  ...mark(K.went), fadeOut, ...gone('seto', 'hk', 'sp', 'no', 'nf', 'tu', 'yonaga', ...TRACE), ...chairGone(), ...hideN(EDGEALL, true), ['look'], NOW, ['bgm', 'resume'], fadeIn, obj(), ['choice', '', ['カモメ港へ行く', '準備をしてから'], [[call(() => pierScene())], []]],
 ];
 REPLY.go = replyScene;
 const replyEvent = (x) => { const f = x.flag; return !f(C.guest) || f(K.went) ? [] : [nightAsk(replyScene())]; };

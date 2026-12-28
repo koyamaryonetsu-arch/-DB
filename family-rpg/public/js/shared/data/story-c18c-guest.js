@@ -1,9 +1,9 @@
 // 第6部 第1章 第3幕の 台本 2（物語の 係）: 2 客間・3 聞こえる 所（3人の 用・しおり場）※ ネタバレ注意（docs/part6/serifu-c18c.txt）
 //   2-1（K.room）→ 2-2 青い 帆の 二人・2-3 たな・2-4 床を ふく 人（じゅん番 自由）→ 3-1・3-2（K.talk）→ 3人の 用（じゅん番 自由。家族が 分かれて よい）→ 3-4 しおり場（C.guest）
 //   ★ 3つ そろった 時の つづきは、最後に 終わった 人の 台本から（both）。切れた 時は、客間・町に いる 間に 線から
-import { TN, ED, GS as G, HL } from '../maps/c18c-spots.js';
+import { TN, ED, GS as G } from '../maps/c18c-spots.js';
 import { C18C_OBJ as OB } from './c18c-objective.js';
-import { S, N, SP, NO, HN, SE, ME, HT, MH, SH, FK, C, K, W, mark, hush, sfx, mv, gone, call, obj, toTime, NOW, DAY, pic, sp, no, hk, act, man, set, c, fadeOut, fadeIn, place, hideN, T4, at } from './story-c18c-kit.js';
+import { S, N, SP, NO, HN, SE, ME, HT, MH, SH, FK, C, K, W, mark, hush, sfx, mv, gone, call, obj, toTime, NOW, pic, sp, no, hk, act, man, set, c, fadeOut, fadeIn, place, hideN, T4, at } from './story-c18c-kit.js';
 
 const tap = sfx('c15c_tap'), rustle = sfx('c15b_rustle'), cloth = sfx('c18a_cloth');
 export const SHIPS = ['yohei', 'inada', 'kasago', 'taizou', 'bungo', 'kozue', 'sawara', 'haze', 'kanna', 'yonaga'], NPCS = SHIPS.map((k) => `c18c_${k}_g`); // 客間の 十人（メバルは 札の 家）
@@ -28,8 +28,8 @@ const blueScene = () => [
   ...mark(K.blue), fadeOut, ...out(), fadeIn, obj(), talkNext(),
 ];
 const shelfScene = () => [
-  ...room([KX + 1.6, KY + 3], 'up', [act('t1', 'c18x_tana', KX - 2.2, KY - 1.2, 'down', { shadow: false }), act('ta', 'c18x_ita', KX + 1.4, KY + 0.8, 'down', { shadow: false }), sp(KX + 0.2, KY + 3.4, 'up'), no(KX + 3, KY + 3.3, 'up'), ['look', KX + 1, KY + 1]]), tap, hush(500), tap, hush(900), ['face', 'kanna', 'down'], ...S(SH.kanna, '長くなると思ったから。', 'それで、たなを。'), ...S(NO, 'いいたなだ。'), ...S(SH.kanna, 'でしょう。……三日、かけた。'), ['face', 'kanna', 'left'], hush(2400), ...S(SH.kanna, '……どうしよう、これ。'), hush(900),
-  ...mark(K.shelf), fadeOut, ...out('t1', 'ta'), fadeIn, obj(), talkNext(),
+  ...room([KX + 1.6, KY + 3], 'up', [act('ta', 'c18x_ita', KX + 1.4, KY + 0.8, 'down', { shadow: false }), sp(KX + 0.2, KY + 3.4, 'up'), no(KX + 3, KY + 3.3, 'up'), ['look', KX + 1, KY + 1]]), tap, hush(500), tap, hush(900), ['face', 'kanna', 'down'], ...S(SH.kanna, '長くなると思ったから。', 'それで、たなを。'), ...S(NO, 'いいたなだ。'), ...S(SH.kanna, 'でしょう。……三日、かけた。'), ['face', 'kanna', 'left'], hush(2400), ...S(SH.kanna, '……どうしよう、これ。'), hush(900),
+  ...mark(K.shelf), fadeOut, ...out('ta'), fadeIn, obj(), talkNext(),
 ];
 const floorScene = () => [
   ...room([YX - 2.6, YY + 2.4], 'up', [act('is', 'c18x_isu', YX - 1.2, YY + 0.5, 'down', { shadow: false }), sp(YX - 3.8, YY + 1.8, 'right'), no(YX - 1.2, YY + 2.8, 'up'), ['look', YX - 1.4, YY + 1]]), ...[0, 1, 2].flatMap(() => [rustle, hush(700)]), hush(500), ...S(SH.yonaga, 'お若い方。そこは、ぬれています。\n座るなら、こちらへ。'), ...S(SP, 'ありがとう。……お名前は？'), ...S(SH.yonaga, 'ヨナガ。船の、床をふく係です。', 'わたしの事は、後で、けっこうです。'), rustle, hush(1100),
@@ -82,6 +82,7 @@ const sayScene = () => [
 // ───── 3-4 しおり場（夕方）─────
 export const SEAT = ['yohei', 'inada', 'kasago', 'taizou', 'bungo', 'mebaru', 'sawara', 'haze', 'kanna', 'kozue', 'yonaga']; // いすの 並び（左から）
 export const EDGEN = SEAT.map((k) => `c18c_${k}_e`);
+export const CHAIRN = SEAT.map((k, i) => `c18c_isu_${i}`), EDGEALL = [...EDGEN, ...CHAIRN, 'c18c_seto_e', 'c18c_haruka_e'];
 const [WX, WY] = c(ED.watch), chairAt = (i) => c(ED.chair(i), 0.5, 0.5);
 export const seatAll = (l = SEAT) => l.map((k) => { const [x, y] = chairAt(SEAT.indexOf(k)); return man(k, x, y - 0.1, 'down', '_sit'); });
 export const chairs = () => SEAT.map((k, i) => act(`is${i}`, 'c18x_isu', chairAt(i)[0], chairAt(i)[1] - 0.15, 'down', { shadow: false }));
@@ -89,10 +90,10 @@ export const chairGone = () => gone(...SEAT.map((k, i) => `is${i}`));
 export const nightAsk = (yes) => ['choice', '', ['夜を待つ', 'まだ歩く'], [yes, []]];
 const MX = chairAt(5)[0], MY = chairAt(5)[1];
 const edgeScene = () => [
-  ['bgm', null], fadeOut, ['guestHide', false], toTime('dusk'), ['teleport', W.edge, WX, WY + 0.4, 'down'], ...hideN(EDGEN), ['hideNpc', 'c18c_seto_e'], NOW, ...chairs().filter((_, i) => i < 3), ...seatAll(SEAT.slice(0, 3)), man('taizou', chairAt(3)[0], MY - 2.4, 'down'), man('sawara', chairAt(6)[0], MY - 2.2, 'down'), man('haze', chairAt(7)[0], MY - 1.6, 'down'), man('kanna', chairAt(8)[0], MY - 2.6, 'down'), man('kozue', chairAt(9)[0], MY - 2, 'down'), man('yonaga', chairAt(10)[0], MY - 1.4, 'down'), man('bungo', chairAt(4)[0], MY - 1.8, 'down'), hk('', WX + 4.4, WY, 'down'), sp(WX - 1.4, WY + 0.2, 'down'), no(WX + 1.6, WY + 0.2, 'down'), ['look', MX, MY], fadeIn, sfx('wind'), hush(1500), ...chairs().slice(3).flatMap((s, i) => [s, ...(i % 2 ? [] : [tap, hush(260)])]), hush(700),
+  ['bgm', null], fadeOut, ['guestHide', false], toTime('dusk'), ['teleport', W.edge, WX, WY + 0.4, 'down'], ...hideN(EDGEALL), NOW, ...chairs().filter((_, i) => i < 3), ...seatAll(SEAT.slice(0, 3)), man('taizou', chairAt(3)[0], MY - 2.4, 'down'), man('sawara', chairAt(6)[0], MY - 2.2, 'down'), man('haze', chairAt(7)[0], MY - 1.6, 'down'), man('kanna', chairAt(8)[0], MY - 2.6, 'down'), man('kozue', chairAt(9)[0], MY - 2, 'down'), man('yonaga', chairAt(10)[0], MY - 1.4, 'down'), man('bungo', chairAt(4)[0], MY - 1.8, 'down'), hk('', WX + 4.4, WY, 'down'), sp(WX - 1.4, WY + 0.2, 'down'), no(WX + 1.6, WY + 0.2, 'down'), ['look', MX, MY], fadeIn, sfx('wind'), hush(1500), ...chairs().slice(3).flatMap((s, i) => [s, ...(i % 2 ? [] : [tap, hush(260)])]), hush(700),
   man('mebaru', MX - 7, MY + 5, 'right'), act('hi', 'c18x_glow', MX - 7, MY + 5, 'down', { shadow: false, live: 'light' }), ['look', MX - 3, MY + 2], ['move', 'hi', [[MX - 0.6, MY + 1.8]], { speed: 4.4, nowait: true }], mv('mebaru', MX - 0.6, MY + 1.8, 4.4), ['face', 'mebaru', 'up'], ...S(ME, '間に合いましたか！'), ...S(SH.haze, 'メバル！　おまえ、船は。'), ...S(ME, '先生の所で、待ってたんです。\n待つ係なので。'), hush(1300), ['look', MX, MY],
   fadeOut, ...gone('hi'), ...seatAll(), set('_hi', ED.seto.x + 0.5, ED.seto.y + 0.6, 'down'), fadeIn, hush(1700), sfx('wind'), ...S(SE, '風が、出てまいりました。'), hush(2000),
-  ...mark(C.guest), fadeOut, ...gone(...SEAT, 'seto', 'hk', 'sp', 'no'), ...chairGone(), ...hideN(EDGEN, true), ['hideNpc', 'c18c_seto_e', false], ['look'], ['bgm', 'resume'], NOW, fadeIn, obj(),
+  ...mark(C.guest), fadeOut, ...gone(...SEAT, 'seto', 'hk', 'sp', 'no'), ...chairGone(), ...hideN(EDGEALL, true), ['look'], ['bgm', 'resume'], NOW, fadeIn, obj(),
   ['if', (q, run) => run.everyone.includes(run.owner), [call(() => [nightAsk(REPLY.go())])], []], // つづけて 夜へ（リーダーが いる 時だけ）
 ];
 export const REPLY = { go: () => [] }; // 場面 4（story-c18c-home.js が 入れる）
@@ -112,4 +113,3 @@ export const GUEST18C_TARGETS = {
 export const GUEST18C_TALK = {
   [OB.room]: T4('客間の全員に、話を聞こう。', '知らせたら、喜ぶぞ。', '出られない、と聞いたそうです。', 'たなの人、どうするんだろう。'), [OB.talk]: T4('鍋と、綱と、食堂の三人だ。', '手分けしても、いいぜ。', '順番は、どれからでも。', '食堂の人、戸の前で止まってる。'), [OB.guest]: T4('町のはしの、しおり場だ。', 'いすは、運んでおいた。', '毛布も、お借りしました。', 'メバルさん、間に合ったね。'),
 };
-void HL; void DAY;
