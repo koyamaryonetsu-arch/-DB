@@ -11,6 +11,11 @@ import { PART5_C16A_OPEN } from '../maps/c16a-flags.js';
 import { PART5_C17A_OPEN } from '../maps/c17a-flags.js';
 
 export const NEWS = [
+  // 謎解きの 扉の 画面の 直し（client/mystery.js）
+  ...(FAMILY_DUNGEON_OPEN && fdOf('escape').ready ? [{
+      id: 'fd-mystery2', date: '2026-12-28', title: '謎解きの扉を遊びやすく',
+      text: '「戻る」「決める」「伝える」のボタンを、右下のA・Bボタンと同じ場所へ移しました。窓の外を押しても戻れます。\n仕掛けの途中で手帳を見ても、入れた答えはそのまま残ります。\n「伝える」の窓では、見ていた手掛かりも一緒に見えます。歩く時の手帳のボタンも、A・Bのそばです。',
+    }] : []),
   // テニスの バックハンドと ドロップショット（shared/tennis-shot.js・world/tennis-boss.js）
   ...(FAMILY_DUNGEON_OPEN && fdOf('tennis').ready ? [{
       id: 'fd-tennis4', date: '2026-12-28', title: 'テニスに新しい打ち方',
