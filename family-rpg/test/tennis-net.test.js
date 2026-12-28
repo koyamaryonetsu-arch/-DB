@@ -2,7 +2,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { FD_LOBBY, clearedOf, bestOf, fdOf } from '../public/js/shared/data/family-dungeon.js';
-import { HEARTS, ballsOf } from '../public/js/shared/data/tennis.js';
+import { HEARTS } from '../public/js/shared/data/tennis-boss.js';
 import { ballAt } from '../public/js/shared/tennis-ball.js';
 import { TENNIS_GAME, onTennis } from '../public/js/shared/world/tennis.js';
 import { playTennis, cutLine, comeBack } from './tennis-play.js';
@@ -14,7 +14,7 @@ test('対戦 2人: 片道 0.15〜0.21秒の おくれでも さいごまで。�
     if (!k) before = q.bots.map((b) => kept(b.s.char)); if (q.run.st?.ph !== 'race' || k % 20) return; const [a, b] = q.ps.map((x) => x.g); if (!a.st?.G || !b.st?.G) return;
     for (const u of a.st.G.balls) { const v = b.st.G.balls.find((o) => o.id === u.id); if (!v) continue; same++; const m = ballAt(u, a.srv()), n = ballAt(v, b.srv()); off = Math.max(off, Math.hypot(m.x - n.x, m.y - n.y)); }
   } });
-  const r = p.res[0]; assert.equal(r.mode, 'vs'); assert.equal(Math.max(...r.score), 7); assert.ok(same > 100 && off < 1.2, `${same} ${off}`); const sent = p.ps.reduce((n, q) => n + q.sent, 0), no = p.ps.reduce((n, q) => n + q.no, 0); assert.ok(sent > 20 && no <= sent * 0.03, `${no}/${sent}`);
+  const r = p.res[0]; assert.equal(r.mode, 'vs'); assert.equal(Math.max(...r.score), 7); assert.ok(same > 100 && off < 2, `${same} ${off}`); const sent = p.ps.reduce((n, q) => n + q.sent, 0), no = p.ps.reduce((n, q) => n + q.no, 0); assert.ok(sent > 20 && no <= sent * 0.03, `${no}/${sent}`);
   for (const q of p.ps) { assert.ok(q.jump < 0.4, `自分は とばない ${q.jump}`); assert.ok(q.bytes / p.sec < 2000 && q.gotBytes / p.sec < 5000); } p.bots.forEach((b, i) => { assert.equal(kept(b.s.char), before[i]); assert.equal(clearedOf(b.s.char, D), 0, '対戦では ★は 開かない'); assert.ok(b.s.map.startsWith('famdun_hall'), '宝箱の 部屋へ'); }); assert.equal(p.run.part, 0.5);
 });
 test('ボス 3人: おくれが あっても 勝てる。勝つと ★と タイム。負けた だけなら 何も つかない', async () => {

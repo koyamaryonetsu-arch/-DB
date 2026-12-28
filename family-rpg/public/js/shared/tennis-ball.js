@@ -2,7 +2,7 @@
 //   球 b: { id, by 打った 番（ボス … 'B'・光の壁 … 'W'）, side 受ける 組, kind, t0, t1 ちょうどよい 時こく, from:[x,y,z], to:[x,y], h 山の 高さ, curve 曲がり, pow 0〜3, fly 落ちずに 飛ぶ（ボスへ）, form 技, fakes:[横の ずれ…], for ねらわれた 番, only その 人だけ, heavy, n 何回目の 打ち合い }
 //   居場所は 時こくだけで きまる（どの 画面でも 同じ 所）。印（to）の 少し 手前で 1回 はずんで、t1 に 印の 上へ 腰の 高さで 来る。t1 + late に 2回目に 落ちる
 //   kind 'toss' … サーブの トス: その場で 上がって 落ちる。t1 が ちょうど よい 高さ
-import { HALF, DEEP, TIMING, REACH, LUNGE, SPEED, FAST, SLOW, NARROW, AIR } from './data/tennis.js';
+import { HALF, DEEP, TIMING, REACH, LUNGE, SPEED, FAST, SLOW, DASH, NARROW, AIR } from './data/tennis.js';
 
 export const cl = (v, a = 0, b = 1) => (v < a ? a : v > b ? b : v);
 export const BOUNCE = 0.8;
@@ -37,6 +37,8 @@ export function touchOf(b, t, x, y, { long = 0, combo = 0, skill = false } = {})
 export const qualityOf = (b, t, x, y, o) => touchOf(b, t, x, y, o)?.q || null;
 
 // 動く: p { x, y, vx, vy }、d … 方向（世界の 向き）、o … { team, fast, slow, ice, wind, half, k }
+// 遠い 球へ 走りだす 助け: 球の 落ちる 所（あと 1.6マス より 遠い）へ 向かって いる 間だけ 速い
+export const dashOf = (p, d, l) => (l.some((b) => { if (b.fly || b.side !== p.team || b.kind === 'toss') return false; const x = b.to[0] - p.x, y = b.to[1] - p.y, r = Math.hypot(x, y); return r > 1.6 && d.x * x + d.y * y > 0.75 * r; }) ? DASH : 1);
 export function moveOf(p, d, dt, o = {}) {
   const v = SPEED * (o.fast ? FAST : 1) * (o.slow ? SLOW : 1) * (o.k ?? 1), k = 1 - Math.exp(-dt * (o.ice ? 1.9 : 16));
   p.vx += (d.x * v - p.vx) * k; p.vy += (d.y * v - p.vy) * k;

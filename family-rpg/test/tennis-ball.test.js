@@ -1,7 +1,8 @@
 // テニスの 球と 動き・表（計算だけ）: 球は かならず コートの 中・飛ぶ 時間・組 1 は さかさま・とどく 所と 時こく・しかけ・表が そろう
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { COURTS, TENNIS_FORMS, TIMING, HALF, HEARTS, HP_N, BALLS, ballsOf, TENNIS_OPEN, REACH, LUNGE, NARROW } from '../public/js/shared/data/tennis.js';
+import { SCENES, FIGHTS, HEARTS, HP_N, BALLS, ballsOf } from '../public/js/shared/data/tennis-boss.js';
+import { COURTS, TENNIS_FORMS, TIMING, HALF, TENNIS_OPEN, REACH, LUNGE, NARROW } from '../public/js/shared/data/tennis.js';
 import { shotOf } from '../public/js/shared/tennis-shot.js';
 import { ballAt, airAt, touchOf, timingOf, reachOf, qualityOf, moveOf, shapeAt, bounceAt } from '../public/js/shared/tennis-ball.js';
 import { svSpot, tossBall } from '../public/js/shared/tennis-serve.js';
@@ -12,7 +13,7 @@ import { BOSSES } from '../public/js/client/render/tennis-boss.js';
 const shots = function* () { for (const team of [0, 1]) for (const kind of ['hit', 'high', 'skill']) for (const form of kind === 'skill' ? Object.keys(TENNIS_FORMS) : ['']) for (const q of ['just', 'good', 'weak']) for (const ax of [-1, -0.4, 0, 0.7, 1]) for (const ay of [-1, 0, 1]) for (const [x, y] of [[-5, -11], [0, -8], [5, -1.5]]) for (const n of [0, 40, 90]) yield { h: { i: 0, team, x: team ? -x : x, y: team ? -y : y, t: 1000, kind, form, q, ax, ay }, n }; };
 test('表: 技の 10種類・コートと ボスの 名前が 絵と 同じ・人数ごとの 数が そろう', () => {
   assert.deepEqual(Object.keys(TENNIS_FORMS).sort(), Object.keys(FORMS).sort()); assert.equal(COURTS.length, 5); assert.ok(TENNIS_OPEN >= 1 && TENNIS_OPEN <= 5);
-  COURTS.forEach((c, i) => { assert.equal(c.star, i + 1); assert.equal(c.name, ART[i + 1].name); assert.equal(c.id, ART[i + 1].id); assert.equal(c.boss, BOSSES[i + 1].name); assert.equal(HEARTS[i].length, 5); assert.ok(c.b.dur >= 900 && c.b.wind >= 400); });
+  COURTS.forEach((c, i) => { assert.equal(c.star, i + 1); assert.equal(c.name, ART[i + 1].name); assert.equal(c.id, ART[i + 1].id); assert.equal(c.boss, BOSSES[i + 1].name); assert.equal(HEARTS[i].length, 5); const F = FIGHTS[i]; assert.ok(F.dur >= 900 && F.wind >= 400); for (const [k] of [...F.base, ...F.half, ...F.last]) assert.ok(SCENES[k], k); assert.ok(F.base.length > 2 && new Set([...F.base, ...F.half, ...F.last].map((q) => q[0])).size >= 6, '場面は 6つより 多い'); });
   assert.ok(HP_N.length === 5 && BALLS.length === 5); for (let s = 1; s <= 5; s++) for (let n = 2; n <= 5; n++) assert.ok(ballsOf(s, n) >= ballsOf(s, n - 1) && ballsOf(s, n) <= 5); for (const f of Object.values(TENNIS_FORMS)) assert.ok(f.line.length <= 30, f.line);
 });
 test('対戦の 球: かならず 相手の コートの 中に 落ちる。飛ぶ 時間は 0.6〜1.9秒（長い 打ち合いは 0.4秒まで）。組 1 から 見ても 同じ', () => {
@@ -20,7 +21,7 @@ test('対戦の 球: かならず 相手の コートの 中に 落ちる。飛�
     const b = shotOf(h, { id: 1, fast: 1.12, n, wind: [1.4, 0] }), S = h.team ? -1 : 1, d = b.t1 - b.t0; assert.equal(b.side, 1 - h.team); assert.ok(Math.abs(b.to[0]) <= HALF && b.to[1] * S > 2 && b.to[1] * S < 11, `${h.kind}${h.form} ${b.to}`); assert.ok(d >= (n ? 400 : 570) && d <= 1900, `${d}`);
     let p = ballAt(b, b.t0); assert.ok(Math.hypot(p.x - b.from[0], p.y - b.from[1]) < 0.01); for (let t = b.t0; t < b.t1 + 1300; t += 16) { const q = ballAt(b, t); assert.ok(q.z >= 0 && Math.hypot(q.x - p.x, q.y - p.y) < 1.1, `とばない ${h.kind}${h.form} ${t - b.t0}`); p = q; } const e = ballAt(b, b.t1); assert.ok(Math.hypot(e.x - b.to[0], e.y - b.to[1]) < 0.01 && e.z > 0.5 && e.z < 1.6, '印の 上に 腰の 高さで'); assert.ok(bounceAt(b) < b.t1 && ballAt(b, bounceAt(b)).z < 0.05);
     if (!h.team) { const m = shotOf({ ...h, team: 1, x: -h.x, y: -h.y }, { id: 1, fast: 1.12, n, wind: [-1.4, 0] }); assert.deepEqual([m.to.map((v) => -v), m.t1, -m.curve || 0], [b.to.map((v) => v), b.t1, b.curve || 0]); }
-    const B = shotOf({ ...h, team: 0, x: -Math.abs(h.x), y: -Math.abs(h.y) }, { id: 1, boss: true, n: 0 }); assert.ok(B.fly && B.to[1] === 12 && Math.abs(B.to[0]) <= 3.9);
+    const B = shotOf({ ...h, team: 0, x: -Math.abs(h.x), y: -Math.abs(h.y) }, { id: 1, boss: true, n: 0 }); assert.ok(B.fly && B.to[1] === 12 && Math.abs(B.to[0]) <= 3.9); for (const bx of [-3.4, 0, 3.4]) for (const wk of [-1, 0, 1]) { const q = shotOf({ ...h, team: 0, x: 0, y: -8 }, { id: 1, boss: true, bx, wk, n: 0 }); assert.ok(Math.abs(q.to[0]) < 5.6); if ((h.ax > 0.25 ? 1 : h.ax < -0.25 ? -1 : 0) === wk) assert.equal(q.aim, 'weak'); }
   }
 });
 test('打つ 時こくと とどく 所', () => {
@@ -32,7 +33,7 @@ test('ネットの 近く: はずむ 前の 球を とれる（ボレー）。�
     const S = team ? -1 : 1, foe = (kind, q, extra = {}) => shotOf({ i: 1, team: 1 - team, x: 0, y: 8.6 * S, t: 1000, kind, q, ax: 0.2, ay: 0, ...extra }, { id: 1, fast: 1, n: 1 });
     const b = foe('hit', 'good'), y = -2.8 * S, a = airAt(b, y); assert.equal(a.how, 'volley'); assert.ok(a.t1 > b.t0 + 250 && a.t1 < bounceAt(b)); const c = touchOf(b, a.t1, a.x, y); assert.deepEqual([c.q, c.how, c.far], ['just', 'volley', false]); assert.equal(airAt(b, -8 * S), null); assert.equal(touchOf(b, b.t1, b.to[0], b.to[1]).how, 'ground');
     const v = shotOf({ i: 0, team, x: a.x, y, z: c.z, t: 2000, kind: 'hit', how: 'volley', q: 'good', ax: 1, ay: 0 }, { id: 2, fast: 1, n: 2 }); assert.ok(v.t1 - v.t0 < b.t1 - b.t0);
-    const w = foe('hit', 'weak'), k = airAt(w, -1.6 * S); assert.equal(k?.how, 'smash', JSON.stringify(k)); const s = shotOf({ i: 0, team, x: k.x, y: -1.6 * S, z: k.z, t: 2000, kind: 'hit', how: 'smash', q: 'good', ax: 1, ay: 0 }, { id: 2, fast: 1, n: 2 }); assert.equal(s.kind, 'smash'); assert.equal(s.pow, 3); assert.ok(s.t1 - s.t0 < v.t1 - v.t0);
+    const w = foe('hit', 'weak'), k = airAt(w, -3 * S); assert.equal(k?.how, 'smash', JSON.stringify(k)); const s = shotOf({ i: 0, team, x: k.x, y: -3 * S, z: k.z, t: 2000, kind: 'hit', how: 'smash', q: 'good', ax: 1, ay: 0 }, { id: 2, fast: 1, n: 2 }); assert.equal(s.kind, 'smash'); assert.equal(s.pow, 3); assert.ok(s.t1 - s.t0 < v.t1 - v.t0);
     const lob = foe('high', 'good'); assert.equal(airAt(lob, -2.5 * S), null, '頭の 上'); assert.equal(airAt(lob, -4.3 * S)?.how, 'smash', '下がれば とどく'); assert.equal(airAt({ ...b, heavy: 1 }, y), null);
   }
 });

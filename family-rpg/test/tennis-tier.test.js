@@ -4,6 +4,7 @@ import assert from 'node:assert/strict';
 import { JOB_SIGNS, jobSign } from '../public/js/shared/data/job-signs.js';
 import { TIER_FX, tierOf, tierLines } from '../public/js/shared/data/job-tier.js';
 import { TENNIS_FORMS } from '../public/js/shared/data/tennis.js';
+import { DMG } from '../public/js/shared/data/tennis-boss.js';
 import { shotOf } from '../public/js/shared/tennis-shot.js';
 import { playTennis } from './tennis-play.js';
 
@@ -17,7 +18,7 @@ test('使った 後: ゲージ 0・0・3割・3割・3割。連打は 3回 → 4
   for (const mode of ['vs', 'boss']) for (let t = 0; t < 5; t++) {
     const job = pick('combo', t); assert.ok(job); let seen = 0, was = 0; const top = [];
     await playTennis({ n: 2, mode, seed: 5, skill: 1, jobs: [job, 'warrior'], stay: true, maxMin: 3, on: (k, q) => {
-      const st = q.run.st, G = st.G; if (st.ph !== 'race' || !G) return; const p = st.ps.get(0); if (G.boss) G.boss.hp = G.boss.max;
+      const st = q.run.st, G = st.G; if (st.ph !== 'race' || !G) return; for (const b of G.balls) delete b.gold; const p = st.ps.get(0); if (G.boss) G.boss.hp = G.boss.max;
       if (was === 1 && p.gauge < 1) { seen++; top.push(p.gauge); assert.equal(p.combo, t ? 4 : 3, job); if (!G.boss) { assert.equal(p.ward, t > 2 ? 1 : 0); assert.equal(p.gave, 0); } if (seen === 3) return false; } if (seen < 3 && !p.combo) p.gauge = 1; was = p.gauge;
     } });
     assert.ok(seen >= 2, `${mode} ${job} ${seen}`); for (const g of top) assert.ok(Math.abs(g - TIER_FX[t].keep) < 1e-6, `${job} ${g}`);
@@ -25,9 +26,9 @@ test('使った 後: ゲージ 0・0・3割・3割・3割。連打は 3回 → 4
 });
 test('ボスを へらす 数: 上の 段は 1.25倍。ハートの おまけは 1人 1試合に 1回だけ', async () => {
   for (const t of [0, 1, 3]) { const job = pick('combo', t), hits = [], ups = []; let hp = 0, hearts = 0; await playTennis({ n: 2, mode: 'boss', seed: 9, skill: 1, jobs: [job, 'warrior'], stay: true, maxMin: 2, on: (k, q) => {
-    const st = q.run.st, G = st.G, B = G?.boss; if (st.ph !== 'race' || !B) return; const p = st.ps.get(0); if (hearts && B.hearts > hearts) ups.push(B.hearts - hearts); B.hearts = hearts = Math.min(B.hearts, B.hmax - 5) || 5; if (!p.combo) p.gauge = 1;
+    const st = q.run.st, G = st.G, B = G?.boss; if (st.ph !== 'race' || !B) return; for (const b of G.balls) delete b.gold; const p = st.ps.get(0); if (hearts && B.hearts > hearts) ups.push(B.hearts - hearts); B.hearts = hearts = Math.min(B.hearts, B.hmax - 5) || 5; if (!p.combo) p.gauge = 1;
     const d = hp && hp - B.hp; if (d > 0) hits.push(Math.round(d * 100) / 100); B.hp = hp = B.max * 0.95;
-  } }); const base = TENNIS_FORMS.combo.dmg * TIER_FX[t].pow; assert.ok(hits.some((d) => Math.abs(d - base) < 0.02 || Math.abs(d - base * 1.5) < 0.02), `${job} ${hits.slice(0, 12)}`); assert.deepEqual(ups, t > 2 ? [1] : []); }
+  } }); const base = TENNIS_FORMS.combo.dmg * TIER_FX[t].pow; assert.ok(hits.some((d) => [1, DMG.weak, DMG.open].some((k) => Math.abs(d - base * k) < 0.02)), `${job} ${hits.slice(0, 12)}`); assert.deepEqual(ups, t > 2 ? [1] : []); }
 });
 test('選ぶ 窓の 説明: 段の 数だけ 出る。力の ない 形は 言いかえる', () => {
   for (let t = 0; t < 4; t++) assert.equal(tierLines('tennis', pick('combo', t), 'combo').length, t); assert.match(tierLines('tennis', pick('combo', 1), 'combo')[0], /4回/); assert.doesNotMatch(tierLines('tennis', pick('rush', 1), 'rush')[0], /4回/);

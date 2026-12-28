@@ -7,12 +7,12 @@ import { equipKey } from './chars.js';
 import { SideArt } from './famact-art.js';
 
 export const RACKETS = ['gold', 'red', 'blue', 'green', 'purple', 'pink', 'steel']; // ラケットの 色（HUES の 名前）
-export const MAN = 1.5; // 人の 大きさ（フィールドの 何ばい）
+export const MAN = 1.42; // 人の 大きさ（フィールドの 何ばい）
 const DOT = MAN / 16; // 1ドットは 何マスか
 const kept = store(40);
 
 // ───── ラケット（にぎりの まん中が (0, 0)・右むき）─────
-const RS = 0.7, RL = 19.5 * RS, RH = 14.2; // 先までの 長さ・網の まん中
+const RS = 0.56, RL = 19.5 * RS, RH = 14.2; // 先までの 長さ・網の まん中
 const racketArt = (hue, s) => kept(`r|${hue}|${s}`, 26 * s, 13 * s, (x) => {
   const C = HUES[hue] || HUES.gold; x.setTransform(s, 0, 0, s, 3.5 * s, 6.5 * s); x.lineCap = x.lineJoin = 'round';
   x.save(); ell(x, RH, 0, 5, 4.3, 'rgba(255,255,255,.3)'); x.clip(); for (let i = -4; i < 5; i++) for (const [c, w] of [['rgba(20,14,40,.55)', 0.62], ['#fffef4', 0.34]]) { line(x, [[RH + i * 1.25, -6], [RH + i * 1.25, 6]], c, w); line(x, [[RH - 7, i * 1.2], [RH + 7, i * 1.2]], c, w); } x.restore();
