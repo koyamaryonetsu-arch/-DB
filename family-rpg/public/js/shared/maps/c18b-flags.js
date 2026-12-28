@@ -36,6 +36,6 @@ export const C18B_BATTLE = { tsuna: 'c18b_tsuna', koe: 'c18b_koe' }; // 中ボ�
 export const C18B_TABLE = { rope: 't18b_rope', bottle: 't18b_bottle' };
 export const C18B_LV = { rope: 180, bottle: 180, tsuna: 180, koe: 180 }; // ★ 強さは ここ 1つ。上限が 上がったら 182〜184 に
 export const C18B_SHOP_RANK = 27;
-export const C18B_SHOP_OPEN = C18B.kuga; // 札の 家の 行商
+export const C18B_SHOP_OPEN = C18B.rope; // 札の 家の 行商（家に 着いたら すぐ 買える）
 export const C18B_BG = { rope: 'c18b_rope', kuga: 'c18b_kuga', bottle: 'c18b_bottle', shelf: 'c18b_shelf' };
 export const C18B_TRACKS = { rope: 'c18b_rope', kuga: 'c18b_kuga', call: 'c18b_call', bottle: 'c18b_bottle', boss: 'c18b_boss', shelf: 'c18b_shelf' }; // ふつうの 戦いは 第1幕の battle6・中ボスは c18_mid
