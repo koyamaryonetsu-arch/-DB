@@ -67,7 +67,7 @@ const btn = (h, cls, kids, fn, name) => h.el('button', { class: cls, 'aria-label
 // ます目・星・鏡: 絵の 上に ボタンを 置く（r … [左, 上, はば, 高さ] を 絵の ざひょうで）
 function overlay(h, c, w, H, list) {
   const box = h.el('div', { class: 'my-ov' }, c); box.style.setProperty('--ar', w / H);
-  for (const b of list) { const e = btn(h, `my-hit ${b.cls || ''}`, b.kids || [], b.fn, b.name); Object.assign(e.style, { left: `${b.r[0] / w * 100}%`, top: `${b.r[1] / H * 100}%`, width: `${b.r[2] / w * 100}%`, height: `${b.r[3] / H * 100}%` }); b.e = e; box.append(e); }
+  for (const b of list) { const e = btn(h, `my-hit ${b.cls || ''}`, b.kids || [], b.fn, b.name); const [X, Y, W, T] = b.r; Object.assign(e.style, { left: `${(X + 1) / w * 100}%`, top: `${(Y + 1) / H * 100}%`, width: `${(W - 2) / w * 100}%`, height: `${(T - 2) / H * 100}%` }); /* 1ずつ 内がわ … くっつくと、十字キーの 下が ななめに 行く（ui/padnav.js） */ b.e = e; box.append(e); }
   return box;
 }
 const toggle = (l, i, max) => { const k = l.indexOf(i); if (k >= 0) l.splice(k, 1); else { if (l.length >= max) l.shift(); l.push(i); } };
