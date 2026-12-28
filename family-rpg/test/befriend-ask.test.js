@@ -12,7 +12,8 @@ import { MONSTERS } from '../public/js/shared/data/monsters.js';
 import { addMonsterEntry } from '../public/js/shared/world/party.js';
 import { upgradeSave } from '../public/js/shared/world/save.js';
 import { runScript } from '../public/js/shared/world/scripts.js';
-import { queueBefriendWait, befriendWaitList, checkBefriendWait, askLetGo, BEFRIEND_WAIT_MAX } from '../public/js/shared/world/recruit-share.js';
+import { queueBefriendWait, befriendWaitList, checkBefriendWait, BEFRIEND_WAIT_MAX } from '../public/js/shared/world/recruit-share.js';
+import { askLetGo } from '../public/js/shared/world/ask-free.js';
 import { Bot, tickN } from './helpers.js';
 
 const FIELD = { x: PLACES.village.x + 40, y: PLACES.village.y + 12 };

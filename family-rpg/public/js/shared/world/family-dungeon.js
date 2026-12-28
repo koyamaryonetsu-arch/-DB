@@ -33,7 +33,7 @@ import { eggName, eggRarLabel } from '../data/eggs.js';
 import { wearPick, wearAgain, lastPick, startPrep, tickPreps, tidyKits, inPrep } from './fd-kit.js'; // 出発の 前に 選ぶ 職業と 装備
 import { worn } from '../worn.js';
 import { ScriptRun } from './scripts.js';
-import { askLetGo } from './recruit-share.js';
+import { askLetGo } from './ask-free.js';
 
 const SLOTS = 2;
 const EMPTY_MS = 3 * 60 * 1000; // だれも いなく なってから 忘れる まで
@@ -209,7 +209,7 @@ export function pracOver(world, run, line) {
   if (world.fdRuns?.has(run.id)) drop(world, run);
   for (const s of list) leaveFd(world, s);
   world.broadcastPlayers();
-  const free = list.filter((s) => s.map === FD_LOBBY && !s.away && !s.busy), lead = free.find((s) => partyOf(world, s)?.leader === s.id) || free[0];
+  const free = list.filter((s) => s.map === FD_LOBBY && !s.away && askLetGo(world, s)), lead = free.find((s) => partyOf(world, s)?.leader === s.id) || free[0];
   if (!lead) return;
   new ScriptRun(world, lead, [lead, ...free.filter((s) => s !== lead)], [['choice', `練習　おわり\n${line}`, ['もう一度', '広間へ'], [[['call', () => { (world.fdGo ||= []).push({ list: free.filter((m) => m.map === FD_LOBBY), id, star, prac: true, wait: 0, kits }); }]], []]]]).start(); // もう一度は、同じ 組合せで すぐ
 }

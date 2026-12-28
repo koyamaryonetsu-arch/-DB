@@ -14,7 +14,7 @@ import { fieldUsableAbilities } from '../fieldskills.js';
 import { itemCount } from '../stats.js';
 import { screenOld } from '../screen-maps.js';
 import { partyOf } from './party.js';
-import { askLetGo } from './recruit-share.js';
+import { askLetGo, handsFree } from './ask-free.js';
 import { dungeonExit, sameDungeon } from './escape.js';
 import { answerRide } from './travel.js';
 
@@ -67,7 +67,7 @@ export function whoToAsk(world, s, to, ask) {
     if (!m || m === s || !m.inWorld || !m.char || (!m.away && !m.conn?.warpAsk)) continue;
     if (shut(m.map, s.char.flags) || screenOld(m, to.map) || near(m, to)) continue;
     if (ask.exit && !sameDungeon(s.map, m.map)) continue;
-    const goes = m.follow && !m.busy && !m.away && near(m, s); // 今までなら いっしょに 動く 人
+    const goes = m.follow && handsFree(world, m) && !m.away && near(m, s); // 今までなら いっしょに 動く 人
     if (goes && ((m.flying && s.flying) || !canLeaveAlone(world, m))) continue;
     out.add(m);
   }

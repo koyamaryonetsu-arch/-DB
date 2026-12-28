@@ -71,7 +71,8 @@ import { addInvite, takeInvite, invitesOf, forBell, dropInvite } from './invites
 import { newParty, partyOf, partyState, syncParty, ensureCompanions, companionWait, PARTY_MAX, befriendLevel, rosterFull, nameOfKey, dropMissingFam, companionOf, treasureSig } from './party.js';
 import { rosterIsFull, befriendFullSteps } from './farewell.js';
 import { hasWagon, dropGoneFamily } from '../data/wagon.js';
-import { takeTavernNews, checkBefriendWait, pickWaiting, askLetGo } from './recruit-share.js';
+import { takeTavernNews, checkBefriendWait, pickWaiting } from './recruit-share.js';
+import { askLetGo } from './ask-free.js';
 // 第51回 B: 家族のけいじ板（world/family-board.js）
 import { boardPost, boardMessage } from './family-board.js';
 import { MONSTERS } from '../data/monsters.js';
@@ -491,6 +492,7 @@ export class GameWorld {
       case 'mission': return missionMessage(this, s, s.prac && msg.action === 'claim' ? { t: 'mission' } : msg); // 練習中は 見るだけ（ごほうびは 広間へ 出てから）
       case 'explored': return this.onExplored(s, msg);
       case 'warpTo': return this.onMenu(s, { t: 'menu', action: 'useItem', id: 'return_wing', place: msg.place });
+      case 'calm': return void checkBefriendWait(this, s, true); // 画面の 手が あいた（client/calm.js）
       case 'warpAns': return answerWarp(this, s, msg); // 「一緒に行く？」の 答え
       case 'fly': return onFly(this, s, msg); // 風の大鳥（travel.js）
       // 動けなく なった 人の 立てなおし（client の rescue）
@@ -530,6 +532,7 @@ export class GameWorld {
     if (s.conn) s.conn.fdTennis = msg.tennis === 1; // その 4つ目（テニス）も
     if (s.conn) s.conn.fdz = Number(msg.fdz) || 0; // 家族ダンジョンの ごほうびの 窓（client/fd-prize.js）
     if (s.conn) s.conn.fdKit = msg.kit === 1; // 出発の 前の「職業と装備」の 窓（client/fd-kit.js）
+    if (s.conn) s.conn.calm = msg.calm === 1; // 窓が 開いて いない 時を 教えて くれる 画面（client/calm.js）
     if (s.conn) s.conn.warpAsk = msg.warpAsk === 1; // 「一緒に行く？」の 窓を 知って いる 画面（world/warp-ask.js）
     if (s.conn) s.conn.fdNight = msg.night >= 1, s.conn.fdStorm = msg.night >= 2; // おいかけっこの森の ★4（夜の遊園地）・★5（あらしの森）も
     if (s.conn) s.conn.maps = Number(msg.maps) || 0; // 画面が 知って いる 章（shared/screen-maps.js）
@@ -800,7 +803,7 @@ export class GameWorld {
       ]],
       ['showMon', null],
     ]);
-    if (opts.wait) run.meta.ask = true; // 家族の 戦い などが 始まったら とじて よい（recruit-share.js の askLetGo）
+    if (opts.wait) run.meta.ask = true; // 家族の 戦い などが 始まったら とじて よい（ask-free.js の askLetGo）
     if (p && p.members.length > 1 && !opts.wait) for (const sid of p.members) {
       const q = this.sessions.get(sid);
       if (q && !share?.includes(q.charId)) this.send(q, { t: 'toast', text: `${m.name}が${c.name}の仲間になりたそうにしている！` });
@@ -1545,7 +1548,7 @@ export class GameWorld {
       // 第80回 E班: ボスに 負けた あと（いのりの場所で 目を 覚まして、けっかを 読みおわった あと）に ヒント（world/boss-hints.js）
       if (s.bossHint && !s.busy && !s.away && !(s.reading && s.invuln > 0)) bossHintCheck(this, s);
       // 家族と 一緒に 戦った 魔物を 仲間に するか（手が あいたら その 人だけに えらぶ まど。world/recruit-share.js）
-      if (s.char?.befriendWait !== undefined && !s.prac) checkBefriendWait(this, s);
+      if (s.char?.befriendWait !== undefined) checkBefriendWait(this, s);
       if (s.char?.tmNote) checkTreasureNote(this, s); // 第142回 T: 宝の地図の 場所を 移した 知らせ
       // 夜か（パーティーの 時計。夜の まものが 見える）
       s.night = isNightFor(this, s);

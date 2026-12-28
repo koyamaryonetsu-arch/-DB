@@ -17,6 +17,8 @@ import { ensureCompanions, addMonsterCompanion } from './party.js';
 import { MONSTER_FRIENDS, ROSTER_MAX } from '../data/companions.js';
 import { isFdRunMap } from '../data/family-dungeon.js';
 import { befriendFullSteps } from './farewell.js';
+import { inPrep } from './fd-kit.js';
+import { sceneOn } from './qv-scenes.js';
 // 第50回 N6: 家族から もらった 道具の 知らせも 同じ 所に のこす（world/gift.js）
 import { giftNewsText } from './gift.js';
 
@@ -100,15 +102,25 @@ export function dropBefriendWait(c, id) {
 }
 
 // 手が あいて いれば、まっている 魔物の まどを 出す（world.js の tick から）
-//   空の 上・家族ダンジョンの 冒険の 中（戦いの 形が ちがう）では 出さない。おりた あと・出た あとに
-export function checkBefriendWait(world, s) {
+//   空の 上・家族ダンジョンの 準備と 冒険の 中・遊びの 場面（qv-scenes）・モンスター闘技場の 対戦の 間は 出さない。終わった あとに
+//   画面だけの 窓（メニュー・装備・地図・チャット など）が 開いて いるかは、サーバーから 見えない。だから 画面に「手が あいたら 教えて」と
+//   たのみ（calmAsk）、返事（calm）が 来てから 出す（client/calm.js。知らない 前の 画面には すぐ 出す）
+const CALM_MS = 5000; // 返事が ない 時に もう 一度 たのむ まで
+export function checkBefriendWait(world, s, calm = false) {
   if (!s?.char || s.char.befriendWait === undefined) return false;
-  if (!world.sessions.has(s.id) || !s.inWorld || s.busy || s.away || s.flying || s.battleId || isFdRunMap(s.map) || (s.reading && s.invuln > 0)) return false;
+  if (!world.sessions.has(s.id) || !s.inWorld || s.busy || s.away || s.flying || s.battleId || s.prac || (s.reading && s.invuln > 0)) return false;
+  if (isFdRunMap(s.map) || inPrep(world, s) || s.monLive || s.monArenaGo || sceneOn(world, s)) return false;
   const list = befriendWaitList(s.char);
   if (!list.length) {
     delete s.char.befriendWait;
     return false;
   }
+  if (s.conn?.calm && !calm) {
+    const now = world.now();
+    if (!(s.calmAt > now - CALM_MS)) { s.calmAt = now; world.send(s, { t: 'calmAsk' }); }
+    return false;
+  }
+  s.calmAt = 0;
   const w = list[0];
   if (list.length > 1) world.offerWaiting(s, list.length);
   else world.offerBefriend(s, w.species, w.level, null, { wait: w.id, from: w.from });
@@ -168,20 +180,4 @@ async function ask(run, question, labels) {
   let pick = null;
   await run.runSteps([['choice', question, labels, labels.map((_, i) => [['call', () => { pick = i; }]])]]);
   return run.aborted ? null : pick;
-}
-
-// 家族の 戦い・物語・移動が 始まる: 「仲間に するか」を きいて いる だけの 人は、まどを とじて いっしょに 行ける
-//   （魔物は ならびに のこって いるので、あとで また きく）。もどり値 … 手が あいて いるか
-//   いっぱいの 人が「はい」の あと（だれと さよならするか・配合の 画面）は とじない
-export function askLetGo(world, s) {
-  if (!s?.busy) return true;
-  const run = s.busy === 'script' ? world.runs.get(s.runId) : null;
-  if (!run?.meta.ask || run.init !== s || run.aborted) return false;
-  s.befriendOffer = null;
-  s.runId = null;
-  s.busy = null;
-  world.send(s, { t: 'scriptEnd', runId: run.id, cut: true });
-  run.abort();
-  world.resync(s, { freed: true });
-  return true;
 }

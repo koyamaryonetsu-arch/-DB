@@ -31,6 +31,7 @@ import { fdPrizeMsg } from './fd-prize.js'; // 家族ダンジョンの ごほ�
 import { FdKitWindow } from './fd-kit.js'; // 家族ダンジョンの 出発の 前に 選ぶ 職業と 装備
 import { fdInvite } from './fd-invite.js'; // 家族ダンジョンの 鐘の 窓
 import { warpAsk, warpAskEnd } from './warp-ask.js'; // 「一緒に行く？」の 窓
+import { calmAsk } from './calm.js'; // 画面の 手が あいたら 教える
 import { partyInvite } from './party-invite.js'; // パーティーの さそいの 窓
 import { MAPS } from '../shared/maps/index.js';
 import { noteTrail } from './c15b-view.js'; // 第151回: 草の 海の 道
@@ -574,6 +575,9 @@ export class Game {
         break;
       case 'fly':
         this.sky.onFly(m);
+        break;
+      case 'calmAsk':
+        calmAsk(this, wait);
         break;
       case 'warpAsk':
         warpAsk(this, m, wait, confirmBox, toast);

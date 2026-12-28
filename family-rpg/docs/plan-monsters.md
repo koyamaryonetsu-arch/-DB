@@ -347,6 +347,8 @@
 - `world/world.js`
   - `offerBefriend(s, species, level, share, opts)`：`opts.wait` が あれば 最初の ことばを「〇〇と一緒に戦った△△が／ケンの仲間にもなりたそうに／こちらを見ている！」（3行。スマホで はみ出さない）に。家族への「なりたそうにしている」の 知らせは 出さない。`s.befriendOffer.wait` に id
   - `tick`：`s.char.befriendWait` が ある 人だけ `checkBefriendWait`（1行）
+  - 2026-12-28：窓は ほかの 窓の 裏に 出さない。サーバーが 知って いる 間（家族ダンジョンの 準備・遊びの 場面・モンスター闘技場の 対戦・空・戦い）は 待つ。画面だけの 窓（メニュー・地図・チャット など）は、`calmAsk` →（画面が 0.3びょう 静か）→ `calm` の 返事で 出す（`client/calm.js`。hello の `calm: 1` を 知らない 画面には すぐ）
+  - 家族を 場面・移動・戦いに 入れる 所は `m.busy` で はぶかず `askLetGo`（`world/ask-free.js`）で 見る。見る だけなら `handsFree`（`test/befriend-window.test.js` が 見はる）
 - `world/scripts.js` の `'befriend'`：`off.wait` が あれば えらび おわった（はい・いいえ・やめる）ので `dropBefriendWait`。リーダーへの ことばは「ケンの酒場はいっぱいなので、／ぷるりんをどうするか、後で選んでもらおう。」
 - 4たく（配合してあける・預かり所へ送る・だれかとさよならする・やめる）・配合の 画面（あける モード）は 今までの 物を そのまま 使う（その 人の 酒場・あずかり所）
 

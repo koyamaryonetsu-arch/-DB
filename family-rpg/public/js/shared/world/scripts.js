@@ -12,7 +12,8 @@ import { befriendFullSteps, rosterIsFull } from './farewell.js';
 import { depositMonster, storeText } from './storage.js';
 import { tavernInfo, ensureStorage } from './party.js';
 import { MONSTERS } from '../data/monsters.js';
-import { dropBefriendWait, tellBefriended, askLetGo } from './recruit-share.js';
+import { dropBefriendWait, tellBefriended } from './recruit-share.js';
+import { askLetGo } from './ask-free.js';
 import { openService } from './services.js';
 import { isNightFor, advanceClock, fracFor } from './clock.js';
 import { skyCtx } from './weather.js';
@@ -222,7 +223,7 @@ export class ScriptRun {
     const w = this.world, s = this.init, back = [];
     this.paused = false;
     for (const m of this.let.splice(0)) {
-      if (!w.sessions.has(m.id) || !m.inWorld || m.away || m.busy || m.battleId || m.flying || m.map !== s.map || !s.partyId || m.partyId !== s.partyId) continue;
+      if (!w.sessions.has(m.id) || !m.inWorld || m.away || m.battleId || m.flying || m.map !== s.map || !s.partyId || m.partyId !== s.partyId || !askLetGo(w, m)) continue;
       m.busy = 'script';
       m.runId = this.id;
       this.parts.push(m);
@@ -326,7 +327,7 @@ export class ScriptRun {
     const w = this.world, i = this.init;
     for (const id of partyOf(w, i)?.members || []) {
       const m = w.sessions.get(id);
-      if (!m || this.parts.includes(m) || !m.inWorld || m.map !== i.map || m.busy || m.battleId || m.flying || m.away || m.napping || (m === this.owner && m.hidden) || screenOld(m, this.meta.scriptId)) continue;
+      if (!m || this.parts.includes(m) || !m.inWorld || m.map !== i.map || m.battleId || m.flying || m.away || m.napping || (m === this.owner && m.hidden) || screenOld(m, this.meta.scriptId) || !askLetGo(w, m)) continue;
       m.busy = 'script';
       m.runId = this.id;
       this.parts.push(m);
@@ -370,6 +371,7 @@ export class ScriptRun {
   async start() {
     this.stageMap = this.init.map;
     for (const m of this.everyone) {
+      askLetGo(this.world, m); // 前の「仲間に するか」の 窓を のこさない
       m.busy = 'script';
       m.runId = this.id;
     }
@@ -948,7 +950,7 @@ export function runScript(world, s, scriptId, opts = {}) {
     if (leader?.inWorld) {
       // fn.sameMap … 同じ マップなら 遠くても（第4章の 砂の古城の 2つの 石の 板。家族が はなれた 板を べつべつに ふむ）
       const split = fn.split || fn.splitIf?.(scriptCtx(s, leader, world));
-      const near = leader.map === s.map && !(split && fn.sees && ownerGone(world, leader)) && !leader.busy && !leader.away && !leader.napping && (fn.sameMap || Math.hypot(leader.x - s.x, leader.y - s.y) <= STORY_NEAR);
+      const near = leader.map === s.map && !(split && fn.sees && ownerGone(world, leader)) && !leader.away && !leader.napping && (fn.sameMap || Math.hypot(leader.x - s.x, leader.y - s.y) <= STORY_NEAR) && askLetGo(world, leader);
       // 第120回 A班: fn.split … 家族が 分かれて 同時に 進めて よい 場面（第4部 第1章 第1幕の 材料 集め）。
       //   リーダーが そばに いなくても、その 場に いる 人で 見て 戦う。物語の フラグは リーダーの もの（owner）
       // 第146回: fn.splitIf … その 時だけ（50年前と 今の 行き来。後から 来た 人・残った 人が、リーダーの いる 方へ 自分で 行ける）

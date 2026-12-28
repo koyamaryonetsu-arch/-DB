@@ -15,7 +15,7 @@ import { T } from '../tiles.js';
 import { C11B_PAIRS, C11B_HELP_STEPS, C11B } from '../maps/c11b-flags.js';
 import { C11B_SECTIONS } from '../maps/c11b-rows.js';
 import { partyOf } from './party.js';
-import { askLetGo } from './recruit-share.js';
+import { askLetGo } from './ask-free.js';
 import { unstickAll, nearestFree } from './hazards.js';
 import { runSteps } from './scripts.js';
 

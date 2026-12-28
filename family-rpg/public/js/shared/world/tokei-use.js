@@ -3,6 +3,7 @@
 // ・もう 読んだ 階は、しおりに のこった 短い ことばだけ（なんどでも）
 // ・時計塔の 外では 使えない
 // だいほんを はじめるので、だいほんの しくみ scripts.js を 読む（story-ch6c.js は ここを 読まない）
+import { askLetGo } from './ask-free.js';
 import { MAPS } from '../maps/index.js';
 import { BM } from '../maps/tokei.js';
 import { hasKeyItem } from '../stats.js';
@@ -37,7 +38,7 @@ export function useBookmark(world, s, reply) {
       ['flag', BM(n)], ['sync'],
     ];
   const p = partyOf(world, s);
-  const others = (p?.members || []).map((id) => world.sessions.get(id)).filter((m) => m && m !== s && m.inWorld && !m.away && !m.busy && m.map === s.map);
+  const others = (p?.members || []).map((id) => world.sessions.get(id)).filter((m) => m && m !== s && m.inWorld && !m.away && m.map === s.map && askLetGo(world, m));
   const run = new ScriptRun(world, s, [s, ...others], steps, { scriptId: 'bookmark', owner });
   run.start();
   return reply(true, '');

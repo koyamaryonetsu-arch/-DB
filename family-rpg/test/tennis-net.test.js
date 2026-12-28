@@ -2,7 +2,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { FD_LOBBY, clearedOf, bestOf, fdOf } from '../public/js/shared/data/family-dungeon.js';
-import { HEARTS, ballsOf } from '../public/js/shared/data/tennis.js';
+import { HEARTS, ballsOf, DIZZY_AT, DIZZY_MS } from '../public/js/shared/data/tennis.js';
 import { ballAt } from '../public/js/shared/tennis-ball.js';
 import { TENNIS_GAME, onTennis } from '../public/js/shared/world/tennis.js';
 import { playTennis, cutLine, comeBack } from './tennis-play.js';
@@ -61,4 +61,17 @@ test('ありえない 打ち返しは 受けない: 早すぎ・遠すぎ・ほ�
 test('球の 数・全員に 番が 来る・大技・目を 回す 所まで（★5・5人）', async () => {
   const got = new Set(), turns = new Set(); let max = 0; const p = await playTennis({ n: 5, mode: 'boss', star: 5, seed: 3, skill: 1, stay: true, on: (k, q) => { const G = q.run.st?.G; if (!G?.boss) return; if (G.boss.diz) got.add('dizzy'); if (G.env) got.add(G.env.k); for (const b of G.balls) { if (b.kind === 'big') got.add('big'); if (b.fakes) got.add('split'); if (b.for !== undefined) turns.add(b.for); } if (!G.boss.diz) max = Math.max(max, G.balls.length); } });
   assert.equal(p.res.length, 1); for (const k of ['dizzy', 'big', 'split', 'wind']) assert.ok(got.has(k), `${k} ${[...got]}`); assert.equal(turns.size, 5); assert.ok(max >= 3 && max <= ballsOf(5, 5) + 1, `${max}`);
+});
+test('目を 回す 所: 大技の 番に 66%を 切っても、大技の あとで かならず 出る・大技の 球で 切った 時は その場で', async () => {
+  for (const how of ['番の 間に 切る', '大技で 切る']) {
+    let cut = 0, bigEnd = 0, diz = null;
+    await playTennis({ n: 2, mode: 'boss', star: 5, seed: 5, skill: 1, maxMin: 4, on: (k, q) => {
+      const st = q.run.st, G = st?.G, B = G?.boss, now = q.world.now(); if (!B || st.ph !== 'race' || now < G.t0) return;
+      B.hearts = B.hmax; if (!cut && !B.big) { B.hp = B.max; if (now > G.t0 + 5000) B.bigAt = 0; return; }
+      if (!cut && (how === '大技で 切る' ? G.balls.some((b) => b.big && b.fly) : B.big)) { cut = now; B.hp = B.max * (how === '大技で 切る' ? DIZZY_AT[0] + 0.001 : DIZZY_AT[0] - 0.02); }
+      if (cut && !B.big && !bigEnd) bigEnd = now;
+      if (B.diz) { diz = [B.big, B.dizN, B.diz - now, B.hp / B.max, now - bigEnd]; return false; }
+    } });
+    assert.ok(cut && diz, `${how}: 出る`); assert.equal(diz[0], null, '大技の 間は 出ない'); assert.equal(diz[1], 1); assert.ok(diz[2] > DIZZY_MS - 200 && diz[3] <= DIZZY_AT[0], `${diz}`); assert.ok(diz[4] < (how === '大技で 切る' ? 100 : 9000), `${how} ${diz}`);
+  }
 });

@@ -26,7 +26,7 @@ import {
 import { QV_HOOKS, meetSteps, wantedRewardSteps, befriendSteps } from '../data/quests-v2-scripts.js';
 import { ScriptRun, runScript } from './scripts.js';
 import { partyOf, companionOf, ensureStorage } from './party.js';
-import { askLetGo } from './recruit-share.js';
+import { askLetGo } from './ask-free.js';
 import { isNightFor } from './clock.js';
 import { mapState } from './monsters.js';
 import { grantEgg } from './eggs.js';

@@ -22,7 +22,8 @@ import { nushiScale, dexSpecies } from '../data/monsters-nushi.js';
 import { jqBattleMod, jqRoadMod, jqPartyLv } from '../data/jq-monsters.js';
 // 第38回 B: 職業レベルの 上限（超級職からは 職業の試練で 上がる）・試練の 修行（その 職業の 技を 使って 勝つ）
 import { jobLevelCap } from '../data/job-trials.js';
-import { befriendShare, shareBefriend, askLetGo } from './recruit-share.js';
+import { befriendShare, shareBefriend } from './recruit-share.js';
+import { askLetGo } from './ask-free.js';
 import { GUESTS } from '../data/shops.js';
 import { guestForBattle, scaleGuestActor, guestAfterBattle } from '../guest-rule.js';
 import { partyOf, creditSupportOwner, growCompanion, rollBefriend, befriendChance, befriendLevel, noteSeen, noteTried, noteDrop, selfPosOf, PARTY_MAX } from './party.js';
