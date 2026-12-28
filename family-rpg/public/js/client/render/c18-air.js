@@ -5,6 +5,7 @@ import { makeCanvas } from './pixel.js';
 import { drawValley18b, drawGlass18b } from './c18b-air.js'; // 第2幕
 import { drawTown18c, drawSail18c } from './c18c-air.js'; // 第3幕
 import { drawSleep18 } from '../c18b-play.js';
+import { drawYane18 } from '../c18c-play.js'; // 第3幕: 夜の 屋根番の ぬい目
 import { windAt } from '../../shared/c18a-wind.js';
 const H = (i, j, s) => hash2(i, j, 1730 + s), mod = (a, n) => ((a % n) + n) % n; let shade = null;
 function cloudArt() { // 風に ひかれて、細長く のびた 雲の かげ
@@ -20,6 +21,7 @@ export function drawAir18(f, ctx, P) {
     const fl = Math.cos(t * 3.1 + i * 1.7); ctx.globalAlpha = Math.min(1, u * 8, (1 - u) * 8) * 0.95; ctx.fillStyle = 'rgba(70,72,80,0.24)'; ctx.fillRect(p.x - s, p.y, s * 2, s * 0.5); ctx.save(); ctx.translate(p.x, p.y - up); ctx.rotate(-0.24 + Math.sin(t * 1.9 + i) * 0.5); ctx.scale(1, 0.35 + 0.65 * Math.abs(fl)); ctx.fillStyle = fl > 0 ? '#fbf9f2' : '#cfcac0'; if (i % 4 === 3) { ctx.beginPath(); ctx.ellipse(0, 0, s * 1.7, s * 0.55, 0.2, 0, 7); ctx.fill(); } else ctx.fillRect(-s * 1.2, -s * 0.85, s * 2.4, s * 1.7); ctx.restore(); }
   if (o.valley) drawValley18b(f, ctx, P, t); if (o.glass) { drawGlass18b(f, ctx, P, t); drawSleep18(f, ctx, P, t); } if (o.town) drawTown18c(f, ctx, P, t); if (o.sail) drawSail18c(f, ctx, P, t);
   if (o.wind) { const now = f.game?.sky?.now?.() ?? Date.now(), has = (k) => f.hasFlag(k); for (const l of f.map.wind18 || []) lane18(f, ctx, P, l, windAt(l, now, has), t); }
+  if (f.yane18) drawYane18(f, ctx, P, t);
   ctx.globalAlpha = op; ctx.imageSmoothingEnabled = was;
 }
 // 突風の 道: さおの 布（静かな 時は 下がる・先に 動く 1秒・突風で 真横）と、突風の 白い 筋

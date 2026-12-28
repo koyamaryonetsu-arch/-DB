@@ -10,6 +10,7 @@ import { platterCanvas, dishCanvas } from '../render/dish-art.js'; // 第148回:
 import { togetherUI, closeTogether } from './together.js'; // 第159回: 家族 みんなで 答える（第5部 第3章 第4幕）
 import { skyName, title17, clearTitle17 } from './title17.js';
 import { nameLandUI, nameLandWait, landShownFx, closeNameLand } from './name-land.js'; // 第150回: 名前をつける
+import { hikkoshiUI } from './hikkoshi18.js'; // 第6部 第3幕: 引っ越し屋の 盤
 import { backAction } from '../../shared/choice-back.js';
 import { openServiceUI } from './services.js';
 import { monsterCanvas } from '../render/monsters.js';
@@ -52,7 +53,7 @@ function trimmed(im) {
 // 切れて もどった 時に、もう 読んだ 所を くり返さない（サーバーは 今の 段を 頭から 送り直す）
 //   mark { runId, n, sig, who, i } … その 段の i 番めの 手前まで 見た。答えを 送る 物（えらぶ・名前など）は、答えが とどいたか 分からないので 必ず もう一度 聞く
 //   画面を 開き直した 時の ために、タブの 記録（sessionStorage）にも おく。セーブには 書かない
-const ASKS = new Set(['choice', 'askText', 'nameLand', 'together']), MARK = 'fr_script_mark';
+const ASKS = new Set(['choice', 'askText', 'nameLand', 'together', 'hikkoshi18']), MARK = 'fr_script_mark';
 export const scriptSig = (steps) => steps.map((st) => (st[0] === 'say' ? st[2] : st[0])).join('|').slice(0, 4000);
 export const resumeAt = (mark, msg, who) => (!mark || msg.skip || msg.n === undefined || mark.runId !== msg.runId || mark.n !== msg.n || mark.who !== who || mark.sig !== scriptSig(msg.steps) ? 0 : Math.min(mark.i, msg.steps.length));
 
@@ -96,7 +97,7 @@ export class ScriptPlayer {
           if (gen !== this.gen) return; // とちゅうで リセットされた
           if (mark && !mark.stop) { if (ASKS.has(step[0])) mark.stop = true; else { mark.i += 1; this.keepMark(mark, step[0] === 'say'); } }
           // 第120回 A班: 文字を 入れる（askText）の 答えも 同じ 形で かえす
-          if (step[0] === 'choice' || step[0] === 'askText' || step[0] === 'nameLand' || step[0] === 'together') choice = r;
+          if (step[0] === 'choice' || step[0] === 'askText' || step[0] === 'nameLand' || step[0] === 'together' || step[0] === 'hikkoshi18') choice = r;
         }
         if (!msg.spectator) {
           const ack = { t: 'ack', runId: msg.runId, n: msg.n, choice }; // n … 何番目の ところへの 返事か（shared/world/scripts.js）
@@ -238,6 +239,7 @@ export class ScriptPlayer {
         if (msg.spectator) return null;
         this.closeDialog();
         return askText(g.input, { title: a[0], max: a[1]?.max || 8, placeholder: a[1]?.placeholder || '' }).then((v) => v ?? '');
+      case 'hikkoshi18': this.closeDialog(); return hikkoshiUI(g, a[0], { watch: msg.spectator, who: msg.who }); // 第6部: 引っ越し屋の 盤
       // 第150回: 名前をつける・つけた 名前を 大きく 見せる
       case 'nameLand':
         this.closeDialog();

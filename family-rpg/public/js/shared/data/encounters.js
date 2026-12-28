@@ -105,6 +105,7 @@ import { ENCOUNTERS_C17C, FIXED_C17C, ZONE_BG_C17C } from './encounters-c17c.js'
 import { ENCOUNTERS_C17D, FIXED_C17D, ZONE_BG_C17D } from './encounters-c17d.js'; // 第3章
 import { ENCOUNTERS_C18A, FIXED_C18A, ZONE_BG_C18A } from './encounters-c18a.js'; // 第6部
 import { FIXED_C18B_WATCH } from './encounters-c18b-watch.js'; // 夜の 山番
+import { FIXED_C18C_WATCH } from './encounters-c18c-watch.js'; // 夜の 屋根番
 import { ENCOUNTERS_C18B, FIXED_C18B, ZONE_BG_C18B } from './encounters-c18b.js'; // 第6部
 // 第37回 A: サファラ闘技場の ランク戦（3連戦）
 import { FIXED_ARENA } from './encounters-arena.js';
@@ -421,7 +422,7 @@ Object.assign(FIXED_ENCOUNTERS, FIXED_C17B);
 Object.assign(FIXED_ENCOUNTERS, FIXED_C17C);
 Object.assign(FIXED_ENCOUNTERS, FIXED_C17D);
 Object.assign(FIXED_ENCOUNTERS, FIXED_C18A);
-Object.assign(FIXED_ENCOUNTERS, FIXED_C18B, FIXED_C18B_WATCH);
+Object.assign(FIXED_ENCOUNTERS, FIXED_C18B, FIXED_C18B_WATCH, FIXED_C18C_WATCH);
 Object.assign(ZONE_BG, ZONE_BG_C17A);
 Object.assign(ZONE_BG, ZONE_BG_C17B);
 Object.assign(ZONE_BG, ZONE_BG_C17C);
