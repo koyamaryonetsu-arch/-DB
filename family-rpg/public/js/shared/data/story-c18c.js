@@ -35,7 +35,7 @@ const shoeScene = () => [
   ...S(FK.ko, '……それ、何。'), ...S(NO, '泥だ。'), ...S(FK.ko, 'ぬれてる。'), mv('ko', RX + 1.1, RY + 1.7, 0.8), man('ko', RX + 1.1, RY + 1.7, 'right'), hush(1500), ...S(FK.haha, 'こら。……すみません。'), mv('haha', RX + 2.2, RY + 2.1, 1.4), hush(2000), ...S(FK.haha, '……外は、ぬれるんですね。'), hush(600), ['move', 'haha', [[RX + 5, RY + 2.3]], { speed: 1.8, nowait: true }], ['move', 'ko', [[RX + 5.2, RY + 2.8]], { speed: 1.8, nowait: true }], mv('ko2', RX + 4.4, RY + 3, 1.8), hush(700), ...gone('ko', 'ko2', 'haha'),
   ['face', 'no', 'left'], ...S(HN, 'みんな、そうだよ。', '見るけど、聞かないの。'), ['look', RX - 1, RY + 2], hush(1900), ...S(NO, '……札が、ないな。'), ...S(HN, 'みんな、だれのか知ってるから。'),
   // 1つだけ、指 二本分 開いて いる 窓
-  fadeOut, ...gone('nabe', 'arai', 'seto'), ['teleport', W.town, VX - 0.2, VY + 1.5, 'right'], hk('', VX - 2.6, VY + 0.2, 'right'), sp(VX - 2.4, VY + 1.7, 'right'), no(VX - 3.6, VY + 1.3, 'right'), ['look', VX, VY - 1.4], fadeIn, tap, mv('hk', VX - 1.6, VY + 0.2, 2.6), tap, hush(300), ['move', 'hk', [[VX + 1.2, VY + 0.2]], { speed: 0.9 }], hush(1100), sfx('c18a_creak'), hush(700),
+  fadeOut, ...gone('nabe', 'arai', 'seto'), ['teleport', W.town, VX - 0.6, VY + 1.5, 'right'], hk('', VX - 2.6, VY + 0.2, 'right'), sp(VX - 2.4, VY + 1.7, 'right'), no(VX - 3.6, VY + 1.3, 'right'), ['look', VX, VY - 1.4], fadeIn, tap, mv('hk', VX - 1.6, VY + 0.2, 2.6), tap, hush(300), ['move', 'hk', [[VX + 1.2, VY + 0.2]], { speed: 0.9 }], hush(1100), sfx('c18a_creak'), hush(700),
 ];
 
 // ───── 1 おかみ ─────

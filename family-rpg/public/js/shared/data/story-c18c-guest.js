@@ -24,7 +24,7 @@ const all3 = (l, go) => call((run) => (l.every((k) => run.owner.char.flags[k]) ?
 const talkNext = () => all3([K.blue, K.shelf, K.floor], talkScene);
 const [BX, BY] = c(G.sawara), [KX, KY] = c(G.kannaN), [YX, YY] = c(G.yonagaN);
 const blueScene = () => [
-  ...room([BX - 1.6, BY + 3.4], 'up', [sp(BX + 0.3, BY + 3.9, 'up'), no(BX + 1.6, BY + 3.4, 'up'), ['look', BX + 1, BY + 1.6]]), ['face', 'sawara', 'down'], ['face', 'haze', 'down'], hush(700), ...S(SH.sawara, '青い帆の船を、知らないか。', '仲間が、外の医者の所にいる。\n足をやって、動けない。'), ...S(SH.haze, '直せる人を、探しに来たんだ。\nそしたら、……出られない、って。'), hush(1500), ...S(NO, 'イサキは、帰った。'), ...S(SH.haze, '帰ったって、どこへ。'), ...S(NO, '家だ。'), ['look', G.ring.x, BY + 2], hush(500), tap, hush(700), tap, hush(3000), ['look', KX + 3, KY + 1], ['face', 'kanna', 'right'], ...S(SH.kanna, '……出口は、無いって。'), hush(900),
+  ...room([BX - 1.3, BY + 3.4], 'up', [sp(BX + 0.7, BY + 4, 'up'), no(BX + 1.9, BY + 3.4, 'up'), ['look', BX + 1, BY + 1.6]]), ['face', 'sawara', 'down'], ['face', 'haze', 'down'], hush(700), ...S(SH.sawara, '青い帆の船を、知らないか。', '仲間が、外の医者の所にいる。\n足をやって、動けない。'), ...S(SH.haze, '直せる人を、探しに来たんだ。\nそしたら、……出られない、って。'), hush(1500), ...S(NO, 'イサキは、帰った。'), ...S(SH.haze, '帰ったって、どこへ。'), ...S(NO, '家だ。'), ['look', G.ring.x, BY + 2], hush(500), tap, hush(700), tap, hush(3000), ['look', KX + 3, KY + 1], ['face', 'kanna', 'right'], ...S(SH.kanna, '……出口は、無いって。'), hush(900),
   ...mark(K.blue), fadeOut, ...out(), fadeIn, obj(), talkNext(),
 ];
 const shelfScene = () => [
@@ -66,7 +66,7 @@ const potEnd = () => [
 const [SX, SY] = c(TN.sawara), [TX, TY] = c(TN.hatome), KNN = ['c18c_sawara_t', 'c18c_hatome_n'];
 const wrong = () => [...S(SH.sawara, 'そいつは、ナイフがいる。'), ...S(HT, 'ぼくも、それだと思いました。')];
 const knotScene = () => [
-  ...place(W.town, SX - 1.8, SY + 0.6, 'right', [...hideN(KNN), man('sawara', SX, SY, 'right'), man('hatome', TX, TY + 0.2, 'left', '_sit'), act('tu', 'c18x_musubi', SX + 1.1, SY + 0.9, 'down', { shadow: false }), sp(SX - 1.6, SY - 0.6, 'right'), no(SX - 0.4, SY + 1.6, 'up'), ['look', SX + 0.8, SY]]), hush(900), ...S(SH.sawara, '四つ教えると、言ったんだ。', '三つで、三日たった。'), ...S(HT, '早い方だって、言いましたよね。'), ...S(SH.sawara, '言った。……最後のを、見せる。'), rustle, pic('knots18'), hush(1500), ...S(SH.sawara, '力がかかる間は、ほどけない。\nこっちのはしを引けば、一度でほどける。', 'どれだと思う。'),
+  ...place(W.town, SX - 1.8, SY + 0.3, 'right', [...hideN(KNN), man('sawara', SX, SY, 'right'), man('hatome', TX, TY + 0.2, 'left', '_sit'), act('tu', 'c18x_musubi', SX + 1.1, SY + 0.9, 'down', { shadow: false }), sp(SX - 1.6, SY - 0.6, 'right'), no(SX - 0.4, SY + 1.6, 'up'), ['look', SX + 0.8, SY]]), hush(900), ...S(SH.sawara, '四つ教えると、言ったんだ。', '三つで、三日たった。'), ...S(HT, '早い方だって、言いましたよね。'), ...S(SH.sawara, '言った。……最後のを、見せる。'), rustle, pic('knots18'), hush(1500), ...S(SH.sawara, '力がかかる間は、ほどけない。\nこっちのはしを引けば、一度でほどける。', 'どれだと思う。'),
   ['choice', '', ['二つの輪が、組んである', '丸い玉になっている', '輪が一つ、はしが出ている', '四角くたたんである'], [wrong(), wrong(), S(SH.sawara, 'そうだ。……あんた、乗るのか。'), wrong()]], pic('knots18', { one: 1 }), hush(1600), rustle, hush(900), pic('knots18', { one: 1, pull: 1, ms: 700 }), cloth, hush(1700), pic(), ...S(HT, '……ほどけたら、困りませんか。'), ...S(SH.sawara, '船が出る時に、使うんだ。'), ...S(HT, '出る時、ですか。'), hush(2000), ...S(HT, 'じゃあ、使わないですね。'), ...S(SH.sawara, '……そうだな。', 'まあ、指が覚えときゃいい。'), mv('sawara', SX - 4, SY + 0.2, 1.8), ['look', TX, TY], ...[0, 1].flatMap(() => [rustle, hush(700), cloth, hush(700)]), rustle, hush(700),
   ...mark(K.knot), fadeOut, ...gone('sawara', 'hatome', 'tu', 'sp', 'no'), ...hideN(KNN, true), ['look'], fadeIn, obj(), edgeNext(),
 ];
