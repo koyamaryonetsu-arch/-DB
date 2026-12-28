@@ -24,7 +24,7 @@ import { hasKeyItem, mpCost, removeItem, itemCount } from '../stats.js';
 import { SKY_MAPS, FLUTE_ID, RIDE_ASK_MS, regionHop, edgeAt, edgeTarget, regionsFrom, skyBox, inSkyBox, mountKind, mountOfKind, canSwapMount, otherMount, mountsAt, callBlock, flySpeed, edgeLockedText, boxLockedText, VEIL, veilState, veilText } from '../data/sky.js';
 import { runScript } from './scripts.js';
 import { partyOf } from './party.js';
-import { askLetGo } from './recruit-share.js';
+import { askLetGo } from './ask-free.js';
 import { whoToAsk, sendWarpAsks } from './warp-ask.js'; // 家族に「一緒に行く？」と 聞く
 import { warpDest } from './services.js';
 import { advanceClock, clockOwner } from './clock.js';

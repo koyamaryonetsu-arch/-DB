@@ -1,4 +1,5 @@
 // 物語の リーダー（しるしの 立つ 人）が、今 その 場面を 見られるか・待って いる 場面の おぼえ（使う 所は world/owner-sees.js・world/family-call.js。ほかの 台本の ファイルは 読まない）
+import { handsFree } from './ask-free.js';
 const QUIET = 12000; // 何も とどかない（画面は 10びょうごとに 知らせを 送る）
 
 const quiet = (o) => (o.away ? 0 : o.conn?.quietMs?.() || 0);
@@ -8,7 +9,7 @@ export const goneFor = (world, o) => { const now = world.now(); return o.away ? 
 export function ownerState(world, s, o, run = null) {
   if (ownerGone(world, o)) return 'gone';
   if (o.map !== s.map) return 'far';
-  return (o.busy && o.runId !== run?.id) || o.battleId || !o.inWorld ? 'busy' : 'ok';
+  return (!handsFree(world, o) && o.runId !== run?.id) || o.battleId || !o.inWorld ? 'busy' : 'ok';
 }
 
 // ───── 待って いる 場面（セーブには のこさない）─────

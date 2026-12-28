@@ -12,6 +12,7 @@
 //   線を 引いた まま だれも いなく なっても（地面へ おりた）、線は 消える
 // ・やり直した 回数: 3回 … スピカが 始める 星を 光らせる / 6回 … 次に 進む 線を 1本ずつ 光らせる（snap の c11a）
 // ■ 回線が 切れて もどった 時: 星座の 上（星・線の 上）なら その 星座の 地面へ
+import { askLetGo } from './ask-free.js';
 import { MAPS, canStand, standSpot } from '../maps/index.js';
 import { C11A_HELP_START, C11A_HELP_LINE } from '../maps/c11a-flags.js';
 import { CON_DIRS, lineFrom11a, landOf11a, movesFrom11a, fullMask11a, solveFrom11a, solve11a, lineCells11a } from '../data/constellations-c11a.js';
@@ -199,12 +200,12 @@ export function stepC11a(world, s, tx, ty) {
 function startDone(world, d) {
   const s = world.sessions.get(d.sid);
   if (!s || !s.inWorld || s.map !== d.map) return true;
-  if (s.busy) return false;
+  if (!askLetGo(world, s)) return false;
   const owner = world.hostOf?.(s) || s;
   const fn = SCRIPTS[`c11a_done_${d.con.id}`];
   const steps = fn ? fn(scriptCtx(s, owner, world)) : [];
   if (!steps.length) return true;
-  const parts = [s, ...mates(world, s).filter((m) => m !== s && !m.busy && !m.away)];
+  const parts = [s, ...mates(world, s).filter((m) => m !== s && !m.away && askLetGo(world, m))];
   new ScriptRun(world, s, parts, steps, { scriptId: `c11a_done_${d.con.id}`, owner }).start();
   return true;
 }

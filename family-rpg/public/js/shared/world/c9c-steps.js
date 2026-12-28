@@ -12,7 +12,7 @@ import { PYR_C_POS, RIVER_POS } from '../maps/c9c-rows.js';
 import { isPyrC, isShaftTile, isPadTile, shaftDest, flipOf } from '../maps/c9c-flip.js';
 import { C9C, C9C_MAP } from '../maps/c9c-flags.js';
 import { partyOf } from './party.js';
-import { askLetGo } from './recruit-share.js';
+import { askLetGo } from './ask-free.js';
 import { runScript } from './scripts.js';
 
 // 着いた 時の 場面（その 階に はじめて 来た）

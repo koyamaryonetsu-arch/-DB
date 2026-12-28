@@ -16,7 +16,7 @@ import { NUSHI, NUSHI_BY_SYM, nushiSym, nushiFoe, nushiEnc, nushiFlag } from '..
 import { ScriptRun } from './scripts.js';
 import { startFixedBattle } from './battles.js';
 import { partyOf } from './party.js';
-import { askLetGo } from './recruit-share.js';
+import { askLetGo } from './ask-free.js';
 import { isNightFor } from './clock.js';
 import { mapState } from './monsters.js';
 

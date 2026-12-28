@@ -21,7 +21,7 @@ import { fullHeal, addItem } from '../stats.js';
 import { MONSTERS } from '../data/monsters.js';
 import { SD_HOOKS } from '../data/story-secret.js';
 import { partyOf } from './party.js';
-import { askLetGo } from './recruit-share.js';
+import { askLetGo } from './ask-free.js';
 import { SD_DOOR_OUT, GATE_ARRIVE, SD_INN_KEEPER } from '../maps/secret-dungeon.js';
 import {
   SD_GATE, SD_NAME, SD_OPEN_FLAG, sdFloorId, sdFloorOf, isSdFloorId, isRestFloor, isGuardFloor, sdGuardian, sdGuardEncounter,

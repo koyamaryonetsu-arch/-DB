@@ -244,12 +244,12 @@ function brain(world, st, p, now) {
 // ───── ボス ─────
 const refill = (G, t) => { const B = G.boss; B.q = []; for (let k = 0; k < ballsOf(G.star, G.n); k++) B.q.push(t + k * 700); };
 function land(world, st, b, now) { // ボスに 当たった
-  const G = st.G, B = G.boss, was = B.hp / B.max; G.balls = G.balls.filter((q) => q !== b); const p = st.ps.get(b.by), open = Math.abs(b.to[0] - B.x) > 2.4 && !b.big && now > B.diz;
+  const G = st.G, B = G.boss; G.balls = G.balls.filter((q) => q !== b); const p = st.ps.get(b.by), open = Math.abs(b.to[0] - B.x) > 2.4 && !b.big && now > B.diz;
   const d = b.big ? DMG.big * b.big : (b.form ? TENNIS_FORMS[b.form].dmg : [DMG.weak, DMG.good, DMG.just][b.pow] || 1) * (open ? DMG.open : 1) * (now < B.diz ? DMG.dizzy : 1);
   B.hp = Math.max(0, B.hp - d); if (p) p.dmg = (p.dmg || 0) + d; if (!b.free) B.tx = cl(b.to[0], -3.4, 3.4); st.out.push(['d', r2(B.hp), r2(d), b.id, open ? 1 : 0, b.big ? 1 : 0]);
   if (B.hp <= 0) { G.endT = now; G.over = now + 3400; G.balls = []; B.wind = null; st.out.push(['O', 1]); return; }
   if (b.big) { B.big = null; B.bigAt = now + COURTS[G.star - 1].b.big; refill(G, now + 1200); }
-  const line = DIZZY_AT[B.dizN]; if (line && was > line && B.hp / B.max <= line && !B.big) { B.dizN++; B.diz = Math.round(now + DIZZY_MS); B.wind = null; B.q = []; G.balls = []; B.feed = new Map(); st.out.push(['D', B.diz]); return; } // 目を 回した: 全員で 打ちこむ
+  const line = DIZZY_AT[B.dizN]; if (line && B.hp / B.max <= line && !B.big) { B.dizN++; B.diz = Math.round(now + DIZZY_MS); B.wind = null; B.q = []; G.balls = []; B.feed = new Map(); st.out.push(['D', B.diz]); return; } // 目を 回した: 全員で 打ちこむ（大技の 番に 切った 時は、大技の あとで）
   if (!b.free && !b.big) B.q.push(now + COURTS[G.star - 1].b.rest);
 }
 function bossStep(world, st, now) {
