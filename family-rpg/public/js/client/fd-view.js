@@ -3,6 +3,7 @@
 import { el } from './ui/dom.js';
 import { personArt, personFine } from './battle-mon-state.js';
 import { warmPrizes } from './fd-prize.js';
+import { bossStill } from './render/tennis-boss.js';
 
 // はねるのは 絵だけ（名前は 止めて おく … となりと 重ならない・読みやすい）
 // .tight … 4人から 1列に ならぶ 時: 名前を 3だんずらしに（8文字の 名前どうしが 重ならない）
@@ -13,6 +14,7 @@ const CSS = `
 .fd-photo .fp-sun { position: absolute; left: 50%; top: 58%; width: 190%; aspect-ratio: 1; transform: translate(-50%, -50%); background: repeating-conic-gradient(rgba(255, 244, 170, 0.55) 0 9deg, transparent 9deg 18deg); border-radius: 50%; -webkit-mask: radial-gradient(#000 20%, transparent 62%); mask: radial-gradient(#000 20%, transparent 62%); }
 .fd-photo .fp-flags { position: absolute; inset: 0 0 auto; width: 100%; height: 20%; }
 .fd-photo .fp-title { position: absolute; left: 50%; top: 9%; transform: translateX(-50%) rotate(-3deg); font-size: clamp(30px, 11vmin, 64px); font-weight: 900; letter-spacing: 0.06em; color: #ff5a4d; white-space: nowrap; -webkit-text-stroke: 0.16em #fff; paint-order: stroke fill; text-shadow: 0 0.1em 0 rgba(120, 50, 30, 0.35); }
+.fd-photo .fp-title.long { font-size: clamp(22px, 7vmin, 44px); letter-spacing: 0.02em; }
 .fd-photo .fp-row { position: absolute; left: 0; right: 0; bottom: 4%; z-index: 2; display: flex; align-items: flex-end; justify-content: center; }
 .fd-photo .fp-p { display: flex; flex-direction: column; align-items: center; margin: 0 -1%; }
 .fd-photo .fp-p canvas { animation: fdhop 0.7s ease-in-out infinite alternate; width: 100%; height: auto; image-rendering: auto; filter: drop-shadow(0 4px 0 rgba(40, 90, 40, 0.35)); }
@@ -59,7 +61,7 @@ function flags() {
   return `<svg class="fp-flags" viewBox="0 0 100 26" preserveAspectRatio="none"><path d="M-3 4Q50 24 107 4" fill="none" stroke="#8a6a4a" stroke-width="0.8"/>${s}</svg>`;
 }
 const slot = (p) => { const w = el('div'); w.fdP = p; w.style.display = 'contents'; paint(w); return w; };
-function paint(w) { const c = personArt(w.fdP, 0), d = document.createElement('canvas'); d.width = c.width; d.height = c.height; d.getContext('2d').drawImage(c, 0, 0); w.replaceChildren(d); w.fdOk = personFine(w.fdP); }
+function paint(w) { const c = w.fdP.tb ? bossStill(w.fdP.tb, 90) : personArt(w.fdP, 0), d = document.createElement('canvas'); d.width = c.width; d.height = c.height; d.getContext('2d').drawImage(c, 0, 0); w.replaceChildren(d); w.fdOk = !!w.fdP.tb || personFine(w.fdP); }
 
 // 4人・5人で たて長の 画面は 2列（上に 2人）。横長の 画面は 1列
 export const backRow = (n, w, h) => (n > 3 && h > w * 1.3 ? 2 : 0);
@@ -72,10 +74,10 @@ export function noteFdPhoto(f, ph) {
   const best = ph.bt?.[f.game.me?.id]; // 自分の いちばん 速い タイム（ない 時は 何も 出さない）
   const n = ph.p.length, back = backRow(n, innerWidth, innerHeight), wide = back ? 28 : Math.min(30, 80 / n), slots = [];
   const people = ph.p.map((p) => { const s = slot(p); slots.push(s); return el('div', { class: 'fp-p', style: { width: `${wide}%` } }, s, el('div', { class: 'fp-name', text: p.n })); });
-  const boss = slot({ mon: ph.arts?.[0] || ph.art }), big = ph.arts?.[1] && slot({ mon: ph.arts[1] }); slots.push(boss); // arts … 竜のとりでの ★ごとの 主（2つ目は うしろの 巨竜）
-  const pic = el('div', { class: 'fp-pic' }, el('div', { class: 'fp-sun' }), el('div', { html: flags() }), ...(big ? [el('div', { class: 'fp-boss side big' }, big)] : []), el('div', { class: `fp-boss${ph.arts ? ` side ${ph.arts[0]}` : ''}` }, boss),
+  const boss = slot(ph.tb ? { tb: ph.tb } : { mon: ph.arts?.[0] || ph.art }), big = ph.arts?.[1] && slot({ mon: ph.arts[1] }); slots.push(boss); // arts … 竜のとりでの ★ごとの 主（2つ目は うしろの 巨竜）
+  const pic = el('div', { class: 'fp-pic' }, el('div', { class: 'fp-sun' }), el('div', { html: flags() }), ...(big ? [el('div', { class: 'fp-boss side big' }, big)] : []), el('div', { class: `fp-boss${ph.arts ? ` side ${ph.arts[0]}` : ph.tb ? ' side tennis' : ''}` }, boss),
     ...Array.from({ length: 34 }, (_, i) => el('i', { class: 'fp-c', style: { left: `${(i * 37) % 100}%`, background: COLORS[i % 6], animationDuration: `${2.6 + (i * 7 % 10) / 5}s`, animationDelay: `${-(i * 13 % 30) / 10}s` } })),
-    ...(back ? [el('div', { class: 'fp-row back two' }, ...people.slice(0, back))] : []), el('div', { class: `fp-row${n - back === 2 ? ' two' : ''}` }, ...people.slice(back)), el('div', { class: 'fp-title', text: 'クリア！' }));
+    ...(back ? [el('div', { class: 'fp-row back two' }, ...people.slice(0, back))] : []), el('div', { class: `fp-row${n - back === 2 ? ' two' : ''}` }, ...people.slice(back)), el('div', { class: `fp-title${ph.t ? ' long' : ''}`, text: ph.t || 'クリア！' }));
   const box = el('div', { class: `fd-photo${back ? ' many' : n > 3 ? ' tight' : ''}` }, el('div', { class: 'fp-card' }, pic, el('div', { class: 'fp-foot' }, el('span', {}, ph.name, el('b', { text: ph.star })), el('span', { class: 'fp-tm' }, ph.time, best ? el('small', best[1] ? { class: 'rec', text: '新記録！' } : { text: `ベストタイム ${best[0]}` }) : null))));
   document.getElementById('ui').append(box);
   f.fdPhoto = { id: ph.id, box, timer: setInterval(() => {

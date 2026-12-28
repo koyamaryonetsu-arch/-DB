@@ -179,11 +179,11 @@ export function takeAndLeave(world, run, s, o) {
   leaveFd(world, s);
 }
 //   star・part … レースは 勝った 分（run.star は さいごまで 決まらない）
-function takeWon(world, run, s, { ms, best = true, star = run.star, part = run.part ?? 1, recs = null } = {}) {
+function takeWon(world, run, s, { ms, best = true, star = run.star, part = run.part ?? 1, recs = null, vs = false } = {}) {
   if (recs?.has(s.charId)) (run.rec ||= new Set()).add(s.charId);
   const d = fdOf(run.game), news = clearOne(d, star, s, run), had = (run.paid ||= new Set()).has(s.charId);
   if (best && markBest(s.char, d, star, ms)) (run.rec ||= new Set()).add(s.charId);
-  if (!had) { run.paid.add(s.charId); run.rwMs = best ? ms : 0; prizeNow(world, run, s, star, part); }
+  if (!had) { run.paid.add(s.charId); run.rwMs = best ? ms : 0; run.rwVs = vs; prizeNow(world, run, s, star, part); }
   for (const t of news) world.send(s, { t: 'toast', text: t, ms: 5000 });
   world.markDirty();
 }
@@ -191,7 +191,7 @@ function takeWon(world, run, s, { ms, best = true, star = run.star, part = run.p
 export function prizeNow(world, run, s, star = run.star, part = run.part ?? 1, tail = false) {
   run.rwStar = star;
   const r = fdPrize(world, s, star, part, run.game, (run.loot ||= new Set()));
-  if (!noteReward(world, run, s, r, FD_HOOKS.look) && r.text) world.send(s, { t: 'toast', text: `${tail ? '' : 'クリア！'}${r.text}${r.look ? `\n見た目の装備「${r.look}」ももらった！` : ''}${tail && r.big ? '\n（今日の大きいごほうび！）' : ''}`, ms: 6000 });
+  if (!noteReward(world, run, s, r, FD_HOOKS.look) && r.text) world.send(s, { t: 'toast', text: `${tail ? '' : run.hall?.vs || run.rwVs ? '対戦おつかれさま！' : 'クリア！'}${r.text}${r.look ? `\n見た目の装備「${r.look}」ももらった！` : ''}${tail && r.big ? '\n（今日の大きいごほうび！）' : ''}`, ms: 6000 });
 }
 // 部屋から 出る どの 道でも（下の 扉・糸・リレミト・やめる・さそい・鐘・パーティーが 変わって 帰る。leaveFd と world.js の placeSession）: もう 勝って いて、まだ もらって いない 宝箱の 中身を わたす
 //   勝ったか は ダンジョンごとの owed（{ ms, best, star, part } か null）。終わりの 部屋で まだ 開けて いない 人も 同じ。1回の 冒険で 1つ（run.paid・hall.got）
@@ -213,8 +213,8 @@ export function pracOver(world, run, line) {
   new ScriptRun(world, lead, [lead, ...free.filter((s) => s !== lead)], [['choice', `練習　おわり\n${line}`, ['もう一度', '広間へ'], [[['call', () => { (world.fdGo ||= []).push({ list: free.filter((m) => m.map === FD_LOBBY), id, star, prac: true, wait: 0, kits }); }]], []]]]).start(); // もう一度は、同じ 組合せで すぐ
 }
 //   いっしょに クリアした 全員に 記録 → 終わりの 部屋（qv-scenes-fd-hall.js … ならんで 喜ぶ・家族の 絵・1人 1つの 宝箱）
-//   own … もう 自分で タイムを 書いた ダンジョン（レースは 1人ずつ 時間が ちがう）: 新記録だった 人の charId の 集まり
-export function endFd(world, run, { ms, own = null } = {}) {
+//   own … もう 自分で タイムを 書いた ダンジョン（レースは 1人ずつ 時間が ちがう）: 新記録だった 人の charId の 集まり・vs … 家族どうしの 対戦だけ だった（「クリア」・時間は 出さない）
+export function endFd(world, run, { ms, own = null, vs = false } = {}) {
   if (run.hall || !world.fdRuns?.has(run.id)) return;
   if (run.prac) { pracOver(world, run, `タイム　${timeText(Math.round(Math.max(0, ms ?? world.now() - run.t0) / 1000))}`); return; }
   const d = fdOf(run.game), list = fdInside(world, run), news = [];
@@ -223,8 +223,8 @@ export function endFd(world, run, { ms, own = null } = {}) {
   }
   world.markDirty();
   const T = Math.max(0, Math.round(ms ?? world.now() - run.t0));
-  run.hall = { ph: 'cheer', t: 0, ms: T, news, boxes: Math.max(1, list.length), open: {}, got: new Set(run.paid || []), people: list.map((s) => ({ n: s.char.name, look: s.char.look, job: worn(s.char).job, eq: FD_HOOKS.look(s.char) })) };
-  run.hall.best = Object.fromEntries(list.map((s) => { const rec = own ? own.has(s.charId) : markBest(s.char, d, run.star, T); return [s.charId, [bestOf(s.char, d, run.star), rec ? 1 : 0]]; })); // [いちばん 速い 秒, 新記録]
+  run.hall = { ph: 'cheer', t: 0, ...(vs ? { vs: true } : {}), ms: T, news, boxes: Math.max(1, list.length), open: {}, got: new Set(run.paid || []), people: list.map((s) => ({ n: s.char.name, look: s.char.look, job: worn(s.char).job, eq: FD_HOOKS.look(s.char) })) };
+  run.hall.best = Object.fromEntries(list.map((s) => { const rec = own ? own.has(s.charId) : markBest(s.char, d, run.star, T); return [s.charId, vs ? [0, 0] : [bestOf(s.char, d, run.star), rec ? 1 : 0]]; })); // [いちばん 速い 秒, 新記録]
   FD_GAMES[run.game].stop?.(world, run);
   list.forEach((s, i) => {
     const R = HALL_ROOM;

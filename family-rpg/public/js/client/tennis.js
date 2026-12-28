@@ -169,7 +169,7 @@ export class TennisGame {
   man(c, V, o, x, y, S, now) {
     const s = this.st, w = o.sw && now - o.sw.at < SWING && now >= o.sw.at ? cl((now - o.sw.at) / SWING) : null, sp = Math.hypot(o.vx, o.vy), vx = o.vx * s.f, mood = o.mood && now - o.mood[1] < 1500 && now > o.mood[1] - 2000 ? o.mood[0] : null, up = S > 0 ? 'up' : 'down';
     let lean; let act = w !== null ? o.sw.kind : mood || (sp > 0.9 && !o.out ? 'run' : 'idle'), dir = act === 'run' && Math.abs(vx) > Math.abs(o.vy) * 1.1 ? (vx > 0 ? 'right' : 'left') : up; if (act === 'dive') { const l = o.lean, k = l && now - l[2] < 300 ? Math.sin(cl((now - l[2]) / 300) * 3.14) * 0.5 : 0; if (l) lean = l[0] * s.f < o.x * s.f ? -1 : 1; if (k) { x += (l[0] * s.f - x) * k; y += (l[1] * s.f - y) * k; } }
-    this.men.draw(c, V, o, { x, y, z: 0, dir, act, u: w || 0, t: now, hue: this.hueOf(o), lean }); const [X, Y] = V.pt(x, y, 3.05); this.text(c, o.cpu ? 'CPU' : o.name, X, Y, o === s.my ? 13.5 : 12.5, o === s.my ? '#ffe45c' : '#f4f6ff', o.f & 8 ? 0.55 : 1);
+    this.men.draw(c, V, o, { x, y, z: 0, dir, act, u: w || 0, t: now, hue: this.hueOf(o), lean }); const low = S < 0 && !V.portrait; let [X, Y] = V.pt(x, y, low ? 0 : 3.05); if (low) Y += 17; this.text(c, o.cpu ? 'CPU' : o.name, X, Y, o === s.my ? 13.5 : 12.5, o === s.my ? '#ffe45c' : '#f4f6ff', o.f & 8 ? 0.55 : 1);
     if (o.f & 7) { const [a, b, k] = V.pt(x, y, 0); c.save(); c.globalAlpha = 0.55; c.strokeStyle = o.f & 4 ? '#b678ff' : o.f & 1 ? '#ffcf3d' : '#8ff0b8'; c.lineWidth = 2.5; c.beginPath(); c.ellipse(a, b, k * (o.f & 2 ? REACH + LONG : 0.8), k * (o.f & 2 ? REACH + LONG : 0.8) * V.tilt, 0, 0, 7); c.stroke(); c.restore(); }
   }
   bossPose(t, now) {

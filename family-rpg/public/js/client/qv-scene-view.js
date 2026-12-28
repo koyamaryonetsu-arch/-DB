@@ -7,6 +7,7 @@
 import { noteFdPhoto } from './fd-view.js'; // 家族ダンジョンの 終わりの 絵
 import { npcSprite } from './field.js';
 import { monActor } from './render/mon-fine-cache.js';
+import { bossStill } from './render/tennis-boss.js'; // テニスの ボスの 1枚
 import { hallBoss } from '../shared/data/famact-dark.js';
 import { FD_LIST, clearedOf, twinOf, openStar, fdStars } from '../shared/data/family-dungeon.js';
 import { el } from './ui/dom.js';
@@ -216,8 +217,8 @@ function holder(f, o) {
   const p = o.on === f.game.sid ? f.me : f.others.get(o.on);
   return p ? (o.ox || o.oy ? { x: p.x + o.ox, y: p.y + o.oy } : p) : null;
 }
-const hall = (o) => { const [, n, i] = /^boss(\d)(b?)$/.exec(o.id) || [], q = n && hallBoss(Number(n))?.[i ? 1 : 0]; return q ? monActor(`monf:${q[0]}@${q[1]}`) : null; }; // 竜のとりでの 主（★ごと。前の 版の 画面は これまでの 竜）
-const spr = (f, o) => (o.id.startsWith?.('boss') && hall(o)) || (o.s.startsWith('step16:') ? step16Sprite(o.s, o.d) : npcSprite(o.s, o.d, Math.floor(f.time / 300 + o.id.length) % 2));
+const hall = (o) => { if (o.id.startsWith('tboss')) return bossStill(Number(o.id[5])); const [, n, i] = /^boss(\d)(b?)$/.exec(o.id) || [], q = n && hallBoss(Number(n))?.[i ? 1 : 0]; return q ? monActor(`monf:${q[0]}@${q[1]}`) : null; }; // 竜のとりでの 主（★ごと。前の 版の 画面は これまでの 竜）
+const spr = (f, o) => (/^t?boss/.test(o.id) && hall(o)) || (o.s.startsWith('step16:') ? step16Sprite(o.s, o.d) : npcSprite(o.s, o.d, Math.floor(f.time / 300 + o.id.length) % 2));
 const lay = (o) => o.s.startsWith('c14cx_f_') || o.s.startsWith('c16x_stone') || /^c16sx_r(ide|acer)/.test(o.s) || o.s === 'c14dx_ring' || o.s.startsWith('step16:') || o.s.startsWith('fd_l_') || o.s.startsWith('mys_l_'); // 地面に ねかせる 絵（水路の 水・空の 凧。第147回 A役）
 const under = (o) => /^c15bx_(ring|goal)$|^c15cx_(lamp|shade)/.test(o.s); // 第151回: 地面の 大きな 輪
 const flat = (o) => lay(o) || o.s.startsWith('mon:qv_f_') || under(o); // 地面の 物（矢印の 板・光の 輪）は かげなし・人の 下
