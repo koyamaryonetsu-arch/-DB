@@ -32,7 +32,7 @@ export function play18cFlag(world, s, f, has) {
 export function play18cSnap(world, s) { const m = MAPS[s.map]; return m?.panels18 ? { tn: [...turned(world, s)], ...yaneSnap(world, s) } : null; }
 
 // ───────────── 帆の 上を 歩く（わな・はずむ・下りる）─────────────
-export const TEAR_TEXT = '帆の破れ目だ！\n風といっしょに、下へ落ちた。';
+export const TEAR_TEXT = '帆の破れ目だ！\n風と一緒に、下へ落ちた。';
 export const TEAR18C_MAPS = new Set(SAILS); // traps.js が 先に 見る（守る 間・話の 間・「ついていく」の 家族は、そちらで はぶいて ある）
 const HIT_AT = 160; // 風が 落ち始めてから 当たる まで（画面の 絵と そろえる）
 function throwTo(world, s, k, to) { // k … hop はずむ・drop 下りる・hole 底の 口から
