@@ -122,7 +122,7 @@ export function spawnSymbols(world, ms, dt, playersOnMap) {
     for (const s of ms.symbols.values()) if (s.wx && !s.busy && wxAt(world, ms, s.hx, s.hy) !== s.wx) { ms.symbols.delete(s.id); break; }
   }
   const counts = {};
-  for (const s of ms.symbols.values()) counts[key(s.zone, s.tod)] = (counts[key(s.zone, s.tod)] || 0) + 1;
+  for (const s of ms.symbols.values()) if (!s.sl18 && !s.ym) counts[key(s.zone, s.tod)] = (counts[key(s.zone, s.tod)] || 0) + 1;
   const near = (x, y, r) => playersOnMap.some((p) => Math.hypot(p.x - x, p.y - y) < r);
   // たりない ちいきの うち、いちばん 少ない ところから（夜が 来た すぐ あとは 3びきずつ）
   const pools = [];
@@ -183,7 +183,7 @@ function rebalance(world, ms, zc, near) {
     const loads = cellLoad(ms, zone, cells, tod).sort((a, b) => a.load - b.load);
     const low = loads[0], high = loads[loads.length - 1];
     if (high.n < 2 || high.load < low.load * 2 + 0.01 || high.n - low.n < 2) continue;
-    const mover = [...ms.symbols.values()].find((s) => s.zone === zone && (s.tod || null) === tod && !s.busy && !s.qv && s.state === 'wander' && cellKeyOf(s.hx, s.hy) === high.c.key && !near(s.x, s.y, 16));
+    const mover = [...ms.symbols.values()].find((s) => s.zone === zone && (s.tod || null) === tod && !s.busy && !s.qv && !s.sl18 && !s.ym && s.state === 'wander' && cellKeyOf(s.hx, s.hy) === high.c.key && !near(s.x, s.y, 16));
     if (!mover) continue;
     for (let tries = 0; tries < 6; tries++) {
       const [x, y] = world.rng.pick(low.c.tiles);
@@ -220,7 +220,7 @@ export function moveSymbols(world, ms, dt, players) {
   const map = MAPS[ms.id];
   const sec = dt / 1000;
   for (const s of ms.symbols.values()) {
-    if (s.busy) continue;
+    if (s.busy || s.slp) continue; // slp … 眠って いる（第6部。world/c18b-play.js）
     // 第90回 A班: くらやみ虫の いる マスが 光ったら、光に おどろいて 消える（world/c9a-steps.js）
     if (map.symBlock?.(world, s, s.x, s.y)) { ms.symbols.delete(s.id); continue; }
     if (s.stun > 0) {
@@ -232,9 +232,9 @@ export function moveSymbols(world, ms, dt, players) {
     let target = null, best = 6, near = 6;
     for (const p of players) {
       // 空の 上の 人・その まものが 見えない（昼と 夜が ちがう）人は おいかけない
-      if (p.invuln > 0 || p.busy || p.flying || !symbolVisible(s, p.night)) continue;
+      if (p.invuln > 0 || p.busy || p.flying || !symbolVisible(s, p.night) || (s.only && !s.only(p))) continue; // only … その 人にだけ 見える 群れ（夜の 山番）
       const d = Math.hypot(p.x - s.x, p.y - s.y);
-      const reach = cursedPlayer(map, p) ? CURSE_CHASE + 1.5 : lured(world, p) ? LURE.reach : 6;
+      const reach = cursedPlayer(map, p) ? CURSE_CHASE + 1.5 : lured(world, p) ? LURE.reach : s.reach18 || 6;
       if (d < reach && d - reach < best - near) {
         best = d;
         near = reach;
@@ -242,7 +242,7 @@ export function moveSymbols(world, ms, dt, players) {
       }
     }
     const lure = !!target && lured(world, target);
-    const chaseR = target && cursedPlayer(map, target) ? CURSE_CHASE : lure ? LURE.chase : 4.5;
+    const chaseR = target && cursedPlayer(map, target) ? CURSE_CHASE : lure ? LURE.chase : s.reach18 || 4.5; // reach18 … くずれた 音で 起きた 魔物
     // 魔物よけ（聖水・トヘロス）。魔物よせが 効いている ときは 効かない（あとから 使った ほうが 勝つ。world/field27.js）
     const repelled = target && !lure && target.repelUntil > world.now() && s.level <= target.level && s.qv !== 'nushi'; // 幻の主は にげない（第139回）
     if (s.sp === 'kirakira' && target && best < 4) {
@@ -311,7 +311,7 @@ export function symbolSnapshot(ms, night = false) {
     // 第64回 ⑥a: いっしょに いる 群れの 魔物（すがたと ちがう 魔物が いる ときだけ。フィールドで さがす 魔物を 赤く 光らせる）
     const gs = Array.isArray(s.group) ? [...new Set(s.group.map((g) => (Array.isArray(g) ? g[0] : g)).filter((g) => g && g !== s.sp))] : [];
     // より道 2.0: 手配の 魔物（w … 光の 色。画面が 少し 大きく 光らせる。world/quests-v2.js）
-    out.push({ id: s.id, sp: s.sp, x: Math.round(s.x * 100) / 100, y: Math.round(s.y * 100) / 100, dir: s.dir, st: s.state === 'chase' ? 1 : 0, ...(gs.length ? { gs } : {}), ...(s.qvc ? { w: s.qvc } : {}) });
+    out.push({ id: s.id, sp: s.sp, x: Math.round(s.x * 100) / 100, y: Math.round(s.y * 100) / 100, dir: s.dir, st: s.state === 'chase' ? 1 : 0, ...(gs.length ? { gs } : {}), ...(s.qvc ? { w: s.qvc } : {}), ...(s.slp ? { zz: 1 } : {}) });
   }
   return out;
 }

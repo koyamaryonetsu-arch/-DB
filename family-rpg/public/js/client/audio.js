@@ -886,6 +886,8 @@ export class GameAudio {
       case 'trap_icicle': [0, 0.14, 0.24].forEach((d, i) => T(1900 + i * 260, 0.05, { vol: 0.05, delay: d, type: 'triangle' })); break;
       case 'trap_sand': this.noise(0.5, { vol: 0.08, type: 'highpass', from: 2600, to: 3600 }); break;
       case 'trap_steam': this.noise(0.45, { vol: 0.09, type: 'highpass', from: 3600, to: 2200 }); break;
+      case 'trap_load18': this.noise(0.28, { vol: 0.34, from: 900, to: 90 }); T(74, 0.3, { vol: 0.2, type: 'triangle', slide: 38 }); break;
+      case 'trap_glass18': for (let i = 0; i < 9; i++) { T(1500 + ((i * 613) % 1700), 0.09, { vol: 0.045, delay: i * 0.07, type: 'triangle' }); this.noise(0.09, { vol: 0.09, delay: i * 0.07, type: 'highpass', from: 3400, to: 2400 }); } break;
       case 'trap_poison': T(240, 0.1, { vol: 0.08, type: 'triangle', slide: 170 }); break;
       case 'rumble': this.noise(1.2, { vol: 0.5, from: 300, to: 40 }); break;
       case 'dig': [0, 0.32, 0.64].forEach((d) => { this.noise(0.14, { vol: 0.35, delay: d, from: 1400, to: 180 }); T(140, 0.1, { vol: 0.12, delay: d, slide: 70, type: 'triangle' }); }); break;

@@ -5,11 +5,13 @@
 // まん中（x 70〜190）は 静かに。色は 土地の 絵（tiles-c18a.js・c18a-scene-parts.js）と おなじ
 import { rnd, disc, oval, poly, grad, glow } from './c14a-bg.js';
 import { line, sky, smooth } from './c15d-bg-kit.js';
+import { C18B_BGS, drawC18bBg, drawC18bFloorBg } from './c18b-bg.js'; // 第2幕
 const BW = 256, BH = 144, TAU = Math.PI * 2;
 export const C18_BG = {
   c18a_drift: { hi: 3, sky: ['#8f9aa2', '#a9b1b5', '#c4c8c7', '#dcdbd3'], far: '#a8a59e', near: '#8c857b', ground: ['#cbbda4', '#a2947e'], deco: 'c18a_drift', foot: ['70,58,44', 0.3] },
   c18a_wreck: { hi: 3, sky: ['#2a2628', '#443d3b', '#625851', '#8a7d70'], far: '#5c5049', near: '#40373a', ground: ['#867969', '#5a504a'], deco: 'c18a_wreck', foot: ['26,20,20', 0.36] },
   c18a_top: { hi: 3, sky: ['#5f6b77', '#828d95', '#aab1b4', '#d2d3cd'], far: '#949a9c', near: '#6f6c69', ground: ['#ac9f8c', '#7a6e62'], deco: 'c18a_top', foot: ['40,34,34', 0.32] },
+  ...C18B_BGS,
 };
 export const C18_DECOS = new Set(Object.keys(C18_BG));
 const near = (hor, k) => hor + 1 + k ** 1.5 * (BH - hor);
@@ -82,5 +84,5 @@ function topFloor(x, hor) {
 }
 
 const BACK = { c18a_drift: driftBack, c18a_wreck: wreckBack, c18a_top: topBack }, FLOOR = { c18a_drift: driftFloor, c18a_wreck: wreckFloor, c18a_top: topFloor };
-export const drawC18Bg = (x, d, hor) => BACK[d.deco](x, hor, !!d.night);
-export const drawC18FloorBg = (x, d, hor) => FLOOR[d.deco](x, hor, !!d.night);
+export const drawC18Bg = (x, d, hor) => (BACK[d.deco] ? BACK[d.deco](x, hor, !!d.night) : drawC18bBg(x, d, hor));
+export const drawC18FloorBg = (x, d, hor) => (FLOOR[d.deco] ? FLOOR[d.deco](x, hor, !!d.night) : drawC18bFloorBg(x, d, hor));
