@@ -128,9 +128,13 @@ const FORMS = [
   // 第6部 第1章 第1幕（錨鳴らし・船呑み）
   ...[[{ mode18: 'down' }, 'drop'], [{ mode18: 'lift', open18: 1 }, 'lift'], [{ down18: 1 }, 'down']].map(([o, s]) => ['c18a_ikari', { c18Kind: 'ikari', ...o }, `c18a_ikari~${s}`]),
   ...[[{ air18: 1 }, 'inhale'], [{ eat18: ['a0'] }, 'hold'], [{ rest18: 1 }, 'spit'], [{ down18: 1 }, 'down']].map(([o, s]) => ['c18a_funanomi', { c18Kind: 'nomi', ...o }, `c18a_funanomi~${s}`]),
+  // 第6部 第1章 第2幕（綱切り・声集め）
+  ...[[{ load18: { a0: 1 } }, 'hang'], [{ blade18: 1 }, 'blade'], [{ rest18: 1 }, 'dizzy'], [{ down18: 1 }, 'down']].map(([o, s]) => ['c18b_tsuna', { c18Kind: 'tsuna', ...o }, `c18b_tsuna~${s}`]),
+  ...[[{ call18: 1 }, 'call'], [{ full18: 1 }, 'sing'], [{ rest18: 1 }, 'crack'], [{ down18: 1 }, 'down']].map(([o, s]) => ['c18b_koe', { c18Kind: 'koe', ...o }, `c18b_koe~${s}`]),
 ];
 const PLAIN = { c15c_cage: { c15cKind15: 'cage' } }; // ふだんの しるし（おりは いつも 大きい）
-const SCENE = ['c17a_pikapikan~sleep', 'c15d_king~egg', 'c15c_barrel~back']; // 場面の 絵（戦いの 姿では ない）
+const SCENE = ['c17a_pikapikan~sleep', 'c15d_king~egg', 'c15c_barrel~back', 'c18b_koe~moon', 'c18b_tsuna~cut', // 場面の 絵（戦いの 姿では ない）
+  ...['ikari', 'ishi'].map((k) => `c18b_load~${k}`), ...['atk', 'heal', 'def'].map((k) => `c18b_vial~${k}`)]; // 人の 頭の 上の 荷・声の びん（battle-c18b.js が じかに かく 小物）
 // 家族ダンジョン: 戦いで かわるのは 主の「目を 回す」だけ
 FORMS.push(...['fd_nushi', 'fd_nushi2', 'fd_kuro', 'fd_raiga', 'fd_fuuga'].map((sp) => [sp, { fdDizzy: 1 }, `${sp}~dizzy`]));
 // 残りは 森の 中（追いかけっこ・鬼ごっこ。world/qv-scenes-fd*.js の 役者）で つかう 姿。下の テストで、重い 機械の 森でも かわって 見えるか 見る

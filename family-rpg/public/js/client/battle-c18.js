@@ -2,7 +2,7 @@
 // ・技の 絵は render/skfx-m16.js・skfx-m17.js。ここは「今 どこに いるか・次に 何が 来るか」の 絵と 命令だけ
 // ・船呑み: 床の 三つの 輪（遠い・近い・口の前）に、仲間の 姿が 立つ。息の 時は 口へ 流れる 風。次の 番に 飲まれる 人の 頭の 上に しるし
 // ・綱切り: 床に 仲間の 姿。つるされた 荷が 頭の 上に（綱つき）、送った 荷は 綱切りの 上に 重なる
-// ・声集め: 手前に 三本の びん。中みは 色・形（炎・しずく・盾）・字（攻め・いやし・守り）の 3つで 分かる。次に 入る 声も びんの 下に
+// ・声集め: 手前に 三本の びん。中みは 色・びんの 形と 中の 絵（炎・葉〈仮の 絵は しずく〉・盾）・字（攻め・いやし・守り）の 3つで 分かる。次に 入る 声も びんの 下に
 // ・★ 色だけで 見分けさせない: 輪に 字・人の まどにも 字（「近い」「口の前」「飲まれる！」）
 // ・目に 安全に: 流れる 線は ゆっくり（点めつ しない）
 // ・ようすの 絵（c18a_funanomi~inhale・c18b_tsuna~blade・c18b_koe~call など）は battle-mon-state.js
@@ -79,15 +79,16 @@ const KIT = {
     items: (c, me) => {
       const n = loadsOf(c).length, mine = !!c.load18?.[me], it = [item('引く', C18_PULL, n ? '荷を、綱切りの上へ' : '荷が無い', !n)];
       if (c.rest18) return { items: it, info: 'ふらついている。今のうちに、思い切り攻撃しよう！' };
-      if (c.blade18) return { items: it, info: mine ? '次の番、あなたの上に荷が落ちる！「引く」か、防御だ。' : n ? '次の番に、荷が落ちる！「引く」で、綱切りの上へ送ろう。' : 'みんなの上に、荷はもう無い。今は、攻撃だ！' };
-      if (mine) return { items: it, info: 'あなたの頭の上に、荷がある。「引く」で、綱切りの上へ送れる。' };
+      if (c.blade18) return { items: it, info: mine ? '次の番、倒れるほど重い荷が、あなたの上に落ちる！「引く」か、防御で助かる！' : n ? '次の番、倒れるほど重い荷が、仲間の上へ落ちて来る！「引く」で、助けよう！' : 'みんなの上に、荷はもう無い。今は、攻撃だ！' };
+      if (mine) return { items: it, info: '頭の上の荷は、当たると倒れるほど重い。「引く」で、綱切りの上へ送ろう。' };
       if (n) return { items: it, info: `仲間の頭の上に、荷が${n}つ。「引く」で、綱切りの上へ送れる。` };
       return { items: it, info: c.over18 ? `綱切りの上に、荷が${c.over18}つ。重なるほど、大きくふらつく。` : '荷がつるされるまで、ふつうに攻撃しよう。' };
     },
     say: (ev, warn, good) => {
       const f = ev.c18tFall;
       if (f) return f.n > 1 ? good('荷が、重なって落ちた！') : f.n ? good('綱切りが、ふらついた！') : f.ids.length ? warn('荷が、落ちた！', 'smash') : false;
-      if (ev.c18tBlade) return warn(ev.c18tBlade.ids.length ? '刃が上がった！引け！' : '刃が、上がった');
+      if (ev.c18tHang?.first) return warn('荷は、倒れるほど重い！');
+      if (ev.c18tBlade) return warn(ev.c18tBlade.ids.length ? '荷が落ちる！引くか防御！' : '刃が、上がった');
       return false;
     },
     down: '刃が、止まった',
@@ -116,6 +117,8 @@ const KIT = {
     down: '声が、ほどけて行く',
   },
 };
+// 札を 横へ よける ボス: 綱切りは 左の 上（まん中の 下は 人・上は 重なった 荷）・声集めは 右の 上（下は 三本の びんと 字・左の 上は 頭）
+const SIDE = { tsuna: -80, koe: 80 };
 // いまの 札。ない 時 null
 export function c18Mark(c) {
   if (!c?.alive || !c.c18Kind || c.down18) return null;
@@ -133,7 +136,8 @@ const CSS = `.b-mem.c18-p1::after, .b-mem.c18-p2::after, .b-mem.c18-risk::after 
 .b-mem.c18-load::after { content: '荷'; background: #6c5030; }
 .b-mem.c18-fall { box-shadow: 0 0 0 2px #e8604c inset, 0 0 10px rgba(232, 96, 76, 0.55); }
 .b-mem.c18-fall::after { content: '荷が落ちる！'; background: #a82c1c; }
-.b-mem.c18-last::after { content: '最後：' attr(data-c18v); background: #44406c; }`;
+.b-mem.c18-last::after { content: '最後：' attr(data-c18v); background: #44406c; }
+@media (orientation: landscape) and (max-height: 500px) { ${['p1', 'p2', 'risk', 'load', 'fall', 'last'].map((k) => `.b-mem.c18-${k}::after`).join(', ')} { right: auto; left: 62px; } }`;
 let css = false;
 const LAMPS = {
   nomi: [(c) => `${JSON.stringify(c.pos18)}|${c.air18}|${(c.risk18 || []).join()}`, (c, k) => { const p = posOf(c, k), r = risk18(c, k); return { 'c18-risk': r, 'c18-p2': !r && p === 2, 'c18-p1': !r && p === 1 }; }],
@@ -231,7 +235,7 @@ function floor(scene, x, c, cx, py, w, h, base) {
 }
 
 // ───────────── 荷と びん（綱切り・声集め）─────────────
-// 小さい 絵を 1つ。こまかい 絵（art）が まだなら 仮の 絵（prop）。(cx, cy) は まん中・size は たて
+// 小さい 絵を 1つ。こまかい 絵（art）が まだなら 仮の 絵（prop）。(cx, cy) は まん中・size は わくの たて（荷 40×42・びん 28×30・響き合い 62×50 ドットの わく。輪の 上の ふちは わくの 上から 2ドット ＝ まん中から size の 0.45）
 function fig(x, art, prop, cx, cy, size, a, r = 0) {
   const c = MONS.on() && fineOf(art) ? MONS.small(art, 0, 64, { first: false }) : null;
   if (!c) { P(x, prop, cx, cy, size, { a, r }); return; }
@@ -249,13 +253,13 @@ function cord(x, px, y0, y1, a, tight) {
 function cargo(scene, x, c, cx, py, w, h, base) {
   if (c.down18) return;
   const list = (scene.allies?.() || []).filter((a) => a.kind !== 'guest'), t = scene.time ?? 0, up = portrait(), me = scene.myActor?.id ?? scene.myActor;
-  const y = py + h + (up ? -3 : 8), gap = Math.min(up ? 44 : 50, 190 / Math.max(1, list.length - 1 || 1)), H = up ? 32 : 28, S = 26;
+  const y = py + h + (up ? -3 : 8), gap = Math.min(up ? 44 : 50, 190 / Math.max(1, list.length - 1 || 1)), H = up ? 32 : 28, S = 28;
   // 綱切りの 上に 重なった 荷（頭の 上。綱で つるして ある）
   const n = Math.min(4, c.over18 || 0);
   for (let i = 0; i < n; i++) {
-    const px = cx + (i - (n - 1) / 2) * 24, q = py + 10 + (i % 2) * 7 + Math.sin(t / 700 + i) * 1.2, k = LOAD[1 + (i % 3)];
-    cord(x, px, Math.min(0, py - 30), q - 9, base, c.blade18);
-    fig(x, k[0], k[1], px, q, 28, base, Math.sin(t / 900 + i) * 0.05);
+    const px = cx + (i - (n - 1) / 2) * 30, q = py + 12 + (i % 2) * 7 + Math.sin(t / 700 + i) * 1.2, k = LOAD[1 + (i % 3)];
+    cord(x, px, Math.min(0, py - 30), q - 32 * 0.42, base, c.blade18);
+    fig(x, k[0], k[1], px, q, 32, base, Math.sin(t / 900 + i) * 0.05);
   }
   if (n) label(x, `荷 ${n}つ`, cx, py + 34, base, '#ffe9b8', 10);
   list.forEach((a, i) => {
@@ -268,15 +272,15 @@ function cargo(scene, x, c, cx, py, w, h, base) {
     x.restore();
     if (!k) return;
     const q = y - HH - S * 0.55 - 3, sway = c.blade18 ? 0 : Math.sin(t / 800 + i * 2) * 0.06;
-    cord(x, px, q - S - (up ? 26 : 20), q - S * 0.4, base, c.blade18); // 上の はしは、綱切りの 体に かかりすぎない 長さ
+    cord(x, px, q - S - (up ? 26 : 20), q - S * 0.42, base, c.blade18); // 上の はしは、綱切りの 体に かかりすぎない 長さ
     fig(x, k[0], k[1], px, q, S, base, sway);
     if (c.blade18) label(x, '！', px + S * 0.62, q - 4 - Math.abs(Math.sin(t / 420)) * 2, base, '#ff9a80', 15);
   });
 }
 function vials(scene, x, c, cx, py, w, h, base) {
   if (c.down18) return;
-  const t = scene.time ?? 0, up = portrait(), jars = c.jars18 || [], y = py + h - (up ? 22 : 12), S = up ? 38 : 34, gap = up ? 50 : 54, ring = !!c.rest18;
-  if (ring) fig(x, 'c18b_chord', 'm17wa', cx, y - 4 + Math.sin(t / 600) * 1.5, 54, base);
+  const t = scene.time ?? 0, up = portrait(), jars = c.jars18 || [], y = py + h - (up ? 25 : 16), S = up ? 44 : 40, gap = up ? 50 : 54, ring = !!c.rest18;
+  if (ring) fig(x, 'c18b_chord', 'm17wa', cx, y - 4 + Math.sin(t / 600) * 1.5, 62, base);
   for (let i = 0; i < 3; i++) {
     const v = ring ? ['atk', 'heal', 'def'][i] : jars[i], V = VOICE[v], next = !ring && i === jars.length && !!c.call18, soon = next && VOICE[c.last18?.v];
     const px = cx + (i - 1) * (ring ? gap * 1.35 : gap), q = y + (next ? Math.sin(t / 420) * 1.6 : 0);
@@ -308,7 +312,7 @@ export function c18Draw(scene, x, m, c, px, py, w, h, base) {
   const top = Math.max(18, py + 2);
   if (k.art) { x.save(); x.globalAlpha = base; for (const s of [-1, 1]) P(x, k.art, cx + s * w * 0.4, top + 8 + Math.sin(now * 2 + s) * 2, 28, { a: base, sx: s, ...(k.art === 'bigstar' ? { c: '#ffe04a', sx: 1 } : {}) }); x.restore(); }
   const said = (scene.time ?? 0) - (scene.c18Said ?? -1e9); // たて画面: 大きな 知らせが 出て いる 間は、札を 重ねない
-  if (!(c.c18Kind === 'nomi' && portrait() && said < 1500)) scene.c14Tag = { m: x.getTransform?.(), x: cx, y: c.c18Kind === 'nomi' ? Math.max(12, py + 4) : portrait() ? py + h * 0.84 : py + h + 4, text: k.text, base, col: k.col };
+  if (!(c.c18Kind === 'nomi' && portrait() && said < 1500)) scene.c14Tag = { m: x.getTransform?.(), x: cx + (SIDE[c.c18Kind] || 0), y: SIDE[c.c18Kind] ? py + 36 : c.c18Kind === 'nomi' ? Math.max(12, py + 4) : portrait() ? py + h * 0.84 : py + h + 4, text: k.text, base, col: k.col };
   x.globalAlpha = base;
 }
 // コマンドの まどを 開いて いる 間に、えらべる 命令が かわったら、いちばん 上の まどを 開き直す（ようすが かわった 時に 1回だけ）
