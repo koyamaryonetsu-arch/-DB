@@ -25,13 +25,14 @@ const houseMark = (K, id, x, y, k, t, s, fx, on = 1) => {
   if (t === 0) { pane(-3.8, 3, 2.7, 3.6); pane(3.8, 3, 2.7, 3.6); } else if (t === 1) { pane(0, -5, 2.2, 2.2, 1); pane(-4, 4.6, 2.4, 3); pane(4, 4.6, 2.4, 3); } else if (t === 2) pane(0, 2.4, 4.8, 4.8, 1); else { pane(0, 1, 7.4, 7.4, 1); }
 };
 // 姿: fx 羽の 開き・ly 羽の 先の 上げ下げ・rot 体の かたむき・dx dy 位置・sq たての つぶれ（布の 上に おりた 時）・tw 左右の ずれ・lit いくつ 灯って いるか（20 まで）・head 頭の むき・sip のばした 口
-const HP = { '': {}, oriru: { fx: 0.66, ly: 46, rot: -0.24, dx: -22, dy: -18, z: 0.87 }, kaji: { fx: 0.86, ly: 26, rot: -0.2, dx: -12, dy: -18, sip: 1, z: 0.92 }, mayou: { fx: 0.84, ly: -6, rot: 0.22, dx: 8, dy: -24, z: 0.92, tw: 26, turn: 1 }, kieru: { fx: 1.02, ly: -16, sq: 0.6, rot: 0, land: 1 }, shiro: { fx: 1.02, ly: -16, sq: 0.6, rot: 0, land: 1, white: 1, lit: 0 } };
+const HP = { '': {}, oriru: { fx: 0.66, ly: 46, rot: -0.24, dx: -20, dy: 12, z: 0.87 }, kaji: { fx: 0.86, ly: 26, rot: -0.2, dx: -10, dy: 12, sip: 1, z: 0.88 }, mayou: { fx: 0.84, ly: -6, rot: 0.22, dx: 4, dy: -16, z: 0.92, tw: 26, turn: 1 }, kieru: { fx: 1.02, ly: -16, sq: 0.6, rot: 0, land: 1 }, shiro: { fx: 1.02, ly: -16, sq: 0.6, rot: 0, land: 1, white: 1, lit: 0 } };
 const ORD = [5, 9, 2, 13, 7, 18, 0, 15, 11, 4, 16, 8, 1, 19, 12, 6, 3, 17, 10, 14]; // 消える 順（あちこちから）
 const hpose = (v, S) => { const Q = { fx: 1, ly: 0, rot: -0.06, dx: 0, dy: 0, sq: 1, tw: 0, z: 1, lit: 20, ...HP[S.down ? 'kieru' : v] }; if (S.down) Q.lit = 7; else if (v === 'kieru') Q.lit = [20, 15, 11, 7, 3, 0][S.f] ?? 0; if (!Q.land) { Q.fx *= S.wind ? 0.8 : S.hit ? 1.06 : 1 - S.flap * 0.05; Q.ly += S.wind ? -10 : S.hit ? 10 : S.flap * 3; } Q.up = Q.land ? -27 : -29 - S.breath * 3; return Q; };
 const HOUSES = [...HFORE, ...HHIND].map((h, i) => [...h, i < HFORE.length]), litAt = (Q, k, s) => ORD.indexOf(k + (s < 0 ? HOUSES.length : 0)) >= 20 - Q.lit;
 const wy = (Q, s, x, y) => (y + (Q.land ? 118 : 0)) * Q.sq - (Q.land ? 82 : 0) - (Q.ly + Q.tw * s) * x / 130;
+const KH = 0.86; // わくに おさまる 大きさ（ぬる 道具は、たて 1024ドット = 大きさ + よはくが 128 まで）
 const hikui = (v) => (cv, S) => {
-  const Q = hpose(v, S), K = stand(cv, S, { go: 14, rot: 0.6, fall: 0 }).sub(Q.dx, Q.up + Q.dy, Q.rot, Q.z), w = S.sway; if (v === 'tojiru' && !S.down) return hikuiShut(cv, S, K);
+  const Q = hpose(v, S), K = stand(cv, S, { go: 14 * KH, rot: 0.6, fall: 0, k: KH }).sub(Q.dx, Q.up + Q.dy, Q.rot, Q.z), w = S.sway; if (v === 'tojiru' && !S.down) return hikuiShut(cv, S, K);
   const W = Q.white, m1 = W ? CLO : WNG, m2 = W ? CLB : WND, mf = W ? CLO : FUR;
   for (const s of [1, -1]) {
     const fx = Q.fx * (s < 0 ? 0.92 : 1), P = (l) => l.map(([x, y, c]) => { const q = [x * s * fx, wy(Q, s, x, y)]; if (c) q.push(1); return q; }), jag = (l) => { const o = []; for (let i = 0; i < l.length - 1; i++) { const [a, b] = l[i], [c, d] = l[i + 1]; o.push([a, b, 1], [mix(a, c, 0.5) - (i % 2 ? 4 : 2.4), mix(b, d, 0.5) - 1]); } o.push(l[l.length - 1]); return o; };
@@ -69,7 +70,8 @@ function hikuiShut(cv, S, K) {
   for (const s of [1, -1]) K.tube([[s * 7 - 2, Y(-196)], [s * 14, Y(-216)], [s * 30 + w, Y(-226)]], [1.8, 1.4, 0.7], FUR, { cast: true, bias: -0.3 });
   const h = K.poly([[-24, Y(-184)], [-18, Y(-204)], [0, Y(-212)], [18, Y(-202)], [24, Y(-182)], [12, Y(-176)], [0, Y(-170)], [-14, Y(-176)]], FUR, { cast: true, bias: -0.34, sph: [-6, Y(-196), 28, 24] }, 4); void h; for (const x of [-16, -8, 0, 8, 16]) K.lock([x, Y(-186)], [x * 1.05, Y(-178)], [x * 1.1 + w * 0.5, Y(-166)], 4, FUR, { bias: -0.3 });
 }
-const hikuiFx = (v) => (g, S) => {
+const hikuiFx = (v) => (G, S) => {
+  const g = { ell: (x, y, a, b, ...o) => G.ell(x * KH, y * KH, a * KH, b * KH, ...o), line: (P, ...o) => G.line(P.map(([x, y]) => [x * KH, y * KH]), ...o) };
   if (v === 'tojiru' && !S.down) return; const Q = hpose(v, S), T = S.idle ? S.t : 0.3, ro = Q.rot + 0.6 * (S.hurt * 0.05 - S.hit * 0.04), c = cos(ro), z = sin(ro), ox = S.wind * 4 - S.hit * 14 + S.hurt * 5 + Q.dx, oy = Q.up + Q.dy; if (Q.white) return;
   for (const s of [1, -1]) HOUSES.forEach(([x, y, k, t], i) => { const X = x * s * Q.fx * (s < 0 ? 0.92 : 1) * Q.z, Y = wy(Q, s, x, y) * Q.z, R = k * (t === 3 ? 1.2 : 1) * (Q.land ? 0.86 : 1), q = 0.5 + 0.12 * sin(T * TAU + x), on = litAt(Q, i, s), px = ox + X * c - Y * z, py = oy + X * z + Y * c + 2; if (on) g.ell(px, py, 17 * R, 16 * R, '#ff9c3c', q * 0.8, true); else if (v === 'kieru' && ORD.indexOf(i + (s < 0 ? HOUSES.length : 0)) >= 20 - Q.lit - 5) { g.ell(px, py + 16, 5, 7, '#ffb860', 0.55, true); g.line([[px, py + 2], [px, py + 13]], '#ffcf8c', 0.4, 3); } }); // 灯が、布の 下へ もどって 行く
   if (Q.sip && !S.down) { const a = cos(Q.rot - 0.26), b = sin(Q.rot - 0.26), x = ox + (-62 * a + 109 * b), y = oy + (-62 * b - 109 * a); g.ell(x, y, 13, 13, '#ffb050', 0.8, true); g.ell(x, y, 5, 5, '#fff2c8', 0.95, true); } // かじられる 灯
@@ -83,7 +85,7 @@ const X0 = 66, XF = -108, LIP = -92; // 口の 奥・前・高さ
 const lipY = (x) => LIP - 4 * sin(cl((x - XF) / (X0 - XF)) * Math.PI) + 9 * cl((x - XF) / (X0 - XF));
 const hoko = (n0, v) => (cv, S0) => {
   const S = v === 'suu' ? { ...S0, wind: S0.down || S0.hit ? S0.wind : 1 } : S0;
-  const n = S.down ? 8 : n0, up = S.down ? -4 : -34 - S.breath * 2, K = stand(cv, S, { go: 22, rot: 0.5, fall: -0.1 }).sub(0, up, 0, 0.89), w = S.sway, W2 = S.sway2, sag = S.down ? 1 : 0;
+  const n = S.down ? 8 : n0, up = S.down ? -8 : -30 - S.breath * 2, K = stand(cv, S, { go: 22, rot: 0.5, fall: -0.1 }).sub(0, up, 0, 0.85), w = S.sway, W2 = S.sway2, sag = S.down ? 1 : 0;
   const xc = mix(X0, XF, n / 8), H = (n >= 8 ? 0 : 62 * (1 - n / 8) ** 0.7) * (S.wind ? 1.12 : S.hit ? 1.16 : 1 + S.breath * 0.03), dn = (x) => (x < xc ? H * cl((xc - x) / (xc - XF + 0.01), 0, 1.1) ** 0.8 : 0);
   const UP = 0.05, U = (x) => lipY(x) - dn(x) * UP, D = (x) => lipY(x) + dn(x) * (1 - UP), up2 = (x, y, c) => { const q = y - dn(x) * UP * sm(-196, -100, y); return c ? [x, q, 1] : [x, q]; }, lo2 = (x, y, c) => { const q = y + dn(x) * (1 - UP) * sm(120, 40, x) * (1 - 0.14 * sm(-80, -20, y)); return c ? [x, q, 1] : [x, q]; };
   // うしろへ ほどけて 流れる ふち（深い 切れこみと、長い はし切れ）。右へ 行くほど すけて 消える
@@ -124,7 +126,7 @@ const hokoFx = (n0, v) => (g, S) => {
   if (e) g.ell(-50 + S.wind * 4 - S.hit * 22, -172, 26, 8, '#a8d4f4', 0.4 * mix(1, 0.4, n / 8), true);
 };
 
-const M = (size, pad, kind, paint, over) => ({ size, u: 2, pad, kind, paint, over }), A = (v) => M([146, 126], ['oriru', 'kaji', 'mayou'].includes(v) ? [26, 38] : [16, 20], 'cast', hikui(v), hikuiFx(v)), B = (n, v) => M([152, 130], [6, 2], 'cast', hoko(n, v), hokoFx(n, v));
+const M = (size, pad, kind, paint, over) => ({ size, u: 2, pad, kind, paint, over }), A = (v) => M([134, 116], [10, 10], 'cast', hikui(v), hikuiFx(v)), B = (n, v) => M([148, 124], [6, 2], 'cast', hoko(n, v), hokoFx(n, v));
 export const C18C_BOSS = {
   c18c_hikui: A(''), ...Object.fromEntries(['tojiru', 'oriru', 'kaji', 'mayou', 'kieru', 'shiro'].map((v) => [`c18c_hikui~${v}`, A(v)])),
   c18c_hokorobi: B(0), 'c18c_hokorobi~half': B(4), 'c18c_hokorobi~shut': B(8), 'c18c_hokorobi~suu': B(0, 'suu'), ...Object.fromEntries([1, 2, 3, 4, 5, 6, 7, 8].map((n) => [`c18c_hokorobi~n${n}`, B(n)])),
