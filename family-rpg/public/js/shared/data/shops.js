@@ -30,8 +30,10 @@ import { C18A_SHOP_ADD } from './items-c18a.js';
 import { C18A_SHOP_OPEN, PART6_C18A_OPEN } from '../maps/c18a-flags.js';
 // 第2幕: 店の ランク 27（札の 家の 裏口の 行商）
 import { C18B_SHOP, C18B_SHOP_ADD } from './items-c18b.js';
+import { C18C_SHOP_ADD } from './items-c18c.js';
 import { C15A_SHOP_TOOLS } from './items-c15a.js';
 import { hideC18b } from '../maps/c18b-flags.js';
+import { C18C_SHOP, C18C_SHOP_TSUGI, hideC18c } from '../maps/c18c-flags.js';
 
 export const SHOPS = {
   village: {
@@ -119,6 +121,10 @@ if (PART6_C18A_OPEN) SHOPS.port_arms.more = [...(SHOPS.port_arms.more || []), { 
 // 第2幕: 札の 家の 行商ツギ（台本からは ['shop', 'c18b_shop']。幕が 閉じて いる 間は 店の 一覧に 出ない）
 SHOPS[C18B_SHOP] = { name: '帆守りの切れ端', kind: 'general', keeper: '帆守りの若い者ツギ', hello: 'いらっしゃい。\n小さい声で、どうぞ。', items: [...C18B_SHOP_ADD, ...C15A_SHOP_TOOLS] };
 hideC18b(SHOPS, { [C18B_SHOP]: 1 });
+// 第3幕: 町の 市（台本からは ['shop', C18C_SHOP]）・帆の 上 2階の ツギ（SHOP_TSUGI18。ランク 27 と 28）
+SHOPS[C18C_SHOP] = { name: '帆の下の市', kind: 'general', keeper: '市の人', hello: 'いらっしゃい。\n重い物から、どうぞ。', items: [...C18C_SHOP_ADD, ...C15A_SHOP_TOOLS] };
+SHOPS[C18C_SHOP_TSUGI] = { name: '帆の谷の切れ端', kind: 'general', keeper: '帆守りの若い者ツギ', hello: 'いらっしゃい。\nふつうの声で、どうぞ。', items: [...C18B_SHOP_ADD, ...C18C_SHOP_ADD, ...C15A_SHOP_TOOLS] };
+hideC18c(SHOPS, { [C18C_SHOP]: 1, [C18C_SHOP_TSUGI]: 1 });
 
 // 物語で ふえた 品ぞろえ（hasFlag: その人の 世界の フラグ）
 function moreOpen(shop, hasFlag) {

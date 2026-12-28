@@ -12,6 +12,7 @@ import { fineSword, hasFineSword } from './hero-fine-gear.js';
 import { fineShieldOf } from './hero-fine-shields.js';
 import { drawForm } from './gear-icon-acc.js';
 import './gear-icon-goods.js'; // 道具の 形を 足す
+import './gear-icon-c18c.js'; // 第6部 第1章 第3幕の 品
 
 const COL = { red: '#d8302a', rose: '#e0486a', pink: '#f080b0', mag: '#c840b0', pur: '#7a40c8', vio: '#4a2a8a', nav: '#24357c', blu: '#2a66d8', sky: '#48b0f0', aqu: '#58d8e8', tea: '#1f9a90', grn: '#2f9a48', lim: '#8ac838', oli: '#6a7a2a', yel: '#f4cc30', gol: '#d8a028', org: '#f08028', brn: '#8a5428', san: '#c8a468', cop: '#b8622c', wht: '#f2f0fa', gry: '#8e90a0', blk: '#2c2836', cre: '#f0dca8' };
 const parse = (t) => new Map(t.trim().split('\n').filter((l) => l && l[0] !== '/').flatMap((l) => l.split(' | ')).map((l) => { const [id, ...r] = l.trim().split(/\s+/); return [id, r]; }));
@@ -20,6 +21,7 @@ export const MARKS = parse(`
 c14ds_sword #f0a83c lamp b=0 | c14d_t_sword #ffcf5a heart b=#fff0c8
 c15as_sword o=kaigan form=fang c=#2a8a7a b=#ff8a3a ax=-5 ay=5 hold=0.62
 c18as_sword o=funatetsu form=ken ax=-5 ay=5 hold=0.62 | c18ac_sword o=funatetsu form=ken star=1 c=#a4b4d8 ax=-5 ay=5 hold=0.62
+c18cs_sword o=hobune form=ken ax=-5 ay=5 hold=0.62
 c18bs_sword o=bintsuna form=ken ax=-5 ay=5 hold=0.62
 c17cs_sword o=tetsuha form=ken c=#ff9a5c b=#5cc8f0 g=#ffe04a ax=-5 ay=5 hold=0.62
 c17ccs_sword o=yamayama form=ken c=#7cc460 b=#f0b048 ax=-5 ay=5 hold=0.62
@@ -90,6 +92,7 @@ c14ds_staff #f0a83c lamp | c14d_t_staff o=spoon c=#f0c040 e=heart
 c15as_staff o=kaigan form=spiral c=#f0a8b8 ax=-5 ay=5 hold=0.58
 c17bf_mobile o=fune form=mobile ax=-5 ay=5 hold=0.56
 c18as_staff o=funatetsu form=tsue ax=-5 ay=5 hold=0.6
+c18cs_staff o=hobune form=tsue ax=-5 ay=5 hold=0.6
 c18bs_staff o=bintsuna form=tsue ax=-5 ay=5 hold=0.6 | c18bc_staff o=bintsuna form=tsue star=1 ax=-5 ay=5 hold=0.62
 c17cs_staff o=tetsuha form=tsue c=#ff9c8c b=#ffd86c g=#ff7a4a ax=-5 ay=5 hold=0.58
 c17ccs_staff o=yamayama form=tsue c=#7cc460 b=#f0b048 ax=-5 ay=5 hold=0.58
@@ -120,6 +123,7 @@ r88_op_tact4 yel bolt | j5_kishou sky drop | r88_sm_pinkstick pink heart
 // ── やり ──
 c14ds_spear #f0a83c lamp | c14d_t_spear o=ofork c=silver
 c15as_spear #d88a3a mount
+c18cs_spear o=hobune form=yari ax=-5 ay=5 hold=0.6 | c18cc_spear o=hobune form=yari star=1 ax=-5 ay=5 hold=0.62
 c16as_spear o=kotatani form=yari ax=-5 ay=5 hold=0.6
 c15cs_spear o=mitsurin form=yari ax=-5 ay=5 hold=0.6
 fdf_wand #ffd23c star
@@ -135,6 +139,7 @@ r88_op_murakumo sky cloud b=0 | j5_guardian gry tower | j5_hyper_rescue org cros
 // ── ツメ・こぶし ──
 c14d_t_claw o=glove c=#fff0d0 b=#f0a83c e=heart em=#e8506a
 c18as_claw o=funatetsu form=tsume hold=0.5
+c18cs_claw o=hobune form=tsume hold=0.5
 c18bs_claw o=bintsuna form=tsume hold=0.5
 c17cs_claw o=tetsuha form=tsume c=#ff9ac4 g=#ffe04a hold=0.5
 c17as_claw o=tetsuha form=tsume hold=0.5
@@ -171,6 +176,7 @@ r88_kodama lim leaf | r88_yh_rosewhip red flower | tmd_volcano_whip red flame | 
 // ── おうぎ ──
 c14ds_fan #f0a83c lamp | c14d_t_fan #ffcf5a heart
 c15as_fan #4a8ac8 feather
+c18cs_fan o=hobune form=ougi hold=0.5
 c16as_fan o=kotatani form=ougi hold=0.46
 c15cs_fan o=mitsurin form=kasa hold=0.46
 c14bs_fan #4c9c3c leaf | c14bf_uchiwa o=matsuri form=uchiwa c=#e0342c
@@ -194,6 +200,7 @@ r88_shinai red - b=0 | r88_ks_shinai blu sword b=0 | r88_cn_shinai grn sun b=0 |
 // ── ブーメラン ──
 c14ds_boomerang #f0a83c lamp | c14d_t_boomerang o=omote
 c15as_boomerang o=kaigan form=rib c=#e87a3a hold=0.46
+c18cs_boomerang o=hobune form=kaeri hold=0.48
 c16as_boomerang o=kotatani form=hoshi hold=0.46
 c15ds_boomerang o=tani form=mika hold=0.46
 c14bs_boomerang #6cb83c leaf
@@ -219,6 +226,7 @@ r88_fz_nose o=carrot | j5_shachiku o=pin form=tiepin m=silver g=#d83a3a | r88_op
 c14ds_shield #f0a83c lamp
 c15as_shield o=kaigan form=scallop c=#ffd0c0 | c15af_board o=kaigan form=surf c=#e8543c b=#3aa8d8
 c18as_shield o=funatetsu form=tate
+c18cs_shield o=hobune form=tate
 c18bs_shield o=bintsuna form=tate | c18bc_shield o=bintsuna form=tate star=1
 c17cs_shield o=tetsuha form=tate c=#b08ae8 g=#ffe04a | c17ccs_shield o=tetsuha form=tate c=#c89850 g=#6cd068
 c17as_shield o=tetsuha form=tate | c17af_kasa o=tetsuha form=kasa

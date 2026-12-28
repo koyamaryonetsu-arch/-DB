@@ -21,9 +21,10 @@ const sizeLabel = (n) => `${n}人技`;
 // 自分の キャラが 今 出せる 合体技（サーバーでも たしかめる）
 export function myDualOptions(v, a) {
   if (!a) return [];
+  const held = (v.enemies?.() || []).find((e) => e.hold18 != null)?.hold18; // 第6部: 帆の ふちを 押さえて いる 人は 両手が ふさがって いる
   const info = (x) => ({
     id: x.id, name: x.name, job: x.job, mon: x.mon, alive: x.alive, abilities: x.abilities || [], mp: x.mp, atb: x.atb, ready: x.ready, queued: !!x.queued, hold: !!x.dualHold,
-    inviting: false, statuses: x.status || [], weaponCat: x.weaponCat,
+    inviting: false, statuses: x.id === held ? [...(x.status || []), 'paralyze'] : x.status || [], weaponCat: x.weaponCat,
     waiting: x.id !== a.id && (!!x.waitDual || (!!x.dualTarget && x.dualTarget !== a.id)),
     usable: (id) => {
       const ab = ABILITIES[id];

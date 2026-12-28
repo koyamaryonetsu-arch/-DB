@@ -2,7 +2,7 @@
 //   第1・2幕の 道具（S・N・mark・hush・act・mv・gone・pic・voice・obj …）は そのまま ここから 出る。C が 幕の 線・K が この 幕の 小さな 印・W が 地図
 export { S, N, SP, NO, CZ, OR, KP, SV, DK, GM, RB, A, KA, mark, hush, sfx, act, mv, gone, call, obj, toTime, NIGHT, DAY, NOW, pic, voice, names18, sp, no, hk, next, list, B, K as KB, W as WB, HN, KG, SE, ME, IS, KO, HH, TG, FAR, c, fadeOut, fadeIn, cut, free, ask } from './story-c18b-kit.js';
 import { act, call, hush, voice, fadeOut, fadeIn } from './story-c18b-kit.js';
-import { C18C, C18C_MAP, C18C_TRACKS, C18C_SHOP } from '../maps/c18c-flags.js';
+import { C18C, C18C_MAP, C18C_TRACKS, C18C_SHOP, C18C_SHOP_TSUGI } from '../maps/c18c-flags.js';
 import { C18C_MARK, SHIP18C, FOLK18C, PORT18C, TOWA18, HATOME18, MADO18, NARABI18, HATSUSE18, NAMARI18, MOHEI18 } from '../maps/c18c-names.js';
 import { FAR18 } from '../maps/c18b-names.js';
 import { spr18c } from '../maps/c18c-looks.js';
@@ -28,4 +28,4 @@ export const T4 = (self, bold, kind, kid) => ({ self, bold, kind, kid }), at = (
 export const quietN = (l) => l.filter(Boolean);
 // 店: 品の 係の 棚が まだ 無い 間は、前の 幕の 棚を 出す
 const shopAt = (id) => () => [call(() => (SHOPS[id] ? [['shop', id]] : SHOPS[C18B_SHOP] ? [['shop', C18B_SHOP]] : []))];
-export const SHOP_TSUGI18 = 'c18c_shop_tsugi', shopT = shopAt(SHOP_TSUGI18), shopM = shopAt(C18C_SHOP); // shopT 帆の 上 2階の ツギ（27・28）・shopM 町の 市（28）
+export const SHOP_TSUGI18 = C18C_SHOP_TSUGI, shopT = shopAt(SHOP_TSUGI18), shopM = shopAt(C18C_SHOP); // shopT 帆の 上 2階の ツギ（27・28）・shopM 町の 市（28）

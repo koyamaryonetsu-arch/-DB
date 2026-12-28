@@ -1,5 +1,5 @@
 // 第6部 第1章「帰らずの嵐」の ボスの がめん（client/battle-c9b.js から よぶ。サーバーがわは shared/battle-c18.js・battle-c18a.js・battle-c18b.js）※ ネタバレ注意
-// ・技の 絵は render/skfx-m16.js・skfx-m17.js。ここは「今 どこに いるか・次に 何が 来るか」の 絵と 命令だけ
+// ・技の 絵は render/skfx-m16.js・skfx-m17.js・skfx-m18.js（第3幕の 2体は battle-c18c.js）。ここは「今 どこに いるか・次に 何が 来るか」の 絵と 命令だけ
 // ・船呑み: 床の 三つの 輪（遠い・近い・口の前）に、仲間の 姿が 立つ。息の 時は 口へ 流れる 風。次の 番に 飲まれる 人の 頭の 上に しるし
 // ・綱切り: 床に 仲間の 姿。つるされた 荷が 頭の 上に（綱つき）、送った 荷は 綱切りの 上に 重なる
 // ・声集め: 手前に 三本の びん。中みは 色・びんの 形と 中の 絵（炎・葉〈仮の 絵は しずく〉・盾）・字（攻め・いやし・守り）の 3つで 分かる。次に 入る 声も びんの 下に
@@ -15,13 +15,15 @@ import { TRAP_LABEL, NO_REACH_TRAPS } from './battle-earth.js';
 import { warmArt } from './render/skfx-m10.js';
 import { MONS, fineOf } from './render/mon-fine-cache.js';
 import { personArt, personFine } from './battle-mon-state.js';
+import { SEND18C, POSES18C, KIT18C, CSS18C, MARKS18C, LAMPS18C, lamps18, seams18 } from './battle-c18c.js'; // 第3幕: 灯食い・ほころび
+import { needleUpdate } from './needle18.js'; // ほころびの 針の 場面
 
 export const C18_BRACE = 'c18brace', C18_PULL = 'c18pull';
-const SEND = { [C18_BRACE]: BRACE, [C18_PULL]: PULL };
+const SEND = { [C18_BRACE]: BRACE, [C18_PULL]: PULL, ...SEND18C };
 export const C18_CMDS = new Set(Object.keys(SEND)); 
 // 次の 番に 飲まれる 時・自分の 上に 荷が 落ちる 時だけ、カーソルを はじめから ここに（ふだんは、近くに のこるかを 自分で えらぶ。battle.js の cmdAt）
-export const c18Urgent = (scene, a) => { const g = a && bodyOf(scene); return !!g && (g.c18Kind === 'tsuna' ? !!g.blade18 && !!g.load18?.[a.id] : risk18(g, a.id)); };
-export const C18_POSES = { ikari: ['drop', 'lift', 'down'], nomi: ['inhale', 'hold', 'spit', 'down'], tsuna: ['hang', 'blade', 'cut', 'dizzy', 'down'], koe: ['call', 'sing', 'crack', 'down'] };
+export const c18Urgent = (scene, a) => { const g = a && bodyOf(scene); return !!g && (g.c18Kind === 'tsuna' ? !!g.blade18 && !!g.load18?.[a.id] : g.c18Kind === 'hokorobi' ? !!g.gasp18 && g.hold18 == null : risk18(g, a.id)); };
+export const C18_POSES = { ikari: ['drop', 'lift', 'down'], nomi: ['inhale', 'hold', 'spit', 'down'], tsuna: ['hang', 'blade', 'cut', 'dizzy', 'down'], koe: ['call', 'sing', 'crack', 'down'], ...POSES18C };
 const MOUTH = 'c18nomi';
 TRAP_LABEL[MOUTH] = '口の中';
 NO_REACH_TRAPS.add(MOUTH);
@@ -116,9 +118,11 @@ const KIT = {
     },
     down: '声が、ほどけて行く',
   },
+  ...KIT18C,
 };
 // 札を 横へ よける ボス: 綱切りは 左の 上（まん中の 下は 人・上は 重なった 荷）・声集めは 右の 上（下は 三本の びんと 字・左の 上は 頭）
-const SIDE = { tsuna: -80, koe: 80 };
+//   灯食い・ほころびも 下に 人が ならぶ（灯食いは 左の 上・ほころびは 口が 左なので 右の 上）
+const SIDE = { tsuna: -80, koe: 80, hikui: -80, hokorobi: 80 };
 // いまの 札。ない 時 null
 export function c18Mark(c) {
   if (!c?.alive || !c.c18Kind || c.down18) return null;
@@ -137,14 +141,16 @@ const CSS = `.b-mem.c18-p1::after, .b-mem.c18-p2::after, .b-mem.c18-risk::after 
 .b-mem.c18-fall { box-shadow: 0 0 0 2px #e8604c inset, 0 0 10px rgba(232, 96, 76, 0.55); }
 .b-mem.c18-fall::after { content: '荷が落ちる！'; background: #a82c1c; }
 .b-mem.c18-last::after { content: '最後：' attr(data-c18v); background: #44406c; }
-@media (orientation: landscape) and (max-height: 500px) { ${['p1', 'p2', 'risk', 'load', 'fall', 'last'].map((k) => `.b-mem.c18-${k}::after`).join(', ')} { right: auto; left: 62px; } }`;
+${CSS18C}
+@media (orientation: landscape) and (max-height: 500px) { ${['c18-p1', 'c18-p2', 'c18-risk', 'c18-load', 'c18-fall', 'c18-last', ...MARKS18C].map((k) => `.b-mem.${k}::after`).join(', ')} { right: auto; left: 62px; } }`;
 let css = false;
 const LAMPS = {
   nomi: [(c) => `${JSON.stringify(c.pos18)}|${c.air18}|${(c.risk18 || []).join()}`, (c, k) => { const p = posOf(c, k), r = risk18(c, k); return { 'c18-risk': r, 'c18-p2': !r && p === 2, 'c18-p1': !r && p === 1 }; }],
   tsuna: [(c) => `${JSON.stringify(c.load18)}|${c.blade18}`, (c, k) => { const n = !!c.load18?.[k]; return { 'c18-fall': n && !!c.blade18, 'c18-load': n && !c.blade18 }; }],
   koe: [(c) => `${c.call18}|${c.last18?.id}|${c.last18?.v}`, (c, k, box) => { const l = c.last18, n = !!c.call18 && !!l && String(l.id) === String(k); if (n) box?.setAttribute?.('data-c18v', VOICE[l.v]?.name || ''); return { 'c18-last': n }; }],
+  ...LAMPS18C,
 };
-const MARKS = ['c18-risk', 'c18-p2', 'c18-p1', 'c18-fall', 'c18-load', 'c18-last'];
+const MARKS = ['c18-risk', 'c18-p2', 'c18-p1', 'c18-fall', 'c18-load', 'c18-last', ...MARKS18C];
 function boxes(scene, c) {
   const L = LAMPS[c.c18Kind];
   if (!L) return;
@@ -292,6 +298,8 @@ function vials(scene, x, c, cx, py, w, h, base) {
   }
 }
 
+const TOOLS = { faceOf, label, portrait }; // battle-c18c.js へ わたす 道具
+
 // ───────────── たたかいの え（battle-c9b.js の c9bDraw の さいご）─────────────
 export function c18Draw(scene, x, m, c, px, py, w, h, base) {
   void m;
@@ -306,6 +314,8 @@ export function c18Draw(scene, x, m, c, px, py, w, h, base) {
     if (c.c18Kind === 'nomi') floor(scene, x, c, cx, py, w, h, base);
     if (c.c18Kind === 'tsuna') cargo(scene, x, c, cx, py, w, h, base);
     if (c.c18Kind === 'koe') vials(scene, x, c, cx, py, w, h, base);
+    if (c.c18Kind === 'hikui') lamps18(scene, x, c, cx, py, w, h, base, TOOLS);
+    if (c.c18Kind === 'hokorobi') { seams18(scene, x, c, cx, py, w, h, base, TOOLS); needleUpdate(scene, c); }
   }
   const k = c18Mark(c);
   if (!k) return;
@@ -321,7 +331,7 @@ export function refresh18(scene, c) {
   scene.c18Now = now;
   if (note !== scene.c18Note) { // 一行だけ かわる 時は、まどを 開き直さない（カーソルが とばない）
     scene.c18Note = note;
-    if (c.alive && scene.myActor && scene.menu && scene.cmdEl?.querySelector?.('.who')?.textContent?.includes('はどうする？')) scene.info?.(K.items(c, scene.myActor?.id ?? scene.myActor).info);
+    if (c.alive && scene.myActor && scene.menu && scene.cmdEl?.querySelector?.('.who')?.textContent?.includes('はどうする？')) scene.info?.(K.items(c, scene.myActor?.id ?? scene.myActor, scene).info);
   }
   if (was === undefined || was === now || !scene.myActor || !scene.menu || typeof scene.openCommand !== 'function') return false;
   const title = scene.cmdEl?.querySelector?.('.who')?.textContent || '';

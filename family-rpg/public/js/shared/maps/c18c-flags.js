@@ -42,5 +42,6 @@ export const C18C_LV = { sail: 180, hold: 180, hikui: 180, hokorobi: 180 }; // �
 export const C18C_SHOP_RANK = 28;
 export const C18C_SHOP_OPEN = C18C.start; // 町の 市
 export const C18C_SHOP = 'c18c_shop'; // 台本からは ['shop', C18C_SHOP]
+export const C18C_SHOP_TSUGI = 'c18c_shop_tsugi'; // 帆の 上 2階の ツギ（27・28）
 export const C18C_BG = { town: 'c18c_town', hold: 'c18c_hold', sail: 'c18c_sail', top: 'c18c_top' };
 export const C18C_TRACKS = { town: 'c18c_town', towa: 'c18c_towa', home: 'c18c_home', window: 'c18c_window', sail: 'c18c_sail', boss: 'c18c_boss' }; // ふつうの 戦いは 第1幕の battle6・中ボスは c18_mid

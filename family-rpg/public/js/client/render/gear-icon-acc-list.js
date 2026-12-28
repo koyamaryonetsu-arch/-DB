@@ -579,6 +579,9 @@ c17cf_bag bag form=sack c=#c89058 e=leaf
 c18af_glove funatetsu form=te
 c18af_mimi funatetsu form=mimi
 c18af_hane funatetsu form=hane
+c18cf_akari hobune form=akari
+c18cf_eri hobune form=eri
+c18cf_mado hobune form=mado
 c18bf_obi bintsuna form=obi
 c18bf_megane bintsuna form=megane
 c18bf_kanzashi bintsuna form=kanzashi

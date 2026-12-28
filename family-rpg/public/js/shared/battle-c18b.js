@@ -21,7 +21,7 @@ import { byN, freeAllies, healing, partsOf, people17 as people, post, push17, se
 export { PULL };
 const names = (l) => l.map((a) => a.name).join('と');
 // 倍率を かけない ダメージ（しかけの 決まった わりあい。倒れる ことも ある）
-function raw(b, c, t, k, ev) {
+export function raw(b, c, t, k, ev) {
   const was = [c.dmgRate, c.dmgK];
   c.dmgRate = 0; c.dmgK = 0; b.c18raw = true;
   try { b.damage(c, t, Math.max(1, Math.round(t.maxHp * k)), ev, {}); } finally { [c.dmgRate, c.dmgK] = was; b.c18raw = false; }
@@ -34,7 +34,7 @@ function wound(g, k, ev) {
   (ev.results = ev.results || []).push({ id: g.id, dmg: n });
   return n;
 }
-const waiting = (b, id) => (b.queue || []).filter((q) => q.cmd?.id === id).length; // もう えらんだ（まだ 動いて いない）人
+export const waiting = (b, id) => (b.queue || []).filter((q) => q.cmd?.id === id).length; // もう えらんだ（まだ 動いて いない）人
 
 // ═════════════ 綱切り ═════════════
 export const loaded = (b) => people(b).filter((a) => b.c18.loads[a.id]);
@@ -116,7 +116,7 @@ export const TSUNA_KIT = {
     return st.acts >= hangN(st, cf) ? BLADE : null;
   },
   // 引ける 荷が 無い 番の「引く」は 選べない（battle.js の validate から。c18Block）
-  block: (b, st, id) => (id === PULL && !loaded(b).length ? '頭の上に、荷が無い' : null),
+  block: (b, st, cmd) => (cmd.id === PULL && !loaded(b).length ? '頭の上に、荷が無い' : null),
   fx: { c18tBlade: blade, c18tFall: fall, c18tDizzy: dizzy, c18tPull: pull },
   hit: (b, st) => (st.rest ? st.k : 1),
   after: (b, c, ev, st, cf, g) => {

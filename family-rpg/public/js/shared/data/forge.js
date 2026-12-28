@@ -30,8 +30,10 @@ import { C17C_RECIPES } from './items-c17c.js'; // 第159回: 第3章の 合わ�
 import { PART5_C17C_OPEN } from '../maps/c17c-flags.js';
 import { C18A_RECIPES } from './items-c18a.js'; // 第6部の 合わせの品
 import { C18B_RECIPES } from './items-c18b.js'; // 第6部の 合わせの品
+import { C18C_RECIPES } from './items-c18c.js'; // 第6部の 合わせの品
 import { PART6_C18A_OPEN } from '../maps/c18a-flags.js';
 import { PART6_C18B_OPEN } from '../maps/c18b-flags.js';
+import { PART6_C18C_OPEN } from '../maps/c18c-flags.js';
 import { PART5_C16B_OPEN } from '../maps/c16b-flags.js';
 import { PART5_C16C_OPEN } from '../maps/c16c-flags.js';
 
@@ -73,6 +75,7 @@ if (PART5_C16B_OPEN && PART5_C16C_OPEN) RECIPES.push(...C16BC_RECIPES);
 if (PART5_C17C_OPEN) RECIPES.push(...C17C_RECIPES);
 if (PART6_C18A_OPEN) RECIPES.push(...C18A_RECIPES);
 if (PART6_C18B_OPEN) RECIPES.push(...C18B_RECIPES);
+if (PART6_C18C_OPEN) RECIPES.push(...C18C_RECIPES);
 
 export function recipeOf(id) {
   return RECIPES.find((r) => r.id === id) || null;

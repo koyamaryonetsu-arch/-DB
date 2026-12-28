@@ -17,6 +17,7 @@ import { PART5_C17B_OPEN } from '../public/js/shared/maps/c17b-flags.js';
 import { PART5_C17C_OPEN } from '../public/js/shared/maps/c17c-flags.js';
 import { PART6_C18A_OPEN } from '../public/js/shared/maps/c18a-flags.js'; // 第173回
 import { PART6_C18B_OPEN } from '../public/js/shared/maps/c18b-flags.js';
+import { PART6_C18C_OPEN } from '../public/js/shared/maps/c18c-flags.js';
 import { PART5_C17D_OPEN } from '../public/js/shared/maps/c17d-flags.js';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
@@ -92,6 +93,7 @@ test('第135回 F2: 物語の ボスの レベルには、その 場所で 無�
     if (!PART5_C17D_OPEN && name === '第5部 第3章 第4幕') continue; // 第159回
     if (!PART6_C18A_OPEN && name === '第6部 第1章 第1幕') continue; // 第173回
     if (!PART6_C18B_OPEN && name === '第6部 第1章 第2幕') continue;
+    if (!PART6_C18C_OPEN && name === '第6部 第1章 第3幕') continue;
     const was = actFights(pre, prev, boss, 0), now = actFights(pre, prev, boss);
     // 第146回: 2レベルだけの 短い 幕（第4部 第3章 第2幕。25回 → 39回）は、ふえる 数が 15回 まで なら よい
     // 第5部 第3章は 1つの 幕で 3〜4レベル 上がる（第1幕 169→173・第3幕 175→178）ので、ふえる 数は 1レベル 7.5回（2レベルで 15回）と 数える。どの 幕も 30回 まで

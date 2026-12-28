@@ -412,7 +412,7 @@ export const MONSTER_RANKS = {
   c17b_petal: 'D', // 出0＋仲3
   c17c_parcel: 'F', // 出0＋仲1
   c17d_fuda: 'D', // 出0＋仲3
-  // 第6部 第1章（F4 E2 D4 C2 B0 A0 S0）
+  // 第6部 第1章（F5 E4 D5 C4 B0 A0 S0）
   c18a_tako: 'E', // 出1＋仲1
   c18a_fumi: 'D', // 出0＋仲3
   c18a_ho: 'F', // 出0＋仲1
@@ -425,4 +425,10 @@ export const MONSTER_RANKS = {
   c18b_bin: 'D', // 出0＋仲3
   c18b_yado: 'F', // 出0＋仲1
   c18b_tegami: 'C', // 出1＋仲3
+  c18c_tsugi: 'E', // 出1＋仲1
+  c18c_itokiri: 'E', // 出1＋仲1
+  c18c_yonabe: 'C', // 出1＋仲3
+  c18c_sakasa: 'C', // 出1＋仲3
+  c18c_nezu: 'F', // 出0＋仲1
+  c18c_nuke: 'D', // 出0＋仲3
 };

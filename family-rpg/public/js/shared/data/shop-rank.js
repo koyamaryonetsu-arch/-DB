@@ -21,8 +21,8 @@ import { C16D_SHOP_OPEN, PART5_C16D_OPEN } from '../maps/c16d-flags.js';
 import { C17A_SHOP_OPEN, PART5_C17A_OPEN } from '../maps/c17a-flags.js';
 import { C17C_SHOP_OPEN, PART5_C17C_OPEN } from '../maps/c17c-flags.js';
 import { C18A_SHOP_OPEN, C18A_SHOP_RANK, PART6_C18A_OPEN } from '../maps/c18a-flags.js'; // 26 … 第6部 第1章 第1幕
-import { C18B_SHOP_OPEN, C18B_SHOP_RANK, PART6_C18B_OPEN } from '../maps/c18b-flags.js'; // 27 … 第2幕（札の 家の 行商。品は まだ ない）
-import { C18C_SHOP_OPEN, C18C_SHOP_RANK, PART6_C18C_OPEN } from '../maps/c18c-flags.js'; // 28 … 第3幕（町の 市。品は まだ ない）
+import { C18B_SHOP_OPEN, C18B_SHOP_RANK, PART6_C18B_OPEN } from '../maps/c18b-flags.js'; // 27 … 第2幕（札の 家の 行商）
+import { C18C_SHOP_OPEN, C18C_SHOP_RANK, PART6_C18C_OPEN } from '../maps/c18c-flags.js'; // 28 … 第3幕（町の 市）
 
 // いちばん 上の 店の ランク
 //   第5部 第1章（20）は、幕が 開いて いる 時だけ（第150回。19 は 第4部の おわりの ために 空けて ある）
@@ -62,6 +62,7 @@ export const SHOP_RANK_K = {
   [C18A_SHOP_RANK]: { lo: 2.84, mid: 2.85, hi: 2.86 },
   // 27 … 第6部 第1章 第2幕（品は 戦いと 品の 係が 作る。空き枠）
   [C18B_SHOP_RANK]: { lo: 2.88, mid: 2.89, hi: 2.9 },
+  [C18C_SHOP_RANK]: { lo: 2.9, mid: 2.91, hi: 2.92 },
 };
 
 // 店の ランク → 装備の ランク（1〜10。11 より 上は 10）

@@ -77,8 +77,9 @@ export function optionsFor(b, c, others = null, exec = false, anyGauge = false, 
     inviting: !exec && x !== c && !!(x.inviting || x.invited),
     // ほかの 人の 合体技を まっている・まって もらって いる
     waiting: x !== c && (!!x.waitDual || (!!x.dualTarget && x.dualTarget !== c.id)),
+    // 第6部: 帆の ふちを 押さえて いる 人は、両手が ふさがって いる（battle-c18c.js）
     // 呪文が ふうじられた 場所では、呪文の 合体技は 出せない（マホトーンと おなじ）。水のろうの 中も 出られない
-    statuses: [...Object.keys(x.status || {}), ...(x.status?.prison || x.status?.rift ? ['paralyze'] : []), ...(b.noSpells ? ['silence'] : [])], weaponCat: x.weaponCat,
+    statuses: [...Object.keys(x.status || {}), ...(x.status?.prison || x.status?.rift ? ['paralyze'] : []), ...(b.c18?.hold && b.c18.hold === x.id ? ['paralyze'] : []), ...(b.noSpells ? ['silence'] : [])], weaponCat: x.weaponCat,
     usable: (id) => {
       const a = ABILITIES[id];
       return !!a && (a.kind !== 'combo' || comboAllowed(x.penChar, id)) && weaponOk(a, x.weaponCat);
