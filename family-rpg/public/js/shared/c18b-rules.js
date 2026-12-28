@@ -15,6 +15,8 @@ export function loadPose(l, now) {
   if (t < a) return { h: 1, shake: 0 }; if (t < a + P.warn) return { h: 1, shake: (t - a) / P.warn };
   const u = t - a - P.warn; return u < P.hit ? { h: Math.max(0, 1 - (u / 160) ** 2), shake: 0 } : { h: (u - P.hit) / P.up, shake: 0 };
 }
+// 話・場面の 間（busy）は、荷を 上で 止めて おく。落ちて いる とちゅうの 物は、上がりきってから。終わった 後は、つぎの 静かな 所から また 動く（その 間は サーバーの TRAP_BACK が 守る）
+export const holdLoad = (held, st, busy) => (busy ? held || st <= 1 : held && st !== 0);
 export const underLoad = (l, x, y) => Math.hypot(x - (l.x + 0.5), (y - (l.y + 0.6)) * 1.15) < 1.25;
 export const GLASS18 = { grace: 650, rate: 0.06, wake: 7 }; // wake … くずれた 音で 起きる 魔物の 広さ（マス）
 export const GLASS_TILES18 = new Set([T.C18B_GLA, T.C18B_GLB, T.C18B_GLC]);

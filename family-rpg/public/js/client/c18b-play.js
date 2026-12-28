@@ -2,7 +2,7 @@
 //   ・つり合いの かご: snap の sc18（{ sc: '00000' }）→ とびらの しるし '@sc…'（field.hasFlag）。船の 高さ・かごの 荷の 絵は 土地の 係（render/c18b-*.js）
 //   ・落ちる 荷: 近くの 荷の きしむ 音・落ちた 音（絵は render/c18b-air.js）・眠って いる 魔物の「z」・くずれた 時に「走る」ボタンを 切る（山を 出ると もどす）
 import { SCALES0, scaleFlag18 } from '../shared/c18b-scales.js';
-import { loadAt } from '../shared/c18b-rules.js';
+import { loadAt, holdLoad } from '../shared/c18b-rules.js';
 
 export function notePlay18(f, d) {
   const was = f.sc18; if (d?.sc) f.sc18 = d.sc; f.yama18 = !!d?.ym;
@@ -15,7 +15,7 @@ const HEAR = 5.5, THUD = 9;
 export function updatePlay18(f) {
   if (f.off18 && f.mapId && !f.map?.slides18) { f.off18 = false; f.game.input?.setRunToggle?.(true); }
   const l = f.map?.loads18; if (!l?.length || !f.me) { f.load18 = null; return; }
-  const now = f.game.sky?.now?.() ?? Date.now(), st = l.map((q) => loadAt(q, now)), old = f.load18?.map === f.mapId ? f.load18.st : null; f.load18 = { map: f.mapId, st }; if (!old || f.covered?.()) return;
+  const now = f.game.sky?.now?.() ?? Date.now(), was = f.load18?.map === f.mapId ? f.load18 : null, old = was?.st, raw = l.map((q) => loadAt(q, now)), held = raw.map((v, i) => holdLoad(!!was?.held[i], v, !!f.game.busy)), st = raw.map((v, i) => (held[i] ? 0 : v)); f.load18 = { map: f.mapId, st, held }; if (!old || f.covered?.()) return;
   const far = (q) => Math.hypot(q.x + 0.5 - f.me.x, q.y + 0.5 - f.me.y);
   if (l.some((q, i) => st[i] === 1 && old[i] === 0 && far(q) < HEAR)) f.game.audio?.sfx('c18a_creak');
   if (l.some((q, i) => st[i] === 2 && old[i] === 1 && far(q) < THUD)) f.game.audio?.sfx('trap_load18');

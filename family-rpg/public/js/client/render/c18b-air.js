@@ -22,11 +22,12 @@ export function drawValley18b(f, ctx, P, t) {
   for (let j = -1; j < 2; j++) for (let i = -1; i < 2; i++) { const x = (a + i + H(a + i, b + j, 2) * 0.8) * CX + dx, y = (b + j + H(a + i, b + j, 3) * 0.8) * CY, p = P(x, y), w = 13 * p.k, h = 4.6 * p.k; if (p.x + w / 2 < 0 || p.x - w / 2 > vw || p.y + h / 2 < 0 || p.y - h / 2 > vh) continue; ctx.drawImage(A, p.x - w / 2, p.y - h / 2, w, h); }
   ropes18(f, ctx, P);
   const now = f.game?.sky?.now?.() ?? Date.now();
-  for (const l of f.map.loads18 || []) {
-    const p = P(l.x + 0.5, l.y + 0.7), k = p.k; if (p.x < -60 || p.x > vw + 60 || p.y < -20 || p.y > vh + 160) continue; const s = loadPose(l, now), up = s.h * 5.4 * k, sw = Math.sin(t * 17) * s.shake * 0.16 * k + Math.sin(t * 0.9 + l.at) * 0.05 * k, z = 1.7 * k;
+  const rest = f.load18?.map === f.mapId ? f.load18.held : null; // 話の 間は 上で 止まって いる
+  for (const [i, l] of (f.map.loads18 || []).entries()) {
+    const p = P(l.x + 0.5, l.y + 0.7), k = p.k; if (p.x < -60 || p.x > vw + 60 || p.y < -20 || p.y > vh + 160) continue; const s = rest?.[i] ? { h: 1, shake: 0 } : loadPose(l, now), up = s.h * 5.4 * k, sw = Math.sin(t * 17) * s.shake * 0.16 * k + Math.sin(t * 0.9 + l.at) * 0.05 * k, z = 1.7 * k;
     ctx.fillStyle = `rgba(20,16,18,${0.2 + s.shake * 0.26 + (1 - s.h) * 0.24})`; ctx.beginPath(); ctx.ellipse(p.x + sw * 1.6, p.y, k * (0.78 + s.shake * 0.36 + (1 - s.h) * 0.3), k * (0.36 + s.shake * 0.16), 0, 0, TAU); ctx.fill(); if (s.shake > 0) { ctx.strokeStyle = `rgba(190,62,44,${0.35 + 0.55 * s.shake})`; ctx.lineWidth = Math.max(1.5, k * 0.09); ctx.beginPath(); ctx.ellipse(p.x, p.y, k * 1.24, k * 0.6, 0, 0, TAU); ctx.stroke(); }
     const y = p.y - up, X = p.x + sw; for (const [w, c] of [[0.2, '#4a3820'], [0.11, '#d2b47c']]) { ctx.strokeStyle = c; ctx.lineWidth = Math.max(1, k * w); ctx.beginPath(); ctx.moveTo(X, y - z * 0.8); ctx.lineTo(p.x, Math.min(-10, y - z * 0.8 - 8 * k)); ctx.stroke(); } ctx.drawImage(cargoArt(l.k), X - z / 2, y - z * 0.94, z, z);
-    if (loadAt(l, now) === 2 && s.h < 0.05) { ctx.strokeStyle = 'rgba(236,226,204,0.8)'; ctx.lineWidth = Math.max(1, k * 0.08); for (let i = 0; i < 8; i++) { const q = i / 8 * TAU + 0.3; ctx.beginPath(); ctx.moveTo(p.x + Math.cos(q) * k, p.y + Math.sin(q) * k * 0.5); ctx.lineTo(p.x + Math.cos(q) * k * 1.6, p.y + Math.sin(q) * k * 0.8); ctx.stroke(); } }
+    if (!rest?.[i] && loadAt(l, now) === 2 && s.h < 0.05) { ctx.strokeStyle = 'rgba(236,226,204,0.8)'; ctx.lineWidth = Math.max(1, k * 0.08); for (let i = 0; i < 8; i++) { const q = i / 8 * TAU + 0.3; ctx.beginPath(); ctx.moveTo(p.x + Math.cos(q) * k, p.y + Math.sin(q) * k * 0.5); ctx.lineTo(p.x + Math.cos(q) * k * 1.6, p.y + Math.sin(q) * k * 0.8); ctx.stroke(); } }
   }
 }
 const glassAt = (f, x, y) => { const m = f.map, X = Math.floor(x), Y = Math.floor(y); return X >= 0 && Y >= 0 && X < m.w && Y < m.h && GLASS_TILES18.has(m.tiles[Y * m.w + X]); };

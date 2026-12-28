@@ -11,6 +11,7 @@ import { togetherUI, closeTogether } from './together.js'; // 第159回: 家族 
 import { skyName, title17, clearTitle17 } from './title17.js';
 import { nameLandUI, nameLandWait, landShownFx, closeNameLand } from './name-land.js'; // 第150回: 名前をつける
 import { backAction } from '../../shared/choice-back.js';
+import { seatChoice } from './choice-seat.js';
 import { openServiceUI } from './services.js';
 import { monsterCanvas } from '../render/monsters.js';
 import { kingReady } from '../render/c15d-king.js'; // 第3章: 王の 絵を 待つ
@@ -588,10 +589,11 @@ export class ScriptPlayer {
       document.getElementById('ui').append(box);
       // 第76回: せつめいの ある えらぶ まど（お仕事いらい板の 一らん）は 画面を 大きく 使う（下の メッセージは かくす）
       if (hasInfo) document.body.classList.add('big-choice');
+      const unseat = hasInfo ? null : seatChoice(box, this.dlg);
       menu.focus();
       const finish = (v) => {
         if (this.choiceClose === finish) this.choiceClose = null;
-        menu.blur();
+        menu.blur(); unseat?.();
         box.remove();
         if (hasInfo) document.body.classList.remove('big-choice');
         resolve(v);
