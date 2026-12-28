@@ -1,6 +1,6 @@
 # 第6部 第1章 第1幕（c18a）戦いと品の約束
 
-ネタバレ注意。設計は `plan-part6.md`、せりふは `part6/serifu-c18a.txt`。旗は `maps/c18a-flags.js` の `PART6_C18A_OPEN`（閉じている）。
+ネタバレ注意。設計は `plan-part6.md`、せりふは `part6/serifu-c18a.txt`。旗は `maps/c18a-flags.js` の `PART6_C18A_OPEN`（第187版で開けた）。
 閉じている間は、魔物・品・技・店・配合・図鑑のどれにも出ない（`test/c18a-hidden-r173.test.js`）。
 
 ## ファイル

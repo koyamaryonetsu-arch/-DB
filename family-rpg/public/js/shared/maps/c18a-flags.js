@@ -1,6 +1,6 @@
 // 第6部「行ってらっしゃい」第1章「帰らずの嵐」第1幕（鳥のいない朝） の 名前の 約束（第173回 物語の 係）
 // ※ ネタバレ注意（docs/plan-part6.md）。家族に 届ける 版で 開ける。名前は 設計の 4の とおり。ほかの 係は ここから 読む
-export const PART6_C18A_OPEN = false;
+export const PART6_C18A_OPEN = true;
 export function hideC18a(table, add, open = PART6_C18A_OPEN) {
   if (open) return table;
   const ids = new Set(Object.keys(add));
