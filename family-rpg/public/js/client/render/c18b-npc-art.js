@@ -168,7 +168,7 @@ function kakage(K, C, who, dir, f, S) {
 }
 // 礼: こしから ていねいに。手は むねの 前。o.hi 灯を さげた まま。コマ 0 → 1 で 深く なる
 function rei(K, C, who, dir, f, S, o = {}) {
-  const v = V[dir], a = f ? 0.8 : 0.5, s = { ...S, w: 0, down: 1, mood: S.mood || 'tojiru' };
+  if (o.e != null) f = o.e; const v = V[dir], a = 0.5 + f * 0.3, s = { ...S, w: 0, down: 1, mood: S.mood || 'tojiru' };
   if (v === 's') { const c = cos(a), q = sin(a), p = (x, y) => [1.6 + x * c + y * q, -20 - x * q + y * c]; return figure(K, C, who, { v, S: s, hip: [1.6, -20], lean: -a, hd: [-0.6, 1.4, -a * 0.8], arms: o.hi ? [[p(1.4, -6.4), p(-0.4, -0.4)], [[-7.4 - f * 2, -24], [-9 - f * 2, -18.4], { grip: 1 }]] : [[p(0, -5.6), p(-5.4, -7.4)], [p(2, -6), p(-5, -5)]], legs: [[[-0.6, -10.4], [-1, 0]], [[1.8, -10.4], [2, 0]]], ...(o.hi ? { fa: (Q) => lantern(Q, -9.6 - f * 2, -17.6, 0) } : {}) }); }
   const y = f ? 6 : 3.2, wd = C.ar[0] + 3.2, up = v === 'b'; return figure(K, C, who, { v, S: s, hd: [0, up ? y * 1.5 : y, 0], arms: o.hi ? [[[-wd - 2.2, -26], [-wd - 2.8, -19.6], { grip: 1 }], [[wd + 2, -26.4], [wd + 1.8, -19.8]]] : [[[-wd - 1.6, -26], up ? [-wd + 1, -22] : [-1.6, -24.4]], [[wd + 1.6, -26], up ? [wd - 1, -22] : [1.2, -25.6]]], legs: LG.f, ...(o.hi ? { [up ? 'mid' : 'top']: (Q) => lantern(Q, -wd - 3, -18.6, 0) } : {}) });
 }
@@ -252,4 +252,6 @@ export function paintC18bSpecial(kind, dir, f) {
   if (memo.size > 80) memo.clear(); memo.set(key, q); return { done: q };
 }
 export const C18B_SPECIALS = Object.keys(WHO18B).flatMap((w) => [...Object.keys(ACTS[w]), 'face'].flatMap((a) => MOODS.map((m) => ['c18b', w, a, m].filter(Boolean).join('_'))));
+// 大写しの 中へ じかに かく（K の 原点が 足もと。1たんい = K の 1たんい）
+export const drawC18b = (K, who, act, dir = 'left', f = 0, S = {}, o = null) => { const C = WHO18B[who], Q = K.sub(0, 0, 0, C.hk); return o ? rei(Q, C, who, dir, f, S, o) : ACTS[who][act][0](Q, C, who, dir, f, S); };
 export { flag, lantern, tag, crutch, bottle };

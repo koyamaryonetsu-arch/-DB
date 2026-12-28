@@ -1,11 +1,13 @@
 // 第6部 第1章 第1幕（第173回 物語の 係）: 画面 いっぱいの 絵（台本の ['pic18', 絵, { … }]。出し入れは client/ui/pic18.js）※ ネタバレ注意
 //   cut_… 人の 係の 大写し（render/c18a-cut-art.js の CUTS18。cut_nade は 12秒の 手。{ sand: 1 } … かわいた 砂）/ wall 嵐の かべ（{ x かべの はし, dragon, bird, ship }）/ maw 船呑み（{ open, body, eye, puff }）
+//   cut_pier・cut_flag・cut_kite・cut_kited・cut_shelf・cut_rei … 第2幕の 大写し（render/c18b-cut-art.js の CUTS18B）
 //   door ドアの 向こう（{ n }。c18-doors.js）/ birds 頂の 鳥（土地の 係 render/c18-birds.js）/ title 題 / white・dark
 //   どの 絵も、かならず どこかが ゆっくり 動く（長い 間に、止まって 見えない ように）。make(W, H, o) → (g, 秒, o) => 1コマ
 import { makeCanvas } from './pixel.js';
 import { hash2 } from '../../shared/rng.js';
 import { paintBirds18 } from './c18-birds.js';
 import { CUTS18, paintCut18 } from './c18a-cut-art.js';
+import { CUTS18B, paintCut18b } from './c18b-cut-art.js';
 import { paintMount } from './vehicle-fine.js';
 import { door } from './c18-doors.js';
 import { makeMaw } from './c18-maw.js';
@@ -21,7 +23,7 @@ const edge = (g, W, H, a = 0.5) => { g.fillStyle = rad(g, W / 2, H / 2, Math.min
 
 // ───── 大写し ─────
 const cut = (id) => (W, H) => {
-  const P = paintCut18(id, W, H), u = Math.min(W, H);
+  const P = paintCut18(id, W, H) || paintCut18b(id, W, H), u = Math.min(W, H);
   return (g, t, o) => {
     if (P.tick) P.tick(g, t); else g.drawImage(P.base, 0, 0);
     if (o.sand) for (let i = 0; i < 70; i++) { const a = R(i, 110) * TAU, r = Math.sqrt(R(i, 111)) * u * 0.2, s = u * (0.004 + R(i, 112) * 0.004); oval(g, W * 0.5 + Math.cos(a) * r * 1.5, H * 0.5 + u * 0.16 + Math.sin(a) * r * 0.5, s, s * 0.8, i % 3 ? '#f2ead6' : '#d8c8a4'); } // かわいた 砂
@@ -74,4 +76,4 @@ const title = (W, H, o0) => { const u = Math.min(W, H), n = 7, first = o0?.lines
   const k = at + cl((t - 0.5) / 2.9) * n, st = (a, b, al) => { line(g, [[px(a), y + u * 0.0022], [px(b), y + u * 0.0022]], u * 0.0052, `rgba(0,0,0,${al})`); line(g, [[px(a), y], [px(b), y]], u * 0.0036, `rgba(214,204,182,${al})`); };
   for (let i = 0; i < Math.floor(k); i++) st(i + 0.16, i + 0.9, 0.78); const f = k - Math.floor(k), i = Math.floor(k); if (k < n * 3 && f > 0) { const e = ez(f); st(i + 0.16, i + 0.16 + 0.74 * e, 0.78); const x = px(i + 0.16 + 0.74 * e), a = Math.sin(f * Math.PI) * 0.5; line(g, [[x, y], [x - u * 0.03, y - u * 0.012 * a]], u * 0.003, `rgba(226,232,238,${0.75 * Math.sin(f * Math.PI)})`); } }; };
 
-export const PICS18 = { ...Object.fromEntries(CUTS18.map((id) => [`cut_${id}`, cut(id)])), wall, maw, birds, door, white, dark: flat('#08080c'), title };
+export const PICS18 = { ...Object.fromEntries([...CUTS18, ...CUTS18B].map((id) => [`cut_${id}`, cut(id)])), wall, maw, birds, door, white, dark: flat('#08080c'), title };
