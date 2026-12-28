@@ -19,9 +19,9 @@ const PEOPLE = {
   monK: { hp: 0.06, atk: 0.04 },
 };
 // 綱切り: hangs 1回りに つるす 荷（1〜5人）・wait 刃を 上げて から 落ちるまでの のび・fall … k 頭の 上に 落ちた 時（最大HPの わりあい）・guard 身を 守って いた 時・boss 綱切りに 落ちた 1つ分（ボスの 最大HP）／ rest ふらつく 番・heavy その 間の 倍（1つ・2つ…）
-const TSUNA = { kind: 'tsuna', hangs: [1, 1, 2, 2, 2], wait: 560, fall: { k: 0.45, guard: 0.22, boss: 0.015 }, rest: 1, heavy: [1.3, 1.6, 1.8, 1.8, 1.8], ...PEOPLE };
+const TSUNA = { kind: 'tsuna', hangs: [1, 1, 2, 3, 3], wait: 560, fall: { k: 1.0, guard: 0.4, boss: 0.015 }, rest: 1, heavy: [1.3, 1.7, 2.1, 2.3, 2.3], ...PEOPLE };
 // 声集め: every 栓を 抜くまでの 番・wait 栓を 抜いて から 歌までの のび・open … atk 攻めの 声が 1・2・3本の 時の 全員への ダメージ・heal いやしの 声 1本で ふさがる 傷 ／ chord … k 響き合いで けずれる 分・rested 休みの 間の 倍 ／ rest 休む 番
-const KOE = { kind: 'koe', every: 1, wait: 520, open: { atk: [0.28, 0.5, 0.7], heal: 0.025 }, chord: { k: 0.04, rested: 1.5 }, rest: 2, ...PEOPLE };
+const KOE = { kind: 'koe', every: 1, wait: 520, open: { atk: [0.3, 0.6, 0.85], heal: 0.025 }, chord: { k: 0.04, rested: 1.5 }, rest: 2, ...PEOPLE };
 const RES = (o) => ({ ...BOSS_STATUS, fire: 1.0, ice: 1.0, wind: 1.0, blast: 1.0, bolt: 1.0, light: 1.0, dark: 1.0, ...o });
 const SPDK = { solo: 0.5, bare: [0.75, 0.9] };
 const st = { poison: 0.5, sleep: 0.5, confuse: 0.5 }, el = (o) => ({ fire: 1.0, ice: 1.0, wind: 1.0, bolt: 1.0, light: 1.0, dark: 1.0, ...o, ...st });
@@ -77,7 +77,7 @@ export const MONSTERS_C18B = {
   // ── 中ボス「綱切り」（宙づりの船団 3階）──
   [C18B_TSUNA]: {
     name: '綱切り', lv: 180, hp: 58000, mp: 9999, str: 3480, def: 710, agi: 335, mag: 1820, exp: 246000, gold: 74000,
-    speed: 4.8, race: 'material', size: 'l', boss: true, turns: 1, hit: 'slash', region: 9, spdK: SPDK, dmgK: { k: 1.2, few: [0.97, 0.9, 1, 1, 1], bare: [0.8, 0.82], solo: 0.55 },
+    speed: 4.8, race: 'material', size: 'l', boss: true, turns: 1, hit: 'slash', region: 9, spdK: SPDK, dmgK: { k: 1.6, few: [0.97, 0.9, 1, 1, 1], bare: [0.8, 0.82], solo: 0.55 },
     drops: { bonus: ['c18b_blade', 'star_iron'], medal: C18B_MEDAL[C18B_TSUNA] }, resist: RES({}), c18: TSUNA,
     actions: [{ w: 3, id: 'm18t_snip' }, { w: 2, id: 'm18t_sweep', cond: 'notRecent:m18t_sweep' }, { w: 1, id: 'm18t_whir', cond: 'notRecent:m18t_whir' }],
     desc: '船大工が置いていった、大ばさみ。綱を切るのが仕事だから、切る物をつるし続けている。切ってよい物かは、知らない。',
@@ -85,7 +85,7 @@ export const MONSTERS_C18B = {
   // ── ボス「声集め」（びんの山の上）──
   [C18B_KOE]: {
     name: '声集め', lv: 180, hp: 58000, mp: 9999, str: 3480, def: 710, agi: 340, mag: 1880, exp: 298000, gold: 90000,
-    speed: 4.8, race: 'spirit', size: 'xl', boss: true, turns: 1, hit: 'magic', region: 9, spdK: SPDK, dmgK: { k: 1.25, few: [0.97, 0.9, 1, 1, 1], bare: [0.8, 0.82], solo: 0.55 },
+    speed: 4.8, race: 'spirit', size: 'xl', boss: true, turns: 1, hit: 'magic', region: 9, spdK: SPDK, dmgK: { k: 1.3, few: [0.97, 0.9, 1, 1, 1], bare: [0.8, 0.82], solo: 0.55 },
     drops: { bonus: ['c18b_cork', 'star_iron'], medal: C18B_MEDAL[C18B_KOE] }, resist: RES({}), c18: KOE,
     actions: [{ w: 3, id: 'm18k_ring' }, { w: 2, id: 'm18k_shard', cond: 'notRecent:m18k_shard' }],
     desc: 'びんの山に積もった声が、集まって形になった物。わるさをする気は無い。ただ、もう一人分、声を聞きたい。',
