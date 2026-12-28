@@ -7,22 +7,22 @@ import { KP18 as P, PIER18 as Q } from '../maps/c18b-spots.js';
 import { C18B_OBJ as O } from './c18b-objective.js';
 import { S, SP, NO, SV, GM, B, K, W, HN, KG, ME, IS, KO, HH, mark, hush, sfx, act, mv, gone, call, obj, toTime, NIGHT, DAY, NOW, pic, sp, no, hk, ku, is, me, ko, ha, or, bd, c, fadeOut, fadeIn, cut } from './story-c18b-kit.js';
 
-const L = HILL17D.stand, X = L.x + 0.5, Y = L.y + 1.5, NP = ['c18b_hata_n', 'c18b_hata_2', 'c18b_haha_n', 'c18b_isaki_p', 'harbor_master'];
+const L = HILL17D.stand, X = L.x + 0.5, Y = L.y + 1.5, NP = ['c18b_hata_n', 'c18b_hata_2', 'c18b_haha_n', 'c18b_isaki_p', 'harbor_master', 'port_captain'];
 // 時こく: 物語の 持ち主が 自分で はじめた 時は、本当の 時計を 進める（空が 少しずつ 変わる）。手伝いの 人が はじめた 時は、近い 明るさで
 const light = (t, or) => [toTime(t), call((run) => [run.owner === run.init ? NOW : or])];
-const pier = (p, dir, more) => [fadeOut, ['guestHide', false], ['teleport', 'sea', ...p, dir], ...NP.map((k) => ['hideNpc', k]), ...more];
+const pier = (p, dir, more) => [fadeOut, ['guestHide', true], ['teleport', 'sea', ...p, dir], ...NP.map((k) => ['hideNpc', k]), ...more];
 const pierOut = (...l) => [...gone(...l), ...NP.map((k) => ['hideNpc', k, false]), ['look'], NOW, ['bgm', 'resume']];
 const gm = (x, y, dir) => act('gm', 'harbor_master', x, y, dir);
 const lamp = () => [act('lamp18', 'c18x_glow', HILL17D.at.x + 0.5, HILL17D.at.y + 1.2, 'down', { shadow: false, live: 'light' }), sfx('sparkle')]; // ただいま号の 明かりが 少し 明るく なる
 const grass = () => [sfx('wind'), ...[[-7, 1.6], [-3, 3.4], [2, 2.4], [5, 0.4]].flatMap(([a, b], i) => [act(`lf${i}`, 'c18x_ha', X + a, Y + b, 'right', { shadow: false, lift: 0.3 }), ['move', `lf${i}`, [[X + a + 9, Y + b - 1.2, 1.4]], { speed: 5, nowait: true, keepDir: true }]]), hush(2000), ...gone('lf0', 'lf1', 'lf2', 'lf3')]; // 草が、東へ なびく
 
 // ───── 4-1 交代の 時間（夕方の 桟橋）─────
-const [EX, EY] = c(Q.gate), [KX, KY] = c(Q.hata);
+const [EX, EY] = c(Q.gate), [KX, KY] = c(Q.hata), PX = Q.end.x + 0.5; // PX … 桟橋の まん中。家の 前の 道は y = 44・45（39〜43 は 港長の 家の 中）
 const duskScene = () => [
-  ['bgm', null], ...pier([EX, EY + 0.4], 'down', [...light('dusk', DAY), ko('', KX, KY, 'down'), sp(EX - 1.6, EY + 0.2, 'down'), no(EX + 0.4, EY - 1, 'down'), gm(24.5, 41.6, 'down'), ['look', KX + 0.5, KY - 0.4]]), fadeIn, sfx('wave'), hush(1500), ha('_uwagi', KX - 6, KY + 0.2, 'right'), mv('ha', KX - 2, KY + 0.2, 1.5), hush(500), ko('_sage', KX, KY, 'left'), hush(500), ko('', KX, KY, 'up'), hush(900),
+  ['bgm', null], ...pier([EX, EY], 'left', [...light('dusk', DAY), ko('', KX, KY, 'down'), sp(EX + 0.5, EY + 1.2, 'left'), no(EX + 1.3, EY + 0.1, 'left'), gm(28.2, 44.5, 'left'), ['look', KX + 0.5, KY - 0.4]]), fadeIn, sfx('wave'), hush(1500), ha('_uwagi', KX - 6, KY + 0.2, 'right'), mv('ha', KX - 2, KY + 0.2, 1.5), hush(500), ko('_sage', KX, KY, 'left'), hush(500), ko('', KX, KY, 'up'), hush(900),
   ...S(NO, '父ちゃんに、会った。'), ko('_nashi', KX, KY, 'up'), act('fg', 'c18x_hata', KX + 0.9, KY + 0.2, 'down', { shadow: false }), sfx('c15c_tap'), hush(700), sfx('wave'), hush(1700), sfx('wave'), hush(1700), ...S(KO, '……歩いてた？'), ...S(NO, '足を折ってる。今は、歩けない。', 'だが、起きようとして、\n怒られてた。'), ko('_nashi', KX, KY, 'down'), hush(2300), ...S(KO, '父ちゃんだ。'),
   ha('_uwagi', KX - 2, KY + 0.2, 'right'), ['look', KX - 1, KY - 0.6], hush(1900), ...S(HH, 'どう、すれば。'), ...S(NO, '名前を、呼ぶ船がある。\nそこへ、来てほしい。'), ha('_nomae', KX - 2, KY + 0.2, 'right'), sfx('c18a_cloth'), hush(900), act('mk', 'c18x_maekake', KX - 1.1, KY + 0.5, 'down', { shadow: false }), hush(1100), ...gone('mk'), sfx('c15b_rustle'), hush(900), act('mk', 'c18x_maekake', KX - 1.1, KY + 0.5, 'down', { shadow: false }), hush(1200),
-  mv('gm', 24.5, 43.4, 1.6), ...S(GM, '行って来い。留守は、見とく。', '…旗は、持って行け。'), ko('_nashi', KX, KY, 'right'), hush(400), ...gone('fg'), ko('_ryote', KX, KY, 'down'), sfx('c15b_rustle'), hush(900), ...S(KO, '練習、してあるんだ。', '呼ぶやつ。毎日、百回。'), ...mark(K.dusk),
+  mv('gm', 26.8, 45, 1.6), ...S(GM, '行って来い。留守は、見とく。', '…旗は、持って行け。'), ko('_nashi', KX, KY, 'right'), hush(400), ...gone('fg'), ko('_ryote', KX, KY, 'down'), sfx('c15b_rustle'), hush(900), ...S(KO, '練習、してあるんだ。', '呼ぶやつ。毎日、百回。'), ...mark(K.dusk),
 ];
 const PIER_ACT = ['ko', 'ha', 'gm', 'fg', 'mk', 'sp', 'no'];
 const askHill = () => ['choice', '', ['丘へ行く', '準備をしてから'], [[...hillScene(), ...dawnScene()], [fadeOut, ...pierOut(...PIER_ACT), fadeIn, obj()]]];
@@ -30,7 +30,7 @@ const askHill = () => ['choice', '', ['丘へ行く', '準備をしてから'], 
 // ───── 4-2 丘（夜）・4-3 声 ─────
 const HILL = ['c18a_fuura_h', 'c18a_orca_h', 'c18a_buddy_h'], [CX, CY] = [X + 0.6, Y - 0.9];
 const hillScene = () => [
-  ['bgm', null], ['sync'], fadeOut, ...gone(...PIER_ACT), ...NP.map((k) => ['hideNpc', k, false]), ['guestHide', false], ['teleport', HILL17D.map, X - 1, Y + 2, 'up'], ...HILL.map((k) => ['hideNpc', k]), toTime('night'), NIGHT, or('_sit', X - 4, Y - 1.6, 'left'), bd(X + 4.4, Y + 1.2, 'left', 'sleep'), ko('_ryote_tojiru', CX, CY + 0.4, 'up'), ha('_nomae', CX - 1.4, CY + 1, 'up'), no(X - 2.4, Y + 0.6, 'up'), sp(X - 3.4, Y + 1.4, 'up'), ['look', X, Y - 0.6], sfx('spell'), fadeIn, hush(1700), ko('_ryote', CX, CY + 0.4, 'up'), sfx('c15c_tap'), hush(900), or('_sit', X - 4, Y - 1.6, 'right'), hush(1300), or('_sit', X - 4, Y - 1.6, 'left'),
+  ['bgm', null], ['sync'], fadeOut, ...gone(...PIER_ACT), ...NP.map((k) => ['hideNpc', k, false]), ['guestHide', true], ['teleport', HILL17D.map, X - 1, Y + 2, 'up'], ...HILL.map((k) => ['hideNpc', k]), toTime('night'), NIGHT, or('_sit', X - 4, Y - 1.6, 'left'), bd(X + 4.4, Y + 1.2, 'left', 'sleep'), ko('_ryote_tojiru', CX, CY + 0.4, 'up'), ha('_nomae', CX - 1.4, CY + 1, 'up'), no(X - 2.4, Y + 0.6, 'up'), sp(X - 3.4, Y + 1.4, 'up'), ['look', X, Y - 0.6], sfx('spell'), fadeIn, hush(1700), ko('_ryote', CX, CY + 0.4, 'up'), sfx('c15c_tap'), hush(900), or('_sit', X - 4, Y - 1.6, 'right'), hush(1300), or('_sit', X - 4, Y - 1.6, 'left'),
   call((run) => S(SV, `おかえりなさい、${run.init.char.name}。`)), ...S(SV, '初めまして、の方が、二人。'), ...S(NO, '中にいる人を、呼びたい。\nイサキ、って人だ。'), ...lamp(), hush(1500), ...gone('lamp18'), hush(500), ...S(SV, 'わたしの声では、足りません。', 'その方を、わたしは、\n待っていませんでしたので。'), hush(1500), ...S(SV, '待っている方の、声が要ります。'), ['face', 'no', 'right'], ['face', 'sp', 'right'], ['face', 'ha', 'right'], mv('ko', CX, CY - 0.3, 1.2), hush(1300),
   // 4-3（ここから 朝まで、後から 来た 人は 入れない。字は ある 分だけ）
   call((run) => { run.closed = true; }), ko('_ryote', CX, CY - 0.3, 'right'), ['look', CX + 0.4, CY], hush(1300), sfx('c15b_rustle'), ko('_ryote_kuchi', CX, CY - 0.3, 'right'), hush(4000), ko('_ryote', CX, CY - 0.3, 'right'), hush(900), sfx('c15b_rustle'), ko('_ryote_kuchi', CX, CY - 0.3, 'right'), hush(4000), ko('_ryote_tojiru', CX, CY - 0.3, 'right'), hush(1300), mv('sp', X - 2.7, Y + 1.1, 1.4), hush(300), ['face', 'no', 'down'], hush(1500), ['face', 'no', 'right'],
@@ -41,12 +41,12 @@ const hillScene = () => [
 ];
 
 // ───── 4-4 朝（港の 明け方）─────
-const [IX, IY] = [Q.end.x + 0.5, 46.5], WAIT = ['c18a_bento', 'c18a_kasa'];
+const [IX, IY] = [PX, 48.6], WAIT = ['c18a_bento', 'c18a_kasa'];
 const dawnScene = () => [
-  ['bgm', null], ...pier([EX + 0.2, 39.8], 'down', [...gone('or', 'bd', 'lamp18', 'kz', 'ko', 'ha', 'sp', 'no'), ...HILL.map((k) => ['hideNpc', k, false]), ...WAIT.map((k) => ['hideNpc', k]), ...light('dawn', NIGHT), act('w1', 'woman', 26.5, 45.5, 'down'), act('w2', 'girl', 28.5, 45.5, 'down'), gm(25.5, 43.2, 'down'), ko('', EX, 41.2, 'down'), ha('_nomae', EX - 1.4, 40.4, 'down'), no(EX + 1.4, 40, 'down'), sp(EX + 1.6, 39, 'down'), is('', IX, IY, 'up'), ['look', EX, 41]]), fadeIn, sfx('wave'), hush(1300), ['move', 'ha', [[EX - 1.4, 42]], { speed: 1.1, nowait: true }], mv('ko', EX, 42.8, 1.1), hush(1900),
-  ...cut('b_pier', 5200), pic(), ['look', EX, 44.4], hush(1300), sfx('c15c_tap'), hush(400), mv('is', IX, IY - 0.5, 0.8), sfx('c18a_drag'), hush(1300), sfx('c15c_tap'), hush(400), mv('is', IX, IY - 1, 0.8), sfx('c18a_drag'), hush(1500), ...S(IS, '……だれも、いないから。', '港、まちがえたかと思った。'), sfx('wave'), hush(2000), sfx('wave'), hush(2200), ...S(KO, '……おそいよ。'), hush(2000), ...S(IS, 'ああ。'),
-  mv('ko', EX, IY - 2.1, 0.9), hush(1100), ko('_watasu', EX, IY - 2.1, 'down'), sfx('c15b_rustle'), hush(1500), ko('_nashi', EX, IY - 2.1, 'down'), is('_hata', IX, IY - 1, 'up'), ['bgm', C18B_TRACKS.call], ...cut('b_flag', 8000), pic(), sfx('c18a_cloth'), hush(1500), mv('ha', EX - 1.3, IY - 1.1, 1.1), hush(500), ha('_nomae', EX - 1.3, IY - 1.1, 'right'), is('_uwagi', IX, IY - 1, 'left'), sfx('c18a_cloth'), hush(1900), sfx('c15c_tap'), hush(900), ...S(HH, '冷めますよ。'), ...S(IS, '……はい。'),
-  ['look', 25.5, 44], sfx('wave'), mv('gm', 25.5, 43.8, 1), hush(2300), act('yu', 'c18x_yuge', 25.5, 43.9, 'down', { shadow: false }), hush(1500), ['face', 'w1', 'left'], hush(1300), ['face', 'w1', 'down'], ['face', 'w2', 'left'], hush(1300), ['face', 'w2', 'down'], hush(3000), ...mark(B.call), fadeOut, toTime('morning'), ...pierOut('is', 'ko', 'ha', 'gm', 'w1', 'w2', 'sp', 'no', 'yu'), ...WAIT.map((k) => ['hideNpc', k, false]), fadeIn, hush(3000), obj(),
+  ['bgm', null], ...pier([PX + 0.9, 44.5], 'down', [...gone('or', 'bd', 'lamp18', 'kz', 'ko', 'ha'), ...HILL.map((k) => ['hideNpc', k, false]), ...WAIT.map((k) => ['hideNpc', k]), ...light('dawn', NIGHT), act('w1', 'woman', 26.5, 45.5, 'down'), act('w2', 'girl', 28.5, 45.5, 'down'), gm(25.4, 45.3, 'down'), ko('', PX - 2, 44.7, 'right'), ha('_nomae', PX - 3.4, 44.5, 'right'), no(PX + 2.3, 44.4, 'down'), sp(PX + 3.6, 44.4, 'down'), is('', IX, IY, 'up'), ['look', PX, 45.4]]), fadeIn, sfx('wave'), hush(1300), ['move', 'ha', [[PX - 1.4, 44.9]], { speed: 1.1, nowait: true }], mv('ko', PX, 45.1, 1.1), ['face', 'ko', 'down'], ['face', 'ha', 'down'], hush(1900),
+  ...cut('b_pier', 5200), pic(), ['look', PX, 46.6], hush(1300), sfx('c15c_tap'), hush(400), mv('is', IX, IY - 0.5, 0.8), sfx('c18a_drag'), hush(1300), sfx('c15c_tap'), hush(400), mv('is', IX, IY - 1, 0.8), sfx('c18a_drag'), hush(1500), ...S(IS, '……だれも、いないから。', '港、まちがえたかと思った。'), sfx('wave'), hush(2000), sfx('wave'), hush(2200), ...S(KO, '……おそいよ。'), hush(2000), ...S(IS, 'ああ。'),
+  mv('ko', PX, IY - 2.1, 0.9), hush(1100), ko('_watasu', PX, IY - 2.1, 'down'), sfx('c15b_rustle'), hush(1500), ko('_nashi', PX, IY - 2.1, 'down'), is('_hata', IX, IY - 1, 'up'), ['bgm', C18B_TRACKS.call], ...cut('b_flag', 8000), pic(), sfx('c18a_cloth'), hush(1500), mv('ha', PX - 1.3, IY - 1.1, 1.1), hush(500), ha('_nomae', PX - 1.3, IY - 1.1, 'right'), is('_uwagi', IX, IY - 1, 'left'), sfx('c18a_cloth'), hush(1900), sfx('c15c_tap'), hush(900), ...S(HH, '冷めますよ。'), ...S(IS, '……はい。'),
+  ['look', 25.5, 46], sfx('wave'), mv('gm', 25.4, 45.8, 1), hush(2300), act('yu', 'c18x_yuge', 25.4, 45.9, 'down', { shadow: false }), hush(1500), ['face', 'w1', 'left'], hush(1300), ['face', 'w1', 'down'], ['face', 'w2', 'left'], hush(1300), ['face', 'w2', 'down'], hush(3000), ...mark(B.call), fadeOut, toTime('morning'), ...pierOut('is', 'ko', 'ha', 'gm', 'w1', 'w2', 'sp', 'no', 'yu'), ...WAIT.map((k) => ['hideNpc', k, false]), fadeIn, hush(3000), obj(),
 ];
 const callEvent = (x) => {
   const f = x.flag; if (!f(B.kuga) || f(B.call)) return [];
@@ -68,7 +68,7 @@ const kiteEvent = (x) => (x.flag(B.call) && !x.flag(K.flown) ? kiteScene() : [])
 
 // ───── 6 札を 付けない 物（札の 家）─────
 const [BDX, BDY] = [P.bed.x + 1, P.bed.y + 0.6], [HX, HY] = c(P.talk), [WX, WY] = [P.window.x + 0.5, P.window.y + 2], [SX, SY] = c(P.stand), INN = ['c18b_kuga_n', 'c18b_mebaru_n', 'c18b_haruka_k', 'c18b_peddler'];
-const inside = (p, dir, more) => [fadeOut, ['guestHide', false], ['teleport', W.kuga, ...p, dir], ...INN.map((k) => ['hideNpc', k]), ...more, fadeIn];
+const inside = (p, dir, more) => [fadeOut, ['guestHide', true], ['teleport', W.kuga, ...p, dir], ...INN.map((k) => ['hideNpc', k]), ...more, fadeIn];
 const windowScene = () => [
   ['bgm', null], ...inside([HX, HY + 1.6], 'up', [hk('', P.pillar.x + 0.5, P.pillar.y - 1.2, 'up'), act('hq', 'c18x_houki', P.pillar.x + 1.1, P.pillar.y - 1.1, 'down', { shadow: false }), sp(HX + 1.2, HY + 1.4, 'left'), no(HX - 0.4, HY + 2.6, 'up'), ['look', HX - 0.6, HY + 0.4]]), hush(1300), hk('', P.pillar.x + 0.5, P.pillar.y - 1.2, 'right'), ...S(HN, 'おかえ……。'), hush(900), sfx('c15b_rustle'), hush(900), ...S(HN, '……早かったじゃん。'),
   ...inside([P.beds.x + 0.5, P.beds.y + 1], 'up', [...gone('hq'), me('', P.mate.x - 1, P.mate.y + 0.2, 'left'), hk('', P.beds.x - 0.4, P.beds.y + 1.8, 'right'), sp(P.beds.x + 1.6, P.beds.y + 1.8, 'up'), no(P.beds.x - 0.6, P.beds.y + 0.4, 'right'), ['look', BDX, BDY + 1.2]]), hush(700), ...S(ME, 'あの、夜中に、急にです。', '『呼ばれた』って、起き上がって。\nそのまま、戸を開けて。', 'つえも、持たないで。'), ['look', BDX, BDY + 0.6], hush(2000), ['look', BDX, BDY + 1.6], ...S(KG, '骨は、まだ、つながってねえ。'),

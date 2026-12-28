@@ -14,8 +14,9 @@ import { fighters, hide } from './battle-c17-kit.js';
 import { IKARI_KIT, NOMI_KIT } from './battle-c18a.js';
 import { TSUNA_KIT, KOE_KIT } from './battle-c18b.js';
 
-const KITS = { ikari: IKARI_KIT, nomi: NOMI_KIT, tsuna: TSUNA_KIT, koe: KOE_KIT };
-const FX = Object.assign({}, ...Object.values(KITS).map((k) => k.fx));
+// 使う 時に 引く（ボスの ファイルと 読み合って いる ので、読む 順で 止まらない ように）
+const KITS = { get ikari() { return IKARI_KIT; }, get nomi() { return NOMI_KIT; }, get tsuna() { return TSUNA_KIT; }, get koe() { return KOE_KIT; } };
+let fx = null; const fxOf = () => (fx ||= Object.assign({}, ...Object.values(KITS).map((k) => k.fx)));
 export const c18State = (b) => b?.c18 || null;
 export const body18 = (b) => (b?.c18 ? b.get(b.c18.body) : null);
 export const live18 = (b) => !!b?.c18 && !b.c18.won && !!body18(b)?.alive;
@@ -59,7 +60,7 @@ export function c18TurnStart(b, c, ev, stuck) {
 
 // ───────────── 技の こうか（battle-c9b.js の c9bEffect から）─────────────
 export function c18Effect(b, c, a, eff, ev) {
-  const f = FX[eff.type];
+  const f = fxOf()[eff.type];
   if (!f) return false;
   f(b, c, ev, b.c18, conf(b), a);
   return true;

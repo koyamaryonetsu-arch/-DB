@@ -11,15 +11,17 @@ import { DP } from '../maps/c18a-spots.js';
 import { C18A_OBJ, objective18a } from './c18a-objective.js';
 import { S, N, SP, NO, CZ, OR, KP, SV, DK, GM, WS, AS, RB, K, A, mark, w, hush, sfx, act, mv, gone, call, obj, shout, toTime, NIGHT, DAY, NOW, pic, cloth18, sp, no, cz, or, dk, bd, fu, list } from './story-c18a-kit.js';
 import { fallScene, land18, inScripts18, IN18_STORY, IN18_TARGETS, IN18_TALK } from './story-c18a-in.js';
+import { screenOld, tellScreenOld } from '../screen-maps.js';
 import { sideScripts18, SIDE18_STORY, applySide18 } from './story-c18a-side.js';
 
 export const C18A_TITLE = { chapter: `第1章　${C18_CHAPTER_TITLE}`, act: `第1幕　${C18A_ACT_TITLE}` };
 export const c18aTitleSteps = () => [['chapter', '第6部', PART6_TITLE], ['chapter', C18A_TITLE.chapter, C18A_TITLE.act]];
 const M = MORN17D, HL = HILL17D, IRON = { x: 31.5, y: 45.5 }, STAR = { x: PORT.x + 15.5, y: PORT.y + 2 };
 const camp = (more, dir = 'up') => [['fade', 'out'], ['guestHide', false], ['teleport', M.map, M.stand.x + 0.5, M.stand.y + 0.5, dir], ...['c15a_orca', 'c15a_chizu', 'c17d_keeper'].map((k) => ['hideNpc', k]), ...more];
-const hill = (more, dir = 'up') => [['fade', 'out'], ['guestHide', false], ['teleport', HL.map, HL.stand.x + 0.5, HL.stand.y + 1.5, dir], ...['c18a_fuura_h', 'c18a_orca_h', 'c18a_buddy_h'].map((k) => ['hideNpc', k]), ...more];
+// 場面に スピカ・ノクトの 役者が いる 間は、ついて 来る スピカ・相棒を かくす（2人に ならない）。endStage で もどる
+const hill = (more, dir = 'up') => [['fade', 'out'], ['guestHide', true], ['teleport', HL.map, HL.stand.x + 0.5, HL.stand.y + 1.5, dir], ...['c18a_fuura_h', 'c18a_orca_h', 'c18a_buddy_h'].map((k) => ['hideNpc', k]), ...more];
 const lamp = () => [act('lamp18', 'c18x_glow', HL.at.x + 0.5, HL.at.y + 1.2, 'down', { shadow: false, live: 'light' }), sfx('sparkle')]; // ただいま号の 明かりが 少し 明るく なる
-const endStage = (...l) => [...gone(...l), ['look'], NOW, ['bgm', 'resume']];
+const endStage = (...l) => [...gone(...l), ['guestHide', false], ['look'], NOW, ['bgm', 'resume']];
 
 // ───── 0 鳥の いない 朝 ─────
 const nest = (id, art, x, y, dir = 'down') => act(id, `c18on:nest:${art}`, x, y, dir);
@@ -40,29 +42,30 @@ const morning = () => [
 ];
 
 // ───── 1 明かりに 来た 鳥 ─────
+const X = HL.stand.x + 0.5, Y = HL.stand.y + 1.5;
 const hello = () => [call((run) => S(SV, `おかえりなさい、${run.init.char.name}。`)), ...S(SV, '昨日の夜、名前の分からない方が\n明かりを、見に来ました。')];
 const LAND = { x: HL.stand.x + 4.4, y: HL.stand.y + 1.4 };
 const circle = (n, r) => Array.from({ length: 12 }, (_, i) => { const a = (n + i / 12) * Math.PI * 2; return [HL.stand.x + 0.5 + Math.cos(a) * r, HL.stand.y + 1 + Math.sin(a) * r * 0.55]; });
 const birdScene = () => [
-  ['bgm', null], ...hill([toTime('night'), NIGHT, ['hideNpc', 'c17d_feather'], ['look', HL.stand.x + 0.5, HL.stand.y]]), ['fade', 'in'], hush(1500), ...S(SP, 'この前の羽の人かな。'), ...S(NO, '人なのか、それは。'), hush(900),
+  ['bgm', null], ...hill([toTime('night'), NIGHT, ['hideNpc', 'c17d_feather'], sp(X - 2.9, Y + 0.6, 'up'), no(X - 2.1, Y - 0.7, 'up'), bd(X - 3.2, Y + 3.9, 'right', 'sleep'), ['look', HL.stand.x + 0.5, HL.stand.y]]), ['fade', 'in'], hush(1500), ...S(SP, 'この前の羽の人かな。'), ...S(NO, '人なのか、それは。'), hush(900),
   act('sh18', 'c18x_shadow', ...circle(0, 9)[0], 'left', { shadow: false }), sfx('c18a_gust'), ['move', 'sh18', [...circle(0, 8), ...circle(0, 6.4), ...circle(0, 5)], { speed: 9 }], hush(1500), fu('_land_nuno_ara', LAND.x + 1, LAND.y - 0.4, 'left', { lift: 5.4 }), ...gone('sh18'), hush(1300), ...S(SP, '……あ。'),
   ['choice', '', ['フウラ！　と呼ぶ', '風の笛を出す'], [
     [sfx('item'), ...N('「フウラ！」'), sfx('c18a_cloth'), hush(1100)],
     [...N('笛を、取り出した。'), ['face', 'fu', 'down'], sfx('c18a_cloth'), hush(1500)],
   ]],
-  mv('fu', LAND.x, LAND.y, 3, { lift: 0 }), sfx('hit'), fu('_nuno_ara', LAND.x, LAND.y), hush(400), mv('fu', LAND.x - 0.5, LAND.y + 0.3, 1.2), hush(300), mv('fu', LAND.x - 0.9, LAND.y + 0.2, 1), hush(700),
-  ...S(SP, 'フウラ…！　羽が。'), sp(HL.stand.x, HL.stand.y + 1, 'right'), mv('sp', LAND.x - 2.3, LAND.y + 0.4, 4), fu('_rest_nuno_ara', LAND.x - 0.9, LAND.y + 0.2), hush(1300), ...lamp(), hush(700), ...S(SV, '……フウラ、確認。', 'おかえりなさ……'),
+  mv('fu', LAND.x, LAND.y, 3, { lift: 0 }), sfx('hit'), bd(X - 3.2, Y + 3.9, 'right'), ['face', 'no', 'right'], fu('_nuno_ara', LAND.x, LAND.y), hush(400), mv('fu', LAND.x - 0.5, LAND.y + 0.3, 1.2), hush(300), mv('fu', LAND.x - 0.9, LAND.y + 0.2, 1), hush(700),
+  ...S(SP, 'フウラ…！　羽が。'), mv('sp', LAND.x - 2.6, LAND.y + 1, 4), fu('_rest_nuno_ara', LAND.x - 0.9, LAND.y + 0.2), hush(1300), ...lamp(), hush(700), ...S(SV, '……フウラ、確認。', 'おかえりなさ……'),
   fu('_neck_nuno_ara', LAND.x - 0.9, LAND.y + 0.2), hush(1900), fu('_east_nuno_ara', LAND.x - 0.9, LAND.y + 0.2, 'right'), hush(3000), ...S(SV, '……。', 'まだ、途中、ですか。'), hush(900), sfx('c18a_cloth'), fu('_leg_nuno_ara', LAND.x - 0.9, LAND.y + 0.2, 'right'), ['look', LAND.x - 0.6, LAND.y + 0.2], hush(2200), ...mark(K.bird),
 ];
 
 // ───── 2 ぬい目（オルカの 所は せりふ なし。間を けずらない）─────
 const seamScene = () => [
-  ...camp([...gone('sp', 'fu', 'lamp18'), NIGHT, fu('_rest_nuno_ara', 48.6, 42.4, 'left'), bd(50.2, 43.4, 'left', 'sleep'), sp(45.8, 41.8, 'left'), no(41.6, 41.6, 'right'), cz(46.4, 40.2, 'left'), ['look', 45, 41.4]]), ['fade', 'in'], hush(1500), sfx('c15b_rustle'),
+  ...camp([...gone('sp', 'no', 'fu', 'lamp18'), ['guestHide', true], NIGHT, fu('_rest_nuno_ara', 48.6, 42.4, 'left'), bd(50.2, 43.4, 'left', 'sleep'), sp(45.8, 41.8, 'left'), no(41.6, 41.6, 'right'), cz(46.4, 40.2, 'left'), ['look', 45, 41.4]]), ['fade', 'in'], hush(1500), sfx('c15b_rustle'),
   mv('sp', 47.2, 42.5, 1.6), ['face', 'sp', 'right'], hush(900), fu('_rest', 48.6, 42.4, 'left'), act('nu', 'c18x_nuno', 47, 42.1, 'down', { lift: 0.9, shadow: false }), hush(900), ['face', 'sp', 'left'], mv('sp', 45.6, 42.3, 1.8), act('nu', 'c18x_nuno', 45.3, 42.4, 'down', { lift: 0.8, shadow: false }), hush(500),
   ...S(CZ, '布、ですね。すごく厚い。'), ...S(NO, '帆だ。…古いな。'), pic('cut_seam'), hush(2200), ...S(SP, '見て。一針ごとに、少しもどってる。'), ...S(NO, 'ほどけないように、か。'), ...S(SP, 'うん。…何回も、何回も。'), pic(), hush(700),
   or('', 39, 44, 'right'), mv('or', 44, 43.4, 1.2), hush(900), or('_te', 44, 43.4, 'right'), hush(900), ...gone('nu'), or('_mochi', 44, 43.4, 'right'), sfx('c18a_cloth'), hush(1300), or('_nade', 44, 43.4, 'right'), hush(700),
   pic('cut_nade'), hush(12000), pic('cut_knot'), hush(3400), pic(), or('_musubi', 44, 43.4, 'right'), hush(2300), or('_nuno', 44, 43.4, 'right'), sfx('c18a_cloth'), hush(1500),
-  ...S(OR, '……いい布だ。'), act('nu', 'c18x_nuno', 45, 42.9, 'down', { lift: 0.7, shadow: false }), or('', 44, 43.4, 'left'), mv('or', 36, 45.4, 1.3), hush(500), ...gone('or'), hush(2000), ...S(NO, '……。'), ...S(CZ, 'あの。明日、カモメ港へ、行きませんか。\nほかの海の事が、分かるかもしれません。'), ...S(NO, '…そうだな。'), fu('_east', 48.6, 42.4, 'left'), ['look', 46.4, 42], hush(2600),
+  ...S(OR, '……いい布だ。'), hush(700), act('nu', 'c18x_nuno', 45, 42.9, 'down', { lift: 0.7, shadow: false }), or('', 44, 43.4, 'left'), mv('or', 36, 45.4, 1.3), hush(500), ...gone('or'), hush(2000), ...S(NO, '……。'), ...S(CZ, 'あの。明日、カモメ港へ、行きませんか。\nほかの海の事が、分かるかもしれません。'), ...S(NO, '…そうだな。'), fu('_east', 48.6, 42.4, 'left'), ['look', 46.4, 42], hush(2600),
   ['fade', 'out'], toTime('morning'), DAY, ...gone('nu', 'sp', 'no', 'cz'), fu('_rest', 48.6, 42.4, 'left'), act('mo', 'c18x_quilt', 48.7, 42.5, 'down', { lift: 0.75, shadow: false }), bd(50.2, 43.4, 'left', 'sleep'), ['fade', 'in'], hush(2600), ['fade', 'out'], ...mark(A.bird), ['hideNpc', 'c15a_orca', false], ['hideNpc', 'c15a_chizu', false], ['hideNpc', 'c17d_keeper', false], ...endStage('fu', 'bd', 'mo'), ['fade', 'in'], obj(),
 ];
 
@@ -93,29 +96,30 @@ const wallScene = () => [
 ];
 
 // ───── 5 行ってらっしゃい ─────
-const X = HL.stand.x + 0.5, Y = HL.stand.y + 1.5;
-const planScene = () => [
-  ['bgm', C18A_TRACKS.quiet], ...hill([toTime('night'), NIGHT, cz(X + 2.4, Y - 1.4, 'down'), no(X - 2.4, Y - 0.6, 'right'), sp(X - 2.2, Y + 0.9, 'right'), fu('_east', X + 5, Y - 1, 'right'), ['look', X + 0.6, Y - 1.6]]), ['fade', 'in'], hush(1300),
+// 切れ端が、呼ばれて もどる
+const clothBack = (n) => [...lamp(), hush(500), ...S(SV, `${n}。`), hush(3000), ...S(NO, '…だめか。'), ...lamp(), ...S(SV, `${n}。\n明かりは、ついています。`), hush(700), ['face', 'cz', 'down'], ['face', 'sp', 'right'], hush(3300), act('nu', 'c18x_nuno', X + 8, Y - 3, 'left', { lift: 2.4, shadow: false }), mv('nu', X + 0.9, Y - 1.35, 9, { lift: 0.95 }), sfx('c15c_tap'), ['face', 'no', 'down'], hush(2000), mv('nu', X + 0.6, Y - 1.2, 0.7, { lift: 0.55 }), ...S(NO, '……呼んだのは、おれじゃないぞ。'), ...S(SV, `おかえりなさい、${n}。`), hush(400), sfx('item'), hush(1300)];
+const NAMED = call((run) => clothBack(cloth18((f) => !!run.owner.char.flags[f])));
+const planScene = () => [ // 後で 見る 時は planLate
+  ['bgm', C18A_TRACKS.quiet], ...hill([toTime('night'), NIGHT, cz(X + 2.4, Y - 1.4, 'down'), no(X - 2.4, Y - 0.6, 'right'), sp(X - 2.2, Y + 0.9, 'right'), fu('_east', X + 5, Y - 1, 'right'), bd(X + 3.6, Y + 3.7, 'left'), ['look', X + 0.6, Y - 1.2]]), ['fade', 'in'], hush(1300),
   ...S(CZ, '入る道は、あります。\n出る道が、どうしても、引けません。'), hush(500), ...lamp(), hush(700), ...S(SV, '名前を、呼びます。'), ['face', 'cz', 'up'], ...S(CZ, 'え？'), ...S(SV, '毎晩、呼びます。\nみなさんが、帰るまで。'), ...S(NO, '…気持ちは、うれしいけどな。'), sfx('c15c_tap'), hush(900), ['face', 'cz', 'right'], ...S(CZ, '待ってください。\nフウラは、どうして、ここへ来たんですか。'), ...S(NO, '明かりが、見えたからだろ。'), ...S(CZ, 'あの晩、船は、呼んでました。\nいつもみたいに、みんなの名前を。'), ['face', 'no', 'up'], ['face', 'sp', 'up'], ['face', 'cz', 'up'], hush(1700), ['face', 'cz', 'down'], ...S(CZ, '…ためしても、いいですか。'),
   // 切れ端
   act('nu', 'c18x_nuno', X, Y - 1.2, 'down', { shadow: false }), hush(900), mv('nu', X + 1.5, Y - 1.2, 0.8, { keepDir: true }), mv('sp', X + 1.5, Y - 0.8, 4), sfx('c15c_tap'), hush(700), ...S(CZ, 'これを、かべの中に入れます。\nそれで、ここから、呼びます。'), ...S(NO, '布は、返事をしないぞ。'), ...S(CZ, '名前が、要りますね。'), ['unflag', K.shikaku], ['unflag', K.nigo],
   ['choiceFree', '', ['ハギレ', '四角', 'ノクト二号'], [S(CZ, 'ハギレ。…そのままですけど。'), [['flag', K.shikaku], ...S(NO, '半分、ちぎれてるぞ。')], [['flag', K.nigo], ...S(NO, '……ほかにも、あっただろ。')]], { def: 0, ms: 45000 }],
-  ['sync'], ...gone('nu'), pic('wall', { x: 0.62, dragon: [0.3, 0.46], cloth: [0.43, 0.46], dim: 0.6 }), hush(2400), pic('wall', { x: 0.62, dragon: [0.3, 0.46], cloth: [0.8, 0.42], dim: 0.6, ms: 2200 }), sfx('wind'), hush(2600), pic('wall', { x: 0.62, dragon: [0.3, 0.46], cloth: [1.2, 0.4], dim: 0.6, ms: 1600 }), hush(1300), pic(), sp(X - 1.4, Y - 0.6, 'right'), no(X + 0.9, Y - 1.4, 'up'), cz(X + 2.6, Y - 0.6, 'up'), hush(900),
-  call((run) => {
-    const n = cloth18((f) => !!run.owner.char.flags[f]);
-    return [...lamp(), hush(500), ...S(SV, `${n}。`), hush(3000), ...S(NO, '…だめか。'), ...lamp(), ...S(SV, `${n}。\n明かりは、ついています。`), hush(700), ['face', 'cz', 'down'], ['face', 'sp', 'right'], hush(3300), act('nu', 'c18x_nuno', X + 8, Y - 3, 'left', { lift: 2.4, shadow: false }), mv('nu', X + 0.9, Y - 1.35, 9, { lift: 0.95 }), sfx('c15c_tap'), ['face', 'no', 'down'], hush(2000), mv('nu', X + 0.6, Y - 1.2, 0.7, { lift: 0.55 }), ...S(NO, '……呼んだのは、おれじゃないぞ。'), ...S(SV, `おかえりなさい、${n}。`), hush(400), sfx('item'), hush(1300)];
-  }),
-  pic('cut_seam', { sand: 1 }), hush(2000), ...S(NO, '砂だ。…かわいてる。'), pic(), hush(600), ...S(CZ, '中に、陸があるんです。', '名前があって、待ってる人がいて、\n呼んでもらえたら…帰れます。', '……たぶん。'), ...S(NO, 'たぶん、か。'), ...S(CZ, '布では、できました。'), ...S(NO, '十分だ。'), ['fade', 'out'], ...mark(K.cloth), toTime('morning'), ...endStage('cz', 'no', 'sp', 'fu', 'nu', 'lamp18'), ['hideNpc', 'c18a_fuura_h', false], ['fade', 'in'], obj(),
+  ['sync'], ...gone('nu'), pic('wall', { x: 0.62, dragon: [0.3, 0.46], cloth: [0.43, 0.46], dim: 0.6 }), hush(2400), pic('wall', { x: 0.62, dragon: [0.3, 0.46], cloth: [0.8, 0.42], dim: 0.6, ms: 2200 }), sfx('wind'), hush(2600), pic('wall', { x: 0.62, dragon: [0.3, 0.46], cloth: [1.2, 0.4], dim: 0.6, ms: 1600 }), hush(1300), pic(), sp(X - 2.3, Y - 0.8, 'right'), no(X + 0.9, Y - 1.4, 'up'), cz(X + 2.6, Y - 0.6, 'up'), hush(900),
+  NAMED,
+  pic('cut_seam', { sand: 1 }), hush(2000), ...S(NO, '砂だ。…かわいてる。'), pic(), hush(600), ...S(CZ, '中に、陸があるんです。', '名前があって、待ってる人がいて、\n呼んでもらえたら…帰れます。', '……たぶん。'), ...S(NO, 'たぶん、か。'), ...S(CZ, '布では、できました。'), ...S(NO, '十分だ。'), ['fade', 'out'], ...mark(K.cloth), toTime('morning'), ...endStage('cz', 'no', 'sp', 'fu', 'nu', 'bd', 'lamp18'), ['hideNpc', 'c18a_fuura_h', false], ['fade', 'in'], obj(),
 ];
-const askOff = () => ['choice', '', ['出発する', '準備をしてから'], [[...offScene(), ...flyScene()], []]];
-const FX = X + 4.2, FY = Y - 0.6;
+// 物語の 持ち主が いない 間は、出発しない（見送りを 見ない まま 進まない）
+const withOwner = (steps) => ['if', (q, run) => !run || run.everyone.includes(run.owner), steps, [['call', (run) => { run.world.send(run.init, { t: 'toast', text: `${run.owner.char.name}が来たら、一緒に出発しよう` }); }]]];
+const askOff = () => withOwner([['choice', '', ['出発する', '準備をしてから'], [[...offScene(), ...flyScene()], []]]]);
+const FX = X + 3.7, FY = Y - 1; // 立つ 所: スマホの 縦（横 11マスほど）でも、みんなの 顔が 重ならずに 見える ように
 const offScene = () => [
-  ['bgm', null], ...hill([DAY, fu('', FX, FY, 'left'), act('kp', 'c17x_keeper', X - 4.4, Y - 0.2, 'right'), dk(X - 3, Y - 1.5, 'right'), cz(X + 1.8, Y - 2.4, 'down'), or('_sea', X - 3.4, Y + 2.2, 'left'), bd(X + 2, Y + 2.6, 'left'), ['look', X + 0.4, Y - 0.4]]), ['fade', 'in'], hush(1200), fu('_rest', FX, FY, 'left'), hush(1500),
+  ['bgm', null], ...hill([DAY, fu('', FX, FY, 'left'), act('kp', 'c17x_keeper', X - 4.4, Y - 0.3, 'right'), dk(X - 2.6, Y - 1.4, 'right'), cz(X + 1.1, Y - 1.9, 'down'), or('_sea', X - 3.6, Y + 2, 'left'), sp(X - 1.9, Y + 2.3, 'right'), no(X - 1.9, Y - 0.3, 'right'), bd(X + 3.4, Y + 3.8, 'left'), ['look', X + 0.3, Y + 0.2]]), ['fade', 'in'], hush(1200), fu('_rest', FX, FY, 'left'), hush(1500),
   ...S(CZ, '行ってらっしゃい。\n…紙のはしっこ、空けておきます。'), hush(1000), ...S(DK, '行ってらっしゃい！\nドコ、朝の太鼓、休まないから。'), hush(1000), ...S(KP, 'お帰りの時刻を、教えてください。'), ...S(NO, '分からない。'), ...S(KP, 'では、毎日、火にかけておきます。', '行ってらっしゃい。'), hush(1000),
-  mv('bd', X + 0.9, Y + 1.5, 1.5), bd(X + 0.9, Y + 1.5, 'left', 'sniff'), hush(1500), ...S(SP, '{buddy}…。'), hush(600), ['face', 'bd', 'up'], bd(X + 0.9, Y + 1.5, 'right'), hush(1500), ['face', 'bd', 'up'], hush(1200), ['face', 'bd', 'left'], hush(1500), sfx('c15b_rustle'), hush(700), mv('bd', X + 2.6, Y + 2, 1.1, { keepDir: true }), sfx('c15c_tap'), hush(2000),
-  ...lamp(), ...S(SV, 'この言葉は、初めて使います。'), hush(600), ...S(SV, '行って、らっしゃい。'), ['face', 'cz', 'left'], ['face', 'dk', 'down'], ['face', 'kp', 'down'], ['look', X - 1.6, Y + 0.8], hush(3000), or('', X - 3.4, Y + 2.2, 'right'), ...S(OR, '……ほれ。'), mv('or', X - 1.4, Y + 0.5, 1.4), or('_hari', X - 1.4, Y + 0.5, 'right'), hush(900), pic('cut_case'), hush(3000), ...S(OR, 'さびちゃ、いねえ。'), ...S(SP, 'わたしたち、帆は、ぬえないよ。'), ...S(OR, '……使うやつが、いるかもしれねえ。'), or('', X - 1.4, Y + 0.5, 'left'), pic(), hush(500), mv('or', X - 3.6, Y - 2, 1.5), or('_sitsea', X - 3.6, Y - 2, 'left'), ['look', X + 1.4, Y - 0.4], hush(1300),
-  shout('行ってきます！'), sfx('item'), ...N('「行ってきます！」'), ['bgm', C18A_TRACKS.wall], fu('_land', FX, FY, 'right'), sfx('c18a_gust'), hush(900), ['fade', 'out'], ['hideMe', true], act('fu', 'sky_bird', X + 1, Y, 'right'), ['look', X - 0.6, Y - 0.6], ['fade', 'in'], ['move', 'fu', [[X + 5, Y - 3], [X + 15, Y - 9]], { speed: 5, nowait: true }], hush(1500), or('_sit', X - 3.6, Y - 2, 'left'), hush(700), or('', X - 3.6, Y - 2, 'right'), hush(2600),
-  pic('wall', { x: 1.3, bird: [0.4, 0.4, 0.7] }), ...mark(A.off), ['hideMe', false], ...endStage('fu', 'kp', 'dk', 'cz', 'or', 'bd', 'lamp18'), obj(), hush(500), pic('wall', { x: 0.5, bird: [0.44, 0.4, 0.7], dragon: [0.16, 0.72, 0.6], ms: 3000 }), hush(3000), pic('white'), hush(700),
+  mv('bd', X + 2.1, Y + 3.2, 1.5), bd(X + 2.1, Y + 3.2, 'left', 'sniff'), hush(1500), ...S(SP, '{buddy}…。'), hush(600), ['face', 'bd', 'up'], bd(X + 2.1, Y + 3.2, 'right'), hush(1500), ['face', 'bd', 'up'], hush(1200), ['face', 'bd', 'left'], hush(1500), sfx('c15b_rustle'), hush(700), mv('bd', X + 3.4, Y + 3.7, 1.1, { keepDir: true }), sfx('c15c_tap'), hush(2000),
+  ...lamp(), ...S(SV, 'この言葉は、初めて使います。'), hush(600), ...S(SV, '行って、らっしゃい。'), ['face', 'cz', 'left'], ['face', 'dk', 'down'], ['face', 'kp', 'down'], ['look', X - 1.6, Y + 0.8], hush(3000), or('', X - 3.6, Y + 2, 'right'), ...S(OR, '……ほれ。'), mv('or', X - 3, Y + 0.8, 1.4), or('_hari', X - 3, Y + 0.8, 'right'), hush(900), pic('cut_case'), hush(3000), ...S(OR, 'さびちゃ、いねえ。'), ...S(SP, 'わたしたち、帆は、ぬえないよ。'), ...S(OR, '……使うやつが、いるかもしれねえ。'), or('', X - 3, Y + 0.8, 'left'), pic(), hush(500), mv('or', X - 3.3, Y + 2.1, 1.5), or('_sitsea', X - 3.3, Y + 2.1, 'left'), ['look', X + 1.4, Y - 0.4], hush(1300),
+  shout('行ってきます！'), sfx('item'), ...N('「行ってきます！」'), ['bgm', C18A_TRACKS.wall], fu('_land', FX, FY, 'right'), sfx('c18a_gust'), hush(900), ['fade', 'out'], ['hideMe', true], ...gone('sp', 'no'), act('fu', 'sky_bird', X + 1, Y, 'right'), ['look', X - 0.6, Y - 0.6], ['fade', 'in'], ['move', 'fu', [[X + 5, Y - 3], [X + 15, Y - 9]], { speed: 5, nowait: true }], hush(1500), or('_sit', X - 3.3, Y + 2.1, 'left'), hush(700), or('', X - 3.3, Y + 2.1, 'right'), hush(2600),
+  pic('wall', { x: 1.3, bird: [0.4, 0.4, 0.7] }), ...mark(A.off), ['hideMe', false], ...endStage('fu', 'kp', 'dk', 'cz', 'or', 'sp', 'no', 'bd', 'lamp18').filter((q) => q[0] !== 'bgm'), obj(), hush(500), pic('wall', { x: 0.5, bird: [0.44, 0.4, 0.7], dragon: [0.16, 0.72, 0.6], ms: 3000 }), hush(3000), pic('white'), hush(700),
 ];
 // 6 飛ぶ（world/fuura-fly.js）→ 飛び終えたら 印 → 場面 7。印の あとで 切れた 人は、飛び直さない
 const flyScene = () => [['fuuraFly', C18A_FLY], ...mark(K.flown), ...fallScene()];
@@ -134,19 +138,30 @@ const fuuraHill = (x) => {
   if (f(K.flown)) return [['choice', '', ['嵐の内へ行く', '準備をしてから'], [fallScene(), []]]];
   return f(A.off) ? [['choice', '', ['嵐のかべへ飛ぶ', '準備をしてから'], [flyScene(), []]]] : [askOff()];
 };
+// 今 始まる 新しい 場面の 名前（画面の 版・後で 見る 場面を 決める。fn.sceneOf）。前からの 用事だけの 時は null
+const campNow = (x) => (x.flag(A.start) ? 'c18a_bird_event' : null), hillNow = (x) => (x.flag(A.bird) ? 'c18a_plan_event' : 'c18a_bird_event');
+const shipScene = (x) => { const f = x.flag; return f(A.start) && !f(A.bird) ? 'c18a_bird_event' : f(A.wall) && !f(K.cloth) ? 'c18a_plan_event' : f(K.cloth) && !f(A.off) ? 'c18a_fuura_hill' : null; };
+const altarNow = (x) => { const f = x.flag; return f(A.bird) && !f(A.port) ? 'c18a_altar_event' : f(A.port) && !f(A.wall) ? 'c18a_wall_event' : null; };
+// 画面の 版が 古い 人が 話した 時: 新しい 場面は 始めず、知らせて、前からの 用事だけ
+const oldScreen = (x) => screenOld(x.here?.s, 'c18a'), tellOld = ['call', (run) => tellScreenOld(run.world, run.init)];
+const fresh = (now) => (x) => (oldScreen(x) ? null : now(x));
+// 見ないで 終わった 時に、後で 見る 形（world/owner-sees.js）。切れ端の 名前は、もう 決めた 物で
+const planLate = (x) => planScene().flatMap((st) => (st[0] === 'choiceFree' ? S(CZ, `${cloth18(x.flag)}。`) : st[0] === 'call' && st === NAMED ? clothBack(cloth18(x.flag)) : [st]));
+const LATE18 = { bird: () => [...birdScene(), ...seamScene()], altar: (x) => [...altarScene(), ...(x.c.flags[A.wall] ? wallScene() : [])], wall: wallScene, plan: planLate };
 // ただいま号（丘）: 前からの 用事（甲板へ 上がる）は そのまま
 const shipWrap = (prev) => (x) => {
-  const f = x.flag;
+  const f = x.flag; if (shipScene(x) && oldScreen(x)) return [tellOld, ...list(prev, x)];
   if (f(A.start) && !f(A.bird)) { if (x.night || f(K.bird)) return birdSteps(x); return [...hello(), ['choice', '', ['夜まで待つ', 'まだ歩く'], [birdSteps(x), []]]]; }
   if (f(A.wall) && !f(K.cloth)) return [...planScene(), askOff()];
   if (f(K.cloth) && !f(A.off)) return [askOff()];
   const l = list(prev, x); return f(A.through) && l.length ? [...S(SV, 'おかえりなさい、{name}。\n…また、行かれますか。'), ...l.filter((q) => q[0] !== 'call')] : l;
 };
-const altarWrap = (prev) => (x) => (x.flag(A.bird) && !x.flag(A.port) ? [...altarScene(), goEast()] : x.flag(A.port) && !x.flag(A.wall) ? [goEast()] : list(prev, x));
+const altarWrap = (prev) => (x) => (altarNow(x) && oldScreen(x) ? [tellOld, ...list(prev, x)] : x.flag(A.bird) && !x.flag(A.port) ? [...altarScene(), goEast()] : x.flag(A.port) && !x.flag(A.wall) ? [goEast()] : list(prev, x));
 export function c18aScripts(open) {
   const on = (f) => (x) => (open ? f(x) : []);
   return {
-    c18a_start_event: on(campEvent), c18a_hill_event: on(hillEvent), c18a_port_event: on((x) => (x.flag(A.bird) && !x.flag(K.pier) && !x.flag(A.port) ? pierScene() : [])), c18a_fuura_hill: on(fuuraHill),
+    c18a_start_event: Object.assign(on(campEvent), { sceneOf: campNow, late: morning }), c18a_hill_event: Object.assign(on(hillEvent), { sceneOf: hillNow }),
+    ...Object.fromEntries(Object.entries(LATE18).map(([k, late]) => [`c18a_${k}_event`, Object.assign(() => [], { late })])), c18a_port_event: on((x) => (x.flag(A.bird) && !x.flag(K.pier) && !x.flag(A.port) ? pierScene() : [])), c18a_fuura_hill: on(fuuraHill),
     ...inScripts18(on), ...sideScripts18(on),
   };
 }
@@ -169,7 +184,7 @@ export function applyCh18a(SCRIPTS, STORY_SCRIPTS, { open = false } = {}) {
   for (const id of CH18A_STORY_SCRIPTS) { STORY_SCRIPTS.add(id); SCRIPTS[id].split = true; } // split … 家族が 分かれて 同時に 進めて よい
   if (!open) return;
   const over = (id, f) => { const prev = SCRIPTS[id]; if (!prev) return; const g = f(prev); for (const k of ['split', 'storyIf', 'sameMap', 'needOwner']) if (prev[k]) g[k] = prev[k]; SCRIPTS[id] = g; };
-  over('c17d_ship', shipWrap); over('wind_altar', altarWrap);
+  over('c17d_ship', (p) => Object.assign(shipWrap(p), { sceneOf: fresh(shipScene) })); over('wind_altar', (p) => Object.assign(altarWrap(p), { sceneOf: fresh(altarNow) }));
   over('c17d_home_event', (prev) => (x) => { const l = list(prev, x); return l.length ? [...l, ['call', (run) => { rest.set(run.owner.char, run.world.now() + REST_MS); }]] : l; });
   applySide18(SCRIPTS);
 }

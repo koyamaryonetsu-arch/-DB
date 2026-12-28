@@ -17,6 +17,9 @@ import { worn } from './worn.js';
 
 export const LOOK_SLOTS = ['weapon', 'armor', 'shield', 'head'];
 export const LOOK_NONE = 'none';
+// 体に 着けて 見える アクセサリー（絵は client/render/hero-fine-acc.js）。ほかの アクセサリーは 今までどおり 絵に 出ない
+export const SHOWN_ACC = new Set(['c18bf_obi', 'c18bf_megane', 'c18bf_kanzashi']);
+export const accKey = (id) => (SHOWN_ACC.has(id) ? `,${id}` : ''); // 装備の もじれつの 5つめ（ある 時だけ）
 
 // その 部位の 見た目として 使える 品物か
 function lookItemOk(slot, id) {
@@ -38,11 +41,11 @@ export function shownEquip(c) {
   return out;
 }
 
-// 見せる 装備を 1つの もじれつに（'ぶき,よろい,たて,あたま'。いちの じょうほう・戦いの 顔で つかう）
+// 見せる 装備を 1つの もじれつに（'ぶき,よろい,たて,あたま'。体に 見える アクセサリーは 5つめ。いちの じょうほう・戦いの 顔で つかう）
 export function shownEquipKey(c) {
   const e = shownEquip(c);
   if (!e) return '';
-  return [e.weapon || '', e.armor || '', e.shield || '', e.head || ''].join(',');
+  return [e.weapon || '', e.armor || '', e.shield || '', e.head || ''].join(',') + accKey(e.acc);
 }
 
 // 持っている その 部位の 物（もとの 品物の ID。かさならない。ふくろの じゅん → 装備している 人の じゅん）

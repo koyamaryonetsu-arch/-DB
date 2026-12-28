@@ -352,7 +352,7 @@ r88_cn_apron apron #8c5c3c #40281a #ffffff ap=#3c7c5c
 r88_sm_fuku sailor #f8f8fe #2c4c9c #ffffff
 r88_hg_apron apron #f0f0f4 #6c5c54 #ffffff ap=#d8d8e4
 c14d_t_apron apron #fff4e4 #6c5040 #ffffff ap=#f0a03a g=#e8506a
-c18bf_maekake apron #6c7c84 #34404c #ffffff ap=#e8dcc0 g=#a84838
+c18bf_maekake apron #7c8c94 #3c4854 #ffffff ap=#5c6c5c g=#c8503c fuda=1
 r88_hg_suit suit #f4f4f8 #b8bccc #ffffff t=silver tie=#6c3c84
 r88_fz_mantle trav #6c3c70 #2c2c54 #ffffff t=gold g=#ff9ac0 e=leaf cape=#a83878 in=#4c2c5c hem=scallop capelet=1
 r88_mr_cape tunic #3c6cb4 #1f3868 #ffffff t=gold cape=#ffd84a in=#e8a03c hem=scallop

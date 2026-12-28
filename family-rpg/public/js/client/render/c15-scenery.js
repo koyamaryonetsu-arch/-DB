@@ -458,7 +458,7 @@ export class Scene3D {
       if (!laidOn(f, p)) continue;
       const cs = printCanvas(p), w = cs[0].width / (cs[0].pr || PR), h = cs[0].height / (cs[0].pr || PR), tx = cs.map((c) => this.texOf(c)), g = new THREE.BufferGeometry(), x = p.x + 0.5 - w / 2, z = p.y + 0.5 - h / 2, up = p.up || 0.015; // up … 台の 上に かさねる 絵（第2幕の 船べり）
       g.setAttribute('position', new THREE.Float32BufferAttribute([x, up, z, x, up, z + h, x + w, up, z + h, x + w, up, z], 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute([0, 1, 0, 0, 1, 0, 1, 1], 2)); g.setIndex([0, 1, 2, 0, 2, 3]);
-      const mat = new THREE.MeshBasicMaterial({ map: tx[0], transparent: true, depthWrite: false }), me = new THREE.Mesh(g, mat); me.renderOrder = 1; group.add(me); materials.push(mat); this.prints.push({ mat, tx, live: cs[0].live });
+      const mat = new THREE.MeshBasicMaterial({ map: tx[0], transparent: true, depthWrite: false }), me = new THREE.Mesh(g, mat); me.renderOrder = 1 + (m.flip18 ? this.prints.length * 1e-3 : 0); group.add(me); /* 第6部: ならべた 順に 重ねる（まかせると 奥の 絵から かかれ、谷の 大きな 絵が 船の 腹を かくす） */ materials.push(mat); this.prints.push({ mat, tx, live: cs[0].live });
     }
     if (!S?.list?.length) return;
     const A = S.set || sceneSet(); A.start();

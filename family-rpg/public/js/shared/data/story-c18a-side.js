@@ -2,9 +2,9 @@
 //   印だけ（持ち物は ふえない。見た目の 品 2つは 1人 1回）。前からの 用事が ある 人は、一言の あとに そのまま つづける
 import { gift16 } from './story-c16b.js';
 import { C18A_GIFT } from '../maps/c18a-names.js';
-import { S, N, SP, NO, CZ, OR, KP, DK, GM, K, A, hush, sfx, pic, next, list, w } from './story-c18a-kit.js';
+import { S, N, SP, NO, CZ, OR, KP, DK, GM, K, A, hush, sfx, pic, next, nextStay, list, w } from './story-c18a-kit.js';
 
-const TO = '灯台守のトーマじい', MA = '船長マリナ', PI = 'ピピ', HA = '旗を持った子', SO = '長ソラネ';
+const TO = '灯台守のトーマじい', MA = '船長マリナ', PI = 'ピピ', HA = '旗を持った子', HH = '旗を持った子の母', SO = '長ソラネ';
 const flag = (f) => [['flag', f]];
 
 // ───── 持ち主の いる ぼうし ─────
@@ -35,9 +35,12 @@ const kiteBack = () => [...S(PI, 'あった！　…ほんとに、行ったん�
 const blue = (x) => [...N('帆が、まだ新しい。青い帆だ。\n足跡が、奥へ続いている。四人分。'), ...(x.flag(K.blue) ? [] : flag(K.blue))];
 const hata = (x) => {
   if (x.flag(K.told)) return S(HA, '……昼は、おれの番だから。');
-  if (x.flag(K.blue)) return [...S(SP, '青い帆の船、見たよ。だれも乗ってなかった。'), hush(1500), ...S(NO, '足跡があった。四人分だ。\n…自分の足で、歩いて行ってる。'), ...S(HA, '父ちゃんの船、四人乗りだ。'), hush(1000), ...S(HA, '……昼は、おれの番だから。'), ...flag(K.told)];
+  if (x.flag(K.blue)) return [...S(SP, '青い帆の船、見たよ。だれも乗ってなかった。'), hush(1500), ...S(NO, '足跡があった。四人分だ。\n…自分の足で、歩いて行ってる。'), ...S(HA, '父ちゃんの船、四人乗りだ。'), hush(1000), ...S(HA, '……昼は、おれの番だから。'), ...(x.night ? [['fade', 'out'], ...flag(K.told), hush(600), ['fade', 'in']] : flag(K.told))]; // 夜は、話した 後で 家へ 帰る
   return next(x, 'hata', [S(HA, '父ちゃんの船、帆が青いんだ。\n遠くからでも、分かるんだぞ。'), S(HA, '見張りは、交代だ。\n昼がおれで、夜が母ちゃん。')]);
 };
+
+// 夜の 番（旗を 持った 子の 母。maps/c18a-people.js の @night）
+const haha = (x) => nextStay(x, 'haha', [S(HH, '昼は、あの子。\n夜は、わたしです。'), S(HH, '振り方は、あの子に\n教わりました。'), S(HH, '暗い海にも、\n音は、届きますから。')]);
 
 // ───── 調べられる 物 ─────
 const NOTE = {
@@ -53,7 +56,7 @@ const LOG = [N('「一日目。船は無事。\n上下が、逆さなだけだ�
 export const sideScripts18 = (on) => ({
   ...Object.fromEntries(Object.entries(NOTE).map(([k, l]) => [`c18a_x_${k}`, on(() => N(...l))])),
   ...Object.fromEntries([1, 2, 3].map((i) => [`c18a_x_hat${i}`, on(pick(i))])), ...Object.fromEntries([1, 2, 3, 4, 5, 6, 7].map((i) => [`c18a_x_door${i}`, on(door(i))])),
-  c18a_x_vane: on(vane), c18a_x_kites: on(kites), c18a_x_blue: on(blue), c18a_hata: on(hata), c18a_x_log: on((x) => next(x, 'log', LOG)),
+  c18a_x_vane: on(vane), c18a_x_kites: on(kites), c18a_x_blue: on(blue), c18a_hata: on(hata), c18a_haha: on(haha), c18a_x_log: on((x) => next(x, 'log', LOG)),
   c18a_x_tools: on((x) => N(`かんなの刃が、よく磨いてある。\n${x.flag(A.off) ? 'すき間が、二つになっている。' : 'いつも一つ、すき間が空いている。'}`)),
   c18a_x_umbrella: on((x) => next(x, 'kasa', [N('風で裏返ったかさが、花のように\n開いている。'), [...N('荷札が、結んである。きれいな字だ。', '「かさ。骨一本折れ。直せる。\n持ち主、左利き」'), ...S(NO, '…札は、当分、見たくないな。'), ...S(SP, 'これは、番号じゃないよ。')]])),
   c18a_x_fuura: on((x) => next(x, 'fu', [N('上に、フウラがいる。\n外を向いて、座っている。'), N('顔だけ、こちらへ向けた。\n…また、外を見る。')])),

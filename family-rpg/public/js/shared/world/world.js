@@ -5,7 +5,7 @@
 import { dishMessage } from './dish.js'; // 第147回: わが家の一品
 // 第150回: 名前をつける（家族が つけた 場所の 名前・相棒の 名前。world/land.js）と、第5部の 相棒・首長の 足（world/c15a-steps.js）
 import { loadLand, landOf, landMsg, mergeLandInto } from './land.js';
-import { screenOld, tellScreenOld, SCREEN_OLD_TEXT } from '../screen-maps.js';
+import { screenOld, tellScreenOld, SCREEN_OLD_TEXT, SCREEN_ACTS } from '../screen-maps.js';
 import { fillLand } from '../land-names.js';
 import { buddyAt, buddyNear, tickC15a } from './c15a-steps.js';
 import { vehicleSnap } from './vehicles.js';
@@ -54,6 +54,7 @@ import './mystery-escape.js';
 import './mystery-case.js';
 import { onRace, tickRace } from './race.js'; // その 3つ目（レース）
 import { onTennis, tickTennis } from './tennis.js'; // その 4つ目（テニス）
+import { onFuuraFly, tickFuuraFly } from './fuura-fly.js'; // フウラと飛ぶ（第6部）
 import './qv-scenes-c15b.js'; // 第151回: 首長の 群れ・背中の 上の 1日
 import { tickC15b } from './c15b-steps.js'; // 第151回: かき分けた 草の 道
 import { tickC16 } from './c16-steps.js'; // 第158回: 湯だまりの 中に 立って いる 人を 岸へ
@@ -477,6 +478,7 @@ export class GameWorld {
       case 'rc': return onRace(this, s, msg);
       case 'my': return onMy(this, s, msg);
       case 'tn': return onTennis(this, s, msg);
+      case 'ff': return onFuuraFly(this, s, msg);
       case 'fdKit': return onFdKit(this, s, msg);
       case 'fdSeen': return rewardsSeen(this, s, msg);
       case 'touch': return this.onTouch(s, msg);
@@ -536,9 +538,10 @@ export class GameWorld {
     if (s.conn) s.conn.fdSide = msg.side === 1; // その 2つ目（横から見る 冒険）も 知って いる 画面
     if (s.conn) s.conn.sideLv = Number(msg.sideLv) || 3; // 横から見る 冒険の、★いくつまで 知って いる 画面か
     if (s.conn) s.conn.fdRace = msg.race === 1; // その 3つ目（レース）も
-    if (s.conn) s.conn.c18b = msg.c18b === 1; // 第6部 第1章 第2幕を 知って いる 画面（章の 番号は 第1幕と 同じ）
+    if (s.conn) for (const k of SCREEN_ACTS) s.conn[k] = msg[k] === 1; // 第6部の 第2幕から（章の 番号は どの 幕も 同じ）
     if (s.conn) s.conn.fdMy = msg.my === 1; // 謎解きの扉を 知って いる 画面
     if (s.conn) s.conn.fdTennis = msg.tennis === 2; // その 4つ目（テニス）も（2 … 作り直した 後の 計算。1 の 画面は 読みこみ直す まで 入れない）
+    if (s.conn) s.conn.fly = Number(msg.fly) || 0; // 「フウラと飛ぶ」を 知って いる 画面
     if (s.conn) s.conn.fdz = Number(msg.fdz) || 0; // 家族ダンジョンの ごほうびの 窓（client/fd-prize.js）
     if (s.conn) s.conn.fdKit = msg.kit === 1; // 出発の 前の「職業と装備」の 窓（client/fd-kit.js）
     if (s.conn) s.conn.calm = msg.calm === 1; // 窓が 開いて いない 時を 教えて くれる 画面（client/calm.js）
@@ -1601,6 +1604,7 @@ export class GameWorld {
     tickFa(this, dt);
     tickRace(this, dt);
     tickTennis(this, dt);
+    tickFuuraFly(this, dt);
     sceneTick(this, byMap, dt);
     pruneTreasureStates(this, byMap);
     pruneSecretStates(this, byMap);

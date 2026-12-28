@@ -1,5 +1,6 @@
 // テニスの サーバー: 試合の 1こま（しかけ・落とした・サーブ・点）
 import { COURTS, GOAL, LIMIT_MS, TIMING, ENV_MS, ENV_GAP, ENV_WARN } from '../data/tennis.js';
+import { lateOf } from '../tennis-ball.js';
 import { shotOf } from '../tennis-shot.js';
 import { rnd, auto, fill, onCourt, place, serve } from './tennis-util.js';
 import { brain } from './tennis-cpu.js';
@@ -13,7 +14,7 @@ export function step(world, st, now) {
   if (G.over) { return now > G.over; }
   if (!G.boss && COURTS[G.star - 1].vs.env.length) envStep(world, st, now);
   for (const k of [0, 1]) for (const i of G.on[k]) { const p = st.ps.get(i); if (p && auto(p, now)) brain(world, st, p, now); }
-  for (const b of [...G.balls]) { if (!G.balls.includes(b)) continue; if (b.fly) { if (now >= b.t1) land(world, st, b, now); } else if (b.kind === 'toss') { if (now > b.t1 + (auto(st.ps.get(b.by) || {}, now) ? 260 : 420)) soft(world, st, b, now); } else if (now > b.t1 + TIMING.late + (G.on[b.side].some((i) => !auto(st.ps.get(i), now)) ? GRACE : 0)) lost(world, st, b, now); if (G.over) return false; }
+  for (const b of [...G.balls]) { if (!G.balls.includes(b)) continue; if (b.fly) { if (now >= b.t1) land(world, st, b, now); } else if (b.kind === 'toss') { if (now > b.t1 + (auto(st.ps.get(b.by) || {}, now) ? 260 : 650)) soft(world, st, b, now); } else if (now > b.t1 + lateOf(b) + (G.on[b.side].some((i) => !auto(st.ps.get(i), now)) ? GRACE : 0)) lost(world, st, b, now); if (G.over) return false; }
   if (G.sv && now >= G.sv.auto && !G.balls.some((b) => b.kind === 'toss')) toss(world, st, st.ps.get(G.sv.i), now); // 待ちすぎ
   if (G.boss) bossStep(world, st, now); else if (G.serveAt && now >= G.serveAt) { G.serveAt = 0; serve(st, G.srv, G.score[0] + G.score[1] >> 1, now); } return false;
 }

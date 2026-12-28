@@ -31,8 +31,8 @@ export function startYama(world, s) {
   const W = { world, id, until: world.now() + YAMA.ms, kills: 0, ph: 'go', n: 0, t: 0, seen: world.now(), tell: ['夜の山番が、始まった！', 2600] }; LIVE.set(id, W);
   const n = peopleOf(W).length; W.need = YAMA.need[Math.min(YAMA.need.length, Math.max(1, n)) - 1]; return true;
 }
-const clear = (W) => { const ms = mapState(W.world, MAP); for (const m of herds(W)) if (!fightOf(W, m)) ms.symbols.delete(m.id); };
-export function quitYama(world, s) { const W = watching18(world, s); if (!W) return false; W.ph = 'end'; clear(W); LIVE.delete(W.id); return true; } // 話の 中で 抜けた（文は 台本の 方）
+const clear = (W, all = false) => { const ms = mapState(W.world, MAP); for (const m of herds(W)) if (!m.busy || (all && !fightOf(W, m))) ms.symbols.delete(m.id); }; // 戦って いる 群れは のこす
+export function quitYama(world, s) { const W = watching18(world, s); if (!W) return false; W.ph = 'end'; clear(W, true); LIVE.delete(W.id); return true; } // 話の 中で 抜けた（文は 台本の 方）
 function finish(W, how) { if (W.ph === 'end') return; clear(W); W.ph = 'end'; W.how = how; W.endAt = W.world.now(); W.told = false; for (const s of peopleOf(W)) if (!s.battleId) s.invuln = Math.max(s.invuln || 0, 4000); }
 
 // 群れを 1つ 出す（だれかから 歩いて 行ける、少し はなれた 所）
@@ -40,7 +40,7 @@ function addHerd(W, people) {
   const { world } = W, map = MAPS[MAP], ps = people.filter((p) => !p.away); if (!ps.length) return false;
   const from = world.rng.pick(ps), all = nushiReach(map, from, YAMA.reach).filter(([x, y]) => map.zoneAt(x, y) === YAMA_TABLE && ps.every((p) => Math.hypot(p.x - x - 0.5, p.y - y - 0.5) >= YAMA.from)); if (!all.length) return false;
   const open = all.filter(([x, y]) => herds(W).every((m) => Math.hypot(m.x - x, m.y - y) > 6)), [x, y] = world.rng.pick(open.length ? open : all);
-  const group = [...rollGroup(world.rng, YAMA_TABLE), ...rollGroup(world.rng, YAMA_TABLE)].slice(0, YAMA_MAX), M = MONSTERS[group[0]], id = `${key(W)}${++W.n}`;
+  const group = rollGroup(world.rng, YAMA_TABLE).slice(0, YAMA_MAX), M = MONSTERS[group[0]], id = `${key(W)}${++W.n}`;
   mapState(world, MAP).symbols.set(id, { id, sp: group[0], group, table: YAMA_TABLE, zone: YAMA_TABLE, x: x + 0.5, y: y + 0.5, hx: x + 0.5, hy: y + 0.5, dir: 'down', vx: 0, vy: 0, t: 0, state: 'wander', busy: false, stun: 0, speed: 1.6 + Math.min(1, (M.agi || 10) / 50), aggro: true, level: M.lv, qvc: YAMA.glow, ym: W, only: (p) => watching18(world, p) === W });
   return true;
 }
@@ -65,9 +65,9 @@ export function tickYama18(world, dt) {
   for (const W of LIVE.values()) {
     if (W.world !== world) continue; const now = world.now(), people = peopleOf(W), leader = [...world.sessions.values()].some((s) => s.char?.id === W.id && s.inWorld);
     if (people.some((s) => !s.away)) W.seen = now;
-    if (!leader || now - W.seen > YAMA.gone || (W.ph === 'end' && now - W.endAt > 90000)) { W.ph = 'end'; clear(W); LIVE.delete(W.id); continue; }
+    if (!leader || now - W.seen > YAMA.gone || (W.ph === 'end' && now - W.endAt > 90000)) { W.ph = 'end'; clear(W, true); LIVE.delete(W.id); continue; }
     if (W.ph === 'end') continue;
-    for (const m of herds(W)) if (m.busy && !fightOf(W, m)) { m.busy = false; m.stun = 3000; m.ymB = null; } // 戦いが 途中で なくなった（みんな 切れた）
+    for (const m of herds(W)) if (!m.busy || fightOf(W, m)) m.ymOff = 0; else if ((m.ymOff = (m.ymOff || 0) + 1) > 3) { m.busy = false; m.stun = 3000; m.ymB = null; } // 戦いが 途中で なくなった（みんな 切れた）。けっか（ended）は 同じ 時の 少し 後に 届くので、すこし 待つ
     if (W.ph === 'go' && now >= W.until) { W.ph = 'last'; clear(W); }
     if (W.ph === 'last') { if (!herds(W).length) finish(W, W.kills >= W.need ? 'good' : 'near'); continue; } // 戦って いる 群れは、終わるまで 待って 数える
     if ((W.t -= dt) > 0) continue; W.t = 1000;

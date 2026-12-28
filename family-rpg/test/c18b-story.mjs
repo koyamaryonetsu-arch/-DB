@@ -1,4 +1,4 @@
-// 第6部 第1章 第2幕を 幕を 開けた 形で 通す（node --import ./test/c18b-open-hook.mjs test/c18b-story.mjs one|two|late|cuts|cut|lose|auto|sees|side|errand|night|old|after。test/c18b-story.test.js から べつの node で）※ ネタバレ注意
+// 第6部 第1章 第2幕を 幕を 開けた 形で 通す（node --import ./test/c18b-open-hook.mjs test/c18b-story.mjs one|two|late|cuts|cut|lose|auto|sees|side|errand|night|old|acts|after。test/c18b-story.test.js から べつの node で）※ ネタバレ注意
 //   しかけ（つり合い・落ちる 荷・坂・布・山番）は c18b-play-run.mjs
 import assert from 'node:assert/strict';
 import { person, YES as YES0 } from './c18a-play.mjs';
@@ -20,7 +20,7 @@ import { CALLS18B, LATER18B } from '../public/js/shared/data/c18b-sees.js';
 import { runScript } from '../public/js/shared/world/scripts.js';
 import { lateFlag } from '../public/js/shared/world/owner-sees.js';
 import { isNightFor } from '../public/js/shared/world/clock.js';
-import { screenOld } from '../public/js/shared/screen-maps.js';
+import { screenOld, knownActs, SCREEN_ACTS } from '../public/js/shared/screen-maps.js';
 
 const print = (o) => console.log(JSON.stringify({ ok: true, ...o })), others = (l) => l.slice(1), YES = [...YES0, ['ついて行く', 0], ['夕方まで待つ', 0], ['丘へ行く', 0], ['下りる', 0]];
 const steps = (b, from = 0) => b.msgs.slice(from).filter((m) => m.t === 'script').flatMap((m) => m.steps), saw = (b, txt, from) => steps(b, from).some((q) => ['say', 'voice18'].includes(q[0]) && (String(q[2]).includes(txt) || String(q[1]).includes(txt)));
@@ -38,7 +38,7 @@ export const NEXT = [
   [K.basket, async (l) => { await all(l, W.r1, 21, 29); await on(l, 21, 27); }],
   [K.drop, async (l) => { await all(l, W.r1, 21, 29); await on(l, 26, 26); }],
   [K.wash, async (l) => { await all(l, W.r2, 9, 35); await on(l, 9, 33); }],
-  [B.rope, async (l, o) => { await all(l, W.r3, 10, 20); await on(l, 10, 17, o); }],
+  [B.rope, async (l, o) => { await all(l, W.r3, 12, 15); await on(l, 12, 17, o); }],
   [B.kuga, async (l) => { await all(l, W.r3, 17, 8); await on(l, 17, 5); }],
   [B.call, (l) => talk(l, 'sea', 'c18b_hata_n', 23, 42)],
   [K.flown, (l) => talk(l, 'sea', 'c18b_isaki_p', 23, 42)],
@@ -48,18 +48,26 @@ export const NEXT = [
   [K.shelf, async (l) => { await all(l, W.shelf, 11, 14); await on(l, 11, 13); }],
   [B.act2, async (l) => { await all(l, W.shelf, 4, 14); await examine(l[0], 3, 14, { bots: others(l) }); assert.ok(await quiet(l[0].world, l), '11 終わらない'); }],
 ];
-const UPTO = (f) => [...C18A_LINE, ...(f ? NEXT.slice(0, NEXT.findIndex(([k]) => k === f) + 1).map(([k]) => k) : [])];
+const INNER = { [B.kuga]: [], [B.call]: [K.dusk, K.sent], [B.kite]: [K.window], [K.norun]: [K.moon], [K.shelf]: [K.book] }; // 場面の 中で 先に つく 印
+const UPTO = (f) => [...C18A_LINE, ...(f ? NEXT.slice(0, NEXT.findIndex(([k]) => k === f) + 1).flatMap(([k]) => [...(INNER[k] || []), k]) : [])];
 // 場面が 終わった 画面に、何も のこって いない（暗い まま・絵・役者・かくした 人・見えない 自分・夜の 色）
-const clean = (b, where) => {
+const clean = (b, where, from = 0) => {
   const s = { act: new Set(), hide: new Set(), fade: false, me: false, pic: null, night: null, bgm: 0 };
-  for (const st of steps(b)) { const [k, a, v] = st; if (k === 'actor') s.act.add(a); else if (k === 'remove') s.act.delete(a); else if (k === 'hideNpc') v === false ? s.hide.delete(a) : s.hide.add(a); else if (k === 'fade') s.fade = a === 'out'; else if (k === 'hideMe') s.me = a; else if (k === 'pic18') s.pic = a || null; else if (k === 'night') s.night = a ?? null; else if (k === 'bgm') s.bgm = a; }
+  for (const st of steps(b, from)) { const [k, a, v] = st; if (k === 'actor') s.act.add(a); else if (k === 'remove') s.act.delete(a); else if (k === 'hideNpc') v === false ? s.hide.delete(a) : s.hide.add(a); else if (k === 'fade') s.fade = a === 'out'; else if (k === 'hideMe') s.me = a; else if (k === 'pic18') s.pic = a || null; else if (k === 'night') s.night = a ?? null; else if (k === 'bgm') s.bgm = a; }
   assert.deepEqual([[...s.act], [...s.hide], s.fade, !!s.me, s.pic, s.night], [[], [], false, false, null, null], where); assert.ok(!s.bgm || s.bgm === 'resume', `${where} 曲 ${s.bgm}`);
+};
+// スピカ・ノクトは いつも 1人ずつ: 役者が 立って いる 間は、ついて 来る 人を かくす（guestHide）・話す 時は どちらかが いる・終わったら もどる
+export const cast = (b, where, from = 0) => {
+  const on = new Set(), NAME = { sp: 'スピカ', no: 'ノクト' }; let hid = false, dark = false; const bad = new Set();
+  for (const st of steps(b, from)) { const [k, a] = st; if (k === 'actor') on.add(a); else if (k === 'remove') on.delete(a); else if (k === 'guestHide') hid = !!a; else if (k === 'fade') dark = a === 'out';
+    if (k === 'say' || k === 'wait') for (const [id, name] of Object.entries(NAME)) { if (!hid && !dark && on.has(id)) bad.add(`${name} が 2人`); if (k === 'say' && a === name && hid && !dark && !on.has(id)) bad.add(`${name} が いない: ${st[2]}`); } }
+  if (hid) bad.add('ついて 来る 人が 消えた まま'); assert.deepEqual([...bad], [], where);
 };
 export const whole = async (l, o = {}) => {
   const c = l[0].s.char, w = l[0].world, t0 = w.now(), fought = []; for (const b of l) answers(b, YES);
   for (const [f, go] of NEXT) {
-    if (c.flags[f]) continue; await go(l, { fought, ...o }); if (o.lose && !c.flags[f]) return { c, fought, stop: f }; assert.ok(c.flags[f], `${f} まで 行けない（${l[0].s.map}）`); obj(c); assert.ok(!w.runs.size, f);
-    for (const b of l) { assert.ok(!b.s.busy, `${f} ${b.name} 動けない`); assert.ok(stands(b), `${f} ${b.name} かべの 中 ${b.s.map} ${at(b)}`); if (!o.loose) clean(b, `${f} ${b.name}`); }
+    if (c.flags[f]) continue; const n = new Map(l.map((b) => [b, b.msgs.length])); await go(l, { fought, ...o }); if (o.lose && !c.flags[f]) return { c, fought, stop: f }; assert.ok(c.flags[f], `${f} まで 行けない（${l[0].s.map}）`); obj(c); assert.ok(!w.runs.size, f);
+    for (const b of l) { assert.ok(!b.s.busy, `${f} ${b.name} 動けない`); assert.ok(stands(b), `${f} ${b.name} かべの 中 ${b.s.map} ${at(b)}`); if (!o.loose) { clean(b, `${f} ${b.name}`); cast(b, `${f} ${b.name}`, n.get(b)); } }
   }
   return { c, fought, sec: Math.round((w.now() - t0) / 1000) };
 };
@@ -103,7 +111,7 @@ async function main(mode) {
   }
   if (mode === 'auto') {
     // だれも 押さない「綱を、ゆるめる」・選ばない「外って、広いの？」でも 進む
-    const w = fixedWorld(18330, { offline: false }), a = await person(w, 'ソラ', C18A_LINE), b = await person(w, 'ママ'); await joinParty(w, a, b); const mute = (q) => { const f = q.onMsg; q.onMsg = (m) => { const n = q.queue.length; f(m); const e = m.t === 'script' && m.steps.at(-1); if (e && (e[0] === 'together' || JSON.stringify(e).includes('広い'))) q.queue.length = n; }; };
+    const w = fixedWorld(18330, { offline: false }), a = await person(w, 'ソラ', C18A_LINE), b = await person(w, 'ママ'); await joinParty(w, a, b); const mute = (q) => { const f = q.onMsg; q.onMsg = (m) => { const n = q.queue.length; f(m); const e = m.t === 'script' && m.steps.at(-1); if (e && (e[0] === 'together' || (e[0] === 'choice' && JSON.stringify(e).includes('広い')))) q.queue.length = n; }; };
     answers(a, YES); answers(b, YES); mute(a); mute(b); const t0 = w.now(); await NEXT[0][1]([a, b], {}); assert.ok(a.s.char.flags[B.start]); assert.ok(w.now() - t0 >= 45000); for (const f of UPTO(K.wash)) a.s.char.flags[f] = true; await NEXT[5][1]([a, b], {}); assert.ok(a.s.char.flags[B.rope]); for (const q of [a, b]) assert.ok(!q.s.busy); print({ auto: 1 });
   }
   if (mode === 'sees') {
@@ -134,9 +142,9 @@ async function main(mode) {
     let t = 0; const w = fixedWorld(18361); let i = 0;
     for (const f of [B.start, B.rope, B.kuga, B.call, K.flown, B.kite, B.eater, K.shelf, B.act2]) {
       const b = await person(w, `ソラ${i++}`, UPTO(f)); answers(b, [['預かる', 1], ['座る', 0], ['上る', 1], ['下りる', 1], ['入る', 1], ['ついて行く', 2]]); const has = w.hasFlagFn(b.s);
-      for (const id of [...Object.values(W), ...Object.values(M), 'sea', HILL17D.map]) for (const q of [...MAPS[id].npcs, ...MAPS[id].actions]) {
-        if (!/^c18[ab]_x_|^c18a_(orca_h|buddy_h|robo|bento|kasa|hata|haha)/.test(q.script || '') || !condOk(q.show, has)) continue; const map = MAPS[id], x = Math.floor(q.x), y = Math.floor(q.y); assert.ok([[0, 1], [0, -1], [1, 0], [-1, 0], [0, 2], [0, 0]].some(([p, r]) => !isBlocked(map, x + p, y + r, has)), `${id} ${q.script} ${x},${y} の となりに 立てない`);
-        if (/peddler/.test(q.script)) continue; const n = await go(w, b, q.script); if (/^c18b/.test(q.script)) assert.ok(steps(b, n).length, `${f} ${q.script} 何も 言わない`); clean(b, `${f} ${q.script}`); t++;
+      for (const id of [...Object.values(W), ...Object.values(M), 'sea', HILL17D.map]) for (const q of [...MAPS[id].npcs, ...(MAPS[id].actions || [])]) {
+        if (!/^c18[ab]_x_|^c18a_(orca_h|buddy_h|robo|bento|kasa|hata|haha)/.test(q.script || '') || !condOk(q.show, has)) continue; const map = MAPS[id], same = [...(map.npcs || []), ...(map.actions || [])].filter((e) => e.script === q.script); assert.ok(same.some((e) => [[0, 1], [0, -1], [1, 0], [-1, 0], [0, 2], [0, 0]].some(([p, r]) => !isBlocked(map, Math.floor(e.x) + p, Math.floor(e.y) + r, has))), `${id} ${q.script} ${q.x},${q.y} の となりに 立てない`);
+        if (/peddler/.test(q.script)) continue; const n = await go(w, b, q.script); if (/^c18b/.test(q.script)) assert.ok(steps(b, n).length, `${f} ${q.script} 何も 言わない`); clean(b, `${f} ${q.script}`, n); cast(b, `${f} ${q.script}`, n); t++;
       }
       // 宝箱
       if (f === B.act2) for (const id of Object.values(W)) for (const q of MAPS[id].chests) assert.ok(C18B_CHESTS[q.id] && [[0, 1], [0, -1], [1, 0], [-1, 0]].some(([p, r]) => !isBlocked(MAPS[id], q.x + p, q.y + r, has)), `${id} ${q.id}`);
@@ -155,6 +163,28 @@ async function main(mode) {
     const w = fixedWorld(18380), b = await person(w, 'ソラ', UPTO(K.shelf)); Object.assign(b.s.conn, { web: true, maps: 18, c18b: false }); assert.ok(screenOld(b.s, 'c18b_side')); assert.ok(!screenOld(b.s, 'c18a_top')); b.s.char.flags[K.pack] = true; b.s.char.flags[K.o1] = true; b.s.char.flags[K.o3] = true;
     for (const id of ['fq_galley_v1', 'c8rd_last_host', 'c17d_x_uki', 'wxq_rui', 'elder', 'c18a_x_door7', 'c18b_call_event', 'c18b_x_kuga', 'c18a_orca_h', 'c17d_ship']) await go(w, b, id); for (const f of [K.l1, K.l2, K.l3, K.r1, K.r3]) assert.ok(!b.s.char.flags[f], f); assert.ok(b.msgs.some((m) => m.t === 'toast' && /開き直/.test(m.text)));
     delete b.s.char.flags[B.start]; for (const f of C18B_LINE) delete b.s.char.flags[f]; await place(b, M.top, TP.stand.x, TP.line.y + 2); await talkTo(b, M.top, 'c18b_haruka_t', 0); await quiet(w, [b]); assert.ok(!b.s.char.flags[B.start]); assert.ok(!b.s.busy); print({ old: 1 });
+  }
+  if (mode === 'acts') {
+    // 幕の 見分け（shared/screen-maps.js）: 第1幕の 時から 開いた ままの 画面は、章の 番号 18 だけを 答える → 第1幕まで
+    const hello = (b, m) => { b.conn.web = true; b.send({ t: 'hello', pw: '', ...m }); }, told = (b, n) => b.msgs.slice(n).some((m) => m.t === 'toast' && /開き直/.test(m.text));
+    const ids = [...new Set([...Object.keys(MAPS), ...Object.keys(SCRIPTS)])].filter((id) => /^c18[b-z]_/.test(id)); assert.ok(ids.length > 100);
+    { const b = new Bot(fixedWorld(18381), 'ソラ'); for (const [m, old] of [[{ maps: 18 }, true], [{ maps: 18, c18b: 0 }, true], [{ maps: 18, ...knownActs() }, false], [{ maps: 17, c18b: 1 }, false], [{ maps: 18 }, true]]) { hello(b, m); for (const id of ids) assert.equal(screenOld(b.s, id), old || !knownActs()[id.slice(0, 4)], `${id} ${JSON.stringify(m)}`); assert.equal(screenOld(b.s, 'c18a_top'), m.maps < 18); } assert.equal(knownActs().c18b, 1); assert.ok(ids.every((id) => SCREEN_ACTS.includes(id.slice(0, 4))), '幕の 表（screen-maps.js の ACT_OPEN）に 1行'); }
+    const S = [[null, 'c18b_start_event', M.top, TP.stand.x, TP.line.y + 2, []], [B.kuga, 'c18b_call_event', 'sea', 23, 42, []], [B.call, 'c18b_kite_event', 'sea', 23, 42, []], [K.shelf, 'fq_galley_v1', 'sea', 23, 42, [K.pack]], [K.shelf, 'c17d_x_uki', 'sea', 23, 42, [K.pack]], [K.shelf, 'elder', 'sea', 23, 42, [K.o3]], [B.act2, 'c18a_x_door7', 'sea', 23, 42, []]];
+    const acts = (c) => JSON.stringify(Object.keys(c.flags).filter((k) => /c18(b_|_act2)/.test(k)).sort()), dirty = (b, n) => steps(b, n).some((q) => /c18b/.test(JSON.stringify(q)));
+    for (const [f, id, map, x, y, more] of S) {
+      // 1人: 始まらない・印は つかない・知らせが 出る・動ける
+      { const w = fixedWorld(18382), b = await person(w, 'ソラ', [...UPTO(f), ...more]); hello(b, { maps: 18 }); answers(b, YES); await place(b, map, x, y); const n = b.msgs.length, was = acts(b.s.char); runScript(w, b.s, id); assert.ok(await quiet(w, [b]), id); assert.equal(acts(b.s.char), was, id); assert.ok(!dirty(b, n), id); assert.ok(told(b, n), `${id} 知らせ`); assert.ok(!b.s.busy && b.s.map === map, id); }
+      // 家族だけ 古い: リーダーには 始まる・古い 画面には 1段も 行かない・止まらない・元の 所
+      { const w = fixedWorld(18383), a = await person(w, 'ソラ', [...UPTO(f), ...more]), c = await person(w, 'ママ'); await joinParty(w, a, c); hello(c, { maps: 18 }); hello(a, { maps: 18, ...knownActs() }); answers(a, YES); await place(c, map, x, y + 1, 'up', { bots: [a] }); await place(a, map, x, y, 'up', { bots: [c] }); const n = a.msgs.length, k = c.msgs.length; runScript(w, a.s, id); assert.ok(await quiet(w, [a, c]), id); assert.ok(steps(a, n).length, id); assert.equal(steps(c, k).length, 0, `${id} 家族`); assert.ok(!c.s.busy && !a.s.busy && c.s.map === map, id); }
+      // リーダーだけ 古い: need の 場面は 始まらない・リーダーには 1段も 行かない
+      { const w = fixedWorld(18384), a = await person(w, 'ソラ', [...UPTO(f), ...more]), c = await person(w, 'ママ'); await joinParty(w, a, c); hello(a, { maps: 18 }); hello(c, { maps: 18, ...knownActs() }); answers(c, YES); await place(c, map, x, y + 1, 'up', { bots: [a] }); await place(a, map, x, y, 'up', { bots: [c] }); const k = a.msgs.length, was = acts(a.s.char); runScript(w, c.s, id); assert.ok(await quiet(w, [a, c]), id); assert.ok(/^c18b_/.test(id) ? !steps(a, k).length : !dirty(a, k), `${id} リーダー`); assert.ok(!a.s.busy && !c.s.busy && a.s.map === map, id); if (CALLS18B[id]?.need) assert.equal(acts(a.s.char), was, `${id} need`); }
+    }
+    // 後で 見る: 古い 画面の 間は 聞かない（印は のこる）→ 開き直したら 聞く
+    const w = fixedWorld(18385), b = await person(w, 'ソラ', UPTO(B.start)), fl = lateFlag('c18b_start_event'); b.s.char.flags[fl] = true; hello(b, { maps: 18 }); answers(b, [['見る', 0]]); await place(b, M.top, TP.stand.x, TP.line.y + 2); let n = b.msgs.length; await step(w, [b], 60); assert.equal(steps(b, n).length, 0); assert.ok(b.s.char.flags[fl]);
+    hello(b, { maps: 18, ...knownActs() }); n = b.msgs.length; await until(w, [b], () => !b.s.char.flags[fl], 4000); assert.ok(steps(b, n).length > 5); await quiet(w, [b]); assert.ok(!b.s.busy);
+    // 第2幕の 地図に いた 人が、古い 画面で 開いた: 入れずに 知らせる（データは そのまま）
+    { const w2 = fixedWorld(18386, { offline: false }), q = await person(w2, 'ソラ', UPTO(B.kuga)); await place(q, W.kuga, 14, 17); const id = q.s.char.id; w2.disconnect(q.s, q.conn); await step(w2, [], 6000); const z = new Bot(w2, 'ソラ'); hello(z, { maps: 18 }); z.send({ t: 'play', id }); assert.ok(z.msgs.some((m) => m.t === 'kicked' && /開き直/.test(m.text))); assert.ok(!z.s.inWorld); hello(z, { maps: 18, ...knownActs() }); z.send({ t: 'play', id }); assert.ok(z.s.inWorld); assert.equal(z.s.map, W.kuga); }
+    print({ acts: S.length });
   }
   if (mode === 'after') {
     const { warpWorld, enterMap, useWarp } = await import('../tools/warp-table.mjs'), ctx = await warpWorld(), { c } = ctx, p = await person(fixedWorld(18390), 'ソラ', UPTO(B.act2)); Object.assign(c.flags, p.s.char.flags);

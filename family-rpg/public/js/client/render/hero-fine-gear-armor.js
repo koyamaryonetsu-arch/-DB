@@ -177,6 +177,22 @@ function featherCape(cv, P, C) {
 }
 function furNeck(cv, P, C) { const l = P.side ? [[-3.2, 21.8], [-1.6, 22.4], [0.2, 22.6], [1.8, 22.0]].map(([u, v]) => [P.X(u), v]) : P.back ? [[10.8, 21.6], [12.8, 22.6], [16, 23.0], [19.2, 22.6], [21.2, 21.6]] : [[10.8, 21.6], [12.4, 22.6], [19.6, 22.6], [21.2, 21.6], [14.4, 23.6], [17.6, 23.6]]; cp.furRow(cv, C.fur, l, 1.4); }
 
+// 前かけに ゆわえた 小さな 札（c18bf_maekake）: [よこ, 上の 高さ, かたむき, 紙の 色]。下の だんから かさねる。字は まだ ない
+const FUDA = [[-4.2, 33.0, 0.2, 1], [-1.5, 33.5, -0.08, 0], [1.2, 33.4, 0.1, 2], [4.0, 32.9, -0.2, 0], [-3.7, 31.0, 0.1, 0], [-1.1, 31.3, 0.16, 2], [1.5, 31.2, -0.12, 0], [4.1, 30.8, -0.1, 1], [-3.0, 29.0, -0.14, 2], [-0.3, 29.3, 0.05, 1], [2.6, 29.0, 0.15, 0], [-1.6, 26.4, 0.1, 0], [1.4, 26.2, -0.12, 2], [0, 24.1, 0.04, 0]];
+const FUDA_S = [[0.4, 33.2, 0.1, 0], [2.8, 32.9, -0.16, 1], [0.7, 31.0, -0.08, 2], [2.6, 30.7, 0.1, 0], [1.6, 28.8, 0.05, 1], [2.3, 26.2, -0.1, 0], [2.4, 24.0, 0.06, 2]];
+const FUDA_C = ['#fff6dc', '#f0dcb0', '#ffeec8'];
+function tags(cv, list, X, C) {
+  const M = C.fudaM || (C.fudaM = FUDA_C.map((c) => cloth6(c))), red = C.fudaR || (C.fudaR = cloth6(C.S.g || '#a84838'));
+  for (const [u, v, r, i] of list) {
+    const q = (l) => l.map(([a, b]) => [X(u + a - b * r), v + b + a * r]);
+    cv.part({ ol: 'line' }); const id = cv.cur;
+    cv.poly(q([[-0.62, 0], [0.62, 0], [1.05, 0.55], [1.05, 2.9], [-1.05, 2.9], [-1.05, 0.55]]), M[i], { n: 'bevel', bw: 0.35, bs: 0.5, tilt: [0, i * 0.1 - 0.1] });
+    cv.glaze(q([[0.55, 2.4]])[0][0], v + 2.4, 0.5, 0.4, '#a87c4c', 0.16, { parts: [id] });
+    cv.part({ ol: 'none', cast: false }); cv.stroke(q([[0, 0.62], [0, -0.55]]), 0.17, red, { lw: 0.5 });
+    const h = q([[0, 0.6]])[0]; cv.ell(h[0], h[1], 0.27, 0.27, red);
+  }
+}
+
 // ───────────── からだ（ここだけの 形） ─────────────
 const TORSO = {
   leather(cv, P, C) {
@@ -219,12 +235,15 @@ const TORSO = {
   apron(cv, P, C, G) {
     wb.base(cv, P, C, { hem: 31.4, flare: 0.3 });
     const X = P.side ? P.X : (u) => 16 + u;
-    if (P.back) { for (const s of [-1, 1]) { cv.part({ ol: 'line' }); cv.stroke([[16 + s * 3.2, 21], [16 - s * 2.4, 28]], 0.42, C.apron, { lw: 0.7 }); } wb.bow(cv, 16, 28.6, C.apron); return; }
+    if (P.back) { for (const s of [-1, 1]) { cv.part({ ol: 'line' }); cv.stroke([[16 + s * 3.2, 21], [16 - s * 2.4, 28]], 0.42, C.apron, { lw: 0.7 }); } if (C.S.fuda) tags(cv, [[-3.0, 28.7, 0.12, 0], [3.0, 28.5, -0.12, 1]], X, C); wb.bow(cv, 16, 28.6, C.apron); return; }
     if (!P.side) wb.throat(cv, C, 22.8, 1.3);
     G('skirt', null, { y0: 29, y1: 35.6 });
     cv.part({ ol: 'line' }); const id = cv.cur;
     cv.poly((P.side ? [[2.0, 23.4], [3.3, 23.6], [2.9, 28], [4.2, 35], [-0.6, 35.4], [-1.2, 28.6], [0.6, 27.8]] : [[-2.7, 23.2], [2.7, 23.2], [3.2, 27.6], [4.8, 28.4], [5.6, 34.8], [2.8, 35.5], [0, 35.2], [-2.8, 35.5], [-5.6, 34.8], [-4.8, 28.4], [-3.2, 27.6]]).map(([u, v]) => [X(u), v]), C.apron, { cx: 0.82, cy: 0.25 });
     for (const u of P.side ? [1.4] : [-2.8, 2.8]) fold(cv, [[X(u), 29.6], [X(u * 1.2), 34.6]], id, 0.36);
+    if (C.S.fuda) {
+      tags(cv, P.side ? FUDA_S : FUDA, X, C); G('torso'); return;
+    }
     if (!P.side) { cv.part({ ol: 'soft', clip: id }); cv.poly([[13.4, 30], [18.6, 30], [18.4, 32.6], [16, 33.2], [13.6, 32.6]], C.apron, { n: 'bevel', bw: 0.3, bs: 0.7 }); emblem(cv, 'star', 16, 25.6, 1.1, white6(), C.gem, { flat: true }); }
     G('torso');
   },
