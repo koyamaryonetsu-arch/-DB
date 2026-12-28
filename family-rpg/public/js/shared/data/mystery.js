@@ -42,12 +42,19 @@ export const ABILITIES_MY = {
   ...trio(5, ['くさりの鉄球', '{a}の鉄球が、{t}をめがけて飛んできた！', 'tackle'], ['くさりの輪', '{a}は、長いくさりを振り回した！'], ['青いランタン', '{a}のランタンが、目のくらむ光を放った！']),
   ...ABILITIES_MYC,
 };
-// 人数の 倍（1〜5人）×段の ちょうせい（1回 1〜2分。tools/sim-mystery-boss.mjs）
+// 人数の 倍（1〜5人）×段の ちょうせい（1回 2分くらい。tools/sim-mystery-boss.mjs）
 export const MY_LV = [30, 90, 150, 165, 175];
-const PEOPLE = { hp: [0.42, 1, 1.7, 2.1, 2.4], atk: [0.75, 1, 1.05, 1.1, 1.15] }, FIT = [[2.7, 1.7], [1.2, 1.5], [0.95, 2.1], [1.15, 2.5], [1.25, 2.4]];
+const SPD = [1, 1, 1.25, 1.5, 1.7]; // 人が 多い ほど、よく 動く（1発で 倒れない ように、攻撃は その分 ひかえめ）
+const PEOPLE = [ // 主の 強さ（★ごと・1〜5人の 時の 倍）。家族の ふつうの 人が 1回目で 勝てる わりあい ★1 95%・★2 85%・★3 70%・★4 55%・★5 40%（tools/sim-mystery-boss.mjs で はかる）
+  { hp: [1.3, 1.75, 3, 4.16, 3.99], atk: [1.4, 1.59, 1.56, 1.6, 1.9], spd: SPD },
+  { hp: [0.38, 0.54, 0.76, 1, 0.99], atk: [1.51, 2.65, 3.15, 3.85, 4.45], spd: SPD },
+  { hp: [0.23, 0.24, 0.33, 0.45, 0.48], atk: [2.67, 4.2, 4.6, 5, 5.7], spd: SPD },
+  { hp: [0.24, 0.25, 0.35, 0.49, 0.52], atk: [3.05, 4.95, 5.4, 5.85, 6.75], spd: SPD },
+  { hp: [0.28, 0.29, 0.35, 0.49, 0.53], atk: [3.3, 5.45, 6.3, 6.85, 7.65], spd: SPD },
+];
 export const MY_CASES = ['雪に閉ざされた山荘（容疑者4人）　めやす　レベル30', '夜の豪華客船（容疑者5人）　めやす　レベル90', '古い劇場（容疑者5人）　めやす　レベル150', '霧の島の灯台屋敷（容疑者6人）　めやす　レベル165', '仮面舞踏会の城（容疑者7人）　めやす　レベル175']; // 名探偵の ★ごとの 1行
-export const STRONG = 1.25; // 名探偵で 外した 時（体力と 攻撃）
+export const STRONG = 1.1; // 名探偵で 外した 時（体力と 攻撃）
 export const FIXED_MY = Object.fromEntries(['e', 'c'].flatMap((k) => MY_LV.map((lv, i) => [`my_${k}${i + 1}`, {
   group: [[`my_${k === 'e' ? 'g' : 'k'}${i + 1}`, 1, 1]], bg: `mys_${k}${i + 1}`, bgm: 'boss', canFlee: false, boss: true, loseOk: true, famOnly: true, enemyLv: lv, enemyCurve: true,
-  people: { hp: PEOPLE.hp.map((v) => v * FIT[i][0]), atk: PEOPLE.atk.map((v) => v * FIT[i][1]) },
+  people: PEOPLE[i],
 }]).filter(([, e]) => MONSTERS_MY[e.group[0][0]])));
