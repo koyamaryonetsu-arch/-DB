@@ -22,7 +22,8 @@ const moonEvent = (x) => { const f = x.flag; return !f(B.kite) || f(K.norun) ? [
 
 // ───── 8 山の ぬし ─────
 const T = BP18[2], [TX, TY] = c(T.bossStart), [UX, UY] = c(T.boss), fight = (id) => (FIXED_ENCOUNTERS[id] ? [['battle', id]] : []);
-const koe = (x, y, o) => act('kk', MONSTERS[C18B_BATTLE.koe] ? `monf:${C18B_BATTLE.koe}@124` : 'c18x_binyama', x, y, 'down', o);
+// v … 戦いの 絵の ようす（~down 首を 下げる・~moon 青い びんに 月の 光。わくは 同じ ＝ 入れかえても 動かない）
+const koe = (x, y, v = '', o) => act('kk', MONSTERS[C18B_BATTLE.koe] ? `monf:${C18B_BATTLE.koe}${v}@124` : 'c18x_binyama', x, y, 'down', o);
 const top = (more) => [fadeOut, ['guestHide', false], ['teleport', W.b3, TX, TY, 'up'], ['hideNpc', 'c18b_haruka_b3'], hk('', TX + 2.4, TY + 0.3, 'up'), sp(TX - 2, TY + 0.4, 'up'), no(TX + 1, TY + 1.2, 'up'), NIGHT, ...more];
 const murmur = () => [sfx('c18a_exhale'), hush(1100), sfx('c18a_inhale'), hush(900)];
 const koeComes = () => [
@@ -36,8 +37,8 @@ const koeScene = () => [
 // 声が、1つずつ 月の 方へ 上がる（10秒。字は 1つだけ）
 const rise = (i, x, y) => [sfx('c15c_tap'), act(`v${i}`, 'c18x_koe', x, y, 'down', { lift: 1.4, shadow: false, live: 'light' }), ['move', `v${i}`, [[x + 0.5, y - 0.6, 5], [x + 1.6, y - 2, 12]], { speed: 2.6 + (i % 3) * 0.4, nowait: true, keepDir: true }]];
 const calmScene = () => [
-  ['bgm', null], ...top([koe(UX, UY), ['look', UX, UY + 2]]), fadeIn, hush(1500), sfx('c18a_exhale'), hush(900), ...rise(1, UX - 0.6, UY + 0.6), hush(2600), ...rise(2, UX + 1.2, UY + 0.4), hush(1800), ...rise(3, UX - 1.8, UY + 0.8), hush(1300), ...rise(4, UX + 0.4, UY + 0.2), hush(900), ...rise(5, UX - 1, UY), hush(700), ...rise(6, UX + 2, UY + 0.8), hush(500), ...rise(7, UX, UY + 0.9), hush(500), ...rise(8, UX - 2.2, UY + 0.3), hush(2200), ...N('何と言ったかは、分からない。\n書き出しと、結びだけ、分かる。'),
-  sfx('c18a_rin'), mv('kk', UX, UY + 1.4, 0.6, { keepDir: true }), sfx('c18a_drag'), hush(900), ...gone('kk', ...[1, 2, 3, 4, 5, 6, 7, 8].map((i) => `v${i}`)), hush(3000), hk('', TX + 2.4, TY + 0.3, 'left'), ['look', TX, TY - 1], ...S(HN, '……上がって行った。'), hk('', TX + 2.4, TY + 0.3, 'up'), ...S(HN, '外へ、出たの？　今の。'), hush(900), ...S(NO, '分からない。'), ...mark(B.eater), ...gone('hk', 'sp', 'no'), ['hideNpc', 'c18b_haruka_b3', false], ['look'], NOW, ['bgm', 'resume'], obj(),
+  ['bgm', null], ...top([koe(UX, UY), ['look', UX, UY + 2]]), fadeIn, hush(1500), sfx('c18a_exhale'), koe(UX, UY, '~down'), hush(900), ...rise(1, UX - 0.6, UY + 0.6), hush(2600), ...rise(2, UX + 1.2, UY + 0.4), hush(1800), ...rise(3, UX - 1.8, UY + 0.8), hush(1300), ...rise(4, UX + 0.4, UY + 0.2), hush(900), ...rise(5, UX - 1, UY), hush(700), ...rise(6, UX + 2, UY + 0.8), hush(500), ...rise(7, UX, UY + 0.9), hush(500), ...rise(8, UX - 2.2, UY + 0.3), hush(2200), ...N('何と言ったかは、分からない。\n書き出しと、結びだけ、分かる。'),
+  koe(UX, UY, '~moon'), hush(2800), sfx('c18a_rin'), mv('kk', UX, UY + 1.4, 0.6, { keepDir: true }), sfx('c18a_drag'), hush(900), ...gone('kk', ...[1, 2, 3, 4, 5, 6, 7, 8].map((i) => `v${i}`)), hush(3000), hk('', TX + 2.4, TY + 0.3, 'left'), ['look', TX, TY - 1], ...S(HN, '……上がって行った。'), hk('', TX + 2.4, TY + 0.3, 'up'), ...S(HN, '外へ、出たの？　今の。'), hush(900), ...S(NO, '分からない。'), ...mark(B.eater), ...gone('hk', 'sp', 'no'), ['hideNpc', 'c18b_haruka_b3', false], ['look'], NOW, ['bgm', 'resume'], obj(),
 ];
 const topEvent = (x) => { const f = x.flag; return !f(B.kite) || f(B.eater) ? [] : f(K.won2) ? calmScene() : koeScene(); };
 
