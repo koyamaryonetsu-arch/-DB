@@ -1,0 +1,11 @@
+family-rpg/public/css/style.css
+family-rpg/public/js/client/field.js
+family-rpg/public/js/client/render/c18-pics.js
+family-rpg/public/js/client/ui/pic18.js
+family-rpg/public/js/client/ui/script.js
+family-rpg/public/js/shared/data/c18a-objective.js
+family-rpg/public/js/shared/data/story-c18a.js
+family-rpg/public/js/shared/maps/c18a-names.js
+family-rpg/public/js/shared/maps/c18a.js
+family-rpg/public/js/shared/world/scripts.js
+family-rpg/public/js/shared/world/traps.js
