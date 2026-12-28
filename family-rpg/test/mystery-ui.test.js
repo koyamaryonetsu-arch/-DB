@@ -19,13 +19,14 @@ class N {
   querySelectorAll(q) { return this.all().filter((e) => q.split(',').some((p) => { const s = p.trim().split(/\s+/); if (!e.is?.(s.at(-1))) return false; let u = e.parentNode; for (const x of s.slice(0, -1).reverse()) { while (u && !u.is(x)) u = u.parentNode; if (!u) return false; u = u.parentNode; } return true; })); }
   querySelector(q) { return this.querySelectorAll(q)[0] || null; } closest(q) { for (let e = this; e; e = e.parentNode) if (e.is(q)) return e; return null; }
   click() { if (this.disabled) return; let stop = false; const e = { target: this, stopPropagation: () => { stop = true; }, preventDefault() {} }, up = []; for (let x = this; x; x = x.parentNode) up.push(x); for (const cap of [true, false]) for (const x of cap ? [...up].reverse() : up) { for (const [k, f, c] of x.fs) if (k === 'click' && c === cap) f(e); if (stop) return; } }
+  getContext() { return new Proxy({}, { get: (o, k) => o[k] ?? (() => ({ addColorStop() {} })), set: (o, k, v) => { o[k] = v; return true; } }); }
   getBoundingClientRect() { return { left: 0, top: 0, right: 0, bottom: 0, width: 0, height: 0 }; } getClientRects() { return []; } scrollIntoView() {} blur() {} focus() {}
 }
 const body = new N('body');
 let T = 1000; Object.defineProperty(globalThis, 'performance', { value: { now: () => T }, configurable: true, writable: true });
 Object.assign(globalThis, { Node: N, innerWidth: 390, innerHeight: 844, addEventListener() {}, matchMedia: () => ({ matches: false, addEventListener() {} }), requestAnimationFrame: () => 0, cancelAnimationFrame() {}, ResizeObserver: class { observe() {} disconnect() {} }, document: { body, head: new N('head'), createElement: (t) => new N(t), createTextNode: (t) => ({ textContent: t, remove() {} }), getElementById: (id) => body.all().find((e) => e.id === id) || null, querySelector: () => null, querySelectorAll: () => [], addEventListener() {}, activeElement: null } });
 for (const id of ['ui', 'touch']) { const e = new N('div'); e.id = id; body.append(e); }
-const { MysteryView } = await import('../public/js/client/mystery.js');
+const { MysteryView, noteSpot } = await import('../public/js/client/mystery.js'), { TYPES } = await import('../public/js/shared/mystery-puzzles.js'), { makeRng } = await import('../public/js/shared/rng.js');
 
 function begin() {
   document.getElementById('ui').replaceChildren(); const sent = [], stack = [];
@@ -52,8 +53,8 @@ test('ボタン: どの 窓も 同じ 並び（上の 端には 無い）。戻�
 test('押しすぎ: 出たばかりの 窓は A・B・指・窓の 外で 閉じない。閉じた すぐ後の A・B も 受けとらない', () => {
   const t = begin(), w = t.card(LOOK), shut = () => t.sent.filter((m) => m.k === 'shut').length;
   t.wait(100); t.key('b'); t.key('a'); t.press('戻る'); w.back.click(); assert.equal(shut(), 0); assert.ok(t.v.w);
-  t.wait(300); t.key('b'); assert.equal(shut(), 1); assert.equal(t.v.w, null); assert.ok(t.v.hold('a') && t.v.hold('b') && !t.v.hold('map')); t.wait(400); assert.ok(!t.v.hold('b'));
-  const x = t.card(LOOK); t.wait(400); x.back.click(); assert.equal(shut(), 2, '窓の 外でも 戻れる'); t.wait(400); t.card(LOOK); t.wait(400); t.key('a'); assert.equal(shut(), 3, '見るだけの 窓は A でも 戻れる');
+  t.wait(300); t.key('b'); assert.equal(shut(), 1); assert.equal(t.v.w, null); assert.ok(t.v.hold('b') && !t.v.hold('map')); assert.ok(!t.v.hold('a'), '調べるのは 止めない'); t.wait(690); assert.ok(t.v.hold('b'), '0.7秒は メニューを 開かない'); t.wait(20); assert.ok(!t.v.hold('b'));
+  const x = t.card(LOOK); t.wait(400); x.back.click(); assert.equal(shut(), 2, '窓の 外でも 戻れる'); t.wait(400); t.card(LOOK); t.wait(400); t.key('a'); assert.equal(shut(), 3, '見るだけの 窓は A でも 戻れる'); assert.ok(t.v.hold('a'), 'A で 閉じた 続きの A では、また 開かない'); t.wait(360); assert.ok(!t.v.hold('a'));
 });
 test('戻る: 証拠の 窓は 話へ・自分で 閉じられない 窓は 閉じない', () => {
   const t = begin(); t.card(EVID); t.wait(); t.key('b'); assert.deepEqual([t.last().k, t.last().a], ['act', 'back']); assert.ok(t.v.w);
@@ -77,6 +78,40 @@ test('待ち時間は 手帳を 見ても のびない・手帳は 前に 見て
 test('印: 画面は A・B、コントローラーは B・R／A・Y・SELECT、キーボードは X・E／Z・Y・M', () => {
   const marks = (touch, on) => { const t = begin(); t.g.input.touch = touch; t.g.input.pad.on = on; t.card(DEV); return Object.fromEntries(t.root().querySelector('.my-bar').children.map((b) => [b.textContent, [b.dataset.p, b.dataset.a].filter(Boolean).join('')])); };
   assert.deepEqual(marks(true, false), { 手帳: '', この番号で開ける: 'A', 伝える: '', 戻る: 'B' }); assert.deepEqual(marks(true, true), { 手帳: 'SELECT', この番号で開ける: 'RA', 伝える: 'Y', 戻る: 'B' }); assert.deepEqual(marks(false, false), { 手帳: 'M', この番号で開ける: 'EZ', 伝える: 'Y', 戻る: 'X' });
+});
+// A の 真下に「決める」が 来る ので、A の 2回押しで 答えを 送らない（指・A・Z・R からの A）
+const PATH = { at: [10, 20], w: 4, h: 4 }, make = (k, star, s) => { const rnd = makeRng(s * 31 + star), r = typeof rnd === 'function' ? rnd : () => rnd.next(); return TYPES[k].make(r, star, k === 'path' ? PATH : { n: 6 }); };
+test('2回押し: 台 16種は 0.36・0.5・0.8・1.0秒 後に もう 1回 押しても、答えを 送らない。ベルは 0.8秒まで', () => {
+  assert.equal(Object.keys(TYPES).length, 16); const acts = (t) => t.sent.filter((m) => m.k === 'act').length;
+  for (const k of Object.keys(TYPES)) for (const star of [5]) for (const ms of [360, 500, 800, 1000]) for (const how of ['指', 'A', 'RA']) {
+    const t = begin(), p = make(k, star, 1), at = `${k}★${star} ${ms} ${how}`; t.card({ id: `dev:${k}`, title: k, lines: p.say, ui: p.ui }); t.wait(ms);
+    const go = t.root().querySelector('.go'); if (how === '指') go?.click(); else { if (how === 'RA') t.key('r'); t.key('a'); }
+    assert.equal(acts(t), 0, at); assert.ok(t.v.w, at); assert.equal(JSON.stringify(t.v.mem[`dev:${k}`]?.v ?? null), JSON.stringify((() => { const u = begin(); u.card({ id: 'x', title: k, lines: [], ui: p.ui }); return u.v.mem.x.v ?? null; })()), `${at}: 入れる 物も かわらない`);
+  }
+  const BELL = { id: 'table', title: '集合のベル', lines: ['…'], acts: [{ a: 'go', label: '推理を始める', main: 1 }] };
+  for (const how of ['指', 'A']) for (const ms of [360, 500, 800, 1000]) { const t = begin(); t.card(BELL); t.wait(ms); if (how === '指') t.press('推理を始める'); else t.key('a'); assert.equal(acts(t), ms > 800 ? 1 : 0, `ベル ${ms} ${how}`); assert.ok(t.v.w); }
+});
+test('決める: さわって いない 間は 押せない（はじめの 形が 答えに ならない 台）。さわれば 押せる。本の台・大時計は 時間で', () => {
+  for (const [k, sel] of [['digit', 'Aを上げる'], ['lever', '1番のレバー'], ['mirror', '鏡']]) { const t = begin(); t.card({ id: 'dev:x', title: k, lines: [], ui: make(k, 1, 2).ui }); t.wait(3000); const go = t.root().querySelector('.go'); assert.ok(go.disabled, k); t.root().querySelectorAll('button').find((b) => b.getAttribute('aria-label') === sel).click(); assert.ok(!go.disabled, k); go.click(); assert.equal(t.last().a, 'try', k); }
+  for (const k of ['book', 'clock']) { const t = begin(); t.card({ id: 'dev:x', title: k, lines: [], ui: make(k, 1, 2).ui }); t.wait(1300); const go = t.root().querySelector('.go'); assert.ok(!go.disabled); go.click(); assert.equal(t.last().a, 'try', `${k}: はじめの 形が 答えの ことも ある`); }
+  // 上の 分け方の 根きょ: くじを たくさん 引いて、はじめの 形が 答えに ならない ことを 見る
+  const first = { digit: (u) => Array(u.n).fill(1), lever: (u) => Array(u.n).fill(0), mirror: (u) => u.v0 };
+  for (const k of Object.keys(first)) for (let star = 1; star <= 5; star++) for (let s = 0; s < 150; s++) { const p = make(k, star, s); assert.ok(!TYPES[k].check(p, first[k](p.ui)), `${k}★${star} ${s}`); }
+  const t = begin(); t.card(DEV); t.wait(); t.root().querySelectorAll('button').find((b) => b.getAttribute('aria-label') === 'Aを上げる').click(); t.key('b'); t.wait(); const n = t.sent.length; t.card(DEV); t.wait(1000); t.root().querySelector('.go').click(); assert.equal(t.sent.length, n, '前に 入れた 答えが 残って いても、2回押しでは 送らない');
+});
+test('自分で 並べた 人の 手帳: A・B の そばで、何にも 重ならない 所。無ければ 右上に 大きめ', () => {
+  const hit = ([x, y], [l, t, r, b]) => Math.hypot(x - Math.max(l, Math.min(r, x)), y - Math.max(t, Math.min(b, y))) < 28;
+  for (const [w, h] of [[390, 844], [320, 568], [844, 390], [667, 375]]) for (let i = 0; i < 60; i++) {
+    const r = makeRng(i * 7 + w), n = typeof r === 'function' ? r : () => r.next(), ball = (s) => [40 + n() * (w - 80), h * 0.4 + n() * (h * 0.6 - 40), s], a = ball(34), b = ball(34), blocks = [[w - 90, 0, w, 210], [20, h - 150, 150, h - 20]], p = noteSpot({ w, h, a, b, blocks }); if (!p) continue;
+    assert.ok(p[0] >= 34 && p[0] <= w - 34 && p[1] >= 34 && p[1] <= h - 34); for (const c of [a, b]) assert.ok(Math.hypot(p[0] - c[0], p[1] - c[1]) >= c[2] + 28 + 7.9); for (const q of blocks) assert.ok(!hit(p, q)); assert.ok(Math.min(...[a, b].map((c) => Math.hypot(p[0] - c[0], p[1] - c[1]))) < 132, 'そばに');
+  }
+  assert.ok(noteSpot({ w: 390, h: 844, a: [334, 740, 34], b: [256, 784, 34] })); assert.equal(noteSpot({ w: 150, h: 150, a: [50, 75, 34], b: [110, 75, 34] }), null, '空いて いない');
+});
+test('文字を 打つ 窓の Escape: その 窓だけ 閉じ、打ちかけは 残る。変換中は 何も しない', async () => {
+  const t = begin(); t.card(LOOK); t.wait(); t.key('y'); t.wait(); t.press('文字で打つ'); const field = () => document.getElementById('ui').querySelector('.textin'), esc = (o = {}) => { let up = true; for (const [k, f] of field().fs) if (k === 'keydown') f({ key: 'Escape', stopPropagation: () => { up = false; }, ...o }); return up; };
+  field().value = 'みぎは'; assert.equal(esc({ isComposing: true }), false); assert.ok(field(), '変換中は 閉じない'); assert.equal(esc({ keyCode: 229 }), false); assert.ok(field());
+  assert.equal(esc(), false, '後ろの 窓へ とどかない'); await null; assert.equal(field(), null); assert.ok(t.v.tell && t.v.w); assert.equal(t.root().querySelector('.my-line').textContent, 'みぎは');
+  t.key('b'); t.wait(); t.key('y'); assert.equal(t.root().querySelector('.my-line').textContent, 'みぎは'); assert.ok(!t.sent.some((m) => m.t === 'chat'));
 });
 test('左手用・片手は 左右の 印が つく。言葉は「戻る」に そろえる', () => {
   globalThis.localStorage = { getItem: (k) => (k === 'kizuna_hand' ? 'oneL' : null), setItem() {} };

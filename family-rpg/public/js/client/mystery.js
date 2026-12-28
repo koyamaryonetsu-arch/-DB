@@ -3,7 +3,7 @@
 //   押す ボタン（bar）… どの 窓でも 同じ 並び。歩く 時の A・B の 上に 重なる ように 右下へ（左手用は 左右 反対）
 //     縦 … 下の 段: 伝える｜戻る（B の 所）、その 上: 手帳｜決める（A の 所） ／ 横 … 右の 列に 下から 戻る・決める・伝える・手帳
 //     コントローラー B 戻る・A 決める・Y 伝える・SELECT 手帳・R 決める ボタンへ（キーボード X・Z・Y・M・E）。窓の 外を 押しても 戻る
-//     窓が 出た すぐ後・閉じた すぐ後の 押しすぎは 受けとらない（GUARD）。取り返しの つかない「広間へ帰る」は 手帳の 上の はし
+//     窓が 出た すぐ後・閉じた すぐ後の 押しすぎは 受けとらない（GUARD）。「決める」は A の 真下なので もっと 長く（GO）。取り返しの つかない「広間へ帰る」は 手帳の 上の はし
 //   手帳 … 見つけた 物・ヒント。右上の「手帳」・T・M（コントローラーは SELECT か L2）
 //   伝える … 言葉の 札を つないで チャットへ（ふつうの チャット { t: 'chat' } を 送る だけ）
 import { el, askText, confirmBox, toast } from './ui/dom.js';
@@ -63,7 +63,7 @@ const CSS = `
 body:has(> #app .my, #ui > .my) #toast { top: auto; bottom: calc(140px + var(--safe-b)); }
 #btn-note { width: 56px; height: 56px; font-size: 14px; right: calc(106px + var(--safe-r)); bottom: calc(106px + var(--safe-b)); } #btn-note.new::after { content: ''; position: absolute; right: 2px; top: 2px; width: 12px; height: 12px; border-radius: 50%; background: #ff6a4c; }
 @media (orientation: portrait) { body[data-hand="left"] #btn-note { right: auto; left: calc(106px + var(--safe-l)); } body[data-hand="oneR"] #btn-note { right: calc(122px + var(--safe-r)); bottom: calc(182px + var(--safe-b)); } body[data-hand="oneL"] #btn-note { right: auto; left: calc(122px + var(--safe-l)); bottom: calc(182px + var(--safe-b)); } }
-.my-hud.new::after { content: ''; display: inline-block; width: 0.55em; height: 0.55em; margin-left: 0.3em; border-radius: 50%; background: #ff6a4c; }
+.my-hud.big { min-width: 60px; min-height: 48px; } .my-hud.new::after { content: ''; display: inline-block; width: 0.55em; height: 0.55em; margin-left: 0.3em; border-radius: 50%; background: #ff6a4c; }
 @media (orientation: landscape) { .my { column-gap: 14px !important; height: min(100%, 620px); grid-template: "top top" auto "body bar" minmax(0, 1fr) "talk bar" auto "foot bar" auto / minmax(0, 1fr) var(--bw); } .my.lh { grid-template: "top top" auto "bar body" minmax(0, 1fr) "bar talk" auto "bar foot" auto / var(--bw) minmax(0, 1fr); } body:not(.touch) .my { top: 0; bottom: 0; margin: auto; }
 .my .my-bar, .my.lh .my-bar { gap: 6px; grid-template: "." minmax(0, 1fr) "note" var(--bh) "tell" var(--bh) "go" var(--bh) "back" var(--bh) / minmax(0, 1fr); } .my-foot { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); }
 .my.bk { grid-template: "top top" auto "tabs bar" auto "body bar" minmax(0, 1fr) "talk bar" auto / minmax(0, 1fr) var(--bw); } .my.bk.lh { grid-template: "top top" auto "bar tabs" auto "bar body" minmax(0, 1fr) "bar talk" auto / var(--bw) minmax(0, 1fr); }
@@ -73,8 +73,21 @@ body:has(> #app .my, #ui > .my) #toast { top: auto; bottom: calc(140px + var(--s
 @media (orientation: portrait) and (max-width: 380px) { .my-books button { width: 40px; } .my-lev { gap: 3px; } .my-lev button { width: 36px; } .my-kana { gap: 2px; } }
 @media (orientation: portrait) and (max-height: 700px) { .my-see { max-height: 32vh; gap: 3px; } .my-see canvas { max-height: 15vh; } .my-log { display: none; } .my-ws button { min-height: 44px; } .my { --bh: 50px; gap: 6px; padding: 8px; } .my-bar { gap: 6px; } .my.has .my-art { display: none; } .my-art { max-height: 26vh; } .my-txt { font-size: 1em; line-height: 1.5; } .my-talk { max-height: 1.75em; padding-top: 3px; } .my-talk > div { flex: none; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .my-body, .my-main, .my-col, .my-row { gap: 6px; } .my-ov, .my-row:has(> .my-ov) { --oh: calc(100vh - 334px); } .my-row > .my-ov { --oh: calc(100vh - 404px); } .my-key { min-width: 46px; min-height: 46px; } .my-btns { gap: 6px; } .my-row > canvas { width: 116px !important; } .my-books button { height: 92px; } .my-kana button { height: 33px; } .my-seq.kana span { min-width: 40px; min-height: 40px; font-size: 1.2em; } .my-main > canvas, .my-main > .my-col > canvas { max-height: calc(100vh - 330px); object-fit: contain; } }`;
 const QUICK = ['だれか分かる？', 'これ、見てほしい', '分かった！', 'もう一度言って', '試してみるね', '少し待って', 'ありがとう！'];
+// 自分で A・B を 並べた 人の「手帳」: A と B の そばで、ほかの 物に 重ならない 所。[x, y] まん中 | null
+//   a・b … [x, y, 半径] ／ blocks … よける 物 [左, 上, 右, 下] ／ r … 手帳の 半径
+export function noteSpot({ w, h, a, b, blocks = [], r = 28, gap = 8 }) {
+  let best = null, least = Infinity;
+  for (const [x, y, q] of [a, b]) for (const far of [0, 12, 24, 40, 60]) for (let i = 0; i < 24; i++) {
+    const d = q + r + gap + far, u = x + Math.cos(i * Math.PI / 12) * d, v = y + Math.sin(i * Math.PI / 12) * d, s = Math.hypot(u - a[0], v - a[1]) + Math.hypot(u - b[0], v - b[1]);
+    if (s >= least || u - r < 6 || v - r < 6 || u + r > w - 6 || v + r > h - 6) continue;
+    if ([a, b].some((c) => Math.hypot(u - c[0], v - c[1]) < c[2] + r + gap - 0.01) || blocks.some(([l, t, R, B]) => Math.hypot(u - Math.max(l, Math.min(R, u)), v - Math.max(t, Math.min(B, v))) < r + 4)) continue;
+    least = s; best = [u, v];
+  }
+  return best;
+}
 const NUM = '0123456789'.split('');
-const GUARD = 350, POP = 800; // 窓が 出た・閉じた すぐ後に、続けて 押した 分は 受けとらない（POP … 自分で 開いて いない 窓）
+const GUARD = 350, POP = 800, MENU = 700; // 窓が 出た すぐ後に、続けて 押した 分は 受けとらない（POP … 自分で 開いて いない 窓） ／ 閉じてから B で メニューを 開かない 間
+const GO = { ui: 1200, other: 800 }; // 開いてから「決める」を 受けとらない 間（ui … 仕掛け。前に 入れた 答えが 残って いても、2回押しで 送らない）
 const FLAT = ['kana', 'order', 'lever', 'seq', 'digit', 'scale', 'evid', 'clock', 'latin']; // 横に 広い 仕掛け: 横持ちでも 文を 上に
 // A・B が 左に ある 並びか（縦持ちの 左手用・自分で 並べた 時。ui/hand.js・ui/layout.js）
 const sideCls = () => { const lay = currentLayout(), p = innerHeight > innerWidth ? handPref() : 'right'; return lay ? (lay.a.x < 0.5 ? 'lh' : '') : `${['left', 'oneL'].includes(p) ? 'lh' : ''} ${p.startsWith('one') ? 'one' : ''}`; };
@@ -82,13 +95,13 @@ const css = () => { if (!document.getElementById('my-css')) document.head.append
 const stop = (fn) => (e) => { e.stopPropagation(); fn(); };
 
 export class MysteryView {
-  constructor(game) { this.game = game; this.st = null; this.w = null; this.tell = null; this.log = []; this.mem = {}; this.tab = 'all'; this.sel = null; this.run = null; this.draft = ''; this.spot = [0, 0]; this.under = null; addEventListener('resize', () => this.hand()); }
+  constructor(game) { this.game = game; this.st = null; this.w = null; this.tell = null; this.log = []; this.mem = {}; this.tab = 'all'; this.sel = null; this.run = null; this.draft = ''; this.spot = [0, 0]; this.under = null; addEventListener('resize', () => { this.hand(); this.laid = ''; }); }
   get on() { return !!this.st && isMyMap(this.game.field?.map?.id); }
   sfx(x) { this.game.audio?.sfx(x); }
   send(m) { this.game.net.send({ t: 'my', ...m }); }
   hand() { const l = sideCls().split(' '); for (const r of [this.w?.root, this.tell?.root]) for (const k of ['lh', 'one']) r?.classList.toggle(k, l.includes(k)); } // 向きが かわった
-  // 閉じた すぐ後の A・B（また 開く・メニューが 出るのを ふせぐ。game.js）
-  hold(a) { return (a === 'a' || a === 'b') && this.on && performance.now() - this.shutAt < GUARD; }
+  // 閉じた すぐ後の B（同じ 所に 歩く 時の B が 出る。メニューを 開かない）と、A で 閉じた 続きの A（また 開かない）。ほかの 調べる・歩くは 止めない（game.js）
+  hold(a) { const t = performance.now() - this.shutAt; return this.on && ((a === 'b' && t < MENU) || (a === 'a' && !!this.byA && t < GUARD)); }
 
   // ───── サーバーから ─────
   onMsg(m) {
@@ -123,12 +136,23 @@ export class MysteryView {
     const g = this.game, on = this.on && g.state === 'field';
     if (on) this.report(g);
     if (!on) { if (this.w || this.tell) this.close(true); if (this.btn) this.btn.hidden = true; return; }
-    // 手帳: スマホは A・B の そば（自分で 並べた 時は 重なる かも しれないので、右上の ボタンの 列へ）
-    const by = g.input.touch && !document.body.classList.contains('lay-custom') ? document.getElementById('touch') : g.hud.btns;
-    if (this.btn?.parentNode !== by) { css(); this.btn?.remove(); this.btn = el('button', { class: by === g.hud.btns ? 'win hud-btn my-hud' : 'tbtn', id: 'btn-note', text: '手帳', onclick: stop(() => this.book()) }); if (by === g.hud.btns) this.btn.removeAttribute('id'); by.prepend(this.btn); }
+    // 手帳: スマホは A・B の そば（自分で 並べた 時は、空いて いる 所を さがす。無ければ 右上の ボタンの 列へ、大きめに）
+    if (g.menuOpen) this.laid = ''; // 並べ方を かえた かも しれない
+    const own = g.input.touch && !!document.body.classList.contains('lay-custom'); if (!own) this.free = null; else if (!this.laid) this.lay();
+    const hud = !g.input.touch || (own && !this.free), by = hud ? g.hud.btns : document.getElementById('touch');
+    if (this.btn?.parentNode !== by) { css(); this.btn?.remove(); this.btn = el('button', { class: hud ? 'win hud-btn my-hud' : 'tbtn', ...(hud ? {} : { id: 'btn-note' }), text: '手帳', onclick: stop(() => this.book()) }); by.prepend(this.btn); }
+    this.btn.classList.toggle('big', hud && own); const at = this.free, set = (v) => (at ? v : ''); Object.assign(this.btn.style, { left: at ? `${Math.round(at[0] - 28)}px` : '', top: at ? `${Math.round(at[1] - 28)}px` : '', right: set('auto'), bottom: set('auto') });
     this.btn.hidden = false; this.btn.classList.toggle('new', !!this.fresh);
     if (this.w && !this.w.root.isConnected) this.close(true);
     if (this.want && !g.busy && !g.menuOpen && !this.tell) { const c = this.want; this.want = null; this.card(c); }
+  }
+
+  // 自分で 並べた A・B の そばの、空いて いる 所（this.free。まだ 画面に 出て いなければ 次の フレームで）
+  lay() {
+    const L = currentLayout(), T = document.getElementById('touch'); if (!L || T.hidden) return; const W = innerWidth, H = innerHeight;
+    const ball = (k, id) => { const e = document.getElementById(id); return [L[k].x * W, L[k].y * H, (e?.offsetWidth || 68) * L[k].s / 2]; }, sq = ([x, y, r]) => [x - r, y - r, x + r, y + r];
+    const seen = [...document.querySelectorAll('.hud-btns, .hud-map, .hud-party, .hud-area, .qs-hud')].map((e) => e.getBoundingClientRect()).filter((r) => r.width && r.height).map((r) => [r.left, r.top, r.right, r.bottom]);
+    this.free = noteSpot({ w: W, h: H, a: ball('a', 'btn-a'), b: ball('b', 'btn-b'), blocks: [sq(ball('run', 'btn-run')), sq(ball('stick', 'stick')), ...seen] }); this.laid = 'ok';
   }
 
   // ───── 窓の わく ─────
@@ -139,11 +163,13 @@ export class MysteryView {
   }
   // 後ろの 幕・わく・操作（窓と「伝える」で 同じ）。w … { leave 戻る, keys { 操作: 動き }, guard 受けとらない 時間 }
   frameOf(w, cls, label, bcls, preview, start) {
-    const fast = () => performance.now() - w.at < (w.guard || GUARD), eat = (e) => { if (fast()) { e.stopPropagation(); e.preventDefault(); } };
+    const fast = () => performance.now() - w.at < (w.guard || GUARD), eat = (e) => { if (fast() || (w.go?.contains(e.target) && performance.now() <= w.goAt)) { e.stopPropagation(); e.preventDefault(); } };
     const back = el('div', { class: `modal-back ${bcls}`, onclick: () => { if (!fast()) w.leave?.(); } }), root = el('div', { class: `win ${cls} ${sideCls()}`, role: 'dialog', 'aria-label': label });
     w.at = performance.now(); w.guard = 0; root.addEventListener('click', eat, true); document.getElementById('ui').append(back, root);
     const nav = padNav(root, { onB: () => w.leave?.(), start, sound: (x) => this.sfx(x), preview }), on = nav.onNav; nav.yKey = true;
-    nav.onNav = (a, rep) => { if ((a === 'a' || a === 'b') && (rep || fast())) return; const k = w.keys?.[a]; if (k) { if (!rep) k(); } else on(a, rep); };
+    nav.onNav = (a, rep) => { if ((a === 'a' || a === 'b') && (rep || fast())) return;
+      if (a === 'a' && !nav.current?.isConnected && w.c?.ui) { nav.focusEl(root.querySelector('.my-main button:not([disabled])') || w.x || w.go); return; } // 仕掛けは、はじめの A では 選ぶ 印を 出す だけ
+      const k = w.keys?.[a]; this.viaA = a === 'a'; if (k) { if (!rep) k(); } else on(a, rep); this.viaA = false; };
     return { back, root, nav: this.game.input.push(nav) };
   }
   // 右下の ボタン。kind … note・go・tell・back。小さい 印: コントローラー・キーボード・画面の A と B
@@ -156,7 +182,7 @@ export class MysteryView {
   close(quiet = false) {
     this.shutTell(); const w = this.w; if (!w) return;
     if (w.kind === 'book') this.spot = this.spotOf(w);
-    this.shutAt = performance.now(); this.w = null; clearInterval(w.timer); cancelAnimationFrame(w.raf); this.game.input.pop(w.nav); w.root.remove(); w.back.remove();
+    this.shutAt = performance.now(); this.byA = !!this.viaA; this.w = null; clearInterval(w.timer); cancelAnimationFrame(w.raf); this.game.input.pop(w.nav); w.root.remove(); w.back.remove();
     if (w.kind === 'book') this.send({ k: 'book', v: 0 }); else if (!quiet) this.send({ k: 'shut' });
   }
   // 下に まだ 続きが ある 時の 印（押すと 進む）。sc … スクロールする 所
@@ -173,7 +199,7 @@ export class MysteryView {
   // was … 手帳から 戻った 時の { top 見て いた 所, cur 選んで いた ボタン }
   card(c, was = null) {
     const same = this.w?.kind === 'card' && this.w.id === c.id, w = same ? this.w : this.shell('card', '', c.title || '調べる', () => this.w.go || this.w.root.querySelector('.my-foot .btn') || this.w.x), old = same ? w.c : null, seen = same ? w.root.querySelector('.my-body')?.scrollTop || 0 : 0;
-    if (old && (old.ui?.k !== c.ui?.k || !!old.force !== !!c.force)) w.at = performance.now(); if (c.force && !same) w.guard = POP;
+    if (old && (old.ui?.k !== c.ui?.k || !!old.force !== !!c.force)) w.at = performance.now(); if (c.force && !same) w.guard = POP; if (!same) w.goAt = was ? 0 : w.at + (c.ui ? GO.ui : GO.other);
     Object.assign(w, { id: c.id, force: !!c.force, c, go: null, x: null, leave: null, alt: null }); c.at ??= performance.now(); clearInterval(w.timer); cancelAnimationFrame(w.raf);
     if (!same && !was) this.sfx(c.fresh ? 'item' : 'confirm'); if (c.say) this.sfx('buzz');
     const cur = same && w.nav.current ? w.nav.current.getAttribute('aria-label') || w.nav.current.textContent : was?.cur, foot = el('div', { class: 'my-foot' }), art = this.art(c), h = this.tools(w, c, !!was);
@@ -212,14 +238,15 @@ export class MysteryView {
     return b;
   }
   tools(w, c, again = false) {
-    const g = this.game, mem = (this.mem[c.id] ||= {}), till = c.ui?.wait ? c.at + c.ui.wait : 0; let get = null, label = '';
+    const g = this.game, mem = (this.mem[c.id] ||= {}), till = c.ui?.wait ? c.at + c.ui.wait : 0; let get = null, label = '', first = null;
     const h = {
       el, mem, again, game: g, audio: g.audio, sfx: (x) => this.sfx(x), act: (a, v) => this.send({ k: 'act', id: c.id, a, v }),
       focus: (e) => { if (w.nav.current) w.nav.focusEl(e); },
-      go: (t, f) => { label = t; get = f; w.go = this.btnOf('go', t, () => { const v = get(); if (v !== null) h.act('try', v); }); },
+      // same … まだ はじめの 形の まま か（はじめの 形が 答えに ならない 仕掛け だけ。その 間は 押せない）
+      go: (t, f, same = null) => { label = t; get = f; first = same; w.go = this.btnOf('go', t, () => { const v = get(); if (v !== null) h.act('try', v); }); },
       // 閉じられない 窓の、右下の ボタン。leave … B の 時
       alt: (fn, leave) => { const b = this.btnOf('', '', fn); w.alt = { b, leave }; return b; },
-      paint: () => { if (!get) return; const s = Math.ceil((till - performance.now()) / 1000); w.go.disabled = s > 0 || get() === null; w.go.textContent = s > 0 ? `あと${s}秒待つ` : label; },
+      paint: () => { if (!get) return; const s = Math.ceil((till - performance.now()) / 1000); w.go.disabled = s > 0 || get() === null || !!first?.(); w.go.textContent = s > 0 ? `あと${s}秒待つ` : label; },
     };
     if (till) w.timer = setInterval(() => { h.paint(); if (performance.now() > till) clearInterval(w.timer); }, 250);
     return h;
@@ -267,7 +294,7 @@ export class MysteryView {
     const t = (this.tell = { line: this.draft }), { root } = Object.assign(t, this.frameOf(t, 'my my-tell', '伝える', 'my-back2', () => root.querySelector('.my-ws'), () => root.querySelector('.my-ws button')));
     const say = (x) => { this.game.net.send({ t: 'chat', text: x.slice(0, 80) }); this.sfx('confirm'); if (x === t.line) t.line = ''; this.shutTell(); };
     t.leave = () => { this.sfx('cancel'); this.shutTell(); }; // 作りかけの 文は 残す
-    const line = el('button', { class: 'my-line', onclick: stop(async () => { const x = await askText(this.game.input, { title: 'みんなへ伝える', max: 80, initial: t.line, placeholder: '文字で打つ' }); if (x === null || this.tell !== t) return; if (x) { t.line = ''; say(x); } }) }), paint = () => { line.textContent = t.line || '（ここを押すと、文字で打てる）'; line.classList.toggle('no', !t.line); ok.disabled = !t.line; };
+    const line = el('button', { class: 'my-line', onclick: stop(async () => { const x = await askText(this.game.input, { title: 'みんなへ伝える', max: 80, initial: t.line, placeholder: '文字で打つ', onCancel: (v) => { if (v) { t.line = v; if (this.tell === t) paint(); else this.draft = v; } } }); if (x === null || this.tell !== t) return; if (x) { t.line = ''; say(x); } }) }), paint = () => { line.textContent = t.line || '（ここを押すと、文字で打てる）'; line.classList.toggle('no', !t.line); ok.disabled = !t.line; };
     const add = (x) => { this.sfx('click'); if ((t.line + x).length <= 80) t.line += x; paint(); }, ok = this.btnOf('go', '送る', () => say(t.line)), del = this.btnOf('', '1つ消す', () => { this.sfx('cancel'); t.line = t.line.replace(/(.{1,2}|　)$/u, ''); paint(); }), chip = (x, fn) => el('button', { text: x, onclick: stop(() => fn(x)) }), kana = (words || []).includes('@かな'), own = [...new Set(words || [])].filter((x) => x[0] !== '@'), rooms = this.st.rooms || [];
     root.append(el('div', { class: 'my-top' }, el('div', { class: 't' }, '伝える', el('small', { text: '家族みんなに届く' }))), this.see(src), (t.log = el('div', { class: 'my-log' })), line, el('div', { class: 'my-ws' },
       own.length ? el('h3', { text: '言葉をつなぐ' }) : null, el('div', {}, [...own, ...NUM.filter((n) => !own.includes(n)), 'は', 'が', 'と', 'の', 'を', 'より', '、', '→'].map((x) => chip(x, add))),
@@ -276,5 +303,5 @@ export class MysteryView {
     del.classList.add('note'); t.keys = { r: () => { if (!ok.disabled) { this.sfx('cursor'); t.nav.focusEl(ok); } } }; this.sweep();
     paint(); this.paintLog(); this.more(root, root.querySelector('.my-ws'), null);
   }
-  shutTell() { const t = this.tell; if (!t) return; this.tell = null; this.draft = t.line; this.shutAt = performance.now(); if (this.w) { this.w.at = this.shutAt; this.w.guard = 0; } this.game.input.pop(t.nav); t.root.remove(); t.back.remove(); }
+  shutTell() { const t = this.tell; if (!t) return; this.tell = null; this.draft = t.line; this.shutAt = performance.now(); this.byA = !!this.viaA; if (this.w) { this.w.at = this.shutAt; this.w.guard = 0; } this.game.input.pop(t.nav); t.root.remove(); t.back.remove(); }
 }

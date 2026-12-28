@@ -1,6 +1,6 @@
 // 謎解きの扉: 調べる 窓の 中の 図（MY_VIEWS … 見るだけ）と 仕掛け（MY_UIS … さわれる）。答えは 持たない（合って いるかは サーバー）
 //   MY_VIEWS[k] = (v, h) => 要素 ／ MY_UIS[k] = (ui, h) => 要素
-//   h = { el, act(a, v) サーバーへ, sfx(name), audio, game, mem … この 仕掛けの 今の 形（窓を 閉じても 残る）, go(文字, () => 値 | null) … 下の 大きな ボタン（null の 間は 押せない）, paint() … 大きな ボタンの 見直し }
+//   h = { el, act(a, v) サーバーへ, sfx(name), audio, game, mem … この 仕掛けの 今の 形（窓を 閉じても 残る）, go(文字, () => 値 | null, () => はじめの 形の ままか) … 下の 大きな ボタン（null・はじめの 形の 間は 押せない。はじめの 形が 答えに なる ことの ある 本の台・大時計には 付けない）, paint() … 大きな ボタンの 見直し }
 import { el } from './ui/dom.js';
 import { SYM, COL, AZ, TONES, ROWS, beam } from '../shared/mystery-puzzles.js';
 import { brush, mark } from './render/mystery-kit.js';
@@ -74,8 +74,8 @@ const toggle = (l, i, max) => { const k = l.indexOf(i); if (k >= 0) l.splice(k, 
 export const MY_UIS = {
   digit(ui, h) {
     const v = (h.mem.v ||= range(ui.n).map(() => 1)), out = range(ui.n).map((i) => h.el('b', { text: String(v[i]) }));
-    const turn = (i, d) => { v[i] = (v[i] - 1 + d + 9) % 9 + 1; out[i].textContent = v[i]; h.sfx('click'); };
-    h.go('この番号で開ける', () => [...v]);
+    const turn = (i, d) => { v[i] = (v[i] - 1 + d + 9) % 9 + 1; out[i].textContent = v[i]; h.sfx('click'); h.paint(); };
+    h.go('この番号で開ける', () => [...v], () => v.every((x) => x === 1)); // 同じ 数字は 2度 使わない
     return h.el('div', { class: 'my-dig' }, range(ui.n).map((i) => h.el('div', {}, h.el('small', { text: AZ[i] }), btn(h, 'btn', '▲', () => turn(i, 1), `${AZ[i]}を上げる`), out[i], btn(h, 'btn', '▼', () => turn(i, -1), `${AZ[i]}を下げる`))));
   },
   order(ui, h) {
@@ -85,8 +85,8 @@ export const MY_UIS = {
     return h.el('div', { class: 'my-col' }, row, label(h, '2冊を順に選ぶと、入れ替わる'));
   },
   lever(ui, h) {
-    const v = (h.mem.v ||= range(ui.n).map(() => 0)), l = range(ui.n).map((i) => btn(h, '', [h.el('small', { text: `${i + 1}番` }), h.el('i'), h.el('b')], () => { v[i] ^= 1; h.sfx('click'); paint(); }, `${i + 1}番のレバー`));
-    const paint = () => l.forEach((b, i) => { b.className = v[i] ? 'up' : ''; b.lastChild.textContent = v[i] ? '上' : '下'; }); paint(); h.go('取っ手を引く', () => [...v]);
+    const v = (h.mem.v ||= range(ui.n).map(() => 0)), l = range(ui.n).map((i) => btn(h, '', [h.el('small', { text: `${i + 1}番` }), h.el('i'), h.el('b')], () => { v[i] ^= 1; h.sfx('click'); paint(); h.paint(); }, `${i + 1}番のレバー`));
+    const paint = () => l.forEach((b, i) => { b.className = v[i] ? 'up' : ''; b.lastChild.textContent = v[i] ? '上' : '下'; }); paint(); h.go('取っ手を引く', () => [...v], () => !v.some(Boolean)); // 答えは いつも 2本 いじょう 上
     return h.el('div', { class: 'my-lev' }, l);
   },
   seq(ui, h) {
@@ -114,8 +114,8 @@ export const MY_UIS = {
       x.fillStyle = '#ffd66b'; x.beginPath(); x.moveTo(4, mid(ui.src) - 9); x.lineTo(20, mid(ui.src)); x.lineTo(4, mid(ui.src) + 9); x.fill();
       ui.mir.forEach(([a, q], i) => { const s = v[i] ? 1 : -1; for (const [W, col] of [[8, LINE], [5, '#b8e4f4'], [1.6, '#ffffff']]) { x.strokeStyle = col; x.lineWidth = W; x.beginPath(); x.moveTo(mid(a) - 11, mid(q) - 11 * s); x.lineTo(mid(a) + 11, mid(q) + 11 * s); x.stroke(); } });
     });
-    h.go('光を固定する', () => [...v]);
-    return overlay(h, c, w, H, ui.mir.map(([a, b], i) => ({ r: [M + a * S, M + b * S, S, S], name: '鏡', fn: () => { v[i] ^= 1; h.sfx('click'); c.redraw(); } })).sort((p, q) => p.r[1] - q.r[1] || p.r[0] - q.r[0]));
+    h.go('光を固定する', () => [...v], () => v.every((x, i) => x === ui.v0[i])); // はじめの 形は、ちがう 窓へ 行く
+    return overlay(h, c, w, H, ui.mir.map(([a, b], i) => ({ r: [M + a * S, M + b * S, S, S], name: '鏡', fn: () => { v[i] ^= 1; h.sfx('click'); c.redraw(); h.paint(); } })).sort((p, q) => p.r[1] - q.r[1] || p.r[0] - q.r[0]));
   },
   scale(ui, h) {
     const v = (h.mem.v ||= []), l = ui.items.map((s, i) => btn(h, 'my-key', [symEl(s, 42), h.el('small', { text: SYM[s] })], () => { toggle(v, i, 9); h.sfx('click'); paint(); }, `${SYM[s]}の石`)), t = label(h, ''), paint = () => { l.forEach((b, i) => b.classList.toggle('on', v.includes(i))); t.textContent = v.length ? `のせた石：${[...v].sort((a, b) => a - b).map((i) => SYM[ui.items[i]]).join('・')}` : 'のせる石を選ぼう'; h.paint(); };
