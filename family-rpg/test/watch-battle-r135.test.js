@@ -31,6 +31,7 @@ const ids = Object.fromEntries(['ui', 'fx', 'curtain'].map((id) => { const e = n
 globalThis.Node = El;
 globalThis.document = { body, head: new El('head'), documentElement: new El('html'), createElement: (t) => new El(t), createTextNode: (t) => { const e = new El('#'); e.txt = t; return e; }, getElementById: (id) => ids[id] || null, querySelector: (s) => body.querySelector(s), querySelectorAll: (s) => body.querySelectorAll(s), addEventListener() {} };
 globalThis.requestAnimationFrame = (f) => { const t = setTimeout(() => f(performance.now()), 16); t.unref?.(); return t; };
+globalThis.cancelAnimationFrame = (t) => clearTimeout(t);
 globalThis.Path2D ||= class { constructor() { return new Proxy(this, { get: () => () => {} }); } };
 globalThis.getComputedStyle ||= () => ({ gridTemplateColumns: '1fr 1fr', getPropertyValue: () => '' });
 Object.assign(globalThis, { devicePixelRatio: 1, innerWidth: 390, innerHeight: 664 });
@@ -78,6 +79,7 @@ const OPS = {
   chestOpen: ['chestOpen'], showMon: ['showMon', 'jq_box'], monReady: ['monReady', 'pururin_tenshi', 1500], crest: ['crest'], dish: ['dish', 'new'], showEgg: ['showEgg', null], ui: ['ui', 'shop', {}], ride: ['ride', [[2, 2], [9, 9]]], hideMe: ['hideMe', true], stage: ['stage', 1, 1, 5, 5, 'jq_'], weather: ['weather', 'snow'],
   nameLand: ['nameLand', 'beach', { who: 'ユウ' }], landShown: ['landShown', 'beach', '始まりの海岸', 'ユウ'], // 第150回
   names17: ['names17'], together: ['together', { kind: 'shout', label: 'おかえり！' }], skyName: ['skyName', '始まりの大地', 'ユウ'], title17: ['title17', { part: '第5部', from: '名もない大地', to: '始まりの大地', by: 'ユウ', names: [] }], // 第159回
+  pic18: ['pic18', 'dark', {}], voice18: ['voice18', '遠くの声'], // 第6部: 画面 いっぱいの 絵・遠くの 声
   c10Wide: ['c10Wide', false], look: ['look', 7, 8], followSeats: ['followSeats', [[4, 4, 'up'], [5, 4, 'up']]],
 };
 const msg = (steps, o = {}) => ({ runId: 'r1', steps, spectator: true, who: 'ユウ', ...o });
@@ -106,6 +108,31 @@ test('見て いる 人: どの 命令の とちゅうで 戦いが 始まって
     assert.ok(!log.sound.some(([k]) => k === 'play' || k === 'stop'), `${op}: 戦いの 曲を 止めない`);
     await tick(op === 'flash' || op === 'fade' ? 520 : 30);
     clean(`${op}（少し 後）`);
+  }
+});
+
+test('第6部の 画面 いっぱいの 絵・遠くの 声: 戦いの 上に のこらない（どの 命令の とちゅうでも・まだ 見て いない 所に 絵が あっても・しまい 忘れても）', async () => {
+  const P = ['pic18', 'dark', {}], W = ['wait', 900, true], V = ['voice18', '遠くの声'], S = ['say', '村人', '長い お話です。'];
+  const gone = (what) => { assert.equal(ids.fx.kids.length, 0, `${what}: 絵も 声も ない`); assert.ok(!body.cls.has('pic18-on'), `${what}: ボタンが かくれた まま に ならない`); };
+  const start = (g) => Game.prototype.onBattleStart.call(Object.assign(g, { staleAgain: () => false, menu: { close() {} }, waitNote() {}, script: g.p, closeFieldUI: () => { g.input.stack.length = 0; }, flash: () => new Promise(() => {}), audio: { sfx() {} } }), { id: 'b' });
+  // 見て いる 人: 今の 所と、まだ 見て いない 所（絵を 出した まま・しまう・2まい 続く・声）
+  for (const [what, now, rest] of [['絵の 間', [P, W, S], []], ['声の 後', [V, W, S], []], ['絵と 声', [P, V, W], []], ['あとで 浮かぶ 声', [['voice18', '夜の声', { name: 'ユウ', delay: 90 }], W], []], ['会話の 後に 絵', [S, P, W, ['pic18']], []], ['会話の 後に 絵を 出した まま', [S, P], []],
+    ['次の 段に 絵', [S], [P, W, V, S]], ['次の 段で 絵が かわる', [P, W], [['pic18', 'white', {}], W, P, W, ['pic18']]], ['しまって いる とちゅう', [P, ['wait', 20], ['pic18'], S], []], ['絵が かわる とちゅう', [P, ['wait', 20], ['pic18', 'white', {}], S], []]]) {
+    const { g, p, log, clean } = screen(); g.p = p;
+    p.enqueue(msg(now)); if (rest.length) p.enqueue(msg(rest));
+    await tick(60);
+    start(g); await tick();
+    clean(what); gone(what); assert.equal(log.ack, 0);
+    await tick(60); gone(`${what}（少し 後）`);
+    // 戦いの 後の 場面の 絵は、ふつうに 見える・しまえる
+    p.enqueue(msg([P, ['wait', 5]])); await tick(40);
+    assert.equal(ids.fx.kids.length, 1, `${what}: 戦いの 後の 絵`); g.scriptEnded = true; p.enqueue(msg([['wait', 1]])); await tick(20); gone(`${what}: 場面の 終わり`);
+  }
+  // 場面を 読み終えて 待って いる 人・進めて いる 人（絵を しまわずに 戦いに 入る 台本でも）
+  for (const spectator of [true, false]) {
+    const { g, p } = screen(); g.p = p;
+    p.enqueue(msg([P, V], { spectator })); await tick(20);
+    assert.equal(p.running, false); start(g); await tick(); gone(spectator ? '読み終えた 人' : '進めて いる 人');
   }
 });
 

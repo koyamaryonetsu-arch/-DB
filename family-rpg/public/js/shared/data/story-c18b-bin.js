@@ -24,7 +24,7 @@ const moonEvent = (x) => { const f = x.flag; return !f(B.kite) || f(K.norun) ? [
 const T = BP18[2], [TX, TY] = c(T.bossStart), [UX, UY] = c(T.boss), fight = (id) => (FIXED_ENCOUNTERS[id] ? [['battle', id]] : []);
 // v … 戦いの 絵の ようす（~down 首を 下げる・~moon 青い びんに 月の 光。わくは 同じ ＝ 入れかえても 動かない）
 const koe = (x, y, v = '', o) => act('kk', MONSTERS[C18B_BATTLE.koe] ? `monf:${C18B_BATTLE.koe}${v}@124` : 'c18x_binyama', x, y, 'down', o);
-const top = (more) => [fadeOut, ['guestHide', false], ['teleport', W.b3, TX, TY, 'up'], ['hideNpc', 'c18b_haruka_b3'], hk('', TX + 2.4, TY + 0.3, 'up'), sp(TX - 2, TY + 0.4, 'up'), no(TX + 1, TY + 1.2, 'up'), NIGHT, ...more];
+const top = (more) => [fadeOut, ['guestHide', true], ['teleport', W.b3, TX, TY, 'up'], ['hideNpc', 'c18b_haruka_b3'], hk('', TX + 2.4, TY + 0.3, 'up'), sp(TX - 2, TY + 0.4, 'up'), no(TX + 1, TY + 1.2, 'up'), NIGHT, ...more];
 const murmur = () => [sfx('c18a_exhale'), hush(1100), sfx('c18a_inhale'), hush(900)];
 const koeComes = () => [
   ['bgm', null], ...top([...gone('kk'), ['look', UX, UY + 2]]), fadeIn, ...murmur(), ...murmur(), sfx('rumble'), ['shake'], koe(UX, UY + 1.2), mv('kk', UX, UY, 0.7, { keepDir: true }), sfx('c18a_rin'), hush(2200), act('b1', 'c18x_bin', UX - 1.4, UY + 1.6, 'down', { shadow: false }), hush(700), mv('b1', UX - 0.9, UY + 0.6, 1.2, { lift: 2.4, keepDir: true }), sfx('c15c_tap'), hush(1500), act('v0', 'c18x_koe', UX - 0.9, UY + 0.6, 'down', { lift: 2.6, shadow: false, live: 'light' }), mv('v0', UX, UY + 0.4, 0.9, { lift: 3.4, keepDir: true }), ...gone('v0'), hush(700), ...gone('b1'), sfx('c18a_rin'), hush(1300), ...S(SP, '……聞いてるの？'),
@@ -44,7 +44,7 @@ const topEvent = (x) => { const f = x.flag; return !f(B.kite) || f(B.eater) ? []
 
 // ───── 9 上の たな ─────
 const [AX, AY] = c(H.talk), [KX, KY] = c(H.kuga), [VX, VY] = c(H.haruka), [FX, FY] = c(H.forty), HID = ['c18b_kuga_s', 'c18b_haruka_s'];
-const room = (more, p = [AX, AY + 0.8]) => [fadeOut, ['guestHide', false], ['teleport', W.shelf, ...p, 'up'], ...HID.map((k) => ['hideNpc', k]), NIGHT, ...more, fadeIn];
+const room = (more, p = [AX, AY + 0.8]) => [fadeOut, ['guestHide', true], ['teleport', W.shelf, ...p, 'up'], ...HID.map((k) => ['hideNpc', k]), NIGHT, ...more, fadeIn];
 const LETTER = ['「着いた。」', '「着いた。船は、だめになった。」', '「着いた。\nみんなに、伝えてください。」', '「子が生まれた。会わせたい。」', '「返事が来ない。でも、また書く。」', '「まだ、待っている。」'];
 // 帳面の 大写し（render/c18b-book-art.js。字は 小さくて 読めない）。丸の ない 17行は data/c18b-book.js の BOOK_STOPS（はじめの 見ひらきに 5つ・つぎに 12）
 const page = (turn, o = {}) => pic('cut_b_book', { turn, k: 1, ...o });
@@ -74,7 +74,7 @@ const shelfEvent = (x) => { const f = x.flag; return !f(B.eater) || f(K.shelf) ?
 const R3 = RP[2], LX = R3.ladder.x + 0.5, LY = R3.ladder.y + 0.6, DX = R3.north.x + 0.5, Y = 4.1, OUT = ['c18b_haruka_r3', 'c18b_seto_n', 'c18b_sail1', 'c18b_sail2', 'c18b_sail3', 'c18b_sail4'];
 const four = (art, x, dir, o) => [2, 2.9, 3.8, 4.7].map((y, i) => hm(i + 1, art, x, y, dir, o));
 const lampScene = () => [
-  ['bgm', null], fadeOut, ['guestHide', false], ['teleport', W.r3, LX - 2.4, LY + 0.6, 'left'], ...OUT.map((k) => ['hideNpc', k]), toTime('night'), NIGHT, no(LX - 1.2, LY, 'right'), sp(LX - 1.6, LY + 1.2, 'right'), hk('', LX, LY - 0.4, 'up'), ku('_te', LX - 5, LY + 0.8, 'left'), ['look', LX - 1.4, LY], fadeIn, hush(700), sfx('c18a_creak'), hush(900), sfx('c18a_rin'), hk('', LX, LY - 0.4, 'left'), hush(900), ...S(NO, 'それは。'), ...S(HN, '見てない。'), hush(1000), ...S(HN, '……窓の家の、やつ。'), ...S(KG, '何か、言ったか。'), ...S(HN, '言ってない。'), hush(500),
+  ['bgm', null], fadeOut, ['guestHide', true], ['teleport', W.r3, LX - 2.4, LY + 0.6, 'left'], ...OUT.map((k) => ['hideNpc', k]), toTime('night'), NIGHT, no(LX - 1.2, LY, 'right'), sp(LX - 1.6, LY + 1.2, 'right'), hk('', LX, LY - 0.4, 'up'), ku('_te', LX - 5, LY + 0.8, 'left'), ['look', LX - 1.4, LY], fadeIn, hush(700), sfx('c18a_creak'), hush(900), sfx('c18a_rin'), hk('', LX, LY - 0.4, 'left'), hush(900), ...S(NO, 'それは。'), ...S(HN, '見てない。'), hush(1000), ...S(HN, '……窓の家の、やつ。'), ...S(KG, '何か、言ったか。'), ...S(HN, '言ってない。'), hush(500),
   // 11-2 五つの 灯
   fadeOut, ['teleport', W.r3, DX + 3.6, Y, 'left'], me('', DX + 0.6, 2.7, 'left'), ku('_te', DX - 0.6, 3.2, 'left'), no(DX + 2.9, Y - 0.9, 'left'), sp(DX + 4.4, Y - 0.6, 'left'), hk('', DX + 4.8, Y + 0.6, 'left'), se('_hi', DX - 4, Y - 0.5, 'right'), ...four('_hi', DX - 5.6, 'right'), ['look', DX - 0.6, Y], fadeIn, hush(3000), ...S(KG, '病人の家だ。静かにしろ。'), ...S(SE, 'お騒がせいたします、先生。'), mv('se', DX + 1, Y + 0.1, 1.3), hush(700), se('_reihi', DX + 1, Y + 0.1, 'right'), ...cut('b_seto', 3200), pic(), se('_hi', DX + 1, Y + 0.1, 'right'), ...S(SE, '外の方。', 'おかみが、お会いになります。'), ...S(NO, 'おかみ？'), ...S(SE, '帆の下の、町のおかみです。'),
   mv('hk', DX + 5.4, Y + 0.6, 1, { keepDir: true }), hush(300), sfx('c18a_rin'), hush(4000), ['look', DX + 3, Y], hush(2400), se('_hidari', DX + 1, Y + 0.1, 'right'), sfx('c18a_cloth'), hush(1600), ...S(SE, '足元が、暗うございます。', 'お気を付けて。'), se('_hidari', DX + 1, Y + 0.1, 'left'), hush(2000), ['look', DX, Y - 0.6], ku('_shimau', DX - 0.6, 3.2, 'right'), sfx('c15b_rustle'), hush(2200),

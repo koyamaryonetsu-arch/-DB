@@ -40,7 +40,7 @@ function addHerd(W, people) {
   const { world } = W, map = MAPS[MAP], ps = people.filter((p) => !p.away); if (!ps.length) return false;
   const from = world.rng.pick(ps), all = nushiReach(map, from, YAMA.reach).filter(([x, y]) => map.zoneAt(x, y) === YAMA_TABLE && ps.every((p) => Math.hypot(p.x - x - 0.5, p.y - y - 0.5) >= YAMA.from)); if (!all.length) return false;
   const open = all.filter(([x, y]) => herds(W).every((m) => Math.hypot(m.x - x, m.y - y) > 6)), [x, y] = world.rng.pick(open.length ? open : all);
-  const group = [...rollGroup(world.rng, YAMA_TABLE), ...rollGroup(world.rng, YAMA_TABLE)].slice(0, YAMA_MAX), M = MONSTERS[group[0]], id = `${key(W)}${++W.n}`;
+  const group = rollGroup(world.rng, YAMA_TABLE).slice(0, YAMA_MAX), M = MONSTERS[group[0]], id = `${key(W)}${++W.n}`;
   mapState(world, MAP).symbols.set(id, { id, sp: group[0], group, table: YAMA_TABLE, zone: YAMA_TABLE, x: x + 0.5, y: y + 0.5, hx: x + 0.5, hy: y + 0.5, dir: 'down', vx: 0, vy: 0, t: 0, state: 'wander', busy: false, stun: 0, speed: 1.6 + Math.min(1, (M.agi || 10) / 50), aggro: true, level: M.lv, qvc: YAMA.glow, ym: W, only: (p) => watching18(world, p) === W });
   return true;
 }

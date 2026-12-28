@@ -16,6 +16,9 @@ export function closePic18(fade = false) {
   if (!fade) { cancelAnimationFrame(c.raf); c.box.remove(); return; }
   c.box.classList.add('bye'); setTimeout(() => { cancelAnimationFrame(c.raf); c.box.remove(); }, FADE);
 }
+// 戦いが 始まった: 絵も（しまって いる とちゅうの 物も）声も、すぐ 消す（game.js の onBattleStart・script.js の skipForBattle）
+const later = new Set(); // あとで 浮かぶ 声（{ delay }）
+export function clear18() { closePic18(); later.forEach(clearTimeout); later.clear(); document.querySelectorAll('#fx .pic18, #fx .voice18').forEach((q) => q.remove()); }
 export const pic18On = () => cur?.kind || null;
 
 function size(c) { const k = Math.min(devicePixelRatio || 1, 1.5), W = Math.max(2, Math.round(innerWidth * k)), H = Math.max(2, Math.round(innerHeight * k)); c.cv.width = W; c.cv.height = H; c.W = innerWidth; c.H = innerHeight; try { c.draw = c.pics?.[c.kind]?.(W, H, c.to, c.env) || null; } catch (e) { console.warn('pic18', e); c.draw = null; } }
@@ -41,6 +44,6 @@ export function pic18(g, kind, o = {}) {
 // 遠くの 声: 1つずつ 下から うすく 浮かぶ。前の 声が のこって いる 間は、その 下に
 let n = 0;
 export function voice18(g, text, o = {}) {
-  if (o?.delay) { setTimeout(() => voice18(g, text, { ...o, delay: 0, late: true }), o.delay); return null; } // 夜の 声: 台本を 止めずに、画面の 側で 間を 空ける
+  if (o?.delay) { const t = setTimeout(() => { later.delete(t); voice18(g, text, { ...o, delay: 0, late: true }); }, o.delay); later.add(t); return null; } // 夜の 声: 台本を 止めずに、画面の 側で 間を 空ける
   if (!o?.late) g.script?.closeDialog?.(); if (o?.note) { document.querySelectorAll('.voice18.note').forEach((q) => q.remove()); const v = el('div', { class: 'voice18 note', text }); document.getElementById('fx').append(v); setTimeout(() => v.remove(), 5200); return null; } const v = el('div', { class: 'voice18' }, o?.name ? el('span', { class: 'v18-who', text: o.name }) : null, text), slot = n++ % 4; v.style.top = `${26 + slot * 7}%`; document.getElementById('fx').append(v); g.audio?.sfx?.('c18_voice'); setTimeout(() => v.remove(), 4200); return null;
 }

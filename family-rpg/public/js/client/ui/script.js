@@ -31,7 +31,7 @@ import { eggCanvas } from './eggs.js';
 import { ensureVariantId } from '../../shared/data/variants.js';
 // 第94回 A班: 見はらし台で 画面を 広く 引く（client/c10a-view.js）
 import { setWide10a } from '../c10a-view.js';
-import { pic18, voice18, closePic18 } from './pic18.js'; // 第6部: 画面 いっぱいの 絵・遠くの 声
+import { pic18, voice18, closePic18, clear18 } from './pic18.js'; // 第6部: 画面 いっぱいの 絵・遠くの 声
 
 const TYPE_MS = 28;
 // おぼえて ある 絵（1まいを 使いまわす canvas）を、画面に 置く ための 写し
@@ -150,7 +150,7 @@ export class ScriptPlayer {
     this.sayClose?.();
     this.rolling = false;
     document.querySelectorAll('#fx .roll, #fx .chapter, #fx .crest-fx').forEach((x) => x.remove());
-    clearTimeShift(); closeTogether(); clearTitle17(); closePic18(); // 第159回
+    clearTimeShift(); closeTogether(); clearTitle17(); clear18(); // 第159回
     document.getElementById('curtain')?.classList.remove('on', 'flash');
     this.closeDialog();
     this.skipNow?.();
@@ -174,7 +174,7 @@ export class ScriptPlayer {
     const g = this.game;
     const [op, ...a] = st;
     switch (op) {
-      case 'actor': case 'face': case 'remove': case 'hideNpc': case 'guestHide': case 'followSeats': case 'hideMe': case 'stage': case 'night': case 'weather': case 'objective': case 'teleport': case 'clock': case 'pic18':
+      case 'actor': case 'face': case 'remove': case 'hideNpc': case 'guestHide': case 'followSeats': case 'hideMe': case 'stage': case 'night': case 'weather': case 'objective': case 'teleport': case 'clock': // 'pic18' は 出さない（見せる だけの 物。飛ばす 時は 戦い・飛ぶ 画面・場面の 終わりが 先に 来て いる。出すと 戦いの 上に かぶさる）
         this.step(st, msg);
         return;
       case 'move':

@@ -48,8 +48,8 @@ function hang(b, g, ev, st) {
   const t = b.rng.pick(free);
   st.loads[t.id] = 1 + (st.hung % 3); // 絵の 種類（1 たる・2 いかり・3 石）
   st.hung++;
-  post(ev).push(`${t.name}の頭の上に、荷がつるされた！`);
-  ev.c18tHang = { id: t.id, n: loaded(b).length };
+  post(ev).push(`${t.name}の頭の上に、荷がつるされた！`, ...(st.hung === 1 ? ['（当たると、倒れるほど重い。落ちる前に、「引く」か、防御を！）'] : []));
+  ev.c18tHang = { id: t.id, n: loaded(b).length, first: st.hung === 1 ? 1 : 0 };
   ev.upd?.push(g);
 }
 function blade(b, c, ev, st, cf) {
@@ -57,7 +57,7 @@ function blade(b, c, ev, st, cf) {
   if (!st || st.won) { ev.lines.push(`${c.name}の刃が、ゆっくり開いた。`); return; }
   st.mode = 'blade';
   const ts = loaded(b);
-  ev.lines.push(`${c.name}が、刃を上げた。綱が、張りつめる。`, ts.length ? `（次の番に、荷が全部落ちる。${names(ts)}の上だ。「引く」か、防御を！）` : '（次の番に、荷が全部落ちる。みんなの上には、もう無い！）');
+  ev.lines.push(`${c.name}が、刃を上げた。綱が、張りつめる。`, ...(ts.length ? [`（次の番に、荷が全部落ちる。${names(ts)}の上だ。）`, '（当たると、倒れるほど重い。「引く」か、防御を！）'] : ['（次の番に、荷が全部落ちる。みんなの上には、もう無い！）']));
   ev.c18tBlade = { id: c.id, ids: ts.map((t) => t.id), over: st.over };
   ev.warn = true;
   ev.atbAfter = -cf.wait;
@@ -125,13 +125,13 @@ export const TSUNA_KIT = {
     st.acts++;
     hang(b, g, ev, st);
   },
-  // オート: 刃が 上がったら、だれも 引いて いない 時に 1人だけ 引く。荷の 下の 人は 身を 守る
+  // オート: 刃が 上がったら、人の 上の 荷が 1つに なるまで 引く（だれも 引いて いない 時は、さいごの 1つも）。荷の 下の 人は 身を 守る
   plan: (b, c, st, cf, decide) => {
     if (st.mode !== 'blade') return st.rest ? null : early(b, c, decide, 0.62);
     const ts = loaded(b);
     if (!ts.length) return early(b, c, decide, 0.62);
     if (b.allies.some((x) => !x.alive && !x.fled) && freeAllies(b).length > 2) { const x = base(b, c, decide); if (healing(x)) return x; }
-    if (!st.pulls && !waiting(b, PULL)) return { type: 'ability', id: PULL };
+    if ((!st.pulls && !waiting(b, PULL)) || ts.length - waiting(b, PULL) > 1) return { type: 'ability', id: PULL };
     return st.loads[c.id] && waiting(b, PULL) < ts.length ? { type: 'defend' } : early(b, c, decide, 0.62);
   },
   // 知って いる 人: 刃が 上がるまで 待たず、つるされた 荷の 数だけ、手の 空いた 人が 引く
@@ -167,10 +167,10 @@ export function voiceOf(b, c, ev) {
 const missing = (st) => (new Set(st.jars).size < st.jars.length ? [] : VOICES.filter((v) => !st.jars.includes(v)));
 // 入れて ほしい 声: そろえられる 間は、まだ 無い 声。もう そろわない 時は、害の 無い 守り
 const wanted = (st) => { const m = missing(st); return m.length ? m : ['def']; };
-// この 人が、歌の 前に 動く さいごの 味方か（行動ゲージで 見る）
-function lastOne(b, c, g) {
+// この 人が、歌の 前に 動く さいごの 味方か（行動ゲージで 見る）。slack … えらんで 動くまでの ゆとり（ミリ秒。ぎりぎりの 人は 間に合わないと 見る）
+function lastOne(b, c, g, slack = 0) {
   const left = (x) => Math.max(0, 100 - x.atb) / Math.max(0.01, atbRate(x)), at = b.allies.indexOf(c), end = left(g);
-  return !freeAllies(b).some((x) => x !== c && x.kind !== 'guest' && (x.ready ? b.allies.indexOf(x) > at : !x.queued && left(x) < end));
+  return !freeAllies(b).some((x) => x !== c && x.kind !== 'guest' && (x.ready ? b.allies.indexOf(x) > at : !x.queued && left(x) + slack < end));
 }
 // その 声を 出す 命令
 function speak(b, c, decide, want) {
@@ -234,7 +234,7 @@ function open(b, c, ev, st, cf) {
   if (heal) {
     const up = Math.min(c.maxHp - c.hp, Math.round(c.maxHp * cf.open.heal * heal));
     c.hp += up;
-    if (up) ev.results.push({ id: c.id, heal: up });
+    if (up) (ev.results = ev.results || []).push({ id: c.id, heal: up }); // 攻めの 声が 無い 時は、まだ 何も 入って いない
     ev.lines.push(`いやしの声が、${c.name}の傷をふさいだ。`);
   }
   if (def) ev.lines.push('守りの声は、静かに消えた。');
@@ -286,7 +286,7 @@ export const KOE_KIT = {
   needs: (b, c, st, cf, decide) => {
     const g = b.get(st.body);
     if (st.mode === 'full') { const n = st.jars.filter((v) => v === 'atk').length; return n && c.hp / c.maxHp <= byN(cf.open.atk, n) + 0.05 ? { type: 'defend' } : null; }
-    return st.mode === 'call' && g && decide && st.jars.length && lastOne(b, c, g) ? speak(b, c, decide, wanted(st)) : null;
+    return st.mode === 'call' && g && decide && st.jars.length && lastOne(b, c, g, 800) ? speak(b, c, decide, wanted(st)) : null;
   },
   clear: (b, st) => Object.assign(st, { jars: [], rest: 0, mode: 'calm', last: null }),
   down: () => ['栓が、一つずつ、抜けて行く。', '集まっていた声が、ほどけて、山の上へ上って行った…。'],
