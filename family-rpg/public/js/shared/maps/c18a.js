@@ -4,7 +4,7 @@
 import { base, add, warp, gate, tableOr } from './c16-kit.js';
 import { T } from '../tiles.js';
 import { attachPeople18 } from './c18a-people.js';
-import { C18A_MAP, C18A_TABLE, C18A_TRACKS, PART6_C18A_OPEN } from './c18a-flags.js';
+import { C18A, C18A_MAP, C18A_TABLE, C18A_TRACKS, PART6_C18A_OPEN } from './c18a-flags.js';
 import { C18A_DRIFT_NAME, C18A_WRECK_NAME, C18A_TOP_NAME } from './c18a-names.js';
 import { DRIFT_ROWS18A, DRIFT_POS18A, DRIFT_SCENERY18A, DRIFT_PRINTS18A, WRECK_ROWS18A, WRECK_POS18A, WRECK_PRINTS18A, WRECK_SCENERY18A, ROPES18A, SAILS18A, WIND18A, TOP_ROWS18A, TOP_POS18A, TOP_SCENERY18A } from './c18a-rows.js';
 
@@ -36,5 +36,6 @@ export function buildC18a() {
 export function attachC18a(maps, open = PART6_C18A_OPEN) {
   if (!open) return;
   add(maps, buildC18a());
+  if (maps.sea) maps.sea.wall18 = { x: maps.sea.w + 1, flag: C18A.start }; // 東の 海に 立つ 嵐の かべ（client/render/c18-wall.js）
   attachPeople18(maps); // 人・線（物語の 係）
 }

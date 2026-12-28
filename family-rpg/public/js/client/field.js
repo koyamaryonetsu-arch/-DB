@@ -16,6 +16,7 @@ import { drawC17 } from './render/c17c-air.js'; // 第159回 第3章 第3幕（�
 import { number17, parcel17 } from '../shared/maps/c17c-names.js';
 import { drawB17 } from './render/c17b-air.js'; // 第159回 第3章 第2幕（ゆりかごの 灯り・庭の 空・白い 空）
 import { drawAir18 } from './render/c18-air.js'; // 第173回 第6部
+import { drawWall18, wallPad18 } from './render/c18-wall.js'; // 東の 海の 嵐の かべ
 import { drawAir17 } from './render/c17a-air.js'; // 第159回: 鉄の森の 光
 import { stepSnow16, snowOver2D } from './render/c16a-snow.js';
 import { stepC16d, drawSteps2D } from './render/c16d-steps.js'; // 第158回: 光る 森の 足あと
@@ -536,7 +537,7 @@ export class Field {
     let cx = at.x * TS - this.vw / 2;
     let cy = (at.y - 0.5) * TS - this.vh / 2;
     // 第93回 A班: map.camPadR … 右の はしで カメラを その マス数 だけ 外へ 出せる（地下の川の 岸。主人公が 右の ボタンの 下に かくれない）
-    const padR = (this.map.camPadR || 0) * TS;
+    const padR = ((this.map.camPadR || 0) + wallPad18(this)) * TS;
     if (mw > this.vw) cx = Math.max(0, Math.min(mw - this.vw + padR, cx)); else cx = (mw - this.vw) / 2;
     if (mh > this.vh) cy = Math.max(0, Math.min(mh - this.vh, cy)); else cy = (mh - this.vh) / 2;
     return { x: cx, y: cy };
@@ -1584,6 +1585,7 @@ export class Field {
     if (this.map.deck17) drawNames17(this, ctx, npcSprite); // 第159回: 星の 間の 名前
     if (this.map.air17) drawAir17(this, ctx, P, flat);
     if (this.map.air18) drawAir18(this, ctx, P); // 第173回 第6部
+    if (this.map.wall18) drawWall18(this, ctx, P);
     if (this.map.half || this.map.steam) drawAir16(this, ctx, P, flat, na); // 第156回: 湯けむりの 谷の 湯気・半分だけの 雪
   }
 

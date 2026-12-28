@@ -70,7 +70,9 @@ const ANIM = { jtuft0: [2, 1100], glampon0: [2, 760], gdrumon0: [2, 420], hearta
 const SIZE = { vbloom0: 0.8, vbloom1: 0.8, vbloom2: 0.8, vbloom3: 0.8, vbloom4: 0.8, vbush0: 0.9, vbush1: 0.9, vbush2: 0.9, palm: 0.72, tree: 0.86, umbrella: 0.92, bigshell: 0.94 };
 const LOW = new Set(['nest', 'birdnest']); // 人が 上に のる
 // 第157回: かべの すぐ 前に 立つ 高い 物。2.5D では 上へ いくほど 手前に よせる（かべの 上の 面に 切られない ように）。OPEN … 人が 中に 立つ 口は、人の うしろに かく
-export const WALLY = /^(wclock|wspout|wpatch|wtables|jdoor|jmoon|jbump|igate|ilines|iback|gdoor|froot|iroot|idoor|iword|ifossil)/, OPEN = /^((froot|iroot)on|igateon|gdooron|jdooron)/;
+export const WALLY = /^(wclock|wspout|wpatch|wtables|wrope|jdoor|jmoon|jbump|igate|ilines|iback|gdoor|froot|iroot|idoor|iword|ifossil)/, OPEN = /^((froot|iroot)on|igateon|gdooron|jdooron)/;
+// 第173回: かべに ぴったり 付いた 大きな 絵。地面と かべの すぐ 後・人の 前に かく（かべの 面に 切られず、人は いつも 手前）
+export const ONWALL = /^(whangt|wdeckw|wbunkw|wstairw|wports|wcap[lr])$/;
 const FLIPS = /^(whats|wdune|wroof|wflot|wumb|wlets|wboat|wboxes|irock|gshroom|gcaps|gfern|gbell|gstone|fgem|frock|fpillar|ftree|ispike|idrift|ipillar|vtree[02]|vpine|vbush[02]|vrock[02]|vbloom|ystal|redgem|icegem|yshard|jtree|broad|orchid|bones|dtree|redbush|drock|tusk|glowshroom|tall|thick|reed|fern|rock|tree|umbrella|bone|coral)/;
 let set = null, last = null; const sets = new Map();
 const FIRST = /^(jtuft|glampon|gdrumon|heart|flampon|ftableice|frooton|ilampon|iovenon|itableem|irooton|fire|pearl|fall|pot|lamp|blamp|ylamp)/, half = () => (globalThis.navigator?.deviceMemory || 8) <= 2; // コマの ある 絵は さいしょに（おなじ 段に ならべる）
@@ -462,14 +464,14 @@ export class Scene3D {
     const A = S.set || sceneSet(); A.start();
     layGrass(f);
     const L = outerHay(m, S.list); this.where = new Map(L.map((e, i) => [e, i]));
-    const n = L.length, base = new Float32Array(n * 16), side = new Float32Array(n * 16), uv = new Float32Array(n * 8), pos = new Float32Array(n * 12), idx = [];
+    const n = L.length, base = new Float32Array(n * 16), side = new Float32Array(n * 16), uv = new Float32Array(n * 8), pos = new Float32Array(n * 12), idx = [], wal = [];
     L.forEach((e, i) => {
       const { P } = e, [ax, ay, w, h] = A.at[e.k], z = e.s / TS, a = ANIM[e.k], du = a ? (A.at[e.k.replace(/0$/, 1)][0] - ax) / A.w : 0, l = e.flip ? w - P.x : P.x, by = LOW.has(e.k) ? e.y - 0.9 : e.y, lift = LOW.has(e.k) ? 0.9 * 0.82 : 0;
       [[-l, P.y, 0, 0], [-l, P.y - h, 0, 1], [w - l, P.y - h, 1, 1], [w - l, P.y, 1, 0]].forEach(([sx, up, u, v], k) => { const o = i * 16 + k * 4; base.set([e.x, by, up * z - lift, P.sway || 0], o); side.set([sx * z, du, a ? a[0] : 1, a ? a[1] : 1], o); const U = e.flip ? 1 - u : u; uv.set([(ax + 0.2 + U * (w - 0.4)) / A.w, 1 - (ay + 0.2 + v * (h - 0.4)) / A.h], i * 8 + k * 2); });
       if (P.h > 60 && !e.hay && !e.outer) tall.push([e.x, e.y, (P.w / 2.4) * z, P.h * z]);
     });
     // 手前（南）の 草から かく: 後ろに かくれる 所を ぬらずに すむ（草は 何まいも 重なる。奥からだと、同じ 点を 何回も ぬって 重い）
-    for (const i of L.map((_, i) => i).sort((a, b) => L[b].y - L[a].y)) idx.push(i * 4, i * 4 + 1, i * 4 + 2, i * 4, i * 4 + 2, i * 4 + 3);
+    for (const i of L.map((_, i) => i).sort((a, b) => L[b].y - L[a].y)) (ONWALL.test(L[i].k) ? wal : idx).push(i * 4, i * 4 + 1, i * 4 + 2, i * 4, i * 4 + 2, i * 4 + 3);
     const g = new THREE.BufferGeometry();
     g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('aBase', new THREE.Float32BufferAttribute(base, 4)); g.setAttribute('aSide', new THREE.Float32BufferAttribute(side, 4)); g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); g.setIndex(idx);
     this.lay = new THREE.Float32BufferAttribute(new Float32Array(n * 8), 2); g.setAttribute('aLay', this.lay);
@@ -477,6 +479,10 @@ export class Scene3D {
     L.forEach((e, i) => { if (e.flat) for (let k = 0; k < 4; k++) this.lay.array.set([e.flat, e.lay], (i * 4 + k) * 2); });
     const gl = L.some((e) => e.P.glint); if (gl) L.forEach((e, i) => { if (e.P.glint) for (let k = 0; k < 4; k++) this.lay.array.set([0, -1], (i * 4 + k) * 2); });
     this.mat = this.material(A, gl); this.ver = A.ver; this.set = A;
+    if (wal.length) {
+      const g2 = new THREE.BufferGeometry(), m2 = this.material(A, gl); for (const k of Object.keys(g.attributes)) g2.setAttribute(k, g.attributes[k]); g2.setIndex(wal); m2.map = this.mat.map; m2.depthTest = m2.depthWrite = false;
+      for (const c of group.children) if (!c.renderOrder) c.renderOrder = -2; const w = new THREE.Mesh(g2, m2); w.renderOrder = -1; w.frustumCulled = false; group.add(w); materials.push(m2);
+    }
     this.mesh = new THREE.Mesh(g, this.mat); this.mesh.frustumCulled = false; group.add(this.mesh); materials.push(this.mat);
   }
   update(f, dt) {
