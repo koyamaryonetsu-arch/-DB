@@ -1,14 +1,11 @@
 // 第6部 第1章 第2幕（土地の 係）: 宙づりの 船団の 置き物（1マス = 16、原点は 根もとの まん中。光は ひだりうえ）※ ネタバレ注意
-//   fsling（船を つる 綱。船べりの 2本 → 滑車 → 上へ 1本）・fcrate0〜1・fnet・fwinch（巻き上げ機）・fboards（番号の ある 板）・flamp0/1・khouse（札の 家の 正面）
-//   動く 荷の 絵は c18b-air.js
+//   fcrate0〜1・fnet・fwinch（巻き上げ機）・fboards（番号の ある 板）・flamp0/1・khouse（札の 家の 正面）
+//   動く 荷の 絵は c18b-air.js・船を つる 綱は c18b-valley.js
 import { hash2 } from '../../shared/rng.js';
 import { M18 } from './c18a-scene-parts.js';
 const { so, kOf, box, S, WOOD, PALE, CLOTH, RED, BLUE, SLATE, OLIVE, STRAW, DARK, WHITE, ROSE, BRASS, UMBER, TEAL } = M18, R = (i, s) => hash2(i, s, 1879);
 export const TIMBER = so(['#3c2c1e', '#5a4430', '#7a5e42', '#9a7a56', '#bc9a70', '#dcbf94'], '#241a12'), IRON = so(['#2a2c32', '#3e424a', '#585e66', '#7a828a', '#a4acb0', '#d4d8d8'], '#1a1c20'), STONE = so(['#50524e', '#6a6c66', '#868880', '#a4a69c', '#c2c4b8', '#e0e2d6'], '#34362f');
 const rope = (K, p, w = 1.5) => { K.ink(p, w + 1.6, '#4a3820', 0); K.ink(p, w, '#d2b47c', 0); }, wheel = (K, x, y, r) => { K.ball(x, y, r, r, TIMBER); K.ball(x, y, r * 0.62, r * 0.62, IRON, { cast: false }); K.dot(x, y, r * 0.22, r * 0.22, '#d4d8d8'); };
-function fsling(cv) { // 高さ 112: 根もとは 船べり。綱の 先は 上へ 消える
-  const K = kOf(cv); rope(K, [[-15, 1], [-6, -34], [0, -56]], 1.7); rope(K, [[15, 1], [6, -34], [0, -56]], 1.7); for (const x of [-15, 15]) { K.poly(box(x - 2.4, -3, x + 2.4, 2), IRON, { n: 'flat' }, 0); K.ink([[x - 3, -4], [x, -6.4], [x + 3, -4]], 1.8, '#d2b47c', 0); } wheel(K, 0, -60, 5.4); K.poly([[-2.4, -68], [2.4, -68], [3, -54], [-3, -54]], TIMBER, { cast: true }, 1); rope(K, [[-1.6, -68], [-1.4, -111]], 1.6); rope(K, [[1.8, -68], [1.8, -111]], 1.6); for (const y of [-80, -94]) K.ink([[-3, y], [3, y + 2]], 2.4, '#8c6c44', 0);
-}
 // 荷 3つ: たる・いかり・石（x, y は 底の まん中）
 export const cargo18 = (K, x, y, k, z = 1) => { // 0 … たる・1 … いかり・2 … 石
   const G = K.sub(x, y, 0, z);
@@ -30,4 +27,4 @@ function khouse(cv) { // 札の 家の 正面: 色の ちがう 船の ドアを
   K.poly(box(26, -70, 33, -54), SLATE, { n: 'flat' }, 0); K.poly(box(24.6, -72, 34.4, -69), SLATE, { n: 'flat', bias: 0.2 }, 0); for (const [x, y, r] of [[31, -76, 3], [34, -81, 4], [39, -86, 5]]) K.glow(x, y, r * 1.8, r * 1.6, '#e8ecec', 0.5);
   for (let i = 0; i < 21; i++) { const x = -48 + i * 4.8, y = -39.6 + Math.abs(x) * 0.03 - Math.cos(x / 50) * 1.4, l = 2 + R(i, 21) * 3.6; if (Math.abs(x) < 9 && l > 4) continue; K.ink([[x, y], [x, y + l]], 0.9, '#7c5a40', 0); K.poly([[x - 1.7, y + l], [x + 1.7, y + l], [x + 1.7, y + l + 5], [x - 1.7, y + l + 5]], i % 5 === 2 ? STRAW : WHITE, { n: 'flat', cast: false }, 0); K.ink([[x - 0.8, y + l + 2.4], [x + 0.8, y + l + 2.4]], 0.9, '#6c6460', 0); }
 }
-export const FLEET_PARTS_18B = { fsling: S(44, 114, fsling), fcrate0: S(30, 22, fcrate0), fcrate1: S(30, 24, fcrate1), fnet: S(32, 18, fnet), fwinch: S(40, 26, fwinch), fboards: S(38, 22, fboards), flamp0: S(48, 34, flamp(0)), flamp1: S(48, 34, flamp(1)), khouse: S(134, 96, khouse), fload0: S(20, 22, (cv) => cargo18(kOf(cv), 0, 0, 0)), fload1: S(24, 24, (cv) => cargo18(kOf(cv), 0, 0, 1)), fload2: S(22, 18, (cv) => cargo18(kOf(cv), 0, 0, 2)) };
+export const FLEET_PARTS_18B = { fcrate0: S(30, 22, fcrate0), fcrate1: S(30, 24, fcrate1), fnet: S(32, 18, fnet), fwinch: S(40, 26, fwinch), fboards: S(38, 22, fboards), flamp0: S(48, 34, flamp(0)), flamp1: S(48, 34, flamp(1)), khouse: S(134, 96, khouse), fload0: S(20, 22, (cv) => cargo18(kOf(cv), 0, 0, 0)), fload1: S(24, 24, (cv) => cargo18(kOf(cv), 0, 0, 1)), fload2: S(22, 18, (cv) => cargo18(kOf(cv), 0, 0, 2)) };

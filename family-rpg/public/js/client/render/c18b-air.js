@@ -6,6 +6,7 @@ import { hash2 } from '../../shared/rng.js';
 import { makeCanvas } from './pixel.js';
 import { GLASS18, GLASS_TILES18, loadAt, loadPose } from '../../shared/c18b-rules.js';
 import { stamp18 } from './c18b-glass.js';
+import { ropes18 } from './c18b-valley.js';
 const H = (i, j, s) => hash2(i, j, 1890 + s), TAU = Math.PI * 2; let wisp = null, stars = null; const cargo = [];
 const wispArt = () => { if (wisp) return wisp; const c = (wisp = makeCanvas(160, 60)), g = c.getContext('2d'); for (let i = 0; i < 16; i++) { const x = 26 + H(i, 1, 1) * 108, y = 22 + H(i, 2, 1) * 16, r = 10 + H(i, 3, 1) * 14; g.save(); g.translate(x, y); g.scale(1.9, 0.8); const q = g.createRadialGradient(0, 0, 0, 0, 0, r); q.addColorStop(0, 'rgba(226,238,240,0.16)'); q.addColorStop(1, 'rgba(226,238,240,0)'); g.fillStyle = q; g.fillRect(-r, -r, r * 2, r * 2); g.restore(); } return c; };
 const starArt = () => (stars ||= ['200,240,255', '255,206,140', '190,212,255'].map((c) => { const v = makeCanvas(32, 32), g = v.getContext('2d'), q = g.createRadialGradient(16, 16, 0, 16, 16, 16); q.addColorStop(0, 'rgba(255,255,255,1)'); q.addColorStop(0.16, `rgba(${c},0.8)`); q.addColorStop(0.5, `rgba(${c},0.2)`); q.addColorStop(1, `rgba(${c},0)`); g.fillStyle = q; g.fillRect(0, 0, 32, 32); g.fillStyle = 'rgba(255,255,255,0.9)'; g.fillRect(3, 15.4, 26, 1.2); g.fillRect(15.4, 3, 1.2, 26); return v; }));
@@ -19,6 +20,7 @@ const cargoArt = (k) => { // たる・いかり・石（64×64。底は y 60）
 export function drawValley18b(f, ctx, P, t) {
   const vw = f.vw, vh = f.vh, A = wispArt(), CX = 13, CY = 8, dx = t * 0.16, a = Math.floor((f.me.x - dx) / CX), b = Math.floor(f.me.y / CY);
   for (let j = -1; j < 2; j++) for (let i = -1; i < 2; i++) { const x = (a + i + H(a + i, b + j, 2) * 0.8) * CX + dx, y = (b + j + H(a + i, b + j, 3) * 0.8) * CY, p = P(x, y), w = 13 * p.k, h = 4.6 * p.k; if (p.x + w / 2 < 0 || p.x - w / 2 > vw || p.y + h / 2 < 0 || p.y - h / 2 > vh) continue; ctx.drawImage(A, p.x - w / 2, p.y - h / 2, w, h); }
+  ropes18(f, ctx, P);
   const now = f.game?.sky?.now?.() ?? Date.now();
   for (const l of f.map.loads18 || []) {
     const p = P(l.x + 0.5, l.y + 0.7), k = p.k; if (p.x < -60 || p.x > vw + 60 || p.y < -20 || p.y > vh + 160) continue; const s = loadPose(l, now), up = s.h * 5.4 * k, sw = Math.sin(t * 17) * s.shake * 0.16 * k + Math.sin(t * 0.9 + l.at) * 0.05 * k, z = 1.7 * k;

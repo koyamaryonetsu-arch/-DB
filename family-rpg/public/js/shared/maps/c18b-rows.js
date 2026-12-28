@@ -64,11 +64,13 @@ export const ROPE_ROWS18B = [0, 1, 2].map((n) => {
   for (const q of SCALES18B[n]) g[q.y][q.x] = 'L'; for (const [x, y] of [...DECO[n], ...MARK[n]]) g[y][x] = 'o'; const P = ROPE_POS18B[n]; for (const q of [P.south, P.north]) g[q.y][q.x] = 'l'; if (n === 2) { fill(g, 11, 0, 23, 1, 'C'); put(g, [[17, 2]], 'l'); } else for (const y of [0]) g[y][P.north.x] = 'C';
   return toRows(g);
 });
-const hull = (s, lv) => ({ art: 'hull18', lv, x: s.x, y: s.y + s.ry + 0.55 + (1 + lv * 0.5) / 2, w: s.rx * 2 + 1, h: 1 + lv * 0.5, gap: s.gap && [s.gap[0] - s.x + s.rx, s.gap[1] + 1 - s.x + s.rx], id: `${s.x}.${s.y}.${lv}` });
-const each = (s, f) => (s.pair ? s.lv.map((lv, n) => ({ ...f(lv), flag: `@sc${s.pair}:${n}` })) : [f(s.lv)]);
-export const ROPE_PRINTS18B = SHIPS18B.map((l) => l.flatMap((s) => each(s, (lv) => hull(s, lv))));
+const hull = (s, lv) => { const w = Math.round((s.rx * 2 + 1) * (0.86 + lv * 0.047) * 4) / 4, o = w / 2 - 0.5 - s.x; return { art: 'hull18', lv, x: s.x, y: s.y + s.ry + 0.55 + (1 + lv * 0.5) / 2, w, h: 1 + lv * 0.5, gap: s.gap && [s.gap[0] + o, s.gap[1] + 1 + o], id: `${s.x}.${s.y}.${lv}` }; }; // 上の 船ほど 大きい
+// 甲板（地面の 高さ）と 船べり（台の 上 up）の 明るさ
+const tone = (n, s, lv) => { const X = Math.floor(s.x - s.rx) - 1, Y = Math.floor(s.y - s.ry) - 1, w = Math.ceil(s.rx * 2) + 4, h = Math.ceil(s.ry * 2) + 4, C = [[], []]; for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) { const c = ROPE_ROWS18B[n][Y + y]?.[X + x]; if (c && 'soLr'.includes(c)) C[c === 'r' ? 1 : 0].push([x, y]); } return C.map((cells, i) => ({ art: 'tone18', lv, cells, x: X + (w - 1) / 2, y: Y + (h - 1) / 2, w, h, id: `${n}.${s.x}.${lv}.${i}`, ...(i ? { up: 0.44 } : {}) })); };
+const each = (s, f) => (s.pair ? s.lv.flatMap((lv, n) => [f(lv)].flat().map((q) => ({ ...q, flag: `@sc${s.pair}:${n}` }))) : [f(s.lv)].flat());
+export const ROPE_PRINTS18B = SHIPS18B.map((l, n) => { const m = ROPE_ROWS18B[n], w = m[0].length, h = m.length; return [{ art: 'valley18', n, mask: m, x: (w - 1) / 2, y: (h - 1) / 2, w, h, id: `v${n}` }, ...l.flatMap((s) => each(s, (lv) => [hull(s, lv), ...(lv === 3 ? [] : tone(n, s, lv))]))]; });
 export const ROPE_SCENERY18B = SHIPS18B.map((l, n) => [
-  ...l.flatMap((s, i) => [...[-1, 1].map((d) => at('fsling', s.x + d * (s.rx - 2.4), s.y - s.ry + 0.5, { flip: d > 0 })), ...each(s, (lv) => at(`fmark${lv}`, ...MARK[n][i]))]), // 船を つる 綱（船首と 船尾）・高さの 旗
+  ...l.flatMap((s, i) => [...each(s, (lv) => at(`fmark${lv}`, ...MARK[n][i]))]), // 高さの 旗（船を つる 綱は render/c18b-valley.js）
   ...SCALES18B[n].flatMap((q) => [0, 1, 2, 3].map((k) => at(`fbask${k}`, q.x, q.y, { flag: `@sc${q.pair}:${k}` }))), ...DECO[n].map(([x, y, k]) => at(k, x, y)), ...scene(ROPE_ITEMS18B[n].filter((q) => q.k)),
   ...(n === 2 ? [at('khouse', 17, 1.4)] : []),
 ]);
