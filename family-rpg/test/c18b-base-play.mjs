@@ -34,7 +34,7 @@ assert.equal(objectiveFromFlags(c), C18B_OBJ.go); repairObjective(c); assert.equ
 assert.equal(storyPlace(c).label, '第6部 第1章 第1幕'); assert.equal(storyShopRank(c), 26);
 for (const f of C18B_LINE) {
   c.flags[f] = true; const k = Object.keys(C18B).find((q) => C18B[q] === f); assert.equal(objectiveFromFlags(c), C18B_OBJ[k], f); assert.ok(KNOWN_OBJECTIVES.has(C18B_OBJ[k]), f);
-  assert.equal(storyPlace(c).label, '第6部 第1章 第2幕'); assert.equal(storyShopRank(c), C18B_LINE.indexOf(f) >= C18B_LINE.indexOf(C18B.kuga) ? C18B_SHOP_RANK : 26, f);
+  assert.equal(storyPlace(c).label, '第6部 第1章 第2幕'); assert.equal(storyShopRank(c), C18B_LINE.indexOf(f) >= C18B_LINE.indexOf(C18B.rope) ? C18B_SHOP_RANK : 26, f);
 }
 assert.equal(SHOP_RANK_TOP, 27); assert.equal(objective17d((f) => f === C17D.morning || f === C18A.act1), C18B_OBJ.go);
 assert.equal(objective18b((f) => f === C18B_MARK.flown), C18B_OBJ.flown); assert.equal(objective18b((f) => f === C18B_MARK.shelf), C18B_OBJ.shelf);
