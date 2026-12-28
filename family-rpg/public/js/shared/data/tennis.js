@@ -10,6 +10,8 @@ export const GOAL = 7, LIMIT_MS = 5 * 60000; // 対戦: 先に 7点（6対6 は 
 export const TIMING = { just: 95, ahead: 350, good: 260, early: 480, late: 430 };
 export const PULL = 0.85, ARM = 0.55; // ふった 時に 球へ 体が 吸いつく いちばん 長い きょり・これより 近ければ 吸いつかない
 export const REACH = 1.7, LUNGE = 0.75, LONG = 1.2, REACH_CPU = 1.2; // とどく きょり・もう少しで とどかない 時に 飛びつく 分（弱い 返しに なる）・救いの手の 分・コンピューターの とどく きょり
+// ドロップショット（kind 'soft'）: ネットの すぐ向こうへ ふわりと 落ちる。by … はずむ 所（ネットからの きょり。just・good・weak）・h 山の 高さ・bk・bp はずむ までの 時間と 道の わりあい・late 2回目に 落ちるまで・d 時間 [もと, 1マスごと]・deep … 相手が これより 後ろなら よく 効く
+export const SOFT = { by: { just: 1.5, good: 2, weak: 3.4 }, h: { just: 2.3, good: 2.6, weak: 3.8 }, bk: 0.8, bp: 0.93, late: 170, d: [500, 28], deep: 6.5 };
 export const fastOf = (G) => COURTS[G.star - 1].vs.fast; // 対戦の 球の 速さ
 export const DIVE_MS = 520; // 飛びついた 後、起き上がるまで 動けない 時間
 // ネットの 近くで、はずむ 前に とる: deep … ボレーの できる 前からの きょり・smash … 高い 球なら ここまで・top とどく 高さ・hi これより 高ければ スマッシュ・low これより ひくいと 弱く なる・time 時こくの はば

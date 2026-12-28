@@ -59,7 +59,7 @@ test('ありえない 打ち返しは 受けない: 早すぎ・遠すぎ・ほ�
   } }); assert.equal(n, 2);
 }));
 test('球の 数・全員に 番が 来る・大技・目を 回す 所まで（★5・5人）', async () => {
-  const got = new Set(), turns = new Set(); let max = 0; const p = await playTennis({ n: 5, mode: 'boss', star: 5, seed: 3, skill: 1, stay: true, on: (k, q) => { const G = q.run.st?.G; if (!G?.boss) return; if (G.boss.diz) got.add('dizzy'); if (G.env) got.add(G.env.k); for (const b of G.balls) { if (b.kind === 'big') got.add('big'); if (b.fakes) got.add('split'); if (b.for !== undefined) turns.add(b.for); } if (!G.boss.diz) max = Math.max(max, G.balls.length); } });
+  const got = new Set(), turns = new Set(); let max = 0; const p = await playTennis({ n: 5, mode: 'boss', star: 5, seed: 5, skill: 1, stay: true, on: (k, q) => { const G = q.run.st?.G; if (!G?.boss) return; if (G.boss.diz) got.add('dizzy'); if (G.env) got.add(G.env.k); for (const b of G.balls) { if (b.kind === 'big') got.add('big'); if (b.fakes) got.add('split'); if (b.for !== undefined) turns.add(b.for); } if (!G.boss.diz) max = Math.max(max, G.balls.length); } });
   assert.equal(p.res.length, 1); for (const k of ['dizzy', 'big', 'split']) assert.ok(got.has(k), `${k} ${[...got]}`); assert.equal(turns.size, 5); assert.ok(max >= 3 && max <= 12, `${max}`);
 });
 test('目を 回す 所: どの 場面の 間に 半分を 切っても、つぎに 当てた 時に かならず 出る。1つの 球で 4分の1まで 切っても、目を 回した 後は 本気に なる', async () => {

@@ -26,6 +26,9 @@ const putRacket = (x, hue, hx, hy, deg, d) => { const s = Math.min(12, Math.max(
 // 後ろ向き（自分の 側）: [進み, 手の x, 高さ, 角度]
 const UP = {
   swing: [[0, 7.4, 8.6, 8], [0.13, 8.6, 8.4, 34], [0.25, 9.4, 10, -14], [0.36, 6, 14, -84], [0.5, -0.5, 16, -148], [0.72, -1.5, 15.4, -156], [1, 6.6, 8, -58]],
+  // 両手の バックハンド（左右を さかさまに かくので、数は 右がわで 書く）: 深く 引いて、下から 反対の 肩の 上へ 振りぬく
+  back: [[0, 6.8, 8, 30], [0.12, 8.4, 6.8, 66], [0.24, 10, 8.8, 2], [0.36, 8.2, 12.6, -52], [0.52, 3.4, 17.6, -104], [0.74, 1.6, 18.2, -122], [1, 1.4, 11, -88]],
+  backhigh: [[0, 6.8, 7, 50], [0.12, 7.4, 4.8, 86], [0.25, 9.4, 7.8, 14], [0.38, 8.6, 14.4, -56], [0.54, 5.6, 19, -92], [0.76, 4.8, 18.8, -100], [1, 1.4, 11, -88]],
   high: [[0, 7.4, 7.4, 40], [0.13, 7.6, 5.6, 76], [0.25, 9.2, 8.4, 6], [0.38, 8.2, 15, -62], [0.52, 5, 18.6, -96], [0.75, 4.2, 18.4, -104], [1, 6.6, 8, -58]],
 };
 // 前・右・左向き: 主人公の 絵の「ふる」動きの 手（6コマ）。[ぼうの まん中 x, 高さ, 角度]（ぼうの まん中から 2.2 もどると 手）
@@ -33,10 +36,13 @@ const KEY = { down: [[-4.5, 4.7, -110], [-6.9, 8.5, -146], [-5.4, 11.3, -92], [0
 const lerp3 = (l, u) => { let i = 1; while (i < l.length - 1 && l[i][0] < u) i++; const a = l[i - 1], b = l[i], q = ease((u - a[0]) / (b[0] - a[0])); return [1, 2, 3].map((k) => mix(a[k], b[k], q)); };
 const swingI = (u, high) => (high ? (u < 0.12 ? mix(5, 4.2, u / 0.12) : u < 0.42 ? mix(4.2, 2, ease((u - 0.12) / 0.3)) : u < 0.7 ? 2 : mix(2, 0, (u - 0.7) / 0.3)) : u < 0.14 ? 1 + (u / 0.14) * 0.9 : u < 0.25 ? mix(1.9, 3, (u - 0.14) / 0.11) : u < 0.4 ? mix(3, 4, (u - 0.25) / 0.15) : mix(4, 6, (u - 0.4) / 0.6));
 // → [手 x, 高さ, 角度, 体の むこうか]
-function hold(dir, act, u, t) {
+//   back … バックハンド・how … 'volley'・'soft' は 小さく 前で とめる・'low' は 低く
+function hold(dir, act, u, t, back = false, how = '') {
+  if ((how === 'volley' || how === 'soft') && (act === 'swing' || act === 'high')) { const w = 0.25 + (cl(u) - 0.25) * (u < 0.25 ? 0.5 : 0.17), q = hold(dir, 'swing', w, t, back); return dir === 'up' ? [q[0], q[1] + (how === 'soft' ? -1.2 + 2.4 * ease(cl(u / 0.4)) : 1.6), q[2] + (how === 'soft' ? 14 - 34 * ease(cl(u / 0.5)) : -20), false] : q; }
+  if (how === 'low') { const q = hold(dir, act, u, t, back); return dir === 'up' ? [q[0], q[1] - 2.6 * (1 - ease(cl((u - 0.3) / 0.4))), q[2], q[3]] : q; }
   const hit = act === 'high' ? 'high' : act === 'swing' || act === 'dive' ? 'swing' : '';
   if (dir === 'up') {
-    if (hit) { const [a, b, c] = lerp3(UP[hit], u); return [a, b, c, u > 0.34 && u < 0.86]; } if (act === 'joy') return [6.4, 17.5, -72 + sin(t / 110) * 22, false]; if (act === 'sad') return [6.8, 5, 74, false];
+    if (hit) { const [a, b, c] = lerp3(UP[back ? (hit === 'high' ? 'backhigh' : 'back') : hit], u); return [a, b, c, u > 0.34 && u < 0.86]; } if (act === 'joy') return [6.4, 17.5, -72 + sin(t / 110) * 22, false]; if (act === 'sad') return [6.8, 5, 74, false];
     const r = act === 'run' ? sin(t / 90) : sin(t / 420) * 0.4; return [6.6 + r * 0.4, 8 + r * 0.7, -58 + r * 6, false];
   }
   const K = KEY[dir], m = dir === 'left' ? -1 : 1, at = (i) => { const f = ((i % 6) + 6) % 6, a = K[Math.floor(f)], b = K[(Math.floor(f) + 1) % 6], q = ease(f % 1), g = mix(a[2], b[2], q); return [mix(a[0], b[0], q) - 2.2 * cos((g * Math.PI) / 180), mix(a[1], b[1], q) + 2.2 * sin((g * Math.PI) / 180), g]; };
@@ -44,8 +50,8 @@ function hold(dir, act, u, t) {
   return [a * m, b, m < 0 ? 180 - ang : ang, dir === 'left' && (!hit || i < 2.4) && act !== 'joy' ? true : false];
 }
 // ふった あとの 光の おび
-function ribbon(x, dir, act, u, C) {
-  const a = cl((0.62 - u) / 0.2) * cl((u - 0.13) / 0.06); if (a <= 0) return; const L = [], M = [], n = 8; for (let i = 0; i <= n; i++) { const w = u - 0.16 * (1 - i / n); if (w < 0.1) continue; const [hx, hy, g] = hold(dir, act, w, 0), r = (g * Math.PI) / 180, e = mix(15.5, 8.4, i / n); L.push([hx + cos(r) * RL, -hy + sin(r) * RL]); M.push([hx + cos(r) * e, -hy + sin(r) * e]); } if (L.length < 3) return;
+function ribbon(x, dir, act, u, C, back, how) {
+  const a = cl((0.62 - u) / 0.2) * cl((u - 0.13) / 0.06); if (a <= 0) return; const L = [], M = [], n = 8; for (let i = 0; i <= n; i++) { const w = u - 0.16 * (1 - i / n); if (w < 0.1) continue; const [hx, hy, g] = hold(dir, act, w, 0, back, how), r = (g * Math.PI) / 180, e = mix(15.5, 8.4, i / n); L.push([hx + cos(r) * RL, -hy + sin(r) * RL]); M.push([hx + cos(r) * e, -hy + sin(r) * e]); } if (L.length < 3) return;
   for (const [k, c, o] of [[1, C[1], 0.5], [0.55, C[0], 0.65], [0.2, '#ffffff', 0.95]]) { x.globalAlpha = a * o; x.fillStyle = c; x.beginPath(); for (const p of L) x.lineTo(p[0], p[1]); for (let i = L.length - 1; i >= 0; i--) x.lineTo(mix(L[i][0], M[i][0], k), mix(L[i][1], M[i][1], k)); x.closePath(); x.fill(); } x.globalAlpha = 1;
 }
 export function drawRacket(ctx, V, { x, y, face = 1, swing = null, high = false, hue = 'gold', back = false }) {
@@ -77,19 +83,21 @@ export class TennisMen {
   }
   rest(list, dirOf) { if (this.w2) return; this.w2 = 1; for (const o of list) if (o?.look) { const d = dirOf(o) || 'up'; for (const i of SW) this.frame(o, d, 'swing', i, false); for (const D of [d, 'right', 'left']) for (let i = 0; i < 8; i += D === d ? 1 : 2) this.frame(o, D, 'run', i, false); for (const i of [2, 4, 6]) this.frame(o, d, 'idle', i, false); } }
   close() { this.A.close(); }
-  draw(ctx, V, o, { x, y, z = 0, dir = 'up', act = 'idle', u = 0, t = 0, hue = 'gold', lean = 0 }) {
-    const [X, Y, k] = V.pt(x, y, 0), s = k * DOT, d = dprOf(ctx) * s, C = HUES[hue] || HUES.gold, ph = (o.i || 0) * 137, hit = act === 'swing' || act === 'high' || act === 'dive'; u = cl(u); t += ph;
+  draw(ctx, V, o, { x, y, z = 0, dir = 'up', act = 'idle', u = 0, t = 0, hue = 'gold', lean = 0, back = false, how = '' }) {
+    const [X, Y, k] = V.pt(x, y, 0), s = k * DOT, d = dprOf(ctx) * s, C = HUES[hue] || HUES.gold, ph = (o.i || 0) * 137, hit = act === 'swing' || act === 'high' || act === 'dive', bh = back && hit; u = cl(u); t += ph; if (bh) lean = -lean; // バックハンド: 左右を さかさまに かく
     let f, sx = 1, sy = 1, rot = 0, dy = 0, dx = 0; const W = lean || (dir === 'left' ? -1 : dir === 'down' ? -1 : 1);
     if (hit) { f = this.frame(o, dir, 'swing', dir === 'up' ? (u < 0.16 ? 1 : u < 0.27 ? 2 : u < 0.45 ? 3 : u < 0.8 ? 4 : 5) : cl(Math.round(swingI(u, act === 'high') * 2) / 2, 1, 5)); const e = sin(Math.PI * cl(u / 0.5)); if (act === 'high') { dy = sin(Math.PI * cl((u - 0.12) / 0.5)) * 3; sy = 1 + e * 0.05; } else { sy = 1 - e * 0.04; dx = W * e * 0.8; } if (act === 'dive') { const q = u < 0.55 ? out(u / 0.3) : 1 - ease((u - 0.55) / 0.45); rot = W * 0.72 * q; dy = sin(Math.PI * cl(u / 0.45)) * 4.5; dx = W * q * 5; } } else if (act === 'run') { const i = Math.floor(t / 68) % 8; f = this.frame(o, dir, 'run', i, i % 2 === 0); rot = dir === 'left' ? -0.07 : dir === 'right' ? 0.07 : 0; } else if (act === 'joy') { const q = Math.abs(sin(t / 190)); f = this.frame(o, dir, dir === 'up' ? 'idle' : 'swing', dir === 'up' ? 0 : 2); dy = q * 6; sy = 0.95 + q * 0.08; sx = 2 - sy; } else { f = this.frame(o, dir, 'idle', act === 'sad' ? 0 : Math.floor(t / 210) % 4 * 2, act === 'sad'); const q = sin(t / 170); if (act === 'sad') { sy = 0.93; sx = 1.03; rot = sin(t / 260) * 0.03; } else { sy = 1 + q * 0.012; } }
-    ctx.save(); ctx.translate(X, Y); ctx.scale(s, s); ctx.imageSmoothingEnabled = true; const sh = 1 - cl((dy + z / DOT) / 40, 0, 0.5); ell(ctx, dx, 0, 7.6 * sh, Math.max(2, 7.6 * V.tilt * 0.55) * sh, 'rgba(10,6,26,.36)'); ctx.translate(dx, -dy - z / DOT); if (rot) { ctx.translate(0, -8); ctx.rotate(rot); ctx.translate(0, 8); }
+    ctx.save(); ctx.translate(X, Y); ctx.scale(bh ? -s : s, s); ctx.imageSmoothingEnabled = true; if (bh && act !== 'dive') { rot += 0.13 * sin(Math.PI * 2 * cl(u / 0.72)); sy *= 1 - 0.05 * sin(Math.PI * cl(u / 0.4)); } if (hit && how === 'low') { sy *= 1 - 0.1 * sin(Math.PI * cl((u + 0.2) / 0.8)); sx *= 1.04; } const sh = 1 - cl((dy + z / DOT) / 40, 0, 0.5); ell(ctx, dx, 0, 7.6 * sh, Math.max(2, 7.6 * V.tilt * 0.55) * sh, 'rgba(10,6,26,.36)'); ctx.translate(dx, -dy - z / DOT); if (rot) { ctx.translate(0, -8); ctx.rotate(rot); ctx.translate(0, 8); }
     if (act === 'dive' && u < 0.6) for (let i = 0; i < 3; i++) { ctx.globalAlpha = 0.5 * (1 - u / 0.6); line(ctx, [[-W * (9 + i * 2), -5 - i * 5], [-W * (17 + i * 3), -5 - i * 5]], '#ffffff', 0.8); ctx.globalAlpha = 1; }
-    const [hx, hy, g, far] = hold(dir, act, u, t), body = () => ctx.drawImage(f.cv, -f.ax * sx, -f.ay * sy, f.w * sx, f.h * sy), arm = () => { if (dir === 'up') this.arm(ctx, o, f, hx, hy, act); else { const S = SKIN_RAMPS[o.look?.tone] || SKIN_RAMPS.light; putRacket(ctx, hue, hx, hy, g, d); ell(ctx, hx, -hy, 1.75, 1.7, INK); ell(ctx, hx, -hy, 1.25, 1.2, S[2]); } };
-    if (hit) ribbon(ctx, dir, act, u, C); if (dir === 'up') { if (far) { this.arm(ctx, o, f, hx, hy); putRacket(ctx, hue, hx, hy, g, d); body(); } else { body(); putRacket(ctx, hue, hx, hy, g, d); arm(); } } else if (far) { arm(); body(); } else { body(); arm(); }
+    const [hx, hy, g, far] = hold(dir, act, u, t, bh, how), two = bh && act !== 'dive', body = () => ctx.drawImage(f.cv, -f.ax * sx, -f.ay * sy, f.w * sx, f.h * sy), arm = () => { if (dir === 'up') this.arm(ctx, o, f, hx, hy, act); else { const S = SKIN_RAMPS[o.look?.tone] || SKIN_RAMPS.light; putRacket(ctx, hue, hx, hy, g, d); ell(ctx, hx, -hy, 1.75, 1.7, INK); ell(ctx, hx, -hy, 1.25, 1.2, S[2]); } };
+    if (hit) ribbon(ctx, dir, act, u, C, bh, how); if (dir === 'up') { if (two) this.arm2(ctx, o, hx, hy, g, -4.6); if (far) { this.arm(ctx, o, f, hx, hy); putRacket(ctx, hue, hx, hy, g, d); body(); } else { body(); putRacket(ctx, hue, hx, hy, g, d); arm(); } } else if (far) { arm(); body(); } else { body(); arm(); if (two) this.arm2(ctx, o, hx, hy, g, 3.6, f); }
     if (act === 'sad') { const q = (t / 900) % 1; ctx.globalAlpha = 1 - q; for (const e of [-1, 1]) { ell(ctx, e * (8 + q * 2), -19 + q * 5, 1.1, 1.7, INK); ell(ctx, e * (8 + q * 2), -19 + q * 5, 0.75, 1.3, '#9fdcff'); } ctx.globalAlpha = 1; } if (act === 'joy') for (let i = 0; i < 3; i++) { const q = (t / 700 + i / 3) % 1, a = -1.57 + (i - 1) * 0.7; ctx.globalAlpha = 1 - q; line(ctx, [[cos(a) * (17 + q * 3), -8 + sin(a) * (17 + q * 3)], [cos(a) * (20 + q * 5), -8 + sin(a) * (20 + q * 5)]], '#ffe98a', 1); ctx.globalAlpha = 1; }
     ctx.restore();
   }
   // 後ろ向きの 右うで（元の 絵では 体に かくれる）: そでの 色は 絵から とる
   arm(x, o, f, hx, hy) { const S = SKIN_RAMPS[o.look?.tone] || SKIN_RAMPS.light, a = [5, -10.2], h = [hx, -hy], e = [mix(a[0], h[0], 0.5) + (hx > 2 ? 0.9 : 0), mix(a[1], h[1], 0.5) + (hy < 13 ? 0.9 : 0)], col = (o.tsl ||= f.sl) || S[1]; x.lineCap = x.lineJoin = 'round'; line(x, [a, e, h], INK, 3.9); line(x, [a, e, h], S[1], 2.7); line(x, [a, e], col, 2.8); ell(x, hx, -hy, 1.8, 1.8, INK); ell(x, hx, -hy, 1.3, 1.3, S[2]); }
+  // バックハンドの もう 片方の うで（かた sx から、にぎりの 少し 先へ）
+  arm2(x, o, hx, hy, g, sx, f = null) { const S = SKIN_RAMPS[o.look?.tone] || SKIN_RAMPS.light, r = (g * Math.PI) / 180, n = f ? 0.8 : 0, a = [sx, f ? -7.6 : -9.6], h = [hx + cos(r) * 2.1, -hy + sin(r) * 2.1], e = [mix(a[0], h[0], 0.5), mix(a[1], h[1], 0.5) + (f ? 1.6 : 2.8)], col = (f ? (o.tsd ||= f.sl) : o.tsl) || S[1]; x.lineCap = x.lineJoin = 'round'; line(x, [a, e, h], INK, 3.7 - n); line(x, [a, e, h], S[1], 2.5 - n); line(x, [a, e], col, 2.6 - n); ell(x, h[0], h[1], 1.7, 1.7, INK); ell(x, h[0], h[1], 1.2, 1.2, S[2]); }
 }
 // 右かたの 下あたりの 色（よく ある 明るめの 色）
 function sleeve(f) { const L = []; for (let x = 3.5; x < 6.5; x += 0.35) for (let y = 5.4; y < 8.6; y += 0.35) { const o = (Math.round((f.ay - y) * f.res) * f.w + Math.round((f.ax + x) * f.res)) * 4, p = f.rgba; if (p[o + 3] > 200) { const v = p[o] + p[o + 1] + p[o + 2]; if (v > 130) L.push([v, p[o], p[o + 1], p[o + 2]]); } } if (L.length < 5) return null; L.sort((a, b) => a[0] - b[0]); const c = L[L.length >> 1]; return `rgb(${c[1]},${c[2]},${c[3]})`; }
