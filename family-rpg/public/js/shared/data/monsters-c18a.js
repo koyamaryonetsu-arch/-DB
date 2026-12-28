@@ -20,7 +20,7 @@ const PEOPLE = {
   monK: { hp: 0.06, atk: 0.04 },
 };
 // 錨鳴らし: stand 立って いる 番の 数（はじめ・その あと）・hold 下ろして いる 番の 数・guard その 間に 通る ダメージ・open 引き上げる 時の ダメージ・wait 引き上げて から 次の 番までの のび
-const IKARI = { kind: 'ikari', stand: { first: 2, every: 3 }, hold: 2, guard: 0.22, open: 2.3, wait: 420, ...PEOPLE };
+const IKARI = { kind: 'ikari', stand: { first: 2, every: 3 }, hold: 2, guard: 0.22, open: 2.7, wait: 420, ...PEOPLE };
 // 船呑み: breath … first・every 息までの 番・wait 吸いはじめて から 息までの のび・deep この HP から 2歩の 息が まじる
 //   give・take … 遠い・近い・口の前 の 与える 倍・受ける 倍／ eat … k 飲まれた 時の ダメージ（最大HP の わりあい）・wear 中で 1回 休む ごとの ダメージ・turns 休む 番・spit 吐き出させる ダメージ・feed 1人 飲む ごとに ふさがる 傷（どちらも ボスの 最大HP の わりあい）／ rest むせる 番・rested その 間の 倍
 const NOMI = {
@@ -81,7 +81,7 @@ export const MONSTERS_C18A = {
   // ── 中ボス「錨鳴らし」（船の山 3階）──
   [C18A_IKARI]: {
     name: '錨鳴らし', lv: 180, hp: 72000, mp: 9999, str: 3420, def: 700, agi: 330, mag: 1800, exp: 238000, gold: 72000,
-    speed: 4.8, race: 'undead', size: 'l', boss: true, turns: 1, hit: 'smash', region: 9, spdK: SPDK, dmgK: { k: 1.22, few: [0.97, 0.9, 1, 1, 1], bare: [0.8, 0.82], solo: 0.6 },
+    speed: 4.8, race: 'undead', size: 'l', boss: true, turns: 1, hit: 'smash', region: 9, spdK: SPDK, dmgK: { k: 1.2, few: [0.97, 0.9, 1, 1, 1], bare: [0.8, 0.82], solo: 0.6 },
     drops: { bonus: ['c18a_anchor', 'star_iron'], medal: C18A_MEDAL[C18A_IKARI] }, resist: RES({}), c18: IKARI,
     actions: [{ w: 3, id: 'm18i_claw' }, { w: 2, id: 'm18i_chain', cond: 'notRecent:m18i_chain' }, { w: 1, id: 'm18i_toll', cond: 'notRecent:m18i_toll' }],
     desc: '大きないかりを引きずる影。腰の鎖は、山の船の、どれか一せきずつに、つながっている。何も答えない。',
