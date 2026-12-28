@@ -2365,7 +2365,11 @@ body:has(.land-panel) .hud-obj, body:has(.land-panel) .hud-chat { visibility: hi
 .p18-lines .big { font-size: min(9vw, 9vh, calc(var(--fs) * 2.4)); letter-spacing: 0.12em; text-align: center; }
 .p18-paper { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3.4vh; color: #f4f0e4; font-size: min(7vw, 6vh, calc(var(--fs) * 1.7)); letter-spacing: 0.14em; }
 .p18-paper .day { font-size: 0.6em; opacity: 0; animation: p18in 1.1s 6s both; }
-.pic18.ink .p18-paper { color: #4a3a2a; }
+.pic18.ink .p18-paper { display: block; transform: rotate(-2deg); color: #3a2a24; }
+.pic18.ink .p18-paper > div { position: absolute; left: 50%; top: calc(50% - 31vmin); transform: translate(-50%, -50%); font-size: 7vmin; letter-spacing: 0.08em; white-space: nowrap; }
+.pic18.ink .p18-paper > div:nth-child(2) { top: calc(50% - 20vmin); }
+.pic18.ink .p18-paper > div:nth-child(3) { top: calc(50% - 9vmin); }
+.pic18.ink .p18-paper > div.day { top: calc(50% + 27vmin); font-size: 3.6vmin; }
 @keyframes p18in { from { opacity: 0; } to { opacity: 1; } }
 body.pic18-on #hud, body.pic18-on #touch { opacity: 0; pointer-events: none; }
 body.pic18-on #hud > *, body.pic18-on #touch * { pointer-events: none; }

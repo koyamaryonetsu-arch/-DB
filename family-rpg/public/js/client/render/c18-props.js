@@ -2,6 +2,7 @@
 //   prop18('c18x_…') … 地図に 置く 物・場面の 小道具。prop18('c18on:nest:人') … 頭の 上に 巣・花の ぼうしを のせた 人（人の 絵は そのまま）
 //   大きさは 1マス 16、こまかさは RES 倍
 import { makeCanvas } from './pixel.js';
+import { props18c } from './c18c-story-props.js'; // 第3幕の 小道具
 
 const RES = 4, memo = new Map(), TAU = Math.PI * 2;
 const cv = (w, h, draw) => { const c = makeCanvas(w * RES, h * RES), x = c.getContext('2d'); c.res = RES; x.scale(RES, RES); x.lineCap = x.lineJoin = 'round'; draw(x, w, h); return c; };
@@ -70,6 +71,7 @@ const ART = {
   ito: [12, 12, (x) => { oval(x, 'rgba(20,20,24,0.18)', 6, 10.6, 4.4, 0.9); box(x, '#6e4c30', 1.6, 2.2, 1.8, 8, 0.6); box(x, '#6e4c30', 8.6, 2.2, 1.8, 8, 0.6); box(x, '#b8a47c', 3, 3.4, 6, 5.6, 0.8); for (let k = 0; k < 5; k++) line(x, k % 2 ? '#f0e6cc' : '#d0be98', 0.7, [[3.2, 4.2 + k], [8.8, 4 + k]]); box(x, '#a87c50', 1.9, 2.5, 0.7, 7.2, 0.3); }],
   tana: [52, 40, (x) => { oval(x, 'rgba(10,10,14,0.3)', 26, 38, 24, 2); box(x, '#33231a', 2, 1, 48, 37, 0.8); box(x, '#5a4030', 3.4, 2.4, 45.2, 34.4, 0.4); for (let r = 0; r < 3; r++) { box(x, '#271a14', 4.6, 3.6 + r * 11.2, 42.8, 9.2, 0.3); for (let k = 0; k < 3; k++) { const a = 11.6 + k * 14.4, b = 8.4 + r * 11.2, c = [['#8a5a48', '#b87e60'], ['#4c5a68', '#7e90a0'], ['#8c7a4a', '#c4ac6c']][(r + k) % 3]; oval(x, '#17100e', a, b, 5.2, 4.3); oval(x, c[0], a, b, 4.8, 3.9); oval(x, c[1], a - 0.4, b - 0.5, 3.9, 3); oval(x, '#2c2220', a, b - 0.2, 1.2); oval(x, '#e8dcc4', a - 0.3, b - 0.5, 0.5); box(x, '#ece2c8', a - 1.6, b + 3.4, 3.2, 1.8, 0.2); } box(x, '#8a6a4a', 3.4, 12.8 + r * 11.2, 45.2, 1.4, 0.2); } }],
 };
+Object.assign(ART, props18c({ oval, line, fill, box, rope, stitch }));
 const FIRE = (x, f) => { shine(x, 8, 12, 8, 'rgba(255,180,90,0.45)', 'rgba(255,160,70,0)'); line(x, '#5c4028', 1.6, [[4, 14.4], [12, 13]]); line(x, '#4a3220', 1.6, [[4.6, 13], [11.6, 14.6]]); const s = [0, 0.7, -0.6, 0.3][f % 4]; fill(x, '#e87030', [[5, 13], [4 + s, 9, 8 + s, 5], [12 + s, 9, 11, 13]]); fill(x, '#ffd070', [[6.6, 13], [6.4, 10.6, 8 - s * 0.6, 8.4], [10, 10.6, 9.4, 13]]); };
 const NEST = (x) => { fill(x, '#6e5230', [[1, 5], [8, 1.6, 15, 5], [13, 10.6, 8, 10.6], [3, 10.6, 1, 5]]); oval(x, '#4a3820', 8, 4.8, 6, 1.8); oval(x, '#8aa860', 8, 5, 4.8, 1.2); for (let k = 0; k < 9; k++) line(x, k % 2 ? '#a88450' : '#54401f', 0.5, [[1.4 + k * 1.4, 5.4 + (k % 3)], [4 + k * 1.2, 7.6 + (k % 2)]]); };
 

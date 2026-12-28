@@ -85,7 +85,7 @@ const LOOK = {
   pan: () => N('三十年、火を落としていない。'), desk: () => N('湯飲みが、二つ。\n……三つ目は、たなの一番前にある。'),
   // 帆の 上
   name: () => N('「二代目大漁」。\n一代目より、少し大きい。'), below: () => N('布の下に、市の灯が見える。'), sbroom: () => N('帆の上にも、ほうきがある。'), today: () => N('「今日　二枚」。\n字が、船団の板と同じだ。'), patch: two('patch', '名前の所に、布が当ててある。\nぬい目が、ほかより新しい。', 'この帆だけ、すみに、\n小さく、二人分の手の跡がある。'),
-  reel: () => N('油が、さしてある。\n手の跡が、一人分だけ深い。'), thin: () => N('灯に当てると、向こうがすける。\n月が、見えた。'), powder: () => N('白い粉が、布に落ちている。\nさわると、ほんのり温かい。'), seam: (x) => stage(x, [[C.act3, 'その隣に、小さな穴が、\n一列に並んでいる。'], ['', '長い、もどるぬい目だ。']]), needle: () => N('半分だけ、残っている。\n布で、くるんである。'),
+  thin: () => N('灯に当てると、向こうがすける。\n月が、見えた。'), powder: () => N('白い粉が、布に落ちている。\nさわると、ほんのり温かい。'), seam: (x) => stage(x, [[C.act3, 'その隣に、小さな穴が、\n一列に並んでいる。'], ['', '長い、もどるぬい目だ。']]), needle: () => N('半分だけ、残っている。\n布で、くるんである。'),
   // 外
   hata: () => N('旗が、立ててある。\n前より、深く差してある。'), ita: () => N('たなの板だ。\n「邪魔なら、薪に。カンナ」'),
 };
@@ -134,7 +134,7 @@ const PEOPLE = {
   mohei: (x) => (x.flag(K.ya) && !x.flag(K.y1) ? cook3() : talk.mohei(x)), hatsuse: (x) => (x.flag(K.ya) && !x.flag(K.y2) ? door3() : talk.hatsuse(x)), namari: (x) => (x.flag(K.ya) && !x.flag(K.y3) ? rope3() : talk.namari(x)),
   // その 後: しおり場（夜だけ）・ホシフル村
   mohei_e: () => S(MH, '来ませんね。……いや、来られても\n困る。火が、ついてる。'), namari_e: () => S(NM, '綱、少し長くしました。\n返事をした時、届くように。'), hatsuse_h: (x) => next(x, 'hzh', [S(HZ, '今は、うちが最初です。'), S(HZ, 'それで、最後まで、いるんですよ。\nこの人。')]),
-  ...Object.fromEntries(Object.entries(HARBOR).map(([k, l]) => [`${k}_h`, say(`${k}_h`, l)])),
+  ...Object.fromEntries(Object.entries(HARBOR).filter(([k]) => !['hata', 'hatahaha', 'isaki'].includes(k)).map(([k, l]) => [`${k}_h`, say(`${k}_h`, l)])),
 };
 export const sideScripts18c = (on) => ({
   ...Object.fromEntries(Object.entries(LOOK).map(([k, f]) => [`c18c_x_${k}`, on(f)])), ...Object.fromEntries(Object.entries(PEOPLE).map(([k, f]) => [`c18c_t_${k}`, on((x) => f(x) || [])])),
@@ -162,6 +162,7 @@ export function applySide18c(SCRIPTS) {
   for (const id of Object.keys(TALK)) if (id !== 'c18b_x_kuga') over(id, (p) => wrap(p, id));
   over('c18b_x_kuga', kuga, readyYa);
   over('c18c_homori', (prev) => (x) => [...(x.flag(C.act3) && once(x, 'homori') ? S(FK.homori, 'おかみの帆を、わしがぬっとる。\n……おそくて、すまん。') : []), ...run0(prev, x)]); // 年寄りの 帆守り（帆の 上。しかけの 係の 人）
+  over('c18c_reel_6', (prev) => (x) => { const l = run0(prev, x); return l.length && once(x, 'reel6') ? [...N('油が、さしてある。\n手の跡が、一人分だけ深い。'), ...l] : l; }); // 2階の 巻き上げ機（しかけの 係）。初めて 調べた 時
   // 夜の 声: home の 後は、名前の 分からない 人へも。act3 の 後は、一晩おきに もう2つ
   const nights = new WeakMap();
   QUIET18.night[0] = (x) => { if (!x.flag(C.home)) return null; const n = nights.get(x.c) || 0, more = x.flag(C.act3) && n % 2 === 0; nights.set(x.c, n + 1); if (more) voiced.add(x.c); return [[0, 'フウラ。', 1], [0, '名前の、分からん人。'], [0, '……茶は、あるぞ。'], ...(more ? [[0, 'ハルカさん。'], [0, 'ふいたいす、使ってください。']] : [])]; };
