@@ -15,7 +15,7 @@ export function noteReward(world, run, s, r, look) {
   if (run.prac || s.prac || !r.row) return false;
   const id = s.charId, c = s.char, b = run.hall?.best?.[id], sec = Math.max(0, Math.round((run.hall ? run.hall.ms : run.rwMs || 0) / 1000)), time = sec ? timeText(sec) : '';
   const me = {
-    id: `${run.id}:${id}`, name: fdOf(run.game).name, star: starMark(run.hall ? run.star : run.rwStar), time,
+    id: `${run.id}:${id}`, name: fdOf(run.game).name, star: (run.hall ? run.hall.vs : run.rwVs) ? '対戦' : starMark(run.hall ? run.star : run.rwStar), time,
     row: { c: id, look: c.look, job: worn(c).job, eq: look(c), ...r.row, ...(run.first?.has(id) ? { f: 1 } : {}), ...(b?.[1] || run.rec?.has(id) ? { rec: b?.[0] ? timeText(b[0]) : time } : {}) },
   };
   (world.fdLast ||= new Map()).set(id, me);

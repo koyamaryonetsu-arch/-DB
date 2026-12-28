@@ -10,18 +10,18 @@ export const TIMING = { just: 95, good: 230, early: 400, late: 430 };
 export const REACH = 1.6, LUNGE = 0.8, LONG = 1.6; // とどく きょり・もう少しで とどく 時に 体が 寄る 分（弱い 返しに なる）・救いの手の 分
 export const SPEED = 6.4, FAST = 1.3, SLOW = 0.55;
 
-// コート（★）: vs … 対戦（fast 球の 速さ・env しかけ）／ boss … ボスの 名前
+// コート（★）: sub … 対戦の コートの 説明・vs … 対戦（fast 球の 速さ・env しかけ）／ boss … ボスの 名前
 //   b … ボス戦 { hp 体力（2人の 時）, dur ボスの 球が 着くまで, run 動く 人から ねらう 所までの 遠さ, wind 打つ 前の 動き, rest 打ち返す までの 間, more 球の 数を 足す, acts [打ち方, 重み]…, env しかけの 順, big 大技の 間 }
 export const COURTS = [
-  { star: 1, id: 'grass', name: '草原の村のコート', sub: 'まずは、打ち合いを楽しもう', boss: '岩角のドルガン', vs: { fast: 1, env: [] },
+  { star: 1, id: 'grass', name: '草原の村のコート', sub: 'くせのない、基本のコート', boss: '岩角のドルガン', vs: { fast: 1, env: [] },
     b: { hp: 205, dur: 1800, run: 2.5, wind: 840, rest: 260, more: 0, acts: [['hit', 5], ['high', 1]], env: [], big: 0 } },
-  { star: 2, id: 'shore', name: '夕なぎの浜辺', sub: '曲がる球と、手前に落ちる球', boss: '鬼甲羅のガザン', vs: { fast: 1.04, env: [] },
+  { star: 2, id: 'shore', name: '夕なぎの浜辺', sub: '潮風のコート。球が少し速い', boss: '鬼甲羅のガザン', vs: { fast: 1.04, env: [] },
     b: { hp: 210, dur: 1720, run: 2.9, wind: 800, rest: 220, more: 0, acts: [['hit', 3], ['curve', 4], ['drop', 2], ['high', 1]], env: [], big: 0 } },
-  { star: 3, id: 'ruin', name: '月夜の遺跡', sub: '球が増える。分身を見分けろ', boss: '夢幻のネムラ', vs: { fast: 1.08, env: [] },
+  { star: 3, id: 'ruin', name: '月夜の遺跡', sub: '月明かりの下で、速い打ち合い', boss: '夢幻のネムラ', vs: { fast: 1.08, env: [] },
     b: { hp: 235, dur: 1700, run: 3.0, wind: 760, rest: 260, more: 1, acts: [['hit', 4], ['curve', 2], ['split', 3], ['drop', 1], ['high', 1]], env: [], big: 0 } },
-  { star: 4, id: 'ice', name: '白い峰の氷の庭', sub: '氷と風。せまくなる足場に注意', boss: '氷牙のグラモス', vs: { fast: 1.08, env: ['ice', 'wind'] },
+  { star: 4, id: 'ice', name: '白い峰の氷の庭', sub: 'すべる氷と、球が流れる風', boss: '氷牙のグラモス', vs: { fast: 1.08, env: ['ice', 'wind'] },
     b: { hp: 245, dur: 1640, run: 3.3, wind: 730, rest: 240, more: 1, acts: [['hit', 3], ['curve', 3], ['drop', 2], ['high', 1]], env: ['ice', 'wind', 'half'], big: 0 } },
-  { star: 5, id: 'sky', name: '雲海の闘技場', sub: 'すべてのしかけと、全員で返す大技', boss: '天輪のソルヴァン', vs: { fast: 1.12, env: ['wind', 'ice'] },
+  { star: 5, id: 'sky', name: '雲海の闘技場', sub: 'いちばん速い球。風と氷も出る', boss: '天輪のソルヴァン', vs: { fast: 1.12, env: ['wind', 'ice'] },
     b: { hp: 260, dur: 1580, run: 3.6, wind: 700, rest: 230, more: 1, acts: [['hit', 3], ['curve', 3], ['split', 3], ['drop', 2], ['high', 1]], env: ['wind', 'ice', 'half'], big: 45000 } },
 ];
 // 人数ごと（1〜5人）: 球の 数・ボスの 体力（2人を 1と して）
@@ -49,7 +49,7 @@ export const TENNIS_FORMS = {
 export const BUFF_MS = 8000, STOP_MS = 4500;
 // ゲージの たまり方（1回 打つ ごと）・休みの 人の 応援（1回 おす ごと。1秒に 4回まで）
 export const GAUGE = { just: 0.19, good: 0.13, weak: 0.08, cheer: 0.03, vs: 1.8 }; // vs … 対戦の 時の 倍（打つ 数が 少ない ので）
-// 休みの 人が 送れる 声えん
+// 休みの 人が 送れる 声援
 export const CHEERS = ['がんばれ！', 'ナイス！', 'いける！', 'ドンマイ！'];
 // 足りない 所に 入る コンピューター（強さは 真ん中 くらい）
 export const CPU = [

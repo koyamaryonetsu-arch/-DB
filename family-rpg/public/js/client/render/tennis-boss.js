@@ -85,7 +85,7 @@ export function warmBoss(star, need = 0.5, ms = 7) {
   ready.set(star, s); return true;
 }
 const TOP = 640; // ラケットを 上げた 時の 高さ（ドット）。画面の 上に 入る 大きさに する
-const zoomOf = (V, B, Y, k, big) => { const z = (k * BOSS_TALL * big * (B.k || 1)) / TALL; return Math.max(z * 0.45, Math.min(z, (Y - 2) / TOP)); };
+const zoomOf = (V, B, Y, k, big) => { const z = (k * BOSS_TALL * big * (B.k || 1)) / TALL; return Math.max(z * 0.45, Math.min(z, (Y - 2) / TOP, V.portrait ? (Y - V.safe.top + 8) / -(B.topY || -520) : 9)); }; // 縦の 画面: 頭が 体力の 帯に かくれない 大きさ
 // ★と 見え方に 合う 細かさ（warmBoss の 2つ目に わたす）。d … canvas の 1px が 何ドットか
 export const bossNeed = (V, star = 1, d = 1, y = 12) => { const [, Y, k] = V.pt(0, y); return zoomOf(V, RIG[star], Y, k, 1) * d; };
 
@@ -103,6 +103,11 @@ export function drawBoss(ctx, V, { star = 1, x = 0, y = 12, t = 0, pose = 'idle'
   if (q.tell && TELL[pose] && q.amt > 0.05) { const a = (q.R[2] * Math.PI) / 180, [gx, gy] = B.grip(q.R); sign(ctx, (gx + cos(a) * 170) * (flip < 0 ? -1 : 1), gy + sin(a) * 170 - q.rise, q.tell, q.amt, t); }
   if (q.stars) for (let i = 0; i < 5; i++) { const a = t / 380 + (i * TAU) / 5, sx = cos(a) * 110, sy = (B.topY || -520) + 10 + sin(a) * 26, r = 24 + sin(a) * 6; starPath(ctx, sx, sy, r, 0.46); ctx.fillStyle = i % 2 ? '#fff0a0' : '#ffcf3d'; ctx.strokeStyle = INK; ctx.lineWidth = 6; ctx.lineJoin = 'round'; ctx.stroke(); ctx.fill(); }
   ctx.restore();
+}
+// 止まった 1枚（終わりの 部屋・家族の 絵）: 高さ h ドット・1ドット 8px。足もとは いちばん 下
+const stills = new Map();
+export function bossStill(star, h = 60) {
+  const key = `${star}|${h}`; let c = stills.get(key); if (c) return c; const H = h * 8, W = Math.round(H * 1.3); c = mk(W, H); drawBoss(c.getContext('2d'), { portrait: false, tilt: 0.5, safe: { top: 0 }, pt: () => [W / 2, H - 14, 1e4] }, { star, t: 700 }); c.res = 8; c.sw = Math.round(h * 0.5); stills.set(key, c); return c;
 }
 // 大技の 玉: 頭の 上で ふくらむ
 function orb(x, u, t, B) {
