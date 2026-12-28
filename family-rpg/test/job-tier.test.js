@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import { JOBS } from '../public/js/shared/data/jobs.js';
 import { JOB_SIGNS, FORMS, jobSign } from '../public/js/shared/data/job-signs.js';
 import { TIER_FX, TIER_LINES, tierOf, tierFx, tierLines } from '../public/js/shared/data/job-tier.js';
-import { GAUGE, HEART, HEAL_AT, CHEER, cheerUp, powerOf } from '../public/js/shared/data/famact-skills.js';
+import { GAUGE, HEART, HEAL, HEAL_AT, CHEER, cheerUp, powerOf } from '../public/js/shared/data/famact-skills.js';
 import { RACE_FORMS, entsOf, entHits, entAt, selfSkill, HOLD_S } from '../public/js/shared/data/race-skills.js';
 import { newRacer, stepRacer, hitRacer, slowRacer, buildTrack } from '../public/js/shared/race-phys.js';
 import { COURSES } from '../public/js/shared/data/race.js';
@@ -62,6 +62,10 @@ test('竜のとりで: 応援の 技は、上の 段ほど 攻撃が 強く な�
   await once([hi, lo], (k, a, b, st) => { if (k === 60) { assert.equal(st.cup, cheerUp(TIER_FX[1].pow)); assert.equal(a.g.st.cup, st.cup); assert.equal(b.g.st.cup, st.cup); assert.ok(power(st, A, 1) > 15 && power(st, A, 1e15) === 10); b.g.ev(['S', b.g.st.b.x, b.g.st.b.y, 1]); n++; } if (k < 120) return true; n++; assert.equal(st.cup, cheerUp(TIER_FX[1].pow)); assert.equal(power({ cheer: 9 }, A, 1), 15); return false; });
   assert.equal(n, 2);
 });
+test('竜のとりで: 上級からの 回復の 技は、少しの 間 みんなを 守る（基本職は 今まで どおり）・説明も その 形の 文', { timeout: 100000 }, async () => {
+  for (const [t, on] of [[0, false], [1, true]]) { let n = 0; await once([pick('heal', t), 'warrior'], (k, a, b, st) => { if (k < 40) return true; n++; const w = st.wall - a.world.now(); assert.equal(w > 1000 && w < HEAL_AT + HEAL.safe, on, `${t} ${w}`); assert.equal(b.g.st.wall > b.g.srv(), on); return false; }); assert.ok(n); }
+  const j = pick('heal', 3), l = tierLines('side', j, 'heal'); assert.equal(l.length, 3); assert.notEqual(l[0], tierLines('side', j)[0]); assert.deepEqual(l.slice(1), tierLines('side', j).slice(1)); assert.deepEqual(tierLines('side', pick('heal', 0), 'heal'), []);
+});
 test('竜のとりで: 空から 落とす 技は、近くの 敵の 上に 落ちる（いない 時は 前の 方）', { timeout: 100000 }, async () => {
   const j = pick('drop', 1), T = tierFx(j); let ok = 0;
   await once([j, 'warrior'], (k, a, b, st) => {
@@ -93,5 +97,5 @@ test('レース: 伝説の 職業で 走り切れる。守りの しるしは �
 });
 test('窓の 説明: 段の 効き目が 短く 出る（基本職・ほかの 扉は 空）', async () => {
   const { TIER_COLORS } = await import('../public/js/client/fd-kit.js');
-  for (const j of Object.keys(JOBS)) for (const g of ['side', 'race']) { const s = tierLines(g, j); assert.equal(s.length > 0, tierOf(j) > 0, j); assert.ok(s.every((t) => t.length <= 16), s); assert.equal(!!TIER_COLORS[tierOf(j)], s.length > 0); }
+  for (const j of Object.keys(JOBS)) for (const g of ['side', 'race']) { const s = tierLines(g, j, jobSign(j).form); assert.equal(s.length > 0, tierOf(j) > 0, j); assert.ok(s.every((t) => t.length <= 16), s); assert.equal(!!TIER_COLORS[tierOf(j)], s.length > 0); }
 });

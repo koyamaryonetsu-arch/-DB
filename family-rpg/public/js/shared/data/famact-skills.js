@@ -25,7 +25,7 @@ export const BEAM = { wind: 330, go: 750, len: 15, ms: 1250, foe: 30, boss: 18, 
 export const STORM = { wind: 420, go: 620, r: 11, ms: 1350, foe: 30, boss: 30, n: 3, gap: 200 };
 export const DROP = { wind: 300, gap: 95, fly: 330, n: 7, r: 1.35, ms: 1720, foe: 30, boss: 14, w: 7.4, bw: 5 }; // w・bw … 落ちる 所の はば（敵が いない 時・ボスの 上）
 export const COMBO = { wind: 160, gap: 95, r: 3.1, ms: 1050, foe: 12, boss: 16, n: 6 };
-export const HEAL = { wind: 220, wave: 650, fly: 520, ms: 1450 };
+export const HEAL = { wind: 220, wave: 650, fly: 520, ms: 1450, safe: 2000 }; // safe … 上級職からは、回復した 後 みんなが 守られる 間
 export const WALL = { wind: 160, last: 6000, ms: 1100 }; // 家族 全員が、この間 当たらない
 export const STOP = { wind: 260, r: 11, last: 4000, boss: 2600, ms: 1150, foe: 6, hit: 40, n: 1 };
 export const CHEER = { wind: 260, last: 8000, up: 1.5, ms: 1150 }; export const cheerUp = (pow = 1) => Math.round((1 + (CHEER.up - 1) * pow) * 1000) / 1000; // pow … 段の 効き目（強く なる 分が ふえる）。 家族 全員の 攻撃

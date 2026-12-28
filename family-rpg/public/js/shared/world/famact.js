@@ -11,7 +11,7 @@
 //   サーバー → 画面 { t: 'fa', k: 'in', … }（はじめ・もどった 時）／ { t: 'fa', k: 's', n, p, f?, l?, v?, b?, z?: 絆ゲージと 絆技, e? }（0.1秒ごと）／ { t: 'fa', k: 'pong', c, n }
 import { SIDE_MAPS, SIDE_STARS, sideBoss, ARMS, armOf, COMBO5, comboOk, foeHp, BOSS, HEARTS, heartsOf, HELP_HP, BOSS_HP, BOSS_REST, BOSS_REST_N, BOSS_CHAIN, BOSS_CHAIN_N, RED, CROWD, DOWN, LAST_MS, WAIT_MS, WAIT_SUM, SNAP_MS, peopleV, FOES, BOMB, CRUM, ROCK, GOAL, levelOf } from '../data/famact.js';
 import { PH, patrolOf, foePos, bossAt, bossDur, liftY, vineP, rockAt } from '../famact-phys.js';
-import { powerOf, moveOf, PARRY, WALL, STOP, CHEER, cheerUp, HEAL_AT, HEART, BOND, bondPower } from '../data/famact-skills.js';
+import { powerOf, moveOf, PARRY, WALL, STOP, CHEER, cheerUp, HEAL, HEAL_AT, HEART, BOND, bondPower } from '../data/famact-skills.js';
 import { jobSign } from '../data/job-signs.js';
 import { tierFx } from '../data/job-tier.js';
 import { ITEMS } from '../data/items.js';
@@ -201,6 +201,7 @@ function cast(world, run, p, e, now) {
   st.out.e.push(['S', p.i, x, y, e[3] < 0 ? -1 : 1]);
   bondUp(st, BOND.skill / st.n);
   if (K.form === 'heal') st.todo.push({ t: now + HEAL_AT, by: p, heal: 1 });
+  if (K.form === 'heal' && F.up > 1) { st.wall = Math.max(st.wall, now + HEAL_AT + HEAL.safe); st.out.e.push(['W', st.wall]); }
   if (K.form === 'guard') { st.wall = Math.round(now + WALL.wind + WALL.last * F.up); st.out.e.push(['W', st.wall]); }
   if (K.form === 'cheer') { st.cup = Math.max(now < st.cheer ? st.cup : 0, cheerUp(F.pow)); st.cheer = Math.round(now + CHEER.wind + CHEER.last * F.up); st.out.e.push(['C', st.cheer, p.i, st.cup]); }
   if (F.heart && K.form === 'heal') st.todo.push({ t: now + HEART.late, by: p, one: F.heart }); else if (F.heart) for (const q of st.ps.values()) if (q.s && Math.abs(q.x - p.x) < HEART.r) heart(st, q, F.heart, now);

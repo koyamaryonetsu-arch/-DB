@@ -94,7 +94,7 @@ export class RaceUi {
   }
   go() { const g = this.g; this.step = 'mode'; g.ev(['go']); g.send(true); g.snd('confirm'); }
   ride(s) {
-    const L = s.rides, my = s.my; if (this.wantR && !my.ok && performance.now() - this.wantR.at < 1500) my.ride = this.wantR.id; const cur = L.find((r) => r.id === my.ride) || L[0], ty = TYPES[typeOf(cur.id)], S = jobSign(my.job), more = tierLines('race', my.job); this.H('乗り物を選ぶ', L[0].loan ? '馬車を借りて出場' : `持っている乗り物　${L.length}`); const g = el('div', 'grow pick'), gr = el('div', 'grid'); this.stills = [];
+    const L = s.rides, my = s.my; if (this.wantR && !my.ok && performance.now() - this.wantR.at < 1500) my.ride = this.wantR.id; const cur = L.find((r) => r.id === my.ride) || L[0], ty = TYPES[typeOf(cur.id)], S = jobSign(my.job), more = tierLines('race', my.job, S.form); this.H('乗り物を選ぶ', L[0].loan ? '馬車を借りて出場' : `持っている乗り物　${L.length}`); const g = el('div', 'grow pick'), gr = el('div', 'grid'); this.stills = [];
     L.forEach((r, i) => { const c = el('canvas'), b = el('button', `c${r.id === cur.id ? ' sel' : ''}`); b.append(c, el('div', 'nn', esc(r.name))); b.addEventListener('click', () => this.take(r.id)); gr.append(b); this.cards.push(b); this.stills.push([c, r.id, b]); if (r.id === cur.id) this.sel = i; });
     const info = el('div', 'c info'), big = el('canvas'); info.append(big, el('div', 'nn', esc(cur.name)), el('div', 'mm', `${ty.name}・${ty.line}`)); this.stills.unshift([big, cur.id, null]);
     for (const [l, k] of [['速さ', 'v'], ['加速', 'a'], ['曲がり', 't'], ['重さ', 'w']]) info.append(el('div', 'br', `<span>${l}</span><i>${[1, 2, 3, 4, 5].map((j) => `<u class="${j <= ty[k] ? 'on' : ''}"></u>`).join('')}</i>`));

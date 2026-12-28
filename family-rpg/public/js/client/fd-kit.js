@@ -163,7 +163,7 @@ export class FdKitWindow {
   }
   figure(c) { return gearStage(this.game, c, shownEquip(c)).el; }
   jobCard(box, job, change = false) {
-    const S = jobSign(job), more = tierLines(this.w.game, job);
+    const S = jobSign(job), more = tierLines(this.w.game, job, S.form);
     box.style.setProperty('--h', hue(job));
     box.replaceChildren(el('span', { class: 'fk-lab', text: '職業' }), el('span', { class: 'j', text: jobLabel(job, this.w.base) }), el('span', { class: 's', text: `技　${S.name}` }), el('span', { class: 'd', text: lineOf(this.w.game, job) }), more.length ? el('span', { class: 'tr', style: { color: TIER_COLORS[tierOf(job)] } }, ...more.map((t) => el('span', { text: `＋${t}` }))) : '', change ? el('span', { class: 'ch', text: '職業を変える' }) : '');
   }

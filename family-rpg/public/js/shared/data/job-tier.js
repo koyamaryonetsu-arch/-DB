@@ -14,4 +14,6 @@ export const TIER_LINES = {
   side: ['技が大きく強い', '使った後もゲージが3割残る', '近くの家族のハートが1つ回復'],
   race: ['技が大きく、使うと加速', '加速が長く、ゲージも3割残る', '次の妨害を1回防ぐ'],
 };
-export const tierLines = (game, job) => (TIER_LINES[game] || []).slice(0, tierOf(job));
+// 大きさや 力の ない 形の 技は、上級の 1行を かえる（form … jobSign(職業).form）
+const FIRST = { side: { heal: '回復した後、少しの間守られる', guard: '守りが長く続く', stop: '足止めが長く強い', cheer: '応援が長く強い' } };
+export const tierLines = (game, job, form) => (TIER_LINES[game] || []).slice(0, tierOf(job)).map((t, i) => (!i && FIRST[game]?.[form]) || t);
