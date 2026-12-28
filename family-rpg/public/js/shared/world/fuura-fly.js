@@ -7,7 +7,7 @@
 //   サーバー → 画面 { k: 'in', … 全部 } ／ { k: 's', n, no, p, b 息, e: 出来事 } ／ { k: 'pong' } ／ { k: 'end' }
 import { BREATH, SAFE_MS, SHOT_MS, SHOT_V, V0, KINDS, FAR } from '../data/fuura-fly.js';
 import { flightOf, secAt, easeOf, touches, inWind, fly, autoFly, cl } from '../fuura-path.js';
-import { equipLook } from './world.js';
+import { shownEquipKey as equipLook } from '../look-equip.js'; // world.js を 読みこむと、scripts.js との 輪で 先に 動く 台本が 落ちる
 import { worn } from '../worn.js';
 
 export const LOAD_MS = 8000, FALL_MS = 3000, OUT_MS = 2200, GONE_MS = 1800, SNAP = 100, SEATS = 5;
