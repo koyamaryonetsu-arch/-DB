@@ -961,8 +961,8 @@ export function gameFiles() {
     ...['monsters', 'abilities', 'encounters', 'companions', 'items', 'boss-hints'].map((k) => `public/js/shared/data/${k}-c17c.js`),
     ...['monsters', 'abilities', 'encounters', 'companions', 'items', 'boss-hints'].map((k) => `public/js/shared/data/${k}-c17d.js`),
     // 第6部 第1章 第1幕（魔物 6・錨鳴らし・船呑み・店の ランク 26・合わせの品・見た目の 品・ヒント・技の 絵）
-    ...['monsters', 'abilities', 'encounters', 'companions', 'items', 'boss-hints'].map((k) => `public/js/shared/data/${k}-c18a.js`),
-    'public/js/shared/battle-c18.js', 'public/js/shared/battle-c18a.js', 'public/js/client/battle-c18.js', 'public/js/client/render/skfx-m16.js', 'public/js/client/render/skfx-m16-props.js',
+    ...['monsters', 'abilities', 'encounters', 'companions', 'items', 'boss-hints'].flatMap((k) => ['a', 'b'].map((x) => `public/js/shared/data/${k}-c18${x}.js`)), // 第2幕 … 魔物 6・綱切り・声集め・店の ランク 27
+    'public/js/shared/battle-c18.js', 'public/js/shared/battle-c18a.js', 'public/js/client/battle-c18.js', 'public/js/client/render/skfx-m16.js', 'public/js/client/render/skfx-m16-props.js', 'public/js/shared/battle-c18b.js', 'public/js/client/render/skfx-m17.js', 'public/js/client/render/skfx-m17-props.js',
     'public/js/shared/battle-c17c.js', 'public/js/client/render/skfx-m15c.js', 'public/js/client/render/skfx-m15c-props.js',
     'public/js/shared/battle-c17d.js', 'public/js/client/render/skfx-m15d.js', 'public/js/client/render/skfx-m15d-props.js', 'public/js/client/battle-c17d.js', 'public/js/shared/data/c17d-friends.js',
     // 第5部 第2章 第4幕（魔物 4・ヒエモエ・相棒の 助け・光る 森の 品・ヒント・技の 絵）

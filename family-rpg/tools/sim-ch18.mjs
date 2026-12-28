@@ -2,21 +2,24 @@
 // 作りは tools/sim-ch15.mjs と おなじ（中の 戦いは tools/sim-ch9.mjs の ch9Run）
 //   物さし … 超級職 4人・職業Lv10・系統マスター・店の いちばん よい 品（ランク 26）・Lv180・2秒で えらぶ・えらぶ 間は 待つ
 //   ★ コマンドで 動かす 時は、旗（PART6_C18A_OPEN）だけ true に した 物を 読んで はかる（店の ランク 26 の 品も 着る）。ファイルの 旗は かえない
+//     tsuna・koe（第2幕）と zako の b は、PART6_C18B_OPEN も 開けて 読む。綱切りは 行商に 会う 前なので ランク 26・声集めは ランク 27
 //   つかいかた:
-//     node tools/sim-ch18.mjs win [回数] [ikari,nomi] [やり方,…]   … 勝ちやすさの 表
+//     node tools/sim-ch18.mjs win [回数] [ikari,nomi,tsuna,koe] [やり方,…]   … 勝ちやすさの 表
 //       やり方 … p4:know 知っている 4人・p4:first 初めての 4人・p4:plain しくみの 命令を 一度も 使わない・p4:auto・k1fam／k1npc:know 1人と 自動の 仲間・k2npc・p2・p3・p5・solo
 //     node tools/sim-ch18.mjs dmg [回数] [ikari,nomi]   … ボスの 技ごとの ダメージ
-//     node tools/sim-ch18.mjs zako [回数]               … ふだんの 魔物（出現表ごと。4人 オート）
+//     node tools/sim-ch18.mjs zako [回数] [a|b] [夜の山番の 組の 数]  … ふだんの 魔物（出現表ごと。4人 オート。b は 第2幕。組の 数を 2 に すると 2組ぶんを 1つの 群れに〈4ひきまで〉）
 //     LOG=1 BOSS=nomi MODE=know SEED=1 PARTY=p4 node tools/sim-ch18.mjs … 1回だけ ようすを 出す
 //   めやす: 知って いる 4人 8わり5分・5〜6分／初めての 4人 5わり前後／1人と 自動の 仲間でも 最後まで
 // ・初めての 人（first）… 命令「ふんばる」を、だれかが 1回 飲まれるまで 知らない。知った あとも、4回に 1回は 気づかない。胸が 開く 時を 待たない・ふだんの えらび方は「しくみなし」の 人
+//     綱切り … 荷が 1回 落ちるまで「引く」を 知らない。声集め … 一度 開くまで 声の 事を 気に しない。知った あとも 4回に 1回は 気づかない
 import { spawnSync } from 'node:child_process';
+const ACT2 = /tsuna|koe/.test(`${process.argv[4] || ''} ${process.env.BOSS || ''}`) || (process.argv[2] === 'zako' && process.argv[4] === 'b');
 if (process.argv[1]?.endsWith('sim-ch18.mjs') && !process.env.C18A_SIM) {
-  const r = spawnSync(process.execPath, ['--no-warnings', '--import', new URL('../test/c18a-open-hook.mjs', import.meta.url).href, ...process.argv.slice(1)], { stdio: 'inherit', env: { ...process.env, C18A_SIM: '1' } });
+  const r = spawnSync(process.execPath, ['--no-warnings', '--import', new URL(ACT2 ? '../test/c18b-open-hook.mjs' : '../test/c18a-open-hook.mjs', import.meta.url).href, ...process.argv.slice(1)], { stdio: 'inherit', env: { ...process.env, C18A_SIM: '1' } });
   process.exit(r.status ?? 1);
 }
 const S15 = await import('./sim-ch15.mjs');
-const { CH9_IDS, LV9, CH9_KIT, MODES9, NEED9_HOOKS, STATS9_HOOKS, ch9Run, summary9 } = await import('./sim-ch9.mjs');
+const { ACT9_AS, CH9_IDS, LV9, CH9_KIT, MODES9, NEED9_HOOKS, STATS9_HOOKS, ch9Run, summary9 } = await import('./sim-ch9.mjs');
 const { dualPlan } = await import('./sim-ch6.mjs');
 const { easyBase } = await import('./sim-easy.mjs');
 const { FIXED_ENCOUNTERS } = await import('../public/js/shared/data/encounters.js');
@@ -24,17 +27,19 @@ const { decideAlly } = await import('../public/js/shared/ai.js');
 const { ABILITIES } = await import('../public/js/shared/data/abilities.js');
 const { MONSTERS } = await import('../public/js/shared/data/monsters.js');
 const { C18A_BATTLE, C18A_LV } = await import('../public/js/shared/maps/c18a-flags.js');
+const { C18B_BATTLE, C18B_LV } = await import('../public/js/shared/maps/c18b-flags.js');
 const { BRACE } = await import('../public/js/shared/data/abilities-c18a.js');
 const { c18State, body18, needs18 } = await import('../public/js/shared/battle-c18.js');
 
-// 決まった 戦い … ikari 中ボス「錨鳴らし」・nomi ボス「船呑み」（どちらも Lv180 で）
-export const CH18_IDS = { ikari: C18A_BATTLE.ikari, nomi: C18A_BATTLE.funanomi };
-export const CH18_LV = { ikari: C18A_LV.ikari, nomi: C18A_LV.funanomi };
+// 決まった 戦い … ikari 中ボス「錨鳴らし」・nomi ボス「船呑み」／第2幕 tsuna 中ボス「綱切り」・koe ボス「声集め」（どれも Lv180 で）
+export const CH18_IDS = { ikari: C18A_BATTLE.ikari, nomi: C18A_BATTLE.funanomi, tsuna: C18B_BATTLE.tsuna, koe: C18B_BATTLE.koe };
+export const CH18_LV = { ikari: C18A_LV.ikari, nomi: C18A_LV.funanomi, tsuna: C18B_LV.tsuna, koe: C18B_LV.koe };
 export const CH18_FLAGS = [...S15.CH15_FLAGS, 'c15_act1', 'c15_act2', 'c15_act3', 'c15_clear', 'c17d_morning', 'c18a_start'];
 export function registerCh18() {
   for (const [boss, id] of Object.entries(CH18_IDS)) { CH9_IDS[boss] = id; LV9[boss] = CH18_LV[boss]; CH9_KIT[boss] = S15.CH15_KIT.zero; }
 }
 registerCh18();
+ACT9_AS.tsuna = '18a'; // 行商（ランク 27）に 会うのは、綱切りの 後
 export function ch18Run(boss, lv, mode, seed, opts = {}) {
   registerCh18();
   return ch9Run(boss, lv ?? CH18_LV[boss], mode, seed, { flags: CH18_FLAGS, kit: process.env.KIT === 'star' ? true : 'shop', react: 2000, ...opts });
@@ -43,12 +48,13 @@ export function ch18Run(boss, lv, mode, seed, opts = {}) {
 //   錨を 下ろして いる 間は 回復を 早めに・大技を ためて おく。引き上げた あと 弱って いたら 身を 守る
 const act15 = MODES9.know.act;
 const healNow = (b, a) => { const was = a.tactics; a.tactics = 'heal'; try { const cmd = decideAlly(b, a); return cmd?.type === 'ability' && /heal|revive|regen/.test(JSON.stringify(ABILITIES[cmd.id]?.effect || {}).slice(0, 90)) ? cmd : null; } finally { a.tactics = was; } };
+const asCmd = (x) => (typeof x === 'string' ? { type: 'ability', id: x } : x); // needs18 は 技の id か、命令そのもの
 const put = (b, a, cmd) => !!cmd && !!b.command(a.id, cmd, a.controller)?.ok;
 MODES9.know.act = (b, a, boss) => {
   const st = c18State(b);
   if (!st || st.won) return act15(b, a, boss);
-  const id = needs18(b, a);
-  if (id && put(b, a, { type: 'ability', id })) return true;
+  const id = needs18(b, a, decideAlly);
+  if (id && put(b, a, asCmd(id))) return true;
   if (st.kind === 'ikari' && st.mode === 'down') { if (b.aliveAllies().some((x) => x.hp / x.maxHp < 0.8) && put(b, a, healNow(b, a))) return true; return false; }
   if (st.kind === 'ikari' && st.mode === 'lift' && a.hp / a.maxHp < 0.6) return put(b, a, healNow(b, a)) || put(b, a, { type: 'defend' });
   return dualPlan(b, a, body18(b).species, null) || firstAct(b, a, true);
@@ -62,24 +68,34 @@ function firstAct(b, a, know = false) {
     if (a.sim18.k !== k) a.sim18 = { k, see: b.rng.chance(0.75) };
     if (a.sim18.see && needs18(b, a) && b.command(a.id, { type: 'ability', id: BRACE }, a.controller)?.ok) return true;
   }
+  if (!know && st && !st.won && ((st.kind === 'tsuna' && st.falls > 0) || (st.kind === 'koe' && st.opens + st.chords > 0))) {
+    const k = st.kind === 'tsuna' ? `${st.falls}` : `${st.opens}/${st.chords}/${st.jars.length}/${st.mode}`;
+    if (a.sim18?.k !== k) a.sim18 = { k, see: b.rng.chance(0.75) };
+    const id = a.sim18.see && needs18(b, a, decideAlly);
+    if (id && put(b, a, asCmd(id))) return true;
+  }
   const cmd = easyBase(b, a, { revive: true });
   if (b.command(a.id, cmd, a.controller)?.ok) return true;
   if (g && b.command(a.id, { type: 'attack', target: g.id }, a.controller)?.ok) return true;
   return !!b.command(a.id, { type: 'defend' }, a.controller)?.ok;
 }
 if (!MODES9.first) Object.defineProperty(MODES9, 'first', { value: { label: '初めての人　', know: true, act: (b, a) => firstAct(b, a) }, enumerable: false });
-NEED9_HOOKS.push((b, a) => !!c18State(b) && !!needs18(b, a));
+NEED9_HOOKS.push((b, a) => !!c18State(b) && !!needs18(b, a, decideAlly));
 STATS9_HOOKS.push((b) => {
   const st = c18State(b), g = st && body18(b);
   if (!st) return {};
   const hp = st.won || !g?.alive ? 0 : Math.max(0, g.hp) / g.maxHp;
   if (st.kind === 'ikari') return { x18: 'ikari', aDrop: st.drops, aLift: st.lifts, aSwing: st.swings, aOpen: st.opened / g.maxHp, aHp: hp };
+  if (st.kind === 'tsuna') return { x18: 'tsuna', aFall: st.falls, aHit: st.hit, aBack: st.back, aHeap: st.heaped, aPull: st.pulled, aHp: hp };
+  if (st.kind === 'koe') return { x18: 'koe', aChord: st.chords, aOpen: st.opens, aAtk: st.corks.atk, aHeal: st.corks.heal, aDef: st.corks.def, aHp: hp };
   const n = st.near.reduce((s, x) => s + x, 0) || 1;
   return { x18: 'nomi', aBreath: st.breaths, aEaten: st.eaten, aSpit: st.spits, aBrace: st.braces, aHold: st.holds, aFar: st.near[0] / n, aNear: st.near[1] / n, aMouth: st.near[2] / n, aHp: hp };
 });
 export function c18Text(res) {
   const avg = (k) => res.reduce((s, r) => s + (r[k] || 0), 0) / res.length, f = (k) => avg(k).toFixed(1), p = (k) => `${(avg(k) * 100).toFixed(0)}%`, die = `死${avg('deaths').toFixed(1)}`;
   if (res[0]?.x18 === 'ikari') return `  下ろした${f('aDrop')} 振り下ろし${f('aSwing')} 開いた時に${p('aOpen')} ${die} のこりHP${p('aHp')}`;
+  if (res[0]?.x18 === 'tsuna') return `  落ちた${f('aFall')}回 人の上${f('aHit')} 送った${f('aBack')} 重ねた${f('aHeap')} 引く${f('aPull')} ${die} のこりHP${p('aHp')}`;
+  if (res[0]?.x18 === 'koe') return `  響き合い${f('aChord')} びんが開いた${f('aOpen')} 声 攻め${f('aAtk')} いやし${f('aHeal')} 守り${f('aDef')} ${die} のこりHP${p('aHp')}`;
   return `  息${f('aBreath')} ふんばる${f('aBrace')} 飲まれた${f('aEaten')} はき出した${f('aSpit')} 打った所 遠${p('aFar')} 近${p('aNear')} 口前${p('aMouth')} ${die} のこりHP${p('aHp')}`;
 }
 export const RUNS18 = ['p4:know', 'p4:first', 'p4:plain', 'p4:auto', 'k1fam:know', 'k1npc:know', 'k1npc:first', 'k2npc:know', 'p2:know', 'p3:know', 'p5:know', 'solo:know'];
@@ -90,7 +106,7 @@ export function runBatch18(boss, mode, party, N, opts = {}) {
 const nameOf = (boss) => MONSTERS[FIXED_ENCOUNTERS[CH18_IDS[boss]].group[0][0]].name;
 
 // ───── ふだんの 魔物 ─────
-export async function zako18(N, table, lv = 180) {
+export async function zako18(N, table, lv = 180, party = 'p4', packs = 1) {
   const { ENCOUNTER_TABLES } = await import('../public/js/shared/data/encounters.js');
   const { ch9Allies } = await import('./sim-ch9.mjs');
   const { Battle } = await import('../public/js/shared/battle.js');
@@ -98,9 +114,9 @@ export async function zako18(N, table, lv = 180) {
   registerCh18();
   const out = { win: 0, sec: 0, hp: 0, die: 0 };
   for (let i = 0; i < N; i++) {
-    const rng = makeRng(77 + i * 7919), row = rng.weighted(ENCOUNTER_TABLES[table]);
-    const enemies = row.group.flatMap(([sp, a, z]) => Array.from({ length: rng.int(a, z) }, () => sp));
-    const b = new Battle({ rng, allies: ch9Allies('nomi', lv, 'p4', 'shop').map((x) => ({ char: x.char, kind: 'player', controller: 'sim', auto: true })), enemies, speed: 0.85, textSpeed: 0.8 });
+    const rng = makeRng(77 + i * 7919);
+    const enemies = Array.from({ length: packs }, () => rng.weighted(ENCOUNTER_TABLES[table])).flatMap((row) => row.group.flatMap(([sp, a, z]) => Array.from({ length: rng.int(a, z) }, () => sp))).slice(0, packs > 1 ? 4 : 99);
+    const b = new Battle({ rng, allies: ch9Allies('nomi', lv, party, 'shop').map((x) => ({ char: x.char, kind: 'player', controller: 'sim', auto: true })), enemies, speed: 0.85, textSpeed: 0.8 });
     let ms = 0;
     while (!b.over && ms < 600000) { b.tick(50); ms += 50; }
     out.win += b.result?.outcome === 'win' ? 1 : 0; out.sec += ms / 1000;
@@ -112,7 +128,7 @@ export async function zako18(N, table, lv = 180) {
 
 if (process.argv[1]?.endsWith('sim-ch18.mjs')) {
   const cmd = process.argv[2] || 'win', N = Number(process.argv[3] || 20);
-  const bosses = !process.argv[4] || process.argv[4] === 'all' ? Object.keys(CH18_IDS) : process.argv[4].split(',');
+  const bosses = !process.argv[4] || process.argv[4] === 'all' ? ['ikari', 'nomi'] : process.argv[4].split(',');
   if (process.env.LOG) {
     const boss = process.env.BOSS || 'nomi';
     console.log(ch18Run(boss, Number(process.env.LV || LV9[boss]), process.env.MODE || 'know', Number(process.env.SEED || 1), { log: true, party: process.env.PARTY || 'p4' }));
@@ -120,8 +136,8 @@ if (process.argv[1]?.endsWith('sim-ch18.mjs')) {
     const [party, mode] = process.argv[5].split(':'), r = runBatch18(bosses[0], mode, party, N);
     console.log(JSON.stringify({ boss: bosses[0], run: process.argv[5], rate: r.rate, sec: r.sec, text: c18Text(r.res) }));
   } else if (cmd === 'zako') {
-    const { C18A_TABLE } = await import('../public/js/shared/maps/c18a-flags.js');
-    for (const t of Object.values(C18A_TABLE)) { const r = await zako18(N, t); console.log(`${t}  勝ち${(r.win * 100).toFixed(0)}% ${r.sec.toFixed(0)}秒 のこりHP${(r.hp * 100).toFixed(0)}% 倒れた${r.die.toFixed(2)}人`); }
+    const { C18A_TABLE } = await import('../public/js/shared/maps/c18a-flags.js'), { C18B_TABLE } = await import('../public/js/shared/maps/c18b-flags.js');
+    for (const t of Object.values(ACT2 ? C18B_TABLE : C18A_TABLE)) { const r = await zako18(N, t, 180, process.env.PARTY || 'p4', Number(process.argv[5] || 1)); console.log(`${t}  勝ち${(r.win * 100).toFixed(0)}% ${r.sec.toFixed(0)}秒 のこりHP${(r.hp * 100).toFixed(0)}% 倒れた${r.die.toFixed(2)}人`); }
   } else if (cmd === 'dmg') {
     const { dmgBatch } = await import('./sim-r110.mjs');
     for (const boss of bosses) {

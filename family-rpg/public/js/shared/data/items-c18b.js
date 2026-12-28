@@ -32,7 +32,7 @@ const SHOP = {
   c18bs_mail: { ...A('heavy', 10, 0, SK.lo), name: '綱編みのよろい', price: 103200, bonus: { hp: 84, str: 8 }, resist: { wind: 0.9 }, desc: '太い綱を、船大工の結び方で編んだよろい。一か所切れても、ほどけない。HPと力が少し上がり、風に少し強くなる。' },
   c18bs_gi: { ...A('gi', 10, 0, SK.mid), name: '帆守りの道着', price: 100600, bonus: { agi: 24, str: 9 }, resist: { wind: 0.9 }, desc: '帆の番をする人の仕事着。背中に、ちょうど帆布が一巻き入る。素早さと力が少し上がり、風に少し強くなる。' },
   c18bs_shield: { ...S(10, 0, SK.mid), name: '樽板のたて', price: 98800, bonus: { hp: 44, def: 7 }, resist: { ice: 0.94, dark: 0.94 }, desc: '水樽のふたを、そのまま使ったたて。水がもれないなら、ほかの物も通さない。HPと守りが少し上がり、氷と闇に、ほんの少し強くなる。' },
-  c18bs_helm: { ...H(true, 10, 0, SK.hi), def: 85, name: '霧見のかぶと', price: 99400, bonus: { def: 11, mag: 14 }, resist: { light: 0.9 }, desc: '目の所に、みがいたガラスをはめたかぶと。霧の日でも、足もとだけはよく見える。守りと魔力が少し上がり、光に少し強くなる。' }, // def は 85 まで（items-c16a.js の かぶとと 同じ わけ）
+  c18bs_helm: { ...H(true, 10, 0, SK.hi), def: 85, name: '霧見のかぶと', price: 99400, bonus: { def: 11, mag: 14 }, resist: { light: 0.9 }, desc: '目の所に、みがいたガラスをはめたかぶと。霧の日でも、足元だけはよく見える。守りと魔力が少し上がり、光に少し強くなる。' }, // def は 85 まで（items-c16a.js の かぶとと 同じ わけ）
 };
 
 // 見た目だけ（強さは 無し）・1人 1つ（unique … ゆずる・分解も できない）・売れない（sell 0）

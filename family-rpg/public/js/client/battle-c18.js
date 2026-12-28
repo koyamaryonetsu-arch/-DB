@@ -102,8 +102,8 @@ const KIT = {
       const l = c.last18, w = c.want18 || [], n = (c.jars18 || []).filter((v) => v === 'atk').length;
       const now = l && VOICE[l.v] ? `今のままだと、${l.name}の「${VOICE[l.v].name}」が入る。` : '最後に動いた人の声が、びんに入る。';
       if (c.rest18) return { items: [], info: '三つの声に、聞きほれている。今のうちに、思い切り攻撃しよう！' };
-      if (c.full18) return { items: [], info: n ? '次の番に、びんが開く。攻めの声がはね返る！弱っている人は、防御だ。' : '次の番に、びんが開く。攻めの声は、入っていない。' };
-      if (c.call18) return { items: [], info: `${now}${w.length && w.length < 3 ? `ほしいのは、${voices(w)}の声だ。` : ''}` };
+      if (c.full18) return { items: [], info: n ? '次の番に、びんが開く。攻めの声が跳ね返る！弱っている人は、防御だ。' : '次の番に、びんが開く。攻めの声は、入っていない。' };
+      if (c.call18) return { items: [], info: `${now}${!w.length || w.length > 2 ? '' : w.includes(l?.v) ? 'ちょうど、ほしい声だ。' : `ほしいのは、${voices(w)}の声だ。`}` };
       return { items: [], info: w.length && w.length < 3 ? `あと、${w.map((v) => VOICE[v].name).join('と')}の声がそろえば、響き合う。` : w.length ? '攻め・いやし・守り。ちがう声が三つそろうと、響き合う。' : '同じ声が、重なった。三本たまると、びんが開く。' };
     },
     say: (ev, warn, good) => {

@@ -14,21 +14,21 @@ const SUP = { role: 'sup' };
 export const C18B_ABILITIES = {
   // ── つりかぎ ──
   m18_kg_hook: own('船底さらい', 'ふなぞこさらい', 6, 'enemy', two({ type: 'phys', mult: 1.5 }, { type: 'debuff', stat: 'agi', mult: 0.86, chance: 0.3 }), '{a}が音もなく下りて来て、{t}をさらい上げた！', 'slash_heavy', '下からすくい上げて、放す。1体にダメージ。素早さを下げることがある。'),
-  m18_kg_swing: own('大ぶりの弧', 'おおぶりのこ', 9, 'enemies', { type: 'phys', mult: 0.88 }, '{a}は綱いっぱいに振れて、端から端まで通りぬけた！', 'whirl', '長い綱の先で、大きく弧をえがく。敵みんなにダメージ。'),
+  m18_kg_swing: own('大ぶりの弧', 'おおぶりのこ', 9, 'enemies', { type: 'phys', mult: 0.88 }, '{a}は綱いっぱいに振れて、端から端まで通り抜けた！', 'whirl', '長い綱の先で、大きく弧をえがく。敵みんなにダメージ。'),
   // ── からっぽの上着 ──
   m18_uw_sleeve: own('そでの抱擁', 'そでのほうよう', 7, 'enemy', two({ type: 'magic', base: [226, 250], thr: 99, element: 'dark' }, { type: 'debuff', stat: 'atk', mult: 0.86, chance: 0.3 }), '{a}の長いそでが、{t}をだれかとまちがえて抱きしめた！', 'void', 'からのそでで、強く抱きしめる。1体に闇のダメージ。力を下げることがある。'),
   m18_uw_lining: own('裏地のぬくもり', 'うらじのぬくもり', 9, 'allies', two({ type: 'heal', base: [150, 180], thr: 99 }, { type: 'buff', stat: 'def', mult: 1.14, dur: 26 }), '{a}が前を開いた。裏地に、まだ少し、ぬくもりがある。', 'heal_dance', '残っていたぬくもりで包む。味方みんなのHPを回復し、守りを上げる。', SUP),
   // ── 板ばしり ──
   m18_it_dash: own('一枚渡り', 'いちまいわたり', 6, 'enemy', two({ type: 'phys', mult: 0.8, hits: 2 }, { type: 'debuff', stat: 'def', mult: 0.87, chance: 0.28 }), '{a}は板の上をかけぬけ、返す足で、{t}をもう一度ふんだ！', 'smash', '細い板をかけて、行きと帰りに当たる。1体を2回攻撃。守りを下げることがある。'),
-  m18_it_bridge: own('渡し板', 'わたしいた', 8, 'allies', two({ type: 'buff', stat: 'agi', mult: 1.18, dur: 28 }, { type: 'buff', stat: 'def', mult: 1.14, dur: 28 }), '{a}が、すき間に板をかけた。足もとが、もう揺れない。', 'heal_dance', '次の船まで板を渡す。味方みんなの素早さと守りを上げる。', SUP),
+  m18_it_bridge: own('渡し板', 'わたしいた', 8, 'allies', two({ type: 'buff', stat: 'agi', mult: 1.18, dur: 28 }, { type: 'buff', stat: 'def', mult: 1.14, dur: 28 }), '{a}が、すき間に板をかけた。足元が、もう揺れない。', 'heal_dance', '次の船まで板を渡す。味方みんなの素早さと守りを上げる。', SUP),
   // ── びん詰めの嵐 ──
-  m18_bn_uncork: own('栓抜きの突風', 'せんぬきのとっぷう', 9, 'enemies', two({ type: 'magic', base: [130, 144], thr: 99, element: 'wind' }, { type: 'debuff', stat: 'def', mult: 0.87, chance: 0.28 }), '{a}の栓が飛んだ！小さな嵐が、外へおどり出る！', 'wind_petal', '閉じこめた嵐を、少しだけ出す。敵みんなに風のダメージ。守りを下げることがある。'),
+  m18_bn_uncork: own('栓抜きの突風', 'せんぬきのとっぷう', 9, 'enemies', two({ type: 'magic', base: [130, 144], thr: 99, element: 'wind' }, { type: 'debuff', stat: 'def', mult: 0.87, chance: 0.28 }), '{a}の栓が飛んだ！小さな嵐が、外へ躍り出る！', 'wind_petal', '閉じこめた嵐を、少しだけ出す。敵みんなに風のダメージ。守りを下げることがある。'),
   m18_bn_bolt: own('びんの中の稲光', 'びんのなかのいなびかり', 8, 'enemy', { type: 'magic', base: [262, 288], thr: 99, element: 'bolt' }, '{a}の中で雲が巻き、細い稲光が、{t}へのびた！', 'thunder', 'びんの底にたまった稲光。1体に大きな雷のダメージ。'),
   // ── ガラスのやどかり ──
   m18_yd_pinch: own('みがいたはさみ', 'みがいたはさみ', 6, 'enemy', two({ type: 'phys', mult: 1.54 }, { type: 'debuff', stat: 'atk', mult: 0.87, chance: 0.28 }), '{a}の、よくみがいたはさみが、{t}をぱちんとはさんだ！', 'smash', '毎日みがいているはさみではさむ。1体にダメージ。力を下げることがある。'),
   m18_yd_glint: own('ガラスの宿', 'がらすのやど', 9, 'allies', two({ type: 'buff', stat: 'def', mult: 1.18, dur: 28 }, { type: 'regen', base: [30, 38], thr: 70, dur: 16 }), '{a}が、宿のガラスを光へ向けた。色の付いた影が、みんなをおおう。', 'heal_dance', '色ガラスの宿に、少しの間入れてもらう。味方みんなの守りを上げ、HPを少しずつ回復する。', SUP),
   // ── 宛名なし ──
-  m18_tg_paper: own('紙ふぶきの返送', 'かみふぶきのへんそう', 10, 'enemies', two({ type: 'magic', base: [132, 146], thr: 99, element: 'light' }, { type: 'debuff', stat: 'mag', mult: 0.87, chance: 0.28 }), '{a}の体から、白い手紙が何百通も飛び立った！', 'holy', '行き先の無い手紙が、いっせいに飛ぶ。敵みんなに光のダメージ。魔力を下げることがある。'),
+  m18_tg_paper: own('紙吹雪の返送', 'かみふぶきのへんそう', 10, 'enemies', two({ type: 'magic', base: [132, 146], thr: 99, element: 'light' }, { type: 'debuff', stat: 'mag', mult: 0.87, chance: 0.28 }), '{a}の体から、白い手紙が何百通も飛び立った！', 'holy', '行き先の無い手紙が、いっせいに飛ぶ。敵みんなに光のダメージ。魔力を下げることがある。'),
   m18_tg_stamp: own('消印', 'けしいん', 8, 'allies', two({ type: 'buff', stat: 'atk', mult: 1.14, dur: 28 }, { type: 'buff', stat: 'mag', mult: 1.14, dur: 28 }), '{a}が、みんなの手の甲に、丸い消印を一つずつ押した。', 'heal_dance', '確かに出発した、という印。味方みんなの力と魔力を上げる。', SUP),
 
   // ── 綱切り ──
@@ -45,6 +45,6 @@ export const C18B_ABILITIES = {
   m18k_shard: { name: 'ガラスの波', kana: 'がらすのなみ', ...M, target: 'enemies', effect: { type: 'phys', mult: 0.3 }, cast: '{a}が身を起こすと、びんの山が、波のようにくずれた！', anim: 'quake', desc: 'びんの山がくずれる。全員にダメージ。' },
   [CALL]: me('栓を抜く', 'せんをぬく', 'c18kCall', 'びんを一本、開けて待つ。次の番に、最後に聞いた声が入る。'),
   [SING]: { name: '集めた声', kana: 'あつめたこえ', ...M, target: 'enemies', effect: { type: 'magic', base: [250, 274], thr: 99, element: 'dark' }, cast: '{a}が歌った。何百人もの声が、少しずつ、ずれて重なる。', anim: 'void', desc: '山に積もった声が、重なって響く。全員に闇のダメージ。歌の終わりに、最後に聞いた声をびんに入れる。' },
-  [OPEN]: me('びんを開ける', 'びんをあける', 'c18kOpen', '三本のびんを、一度に開ける。攻めの声は全員にはね返り、いやしの声は、声集めの傷をふさぐ。'),
+  [OPEN]: me('びんを開ける', 'びんをあける', 'c18kOpen', '三本のびんを、一度に開ける。攻めの声は全員に跳ね返り、いやしの声は、声集めの傷をふさぐ。'),
   [CRACK]: me('聞きほれる', 'ききほれる', 'c18kCrack', '響き合った声に、聞きほれている。動かない。'),
 };
