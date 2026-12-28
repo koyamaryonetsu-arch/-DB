@@ -4,6 +4,7 @@ import { SideGame } from './famact.js';
 import { RaceGame } from './race.js';
 import { TennisGame } from './tennis.js';
 import { useLand } from '../shared/land-names.js'; // 第150回: 家族が つけた 名前
+import { onSail18 } from './c18c-play.js';
 import { closeNameLand } from './ui/name-land.js';
 import { onTogether, closeTogether } from './ui/together.js'; // 第159回
 import { clearTitle17 } from './ui/title17.js';
@@ -577,6 +578,7 @@ export class Game {
       case 'tn':
         this.tennis.onMsg(m);
         break;
+      case 'sail18': onSail18(this, m); break; // 第6部 第3幕: 帆の 上で はずむ・下りる
       case 'setPos':
         this.applyPos(m.map, m.x, m.y, m.dir, m.seq, m.fly);
         if (this.hud?.obj) this.hud.obj.hidden = isFdMap(m.map); // 家族ダンジョン

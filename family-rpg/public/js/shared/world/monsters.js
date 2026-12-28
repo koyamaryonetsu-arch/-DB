@@ -122,7 +122,7 @@ export function spawnSymbols(world, ms, dt, playersOnMap) {
     for (const s of ms.symbols.values()) if (s.wx && !s.busy && wxAt(world, ms, s.hx, s.hy) !== s.wx) { ms.symbols.delete(s.id); break; }
   }
   const counts = {};
-  for (const s of ms.symbols.values()) if (!s.sl18 && !s.ym) counts[key(s.zone, s.tod)] = (counts[key(s.zone, s.tod)] || 0) + 1;
+  for (const s of ms.symbols.values()) if (!s.sl18 && !s.ym && !s.own) counts[key(s.zone, s.tod)] = (counts[key(s.zone, s.tod)] || 0) + 1;
   const near = (x, y, r) => playersOnMap.some((p) => Math.hypot(p.x - x, p.y - y) < r);
   // たりない ちいきの うち、いちばん 少ない ところから（夜が 来た すぐ あとは 3びきずつ）
   const pools = [];
@@ -183,7 +183,7 @@ function rebalance(world, ms, zc, near) {
     const loads = cellLoad(ms, zone, cells, tod).sort((a, b) => a.load - b.load);
     const low = loads[0], high = loads[loads.length - 1];
     if (high.n < 2 || high.load < low.load * 2 + 0.01 || high.n - low.n < 2) continue;
-    const mover = [...ms.symbols.values()].find((s) => s.zone === zone && (s.tod || null) === tod && !s.busy && !s.qv && !s.sl18 && !s.ym && s.state === 'wander' && cellKeyOf(s.hx, s.hy) === high.c.key && !near(s.x, s.y, 16));
+    const mover = [...ms.symbols.values()].find((s) => s.zone === zone && (s.tod || null) === tod && !s.busy && !s.qv && !s.sl18 && !s.ym && !s.own && s.state === 'wander' && cellKeyOf(s.hx, s.hy) === high.c.key && !near(s.x, s.y, 16));
     if (!mover) continue;
     for (let tries = 0; tries < 6; tries++) {
       const [x, y] = world.rng.pick(low.c.tiles);
@@ -220,7 +220,7 @@ export function moveSymbols(world, ms, dt, players) {
   const map = MAPS[ms.id];
   const sec = dt / 1000;
   for (const s of ms.symbols.values()) {
-    if (s.busy || s.slp) continue; // slp … 眠って いる（第6部。world/c18b-play.js）
+    if (s.busy || s.slp || s.own) continue; // slp … 眠って いる（第6部。world/c18b-play.js）・own … しかけが 歩かせる（夜の 屋根番。world/c18c-watch.js）
     // 第90回 A班: くらやみ虫の いる マスが 光ったら、光に おどろいて 消える（world/c9a-steps.js）
     if (map.symBlock?.(world, s, s.x, s.y)) { ms.symbols.delete(s.id); continue; }
     if (s.stun > 0) {
