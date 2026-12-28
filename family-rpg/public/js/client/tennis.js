@@ -109,7 +109,7 @@ export class TennisGame {
       case 'H': if (B) { B.hearts = e[1]; if (e[2] < 0) { this.shake = now; this.fx({ k: 'heart', x: 0, y: -6 }); } else this.say('ハート回復！', 'good'); this.hud.beat = now; } break;
       case 'D': if (B) { B.diz = e[1]; G.balls = []; B.wind = B.sc = null; if (e[1]) { B.step = 1; G.env = null; } if (e[1]) { this.say('ボスが目を回した！', 'gold', '今のうちに全員で打ちこむ'); this.fx({ k: 'chance', x: 0, y: 4 }); this.snd('chance'); } else this.say('ボスが立ち直った', '', 'ここから速くなる'); } break;
       case 'E': G.env = e[1]; if (!B) this.say({ ice: '床がこおる！', wind: '風が来る！', half: 'コートがせまくなる！' }[e[1].k], ''); this.snd('warn'); break;
-      case '$': if (o) { this.fx({ k: 'gold', x: o.x, y: o.y, z: 1.6 }); this.snd('gold'); if (!e[2] && o === s.my) this.hud.judge('ゲージが大きくたまった！', 'just'); else if (e[2]) this.hud.judge('金の球を返した！', 'just'); } break;
+      case '$': if (o) { this.fx({ k: 'gold', x: o.x, y: o.y, z: 1.6 }); this.snd('gold'); if (!e[2] && o === s.my) this.hud.judge('ゲージが増えた！', 'just'); else if (e[2]) this.hud.judge('金の球を返した！', 'just'); } break;
       case 'g': if (o) { this.fx({ k: 'save', x: o.x, y: o.y, z: 1 }); if (o === s.my) { this.hud.judge('弱い返しを防いだ！', 'good'); this.snd('block'); } } break;
       case 'w': G.wall[e[1]] = e[2]; break;
       case 'c': if (o) { this.hud.stamp(o, CHEERS[e[2]]); this.snd('cheer', 0.5); } break;

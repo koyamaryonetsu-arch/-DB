@@ -35,6 +35,7 @@ test('扉: 1つ目の ★1で 開く。旗を 閉じると「？？？」。4つ
   const o = await lobby(6, 2); markClear(o.bots[0].s.char, chase, 1); const run = await enter(o.world, o.bots, 15.2); assert.deepEqual([run.game, run.st.ph, run.st.host], ['tennis', 'menu', 0]);
 });
 test('古い 画面の 人は 入れない（広間までは 今までどおり）', async () => {
+  { const { bots } = await crew(7, 1), s = bots[0].s; for (const [v, ok] of [[1, false], [undefined, false], [2, true]]) { bots[0].send({ t: 'hello', pw: 'test', ...(v ? { tennis: v } : {}) }); assert.equal(s.conn.fdTennis, ok, `作り直す 前の 画面（1）は 読みこみ直しの 案内 ${v}`); } }
   const old = { web: true, maps: 99, fd: true, fdSide: true, fdRace: true }; for (const id of TENNIS_MAPS) { assert.ok(MAPS[id].famOnly); assert.ok(screenOld({ conn: old }, id)); assert.ok(!screenOld({ conn: { ...old, fdTennis: true } }, id)); } assert.ok(!screenOld({ conn: old }, FD_LOBBY) && !screenOld({ conn: old }, 'famdun_race'));
   const { world, bots } = await crew(5, 2); Object.assign(bots[1].s.conn, old, { fdTennis: false }); const at = [bots[1].s.map, bots[1].s.x, bots[1].s.y], run = startFdRun(world, bots.map((b) => b.s), 'tennis', 1); assert.deepEqual([bots[1].s.map, bots[1].s.x, bots[1].s.y], at); assert.deepEqual([...run.ids], [bots[0].s.charId]);
 });
