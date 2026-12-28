@@ -1,4 +1,4 @@
-// 第6部 第1章 第1幕を 幕を 開けた 形で 通す（node --import ./test/c18a-open-hook.mjs test/c18a-play.mjs [one|two|cuts|cut|lose|stay|free|gust|side|after|old|miss]。test/c18a-a.test.js から べつの node で）
+// 第6部 第1章 第1幕を 幕を 開けた 形で 通す（node --import ./test/c18a-open-hook.mjs test/c18a-play.mjs [one|two|cuts|cut|lose|stay|free|gust|side|after|old|night|miss]。test/c18a-a.test.js から べつの node で）
 import assert from 'node:assert/strict';
 import { player15 } from './c15a-play.js';
 import { place, stepOn, talkTo, examine, fixedWorld } from './c9a-play.js';
@@ -24,6 +24,8 @@ import { windAt } from '../public/js/shared/c18a-wind.js';
 import { GUST_TEXT } from '../public/js/shared/world/wind18.js';
 import { objective18a } from '../public/js/shared/data/c18a-objective.js';
 import { runScript } from '../public/js/shared/world/scripts.js';
+import { condOk } from '../public/js/shared/maps/index.js';
+import { DAY_MS, dayFrac } from '../public/js/shared/world/clock.js';
 import { LATER } from '../public/js/shared/data/owner-sees.js';
 import { laterSteps, lateFlag } from '../public/js/shared/world/owner-sees.js';
 
@@ -154,6 +156,18 @@ async function main(mode) {
       const w2 = fixedWorld(18181), a = await person(w2, 'ソラ', upto(f)), c = await person(w2, 'ママ'); await joinParty(w2, a, c); older(c); answers(a, YES); await place(c, map, x, y + 1, 'up', { bots: [a] }); await place(a, map, x, y, 'up', { bots: [c] }); const k = c.msgs.length; runScript(w2, a.s, id); assert.ok(await quiet(w2, [a, c])); assert.ok(newOp(a, 0)); assert.ok(!newOp(c, k), `${f} ${id} 家族`); assert.ok(!c.s.busy);
     }
     print({ old: 1 });
+  }
+  if (mode === 'night') {
+    // 桟橋の 旗の 番: 昼は 子ども・夜は 母（家族 みんな 同じ）。夜でも 子どもの 話が 進む・朝に なる 瞬間に 話しても 止まらない
+    const w = fixedWorld(18185), a = await person(w, 'ソラ', NEXT.map(([f]) => f)), b = await person(w, 'ママ'), l = [a, b], c = a.s.char; await joinParty(w, a, b); b.s.char.timeShift = DAY_MS / 3; const HATA = ['c18a_hata', 'c18a_haha', 'c18a_hata_n'], at = (frac) => { c.timeShift = (((frac * DAY_MS - w.now()) % DAY_MS) + DAY_MS) % DAY_MS; assert.ok(Math.abs(dayFrac(w.now(), c.timeShift) - frac) < 0.001); };
+    const here = (q) => HATA.filter((id) => condOk(MAPS.sea.npcById[id].show, w.hasFlagFn(q.s))), both = (want, how) => { for (const q of l) assert.deepEqual(here(q), want, `${how} ${q.name}`); }, talk = async (q, id) => { const n = q.msgs.length; q.send({ t: 'interact', kind: 'npc', id }); assert.ok(await quiet(w, l), id); return steps(q, n).filter((e) => e[0] === 'say').map((e) => e[2]).join('/'); };
+    for (const [q, o] of [[a, b], [b, a]]) await place(q, 'sea', q === a ? 22 : 23, 44, 'down', { bots: [o] });
+    for (const f of [0.02, 0.3, 0.65, 0.96]) { at(f); both(['c18a_hata'], `昼 ${f}`); } at(0.8); both(['c18a_haha'], '夜');
+    for (const re of [/昼は、あの子/, /振り方は/, /暗い海にも/, /暗い海にも/]) assert.match(await talk(a, 'c18a_haha'), re); assert.match(await talk(b, 'c18a_haha'), /昼は、あの子/); assert.equal(await talk(a, 'c18a_hata'), '', '夜は いない');
+    c.flags[K.blue] = true; both(['c18a_haha', 'c18a_hata_n'], '見た 後の 夜'); assert.match(await talk(a, 'c18a_hata_n'), /四人乗りだ/); assert.ok(c.flags[K.told]); both(['c18a_haha'], '話した 後');
+    // 朝に なる 瞬間: 場面の とちゅうで 朝に なっても 終わりまで・消えた 人に 話しても 何も 起きない だけ
+    delete c.flags[K.told]; at(0.9499); a.send({ t: 'interact', kind: 'npc', id: 'c18a_hata_n' }); assert.ok(a.s.busy); at(0.951); both(['c18a_hata'], '朝'); assert.ok(await quiet(w, l)); assert.ok(c.flags[K.told] && !a.s.busy && !b.s.busy); assert.equal(await talk(a, 'c18a_haha'), ''); assert.ok(!a.s.busy); assert.match(await talk(a, 'c18a_hata'), /おれの番/);
+    print({ night: 1 });
   }
   if (mode === 'miss') {
     // リーダーが 見ないで 進まない: 出発は リーダーが 来てから。見ないで 終わった 場面は、後で 話だけ 見られる

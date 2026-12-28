@@ -34,8 +34,12 @@ export function attachPeople18(maps) {
   // 港: 桟橋で 待つ 人（通り道を ふさがない）
   if (sea) {
     trig(sea, 'c18a_port_event', { x: 9, y: 34, w: 30, h: 5 }, after(A.bird, K.pier)); trig(sea, 'c18a_port_event', { x: 27, y: 44, w: 10, h: 2 }, after(A.bird, K.pier));
-    const on = after(A.bird), wait = [['bento', '包みを二つ持った人', 24, 45, 'woman'], ['kasa', 'かさを持った人', 26, 45, 'girl'], ['hata', '旗を持った子', 22, 45, 'c18b_ko']];
+    const on = after(A.bird), wait = [['bento', '包みを二つ持った人', 24, 45, 'woman'], ['kasa', 'かさを持った人', 26, 45, 'girl']];
     for (const [k, name, x, y, art] of wait) add('sea', N(`c18a_${k}`, name, { x, y }, art, `c18a_${k}`, { solid: false, show: on }));
+    // 旗の 番: 昼は 子ども・夜は 母（'@night' ＝ パーティーの 時計）。青い 帆の 船を 見た 後、まだ 話して いない 間は、夜も 子どもが となりに いる（話が 止まらない ように）。第2幕は この id で かくす
+    const flagAt = { x: 22, y: 45 }, watch = (id, name, p, art, show, script = id) => add('sea', N(id, name, p, art, script, { solid: false, show }));
+    watch('c18a_hata', '旗を持った子', flagAt, 'c18b_ko', { all: [A.bird], not: ['@night'] }); watch('c18a_haha', '旗を持った子の母', flagAt, 'c18b_haha', { all: [A.bird, '@night'] });
+    watch('c18a_hata_n', '旗を持った子', { x: 21, y: 45 }, 'c18b_ko_nashi', { all: [A.bird, K.blue, '@night'], not: [K.told] }, 'c18a_hata');
     thing('sea', 'c18a_post', 'カモメの止まり木', { x: 19, y: 45 }, 'c18x_post', 'c18a_x_post', on); thing('sea', 'c18a_board', '船着き場の板', { x: 27, y: 44 }, 'c18x_board', 'c18a_x_board', on); thing('sea', 'c18a_cups', '茶わん', { x: 25, y: 44 }, 'c18x_cups', 'c18a_x_cups', on); thing('sea', 'c18a_fish', '魚のかご', { x: 13, y: 45 }, 'c18x_fish', 'c18a_x_fish', on);
   }
   // ───── 吹きだまりの浜 ─────（ドアの すき間の 明かり・持ち主の いる ぼうし・風見の 絵は 土地の 係の 部品 wdlit・whq・wvane）
