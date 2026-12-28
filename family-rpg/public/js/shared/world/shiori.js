@@ -66,6 +66,7 @@ import { C17A, C17A_ACT_TITLE, PART5_C17A_OPEN } from '../maps/c17a-flags.js';
 import { C17B, C17B_ACT_TITLE, PART5_C17B_OPEN } from '../maps/c17b-flags.js';
 import { C17C, C17C_ACT_TITLE, PART5_C17C_OPEN } from '../maps/c17c-flags.js';
 import { C17D, C17D_ACT_TITLE, PART5_C17D_OPEN } from '../maps/c17d-flags.js';
+import { C18A, C18A_ACT_TITLE, C18_CHAPTER_TITLE, PART6_C18A_OPEN } from '../maps/c18a-flags.js'; // 第6部
 import { C17D_OBJ } from '../data/c17d-objective.js';
 
 const flagFn = (c) => (k) => !!c?.flags?.[k];
@@ -215,15 +216,21 @@ export const CHAPTERS = [
       ...(PART5_C17D_OPEN ? [{ n: 4, start: C17D.start, title: C17D_ACT_TITLE, seen: C17D.start, clear: C17D.clear, chapterClear: true }] : []),
     ],
   }] : []),
+  ...(PART6_C18A_OPEN ? [{
+    // 第6部 第1章（中の 番号は 18）。章・幕の 名前は、題の 札（場面 10）を 見てから
+    n: 18, part: 6, start: C18A.start, clear: null, title: C18_CHAPTER_TITLE, titleSeen: C18A.act1,
+    acts: [{ n: 1, start: C18A.start, title: C18A_ACT_TITLE, seen: C18A.act1, clear: C18A.act1 }],
+  }] : []),
 ];
-const PART_NAMES = { 1: '第1部', 2: '第2部', 3: '第3部', 4: '第4部', 5: '第5部' };
+const PART_NAMES = { 1: '第1部', 2: '第2部', 3: '第3部', 4: '第4部', 5: '第5部', 6: '第6部' };
 // 部の はじめの 章の 中の 番号（第3部から 部の 中の 番号で 出す。第1・2部は 通しの 番号「第8章」の まま）
 //   第120回 Z班: 第4部（c12〜。第1章 ＝ 12・第2章 ＝ 13・第3章 ＝ 14）
-//   第150回: 第5部（c15〜）
-const PART_FIRST_CHAPTER = { 3: 9, 4: 12, 5: 15 };
+//   第150回: 第5部（c15〜）・第173回: 第6部（c18〜）
+const PART_FIRST_CHAPTER = { 3: 9, 4: 12, 5: 15, 6: 18 };
 export function partOfChapter(n) {
   const p = CHAPTERS.find((C) => C.n === n)?.part;
   if (p) return p;
+  if (n >= PART_FIRST_CHAPTER[6]) return 6;
   if (n >= PART_FIRST_CHAPTER[5]) return 5;
   if (n >= PART_FIRST_CHAPTER[4]) return 4;
   return n >= PART_FIRST_CHAPTER[3] ? 3 : 0;
