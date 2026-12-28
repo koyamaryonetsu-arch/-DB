@@ -12,7 +12,7 @@ const PART2_PREFIX = ['overworld_past', 'toki_shrine', 'toki_ruin', 'hoshimichi'
 PART2_PREFIX.push('c8r_');
 
 export function isPart2Map(mapId, map = null) {
-  if (isPart3Map(mapId, map) || isPart4Map(mapId, map) || isPart5Map(mapId, map)) return false;
+  if (isPart3Map(mapId, map) || isPart4Map(mapId, map) || isPart5Map(mapId, map) || isPart6Map(mapId, map)) return false;
   if (map && typeof map.past === 'boolean') return true;
   const id = String(mapId || map?.id || '');
   return PART2_PREFIX.some((p) => id.startsWith(p));
@@ -50,6 +50,14 @@ export function isPart5Map(mapId, map = null) {
   return PART5_PREFIX.some((p) => id.startsWith(p));
 }
 export const PART5_BATTLE = 'battle5';
+// 第6部（中の 名前は c18〜c20。地図の しるしは c18: true）の 場所と ふつうの 戦いの 曲（audio-c18a.js）
+export const PART6_PREFIX = ['c18', 'c19', 'c20'];
+export function isPart6Map(mapId, map = null) {
+  if (map?.c18) return true;
+  const id = String(mapId || map?.id || '');
+  return PART6_PREFIX.some((p) => id.startsWith(p));
+}
+export const PART6_BATTLE = 'battle6';
 
 // 強敵（ボスでは ない）: 宝の地図の 洞窟（tm_）・ひみつのダンジョン（sd_）・モンスター闘技場・
 //   物語の きまった 戦い（闘技場の 試合・たのまれごとの 戦い・待ちぶせ など。サーバーの story）・ボスの しるしの ある 魔物が まざった 戦い
@@ -73,6 +81,7 @@ export function battleBgm({ snapBgm = null, boss = false, story = false, mapId =
   // 第4部（第120回 Z班。曲が できるまでは battle。第3部の battle3 には しない）
   if (isPart4Map(mapId, map)) return has(PART4_BATTLE) ? PART4_BATTLE : 'battle';
   if (isPart5Map(mapId, map)) return has(PART5_BATTLE) ? PART5_BATTLE : 'battle';
+  if (isPart6Map(mapId, map)) return has(PART6_BATTLE) ? PART6_BATTLE : 'battle';
   // 第3部（曲が できるまでは battle。第2部の battle2 には しない）
   if (isPart3Map(mapId, map)) return has(PART3_BATTLE) ? PART3_BATTLE : 'battle';
   if (isPart2Map(mapId, map) && has('battle2')) return 'battle2';
@@ -481,6 +490,16 @@ export function lord17Phase(enemies = [], track = '') {
   }
   return null;
 }
+// 第6部 第1章 第1幕の 主（HP の だんは 使わない。戦いの pub だけを 見る。shared/battle-c18a.js）
+//   中ボス（c18_mid。c18Kind 'ikari'）: mode18 'stand' 0・'down' 1（下ろして いる）・'lift' 2（引き上げる ＝ 攻めどき）
+//   ボス（c18_boss。c18Kind 'nomi'）: pos18（人ごとの 所。0 遠い・1 近い・2 口の 前・3 口の 中）の いちばん 近い 人 → だん 0〜2 ／ 終わった down18 3
+export function lord18Phase(enemies = [], track = '') {
+  const e = (enemies || []).find((x) => x && x.side !== 'ally' && x.c18Kind);
+  if (!e) return null;
+  if (track === 'c18_mid') return e.mode18 === 'lift' ? 2 : e.mode18 === 'down' ? 1 : 0;
+  if (track === 'c18_boss') return swarmFlag(e.down18) ? 3 : Math.min(2, Math.max(0, ...Object.values(e.pos18 || {}).map((n) => Math.floor(Number(n)) || 0)));
+  return null;
+}
 export function swarmPhase(phase, on) {
   const n = Math.max(0, Math.min(3, Math.floor(Number(phase) || 0)));
   return on ? SWARM_PHASE + n : Math.max(0, Math.floor(Number(phase) || 0));
@@ -700,6 +719,18 @@ export function end17State(qs = null) {
   const p = Math.max(0, Math.min(1, Number(qs.names17) || 0));
   return { phase, intensity: phase === 1 ? END17_STEPS[Math.min(END17_STEPS.length - 1, Math.floor(p * END17_STEPS.length))] : 1 };
 }
+// 第6部 第1章 第1幕: 重なった 山の 曲（c18_wreck）は、上の 階ほど 楽器が ふえる（c18a_wreck_1〜4 → 0.4・0.6・0.8・1。ほかの 所は 1）
+export const WRECK6_TRACK = 'c18_wreck';
+export function wreckIntensity(mapId) {
+  const m = /^c18a_wreck_(\d+)/.exec(String(mapId || ''));
+  return m ? [0.4, 0.6, 0.8, 1][Math.max(0, Math.min(3, Number(m[1]) - 1))] : 1;
+}
+// 風の 音: 重なった 山と その 上だけ（下の 浜は、わざと 風が ない）。いちばん 上は、c18_birds が 鳴って いる 間と 主の あと（c18a_eater）は 風も 止まる ＝ はじめの 7秒が 本当の 無音に なる
+export function wind18(mapId, hasFlag = () => false, music = null) {
+  const id = String(mapId || '');
+  if (music === 'c18_birds') return false;
+  return /^c18a_wreck_\d/.test(id) || (id === 'c18a_top' && !hasFlag('c18a_eater'));
+}
 export const steamCaveIntensity = (mapId) => (mapId === 'c16a_cave_2' ? 1 : 0.6);
 
 // 第4部 第3章 第4幕 F班: 谷の いちばん 下の 曲（c14d_deep）。1階（c14d_deep_1）0 暗い 形 ／ 2階 1 明るい 形。ほかの 所では 送らない（台本の ['bgm', id, { phase }] の まま）
@@ -848,7 +879,7 @@ export class SceneAudio {
     const foes = list.filter((c) => c.side === 'enemy');
     // 第4幕 F班: ほしがりの影が うばった しるしの 数（stolenSeals）が 出て いる 間は HP の だん ＋ うばった 数
     const seals = sealsOf(foes);
-    const sent = seals !== null ? sealPhase(this.phase, seals) : shellPhase(this.phase, foes) ?? dosunPhase(this.phase, foes) ?? crewPhase(this.phase, foes) ?? kingPhase(foes, this.audio.music?.id) ?? nobosePhase(foes, this.audio.music?.id) ?? lord16Phase(foes, this.audio.music?.id) ?? lord17Phase(foes, this.audio.music?.id) ?? sharePhase(swarmPhase(this.phase, swarmOn(foes) || whirlOn(foes) || plateOn(foes) || hoshiWeakOn(foes)), foes);
+    const sent = seals !== null ? sealPhase(this.phase, seals) : shellPhase(this.phase, foes) ?? dosunPhase(this.phase, foes) ?? crewPhase(this.phase, foes) ?? kingPhase(foes, this.audio.music?.id) ?? nobosePhase(foes, this.audio.music?.id) ?? lord16Phase(foes, this.audio.music?.id) ?? lord17Phase(foes, this.audio.music?.id) ?? lord18Phase(foes, this.audio.music?.id) ?? sharePhase(swarmPhase(this.phase, swarmOn(foes) || whirlOn(foes) || plateOn(foes) || hoshiWeakOn(foes)), foes);
     if (boss) this.send('phase', sent, (v) => this.audio.setPhase(v));
     // 第4部 第3章 第3幕 F班: ほしがり戦は その 国の 楽器（と、ほかの 組が おわった 国の 楽器）
     if (C14C_TAG_TRACKS.includes(this.audio.music?.id)) this.sendTags(landTags(landOfFoes(foes), hasFlag));
@@ -891,6 +922,7 @@ export class SceneAudio {
     else if (id === STEAMCAVE5_TRACK && Number.isFinite(st.steamCaveIntensity)) this.send('intensity', st.steamCaveIntensity, (v) => this.audio.setIntensity(v));
     else if (LAND16_TRACKS.includes(id) && Number.isFinite(st.land16Intensity?.[id])) this.send('intensity', st.land16Intensity[id], (v) => this.audio.setIntensity(v));
     else if (LAND17_TRACKS.includes(id) && Number.isFinite(st.land17Intensity?.[id])) this.send('intensity', st.land17Intensity[id], (v) => this.audio.setIntensity(v));
+    else if (id === WRECK6_TRACK && Number.isFinite(st.wreckIntensity)) this.send('intensity', st.wreckIntensity, (v) => this.audio.setIntensity(v));
     if (id === CREW5_TRACK) this.send('phase', CREW5_FIELD, (v) => this.audio.setPhase(v));
     if (id === RUN5_TRACK && Number.isFinite(st.runPhase)) this.send('phase', st.runPhase, (v) => this.audio.setPhase(v));
     if (id === BACK5_TRACK && st.backPhase !== null && st.backPhase !== undefined) this.send('phase', st.backPhase, (v) => this.audio.setPhase(v));
@@ -919,7 +951,8 @@ export class SceneAudio {
     else if (id === C11B_TOWER_TRACK && st.sidePhase !== null && st.sidePhase !== undefined) this.send('phase', st.sidePhase, (v) => this.audio.setPhase(v));
     this.send('tod', st.tod, (v) => this.audio.setTimeOfDay(v));
     // まわりの音は その 場所の 曲が 鳴って いる 間だけ（イベントの 曲・ジングルの 間は 止める）
-    this.setAmbience(id && id === st.areaTrack ? st.ambience : null);
+    // 第6部: 曲の ない 場面でも、風だけは 鳴らす（wind18 の 所）
+    this.setAmbience((id && id === st.areaTrack) || (!id && st.wind18) ? st.ambience : null);
   }
 
   // game から 今の 場所の ようすを 読む（Field と SkyClient を つかう）
@@ -932,6 +965,7 @@ export class SceneAudio {
     const areaTrack = f.areaBgm();
     const sky = game.sky;
     const night = f.nightOverride !== null && f.nightOverride !== undefined ? !!f.nightOverride : !map.ride15 && !!sky?.isNight?.(); // ride15 … いつも 朝の 地図
+    const blow = wind18(mapId, hasFlag, this.audio.music?.id);
     let hasNightTrack = false;
     if (map.bgmAt) {
       try { hasNightTrack = map.bgmAt(x, y, true, hasFlag) !== map.bgmAt(x, y, false, hasFlag); } catch { /* */ }
@@ -948,6 +982,7 @@ export class SceneAudio {
     else if (areaTrack === STEAMCAVE5_TRACK) intensity = steamCaveIntensity(mapId);
     else if (LAND16_TRACKS.includes(areaTrack)) intensity = land16Intensity(mapId, hasFlag)[areaTrack];
     else if (LAND17_TRACKS.includes(areaTrack)) intensity = land17Intensity(mapId, hasFlag)[areaTrack];
+    else if (areaTrack === WRECK6_TRACK) intensity = wreckIntensity(mapId);
     else if (areaTrack === C9B_UNDER_TRACK) intensity = pillarIntensity(pillarStageOf(game, hasFlag));
     else if (areaTrack === C10R_RUN_TRACK) intensity = lavaIntensity(lavaStageOf(game));
     else if (areaTrack === C10B_WHITE_TRACK) intensity = alertIntensity(alertStageOf(game));
@@ -1027,10 +1062,12 @@ export class SceneAudio {
       steamCaveIntensity: steamCaveIntensity(mapId),
       land16Intensity: land16Intensity(mapId, hasFlag),
       land17Intensity: land17Intensity(mapId, hasFlag),
+      wreckIntensity: wreckIntensity(mapId),
       name17: name17State(f.actors?.has?.('song17') ? { song17: 1 } : f.qs, hasFlag),
       end17: end17State(end17Of(f)),
       tod: timeOfDayFor({ kind: map.kind, indoor, night, hasNightTrack }),
-      ambience: ambienceFor({ mapId, map, area, weather }),
+      ambience: ambienceFor({ mapId, map, area, weather }) ?? (blow ? 'wind' : null),
+      wind18: blow,
     };
   }
 
