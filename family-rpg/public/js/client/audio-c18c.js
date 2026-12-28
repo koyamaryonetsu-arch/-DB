@@ -56,9 +56,9 @@ const c18cTown = {
   parts: [
     { i: 'marimba', v: 0.15, role: 'lead', minIntensity: 0, pan: 0.08 },
     { i: 'cello', v: 0.11, role: 'harmony', minIntensity: 0, pan: -0.15 },
-    { i: 'marimba', v: 0.06, role: 'harmony', minIntensity: 0, pan: 0.32 },
+    { i: 'marimba', v: 0.085, role: 'harmony', minIntensity: 0, pan: 0.32 },
     { i: 'pizz', v: 0.13, role: 'bass', minIntensity: 0, pan: 0 },
-    { i: 'strings', v: 0.03, role: 'harmony', minIntensity: 0, pan: -0.32 },
+    { i: 'strings', v: 0.05, role: 'harmony', minIntensity: 0, pan: -0.32 },
   ],
   sections: {
     A: townSec(TW.A, TOWN_WOOD.A, null, 0),
@@ -100,7 +100,7 @@ const c18cTowa = {
     { i: 'cello', v: 0.12, role: 'harmony', minIntensity: 0, pan: -0.15 },
     { i: 'pizz', v: 0.11, role: 'harmony', minIntensity: 0, pan: 0.2 },
     { i: 'cello', v: 0.06, role: 'bass', minIntensity: 0, pan: 0 },
-    { i: 'strings', v: 0.028, role: 'harmony', minIntensity: 0, pan: -0.32 },
+    { i: 'strings', v: 0.045, role: 'harmony', minIntensity: 0, pan: -0.32 },
     { i: 'piano', v: 0.045, role: 'harmony', minIntensity: 0, pan: 0.1 }, // だん 3 だけ（level は 楽器の 数で、音の 大きさは かわらない）
   ],
   sections: {
@@ -169,7 +169,7 @@ const c18cWindow = {
   bpm: 54, bar: 16, reverb: 0.5, fill: 0, night: {},
   parts: [
     { i: 'piano', v: 0.19, role: 'lead', minIntensity: 0, pan: 0.08, send: 1.3 },
-    { i: 'piano', v: 0.11, role: 'bass', minIntensity: 0, pan: -0.08 },
+    { i: 'piano', v: 0.13, role: 'bass', minIntensity: 0, pan: -0.08 },
   ],
   sections: {
     A: [bars(WINDOW_A), bassLine(WD.A, THREE, { lo: 40, ...S })],
@@ -208,9 +208,9 @@ const c18cSail = {
     { i: 'piano', v: 0.15, role: 'harmony', minIntensity: 0, pan: 0.15, send: 1.3 },
     { i: 'pizz', v: 0.13, role: 'bass', minIntensity: 0, pan: 0 },
     { i: 'strings', v: 0.075, role: 'harmony', minIntensity: 0, pan: 0.3, tag: 'haru' },
-    { drums: true, v: 0.5, minIntensity: 0, tag: 'haru' },
-    { i: 'cello', v: 0.12, role: 'harmony', minIntensity: 0, pan: -0.25, tag: 'yurumu' },
-    { i: 'strings', v: 0.045, role: 'harmony', minIntensity: 0, pan: -0.35, tag: 'yurumu' },
+    { drums: true, v: 1.3, minIntensity: 0, tag: 'haru' },
+    { i: 'cello', v: 0.1, role: 'harmony', minIntensity: 0, pan: -0.25, tag: 'yurumu' },
+    { i: 'strings', v: 0.07, role: 'harmony', minIntensity: 0, pan: -0.35, tag: 'yurumu' },
   ],
   sections: { A: sailSec(SL.A, SAIL_A), B: sailSec(SL.B, SAIL_B), C: sailSec(SL.C, null, SAIL_C) },
   form: ['A', 'B', 'C'],
@@ -250,7 +250,7 @@ const c18cBoss = {
     { i: 'cello', v: 0.14, role: 'harmony', minIntensity: 0, pan: -0.12 },
     { i: 'piano', v: 0.1, role: 'harmony', minIntensity: 0, pan: 0.3 },
     { i: 'strings', v: 0.05, role: 'harmony', minIntensity: 0, pan: -0.35 },
-    { drums: true, v: 0.7, minIntensity: 0 },
+    { drums: true, v: 1.8, minIntensity: 0 },
     { drums: true, v: 0.42, minIntensity: 0 },
   ],
   sections: {
