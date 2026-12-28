@@ -28,5 +28,11 @@ for (const map of Object.values(MAPS)) for (const e of [...(map.npcs || []), ...
 for (const t of Object.values(C18A_OBJ)) { assert.ok(CH18A_OBJECTIVE_TALK[t], t); assert.equal(Object.keys(CH18A_OBJECTIVE_TALK[t]).length, 4, t); for (const q of Object.values(CH18A_OBJECTIVE_TALK[t])) text(t, q); if (t !== C18A_OBJ.act1) assert.ok(CH18A_OBJECTIVE_TARGETS[t], t); }
 for (const q of Object.values(C18A_CHESTS)) assert.ok(q.gold || ITEMS[q.item], q.item); assert.equal(C18A_LINE.at(-1), A.act1);
 if (process.argv[2] === 'dump') for (const t of texts) console.log(t.replace('\n', '／'));
+// 前からの 用事（選ぶ 所・店・場面・まだ もらって いない 品）は、第1幕の ひとことが 付いても のこる
+for (const id of ['c15a_orca', 'c15a_chizu', 'c16a_doko', 'c17d_keeper', 'harbor_master', 'captain_port', 'old_sailor', 'port_kid', 'c5_sorane', 'c5_pipi', 'c12b_keeper', 'c17d_x_feather']) for (let i = 0; i <= C18A_LINE.length; i++) for (const night of [false, true]) {
+  const at = (now) => SCRIPTS[id]({ flag: (q) => (/^c18/.test(q) ? now && C18A_LINE.slice(0, i).includes(q) : q !== 'c15d_missed'), quest: () => 0, c: { quests: {}, flags: {}, items: [] }, night }) || [], was = at(false), now = at(true), key = (q) => JSON.stringify(q) + (q[1] || '');
+  if (now.some((q) => q[0] === 'flag')) continue; // 印の つく 場面は その 場面だけ。つぎに 話せば 前の 用事
+  assert.ok(now.length, id); if (was.length > 1) for (const q of was) if (!['say', 'sfx', 'wait'].includes(q[0])) assert.ok(now.some((z) => key(z) === key(q)), `${id} ${i} 用事が 消えた: ${key(q).slice(0, 120)}`);
+}
 assert.deepEqual([...backs], []);
 console.log(JSON.stringify({ ok: true, says: n, kinds: texts.size, op: [...op] }));

@@ -17,6 +17,8 @@ import { C15B_LINE } from '../public/js/shared/maps/c15b-flags.js';
 import { C15C_LINE, C15C_MAP } from '../public/js/shared/maps/c15c-flags.js';
 import { C15D, C15D_LINE, C15D_MAP } from '../public/js/shared/maps/c15d-flags.js';
 import { C15D_MARK } from '../public/js/shared/maps/c15d-names.js';
+import { PART6_C18A_OPEN, C18A_MAP } from '../public/js/shared/maps/c18a-flags.js';
+import { PART6_C18B_OPEN, C18B_MAP } from '../public/js/shared/maps/c18b-flags.js';
 import { addItem, itemCount } from '../public/js/shared/stats.js';
 import { fieldUsableAbilities } from '../public/js/shared/fieldskills.js';
 
@@ -76,11 +78,13 @@ test('全部の 洞窟・塔・城: リレミトと 糸で その ダンジョ�
   }
   assert.deepEqual(bad, []);
   assert.ok(n > 1400, `${n}回 ためした`);
-  assert.deepEqual([...byScript], ['fq_mine_room'], 'トロッコで 入る 小べや（古い 鉱山の 外へ 出る）だけは 道を たどれない');
+  assert.deepEqual([...byScript], ['fq_mine_room', ...(PART6_C18A_OPEN ? [C18A_MAP.drift] : [])], 'トロッコで 入る 小べや（古い 鉱山の 外へ 出る）と、丘の フウラに 話して 入る 嵐の 内側の 浜（入り直せる ことは c18a-warp.test.js）だけは 道を たどれない');
   // 地下の 世界の ダンジョンは 地下へ・地下そのものは 地上へ
   const want = { c9b_hall: 'c9b_under', c10c_fort3: 'c9b_under', jq_cook_store: 'c9b_under', c9c_p1: 'c9c_river', c9d_grave: 'c9c_river', c10b_blue2: 'c9c_river', c9b_under: 'north', c9c_river: 'north', c10g_2: 'north',
     temple_hall: 'sand_sea', pyramid4: 'south', lab_b9: 'lab_city', lab_city: 'sand_sea', c10c_isles3: 'kumoi', c11b_towerb3: 'c11b_front', c11d_throne: 'c11b_back', c12c_dam_b5: 'c12c_field', c14b_house_2: 'c14b_stalk_2', c14b_stalk_2: 'c14b_foot',
-    c15a_cave_3: 'c15a_beach', c7_temple_5f_now: 'c7_field', c8r_moon_2: 'overworld', hoshimichi_5f_past: 'overworld_past', hoshimichi_5f: 'overworld', mine3: 'north' };
+    c15a_cave_3: 'c15a_beach', c7_temple_5f_now: 'c7_field', c8r_moon_2: 'overworld', hoshimichi_5f_past: 'overworld_past', hoshimichi_5f: 'overworld', mine3: 'north',
+    ...(PART6_C18A_OPEN ? { c18a_drift: 'c16a_valley', c18a_wreck_1: 'c18a_drift', c18a_wreck_2: 'c18a_drift', c18a_wreck_3: 'c18a_drift', c18a_wreck_4: 'c18a_drift', c18a_top: 'c18a_drift' } : {}),
+    ...(PART6_C18B_OPEN ? Object.fromEntries(Object.values(C18B_MAP).map((id) => [id, 'c18a_drift'])) : {}) }; // 第2幕の 8つも 浜の 船の 口の 前へ（もう1度 歩いて 入れる）
   for (const [id, to] of Object.entries(want)) assert.equal(outside[id], to, `${id} → ${to}`);
 });
 

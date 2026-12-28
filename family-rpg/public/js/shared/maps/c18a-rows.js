@@ -19,7 +19,7 @@ export const DRIFT_POS18A = {
   letters: [{ x: 24, y: 37 }, { x: 34, y: 38 }, { x: 21, y: 31 }, { x: 37, y: 30 }, { x: 29, y: 28 }], kites: { x: 12, y: 27 }, umbrella: { x: 11, y: 36 }, mast: { x: 27, y: 19 }, bottles: { x: 58, y: 10 },
 };
 // 目を 引く 色: 歩く 画面 1つに 1つか 2つ
-export const DRIFT_COLOR18A = [['wyumb', 24, 49], ['wyumb', 35, 56], ['wyumb', 27, 35], ['wyumb', 42, 17], ['wrkite', 21, 57], ['wrkite', 36, 34], ['wrkite', 29, 13], ['wbhat', 30, 64], ['wbhat', 35, 24], ['wbhat', 14, 32], ['wbhat', 51, 16], ['wglass', 43, 45], ['wglass', 53, 43]];
+export const DRIFT_COLOR18A = [['wyumb', 24, 49], ['wyumb', 35, 56], ['wyumb', 23, 36], ['wyumb', 42, 17], ['wrkite', 21, 57], ['wrkite', 36, 34], ['wrkite', 29, 13], ['wbhat', 30, 64], ['wbhat', 35, 24], ['wbhat', 14, 32], ['wbhat', 51, 16], ['wglass', 43, 45], ['wglass', 53, 43]];
 // ぼうしの 丘の 上に しきつめた ぼうし（1まいの 絵）
 export const DRIFT_PRINTS18A = [{ art: 'hats18', x: 15.5, y: 51, w: 23, h: 14 }];
 // 地図に 直に 置く 絵: ぼうしの 丘・調べる ぼうし・船の 山の 正面。ドアの すき間の 明かり（wdlit・wdlit7）と 持ち主の いる ぼうし（whq1〜3）・風見（wvane）は、物語の 係が 印を つけて 足す

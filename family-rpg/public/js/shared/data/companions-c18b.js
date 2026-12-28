@@ -15,7 +15,7 @@ export const FRIENDS_C18B = {
     rate: 1 / 20, mix: ['human', 'undead'], names: ['コート', 'ソデル', 'ヌクミ', 'ウラジ'],
     growth: { hp: 1.15, mp: 1.25, str: 0.55, def: 1.0, agi: 0.9, mag: 1.2, heal: 1.3 },
     learn: [[1, 'gira'], [9, 'm18_uw_sleeve'], [25, 'behoimi'], [36, 'm18_uw_lining'], [60, 'mikawashi'], [83, 'behomara']],
-    gear: { weapons: ['staff', 'fan'], armor: ['robe', 'cloth'], shield: false, head: true },
+    gear: { weapons: ['staff', 'fan'], armor: ['robe', 'cloth'], shield: false, head: 'hat' },
     note: 'からっぽの上着。仲間になると、寒い夜は、だれかの肩にかかっている。朝には、自分でたたまって待つ。',
   },
   // 早い・補助
@@ -47,7 +47,7 @@ export const FRIENDS_C18B = {
     rate: 1 / 22, mix: ['undead', 'spirit'], names: ['アテナシ', 'ハイケイ', 'キッテ', 'フウトウ'],
     growth: { hp: 1.05, mp: 1.35, str: 0.55, def: 0.9, agi: 0.95, mag: 1.45, heal: 1.0 },
     learn: [[1, 'gira'], [9, 'm18_tg_paper'], [26, 'behoimi'], [35, 'm18_tg_stamp'], [61, 'begirama'], [86, 'behomara']],
-    gear: { weapons: ['staff', 'fan'], armor: ['robe'], shield: false, head: true },
+    gear: { weapons: ['staff', 'fan'], armor: ['robe'], shield: false, head: 'hat' },
     note: '宛名なし。仲間になると、家族の名前を、一人ずつ聞いてくる。書き終わると、少しだけ、背がのびる。',
   },
 };

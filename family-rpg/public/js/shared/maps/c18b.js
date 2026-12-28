@@ -4,7 +4,7 @@
 //   旗が 閉じて いる 間は、地図そのものを 足さない。形は c18b-rows.js、しかけの きまりは shared/c18b-rules.js
 import { base, add, warp, gate, after, tableOr } from './c16-kit.js';
 import { T } from '../tiles.js';
-import { C18A_MAP } from './c18a-flags.js';
+import { C18A, C18A_MAP } from './c18a-flags.js';
 import { DRIFT_POS18A } from './c18a-rows.js';
 import { C18B, C18B_MAP, C18B_TABLE, C18B_TRACKS, PART6_C18B_OPEN } from './c18b-flags.js';
 import { C18B_ROPE_NAME, C18B_KUGA_NAME, C18B_BOTTLE_NAME, C18B_SHELF_NAME } from './c18b-names.js';
@@ -45,6 +45,7 @@ export function attachC18b(maps, open = PART6_C18B_OPEN) {
   if (!open || !maps[C18A_MAP.top]) return; // 第1幕が 無ければ 足さない
   add(maps, buildC18b());
   const top = maps[C18A_MAP.top], drift = maps[C18A_MAP.drift], r1 = maps[C18B_MAP.r1], kuga = maps[C18B_MAP.kuga], d7 = DRIFT_POS18A.doors[6];
+  top.scenery.push({ k: 'gladder', x: TOP_GATE18B.x + 0.5, y: TOP_GATE18B.y + 1.1, s: 0.8, flag: C18A.act1 });
   warp(top, TOP_GATE18B, r1.id, ROPE_POS18B[0].arrive, 'up', after(C18B.start)); warp(r1, ROPE_POS18B[0].south, top.id, TOP_BACK18B, 'right');
   warp(kuga, KUGA_POS18B.door7, drift.id, { x: d7.x, y: d7.y + 1 }, 'down', after(C18B.kuga)); // 浜 → 札の 家は、ドアを 調べる 台本（story-c18a-side.js の 7つ目）の 方で
   attachPeople18b(maps); // 人・線・調べる 物・宝箱（物語の 係）。その 終わりで しかけ（c18b-play.js）

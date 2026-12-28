@@ -28,7 +28,7 @@ export function attachPeople18(maps) {
   if (hill) openHill18(hill, H);
   if (camp) {
     const z = after(C18A_NEED, A.bird); trig(camp, 'c18a_start_event', MORN17D.zone, z);
-    thing(camp.id, 'c18a_tools', 'オルカの工具箱', { x: B.people.orca.x - 2, y: B.people.orca.y }, 'c18x_tools', 'c18a_x_tools', after(A.start)); thing(camp.id, 'c18a_chart', '足した地図', { x: B.people.chizu.x + 1, y: B.people.chizu.y + 1 }, 'c18x_chart', 'c18a_x_chart', after(A.start));
+    thing(camp.id, 'c18a_tools', 'オルカの工具箱', { x: B.people.orca.x + 1, y: B.people.orca.y }, 'c18x_tools', 'c18a_x_tools', after(A.start)); thing(camp.id, 'c18a_chart', '足した地図', { x: B.people.chizu.x + 1, y: B.people.chizu.y + 1 }, 'c18x_chart', 'c18a_x_chart', after(A.start));
   }
   if (hill) {
     trig(hill, 'c18a_hill_event', { x: H.x - 4, y: H.y - 1, w: 11, h: 8 }, after(A.start, K.cloth));
@@ -53,7 +53,7 @@ export function attachPeople18(maps) {
   }
   // ───── 吹きだまりの浜 ─────（ドアの すき間の 明かり・持ち主の いる ぼうし・風見の 絵は 土地の 係の 部品 wdlit・whq・wvane）
   const d = maps[W.drift]; if (!d) return; const all = { x: 0, y: 0, w: d.w, h: d.h }, wide = (m, p, r, s, show) => { for (let i = -r; i <= r; i++) act(m, p.x + i, p.y, s, show); }, art = (p, k, show = {}) => d.scenery.push({ k, x: p.x + 0.5, y: p.y + 0.86, ...show });
-  trig(d, 'c18a_fall_event', all, after(K.flown, A.through)); trig(d, 'c18a_call_event', DP.call, after(A.through, K.voice));
+  trig(d, 'c18a_fall_event', all, after(K.flown, A.through)); trig(d, 'c18a_home_event', all, { not: [K.flown, A.through] }); trig(d, 'c18a_call_event', DP.call, after(A.through, K.voice));
   { const q = rect(DP.zones.doors); d.bgmAt = (x, y) => (x >= q.x && y >= q.y && x < q.x + q.w && y < q.y + q.h ? '' : null); } // ドアだけの 原は、曲を 止める（浜は わざと 風も ない。足音だけ）
   for (const k of ['hats', 'doors', 'letters', 'masts']) trig(d, `c18a_zone_${k}`, rect(DP.zones[k]), after(A.through));
   add(d.id, N('c18a_fuura_m', 'フウラ', DP.perch, 'c18a_fuura_mastout', 'c18a_x_fuura', { dir: 'right', big: true, lift: DP.perchTop / 16, noShadow: true, show: after(A.through) }));

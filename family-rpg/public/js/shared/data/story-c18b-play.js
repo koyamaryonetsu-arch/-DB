@@ -3,7 +3,7 @@
 //   ・しくみは world/c18b-play.js（world.play18）・world/c18b-watch.js。線・人は maps/c18b-play.js
 import { ITEMS } from './items.js';
 import { addItem } from '../stats.js';
-import { S, N, SP, NO, B, K, W, HN, KG, mark, hush, sfx, mv, gone, call, obj, NIGHT, sp, no, hk, ku, act, next, fadeOut, fadeIn, quietBgm, back, stage7, gone7, c } from './story-c18b-kit.js';
+import { S, N, SP, NO, B, K, W, HN, KG, mark, hush, sfx, mv, gone, call, obj, NIGHT, sp, no, hk, ku, act, next, fadeOut, fadeIn, quietBgm, back, stage7, gone7, c, lookAll, folk } from './story-c18b-kit.js';
 import { C18B_GIFT, C18B_ITEM } from '../maps/c18b-names.js';
 import { ROPE_POS18B, BOTTLE_POS18B, CLOTHS18B } from '../maps/c18b-rows.js';
 import { LOAD_NAMES18B, SCALES0, loadOf, scaleNow18b } from '../c18b-scales.js';
@@ -15,9 +15,9 @@ const setLoad = (pair, load, quiet = false) => ['call', (run) => { run.world.pla
 // ───── 1-2 つり合い（ハルカが やって 見せる）─────
 const [CX, CY] = c(ROPE_POS18B[0].scale);
 const basketScene = () => [
-  fadeOut, ['guestHide', true], ['teleport', W.r1, CX, CY + 2, 'up'], hk('', CX + 2.6, CY + 1, 'left'), sp(CX - 1.6, CY + 1.8, 'up'), no(CX + 1.3, CY + 2.8, 'up'), act('ba', 'c18x_barrel', CX + 1.5, CY + 1), ['look', CX, CY + 0.6], fadeIn, hush(1100),
+  fadeOut, ['guestHide', true], ['teleport', W.r1, CX, CY + 2, 'up'], ['hideNpc', 'c18b_haruka_r1'], hk('', CX + 2.6, CY + 1, 'left'), sp(CX - 1.6, CY + 1.8, 'up'), no(CX + 1.3, CY + 2.8, 'up'), act('ba', 'c18x_barrel', CX + 1.5, CY + 1), ['look', CX, CY + 0.6], fadeIn, hush(1100),
   mv('hk', CX + 2.2, CY + 1, 5), sfx('hit'), mv('ba', CX + 0.3, CY + 0.3, 7, { keepDir: true }), ...gone('ba'), ['sync'], setLoad(1, 1, true), sfx('c18a_haul'), ['shake'], hush(2300), sfx('c18a_creak'), hush(700),
-  ...S(HN, 'はい、二階。'), ...S(NO, '重すぎたら。'), ...S(HN, '三階。'), ...S(NO, '軽すぎたら。'), ...S(HN, 'そこにいる。'), ...mark(K.basket), ...gone('hk', 'sp', 'no'), ['look'], obj(),
+  ...S(HN, 'はい、二階。'), ...S(NO, '重すぎたら。'), ...S(HN, '三階。'), ...S(NO, '軽すぎたら。'), ...S(HN, 'そこにいる。'), ...mark(K.basket), ...gone('hk', 'sp', 'no'), ['hideNpc', 'c18b_haruka_r1', false], ['look'], obj(),
 ];
 // かご: 置くと すぐ 動く。何度でも・どちらの 側からでも
 const PUT = ['荷を下ろす', 'たるを置く', 'いかりを置く', '石を置く'];
@@ -28,17 +28,17 @@ const basket = (pair) => (x) => {
 
 // ───── 1-3 落ちて 来る 荷 ─────
 const dropScene = () => [
-  fadeOut, ['guestHide', true], ['teleport', W.r1, CX, CY + 2, 'right'], hk('', CX + 1.2, CY + 1.4, 'right'), sp(CX - 1.4, CY + 1.4, 'right'), no(CX - 0.6, CY + 2.8, 'right'), ['look', CX + 1.4, CY + 1], fadeIn, act('ba', 'c18x_barrel', CX + 2.6, CY + 2, 'down', { lift: 9 }),
-  sfx('c18a_creak'), hush(800), mv('ba', CX + 2.8, CY + 2, 0.6, { keepDir: true, lift: 8.6 }), sfx('c18a_creak'), mv('ba', CX + 2.5, CY + 2, 0.6, { keepDir: true, lift: 8.2 }), sfx('c18a_creak'), hk('_odoroku', CX + 1.2, CY + 1.4, 'down'), ...S(HN, '止まって！'),
-  mv('ba', CX + 2.6, CY + 2, 26, { keepDir: true, lift: 0 }), sfx('trap_load18'), ['shake'], hush(500), ...gone('ba'), ...N('板が割れて、霧の中へ、\n落ちて行く。'), hush(2600), hk('', CX + 1.2, CY + 1.4, 'right'), ...S(NO, '……底は。'), ...S(HN, '聞いた事、ない。'), ...mark(K.drop), ...gone('hk', 'sp', 'no'), ['look'],
+  fadeOut, ['guestHide', true], ['teleport', W.r1, CX, CY + 2, 'right'], ['hideNpc', 'c18b_haruka_r1'], hk('', CX + 1.6, CY + 0.8, 'right'), sp(CX - 2, CY + 1.2, 'right'), no(CX - 1.1, CY + 3, 'right'), ['look', CX + 1.4, CY + 1], fadeIn, act('ba', 'c18x_barrel', CX + 2.6, CY + 2, 'down', { lift: 9 }),
+  sfx('c18a_creak'), hush(800), mv('ba', CX + 2.8, CY + 2, 0.6, { keepDir: true, lift: 8.6 }), sfx('c18a_creak'), mv('ba', CX + 2.5, CY + 2, 0.6, { keepDir: true, lift: 8.2 }), sfx('c18a_creak'), hk('_odoroku', CX + 1.6, CY + 0.8, 'down'), ...S(HN, '止まって！'),
+  mv('ba', CX + 2.6, CY + 2, 26, { keepDir: true, lift: 0 }), sfx('trap_load18'), ['shake'], hush(500), ...gone('ba'), ...N('板が割れて、霧の中へ、\n落ちて行く。'), hush(2600), hk('', CX + 1.6, CY + 0.8, 'right'), ...S(NO, '……底は。'), ...S(HN, '聞いた事、ない。'), ...mark(K.drop), ...gone('hk', 'sp', 'no'), ['hideNpc', 'c18b_haruka_r1', false], ['look'],
 ];
 
 // ───── 7-3 走るな（クガの 灯は、7-1 で 消した まま）─────  cont … 7-2 の 月の すぐ 後（人は もう 立って いる）。false … 切れた 人の やり直し
-const P7 = BOTTLE_POS18B[0].arrive, HX = P7.x - 2, HY = P7.y - 1, UX = P7.x + 3, UY = P7.y - 1.4;
+const P7 = BOTTLE_POS18B[0].arrive, HX = P7.x - 1.9, HY = P7.y - 1.7, UX = P7.x + 3, UY = P7.y - 1.4;
 export const slopeScene18b = (cont = true) => [
   ...(cont ? [] : stage7([], NIGHT)), ['look', P7.x, P7.y - 2], ku('_kie', UX, UY, 'left'), ...S(KG, '上に、たながある。先に行け。', '一つだけだ。……走るな。'), hk('', HX, HY, 'right'), ...S(HN, 'なんで。'),
-  hk('', HX, HY, 'up'), ['look', HX, HY - 3], mv('hk', HX - 0.4, HY - 2.6, 5), mv('hk', HX - 0.8, HY - 4.6, 6), sfx('trap_glass18'), ['shake'], hk('_fall', HX - 0.8, HY - 4.6, 'down'), hush(300), hk('_sit', HX - 0.8, HY - 4.6, 'down'), mv('hk', HX, HY - 0.4, 4.4, { keepDir: true }), sfx('hit'), hush(1600),
-  ['look', P7.x, P7.y - 2], ...S(KG, '今、分かったか。'), hk('_sit', HX, HY - 0.4, 'right'), ...S(HN, '……先に言ってよ。'), ...S(KG, '言った。'), hush(700), hk('', HX, HY - 0.4, 'right'), ku('_kie', UX, UY, 'right'), ['look', P7.x + 6, P7.y - 6], hush(1500), ...S(KG, '布の上は、走っていい。\nおれが、しいた。'), hush(500),
+  hk('', HX, HY, 'up'), ['look', HX - 1.4, HY - 3], mv('hk', HX - 1, HY - 1.2, 5), mv('hk', HX - 2.6, HY - 3.2, 5.5), mv('hk', HX - 3.3, HY - 4.6, 6), sfx('trap_glass18'), ['shake'], hk('_fall', HX - 3.3, HY - 4.6, 'down'), hush(300), hk('_sit', HX - 3.3, HY - 4.6, 'down'), mv('hk', HX, HY - 0.4, 4.4, { keepDir: true }), sfx('hit'), hush(1600),
+  ['look', P7.x, P7.y - 2], ...S(KG, '今、分かったか。'), hk('_sit', HX, HY - 0.4, 'right'), ...S(HN, '……先に言ってよ。'), ...S(KG, '言った。'), hush(700), hk('', HX, HY - 0.4, 'right'), ku('_kie', UX, UY, 'right'), lookAll(P7.x + 6, P7.y - 6, [[P7.x + 5, P7.y - 6, 0.5], [P7.x + 7, P7.y - 4], ...folk([UX, UY])], 'talk'), hush(1500), ...S(KG, '布の上は、走っていい。\nおれが、しいた。'), hush(500),
   ...mark(K.norun), ...gone7(), back, obj(),
 ];
 

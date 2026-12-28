@@ -76,7 +76,7 @@ test('第133回 G1: めやす … その レベルの 魔物と 戦って 1つ �
 // ───────────── 追いつき ─────────────
 test('第133回 G1: 物語の 追いつき … 敵の いちばん 高い レベルより 低い 間は へらない（物語の 魔物の 上限まで）', () => {
   const top = storyTopLv();
-  assert.ok(top >= 140 && top < MAX_LEVEL, `物語の 上限 ${top}`);
+  assert.ok(top >= 140 && top <= MAX_LEVEL, `物語の 上限 ${top}`); // 第6部 第1章 第1幕で 180（レベルの 上限と 同じ）
   const c = at(130);
   // 戦い いがい（敵の レベル なし）・弱い 敵・同じ レベル … へる
   assert.equal(expGain(c, 10000), Math.round(10000 * levelExpMult(130)));

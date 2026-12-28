@@ -12,6 +12,7 @@ import { skyName, title17, clearTitle17 } from './title17.js';
 import { nameLandUI, nameLandWait, landShownFx, closeNameLand } from './name-land.js'; // 第150回: 名前をつける
 import { hikkoshiUI } from './hikkoshi18.js'; // 第6部 第3幕: 引っ越し屋の 盤
 import { backAction } from '../../shared/choice-back.js';
+import { seatChoice } from './choice-seat.js';
 import { openServiceUI } from './services.js';
 import { monsterCanvas } from '../render/monsters.js';
 import { kingReady } from '../render/c15d-king.js'; // 第3章: 王の 絵を 待つ
@@ -186,7 +187,7 @@ export class ScriptPlayer {
         g.field.finishMoves();
         return;
       case 'look':
-        g.field.lookAt = a.length >= 2 ? { x: a[0], y: a[1] } : null;
+        g.field.lookAt = a.length >= 2 ? { x: a[0], y: a[1], fit: a[2] || null } : null;
         return;
       case 'c10Wide':
         setWide10a(g.field, !!a[0]);
@@ -380,7 +381,7 @@ export class ScriptPlayer {
         setWide10a(g.field, !!a[0]);
         return wait(a[0] ? 400 : 100);
       case 'look':
-        g.field.lookAt = a.length >= 2 ? { x: a[0], y: a[1] } : null;
+        g.field.lookAt = a.length >= 2 ? { x: a[0], y: a[1], fit: a[2] || null } : null;
         return wait(a.length >= 2 ? 650 : 250);
       default:
         return null;
@@ -590,10 +591,11 @@ export class ScriptPlayer {
       document.getElementById('ui').append(box);
       // 第76回: せつめいの ある えらぶ まど（お仕事いらい板の 一らん）は 画面を 大きく 使う（下の メッセージは かくす）
       if (hasInfo) document.body.classList.add('big-choice');
+      const unseat = hasInfo ? null : seatChoice(box, this.dlg);
       menu.focus();
       const finish = (v) => {
         if (this.choiceClose === finish) this.choiceClose = null;
-        menu.blur();
+        menu.blur(); unseat?.();
         box.remove();
         if (hasInfo) document.body.classList.remove('big-choice');
         resolve(v);

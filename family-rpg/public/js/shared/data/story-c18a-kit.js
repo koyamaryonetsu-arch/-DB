@@ -8,6 +8,7 @@ import { C18A } from '../maps/c18a-flags.js';
 import { C18A_MARK } from '../maps/c18a-names.js';
 import { objective18a } from './c18a-objective.js';
 import { advanceClock } from '../world/clock.js';
+import { MAPS, canStand } from '../maps/index.js';
 
 export const S = (who, ...lines) => lines.map((l) => ['say', who, l]);
 export const N = (...lines) => lines.map((l) => ['say', null, l]);
@@ -32,6 +33,17 @@ export const cloth18 = (f) => (f(K.shikaku) ? '四角' : f(K.nigo) ? 'ノクト�
 // 人（役者）。オルカ … c18a_orca（_sea 海を 見る・_nade なでる・_hari 針を わたす など。render/c18a-orca-art.js）。フウラ … c18a_fuura（_nuno 足の 布・_ara 羽の 乱れ）
 export const sp = (x, y, dir = 'down', o) => act('sp', 'c9a_spica', x, y, dir, o), no = (x, y, dir = 'down', o) => act('no', 'nocto', x, y, dir, o), cz = (x, y, dir = 'down', o) => act('cz', 'c15_chizu', x, y, dir, o), or = (art, x, y, dir = 'down', o) => act('or', `c18a_orca${art}`, x, y, dir, o);
 export const dk = (x, y, dir = 'down', o) => act('dk', 'c15c_doko', x, y, dir, o), bd = (x, y, dir = 'down', mood = '', o) => act('bd', `c15_buddy_6${mood ? `_${mood}` : ''}`, x, y, dir, o), fu = (art, x, y, dir = 'left', o) => act('fu', `c18a_fuura${art}`, x, y, dir, o), hk = (art, x, y, dir = 'down', o) => act('hk', `c18a_haruka${art}`, x, y, dir, o);
+// カメラ: 見せたい 物を、どの 画面の 形でも 入れる（client/render/look-fit.js）。area … 'talk' 文の 窓・'voice' 遠くの 声
+export const lookAll = (x, y, pts, area, o = {}) => ['look', x, y, { pts, area, ...o }];
+// ノクトが 話す 間だけ、始めた 人の となりへ 出て 来る（船の 山・浜。いつもは ついて 来る 絵が ない）。終わったら、後ろへ もどる
+const besideNo = (run) => {
+  const s = run.init, m = MAPS[s.map], has = run.world.hasFlagFn(s), near = run.everyone.filter((q) => q !== s && q.map === s.map);
+  return [[-1.5, 0.1], [1.5, 0.1], [-1.5, 0.9], [1.5, 0.9], [-1.5, -0.8], [1.5, -0.8], [0, 1.5], [-2.4, 0.4], [2.4, 0.4]].map(([a, b]) => [s.x + a, s.y + b]).find(([x, y]) => canStand(m, x, y, has) && canStand(m, (x + s.x) / 2, (y + s.y) / 2, has) && near.every((q) => Math.hypot(q.x - x, q.y - y) > 1)) || null;
+};
+export const withNo = (steps, dir = 'up') => {
+  let at = null; // 立つ 所が ない 時は、出さない
+  return [call((run) => { at = besideNo(run); return at ? [no(run.init.x, run.init.y - 0.05, dir), mv('no', at[0], at[1], 2.8), ['face', 'no', dir]] : []; }), ...steps, call((run) => (at ? [mv('no', run.init.x, run.init.y - 0.05, 3.2), ...gone('no')] : []))];
+};
 // 人ごとに じゅん番に（セーブに のこさない）
 const turns = new WeakMap();
 const turnOf = (x, key) => { const t = x.c ? turns.get(x.c) || turns.set(x.c, {}).get(x.c) : {}, n = t[key] || 0; t[key] = n + 1; return n; };

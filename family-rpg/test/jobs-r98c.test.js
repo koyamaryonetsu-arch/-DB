@@ -386,7 +386,7 @@ test('第98回 K3: 見た目（親の 2つの とくちょう）・漢字チェ�
   }
 });
 
-test('第98回 K3: 引っ越しコード（一番 大きな セーブも 4通まで・36000文字いか。H 係: 預かり 200ぴきの ぶん 足した BIG_CODE_MAX）', { timeout: 120000 }, async () => {
+test('第98回 K3: 引っ越しコード（一番 大きな セーブも 5通まで・44800文字いか。BIG_CODE_MAX・BIG_PARTS_MAX）', { timeout: 120000 }, async () => {
   const big = await biggestChar();
   for (const id of NEW) assert.ok(big.jobs[id], `${id} を 持つ`);
   const code = exportCode(big);

@@ -44,7 +44,7 @@ process.exit(0);
 `;
 const HOOK = new URL('./c18b-open-hook.mjs', import.meta.url).href;
 async function probe(open) {
-  const { stdout } = await promisify(execFile)(process.execPath, ['--no-warnings', ...(open ? ['--import', HOOK] : []), '--input-type=module', '-e', PROBE], { env: { ...process.env, NODE_TEST_CONTEXT: '' }, maxBuffer: 1e7 });
+  const { stdout } = await promisify(execFile)(process.execPath, ['--no-warnings', '--import', HOOK, '--input-type=module', '-e', PROBE], { env: { ...process.env, NODE_TEST_CONTEXT: '', C18B_SHUT: open ? '' : '1' }, maxBuffer: 1e7 });
   return JSON.parse(stdout.split('@@')[1]);
 }
 
@@ -58,4 +58,4 @@ test('幕を 開けた 時: ぜんぶ 出る', async () => {
   assert.ok(o.items >= 19 && o.sources === 1, JSON.stringify(o));
 });
 
-test('今の 旗: 閉じて いる', () => assert.equal(PART6_C18B_OPEN, false));
+test('今の 旗: 開いて いる', () => assert.equal(PART6_C18B_OPEN, true));

@@ -21,6 +21,8 @@ import { CALLS18B, LATER18B } from '../public/js/shared/data/c18b-sees.js';
 import { runScript } from '../public/js/shared/world/scripts.js';
 import { lateFlag } from '../public/js/shared/world/owner-sees.js';
 import { isNightFor } from '../public/js/shared/world/clock.js';
+import { fitView, spotOn } from '../public/js/client/render/look-fit.js';
+import { viewHalf } from '../public/js/client/render/field-dot.js';
 import { screenOld, knownActs, SCREEN_ACTS } from '../public/js/shared/screen-maps.js';
 
 const print = (o) => console.log(JSON.stringify({ ok: true, ...o })), others = (l) => l.slice(1), YES = [...YES0, ['ついて行く', 0], ['夕方まで待つ', 0], ['丘へ行く', 0], ['下りる', 0]];
@@ -64,13 +66,55 @@ export const cast = (b, where, from = 0) => {
     if (k === 'say' || k === 'wait') for (const [id, name] of Object.entries(NAME)) { if (!hid && !dark && on.has(id)) bad.add(`${name} が 2人`); if (k === 'say' && a === name && hid && !dark && !on.has(id)) bad.add(`${name} が いない: ${st[2]}`); } }
   if (hid) bad.add('ついて 来る 人が 消えた まま'); assert.deepEqual([...bad], [], where);
 };
+// 人は いつも 1人ずつ: 役者が 立って いる 間は、地図に いる 同じ 人を かくす（hideNpc）。has … 場面の 前の 印と 後の 印（どちらでも 見えて いる 人だけを 数える）
+const FOLK = (sp) => /^(c18a_haruka|c18b_(?:kuga|seto|chichi|haha|nakama|gyosho|ko))(?=_|$)/.exec(String(sp))?.[1];
+export const twins = (b, where, from, has) => {
+  const on = new Map(), hide = new Set(), bad = new Set(), l = steps(b, from); let dark = false, map = l.some((st) => st[0] === 'teleport') ? null : b.s.map;
+  for (const st of l) { const [k, a, v] = st; if (k === 'actor') { if (v?.sprite && FOLK(v.sprite)) on.set(a, [FOLK(v.sprite), v.x, v.y]); } else if (k === 'remove') on.delete(a); else if (k === 'fade') dark = a === 'out'; else if (k === 'teleport') map = a; else if (k === 'hideNpc') v === false ? hide.delete(a) : hide.add(a);
+    if (!['say', 'wait', 'fade'].includes(k) || dark) continue;
+    for (const [who, x, y] of on.values()) for (const n of MAPS[map]?.npcs || []) if (FOLK(n.sprite) === who && !hide.has(n.id) && Math.abs(n.x - x) < 14 && Math.abs(n.y - y) < 14)  if (has.every((h) => condOk(n.show, h))) bad.add(`${n.id} が 2人（${map}）`); }
+  assert.deepEqual([...bad], [], where);
+};
+// 役の 人が、いつも そこに いる 人の 上に 立たない（桟橋の まわりには、仕事の 人・野球の 子・サーカスの 魔物が いる）
+export const crowd = (b, where, from, has) => {
+  const on = new Map(), hide = new Set(), bad = new Set(), l = steps(b, from); let dark = false, map = l.some((st) => st[0] === 'teleport') ? null : b.s.map;
+  for (const st of l) { const [k, a, v] = st; if (k === 'actor') { if (v?.sprite && !/^(c18x_|c18a_mark)/.test(v.sprite)) on.set(a, [v.x, v.y]); } else if (k === 'move') { const p = Array.isArray(v) && v.at(-1); if (p && on.has(a)) on.set(a, [p[0], p[1]]); } else if (k === 'remove') on.delete(a); else if (k === 'fade') dark = a === 'out'; else if (k === 'teleport') map = a; else if (k === 'hideNpc') v === false ? hide.delete(a) : hide.add(a);
+    if (!['say', 'wait'].includes(k) || dark) continue;
+    for (const [id, [x, y]] of on) for (const n of MAPS[map]?.npcs || []) if (!hide.has(n.id) && Math.hypot(n.x + 0.5 - x, n.y + 0.5 - y) < 0.7 && has.every((h) => condOk(n.show, h))) bad.add(`${id} と ${n.id}（${map} ${x},${y}）`); }
+  assert.deepEqual([...bad], [], where);
+};
+// 場面の 中で 家族（4人まで）が 立つ 所に、役の 人は 立たない（world/scripts.js の teleport の offs と 同じ ならび）
+const SEATS = [[0, 0], [-1, 0], [1, 0], [0, 1]];
+export const seats = (b, where, from) => {
+  const on = new Map(), bad = new Set(), l = steps(b, from); let dark = false, me = true, at0 = null, map = null;
+  for (const st of l) { const [k, a, v] = st; if (k === 'actor') { if (v?.sprite && !/^(c18x_|c18a_mark)/.test(v.sprite)) on.set(a, [v.x, v.y]); } else if (k === 'move') { const p = Array.isArray(v) && v.at(-1); if (p && on.has(a)) on.set(a, [p[0], p[1]]); } else if (k === 'remove') on.delete(a); else if (k === 'fade') dark = a === 'out'; else if (k === 'teleport') { map = a; at0 = [st[2], st[3]]; } else if (k === 'hideMe') me = !a;
+    if (!['say', 'wait'].includes(k) || dark || !at0 || !me) continue;
+    const has = b.s.world?.hasFlagFn?.(b.s) || (() => true);
+    SEATS.forEach(([ox, oy], i) => { let x = at0[0] + ox, y = at0[1] + oy; if (isBlocked(MAPS[map], Math.floor(x), Math.floor(y), has)) [x, y] = at0; for (const [id, [p, q]] of on) if (Math.abs(p - x) < 0.6 && Math.abs(q - y) < 0.7) bad.add(`${where} ${map} ${i + 1}人目 と ${id}（${p.toFixed(1)},${q.toFixed(1)}）`); }); }
+  assert.deepEqual([...bad], [], where);
+};
+// 話して いる 人は、どの 画面の 大きさでも、画面の 中・文の 窓より 上に 見える（カメラは ['look', …]。はなれた 所から 声だけ 聞こえる 時は AFAR）
+const SIZES = [[390, 844], [360, 640], [844, 390], [667, 375], [640, 360], [1280, 800]], AFAR = ['開けたら、閉めろ。', 'そこは、客のだ。座るな。'], FT = Math.tan(17.5 * Math.PI / 180);
+const FACE = { ハルカ: 'c18a_haruka', クガ: 'c18b_kuga', イサキ: 'c18b_chichi', メバル: 'c18b_nakama', セト: 'c18b_seto' }, ID = { スピカ: 'sp', ノクト: 'no' };
+export const frame = (b, where, from) => {
+  const on = new Map(), bad = new Set(), l = steps(b, from); let dark = false, pic = null, look = null, at0 = null, map = l.some((st) => st[0] === 'teleport') ? null : b.s.map;
+  for (const st of l) { const [k, a, v] = st;
+    if (k === 'actor') on.set(a, { x: v.x, y: v.y, s: String(v.sprite), lift: v.lift || 0 }); else if (k === 'move') { const p = Array.isArray(v) && v.at(-1); if (p && on.has(a)) Object.assign(on.get(a), { x: p[0], y: p[1] }); } else if (k === 'remove') on.delete(a); else if (k === 'look') look = a == null ? null : [a, v, st[3]]; else if (k === 'fade') dark = a === 'out'; else if (k === 'teleport') { map = a; at0 = [st[2], st[3]]; look = null; } else if (k === 'pic18') pic = a || null;
+    const M = MAPS[map], c = look || at0; if (k !== 'say' || dark || pic || !c || !M || AFAR.includes(st[2])) continue;
+    const q = ID[a] ? on.get(ID[a]) : FACE[a] ? [...on.values()].find((e) => e.s.startsWith(FACE[a])) : null; if (!q) continue;
+    for (const [W, H] of SIZES) {
+      const f = look?.[2], g = f ? fitView({ x: c[0], y: c[1] }, f.pts || [], f.area, { w: W, h: H, mw: M.w, mh: M.h }) : { x: c[0], y: c[1], zoom: 1 }, T = { x: Math.max(3, Math.min(M.w - 3, g.x)), z: Math.max(2, Math.min(M.h - 1, g.y - 0.3)) }, D = viewHalf(W, H) / FT * g.zoom;
+      const [hx, hy] = spotOn([q.x, q.y, 1.7, q.lift], T, D, W / H), [, fy] = spotOn([q.x, q.y, 0, q.lift], T, D, W / H), top = 1 - (Math.max(14, Math.min(22, Math.min(W, H) * 0.016 + 8)) * 6 + 8) / H; // top … 文の 窓の 上の はし
+      if (hx < 0.02 || hx > 0.98 || hy < 0 || (hy + fy) / 2 > top) bad.add(`${a}「${String(st[2]).slice(0, 12)}」 ${W}x${H} ${hx.toFixed(2)},${hy.toFixed(2)}`); } }
+  assert.deepEqual([...bad], [], where);
+};
 // 戦いに 入る 時、画面 いっぱいの 絵は しまって ある（戦いの 上に かぶさらない）
 export const bare = (b, where, from = 0) => { let pic = null, n = 0; for (const m of b.msgs.slice(from)) { if (m.t === 'script') for (const st of m.steps) if (st[0] === 'pic18') pic = st[1] || null; if (m.t === 'battleStart') { n++; assert.equal(pic, null, `${where}: 絵を 出した まま 戦い`); } } return n; };
 export const whole = async (l, o = {}) => {
   const c = l[0].s.char, w = l[0].world, t0 = w.now(), fought = []; for (const b of l) answers(b, YES);
   for (const [f, go] of NEXT) {
-    if (c.flags[f]) continue; const n = new Map(l.map((b) => [b, b.msgs.length])); await go(l, { fought, ...o }); if (o.lose && !c.flags[f]) return { c, fought, stop: f }; assert.ok(c.flags[f], `${f} まで 行けない（${l[0].s.map}）`); obj(c); assert.ok(!w.runs.size, f);
-    for (const b of l) { assert.ok(!b.s.busy, `${f} ${b.name} 動けない`); assert.ok(stands(b), `${f} ${b.name} かべの 中 ${b.s.map} ${at(b)}`); if (!o.loose) { clean(b, `${f} ${b.name}`); cast(b, `${f} ${b.name}`, n.get(b)); } bare(b, `${f} ${b.name}`, n.get(b)); }
+    if (c.flags[f]) continue; const n = new Map(l.map((b) => [b, b.msgs.length])), f0 = { ...c.flags }, night = isNightFor(w, l[0].s); await go(l, { fought, ...o }); if (o.lose && !c.flags[f]) return { c, fought, stop: f }; assert.ok(c.flags[f], `${f} まで 行けない（${l[0].s.map}）`); obj(c); assert.ok(!w.runs.size, f);
+    for (const b of l) { assert.ok(!b.s.busy, `${f} ${b.name} 動けない`); assert.ok(stands(b), `${f} ${b.name} かべの 中 ${b.s.map} ${at(b)}`); if (!o.loose) { clean(b, `${f} ${b.name}`); cast(b, `${f} ${b.name}`, n.get(b)); twins(b, `${f} ${b.name}`, n.get(b), [(q) => (q === '@night' ? night : !!f0[q]), (q) => (q === '@night' ? night : !!c.flags[q])]); seats(b, `${f}`, n.get(b)); frame(b, `${f} ${b.name}`, n.get(b)); crowd(b, `${f} ${b.name}`, n.get(b), [(q) => (q === '@night' ? night : !!f0[q]), (q) => (q === '@night' ? night : !!c.flags[q])]); } bare(b, `${f} ${b.name}`, n.get(b)); }
   }
   return { c, fought, sec: Math.round((w.now() - t0) / 1000) };
 };
@@ -206,6 +250,12 @@ async function main(mode) {
   if (mode === 'after') {
     const { warpWorld, enterMap, useWarp } = await import('../tools/warp-table.mjs'), ctx = await warpWorld(), { c } = ctx, p = await person(fixedWorld(18390), 'ソラ', UPTO(B.act2)); Object.assign(c.flags, p.s.char.flags);
     for (const id of Object.values(W)) { for (const how of ['ルーラ', '羽']) { enterMap(ctx, id); const r = useWarp(ctx, how); assert.ok(r.ok && r.to?.[3], `${id} ${how} ${r.text}`); } for (const rec of [true, false]) for (const how of ['リレミト', '糸']) { enterMap(ctx, id, rec); const r = useWarp(ctx, how); assert.ok(r.ok && r.to?.[3], `${id} ${how} ${r.text}`); } }
+    // どの マスからも 出られる（リレミト → 浜の 船の 口の 前・ルーラ → 町）。出た 所から 船の 山 → 頂 → 裏の はしご → 第2幕の 地図へ、歩いて もどれる（帆・つり合いの 板は、動かした 後の 形も）
+    { const has = ctx.world.hasFlagFn(ctx.s), cells = {}; c.jobs = { ...c.jobs, mage: { lv: 10, b: 999 } }; c.job = 'mage';
+      const walk = (m0, x, y) => { const m = MAPS[m0], seen = new Set([y * m.w + x]), q = [[x, y]]; while (q.length) { const [X, Y] = q.pop(); for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { const u = X + dx, v = Y + dy, k = v * m.w + u; if (u >= 0 && v >= 0 && u < m.w && v < m.h && !seen.has(k) && !(isBlocked(m, u, v, has) && isBlocked(m, u, v, () => true))) { seen.add(k); q.push([u, v]); } } } return seen; };
+      for (const id of Object.values(W)) { const m = MAPS[id]; let n = 0; enterMap(ctx, id); for (let y = 0; y < m.h; y++) for (let x = 0; x < m.w; x++) { if (isBlocked(m, x, y, has) || m.warpAt?.has(y * m.w + x)) continue; n++; for (const how of n % 9 ? ['リレミト'] : ['リレミト', '糸', 'ルーラ', '羽']) { delete c.dungeonFrom; ctx.s.busy = null; Object.assign(ctx.s, { map: id, x: x + 0.5, y: y + 0.5 }); const r = useWarp(ctx, how); assert.ok(r.ok && r.to?.[3] && r.to[0] === (how === 'リレミト' || how === '糸' ? M.drift : 'overworld'), `${id} ${x},${y} ${how} ${r.text} ${r.to}`); } } cells[id] = n; assert.ok(n > 100, `${id} ${n}`); }
+      Object.assign(ctx.s, { map: W.b2, x: 30.5, y: 38.5 }); const r = useWarp(ctx, 'リレミト'), got = new Set(), q = [[r.to[0], Math.floor(r.to[1]), Math.floor(r.to[2])]]; while (q.length) { const [id, x, y] = q.shift(); if (got.has(id)) continue; got.add(id); const m = MAPS[id], ok = walk(id, x, y); for (const d of m.warps) if (/^c18/.test(d.to.map) && condOk(d.show, has) && ok.has(d.y * m.w + d.x)) q.push([d.to.map, Math.floor(d.to.x), Math.floor(d.to.y)]); }
+      for (const id of Object.values(W)) assert.ok(got.has(id), `${id} へ 歩いて もどれない ${[...got]}`); console.error(JSON.stringify(cells)); }
     for (const [id, x, y] of [[W.r2, 9, 33], [W.kuga, 14, 17], [W.b2, 30, 38], [W.shelf, 11, 11]]) { const w2 = fixedWorld(18391, { offline: false }), q = await person(w2, 'ソラ', UPTO(B.act2)); await place(q, id, x, y); await step(w2, [q], 200); w2.disconnect(q.s, q.conn); await step(w2, [], 6000); assert.ok(!w2.sessions.size); const n = await back(q); await quiet(w2, [n]); assert.equal(n.s.map, id); }
     // 浜の ドア ⇔ 札の 家
     const w = fixedWorld(18392), b = await person(w, 'ソラ', UPTO(B.kuga)); answers(b, [['入る', 0]]); const d = DP.doors[6]; await place(b, M.drift, d.x, d.y + 1); await examine(b, d.x, d.y); await quiet(w, [b]); assert.equal(b.s.map, W.kuga); await stepOn(b, 3, 2); await quiet(w, [b]); assert.equal(b.s.map, M.drift); print({ after: 1 });

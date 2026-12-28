@@ -3,7 +3,9 @@
 import { gift16 } from './story-c16b.js';
 import { hand18 } from './gift18.js';
 import { C18A_GIFT } from '../maps/c18a-names.js';
+import { HILL17D } from '../maps/c17d-names.js';
 import { S, N, SP, NO, CZ, OR, KP, DK, GM, K, A, hush, sfx, pic, next, nextStay, list, w } from './story-c18a-kit.js';
+import { lookPerch } from './story-c18a-in.js';
 
 const TO = '灯台守のトーマじい', MA = '船長マリナ', PI = 'ピピ', HA = '旗を持った子', HH = '旗を持った子の母', SO = '長ソラネ';
 const flag = (f) => [['flag', f]];
@@ -26,6 +28,9 @@ const door = (i) => (x) => {
   if (i === 7) return [...N('かぎが、かかっている。'), hush(1500), ...N('中から、かかっている。'), ...(x.flag(K.d7) ? [] : flag(K.d7))];
   return [sfx('door'), pic('door', { n: i }), hush(3000), ...VIEW[i](), pic(), sfx('door'), hush(500), ...(x.flag(K[`d${i}`]) ? [] : flag(K[`d${i}`]))];
 };
+
+// 丘へ 帰る（着く 所は リレミト・糸と 同じ。data/warp-kinds.js の SCRIPT_ENTRY）
+const toHill = () => [['fade', 'out'], ['teleport', HILL17D.map, HILL17D.stand.x + 0.5, HILL17D.stand.y + 1.5, 'down'], ['fade', 'in']];
 
 // ───── ピピの 凧 ─────
 const kiteUp = () => [...S(PI, 'あ、兄ちゃん！　{name}も！'), ...S(NO, '何を上げてる。'), ...S(PI, '凧。…朝から、降りて来ないんだ。', '町のみんなのは、もう、\nどこにあるか、分からない。'), sfx('c18a_reel'), hush(900), ...S(NO, '…手を放せ。'), ...S(PI, 'でも、お気に入りなんだ。'), ...S(NO, 'おまえごと、持って行かれる。'), hush(1500), sfx('c18a_reel'), w(300), sfx('c18a_reel'), hush(2600), ...S(PI, '……行っちゃった。'), ...S(NO, '見かけたら、拾っといてやる。'), ...S(PI, 'どこで？'), ...S(NO, '……これから行く所で、だ。'), ...flag(K.kite0)];
@@ -63,7 +68,10 @@ export const sideScripts18 = (on) => ({
   c18a_x_vane: on(vane), c18a_x_kites: on(kites), c18a_x_blue: on(blue), c18a_hata: on(hata), c18a_haha: on(haha), c18a_x_log: on((x) => next(x, 'log', LOG)),
   c18a_x_tools: on((x) => N(`かんなの刃が、よく磨いてある。\n${x.flag(A.off) ? 'すき間が、二つになっている。' : 'いつも一つ、すき間が空いている。'}`)),
   c18a_x_umbrella: on((x) => next(x, 'kasa', [N('風で裏返ったかさが、花のように\n開いている。'), [...N('荷札が、結んである。きれいな字だ。', '「かさ。骨一本折れ。直せる。\n持ち主、左利き」'), ...S(NO, '…札は、当分、見たくないな。'), ...S(SP, 'これは、番号じゃないよ。')]])),
-  c18a_x_fuura: on((x) => next(x, 'fu', [N('上に、フウラがいる。\n外を向いて、座っている。'), N('顔だけ、こちらへ向けた。\n…また、外を見る。')])),
+  // 物語の 印が 何も ないのに 浜に 立って いる 時（古い 保存・見て いない 所での 直し）: 丘へ もどす。丘からは 歩いて どこへでも 行ける
+  c18a_home_event: on(() => [...N('遠くで、名前を呼ぶ声がする。'), ...toHill()]),
+  // 呼ばれた 人は、かべを 通って 帰れる。呪文も 道具も ない 人が、内側に 閉じこめられない ように（遠くの 声の 場面の あとから）
+  c18a_x_fuura: on((x) => [lookPerch(), ...next(x, 'fu', [N('上に、フウラがいる。\n外を向いて、座っている。'), N('顔だけ、こちらへ向けた。\n…また、外を見る。')]), ...(x.flag(K.voice) ? [...N('遠くで、名前を呼ぶ声がする。'), ['choice', '', ['声の方へ帰る', 'やめる'], [toHill(), []]]] : []), ['look']]),
   c18a_x_bottle: on((x) => next(x, 'bin', [N('字がにじんで、読めない。'), N('栓が、木で出来ている。\n丁寧に、削ってある。')])),
   c18a_x_bow: on((x) => N(x.night ? '灰色のかべの、ずっと向こう。\nほんの少し、だいだい色の所がある。' : '灰色のかべが見える。')),
   c18a_x_ikari: on(() => [sfx('c18a_bell'), ...N('いかりの横に、座っている。\n鐘が、低く鳴った。')]),
@@ -90,8 +98,9 @@ const TALK18 = {
   c17d_x_feather: (x) => F(x, A.bird, () => N('フウラの羽だ。\n…ずっと前から、来ていたらしい。')),
 };
 // 前の 用事（選ぶ 所・店・場面 など）が ある 時は、一言の あとに つづける。印の つく 場面の 時は、その場面だけ
+//   call は、まだ 渡して いない 品（オルカの 板・ドコの 牛乳と ぬいぐるみ）。前の 言葉は 言わずに、品だけ のこす。call 1つだけは ただの 会話（story-c17d.js の plain と 同じ）
 const BUSY = (st) => !['say', 'sfx', 'wait', 'call'].includes(st[0]);
-const wrap = (prev, talk) => (x) => { const say = talk(x); if (!say) return list(prev, x); if (say.some((q) => q[0] === 'flag')) return say; const l = list(prev, x); return l.some(BUSY) ? [...say, ...l] : say; };
+const wrap = (prev, talk) => (x) => { const say = talk(x); if (!say) return list(prev, x); if (say.some((q) => q[0] === 'flag')) return say; const l = list(prev, x); return l.some(BUSY) ? [...say, ...l] : l.length > 1 ? [...say, ...l.filter((q) => q[0] === 'call')] : say; };
 export function applySide18(SCRIPTS) {
   for (const [id, talk] of Object.entries(TALK18)) { const prev = SCRIPTS[id]; if (!prev) continue; const f = wrap(prev, talk); for (const k of ['split', 'storyIf', 'sameMap', 'needOwner', 'was17']) if (prev[k]) f[k] = prev[k]; SCRIPTS[id] = f; }
 }
