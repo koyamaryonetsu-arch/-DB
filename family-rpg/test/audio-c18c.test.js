@@ -36,7 +36,10 @@ test('第6部 第1章 第3幕: 約束の 曲・幕が 開くまで 一覧に 出
   assert.ok(_TRACKS.c18c_window.parts.every((p) => p.i === 'piano'), 'ピアノだけ');
   assert.equal(new Set(Object.values(TRACK_NAMES)).size, Object.keys(TRACK_NAMES).length);
   for (const f of ['audio-c18c.js', 'sfx-c18c.js']) assert.ok(gameFiles().some((x) => x.endsWith(`public/js/client/${f}`)));
-  SFX_C18C.c18c_kaze({ ctx: null }); // 音の 出ない 所でも 落ちない
+  assert.deepEqual(Object.keys(SFX_C18C).sort(), ['c18c_break', 'c18c_kaze']);
+  let n = 0;
+  for (const f of Object.values(SFX_C18C)) f({ ctx: null, noise: () => n++ }, () => n++); // 音の 出ない 所でも 落ちない
+  assert.equal(n, 7);
 });
 
 test('第6部 第1章 第3幕: 区切りの 長さ・秒・ぶつからない', () => {
@@ -88,7 +91,9 @@ test('第6部 第1章 第3幕: 町は 来た 道を もどる・おかみは 1�
   assert.equal(M0[0], M0.at(-1), 'さいごの 音が はじめの 音'); assert.equal(t.loopFrom, 0);
   const c = C.c18c_towa, hand = melody(c.segs.A.parts[0]), P = M.TOWA6_PHASES;
   for (let k = 0; k < hand.length; k += 3) assert.ok(hand[k + 1] > hand[k] && hand[k + 2] < hand[k + 1] && hand[k + 2] > hand[k], '2つ 進んで 1つ もどる');
-  assert.deepEqual(Object.values(P).map((n) => formOfPhase(c, n).form), [['A', 'B'], ['up', 'hold'], ['undo', 'A', 'B']]);
+  assert.deepEqual(Object.values(P).map((n) => formOfPhase(c, n).form), [['A', 'B'], ['up', 'hold'], ['undo', 'A', 'B'], ['faint']]);
+  c.parts.forEach((p, i) => assert.equal(c.segs.faint.parts[i].some((e) => e.f || e.fs), i === 5, 'だん 3 は 小さい 手の 音だけ'));
+  assert.ok(c.segs.A.parts[5].every((e) => !e.f) && _TRACKS.c18c_towa.parts[5].v < _TRACKS.c18c_towa.parts[0].v / 3);
   const up = melody(c.segs.up.parts[0]);
   assert.ok(up.length === 9 && up.every((m, k) => !k || m > up[k - 1]), 'まっすぐ 先へ');
   assert.ok(c.segs.hold.parts.every((p) => p.every((e) => !e.f && !e.fs && !e.drum)), '手が 止まる');
