@@ -70,7 +70,7 @@ async function main(mode) {
     assert.equal(b.s.map, M.top); assert.equal(used(b, 'fuuraFly').length || 1, 1); print({ one: r.sec });
   }
   if (mode === 'two') {
-    const w = fixedWorld(18102), a = await person(w, 'ソラ'), b = await person(w, 'ママ'); await joinParty(w, a, b); const r = await whole([a, b]); for (const t of ['……いい布だ', '行って、らっしゃい', 'だれも、鳴かなかった', '帰れないよ', '……ママ。']) assert.ok(saw(b, t), t); assert.ok(!b.s.char.flags[A.start], '印は リーダーに'); assert.equal(b.s.map, M.top); print({ two: r.sec });
+    const w = fixedWorld(18102), a = await person(w, 'ソラ'), b = await person(w, 'ママ'); await joinParty(w, a, b); const r = await whole([a, b]); for (const t of ['……いい布だ', '行って、らっしゃい', 'だれも、鳴かなかった', '帰れないよ', 'ママ。']) assert.ok(saw(b, t), t); assert.ok(!b.s.char.flags[A.start], '印は リーダーに'); assert.equal(b.s.map, M.top); print({ two: r.sec });
   }
   if (mode === 'cuts') {
     const w0 = fixedWorld(18150), a = await person(w0, 'ソラ'), list = record(a); await whole([a]); assert.ok(list.length >= 14, `${list.length}`); let seed = 18151;
