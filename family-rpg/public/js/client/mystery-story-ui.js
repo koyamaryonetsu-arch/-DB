@@ -79,7 +79,7 @@ export class StoryView {
     this.paint(); this.paintNews();
   }
   seeMore() { const w = this.w; if (!w) return; const b = w.body, a = b.getBoundingClientRect(), r = w.pan.getBoundingClientRect(); w.more.hidden = b.scrollHeight - b.scrollTop - b.clientHeight < 8; this.placeNews(); w.more.style.bottom = `${Math.round((r.height ? r.bottom : innerHeight) - a.bottom + 2)}px`; }
-  size() { const w = this.w; if (!w) return; if (this.wasWide !== wide()) { this.paint(); return; } w.stage.children[0]?.fit?.(); if (this.stW !== w.stage.clientWidth || this.stH !== w.stage.clientHeight) this.layer(); this.seeMore(); }
+  size() { const w = this.w; if (!w) return; if (this.wasWide !== wide()) { this.paint(); return; } w.stage.children[0]?.fit?.(); for (const c of w.body.querySelectorAll('canvas')) c.fit?.(); if (this.stW !== w.stage.clientWidth || this.stH !== w.stage.clientHeight) this.layer(); this.seeMore(); }
   // 知らせは 絵の 上の はし（題や 文に かぶせない）
   placeNews() { const w = this.w, b = w?.newsBox, g = w?.stage; if (!b) return; const on = g.clientHeight > 60, r = g.getBoundingClientRect(), a = w.root.getBoundingClientRect(); b.style.cssText = on ? `top:${Math.max(8, Math.round(r.top - a.top + 6))}px;left:${Math.max(6, Math.round(r.left - a.left + 4))}px;right:${Math.max(6, Math.round(a.right - r.right + 4))}px` : ''; }
   paintNews() { this.placeNews(); this.w?.newsBox.replaceChildren(...this.news.map((n) => el('div', {}, n.from ? el('b', { text: `${n.from}　` }) : null, n.t))); }
@@ -102,7 +102,7 @@ export class StoryView {
     const now = performance.now(), cur = w.nav.current, was = cur?.isConnected ? cur.dataset.k : null, top = w.body.scrollTop, fresh = p.key !== this.kind; this.wasWide = wide();
     if (fresh) { this.kind = p.key; w.at = now; w.guard = p.guard ?? GUARD; } w.goAt = 0; if (p.slow) { if (fresh) this.slowT = now + SLOW; w.goAt = this.slowT; }
     w.root.className = `win sy ${p.cls || ''}`; this.m.hand();
-    w.head.replaceChildren(...list(p.head).filter(Boolean)); w.body.replaceChildren(...list(p.body).filter(Boolean));
+    w.head.replaceChildren(...list(p.head).filter(Boolean)); w.body.replaceChildren(...list(p.body).filter(Boolean)); for (const c of w.body.querySelectorAll('canvas')) c.fit?.();
     const find = (k) => [...w.root.querySelectorAll('[data-k]')].find((b) => b.dataset.k === k && !b.disabled);
     // 右下の ボタン
     const mk = (kind) => { const d = p.bar?.[kind]; if (!d) return null; const [t, fn, o = {}] = d, b = el('button', { class: `sy-b ${kind === 'go' && !o.plain ? 'gold' : ''} ${o.dot ? 'dot' : ''} ${o.lit ? 'lit' : ''} ${o.dim ? 'dim' : ''}`, 'data-k': `bar:${kind}`, text: t, onclick: (e) => { e.stopPropagation(); if (kind !== 'back' && !o.mute) this.sfx('confirm'); fn(); } }); b.disabled = !!o.off; return this.put(kind, b); };

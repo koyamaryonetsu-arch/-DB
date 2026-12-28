@@ -42,7 +42,7 @@ export const PAGES = {
     const g = s.glow || {}, left = o.parts.filter((q) => !q.seen).length;
     return {
       key: `part:${o.id}`, head: el('div', { class: 'sy-t', text: o.name }), stage: { key: `part:${o.id}`, draw: (x, w, h) => PIC.drawClue(x, o.id, w, h, 0), layer: (w, h) => o.parts.map((q) => this.spot(q, q.seen ? 'done' : 'new', g.part === q.id, () => this.send('look', { spot: o.id, part: q.id }), PIC.partSpot(q.id, w, h), w, h)) },
-      body: el('div', { class: 'sy-msg' }, el('div', { text: left ? 'どこを調べる？　絵の印を押そう。' : '3つとも調べた。' })), bar: { tell: this.tellBtn(), back: ['戻る', () => this.back()] }, focus: `st:${(o.parts.find((q) => !q.seen) || o.parts[0]).id}`,
+      body: el('div', { class: 'sy-msg' }, el('div', { text: left ? 'どこを調べる？　絵の印を押そう。' : '3つとも調べた。' })), bar: { tell: this.tellBtn(), back: ['戻る', () => this.back()] }, first: () => `st:${(o.parts.find((q) => !q.seen) || o.parts[0]).id}`,
     };
   },
   // 「答え合わせへ」と だれかが 言った 時
@@ -244,7 +244,7 @@ export const PAGES = {
     c.end = true; if (shut) shut(); else { this.send('read', { no: c.no }); this.paint(); }
   },
   // 音を 消して いても 分かる ように、鐘の 輪と「カーン」
-  kan(t, ring) { const w = this.w; if (!w) return; for (const e of w.stage.querySelectorAll('.sy-kan, .sy-ring')) e.remove(); const a = [ring ? el('div', { class: 'sy-ring' }) : null, el('div', { class: 'sy-kan', text: t })].filter(Boolean); w.stage.append(...a); setTimeout(() => a.forEach((e) => e.remove()), 1500); },
+  kan(t, ring) { const w = this.w; if (!w) return; for (const e of w.stage.querySelectorAll('.sy-kan, .sy-ring')) e.remove(); const a = [ring ? el('div', { class: 'sy-ring' }) : null, el('div', { class: `sy-kan ${t.length > 5 ? 'long' : ''}`, text: t })].filter(Boolean); w.stage.append(...a); setTimeout(() => a.forEach((e) => e.remove()), 1500); },
   // shut … 見直しを 閉じる（みんなで 見る 時は 無し）
   scene(c, done, shut = null) {
     c.b ||= 0; if (c.i < 0 && !c.on) { c.on = 1; setTimeout(() => { if (c.i < 0) this.step(c, shut); }, 0); }
