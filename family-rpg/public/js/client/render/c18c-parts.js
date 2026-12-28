@@ -4,6 +4,7 @@
 //   帆の 上: smast 柱の 先・slamp・sbask ぬい物の かご・spile たたんだ 布・sreel0/1 巻き上げ機（0 … ゆるんで いる・1 … 張って いる）
 import { hash2 } from '../../shared/rng.js';
 import { M18 } from './c18a-scene-parts.js';
+import { ROOM_PARTS_18C } from './c18c-room-parts.js';
 const { so, kOf, box, S, set, oval18, WOOD, PALE, CLOTH, RED, BLUE, SLATE, OLIVE, STRAW, DARK, WHITE, ROSE, PAPER, BRASS, UMBER, TEAL } = M18, R = (i, s) => hash2(i, s, 1951), F = { n: 'flat', cast: false }, TAU = Math.PI * 2;
 const HONEY = so(['#7a5636', '#9c744a', '#bc9464', '#d8b482', '#eed2a4', '#fff0cc'], '#4c321e'), CREAM = so(['#a8947a', '#c6b292', '#dfccaa', '#f0e0c2', '#faf0da', '#ffffff'], '#6a563e'), LIT = so(['#c87830', '#e49a48', '#f8bc68', '#ffd890', '#fff0c4', '#ffffff'], '#7a4a24'), LEAF = so(['#3c5a38', '#547848', '#74985c', '#98b878', '#c0d8a0', '#e8f4cc'], '#263a24'), NIGHTC = so(['#4a5680', '#6876a2', '#8c9ac2', '#b2bedc', '#d8e0f2', '#ffffff'], '#262e54');
 const rope = (K, p, w = 1.6) => { K.ink(p, w + 1.6, '#6a4c2c', 0); K.ink(p, w, '#e6cc94', 0); };
@@ -60,6 +61,7 @@ function spile(cv) { const K = kOf(cv); for (let i = 0; i < 4; i++) K.poly([[-16
 const sreel = (on) => (cv) => { // 巻き上げ機: 張って いる 時は 綱が ぴんと 太く 巻かれ、取っ手が 上。ゆるんで いる 時は 綱が たれ、取っ手が 下
   const K = kOf(cv); for (const x of [-11, 11]) K.poly([[x - 4.4, 3], [x - 1.6, -20], [x + 1.6, -20], [x + 4.4, 3]], HONEY, { bias: -0.06 }, 0); K.tube([[-10, -13], [10, -13]], [on ? 6 : 3.4, on ? 6 : 3.4], on ? STRAW : UMBER); if (on) for (let i = 0; i < 6; i++) K.ink([[-7.4 + i * 3, -18.6], [-6.8 + i * 3, -7.4]], 1.4, '#8a6c3c', 1); K.ball(14.6, -13, 2.4, 7.4, BRASS); const a = on ? -1.1 : 1; K.tube([[15.4, -13], [15.4 + Math.cos(a) * 9, -13 + Math.sin(a) * 9]], [1.4, 1.3], BRASS); K.ball(15.4 + Math.cos(a) * 9.6, -13 + Math.sin(a) * 9.6, 2.4, 2.4, RED, F); if (on) { rope(K, [[-7, -17], [-24, -2]], 2); } else rope(K, [[-7, -11], [-13, 0], [-18, 1.4], [-24, 0]], 2); K.poly(box(-14, 1, 14, 4), UMBER, F, 0); };
 export const SCENE_PARTS_18C = {
+  ...ROOM_PARTS_18C,
   hcab: S(108, 96, hcab), hbar: S(76, 96, hbar), hrnd: S(100, 96, hrnd), hbow: S(64, 96, hbow), htowa: S(120, 96, htowa), hwin: S(106, 96, hwin(0)), hwinon: S(106, 96, hwin(1)), hguest: S(206, 96, hguest), hhall: S(186, 98, hhall),
   ...set('tstall', [stall(0), stall(1), stall(2)], 72, 52), tline: S(82, 42, tline), tshoe: S(46, 12, tshoe), ...set('tpot', [tpot(0), tpot(1)], 34, 28), ...set('tlamp', [tlamp(0), tlamp(1)], 54, 50), tbench: S(38, 16, tbench), twind: S(50, 46, twind), tspool: S(18, 20, tspool), troll: S(56, 32, troll), tbuck: S(16, 22, tbuck), tbroom: S(16, 38, tbroom), tladder: S(46, 80, tladder),
   tboard: S(32, 36, tboard), tclock: S(26, 56, tclock), tbell: S(30, 54, tbell), tcoil: S(26, 22, tcoil), sday: S(24, 32, sday),
