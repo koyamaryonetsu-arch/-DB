@@ -101,7 +101,7 @@ const at = (map, p) => ({ map, x: p.x, y: p.y }), T4 = (self, bold, kind, kid) =
 export const IN18_TARGETS = { [O.through]: [at(W.w1, F1.stand)], [O.climb]: [at(W.w3, { x: F3.boss.x, y: F3.line.y })], [O.wreck]: [up], [O.eater]: [up], [O.act1]: [{ map: W.top, npc: 'c18a_haruka_n' }] };
 export const IN18_TALK = {
   [O.through]: T4('北の、一番高い山だ。', '落ちてる物が、多すぎるぜ。', '急がなくても、大丈夫ですよ。', 'フウラ、上で待っててくれてる。'), [O.climb]: T4('布を見れば、風が分かる。', 'どの船が、一番強かったんだろうな。', '三階に、休める所がありそうです。', '階段が、天井にあるよ。'),
-  [O.wreck]: T4('綱を引くと、風の道が変わる。', 'あと少しで、てっぺんだ！', 'あの影、また座っていましたね。', 'きしむ音、止まったね。'), [O.eater]: T4('頂上は、すぐそこだ。', '雲が、切れたぞ。', '…静かですね。', 'みんな、同じ方を見てる。'),
+  [O.wreck]: T4('綱を引くと、風の道が変わる。', 'あと少しで、てっぺんだ！', 'あの影、また座っていましたね。', 'きしむ音、止まったね。'), [O.eater]: T4('頂上は、すぐそこだ。', '雲が、切れたぞ。外が見える。', '…静かですね。頂上へ、行きましょう。', 'みんな、同じ方を見てる。'),
   [O.act1]: T4('ハルカは、頂上にいる。', '口は悪いが、道は知ってそうだ。', '町が、あるんでしょうか。', 'さっき、あの声の方を、見てたよ。'),
 };
 mergeBossHints({}, { retry: { [C18A_BATTLE.ikari]: 'c18a_ikari_event', [C18A_BATTLE.funanomi]: 'c18a_top_event' }, who: { [C18A_BATTLE.ikari]: NO, [C18A_BATTLE.funanomi]: NO } }); // ヒントの 文は 戦いの 係（data/boss-hints-c18a.js）

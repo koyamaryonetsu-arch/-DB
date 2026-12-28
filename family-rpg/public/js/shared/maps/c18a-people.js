@@ -28,7 +28,7 @@ export function attachPeople18(maps) {
   if (hill) openHill18(hill, H);
   if (camp) {
     const z = after(C18A_NEED, A.bird); trig(camp, 'c18a_start_event', MORN17D.zone, z);
-    thing(camp.id, 'c18a_tools', 'オルカの工具箱', { x: B.people.orca.x - 2, y: B.people.orca.y }, 'c18x_tools', 'c18a_x_tools', after(A.start)); thing(camp.id, 'c18a_chart', '足した地図', { x: B.people.chizu.x + 1, y: B.people.chizu.y + 1 }, 'c18x_chart', 'c18a_x_chart', after(A.start));
+    thing(camp.id, 'c18a_tools', 'オルカの工具箱', { x: B.people.orca.x + 1, y: B.people.orca.y }, 'c18x_tools', 'c18a_x_tools', after(A.start)); thing(camp.id, 'c18a_chart', '足した地図', { x: B.people.chizu.x + 1, y: B.people.chizu.y + 1 }, 'c18x_chart', 'c18a_x_chart', after(A.start));
   }
   if (hill) {
     trig(hill, 'c18a_hill_event', { x: H.x - 4, y: H.y - 1, w: 11, h: 8 }, after(A.start, K.cloth));

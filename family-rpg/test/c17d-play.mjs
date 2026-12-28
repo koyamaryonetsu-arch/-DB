@@ -1,5 +1,7 @@
 // 第5部 第3章 第4幕を 幕を 開けた 形で 通す（node --import ./test/c17d-open-hook.mjs test/c17d-play.mjs [one|two|three|cuts|cut|lose|goal|after]。test/c17d-a.test.js から べつの node で）
 import assert from 'node:assert/strict';
+import { PART6_C18A_OPEN } from '../public/js/shared/maps/c18a-flags.js';
+import { C18A_OBJ } from '../public/js/shared/data/c18a-objective.js'; // 第6部が 開いて いれば、朝の あとの 目標は 第6部への 案内
 import { player15 } from './c15a-play.js';
 import { place, stepOn, talkTo, fixedWorld } from './c9a-play.js';
 import { step, quiet, joinParty, answers } from './qb-helpers.js';
@@ -45,7 +47,7 @@ export { toDeck, toCamp, person, upto };
 async function main(mode) {
   if (mode === 'one') {
     const w = fixedWorld(17401), b = await person(w, 'ソラ'); b.landText = 'テストの大地'; b.s.char.c15pal = b.s.charId; const r = await whole([b]), c = r.c; assert.deepEqual(r.fought, [BOSS]);
-    for (const f of C17D_LINE) assert.ok(c.flags[f], f); assert.equal(w.data.names.land.n, 'テストの大地'); assert.equal(w.data.names.land.by, 'ソラ'); assert.equal(c.objective, C17D_OBJ.walk);
+    for (const f of C17D_LINE) assert.ok(c.flags[f], f); assert.equal(w.data.names.land.n, 'テストの大地'); assert.equal(w.data.names.land.by, 'ソラ'); assert.equal(c.objective, PART6_C18A_OPEN ? C18A_OBJ.go : C17D_OBJ.walk);
     for (const t of ['…お鼻だけ！', '0番です', '呼ばれて、しまいます', '名前は、\nあるのですか', '呼ばれると、いいですよ', '立派なよごれが', '…ただいま。', '「おかえり！」', 'くしゅん', 'すとんと座った', 'おうち、確認', '一番上が', '…お返事だ', '…朝ですか', 'おはようございます', '声は、そのままか', '…今、完成しました', 'ごはんだよー', '……10番。']) assert.ok(saw(b, t), t);
     for (const k of ['names17', 'skyName', 'title17']) assert.ok(used(b, k), k); const t = steps(b).find((q) => q[0] === 'title17')[1]; assert.equal(t.to, 'テストの大地'); assert.equal(b.s.map, MORN17D.map); assert.ok(!b.s.busy); assert.equal(buddyAt(w, b.s) > 0, true, '相棒が もどった'); print({ sec: r.sec });
   }
