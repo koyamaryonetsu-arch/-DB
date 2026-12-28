@@ -29,7 +29,7 @@ export function buildC18a() {
     const [a, P] = at[i - 1], [b, Q] = at[i]; warp(list[i - 1], P.north, b, Q.arrive, 'up'); warp(list[i], Q.south, a, P.back, 'down');
   }
   // 帆の とびらと 綱（印は ROPES18A。引く 場面は 物語の 係）
-  for (const q of SAILS18A) for (let y = q.y; y < q.y + q.h; y++) for (let x = q.x; x < q.x + q.w; x++) gate(list[q.floor], { x, y }, D(q.open ? 'SAILW' : 'SAILO'), D(q.open ? 'SAILO' : 'SAILW'), q.flag);
+  for (const q of SAILS18A) for (let y = q.y; y < q.y + q.h; y++) for (let x = q.x; x < q.x + q.w; x++) { const m = list[q.floor], shut = D(q.open ? 'SAILW' : 'SAILO'); m.tiles[y * m.w + x] = shut; gate(m, { x, y }, shut, D(q.open ? 'SAILO' : 'SAILW'), q.flag); } // 印が 無い 時の 姿は、地図の マスの 方（effectiveTile）
   for (const q of ROPES18A) gate(list[q.floor], q, D('ROPE'), D('ROPEON'), q.flag);
   return list;
 }

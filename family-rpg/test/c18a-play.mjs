@@ -96,9 +96,9 @@ async function main(mode) {
     const up = [A.start, K.bird, A.bird, K.pier, A.port, A.wall], names = (b) => steps(b).filter((q) => q[0] === 'say' && String(q[2]).startsWith('おかえりなさい、')).at(-1)?.[2], asked = (b) => b.msgs.some((m) => m.t === 'script' && m.steps.at(-1)?.[0] === 'choice' && JSON.stringify(m.steps.at(-1)).includes('ノクト二号'));
     const hold = (b) => { const f = b.onMsg; b.onMsg = (m) => { const n = b.queue.length; f(m); if (m.t === 'script' && JSON.stringify(m.steps.at(-1)).includes('ノクト二号')) b.queue.length = n; }; };
     for (const [how, want] of [['pick', 'ノクト二号'], ['leave', 'ハギレ'], ['cut', 'ハギレ']]) {
-      const w = fixedWorld(18130, { offline: false }), a = await person(w, 'ソラ', up), b = await person(w, 'ママ'); await joinParty(w, a, b); answers(a, [['ノクト二号', 2], ['出発する', 1]]); answers(b, [['ノクト二号', 2]]); if (how !== 'pick') hold(a); const t0 = w.now(), go = NEXT.find(([f]) => f === K.cloth)[1];
-      if (how === 'pick') await go([a, b]); else { await all([a, b], HILL17D.map, H.x, H.y + 8); a.send({ t: 'move', x: H.x + 0.5, y: H.y + 3.5, dir: 'up', moving: true, seq: a.s.posSeq }); assert.ok(await until(w, [a, b], () => asked(a))); if (how === 'cut') cut(a); assert.ok(await until(w, how === 'cut' ? [b] : [a, b], () => names(b), 20000), how); }
-      assert.equal(names(b), `おかえりなさい、${want}。`, how); if (how === 'leave') assert.ok(w.now() - t0 >= 45000, `${w.now() - t0}`); if (how === 'pick') assert.ok(a.s.char.flags[K.nigo]); else assert.ok(!a.s.char.flags[K.nigo] && !a.s.char.flags[K.shikaku]);
+      const w = fixedWorld(18130, { offline: false }); let a = await person(w, 'ソラ', up); const b = await person(w, 'ママ'); await joinParty(w, a, b); answers(a, [['ノクト二号', 2], ['出発する', 1]]); answers(b, [['ノクト二号', 2]]); if (how !== 'pick') hold(a); const t0 = w.now(), go = NEXT.find(([f]) => f === K.cloth)[1];
+      if (how === 'pick') await go([a, b]); else { await all([a, b], HILL17D.map, H.x, H.y + 8); a.send({ t: 'move', x: H.x + 0.5, y: H.y + 3.5, dir: 'up', moving: true, seq: a.s.posSeq }); assert.ok(await until(w, [a, b], () => asked(a))); if (how === 'cut') cut(a); if (how === 'cut') { await step(w, [b], 600); a = await back(a); answers(a, [['出発する', 1]]); } assert.ok(await until(w, [a, b], () => names(a), 20000), how); await quiet(w, [a, b]); }
+      assert.equal(names(a), `おかえりなさい、${want}。`, how); if (how !== 'cut') assert.equal(names(b), names(a)); if (how === 'leave') assert.ok(w.now() - t0 >= 45000, `${w.now() - t0}`); if (how === 'pick') assert.ok(a.s.char.flags[K.nigo]); else assert.ok(!a.s.char.flags[K.nigo] && !a.s.char.flags[K.shikaku]);
     }
     print({ free: 1 });
   }
@@ -116,7 +116,7 @@ async function main(mode) {
     print({ gust: hurts().length });
   }
   if (mode === 'side') {
-    const w = fixedWorld(18160), b = await person(w, 'ソラ', NEXT.map(([f]) => f)), c = b.s.char, l = [b], go = async (id) => { runScript(w, b.s, id); assert.ok(await quiet(w, l), id); }, n0 = () => b.msgs.length; answers(b, [['綱を引く', 1], ['飛びこむ', 1], ['休む', 0]]);
+    const w = fixedWorld(18160), b = await person(w, 'ソラ', NEXT.map(([f]) => f)), c = b.s.char, l = [b], go = async (id) => { runScript(w, b.s, id); assert.ok(await quiet(w, l), id); }, n0 = () => b.msgs.length; answers(b, [['綱を引く', 1], ['飛び込む', 1], ['休む', 0]]);
     const mapTouch = async (map, k) => { const from = n0(); await place(b, map, k.stand[0], k.stand[1]); await examine(b, k.x, k.y); await quiet(w, l); return steps(b, from).filter((q) => q[0] === 'say').map((q) => q[2]).join('/'); }, side = (map, x, y) => [[0, 1], [0, -1], [1, 0], [-1, 0]].map(([p, q]) => [x + p, y + q]).find(([p, q]) => !isBlocked(MAPS[map], p, q, w.hasFlagFn(b.s)));
     // ドア: じゅん番に だけ 開く
     const door = (i) => { const p = DP.doors[i - 1]; return mapTouch(M.drift, { ...p, stand: side(M.drift, p.x, p.y) }); };
@@ -139,6 +139,8 @@ async function main(mode) {
     for (const id of Object.values(M)) { for (const how of ['ルーラ', '羽']) { enterMap(ctx, id); const r = useWarp(ctx, how); assert.ok(r.ok && r.to?.[3], `${id} ${how} ${r.text}`); } for (const rec of [true, false]) for (const how of ['リレミト', '糸']) { enterMap(ctx, id, rec); const r = useWarp(ctx, how); assert.ok(r.ok && r.to?.[3], `${id} ${how} ${r.text}`); assert.ok([HILL17D.map, M.drift].includes(r.to[0]), `${id} ${how} → ${r.to}`); if (id === M.drift) assert.equal(r.to[0], HILL17D.map); } }
     // 丘の フウラから、また 行ける
     const w = fixedWorld(18170), b = await person(w, 'ソラ', NEXT.map(([f]) => f)); for (const n of [0, 1]) { answers(b, [['嵐の内へ行く', n]]); await place(b, HILL17D.map, H.x, H.y + 8); await talkTo(b, HILL17D.map, 'c18a_fuura_h', n); await quiet(w, [b]); assert.equal(b.s.map, M.drift, String(n)); assert.equal(b.s.char.objective, objective18a(() => true)); }
+    // 船の山で やめて、もどったら 同じ 所
+    for (const [id, x, y] of [[M.drift, DP.callStand.x, DP.callStand.y], [M.w2, WP[1].arrive.x, WP[1].arrive.y], [M.top, TP.back.x, 24]]) { const w2 = fixedWorld(18171, { offline: false }), q = await person(w2, 'ソラ', NEXT.map(([f]) => f)); await place(q, id, x, y); await step(w2, [q], 200); w2.disconnect(q.s, q.conn); await step(w2, [], 6000); assert.ok(!w2.sessions.size); const n = await back(q); await quiet(w2, [n]); assert.equal(n.s.map, id); }
     print({ after: 1 });
   }
 }

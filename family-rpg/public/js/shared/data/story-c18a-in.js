@@ -41,7 +41,7 @@ const gustScene = () => [
 const ropeSteps = (k) => (x) => (x.flag(K.rope) ? [['choice', '', ['綱を引く', 'そのまま'], [pull(k), []]]] : [...N('太い綱が、上の帆につながっている。'), ['choice', '', ['綱を引く', 'そのまま'], [[...pull(k), ['flag', K.rope]], []]]]);
 const pull = (k) => [sfx('c15b_rustle'), ['toggle', K[k]], sfx('c18a_creak'), hush(500)];
 // 風の 抜ける あな: はじめの 部屋へ（綱の 引き方で 行き止まりに なっても、ここから もどれる）
-const hole = (i) => () => [...N('手をかざすと、すいつく。\n引っ張ると、放してくれた。'), ['choice', '', ['飛びこむ', 'やめる'], [[sfx('c18a_inhale'), ['fade', 'out'], ['teleport', [W.w1, W.w2, W.w3, W.w4][i], ...c(WP[i].spoutTo), 'down'], sfx('c18a_exhale'), ['fade', 'in']], []]]];
+const hole = (i) => () => [...N('手をかざすと、すいつく。\n引っ張ると、放してくれた。'), ['choice', '', ['飛び込む', 'やめる'], [[sfx('c18a_inhale'), ['fade', 'out'], ['teleport', [W.w1, W.w2, W.w3, W.w4][i], ...c(WP[i].spoutTo), 'down'], sfx('c18a_exhale'), ['fade', 'in']], []]]];
 const roomScene = () => [...S(NO, 'ここの船長は、あきらめが悪いな。'), ...S(SP, '…すてきな部屋。'), ...mark(K.room)];
 const restSteps = () => [...N('破れた所が、ぬってある。\n一針ごとに、少しもどる、ぬい方だ。'), ['choice', '', ['休む', 'そのまま'], [[['fade', 'out'], ['bgm', 'inn'], hush(1700), ['heal'], ['call', (run) => { run.world.markDirty(); run.world.saveNow({ urgent: true }); }], ['bgm', 'resume'], ['fade', 'in'], ...N('HPとMPが、すっかり回復した。')], []]]];
 
@@ -61,12 +61,12 @@ const ikariAfter = () => [
 // ───── 9 頂上 ─────
 const [TX, TY] = c(TP.stand), top = (more) => [['fade', 'out'], ['guestHide', false], ['teleport', W.top, TX, TY, 'up'], ['hideNpc', 'c18a_haruka_n'], ['hideNpc', 'c18a_fuura_t'], ...more];
 const eaterScene = () => [
-  ['bgm', null], act('ki', 'c18x_chip', TP.stand.x - 2, TP.stand.y + 0.4, 'down', { shadow: false }), ['look', TX, TY - 3], mv('ki', TP.boss.x + 0.5, TP.boss.y + 1, 1.5, { keepDir: true }), ...gone('ki'), hush(500), pic('maw', { open: 0, ship: 0 }), hush(1500), pic('maw', { open: 0, ship: 0.62, ms: 3400 }), hush(3800), pic('maw', { open: 1, ship: 0.62, ms: 900 }), hush(1300), sfx('c18a_inhale'), pic('maw', { open: 1, ship: 1, ms: 1500 }), hush(1700), pic('maw', { open: 0, ship: 1, ms: 800 }), hush(1500), ...S(SP, '……今の。'), ...S(NO, '口だ。'), pic('maw', { open: 0.55, ship: 1, ms: 2600 }), hush(2900), pic('maw', { open: 0.55, ship: 1, eye: 1 }), hush(2600), pic(), hush(1000), sfx('c18a_inhale'), ['shake'], ...S(NO, '足に力を入れろ。\n…引かれるぞ。'),
+  ['bgm', null], act('ki', 'c18x_chip', TP.stand.x - 2, TP.stand.y + 0.4, 'down', { shadow: false }), ['look', TX, TY - 3], mv('ki', TP.boss.x + 0.5, TP.boss.y + 1, 1.5, { keepDir: true }), ...gone('ki'), hush(500), pic('maw', { open: 0, ship: 0 }), hush(1500), pic('maw', { open: 0, ship: 0.62, ms: 3400 }), hush(3800), pic('maw', { open: 1, ship: 0.62, ms: 900 }), hush(1300), sfx('c18a_inhale'), pic('maw', { open: 1, ship: 1, ms: 1500 }), hush(1700), pic('maw', { open: 0, ship: 1, ms: 800 }), hush(1500), ...S(SP, '……今の。'), ...S(NO, '口だ。'), pic('maw', { open: 0.12, ship: 1, body: 1, ms: 5200 }), hush(5600), pic('maw', { open: 0.8, ship: 1, body: 1, ms: 2200 }), hush(2600), pic('maw', { open: 0.8, ship: 1, body: 1, eye: 1 }), hush(2600), pic(), hush(1000), sfx('c18a_inhale'), ['shake'], ...S(NO, '足に力を入れろ。\n…引かれるぞ。'),
   ['choice', '', ['行く', '準備をしてから'], [[...fight(C18A_BATTLE.funanomi), ['flag', K.won2], ['sync'], ...birdsScene(), ...someoneScene()], [['fade', 'out'], ['bgm', 'resume'], ['look'], ['teleport', W.top, TX, TP.line.y + 3.5, 'down'], ['fade', 'in']]]],
 ];
 // 字は 出さない。早送りの 時も、絵は 4秒より 長く
 const birdsScene = () => [
-  ['bgm', null], pic('maw', { open: 0.7, eye: 1, ship: 1 }), hush(900), pic('maw', { open: 0, ship: 1, ms: 2600 }), sfx('c18a_exhale'), hush(3000), ['sync'], pic('white'), ...top([DAY, ['look', TX, TY - 2]]), hush(700), ['bgm', C18A_TRACKS.birds], pic('birds'), ['fade', 'in'], hush(15000),
+  ['bgm', null], pic('maw', { open: 0.7, body: 1, ship: 1, puff: 0 }), hush(900), sfx('c18a_exhale'), pic('maw', { open: 0, body: 1, ship: 1, puff: 1, ms: 2600 }), hush(3000), pic('maw', { open: 0, body: 0, ship: 1, ms: 3600 }), hush(3800), ['sync'], pic('white'), ...top([DAY, ['look', TX, TY - 2]]), hush(700), ['bgm', C18A_TRACKS.birds], pic('birds'), ['fade', 'in'], hush(15000),
   no(TX - 2.4, TY - 0.2, 'up'), sp(TX - 3.6, TY + 0.6, 'up'), fu('_mast', TP.climb.x + 0.5, TP.climb.y + 1.6, 'left'), ['look', TX + 1.6, TY - 0.8], pic(), hush(900), mv('fu', TP.climb.x + 0.5, TP.climb.y + 0.4, 1, { lift: 0.5 }), sfx('c15c_tap'), hush(300), mv('fu', TP.climb.x + 0.1, TP.climb.y, 1, { lift: 0 }), fu('_rest', TX + 2.6, TY, 'left'), hush(600), fu('_out', TX + 2.6, TY, 'right'), hush(3600), mv('sp', TX + 1.4, TY - 0.9, 1.6), ['face', 'sp', 'right'], hush(700), ['face', 'no', 'right'], hush(3000), ...N('だれも、鳴かなかった。'), hush(3000), ...mark(A.eater), obj(),
 ];
 

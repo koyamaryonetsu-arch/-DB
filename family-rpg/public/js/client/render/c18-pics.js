@@ -1,5 +1,5 @@
 // 第6部 第1章 第1幕（第173回 物語の 係）: 画面 いっぱいの 絵（台本の ['pic18', 絵, { … }]。出し入れは client/ui/pic18.js）※ ネタバレ注意
-//   cut_… 人の 係の 大写し（render/c18a-cut-art.js の CUTS18。cut_nade は 12秒の 手。{ sand: 1 } … かわいた 砂）/ wall 嵐の かべ（{ x かべの はし, dragon, bird, ship }）/ maw うずの 口（{ open, eye }）
+//   cut_… 人の 係の 大写し（render/c18a-cut-art.js の CUTS18。cut_nade は 12秒の 手。{ sand: 1 } … かわいた 砂）/ wall 嵐の かべ（{ x かべの はし, dragon, bird, ship }）/ maw 船呑み（{ open, body, eye, puff }）
 //   door ドアの 向こう（{ n }。c18-doors.js）/ birds 頂の 鳥（土地の 係 render/c18-birds.js）/ title 題 / white・dark
 //   どの 絵も、かならず どこかが ゆっくり 動く（長い 間に、止まって 見えない ように）。make(W, H, o) → (g, 秒, o) => 1コマ
 import { makeCanvas } from './pixel.js';
@@ -57,15 +57,49 @@ const wall = (W, H) => {
   };
 };
 
-// ───── うずの 口 ─────
-const maw = (W, H) => (g, t, o) => {
-  const u = Math.min(W, H), cx = W / 2, cy = H * 0.4, op = o.open || 0; g.fillStyle = lin(g, 0, 0, 0, H, [0, '#686e78'], [1, '#8c9092']); g.fillRect(0, 0, W, H);
-  for (let r = 13; r > 0; r--) { const q = r / 13, rr = u * (0.13 + q * 0.8); g.strokeStyle = r & 1 ? `rgba(196,200,198,${0.1 + q * 0.12})` : `rgba(52,58,68,${0.34 - q * 0.16})`; g.lineWidth = u * 0.07; for (let a = 0; a < 3; a++) { g.beginPath(); for (let i = 0; i <= 16; i++) { const v = i / 16, th = a * TAU / 3 + v * 1.7 + t * (0.5 + (1 - q) * 0.8) + r * 0.4, z = rr * (1 - v * 0.24); g.lineTo(cx + Math.cos(th) * z * 1.3, cy + Math.sin(th) * z * 0.72); } g.stroke(); } }
-  const a = u * (0.14 + op * 0.17), b = a * (0.42 + op * 0.36); g.fillStyle = rad(g, 0, 0, 0.55, 1.18, [0, '#0a0c12'], [0.7, 'rgba(14,16,24,0.94)'], [1, 'rgba(24,28,38,0)']); g.save(); g.translate(cx, cy); g.scale(a * 1.3, b); g.fillRect(-1.3, -1.3, 2.6, 2.6); g.restore();
-  if (op > 0.2) for (let i = 0; i < 26; i++) { const up = i & 1, th = (i / 26) * Math.PI * 0.94 + 0.1, x = cx - Math.cos(th) * a * 1.14, y = cy + (up ? -1 : 1) * Math.sin(th) * b * 0.86, l = u * (0.05 + R(i, 100) * 0.07) * op, d = up ? 1 : -1; line(g, [[x, y - d * l * 0.3], [x + (R(i, 101) - 0.5) * l * 0.4, y + d * l]], u * 0.012, '#8c8474'); if (i % 3 === 0) line(g, [[x - l * 0.24, y + d * l * 0.4], [x + l * 0.24, y + d * l * 0.36]], u * 0.006, '#a89c84'); }
-  if (o.eye) { const k = 0.7 + 0.3 * Math.sin(t * 0.9); oval(g, cx + u * 0.012, cy - b * 0.1, u * 0.007, u * 0.006, `rgba(196,232,214,${k})`); g.fillStyle = rad(g, cx + u * 0.012, cy - b * 0.1, 0, u * 0.05, [0, `rgba(140,214,190,${0.4 * k})`], [1, 'rgba(140,214,190,0)']); g.fillRect(cx - u * 0.05, cy - b * 0.1 - u * 0.06, u * 0.12, u * 0.12); }
-  if (o.ship !== undefined) { const v = o.ship, x = mix(W * 1.05, cx, v), y = mix(H * 0.16, cy, v), s = u * 0.0046 * (1 - v * 0.62); if (v < 0.995) { g.save(); g.translate(x, y); g.rotate(-v * 0.5); boat(g, 0, 0, s, false); g.restore(); } }
-  for (let i = 0; i < 14; i++) { const v = (t * 0.22 + R(i, 102)) % 1, th = R(i, 103) * TAU + v * 3, z = u * 0.9 * (1 - v); oval(g, cx + Math.cos(th) * z * 1.2, cy + Math.sin(th) * z * 0.7, u * 0.006 * (1.4 - v), u * 0.003, 'rgba(70,60,52,0.8)', th); } edge(g, W, H, 0.4);
+// ───── 船呑み ─────  { open 口 0〜1, body 雲から 出た 長さ 0〜1（0 … うずの 真ん中の 暗い 口 だけ）, eye 奥の 目, ship 船の いち 0〜1 }
+//   うつぼの ように 長い、大昔の 深い 海の 魚。歯は 帆柱と ろっ骨の 木組み・えらは 破れた 帆・ひげの ような 帆の 綱・小さな 目が 奥で 光る だけ
+const maw = (W, H) => {
+  const u = Math.min(W, H), cx = W / 2, cy = H * 0.3, N = 46, at = (v, t) => [cx + Math.sin(v * 3.5 + 0.35 + t * 0.12) * u * 0.33 * ez(v * 1.3) * (1.15 - v * 0.85), mix(cy, H * 0.56, Math.pow(v, 1.25)) + Math.sin(t * 0.5 - v * 5) * u * 0.012 * v], rad0 = (v) => u * (0.04 + 0.24 * Math.pow(v, 1.5));
+  const fog = (v, a, b) => { const q = cl(0.12 + v * 0.95), f = (m, n) => Math.round(mix(m, n, q)); return `rgb(${f(128, a[0])},${f(134, a[1])},${f(140, a[2])})`; };
+  // 破れた 帆（えら）。s … 左右・p … 息の ふくらみ
+  const gill = (g, x, y, s, l, p, i, v) => {
+    const n = 6, P = [[x, y - l * 0.5]], b = 1 + p * 0.35; for (let k = 0; k <= n; k++) { const q = k / n, w = l * (0.95 + R(i * 9 + k, 120) * 0.5) * b * (0.72 + 0.28 * Math.sin(q * Math.PI)); P.push([x + s * w, y - l * 0.62 + q * l * 1.3], [x + s * w * (0.62 + R(i * 9 + k, 121) * 0.2), y - l * 0.62 + (q + 0.07) * l * 1.3]); } P.push([x, y + l * 0.5]);
+    poly(g, P, fog(v, i & 1 ? [118, 112, 98] : [98, 94, 86])); for (let k = 1; k < 4; k++) line(g, [[x, y - l * 0.5 + k * l * 0.25], [x + s * l * 0.86 * b, y - l * 0.62 + (k / 4) * l * 1.3]], u * 0.004, 'rgba(38,34,32,0.55)'); // 帆の ぬい目
+  };
+  return (g, t, o) => {
+    const op = o.open || 0, k = cl(o.body || 0), out = ez(k * 2.6), blow = o.puff ? Math.sin(cl(o.puff) * Math.PI) : 0.12 + 0.12 * Math.sin(t * 0.8); g.fillStyle = lin(g, 0, 0, 0, H, [0, '#666c76'], [1, '#8c9092']); g.fillRect(0, 0, W, H);
+    // うず
+    g.lineCap = 'butt'; for (let r = 15; r > 0; r--) { const q = r / 15, rr = u * (0.1 + q * 0.92); for (let a = 0; a < 3; a++) { g.strokeStyle = (r + a) & 1 ? `rgba(200,204,202,${0.05 + q * 0.09})` : `rgba(48,54,64,${0.26 - q * 0.15})`; g.lineWidth = u * (0.05 + R(r * 3 + a, 104) * 0.05); g.beginPath(); for (let i = 0; i <= 22; i++) { const v = i / 22, th = a * TAU / 3 + v * 2.1 + t * (0.32 + (1 - q) * 0.6) + r * 0.7, z = rr * (1 - v * 0.2); g.lineTo(cx + Math.cos(th) * z * 1.3, cy + Math.sin(th) * z * 0.66); } g.stroke(); } }
+    g.fillStyle = rad(g, cx, cy, 0, u * 0.3, [0, 'rgba(18,20,28,0.85)'], [1, 'rgba(18,20,28,0)']); g.fillRect(cx - u * 0.3, cy - u * 0.3, u * 0.6, u * 0.6);
+    const [hx, hy] = at(k, t), hr = rad0(k), a = mix(u * (0.13 + op * 0.16), hr * (0.66 + op * 0.12), out), b = mix(a * (0.42 + op * 0.36), hr * (0.05 + op * 0.86), out), my = hy + hr * 0.1 * out;
+    if (k > 0.02) {
+      for (let i = 0; i <= N; i++) { const v = (i / N) * k, [x, y] = at(v, t), r = rad0(v); // 体: 遠い 方から
+        if (i % 3 === 0 && i < N - 3) { const f = r * (0.5 + R(i, 122) * 0.35); poly(g, [[x - r * 0.5, y - r * 0.7], [x - r * 0.1, y - r - f], [x + r * 0.16, y - r * 0.95 - f * 0.4], [x + r * 0.5, y - r * 0.66]], fog(v, [70, 70, 70])); } // 背の ひれ（やぶれた 布）
+        oval(g, x, y, r * 1.02, r, fog(v, [34, 38, 46])); oval(g, x - r * 0.1, y - r * 0.16, r * 0.84, r * 0.78, fog(v, [56, 62, 70])); oval(g, x - r * 0.2, y - r * 0.4, r * 0.46, r * 0.34, fog(v, [76, 82, 88]));
+        if (R(i, 123) > 0.45) { const th = R(i, 124) * 2.4 + 0.3, q = r * 0.78; oval(g, x + Math.cos(th) * q, y - Math.sin(th) * q * 0.6, r * 0.07, r * 0.05, fog(v, [128, 126, 114])); } } // ふじつぼ
+      g.globalAlpha = out; for (const s of [-1, 1]) for (let i = 2; i >= 0; i--) gill(g, hx + s * hr * (0.72 - i * 0.05), hy - hr * (0.12 - i * 0.02), s, hr * (0.98 - i * 0.2), blow, i + (s > 0 ? 3 : 0), k - i * 0.04);
+      // 頭: 上あご・下あご
+      oval(g, hx, hy, hr * 1.04, hr * (0.94 + op * 0.12), '#23272f'); oval(g, hx, hy - hr * 0.12, hr * 0.96, hr * 0.84, '#383e47'); oval(g, hx - hr * 0.12, hy - hr * 0.5, hr * 0.6, hr * 0.34, '#4b525b');
+      for (let i = 0; i < 9; i++) line(g, [[hx + (R(i, 125) - 0.5) * hr * 1.3, hy - hr * (0.5 + R(i, 126) * 0.36)], [hx + (R(i, 125) - 0.46) * hr * 1.45, hy - hr * (0.4 + R(i, 126) * 0.34)]], u * 0.004, 'rgba(18,20,26,0.55)'); // 古い きず
+      g.globalAlpha = 1;
+    }
+    // 口の 中
+    g.fillStyle = rad(g, 0, 0, 0.55, 1.18, [0, '#07080c'], [0.74, 'rgba(10,12,18,0.96)'], [1, `rgba(20,24,32,${out * 0.5})`]); g.save(); g.translate(hx, my); g.scale(a * mix(1.3, 1.06, out), Math.max(1, b)); g.beginPath(); g.arc(0, 0, 1.18, 0, TAU); g.fill(); g.restore();
+    const wx = a * mix(1.14, 1.08, out); // 歯: 帆柱（横木つき）と ろっ骨
+    if (op > 0.05) for (const up of [1, 0]) for (let i = 0; i < 13; i++) {
+      const q = (i + 0.5) / 13, th = q * Math.PI * 0.94 + 0.1, x = hx - Math.cos(th) * wx, y = my + (up ? -1 : 1) * Math.sin(th) * b * 0.96, d = up ? 1 : -1, rib = i % 3 === 1, l = Math.max(u * 0.02, b * (0.42 + R(i + up * 20, 100) * 0.42)) * Math.sin(th * 0.8 + 0.5), lean = (hx - x) * 0.12 + (R(i, 101) - 0.5) * l * 0.2;
+      if (rib) { g.strokeStyle = '#6d6252'; g.lineWidth = u * 0.014; g.lineCap = 'round'; g.beginPath(); g.moveTo(x, y - d * l * 0.15); g.quadraticCurveTo(x + (x < hx ? -1 : 1) * l * 0.3, y + d * l * 0.5, x + lean * 1.8, y + d * l); g.stroke(); continue; }
+      poly(g, [[x - u * 0.009, y - d * l * 0.2], [x + u * 0.009, y - d * l * 0.2], [x + lean + u * 0.003, y + d * l], [x + lean - u * 0.003, y + d * l]], i % 2 ? '#8f8470' : '#7d725f');
+      if (i % 3 === 0) { line(g, [[x + lean * 0.4 - l * 0.24, y + d * l * 0.42], [x + lean * 0.4 + l * 0.24, y + d * l * 0.36]], u * 0.006, '#a0937a'); line(g, [[x + lean * 0.4 - l * 0.24, y + d * l * 0.42], [x + lean * 0.8, y + d * l * 0.8]], u * 0.0025, 'rgba(160,148,122,0.6)'); }
+    }
+    // ひげの ような 帆の 綱
+    if (k > 0.02) { g.globalAlpha = out; for (let i = 0; i < 8; i++) { const q = (i + 0.5) / 8, x = hx + (q - 0.5) * hr * 1.7, y = my + b * 0.7 + hr * (0.34 - Math.abs(q - 0.5) * 0.7), l = hr * (0.7 + R(i, 127) * 0.8), P = []; for (let m = 0; m <= 8; m++) { const v = m / 8; P.push([x + Math.sin(t * 0.9 + i * 1.7 + v * 3) * hr * 0.12 * v - (q - 0.5) * -hr * 0.5 * v, y + l * v]); } line(g, P, u * (0.009 - i % 3 * 0.002), i & 1 ? '#6f6656' : '#857a66'); if (i % 3 === 0) { const e = P[8]; poly(g, [e, [e[0] + hr * 0.16, e[1] + hr * 0.04], [e[0] + hr * 0.05, e[1] + hr * 0.2]], '#8e8878'); } } g.globalAlpha = 1; }
+    if (o.eye) { const n = 0.7 + 0.3 * Math.sin(t * 0.9), ex = hx + u * 0.012, ey = my - b * 0.1; g.fillStyle = rad(g, ex, ey, 0, u * 0.05, [0, `rgba(140,214,190,${0.4 * n})`], [1, 'rgba(140,214,190,0)']); g.fillRect(ex - u * 0.06, ey - u * 0.06, u * 0.12, u * 0.12); oval(g, ex, ey, u * 0.007, u * 0.006, `rgba(196,232,214,${n})`); }
+    if (o.ship !== undefined) { const v = o.ship, x = mix(W * 1.05, cx, v), y = mix(H * 0.1, cy, v), s = u * 0.0046 * (1 - v * 0.62); if (v < 0.995) { g.save(); g.translate(x, y); g.rotate(-v * 0.5); boat(g, 0, 0, s, false); g.restore(); } }
+    for (let i = 0; i < 18; i++) { const v = (t * 0.22 + R(i, 102)) % 1, th = R(i, 103) * TAU + v * 3, z = u * 0.95 * (1 - v); oval(g, hx + Math.cos(th) * z * 1.2, my + Math.sin(th) * z * 0.8, u * 0.007 * (1.4 - v), u * 0.003, 'rgba(70,60,52,0.8)', th); } // 引かれる 木切れ
+    edge(g, W, H, 0.4);
+  };
 };
 
 // ───── 頂の 鳥: ゆっくり 横へ。光の すじと 雲の かげだけが 動く ─────

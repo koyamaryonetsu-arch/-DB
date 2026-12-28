@@ -2428,6 +2428,7 @@ export class Field {
     // 第90回 A班: bgmAt が 何も 返さない 時は いつもの 曲（ミドリナ地方の 星祭りの 村）
     const at = this.map.bgmAt?.(Math.floor(this.me.x), Math.floor(this.me.y), !!this.game.sky?.isNight(), (f) => this.hasFlag(f));
     if (at) return at;
+    if (at === '') return null; // 第6部: 曲を 止める 所（''。audio.play(null) は 止める）
     if (this.map.kind === 'dungeon') return this.map.bgm || 'cave';
     const name = this.areaName();
     for (const p of Object.values(PLACES)) if (p.name === name) return p.bgm;

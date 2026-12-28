@@ -41,6 +41,7 @@ export function attachPeople18(maps) {
   // ───── 吹きだまりの浜 ─────（ドアの すき間の 明かり・持ち主の いる ぼうし・風見の 絵は 土地の 係の 部品 wdlit・whq・wvane）
   const d = maps[W.drift]; if (!d) return; const all = { x: 0, y: 0, w: d.w, h: d.h }, wide = (m, p, r, s, show) => { for (let i = -r; i <= r; i++) act(m, p.x + i, p.y, s, show); }, art = (p, k, show = {}) => d.scenery.push({ k, x: p.x + 0.5, y: p.y + 0.86, ...show });
   trig(d, 'c18a_fall_event', all, after(K.flown, A.through)); trig(d, 'c18a_call_event', DP.call, after(A.through, K.voice));
+  { const q = rect(DP.zones.doors); d.bgmAt = (x, y) => (x >= q.x && y >= q.y && x < q.x + q.w && y < q.y + q.h ? '' : null); } // ドアだけの 原は、曲を 止める（浜は わざと 風も ない。足音だけ）
   for (const k of ['hats', 'doors', 'letters', 'masts']) trig(d, `c18a_zone_${k}`, rect(DP.zones[k]), after(A.through));
   add(d.id, N('c18a_fuura_m', 'フウラ', DP.perch, 'c18a_fuura_mastout', 'c18a_x_fuura', { dir: 'right', big: true, lift: DP.perchTop / 16, noShadow: true, show: after(A.through) }));
   DP.lost.forEach((p, i) => { act(d, p.x, p.y, `c18a_x_hat${i + 1}`, after(A.through, K[`hat${i + 1}`])); art(p, `whq${i + 1}`, { not: K[`hat${i + 1}`] }); });
