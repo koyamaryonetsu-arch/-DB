@@ -12,6 +12,11 @@ import { PART5_C17A_OPEN } from '../maps/c17a-flags.js';
 import { PART6_C18A_OPEN } from '../maps/c18a-flags.js';
 
 export const NEWS = [
+  // 名探偵 ★1 の 作り直し（shared/data/mystery-story1.js）
+  ...(FAMILY_DUNGEON_OPEN && fdOf('escape').ready ? [{
+      id: 'r188-story1', date: '2026-12-29', title: '名探偵★1が新しい物語に',
+      text: '名探偵の★1が、1本の新しい物語になりました。\n部屋を調べ、話を聞き、手掛かりを2つつないで、真相を明かします。見つけた物は、自分だけに見えます。\n1時間ほどの、読みごたえのある事件です。真相は、まだの人には内緒にしてください。',
+    }] : []),
   ...(PART6_C18A_OPEN ? [{
       id: 'r187-c18',
       date: '2026-12-29',
