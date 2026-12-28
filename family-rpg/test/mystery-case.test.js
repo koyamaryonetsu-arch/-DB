@@ -1,7 +1,7 @@
 // 謎解きの扉の 名探偵: くじの 確かめ（少しだけ。たくさんは tools/mystery-case-check.mjs）と、本物の 世界で 最後まで
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { begin, look, tick, finish } from './mystery-play.js';
+import { begin, look, tick, finish, put } from './mystery-play.js';
 import { checkOne } from '../tools/mystery-case-check.mjs';
 import { CASES } from '../public/js/shared/data/mystery-cases.js';
 import { makeCase, breaks, present, clueOf, personOf, openingLines, truthLines, endLines } from '../public/js/shared/mystery-logic.js';
@@ -110,6 +110,27 @@ test('答え選び: ほかの 全員が 答えて 30秒、のこりの 人が �
     for (let i = 0; i < 32 && G.ph === 'vote'; i++) { if (busy) c.send({ t: 'my', k: 'hi' }); await tick(world, bots, 20); if (i === 27) assert.equal(G.ph, 'vote', '30秒までは 待つ'); }
     assert.equal(G.ph, busy ? 'vote' : 'end'); if (!busy) assert.equal(G.right, true);
   }
+});
+test('答え選び: 始まる 前に 2分 手を 止めて いた 人も、いっしょに 集まり、30秒は 待って もらえる', async () => {
+  const { world, bots, run, P } = await begin(4212, 3, 1, { mode: 'case', lv: 60 }), G = run.st.G, M = run.st.M, [a, b, c] = bots, id = c.s.charId;
+  put(world, c, P.seats[personOf(G, G.c).at].map((v, i) => v + i)); const far = M.at(id);
+  for (let i = 0; i < 26; i++) { for (const x of [a, b]) x.send({ t: 'my', k: 'hi' }); await tick(world, bots, 100); } assert.ok(!M.ids().includes(id), '2分 さわって いない');
+  look(world, a, P.table); act(a, 'table', 'go'); act(b, 'ready', 'yes'); assert.equal(G.ph, 'vote'); assert.equal(M.ids().length, 3);
+  assert.notDeepEqual(M.at(id), far, '集合の 場所へ'); for (const x of bots) assert.ok(Math.hypot(M.at(x.s.charId)[0] - P.start[0], M.at(x.s.charId)[1] - P.start[1]) < 2.6);
+  for (const x of [a, b]) act(x, 'vote', 'try', { who: G.c, clue: '' }); assert.equal(G.ph, 'vote', '最後の 人が 答えた とたんに 締め切らない');
+  await tick(world, bots, 560); assert.equal(G.ph, 'vote', '30秒までは 待つ'); await tick(world, bots, 80); assert.equal(G.ph, 'end');
+});
+test('証拠を 見せる 窓: 開き直すと、前の 選びは 消える。同じ 窓の 描き直しでは 残る', async () => {
+  const was = globalThis.document, wasNode = globalThis.Node, node = () => { const e = { children: [], style: {}, dataset: {}, on: false, isConnected: true, classList: { add() {}, remove() {}, toggle: (k, v) => { if (k === 'on') e.on = !!v; } }, setAttribute() {}, addEventListener: (k, f) => { e[`on${k}`] = f; }, append: (...l) => { e.children.push(...l); }, appendChild: (x) => { e.children.push(x); } }; return e; };
+  globalThis.document = { createElement: node, createTextNode: (t) => t, getElementById: () => ({}), head: node() };
+  globalThis.Node = class { static [Symbol.hasInstance](x) { return !!x?.children; } };
+  try {
+    const { MY_UIS } = await import('../public/js/client/mystery-case-ui.js'), mem = { a: {}, b: {} }, l = [{ id: 'c1', t: '1' }, { id: 'c2', t: '2' }]; let get, box = null;
+    const open = (who, again = false) => { if (box && !again) box.isConnected = false; box = MY_UIS.evid({ l }, { mem: mem[who], el, sfx() {}, paint() {}, go: (t, f) => { get = f; } }).children[0]; return box; }, push = (i) => { box.children[i].onclick({ stopPropagation() {} }); };
+    const { el } = await import('../public/js/client/ui/dom.js');
+    open('a'); assert.equal(get(), null); push(0); assert.equal(get(), 'c1'); open('a', true); assert.equal(get(), 'c1', '描き直し'); assert.ok(box.children[0].on);
+    open('b'); assert.equal(get(), null, 'ほかの 人'); push(0); assert.equal(get(), 'c1', '同じ 証拠を 押すと 選べる'); open('a'); assert.equal(get(), null, '前の 人に もどった'); push(0); assert.equal(get(), 'c1'); open('a'); assert.equal(get(), null, '同じ 人に もう 一度');
+  } finally { if (was === undefined) delete globalThis.document; else globalThis.document = was; if (wasNode === undefined) delete globalThis.Node; else globalThis.Node = wasNode; }
 });
 test('手を 止めて いる 人の 手掛かりは、のこりの 人も 気づける。その 人の 分は 消えない', async () => {
   const { world, bots, run, P } = await begin(4220, 3, 2, { mode: 'case', lv: 60 }), G = run.st.G, M = run.st.M, [a, b, c] = bots, id = c.s.charId, own = { ...G.own }, got = [];

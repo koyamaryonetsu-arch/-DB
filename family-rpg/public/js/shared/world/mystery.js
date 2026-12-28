@@ -40,6 +40,7 @@ function kit(world, run) {
     // いま 遊んで いる 人（切れて いる 人・画面を 開いた まま 長く さわって いない 人は 数えない。だれも いなければ、つながって いる 人）
     ids: () => { const l = M.sess().filter((s) => !s.away), on = l.filter((s) => !left(st, s.charId)); return (on.length ? on : l).map((s) => s.charId); },
     calm: (id) => me(st, id).calm, // さわって いない 時間
+    wake() { for (const p of st.who.values()) p.calm = 0; }, // 全員の「さわって いない 時間」を 0から 数え直す（みんなで 集まる 時）
     name: (id) => sessOf(M, id)?.char.name || 'だれか',
     room: (id) => { const p = M.at(id); return p ? roomAt(M.place, p[0], p[1]) : ''; },
     at: (id) => { const s = sessOf(M, id); return s ? [s.x - MY_OFF, s.y - MY_OFF] : null; },

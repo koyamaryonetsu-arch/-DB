@@ -30,9 +30,11 @@ function evidence(h, l, key, after) {
   box.append(...(l.length ? l.map((c) => el('button', { 'aria-label': c.t, onclick: stop(() => { m[key] = m[key] === c.id ? null : c.id; h.sfx('cursor'); paint(); }) }, el('b', { text: c.t }), el('small', { text: c.s }))) : [el('div', { class: 'none', text: 'まだ、証拠を見つけていない。' })]));
   return [box, paint];
 }
+let shown = null; // 今 出て いる 証拠の 窓 { mem, box }
 MY_UIS.evid = (ui, h) => {
-  css(); if (!ui.l.some((c) => c.id === h.mem.c)) h.mem.c = null;
-  const [box, paint] = evidence(h, ui.l, 'c'); h.go('この証拠を見せる', () => h.mem.c); paint();
+  // 開き直した 時（ほかの 人へ・話に もどった 後）は、前の 選びを 消す。同じ 窓の 描き直しでは 残す
+  css(); if (!(shown?.mem === h.mem && shown.box.isConnected) || !ui.l.some((c) => c.id === h.mem.c)) h.mem.c = null;
+  const [box, paint] = evidence(h, ui.l, 'c'); shown = { mem: h.mem, box }; h.go('この証拠を見せる', () => h.mem.c); paint();
   return el('div', { class: 'myc' }, box);
 };
 // 締め切りまでの 残り（画面の 中で 数える。だれも 答えない 間は、0に なっても 待って いる）

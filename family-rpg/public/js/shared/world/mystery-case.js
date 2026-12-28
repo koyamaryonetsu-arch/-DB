@@ -114,6 +114,7 @@ function voteCard(M, id) {
 }
 // 集まって、答えを 選ぶ（みんなは 容疑者の 前に 並ぶ）
 function toVote(M) {
+  M.wake(); // 手を 止めて いた 人も 数えて、いっしょに 集める。答える 時間も 同じだけ ある
   const [x, y] = M.place.start; M.ids().forEach((id, i) => M.put(id, x + [0, -1, 1, -2, 2][i % 5], y + 0.3));
   M.G.ph = 'vote'; M.G.wait = 0; M.G.last = Infinity; M.G.votes = {}; M.sfx('encounter'); M.refresh();
 }
