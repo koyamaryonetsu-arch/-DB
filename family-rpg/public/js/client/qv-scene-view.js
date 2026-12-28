@@ -8,7 +8,7 @@ import { noteFdPhoto } from './fd-view.js'; // 家族ダンジョンの 終わ�
 import { npcSprite } from './field.js';
 import { monActor } from './render/mon-fine-cache.js';
 import { hallBoss } from '../shared/data/famact-dark.js';
-import { FD_LIST, clearedOf, openStar, fdStars } from '../shared/data/family-dungeon.js';
+import { FD_LIST, clearedOf, twinOf, openStar, fdStars } from '../shared/data/family-dungeon.js';
 import { el } from './ui/dom.js';
 import { fillLand } from '../shared/land-names.js';
 import { noteKing, look15 } from './c15d-view.js'; // 第154回: 歩く 王・走る 風
@@ -240,7 +240,7 @@ function fdProps(f) {
     if (q.need) { if (n >= q.need) out.push({ ...q, z: Math.max(0, Math.sin(performance.now() / 260 + q.hop * 20)) * q.hop, d: Math.floor(performance.now() / 2600 + q.need) % 2 ? 'right' : 'down' }); continue; }
     if (q.door === undefined) { out.push(q); continue; }
     const i = q.door, d = FD_LIST[i], on = d?.ready && openStar([me], d);
-    out.push({ ...q, s: on ? `fd_d_${i}_o_${clearedOf(me, d)}_${d.name}` : `fd_d_${i}_q` });
+    out.push({ ...q, s: on ? `fd_d_${i}_o_${Math.max(clearedOf(me, d), twinOf(d) ? clearedOf(me, twinOf(d)) : 0)}_${d.door || d.name}` : `fd_d_${i}_q` });
   }
   return out;
 }

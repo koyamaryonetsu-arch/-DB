@@ -152,7 +152,7 @@ const fdDoor = (n) => { const [, c, st, k = '0', name = ''] = n.split('_'), m = 
   for (const s of [-1, 1]) { g.box(s * 5.4 - 3.4, -9.4, 6.8, 7.4, null, { rad: 1, lw: 0.5, line: 'rgba(255,255,255,0.75)' }); g.ell(s * 1.9, -11, 1, 1, YEL, { lw: 0.4 }); }
   g.ell(0, -20.6, 8.8, 8.4, ['#c8f0ff', '#9adcff', '#a6e07a'], { lw: 0.8 }); // 絵の 窓（主が かさなる）
   if (c === '3') courtWin(g); // テニス: 魔物の 代わりに、球と ラケット
-  g.box(-29, -47, 58, 10.6, WOOD, { rad: 2.6, lw: 0.9 }); g.text(name, 0, -41.4, 7.6, '#ffffff', 54, { line: '#4a2814' });
+  g.box(-27, -47, 54, 10.6, WOOD, { rad: 2.6, lw: 0.9 }); g.text(name, 0, -41.4, 7.6, '#ffffff', 50, { line: '#4a2814' });
   const N = FD_LIST[+c]?.lv.length || 3; for (let i = 0; i < N; i++) g.star((i - (N - 1) / 2) * 9.4, -52, 4.2, i < +k ? YEL : ['#e4e0ea', '#b4b0c0', '#8a8698'], { lw: 0.7 });
   if (c === '4') mysWin(g.c); // 謎解きの扉: 魔物の 代わりに、かぎ穴と 虫めがね
 }; };

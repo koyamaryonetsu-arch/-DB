@@ -123,8 +123,8 @@ const PRIZE = [
 // 門の 広間（おくに 扉が 3つ。ふやす 時は、横に 4マスずつ 広げる）
 const LOBBY = [
   '###################',
-  '#prrprrprrrprrprrp#',
-  '#ppprrrrrrrrrrrppp#',
+  '#rrrprrprrrprrprrr#',
+  '#prrrrrrrrrrrrrrrp#',
   '#pppppppprpppppppp#',
   '#fpppppppr' + 'pppppppf#',
   '#ffppppppr' + 'ppppppff#',
