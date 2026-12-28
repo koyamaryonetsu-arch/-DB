@@ -47,7 +47,7 @@ export function attachPeople18b(maps) {
   for (const s of kuga.scenery) if (s.k === 'klids' && s.not) s.not = K.window; // 戸を 開ける 場面（6-2）で、たなが 動く 間は 役者
   const ku = (id, m, p, show, art = '', dir = 'down') => m.npcs.push(N(id, KUGA18, p, `c18b_kuga${art}`, 'c18b_x_kuga', show, { dir }));
   ku('c18b_kuga_n', kuga, P.kuga, after(B.kuga, [K.book])); ku('c18b_kuga_n2', kuga, P.kuga, after(B.act2)); ku('c18b_kuga_s', shelf, H.kuga, after(K.book, [B.act2]), '_sit');
-  kuga.npcs.push(N('c18b_isaki_n', ISAKI18, { x: P.bed.x + 0.5, y: P.bed.y }, 'c18b_chichi_ne', 'c18b_x_father', after(B.kuga, B.call), { solid: false }), N('c18b_mebaru_n', MEBARU18, P.mate, 'c18b_nakama', 'c18b_x_mebaru', after(B.kuga), { dir: 'left' }), N('c18b_peddler', TSUGI18, P.peddler, 'c18b_gyosho', 'c18b_x_peddler', after(B.rope), { dir: 'left' }));
+  kuga.npcs.push(N('c18b_isaki_n', ISAKI18, { x: P.bed.x + 0.5, y: P.bed.y + 0.42 }, 'c18b_chichi_ne', 'c18b_x_father', after(B.kuga, B.call), { solid: false }), N('c18b_mebaru_n', MEBARU18, P.mate, 'c18b_nakama', 'c18b_x_mebaru', after(B.kuga), { dir: 'left' }), N('c18b_peddler', TSUGI18, P.peddler, 'c18b_gyosho', 'c18b_x_peddler', after(B.rope), { dir: 'left' }));
   for (const x of [P.bed.x, P.bed.x + 1]) act(kuga, x, P.bed.y, 'c18b_x_father', after(B.kuga, B.call));
   hk(kuga, 'c18b_haruka_k', P.haruka, after(B.kuga, [B.kite]), 'right'); hk(kuga, 'c18b_haruka_k2', P.haruka, after(B.act2), 'right');
   trig(kuga, 'c18b_window_event', all(kuga), after(K.flown, B.kite));
