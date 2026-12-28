@@ -171,3 +171,9 @@ test('答え合わせ: もう 全員が 解いた 問いは 1まいの まとめ
     else { assert.equal(evs(bots[0], 'reveal').length, 0); const e = evs(bots[0], 'sum'); assert.equal(e.length, 1); assert.equal(e[0].l.length, 4); assert.ok(e[0].l.every((x) => x.q && x.tx)); }
   }
 });
+test('かばん: 家族が 先に 開けた 時は、どうすれば 自分でも 開くかを 言う。聞けば 開く。部屋の「あと」は、印の 数と 同じ', async () => {
+  const r = await open(5571, 2), { bots, G } = r, [a, b] = bots; tie(bots, G); G.ch = 2; const P = G.p[a.s.charId], need = T.cards.bag.need; P.got.push('ice'); act(a, 'go', { room: 'guest' }); const room = () => sy(a).rooms.find((x) => x.id === 'guest'), dots = () => sy(a).spots.filter((s) => !s.seen).length;
+  assert.equal(room().left, dots()); act(a, 'look', { spot: 'bag' }); assert.equal(evs(a, 'line').at(-1).tx, need.line); assert.equal(room().left, dots());
+  G.p[b.s.charId].got.push('bag'); act(a, 'look', { spot: 'bag' }); assert.equal(evs(a, 'line').at(-1).tx, need.line + need.tip); assert.ok(!P.got.includes('bag'));
+  const at = Object.keys(T.rooms).find((x) => { act(a, 'go', { room: x }); return sy(a).people.some((q) => q.id === need.shown[0]); }); assert.ok(at); act(a, 'show', { who: need.shown[0], card: 'ice' }); act(a, 'go', { room: 'guest' }); assert.ok(!sy(a).spots.find((s) => s.id === 'bag').seen, 'また まだの 印に もどる'); assert.equal(room().left, dots()); act(a, 'look', { spot: 'bag' }); assert.ok(P.got.includes('bag'));
+});
