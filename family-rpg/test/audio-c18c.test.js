@@ -36,7 +36,7 @@ test('第6部 第1章 第3幕: 約束の 曲・幕が 開くまで 一覧に 出
   assert.ok(_TRACKS.c18c_window.parts.every((p) => p.i === 'piano'), 'ピアノだけ');
   assert.equal(new Set(Object.values(TRACK_NAMES)).size, Object.keys(TRACK_NAMES).length);
   for (const f of ['audio-c18c.js', 'sfx-c18c.js']) assert.ok(gameFiles().some((x) => x.endsWith(`public/js/client/${f}`)));
-  assert.deepEqual(Object.keys(SFX_C18C).sort(), ['c18c_break', 'c18c_kaze']);
+  assert.deepEqual(Object.keys(SFX_C18C).sort(), ['c18c_break', 'c18c_cha', 'c18c_kaze', 'c18c_mado', 'c18c_nui', 'c18c_sen']);
   let n = 0;
   for (const f of Object.values(SFX_C18C)) f({ ctx: null, noise: () => n++ }, () => n++); // 音の 出ない 所でも 落ちない
   assert.equal(n, 7);
