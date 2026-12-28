@@ -12,6 +12,7 @@ import { hurtChar, hurtWalkers, tellHurt, walkersOf } from './party-hurt.js';
 import { POISON_RATE, POISON_STEPS, clearTrapPoison, setTrapPoison, stepTrapPoison, trapPoisonLeft } from '../trap-poison.js';
 import { sceneLive } from './qv-scenes.js';
 import { stepGust } from './wind18.js';
+import { stepLoad18, stepSlide18 } from './c18b-play.js';
 
 // リーダーに「ついていく」で 歩いて いる（リーダーが 同じ 地図に いる 時だけ）
 function following(world, s) {
@@ -24,10 +25,11 @@ function following(world, s) {
 export function stepTrap(world, s) {
   const now = world.now(), map = MAPS[s.map];
   // 地図が かわった・もどって きた・台本や 戦いの 間 … ここから TRAP_BACK の 間は 守る
-  if (s.trapMap !== s.map || s.busy || s.away) { s.trapMap = s.map; s.trapSafe = now + TRAP_BACK; }
+  if (s.trapMap !== s.map || s.busy || s.away) { s.trapMap = s.map; s.trapSafe = now + TRAP_BACK; s.glass18 = null; }
   const tx = Math.floor(s.x), ty = Math.floor(s.y), spot = `${s.map}:${tx},${ty}`;
   if (s.trapSpot !== spot) s.trapSpot = null;
   if (map?.wind18?.length && now >= (s.trapSafe || 0) && !(s.busy || s.away || s.flying || !(s.char?.hp > 0) || following(world, s) || sceneLive(world, s))) return stepGust(world, s, map); // 第6部の 突風
+  if ((map?.loads18 || map?.slides18) && now >= (s.trapSafe || 0) && !(s.busy || s.away || s.flying || !(s.char?.hp > 0) || following(world, s) || sceneLive(world, s))) return map.loads18 ? stepLoad18(world, s, map) : stepSlide18(world, s, map); // 第2幕: 落ちる 荷・走ると くずれる 坂
   if (!map || !trapGate(map, tx, ty) || s.trapSpot || now < (s.trapSafe || 0)) return false;
   if (s.busy || s.away || s.flying || !(s.char?.hp > 0) || following(world, s) || sceneLive(world, s)) return false;
   const ms = firePhaseMs(fracFor(world, s));
