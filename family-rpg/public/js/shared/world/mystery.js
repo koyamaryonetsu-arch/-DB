@@ -3,6 +3,7 @@
 //   ・人は charId で おぼえる（切れて もどっても 手帳は 残る）。保存 しない（サーバーを 入れ直したら、ほかの 扉と 同じく 広間から）
 //   画面 → サーバー { t: 'my', k: 'in' 全部 送って | 'shut' 窓を 閉じた | 'act', id 窓, a, v | 'mark', id | 'book', v 手帳を 開いて いる | 'quit' }
 //   サーバー → 画面 { t: 'my', k: 'st', … 全部 } ／ { k: 'card', card | null } ／ { k: 'note', note } ／ { k: 'hint', hint, hints } ／ { k: 'end' }
+import { askLetGo } from './ask-free.js';
 import { addScenes, pick } from './qv-scenes.js';
 import { FD_GAMES } from '../data/story-fd.js';
 import { fdRunOf, fdInside, seatOf, endFd, healAll, leaveFd } from './family-dungeon.js';
@@ -161,7 +162,7 @@ const PH = {
   },
   ready(M) {
     if (M.st.t < 1800) return;
-    const l = M.sess().filter((s) => !s.away && !s.busy && !s.battleId); if (!l.length) return;
+    const l = M.sess().filter((s) => !s.away && !s.battleId && askLetGo(M.world, s)); if (!l.length) return;
     healAll(M.world, M.sess()); fight(M, l);
   },
   // 戦いが なくなった（みんな 切れた など）: もう 一度
