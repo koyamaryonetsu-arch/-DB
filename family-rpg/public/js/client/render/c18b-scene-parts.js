@@ -5,6 +5,7 @@ import { hash2 } from '../../shared/rng.js';
 import { M18 } from './c18a-scene-parts.js';
 import { backStitch } from './c18a-stitch.js';
 import { FLEET_PARTS_18B } from './c18b-fleet-parts.js';
+import { PROP_PARTS_18B } from './c18b-props-parts.js';
 import { HOUSE_PARTS_18B } from './c18b-house-parts.js';
 const { so, kOf, box, S, set, oval18, WOOD, PALE, CLOTH, RED, STRAW, DARK, WHITE, PAPER, UMBER, SAND } = M18, R = (i, s) => hash2(i, s, 1877);
 const GL = [so(['#123a58', '#1d5580', '#2f76a6', '#5a9fc6', '#94cbe4', '#dcf4ff'], '#0c2438'), so(['#0f4038', '#1c6a58', '#2f8a70', '#58ae8e', '#94d6b8', '#dcfff0'], '#0a2a24'), so(['#4c2e12', '#744a1e', '#9a6a2c', '#c08e46', '#e4bc74', '#fff0c8'], '#301c0a'), so(['#3c6468', '#5a8a8c', '#82aeac', '#aacec8', '#d0e8e2', '#ffffff'], '#284448'), so(['#1c3466', '#2a4c88', '#4068ac', '#6c90cc', '#a4c0ec', '#e8f0ff'], '#142448')], GLOW = ['#7cc8ec', '#7ce0b8', '#f0bc68', '#d8f4f0', '#94b4f4'], CORK = so(['#6c4c34', '#8c6848', '#ac8860', '#c8a67c', '#e0c69c', '#f4e4c4'], '#46301e');
@@ -50,7 +51,7 @@ function gstool(cv) { const K = kOf(cv); for (const x of [-5, 5]) K.tube([[x, -8
 
 function groll(cv) { const K = kOf(cv); K.poly(box(-15, -4, 15, 2.4), CLOTH, { n: 'flat', bias: -0.1 }, 1); K.tube([[-14, -7], [14, -7]], [6.4, 6.4], RED); for (const x of [-9, 0, 9]) K.ink([[x, -13], [x + 0.6, -1.4]], 1, '#35608a', 0); for (const x of [-14, 14]) { K.ball(x, -7, 2.4, 6, CLOTH, { cast: false }); K.ink([[x - 0.4, -10], [x + 1, -7], [x - 0.4, -4.6]], 1, '#8c4438', 2); } K.tube([[-7, -13.4], [-7, 0]], [0.8, 0.8], STRAW, { cast: false }); K.tube([[7, -13.4], [7, 0]], [0.8, 0.8], STRAW, { cast: false }); } // 巻いた 布
 export const SCENE_PARTS_18B = {
-  ...FLEET_PARTS_18B, ...HOUSE_PARTS_18B, groll: S(44, 18, groll),
+  ...FLEET_PARTS_18B, ...HOUSE_PARTS_18B, ...PROP_PARTS_18B, groll: S(44, 18, groll),
   ...set('gpile', [heap(0, 46, 22, 26), heap(1, 34, 18, 20), heap(2, 64, 30, 34)], 100, 60), gbig0: S(86, 84, big(0, 0, 74, 0.1)), gbig1: S(84, 74, big(1, 3, 60, -0.16)), gbig2: S(96, 64, big(3, 2, 54, 0.06, 1)), ...set('gone', [lone(0, 0, 0.2), lone(1, 1, -0.24), lone(2, 2, 0.12), lone(4, 4, -0.1)], 30, 28),
   gsign0: S(34, 46, sign(0)), gsign1: S(34, 46, sign(1)), glamp0: S(48, 42, (cv) => glamp(cv, 0)), glamp1: S(48, 42, (cv) => glamp(cv, 1)), garch: S(124, 84, garch), gpeg: S(14, 16, gpeg),
   ...set('gshelf', [shelf(0), shelf(1), shelf(2)], 104, 72), gforty: S(88, 74, gforty), gbook: S(40, 34, gbook), gladder: S(26, 64, gladder), gstool: S(22, 18, gstool),
