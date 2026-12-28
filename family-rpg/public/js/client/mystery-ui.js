@@ -151,7 +151,7 @@ export const MY_UIS = {
     h.go('この並びで決める', () => (m.v.every((q) => q >= 0) ? [...m.v] : null)); paint();
     return h.el('div', { class: 'my-row' }, box, h.el('div', { class: 'my-btns up' }, pick, none));
   },
-  walk: (ui, h) => h.el('div', { class: 'my-col' }, gridView({ w: ui.w, h: ui.h, az: 1 }), label(h, '図の下が手前。床の上では、今いるますの名前が画面の上に出る')),
+  walk: (ui, h) => h.el('div', { class: 'my-col' }, gridView({ w: ui.w, h: ui.h, az: 1 }), label(h, '図の下が手前。床の上では、今いるますの名前が画面に出る')),
   plates: (ui, h) => h.el('div', { class: 'my-col' }, h.el('div', { class: 'my-btns' }, ui.syms.map((s) => h.el('span', { class: 'my-key' }, symEl(s, 36), h.el('small', { text: SYM[s] })))), label(h, `この部屋の床にある。${ui.need}枚を同時に踏む`)),
 };
 const lampEl = (c, size) => { const q = board(40, 40, (x) => { x.fillStyle = COLS[c][1]; x.beginPath(); x.arc(20, 20, 17, 0, 7); x.fill(); x.strokeStyle = '#fff'; x.lineWidth = 2; x.stroke(); text(x, COL[c], 20, 21, 17, c === 2 || c === 5 ? '#3a2a08' : '#fff'); }); q.style.width = `${size}px`; return q; };
