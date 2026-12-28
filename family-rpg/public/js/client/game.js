@@ -619,11 +619,13 @@ export class Game {
           const n = this.battleCount || 0;
           await this.waitBattleClosed();
           if (m.spectator && n !== (this.battleCount || 0)) m.skip = true;
+          if (m.runId === this.cutRun) m.skip = m.spectator = true;
         }
         // 見て いる 場面は、リーダーが 次へ 進めるまで 続いて いる（scriptEnd まで。watchStuck が「止まった」と まちがえない ように。第135回 F6）
         this.watchRun = m.spectator ? m.runId : null;
         this.script.enqueue(m);
         break;
+      case 'scriptCut': this.cutRun = m.runId; this.script.cutShort(m.runId); break; // みんなが 先へ 進んだ（謎解きの扉。world/mystery.js の passOn）
       case 'scriptEnd':
         if (this.staleAgain(m)) break;
         // 次の 台本が もう 始まって いる: 前の 台本の おわりの 知らせで、次の 台本を 終わらせない
@@ -672,7 +674,7 @@ export class Game {
       case 'battleEnd': return this.onBattleEnd(m);
       // 第61回: リーダーが けっかの まどを とじた（パーティーで いっしょに たたかった 時）
       case 'resultClose':
-        if (this.battle && (m.id === undefined || this.battle.id === m.id)) this.battle.leaderClose();
+        if (this.battle && (m.id === undefined || this.battle.id === m.id)) { this.battle.leaderClose(); if (m.all) this.battle.closeResult?.(); }
         break;
       // 第155回: 待って いた リーダーの 通信が 切れた・画面が 閉じた → 自分で 閉じられる
       case 'resultFree':

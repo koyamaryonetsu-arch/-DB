@@ -6,13 +6,15 @@
 import { addScenes, pick } from './qv-scenes.js';
 import { FD_GAMES } from '../data/story-fd.js';
 import { fdRunOf, fdInside, seatOf, endFd, healAll, leaveFd } from './family-dungeon.js';
-import { startFixedBattle } from './battles.js';
+import { startFixedBattle, readingResult, resultDone } from './battles.js';
 import { myMap, placeOf, STRONG } from '../data/mystery.js';
 import { MY_PLACES, MY_OFF, roomAt } from '../maps/mystery-maps.js';
 
 export const MY_MODES = {};
 export const STALL = [180000, 90000, 90000, 90000]; // 進まない 時間 → ヒント（1つ目・2つ目…）
 const AWAY = 8000; // 切れて これだけ たったら、その 人の 気づける 物を 残った 人へ
+const LEFT = 180000; // 画面を 開いた まま、これだけ さわって いない 人も 同じ
+const PASS = 30000; // ほかの 全員が 待って いる 時間（これで 先へ）
 const SEATS = [[0, 0], [-1, 0], [1, 0], [-2, 0], [2, 0]];
 const off = ([x, y]) => [x + MY_OFF, y + MY_OFF];
 
@@ -20,7 +22,8 @@ const off = ([x, y]) => [x + MY_OFF, y + MY_OFF];
 const inMy = (world, run) => fdInside(world, run).filter((s) => s.map === myMap(run.st.key, run.slot));
 const sessOf = (M, id) => M.sess().find((s) => s.charId === id);
 const sendTo = (M, id, m) => { const s = sessOf(M, id); if (s) M.world.send(s, { t: 'my', ...m }); };
-const me = (st, id) => { let p = st.who.get(id); if (!p) st.who.set(id, (p = { notes: [], hints: [], seen: new Set(), card: null, book: false, stall: 0, lv: 0, gone: 0 })); return p; };
+const me = (st, id) => { let p = st.who.get(id); if (!p) st.who.set(id, (p = { notes: [], hints: [], seen: new Set(), calm: 0, card: null, book: false, stall: 0, lv: 0, gone: 0 })); return p; };
+const left = (st, id) => me(st, id).calm >= LEFT; // 画面を 開いた まま、放って ある
 const shown = (M, id) => { const f = M.st.ph === 'play' ? MY_MODES[M.mode].force?.(M, id) : null; return f ? { ...f, force: 1 } : me(M.st, id).card; };
 function hello(M, id) {
   const st = M.st, p = me(st, id);
@@ -33,7 +36,9 @@ function kit(world, run) {
     world, run, st, mode: run.game, star: run.star, place: MY_PLACES[st.key], prac: !!run.prac, rng: () => world.rng.next(), now: () => world.now(),
     get G() { return st.G; },
     sess: () => inMy(world, run),
-    ids: () => M.sess().filter((s) => !s.away).map((s) => s.charId),
+    // いま 遊んで いる 人（切れて いる 人・画面を 開いた まま 長く さわって いない 人は 数えない。だれも いなければ、つながって いる 人）
+    ids: () => { const l = M.sess().filter((s) => !s.away), on = l.filter((s) => !left(st, s.charId)); return (on.length ? on : l).map((s) => s.charId); },
+    calm: (id) => me(st, id).calm, // さわって いない 時間
     name: (id) => sessOf(M, id)?.char.name || 'だれか',
     room: (id) => { const p = M.at(id); return p ? roomAt(M.place, p[0], p[1]) : ''; },
     at: (id) => { const s = sessOf(M, id); return s ? [s.x - MY_OFF, s.y - MY_OFF] : null; },
@@ -56,7 +61,7 @@ function kit(world, run) {
     say: (t, ms = 4000) => st.k?.say(t, ms),
     pop: (x, y, t, ms) => st.k?.pop(x + MY_OFF, y + MY_OFF, t, ms),
     // みんなで 見る 話。読み終わったら then（とちゅうで 切れても、だれも 読んで いない 時間が 続けば 進む）
-    scene(lines, then) { shutAll(M); Object.assign(st, { ph: 'scene', t: 0, quiet: 0, lines, then, told: false, read: false }); },
+    scene(lines, then) { shutAll(M); Object.assign(st, { ph: 'scene', t: 0, quiet: 0, lines, then, told: false, read: false, done: new Set(), late: 0 }); },
     boss({ strong = false } = {}) { shutAll(M); Object.assign(st, { ph: 'ready', t: 0, strong, clear: world.now() - run.t0 }); M.sfx('encounter'); },
   };
   return M;
@@ -87,7 +92,7 @@ const GAME = {
 FD_GAMES.escape = GAME; FD_GAMES.case = GAME;
 // 今 いる 人（切れて 8びょう いないなら 数えない）。かわったら、遊びへ 知らせる
 function seats(M, now = false) {
-  const ids = M.sess().filter((s) => !s.away || me(M.st, s.charId).gone < AWAY).map((s) => s.charId), key = [...ids].sort().join();
+  const ids = M.sess().filter((s) => (!s.away || me(M.st, s.charId).gone < AWAY) && !left(M.st, s.charId)).map((s) => s.charId), key = [...ids].sort().join();
   if (!ids.length || (!now && key === M.st.seats)) return;
   M.st.seats = key; MY_MODES[M.mode].seats?.(M, ids);
 }
@@ -97,8 +102,10 @@ export function onMy(world, s, m) {
   const run = s.inWorld && s.char ? fdRunOf(world, s) : null;
   if (!run?.st?.who || !MY_MODES[run.game] || s.map !== myMap(run.st.key, run.slot)) { if (m.k === 'in') world.send(s, { t: 'my', k: 'end' }); return; }
   const M = myKit(world, run), id = s.charId, p = me(run.st, id);
+  if (m.k !== 'read' && m.k !== 'in') p.calm = 0; // hi … さわった 知らせ
   switch (m.k) {
     case 'in': hello(M, id); break;
+    case 'read': if (s.runId && m.run === s.runId) run.st.done?.add(id); break; // 話を 見て いる 人が、最後まで 読んだ
     case 'shut': p.card = null; break;
     case 'book': p.book = !!m.v; break;
     case 'mark': { const n = p.notes.find((q) => q.id === m.id); if (n) { n.my = n.my ? 0 : 1; sendTo(M, id, { k: 'note', note: n }); } break; }
@@ -126,6 +133,21 @@ function fight(M, list) {
     .then((res) => { if (st.ph !== 'fight' || st.fightNo !== no) return; st.t = 0; st.ph = res === 'win' ? 'won' : 'again'; });
 }
 const busy = (M) => M.sess().some((s) => !s.away && (s.battleId || s.busy || (s.reading && s.invuln > 0)));
+// だれか 1人が 放って おいても、みんなを 止めない
+//   話 … 進める 人（始めた 人）の ほかが 全員 読み終わって 30びょう → 話を 閉じて 先へ（その 人の 画面の 窓も 閉じる）
+function passOn(M, dt) {
+  const { world, st } = M, r = [...world.runs.values()].find((x) => M.sess().some((s) => s.runId === x.id)); if (!r?.waiting) { st.late = 0; return; }
+  const who = r.awaited, l = r.watchers.filter((s) => !s.hidden);
+  st.late = l.length && l.every((s) => st.done.has(s.charId)) ? st.late + dt : 0;
+  if (st.late < PASS) return;
+  st.read = true; world.send(who, { t: 'scriptCut', runId: r.id }); M.tell(who.charId, 'みんなが待っていたので、話を先へ進めた'); r.abort();
+}
+//   戦いの 結果 … リーダーが 閉じないと、ほかの 人も 閉じられない → 30びょうで みんなの 窓を 閉じる
+function closeResults(M, dt) {
+  const st = M.st, l = M.sess().filter((s) => readingResult(s)); st.res = l.length ? (st.res || 0) + dt : 0;
+  if (st.res < PASS) return;
+  st.res = 0; for (const s of l) { M.world.send(s, { t: 'resultClose', all: 1 }); resultDone(M.world, s); }
+}
 const PH = {
   scene(M, dt, k) {
     const st = M.st;
@@ -163,11 +185,14 @@ const AHEAD = { up: [0, -1], down: [0, 1], left: [-1, 0], right: [1, 0] };
 const D = {
   perHud: true, low: true,
   init(g) { g.live = true; },
+  always(g, dt) { const M = MOF(g); if (!M || !g.people.length) return; closeResults(M, dt); if (M.st.ph === 'scene' && M.st.told) passOn(M, dt); },
   tick(g, dt, k) {
     const M = MOF(g); if (!M) return;
     const st = M.st; st.k = k; st.t += dt;
     for (const s of M.sess()) {
       const p = me(st, s.charId); p.gone = s.away ? p.gone + dt : 0;
+      if (st.ph !== 'play' || s.away || p.x !== s.x || p.y !== s.y) p.calm = 0; else p.calm += dt;
+      p.x = s.x; p.y = s.y;
       if (p.conn !== s.conn && !s.away) { if (p.conn) hello(M, s.charId); p.conn = s.conn; } // つなぎ直した
       if (st.ph !== 'play' || s.away || p.lv >= 4 || shown(M, s.charId)?.force) continue;
       p.stall += dt;

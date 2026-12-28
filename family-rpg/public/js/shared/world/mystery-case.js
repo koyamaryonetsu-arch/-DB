@@ -8,7 +8,7 @@ import { makeRng } from '../rng.js';
 import { MY_MODES } from './mystery.js';
 
 export { MY_MODES };
-const ASK_MS = 40000, VOTE_MS = 120000; // 返事の ない 人を 待つ 時間
+const ASK_MS = 40000, VOTE_MS = 120000, LATE_MS = 30000; // 返事の ない 人を 待つ 時間 ／ ほかの 全員が 答えて、のこりの 人が さわって いない 時間
 const OK = ['ask', 'vote'];
 const found = (G, id) => (G.found[id] ||= []);
 const mine = (G, id) => G.clues.filter((c) => G.own[c.id] === id && !found(G, id).includes(c.id));
@@ -105,7 +105,7 @@ function voteCard(M, id) {
 // 集まって、答えを 選ぶ（みんなは 容疑者の 前に 並ぶ）
 function toVote(M) {
   const [x, y] = M.place.start; M.ids().forEach((id, i) => M.put(id, x + [0, -1, 1, -2, 2][i % 5], y + 0.3));
-  M.G.ph = 'vote'; M.G.t = 0; M.G.votes = {}; M.sfx('encounter'); M.refresh();
+  M.G.ph = 'vote'; M.G.t = 0; M.G.last = Infinity; M.G.votes = {}; M.sfx('encounter'); M.refresh();
 }
 function check(M) {
   const G = M.G, ids = M.ids(); if (!ids.length) return;
@@ -170,7 +170,7 @@ MY_MODES.case = {
     if (cid === 'vote' && G.ph === 'vote') {
       const who = v?.who, clue = String(v?.clue || '');
       if (a !== 'try' || G.votes[id] || !caseOf(G).people.some((p) => p.id === who)) return null;
-      G.votes[id] = { who, clue: found(G, id).includes(clue) ? clue : '' }; M.sfx('confirm'); M.refresh(); check(M); return null;
+      G.votes[id] = { who, clue: found(G, id).includes(clue) ? clue : '' }; G.last = G.t; M.sfx('confirm'); M.refresh(); check(M); return null;
     }
     if (G.ph !== 'look') return null;
     if (cid === TABLE && a === 'go') { Object.assign(G, { ph: 'ask', by: id, yes: { [id]: 1 }, t: 0 }); M.card(id, null); M.refresh(); check(M); return null; }
@@ -192,6 +192,7 @@ MY_MODES.case = {
     if (!OK.includes(G.ph)) return;
     G.t += dt;
     if (G.ph === 'ask' && G.t > ASK_MS) toVote(M);
+    else if (G.ph === 'vote' && G.t - G.last > LATE_MS && M.ids().every((id) => G.votes[id] || M.calm(id) > LATE_MS)) reveal(M);
     else if (G.ph === 'vote' && G.t > VOTE_MS && M.ids().some((id) => G.votes[id])) reveal(M);
   },
   outro: (M) => endLines(M.G), // ボスに 勝った あとの 話（土台が 宝箱の 部屋の 前に 流す）

@@ -93,6 +93,22 @@ test('話の とちゅうで みんな 切れても 進む。サーバーを 入
   world.saveNow({ urgent: true }); const data = clone(world.data), w2 = fixedWorld(1, { data: clone(data) });
   for (const [i, b] of back.entries()) { const q = new Bot(w2, b.name); await q.login(); q.send({ t: 'play', id: b.s.charId }); await q.settle(); assert.equal(q.s.map, home[i]?.map || FD_LOBBY); assert.deepEqual(compareChar(data.characters[b.s.charId], q.s.char), []); q.send({ t: 'my', k: 'in' }); assert.ok(!my(q, 'st').length, '中には もどらない'); }
 });
+// 画面を 開いた まま 放って おく 人（つながって いるが、何も 返さない）
+const leave = (b) => { b.flushQueue = () => { b.queue.length = 0; }; };
+test('放って おく 人が いても 止まらない: 話は、ほかの 全員が 読み終わって 30秒で 先へ・その 人の 話の 窓も 閉じる・勝った 後も 宝箱まで', async () => {
+  const { world, bots, run } = await begin(28, 3), M = myKit(world, run), [A, B, C] = bots; let ok = 0; leave(A); M.scene([[null, 'あ'], [null, 'い']], () => { ok++; });
+  for (let i = 0; i < 100 && !A.s.runId; i++) await tick(world, bots, 1); assert.ok(A.s.runId && [...world.runs.get(A.s.runId).watchers].length === 2, '進める 人は A'); const no = A.s.runId, read = (b) => b.send({ t: 'my', k: 'read', run: no });
+  read(B); await tick(world, bots, 900); assert.equal(ok, 0, '読んで いる 人が いる 間は 待つ'); read(C); await tick(world, bots, 500); assert.equal(ok, 0, '30秒 たつまでは 待つ'); await tick(world, bots, 160); assert.equal(ok, 1);
+  assert.ok(A.msgs.some((m) => m.t === 'scriptCut' && m.runId === no) && !B.msgs.some((m) => m.t === 'scriptCut')); assert.equal(run.st.ph, 'play'); assert.ok(bots.every((b) => !b.s.busy));
+  M.boss(); await tick(world, bots, 60); assert.equal(run.st.ph, 'fight'); const auto = (b) => { for (const m of b.msgs.splice(0)) if (m.t === 'script' && m.spectator) b.send({ t: 'my', k: 'read', run: m.runId }); };
+  for (let i = 0; i < 300 && !run.hall; i++) { for (const c of world.battles.values()) for (const e of c.battle.enemies) e.hp = Math.min(e.hp, 1); await tick(world, bots, 20); auto(B); auto(C); } assert.ok(run.hall, `止まった: ${run.st.ph}`);
+});
+test('放って おく 人の 気づける 物は、3分で ほかの 人へ。さわると もどる。結果の 窓は 30秒で みんなの 分を 閉じる', async () => {
+  const { world, bots, run, P } = await begin(29, 2), M = myKit(world, run), G = run.st.G, [A, B] = bots, own = (b) => G.clues.filter((c) => !G.gates[c.gate].open && c.own === b.s.charId).length; assert.ok(own(A) && own(B)); leave(B);
+  for (let i = 0; i < 37; i++) { A.send({ t: 'my', k: 'hi' }); await tick(world, bots, 100); if (i === 30) assert.ok(own(B), 'まだ 3分 たって いない'); } assert.equal(own(B), 0); assert.deepEqual(M.ids(), [A.s.charId]);
+  B.send({ t: 'my', k: 'hi' }); await tick(world, bots, 3); assert.equal(M.ids().length, 2); assert.ok(own(B), 'さわった 人にも また 分ける'); assert.ok(P);
+  for (const b of bots) { b.s.reading = true; b.s.invuln = 120000; } B.s.resultFollowers = [A.s.id]; await tick(world, bots, 500); assert.ok(B.s.reading); await tick(world, bots, 160); assert.ok(!A.s.reading && !B.s.reading); for (const b of bots) assert.ok(b.msgs.some((m) => m.t === 'resultClose' && m.all));
+});
 test('練習: 1人で 全部の 手掛かりに 気づけて、終わりまで。記録も ごほうびも 付かない', async () => {
   const { world, bots, run, P } = await begin(27, 1, 1, { prac: true }), b = bots[0]; answers(b, [['もう一度', 1]]); const was = clone(realData(world.data).characters[b.s.charId]); assert.ok(run.st.G.clues.every((c) => c.own === b.s.charId));
   await solveAll(world, bots, run, P); for (let i = 0; i < 900 && !run.st.ph.startsWith('won') && b.s.map !== FD_LOBBY; i++) await tick(world, bots, 20);

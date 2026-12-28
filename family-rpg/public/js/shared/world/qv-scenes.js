@@ -181,6 +181,7 @@ export function sceneTick(world, players, dt) {
 function step(world, g, dt) {
   const k = g.k;
   k.parts = g.people.filter((s) => !s.busy && !s.away && !s.battleId);
+  g.d.always?.(g, dt); // みんなが 話・戦いの 間も（待ちすぎない ため。謎解きの扉）
   if (g.ending) {
     // 文を 読んで いる 人が いる 間は まつ（みんなで 見る）
     if (g.people.length && g.people.every((s) => s.away || (!s.busy && !s.battleId)) && startRun(world, g, g.ending, null, null)) { g.ending = null; g.idle2 = 0; for (const s of g.people) s.qvEnd = true; }

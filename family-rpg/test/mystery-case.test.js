@@ -72,6 +72,15 @@ test('全員が 外しても、真相が 出て、強い ボスに なり、終�
   assert.equal(run.st.strong, true); assert.ok(clueOf(G, 'b')); assert.ok(await finish(world, bots, run));
 });
 
+test('答え選び: ほかの 全員が 答えて 30秒、のこりの 人が さわって いなければ 先へ。選んで いる 人は 待つ', async () => {
+  for (const busy of [false, true]) {
+    const { world, bots, run, P } = await begin(4211, 3, 1, { mode: 'case', lv: 60 }), G = run.st.G, [a, b, c] = bots;
+    look(world, a, P.table); act(a, 'table', 'go'); act(b, 'ready', 'yes'); act(c, 'ready', 'yes'); assert.equal(G.ph, 'vote'); await tick(world, bots, 700); assert.equal(G.ph, 'vote', 'まだ だれも 答えて いない');
+    act(a, 'vote', 'try', { who: G.c, clue: '' }); await tick(world, bots, 20); act(b, 'vote', 'try', { who: G.c, clue: '' });
+    for (let i = 0; i < 32 && G.ph === 'vote'; i++) { if (busy) c.send({ t: 'my', k: 'hi' }); await tick(world, bots, 20); if (i === 27) assert.equal(G.ph, 'vote', '30秒までは 待つ'); }
+    assert.equal(G.ph, busy ? 'vote' : 'end'); if (!busy) assert.equal(G.right, true);
+  }
+});
 test('ヒント: 何も 見つけて いない 時も、全部 見つけた あとも、4だん とも 文が 出る（犯人の 名前だけを 言わない）', async () => {
   const { world, bots, run, P } = await begin(4301, 2, 5, { mode: 'case' }), M = run.st.M, G = run.st.G;
   const all = () => { for (const b of bots) for (let lv = 1; lv <= 4; lv++) { const h = MY_MODES.case.hint(M, b.s.charId, lv); assert.ok(h.title && h.lines.length && h.lines.every((t) => t && !/undefined|\{/.test(t)), JSON.stringify(h)); const names = CASES[5].people.filter((p) => h.lines.join().includes(p.name)); assert.ok(!h.lines.join().includes('疑い') || names.length === 2, h.lines.join()); } };

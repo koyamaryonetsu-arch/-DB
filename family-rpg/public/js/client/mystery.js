@@ -77,11 +77,19 @@ export class MysteryView {
   onChat(from, text) { this.log.push([from, text]); if (this.log.length > 20) this.log.shift(); this.paintLog(); }
   end() { this.close(true); this.st = null; this.want = null; this.log = []; this.mem = {}; if (this.btn) this.btn.hidden = true; }
   // 画面を 作り直した 時（つなぎ直し など）
-  reset() { this.w = null; this.tell = null; this.btn = null; if (this.st) this.send({ k: 'in' }); }
+  reset() { this.readRun = null; this.w = null; this.tell = null; this.btn = null; if (this.st) this.send({ k: 'in' }); }
+  // サーバーへ: 見て いる 話を 読み終わった（進める 人だけを ずっと 待たない ため）・画面に さわった（放って ある 画面と 見分ける。5びょうに 1回まで）
+  report(g) {
+    if (g.watchRun && !g.script.running && this.readRun !== g.watchRun) { this.readRun = g.watchRun; this.send({ k: 'read', run: g.watchRun }); }
+    if (!this.touch) { this.touch = () => { this.hot = true; }; for (const e of ['pointerdown', 'keydown']) addEventListener(e, this.touch, { capture: true, passive: true }); }
+    const pad = g.input.pad; if (pad?.dir?.x || pad?.dir?.y || Object.values(pad?.prev || {}).some(Boolean)) this.hot = true;
+    const t = performance.now(); if (this.hot && !(t - this.hiAt < 5000)) { this.hot = false; this.hiAt = t; this.send({ k: 'hi' }); }
+  }
   // まいフレーム（フィールドの 間だけ。game.js）
   frame() {
     if (!this.st) return;
     const g = this.game, on = this.on && g.state === 'field';
+    if (on) this.report(g);
     if (!on) { if (this.w || this.tell) this.close(true); if (this.btn) this.btn.hidden = true; return; }
     if (!this.btn?.isConnected) { css(); this.btn = el('button', { class: 'win hud-btn my-hud', text: '手帳', onclick: () => this.book() }); g.hud.btns.prepend(this.btn); }
     this.btn.hidden = false; this.btn.classList.toggle('new', !!this.fresh);
