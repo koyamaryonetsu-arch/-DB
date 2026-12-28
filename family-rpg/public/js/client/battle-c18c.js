@@ -65,15 +65,14 @@ export const KIT18C = {
   },
 };
 
-// 人の まどの しるし
-const tag = (k, text, bg, ring = '') => `.b-mem.${k}::after { content: ${text}; background: ${bg}; }${ring ? `\n.b-mem.${k} { box-shadow: 0 0 0 2px ${ring} inset; }` : ''}`;
+// 人の まどの しるし（札の 形と 置き場〈.sts の 先頭〉は battle-c18.js の CSS）
+const tag = (k, text, bg, ring = '') => `.b-mem.${k} .sts::before { content: ${text}; background: ${bg}; }${ring ? `\n.b-mem.${k} { box-shadow: 0 0 0 2px ${ring} inset; }` : ''}`;
 const ALL = ['c18-lamp', 'c18-prev', 'c18-ate', 'c18-hold', 'c18-brace'];
-export const CSS18C = `${ALL.map((k) => `.b-mem.${k}::after`).join(', ')} { position: absolute; right: 46px; top: -5px; padding: 0 6px; border-radius: 8px; font-size: 11px; font-weight: 700; line-height: 17px; color: #fff; z-index: 3; pointer-events: none; }
-${[tag('c18-lamp', "'灯'", '#8c5c10', '#f0c060'), tag('c18-prev', "'灯は休み'", '#4c4470'), tag('c18-ate', "'灯なし：' attr(data-c18v)", '#343c4c'), tag('c18-hold', "'押さえ' attr(data-c18v)", '#5c4c38', '#e8dcc0'), tag('c18-brace', "'こらえる！'", '#34607c', '#a8d8f0')].join('\n')}`;
+export const CSS18C = `${[tag('c18-lamp', "'灯'", '#8c5c10', '#f0c060'), tag('c18-prev', "'灯は休み'", '#4c4470'), tag('c18-ate', "'灯なし：' attr(data-c18v)", '#343c4c'), tag('c18-hold', "'押さえ' attr(data-c18v)", '#5c4c38', '#e8dcc0'), tag('c18-brace', "'こらえる！'", '#34607c', '#a8d8f0')].join('\n')}`;
 export const MARKS18C = ALL;
 export const LAMPS18C = {
-  hikui: [(c) => `${c.lamp18}|${c.prev18}|${c.solo18}|${JSON.stringify(c.ate18 || {})}`, (c, k, box) => { const n = c.ate18?.[k]; if (n) box?.setAttribute?.('data-c18v', `あと${n}`); return { 'c18-lamp': same(c.lamp18, k), 'c18-ate': !!n, 'c18-prev': !n && !c.solo18 && same(c.prev18, k) }; }],
-  hokorobi: [(c) => `${c.hold18}|${c.streak18}|${c.gasp18}`, (c, k, box) => { const m = same(c.hold18, k); if (m) box?.setAttribute?.('data-c18v', c.streak18 ? `${c.streak18}回` : ''); return { 'c18-brace': m && !!c.gasp18, 'c18-hold': m && !c.gasp18 }; }],
+  hikui: [(c) => `${c.lamp18}|${c.prev18}|${c.solo18}|${JSON.stringify(c.ate18 || {})}`, (c, k, sts) => { const n = c.ate18?.[k]; if (n) sts?.setAttribute?.('data-c18v', `あと${n}`); return { 'c18-lamp': same(c.lamp18, k), 'c18-ate': !!n, 'c18-prev': !n && !c.solo18 && same(c.prev18, k) }; }],
+  hokorobi: [(c) => `${c.hold18}|${c.streak18}|${c.gasp18}`, (c, k, sts) => { const m = same(c.hold18, k); if (m) sts?.setAttribute?.('data-c18v', c.streak18 ? `${c.streak18}回` : ''); return { 'c18-brace': m && !!c.gasp18, 'c18-hold': m && !c.gasp18 }; }],
 };
 
 // ───────────── 床の 絵 ─────────────
