@@ -45,10 +45,10 @@ process.exit(0);
 const HOOK = `import { register } from 'node:module';
 register('data:text/javascript,' + encodeURIComponent(\`export async function load(url, ctx, next) {
   const r = await next(url, ctx);
-  if (!url.endsWith('/c18a-flags.js')) return r;
-  const { readFile } = await import('node:fs/promises'), s = await readFile(new URL(url), 'utf8'), re = /export const PART6_C18A_OPEN = (true|false);/;
+  const two = url.endsWith('/c18b-flags.js'); if (!two && !url.endsWith('/c18a-flags.js')) return r; // 第2幕は、いつも 閉じて しらべる（第1幕の 物だけ 数える）
+  const { readFile } = await import('node:fs/promises'), s = await readFile(new URL(url), 'utf8'), re = /export const PART6_C18[AB]_OPEN = (true|false);/;
   if (!re.test(s)) throw new Error('旗の 形が かわった');
-  return { ...r, format: 'module', source: s.replace(re, 'export const PART6_C18A_OPEN = OPEN_NOW;'), shortCircuit: true };
+  return { ...r, format: 'module', source: s.replace(re, two ? 'export const PART6_C18B_OPEN = false;' : 'export const PART6_C18A_OPEN = OPEN_NOW;'), shortCircuit: true };
 }\`.replace('OPEN_NOW', process.env.C18_OPEN === '1')));`;
 async function probe(open) {
   const { stdout } = await promisify(execFile)(process.execPath, ['--no-warnings', '--import', `data:text/javascript,${encodeURIComponent(HOOK)}`, '--input-type=module', '-e', PROBE], { env: { ...process.env, NODE_TEST_CONTEXT: '', C18_OPEN: open ? '1' : '0' }, maxBuffer: 1e7 });
