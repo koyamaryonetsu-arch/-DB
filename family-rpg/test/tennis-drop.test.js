@@ -22,3 +22,15 @@ test('ボタン: Y と V は ドロップ・X と RT と C は 技・A と B は
   Object.defineProperty(globalThis, 'navigator', { configurable: true, value: { getGamepads: () => [{ connected: true, axes: [0, 0], buttons: Array.from({ length: 17 }, (_, i) => ({ pressed: on.has(i) })) }] } });
   try { for (const i of [0, 1, 2, 3, 7]) { on.add(i); g.read(); g.read(); on.clear(); g.read(); } } finally { if (was) Object.defineProperty(globalThis, 'navigator', was); else delete globalThis.navigator; } assert.deepEqual(got, ['hit', 'high', 'skill', 'soft', 'skill']);
 });
+test('コンピューターは 続けた ドロップを 読む: 点を またいで 数え、普通の 球を はさむと わすれる。ドロップだけでは 得に ならない', async () => {
+  const back = [0, 0]; let max = 0, reset = 0, win = 0; for (const seed of [1, 2, 3, 4, 5, 6]) { let last = null, sc = '', seen = 0; const r = await playTennis({ n: 1, mode: 'vs', star: 1 + (seed % 3) * 2, up: 40, down: 40, skill: 'home', seed, stay: true, maxMin: 7, drop: 'only', on: (k, q) => {
+    const G = q.run.st.G; if (!G || q.run.st.ph !== 'race') return; const b = G.balls.find((o) => o.kind !== 'toss' && o.kind !== 'serve'), key = G.score.join(), n = G.soft?.[0] || 0; max = Math.max(max, n); if (last && key !== sc) { back[1]++; last = null; } else if (b && last !== null && b.id !== last && b.by !== 0) { back[0]++; last = null; } sc = key;
+    if (b && b.by === 0 && b.id !== seen) { seen = b.id; if (b.kind === 'soft' && n >= 3) last = b.id; } } }); if (r.res[0]?.score[0] > r.res[0]?.score[1]) win++; }
+  { let was = 0, seen = 0; await playTennis({ n: 1, mode: 'vs', star: 1, skill: 'home', seed: 3, stay: true, maxMin: 4, drop: 'mix', on: (k, q) => { const G = q.run.st.G, b = G?.balls.find((o) => o.by === 0 && o.kind !== 'toss'); if (!b || b.id === seen) return; seen = b.id; const n = G.soft?.[0] || 0; if (b.kind !== 'soft' && b.kind !== 'serve' && was) { assert.ok(n < was); reset++; } was = n; } }); }
+  assert.ok(max >= 3 && reset > 0, `${max} ${reset}`); assert.ok(back[0] / (back[0] + back[1]) > 0.68, `返した ${back}`); assert.ok(win < 6, `${win}勝`);
+});
+test('画面: くずれた 後の 1球で「大きく効いた！」が 出て、すぐ 元の 構えに もどる', () => {
+  const g = new TennisGame({ input: { dir: { x: 0, y: 0 }, stack: [] }, net: { send() {} } }), said = [], B = { hp: 50, max: 78, x: 0, nx: 0, back: 1, sc: null }; g.off = g.want = 0; g.snd = g.fx = g.num = () => {}; g.say = (t) => said.push(t); g.hud = { judge: () => {} }; const my = { i: 0, team: 0 }; g.st = { my, me: 0, ps: new Map([[0, my]]), G: { boss: B, balls: [{ id: 7, by: 0, to: [0, 12], fly: 1 }], on: [[0], []] } };
+  const now = performance.now(), t = g.srv(); g.event(['T', t + 5000], now); assert.deepEqual([said.at(-1), B.back], ['ボスがくずれた！', 0]); assert.equal(g.bossPose(t, now).pose, 'dizzy'); g.event(['d', 45, 5, 7, 'trip'], now + 300); assert.equal(said.at(-1), '大きく効いた！'); assert.equal(B.trip, 0); assert.equal(B.hp, 45); assert.equal(g.bossPose(t + 1000, now + 1000).pose, 'idle');
+  g.event(['d', 40, 5, 7, 'one'], now + 2000); assert.equal(said.at(-1), '決まった！');
+});
