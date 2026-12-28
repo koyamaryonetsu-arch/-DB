@@ -1,11 +1,11 @@
-// 第6部 第1章 第3幕: 灯食い・ほころびの 絵
+// 第6部 第1章 第3幕: 魔物6ぴき・灯食い・ほころびの 絵
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { MON_FINE, FRAMES, paintMon } from '../public/js/client/render/mon-fine.js';
 import { MONSTER_ART } from '../public/js/client/render/monsters.js';
 import { fineOf } from '../public/js/client/render/mon-fine-cache.js';
 
-const POSES = { c18c_hikui: ['tojiru', 'oriru', 'kaji', 'mayou', 'kieru', 'shiro'], c18c_hokorobi: ['half', 'shut', 'suu', 'n1', 'n2', 'n3', 'n4', 'n5', 'n6', 'n7', 'n8'] };
+const POSES = { c18c_tsugi: [], c18c_itokiri: [], c18c_yonabe: [], c18c_sakasa: [], c18c_nezu: [], c18c_nuke: [], c18c_hikui: ['tojiru', 'oriru', 'kaji', 'mayou', 'kieru', 'shiro'], c18c_hokorobi: ['half', 'shut', 'suu', 'n1', 'n2', 'n3', 'n4', 'n5', 'n6', 'n7', 'n8'] };
 const SAME = { c18c_hokorobi: 2 }; // half と n4・shut と n8 は おなじ 絵
 for (const [id, poses] of Object.entries(POSES)) test(`${id}: 姿の わくが おなじ・動く・はしで 切れない・古い 絵の 代わり`, () => {
   const seen = new Set(), box = JSON.stringify([MON_FINE[id].size, MON_FINE[id].pad]);
