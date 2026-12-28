@@ -3,7 +3,7 @@
 //     打つ 前（u 0→1 で ためて、1で 打つ 所）: 'wind' ふつう・'high' 高い 球・'curve' 曲がる 球・'split' 分身の 球・'big' 大技
 //     'hit' … ふりぬき（u 0→1。from: 'high' などを わたすと、その ためから つながる）
 //   部品の かき方は tennis-boss-a.js（★1〜3）・tennis-boss-b.js（★4・5）。部品の ざひょうは、足もとの まん中が (0, 0)・上が マイナス
-import { TAU, INK, sin, cos, cl, mix, ease, out, dprOf, ell, hexA, starPath, store, rad } from './tennis-kit.js';
+import { TAU, INK, sin, cos, cl, mix, ease, out, mk, dprOf, ell, hexA, starPath, store, rad } from './tennis-kit.js';
 import { useBoss } from './tennis-court.js';
 import { HORN, CRAB, MASK } from './tennis-boss-a.js';
 import { TUSK, LION } from './tennis-boss-b.js';
@@ -107,7 +107,7 @@ export function drawBoss(ctx, V, { star = 1, x = 0, y = 12, t = 0, pose = 'idle'
 // 止まった 1枚（終わりの 部屋・家族の 絵）: 高さ h ドット・1ドット 8px。足もとは いちばん 下
 const stills = new Map();
 export function bossStill(star, h = 60) {
-  const key = `${star}|${h}`; let c = stills.get(key); if (c) return c; const H = h * 8, W = Math.round(H * 1.3); c = mk(W, H); drawBoss(c.getContext('2d'), { portrait: false, tilt: 0.5, safe: { top: 0 }, pt: () => [W / 2, H - 14, 1e4] }, { star, t: 700 }); c.res = 8; c.sw = Math.round(h * 0.5); stills.set(key, c); return c;
+  const key = `${star}|${h}`; let c = stills.get(key); if (c) return c; const H = h * 8, W = Math.round(H * 1.3); c = mk(W, H); const B = RIG[star], z = (H - 16) / TOP; drawBoss(c.getContext('2d'), { portrait: false, tilt: 0.5, safe: { top: 0 }, pt: () => [W / 2, H - 14, (z * TALL) / (BOSS_TALL * (B.k || 1))] }, { star, t: 700 }); c.res = 8; c.sw = Math.round(h * 0.5); stills.set(key, c); return c;
 }
 // 大技の 玉: 頭の 上で ふくらむ
 function orb(x, u, t, B) {

@@ -14,7 +14,6 @@ const CSS = `
 .fd-photo .fp-sun { position: absolute; left: 50%; top: 58%; width: 190%; aspect-ratio: 1; transform: translate(-50%, -50%); background: repeating-conic-gradient(rgba(255, 244, 170, 0.55) 0 9deg, transparent 9deg 18deg); border-radius: 50%; -webkit-mask: radial-gradient(#000 20%, transparent 62%); mask: radial-gradient(#000 20%, transparent 62%); }
 .fd-photo .fp-flags { position: absolute; inset: 0 0 auto; width: 100%; height: 20%; }
 .fd-photo .fp-title { position: absolute; left: 50%; top: 9%; transform: translateX(-50%) rotate(-3deg); font-size: clamp(30px, 11vmin, 64px); font-weight: 900; letter-spacing: 0.06em; color: #ff5a4d; white-space: nowrap; -webkit-text-stroke: 0.16em #fff; paint-order: stroke fill; text-shadow: 0 0.1em 0 rgba(120, 50, 30, 0.35); }
-/* 対戦の 時の 長い 言葉 */
 .fd-photo .fp-title.long { font-size: clamp(22px, 7vmin, 44px); letter-spacing: 0.02em; }
 .fd-photo .fp-row { position: absolute; left: 0; right: 0; bottom: 4%; z-index: 2; display: flex; align-items: flex-end; justify-content: center; }
 .fd-photo .fp-p { display: flex; flex-direction: column; align-items: center; margin: 0 -1%; }
