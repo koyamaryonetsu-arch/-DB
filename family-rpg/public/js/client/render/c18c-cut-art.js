@@ -4,7 +4,7 @@ import { scene, fine, put, glow, vig, tone, weave, so, mix, sm, cl, rnd, rr, THR
 import { backStitch } from './c18a-stitch.js';
 import { makeCanvas } from './pixel.js';
 import { AI } from './c18c-towa-art.js';
-import { drawFolk, umbrella } from './c18c-folk-art.js';
+import { drawFolk, poseFolk, umbrella } from './c18c-folk-art.js';
 import { drawC18b, ROPE, WOOD } from './c18b-npc-art.js';
 
 const { sin, cos, abs, PI } = Math, TAU = PI * 2;
@@ -158,37 +158,41 @@ function mado(W, H, all) {
 const PIERW = so(['#42424c', '#585860', '#727078', '#8e8a8a', '#aea6a0', '#d4ccc2'], '#262630');
 // [人, 形, x, y, 大きさ, 気もち, 旗や つえは 2幕の 絵]
 const ALLW = [
-  ['inada', '', -57, 4, 0.5], ['kasago', '', -45, 5, 0.5, 'nayamu'], ['bungo', '', -31, 4, 0.5, 'warau'], ['gamon', 'mochi', -15, 5, 0.5, 'warau'], ['yonaga', 'mochi', 13.6, 4.4, 0.5], ['kanna', '', 28, 5, 0.52], ['ude', '', 52, 4, 0.54],
-  ['sawara', '', -66, 24, 0.66], ['*nakama', '', -51, 25, 0.66, 'warau'], ['*chichi', 'tsue', -34, 24, 0.66, 'warau'], ['haze', '', -18, 25, 0.66, 'warau'], ['marina', '', 0, 24, 0.7], ['*haha', '', 22, 24, 0.66, 'warau'], ['*ko', '', 36, 26, 0.68, 'warau'], ['kozue', '', 62, 25, 0.66], ['shigure', '', 75, 25.6, 0.66, 'warau'],
-  ['taizo', 'mochi', -64, 47, 0.84], ['oyaji', 'mochi', -42, 47, 0.84], ['bento', '', 22, 47, 0.84, 'warau'], ['yohei', 'mochi', 41, 47.4, 0.84, 'warau'],
+  ['kasago', '', -44.6, 5, 0.5, 'nayamu'], ['inada', '!kata', -57, 4.4, 0.5, '', 0.7], ['bungo', '!bou', -31, 4, 0.5, 'warau'], ['gamon', 'mochi', -15, 5, 0.5, 'warau'], ['yonaga', 'mochi', 13.6, 4.4, 0.5], ['kanna', '', 28, 5, 0.52], ['ude', '', 52, 4, 0.54],
+  ['sawara', '', -66, 24, 0.66], ['*nakama', '', -51, 25, 0.66, 'warau'], ['*chichi', 'tsue', -34, 24, 0.66, 'warau'], ['haze', '', -18, 25, 0.66, 'warau'], ['marina', '', 0, 24, 0.7], ['*haha', '', 22, 24, 0.66, 'warau'], ['*ko', 'furu', 38, 26, 0.68, 'warau'], ['kozue', '', 62, 25, 0.66], ['shigure', '!muki', 75, 25.6, 0.66, 'warau', -1],
+  ['taizo', 'mochi', -64, 47, 0.84], ['oyaji', '!kaga', -42, 47, 0.84, 'warau'], ['bento', '!muki_te', 21, 47, 0.84, 'warau', 1], ['yohei', '!muki_mochi', 41, 47.4, 0.84, 'warau', -1],
 ], ALLT = [
-  ['inada', '', -29, -18, 0.42], ['kasago', '', -18, -17, 0.42, 'nayamu'], ['bungo', '', -6, -18, 0.42, 'warau'], ['kanna', '', 8, -17, 0.44], ['ude', '', 29, -17, 0.44],
-  ['sawara', '', -36, 4, 0.54], ['*nakama', '', -22, 5, 0.54, 'warau'], ['*chichi', 'tsue', -6, 4, 0.54, 'warau'], ['haze', '', 9, 5, 0.54, 'warau'], ['kozue', '', 24, 4, 0.54], ['shigure', '', 35, 4.6, 0.54, 'warau'],
-  ['gamon', 'mochi', -36, 28, 0.66, 'warau'], ['yonaga', 'mochi', -20, 28, 0.66], ['marina', '', 1, 27, 0.7], ['*haha', '', 22, 28, 0.66, 'warau'], ['*ko', '', 35, 30, 0.68, 'warau'],
-  ['taizo', 'mochi', -35, 58, 0.84], ['oyaji', 'mochi', -14, 58, 0.84], ['bento', '', 12, 58, 0.84, 'warau'], ['yohei', 'mochi', 33, 58.4, 0.84, 'warau'],
+  ['kasago', '', -18.6, -17, 0.42, 'nayamu'], ['inada', '!kata', -29, -17.6, 0.42, '', 0.7], ['bungo', '!bou', -6, -18, 0.42, 'warau'], ['kanna', '', 8, -17, 0.44], ['ude', '', 29, -17, 0.44],
+  ['sawara', '', -36, 4, 0.54], ['*nakama', '', -22, 5, 0.54, 'warau'], ['*chichi', 'tsue', -6, 4, 0.54, 'warau'], ['haze', '', 9, 5, 0.54, 'warau'], ['kozue', '', 24, 4, 0.54], ['shigure', '!muki', 35, 4.6, 0.54, 'warau', -1],
+  ['gamon', 'mochi', -36, 28, 0.66, 'warau'], ['yonaga', 'mochi', -20, 28, 0.66], ['marina', '', 1, 27, 0.7], ['*haha', '', 22, 28, 0.66, 'warau'], ['*ko', 'furu', 34, 30, 0.68, 'warau'],
+  ['taizo', 'mochi', -35, 58, 0.84], ['oyaji', '!kaga', -14, 58, 0.84, 'warau'], ['bento', '!muki_te', 12, 58, 0.84, 'warau', 1], ['yohei', '!muki_mochi', 32, 58.4, 0.84, 'warau', -1],
 ];
 function sanbashi(W, H) {
   return scene(W, H, (f) => {
     const wide = f.wide, HY = wide ? -16 : -36, yT = wide ? -5 : -27, yB = f.y1, h0 = wide ? 62 : 30, h1 = wide ? 116 : 66, half = (y) => mix(h0, h1, (y - yT) / (yB - yT)), row = (i, n) => mix(yT, yB + 6, (i / n) ** 1.5), N = wide ? 13 : 20, L = wide ? ALLW : ALLT;
     const st = fine(f.w, f.h, (K) => {
-      for (const y of [yT + 1, mix(yT, yB, 0.24), mix(yT, yB, 0.62)]) { const h = half(y), k = mix(0.3, 0.8, (y - yT) / (yB - yT)), w = 5 * k; for (const d of [-1, 1]) { const x = d * (h + w * 0.4); K.poly([[x - w, y - 22 * k], [x + w, y - 22 * k], [x + w, y + 40 * k], [x - w, y + 40 * k]], PIERW, { n: 'row', bias: -0.12 }, 0); K.ball(x, y - 22 * k, w, w * 0.4, PIERW, { bias: 0.12, cast: false }); for (const q of [14, 11]) K.tube([[x - w * 1.05, y - q * k], [x, y - (q - 1.4) * k], [x + w * 1.05, y - q * k]], 1.5 * k, ROPE, { cast: false }); } }
       for (let i = 0; i < N; i++) { const a = row(i, N), b = row(i + 1, N), j = (rnd(i, 1) - 0.5) * 2, c = K.poly([[-half(a) - j, a], [half(a) + j, a], [half(b) + j, b - 0.4], [-half(b) - j, b - 0.4]], PIERW, { n: [0, -0.24], bias: (rnd(i, 2) - 0.5) * 0.2, cast: false, ol: b - a > 2 ? 'line' : 'soft' }, 0); for (let q = 0; q < 6 && b - a > 2.4; q++) { const x = (rnd(i, 10 + q) - 0.5) * 1.8 * half(a), y = mix(a, b, 0.25 + rnd(i, 20 + q) * 0.5), l = 8 + rnd(i, 30 + q) * 14; K.crease([[x, y], [x + l * 0.5, y + 0.3], [x + l, y]], 0.5, q % 3 ? -0.2 : 0.14, [c]); } }
-      // カンナの 大きな たな（2人の 間）
-      { const [x, y, k] = wide ? [40.4, 5.4, 0.52] : [18.6, -16, 0.44], T = K.sub(x, y, 0, k); T.poly([[-9, -42], [9, -42], [9, 0], [-9, 0]], WOOD, { cast: true, bias: -0.24, n: 'flat' }, 0); for (const q of [-42, -28, -14, 0]) T.poly([[-10, q - 1.6], [10, q - 1.6], [10, q + 0.8], [-10, q + 0.8]], WOOD, { cast: true }, 0); for (const d of [-1, 1]) T.poly([[d * 8.4, -43], [d * 10.6, -43], [d * 10.6, 1], [d * 8.4, 1]], WOOD, { cast: true, bias: d * -0.06 }, 0); }
-      for (const [who, act, x, y, k, mood = ''] of L) { const T = K.sub(x, y, 0, k), b = who[0] === '*'; if (who === 'shigure') umbrella(K, x - 6.6 * k / 0.66, y - 22 * k, -0.03, k * 1.22); if (b) drawC18b(T, who.slice(1), act, 'down', 0, { mood }); else drawFolk(T, who, act, 'down', 0, { mood }); }
-      // 木箱。茶わんは 一つも 余って いない（丸い ぬれた あとだけ）
-      { const [x, y, k] = wide ? [-10, 49, 0.8] : [-1, 78, 0.84], T = K.sub(x, y, 0, k); T.poly([[-15, -13], [15, -13], [15, 0], [-15, 0]], WOOD, { cast: true }, 0); for (const q of [-8.6, -4.3]) T.crease([[-14.6, q], [14.6, q]], 0.7, -0.34); for (const d of [-1, 1]) T.poly([[d * 12, -13], [d * 15, -13], [d * 15, 0], [d * 12, 0]], WOOD, { cast: false, bias: 0.12 }, 0); T.poly([[-15.6, -15.4], [15.6, -15.4], [16.4, -12.4], [-16.4, -12.4]], WOOD, { cast: true, bias: 0.16 }, 0); for (const a of [-11, -5.4, 0.4, 6, 11.4]) T.ink([[a - 1.9, -14], [a, -14.7], [a + 1.9, -14], [a, -13.3], [a - 1.9, -14]], 2, '#5a3c2c', 0); }
     });
-    const sea = (g, s) => { for (let i = 0; i < 80; i++) { const t = rnd(i, 1) ** 1.6, y = mix(HY + 0.8, f.y1, t), w = mix(1.6, 14, t) * (0.6 + rnd(i, 3)), x = mix(f.x0 - 8, f.x1 + 8, (rnd(i, 2) + s * 0.004 * (rnd(i, 4) - 0.3) + 1) % 1), a = (0.5 + 0.5 * sin(s * (0.7 + rnd(i, 5)) + i)) * (0.14 + 0.2 * (1 - t)); g.fillStyle = `rgba(${i % 3 ? '255,232,206' : '50,74,104'},${a})`; g.fillRect(x - w / 2, y, w, mix(0.25, 0.8, t)); } };
+    // 1人ずつの 絵 → 光は 後ろ（海）から: 体の 前は 暗く 青く、頭と かたの ふちに 暖かい 線。奥の 人ほど 海の 空気の 色。かげは こちらへ 長く うすく
+    const sil = (c, col) => { const m = makeCanvas(c.width, c.height), g = m.getContext('2d'); g.drawImage(c, 0, 0); g.globalCompositeOperation = 'source-in'; g.fillStyle = col(g); g.fillRect(0, 0, c.width, c.height); return m; };
+    const lit = (c, haze) => { const w = c.width, h = c.height, m = makeCanvas(w, h), g = m.getContext('2d'); g.drawImage(c, 0, 0); g.globalCompositeOperation = 'multiply'; g.fillStyle = '#aab0d6'; g.fillRect(0, 0, w, h); g.globalCompositeOperation = 'destination-in'; g.drawImage(c, 0, 0); g.globalCompositeOperation = 'source-atop'; g.fillStyle = 'rgba(70,84,140,0.1)'; g.fillRect(0, 0, w, h); if (haze) { g.fillStyle = `rgba(196,186,190,${haze})`; g.fillRect(0, 0, w, h); }
+      for (const [dx, dy, a] of [[0, 5, 0.3], [2, 1, 0.7], [-2, 1, 0.7], [0, 2, 1]]) { const r = makeCanvas(w, h), q = r.getContext('2d'); q.drawImage(c, 0, 0); q.globalCompositeOperation = 'destination-out'; q.drawImage(c, dx, dy); q.globalCompositeOperation = 'source-in'; q.fillStyle = lin(q, 0, h * 0.1, 0, h * 0.74, [0, `rgba(255,226,168,${a})`], [0.5, `rgba(255,204,140,${a * 0.8})`], [1, 'rgba(255,190,130,0)']); q.fillRect(0, 0, w, h); g.drawImage(r, 0, 0); } return m; };
+    const one = (w, h, k, x, y, haze, fn, sh = 1) => ({ c: fine(w * k, h * k, (K) => fn(K.sub(0, h * k / 2 - 3 * k, 0, k))), x, y, k, h, haze, sh }), far = (y) => 0.34 * cl((mix(yT, yB, wide ? 0.86 : 0.7) - y) / (mix(yT, yB, wide ? 0.86 : 0.7) - yT)), all = [], kui = [];
+    for (const y of [yT + 1, mix(yT, yB, 0.24), mix(yT, yB, 0.62)]) for (const d of [-1, 1]) { const k = mix(0.3, 0.8, (y - yT) / (yB - yT)); kui.push(one(16, 70, k, d * (half(y) + 2 * k), y + 40 * k, far(y), (T) => { T.poly([[-5, -62], [5, -62], [5, 0], [-5, 0]], PIERW, { n: 'row', bias: -0.12 }, 0); T.ball(0, -62, 5, 2, PIERW, { bias: 0.12, cast: false }); for (const q of [54, 51]) T.tube([[-5.2, -q], [0, 1.4 - q], [5.2, -q]], 1.5, ROPE, { cast: false }); }, 0)); } // くい
+    { const [x, y, k] = wide ? [40.4, 5.4, 0.52] : [18.6, -16, 0.44]; all.push(one(26, 50, k, x, y, far(y), (T) => { T.poly([[-9, -42], [9, -42], [9, 0], [-9, 0]], WOOD, { cast: true, bias: -0.24, n: 'flat' }, 0); for (const q of [-42, -28, -14, 0]) T.poly([[-10, q - 1.6], [10, q - 1.6], [10, q + 0.8], [-10, q + 0.8]], WOOD, { cast: true }, 0); for (const d of [-1, 1]) T.poly([[d * 8.4, -43], [d * 10.6, -43], [d * 10.6, 1], [d * 8.4, 1]], WOOD, { cast: true, bias: d * -0.06 }, 0); })); } // カンナの 大きな たな（2人の 間）
+    for (const [who, act, x, y, k, mood = '', turn = 0] of L) { if (who === 'shigure') all.push(one(52, 72, k, x - 10 * k, y, far(y), (T) => umbrella(T, 0, -33, -0.03, 1.22), 0.7)); all.push(one(who === '*ko' ? 58 : 50, 66, k, x, y, far(y), (T) => { if (who[0] === '*') drawC18b(T, who.slice(1), act, 'down', 0, { mood }); else if (act[0] === '!') poseFolk(T, who, act.slice(1), { mood, turn, look: [turn * 0.5, 0], nohat: act === '!bou' }); else drawFolk(T, who, act, 'down', 0, { mood }); })); }
+    { const [x, y, k] = wide ? [-10, 49, 0.8] : [-1, 78, 0.84]; all.push(one(38, 24, k, x, y, 0, (T) => { T.poly([[-15, -13], [15, -13], [15, 0], [-15, 0]], WOOD, { cast: true }, 0); for (const q of [-8.6, -4.3]) T.crease([[-14.6, q], [14.6, q]], 0.7, -0.34); for (const d of [-1, 1]) T.poly([[d * 12, -13], [d * 15, -13], [d * 15, 0], [d * 12, 0]], WOOD, { cast: false, bias: 0.12 }, 0); T.poly([[-15.6, -15.4], [15.6, -15.4], [16.4, -12.4], [-16.4, -12.4]], WOOD, { cast: true, bias: 0.16 }, 0); for (const a of [-11, -5.4, 0.4, 6, 11.4]) T.ink([[a - 1.9, -14], [a, -14.7], [a + 1.9, -14], [a, -13.3], [a - 1.9, -14]], 2, '#5a3c2c', 0); })); } // 木箱。茶わんは 一つも 余って いない（丸い ぬれた あとだけ）
     return {
       paint(g) { // 明け方。空は 低い 所から だいだいに
         box(g, f, lin(g, 0, f.y0, 0, HY, [0, '#486c98'], [0.45, '#8ea6bc'], [0.82, '#e8c8a4'], [1, '#fbdcae'])); for (let i = 0; i < 14; i++) glow(g, mix(f.x0, f.x1, rnd(i, 71)), mix(f.y0, HY - 4, rnd(i, 70)), 16 + rnd(i, 72) * 26, i % 3 ? '255,226,200' : '90,116,152', 0.2, 1.6 + rnd(i, 73) * 2.2);
-        g.fillStyle = lin(g, 0, HY, 0, f.y1, [0, '#e8d0b4'], [0.08, '#a8acb0'], [0.4, '#5c7c9a'], [1, '#2e4a70']); g.fillRect(f.x0, HY, f.w, f.y1 - HY); glow(g, 0, HY, 80, '255,232,190', 0.7, 16);
+        g.fillStyle = lin(g, 0, HY, 0, f.y1, [0, '#e8d0b4'], [0.08, '#a8acb0'], [0.4, '#5c7c9a'], [1, '#2e4a70']); g.fillRect(f.x0, HY, f.w, f.y1 - HY); glow(g, 0, HY, 80, '255,232,190', 0.8, 16);
+        for (let i = 0; i < 80; i++) { const t = rnd(i, 1) ** 1.6, y = mix(HY + 0.8, f.y1, t), w = mix(1.6, 14, t) * (0.6 + rnd(i, 3)), x = mix(f.x0 - 8, f.x1 + 8, rnd(i, 2)); g.fillStyle = `rgba(${i % 3 ? '255,232,206' : '50,74,104'},${(0.3 + 0.7 * rnd(i, 4)) * (0.14 + 0.2 * (1 - t))})`; g.fillRect(x - w / 2, y, w, mix(0.25, 0.8, t)); }
+        const stand = (o) => put(g, lit(o.c, o.haze), o.x, o.y + 3 * o.k - o.h * o.k / 2); kui.forEach(stand); full(g, st); g.save(); g.beginPath(); g.moveTo(-half(yT), yT); g.lineTo(half(yT), yT); g.lineTo(half(yB + 6), yB + 6); g.lineTo(-half(yB + 6), yB + 6); g.closePath(); g.clip(); g.globalCompositeOperation = 'multiply'; g.fillStyle = lin(g, 0, yT, 0, f.y1, [0, '#ffeeda'], [0.4, '#eadfe2'], [1, '#b6b6d0']); g.fillRect(f.x0, yT, f.w, f.y1 - yT); g.globalCompositeOperation = 'screen'; g.fillStyle = lin(g, 0, yT, 0, mix(yT, yB, 0.7), [0, 'rgba(255,206,150,0.42)'], [1, 'rgba(255,190,140,0)']); g.fillRect(f.x0, yT, f.w, f.y1 - yT);
+        g.globalCompositeOperation = 'source-over'; for (const o of all) { const c = sil(o.c, (q) => lin(q, 0, o.c.height, 0, 0, [0, `rgba(34,34,72,${0.46 * o.sh})`], [0.45, `rgba(34,34,72,${0.24 * o.sh})`], [1, 'rgba(34,34,72,0)'])), w = c.width / 4, h = c.height / 4; g.save(); g.transform(1, 0, cl(o.x / 90, -1, 1) * -0.5, -1.15, o.x, o.y - 1.6 * o.k); g.globalAlpha = 0.8; g.drawImage(c, -w / 2, -h + 1.4 * o.k, w, h); g.restore(); } g.restore();
+        all.forEach(stand);
+        g.save(); g.globalCompositeOperation = 'screen'; glow(g, 0, HY - 1, wide ? 90 : 50, '255,216,164', 0.26, 13); g.restore(); vig(g, f, '30,34,62', 0.4);
       },
-      tick(g, s) {
-        sea(g, s); full(g, st); g.save(); g.globalCompositeOperation = 'multiply'; g.fillStyle = lin(g, 0, HY, 0, f.y1, [0, '#fff2e2'], [0.5, '#f2eae8'], [1, '#c8c6d8']); g.fillRect(f.x0, HY, f.w, f.y1 - HY); g.restore();
-        g.save(); g.globalCompositeOperation = 'screen'; glow(g, 0, HY - 1, wide ? 90 : 50, '255,216,164', 0.3 + 0.03 * sin(s * 0.5), 14); g.restore(); vig(g, f, '30,34,62', 0.4);
-      },
+      tick() {},
     };
   });
 }
