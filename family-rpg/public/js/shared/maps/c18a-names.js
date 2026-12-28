@@ -11,5 +11,9 @@ export const C18A_MARK = {
   kite0: 'c18a_kite0', kite1: 'c18a_kite1', kite2: 'c18a_kite2', blue: 'c18a_blue', told: 'c18a_blue2', // ピピの 凧（見送った・ひろった・届けた）・青い 帆の 船（見た・話した）
   d1: 'c18a_d1', d2: 'c18a_d2', d3: 'c18a_d3', d4: 'c18a_d4', d5: 'c18a_d5', d6: 'c18a_d6', d7: 'c18a_d7', // ドアだけの 原
 };
-export const C18A_GIFT = { mimi: 'c18a_g_mimi', glove: 'c18a_g_glove' }; // 見た目の 品（1人ずつ 1回）
-export const C18A_CHEST_IDS = [];
+export const C18A_GIFT = { mimi: 'c18a_g_mimi', glove: 'c18a_g_glove', hane: 'c18a_g_hane' }; // 見た目の 品（1人ずつ 1回）
+export const C18A_CHESTS = { // 浜 3・船の 山 1階 2・2階 2・4階 3
+  c18a_b1: { item: 'c18a_cloth', n: 3 }, c18a_b2: { item: 'star_shard', n: 20 }, c18a_b3: { item: 'silver_shard', n: 24 },
+  c18a_b4: { item: 'c18a_iron', n: 3 }, c18a_b5: { gold: 42000 }, c18a_b6: { item: 'land_shard', n: 22 }, c18a_b7: { item: 'star_sand', n: 22 }, c18a_b8: { item: 'c18af_coat', n: 1 }, c18a_b9: { item: 'c18a_cloth', n: 4 }, c18a_b10: { item: 'c18a_iron', n: 4 },
+};
+export const C18A_CHEST_IDS = Object.keys(C18A_CHESTS);

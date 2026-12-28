@@ -1,8 +1,8 @@
 // 第6部 第1章 第1幕を 幕を 開けた 形で 通す（node --import ./test/c18a-open-hook.mjs test/c18a-play.mjs [one|two|cuts|cut|lose|free|gust|side|after]。test/c18a-a.test.js から べつの node で）
 import assert from 'node:assert/strict';
 import { player15 } from './c15a-play.js';
-import { place, stepOn, talkTo, touch, examine, fixedWorld } from './c9a-play.js';
-import { step, quiet, joinParty, answers, pathTo, goTo } from './qb-helpers.js';
+import { place, stepOn, talkTo, examine, fixedWorld } from './c9a-play.js';
+import { step, quiet, joinParty, answers } from './qb-helpers.js';
 import { Bot } from './helpers.js';
 import { record, resume } from './c17-cuts.mjs';
 import { MAPS, isBlocked } from '../public/js/shared/maps/index.js';
@@ -20,10 +20,9 @@ import { C18A as A, C18A_LINE, C18A_MAP as M, C18A_BATTLE } from '../public/js/s
 import { C18A_MARK as K, C18A_GIFT } from '../public/js/shared/maps/c18a-names.js';
 import { DP, WP, TP } from '../public/js/shared/maps/c18a-spots.js';
 import { WIND18A, SAILS18A } from '../public/js/shared/maps/c18a-rows.js';
-import { WIND18, windAt } from '../public/js/shared/c18a-wind.js';
+import { windAt } from '../public/js/shared/c18a-wind.js';
 import { GUST_TEXT } from '../public/js/shared/world/wind18.js';
 import { objective18a } from '../public/js/shared/data/c18a-objective.js';
-import { SCRIPTS } from '../public/js/shared/data/story.js';
 import { runScript } from '../public/js/shared/world/scripts.js';
 
 export const BEFORE = ['c2_port_seen', 'c15_act3', 'c15_clear', ...[C15A, C16A, C16B, C16C, C16D, C17A, C17B, C17C, C17D].flatMap((o) => Object.values(o)).filter((f) => typeof f === 'string')];
@@ -92,6 +91,55 @@ async function main(mode) {
     for (const id of Object.values(C18A_BATTLE)) { const w = fixedWorld(18120), b = await person(w, 'ソラ'); let n = 0; const r = await whole([b], { lose: (k) => k === id && n++ === 0 }); assert.equal(r.stop, id === C18A_BATTLE.ikari ? A.wreck : A.eater); assert.ok(!r.c.flags[r.stop]); obj(r.c); await quiet(w, [b]); const q = await whole([b]); assert.ok(q.c.flags[A.act1]); }
     print({ lose: 1 });
   }
+  if (mode === 'free') {
+    // 布の 名前: 放って おいた・切れた 人は ハギレ。選んだ 人は その 名前
+    const up = [A.start, K.bird, A.bird, K.pier, A.port, A.wall], names = (b) => steps(b).filter((q) => q[0] === 'say' && String(q[2]).startsWith('おかえりなさい、')).at(-1)?.[2], asked = (b) => b.msgs.some((m) => m.t === 'script' && m.steps.at(-1)?.[0] === 'choice' && JSON.stringify(m.steps.at(-1)).includes('ノクト二号'));
+    const hold = (b) => { const f = b.onMsg; b.onMsg = (m) => { const n = b.queue.length; f(m); if (m.t === 'script' && JSON.stringify(m.steps.at(-1)).includes('ノクト二号')) b.queue.length = n; }; };
+    for (const [how, want] of [['pick', 'ノクト二号'], ['leave', 'ハギレ'], ['cut', 'ハギレ']]) {
+      const w = fixedWorld(18130, { offline: false }), a = await person(w, 'ソラ', up), b = await person(w, 'ママ'); await joinParty(w, a, b); answers(a, [['ノクト二号', 2], ['出発する', 1]]); answers(b, [['ノクト二号', 2]]); if (how !== 'pick') hold(a); const t0 = w.now(), go = NEXT.find(([f]) => f === K.cloth)[1];
+      if (how === 'pick') await go([a, b]); else { await all([a, b], HILL17D.map, H.x, H.y + 8); a.send({ t: 'move', x: H.x + 0.5, y: H.y + 3.5, dir: 'up', moving: true, seq: a.s.posSeq }); assert.ok(await until(w, [a, b], () => asked(a))); if (how === 'cut') cut(a); assert.ok(await until(w, how === 'cut' ? [b] : [a, b], () => names(b), 20000), how); }
+      assert.equal(names(b), `おかえりなさい、${want}。`, how); if (how === 'leave') assert.ok(w.now() - t0 >= 45000, `${w.now() - t0}`); if (how === 'pick') assert.ok(a.s.char.flags[K.nigo]); else assert.ok(!a.s.char.flags[K.nigo] && !a.s.char.flags[K.shikaku]);
+    }
+    print({ free: 1 });
+  }
+  if (mode === 'gust') {
+    const w = fixedWorld(18140), a = await person(w, 'ソラ', NEXT.map(([f]) => f)), b = await person(w, 'ママ'), l = [a, b]; await joinParty(w, a, b); b.s.follow = true; const c = a.s.char, floor = [M.w1, M.w2, M.w3, M.w4], hurts = () => a.msgs.filter((m) => m.t === 'hurt' && m.trap === 'gust');
+    const wait = async (lane, st) => { for (let i = 0; i < 900 && windAt(lane, w.now(), (f) => !!c.flags[f]) !== st; i++) await step(w, l); }, at = (q, p) => Math.floor(q.s.x) === p.x && Math.floor(q.s.y) === p.y;
+    for (const [i, lanes] of WIND18A.entries()) for (const lane of lanes) {
+      if (lane.on) c.flags[lane.on] = true; if (lane.off) delete c.flags[lane.off]; const [x, y] = [lane.x + 3, lane.y + 1]; await wait(lane, 0); for (const q of [b, a]) await place(q, floor[i], x, y); a.s.trapSafe = 0; c.hp = 999; const hp = c.hp, n = hurts().length;
+      await wait(lane, 1); assert.equal(hurts().length, n, `${lane.id} 合図の 間は 当たらない`); await wait(lane, 2); for (let k = 0; k < 12 && hurts().length === n; k++) await step(w, l);
+      assert.equal(hurts().length, n + 1, lane.id); assert.equal(hurts().at(-1).text, GUST_TEXT); assert.ok(c.hp < hp && c.hp > 0, 'HP'); assert.ok(at(a, lane.back), `${lane.id} ${a.s.x},${a.s.y}`); assert.ok(Math.hypot(b.s.x - a.s.x, b.s.y - a.s.y) < 4, '家族も'); await step(w, l, 60); assert.equal(hurts().length, n + 1, '足場では 当たらない'); assert.ok(!a.s.busy);
+      if (lane.on || lane.off) { const m = c.flags[lane.on || '-']; if (lane.on) delete c.flags[lane.on]; else c.flags[lane.off] = true; for (const q of [b, a]) await place(q, floor[i], x, y); a.s.trapSafe = 0; await step(w, l, 260); assert.equal(hurts().length, n + 1, `${lane.id} 綱で 止まる ${m}`); }
+    }
+    // 場面の 間は 当たらない・綱を 引くと 帆が 動く
+    await place(a, M.w1, WP[0].rope[0].x, WP[0].rope[0].y + 1); for (const f of ['c18a_rope1', K.rope]) delete c.flags[f]; const s = SAILS18A[0]; assert.ok(isBlocked(MAPS[M.w1], s.x, s.y, w.hasFlagFn(a.s))); await examine(a, WP[0].rope[0].x, WP[0].rope[0].y, { bots: [b] }); assert.ok(c.flags.c18a_rope1); assert.ok(!isBlocked(MAPS[M.w1], s.x, s.y, w.hasFlagFn(a.s))); await examine(a, WP[0].rope[0].x, WP[0].rope[0].y, { bots: [b] }); assert.ok(!c.flags.c18a_rope1, 'もう一度で もどる');
+    print({ gust: hurts().length });
+  }
+  if (mode === 'side') {
+    const w = fixedWorld(18160), b = await person(w, 'ソラ', NEXT.map(([f]) => f)), c = b.s.char, l = [b], go = async (id) => { runScript(w, b.s, id); assert.ok(await quiet(w, l), id); }, n0 = () => b.msgs.length; answers(b, [['綱を引く', 1], ['飛びこむ', 1], ['休む', 0]]);
+    const mapTouch = async (map, k) => { const from = n0(); await place(b, map, k.stand[0], k.stand[1]); await examine(b, k.x, k.y); await quiet(w, l); return steps(b, from).filter((q) => q[0] === 'say').map((q) => q[2]).join('/'); }, side = (map, x, y) => [[0, 1], [0, -1], [1, 0], [-1, 0]].map(([p, q]) => [x + p, y + q]).find(([p, q]) => !isBlocked(MAPS[map], p, q, w.hasFlagFn(b.s)));
+    // ドア: じゅん番に だけ 開く
+    const door = (i) => { const p = DP.doors[i - 1]; return mapTouch(M.drift, { ...p, stand: side(M.drift, p.x, p.y) }); };
+    assert.match(await door(3), /まだ、開かない/); assert.ok(!c.flags[K.d3]); for (let i = 1; i < 8; i++) { await door(i); assert.ok(c.flags[K[`d${i}`]], `ドア ${i}`); } assert.ok(c.flags[C18A_GIFT.glove]); assert.match(await door(7), /中から/); await door(6);
+    // ぼうし 3つ → 持ち主へ → 風見
+    for (let i = 1; i < 4; i++) { const p = DP.lost[i - 1]; assert.ok((await mapTouch(M.drift, { ...p, stand: side(M.drift, p.x, p.y) || [p.x, p.y + 1] })).length, `ぼうし ${i}`); assert.ok(c.flags[K[`hat${i}`]]); }
+    for (const id of ['c12b_keeper', 'captain_port', 'c5_pipi', 'c5_pipi', 'c5_pipi']) await go(id); for (const k of ['back1', 'back2', 'back3', 'kite0']) assert.ok(c.flags[K[k]], k); assert.ok((await mapTouch(M.drift, { ...DP.kites, stand: side(M.drift, DP.kites.x, DP.kites.y) })).includes('ピピ')); assert.ok(c.flags[K.kite1]); await go('c5_pipi'); assert.ok(c.flags[K.kite2]);
+    await mapTouch(M.drift, { ...DP.vane, stand: side(M.drift, DP.vane.x, DP.vane.y) }); assert.ok(c.flags[C18A_GIFT.mimi]); await go('c18a_x_vane');
+    // 青い 帆の 船 → 旗の 子
+    { const p = WP[0].blue; await mapTouch(M.w1, { ...p, stand: side(M.w1, p.x, p.y) }); assert.ok(c.flags[K.blue]); await go('c18a_hata'); assert.ok(c.flags[K.told]); await go('c18a_hata'); }
+    for (let k = 0; k < 4; k++) await go('c18a_x_haruka'); assert.ok(c.flags[C18A_GIFT.hane]); await go('c18a_x_haruka');
+    // 調べる 所・人: ぜんぶ となりに 立てて、何か 言う。3回 続けても だいじょうぶ
+    let t = 0; for (const map of Object.values(M)) { const m = MAPS[map], has = w.hasFlagFn(b.s); for (const q of [...m.actions, ...m.npcs]) { const x = Math.floor(q.x), y = Math.floor(q.y); if (!isBlocked(m, x, y, has) || side(map, x, y)) t++; else if (!m.actions.some((e) => e.script === q.script && side(map, e.x, e.y))) assert.fail(`${map} ${q.script} に 届かない`); for (let k = 0; k < 3; k++) { const f = n0(); await go(q.script); if (!k && !/_(hat\d|kites)$/.test(q.script)) assert.ok(steps(b, f).some((e) => e[0] === 'say' || e[0] === 'choice'), q.script); } } }
+    const got = [...(c.items || []).map((e) => [e.id, e.n || 1]), ...(c.gear || []).map((g) => [g.id || g, 1])].filter(([k]) => /^c18af_/.test(k)); assert.deepEqual(got.map(([k, n]) => `${k}${n}`).sort(), ['c18af_glove1', 'c18af_hane1', 'c18af_mimi1']);
+    for (const id of ['c15a_orca', 'c15a_chizu', 'c16a_doko', 'c17d_keeper', 'harbor_master', 'old_sailor', 'port_kid', 'c5_sorane', 'c18a_bento', 'c18a_kasa', 'c18a_robo', 'c18a_orca_h', 'c18a_buddy_h', 'c18a_x_nest', 'c18a_x_garden', 'c18a_x_drum', 'c18a_x_chart', 'c18a_x_tools', 'c18a_x_post', 'c18a_x_board', 'c18a_x_cups', 'c18a_x_fish', 'c17d_ship', 'wind_altar']) { const f = n0(); await go(id); assert.ok(steps(b, f).length, id); }
+    print({ side: t });
+  }
+  if (mode === 'after') {
+    const { warpWorld, enterMap, useWarp } = await import('../tools/warp-table.mjs'), ctx = await warpWorld(), { c } = ctx; for (const f of [...BEFORE, ...NEXT.map(([k]) => k)]) c.flags[f] = true;
+    for (const id of Object.values(M)) { for (const how of ['ルーラ', '羽']) { enterMap(ctx, id); const r = useWarp(ctx, how); assert.ok(r.ok && r.to?.[3], `${id} ${how} ${r.text}`); } for (const rec of [true, false]) for (const how of ['リレミト', '糸']) { enterMap(ctx, id, rec); const r = useWarp(ctx, how); assert.ok(r.ok && r.to?.[3], `${id} ${how} ${r.text}`); assert.ok([HILL17D.map, M.drift].includes(r.to[0]), `${id} ${how} → ${r.to}`); if (id === M.drift) assert.equal(r.to[0], HILL17D.map); } }
+    // 丘の フウラから、また 行ける
+    const w = fixedWorld(18170), b = await person(w, 'ソラ', NEXT.map(([f]) => f)); for (const n of [0, 1]) { answers(b, [['嵐の内へ行く', n]]); await place(b, HILL17D.map, H.x, H.y + 8); await talkTo(b, HILL17D.map, 'c18a_fuura_h', n); await quiet(w, [b]); assert.equal(b.s.map, M.drift, String(n)); assert.equal(b.s.char.objective, objective18a(() => true)); }
+    print({ after: 1 });
+  }
 }
 if (process.argv[1].endsWith('c18a-play.mjs')) { await main(process.argv[2] || 'one'); process.exit(0); }
-void [touch, examine, pathTo, goTo, isBlocked, MAPS, C18A_GIFT, WIND18A, SAILS18A, WIND18, windAt, GUST_TEXT, SCRIPTS, runScript];

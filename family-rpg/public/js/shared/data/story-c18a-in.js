@@ -3,7 +3,8 @@
 import { MONSTERS } from './monsters.js';
 import { FIXED_ENCOUNTERS } from './encounters.js';
 import { C18A_BATTLE, C18A_MAP, C18A_TRACKS } from '../maps/c18a-flags.js';
-import { HARUKA18 } from '../maps/c18a-names.js';
+import { HARUKA18, C18A_GIFT } from '../maps/c18a-names.js';
+import { gift16 } from './story-c16b.js';
 import { DP, WP, TP } from '../maps/c18a-spots.js';
 import { C18A_OBJ } from './c18a-objective.js';
 import { mergeBossHints } from './boss-hints.js';
@@ -82,9 +83,10 @@ const someoneScene = (cont = true) => [
   pic('dark'), ['fade', 'out'], toTime('morning'), ...gone('hi', 'gl', 'hk', 'fu', 'sp', 'no'), ['hideNpc', 'c18a_haruka_n', false], ['hideNpc', 'c18a_fuura_t', false], NOW, ['look'], ['bgm', 'resume'], pic(), ['fade', 'in'], obj(),
 ];
 const topEvent = (x) => { const f = x.flag; if (!f(A.wreck) || f(A.act1)) return []; return f(A.eater) ? someoneScene(false) : f(K.won2) ? [...birdsScene(), ...someoneScene()] : eaterScene(); };
+const hane = () => [['if', (x) => !x.c?.flags[C18A_GIFT.hane], [hush(700), ...S(HN, 'これ、余ったやつ。…飛べないよ。'), gift16(C18A_GIFT.hane, 'c18af_hane', '布の羽を、くれた。\n何度も、直した跡がある。')]]];
 const haruka = (x) => next(x, 'hk', [
   [...S(HN, '昨日の夜の、あれ。……何。'), ...S(SP, 'おうちの明かり。\n名前を、呼んでくれるの。'), ...S(HN, '毎晩？'), ...S(SP, '毎晩。'), ...S(HN, '……ふうん。')],
-  S(HN, '羽、さわらないで。\nそこ、五回ぬい直した所だから。'), S(HN, '落ちた回数？　…数えるの、やめた。\n四十までは、覚えてる。'),
+  S(HN, '羽、さわらないで。\nそこ、五回ぬい直した所だから。'), S(HN, '落ちた回数？　…数えるの、やめた。\n四十までは、覚えてる。'), [...S(HN, '…なに。まだ、いたの。'), ...hane()],
 ]);
 
 export const inScripts18 = (on) => ({

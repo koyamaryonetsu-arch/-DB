@@ -1,11 +1,12 @@
 // 第6部 第1章 第1幕: 人・調べる 物・場面の 線を 地図に 足す（第173回 物語の 係。c18a.js の attachC18a から 1行で よぶ）※ ネタバレ注意
 //   外の 土地（野営地・丘・鉄の 森・港・ハネノ）は、前の 人・用事を へらさない。場所は c18a-spots.js
-import { npc, after, trig, act } from './c16-kit.js';
+import { npc, after, trig, act, chests } from './c16-kit.js';
+import { DRIFT_CHESTS18A, WRECK_CHESTS18A } from './c18a-rows.js';
 import { BEACH_POS15A as B } from './c15a-rows.js';
 import { C17A_MAP } from './c17a-flags.js';
 import { HILL17D, MORN17D } from './c17d-names.js';
 import { C18A as A, C18A_MAP as W, C18A_BATTLE, C18A_NEED } from './c18a-flags.js';
-import { C18A_MARK as K, HARUKA18 } from './c18a-names.js';
+import { C18A_MARK as K, C18A_CHESTS, C18A_CHEST_IDS, HARUKA18 } from './c18a-names.js';
 import { DP, WP, TP } from './c18a-spots.js';
 import { C15A_ORCA } from './c15a-names.js';
 import { MONSTERS } from '../data/monsters.js';
@@ -54,6 +55,7 @@ export function attachPeople18(maps) {
   for (const k of ['log', 'lamp', 'clock']) act(w3, F[2][k].x, F[2][k].y, `c18a_x_${k}`); wide(w3, F[2].bed, 1, 'c18a_x_bed'); act(w4, F[3].sail.x, F[3].sail.y, 'c18a_x_sail');
   trig(w3, 'c18a_ikari_event', F[2].line, after(A.through, A.wreck));
   add(W.w3, N('c18a_ikari_n', '錨鳴らし', F[2].bossAfter, MONSTERS[C18A_BATTLE.ikari] ? `monf:${C18A_BATTLE.ikari}@124` : 'c18x_bellman', 'c18a_x_ikari', { big: true, show: after(A.wreck) }));
+  let n = 0; [[d, DRIFT_CHESTS18A], ...[w1, w2, w3, w4].map((m, i) => [m, WRECK_CHESTS18A[i]])].forEach(([m, l]) => { chests(m, l, C18A_CHEST_IDS.slice(n, n + l.length), C18A_CHESTS); n += l.length; });
   // ───── 頂上 ─────
   const t = maps[W.top], T = TP; trig(t, 'c18a_top_event', T.line, after(A.wreck, A.act1)); trig(t, 'c18a_top_event', { x: 0, y: 0, w: t.w, h: t.h }, after(A.eater, A.act1));
   add(W.top, N('c18a_haruka_n', HARUKA18, T.haruka, 'c18a_haruka_out', 'c18a_x_haruka', { show: after(A.act1) }), N('c18a_fuura_t', 'フウラ', T.fuura, 'c18a_fuura_out', 'c18a_x_fuura', { dir: 'right', big: true, show: after(A.eater) }));

@@ -14,13 +14,13 @@ const LEG_WRECK = { '#': D('WWALL'), g: D('HULL'), o: D('PORT'), x: D('GAP'), c:
 const FLOORS = [{ ground: D('HULL'), outside: 'c18hold', bg2d: '#35302f' }, { ground: D('CEIL'), outside: 'c18hold', bg2d: '#35302f' }, { ground: D('DECK'), outside: 'c18fog', bg2d: '#cdd2d3' }, { ground: D('DECK'), outside: 'c18sail', bg2d: '#b9ae9a' }], SKY = { sky3d: { bg: '#cdd2d3', fog: 0xcdd2d3 } };
 const SAFE = 'safe:c18a';
 // c15: false … 第5部の 大地では ない（相棒は 来ない・番号の 大地の 絵を 出さない）。c18 … 嵐の 内側（フウラ・竜の 乗る 風が ない。ルーラ・リレミトは いつも どおり）
-const look = { c15: false, c18: true, kind: 'dungeon', ground: T.C17A_GROUND };
+const look = { c15: false, c18: true, ruraHere: true, kind: 'dungeon', ground: T.C17A_GROUND };
 const build = (id, name, rows, extra) => { const m = base(id, name, rows, extra.leg || LEG_WRECK, SAFE, { ...look, ...extra }); m.zoneAt = () => tableOr(extra.table, SAFE); delete m.table; delete m.leg; return m; };
 
 export function buildC18a() {
   const { drift, w1, w2, w3, w4, top } = C18A_MAP, W = WRECK_POS18A;
   const list = [
-    build(drift, C18A_DRIFT_NAME, DRIFT_ROWS18A, { table: C18A_TABLE.drift, bgm: C18A_TRACKS.drift, leg: LEG_DRIFT, ground: D('SAND'), outside: 'c18sea', bg2d: '#81939b', sky3d: { bg: '#cdd2d3', fog: 0xcdd2d3 }, air18: { cloud: 1 }, scenery: DRIFT_SCENERY18A, prints: DRIFT_PRINTS18A }),
+    build(drift, C18A_DRIFT_NAME, DRIFT_ROWS18A, { table: C18A_TABLE.drift, bgm: C18A_TRACKS.drift, leg: LEG_DRIFT, warpKind: 'open', ground: D('SAND'), outside: 'c18sea', bg2d: '#81939b', sky3d: { bg: '#cdd2d3', fog: 0xcdd2d3 }, air18: { cloud: 1 }, scenery: DRIFT_SCENERY18A, prints: DRIFT_PRINTS18A }),
     ...[w1, w2, w3, w4].map((id, i) => build(id, C18A_WRECK_NAME, WRECK_ROWS18A[i], { table: C18A_TABLE.wreck, bgm: C18A_TRACKS.wreck, indoor: true, ...FLOORS[i], ...(i > 1 ? SKY : {}), prints: WRECK_PRINTS18A[i], scenery: WRECK_SCENERY18A[i], wind18: WIND18A[i], air18: { wind: 1 } })),
     build(top, C18A_TOP_NAME, TOP_ROWS18A, { table: '', bgm: C18A_TRACKS.wreck, ...FLOORS[2], ...SKY, scenery: TOP_SCENERY18A, air18: { cloud: 1, paper: 1 } }),
   ];
