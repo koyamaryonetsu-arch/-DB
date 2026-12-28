@@ -11,7 +11,7 @@
 //   サーバー → 画面 { t: 'fa', k: 'in', … }（はじめ・もどった 時）／ { t: 'fa', k: 's', n, p, f?, l?, v?, b?, z?: 絆ゲージと 絆技, e? }（0.1秒ごと）／ { t: 'fa', k: 'pong', c, n }
 import { SIDE_MAPS, SIDE_STARS, sideBoss, ARMS, armOf, COMBO5, comboOk, foeHp, BOSS, HEARTS, heartsOf, HELP_HP, BOSS_HP, BOSS_REST, BOSS_REST_N, BOSS_CHAIN, BOSS_CHAIN_N, RED, CROWD, DOWN, LAST_MS, WAIT_MS, WAIT_SUM, SNAP_MS, peopleV, FOES, BOMB, CRUM, ROCK, GOAL, levelOf } from '../data/famact.js';
 import { PH, patrolOf, foePos, bossAt, bossDur, liftY, vineP, rockAt } from '../famact-phys.js';
-import { powerOf, moveOf, PARRY, WALL, STOP, CHEER, HEAL_AT, HEART, BOND, bondPower } from '../data/famact-skills.js';
+import { powerOf, moveOf, PARRY, WALL, STOP, CHEER, cheerUp, HEAL_AT, HEART, BOND, bondPower } from '../data/famact-skills.js';
 import { jobSign } from '../data/job-signs.js';
 import { tierFx } from '../data/job-tier.js';
 import { ITEMS } from '../data/items.js';
@@ -28,7 +28,7 @@ const r2 = (v) => Math.round(v * 100) / 100;
 
 function newSt(world, run, n) {
   const L = levelOf(run.star, (run.seed ??= SIDE_STARS[run.star - 1].make ? Math.floor((world.rng?.next?.() ?? Math.random()) * 1e6) : 0)), now = world.now(); // 種は「もう一度」でも 同じ（同じ 道）
-  const st = { ph: 'play', L, t0: now, n, foes: new Map(), ps: new Map(), lifts: new Map(), vines: new Map(), rocks: new Map(), crums: new Map(), goal: null, items: new Set(), chest: new Set(), high: BOSS_HIGH[SIDE_STARS[run.star - 1].boss] || null, flag: -1, boss: null, fall: 0, over: null, todo: [], cheer: 0, wall: 0, bond: { v: 0, on: null }, far: 0, best: 0, tries: 1, gate: 0, win: 0, acc: 0, out: fresh() };
+  const st = { ph: 'play', L, t0: now, n, foes: new Map(), ps: new Map(), lifts: new Map(), vines: new Map(), rocks: new Map(), crums: new Map(), goal: null, items: new Set(), chest: new Set(), high: BOSS_HIGH[SIDE_STARS[run.star - 1].boss] || null, flag: -1, boss: null, fall: 0, over: null, todo: [], cheer: 0, cup: 0, wall: 0, bond: { v: 0, on: null }, far: 0, best: 0, tries: 1, gate: 0, win: 0, acc: 0, out: fresh() };
   putFoes(st, now, -1);
   putMoves(st, now);
   return st;
@@ -82,7 +82,7 @@ function hello(world, run, s) {
   const lead = leader(st, now, p);
   if (lead && Math.abs(lead.x - p.x) > 6) { p.x = p.gx = lead.gx; p.y = p.gy = lead.gy; }
   world.send(s, {
-    t: 'fa', k: 'in', n: now, run: run.id, tries: st.tries, star: run.star, seed: run.seed, chest: [...st.chest], over: st.over, cheer: st.cheer, wall: st.wall, me: p.i, at: [p.gx, p.gy], who: who(st), ph: st.ph, flag: st.flag, items: [...st.items], gate: st.gate,
+    t: 'fa', k: 'in', n: now, run: run.id, tries: st.tries, star: run.star, seed: run.seed, chest: [...st.chest], over: st.over, cheer: st.cheer, cup: st.cup, wall: st.wall, me: p.i, at: [p.gx, p.gy], who: who(st), ph: st.ph, flag: st.flag, items: [...st.items], gate: st.gate,
     p: live(st, now).map((q) => pRow(q, now)), f: [...st.foes.values()].filter((f) => f.hp > 0).map(fRow), l: [...st.lifts].map(([id, q]) => [id, q.t, q.y, q.v]), v: [...st.vines].map(([id, q]) => [id, q.t, q.p, q.v]), r: [...st.rocks.keys()].map((id) => rRow(st, id)), c: [...st.crums].filter(([, t]) => now - t < CRUM.gone), goal: st.goal && { t: st.goal.t, x: st.goal.x, y: st.goal.y, got: [...st.goal.got] }, b: bossRow(st), z: bondRow(st),
   });
   for (const q of st.ps.values()) if (q !== p && q.s?.inWorld) world.send(q.s, { t: 'fa', k: 'who', who: who(st) });
@@ -177,7 +177,7 @@ function strike(world, run, p, id, d, no, now) {
   f.seen.set(p.i, no);
   hurtFoe(st, p, f, d, power(st, A, now, p.sw?.get(no)), now);
 }
-export const power = (st, A, now, k = 1) => { const n = k >= COMBO5.n ? A.fin : A.dmg; return now < st.cheer ? Math.round(n * CHEER.up) : n; }; // 応援を もらって いる 間は 強い
+export const power = (st, A, now, k = 1) => { const n = k >= COMBO5.n ? A.fin : A.dmg; return now < st.cheer ? Math.round(n * (st.cup || CHEER.up)) : n; }; // 応援を もらって いる 間は 強い
 function hurtBoss(world, run, p, d, dmg, now) {
   const st = run.st, B = st.boss;
   B.hp = Math.max(0, B.hp - dmg);
@@ -202,7 +202,7 @@ function cast(world, run, p, e, now) {
   bondUp(st, BOND.skill / st.n);
   if (K.form === 'heal') st.todo.push({ t: now + HEAL_AT, by: p, heal: 1 });
   if (K.form === 'guard') { st.wall = Math.round(now + WALL.wind + WALL.last * F.up); st.out.e.push(['W', st.wall]); }
-  if (K.form === 'cheer') { st.cheer = Math.round(now + CHEER.wind + CHEER.last * F.up); st.out.e.push(['C', st.cheer, p.i]); }
+  if (K.form === 'cheer') { st.cup = Math.max(now < st.cheer ? st.cup : 0, cheerUp(F.pow)); st.cheer = Math.round(now + CHEER.wind + CHEER.last * F.up); st.out.e.push(['C', st.cheer, p.i, st.cup]); }
   if (F.heart && K.form === 'heal') st.todo.push({ t: now + HEART.late, by: p, one: F.heart }); else if (F.heart) for (const q of st.ps.values()) if (q.s && Math.abs(q.x - p.x) < HEART.r) heart(st, q, F.heart, now);
 }
 function heart(st, p, n, now) { if (p.hp > 0 && p.hp < p.max && !(now < p.heartAt)) { p.heartAt = now + HEART.gap; p.hp = Math.min(p.max, p.hp + n); st.out.e.push(['+', p.i, p.hp]); } }

@@ -211,7 +211,7 @@ export class SideGame {
     if (old && old.L !== L) this.chunks = new Map(); // ちがう ★の 道の 絵が のこらない ように
     const s = this.st = {
       L, star: m.star, me: m.me, off: old?.off ?? m.n - now, want: old?.want ?? m.n - now, rtts: old?.rtts || [], pings: 0, pingAt: 0, rtt: 0, sentAt: 0, evs: [['V', 4]], bond: { v: m.z?.[0] || 0, on: m.z?.[1] || null }, b, act: 0, safe: { x: b.x, y: b.y }, hp: HEARTS, max: HEARTS, inv: now + 1500, down: 0, hold: 0, cb: null, held: false, 
-      ps: new Map(), foes: new Map(), lifts: new Map(), vines: new Map(), rocks: new Map(), crums: new Map(m.c || []), springs: new Map(), goal: m.goal ? { ...m.goal, got: new Set(m.goal.got), order: [...m.goal.got] } : null, float: null, cling: null, push: null, items: new Set(m.items), chest: new Set(m.chest), bolts: new Map(), wind: null, blown: 0, flag: m.flag, boss: null, ph: m.ph, gate: m.gate, shots: [], fx: new Sparks(), no: Math.floor(Date.now() / 100) % 1e9, atk: null, cd: 0, stop: 0, shake: 0, red: 0, wipe: null, cam: null, banner: null, start: now, farAt: 0, my: null, sks: [], run: m.run, tries: m.tries, gp: old && old.run === m.run && old.tries === m.tries ? old.gp : 0, gd: 0, gdOff: -1e9, sh: 1, broke: 0, cheer: m.cheer || 0, wall: m.wall || 0, buffC: null, lastAt: 0, lagT: 0, over: null, hurtT: 0, land: 0, dist: 0,
+      ps: new Map(), foes: new Map(), lifts: new Map(), vines: new Map(), rocks: new Map(), crums: new Map(m.c || []), springs: new Map(), goal: m.goal ? { ...m.goal, got: new Set(m.goal.got), order: [...m.goal.got] } : null, float: null, cling: null, push: null, items: new Set(m.items), chest: new Set(m.chest), bolts: new Map(), wind: null, blown: 0, flag: m.flag, boss: null, ph: m.ph, gate: m.gate, shots: [], fx: new Sparks(), no: Math.floor(Date.now() / 100) % 1e9, atk: null, cd: 0, stop: 0, shake: 0, red: 0, wipe: null, cam: null, banner: null, start: now, farAt: 0, my: null, sks: [], run: m.run, tries: m.tries, gp: old && old.run === m.run && old.tries === m.tries ? old.gp : 0, gd: 0, gdOff: -1e9, sh: 1, broke: 0, cheer: m.cheer || 0, cup: m.cup || 0, wall: m.wall || 0, buffC: null, lastAt: 0, lagT: 0, over: null, hurtT: 0, land: 0, dist: 0,
     };
     this.over?.hide(); if (old && old.tries !== m.tries) { this.chunks = this.chunks || new Map(); s.wipe = now; }
     this.foes1(this.art, [...L.foes].sort((a, c) => Math.abs(a.x - b.x) - Math.abs(c.x - b.x)).map((f) => f.kind), m.star, true); // 近くの 敵は、人の 細かい コマより 先に
@@ -298,7 +298,7 @@ export class SideGame {
       case 'M': this.why = e[1]; break;
       case 'S': if (o && !mine) this.cast(o, e[2], e[3], e[4], now); break;
       case 'W': s.wall = e[1]; break;
-      case 'C': s.cheer = e[1]; if (s.my) this.fill(GAUGE.cheer); break;
+      case 'C': s.cheer = e[1]; s.cup = e[3]; if (s.my) this.fill(GAUGE.cheer); break;
       case '+': if (mine) { if (!s.down) s.hp = e[2] ?? s.max; s.hold = now + 500; s.fx.pop(s.b.x, s.b.y - 1, ['#8ff0c0', '#fff', '#ff8aa5'], 9, true); } else if (o) o.hp = e[2] ?? o.max; break;
       case 'B': if (o && !mine) { if (e[2]) { o.just = now; s.fx.pop(o.x + o.face, o.y - 1, ['#fff', '#ffe45c'], 7, true); this.snd('parry', 0.4); } else { o.bump = now; this.snd('clang', 0.35); } } break;
       case 'H': if (!s.down) s.hp = s.max; s.hold = now + 500; this.snd('up'); break;
@@ -519,7 +519,7 @@ export class SideGame {
     for (const q of s.shots) if (q.own && now - q.t < q.A.fly.life) { const x = q.x + (q.d * q.A.fly.v * (now - q.t)) / 1000, r = q.A.fly.r; if (this.reach({ x0: x - r, x1: x + r, y0: q.y - r - 0.15, y1: q.y + r + 0.15 }, q, q.d, t, now)) q.t = -1e9; }
   }
   reach(box, k, d, t, now) {
-    const s = this.st, sk = k.sk || (k.K ? k : null), hot = !sk && t < s.cheer, one = k.k === COMBO5.n ? s.my.A.fin : s.my.A.dmg, dF = sk ? powerOf(sk.K, false, sk.T?.pow) : hot ? Math.round(one * CHEER.up) : one, dB = sk ? powerOf(sk.K, true, sk.T?.pow) * (s.boss && softAt(s.boss.seg, t) ? NEB.soft : 1) : dF, d0 = d; let got = false;
+    const s = this.st, sk = k.sk || (k.K ? k : null), hot = !sk && t < s.cheer, one = k.k === COMBO5.n ? s.my.A.fin : s.my.A.dmg, dF = sk ? powerOf(sk.K, false, sk.T?.pow) : hot ? Math.round(one * (s.cup || CHEER.up)) : one, dB = sk ? powerOf(sk.K, true, sk.T?.pow) * (s.boss && softAt(s.boss.seg, t) ? NEB.soft : 1) : dF, d0 = d; let got = false;
     for (const f of s.foes.values()) {
       if (f.dead || k.hit.has(f.id)) continue;
       const p = foePos(f.kind, f.seg, t), q = foeBox(f.kind, { x: p.x + f.ox, y: p.y + f.oy });

@@ -4,10 +4,11 @@ import assert from 'node:assert/strict';
 import { JOBS } from '../public/js/shared/data/jobs.js';
 import { JOB_SIGNS, FORMS, jobSign } from '../public/js/shared/data/job-signs.js';
 import { TIER_FX, TIER_LINES, tierOf, tierFx, tierLines } from '../public/js/shared/data/job-tier.js';
-import { GAUGE, HEART, HEAL_AT, powerOf } from '../public/js/shared/data/famact-skills.js';
+import { GAUGE, HEART, HEAL_AT, CHEER, cheerUp, powerOf } from '../public/js/shared/data/famact-skills.js';
 import { RACE_FORMS, entsOf, entHits, entAt, selfSkill, HOLD_S } from '../public/js/shared/data/race-skills.js';
 import { newRacer, stepRacer, hitRacer, slowRacer, buildTrack } from '../public/js/shared/race-phys.js';
 import { COURSES } from '../public/js/shared/data/race.js';
+import { power } from '../public/js/shared/world/famact.js';
 import { playSide } from './famact-play.js';
 import { playRace } from './race-play.js';
 
@@ -55,6 +56,11 @@ test('竜のとりで: 何人・何回 使っても、同じ 人の ハートは
   const j = pick('storm', 3); let n = 0;
   await once([j, j], (k, a, b, st) => { for (const q of [a, b]) if (k > 0 && k % 40 === 0) q.g.ev(['S', q.g.st.b.x, q.g.st.b.y, 1]); if (k < 400) return true; n++; assert.deepEqual([...st.ps.values()].map((q) => q.hp), [3, 3]); return false; });
   assert.ok(n);
+});
+test('竜のとりで: 応援の 技は、上の 段ほど 攻撃が 強く なる。弱い 応援が 重なっても 下がらない・終われば 元の まま', { timeout: 100000 }, async () => {
+  assert.equal(cheerUp(TIER_FX[0].pow), CHEER.up); const hi = pick('cheer', 1), lo = pick('cheer', 0), A = { dmg: 10, fin: 25 }; let n = 0;
+  await once([hi, lo], (k, a, b, st) => { if (k === 60) { assert.equal(st.cup, cheerUp(TIER_FX[1].pow)); assert.equal(a.g.st.cup, st.cup); assert.equal(b.g.st.cup, st.cup); assert.ok(power(st, A, 1) > 15 && power(st, A, 1e15) === 10); b.g.ev(['S', b.g.st.b.x, b.g.st.b.y, 1]); n++; } if (k < 120) return true; n++; assert.equal(st.cup, cheerUp(TIER_FX[1].pow)); assert.equal(power({ cheer: 9 }, A, 1), 15); return false; });
+  assert.equal(n, 2);
 });
 test('竜のとりで: 空から 落とす 技は、近くの 敵の 上に 落ちる（いない 時は 前の 方）', { timeout: 100000 }, async () => {
   const j = pick('drop', 1), T = tierFx(j); let ok = 0;

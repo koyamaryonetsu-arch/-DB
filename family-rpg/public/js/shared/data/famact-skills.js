@@ -28,7 +28,7 @@ export const COMBO = { wind: 160, gap: 95, r: 3.1, ms: 1050, foe: 12, boss: 16, 
 export const HEAL = { wind: 220, wave: 650, fly: 520, ms: 1450 };
 export const WALL = { wind: 160, last: 6000, ms: 1100 }; // 家族 全員が、この間 当たらない
 export const STOP = { wind: 260, r: 11, last: 4000, boss: 2600, ms: 1150, foe: 6, hit: 40, n: 1 };
-export const CHEER = { wind: 260, last: 8000, up: 1.5, ms: 1150 }; // 家族 全員の 攻撃
+export const CHEER = { wind: 260, last: 8000, up: 1.5, ms: 1150 }; export const cheerUp = (pow = 1) => Math.round((1 + (CHEER.up - 1) * pow) * 1000) / 1000; // pow … 段の 効き目（強く なる 分が ふえる）。 家族 全員の 攻撃
 export const MOVES = { rush: RUSH, sweep: SWEEP, shot: SHOT, storm: STORM, drop: DROP, combo: COMBO, heal: HEAL, guard: WALL, stop: STOP, cheer: CHEER };
 // 「まっすぐ 飛ぶ」のうち、光線は 出つづける
 export const moveOf = (K) => (K.form === 'shot' && K.skin === 'beam' ? BEAM : MOVES[K.form] || SWEEP);
