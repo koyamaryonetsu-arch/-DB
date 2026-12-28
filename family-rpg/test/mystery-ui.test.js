@@ -74,6 +74,10 @@ test('待ち時間は 手帳を 見ても のびない・手帳は 前に 見て
   t.wait(); t.card(LOOK); t.wait(); t.key('y'); assert.ok(t.root().querySelector('.my-see').textContent.includes('右は3'), '見て いた 物の 文も 出す'); t.wait(); t.press('右'); t.press('3'); t.key('b'); assert.equal(t.v.tell, null); t.key('b'); assert.ok(t.v.w, '後ろの 窓は 続けて 閉じない');
   t.wait(); t.key('y'); assert.equal(t.root().querySelector('.my-line').textContent, '右3'); t.wait(); t.press('送る'); assert.deepEqual(t.last(), { t: 'chat', text: '右3' }); t.wait(); t.key('y'); assert.notEqual(t.root().querySelector('.my-line').textContent, '右3', '送ったら 消える');
 });
+test('印: 画面は A・B、コントローラーは B・R／A・Y・SELECT、キーボードは X・E／Z・Y・M', () => {
+  const marks = (touch, on) => { const t = begin(); t.g.input.touch = touch; t.g.input.pad.on = on; t.card(DEV); return Object.fromEntries(t.root().querySelector('.my-bar').children.map((b) => [b.textContent, [b.dataset.p, b.dataset.a].filter(Boolean).join('')])); };
+  assert.deepEqual(marks(true, false), { 手帳: '', この番号で開ける: 'A', 伝える: '', 戻る: 'B' }); assert.deepEqual(marks(true, true), { 手帳: 'SELECT', この番号で開ける: 'RA', 伝える: 'Y', 戻る: 'B' }); assert.deepEqual(marks(false, false), { 手帳: 'M', この番号で開ける: 'EZ', 伝える: 'Y', 戻る: 'X' });
+});
 test('左手用・片手は 左右の 印が つく。言葉は「戻る」に そろえる', () => {
   globalThis.localStorage = { getItem: (k) => (k === 'kizuna_hand' ? 'oneL' : null), setItem() {} };
   try { const t = begin(), w = t.card(LOOK); assert.ok(w.root.classList.contains('lh') && w.root.classList.contains('one')); globalThis.innerWidth = 900; t.v.hand(); assert.ok(!w.root.classList.contains('lh'), '横持ちは 今までの 並び'); } finally { delete globalThis.localStorage; globalThis.innerWidth = 390; }
