@@ -11,6 +11,11 @@ import { PART5_C16A_OPEN } from '../maps/c16a-flags.js';
 import { PART5_C17A_OPEN } from '../maps/c17a-flags.js';
 
 export const NEWS = [
+  // テニスの バックハンドと ドロップショット（shared/tennis-shot.js・world/tennis-boss.js）
+  ...(FAMILY_DUNGEON_OPEN && fdOf('tennis').ready ? [{
+      id: 'fd-tennis4', date: '2026-12-28', title: 'テニスに新しい打ち方',
+      text: '球が体の左に来ると、自動で両手のバックハンドになります。\nネットの近くへ落とす、ドロップショットも打てます。ボタンは、コントローラーがY、キーボードがV、スマホは「打つ」の左上です。\nボスが後ろへ下がった時に落とすと、くずれて、次の1球が大きく効きます。',
+    }] : []),
   // テニスの 当たりの 判定（data/tennis.js の REACH・先に 押して よい）
   ...(FAMILY_DUNGEON_OPEN && fdOf('tennis').ready ? [{
       id: 'fd-tennis3', date: '2026-12-28', title: 'テニスが打ちやすくなった',
