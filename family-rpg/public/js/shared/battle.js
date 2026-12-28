@@ -120,6 +120,7 @@ import { r85aLocked, r85aMagic, r85aEffect, r85aTurnStart, r85aAfter, r85aDamage
 import { c9aAfter, c9aPub, c9aSnap, c9aHealMul } from './battle-c9a.js';
 // 第3部 第1章 第2幕: 暗い 所の 魔物の「見えにくい」（スピカの てらすで 消える。battle-c9b.js）
 import { c9bEva } from './battle-c9b.js';
+import { c18Block } from './battle-c18.js'; // 第6部
 // 第3部 第1章 第4幕: おかし（動けない・受ける ダメージが ふえる。魔人ムウの おかしビーム。battle-c9d.js）
 import { c9dTaken, c9dIncap } from './battle-c9d.js';
 // 第3部 第2章 第1幕: のぼせた・きのこ・炎で あつく なる・カビで 回復が へる（battle-c10a.js）
@@ -778,6 +779,8 @@ export class Battle {
         if (!reiOk(c, a)) return { ok: false, reason: reiReason(c, a) };
         // 第119回 R8: 玉がえは YAIBA の 職業の 時 だけ（battle-r82b.js）
         if (tamaBlock(c, a)) return { ok: false, reason: tamaBlock(c, a) };
+        // 第6部: 引ける 荷が 無い 番の「引く」（battle-c18b.js）
+        if (c18Block(this, cmd.id)) return { ok: false, reason: c18Block(this, cmd.id) };
         return { ok: true };
       }
       case 'mahouken': {

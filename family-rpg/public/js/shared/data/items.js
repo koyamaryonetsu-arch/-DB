@@ -24,6 +24,7 @@ import { hideC17b } from '../maps/c17b-flags.js'; // 第3章 第2幕
 import { hideC17c } from '../maps/c17c-flags.js'; // 第3章 第3幕
 import { hideC17d } from '../maps/c17d-flags.js'; // 第3章 第4幕
 import { hideC18a } from '../maps/c18a-flags.js'; // 第6部
+import { hideC18b } from '../maps/c18b-flags.js'; // 第6部
 import { ITEMS_CH2 } from './items-ch2.js';
 import { ITEMS_TM } from './items-tm.js';
 import { NIGHT_ITEMS, NIGHT_ITEM_KANA } from './night.js';
@@ -115,6 +116,7 @@ import { ITEMS_C17B, C17B_ITEM_KANA } from './items-c17b.js'; // 第3章 第2幕
 import { ITEMS_C17C, C17C_ITEM_KANA } from './items-c17c.js'; // 第3章 第3幕（店の 品・見た目の 品・合わせの品）
 import { ITEMS_C17D, C17D_ITEM_KANA } from './items-c17d.js'; // 第3章 第4幕（見た目の 品・素材）
 import { ITEMS_C18A, C18A_ITEM_KANA } from './items-c18a.js'; // 第6部 第1章 第1幕（店の 品・見た目の 品・合わせの品・素材）
+import { ITEMS_C18B, C18B_ITEM_KANA } from './items-c18b.js'; // 第6部 第1章 第2幕（店の 品・見た目の 品・合わせの品・素材）
 // より道 2.0: 職業の種・めずらしい 素材（qv-items.js）
 import { ITEMS_QV, QV_ITEM_KANA } from './qv-items.js';
 import { ITEMS_CASTLE, CASTLE_ITEM_KANA } from './items-castle.js';
@@ -437,13 +439,14 @@ Object.assign(ITEMS, ITEMS_C17B); // 第3章
 Object.assign(ITEMS, ITEMS_C17C); // 第3章
 Object.assign(ITEMS, ITEMS_C17D); // 第3章
 Object.assign(ITEMS, ITEMS_C18A); // 第6部
+Object.assign(ITEMS, ITEMS_C18B); // 第6部
 Object.assign(ITEMS, ITEMS_FD); // 家族ダンジョン（items-fd.js）
 // より道 2.0: 職業の種・めずらしい 素材（qv-items.js）
 Object.assign(ITEMS, ITEMS_QV);
 // 第3部の 2幕めから あとの 品（くぼ地の 武具屋〈ランク10・k 2.06〜〉・宝箱・ボスの 品）。前の 章の「店の いちばん よい 品」・
 //   職業の はかりの もとに まぜない ため（tools/sim-jobs.mjs・test/craft-trial-r65・test/ch5-castle-battle）。幕を 足す ときは ここに 足す
 //   第4部の 品（items-c12a.js 〜）も ここに 入れる（名前は 前の まま）
-export const PART3_LATE_ITEMS = new Set([...Object.keys(ITEMS_FD), ...Object.keys(ITEMS_C9B), ...Object.keys(ITEMS_C9C), ...Object.keys(ITEMS_C9D), ...Object.keys(ITEMS_C10A), ...Object.keys(ITEMS_C10B), ...Object.keys(ITEMS_C10C), ...Object.keys(ITEMS_C10D), ...Object.keys(ITEMS_C11A), ...Object.keys(ITEMS_C11B), ...Object.keys(ITEMS_C11C), ...Object.keys(ITEMS_C11D), ...Object.keys(ITEMS_C12A), ...Object.keys(ITEMS_C12B), ...Object.keys(ITEMS_C12C), ...Object.keys(ITEMS_C12D), ...Object.keys(ITEMS_C13A), ...Object.keys(ITEMS_C13B), ...Object.keys(ITEMS_C13C), ...Object.keys(ITEMS_C13D), ...Object.keys(ITEMS_C14A), ...Object.keys(ITEMS_C14B), ...Object.keys(ITEMS_C14D), ...Object.keys(ITEMS_C14D_WAKEAU), ...Object.keys(ITEMS_C15A), ...Object.keys(ITEMS_C15B), ...Object.keys(ITEMS_C15C), ...Object.keys(ITEMS_C15D), ...Object.keys(ITEMS_C16A), ...Object.keys(ITEMS_C16B), ...Object.keys(ITEMS_C16C), ...Object.keys(ITEMS_C16D), ...Object.keys(ITEMS_C17A), ...Object.keys(ITEMS_C17B), ...Object.keys(ITEMS_C17C), ...Object.keys(ITEMS_C17D), ...Object.keys(ITEMS_C18A), ...Object.keys(ITEMS_C16BC_CRAFT)]);
+export const PART3_LATE_ITEMS = new Set([...Object.keys(ITEMS_FD), ...Object.keys(ITEMS_C9B), ...Object.keys(ITEMS_C9C), ...Object.keys(ITEMS_C9D), ...Object.keys(ITEMS_C10A), ...Object.keys(ITEMS_C10B), ...Object.keys(ITEMS_C10C), ...Object.keys(ITEMS_C10D), ...Object.keys(ITEMS_C11A), ...Object.keys(ITEMS_C11B), ...Object.keys(ITEMS_C11C), ...Object.keys(ITEMS_C11D), ...Object.keys(ITEMS_C12A), ...Object.keys(ITEMS_C12B), ...Object.keys(ITEMS_C12C), ...Object.keys(ITEMS_C12D), ...Object.keys(ITEMS_C13A), ...Object.keys(ITEMS_C13B), ...Object.keys(ITEMS_C13C), ...Object.keys(ITEMS_C13D), ...Object.keys(ITEMS_C14A), ...Object.keys(ITEMS_C14B), ...Object.keys(ITEMS_C14D), ...Object.keys(ITEMS_C14D_WAKEAU), ...Object.keys(ITEMS_C15A), ...Object.keys(ITEMS_C15B), ...Object.keys(ITEMS_C15C), ...Object.keys(ITEMS_C15D), ...Object.keys(ITEMS_C16A), ...Object.keys(ITEMS_C16B), ...Object.keys(ITEMS_C16C), ...Object.keys(ITEMS_C16D), ...Object.keys(ITEMS_C17A), ...Object.keys(ITEMS_C17B), ...Object.keys(ITEMS_C17C), ...Object.keys(ITEMS_C17D), ...Object.keys(ITEMS_C18A), ...Object.keys(ITEMS_C18B), ...Object.keys(ITEMS_C16BC_CRAFT)]);
 Object.assign(ITEMS, ITEMS_ARENA);
 // なかまの粉（friend-powder.js）
 Object.assign(ITEMS, POWDER_ITEMS);
@@ -504,6 +507,7 @@ hideC17b(ITEMS, ITEMS_C17B);
 hideC17c(ITEMS, ITEMS_C17C);
 hideC17d(ITEMS, ITEMS_C17D);
 hideC18a(ITEMS, ITEMS_C18A);
+hideC18b(ITEMS, ITEMS_C18B);
 for (const hide of [hideC16b, hideC16c]) hide(ITEMS, ITEMS_C16BC_CRAFT); // 合わせの品は 両方の 山が 開いて から
 hideFd(ITEMS, Object.fromEntries(Object.entries(ITEMS).filter(([, it]) => it.src === 'fdf'))); // きたえた 物（+1〜）も
 
@@ -653,6 +657,7 @@ Object.assign(ITEM_KANA, C17B_ITEM_KANA);
 Object.assign(ITEM_KANA, C17C_ITEM_KANA);
 Object.assign(ITEM_KANA, C17D_ITEM_KANA);
 Object.assign(ITEM_KANA, C18A_ITEM_KANA);
+Object.assign(ITEM_KANA, C18B_ITEM_KANA);
 Object.assign(ITEM_KANA, FD_ITEM_KANA);
 Object.assign(ITEM_KANA, QV_ITEM_KANA);
 Object.assign(ITEM_KANA, JQ_ITEM_KANA);
