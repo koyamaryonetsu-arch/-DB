@@ -38,7 +38,7 @@ export function attachPeople18(maps) {
     for (const [k, name, x, y, art] of wait) add('sea', N(`c18a_${k}`, name, { x, y }, art, `c18a_${k}`, { solid: false, show: on }));
     // 旗の 番: 昼は 子ども・夜は 母（'@night' ＝ パーティーの 時計）。青い 帆の 船を 見た 後、まだ 話して いない 間は、夜も 子どもが となりに いる（話が 止まらない ように）。第2幕は この id で かくす
     const flagAt = { x: 22, y: 45 }, watch = (id, name, p, art, show, script = id) => add('sea', N(id, name, p, art, script, { solid: false, show }));
-    watch('c18a_hata', '旗を持った子', flagAt, 'c18b_ko', { all: [A.bird], not: ['@night'] }); watch('c18a_haha', '旗を持った子の母', flagAt, 'c18b_haha', { all: [A.bird, '@night'] });
+    watch('c18a_hata', '旗を持った子', flagAt, 'c18b_ko', { all: [A.bird], not: ['@night'] }); watch('c18a_haha', '旗を持った子の母', flagAt, 'c18b_haha_hata', { all: [A.bird, '@night'] });
     watch('c18a_hata_n', '旗を持った子', { x: 21, y: 45 }, 'c18b_ko_nashi', { all: [A.bird, K.blue, '@night'], not: [K.told] }, 'c18a_hata');
     thing('sea', 'c18a_post', 'カモメの止まり木', { x: 19, y: 45 }, 'c18x_post', 'c18a_x_post', on); thing('sea', 'c18a_board', '船着き場の板', { x: 27, y: 44 }, 'c18x_board', 'c18a_x_board', on); thing('sea', 'c18a_cups', '茶わん', { x: 25, y: 44 }, 'c18x_cups', 'c18a_x_cups', on); thing('sea', 'c18a_fish', '魚のかご', { x: 13, y: 45 }, 'c18x_fish', 'c18a_x_fish', on);
   }
