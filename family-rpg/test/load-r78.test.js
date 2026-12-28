@@ -231,7 +231,8 @@ test('家族サーバー: 圧縮・ETag／304・版つきの キャッシュ・�
     // 第126回 A班: 第4部 第2章 第3幕（風の国）で gzip の 時 7.01MB に なったので 7MB → 8MB に 上げた（br の 時は もっと 小さい）
     // 第155回の あと: 第5部 第1章で gzip の 時 8.02MB に なったので 8MB → 9MB に 上げた。
     //   更新の たびに 全部を 読みなおさない ように、変わった 分だけ 送る（pack-part.json。下の テスト）
-    assert.ok(pk.body.length < 9e6, `縮んだ パック ${pk.body.length}`);
+    // 家族ダンジョンの テニスで gzip の 時 9.08MB に なったので 9MB → 10MB に 上げた（更新の 時は 変わった 分だけ）
+    assert.ok(pk.body.length < 10e6, `縮んだ パック ${pk.body.length}`);
     const p = JSON.parse(unzip(pk));
     assert.equal(p.v, v);
     assert.deepEqual(Object.keys(p.files), Object.keys(m.files));
