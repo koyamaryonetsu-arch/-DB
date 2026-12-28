@@ -13,13 +13,14 @@ import { ownerState, pendOwner } from './owner-state.js';
 
 export const HOLD = 15000; // 広い 所で 始まる 場面: 呼んでから、つぎに 聞く まで
 export const NO_ASK = 60000; // 遊びの 終わりに 始まる 場面: 「後で行く」と 答えた 家族を、つぎに 呼ぶか 聞く まで（その 間は「先に見る」と 同じ）
+const inStory = (m) => { const at = MAPS[m.map]; return !!(at?.c15 || at?.c18); }; // 第5部の 大地・第6部の 嵐の 内側
 // s と いっしょの パーティーで、別の 地図に いる 家族（待てる 人だけ）
 export const farFamily = (world, owner, s, skip = null, away = false) => { // away … ほかの 世界の 人も（知らせ だけ）
   const p = world && s ? partyOf(world, s) || partyOf(world, owner) : null; if (!p) return [];
-  return [...new Set(p.members)].map((id) => world.sessions.get(id)).filter((m) => m && m !== s && m.inWorld && !m.away && !m.napping && !m.hidden && !screenOld(m, s.map) && m.map !== s.map && (away || m === owner || MAPS[m.map]?.c15) && !skip?.(m));
+  return [...new Set(p.members)].map((id) => world.sessions.get(id)).filter((m) => m && m !== s && m.inWorld && !m.away && !m.napping && !m.hidden && !screenOld(m, s.map) && m.map !== s.map && (away || m === owner || inStory(m)) && !skip?.(m));
 };
 const cantLeave = (m) => { const at = MAPS[m.map]; return !at || at.noEscape || at.past || noRuraText(at, m.char.flags); };
-const busyOf = (w, m, owner, all) => m.flying || m.battleId || (!MAPS[m.map]?.c15 && ((m !== owner && !all) || cantLeave(m))) || !askLetGo(w, m);
+const busyOf = (w, m, owner, all) => m.flying || m.battleId || (!inStory(m) && ((m !== owner && !all) || cantLeave(m))) || !askLetGo(w, m);
 export function inviteFamily(run, { place, to, skip, only = null, all = false, no = () => {} }) {
   const { world: w, init: s } = run, name = s.char.name, map = s.map;
   for (const m of farFamily(w, run.owner, s, skip, true)) {

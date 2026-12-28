@@ -1,8 +1,12 @@
 // 第6部 第1章 第1幕の 人（大人びた 体つき。頭は 3つ半）: ハルカ c18a_haruka
-//   場面の 形（名前の うしろに）: _open 羽を 広げる・_fall 落ちる・_turn 振り向く・_sit ひざを かかえて すわる・_out 外を 向く（風を うける）・_face 大きい 顔（40×40）
+//   場面の 形（名前の うしろに）: _open 羽を 広げる・_fall 落ちる・_land 着く（よろける）・_turn 振り向く・_out 外を 向く（顔は 画面の 右上）・_kaze おなじで 風を うける
+//     _sit ひざを かかえて すわる・_crouch しゃがんで くつの どろを 見る・_sew 羽を ぬう・_sewlook 針を 持った まま 振り向く・_face 大きい 顔（40×40）。うしろに 気もち _warau _odoroku _sabishii _okoru
 //   1たんい = 半ドット（4マス目）。原点は 足もとの まん中。左むきが もと、右は うらがえし。骨組み（こし・むね・ひじ・手・ひざ・足）を きめて、服を 着せる
 import { kit, renderNpc } from './c15-buddy-art.js';
-import { M6 } from './mon-fine-kit.js';
+import { M6, at } from './mon-fine-kit.js';
+import { harukaFace } from './c18a-face-art.js';
+import { paintOrca, ORCA_KINDS } from './c18a-orca-art.js';
+import { backStitch } from './c18a-stitch.js';
 import { paintC18aFuura, C18A_FUURA } from './c18a-fuura-art.js';
 
 const so = (r, l) => M6(r, l, [-0.48, -0.16, 0.18, 0.54, 0.88]);
@@ -45,14 +49,14 @@ function wingPose(k, root, d, side, w = 0) { const A = FOLD.A.map((a, i) => lerp
 // 目: 切れ長で つり目。ひとみは 日の 色
 function eyeH(K, x, y, d, S, side) {
   const w = side ? 3 : 3.5, h = 3.7; if (S.shut) { K.ink([[x - w * 0.5, y + 0.5], [x, y + 1.1], [x + w * 0.5, y + 0.5]], 3, LINE); return; }
-  K.eye(x, y, w, h, { side: d, iris: IRIS, lid: S.mood === 'odoroku' ? 0.02 : 0.22, tilt: 0.2, pr: 0.42, ir: 0.8, look: S.look || (side ? [-0.4, 0] : [0, 0]), bold: true, rim: LINE, lash: true });
+  K.eye(x, y, w, h, { side: d, iris: IRIS, lid: S.mood === 'odoroku' ? 0.02 : 0.2, tilt: S.mood === 'okoru' ? 0.2 : 0.12, pr: 0.42, ir: 0.8, look: S.look || (side ? [-0.4, 0] : [0, 0]), bold: true, rim: LINE, lash: true });
 }
-const browH = (K, x, y, d, S) => { const u = S.mood === 'odoroku' ? -0.9 : 0, q = S.mood === 'sabishii' ? -0.7 : 0.7; K.tube([[x - d * 2, y + q + u], [x + d * 0.2, y - 0.1 + u], [x + d * 2.3, y - 0.5 * q + 0.1 + u]], [0.62, 0.62, 0.3], HAIR, { ol: 'none', cast: false }); };
+const browH = (K, x, y, d, S) => { const u = S.mood === 'odoroku' ? -0.9 : 0, q = S.mood === 'sabishii' ? -0.7 : S.mood === 'okoru' ? 0.7 : 0.12; K.tube([[x - d * 2, y + q + u + 0.1], [x + d * 0.2, y - 0.45 + u], [x + d * 2.3, y - 0.3 * q + 0.35 + u]], [0.62, 0.62, 0.3], HAIR, { ol: 'none', cast: false }); };
 const scrape = (K, x, y) => { for (const [a, b] of [[0, 0], [0.9, 0.5], [-0.5, 0.9]]) K.ink([[x + a - 0.8, y + b + 0.4], [x + a + 0.7, y + b - 0.4]], 2, '#a83c34', 0); };
 const plaster = (K, x, y, a) => { const T = K.sub(x, y, a); T.poly([[-1.9, -0.8], [1.9, -0.8], [1.9, 0.8], [-1.9, 0.8]], BAND, { cast: false, ol: 'soft' }, 0); T.dot(0, 0, 0.4, 0.4, '#b8a890'); };
-function mouthH(K, x, y, S, side) { const m = S.mood; if (m === 'odoroku') { K.poly(side ? [[x - 0.6, y - 0.9], [x + 1.4, y - 0.7], [x + 1.2, y + 1.3], [x, y + 1.7]] : [[x - 1.3, y - 0.8], [x + 1.4, y - 1], [x + 1, y + 1.5], [x - 0.8, y + 1.6]], so(['#2c0c18', '#3c1420', '#4a1826', '#6a2834', '#8a3c44', '#a85858'], '#1c0810'), { cast: false, ol: 'soft', n: 'flat' }); return; } if (m === 'warau') { K.poly([[x - 2, y - 0.5], [x + 1.8, y - 0.7], [x + 0.6, y + 1.2], [x - 0.9, y + 1.1]], BAND, { cast: false }, 3); return; } K.ink(side ? [[x - 0.4, y], [x + 0.9, y + 0.1], [x + 1.6, y - 0.2]] : [[x - 1.6, y + 0.2], [x, y - 0.05], [x + 1.5, y - (m === 'sabishii' ? -0.5 : 0.35)]], 3, '#5c2424'); }
-// うしろで むすんだ 髪（自分で 切った 毛先）と 赤い 布
-function hairTail(K, x, y, a, w, back) { const s = back ? 0.8 : 1, T = K.sub(x, y, a + w * 0.12, s); for (const [b, l, r] of [[0.46, 8.4, 1.7], [-0.4, 9.4, 1.7], [0.04, 11, 2.1]]) T.lock([0, 0], [cos(b * 1.5) * l * 0.55, sin(b * 1.5) * l * 0.55], [cos(b) * l, sin(b) * l + w * 0.7], r, HAIR); for (const [b, l] of [[0.78, 6.4], [1.16, 5]]) T.lock([-0.4, 0.4], [cos(b) * l * 0.6, sin(b) * l * 0.6 + 0.6], [cos(b) * l, sin(b) * l + w * 0.5], 0.9, REDK); T.ball(-0.2, 0, 1.4, 1.8, REDK, { cast: false }); }
+function mouthH(K, x, y, S, side) { const m = S.mood; if (m === 'odoroku') { K.poly(side ? [[x - 0.6, y - 0.9], [x + 1.4, y - 0.7], [x + 1.2, y + 1.3], [x, y + 1.7]] : [[x - 1.3, y - 0.8], [x + 1.4, y - 1], [x + 1, y + 1.5], [x - 0.8, y + 1.6]], so(['#2c0c18', '#3c1420', '#4a1826', '#6a2834', '#8a3c44', '#a85858'], '#1c0810'), { cast: false, ol: 'soft', n: 'flat' }); return; } if (m === 'warau') { K.poly([[x - 2, y - 0.5], [x + 1.8, y - 0.7], [x + 0.6, y + 1.2], [x - 0.9, y + 1.1]], BAND, { cast: false }, 3); return; } K.ink(side ? [[x - 0.4, y], [x + 0.9, y + 0.1], [x + 1.6, y - 0.2]] : [[x - 1.6, y + 0.2], [x, y - 0.05], [x + 1.5, y - (m === 'sabishii' ? -0.5 : m === 'okoru' ? -0.4 : 0.15)]], 3, '#5c2424'); }
+// えりあしの 短い 毛先（自分で 切った。むきは 風しだい）
+function hairTail(K, x, y, a, w, back) { const s = back ? 0.62 : 0.72, T = K.sub(x, y, a + w * 0.12, s); for (const [b, l, r] of [[0.5, 6.6, 1.8], [-0.42, 7.4, 1.8], [0.04, 8.2, 2.1]]) T.lock([-2, 0], [cos(b * 1.5) * l * 0.5, sin(b * 1.5) * l * 0.5], [cos(b) * l, sin(b) * l + w * 0.7], r, HAIR); }
 function head(K, v, S = {}) {
   const w = S.w || 0, wd = S.wind || 0; // wd … 前から 吹く 風の 強さ
   if (v === 's') {
@@ -84,10 +88,11 @@ const hand = (K, e, h, m, r = 1.75) => { const a = Math.atan2(h[1] - e[1], h[0] 
 function arm(K, s, e, h, glove, far) { const b = far ? -0.24 : 0; if (glove) { K.tube([s, e, h], [2.4, 1.95, 1.6], INDI, { bias: b }); K.tube([[lerp(e[0], h[0], 0.55), lerp(e[1], h[1], 0.55)], h], [2.15, 1.9], BOOT, { cast: false, bias: b }); hand(K, e, h, BOOT, 1.9); }
   else { K.tube([s, e, h], [2, 1.65, 1.35], SKIN, { bias: b }); K.tube([s, [lerp(s[0], e[0], 0.62), lerp(s[1], e[1], 0.62)]], [2.5, 2.5], INDI, { cast: false, bias: b }); const q = K.sub(lerp(e[0], h[0], 0.62), lerp(e[1], h[1], 0.62), Math.atan2(h[1] - e[1], h[0] - e[0])); for (const x of [-1.5, 0, 1.5]) q.tube([[x - 0.3, -1.6], [x + 0.5, 1.6]], 0.72, BAND, { cast: false, ol: 'soft', bias: b }); hand(K, e, h, SKIN); if (!far) scrape(K, lerp(s[0], e[0], 0.9), lerp(s[1], e[1], 0.9)); } }
 // あし。t … つま先の むき（-1 左・0 前・1 右）・p … 足首の かたむき
-function leg(K, h, k, f, t, far, p = 0) { const b = far ? -0.26 : 0, a = [f[0], f[1] - 2.6], c = [lerp(k[0], a[0], 0.34), lerp(k[1], a[1], 0.34)];
+function leg(K, h, k, f, t, far, p = 0, o = {}) { const b = far ? -0.26 : 0, a = [f[0], f[1] - 2.6], c = [lerp(k[0], a[0], 0.34), lerp(k[1], a[1], 0.34)];
   K.tube([k, a], [1.75, 1.35], SKIN, { bias: b }); if (!far) scrape(K, lerp(k[0], a[0], 0.62), lerp(k[1], a[1], 0.62)); const T = K.sub(a[0], a[1], p);
   T.poly(t ? [[-t * 2.1, -2.4], [t * 1.7, -2.4], [t * 2.2, -0.2], [t * 4.8, 1], [t * 4.8, 2.5], [-t * 2.2, 2.6]] : [[-2, -2.4], [2, -2.4], [2.6, 0.8], [2.3, 2.8], [-2.3, 2.8], [-2.6, 0.8]], BOOT, { bias: b, cast: false }); T.tube([[-2, -1.8], [2, -1.6]], 0.6, ROPE, { cast: false, ol: 'soft', bias: b });
-  K.tube([h, k, c], [2.9, 2.45, 2.5], TROU, { bias: b }); const U = K.sub(c[0], c[1], Math.atan2(a[1] - k[1], a[0] - k[0]) - Math.PI / 2); U.poly([[-2.7, -0.6], [2.7, -0.6], [2.9, 2], [0, 2.6], [-2.9, 2]], TROU, { cast: false, bias: b + 0.12 }, 2); }
+  K.tube([h, k, c], [2.9, 2.45, 2.5], TROU, { bias: b }); const U = K.sub(c[0], c[1], Math.atan2(a[1] - k[1], a[0] - k[0]) - Math.PI / 2); U.poly([[-2.7, -0.6], [2.7, -0.6], [2.9, 2], [0, 2.6], [-2.9, 2]], TROU, { cast: false, bias: b + 0.12 }, 2);
+  if (o.patch) { K.poly([[k[0] - 1.9, k[1] - 1.8], [k[0] + 1.7, k[1] - 2], [k[0] + 1.9, k[1] + 1.4], [k[0] - 1.7, k[1] + 1.7]], MUST, { cast: false, ol: 'soft', bias: b }, 0); for (const q of [-1.2, 0.6]) K.ink([[k[0] - 2.4, k[1] + q], [k[0] - 1.4, k[1] + q]], 2, '#5c4030', 0); } }
 // 胴（こしが 原点、上へ 15）
 function torso(K, v, S) {
   const s = v === 's', w = S.w || 0;
@@ -102,12 +107,12 @@ const neck = (K, a, b) => K.tube([a, b], [2, 1.9], SKIN, { cast: true });
 function figure(K, P) {
   const { v, hip, lean = 0, S } = P, T = K.sub(hip[0], hip[1], lean), g = (x, y) => { const c = cos(lean), s = sin(lean); return [hip[0] + x * c - y * s, hip[1] + x * s + y * c]; };
   const sh = v === 's' ? [g(-0.4, -12.6), g(0.8, -12.8)] : [g(-5.4, -12.2), g(5.4, -12.2)], nk = g(v === 's' ? -0.4 : 0, -14), hd = P.head || [...g(v === 's' ? -1.6 : 0, -23), 0], hv = P.hv || v, Wg = P.wings;
-  const wing = (i, o) => { const [k, w = 0, more = {}] = Wg[i]; if (more.raw) return rigWing(K, g(...more.raw.R), more.raw.W, more.raw.A, more.raw.L, more.raw.d, { ...o, ...more }); const d = v === 's' ? 1 : i ? 1 : -1, root = g(v === 's' ? 3 : d * 3, -11.6); return rigWing(K, ...wingPose(k, root, d, v === 's', w), { ...o, ...more }); };
+  const wing = (i, o) => { if (!Wg) return; const [k, w = 0, more = {}] = Wg[i]; if (more.raw) return rigWing(K, g(...more.raw.R), more.raw.W, more.raw.A, more.raw.L, more.raw.d, { ...o, ...more }); const d = v === 's' ? 1 : i ? 1 : -1, root = g(v === 's' ? 3 : d * 3, -11.6); return rigWing(K, ...wingPose(k, root, d, v === 's', w), { ...o, ...more }); };
   if (P.pre) P.pre(K, g);
-  const H = () => head(K.sub(hd[0], hd[1], hd[2] || 0), hv, S);
-  if (v === 's') { wing(1, { far: 1 }); arm(K, sh[1], ...P.arms[1], 1, 1); leg(K, g(0.8, 0.4), ...P.legs[1].slice(0, 2), -1, 1, P.legs[1][2]); leg(K, g(-0.4, 0.4), ...P.legs[0].slice(0, 2), -1, 0, P.legs[0][2]); if (!P.wingTop) wing(0, {}); neck(K, nk, hd); torso(T, v, S); if (P.wingTop) wing(0, {}); H(); arm(K, sh[0], ...P.arms[0], 0); return; }
-  if (v === 'f') { wing(0, {}); wing(1, {}); neck(K, nk, hd); if (!P.post) for (const i of [0, 1]) leg(K, g(i ? 2.4 : -2.4, 0.4), ...P.legs[i].slice(0, 2), P.toe?.[i] || 0, 0, P.legs[i][2]); torso(T, v, S); arm(K, sh[0], ...P.arms[0], 0); arm(K, sh[1], ...P.arms[1], 1); H(); if (P.post) { for (const i of [0, 1]) leg(K, g(i ? 2.4 : -2.4, 0.4), ...P.legs[i].slice(0, 2), 0, 0, 0); P.post(K, g); } return; }
-  for (const i of [0, 1]) leg(K, g(i ? 2.4 : -2.4, 0.4), ...P.legs[i].slice(0, 2), P.toe?.[i] || 0, 0, P.legs[i][2]); arm(K, sh[0], ...P.arms[0], 1); arm(K, sh[1], ...P.arms[1], 0); neck(K, nk, hd); torso(T, v, S); wing(0, {}); wing(1, {}); for (const d of [-1, 1]) K.tube([g(d * 4.4, -13.6), g(d * 1.6, -10), g(-d * 3.6, -4.6)], 0.75, ROPE, { cast: false }); H();
+  const H = () => head(P.flip ? kit(K.cv, at(...K.F([hd[0], hd[1]]), K.F.rot + (hd[2] || 0), K.s, -1)) : K.sub(hd[0], hd[1], hd[2] || 0), hv, S);
+  if (v === 's') { wing(1, { far: 1 }); arm(K, sh[1], ...P.arms[1], 1, 1); leg(K, g(0.8, 0.4), ...P.legs[1].slice(0, 2), -1, 1, P.legs[1][2]); leg(K, g(-0.4, 0.4), ...P.legs[0].slice(0, 2), -1, 0, P.legs[0][2], { patch: 1 }); if (!P.wingTop) wing(0, {}); neck(K, nk, hd); torso(T, v, S); if (P.wingTop) wing(0, {}); H(); if (P.mid) P.mid(); arm(K, sh[0], ...P.arms[0], 0); return; }
+  if (v === 'f') { wing(0, {}); wing(1, {}); neck(K, nk, hd); if (!P.post) for (const i of [0, 1]) leg(K, g(i ? 2.4 : -2.4, 0.4), ...P.legs[i].slice(0, 2), P.toe?.[i] || 0, 0, P.legs[i][2], { patch: i }); torso(T, v, S); arm(K, sh[0], ...P.arms[0], 0); arm(K, sh[1], ...P.arms[1], 1); H(); if (P.post) { for (const i of [0, 1]) leg(K, g(i ? 2.4 : -2.4, 0.4), ...P.legs[i].slice(0, 2), 0, 0, 0, { patch: i }); P.post(K, g); } return; }
+  for (const i of [0, 1]) leg(K, g(i ? 2.4 : -2.4, 0.4), ...P.legs[i].slice(0, 2), P.toe?.[i] || 0, 0, P.legs[i][2]); arm(K, sh[0], ...P.arms[0], 1); arm(K, sh[1], ...P.arms[1], 0); neck(K, nk, hd); torso(T, v, S); wing(0, {}); wing(1, {}); if (Wg) for (const d of [-1, 1]) K.tube([g(d * 4.4, -13.6), g(d * 1.6, -10), g(-d * 3.6, -4.6)], 0.75, ROPE, { cast: false }); H();
 }
 
 // ───── すがた ─────
@@ -131,13 +136,24 @@ function fall(K, dir, f, S = {}) {
     wings: [[0, 0, { flip: 1, raw: { R: [3, -11.6], W: [7.6, -13 + w * 0.5], A: [-0.95, -0.5, 0, 0.5].map((a) => a + w * 0.05), L: [22, 25, 24, 19], d: 1 } }], [0, 0, { raw: { R: [3, -11.6], W: [2, -19], A: [-1.5, -1.1, -0.66, -0.3].map((a) => a - w * 0.05), L: [21, 23, 21, 16], d: 1 } }]], wingTop: 1 });
 }
 // 振り向く: 体は 向こうを 向いた まま、肩ごしに こちらを 見る
-function turn(K, dir, f, S = {}) { const w = f ? 1 : -1; figure(K, { v: 'b', hip: [0, -20], S: { ...S, w, look: [-0.5, 0.1], wind: 0.35 }, hv: 's', head: [-0.8, -43, 0.05], wings: [[0.04, 0], [0.1, w]], arms: [[[-7.8, -26.4], [-8, -20]], [[8.2, -27], [6.6, -21]]], legs: [[[-3, -10.4], [-3.4, 0]], [[2.8, -10.6], [3.2, 0]]], toe: [-1, 0] }); }
-// 外を 向く: 後ろ姿。向かい風に 髪と ひもが 流れる。片手で 羽の 柄を おさえる
-function out(K, dir, f, S = {}) {
-  const w = f ? 1 : -1;
-  if (dir === 'left') { kiteTail(K, [4, -20], 0.06, 22, w); return figure(K, { v: 's', hip: [0, -20], lean: 0.02, S: { ...S, w, wind: 1 }, head: [-1.6, -43.4, 0.12], wings: [[0.3 + w * 0.02, w], [0.42, -w]], arms: [[[1.6, -26.4], [-2.6, -31]], [[2.4, -26], [2.2, -19.6]]], legs: [[[-1, -10.6], [-1.4, 0]], [[1.6, -10.6], [2.6, 0]]] }); }
-  return figure(K, { v: V[dir], hip: [0, -20], S: { ...S, w, wind: 1 }, head: [0, -43.4, 0.03], wings: [[0.3, w], [0.4 + w * 0.03, -w]], arms: [[[-8, -26.2], [-7.6, -19.8]], [[9.4, -28], [9.4, -35]]], legs: [[[-3, -10.4], [-3.2, 0]], [[3, -10.4], [3.6, 0]]], pre: (Q) => kiteTail(Q, [3, -21], 0.12, 22, w) });
+function turn(K, dir, f, S = {}) { const w = f ? 1 : -1; figure(K, { v: 'b', hip: [0, -20], S: { ...S, w, look: [-0.5, 0.1], wind: 0.35 }, hv: 's', flip: 1, head: [0.8, -43, -0.05], wings: [[0.04, 0], [0.1, w]], arms: [[[-8.2, -27], [-6.6, -21]], [[7.8, -26.4], [8, -20]]], legs: [[[-3, -10.4], [-3.4, 0]], [[2.8, -10.6], [3.2, 0]]], toe: [-1, 0] }); }
+// 外を 向く: 体は 後ろ姿、顔は 画面の 右上（フウラ・鳥と おなじ むき）。_kaze … 向かい風に 髪と ひもが 流れる
+function out(K, dir, f, S = {}, wd = 0) {
+  const w = f ? 1 : -1, q = wd ? w : 0;
+  figure(K, { v: 'b', hip: [0, -20], S: { ...S, w: q, wind: wd, look: [-0.4, -0.3] }, hv: 's', flip: 1, head: [1, -43.4, -0.24], wings: wd ? [[0.4 + w * 0.03, -w], [0.3, w]] : [[0, 0], [0, 0]], arms: wd ? [[[-9.4, -28], [-9.4, -35]], [[8, -26.2], [7.6, -19.8]]] : [[[-7.8, -26.4], [-7.6, -20]], [[7.8, -26.4], [7.6, -20]]], legs: [[[-3, -10.4], [-3.4, 0]], [[3, -10.4], [3.4, 0]]], toe: [0, 1], pre: wd ? (Q) => kiteTail(Q, [-3, -21], Math.PI - 0.12, 22, w) : null });
 }
+// 着く: ひざを まげて ふみとどまる（少し よろける）
+function land(K, dir, f, S = {}) { const w = f ? 1 : -1, y = f ? 0 : 1.6; figure(K, { v: 's', hip: [1.6, -14 + y], lean: -0.42 + w * 0.06, S: { ...S, w, mood: S.mood || 'okoru', wind: 0.3 }, wings: [[0.62, w], [0.7, -w]], wingTop: 1, arms: [[[2.4, -22 + y], [6.4, -17 + y]], [[-11.4, -20 + y], [-16, -23 + y]]], legs: [[[-7.6, -11 + y], [-5.4, 0]], [[4.6, -7 + y * 0.6], [10.6, -0.6], 0.3]] }); }
+// しゃがんで くつの どろを 見る
+function crouch(K, dir, f, S = {}) { const w = f ? 1 : -1; figure(K, { v: 's', hip: [4, -8], lean: -0.46, S: { ...S, w: 0, look: [-0.4, 0.7] }, head: [-8, -26, -0.2], wings: [[0.02, 0], [0.06, 0]], arms: [[[-7.4, -12], [-14.4 + w * 0.5, -3.6]], [[-6, -12], [-8.4, -6]]], legs: [[[-7, -12.4], [-4.4, 0]], [[-3, -6], [7, -0.8], 0.5]] }); }
+// 羽を ひざに のせて ぬう。look … 手を 止めて、声の した 方（画面の 右上）を 振り向く
+function sew(K, dir, f, S = {}, look = 0) {
+  const w = look ? 0 : f ? 1 : -1, hy = look ? -17.4 : f ? -20 : -13.6, hx = look ? -9 : f ? -10.4 : -8.6;
+  const lap = () => { const id = K.poly([[-17, -2], [-19, -7], [-12, -10.4], [-2, -9], [5, -5], [10, -1.4], [6, 0.4], [-6, 0.6], [-14, 0.4]], OLDS, { cast: true }); K.poly([[-19.4, -7, 1], [-25, -3], [-22, 0.4, 1], [-15, -1], [-14, -8]], REDK, { cast: false }); K.poly([[-3, -9, 1], [5, -5], [10.4, -1.4, 1], [3, -1.6], [-4, -3.4, 1]], UMBR, { cast: false }); for (const l of [[[-13, -10], [-20, -3], [-25, 0]], [[-12, -10], [-9, -4], [-5, 0]], [[-11, -10], [0, -7], [11, -1]]]) K.tube(l, [0.6, 0.5, 0.4], RIBS, { cast: false, ol: 'soft' }); backStitch(K, [[-13.4, -6], [-5.6, -3]], 7, { t: 2 }); void id; };
+  figure(K, { v: 's', hip: [3, -4], lean: -0.16, S: { ...S, w, look: look ? [-0.4, -0.3] : [-0.4, 0.8], mood: S.mood }, flip: look, head: look ? [0, -26.6, -0.16] : [-2.6, -25.4 + (f ? 0.2 : 0), -0.22], arms: [[[-0.6, -9.6], [hx, hy]], [[-5, -10], [-14.4, -8.4]]], legs: [[[-9.4, -7], [-1, -0.6]], [[-7.4, -6], [-10, -0.6]]], mid: lap });
+  K.ink([[hx - 1.8, hy - 0.4], [hx - 4.8, hy - 1.6]], 3, '#e8eef2', 0); K.ink([[hx - 1.8, hy - 0.2], [mix2(hx, -11), mix2(hy, -5) + 1.6], [-11.4, -5.4]], 2, '#6a8aa8', 4); // 針と 糸
+}
+const mix2 = (a, b) => (a + b) / 2;
 // ひざを かかえて すわる
 function sit(K, dir, f, S = {}) {
   const v = V[dir], w = f ? 1 : -1, b = f ? 0.4 : 0, s = { ...S, w, mood: S.mood || 'sabishii' }, side = (d, x) => [0, 0, { raw: { R: [d * 3, -11.6], W: [d * x, -25], A: [0.8, 0.96, 1.12, 1.28], L: [21, 25, 25, 21], d } }];
@@ -146,13 +162,13 @@ function sit(K, dir, f, S = {}) {
   return figure(K, { v, hip: [0, -4], S: { ...s, look: [0, 0.3] }, head: [0, -24.8 + b, 0], wings: [side(-1, 10.4), side(1, 10.4)], arms: [[[-7.4, -9.6], [-6.4, -8.6]], [[7.4, -9.6], [6.4, -8.6]]], legs: [[[-3.6, -13.4], [-3.4, 0]], [[3.6, -13.4], [3.4, 0]]],
     post: (Q) => { for (const [a, e, h, g] of [[[-5.6, -15.6], [-7.8, -10.4], [0.8, -8.4], 0], [[5.6, -15.6], [7.8, -10.4], [-1.4, -7.4], 1]]) arm(Q, a, e, h, g); } });
 }
-function face(K, S) { const Q = K.sub(-1, -35, 0, 4); K.tube([[0, -12], [0, 4]], [9.4, 10], SKIN, { cast: false }); K.poly([[-44, 6], [-34, -4], [-14, -9], [0, 2], [14, -9], [34, -4], [44, 6]], SAIL, { cast: false }); head(Q, 'f', { ...S, w: 0.4 }); }
-
-const ACTS = { open: [open, [66, 38]], fall: [fall, [62, 48]], turn: [turn, [38, 32]], out: [out, [56, 34]], sit: [sit, [44, 25]] }, MOODS = ['', 'warau', 'odoroku', 'sabishii'];
+const ACTS = { open: [open, [66, 38]], fall: [fall, [62, 48]], turn: [turn, [38, 32]], out: [out, [40, 32]], kaze: [(K, d, f, S) => out(K, d, f, S, 1), [58, 34]], sit: [sit, [44, 25]], land: [land, [62, 34]], crouch: [crouch, [48, 26]], sew: [sew, [46, 26]], sewlook: [(K, d, f, S) => sew(K, d, f, S, 1), [46, 26]] }, MOODS = ['', 'warau', 'odoroku', 'sabishii', 'okoru'];
+const HK = 0.9; // 背: 25ドット（人は 21）
+const ONEWAY = new Set(['turn', 'out', 'kaze']); // むきが 1つだけの 形
 const memo = new Map();
 export function paintC18aSpecial(kind, dir, f) {
-  if (!kind.startsWith('c18a_haruka')) return paintC18aFuura(kind, dir, f); const l = kind.slice(12).split('_').filter(Boolean), act = ACTS[l[0]], big = l[0] === 'face', mood = act || big ? l[1] || '' : l[0] || ''; if (!MOODS.includes(mood)) return null;
+  if (!kind.startsWith('c18a_haruka')) return paintOrca(kind, dir, f) || paintC18aFuura(kind, dir, f); const l = kind.slice(12).split('_').filter(Boolean), act = ACTS[l[0]], big = l[0] === 'face', mood = act || big ? l[1] || '' : l[0] || ''; if (!MOODS.includes(mood)) return null;
   const d = dir === 'right' ? 'left' : dir, key = `${kind}|${dir}|${f % 2}`; if (memo.has(key)) return { done: memo.get(key) };
-  const [fn, size] = act || [stand, [38, 32]], p = big ? renderNpc([40, 40], 2, (cv, F) => face(kit(cv, F), { mood })) : renderNpc(size, 2, (cv, F) => fn(kit(cv, F), d, f % 2, { mood })), q = !big && dir === 'right' ? p.flipX() : p; if (memo.size > 60) memo.clear(); memo.set(key, q); return { done: q };
+  const [fn, size] = act || [stand, [38, 32]], p = big ? renderNpc([40, 40], 2, (cv, F) => harukaFace(kit(cv, F).sub(0, -39), { mood })) : renderNpc(size, 2, (cv, F) => fn(kit(cv, F).sub(0, 0, 0, HK), d, f % 2, { mood })), q = !big && dir === 'right' && !ONEWAY.has(l[0]) ? p.flipX() : p; if (memo.size > 60) memo.clear(); memo.set(key, q); return { done: q };
 }
-export const C18A_SPECIALS = [...C18A_FUURA, ...['', ...Object.keys(ACTS), 'face'].flatMap((a) => MOODS.map((m) => ['c18a_haruka', a, m].filter(Boolean).join('_')))];
+export const C18A_SPECIALS = [...ORCA_KINDS, ...C18A_FUURA, ...['', ...Object.keys(ACTS), 'face'].flatMap((a) => MOODS.map((m) => ['c18a_haruka', a, m].filter(Boolean).join('_')))];

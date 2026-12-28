@@ -318,7 +318,7 @@ const unlit = (scene) => (scene.allies?.() || []).filter((x) => x.alive && x.tor
 export function c9aCmdItems(scene, a) {
   // 第3部 第1章 第2幕: スピカ：てらす（battle-c9b.js）
   const tb = c9bCmdItems(scene, a);
-  if (tb.items.length) return tb;
+  if (tb.items.length || tb.only) return tb; // only … 命令が ない 時も 説明を 出す（第6部 battle-c18.js）
   const items = [];
   let info = '';
   if (!a || a.torch9 !== 1 || !(a.abilities || []).includes(SHARE)) return { items, info };
@@ -330,7 +330,7 @@ export function c9aCmdItems(scene, a) {
 }
 export function c9aCmdPick(scene, a, value) {
   // 第97回: 水の音を鳴らす（第2幕）・うつる（第3幕）も c9bCmdPick へ。第99回: 音を鳴らす（第4幕）も
-  if (value === 'c9bteru' || value === 'c9canswer' || value === 'c9cflip' || value === 'c9dsong' || value === 'c10bring' || value === 'c10cmove' || value === 'c10dring' || value === 'c11apass' || value === 'c11bcall' || value === 'c11ceat' || value === 'c11dhold' || value === 'c11deight' || value === 'c14dshare' || value === 'c15bvoice' || value === 'c15bhop' || value === 'c16aoke' || value === 'c16btap' || value === 'c16chug' || value === 'c16cdive' || value === 'c16dsnow' || value === 'c16dstone' || /^c17/.test(value) || /^c15(c(knock|sing|hit|parry)|d(back|raise))$/.test(value)) return c9bCmdPick(scene, a, value);
+  if (value === 'c9bteru' || value === 'c9canswer' || value === 'c9cflip' || value === 'c9dsong' || value === 'c10bring' || value === 'c10cmove' || value === 'c10dring' || value === 'c11apass' || value === 'c11bcall' || value === 'c11ceat' || value === 'c11dhold' || value === 'c11deight' || value === 'c14dshare' || value === 'c15bvoice' || value === 'c15bhop' || value === 'c16aoke' || value === 'c16btap' || value === 'c16chug' || value === 'c16cdive' || value === 'c16dsnow' || value === 'c16dstone' || /^c1[78]/.test(value) || /^c15(c(knock|sing|hit|parry)|d(back|raise))$/.test(value)) return c9bCmdPick(scene, a, value);
   if (value !== 'c9ashare') return false;
   const u = unlit(scene);
   if (!u.length) return scene.openCommand();

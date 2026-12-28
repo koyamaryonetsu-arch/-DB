@@ -517,6 +517,7 @@ export class Game {
       case 'together': // 第159回: 家族の だれかが 答えた（ui/together.js）
         onTogether(this, m);
         break;
+      case 'choiceClose': this.script.closeChoice(m.runId, m.n); break; // 選ぶ 時間が すぎた
       case 'landClose': // 名前を つける 人の 通信が 切れた（待って いる 窓を とじる）
         closeNameLand();
         break;
