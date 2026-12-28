@@ -243,12 +243,11 @@ function nafuda(W, H) {
 }
 // ═════ からの いすの 列と、くつの 跡（4-6）═════  夜。灯は 一つ。外（こちら）へ 向いた いす 11。だれも いない。前の 砂に くつの 跡（どれも 前の 方が 深い）。一組だけ 両足が そろって いる
 const STN = so(['#4c4e5c', '#646672', '#80828a', '#9e9ea2', '#bebcba', '#e0dcd2'], '#262632'), SANDN = so(['#5c5260', '#786a6e', '#96867e', '#b29e8e', '#ccb8a0', '#e6d4b8'], '#2e2636'), CHW = [WALL, PEG, so(['#4c4440', '#665a52', '#847468', '#a29080', '#beae9c', '#dccfbe'], '#241e20')], MOFU = [['#4a5a7c', '#64769a', '#8294b4', '#a4b2c8'], ['#7c4a48', '#9c6660', '#b8867c', '#d0a89c'], ['#5a6a50', '#768868', '#96a686', '#b6c2a6']].map((c) => so(['#2e2c40', c[0], c[1], c[2], c[3], '#e6e4da'], '#1e1a2a'));
-function chair(K, i, k, tag) { // こちら向き。足もとの まん中が 原点
+function chair(K, i, k) { // こちら向き。足もとの まん中が 原点
   const T = K.sub(0, 0, 0, k), M = CHW[i % 3], b = (P, o = {}) => T.poly(P, M, { cast: true, ...o }, 0);
   for (const d of [-1, 1]) b([[d * 5 - 0.8, -25], [d * 5 + 0.8, -25], [d * 4.8 + 0.8, -2.4], [d * 4.8 - 0.8, -2.4]], { bias: -0.1 }); // 後ろの 足と 背
   if (i % 3 === 1) for (const x of [-2.4, 0, 2.4]) b([[x - 0.6, -23], [x + 0.6, -23], [x + 0.6, -11], [x - 0.6, -11]], { bias: -0.08 }); else b([[-4.6, -17.6], [4.6, -17.6], [4.6, -15], [-4.6, -15]]);
   b(i % 3 === 2 ? [[-5.6, -25.4], [0, -27.2], [5.6, -25.4], [5.6, -21.8], [-5.6, -21.8]] : [[-5.6, -25.6], [5.6, -25.6], [5.6, -21.8], [-5.6, -21.8]], { bias: 0.1 });
-  if (tag) { T.tube([[-1.6, -20], [-1, -25.8], [1, -25.8], [1.6, -20]], 0.36, ROPE, { cast: false }); T.poly([[-2.3, -20.2], [2.3, -20], [2.2, -13.6], [-2.2, -13.8]], SAIL, { cast: true }, 0); for (const y of [-18.6, -16.8, -15]) T.ink([[-0.9, y - 0.4], [0.9, y - 0.2]], 3, '#26425e', 0); }
   for (const d of [-1, 1]) b([[d * 5.8 - 0.95, -9], [d * 5.8 + 0.95, -9], [d * 5.8 + 0.8, 0], [d * 5.8 - 0.8, 0]]); b([[-5.6, -4.6], [5.6, -4.6], [5.6, -3.4], [-5.6, -3.4]], { bias: -0.14 });
   b([[-5.6, -12.6], [5.6, -12.6], [7, -9.4], [-7, -9.4]], { bias: 0.24, n: 'flat' }); b([[-7, -9.4], [7, -9.4], [7, -7.6], [-7, -7.6]], { bias: -0.04 }); return T;
 }
@@ -267,15 +266,17 @@ function isu(W, H) {
       const steps = (x, i) => { const s = rnd(i, 7) < 0.5 ? 1 : -1; const y = G + 17 + rnd(i, 8) * 3; sole(K, x - 3.4, y + (s > 0 ? 0 : 9), (rnd(i, 9) - 0.3) * 0.24); sole(K, x + 3.4, y + (s > 0 ? 9 : 0), (rnd(i, 11) - 0.7) * 0.24); };
       ROWI.forEach(([x], i) => { if (i === 5) for (const d of [-1, 1]) sole(K, x + d * 3.3, G + 18, 0); else if (i !== 6) steps(x, i); }); steps(23.6, 20); 
       const cloth = (x, y, i, k = 1) => { const T = K.sub(x, y, 0, k), c = T.poly([[-8, 1.6], [-7, -1.6], [-3, -3.4], [1.4, -2.2], [5, -3.6], [8, -0.8], [8.6, 2], [4, 3.2], [0, 2.2], [-4, 3.4]], MOFU[i], { cast: true }, 3); T.crease([[-6, 0.6], [-2, -1.6], [2, 0.4], [6, -1.8]], 0.8, -0.3, [c]); T.crease([[-3, 2], [1, 0.6], [6, 1.6]], 0.7, 0.24, [c]); };
-      ROWI.forEach(([x, i, how, tag], n) => {
-        if (how === 1) { const T = K.sub(x + (n === 3 ? 7 : -8), G - 1, n === 3 ? -1.46 : 1.42, 1); chair(T, i, 0.98, 0); cloth(x + (n === 3 ? 2 : -3), G + 3.2, n === 3 ? 0 : 2, 0.92); return; }
-        const T = chair(K.sub(x, G, (rnd(n, 12) - 0.5) * 0.03), i, 1.04, tag);
-        if (n === 5) { T.poly([[-3.4, -13.6], [3.2, -13.8], [3.8, -11.6], [-3.8, -11.4]], SAIL, { cast: true, bias: 0.4, n: 'flat' }, 0); for (const q of [0, 0.9]) T.poly([[-3.8, -11.4 + q], [3.8, -11.6 + q], [3.8, -10.8 + q], [-3.8, -10.6 + q]], SAIL, { cast: false, bias: 0.06 }, 0); T.ink([[-1.6, -13], [0.2, -13.1]], 3, '#26425e', 0); T.ink([[-0.8, -12.4], [1.4, -12.5]], 3, '#26425e', 0); } // 四つに たたんだ 名札
+      ROWI.forEach(([x, i, how], n) => {
+        if (how === 1) { const T = K.sub(x + (n === 3 ? 7 : -8), G - 1, n === 3 ? -1.46 : 1.42, 1); chair(T, i, 0.98); cloth(x + (n === 3 ? 2 : -3), G + 3.2, n === 3 ? 0 : 2, 0.92); return; }
+        const T = chair(K.sub(x, G, (rnd(n, 12) - 0.5) * 0.03), i, 1.04);
         if (how === 2) { const c = T.poly([[-6.4, -12.6], [3.4, -13], [5.2, -9.8], [5.6, -3], [6.4, 1.4], [1.4, 2.4], [-1.4, 0], [-1, -6], [-6.8, -9.4]], MOFU[1], { cast: true }, 3); T.crease([[1, -11], [2.4, -5], [3, 1]], 0.9, -0.3, [c]); T.crease([[-1, -10], [0.4, -4], [0.6, 0]], 0.7, 0.24, [c]); } });
       cloth(-61, G + 4, 1, 0.8);
       lantern(K, LX, LY - 9.6, 0, 0.92);
     });
-    return { paint(g) { full(g, st); g.save(); g.globalCompositeOperation = 'multiply'; box(g, f, '#5c6696'); g.restore(); },
+    // 布の 名札は、夜の 色を かけた あとに のせる（生成りの 色が 残る ように）。四つに たたんだ 1枚が いちばん 明るい
+    const tags = fine(f.w, f.h, (K) => ROWI.forEach(([x, , , tag], n) => { if (!tag) return; const T = K.sub(x, G, (rnd(n, 12) - 0.5) * 0.03, 1.04).sub(0, -25.6, (rnd(n, 13) - 0.5) * 0.1), h = 11.6 + (n % 3) * 0.7; for (const d of [-1, 1]) T.ink([[0, -0.6], [d * 1.8, 3.8]], 2, '#c8b08a', 0); T.poly([[-2.2, 3.6], [2.2, 3.5], [2.3, h], [-2.1, h + 0.2]], SAIL, { cast: true, n: 'flat', bias: 0.1 }, 0); for (let y = 5; y < h - 1; y += 2.1) { T.ink([[-0.9, y], [0.9, y - 0.1]], 3, '#3e5c7c', 0); T.ink([[0.1, y], [-0.5, y + 1.2]], 3, '#3e5c7c', 0); } })),
+      fold = fine(16, 10, (K) => { K.poly([[-3.9, -2.4], [3.7, -2.6], [4.4, 0], [-4.4, 0.2]], SAIL, { cast: true, bias: 0.5, n: 'flat' }, 0); for (const q of [0, 0.9]) K.poly([[-4.4, 0.2 + q], [4.4, q], [4.4, 0.8 + q], [-4.4, 1 + q]], SAIL, { cast: false, bias: 0.16 - q * 0.2 }, 0); K.ink([[-1.8, -1.6], [0.4, -1.7]], 3, '#3e5c7c', 0); K.ink([[-0.6, -0.9], [1.6, -1]], 3, '#3e5c7c', 0); });
+    return { paint(g) { full(g, st); g.save(); g.globalCompositeOperation = 'multiply'; box(g, f, '#5c6696'); g.restore(); const q = makeCanvas(tags.width, tags.height), z = q.getContext('2d'); z.drawImage(tags, 0, 0); z.globalCompositeOperation = 'source-atop'; z.fillStyle = lin(z, 0, 0, q.width, 0, [0, 'rgba(56,58,92,0.5)'], [0.36, 'rgba(84,70,80,0.36)'], [0.62, 'rgba(96,70,60,0.22)'], [1, 'rgba(56,58,92,0.5)']); z.fillRect(0, 0, q.width, q.height); full(g, q); put(g, fold, -7.4, G - 12.2); },
       tick(g, s) { const k = 1 + 0.04 * sin(s * 2.1) + 0.02 * sin(s * 5.3), R = wide ? 74 : 58; g.save(); g.globalCompositeOperation = 'lighter'; glow(g, LX - 4, G + 2, R * k, '176,104,44', 0.42, R * 0.52); glow(g, LX, LY - 1.6, 20 * k, '255,190,100', 0.34); glow(g, LX, LY - 1.6, 5.4, '255,226,160', 0.6); glow(g, -7.4, G - 12, 6, '255,226,190', 0.16); g.restore(); vig(g, f, '10,12,30', 0.72, 0.36); } };
   });
 }
