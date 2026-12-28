@@ -67,6 +67,7 @@ import { C17B, C17B_ACT_TITLE, PART5_C17B_OPEN } from '../maps/c17b-flags.js';
 import { C17C, C17C_ACT_TITLE, PART5_C17C_OPEN } from '../maps/c17c-flags.js';
 import { C17D, C17D_ACT_TITLE, PART5_C17D_OPEN } from '../maps/c17d-flags.js';
 import { C18A, C18A_ACT_TITLE, C18_CHAPTER_TITLE, PART6_C18A_OPEN } from '../maps/c18a-flags.js'; // 第6部
+import { C18B, C18B_ACT_TITLE, PART6_C18B_OPEN } from '../maps/c18b-flags.js';
 import { C17D_OBJ } from '../data/c17d-objective.js';
 
 const flagFn = (c) => (k) => !!c?.flags?.[k];
@@ -219,7 +220,10 @@ export const CHAPTERS = [
   ...(PART6_C18A_OPEN ? [{
     // 第6部 第1章（中の 番号は 18）。章・幕の 名前は、題の 札（場面 10）を 見てから
     n: 18, part: 6, start: C18A.start, clear: null, title: C18_CHAPTER_TITLE, titleSeen: C18A.act1,
-    acts: [{ n: 1, start: C18A.start, title: C18A_ACT_TITLE, seen: C18A.act1, clear: C18A.act1 }],
+    acts: [
+      { n: 1, start: C18A.start, title: C18A_ACT_TITLE, seen: C18A.act1, clear: C18A.act1 },
+      ...(PART6_C18B_OPEN ? [{ n: 2, start: C18B.start, title: C18B_ACT_TITLE, seen: C18B.act2, clear: C18B.act2 }] : []),
+    ],
   }] : []),
 ];
 const PART_NAMES = { 1: '第1部', 2: '第2部', 3: '第3部', 4: '第4部', 5: '第5部', 6: '第6部' };
