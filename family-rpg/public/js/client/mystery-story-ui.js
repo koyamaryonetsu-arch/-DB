@@ -28,6 +28,7 @@ export class StoryView {
     if (this.pg.some((p) => (p.k === 'talk' || p.k === 'pick') && !s.people?.some((x) => x.id === p.who))) this.pg = [{ k: 'room' }];
     if (s.hint && s.hint.text !== was?.hint?.text) { this.msg = { hint: s.hint.lv, t: s.hint.text }; if (was) this.sfx('sparkle'); }
     if (s.scene && s.scene.no !== this.scn?.no) { clearTimeout(this.stepT); this.scn = { no: s.scene.no, id: s.scene.id, steps: s.scene.steps, i: -1 }; }
+    if (s.ask && !was?.ask && !s.ask.mine && this.ev) this.tellNews(`「${s.next?.t || '答え合わせへ'}」と言っている。読み終わったら、返事をしよう`, s.ask.by); // 紙を 読んで いる 人にも 知らせる
     this.silence(); this.paint();
   }
   onEv(m) {
@@ -77,9 +78,11 @@ export class StoryView {
     if (globalThis.ResizeObserver) { const ro = new ResizeObserver(() => { if (!w.root.isConnected) ro.disconnect(); else this.size(); }); ro.observe(w.stage); ro.observe(w.body); }
     this.paint(); this.paintNews();
   }
-  seeMore() { const w = this.w; if (!w) return; const b = w.body, a = b.getBoundingClientRect(), r = w.pan.getBoundingClientRect(); w.more.hidden = b.scrollHeight - b.scrollTop - b.clientHeight < 8; w.more.style.bottom = `${Math.round((r.height ? r.bottom : innerHeight) - a.bottom + 2)}px`; }
+  seeMore() { const w = this.w; if (!w) return; const b = w.body, a = b.getBoundingClientRect(), r = w.pan.getBoundingClientRect(); w.more.hidden = b.scrollHeight - b.scrollTop - b.clientHeight < 8; this.placeNews(); w.more.style.bottom = `${Math.round((r.height ? r.bottom : innerHeight) - a.bottom + 2)}px`; }
   size() { const w = this.w; if (!w) return; if (this.wasWide !== wide()) { this.paint(); return; } w.stage.children[0]?.fit?.(); if (this.stW !== w.stage.clientWidth || this.stH !== w.stage.clientHeight) this.layer(); this.seeMore(); }
-  paintNews() { this.w?.newsBox.replaceChildren(...this.news.map((n) => el('div', {}, n.from ? el('b', { text: `${n.from}　` }) : null, n.t))); }
+  // 知らせは 絵の 上の はし（題や 文に かぶせない）
+  placeNews() { const w = this.w, b = w?.newsBox, g = w?.stage; if (!b) return; const on = g.clientHeight > 60, r = g.getBoundingClientRect(), a = w.root.getBoundingClientRect(); b.style.cssText = on ? `top:${Math.max(8, Math.round(r.top - a.top + 6))}px;left:${Math.max(6, Math.round(r.left - a.left + 4))}px;right:${Math.max(6, Math.round(a.right - r.right + 4))}px` : ''; }
+  paintNews() { this.placeNews(); this.w?.newsBox.replaceChildren(...this.news.map((n) => el('div', {}, n.from ? el('b', { text: `${n.from}　` }) : null, n.t))); }
 
   get top() { return this.pg[this.pg.length - 1]; }
   open(p) { this.pg.push(p); this.miss = ''; this.paint(); }
@@ -102,8 +105,8 @@ export class StoryView {
     w.head.replaceChildren(...list(p.head).filter(Boolean)); w.body.replaceChildren(...list(p.body).filter(Boolean));
     const find = (k) => [...w.root.querySelectorAll('[data-k]')].find((b) => b.dataset.k === k && !b.disabled);
     // 右下の ボタン
-    const mk = (kind) => { const d = p.bar?.[kind]; if (!d) return null; const [t, fn, o = {}] = d, b = el('button', { class: `sy-b ${kind === 'go' && !o.plain ? 'gold' : ''} ${o.dot ? 'dot' : ''} ${o.lit ? 'lit' : ''} ${o.dim ? 'dim' : ''}`, 'data-k': `bar:${kind}`, text: t, onclick: (e) => { e.stopPropagation(); if (kind !== 'back' && !o.mute) this.sfx('confirm'); fn(); } }); b.disabled = !!o.off; return this.m.put(kind, b); };
-    const [note, go, tell, back] = ['note', 'go', 'tell', 'back'].map(mk); w.go = go && !go.disabled && !p.first ? go : null; w.x = back; w.first = p.first ? () => find(p.first()) || w.stage.querySelector('.sy-spot') : null; if (p.first && go && !this.game.input.pad?.on && this.game.input.touch) delete go.dataset.p; w.leave = p.bar?.back ? p.bar.back[1] : null;
+    const mk = (kind) => { const d = p.bar?.[kind]; if (!d) return null; const [t, fn, o = {}] = d, b = el('button', { class: `sy-b ${kind === 'go' && !o.plain ? 'gold' : ''} ${o.dot ? 'dot' : ''} ${o.lit ? 'lit' : ''} ${o.dim ? 'dim' : ''}`, 'data-k': `bar:${kind}`, text: t, onclick: (e) => { e.stopPropagation(); if (kind !== 'back' && !o.mute) this.sfx('confirm'); fn(); } }); b.disabled = !!o.off; return this.put(kind, b); };
+    const [note, go, tell, back] = ['note', 'go', 'tell', 'back'].map(mk); w.go = go && !go.disabled && !p.first ? go : null; w.x = back; w.first = p.first ? () => find(p.first()) || w.stage.querySelector('.sy-spot') : null; w.leave = p.bar?.back ? p.bar.back[1] : null;
     w.bar.className = `sy-bar ${tell || back ? (note || go ? '' : 'sy-2') : 'sy-1'}`; w.bar.replaceChildren(...[note, go, tell, back].filter(Boolean));
     w.keys = { ...(tell ? { y: () => tell.click(), chat: () => tell.click() } : {}), map: () => this.board(), quick: () => this.board(), ...(go ? { r: () => { if (!go.disabled) { this.sfx('cursor'); w.nav.focusEl(go); } } } : {}) };
     // 絵（同じ 物なら かき直さない）
@@ -122,6 +125,8 @@ export class StoryView {
   }
 
   // ───── 小さな 部品 ─────
+  // 小さい 印（A・B など）は、コントローラーと キーボードの 時だけ（スマホは 画面の A・B が かくれて いる）
+  put(kind, b) { this.m.put(kind, b); const i = this.game.input; if (i.touch && !i.pad?.on) { delete b.dataset.p; delete b.dataset.a; } return b; }
   btn(k, t, fn, cls = '', ...more) { return el('button', { class: `sy-b ${cls}`, 'data-k': k, onclick: (e) => { e.stopPropagation(); fn(); } }, t, ...more); }
   // もう えらんで ある 物を A で 押すと、右下の 金の ボタンと 同じ
   twice(sel) { if (!sel || !this.m.viaA || !this.w.go) return false; this.w.go.click(); return true; }

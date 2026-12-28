@@ -124,6 +124,7 @@ export function stateOf(M, id) {
   const other = (r) => M.sess().filter((s) => !s.away && s.charId !== id && me(G, s.charId).room === r).map((s) => M.name(s.charId)), R = T.rooms[P.room];
   return {
     star: M.star, name: T.name, ch: G.ch, chn: chapterOf(T, G.ch).t, goal: chapterOf(T, G.ch).goal || '', room: P.room,
+    who: Object.fromEntries(Object.entries(T.people).map(([k, p]) => [k, { name: p.name, job: p.job }])), victim: T.victim, // 名前（話の 場面・ボードで 使う）
     rooms: Object.keys(T.rooms).filter((r) => roomOpen(G, r)).map((r) => ({ id: r, name: T.rooms[r].name, left: leftIn(G, id, r), who: other(r) })),
     spots: R.spots.map((s) => ({ id: s.id, name: s.name, clue: cardsAt(s).length ? 1 : 0, seen: spotDone(G, id, P.room, s) ? 1 : 0, ...(s.parts ? { parts: s.parts.map((q) => ({ id: q.id, name: q.name, seen: owns(G, id, q.card) ? 1 : 0 })) } : {}) })),
     people: peopleIn(G, P.room).map((who) => { const p = T.people[who], l = topicsOf(G, who); return { id: who, name: p.name, job: p.job, mood: P.mood[who] || 'norm', left: l.filter((t) => !P.talk[who]?.[t.id]).length, hello: talkOf(T, who, chNow(G)).hello, topics: l.map((t) => ({ id: t.id, label: t.label, seen: P.talk[who]?.[t.id] ? 1 : 0 })) }; }),
