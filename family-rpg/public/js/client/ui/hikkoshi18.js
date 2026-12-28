@@ -3,7 +3,7 @@
 //   ・コントローラー・キー: 十字で えらぶ → A で 持つ → 十字で 動かす → A か B で はなす。いちばん 下の 段から 下で、右下の ボタンへ
 //   ・一つ戻す・初めから・やめる は、右下（A・B の 近く）。できたら すぐ 終わる（答え … さいごの 並び。やめた 時は ''）
 import { el } from './dom.js';
-import { holdLand } from './name-land.js';
+import { holdLand, closeNameLand } from './name-land.js';
 import { FIXED18, HH, HIKKOSHI18, HOUSE18, HW, move18 } from '../../shared/hikkoshi18.js';
 
 const CSS = `
@@ -48,7 +48,7 @@ export function pathTo(s, from, to) {
 }
 
 export function hikkoshiUI(g, n, { watch = false, who = '' } = {}) {
-  const Q = HIKKOSHI18[n]; if (watch || !Q) { if (watch) { const r = el('div', { class: 'land-ui wait' }, el('div', { class: 'win land-wait' }, el('b', { text: who }), document.createTextNode('が、家を動かしている…'))); document.getElementById('ui').append(r); holdLand(() => r.remove()); } return Promise.resolve(''); }
+  const Q = HIKKOSHI18[n]; if (watch || !Q) { if (watch) { const r = el('div', { class: 'land-ui wait' }, el('div', { class: 'win land-wait' }, el('b', { text: who }), document.createTextNode('が、家を動かしている…'))); document.getElementById('ui').append(r); holdLand(() => r.remove(), closeNameLand); } return Promise.resolve(''); }
   if (!document.getElementById('hk18-css')) document.head.append(el('style', { id: 'hk18-css', text: CSS }));
   return new Promise((resolve) => {
     let s = Q.s, sel = -1, cur = Q.s.indexOf([...WANT[n]].find((c) => !FIXED18.includes(c))), hold = false, foot = -1, done = false, drag = null, soft = g.input.via === 'pad'; const past = [], sfx = (k) => g.audio.sfx(k);
@@ -94,6 +94,6 @@ export function hikkoshiUI(g, n, { watch = false, who = '' } = {}) {
       else if (a === 'b') { if (hold) { hold = false; sel = -1; } else foot = foot === 2 ? -1 : 2; sfx('cursor'); }
       if (!gone) draw();
     } };
-    document.getElementById('ui').append(root); g.input.push(nav); holdLand(drop); draw();
+    document.getElementById('ui').append(root); g.input.push(nav); holdLand(drop, () => finish('')); draw();
   });
 }

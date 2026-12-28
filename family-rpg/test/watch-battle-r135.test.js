@@ -79,7 +79,7 @@ const OPS = {
   chestOpen: ['chestOpen'], showMon: ['showMon', 'jq_box'], monReady: ['monReady', 'pururin_tenshi', 1500], crest: ['crest'], dish: ['dish', 'new'], showEgg: ['showEgg', null], ui: ['ui', 'shop', {}], ride: ['ride', [[2, 2], [9, 9]]], hideMe: ['hideMe', true], stage: ['stage', 1, 1, 5, 5, 'jq_'], weather: ['weather', 'snow'],
   nameLand: ['nameLand', 'beach', { who: 'ユウ' }], landShown: ['landShown', 'beach', '始まりの海岸', 'ユウ'], // 第150回
   names17: ['names17'], together: ['together', { kind: 'shout', label: 'おかえり！' }], skyName: ['skyName', '始まりの大地', 'ユウ'], title17: ['title17', { part: '第5部', from: '名もない大地', to: '始まりの大地', by: 'ユウ', names: [] }], // 第159回
-  pic18: ['pic18', 'dark', {}], voice18: ['voice18', '遠くの声'], // 第6部: 画面 いっぱいの 絵・遠くの 声
+  pic18: ['pic18', 'dark', {}], voice18: ['voice18', '遠くの声'], hikkoshi18: ['hikkoshi18', 0], // 第6部: 画面 いっぱいの 絵・遠くの 声
   c10Wide: ['c10Wide', false], look: ['look', 7, 8], followSeats: ['followSeats', [[4, 4, 'up'], [5, 4, 'up']]],
 };
 const msg = (steps, o = {}) => ({ runId: 'r1', steps, spectator: true, who: 'ユウ', ...o });
@@ -134,6 +134,17 @@ test('第6部の 画面 いっぱいの 絵・遠くの 声: 戦いの 上に �
     p.enqueue(msg([P, V], { spectator })); await tick(20);
     assert.equal(p.running, false); start(g); await tick(); gone(spectator ? '読み終えた 人' : '進めて いる 人');
   }
+});
+
+test('引っ越し屋の 盤（第6部）: 戦いの 上に のこらない（待って いる 家族の 札・動かして いる 人の 盤）', async () => {
+  const start = (g) => Game.prototype.onBattleStart.call(Object.assign(g, { staleAgain: () => false, menu: { close() {} }, waitNote() {}, script: g.p, closeFieldUI: () => { g.input.stack.length = 0; }, flash: () => new Promise(() => {}), audio: { sfx() {} } }), { id: 'b' });
+  const left = () => ids.ui.kids.filter((k) => k.cls.has('hk18') || k.cls.has('land-ui')).length;
+  // 待って いる 家族: 札を 出した 所で 段が 終わって いる（動かす 人の 答えを 待つ 間）
+  { const { g, p, log, clean } = screen(); g.p = p; p.enqueue(msg([['hikkoshi18', 0]])); await tick(10); assert.equal(p.running, false); assert.equal(left(), 1, '待って いる 札'); start(g); await tick(); assert.equal(left(), 0, '札が ない'); clean('待って いる 家族'); assert.equal(log.ack, 0); }
+  // 動かして いる 人: 「やめる」と 同じ 答えを 返して 閉じる（サーバーが 待ちつづけない）。ボタンも 横取り しない
+  { const { g, p, clean } = screen(); g.p = p; const sent = []; g.net.send = (m) => sent.push(m); p.enqueue(msg([['hikkoshi18', 0]], { spectator: false, n: 3 })); await tick(10); assert.equal(left(), 1, '盤'); assert.equal(g.input.stack.length, 1); start(g); await tick(5); assert.equal(left(), 0, '盤が ない'); clean('動かして いる 人'); assert.deepEqual(sent.map((m) => [m.t, m.n, m.choice]), [['ack', 3, '']]); }
+  // 場面が 切れた 時も のこらない
+  { const { p, clean } = screen(); p.enqueue(msg([['hikkoshi18', 1]], { spectator: false })); await tick(10); p.reset(); await tick(); assert.equal(left(), 0); clean('切れた 時'); }
 });
 
 test('飛ばしても、あとに 残る ことは リーダーと 同じ（人の 場所・かくした 人・自分の 場所・目標）', async () => {

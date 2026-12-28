@@ -43,12 +43,14 @@ function board(key, by) {
   return { root, set, who };
 }
 
-let open = null; // 今 開いて いる 物（閉じる ため）
-export const holdLand = (end) => { closeNameLand(); open = end; }; // ほかの 画面（引っ越し屋の 盤）も、同じ 時に 閉じる。end が 無ければ、もう 開いて いない
+let open = null, stop = null; // 今 開いて いる 物（閉じる ため）・戦いが 始まった 時の 閉じ方
+export const holdLand = (end, quit = null) => { closeNameLand(); open = end; stop = quit; }; // ほかの 画面（引っ越し屋の 盤）も、同じ 時に 閉じる。end が 無ければ、もう 開いて いない
 export function closeNameLand() {
   open?.();
-  open = null;
+  open = stop = null;
 }
+// 戦いが 始まった（game.js の onBattleStart）: 待って いる 札・引っ越し屋の 盤を、戦いの 上に のこさない（盤は「やめる」と 同じ 答えを 返す）
+export const quitLand = () => stop?.();
 
 // もどり値 … えらんだ 名前（''… 後で）
 export function nameLandUI(g, key, o = {}) {
@@ -142,7 +144,7 @@ export function nameLandWait(g, key, o = {}) {
   closeNameLand();
   const root = el('div', { class: 'land-ui wait' }, el('div', { class: 'win land-wait' }, el('b', { text: o.who || '' }), document.createTextNode('が、名前を考えている…')));
   document.getElementById('ui').append(root);
-  open = () => root.remove();
+  open = () => root.remove(); stop = closeNameLand;
 }
 
 // 決まった 名前を 大きく 見せる（2.6秒。タップで 早く）
