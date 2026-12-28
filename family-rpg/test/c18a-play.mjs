@@ -1,4 +1,4 @@
-// 第6部 第1章 第1幕を 幕を 開けた 形で 通す（node --import ./test/c18a-open-hook.mjs test/c18a-play.mjs [one|two|cuts|cut|lose|free|gust|side|after]。test/c18a-a.test.js から べつの node で）
+// 第6部 第1章 第1幕を 幕を 開けた 形で 通す（node --import ./test/c18a-open-hook.mjs test/c18a-play.mjs [one|two|cuts|cut|lose|stay|free|gust|side|after|old|night|miss]。test/c18a-a.test.js から べつの node で）
 import assert from 'node:assert/strict';
 import { player15 } from './c15a-play.js';
 import { place, stepOn, talkTo, examine, fixedWorld } from './c9a-play.js';
@@ -24,6 +24,10 @@ import { windAt } from '../public/js/shared/c18a-wind.js';
 import { GUST_TEXT } from '../public/js/shared/world/wind18.js';
 import { objective18a } from '../public/js/shared/data/c18a-objective.js';
 import { runScript } from '../public/js/shared/world/scripts.js';
+import { condOk } from '../public/js/shared/maps/index.js';
+import { DAY_MS, dayFrac } from '../public/js/shared/world/clock.js';
+import { LATER } from '../public/js/shared/data/owner-sees.js';
+import { laterSteps, lateFlag } from '../public/js/shared/world/owner-sees.js';
 
 export const BEFORE = ['c2_port_seen', 'c15_act3', 'c15_clear', ...[C15A, C16A, C16B, C16C, C16D, C17A, C17B, C17C, C17D].flatMap((o) => Object.values(o)).filter((f) => typeof f === 'string')];
 const print = (o) => console.log(JSON.stringify({ ok: true, ...o })), H = HILL17D.stand, S = MORN17D.stand;
@@ -91,6 +95,15 @@ async function main(mode) {
     for (const id of Object.values(C18A_BATTLE)) { const w = fixedWorld(18120), b = await person(w, 'ソラ'); let n = 0; const r = await whole([b], { lose: (k) => k === id && n++ === 0 }); assert.equal(r.stop, id === C18A_BATTLE.ikari ? A.wreck : A.eater); assert.ok(!r.c.flags[r.stop]); obj(r.c); await quiet(w, [b]); const q = await whole([b]); assert.ok(q.c.flags[A.act1]); }
     print({ lose: 1 });
   }
+  if (mode === 'stay') {
+    // 戦いの 前の「準備をしてから」: 同じ 階で 少し 手前へ。何も へらない・印も かわらない・また 始められる
+    for (const [f, map] of [[A.wreck, M.w3], [A.eater, M.top]]) {
+      const w = fixedWorld(18125), i = NEXT.findIndex(([k]) => k === f), b = await person(w, 'ソラ', NEXT.slice(0, i).map(([k]) => k)), c = b.s.char, keep = () => JSON.stringify([c.flags, c.items, c.gold, c.equip]); answers(b, [['行く', 1], ['準備をしてから', 1]]);
+      const line = f === A.wreck ? WP[2].line : TP.line; await all([b], map, line.x + (f === A.wreck ? 2 : TP.stand.x - line.x), line.y + 3); const before = keep(); await on([b], f === A.wreck ? line.x + 2 : TP.stand.x, line.y);
+      assert.ok(used(b, 'choice').length || steps(b).some((q) => q[0] === 'choice'), f); assert.equal(b.s.map, map); assert.ok(b.s.y > line.y + 1); assert.equal(keep(), before); assert.ok(!b.s.busy); const r = await whole([b]); assert.ok(r.c.flags[A.act1]);
+    }
+    print({ stay: 1 });
+  }
   if (mode === 'free') {
     // 布の 名前: 放って おいた・切れた 人は ハギレ。選んだ 人は その 名前
     const up = [A.start, K.bird, A.bird, K.pier, A.port, A.wall], names = (b) => steps(b).filter((q) => q[0] === 'say' && String(q[2]).startsWith('おかえりなさい、')).at(-1)?.[2], asked = (b) => b.msgs.some((m) => m.t === 'script' && m.steps.at(-1)?.[0] === 'choice' && JSON.stringify(m.steps.at(-1)).includes('ノクト二号'));
@@ -133,6 +146,42 @@ async function main(mode) {
     const got = [...(c.items || []).map((e) => [e.id, e.n || 1]), ...(c.gear || []).map((g) => [g.id || g, 1])].filter(([k]) => /^c18af_/.test(k)); assert.deepEqual(got.map(([k, n]) => `${k}${n}`).sort(), ['c18af_glove1', 'c18af_hane1', 'c18af_mimi1']);
     for (const id of ['c15a_orca', 'c15a_chizu', 'c16a_doko', 'c17d_keeper', 'harbor_master', 'old_sailor', 'port_kid', 'c5_sorane', 'c18a_bento', 'c18a_kasa', 'c18a_robo', 'c18a_orca_h', 'c18a_buddy_h', 'c18a_x_nest', 'c18a_x_garden', 'c18a_x_drum', 'c18a_x_chart', 'c18a_x_tools', 'c18a_x_post', 'c18a_x_board', 'c18a_x_cups', 'c18a_x_fish', 'c17d_ship', 'wind_altar']) { const f = n0(); await go(id); assert.ok(steps(b, f).length, id); }
     print({ side: t });
+  }
+  if (mode === 'old') {
+    // 前の 版の 画面（maps 17）: 新しい 場面は 始まらない・知らせが 出る・ただいま号と 祭壇の 前からの 用事は 使える。いっしょの 新しい 画面の 人だけ 見る
+    const older = (b) => { b.conn.web = true; b.conn.maps = 17; }, newOp = (b, n) => steps(b, n).some((q) => ['pic18', 'voice18', 'choiceFree'].includes(q[0]) || /c18/.test(JSON.stringify(q))), told = (b, n) => b.msgs.slice(n).some((m) => m.t === 'toast' && /画面を開き直して/.test(m.text)), upto = (f) => NEXT.slice(0, NEXT.findIndex(([k]) => k === f) + 1).map(([k]) => k);
+    for (const [f, id, map, x, y] of [[A.start, 'c17d_ship', HILL17D.map, H.x, H.y + 2], [A.wall, 'c17d_ship', HILL17D.map, H.x, H.y + 2], [A.bird, 'wind_altar', 'sea', 23, 32], [A.port, 'wind_altar', 'sea', 23, 32]]) {
+      const w = fixedWorld(18180), b = await person(w, 'ソラ', upto(f)), flags = () => JSON.stringify(Object.keys(b.s.char.flags).filter((k) => /^c18/.test(k))); older(b); answers(b, YES); await place(b, map, x, y); const n = b.msgs.length, was = flags(); runScript(w, b.s, id); assert.ok(await quiet(w, [b]), id); assert.ok(told(b, n), `${f} ${id} 知らせ`); assert.ok(!newOp(b, n), `${f} ${id} 新しい 段`); assert.equal(flags(), was); assert.ok(!b.s.busy);
+      // 家族の 画面だけ 古い: リーダーは 見る。古い 人には 何も とどかない・止まらない
+      const w2 = fixedWorld(18181), a = await person(w2, 'ソラ', upto(f)), c = await person(w2, 'ママ'); await joinParty(w2, a, c); older(c); answers(a, YES); await place(c, map, x, y + 1, 'up', { bots: [a] }); await place(a, map, x, y, 'up', { bots: [c] }); const k = c.msgs.length; runScript(w2, a.s, id); assert.ok(await quiet(w2, [a, c])); assert.ok(newOp(a, 0)); assert.ok(!newOp(c, k), `${f} ${id} 家族`); assert.ok(!c.s.busy);
+    }
+    print({ old: 1 });
+  }
+  if (mode === 'night') {
+    // 桟橋の 旗の 番: 昼は 子ども・夜は 母（家族 みんな 同じ）。夜でも 子どもの 話が 進む・朝に なる 瞬間に 話しても 止まらない
+    const w = fixedWorld(18185), a = await person(w, 'ソラ', NEXT.map(([f]) => f)), b = await person(w, 'ママ'), l = [a, b], c = a.s.char; await joinParty(w, a, b); b.s.char.timeShift = DAY_MS / 3; const HATA = ['c18a_hata', 'c18a_haha', 'c18a_hata_n'], at = (frac) => { c.timeShift = (((frac * DAY_MS - w.now()) % DAY_MS) + DAY_MS) % DAY_MS; assert.ok(Math.abs(dayFrac(w.now(), c.timeShift) - frac) < 0.001); };
+    const here = (q) => HATA.filter((id) => condOk(MAPS.sea.npcById[id].show, w.hasFlagFn(q.s))), both = (want, how) => { for (const q of l) assert.deepEqual(here(q), want, `${how} ${q.name}`); }, talk = async (q, id) => { const n = q.msgs.length; q.send({ t: 'interact', kind: 'npc', id }); assert.ok(await quiet(w, l), id); return steps(q, n).filter((e) => e[0] === 'say').map((e) => e[2]).join('/'); };
+    for (const [q, o] of [[a, b], [b, a]]) await place(q, 'sea', q === a ? 22 : 23, 44, 'down', { bots: [o] });
+    for (const f of [0.02, 0.3, 0.65, 0.96]) { at(f); both(['c18a_hata'], `昼 ${f}`); } at(0.8); both(['c18a_haha'], '夜');
+    for (const re of [/昼は、あの子/, /振り方は/, /暗い海にも/, /暗い海にも/]) assert.match(await talk(a, 'c18a_haha'), re); assert.match(await talk(b, 'c18a_haha'), /昼は、あの子/); assert.equal(await talk(a, 'c18a_hata'), '', '夜は いない');
+    c.flags[K.blue] = true; both(['c18a_haha', 'c18a_hata_n'], '見た 後の 夜'); assert.match(await talk(a, 'c18a_hata_n'), /四人乗りだ/); assert.ok(c.flags[K.told]); both(['c18a_haha'], '話した 後');
+    // 朝に なる 瞬間: 場面の とちゅうで 朝に なっても 終わりまで・消えた 人に 話しても 何も 起きない だけ
+    delete c.flags[K.told]; at(0.9499); a.send({ t: 'interact', kind: 'npc', id: 'c18a_hata_n' }); assert.ok(a.s.busy); at(0.951); both(['c18a_hata'], '朝'); assert.ok(await quiet(w, l)); assert.ok(c.flags[K.told] && !a.s.busy && !b.s.busy); assert.equal(await talk(a, 'c18a_haha'), ''); assert.ok(!a.s.busy); assert.match(await talk(a, 'c18a_hata'), /おれの番/);
+    print({ night: 1 });
+  }
+  if (mode === 'miss') {
+    // リーダーが 見ないで 進まない: 出発は リーダーが 来てから。見ないで 終わった 場面は、後で 話だけ 見られる
+    const upto = (f) => NEXT.slice(0, NEXT.findIndex(([k]) => k === f) + 1).map(([k]) => k), ids = Object.keys(LATER).filter((id) => id.startsWith('c18a_')); assert.ok(ids.length >= 7);
+    { const w = fixedWorld(18190), a = await person(w, 'ソラ', upto(K.cloth)), b = await person(w, 'ママ'); await joinParty(w, a, b); answers(b, [['来ていない家族', 1], ['出発する', 0]]); await place(a, 'overworld', 28, 90, 'up', { bots: [b] }); await place(b, HILL17D.map, H.x, H.y + 8, 'up', { bots: [a] });
+      for (const id of ['c18a_fuura_h', 'c17d_ship']) { await talkTo(b, HILL17D.map, id, 0, { bots: [a] }); await quiet(w, [a, b]); assert.ok(!a.s.char.flags[A.off], `${id} 出発しない`); assert.ok(!b.s.busy); } }
+    for (const id of ids) {
+      const w = fixedWorld(18191), b = await person(w, 'ソラ', NEXT.map(([f]) => f)), l = laterSteps(w, b.s, id), t = JSON.stringify(l); assert.ok(l.filter((q) => q[0] === 'say').length >= 5, `${id} 話 ${l.length}`); assert.ok(!/\["(flag|unflag|item|gold|battle|exp|call|clock)"/.test(t), id);
+    }
+    for (const id of ['c18a_bird_event', 'c18a_plan_event', 'c18a_wall_event']) {
+      const w = fixedWorld(18192), b = await person(w, 'ソラ', [...NEXT.map(([f]) => f), K.nigo, lateFlag(id)]), keep = () => JSON.stringify([Object.keys(b.s.char.flags).filter((f) => !f.startsWith('late_')).sort(), b.s.char.items, b.s.char.gold]), was = keep(); answers(b, [['家族が先に見た', 0]]); await place(b, HILL17D.map, H.x, H.y + 8);
+      assert.ok(await until(w, [b], () => b.s.busy, 40), `${id} 聞く`); assert.ok(await quiet(w, [b]), id); assert.equal(b.s.map, HILL17D.map); assert.ok(!b.s.char.flags[lateFlag(id)]); assert.equal(keep(), was, id); if (id === 'c18a_plan_event') assert.ok(saw(b, 'おかえりなさい、ノクト二号'));
+    }
+    print({ miss: ids.length });
   }
   if (mode === 'after') {
     const { warpWorld, enterMap, useWarp } = await import('../tools/warp-table.mjs'), ctx = await warpWorld(), { c } = ctx; for (const f of [...BEFORE, ...NEXT.map(([k]) => k)]) c.flags[f] = true;

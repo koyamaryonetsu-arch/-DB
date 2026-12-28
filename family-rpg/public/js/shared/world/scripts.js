@@ -221,6 +221,9 @@ export class ScriptRun {
   }
 
   // 進める 人が もどった: 近くに いて、手の あいて いる 人は また いっしょに
+  // 画面の 版・後で 見る 場面を 決める id（前からの 人・物から 新しい 章の 場面が 始まる 時は、その 場面の id。fn.sceneOf）
+  get sceneId() { return this.meta.scene || this.meta.scriptId; }
+
   rejoin() {
     const w = this.world, s = this.init, back = [];
     this.paused = false;
@@ -242,7 +245,7 @@ export class ScriptRun {
     const w = this.world, i = this.init;
     if (this.aborted || this.gather || this.turn || s.busy || s.away || s.flying || s.battleId || !s.partyId || s.partyId !== i.partyId) return false;
     if (s.map !== i.map && s.map !== this.from) return false; // ほかの 所で 始まった 場面へは 運ばない
-    if (screenOld(s, this.meta.scriptId) || screenOld(s, i.map)) return false;
+    if (screenOld(s, this.sceneId) || screenOld(s, i.map)) return false;
     const ctx = [...w.battles.values()].find((c) => c.runId === this.id && !c.battle.over);
     if (ctx) {
       const f = ctx.sids.find((id) => w.sessions.get(id)?.busy === 'battle');
@@ -293,7 +296,7 @@ export class ScriptRun {
     const w = this.world, old = this.init;
     if (this.aborted || !this.waiting || !this.lastSteps || (this.turn && this.turn !== old.id) || s === old || (s.busy && s.runId !== this.id) || s.busy === 'battle' || s.away || s.flying || s.battleId) return false;
     if (s.map !== old.map && s.map !== this.from) return false;
-    if (screenOld(s, this.meta.scriptId) || screenOld(s, old.map)) return false;
+    if (screenOld(s, this.sceneId) || screenOld(s, old.map)) return false;
     if (this.lastSteps.some((st) => st[0] === 'ui')) return false; // 店などの 画面は、開いた 人の 物
     this.seat(s, old);
     s.busy = 'script';
@@ -329,7 +332,7 @@ export class ScriptRun {
     const w = this.world, i = this.init;
     for (const id of partyOf(w, i)?.members || []) {
       const m = w.sessions.get(id);
-      if (!m || this.parts.includes(m) || !m.inWorld || m.map !== i.map || m.battleId || m.flying || m.away || m.napping || (m === this.owner && m.hidden) || screenOld(m, this.meta.scriptId) || !askLetGo(w, m)) continue;
+      if (!m || this.parts.includes(m) || !m.inWorld || m.map !== i.map || m.battleId || m.flying || m.away || m.napping || (m === this.owner && m.hidden) || screenOld(m, this.sceneId) || !askLetGo(w, m)) continue;
       m.busy = 'script';
       m.runId = this.id;
       this.parts.push(m);
@@ -1003,7 +1006,7 @@ export function runScript(world, s, scriptId, opts = {}) {
     // もう 何か 起きて いる: 続きを 引きつぐ。引きつげない 所は、頭から（しるしの 立った 所までは くり返さない）
     if (story && (r.paused || r.lost)) {
       if (r.takeOver(s)) return true;
-      if (!r.watchers.length && r.waiting && !screenOld(init, scriptId)) { r.abort(); continue; }
+      if (!r.watchers.length && r.waiting && !screenOld(init, r.sceneId)) { r.abort(); continue; }
     }
     if (!r.paused && r.join(s)) return true;
     const now = world.now();
@@ -1014,7 +1017,8 @@ export function runScript(world, s, scriptId, opts = {}) {
     return false;
   }
   // 画面の 版が 古い 人: 新しい 章の 場面は 始めない（知らない 絵・しかけで 画面が 固まる。shared/screen-maps.js）
-  if (screenOld(init, scriptId)) {
+  const scene = fn.sceneOf?.(scriptCtx(init, owner, world)) || null, sceneId = scene || scriptId;
+  if (screenOld(init, sceneId)) {
     tellScreenOld(world, init);
     if (init !== s) tellScreenOld(world, s);
     return false;
@@ -1033,11 +1037,11 @@ export function runScript(world, s, scriptId, opts = {}) {
       if (m && !participants.includes(m) && m.inWorld && m.map === init.map && !m.away && !m.napping && !(m === splitOwner && fn.sees && ownerGone(world, m)) && askLetGo(world, m)) participants.push(m);
     }
   }
-  for (const m of participants.filter((q) => screenOld(q, scriptId))) {
+  for (const m of participants.filter((q) => screenOld(q, sceneId))) {
     participants.splice(participants.indexOf(m), 1);
     tellScreenOld(world, m);
   }
-  const run = new ScriptRun(world, init, participants, steps, { scriptId, owner, story, restart: true });
+  const run = new ScriptRun(world, init, participants, steps, { scriptId, scene, owner, story, restart: true });
   run.start();
   return true;
 }

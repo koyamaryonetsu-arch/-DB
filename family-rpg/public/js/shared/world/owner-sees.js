@@ -21,10 +21,11 @@ const NEAR = 16, FORGET = 60000;
 
 // 今 どうするか: 'go' 始めて よい / 'wait' 待つ / 'ask'「先に見る？」と 聞く
 function verdict(world, s, id, fn, owner) {
-  if (!fn.needOwner && (screenOld(owner, s.map) || (owner.map !== s.map && fn.sees.skip?.(scriptCtx(s, owner, world))?.(owner)))) return 'go';
+  const old = screenOld(owner, s.map) || screenOld(owner, fn.sceneOf?.(scriptCtx(s, owner, world)) || id); // 画面が 古くて、この 場面を 見られない
+  if (!fn.needOwner && (old || (owner.map !== s.map && fn.sees.skip?.(scriptCtx(s, owner, world))?.(owner)))) return 'go';
   const st = ownerState(world, s, owner);
   if (st === 'ok') return 'go';
-  if (st === 'far') return fn.needOwner && (!fn.calls || screenOld(owner, s.map)) ? 'wait' : 'go'; // 「呼ぶ？」は withCall が 聞く
+  if (st === 'far') return fn.needOwner && (!fn.calls || old) ? 'wait' : 'go'; // 「呼ぶ？」は withCall が 聞く
   if (st === 'gone' && owner.map !== s.map && !fn.calls && !fn.needOwner) return 'go'; // 小さな 場面は、ほかの 地図の 人を 待たない
   const now = world.now(), e = waitsOf(world).get(`${id}|${owner.charId}`);
   if (fn.needOwner || e?.no > now) return 'wait';
@@ -46,7 +47,7 @@ export function ownerGate(world, s, id, fn, owner) {
   }, scene];
   const text = st === 'gone' ? `${name}の${owner.away ? '通信が切れている' : '画面が閉じている'}。\nもどるまで、待つ？` : `${name}は、まだ手がはなせない。\nあくまで、待つ？`;
   const steps = [['choice', text, ['待つ', '先に見る'], [[['call', () => { e.no = world.now() + ASK_AGAIN; }]], [begin]]]];
-  new ScriptRun(world, s, [s], Object.assign(steps, { asking: true }), { scriptId: id, owner, story: true, restart: true }).start();
+  new ScriptRun(world, s, [s], Object.assign(steps, { asking: true }), { scriptId: id, scene: fn.sceneOf?.(scriptCtx(s, owner, world)) || null, owner, story: true, restart: true }).start();
   return false;
 }
 
@@ -54,7 +55,7 @@ export function ownerGate(world, s, id, fn, owner) {
 export const lateFlag = (id) => `late_${id}`;
 // 場面が 終わった（world/scripts.js の finish）: リーダーが 1度も いっしょに 見て いなかったら、小さな 印を のこす
 export function noteMissed(run) {
-  const id = run.meta.scriptId, o = run.owner;
+  const id = run.sceneId, o = run.owner;
   if (!LATER[id] || run.meta.again || run.ownerSaw || run.asking || o === run.init || !o.char?.flags[LATER[id]]) return;
   o.char.flags[lateFlag(id)] = true;
 }
@@ -66,12 +67,12 @@ export function laterSteps(world, s, id) {
   const hide = new Set([LATER[id]]), real = scriptCtx(s, s, world), x = Object.create(real, { flag: { value: (f) => !hide.has(f) && real.flag(f) } });
   const ok = (c) => { try { return !!c(x, null); } catch { return false; } };
   let steps = [];
-  const flagsIn = (l) => l.flatMap((st) => (st[0] === 'flag' ? [st[1]] : st[0] === 'if' ? [...flagsIn(st[2] || []), ...flagsIn(st[3] || [])] : st[0] === 'choice' ? st[3].flatMap((q) => flagsIn(q || [])) : []));
+  const flagsIn = (l) => l.flatMap((st) => (st[0] === 'flag' ? [st[1]] : st[0] === 'if' ? [...flagsIn(st[2] || []), ...flagsIn(st[3] || [])] : st[0] === 'choice' || st[0] === 'choiceFree' ? st[3].flatMap((q) => flagsIn(q || [])) : []));
   for (let i = 0; i < 4; i++) { steps = fn(x) || []; const n = hide.size; for (const f of flagsIn(steps)) hide.add(f); if (hide.size === n) break; }
   const show = (l) => (l || []).flatMap((st) => {
     if (st[0] === 'if') return show(ok(st[1]) ? st[2] : st[3]);
     if (st[0] === 'choice' && JSON.stringify(st[3]).includes('["teleport"') && !JSON.stringify(st[3]).includes('["say"')) return []; // 「乗る／待つ」など、行くだけの えらぶ 所は 出さない
-    if (st[0] === 'choice') return [['choice', st[1], st[2], st[3].map(show), ...st.slice(4)]];
+    if (st[0] === 'choice' || st[0] === 'choiceFree') return [[st[0], st[1], st[2], st[3].map(show), ...st.slice(4)]];
     return st[0] === 'teleport' || (SHOW_ONLY.has(st[0]) && !SKIP.has(st[0])) ? [st] : [];
   });
   return show(steps);

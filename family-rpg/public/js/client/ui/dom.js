@@ -920,7 +920,8 @@ function besideButtons(box) {
 }
 
 // ───────────── かくにん・もじにゅうりょく ─────────────
-export function askText(input, { title, placeholder = '', max = 40, initial = '', numeric = false } = {}) {
+// onCancel … やめた 時に、打ちかけの 文字を わたす
+export function askText(input, { title, placeholder = '', max = 40, initial = '', numeric = false, onCancel = null } = {}) {
   return new Promise((resolve) => {
     const ui = document.getElementById('ui');
     // そとを タップしたら キーボードを しまうだけ（かいた もじは きえない）
@@ -930,6 +931,7 @@ export function askText(input, { title, placeholder = '', max = 40, initial = ''
       input.pop(h);
       back.remove();
       box.remove();
+      if (v === null) onCancel?.(field.value.trim());
       resolve(v);
     };
     const ok = el('button', { class: 'btn primary', text: '決定', onclick: () => done(field.value.trim()) });
@@ -948,7 +950,10 @@ export function askText(input, { title, placeholder = '', max = 40, initial = ''
       kp ? null : el('div', { class: 'row end', style: { marginTop: '0.6em' } }, cancel, ok));
     field.addEventListener('keydown', (e) => {
       if (e.key === 'Enter' && !e.isComposing) done(field.value.trim());
-      if (e.key === 'Escape') done(null);
+      if (e.key !== 'Escape') return;
+      // この 窓だけ 閉じる（下の Input に とどくと、後ろの 窓まで 閉じる）。変換中は 変換を やめる だけ
+      e.stopPropagation();
+      if (!e.isComposing && e.keyCode !== 229) done(null);
     });
     // コントローラー: A で 決定（書いて いなければ はじめの 文字の まま）・B で やめる。
     // キーボードは 文字を 書く ので、ここには こない（input.js。Enter・Esc は 上の keydown）

@@ -34,5 +34,8 @@ export const sp = (x, y, dir = 'down', o) => act('sp', 'c9a_spica', x, y, dir, o
 export const dk = (x, y, dir = 'down', o) => act('dk', 'c15c_doko', x, y, dir, o), bd = (x, y, dir = 'down', mood = '', o) => act('bd', `c15_buddy_6${mood ? `_${mood}` : ''}`, x, y, dir, o), fu = (art, x, y, dir = 'left', o) => act('fu', `c18a_fuura${art}`, x, y, dir, o), hk = (art, x, y, dir = 'down', o) => act('hk', `c18a_haruka${art}`, x, y, dir, o);
 // 人ごとに じゅん番に（セーブに のこさない）
 const turns = new WeakMap();
-export const next = (x, key, l) => { const t = x.c ? turns.get(x.c) || turns.set(x.c, {}).get(x.c) : {}, n = t[key] || 0; t[key] = n + 1; return l[n % l.length]; };
+const turnOf = (x, key) => { const t = x.c ? turns.get(x.c) || turns.set(x.c, {}).get(x.c) : {}, n = t[key] || 0; t[key] = n + 1; return n; };
+export const next = (x, key, l) => l[turnOf(x, key) % l.length];
+// 同じく じゅん番に。さいごの 1つは、そのまま くり返す
+export const nextStay = (x, key, l) => l[Math.min(turnOf(x, key), l.length - 1)];
 export const list = (f, x) => (typeof f === 'function' ? f(x) || [] : f || []);

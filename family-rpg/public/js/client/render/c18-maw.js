@@ -41,14 +41,22 @@ export const makeMaw = ({ boat, edge }) => (W, H) => {
       }
       // 頭（横顔）
       const [x1, y1] = at(k, t), [x0, y0] = at(Math.max(0, k - 0.05), t), dir = Math.atan2(y1 - y0, x1 - x0), r = big(k), cs = -Math.cos(dir);
-      if (!side || Math.abs(t - seen) > 1) side = cs < 0 ? -1 : 1; else if (cs * side < -0.12) { side = -side; from = t; } seen = t; const tw = mix(-side, side, ez((t - from) / 0.5)), fl = Math.abs(tw) < 0.16 ? (tw < 0 ? -0.16 : 0.16) : tw; g.save(); g.globalAlpha = out; g.translate(x1, y1); g.rotate(dir + Math.PI + Math.sin(t * 0.5) * 0.02); g.scale(1, fl);
+      if (!side || Math.abs(t - seen) > 1) side = cs < 0 ? -1 : 1; else if (cs * side < -0.12) { side = -side; from = t; } seen = t; const tw = mix(-side, side, ez((t - from) / 0.5)), turning = 1 - Math.abs(tw);
       hx = x1 + Math.cos(dir) * r * 2.2; hy = y1 + Math.sin(dir) * r * 2.2;
+      // 首の 先: まるく とじる（切り口を 見せない）
+      g.save(); g.globalAlpha = out; g.translate(x1, y1); g.rotate(dir); g.fillStyle = '#10141f'; g.beginPath(); g.ellipse(0, 0, r * 0.98, r * 0.86, 0, 0, TAU); g.fill(); g.fillStyle = grad(g.createLinearGradient(0, -r, 0, r), [[0, '#263140'], [0.5, '#384656'], [1, '#263140']]); g.beginPath(); g.ellipse(-r * 0.03, 0, r * 0.94, r * 0.82, 0, 0, TAU); g.fill(); g.restore();
+      // むきを かえる 半秒は、前の むきと 次の むきを かさねて うつす。はばは 7わり より 細く しない
+      const wd = Math.max(0.7, Math.abs(tw)), mixed = cl((tw * side + 1) / 2);
+      for (const [fl, al] of turning > 0.01 ? [[-side, 1 - ez(mixed * 2 - 1)], [side, ez(mixed * 1.8 - 0.3)]] : [[side, 1]]) { if (al < 0.01) continue; g.save(); g.globalAlpha = out * al; g.translate(x1, y1); g.rotate(dir + Math.PI + Math.sin(t * 0.5) * 0.02); g.scale(1, fl * wd);
       const up = op * 0.3, lo = -op * 0.52, turn = (a, f) => { g.save(); g.translate(hx0 * r, hy0 * r); g.rotate(a); g.translate(-hx0 * r, -hy0 * r); f(); g.restore(); }, end = (a, x, y) => { const p = x * r - hx0 * r, q = y * r - hy0 * r; return [hx0 * r + Math.cos(a) * p - Math.sin(a) * q, hy0 * r + Math.sin(a) * p + Math.cos(a) * q]; };
       { const [ax, ay] = end(up, -2.7, 0), [bx, by] = end(lo, -2.62, 0.38), [ex, ey] = end(lo, -1.2, 0.6); g.fillStyle = grad(g.createLinearGradient(r * 0.2, 0, -r * 2.6, r * 0.3), [[0, '#07080c'], [0.55, '#0c0e15'], [1, '#1b2029']]); g.beginPath(); g.moveTo(r * 0.7, -r * 0.1); g.lineTo(-r * 0.8, -r * 0.3 - up * r); g.lineTo(ax, ay); g.quadraticCurveTo((ax + bx) / 2 + r * 0.5, (ay + by) / 2, bx, by); g.lineTo(ex, ey); g.lineTo(r * 0.7, r * 0.8); g.closePath(); g.fill(); }
       turn(lo, () => put(g, A.jaw, r));
       turn(up, () => { put(g, A.head, r); const e = o.eye ? cl(+o.eye) : 0; if (e) { const n = e * (0.74 + 0.26 * Math.sin(t * 0.9)), x = EYE18[0] / 40 * r, y = EYE18[1] / 40 * r; g.fillStyle = rad(g, x, y, 0, r * 0.4, [0, `rgba(140,214,200,${0.5 * n})`], [1, 'rgba(140,214,200,0)']); g.fillRect(x - r * 0.4, y - r * 0.4, r * 0.8, r * 0.8); oval(g, x, y, r * 0.075, r * 0.052, `rgba(95,160,156,${n})`); oval(g, x - r * 0.006, y, r * 0.038, r * 0.028, `rgba(232,255,240,${n})`); } });
       g.save(); g.translate(r * 0.4, 0); g.scale(0.8 + puff * 0.36, 0.74 + puff * 0.42); g.rotate(-puff * 0.1 + Math.sin(t * 0.7) * 0.015); g.translate(-r * 0.4, 0); put(g, A.gill, r); g.restore();
-      g.restore();
+      g.restore(); }
+      if (turning > 0.01) { // 首に 雲の うずを かける
+        for (let i = 0; i < 3; i++) { const z = r * (4.2 + i * 1.1), a = dir + (i - 1) * 0.9; g.save(); g.globalAlpha = out * cl(turning * 1.5) * 0.9; g.translate(x1 - Math.cos(dir) * r * 0.25 + Math.cos(a + 1.57) * r * (i - 1) * 0.5, y1 - Math.sin(dir) * r * 0.25 + Math.sin(a + 1.57) * r * (i - 1) * 0.5); g.scale(1.2, 0.8); g.rotate(t * 1.6 + i * 2); g.fillStyle = rad(g, 0, 0, 0, z * 0.42, [0, 'rgba(134,141,147,0.62)'], [0.5, 'rgba(126,133,140,0.42)'], [1, 'rgba(120,127,134,0)']); g.fillRect(-z / 2, -z / 2, z, z); g.drawImage(S[1], -z / 2, -z / 2, z, z); g.restore(); }
+      }
     }
     if (o.ship !== undefined) { const v = o.ship, x = mix(W * 1.05, cx, v), y = mix(H * 0.1, cy, v), s = u * 0.0046 * (1 - v * 0.62); if (v < 0.995) { g.save(); g.translate(x, y); g.rotate(-v * 0.5); boat(g, 0, 0, s, false); g.restore(); } }
     for (let i = 0; i < 18; i++) { const v = (t * 0.22 + R(i, 102)) % 1, th = R(i, 103) * TAU + v * 3, z = u * 0.95 * (1 - v); oval(g, hx + Math.cos(th) * z * 1.2, hy + Math.sin(th) * z * 0.8, u * 0.007 * (1.4 - v), u * 0.003, 'rgba(70,60,52,0.8)', th); } // 引かれる 木切れ
