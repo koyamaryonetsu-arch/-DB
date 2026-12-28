@@ -17,7 +17,7 @@ const home1 = ['bgm', M.home, { level: 1 / 6 }]; // 初めの 音だけ
 
 // ───── 4 返事 ─────
 const replyScene = () => [
-  ['bgm', null], fadeOut, ['guestHide', false], toTime('night'), NIGHT, ['teleport', W.edge, WX, WY + 0.2, 'down'], ...hideN(EDGEALL), ...chairs(), ...seatAll(), set('_hi', ZX, ZY + 0.6, 'down'), hk('', WX + 4.6, WY + 0.4, 'down'), sp(WX - 1.4, WY + 0.3, 'down'), no(WX + 1.6, WY + 0.3, 'down'), ['look', seat('mebaru')[0], Y0], fadeIn, wind, hush(4000),
+  ['bgm', null], fadeOut, ['guestHide', true], toTime('night'), NIGHT, ['teleport', W.edge, WX, WY + 0.2, 'down'], ...hideN(EDGEALL), ...chairs(), ...seatAll(), set('_hi', ZX, ZY + 0.6, 'down'), hk('', WX + 4.6, WY + 0.4, 'down'), sp(WX - 1.4, WY + 0.3, 'down'), no(WX + 1.6, WY + 0.3, 'down'), ['look', seat('mebaru')[0], Y0], fadeIn, wind, hush(4000),
   sfx('c18a_call'), hush(1700), names18(), ship('スピカ。……ノクト。'), hush(2300), ['look', seat('inada')[0] + 1, Y0], ...S(SH.kasago, '……今の。'), ...S(NO, 'うちの船だ。'), ...S(SH.kasago, '呼ばれてるぞ。行かないのか。'), ...S(SP, 'まだ、だよ。'), ship('フウラ。'), hush(3000), cloth, hush(1300), ['look', seat('kanna')[0], Y0], ...S(SH.kanna, '……うちのは、来ないかもね。'), hush(900),
   // 4-2 弁当
   ['look', seat('yohei')[0] + 1.4, Y0], ...V('……ヨヘイさん。', 2000), ...S(SH.yohei, '風だ。'), ...V('お弁当、できてますよ。'), ['face', 'yohei', 'left'], hush(300), ['face', 'yohei', 'right'], hush(300), ['face', 'yohei', 'down'], ...S(SH.yohei, '風が、そう聞こえるんだ。'), hush(3000), ...V('ヨヘイさん。', 1600), ...V('……今日も、豆ですよ。', 1700), man('yohei', seat('yohei')[0], Y0 + 0.4, 'down'), act('is0', 'c18x_isu2', seat('yohei')[0] - 0.3, Y0 - 0.1, 'down', { shadow: false }), sfx('hit'), ...S(SH.yohei, 'なんで、豆を入れるんだ！'), ...leave('yohei'), hush(4000), ...S(SH.kasago, '……行った。'), ['look', ZX, ZY + 1.4], hush(1900),
@@ -48,7 +48,7 @@ const FOLK = ['yohei', 'bento', 'taizou', 'oyaji', 'kanna', 'ude', 'sawara', 'ha
 const light = [toTime('dawn'), call((run) => [run.owner === run.init ? NOW : DAY])]; // 手伝いの 人が はじめた 時は、近い 明るさで
 const waves = (n, ms = 1100) => Array.from({ length: n }, () => [sfx('wave'), hush(ms)]).flat();
 const pierScene = () => [
-  ['bgm', null], fadeOut, ['guestHide', false], ['teleport', 'sea', PX, PY, 'right'], ...light, ...hideN(HARBORN), sp(PX - 1.2, PY + 0.4, 'right'), no(PX - 2.2, PY - 0.3, 'right'),
+  ['bgm', null], fadeOut, ['guestHide', true], ['teleport', 'sea', PX, PY, 'right'], ...light, ...hideN(HARBORN), sp(PX - 1.2, PY + 0.4, 'right'), no(PX - 2.2, PY - 0.3, 'right'),
   man('bento', BX + 1.4, BY + 0.2, 'left'), man('yohei', BX, BY + 0.2, 'right', '_sit'), act('b1', 'c18x_bento', BX + 0.7, BY + 0.7, 'down', { shadow: false }), act('b2', 'c18x_tsutsumi', BX + 1.7, BY + 0.9, 'down', { shadow: false }), man('taizou', DX, DY, 'up'), man('kanna', LX + 0.6, LY - 0.8, 'up'), act('ta', 'c18x_tana', LX, LY + 0.2, 'down', { shadow: false }), man('sawara', NX - 1, NY + 0.4, 'up'), man('haze', NX + 0.4, NY + 1, 'up'), man('mebaru', NX + 1.4, NY + 0.2, 'up'), man('kozue', TX, TY, 'up'), man('yonaga', XX + 4, XY + 1.6, 'up'), man('inada', LX - 3.6, LY + 1.4, 'up'), man('kasago', LX - 2.6, LY + 1.8, 'up'), man('bungo', XX + 2.4, XY + 0.4, 'up'),
   ['look', DX, DY - 1], fadeIn, ['bgm', M.home, { level: 1, phase: 1 }], sfx('wave'), hush(3200),
   // 5-1 弁当

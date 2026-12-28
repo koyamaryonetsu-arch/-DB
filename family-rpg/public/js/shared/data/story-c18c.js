@@ -6,7 +6,7 @@ import { C18C_ACT_TITLE, C18C_BATTLE } from '../maps/c18c-flags.js';
 import { TN, ED, OK } from '../maps/c18c-spots.js';
 import { C18C_OBJ as OB } from './c18c-objective.js';
 import { mergeBossHints } from './boss-hints.js';
-import { S, SP, NO, HN, SE, TW, FK, B, C, K, W, M, mark, hush, sfx, mv, gone, call, obj, NOW, DAY, pic, sp, no, hk, act, man, set, tw, c, fadeOut, fadeIn, free, place, hideN, needle, T4, at } from './story-c18c-kit.js';
+import { S, SP, NO, HN, SE, TW, FK, B, C, K, W, M, mark, hush, sfx, mv, gone, call, obj, NOW, DAY, pic, sp, no, hk, act, man, set, tw, c, fadeOut, fadeIn, free, place, hideN, swap, needle, T4, at } from './story-c18c-kit.js';
 import { guestScripts18c, GUEST18C_STORY, GUEST18C_TARGETS, GUEST18C_TALK } from './story-c18c-guest.js';
 import { homeScripts18c, HOME18C_STORY, HOME18C_TARGETS, HOME18C_TALK } from './story-c18c-home.js';
 import { windowScripts18c, WINDOW18C_STORY, WINDOW18C_TARGETS, WINDOW18C_TALK } from './story-c18c-window.js';
@@ -24,11 +24,11 @@ const dustScene = () => [
   ['look', EX - 1.6, EY - 1.4], hush(500), tap, hush(380), tap, hush(700), hk('_crouch', EX - 2.4, EY - 1.6, 'left'), sfx('c15b_rustle'), act('sn', 'c18x_suna', EX - 3.4, EY - 1.4, 'down', { shadow: false }), hush(1700), ['face', 'seto', 'left'], ...S(SE, '……毎日、どちらへ。'), hk('', EX - 2.4, EY - 1.6, 'right'), ...S(HN, '散歩。'),
   mv('seto', EX - 1.2, EY - 1.4, 1.4), hush(900), sfx('c15b_rustle'), hush(500), hk('_crouch', EX - 2.4, EY - 1.6, 'left'), ...[0, 1, 2].flatMap(() => [sfx('c15b_rustle'), hush(560)]), ...S(SP, '砂、きらいなの？'), set('', EX - 1.2, EY - 1.4, 'down'), ...S(SE, '昔、外の砂で、目をいためた子が、\nおりました。', 'それからの、決まりでございます。'), set('', EX - 1.2, EY - 1.4, 'left'), mv('seto', EX - 2.2, EY - 0.6, 1.2), sfx('c15b_rustle'), hush(900), ...gone('sn'), mv('seto', EX - 2.6, EY + 1.4, 1.2), sfx('c15b_rustle'), hush(1100),
 ];
-// 帆の 空（ここは 字を 出さない。町を 下から 上へ、上から 下へ 見せる）
+// 帆の 空（ここは 字を 出さない。大写し 9秒: 白い 布の 空 → 6秒までに 下りて、町）
 const [QX, QY] = c(TN.square), [RX, RY] = c(TN.road), [VX, VY] = c(TN.winSide);
 const skyScene = () => [
-  fadeOut, ...gone('seto', 'hk', 'sp', 'no'), ['teleport', W.town, QX, QY + 1.4, 'up'], ['hideMe', true], NOW, ['look', QX, QY], hush(1300), fadeIn, ['bgm', M.town], sfx('c18a_reel'), hush(2100), ...[34, 27, 20, 13, 7].flatMap((y) => [['look', QX, y], hush(900)]), hush(3200), ...[13, 20, 27, 34].flatMap((y) => [['look', QX + 2, y], hush(900)]), sfx('c18a_reel'), hush(1700),
-  ['hideMe', false], hk('', QX - 2.2, QY + 0.8, 'up'), sp(QX - 1, QY + 2, 'up'), no(QX + 1.4, QY + 2, 'up'), set('', QX + 2.6, QY + 0.6, 'left'), ['look', QX, QY], hush(900), ...S(SP, '……お家が、歩いてる。'), ...S(SE, '引っ越し屋で、ございます。'),
+  fadeOut, ...swap('seto', 'hk', 'sp', 'no'), ['teleport', W.town, QX, QY + 1.4, 'up'], NOW, hk('', QX - 2.2, QY + 0.8, 'up'), sp(QX - 1, QY + 2, 'up'), no(QX + 1.4, QY + 2, 'up'), set('', QX + 2.6, QY + 0.6, 'left'), ['look', QX, QY], hush(1300),
+  pic('cut_c_sora'), fadeIn, ['bgm', M.town], hush(3800), sfx('c18a_reel'), hush(3400), sfx('c18a_reel'), hush(2000), pic(), hush(1300), ...S(SP, '……お家が、歩いてる。'), ...S(SE, '引っ越し屋で、ございます。'),
 ];
 const shoeScene = () => [
   fadeOut, ['teleport', W.town, RX, RY + 0.6, 'down'], hk('', RX - 2.6, RY + 0.4, 'right'), sp(RX - 1.4, RY + 1.4, 'down'), no(RX + 1.4, RY + 0.4, 'down'), set('', RX + 3, RY - 0.4, 'down'), man('ko', RX + 0.9, RY + 2.1, 'up'), man('ko2', RX - 0.3, RY + 2.4, 'up'), man('haha', RX + 3.2, RY + 1.6, 'left'), man('nabe', RX - 4.4, RY + 1.6, 'right'), man('arai', RX - 5.2, RY + 0.2, 'right'), ['look', RX, RY + 1], fadeIn, hush(1500),
@@ -43,7 +43,7 @@ const [TX, TY] = c(TN.towa), [WX, WY] = c(OK.towa), [SX, SY] = c(OK.seat), HOUSE
 const sit = (o = {}) => tw(o.art || '_nuu', WX, WY, 'down');
 const namesOn = () => call((run) => run.everyone.flatMap((m) => [pic('cloth18', { name: String(m.char.name) }), hush(1500), ...S(TW, `${m.char.name}さん。`)])); // 白い 布に、名前が 一字ずつ ぬい上がる（render/c18-pics.js）
 const okamiScene = () => [
-  ['bgm', null], fadeOut, ...gone('hk', 'sp', 'no', 'seto'), ['guestHide', false], ['teleport', W.town, TX, TY + 1.6, 'up'], hk('', TX - 2, TY + 1.8, 'up'), sp(TX - 1.2, TY + 1.2, 'up'), no(TX + 1.3, TY + 1.8, 'up'), set('', TX + 1.4, TY + 0.3, 'left'), ['look', TX, TY - 0.6], fadeIn, hush(900), ...S(SP, 'ここ？'), ...S(SE, 'こちらで、ございます。'), ...S(NO, '一番大きい家かと、思ってた。'), ...S(SE, '一番上、でございます。\n何かあれば、すぐ、帆へ上がれます。'),
+  ['bgm', null], fadeOut, ...gone('hk', 'sp', 'no', 'seto'), ['guestHide', true], ['teleport', W.town, TX, TY + 1.6, 'up'], hk('', TX - 2, TY + 1.8, 'up'), sp(TX - 1.2, TY + 1.2, 'up'), no(TX + 1.3, TY + 1.8, 'up'), set('', TX + 1.4, TY + 0.3, 'left'), ['look', TX, TY - 0.6], fadeIn, hush(900), ...S(SP, 'ここ？'), ...S(SE, 'こちらで、ございます。'), ...S(NO, '一番大きい家かと、思ってた。'), ...S(SE, '一番上、でございます。\n何かあれば、すぐ、帆へ上がれます。'),
   fadeOut, ['teleport', W.intowa, OK.door.x + 0.5, OK.door.y + 0.4, 'up'], ...hideN(HOUSE), sit(), hk('', WX + 3.6, OK.door.y + 0.4, 'left'), sp(WX - 1.4, OK.door.y + 0.2, 'up'), no(WX + 1.4, OK.door.y + 0.6, 'up'), set('', WX + 4.6, OK.seto.y + 0.5, 'left'), ['look', WX, WY + 1.4], fadeIn, ['bgm', M.towa], ...needle(3), ...S(TW, 'すみません。手が、はなせません。', '先に、ご飯にしてください。'),
   // 1-2 ご飯
   ['teleport', W.intowa, SX, SY, 'up'], sp(SX - 1.6, SY - 0.2, 'up'), no(SX + 1.4, SY - 0.2, 'up'), act('yu', 'c18x_yuge', SX, SY - 1.2, 'down', { shadow: false }), ['look', SX + 1, SY - 2], hush(900), ...S(NO, '……いただきます。'), tap, hush(2000), ['face', 'sp', 'right'], ...S(SP, 'おいしい。'), ...S(TW, 'おかわりは、そこに。'), ['look', WX, WY + 1], ...needle(2), ...S(TW, 'お名前を。'), namesOn(), ...S(TW, '字は、これで、いいですか。'), pic(), hush(500), ...S(SP, '……もう、ぬったの？'), ...S(TW, '座ったら、いる物ですから。'),
@@ -51,7 +51,7 @@ const okamiScene = () => [
   // 1-3 三つの 問い
   ['look', WX - 0.6, WY + 1.6], ...needle(1), ...S(TW, '三つだけ、聞かせてください。', '寒くは、なかったですか。'), ...S(NO, '大丈夫だ。'), ...S(TW, 'よかった。'), ...needle(2), ...S(TW, 'どなたか、待っていますか。'), ...S(SP, 'うん。毎晩、呼んでくれるよ。'), hush(500), set('', WX + 4.6, OK.seto.y + 0.5, 'up'), ...needle(1), ...S(TW, 'それは、……長い夜ですね。'), set('', WX + 4.6, OK.seto.y + 0.5, 'left'), ...needle(2), hush(2000), ...S(TW, '外は、', '雨が、降りますか。'),
   free(['降る', 'きのう、降った', '覚えていない'], [S(TW, 'そう。'), S(TW, 'きのう。……そう。'), S(TW, 'そう。', '覚えないくらい、\nよく降るんですね。')], 0),
-  sfx('c18c_nui'), hush(1500), tw('_tomete', WX, WY, 'down'), hush(1700), sfx('c18c_nui'), hush(1500), sit(), ...needle(2), ['face', 'sp', 'right'], hush(1300), ['face', 'no', 'down'], sfx('c18a_cloth'), hush(2000), ['face', 'sp', 'up'], ...S(SP, '……細かい、ぬい目だね。'), ...S(TW, 'ほどけては、困りますから。'),
+  pic('cut_c_osoi'), hush(300), sfx('c18c_nui'), hush(1000), sfx('c18c_nui'), hush(2100), sfx('c18c_nui'), hush(900), pic(), hush(900), ...needle(2), ['face', 'sp', 'right'], hush(1300), ['face', 'no', 'down'], sfx('c18a_cloth'), hush(2000), ['face', 'sp', 'up'], ...S(SP, '……細かい、ぬい目だね。'), ...S(TW, 'ほどけては、困りますから。'),
   // 1-4 部屋の 案内
   hush(500), tap, hush(700), sfx('c18a_cloth'), hush(900), ...S(TW, '客間は、一段目です。', 'お湯は、いつでも。\n毛布は、二枚まで。', '好きなだけ、いてください。', '出口は、ありません。'), hush(2000), ['face', 'no', 'right'], ...S(NO, '……無い、っていうのは。'), ...S(TW, '閉まっているんです。'), ...needle(2), ...S(TW, 'おかわりは。'), ...S(SP, '……食べる。'), hk('', WX + 3.6, OK.door.y + 0.4, 'right'), ['look', WX + 2, OK.door.y - 1], hush(1700), ...mark(C.start),
   fadeOut, ...gone('towa', 'seto', 'hk', 'sp', 'no', 'yu'), ...hideN(HOUSE, true), ['teleport', W.intowa, OK.door.x + 0.5, OK.door.y + 0.4, 'down'], ['look'], ['bgm', 'resume'], NOW, fadeIn, obj(),

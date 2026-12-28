@@ -16,7 +16,8 @@ export const TW = TOWA18, HT = HATOME18, MD = MADO18, NR = NARABI18, HZ = HATSUS
 export const man = (id, x, y, dir = 'down', art = '', o) => act(id, spr18c(id, art), x, y, dir, o);
 export const tw = (art, x, y, dir = 'down', o) => man('towa', x, y, dir, art, o), set = (art, x, y, dir = 'down', o) => man('seto', x, y, dir, art, o);
 export const far = (t) => voice(t, { name: FAR18 }), ship = (t) => voice(t, { name: SVN }); // 夜の 声（名前の 札つき）
-export const place = (map, x, y, dir, more = []) => [fadeOut, ['guestHide', false], ['teleport', map, x, y, dir], ...more, fadeIn];
+export const place = (map, x, y, dir, more = []) => [fadeOut, ['guestHide', true], ['teleport', map, x, y, dir], ...more, fadeIn];
+export const swap = (...l) => l.map((k) => ['remove', k]); // 場面が まだ つづく 時の 役者の 出し直し（gone と ちがい、かくした スピカ・相棒を もどさない）
 export const hideN = (l, back) => l.map((k) => (back ? ['hideNpc', k, false] : ['hideNpc', k]));
 // トワの 手: すっ、もどって、すっ（一針。n … 何回・slow … おそい 一針）
 export const needle = (n = 1, gap = 520) => Array.from({ length: n }, () => [['sfx', 'c18c_nui'], hush(gap), ['sfx', 'c18c_nui'], hush(gap)]).flat();

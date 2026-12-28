@@ -67,16 +67,25 @@ const clean = (b, where, from = 0) => {
   for (const st of steps(b, from)) { const [k, a, v] = st; if (k === 'actor') s.act.add(a); else if (k === 'remove') s.act.delete(a); else if (k === 'hideNpc') v === false ? s.hide.delete(a) : s.hide.add(a); else if (k === 'fade') s.fade = a === 'out'; else if (k === 'hideMe') s.me = a; else if (k === 'pic18') s.pic = a || null; else if (k === 'night') s.night = a ?? null; else if (k === 'bgm') s.bgm = a === undefined ? 0 : a === null ? 'none' : a; }
   assert.deepEqual([[...s.act], [...s.hide], s.fade, !!s.me, s.pic, s.night], [[], [], false, false, null, null], where); assert.ok(!s.bgm || s.bgm === 'resume', `${where} 曲 ${s.bgm}`);
 };
+// スピカ・ノクトは いつも 1人ずつ: 役者が 立って いる 間は、ついて 来る 人を かくす（guestHide）・話す 時は どちらかが いる・終わったら もどる
+export const cast = (b, where, from = 0) => {
+  const on = new Set(), NAME = { sp: 'スピカ', no: 'ノクト' }; let hid = false, dark = false; const bad = new Set();
+  for (const st of steps(b, from)) { const [k, a] = st; if (k === 'actor') on.add(a); else if (k === 'remove') on.delete(a); else if (k === 'guestHide') hid = !!a; else if (k === 'fade') dark = a === 'out';
+    if (k === 'say' || k === 'wait') for (const [id, name] of Object.entries(NAME)) { if (!hid && !dark && on.has(id)) bad.add(`${name} が 2人`); if (k === 'say' && a === name && hid && !dark && !on.has(id)) bad.add(`${name} が いない: ${st[2]}`); } }
+  if (hid) bad.add('ついて 来る 人が 消えた まま'); assert.deepEqual([...bad], [], where);
+};
+// 戦いに 入る 時、画面 いっぱいの 絵は しまって ある（戦いの 上に かぶさらない）
+export const bare = (b, where, from = 0) => { let pic = null, n = 0; for (const m of b.msgs.slice(from)) { if (m.t === 'script') for (const st of m.steps) if (st[0] === 'pic18') pic = st[1] || null; if (m.t === 'battleStart') { n++; assert.equal(pic, null, `${where}: 絵を 出した まま 戦い`); } } return n; };
 export const whole = async (l, o = {}) => {
   const c = l[0].s.char, w = l[0].world, t0 = w.now(), fought = []; for (const b of l) answers(b, YES());
   for (const [f, go] of NEXT) {
     if (c.flags[f]) continue; const n = l.map((b) => b.msgs.length); await go(l, { fought, ...o }); if (o.lose && !c.flags[f]) return { c, fought, stop: f }; assert.ok(c.flags[f], `${f} まで 行けない（${l[0].s.map}）`); obj(c); assert.ok(!w.runs.size, f);
-    for (const [i, b] of l.entries()) { assert.ok(!b.s.busy, `${f} ${b.name} 動けない`); assert.ok(stands(b), `${f} ${b.name} かべの 中 ${b.s.map} ${at(b)}`); if (!o.loose) clean(b, `${f} ${b.name}`, n[i]); }
+    for (const [i, b] of l.entries()) { assert.ok(!b.s.busy, `${f} ${b.name} 動けない`); assert.ok(stands(b), `${f} ${b.name} かべの 中 ${b.s.map} ${at(b)}`); if (!o.loose) { clean(b, `${f} ${b.name}`, n[i]); cast(b, `${f} ${b.name}`, n[i]); } bare(b, `${f} ${b.name}`, n[i]); }
   }
   return { c, fought, sec: Math.round((w.now() - t0) / 1000) };
 };
 const TEXT = ['出口は、ありません。', '四回目です', '……豆だ。', '……はい。ただいま。', '返した。こがしてない。', 'せーの。', '……三十八年、前だ。', '開けておいて。', 'あの窓、歩いてる。', '来るな！', '押さえていてください。', '一本、お借りします。', '……借り物だ。', '行って来ます。'];
-const PICS = ['cloth18', 'knots18', 'cut_c_isu', 'cut_c_nafuda', 'cut_c_sanbashi', 'cut_c_tegami', 'cut_c_mado0', 'cut_c_mado', 'cut_c_hari', 'cut_c_massugu', 'cut_c_hodoku', 'cut_c_ana', 'title'];
+const PICS = ['cloth18', 'knots18', 'cut_c_isu', 'cut_c_nafuda', 'cut_c_sanbashi', 'cut_c_tegami', 'cut_c_mado0', 'cut_c_mado', 'cut_c_hari', 'cut_c_massugu', 'cut_c_hodoku', 'cut_c_ana', 'cut_c_sora', 'cut_c_osoi', 'cut_c_oka', 'title'];
 
 // 役者（人の 絵）が 立つ・歩いて 着く 所: かべ・家具の 中に 入って いないか
 const HUMAN = /^c18[abc]_(?!mon|x)/, wallSpots = (b) => { const out = new Set(), who = new Map(); let map = null; for (const st of steps(b)) { const [k, a] = st; if (k === 'teleport') { map = MAPS[a]; continue; } if (k === 'remove') { who.delete(a); continue; } if (!map) continue; let p = null; if (k === 'actor' && HUMAN.test(st[2]?.sprite || st[2] || '')) { who.set(a, 1); p = JSON.stringify(st).match(/"x":([\d.-]+),"y":([\d.-]+)/)?.slice(1).map(Number); } else if (k === 'move' && who.has(a)) p = st[2].at(-1); if (p && isBlocked(map, Math.floor(p[0]), Math.floor(p[1]), b.world.hasFlagFn(b.s))) out.add(`${map.id} ${a} ${p}`); } return [...out]; };
@@ -144,6 +153,15 @@ async function main(mode) {
     for (const [k, map, id] of [[K.y1, W.inhall, 'c18c_mohei_n'], [K.y2, W.town, 'c18c_hatsuse_n'], [K.y3, W.town, 'c18c_namari_n']]) { await talk([b], map, id); assert.ok(c.flags[k], id); }
     let n = b.msgs.length; await on([b], W.edge, ED.chairs.x + 1, ED.row, {}, [0, 1]); assert.ok(c.flags[K.yend]); assert.ok(saw(b, 'ハツセさん。', n) && saw(b, '……はい。今、開けます。', n)); clean(b, 'より道1', n); for (let i = 0; i < 6 && !c.flags[G.eri]; i++) await go(w, b, 'c18b_x_kuga'); assert.ok(c.flags[G.eri] || !ITEMS[C18C_ITEM.eri]); assert.ok(!condOk(MAPS[W.town].npcById.c18c_hatsuse_n.show, w.hasFlagFn(b.s))); assert.ok(condOk(MAPS.overworld.npcById.c18c_hatsuse_h.show, w.hasFlagFn(b.s)));
     for (const id of ['c8rd_last_host', 'fq_galley_v1', 'c17d_x_uki', 'c18c_t_hatsuse_h', 'c18c_t_mohei_e', 'c18c_t_namari_e']) { n = await go(w, b, id); assert.ok(steps(b, n).length, id); } print({ errand: 1 });
+  }
+  if (mode === 'gifts') {
+    // 見た目の 品: 箱（腰の 灯）・クガ（えり止め）・滑車番（耳飾り）から、1人 1つ。2回目は 出ない（屋根番の 外とうは c18c-play-run.mjs の yane）
+    const have = (b, id) => b.s.char.items.find((q) => q.id === id)?.n || 0, w = fixedWorld(18580), I = C18C_ITEM, l = [await person(w, 'ソラ', [...UPTO(C.act3), KB.pack, KB.lend, KB.l1, KB.l2, KB.l3, K.ya, K.y1, K.y2, K.y3, K.yend, K.h1, K.h2, K.h3, K.h4, K.h5]), await person(w, 'ママ')]; await joinParty(w, ...l); for (const q of l) answers(q, YES());
+    for (const id of [I.akari, I.eri, I.mado, I.gaitou]) assert.ok(ITEMS[id], id); const run = async (q, id) => { runScript(w, q.s, id); assert.ok(await quiet(w, l, 9000), id); };
+    await all(l, WB.kuga, 14, 17); for (let i = 0; i < 6; i++) for (const q of l) await run(q, 'c18b_x_kuga'); await all(l, W.town, TN.road.x, TN.road.y - 3); for (let i = 0; i < 2; i++) for (const q of l) await run(q, 'c18c_hikkoshi');
+    const box = MAPS[W.s2].chests.find((q) => q.item === I.akari); assert.ok(box, '腰の 灯の 箱'); const has = w.hasFlagFn(l[0].s), side = [[0, 1], [0, -1], [1, 0], [-1, 0]].find(([p, r]) => !isBlocked(MAPS[W.s2], box.x + p, box.y + r, has));
+    for (const q of l) { await place(q, W.s2, box.x + side[0], box.y + side[1], 'up', { bots: l.filter((e) => e !== q) }); for (let i = 0; i < 2; i++) { await examine(q, box.x, box.y, { bots: l.filter((e) => e !== q) }); assert.ok(await quiet(w, l, 9000)); } }
+    for (const q of l) assert.deepEqual([I.eri, I.mado, I.akari].map((id) => have(q, id)), [1, 1, 1], q.name); print({ gifts: 1 });
   }
   if (mode === 'side') {
     let t = 0, i = 0; const w = fixedWorld(18561), pass = /^c18c_(reel|t_ichi|t_hako|tsugi$)/;

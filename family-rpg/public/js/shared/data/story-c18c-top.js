@@ -16,7 +16,7 @@ const goo = (ms = 1500) => [gust, ['shake'], hush(ms)]; // ごう
 // ───── 9-1 はしご ─────
 const [LX, LY] = c(TN.setoUp), UPN = ['c18c_seto_up', 'c18c_seto_n'];
 const upScene = () => [
-  ['bgm', null], fadeOut, ['guestHide', false], toTime('night'), NIGHT, ['teleport', W.town, LX + 0.4, LY + 2.2, 'up'], ...hideN(UPN), set('_hi', LX - 0.4, LY + 0.3, 'down'), sp(LX - 1.2, LY + 2.4, 'up'), no(LX + 1.8, LY + 1.9, 'up'), ['look', TN.towa.x + 0.5, TN.towa.y - 1], fadeIn, ...goo(900), sfx('c18a_creak_all'), hush(1100), tap, hush(2000), ['look', LX, LY], hush(700), ...S(NO, 'ハルカは。'), ...S(SE, '……上で、ございます。'), ...S(NO, '通してくれ。'), ...S(SE, '上は、帆守りの場所です。'), ...goo(300), sfx('c18a_creak'), hush(5000),
+  ['bgm', null], fadeOut, ['guestHide', true], toTime('night'), NIGHT, ['teleport', W.town, LX + 0.4, LY + 2.2, 'up'], ...hideN(UPN), set('_hi', LX - 0.4, LY + 0.3, 'down'), sp(LX - 1.2, LY + 2.4, 'up'), no(LX + 1.8, LY + 1.9, 'up'), ['look', TN.towa.x + 0.5, TN.towa.y - 1], fadeIn, ...goo(900), sfx('c18a_creak_all'), hush(1100), tap, hush(2000), ['look', LX, LY], hush(700), ...S(NO, 'ハルカは。'), ...S(SE, '……上で、ございます。'), ...S(NO, '通してくれ。'), ...S(SE, '上は、帆守りの場所です。'), ...goo(300), sfx('c18a_creak'), hush(5000),
   mv('seto', LX - 1.6, LY + 0.5, 1, { keepDir: true }), hush(500), set('_reihi', LX - 1.6, LY + 0.5, 'right'), hush(3000), ...S(SE, '……お願いいたします。'), ...mark(K.up), hush(900),
   fadeOut, ...gone('seto', 'sp', 'no'), ...hideN(UPN, true), ['look'], NOW, ['bgm', 'resume'], fadeIn, obj(), ['if', (q, run) => run.everyone.includes(run.owner), [['choice', '', ['上る', '準備をしてから'], [climb(), []]]], []],
 ];
@@ -26,7 +26,7 @@ const climb = () => [sfx('c18a_creak'), fadeOut, ['teleport', W.s1, SL[0].arrive
 // ───── 9-2 白い 丘（字は、2人の 1行ずつだけ）・9-3 船の 名前 ─────
 const [HX, HY] = c(SL[0].arrive);
 const hillScene = () => [
-  ['bgm', M.sail], sp(HX - 1.3, HY - 0.2, 'up'), no(HX + 1.3, HY, 'up'), ['look', HX, HY - 3], hush(900), ...[7, 12, 17].flatMap((d) => [['look', HX + (d - 7) * 0.4, HY - d], hush(1100)]), hush(2600), ['look', HX, HY - 2], hush(700), ...S(SP, '……お布団みたい。'), ...S(NO, '穴のあいた、な。'), ['look', HX + 6, HY - 8], sfx('c18a_flap'), hush(500), gust, hush(900), sfx('c18a_call'), hush(1500), ...mark(K.hill), ...gone('sp', 'no'), ['look'], ['bgm', 'resume'],
+  ['guestHide', true], ['bgm', M.sail], sp(HX - 1.3, HY - 0.2, 'up'), no(HX + 1.3, HY, 'up'), ['look', HX, HY - 3], hush(900), ...[7, 12, 17].flatMap((d) => [['look', HX + (d - 7) * 0.4, HY - d], hush(1100)]), hush(2600), ['look', HX, HY - 2], hush(700), ...S(SP, '……お布団みたい。'), ...S(NO, '穴のあいた、な。'), ['look', HX + 6, HY - 8], sfx('c18a_flap'), hush(500), gust, hush(900), sfx('c18a_call'), hush(1500), ...mark(K.hill), ...gone('sp', 'no'), ['look'], ['bgm', 'resume'],
 ];
 const nameLine = (k, l) => (x) => (x.flag(k) ? [] : [...l, ['flag', k]]);
 
@@ -37,7 +37,7 @@ const tsugi = (x) => (x.flag(K.tsugi) ? shopT() : [...S(TG, 'しっ。……あ�
 const [BX, BY] = c(SL[2].bossStart), [GX, GY] = c(SL[2].boss), tomo = (i, x, y, o) => act(`hi${i}`, 'c18x_glow', x, y, 'down', { shadow: false, live: 'light', ...o });
 const LAMP = [[-3.4, 0.6], [-2.2, 0.4], [2.2, 0.4], [3.4, 0.6], [-2.8, 2], [-1.8, 1.9], [1.8, 1.9], [2.8, 2]]; // 羽の 模様（2つずつ 並んだ 灯）
 const HID = LAMP.map((_, i) => `hi${i}`), moth = (x, y, v = '') => act('ga', mon18b(C18C_BATTLE.hikui, `${v}@124`, 'c18x_ga'), x, y, 'down', { shadow: false });
-const s3 = (more) => [fadeOut, ['guestHide', false], ['teleport', W.s3, BX, BY + 0.6, 'up'], sp(BX - 1.6, BY + 0.9, 'up'), no(BX + 1.4, BY + 1.1, 'up'), ...more, fadeIn];
+const s3 = (more) => [fadeOut, ['guestHide', true], ['teleport', W.s3, BX, BY + 0.6, 'up'], sp(BX - 1.6, BY + 0.9, 'up'), no(BX + 1.4, BY + 1.1, 'up'), ...more, fadeIn];
 const mothComes = () => [
   ...s3([['bgm', null], ...LAMP.map(([a, b], i) => tomo(i, GX + a, GY + b)), ['look', GX, GY + 1.6]]), hush(2400), mv('hi3', GX + 3.9, GY - 0.1, 0.6), hush(900), ...S(SP, '……あの窓、歩いてる。'), ...LAMP.map(([a, b], i) => ['move', `hi${i}`, [[GX + a * 1.05, GY + b - 1.4]], { speed: 0.7, nowait: true, lift: 1 }]), sfx('c18a_flap'), hush(1600), moth(GX, GY - 0.4), sfx('c18a_flap'), hush(2600), ...gone(...HID), mv('ga', GX, GY + 0.3, 0.7, { keepDir: true }), sfx('c15b_rustle'), hush(1100), pic(), sfx('c18a_exhale'), hush(700), ...S(FK.ko, 'あれ。'), hush(700), ...S(NO, '灯を、食ってる。'), ['look', GX, GY + 2.4], hush(1500), ...S(NO, '……これが、いいらしい。'),
 ];
@@ -51,7 +51,7 @@ const mothEvent = (x) => { const f = x.flag; return !f(K.up) || f(C.moth) ? [] :
 
 // ───── 10 ほころび ─────
 const [AX, AY] = c(TT.haruka), [OX, OY] = c(TT.towa), [ZX, ZY] = c(TT.start), [QX, QY] = c(TT.tear), TOPN = ['c18c_haruka_p', 'c18c_towa_p'];
-const top = (more, dir = 'up') => [fadeOut, ['guestHide', false], ['teleport', W.top, ZX, ZY, dir], ...hideN(TOPN), sp(ZX - 1.8, ZY + 0.4, 'up'), no(ZX + 1.8, ZY + 0.5, 'up'), ...more, fadeIn];
+const top = (more, dir = 'up') => [fadeOut, ['guestHide', true], ['teleport', W.top, ZX, ZY, dir], ...hideN(TOPN), sp(ZX - 1.8, ZY + 0.4, 'up'), no(ZX + 1.8, ZY + 0.5, 'up'), ...more, fadeIn];
 const maw = (o) => act('ho', mon18b(C18C_BATTLE.hokorobi, '@124', 'c18x_sakeme'), QX, QY - 0.6, 'down', { shadow: false, ...o });
 const handsScene = () => [
   ...top([['bgm', null], hk('_crouch', AX, AY, 'up'), ['look', AX, AY + 1]]), sfx('c18a_flap'), hush(700), sfx('c18a_flap'), hush(2000), ...S(SP, 'ハルカ！'), ...S(HN, '来るな！'), gust, ['shake'], mv('hk', AX, AY - 0.3, 6, { keepDir: true, lift: 0.9 }), hush(500), mv('hk', AX, AY, 6, { keepDir: true, lift: 0 }), sfx('hit'), hush(900), ...S(HN, '……放したら、町に落ちる。'), ...S(NO, 'いつからだ。'), ...S(HN, '知らない。明るかった。'),
@@ -91,7 +91,7 @@ const lastScene = () => [
 
 export const topScripts18c = (on) => ({
   c18c_up_event: Object.assign(on((x) => (x.flag(K.kane) && !x.flag(K.up) ? upScene() : [])), { late: upScene }), c18c_hill_event: on((x) => (x.flag(K.up) && !x.flag(K.hill) ? hillScene() : [])),
-  c18c_n1: on(nameLine(K.n1, [...N('帆に、名前がある。\n「春風」。'), ...S(NO, '浜の、帆柱と同じ名だ。')])), c18c_n2: on(nameLine(K.n2, N('「大漁」。'))), c18c_n3: on(nameLine(K.n3, [...N('「二代目大漁」。'), ...S(SP, '帆は、こっちに来てたんだね。')])), c18c_n4: on(nameLine(K.n4, N('どの帆にも、名前がある。\n一枚の空に、ぬってある。'))),
+  c18c_n1: on(nameLine(K.n1, [...N('帆に、名前がある。\n「春風」。'), ...S(NO, '浜の、帆柱と同じ名だ。')])), c18c_n2: on(nameLine(K.n2, N('「大漁」。'))), c18c_n3: on(nameLine(K.n3, [...N('「二代目大漁」。'), pic('cut_c_oka'), hush(6200), pic(), hush(700), ...S(SP, '帆は、こっちに来てたんだね。')])), c18c_n4: on(nameLine(K.n4, N('どの帆にも、名前がある。\n一枚の空に、ぬってある。'))),
   c18c_tsugi: on(tsugi), c18c_moth_event: Object.assign(on(mothEvent), { late: () => [...mothComes(), ...mothEnd()] }), c18c_tear_event: Object.assign(on(tearEvent), { late: () => [...handsScene(), ...endScene()] }),
 });
 export const TOP18C_STORY = ['c18c_up_event', 'c18c_hill_event', 'c18c_moth_event', 'c18c_tear_event'];
