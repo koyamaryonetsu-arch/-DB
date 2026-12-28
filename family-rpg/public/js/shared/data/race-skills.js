@@ -8,7 +8,7 @@ export const RACE_FORMS = {
   sweep: { t: 'なぎ払い', line: '自分のまわりの相手を、まとめてはじく' },
   shot: { t: '飛び道具', line: '前の相手をねらって、まっすぐ飛ばす' },
   storm: { t: '広範囲', line: '前を走る全員の足もとに降りそそぐ' },
-  drop: { t: '落下', line: '先頭の相手に、大きな一撃を落とす' },
+  drop: { t: '落下', line: '先頭とすぐ前の相手に、大きな一撃を落とす' },
   stop: { t: '足止め', line: '前の2人をおそくする。先頭なら後ろへわな' },
   heal: { t: '立て直し', line: 'すぐ立ち直り、離されているほど長く加速' },
   guard: { t: '守り', line: '5秒間、妨害を受けない。はね返すと加速' },
@@ -16,7 +16,7 @@ export const RACE_FORMS = {
 };
 export const BOLT_V = 34, HOLD_S = 2.4, WARD_S = 20; // WARD_S … 伝説・幻の 技の 守り（1回 防ぐと 消える。使わなくても この 秒で 消える）
 // 使った 時の 物（T … 段の 効き目 data/job-tier.js の tierFx(職業)。一回り 大きく・足止めは 長く）。m … { i 番, n 何回目, form, t 今（サーバーの 時こく）, s, x, v, foes … 前の 相手 [[番, s, x]…]（近い じゅん。先頭なら 空） }
-export function entsOf(m, w, hue = 'gold', T = null) { const l = plain(m, w, hue), z = T?.up || 1; return z > 1 ? l.map((e) => ({ ...e, z, rx: e.rx * z, rs: e.rs * z, ...(e.kind === 'slow' ? { hold: HOLD_S * z } : null) })) : l; }
+export function entsOf(m, w, hue = 'gold', T = null) { const l = plain(m, w, hue), z = T?.race || 1; return z > 1 ? l.map((e) => ({ ...e, z, rx: e.rx * z, rs: e.rs * z, ...(e.kind === 'slow' ? { hold: HOLD_S * z } : null) })) : l; }
 function plain({ i, n, form, t, s, x, v, foes = [] }, w, hue) {
   const mk = (j, o) => ({ id: `${i}_${n}_${j}`, by: i, f: form, hue, t, x, v, rx: 1.7, rs: 2.6, kind: 'spin', ...o }), near = foes[0], top = foes[foes.length - 1];
   switch (form) {
@@ -24,7 +24,7 @@ function plain({ i, n, form, t, s, x, v, foes = [] }, w, hue) {
     case 'combo': return [0, 1, 2].map((j) => mk(j, { k: 'slash', t0: t + j * 420, t1: t + j * 420 + 260, s: s + 6, rx: 2.6, rs: 5 }));
     case 'sweep': return [mk(0, { k: 'ring', t0: t + 120, t1: t + 620, s, rx: w * 2 + 3, rs: 13 })];
     case 'storm': return foes.slice(0, 5).concat(foes.length ? [] : [[-1, s + 40, 0]]).flatMap((q, j) => [0, 1].map((o) => mk(j * 2 + o, { k: 'sky', t0: t + 1100 + j * 90, t1: t + 1350 + j * 90, s: q[1] + (o ? 6 : 0), x: o ? -Math.sign(q[2] || 1) * w * 0.55 : q[2], rx: 2.3, rs: 3.4 })));
-    case 'drop': return [mk(0, { k: 'sky', big: 1, t0: t + 1300, t1: t + 1650, s: top ? top[1] : s + 45, x: top ? top[2] : 0, rx: 3.8, rs: 5.5 })];
+    case 'drop': return (top ? (near === top ? [top] : [top, near]) : [[-1, s + 45, 0]]).map((q, j) => mk(j, { k: 'sky', big: 1, t0: t + 1300 + j * 150, t1: t + 1650 + j * 150, s: q[1], x: q[2], rx: 3.8, rs: 5.5 }));
     case 'stop': return foes.length ? foes.slice(0, 2).map((q, j) => mk(j, { k: 'hold', t0: t + 500, t1: t + 900, to: q[0], s: q[1], x: q[2], kind: 'slow' })) : [0, 1, 2].map((j) => mk(j, { k: 'trap', t0: t + 200, t1: t + 14000, s: s - 6 - j * 8, x: Math.max(-w + 1, Math.min(w - 1, x + [0, -3.6, 3.6][j])), v: 0, rs: 2 }));
     default: return [];
   }
@@ -42,9 +42,9 @@ export function entHits(e, t, i, r) {
   const p = entAt(e, t); return Math.abs(p.s - r.s) < e.rs && Math.abs(p.x - r.x) < e.rx;
 }
 // 使った 人 自身に かかる 物。gap … 1つ 前の 人までの 間（m）
-//   T … 段の 効き目: 長さが up 倍・加速が again 秒 のびる・ward … 次の 妨害を 1回 防ぐ
+//   T … 段の 効き目: 長さが race 倍・加速が again 秒 のびる・ward … 次の 妨害を 1回 防ぐ
 export function selfSkill(r, form, gap = 0, T = null) {
-  const z = T?.up || 1; r.gauge = 0; if (T?.ward) r.ward = WARD_S;
+  const z = T?.race || 1; r.gauge = 0; if (T?.ward) r.ward = WARD_S;
   const up = (s) => { r.boost = Math.max(r.boost, s * z + (T?.again || 0)); };
-  if (form === 'rush') { up(1.7); r.ram = 1.7 * z; } else if (form === 'combo') up(1.3); else if (form === 'heal') { r.spin = r.slow = 0; r.safe = Math.max(r.safe, 2.5); up(1.4 + Math.min(1.1, gap / 110)); } else if (form === 'guard') { r.guard = 5 * z; up(0.5); } else if (form === 'cheer') { r.cheer = 8 * z; up(0.8); } else up(form === 'drop' ? 0.75 : 0.45);
+  if (form === 'rush') { up(2.1); r.ram = 2.1 * z; } else if (form === 'combo') up(1.3); else if (form === 'heal') { r.spin = r.slow = 0; r.safe = Math.max(r.safe, 2.5); up(1.4 + Math.min(1.1, gap / 110)); } else if (form === 'guard') { r.guard = 5 * z; up(0.5); } else if (form === 'cheer') { r.cheer = 8 * z; up(0.8); } else up(form === 'drop' ? 0.75 : 0.45);
 }

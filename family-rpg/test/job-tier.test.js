@@ -13,7 +13,7 @@ import { playRace } from './race-play.js';
 
 const pick = (form, t) => Object.keys(JOB_SIGNS).find((j) => jobSign(j).form === form && tierOf(j) === t); // その 形・その 段の 本物の 職業
 test('表: 上の 段ほど 多く、下の 段の 物は 全部 持つ。基本職・知らない 職業は そのまま', () => {
-  assert.deepEqual(TIER_FX[0], { up: 1, pow: 1, keep: 0, again: 0, heart: 0, ward: 0, glow: 0 }); assert.equal(TIER_FX.length, 5);
+  assert.deepEqual(TIER_FX[0], { up: 1, pow: 1, race: 1, keep: 0, again: 0, heart: 0, ward: 0, glow: 0 }); assert.equal(TIER_FX.length, 5);
   for (let t = 1; t < 5; t++) for (const k of Object.keys(TIER_FX[0])) assert.ok(TIER_FX[t][k] >= TIER_FX[t - 1][k], `${t} ${k}`);
   for (const j of Object.keys(JOBS)) assert.equal(tierOf(j), JOBS[j].tier || 0, j); for (const j of ['', undefined, null, 'nai', '__proto__', 'constructor']) assert.equal(tierFx(j), TIER_FX[0]);
   for (const g of Object.keys(TIER_LINES)) { assert.equal(TIER_LINES[g].length, 3); assert.deepEqual([0, 1, 2, 3].map((t) => tierLines(g, Object.keys(JOBS).find((j) => tierOf(j) === t)).length), [0, 1, 2, 3]); } assert.deepEqual(tierLines('chase', 'maou'), []);
@@ -70,9 +70,9 @@ test('レース: 基本職は 前と 同じ・上の 段は 一回り 大きく 
   for (const form of Object.keys(RACE_FORMS)) {
     const m = { i: 0, n: 1, form, t: 1000, s: 100, x: 0, v: 40, foes: [[1, 120, 2], [2, 150, -3]] }, a = entsOf(m, 7), b = entsOf(m, 7, 'gold', TIER_FX[0]), c = entsOf(m, 7, 'gold', TIER_FX[1]);
     assert.deepEqual(a, b); assert.equal(a.length, c.length);
-    c.forEach((e, i) => { assert.ok(Math.abs(e.rx / a[i].rx - 1.15) < 1e-9 && Math.abs(e.rs / a[i].rs - 1.15) < 1e-9 && e.t0 === a[i].t0 && e.t1 === a[i].t1); if (e.kind === 'slow') assert.ok(e.hold > HOLD_S && e.hold < HOLD_S * 1.3); const p = entAt(e, e.t0); assert.ok(!entHits(e, e.t0, 0, { s: p.s, x: p.x, y: 0 })); });
+    c.forEach((e, i) => { assert.ok(Math.abs(e.rx / a[i].rx - TIER_FX[1].race) < 1e-9 && Math.abs(e.rs / a[i].rs - TIER_FX[1].race) < 1e-9 && e.t0 === a[i].t0 && e.t1 === a[i].t1); if (e.kind === 'slow') assert.ok(e.hold > HOLD_S && e.hold < HOLD_S * 1.4); const p = entAt(e, e.t0); assert.ok(!entHits(e, e.t0, 0, { s: p.s, x: p.x, y: 0 })); });
     const go = (T) => { const r = newRacer({ st: { v: 3, a: 3, t: 3, w: 3 } }); r.gauge = 1; selfSkill(r, form, 0, T); assert.equal(r.gauge, 0); return r; }, l = [undefined, ...TIER_FX].map(go);
-    for (const k of ['boost', 'ram', 'guard', 'cheer', 'ward']) { assert.equal(l[0][k], l[1][k], `${form} ${k}`); for (let t = 2; t < 6; t++) assert.ok(l[t][k] >= l[t - 1][k], `${form} ${k} 段${t - 1}`); } assert.ok(l[3].boost > l[2].boost, `${form} 超級の 加速`); assert.ok(l[4].ward > 0 && !l[3].ward);
+    for (const k of ['boost', 'ram', 'guard', 'cheer', 'ward']) { assert.equal(l[0][k], l[1][k], `${form} ${k}`); for (let t = 2; t < 6; t++) assert.ok(l[t][k] >= l[t - 1][k], `${form} ${k} 段${t - 1}`); } assert.ok(l[2].boost > l[1].boost && l[3].boost > l[2].boost, `${form} 加速`); assert.ok(l[4].ward > 0 && !l[3].ward);
   }
 });
 test('レース: 守りは 妨害を 1回だけ 防ぐ。岩には 効かない・時間で 消える', () => {
