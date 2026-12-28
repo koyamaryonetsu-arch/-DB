@@ -71,7 +71,7 @@ export class StoryView {
   }
   show() {
     if (!document.getElementById('sy-css')) document.head.append(el('style', { id: 'sy-css', text: CSS }));
-    const w = (this.w = { keys: {} }); Object.assign(w, this.m.frameOf(w, 'sy', '名探偵', 'sy-back', () => w.body, () => w.go || w.body.querySelector('button') || w.x));
+    const w = (this.w = { keys: {} }); Object.assign(w, this.m.frameOf(w, 'sy', '名探偵', 'sy-back', () => w.body, () => w.first?.() || w.go || w.body.querySelector('button') || w.x));
     w.head = el('div', { class: 'sy-head' }); w.stage = el('div', { class: 'sy-stage' }); w.body = el('div', { class: 'sy-body' }); w.bar = el('div', { class: 'sy-bar' }); w.more = el('div', { class: 'sy-more', text: '▼ 続きがある' }); w.pan = el('div', { class: 'sy-pan' }, w.body, w.bar, w.more); w.newsBox = el('div', { class: 'sy-news', 'aria-live': 'polite' });
     w.root.append(w.head, w.stage, w.pan, w.newsBox); w.body.addEventListener('scroll', () => this.seeMore(), { passive: true });
     if (globalThis.ResizeObserver) { const ro = new ResizeObserver(() => { if (!w.root.isConnected) ro.disconnect(); else this.size(); }); ro.observe(w.stage); ro.observe(w.body); }
@@ -100,9 +100,10 @@ export class StoryView {
     if (fresh) { this.kind = p.key; w.at = now; w.guard = p.guard ?? GUARD; } w.goAt = 0; if (p.slow) { if (fresh) this.slowT = now + SLOW; w.goAt = this.slowT; }
     w.root.className = `win sy ${p.cls || ''}`; this.m.hand();
     w.head.replaceChildren(...list(p.head).filter(Boolean)); w.body.replaceChildren(...list(p.body).filter(Boolean));
+    const find = (k) => [...w.root.querySelectorAll('[data-k]')].find((b) => b.dataset.k === k && !b.disabled);
     // 右下の ボタン
-    const mk = (kind) => { const d = p.bar?.[kind]; if (!d) return null; const [t, fn, o = {}] = d, b = el('button', { class: `sy-b ${kind === 'go' && !o.plain ? 'gold' : ''} ${o.dot ? 'dot' : ''} ${o.lit ? 'lit' : ''}`, 'data-k': `bar:${kind}`, text: t, onclick: (e) => { e.stopPropagation(); if (kind !== 'back' && !o.mute) this.sfx('confirm'); fn(); } }); b.disabled = !!o.off; return this.m.put(kind, b); };
-    const [note, go, tell, back] = ['note', 'go', 'tell', 'back'].map(mk); w.go = go && !go.disabled ? go : null; w.x = back; w.leave = p.bar?.back ? p.bar.back[1] : null;
+    const mk = (kind) => { const d = p.bar?.[kind]; if (!d) return null; const [t, fn, o = {}] = d, b = el('button', { class: `sy-b ${kind === 'go' && !o.plain ? 'gold' : ''} ${o.dot ? 'dot' : ''} ${o.lit ? 'lit' : ''} ${o.dim ? 'dim' : ''}`, 'data-k': `bar:${kind}`, text: t, onclick: (e) => { e.stopPropagation(); if (kind !== 'back' && !o.mute) this.sfx('confirm'); fn(); } }); b.disabled = !!o.off; return this.m.put(kind, b); };
+    const [note, go, tell, back] = ['note', 'go', 'tell', 'back'].map(mk); w.go = go && !go.disabled && !p.first ? go : null; w.x = back; w.first = p.first ? () => find(p.first()) || w.stage.querySelector('.sy-spot') : null; if (p.first && go && !this.game.input.pad?.on && this.game.input.touch) delete go.dataset.p; w.leave = p.bar?.back ? p.bar.back[1] : null;
     w.bar.className = `sy-bar ${tell || back ? (note || go ? '' : 'sy-2') : 'sy-1'}`; w.bar.replaceChildren(...[note, go, tell, back].filter(Boolean));
     w.keys = { ...(tell ? { y: () => tell.click(), chat: () => tell.click() } : {}), map: () => this.board(), quick: () => this.board(), ...(go ? { r: () => { if (!go.disabled) { this.sfx('cursor'); w.nav.focusEl(go); } } } : {}) };
     // 絵（同じ 物なら かき直さない）
@@ -110,8 +111,8 @@ export class StoryView {
     this.lay = st?.layer || null; this.layer();
     w.root.querySelector('.sy-veil')?.remove(); if (p.veil) { w.root.append(p.veil.el); w.go = p.veil.go || null; w.x = p.veil.back || null; w.leave = p.veil.back ? () => p.veil.back.click() : null; w.keys = {}; if (p.veil.go && !this.veiled) { w.at = now; w.guard = 700; } if (p.veil.go) w.nav.focusEl(p.veil.go); } this.veiled = !!p.veil;
     w.body.scrollTop = fresh ? 0 : top; this.seeMore();
-    const find = (k) => [...w.root.querySelectorAll('[data-k]')].find((b) => b.dataset.k === k && !b.disabled);
-    if (was && !fresh && !p.veil) { const e = find(was); if (e) w.nav.focusEl(e); } else if (p.focus && fresh && this.game.input.pad?.on) { const e = find(p.focus); if (e) w.nav.focusEl(e); }
+    if (p.goto && this.gone !== p.goto) { const e = w.body.querySelector(p.goto); if (e) { this.gone = p.goto; requestAnimationFrame(() => w.body.scrollTo({ top: e.offsetTop - w.body.offsetTop - 2, behavior: 'smooth' })); } } else if (!p.goto) this.gone = '';
+    if (was && !fresh && !p.veil) { const e = find(was); if (e) w.nav.focusEl(e); } else if ((p.focus || p.first) && fresh && !p.veil && (this.game.input.pad?.on || (p.first && !this.game.input.touch))) { const e = p.first ? w.first() : find(p.focus); if (e) w.nav.focusEl(e); }
   }
   // 絵の 上に 重ねる 物（押せる 印・札・大きな 字）。絵の 大きさが かわったら 並べ直す
   layer() {
@@ -141,10 +142,13 @@ export class StoryView {
   faceEl(id, mood = 'norm', s = 64) { const c = this.small(`f:${id}:${mood}:${s}`, s, s, (x, w, h) => person(x, id, mood, w, h, { z: 1.3, dy: s * 0.1 })); c.style.width = c.style.height = `${s}px`; return c; }
   clue(c, x, w, h, st = 0) { if (c.by && !c.art) person(x, c.by, 'norm', w, h, { z: 1.12, dy: h * 0.06 }); else PIC.drawClue(x, c.art || c.id, w, h, st); }
   thumb(c) { return this.small(`c:${c.id}`, 96, 64, (x, w, h) => this.clue(c, x, w, h, 0)); }
-  card(c, sel, fn, cls = '') { return el('button', { class: `sy-card ${sel ? 'sel' : ''} ${cls} ${this.lit(c) ? 'lit' : ''}`, 'data-k': `c:${c.id}`, onclick: (e) => { e.stopPropagation(); if (this.twice(sel)) return; this.sfx('cursor'); fn(c); this.paint(); } }, this.thumb(c), el('b', { text: c.t }), c.need ? el('i', { class: 'sy-dot' }) : null); }
-  lit(c) { const g = this.s.glow || {}; return g.card === c.id || (!!g.need && !!c.need); }
+  card(c, sel, fn, cls = '') { return el('button', { class: `sy-card ${sel ? 'sel' : ''} ${cls} ${this.lit(c) ? 'lit' : ''}`, 'data-k': `c:${c.id}`, onclick: (e) => { e.stopPropagation(); if (this.twice(sel)) return; this.sfx('cursor'); fn(c); this.paint(); } }, this.thumb(c), el('b', { text: c.t }), c.need ? el('i', { class: 'sy-dot' }) : this.isNew(c) ? el('i', { class: 'sy-new', text: '新' }) : null, cls.includes('used') ? el('i', { class: 'sy-new was', text: '見せた' }) : null); }
+  isNew(c) { return !!c.new && !this.looked.has(c.id); }
+  lit(c) { const g = this.s.glow || {}; return g.card === c.id || g.need === c.id; }
   showCard(c) { return el('div', { class: 'sy-card sy-show' }, this.thumb(c), el('div', {}, el('b', { text: c.t }), el('span', { text: c.chat || c.pages?.[0] || '' }))); }
-  cards() { return [...this.s.cards].reverse(); }
+  // 並びは「物」→「話」、どちらも 新しい 順
+  cards() { const l = [...this.s.cards].reverse(); return [...l.filter((c) => !c.by), ...l.filter((c) => c.by)]; }
+  grid(mk) { const l = this.cards(), a = l.filter((c) => !c.by), b = l.filter((c) => c.by), h = (t, q) => (q.length ? el('div', { class: 'sy-kind', text: `${t}　${q.length}` }) : null); return el('div', { class: 'sy-cards' }, b.length ? h('物', a) : null, a.map(mk), h('話', b), b.map(mk)); }
   look(c) { this.ev = { e: 'card', card: c, again: 1, i: 0, st: c.need ? list(c.act).length : 0, at: performance.now(), mode: c.need ? 'ask' : 'read' }; }
   line(st, def) { return Array.isArray(st) ? { who: st[0], t: st[1], face: st[2] } : { who: def ?? null, t: st }; }
   tellBtn(c) { return ['みんなに話す', () => { if (c) this.send('chat', { card: c.id }); else this.m.openTell(); }]; }

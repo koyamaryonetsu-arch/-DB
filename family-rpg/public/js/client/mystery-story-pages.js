@@ -22,11 +22,13 @@ export const PAGES = {
       ...spots.map((o) => mark(o, done(o) ? 'done' : 'new', g.spot === o.id && (!g.room || g.room === r.id), () => { if (o.parts) { this.sfx('confirm'); this.open({ k: 'part', spot: o.id }); } else this.send('look', { spot: o.id }); }, w, h)),
       ...(s.people || []).map((o) => mark(o, 'talk', g.who === o.id, () => { this.sfx('confirm'); this.msg = null; this.open({ k: 'talk', who: o.id }); }, w, h)), el('div', { class: 'sy-here', text: r.name })];
     const rooms = el('div', { class: 'sy-rooms' }, s.rooms.map((x) => this.btn(`r:${x.id}`, x.name, () => { if (x.id === r.id) return; this.sfx('door'); this.send('go', { room: x.id }); }, `${x.id === r.id ? 'sel' : ''} ${g.room === x.id && x.id !== r.id ? 'lit' : ''}`, el('small', { class: x.left ? '' : 'z', text: `${x.left ? `あと${x.left}` : '✓'}${x.who?.length ? `　${x.who.length > 1 ? `${x.who.length}人` : x.who[0]}` : ''}` })))); rooms.style.setProperty('--n', s.rooms.length === 4 ? 4 : 3);
+    // A で しらべる はじめの 印: 光って いる 物 → まだの 物 → まだ 話の ある 人
+    const first = () => `st:${(spots.find((o) => o.id === g.spot) || men.find((id) => id === g.who) && { id: g.who } || spots.find((o) => o.id === this.at) || spots.find((o) => !done(o)) || (s.people || []).find((o) => o.left) || spots[0])?.id}`;
     return {
-      key: `room:${r.id}`, cls: 'room', head: [el('div', {}, el('span', { class: 'sy-sub', text: `第${s.ch}章　` }), el('span', { class: 'sy-t', text: s.chn || '' })), this.boxes(innerWidth < 350 ? 3 : 4)],
+      key: `room:${r.id}`, cls: 'room', first, head: [el('div', {}, el('span', { class: 'sy-sub', text: `第${s.ch}章　` }), el('span', { class: 'sy-t', text: s.chn || '' })), this.boxes(innerWidth < 350 ? 3 : 4)],
       stage: { key: `room:${r.id}:${Object.keys(seen)}:${men}`, draw: (x, w, h, ms) => PIC.drawRoom(x, r.id, w, h, { seen, people: men, ms }), layer },
       body: [el('div', { class: 'sy-msg sy-in' }, el('div', {}, ...(m ? [el('i', { text: m.hint ? 'ヒント　' : m.name ? `${m.name}　` : '' }), m.t] : g.need || left ? ['「何が言える？」が、残っている手掛かりがある。'] : ready ? [el('i', { text: '手掛かりが、そろった！　' }), s.ch === 3 ? 'ベルを鳴らして、皆を集めよう。' : '皆の考えを合わせよう。'] : [s.goal || GOAL[s.ch] || '']))), rooms],
-      bar: { note: [`手掛かり　${s.cards.length}`, () => this.open({ k: 'cards' }), { dot: !!left || s.cards.some((c) => c.new && !this.looked.has(c.id)), lit: !!g.need }], go: n ? [n.t, () => this.send('next'), { plain: !ready, lit: !!g.next, off: !!s.ask }] : null, tell: this.tellBtn(), back: ['事件ボード', () => { this.sfx('confirm'); this.open({ k: 'board' }); }, { dot: s.flash?.some((f) => f.ready && !f.done), lit: !!g.flash }] },
+      bar: { note: [`手掛かり　${s.cards.length}`, () => this.open({ k: 'cards' }), { dot: !!left || s.cards.some((c) => c.new && !this.looked.has(c.id)), lit: !!g.need }], go: n ? [n.t, () => this.send('next'), { plain: !ready, dim: !ready, lit: !!g.next, off: !!s.ask }] : null, tell: this.tellBtn(), back: ['事件ボード', () => { this.sfx('confirm'); this.open({ k: 'board' }); }, { dot: s.flash?.some((f) => f.ready && !f.done), lit: !!g.flash }] },
     };
   },
   // 絵の 上の 押せる 印
@@ -85,7 +87,7 @@ export const PAGES = {
   },
   pg_cards() {
     const l = this.cards(); return {
-      key: 'cards', cls: 'full', head: this.row('手掛かり', `${l.length}枚　自分だけに見える`, 'sy-top'), body: l.length ? el('div', { class: 'sy-cards' }, l.map((c) => this.card(c, false, () => this.look(c)))) : el('div', { class: 'sy-txt', text: 'まだ、何も見つけていない。部屋の物を調べると、ここに入る。' }),
+      key: 'cards', cls: 'full', head: this.row('手掛かり', `${l.length}枚　自分だけに見える`, 'sy-top'), body: l.length ? this.grid((c) => this.card(c, false, () => this.look(c))) : el('div', { class: 'sy-txt', text: 'まだ、何も見つけていない。部屋の物を調べると、ここに入る。' }),
       bar: { tell: this.tellBtn(), back: ['戻る', () => this.back()] },
     };
   },
@@ -103,7 +105,7 @@ export const PAGES = {
     const s = this.s, l = this.cards(), c = l.find((x) => x.id === this.sel), said = s.papers?.[g.who]?.said || [], m = this.msg;
     return {
       key: `pick:${g.who}`, cls: 'full', head: el('div', { class: 'sy-row sy-top' }, this.faceEl(g.who, 'norm', 44), el('div', { class: 'sy-t', style: { flex: '1' }, text: `${this.who(g.who)}に、どれを見せる？` })),
-      body: [m ? el('div', { class: 'sy-no sy-in', text: m.t }) : said.length ? el('div', { class: 'sy-quo sy-sub' }, said.slice(-3).map((t) => el('div', { text: `「${t}」` }))) : null, el('div', { class: 'sy-cards' }, l.map((x) => this.card(x, x === c, () => { this.sel = x.id; this.msg = null; }, x.shown?.includes(g.who) ? 'used' : '')))],
+      body: [m ? el('div', { class: 'sy-no sy-in', text: m.t }) : said.length ? el('div', { class: 'sy-quo sy-sub' }, said.slice(-3).map((t) => el('div', { text: `「${t}」` }))) : null, this.grid((x) => this.card(x, x === c, () => { this.sel = x.id; this.msg = null; }, x.shown?.includes(g.who) ? 'used' : ''))],
       bar: { go: ['これを見せる', () => { this.send('show', { who: g.who, card: c.id }); if (!c.hold) { this.pg.pop(); this.sel = null; } this.paint(); }, { off: !c }], tell: this.tellBtn(), back: ['戻る', () => { this.msg = null; this.back(); }] },
     };
   },
@@ -132,21 +134,21 @@ export const PAGES = {
   pg_board() {
     const s = this.s, b = s.board, ok = b.qs.filter((q) => q.a && !q.tmp).length, f = (s.flash || []).filter((x) => x.ready && !x.done), g = s.glow || {}, W = wide(), qs = el('div', { class: 'sy-qs' }, b.qs.map((q) => this.box(q))); qs.style.setProperty('--n', '3');
     const tm = el('div', { class: 'sy-tm' }, el('div'), b.cols.map((t) => el('div', { class: 'h', text: t })), b.rows.flatMap((r) => [el('div', { class: 'n', text: this.who(r.who) }), ...r.cells.map((c) => el('div', { class: c?.t ? c.k || 'say' : 'em', text: c?.t || '？' }))]));
-    const leg = (k, t) => el('span', {}, el('i', { class: k }), t), acts = el('div', { class: 'sy-ops two' }, this.btn('rep', '昨日の夜を見る', () => { this.sfx('confirm'); if ((s.rep || []).length > 1) this.open({ k: 'rep' }); else this.send('again', { id: s.rep?.[0]?.id || 'intro' }); }), this.btn('hint', 'ヒントを聞く', () => { this.send('hint'); this.pg = [{ k: 'room' }]; this.paint(); }));
+    const LOW = W && innerHeight < 521, leg = (k, t) => el('span', {}, el('i', { class: k }), t), legs = el('div', { class: 'sy-leg' }, leg('a', '確かめた'), leg('b', '本人の話だけ'), leg('c', 'うそ')), acts = el('div', { class: 'sy-ops two' }, this.btn('rep', '昨日の夜を見る', () => { this.sfx('confirm'); if ((s.rep || []).length > 1) this.open({ k: 'rep' }); else this.send('again', { id: s.rep?.[0]?.id || 'intro' }); }), this.btn('hint', 'ヒントを聞く', () => { this.send('hint'); this.pg = [{ k: 'room' }]; this.paint(); }));
     return {
-      key: 'board', cls: 'full', head: el('div', { class: 'sy-row sy-top' }, el('div', {}, el('span', { class: 'sy-t', text: '事件ボード' }), el('span', { class: 'sy-sub', text: `　${innerWidth < 350 ? '' : '分かった事 '}${ok}／${b.qs.length}` })), this.btn('quit', '広間へ帰る', () => this.m.quit())),
-      body: el('div', { class: 'sy-bd' }, el('div', {}, W ? null : qs, this.rel(b)), el('div', {}, W ? qs : null, tm, el('div', { class: 'sy-leg' }, leg('a', '確かめた'), leg('b', '本人の話だけ'), leg('c', 'うそ')), acts)),
+      key: 'board', cls: 'full', head: el('div', { class: 'sy-row sy-top' }, el('div', {}, el('span', { class: 'sy-t', text: '事件ボード' }), el('span', { class: 'sy-sub', text: `　${innerWidth < 350 ? '' : '分かった事 '}${ok}／${b.qs.length}` })), LOW ? legs : null, this.btn('quit', '広間へ帰る', () => this.m.quit())),
+      body: el('div', { class: 'sy-bd' }, el('div', {}, W ? null : qs, this.rel(b, LOW), LOW ? acts : null), el('div', {}, W ? qs : null, tm, LOW ? null : legs, LOW ? null : acts)),
       bar: { note: [`手掛かり　${s.cards.length}`, () => this.open({ k: 'cards' }), { dot: s.cards.some((c) => c.need || (c.new && !this.looked.has(c.id))) }], go: ['ひらめき', () => { this.pick = null; this.open({ k: 'flash' }); }, { plain: !f.length, dot: !!f.length, lit: !!g.flash }], tell: this.tellBtn(), back: ['戻る', () => this.back()] },
     };
   },
   // 人の 間がら: まん中が 主人、四すみに 4人。顔を 押すと その 人の 紙
-  rel(b) {
-    const box = el('div', { class: 'sy-rel' }), T = b.ties.slice(0, 4), C = this.s.victim || 'c1_v', P = [[0, 0], [1, 0], [0, 1], [1, 1]], S = innerWidth < 350, F = S ? 46 : 56, X = S ? 38 : 48, col = { good: '#6fd6a0', bad: '#ff8a90', none: '#8fa0e8' };
-    fill(box, (x, w, h) => { x.lineWidth = 3.2; T.forEach((t, i) => { const [a, d] = P[i]; x.strokeStyle = t.lie ? col.bad : col[t.tone] || col.none; x.beginPath(); x.moveTo(w / 2, h / 2 - 10); x.lineTo(a ? w - X : X, d ? h - 62 : 32); x.stroke(); }); });
-    const pn = (id, s, bd, lie, tone) => { const c = this.faceEl(id, lie ? 'worry' : 'norm', s), e = el('button', { class: 'sy-pn', 'data-k': `p:${id}`, onclick: (v) => { v.stopPropagation(); this.sfx('confirm'); this.open({ k: 'paper', who: id }); } }, c, this.who(id), el('small', { text: this.s.who?.[id]?.job || '' }), lie ? el('span', { class: 'sy-ng', text: 'うそ' }) : null); void tone; c.style.borderColor = bd; if (lie) e.lastChild.style.top = `${s - 17}px`; return e; };
+  rel(b, low = false) {
+    const box = el('div', { class: 'sy-rel' }), T = b.ties.slice(0, 4), C = this.s.victim || 'c1_v', P = [[0, 0], [1, 0], [0, 1], [1, 1]], S = low || innerWidth < 350, F = S ? 46 : 56, X = low ? '25%' : `${S ? 38 : 48}px`, col = { good: '#6fd6a0', bad: '#ff8a90', none: '#8fa0e8' };
+    fill(box, (x, w, h) => { x.lineWidth = 3.2; T.forEach((t, i) => { const [a, d] = P[i]; x.strokeStyle = t.lie ? col.bad : col[t.tone] || col.none; x.beginPath(); x.moveTo(w / 2, h / 2 - 10); const q = low ? w / 4 : S ? 38 : 48; x.lineTo(a ? w - q : q, d ? h - 62 : 32); x.stroke(); }); });
+    const pn = (id, s, bd, lie, t) => { const c = this.faceEl(id, lie ? 'worry' : 'norm', s), e = el('button', { class: 'sy-pn', 'data-k': `p:${id}`, onclick: (v) => { v.stopPropagation(); this.sfx('confirm'); this.open({ k: 'paper', who: id }); } }, c, this.who(id), low && t?.t ? el('small', { class: t.lie ? 'bad' : t.tone || '', text: t.t }) : low ? null : el('small', { text: this.s.who?.[id]?.job || '' }), lie ? el('span', { class: 'sy-ng', text: 'うそ' }) : null); c.style.borderColor = bd; if (lie) e.lastChild.style.top = `${s - 17}px`; return e; };
     const put = (e, x, y) => { e.style.left = x; e.style.top = y; box.append(e); };
-    put(pn(C, S ? 60 : 72, '#ffd66b'), '50%', '50%');
-    T.forEach((t, i) => { const [a, d] = P[i]; put(pn(t.who, F, t.lie ? '#ff7a80' : col[t.tone] || '#ecebf3', t.lie, t.tone), a ? `calc(100% - ${X}px)` : `${X}px`, d ? 'calc(100% - 46px)' : '48px'); if (t.t) put(el('div', { class: `sy-rl ${t.t.length < 6 ? 's' : ''} ${t.lie ? 'bad' : t.tone || ''}`, text: t.t, style: { maxWidth: `${{ 6: 3.6, 7: 4.6 }[t.t.length] || 5.6}em` } }), a ? 'calc(75% - 18px)' : 'calc(25% + 18px)', d ? 'calc(100% - 52px)' : '30px'); });
+    put(pn(C, low ? 42 : S ? 60 : 72, '#ffd66b'), '50%', '50%');
+    T.forEach((t, i) => { const [a, d] = P[i]; put(pn(t.who, F, t.lie ? '#ff7a80' : col[t.tone] || '#ecebf3', t.lie, t), a ? `calc(100% - ${X})` : X, d ? `calc(100% - ${S ? 40 : 46}px)` : S ? '40px' : '48px'); if (t.t && !low) put(el('div', { class: `sy-rl ${t.t.length < 6 ? 's' : ''} ${t.lie ? 'bad' : t.tone || ''}`, text: t.t, style: { maxWidth: `${{ 6: 3.6, 7: 4.6 }[t.t.length] || 5.6}em` } }), a ? 'calc(75% - 18px)' : 'calc(25% + 18px)', d ? 'calc(100% - 52px)' : '30px'); });
     return box;
   },
   pg_paper(g) {
@@ -170,7 +172,7 @@ export const PAGES = {
     const P = (this.pick ||= []), cs = P.map((id) => s.cards.find((c) => c.id === id)), put = (c) => { const i = P.indexOf(c.id); this.miss = ''; if (i >= 0) P.splice(i, 1); else { if (P.length > 1) P.shift(); P.push(c.id); } };
     return {
       key: `flash:${f.id}`, head: [sub(g.force ? '全員で、同じ問いを考える' : 'つながる手掛かりを、2つ選ぼう'), el('div', { class: 'sy-t', text: f.q })], stage: { key: `flash:${f.id}`, draw: night, layer: (w, h) => [this.slots(w, h, cs[0], cs[1], false)] },
-      body: [this.miss ? el('div', { class: 'sy-no sy-in', text: this.miss }) : g.force && this.s.hint?.text ? sub(this.s.hint.text) : null, el('div', { class: 'sy-cards' }, this.cards().map((c) => el('button', { class: `sy-card ${P.includes(c.id) ? 'sel' : ''}`, 'data-k': `c:${c.id}`, onclick: (e) => { e.stopPropagation(); this.sfx('cursor'); put(c); this.paint(); } }, this.thumb(c), el('b', { text: c.t }))))],
+      body: [this.miss ? el('div', { class: 'sy-no sy-in', text: this.miss }) : g.force && this.s.hint?.text ? sub(this.s.hint.text) : null, this.grid((c) => el('button', { class: `sy-card ${P.includes(c.id) ? 'sel' : ''}`, 'data-k': `c:${c.id}`, onclick: (e) => { e.stopPropagation(); this.sfx('cursor'); put(c); this.paint(); } }, this.thumb(c), el('b', { text: c.t })))],
       bar: { go: ['つなぐ', () => this.send('flash', { id: f.id, c: [...P] }), { off: P.length < 2 }], note: g.force ? ['ヒント', () => this.send('hint')] : null, tell: this.tellBtn(), back },
     };
   },
@@ -212,9 +214,9 @@ export const PAGES = {
       key: `quiz:${id}`, slow: 1, head: [head, q.show ? null : q.q ? this.boxes(wide() ? 2 : 4, q.q) : null], stage: stage(focus, q.show && q.i >= q.n - 1 ? 'worry' : ''),
       body: [el('div', { class: 'sy-txt' }, el('b', { text: q.text })),
         who ? el('div', { class: 'sy-who' }, q.opts.map((o) => this.opt(`w:${o.id}`, this.faceEl(o.id, 'norm', 60), this.sel === o.id, () => { this.sel = o.id; }, '', el('span', { text: o.t || this.who(o.id) })))) : null,
-        cards ? el('div', { class: 'sy-ask', text: q.pick === 'both' ? '決め手の証拠は？' : '見せる証拠を、1つ選ぼう' }) : null, cards ? el('div', { class: 'sy-cards' }, this.cards().map((c) => this.card(c, this.sel2 === c.id, () => { this.sel2 = c.id; }))) : null,
+        cards ? el('div', { class: 'sy-ask', text: q.pick === 'both' ? '決め手の証拠は？' : '見せる証拠を、1つ選ぼう' }) : null, cards ? this.grid((c) => this.card(c, this.sel2 === c.id, () => { this.sel2 = c.id; })) : null,
         q.pick ? null : el('div', { class: 'sy-ops' }, q.opts.map((o, i) => this.opt(`o:${i}`, o.t || o, this.sel === i, () => { this.sel = i; }))), this.fam(q)],
-      bar: { note: [`手掛かり　${s.cards.length}`, () => { this.peek = true; this.paint(); }], go: [q.show && cards ? 'これを見せる' : 'これだ！', () => this.send('ans', { v: q.pick === 'both' ? [this.sel, this.sel2] : q.pick === 'card' ? this.sel2 : this.sel }), { off: !ok }], tell: this.tellBtn() }, focus: q.pick ? '' : 'o:0',
+      bar: { note: [`手掛かり　${s.cards.length}`, () => { this.peek = true; this.paint(); }], go: [q.show && cards ? 'これを見せる' : 'これだ！', () => this.send('ans', { v: q.pick === 'both' ? [this.sel, this.sel2] : q.pick === 'card' ? this.sel2 : this.sel }), { off: !ok }], tell: this.tellBtn() }, focus: q.pick ? (who ? 'w:' + q.opts[0].id : '') : 'o:0', goto: q.pick === 'both' && this.sel !== null && !got ? '.sy-ask' : '',
     };
   },
   ev_reveal(e) {

@@ -133,8 +133,8 @@ export class MysteryView {
   // サーバーへ: 見て いる 話を 読み終わった（進める 人だけを ずっと 待たない ため）・画面に さわった（放って ある 画面と 見分ける。5びょうに 1回まで）
   report(g) {
     if (g.watchRun && !g.script.running && this.readRun !== g.watchRun) { this.readRun = g.watchRun; this.send({ k: 'read', run: g.watchRun }); }
-    if (!this.touch) { this.touch = () => { this.hot = true; }; for (const e of ['pointerdown', 'keydown']) addEventListener(e, this.touch, { capture: true, passive: true }); }
-    const pad = g.input.pad; if (pad?.dir?.x || pad?.dir?.y || Object.values(pad?.prev || {}).some(Boolean)) this.hot = true;
+    if (!this.touch) { this.touch = () => { this.hot = true; }; for (const e of ['pointerdown', 'keydown', 'wheel']) addEventListener(e, this.touch, { capture: true, passive: true }); }
+    const pad = g.input.pad; if (pad?.dir?.x || pad?.dir?.y || pad?.rs?.dir || Object.values(pad?.prev || {}).some(Boolean)) this.hot = true;
     const t = performance.now(); if (this.hot && !(t - this.hiAt < 5000)) { this.hot = false; this.hiAt = t; this.send({ k: 'hi' }); }
   }
   // まいフレーム（フィールドの 間だけ。game.js）
@@ -176,7 +176,7 @@ export class MysteryView {
     w.at = performance.now(); w.guard = 0; root.addEventListener('click', eat, true); document.getElementById('ui').append(back, root);
     const nav = padNav(root, { onB: () => w.leave?.(), start, sound: (x) => this.sfx(x), preview }), on = nav.onNav; nav.yKey = true;
     nav.onNav = (a, rep) => { if ((a === 'a' || a === 'b') && (rep || fast())) return;
-      if (a === 'a' && !nav.current?.isConnected && w.c?.ui) { nav.focusEl(root.querySelector('.my-main button:not([disabled])') || w.x || w.go); return; } // 仕掛けは、はじめの A では 選ぶ 印を 出す だけ
+      if (a === 'a' && !nav.current?.isConnected && (w.c?.ui || w.first)) { nav.focusEl(w.first?.() || root.querySelector('.my-main button:not([disabled])') || w.x || w.go); return; } // 仕掛けは、はじめの A では 選ぶ 印を 出す だけ
       const k = w.keys?.[a]; this.viaA = a === 'a'; if (k) { if (!rep) k(); } else on(a, rep); this.viaA = false; };
     return { back, root, nav: this.game.input.push(nav) };
   }
