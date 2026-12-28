@@ -5,7 +5,7 @@ import { MON_FINE, FRAMES, paintMon } from '../public/js/client/render/mon-fine.
 import { MONSTER_ART } from '../public/js/client/render/monsters.js';
 import { fineOf } from '../public/js/client/render/mon-fine-cache.js';
 
-const POSES = { c18b_kagi: [], c18b_uwagi: [], c18b_ita: [], c18b_bin: [], c18b_yado: [], c18b_tegami: [], c18b_tsuna: ['hang', 'blade', 'cut', 'dizzy', 'down'], c18b_koe: ['call', 'sing', 'crack', 'down'], c18b_load: ['ikari', 'ishi'], c18b_vial: ['atk', 'heal', 'def'], c18b_chord: [] };
+const POSES = { c18b_kagi: [], c18b_uwagi: [], c18b_ita: [], c18b_bin: [], c18b_yado: [], c18b_tegami: [], c18b_tsuna: ['hang', 'blade', 'cut', 'dizzy', 'down'], c18b_koe: ['call', 'sing', 'crack', 'down', 'moon'], c18b_load: ['ikari', 'ishi'], c18b_vial: ['atk', 'heal', 'def'], c18b_chord: [] };
 const STILL = new Set(['c18b_load', 'c18b_vial', 'c18b_chord']); // しかけの 小さい 絵: ほとんど 動かない
 for (const [id, poses] of Object.entries(POSES)) test(`${id}: 姿の わくが おなじ・動く・はしで 切れない・古い 絵の 代わり`, () => {
   const seen = new Set(), box = JSON.stringify([MON_FINE[id].size, MON_FINE[id].pad]);
