@@ -66,10 +66,13 @@ export const IKARI_KIT = {
   },
   // 下ろして いる 間は 回復を 早めに（オート）。引き上げた あと、弱って いる 人は 身を 守る
   plan: (b, c, st, cf, decide) => {
-    if (st.mode === 'down') return early(b, c, decide, 0.8);
-    if (st.mode !== 'lift' || c.hp / c.maxHp > 0.6) return null;
-    const cmd = base(b, c, decide);
-    return healing(cmd) ? cmd : { type: 'defend' };
+    if (st.mode === 'down') return early(b, c, decide, 0.86);
+    if (st.mode === 'stand') return early(b, c, decide, 0.6);
+    const cmd = early(b, c, decide, 0.66);
+    if (cmd) return cmd;
+    if (c.hp / c.maxHp > 0.6) return null;
+    const x = base(b, c, decide);
+    return healing(x) ? x : { type: 'defend' };
   },
   needs: () => null,
   down: () => ['錨鳴らしが、ひざをついた。', 'いかりが、手からはなれた。'],
@@ -264,7 +267,7 @@ export const NOMI_KIT = {
     const on = !st.won, eat = swallowed(b).map((a) => a.id);
     return {
       pos18: on ? Object.fromEntries(b.allies.filter((a) => a.kind !== 'guest').map((a) => [a.id, eat.includes(a.id) ? 3 : st.pos[a.id] || 0])) : {},
-      left18: st.air ? 0 : Math.max(0, st.next - st.acts) + 1, step18: st.step, air18: on && st.air ? 1 : 0, eat18: on ? eat : [], gut18: on && eat.length ? Math.min(1, st.gut / (c.maxHp * cf.eat.spit)) : 0, rest18: on ? st.rest : 0, open18: on && st.rest ? 1 : 0,
+      left18: st.air ? 0 : Math.max(0, st.next - st.acts) + 1, step18: st.step, air18: on && st.air ? 1 : 0, risk18: on && st.air ? people(b).filter((a) => !st.held.includes(a.id) && over(st, a) > 0).map((a) => a.id) : [], eat18: on ? eat : [], gut18: on && eat.length ? Math.min(1, st.gut / (c.maxHp * cf.eat.spit)) : 0, rest18: on ? st.rest : 0, open18: on && st.rest ? 1 : 0,
     };
   },
 };
