@@ -21,10 +21,10 @@ test('船の 山: 上への 階段・場面・宝へ 行ける（綱を 引け�
   WR.forEach((m, i) => {
     const P = R.WRECK_POS18A[i], ropes = R.ROPES18A.filter((r) => r.floor === i + 1), all = new Set(); let states = [{ on: new Set() }]; const key = (o) => [...o].sort().join(), seen = new Set(['']);
     const got = new Set(); while (states.length) { const { on } = states.pop(), S = flood(m, P.arrive, on); for (const k of S) got.add(k); for (const r of ropes) if (by(S, r)) { const n = new Set(on); if (n.has(r.flag)) n.delete(r.flag); else n.add(r.flag); if (!seen.has(key(n))) { seen.add(key(n)); states.push({ on: n }); } } } void all;
-    for (const k of ['north', 'south', 'back', 'stand']) assert.ok(can(got, P[k]), `${i + 1}階 ${k}`);
+    for (const k of ['north', 'south', 'back', 'talk']) assert.ok(can(got, P[k]), `${i + 1}階 ${k}`);
     for (const [x, y] of R.WRECK_CHESTS18A[i]) assert.ok(can(got, { x, y }), `${i + 1}階 宝 ${x},${y}`);
     for (const r of ropes) assert.ok(by(got, r), `${i + 1}階 ${r.flag}`);
-    for (const k of ['log', 'bed', 'clock', 'lamp', 'dishes', 'menu', 'sail', 'blue', 'cargo', 'rest']) if (P[k]) assert.ok([-3, -2, -1, 0, 1, 2, 3].some((a) => by(got, { x: P[k].x + a, y: P[k].y })), `${i + 1}階 ${k}`);
+    for (const k of ['desk', 'hammock', 'clock', 'lamp', 'plates', 'menu', 'patch', 'blueShip']) if (P[k]) assert.ok([-3, -2, -1, 0, 1, 2, 3].some((a) => by(got, { x: P[k].x + a, y: P[k].y })), `${i + 1}階 ${k}`);
     for (const l of R.WIND18A[i]) assert.ok(can(got, l.back), `${i + 1}階 ${l.id} back`);
   });
 });
@@ -42,4 +42,4 @@ test('突風: 静か → 布が 1秒 先に → 突風。道の 外へ 落ちる
   for (const L of R.WIND18A) for (const l of L) { assert.ok(!inLane(l, l.back.x, l.back.y), l.id); assert.ok(l.back.y > l.y, `${l.id} 下の 足場`); }
   const l = { id: 't', at: 0, off: 'a', on: 'b' }, has = (...k) => (f) => k.includes(f), A = WIND18.period - WIND18.warn - WIND18.gust; assert.equal(windAt(l, 0, has()), -1); assert.equal(windAt(l, 0, has('b')), 0); assert.equal(windAt(l, A, has('b')), 1); assert.equal(windAt(l, A + WIND18.warn, has('b')), 2); assert.equal(windAt(l, 0, has('a', 'b')), -1);
 });
-test('頂上: 場面の 所へ 行ける', () => { const P = R.TOP_POS18A, S = flood(top, P.arrive); for (const k of ['south', 'back', 'boss', 'stand', 'climb', 'haruka', 'fire', 'birds', 'gull', 'small']) assert.ok(can(S, P[k]), k); for (const p of [P.tip, P.bow]) assert.ok(can(S, p) || by(S, p)); });
+test('頂上: 場面の 所へ 行ける', () => { const P = R.TOP_POS18A, S = flood(top, P.arrive); for (const k of ['south', 'back', 'boss', 'bossStart', 'fuura', 'haruka', 'fire']) assert.ok(can(S, P[k]), k); for (const p of [P.tip, ...P.sit]) assert.ok(can(S, p) || by(S, p)); });

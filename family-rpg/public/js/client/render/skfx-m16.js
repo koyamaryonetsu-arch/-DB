@@ -57,7 +57,7 @@ export const M16 = {
     f(x, t, c) { const f = fin(t, c), Y = footY(c), u = easeInOut(seg(t, 160, 900)); for (let i = 0; i < 18; i++) { const k = i / 18; if (k > u) break; const b = -PI * 0.95 + k * PI * 1.9 + PI; line(x, `E${128 + cos(b) * 112} ${Y + 2 + sin(b) * 15} 9 7`, '#161c28', 6, 0.8 * f); line(x, `E${128 + cos(b) * 112} ${Y + 2 + sin(b) * 15} 9 7`, i % 2 ? '#8c7460' : '#b8a484', 3.4, f); } heal(x, t, c); },
   }],
   // ───── さまよう船首像 ─────
-  m18_zo_song: ['shipcall', 'gold', { bg: SY, h: 780, len: 1580, r: 28, bits: 'note', bc: '#f0e4c0' }, {
+  m18_zo_song: ['shipcall', 'gold', { bg: SY, h: 760, len: 1580, r: 28, bits: 'note', bc: '#f0e4c0' }, {
     u(x, t, c) { bg(x, t, c); dim(x, t, c, 0.2); BR(x, c, 'm16zou', 128, 52, 82 * pop(t, 0), { t, a: fin(t, c) }); },
     f(x, t, c) { const [cx, cy] = from(c, 128, 46), Y = c.C.y; for (let i = 0; i < 6; i++) { const v = seg(t, 160 + i * 110, 1000 + i * 110); if (v > 0 && v < 1) ring(x, cx, lerp(cy, Y, v), 14 + v * 130, i % 2 ? '#fff4d0' : '#c8b480', sin(v * PI) * 0.7, { sy: 0.34 }); } impact(x, t, c, imp(c)); },
   }],
@@ -141,7 +141,7 @@ export const M16 = {
     u(x, t, c) { bg(x, t, c); dim(x, t, c, 0.14); },
     f(x, t, c) { const f = fin(t, c), [cx, cy] = from(c, 128, 62), k = sin(t / 60) * 3 * (1 - seg(t, 700, 1000)); P(x, 'm16ago', cx + k, cy - 26, 136 * pop(t, 20), { a: f }); P(x, 'm16hashira', cx + k, cy + 4, 84 * pop(t, 140), { a: f, r: 0.5 }); P(x, 'm16ago', cx + k, cy + 28, 136 * pop(t, 20), { a: f, sy: -0.8 }); if (t > 500) P(x, 'bang', cx + 60, cy - 30, 30 * pop(t, 500), { a: f, c: '#ffd84a' }); },
   }],
-  // 命令: ふんばる（足もとの 板が 鳴り、風に さからって 一歩 もどる）
+  // 命令: ふんばる（足元の 板が 鳴り、風に さからって 一歩 もどる）
   m18n_brace: ['bracestep', 'cyan', { bg: ST, h: 620, len: 1380 }, {
     u(x, t, c) { bg(x, t, c); dim(x, t, c, 0.14); },
     f(x, t, c) { const f = fin(t, c), p = c.F || c.C, Y = Math.min(p.y + 10, 128); for (let i = 0; i < 14; i++) { const a0 = 40 + i * 58, v = seg(t, a0, a0 + 420), px = p.x + (hash(i) - 0.5) * 120; if (v > 0 && v < 1) line(x, `M${lerp(px, lerp(px, 128, 0.4), v)} ${lerp(Y + 14, Y - 84, v)}L${lerp(px, lerp(px, 128, 0.4), v) + (128 - px) * 0.08} ${lerp(Y + 14, Y - 84, v) - 14}`, '#d8ecf4', 2, sin(v * PI) * 0.7 * f); } const u = easeOut(seg(t, 380, 820)); for (const s of [-1, 1]) { line(x, `M${p.x + s * 7} ${Y - 14}L${p.x + s * (7 + 6 * u)} ${Y - 14 + 20 * u}`, '#181c24', 7, 0.6 * u * f); line(x, `M${p.x + s * 7} ${Y - 14}L${p.x + s * (7 + 6 * u)} ${Y - 14 + 20 * u}`, '#b89c74', 3, u * f); } bits(x, t, 'm16ita', 560, p.x, Y, 5, { r: 34, s: 16 }); waves(x, t, 520, p.x, Y + 4, 3, '#d8ecf4', { r: 62, sy: 0.26 }); glow(x, p.x, Y - 22, 34 * u, '#c8e4f0', 0.4 * f); },
@@ -155,7 +155,7 @@ export const M16_STAR = {
   m18_ho_rend: ['c18a_ho', '全身（飛びかかる）と爪あと'], m18_ho_run: ['c18a_ho', '全身と、風の獣'], m18_kl_bore: ['c18a_keel', '全身（かみつく）'], m18_kl_coil: ['c18a_keel', '全身と、巻いた体'],
   m18_zo_song: ['c18a_zou', '全身と歌の輪'], m18_zo_calm: ['c18a_zou', '全身と港の明かり'], m18_sn_blade: ['c18a_sencho', '全身と細剣'], m18_sn_chart: ['c18a_sencho', '全身と海図'],
   m18i_claw: [IK, '鎖といかり'], m18i_chain: [IK, '振り回す鎖'], m18i_toll: [IK, '鳴るいかり'], m18i_drop: [IK, '落ちるいかり'], m18i_drag: [IK, '張った鎖'], m18i_lift: [IK, '上がるいかり'], m18i_swing: [IK, '大きないかり'],
-  m18n_bite: [NO, '上下のあご'], m18n_mast: [NO, '折れた帆柱'], m18n_growl: [NO, '船の鐘'], m18n_air: [NO, '開く口と風'], m18n_breath: [NO, '口へ飛ぶ物'], m18n_hold: [NO, '閉じたあご'], m18n_cough: [NO, 'つかえた帆柱'], m18n_brace: [NO, '風と足もと'],
+  m18n_bite: [NO, '上下のあご'], m18n_mast: [NO, '折れた帆柱'], m18n_growl: [NO, '船の鐘'], m18n_air: [NO, '開く口と風'], m18n_breath: [NO, '口へ飛ぶ物'], m18n_hold: [NO, '閉じたあご'], m18n_cough: [NO, 'つかえた帆柱'], m18n_brace: [NO, '風と足元'],
 };
 const HEAVY = { m18_tk_dive: 'smash', m18_kl_bore: 'smash', m18i_claw: 'smash', m18i_drop: 'smash', m18i_swing: 'smash', m18n_bite: 'smash', m18n_mast: 'smash' };
 const DEF = new Map();

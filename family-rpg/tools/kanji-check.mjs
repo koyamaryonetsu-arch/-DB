@@ -841,7 +841,7 @@ export function gameFiles() {
     'public/js/client/c14c-view.js', 'public/js/client/render/c14c-npc-x.js', 'public/js/client/render/tiles-c14cx.js',
     // 第151回: 第5部 第1章 第2幕（物語の 係）
     // 第173回: 第6部 第1章 第1幕（c18a）
-    ...['maps/c18a-flags', 'maps/c18a-names', 'maps/c18a-rows', 'maps/c18a', 'data/c18a-objective', 'data/story-c18a', 'world/fuura-fly'].map((f) => `public/js/shared/${f}.js`),
+    ...['maps/c18a-flags', 'maps/c18a-names', 'maps/c18a-rows', 'maps/c18a', 'maps/c18a-spots', 'maps/c18a-people', 'data/c18a-objective', 'data/story-c18a', 'data/story-c18a-kit', 'data/story-c18a-in', 'data/story-c18a-side', 'world/fuura-fly', 'world/wind18'].map((f) => `public/js/shared/${f}.js`),
     // 第159回: 第3章 第4幕（c17d）
     ...['maps/c17d-flags', 'maps/c17d-names', 'maps/c17d', 'data/c17d-objective', 'data/story-c17d', 'world/together'].map((f) => `public/js/shared/${f}.js`), 'public/js/client/ui/together.js', 'public/js/client/ui/title17.js',
     ...['c16side', 'maps/c16side', 'data/quests-c16', 'data/quests-c16-scripts', 'data/story-c16-finds', 'world/qv-scenes-c16side', 'maps/c15b-flags', 'maps/c15b-names', 'maps/c15b', 'data/story-c15b', 'world/qv-scenes-c15b', 'world/qv-scenes-c15b2', 'data/quests-c15b', 'data/quests-c15b-scripts', 'data/items-c15b', 'maps/c15c-flags', 'maps/c15c-names', 'maps/c15c', 'data/story-c15c', 'data/c15c-crew', 'world/qv-scenes-c15c', 'world/qv-scenes-c15c2', 'world/qv-scenes-c15c3', 'world/qv-scenes-c15c4', 'data/quests-c15c', 'data/quests-c15c-scripts', 'drum-talk', 'maps/c15d-flags', 'maps/c15d-names', 'maps/c15d', 'data/story-c15d', 'data/c15d-crew', 'world/qv-scenes-c15d', 'maps/c17a-flags', 'maps/c17a-names', 'maps/c17a-tiles', 'maps/c17a-rows', 'maps/c17a', 'data/c17a-objective', 'data/story-c17a', 'world/qv-scenes-c17a', 'maps/c17b-flags', 'maps/c17b-names', 'maps/c17b-tiles', 'maps/c17b-rows', 'maps/c17b', 'data/c17b-objective', 'data/story-c17b', 'world/qv-scenes-c17b', 'maps/c17c-flags', 'maps/c17c-names', 'maps/c17c-tiles', 'maps/c17c-rows', 'maps/c17c', 'data/c17c-objective', 'data/story-c17c', 'world/qv-scenes-c17c', 'maps/c16b-flags', 'maps/c16c-flags', 'maps/c16b-names', 'maps/c16c-names', 'maps/c16b', 'maps/c16c', 'data/c16bc-objective', 'data/story-c16b', 'data/story-c16c', 'world/pass16', 'world/pass-table16', 'world/qv-scenes-c16b', 'world/qv-scenes-c16c', 'maps/c16d-flags', 'maps/c16d-names', 'maps/c16d-rows', 'maps/c16d', 'data/c16d-objective', 'data/story-c16d', 'world/qv-scenes-c16d'].map((f) => `public/js/shared/${f}.js`),
@@ -959,6 +959,9 @@ export function gameFiles() {
     // 第5部 第3章 第3幕（コヅツミ・ツマミーア・ヒント・ランク 25の 品・合わせの品・技の 絵）
     ...['monsters', 'abilities', 'encounters', 'companions', 'items', 'boss-hints'].map((k) => `public/js/shared/data/${k}-c17c.js`),
     ...['monsters', 'abilities', 'encounters', 'companions', 'items', 'boss-hints'].map((k) => `public/js/shared/data/${k}-c17d.js`),
+    // 第6部 第1章 第1幕（魔物 6・錨鳴らし・船呑み・店の ランク 26・合わせの品・見た目の 品・ヒント・技の 絵）
+    ...['monsters', 'abilities', 'encounters', 'companions', 'items', 'boss-hints'].map((k) => `public/js/shared/data/${k}-c18a.js`),
+    'public/js/shared/battle-c18.js', 'public/js/shared/battle-c18a.js', 'public/js/client/battle-c18.js', 'public/js/client/render/skfx-m16.js', 'public/js/client/render/skfx-m16-props.js',
     'public/js/shared/battle-c17c.js', 'public/js/client/render/skfx-m15c.js', 'public/js/client/render/skfx-m15c-props.js',
     'public/js/shared/battle-c17d.js', 'public/js/client/render/skfx-m15d.js', 'public/js/client/render/skfx-m15d-props.js', 'public/js/client/battle-c17d.js', 'public/js/shared/data/c17d-friends.js',
     // 第5部 第2章 第4幕（魔物 4・ヒエモエ・相棒の 助け・光る 森の 品・ヒント・技の 絵）

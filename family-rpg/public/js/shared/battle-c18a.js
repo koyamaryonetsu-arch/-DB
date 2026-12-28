@@ -6,8 +6,8 @@
 // ・船呑み（kind 'nomi'）… しかけ「引き寄せ」
 //   1. 人ごとに 所（pos 0 遠い・1 近い・2 口の 前）。近いほど 与える give 倍・受ける take 倍 が 大きい。かみ合わせは 近い 人ほど ねらう
 //   2. breath 回 動くと「吸い始める」（air。次の 番まで wait のびる）→「引き寄せ」… 全員が step 歩 近づく（HP が deep より 下では 1回おきに 2歩。何歩かは いつも 先に 見える）
-//      口の 前より 先に 行く 人は 飲まれる: 大きな ダメージ（たおれない）・動けない（status.rift の kind 'c18nomi'。turns 回で 自分で 出る）
-//   3. 飲まれた 人が いる 間に 仲間が spit ぶん 打つと はき出す → むせる（rest 回 休み・rested 倍）
+//      口の 前より 先に 行く 人は 飲まれる: 大きな ダメージ（たおれない）・動けない（status.rift の kind 'c18nomi'。turns 回で 自分で 出る ＝ 出る 所は 口の前）・船呑みの 傷が ふさがる（feed）
+//   3. 飲まれた 人が いる 間に 仲間が spit ぶん 打つと 吐き出す（遠い 所へ もどる）→ むせる（rest 回 休み・rested 倍）
 //   4. 命令「ふんばる」… 身を 守りながら 1歩 遠ざかる（だれでも。順番は 止まらない）。吸い始めた 後に ふんばった 人は、2歩の 息でも 飲まれない（口の 前で 止まる）
 //   ・全員 飲まれた 時は 口を 閉じて いる だけ（何も しない）＝ 1人で 戦っても 進む
 import { ABILITIES } from './data/abilities.js';
@@ -85,10 +85,10 @@ export const NOMI_KIND = 'c18nomi';
 export const posOf = (b, id) => (b?.c18?.kind === 'nomi' ? b.c18.pos[id] || 0 : 0);
 const inMouth = (x) => x?.status?.rift?.kind === NOMI_KIND;
 export const swallowed = (b) => b.allies.filter((a) => a.alive && inMouth(a));
-// もどる（口の 外へ。遠い 所から）
-function out(b, t, ev) {
+// もどる（口の 外へ）。at … 出る 所: 仲間が 出した 人は 遠い 所（0）・自分で 出た 人は 口の前（2）
+function out(b, t, ev, at = 0) {
   if (inMouth(t)) delete t.status.rift;
-  b.c18.pos[t.id] = 0;
+  b.c18.pos[t.id] = at;
   ev?.upd?.push(t);
 }
 const TEXT = {
@@ -105,12 +105,14 @@ const TEXT = {
       ev.upd.push(c);
       return;
     }
-    out(b, c, ev);
-    ev.lines.push(`${c.name}は、歯のすき間から、自力ではい出した！`);
+    const on = st && !st.won;
+    out(b, c, ev, on ? 2 : 0);
+    if (on && st.air && !st.held.includes(c.id)) st.held.push(c.id); // もう 吸い始めて いる 時に 出た 人は、その 息では 飲まれない
+    ev.lines.push(`${c.name}は、歯のすき間から、自力ではい出した！`, ...(on ? ['（出た所は「口の前」だ）'] : []));
     ev.atbAfter = 60;
     ev.c18nOut = { ids: [c.id], self: 1 };
   },
-  reach: (t) => [`${t.name}には、手が届かない！（強い一撃で、はき出させよう）`],
+  reach: (t) => [`${t.name}には、手が届かない！（強い一撃で、吐き出させよう）`],
   free: (x) => `${x.name}は、外へ流れ出た！`,
 };
 // 次の 息の 歩数
@@ -158,7 +160,10 @@ function breath(b, c, ev, st, cf) {
   }
   if (eat.length) {
     if (!st.gut) st.gut = 0;
-    ev.lines.push(`${eat.map((t) => t.name).join('と')}は、飲まれた！`, freeAllies(b).some((a) => a.kind !== 'guest') ? '（強い一撃で、はき出させよう）' : '（中で、こらえるしかない…）');
+    const up = Math.min(c.maxHp - c.hp, Math.round(c.maxHp * (cf.eat.feed || 0) * eat.length)); // 飲むたびに 傷が ふさがる
+    c.hp += up;
+    if (up) ev.results.push({ id: c.id, heal: up });
+    ev.lines.push(`${eat.map((t) => t.name).join('と')}は、飲まれた！${up ? `${c.name}の傷が、少しふさがった。` : ''}`, freeAllies(b).some((a) => a.kind !== 'guest') ? '（強い一撃で、吐き出させよう）' : '（中で、こらえるしかない…）');
   }
   Object.assign(st, { air: 0, acts: 0, next: cf.breath.every });
   st.step = stepOf(b, st, cf);
@@ -191,7 +196,7 @@ function brace(b, c, ev, st) {
   } else ev.lines.push(`${c.name}は、足に力を入れて、身を守った。`);
   ev.upd.push(c);
 }
-// はき出させた
+// 吐き出させた
 function spit(b, ev, st, cf, g) {
   const ts = swallowed(b);
   for (const t of ts) { out(b, t, ev); t.atb = Math.max(t.atb, 60); }
@@ -262,7 +267,7 @@ export const NOMI_KIT = {
   needs,
   clear: (b, st, ev) => { for (const t of swallowed(b)) out(b, t, ev); Object.assign(st, { air: 0, rest: 0 }); },
   down: () => ['船呑みが、口を閉じた。', '雲の中へ、ゆっくり、もぐって行く…。'],
-  // pos18 { id: 0〜2・3 口の 中 }・left18 息までの 番（0 … 次の 番に 引き寄せ）・step18 何歩・air18・gut18 はき出すまでの わりあい・rest18・open18
+  // pos18 { id: 0〜2・3 口の 中 }・left18 息までの 番（0 … 次の 番に 引き寄せ）・step18 何歩・air18・gut18 吐き出すまでの わりあい・rest18・open18
   pub: (b, st, cf, c) => {
     const on = !st.won, eat = swallowed(b).map((a) => a.id);
     return {

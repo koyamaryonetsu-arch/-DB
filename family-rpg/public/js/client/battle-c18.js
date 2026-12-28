@@ -52,8 +52,8 @@ const KIT = {
       if (p === 3) return { items: [], info: '' };
       if (risk18(c, me)) return { items: can ? it : [], info: can ? `このままだと、飲まれる！「ふんばる」で、一歩もどろう。` : 'このままだと、飲まれる！防御だ！' };
       if (c.rest18) return { items: it, info: 'せきこんでいる。今のうちに、思い切り攻撃しよう！' };
-      if ((c.eat18 || []).length) return { items: it, info: '仲間が、飲まれている！強い一撃で、はき出させよう。' };
-      return { items: it, info: p === 2 ? '口の前。攻撃がいちばん効く。受ける傷も、いちばん深い。' : p === 1 ? '「近い」。攻撃が、よく効く。受ける傷も、少し深い。' : '「遠い」。受ける傷は浅い。攻撃は、効きにくい。' };
+      if ((c.eat18 || []).length) return { items: it, info: '仲間が、飲まれている！強い一撃で、吐き出させよう。' };
+      return { items: it, info: p === 2 ? '口の前。攻撃が一番効く。受ける傷も、一番深い。' : p === 1 ? '「近い」。攻撃が、よく効く。受ける傷も、少し深い。' : '「遠い」。受ける傷は浅い。攻撃は、効きにくい。' };
     },
     say: (ev, warn, good) => {
       if (ev.c18nOut) return good(ev.c18nOut.self ? '口の中から、もどった！' : 'せきこんだ！今だ！');
@@ -158,13 +158,13 @@ function floor(scene, x, c, cx, py, w, h, base) {
     if (d.a.id === (scene.myActor?.id ?? scene.myActor)) { x.globalAlpha = base; x.fillStyle = '#ffe9a0'; x.beginPath(); x.moveTo(d.x - 4, d.y + 5); x.lineTo(d.x + 4, d.y + 5); x.lineTo(d.x, d.y + 1); x.fill(); }
     if (risk18(c, d.a.id)) label(x, '！', d.x, d.y - H - 6 - Math.abs(Math.sin(t / 420)) * 2, base, '#ff9a80', 15);
   }
-  // 口の 中の 人（のどの ゲージ: 満ちると はき出す）
+  // 口の 中の 人（のどの ゲージ: 満ちると 吐き出す）
   if (eaten.length) {
     const gw = 84, gx = cx - gw / 2, gy = py + h * 0.5;
     eaten.forEach((a, i) => { const img = faceOf(a), H = 22, W = (img.width / img.height) * H; x.globalAlpha = base * 0.85; x.drawImage(img, cx + (i - (eaten.length - 1) / 2) * 20 - W / 2, gy - H - 4 + Math.sin(t / 300 + i) * 1.5, W, H); });
     x.globalAlpha = base * 0.85; x.fillStyle = '#101820'; x.fillRect(gx - 1.5, gy - 1.5, gw + 3, 8);
     x.globalAlpha = base; x.fillStyle = '#ffd070'; x.fillRect(gx, gy, gw * Math.max(0, Math.min(1, c.gut18 || 0)), 5);
-    label(x, 'はき出させる', cx, gy + 13, base, '#ffe9b8', 9);
+    label(x, '吐き出させる', cx, gy + 13, base, '#ffe9b8', 9);
   }
   x.restore();
 }

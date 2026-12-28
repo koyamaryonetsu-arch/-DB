@@ -22,9 +22,9 @@ const PEOPLE = {
 // 錨鳴らし: stand 立って いる 番の 数（はじめ・その あと）・hold 下ろして いる 番の 数・guard その 間に 通る ダメージ・open 引き上げる 時の ダメージ・wait 引き上げて から 次の 番までの のび
 const IKARI = { kind: 'ikari', stand: { first: 2, every: 3 }, hold: 2, guard: 0.22, open: 2.3, wait: 420, ...PEOPLE };
 // 船呑み: breath … first・every 息までの 番・wait 吸いはじめて から 息までの のび・deep この HP から 2歩の 息が まじる
-//   give・take … 遠い・近い・口の前 の 与える 倍・受ける 倍／ eat … k 飲まれた 時の ダメージ（最大HP の わりあい）・wear 中で 1回 休む ごとの ダメージ・turns 休む 番・spit はき出させる ダメージ（ボスの 最大HP の わりあい）／ rest むせる 番・rested その 間の 倍
+//   give・take … 遠い・近い・口の前 の 与える 倍・受ける 倍／ eat … k 飲まれた 時の ダメージ（最大HP の わりあい）・wear 中で 1回 休む ごとの ダメージ・turns 休む 番・spit 吐き出させる ダメージ・feed 1人 飲む ごとに ふさがる 傷（どちらも ボスの 最大HP の わりあい）／ rest むせる 番・rested その 間の 倍
 const NOMI = {
-  kind: 'nomi', breath: { first: 1, every: 2, wait: 520, deep: 0.5 }, give: [0.8, 1.2, 1.7], take: [0.8, 1.15, 1.55], eat: { k: 0.5, wear: 0.16, turns: 2, spit: 0.03 }, rest: 1, rested: 1.25, ...PEOPLE,
+  kind: 'nomi', breath: { first: 1, every: 2, wait: 520, deep: 0.5 }, give: [0.8, 1.2, 1.7], take: [0.8, 1.15, 1.55], eat: { k: 0.5, wear: 0.16, turns: 2, spit: 0.04, feed: 0.03 }, rest: 1, rested: 1.25, ...PEOPLE,
 };
 const RES = (o) => ({ ...BOSS_STATUS, fire: 1.0, ice: 1.0, wind: 1.0, blast: 1.0, bolt: 1.0, light: 1.0, dark: 1.0, ...o });
 const SPDK = { solo: 0.5, bare: [0.75, 0.9] };
@@ -45,7 +45,7 @@ export const MONSTERS_C18A = {
     race: 'slime', size: 'm', hit: 'magic', region: 9,
     resist: el({ ice: 0.7, bolt: 1.3 }), drops: { common: ['magic_water', 12], rare: ['seed_mag', 160] },
     actions: act('m18_fm_ink', 'm18_fm_light'),
-    desc: '流れ着いた手紙を、一通ずつ抱いて漂う。あて名は、とうに読めない。それでも、放そうとしない。雷がよく効く。',
+    desc: '流れ着いた手紙を、一通ずつ抱いて漂う。宛名は、とうに読めない。それでも、放そうとしない。雷がよく効く。',
   },
   c18a_ho: {
     name: '帆まとい', lv: 180, hp: 7760, mp: 240, str: 1120, def: 800, agi: 480, mag: 560, exp: 38700, gold: 6990,
