@@ -120,6 +120,16 @@ test('文字を 全部 消して 閉じる（Escape・決定）: 空の まま�
     assert.match(line().textContent, /文字で打てる/, how); assert.ok(t.root().querySelector('.go').disabled, '空は 送れない'); t.key('b'); t.wait(); t.key('y'); assert.match(line().textContent, /文字で打てる/, `${how}: 開き直しても 空`); assert.ok(!t.sent.some((m) => m.t === 'chat'));
   }
 });
+test('大時計・本の台: 受けとらない 1.2秒の 間だけ「決める」が 暗い。過ぎたら 明るく、押せる。手帳から 戻った 時は はじめから 明るい', () => {
+  const real = globalThis.setTimeout, jobs = []; globalThis.setTimeout = (f, ms) => { jobs.push([T + ms, f]); return 0; }; const pass = (t, ms) => { t.wait(ms); for (const j of jobs.splice(0)) if (j[0] <= T) j[1](); else jobs.push(j); };
+  try {
+    for (const k of ['book', 'clock']) {
+      const t = begin(); t.card({ id: 'dev:x', title: k, lines: [], ui: make(k, 1, 2).ui }); const go = () => t.root().querySelector('.go'), dark = () => go().classList.contains('soon'); assert.ok(dark() && !go().disabled, k); pass(t, 1000); assert.ok(dark()); go().click(); assert.ok(!t.sent.some((m) => m.a === 'try'));
+      t.card({ id: 'dev:x', title: k, lines: [], ui: make(k, 1, 2).ui }); assert.ok(dark(), '同じ 窓が 書き直されても'); pass(t, 230); assert.ok(!dark(), k); t.press('手帳'); pass(t, 600); t.key('b'); assert.ok(!dark(), '手帳から'); pass(t, 600); go().click(); assert.equal(t.last().a, 'try', k);
+    }
+    const t = begin(); t.card(LOOK); assert.ok(!t.root().querySelector('.soon'));
+  } finally { globalThis.setTimeout = real; }
+});
 test('レバー: コントローラーで 動かしても、選んで いる 印が 残る', () => {
   const t = begin(); t.card({ id: 'dev:x', title: '取っ手', lines: [], ui: make('lever', 1, 2).ui }); t.wait(3000); const b = t.root().querySelectorAll('button').find((x) => x.getAttribute('aria-label') === '1番のレバー'); t.v.w.nav.focusEl(b); assert.ok(b.classList.contains('pad-focus'));
   for (const up of [true, false, true]) { b.click(); assert.equal(b.classList.contains('up'), up); assert.ok(b.classList.contains('pad-focus'), '印が 残る'); }

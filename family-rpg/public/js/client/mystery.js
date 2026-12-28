@@ -37,7 +37,7 @@ const CSS = `
 .my-main { min-width: 0; display: grid; justify-items: center; align-content: start; gap: 8px; }
 .my-main > * { max-width: 100%; }
 .my-foot { display: grid; gap: 8px; grid-template-columns: repeat(2, minmax(0, 1fr)); } .my-foot:empty { display: none; }
-.my .btn.go { font-weight: bold; color: #1a1000; background: linear-gradient(#ffe08a, #e8a92a); border-color: #fff; } .my .btn.go:disabled { opacity: 0.45; }
+.my .btn.go { font-weight: bold; color: #1a1000; background: linear-gradient(#ffe08a, #e8a92a); border-color: #fff; } .my .btn.go:disabled, .my .btn.go.soon { opacity: 0.45; }
 .my-talk { font-size: 0.86em; line-height: 1.4; color: #dfe2fa; max-height: 4.2em; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-end; border-top: 1px solid rgba(255, 255, 255, 0.18); padding-top: 5px; } .my-talk:empty { display: none; } .my-talk b, .my-log b { color: var(--accent); font-weight: normal; } .my-talk .no, .my-log .no { color: #ffd98a; }
 .my-bd { display: block; max-width: 100%; } .my-cap { font-size: 0.9em; color: #cdd0ee; text-align: center; line-height: 1.45; }
 .my-row:has(> .my-ov) { width: 100%; --oh: min(36vh, 300px); } .my-col { width: 100%; display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; justify-items: center; } .my-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: center; } .my-eqs { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
@@ -213,6 +213,8 @@ export class MysteryView {
     if (w.alt) w.leave = w.alt.leave; w.go = go; w.x = x;
     const note = c.ui && !c.force ? this.btnOf('', '手帳', () => this.peek()) : null; tell = this.btnOf('', '伝える', () => this.openTell(c.words, c));
     if (go) { go.classList.add('go'); this.put('go', go); }
+    // 開いた すぐ後の、押しても 受けとらない 間（GO.ui）は 暗く 見せる（見た目だけ。押せない 台と 同じ 色）
+    const soon = c.ui && go ? w.goAt - performance.now() : 0; if (soon > 0) { go.classList.add('soon'); setTimeout(() => go.classList.remove('soon'), soon + 20); }
     w.keys = { y: () => tell.click(), chat: () => tell.click(), ...(note ? { map: () => note.click(), quick: () => note.click() } : {}), ...(go ? { r: () => { if (!go.disabled) { this.sfx('cursor'); w.nav.focusEl(go); } } } : {}) };
     w.root.replaceChildren(this.top(c), body = el('div', { class: `my-body ${main ? 'two' : 'one'} ${FLAT.includes(c.ui?.k) ? 'flat' : ''}` }, el('div', { class: 'my-look' }, art, lines), main ? el('div', { class: 'my-main' }, main) : null), (w.talk = el('div', { class: 'my-talk' })), foot, this.bar(...[note && this.put('note', note), go, this.put('tell', tell), x && this.put('back', x)].filter(Boolean)));
     this.paintLog(); h.paint(); this.more(w.root, body);
