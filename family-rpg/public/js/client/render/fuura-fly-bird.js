@@ -1,70 +1,100 @@
-// 「フウラと飛ぶ」の 大鳥フウラ（後ろ 上から 見た すがた）と、背に 乗る 家族の 席
-//   姿は fuura-art.js（flyBack）と 同じ 部品: 羽 1まい（blade）・かざり羽（plume）・頭（headBack）・体の 羽。大きく 見せる ので、部品を 1つずつ 細かく 描いて おぼえ、
-//   毎コマ 骨から ならべる（はばたき・先の しなり・かたむき・風の 乱れが なめらかに 動く）
-//   座標: X … 右・Y … 上・Z … 前（単位は 1マス。翼の はしから はしまで 約 5.6）。カメラは 後ろ 上（角 TILT）
-import { cl, mix, mk } from './tennis-kit.js';
-import { VehCanvas, at } from './vehicle-fine-kit.js';
-import { kit } from './paint-kit.js';
-import { FM, blade, plume, headBack } from './fuura-art.js';
+// 「フウラと飛ぶ」の 大鳥フウラ（少し 後ろ・少し 上から 見た すがた）
+//   骨は 立体（X 右・Y 上・Z 前。単位は 1マス）。翼は 肩・ひじ・手くびの 3つの 関節で 曲がり、先ほど おくれて 付いて 来る。
+//   羽は 1まいずつ「長さの むき」と「はばの むき」を 画面に うつして 貼る（表と 裏・見える はばが、上げ下げで ひとりでに 変わる）。
+//   部品の 絵は fuura-fly-paint.js（始めに 1回だけ 作る）
+import { cl, mix, rnd, rad, lin, mk, hexA, mixC } from './tennis-kit.js';
+import { feather, plume, bodyArt, headArt, headAt, HEADS, YAW } from './fuura-fly-paint.js';
 
-export const TILT = 0.74; // 上から 見おろす 角（ラジアン）
-const { W, WS, teal, pink, sky, deep } = FM;
-
-// ───── 部品を 1つ 描く（w・h … マス。fn(K) の 原点は (cx, cy)）─────
-function part(w, h, cx, cy, s, fn) {
-  const cv = new VehCanvas([w, h]); cv.ox = cv.oy = 0; fn(kit(cv, at(cx, cy, 0, s))); const f = cv.finish({ cast: 0.5 }), c = mk(f.w, f.h); c.getContext('2d').putImageData(new ImageData(new Uint8ClampedArray(f.rgba.buffer, f.rgba.byteOffset, f.w * f.h * 4), f.w, f.h), 0, 0); return { c, k: f.w / w, cx, cy };
-}
-// 羽 1まい: 根もとが (cx, cy)・上へ 40マス。r … 太さ（長さ 1 に たいして）
-const LEN = 40, feather = (r, m, o = {}) => part(LEN * r * 2.6 + 8, LEN + 4, LEN * r * 1.3 + 4, LEN + 2, 1, (K) => blade(K, [0, 0], [0, -LEN], LEN * r, m, { sag: 0.035, cast: 0, ...o }));
+const { sin, cos } = Math, E = 0.5, NOSE = 0.24, NEAR = 7.4, SIZE = 0.76, RES = 96; // カメラが 見おろす 角・体の 上むき・カメラまで・大きさ・立体を 焼く こまかさ
 let KIT = null; const jobs = [];
 export function warmBird() { // 1コマに 1つずつ 作る。全部 できたら true
   if (!KIT) {
-    KIT = { prim: [], sec: [], tail: [] };
-    for (const [i, m] of [sky, deep].entries()) jobs.push(() => { KIT.prim[i] = feather(0.066, m, { tip: pink, tipAt: 0.82 }); }, () => { KIT.sec[i] = feather(0.13, m, { tip: i ? null : pink, tipAt: 0.86 }); });
-    jobs.push(() => { KIT.teal = feather(0.15, teal); }, () => { KIT.w1 = feather(0.2, W); KIT.w2 = feather(0.24, W); }, () => { KIT.ws = feather(0.22, WS); });
-    for (const [i, m] of [teal, pink, sky].entries()) jobs.push(() => { KIT.tail[i] = part(20, LEN + 4, 10, LEN + 2, 1, (K) => plume(K, [[0, 0], [0.4, -LEN * 0.33], [-0.4, -LEN * 0.66], [0, -LEN]], m, 3.1)); });
-    jobs.push(() => { KIT.head = part(44, 52, 22, 36, 1.75, (K) => headBack(K, {})); }, () => { KIT.body = part(44, 52, 22, 26, 1.2, (K) => K.poly([[-14, -13], [-8, -21], [8, -21], [14, -13], [12.4, 0], [6, 11], [0, 16], [-6, 11], [-12.4, 0]], W, { sph: [-3, -10, 18, 27] }, 6)); }, () => { KIT.arm = part(48, 14, 4, 7, 1, (K) => K.tube([[0, 0], [20, -0.6], [40, 0]], [4.4, 4.1, 3.6], W)); });
+    KIT = { prim: [], sec: [], tail: [], head: [] };
+    for (const [i, c] of ['sky', 'deep'].entries()) jobs.push(() => { KIT.prim[i] = feather(210, { col: c, tip: 'pink', tipAt: 0.78, r: 0.082, asym: -0.4, cut: 0.62, bend: 0.5, seed: 2 + i }); }, () => { KIT.sec[i] = feather(170, { col: c, tip: 'pink', tipAt: 0.86, r: 0.125, asym: -0.2, cut: 0.62, seed: 5 + i }); });
+    jobs.push(() => { KIT.up = feather(200, { col: 'under', r: 0.082, asym: 0.4, cut: 0.62, bend: 0.5, seed: 8, tip: 'pink', tipAt: 0.8 }); KIT.us = feather(160, { col: 'under', r: 0.13, cut: 0.64, seed: 9 }); });
+    jobs.push(() => { KIT.teal = feather(130, { col: 'teal', r: 0.19, cut: 0.5, sh: 0.26, seed: 11 }); }, () => { KIT.w1 = feather(110, { col: 'white', r: 0.22, cut: 0.46, sh: 0.15, seed: 13 }); KIT.uc = feather(110, { col: 'under', r: 0.22, cut: 0.46, sh: 0.2, seed: 14 }); });
+    for (const [i, c] of ['teal', 'pink', 'sky'].entries()) jobs.push(() => { KIT.tail[i] = plume(400, 60, c, i + 1); });
+    jobs.push(() => { KIT.body = bodyArt(RES, E + NOSE); }, () => { const B = KIT.body, x = B.c.getContext('2d'); x.globalCompositeOperation = 'source-atop'; for (let j = -1; j < 9; j++) { const z = -1 + j * 0.2, n = 3 + Math.round(3.4 * sin(Math.PI * cl(0.18 + j * 0.09, 0.05))), R = 0.52 * sin(Math.PI * cl(0.16 + j * 0.085, 0.1)); for (let i = 0; i < n; i++) { const v = n > 1 ? (i / (n - 1)) * 2 - 1 : 0, X = v * R * 0.94, a = flat([X, 0.4 * Math.sqrt(1 - v * v * 0.86), z + 0.2]), b = flat([X * 1.1, 0.4 * Math.sqrt(1 - v * v * 0.86) - 0.03, z - 0.2]), q = (p) => [(B.x + p[0]) * B.s, (B.y - p[1]) * B.s]; lay(x, KIT.w1, q(a), q(b), 0.13 * B.s, cl(0.46 - v * 0.5), 0.7); } } });
+    for (let i = 0; i < HEADS; i++) jobs.push(() => { KIT.head[i] = headArt(RES, mix(-YAW, YAW, i / (HEADS - 1)), E - 0.02); });
   }
   if (jobs.length) jobs.shift()(); return !jobs.length;
 }
 export const birdKit = () => KIT;
 
-// ───── 立体 → 画面（鳥の まん中が 0,0。U … 1マスの 画素）─────
-const ST = Math.sin(TILT), CT = Math.cos(TILT);
-const add = (a, b, k = 1) => [a[0] + b[0] * k, a[1] + b[1] * k, a[2] + b[2] * k];
-// 羽を 1まい: 根もと a → 先 b（画面の 点）。k … 横の 太さ・fx … 左右の むき
-function put(c, F, a, b, k = 1, fx = 1) { const dx = b[0] - a[0], dy = b[1] - a[1], L = Math.hypot(dx, dy); if (L < 0.5) return; const s = L / (LEN * F.k); c.save(); c.translate(a[0], a[1]); c.rotate(Math.atan2(dy, dx) + Math.PI / 2); c.scale(s * k * fx, s); c.drawImage(F.c, -F.cx * F.k, -F.cy * F.k); c.restore(); }
-const stamp = (c, F, x, y, s, rot = 0, sy = 1) => { c.save(); c.translate(x, y); c.rotate(rot); c.scale(s / F.k, (s * sy) / F.k); c.drawImage(F.c, -F.cx * F.k, -F.cy * F.k); c.restore(); }; // s … 1マス（部品の）が 何画素か
+// ───── 立体 → 画面 ─────
+const nT = E + NOSE, flat = ([x, y, z]) => [x, y * cos(nT) + z * sin(nT)]; // 体の 座標 → 焼く 時の 画面（遠近なし）
+// 体の 座標 → 画面 [右, 下, 大きさ]。roll … かたむき（＋ 右へ）
+//   かたむきの 半分は じくの まわり（つばさの 面の 見え方が 変わる）、のこりは 画面の 中で まわす（tiltOf。体・首・人の 絵も 同じだけ まわす）
+export const tiltOf = (roll) => roll * 0.72;
+function camera(U, roll, nose) { const a = E + NOSE + nose, ca = cos(a), sa = sin(a), q = roll * 0.42, cr = cos(q), sr = sin(q), ct = cos(tiltOf(roll)), st = sin(tiltOf(roll)), k0 = U * SIZE; return (p) => { const x = p[0] * cr + p[1] * sr, y = p[1] * cr - p[0] * sr, k = (k0 * NEAR) / (NEAR + p[2] * ca - y * sa), X = x * k, Y = -(y * ca + p[2] * sa) * k; return [X * ct - Y * st, X * st + Y * ct, k]; }; }
+const add = (a, b, k = 1) => [a[0] + b[0] * k, a[1] + b[1] * k, a[2] + b[2] * k], cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]], dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2], unit = (a) => { const l = Math.hypot(...a) || 1; return [a[0] / l, a[1] / l, a[2] / l]; };
+const SUN = unit([-0.78, 0.5, 0.36]);
+// 羽を 1まい: 根もと a → 先 b（画面の 点）・w … 半ぶんの はば（画素。負なら 裏がえし）・lit … 光 0〜1
+function lay(c, F, a, b, w, lit, al = 1) { const dx = b[0] - a[0], dy = b[1] - a[1], L = Math.hypot(dx, dy); if (L < 0.5) return; const sy = L / F.len, sx = w / (F.cx - 6); c.save(); c.transform((-dy / L) * sx, (dx / L) * sx, (-dx / L) * sy, (-dy / L) * sy, a[0], a[1]); c.globalAlpha *= al; if (lit < 0.98) c.drawImage(F.S, -F.cx, -F.cy); if (lit > 0.02) { c.globalAlpha *= lit; c.drawImage(F.L, -F.cx, -F.cy); } c.restore(); }
 
-// 翼 1つ。side … 1 右・-1 左。o { flap はばたき（-1 下〜1 上）, late 先の おくれ, open 開き（0〜1）, ruf 乱れ, t }
+// ───── 翼 ─────  side … 1 右・-1 左。o … { ph, pw, dive, ruf, t, bias（かたむく 時の 左右の 差）, sun }
+//   u: 0 肩 → 1 手の 先。だんだん おくれて 動く
 function wing(c, P, side, o) {
-  const { flap, late, open, ruf, t } = o, dih1 = 0.1 + flap * 0.52, dih2 = -0.02 + late * 0.72 + flap * 0.16, fold = 1 - open, dir = (ang, d) => [side * Math.cos(d) * Math.cos(ang), Math.sin(d), -Math.sin(ang) * 0.9];
-  const sh = [side * 0.3, 0.16, 0.42], el = add(sh, dir(-0.42 - fold * 0.3, dih1), 0.68 - fold * 0.2), wr = add(el, dir(0.1 + fold * 0.7, mix(dih1, dih2, 0.35)), 0.82), tip = add(wr, dir(0.42 + fold * 0.8, dih2), 0.4);
-  const on = (u) => (u < 0.4 ? add(sh, add(el, sh, -1), u / 0.4) : u < 0.84 ? add(el, add(wr, el, -1), (u - 0.4) / 0.44) : add(wr, add(tip, wr, -1), (u - 0.84) / 0.16));
-  const qv = (i, k = 1) => ruf * (Math.sin(t / 47 + i * 1.9) * 0.1 + Math.sin(t / 31 + i * 3.1) * 0.055) * k, sag = -flap * 0.24, fx = side, sw = fold * 0.55, go = (F, r, a, L, lift, k) => put(c, F, P(r), P(add(r, [side * Math.sin(a) * L, lift * L, -Math.cos(a) * L])), k, fx);
-  // 風切り羽: うで（8まい）→ 手（8まい。先が 指の ように わかれ、上へ しなる）
-  for (let i = 0; i < 8; i++) { const v = i / 7; go(KIT.sec[i % 2], on(0.05 + v * 0.74), 0.05 + v * 0.42 - sw * 0.4 + qv(i), 1.16 + 0.13 * Math.sin(v * Math.PI), sag * 0.4 - 0.02 + dih1 * 0.1, 1.1); }
-  for (let i = 0; i < 8; i++) { const v = i / 7, bend = Math.max(0, -flap) * 0.5 + late * 0.4 + 0.14; go(KIT.prim[i % 2], on(0.77 + v * 0.23), 0.5 + v * (0.7 + 0.5 * open) - sw + qv(i + 12, 1.5), 1.18 + 0.44 * Math.sin((0.25 + v * 0.62) * Math.PI) - v * 0.06, bend * (0.3 + v * 0.7), 1.32); }
-  // 雨おおい: 緑 → 白 → 小さい 白
-  for (const [F, n, L, to, fw, lift, k] of [[KIT.teal, 13, 0.84, 0.97, 0.02, 0.012, 1.1], [KIT.w1, 15, 0.56, 0.97, 0.08, 0.026, 1.12], [KIT.w2, 16, 0.33, 0.985, 0.14, 0.04, 1.12]]) for (let i = 0; i < n; i++) { const v = i / (n - 1), r = add(on(0.02 + v * (to - 0.02)), [0, lift, fw]); go(F, r, 0.02 + v ** 1.6 * 1.06 - sw * v + qv(i + n, 0.6), L * (1 - 0.2 * v), sag * 0.3 + late * v * 0.1, k); }
-  // 前の へり: まるい 腕
-  const pts = [0, 0.14, 0.28, 0.4, 0.54, 0.68, 0.84, 0.93, 1.02].map((u) => P(add(on(Math.min(1, u)), [side * Math.max(0, u - 1) * 2, 0.06, 0.17 - 0.05 * u]))), un = Math.abs(P([1, 0, 0])[0]); c.lineCap = c.lineJoin = 'round';
-  for (const [w0, col, dy, add2] of [[0.2, '#3b4560', 0, 0.018], [0.2, '#c2ccd6', 0, 0], [0.165, '#e6ebec', -0.012, 0], [0.105, '#faf9f4', -0.028, 0]]) { c.strokeStyle = col; for (let i = 0; i < pts.length - 1; i++) { c.lineWidth = Math.max(0.6, un * (w0 * (1 - i * 0.088) + add2)); c.beginPath(); c.moveTo(pts[i][0], pts[i][1] + dy * un); c.lineTo(pts[i + 1][0], pts[i + 1][1] + dy * un); c.stroke(); } }
+  const { ph, pw, dive, ruf, t } = o, beat = (lag) => { const s = sin(ph - lag); return (s > 0 ? s : s * 0.86) * pw * (1 - Math.abs(o.bias) * 3); }, up = Math.max(0, cos(ph - 0.55)) * pw, fold = cl(up * 0.42 + dive * 0.95), dn = -cos(ph - 0.4) * pw;
+  const d1 = 0.2 + beat(0) * 0.66 + o.bias, d2 = 0.04 + beat(0.5) * 0.92 + o.bias * 1.2, d3 = -0.1 + beat(1.15) * 1.08 + o.bias * 1.3 - fold * 0.2; // 上腕・前腕・手の 上がり
+  const D = (s, d) => [side * cos(d) * cos(s), sin(d), -sin(s)], S = [side * 0.33, 0.2, 0.42], J1 = add(S, D(-0.3 + fold * 0.62, mix(d1, d1 * 0.6, dive)), 0.78), J2 = add(J1, D(0.02 - fold * 0.5 + dive * 0.9, d2), 0.95), J3 = add(J2, D(0.3 + fold * 0.95, d3), 0.5), J = [S, J1, J2, J3], cut = [0, 0.36, 0.78, 1];
+  const on = (u) => { const i = u < 0.36 ? 0 : u < 0.78 ? 1 : 2, v = (u - cut[i]) / (cut[i + 1] - cut[i]), a = J[i], b = J[i + 1], l = add(a, add(b, a, -1), v); l[2] += 0.05 * sin(Math.PI * v) * (i ? 1 : -1); return l; }; // 骨の 上の 点
+  const dih = (u) => (u < 0.36 ? mix(d1, mix(d1, d2, 0.4), u / 0.36) : u < 0.78 ? mix(mix(d1, d2, 0.4), mix(d2, d3, 0.4), (u - 0.36) / 0.42) : mix(mix(d2, d3, 0.4), d3, (u - 0.78) / 0.22));
+  const twist = (u) => 0.3 + dn * -0.1 * (1 - u) - dn * 0.42 * u * u + dive * 0.3; // 前の へりの 上むき: 下げる 時は 先が 前へ たおれる
+  // 1まい: 骨の 上 u・外への ひらき be（0 後ろ・π/2 外）・長さ・はば・持ち上げ
+  const go = (top, low, u, be, L, w, lift, fw, i, k = 1, curl = 0) => {
+    const d = dih(u), tw = twist(u), n0 = [-side * sin(d), cos(d), 0], e0 = [side * cos(d), sin(d), 0], ch = [-n0[0] * sin(tw), -n0[1] * sin(tw), -cos(tw)], q = be + ruf * (sin(t / 47 + i * 1.9) * 0.05 + sin(t / 31 + i * 3.1) * 0.03) * k, n = unit(cross(side > 0 ? ch : e0, side > 0 ? e0 : ch)), LL = L * (1 + 0.045 * sin(i * 7.3 + w * 90)), cv = curl + ruf * sin(t / 39 + i * 2.3) * 0.05 * k;
+    const f = [0, 1, 2].map((j) => ch[j] * cos(q) + e0[j] * sin(q) - n[j] * cv), wd = [0, 1, 2].map((j) => e0[j] * cos(q) - ch[j] * sin(q)), r = add(add(on(u), n, -lift), ch, -fw), b = add(r, f, LL), pr = P(r), pb = P(b), pw2 = P(add(add(r, f, LL * 0.5), wd, w)), pm = P(add(r, f, LL * 0.5)); // n は 下むき
+    const dx = pb[0] - pr[0], dy = pb[1] - pr[1], l = Math.hypot(dx, dy) || 1, ac = ((pw2[0] - pm[0]) * -dy + (pw2[1] - pm[1]) * dx) / l, face = ac * side < 0 || !low; // 表が 見えるか
+    const nn = o.turn([-n[0], -n[1], -n[2]]), li = cl(0.36 + dot(nn, SUN) * 0.62) * o.sun, F = face ? top : low, aw = Math.max(Math.abs(ac), w * pm[2] * 0.2); lay(c, F, pr, pb, face ? -side * aw : side * aw, face ? li : cl(0.62 - li * 0.6) * o.sun);
+  };
+  // 風切り羽: 手（9まい。外が 下・内が 上）→ うで（10まい）
+  const bend = -(Math.max(0, -dn) * 0.05) + Math.max(0, dn) * -0.3 - 0.08, open = 1 - fold * 0.75;
+  for (let i = 0; i < 9; i++) { const v = i / 8; go(KIT.prim[i % 2], KIT.up, mix(0.995, 0.8, v), mix(1.36, 0.5, v ** 0.85) * open + fold * 0.32 - dive * 0.1, 1.3 + 0.24 * sin((0.2 + v * 0.75) * Math.PI) - v * 0.16, 0.1, 0, 0, i, 1.4, bend * (1 - v * 0.7)); }
+  for (let i = 0; i < 10; i++) { const v = i / 9; go(KIT.sec[i % 2], KIT.us, mix(0.77, 0.03, v), mix(0.44, 0.02, v ** 0.8) * open, mix(1.1, 0.94, v), 0.135, 0.004, 0, i + 9, 1, bend * 0.25); }
+  // 雨おおい: 緑 → 白 → 白（小さい）
+  for (const [F, n, l0, l1, w, lift, fw, u1] of [[KIT.teal, 15, 0.7, 0.78, 0.12, 0.02, 0.02, 0.97], [KIT.w1, 15, 0.47, 0.54, 0.1, 0.035, 0.03, 0.975], [KIT.w1, 16, 0.34, 0.41, 0.09, 0.046, 0.06, 0.98], [KIT.w1, 17, 0.21, 0.28, 0.08, 0.056, 0.1, 0.985]]) for (let i = 0; i < n; i++) { const v = i / (n - 1), u = mix(u1, 0.02, v); go(F, KIT.uc, u, mix(1.12, 0.04, cl(v * 1.5) ** 0.8) * open + fold * 0.3, mix(l0, l1, v), w, lift, fw, i + n * 2, 0.7, bend * 0.15); }
+  // 前の へり: まるい うで（光の 側は 明るい）
+  const pts = []; for (let i = 0; i <= 14; i++) { const u = (i / 14) * 0.99, d = dih(u), tw = twist(u); pts.push(P(add(on(u), [side * sin(d) * -0.03 + side * sin(d) * sin(tw) * -0.1, 0.03 + cos(d) * sin(tw) * 0.1, 0.1 * cos(tw)]))); }
+  c.lineCap = c.lineJoin = 'round'; const li = (side < 0 ? 0.85 : 0.5) * o.sun, tone = (q) => `rgb(${[0, 1, 2].map((i) => Math.round(255 * mix([0.5, 0.57, 0.76][i], [1, 0.93, 0.86][i], cl(q)))).join()})`;
+  for (const [w0, q, off] of [[0.17, li * 0.25, 0.012], [0.135, 0.25 + li * 0.45, 0], [0.085, 0.42 + li * 0.6, -0.018], [0.035, 0.6 + li * 0.75, -0.04]]) { c.strokeStyle = tone(q); for (let i = 0; i < 14; i++) { const a = pts[i], b = pts[i + 1], k = (a[2] + b[2]) / 2; c.lineWidth = Math.max(0.5, k * w0 * (1 - i * 0.03) * (i > 10 ? 1 - (i - 10) * 0.24 : 1)); c.beginPath(); c.moveTo(a[0], a[1] + off * k); c.lineTo(b[0], b[1] + off * k); c.stroke(); } }
 }
+// かざり羽を 曲がった 道に そわせる（横に 切って 貼る）
+function trail(c, F, pts, w, lit) { const n = pts.length - 1; for (let i = 0; i < n; i++) { const a = pts[i], b = pts[i + 1], dx = b[0] - a[0], dy = b[1] - a[1], L = Math.hypot(dx, dy); if (L < 0.1) continue; const h = F.h / n, y = F.h - (i + 1) * h, ex = i < n - 1 ? 1.2 : 1, W = w * (a[2] + b[2]); c.save(); c.translate(a[0], a[1]); c.rotate(Math.atan2(dy, dx) + Math.PI / 2); const g = c.globalAlpha, sy = Math.max(0, y - h * (ex - 1)), sh = y + h - sy; c.drawImage(F.S, 0, sy, F.w, sh, -W / 2, -L * (sh / h), W, L * (sh / h) + 0.4); c.globalAlpha = g * lit; c.drawImage(F.L, 0, sy, F.w, sh, -W / 2, -L * (sh / h), W, L * (sh / h) + 0.4); c.restore(); } }
 
 // ───── フウラ 1羽 ─────
-// o { x, y 画面の 所, U 1マスの 画素, t ミリ秒, ph はばたきの 位相, power はばたきの 大きさ, roll かたむき, pitch 上下（+ 上）, ruf 風の 乱れ 0〜1, hurt 当たった 後, dive 0〜1 羽を たたんで 落ちる, riders(c, U, P) }
+// o { x, y 画面の 所, U 1マスの 画素, t ミリ秒, ph はばたきの 位相, power はばたきの 大きさ, roll かたむき（＋ 右へ）, pitch 上下（＋ 上）, ruf 風の 乱れ 0〜1, hurt 当たった 後, dive 0〜1 羽を たたんで 落ちる, yaw 首の むき（＋ 右）, sun 朝の 光 0〜1, riders(c, U, P) }
 export function drawBird(c, o) {
-  const { U, t } = o, s = Math.sin(o.ph), flap = ((s > 0 ? s : s * 0.72) * o.power + 0.12) * (1 - o.dive), late = Math.sin(o.ph - 0.85) * o.power * (1 - o.dive), open = cl(0.66 + 0.34 * (1 - Math.max(0, s) * 0.7 * o.power) - o.dive * 0.95), P = (p) => [p[0] * U, -(p[1] * CT + p[2] * ST) * U], lean = o.roll, ruf = o.ruf + o.hurt * 0.8;
-  c.save(); c.translate(o.x, o.y + s * 0.07 * o.power * U); c.rotate(lean * 0.62); c.imageSmoothingEnabled = true; c.imageSmoothingQuality = 'high';
-  // かざり羽 5本: 風に なびく
-  for (const i of [0, 4, 1, 3, 2]) { const v = i - 2, w1 = Math.sin(t / 420 + i * 1.1) * 0.06 + Math.sin(t / 90 + i * 2.3) * 0.045 * ruf, a = v * 0.21 * (1 - o.dive * 0.6) - lean * 0.26 + w1, L = 2.15 - Math.abs(v) * 0.17, r = [v * 0.06, 0.02, -0.62]; put(c, KIT.tail[[0, 1, 0, 1, 2][i]], P(r), P(add(r, [Math.sin(a) * L, -0.08 - o.pitch * 0.25 + w1 * 0.8, -Math.cos(a) * L])), 1.05, v < 0 ? -1 : 1); }
-  const far = lean > 0 ? 1 : -1; for (const side of [far, -far]) wing(c, P, side, { flap: cl(flap - side * lean * 0.1, -1, 1.1), late, open, ruf, t: t + side * 60 });
-  // くび → 頭 → 体（体は 羽を かさねる）
-  const [nx, ny] = P([lean * 0.12, 0.3, 1.06]), hx = nx + lean * U * 0.1, hy = ny - U * (0.12 + o.pitch * 0.08); c.lineCap = 'round'; for (const [w, col, dx] of [[0.42, '#3b4560', 0], [0.385, '#9eacbe', 0], [0.34, '#dfe6ea', -0.012], [0.2, '#faf9f4', -0.05]]) { c.strokeStyle = col; c.lineWidth = U * w; c.beginPath(); c.moveTo(dx * U, P([0, 0.2, 0.5])[1]); c.quadraticCurveTo(nx * 0.4 + dx * U, P([0, 0.3, 0.8])[1], hx + dx * U, hy + U * 0.08); c.stroke(); }
-  stamp(c, KIT.head, hx, hy, U * 0.0172, lean * 0.16 + Math.sin(t / 700) * 0.02); const [bx, by] = P([0, 0.06, -0.02]); stamp(c, KIT.body, bx, by, U * 0.0262, 0, 1.04);
-  for (const [z, l] of [[-0.42, [-1, 1]], [-0.22, [-2, 0, 2]], [0, [-3, -1, 1, 3]], [0.24, [-2, 0, 2]], [0.44, [-1, 1]]]) for (const x of l) { const a = P([x * 0.088, 0.2, z + 0.14]), w2 = Math.sin(t / 60 + x * 2 + z * 9) * ruf * 0.02; put(c, KIT.w1, a, [a[0] * 1.12 + w2 * U, a[1] + U * 0.3], 1.25, x < 0 ? -1 : 1); }
-  o.riders?.(c, U, P); c.restore();
+  const { U, t } = o, roll = o.roll * 1.05, pw = o.power * (1 - o.dive), ruf = 0.18 + o.ruf + o.hurt * 0.8, P = camera(U, roll, o.pitch * 0.16 - o.dive * 0.9), sun = o.sun ?? 1, cr = cos(roll), sr = sin(roll), turn = (v) => [v[0] * cr + v[1] * sr, v[1] * cr - v[0] * sr, v[2]], yaw = o.yaw ?? roll * 1.2;
+  c.save(); c.translate(o.x, o.y + sin(o.ph - 0.2) * 0.09 * pw * U); c.imageSmoothingEnabled = true; c.imageSmoothingQuality = 'high';
+  // かざり羽 5本
+  for (const i of [0, 4, 1, 3, 2]) { const v = i - 2, pts = []; for (let k = 0; k <= 9; k++) { const u = k / 9, w = sin(t / 380 + i * 1.1 - u * 2.6) * 0.16 * u + sin(t / 95 + i * 2.3 - u * 4) * 0.05 * ruf * u, a = v * 0.23 * (1 - o.dive * 0.6); pts.push(P([v * 0.07 + sin(a) * 2.2 * u + w - roll * 0.5 * u * u, 0.02 - 0.3 * u * u - o.pitch * 0.4 * u * u + w * 0.5, -0.95 - cos(a) * 2.05 * u + Math.abs(v) * 0.16 * u])); } trail(c, KIT.tail[[0, 1, 0, 1, 2][i]], pts, 0.15, cl(0.5 - v * 0.16) * sun); }
+  for (const i of [0, 5, 1, 4, 2, 3]) { const v = i - 2.5, a = v * 0.2, r = [v * 0.07, 0.06, -0.72], q = P(r), b = P([r[0] + sin(a) * 0.72, 0.02 + sin(t / 210 + i) * 0.015 * ruf, r[2] - cos(a) * 0.72]); lay(c, i % 2 ? KIT.sec[0] : KIT.w1, q, b, (v < 0 ? -1 : 1) * 0.13 * q[2], cl(0.5 - v * 0.14) * sun); }
+  for (const side of roll > 0 ? [1, -1] : [-1, 1]) wing(c, P, side, { ph: o.ph, pw, dive: o.dive, ruf, t: t + side * 60, bias: -side * o.roll * 0.1 * (1 - o.dive), turn, sun });
+  // 首と 頭（むこう）→ 体
+  const B = KIT.body, stamp = (A, p, al = 1) => { const k = p[2] / A.s; c.save(); c.translate(p[0], p[1]); c.rotate(tiltOf(roll)); c.globalAlpha = al; c.drawImage(A.c, -A.x * A.s * k, -A.y * A.s * k, A.c.width * k, A.c.height * k); c.restore(); };
+  stamp(B, P([0, 0, 0]));
+  const f = (cl(yaw / YAW, -1, 1) * 0.5 + 0.5) * (HEADS - 1), i0 = Math.min(HEADS - 2, Math.floor(f)), nk = P([0, 0.2, 0.84]); stamp(KIT.head[i0], nk); const fq = cl((f - i0 - 0.32) / 0.36); if (fq > 0.01) stamp(KIT.head[i0 + 1], nk, fq);
+  { const a = P(collarAt(yaw, -1.15)), b = P(collarAt(yaw, 1.15)), m = P(collarAt(yaw, 0)); c.lineCap = 'round'; for (const [w, col, dy] of [[0.075, '#4a2a2c', 0.008], [0.058, '#a8683c', 0], [0.02, '#e8b878', -0.012]]) { c.strokeStyle = col; c.lineWidth = m[2] * w; c.beginPath(); c.moveTo(a[0], a[1] + dy * m[2]); c.quadraticCurveTo(m[0], m[1] + (0.09 + dy) * m[2], b[0], b[1] + dy * m[2]); c.stroke(); } }
+  o.riders?.(c, U, P, yaw); c.restore();
+}
+// 首の わ（手綱の 先）: 体の 座標
+export const collarAt = (yaw, side) => { const H = headAt(yaw); return [H[0] * 0.72 + side * 0.13, 0.2 + 0.52, 0.84 + 0.42]; };
+// 描いた 1羽（紙 cv・x）に 空の 光を のせる: 光の 側は 朝焼けの 色・反対は 青い 影。ふちだけ 光る 線（紙を 少し ずらして 抜く）
+//   X, Y … 鳥の まん中（画素）・u … 1マスの 画素（紙の 上）
+let RC = null;
+export function lightBird(cv, x, X, Y, u, P) {
+  const W = cv.width, H = cv.height, d = P.gx > 0.05 ? 1 : -1; if (!RC || RC.width !== W || RC.height !== H) RC = mk(W, H); const y = RC.getContext('2d');
+  const rim = (ox, oy, col) => { y.globalCompositeOperation = 'copy'; y.drawImage(cv, 0, 0); y.globalCompositeOperation = 'source-in'; y.fillStyle = col; y.fillRect(0, 0, W, H); y.globalCompositeOperation = 'destination-out'; y.drawImage(cv, ox, oy); x.drawImage(RC, 0, 0); };
+  x.save(); x.setTransform(1, 0, 0, 1, 0, 0); x.globalCompositeOperation = 'source-atop'; x.fillStyle = lin(x, X + d * u * 2.3, Y - u * 0.7, X - d * u * 2.3, Y + u * 0.7, [0, hexA(P.glow, 0.42 * P.ga)], [0.34, hexA(P.glow, 0.1 * P.ga)], [0.52, `rgba(18,24,74,${P.dim * 0.35})`], [1, `rgba(16,22,72,${P.dim * 1.25})`]); x.fillRect(0, 0, W, H);
+  const k = Math.max(1, u * 0.02); if (P.ga > 0.05) { x.globalAlpha = Math.min(1, P.ga * 0.5); rim(-d * k * 2.6, k * 1.4, P.glow); x.globalAlpha = Math.min(1, P.ga * 1.1); rim(-d * k, k * 0.6, mixC(P.glow, '#fff0d8', 0.45)); } x.globalAlpha = 0.34; rim(d * k * 1.6, -k * 0.6, '#2a3f86'); x.restore();
+}
+// 海に 走る 影と 風の 跡（高さが 分かる）。X・Y … 影の まん中・k … 海の 1マスの 画素・low 0〜1 低い ほど こい・flap 1 で 上げて いる
+export function drawWake(c, P, X, Y, k, D, t, low, flap = 0, lean = 0) {
+  const w = k * (2.5 - 0.5 * Math.abs(flap)), h = k * 0.34; c.save(); c.translate(X, Y); c.rotate(lean * 0.12);
+  for (const [dx, sw, sh, a] of [[0, 0.32, 1.5, 0.5], [-0.42, 0.62, 0.62, 0.42], [0.42, 0.62, 0.62, 0.42], [0, 1.5, 1.7, 0.2]]) { c.save(); c.translate(dx * w, 0); c.scale(w * sw, h * sh); c.fillStyle = rad(c, 0, 0, 1, [0, `rgba(6,10,34,${a * low})`], [0.45, `rgba(6,10,34,${a * 0.7 * low})`], [1, 'rgba(6,10,34,0)']); c.fillRect(-1, -1, 2, 2); c.restore(); }
+  c.globalCompositeOperation = 'lighter'; c.lineCap = 'round'; for (let i = 0; i < 34; i++) { const sd = i % 2 ? 1 : -1, u = (rnd(i, 3) + (D * 0.045 + t * 0.00006) * (0.8 + 0.4 * rnd(i, 4))) % 1, y = (u - 0.22) * k * 2.5, x = sd * (w * (0.16 + 0.9 * rnd(i, 5) ** 0.7) + u * k * 0.55), L = k * (0.16 + 0.34 * rnd(i, 6)) * (0.5 + u); c.globalAlpha = 0.4 * low * sin(Math.PI * u) ** 1.2 * (0.4 + 0.6 * rnd(i, 7)); c.strokeStyle = P.lit; c.lineWidth = Math.max(0.7, k * 0.016 * (0.6 + u)); c.beginPath(); c.moveTo(x, y); c.quadraticCurveTo(x + sd * L * 0.6, y + L * 0.05, x + sd * L, y + L * 0.22); c.stroke(); }
+  c.restore();
 }
 // ふわりと 散る 羽（当たった 時）
-export function drawDown(c, x, y, s, a, al) { const F = KIT.w2, k = s / (LEN * F.k); c.save(); c.globalAlpha = al; c.translate(x, y); c.rotate(a); c.scale(k, k * (0.55 + 0.45 * Math.abs(Math.cos(a * 1.7)))); c.drawImage(F.c, -F.cx * F.k, (-F.cy * F.k) / 2); c.restore(); }
+export function drawDown(c, x, y, s, a, al) { const F = KIT.w1, k = s / F.len; c.save(); c.globalAlpha = al; c.translate(x, y); c.rotate(a); c.scale(k, k * (0.55 + 0.45 * Math.abs(Math.cos(a * 1.7)))); c.drawImage(F.L, -F.cx, -F.cy / 2); c.restore(); }
