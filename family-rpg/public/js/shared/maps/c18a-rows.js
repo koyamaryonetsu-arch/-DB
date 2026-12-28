@@ -83,7 +83,7 @@ export const WIND18A = [
     { id: 'w4c', at: 3700, x: 16, y: 9, w: 13, h: 2, dir: 'left', flag: { x: 27, y: 8 }, back: { x: 22, y: 21 } }],
 ];
 export const WRECK_POS18A = [
-  { arrive: { x: 24, y: 41 }, south: { x: 24, y: 43 }, north: { x: 24, y: 3 }, back: { x: 24, y: 5 }, talk: { x: 24, y: 38 }, window: { x: 23, y: 39 }, rope: { x: 24, y: 24 }, cargo: { x: 29, y: 38 }, blueShip: { x: 10, y: 11 }, steps: { x: 16, y: 11 }, barrel: { x: 22, y: 31 }, spouts: [{ x: 28, y: 10 }], spoutTo: { x: 24, y: 37 } }, // 1階 荷船の 腹（barrel … 飛んで 行く たる。穴は x 33〜34・y 31〜32）
+  { arrive: { x: 24, y: 41 }, south: { x: 24, y: 43 }, north: { x: 24, y: 3 }, back: { x: 24, y: 5 }, talk: { x: 24, y: 38 }, window: { x: 23, y: 39 }, rope: { x: 24, y: 24 }, cargo: { x: 29, y: 38 }, blueShip: { x: 10, y: 11 }, steps: { x: 16, y: 11 }, barrel: { x: 22, y: 31 }, spouts: [{ x: 28, y: 10 }, { x: 33, y: 9 }], spoutTo: { x: 24, y: 37 } }, // 1階 荷船の 腹（barrel … 飛んで 行く たる。穴は x 33〜34・y 31〜32）
   { arrive: { x: 8, y: 36 }, south: { x: 8, y: 38 }, north: { x: 36, y: 3 }, back: { x: 36, y: 5 }, talk: { x: 12, y: 35 }, plates: { x: 23, y: 31 }, menu: { x: 28, y: 28 }, rope: { x: 37, y: 15 }, spouts: [{ x: 38, y: 6 }], spoutTo: { x: 10, y: 34 } }, // 2階 客船の 食堂
   { arrive: { x: 22, y: 37 }, south: { x: 22, y: 39 }, north: { x: 22, y: 4 }, back: { x: 22, y: 9 }, talk: { x: 22, y: 35 }, desk: { x: 17, y: 32 }, log: { x: 17, y: 32 }, lamp: { x: 19, y: 32 }, hammock: { x: 27, y: 34 }, clock: { x: 25, y: 29 }, rest: { x: 24, y: 34 }, deck: { x: 7, y: 7, w: 30, h: 14 }, boss: { x: 22, y: 12 }, bossStart: { x: 22, y: 18 }, bossTrig: { x: 20, y: 20, w: 5, h: 1 }, bossAfter: { x: 17, y: 11 } }, // 3階 逆さの 船長室（休み所）と 平らな 甲板
   { arrive: { x: 22, y: 36 }, south: { x: 22, y: 38 }, north: { x: 22, y: 3 }, back: { x: 22, y: 5 }, talk: { x: 22, y: 33 }, patch: { x: 25, y: 18 }, spouts: [{ x: 7, y: 6 }, { x: 37, y: 6 }, { x: 37, y: 33 }, { x: 11, y: 18 }, { x: 27, y: 6 }], spoutTo: { x: 22, y: 34 } }, // 4階 帆の 迷路（spouts … 風の 抜ける あな。はじめの 部屋へ もどれる）
@@ -97,7 +97,7 @@ export const WRECK_PRINTS18A = [
 ];
 const at = (k, x, y, o = {}) => ({ k, x: x + 0.5, y: y + 0.84, ...o });
 export const WRECK_SCENERY18A = [
-  [at('wsidest', 20, 34), at('wsidest', 27, 23), at('wsidest', 17, 5)], // 横に 付いた 階段（かべに）
+  [at('wsidest', 19, 35), at('wsidest', 29, 35), at('wsidest', 27, 23), at('wsidest', 18, 23), at('wsidest', 16, 6)], // 横に 付いた 階段（かべに）
   [[15, 34], [27, 36], [16, 25], [29, 19], [18, 9], [28, 8]].map(([x, y]) => at('wtables', x, y)), // 頭の 上の 逆さの テーブル
   [], [],
 ];
