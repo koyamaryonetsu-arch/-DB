@@ -6,7 +6,7 @@ import { grid, toRows, fill, put, disc } from './c16b-rows.js';
 import { hash2 } from '../rng.js';
 const R = (x, y, s) => hash2(x, y, s), noise = (x, s) => { const i = Math.floor(x / 4), u = x / 4 - i, a = u * u * (3 - 2 * u); return R(i, 1, s) * (1 - a) + R(i + 1, 1, s) * a; };
 // 置き物: [id, x（まん中）, y, よこの マス, 絵, { flag … 印が ついてから 出る・not … 印が つくと なくなる }]。id ごとの 言葉は 台本（docs/part6/serifu-c18b.txt「調べられる 物」）
-const item = ([id, x, y, w, k, o = {}]) => ({ id, x, y, w, k, ...o }), scene = (l) => l.map((q) => at(q.k, q.x + (q.w === 2 ? 0.5 : 0), q.y, { ...(q.flag ? { flag: q.flag } : {}), ...(q.not ? { not: q.not } : {}) }));
+const item = ([id, x, y, w, k, o = {}]) => ({ id, x, y, w, k, ...o }), scene = (l) => l.map((q) => at(q.k, q.x + (q.w === 2 ? 0.5 : 0), q.y, { ...(q.flag ? { flag: q.flag } : {}), ...(q.not ? { not: q.not } : {}), ...(q.s ? { s: q.s } : {}) }));
 const at = (k, x, y, o = {}) => ({ k, x: x + 0.5, y: y + 0.84, ...o }), wallAt = (k, x, y, o = {}) => at(k, x, y, { y: y + 1.03, ...o });
 
 // ───── 宙づりの 船団（44×40）3つ ─────  2せきずつ 天びんで つるして ある。荷を うつすと、片方が 上がり、もう 片方が 下がって、わたり板の とどく 先が かわる
@@ -95,7 +95,7 @@ export const KUGA_ITEMS18B = [
   ['cradle', 2, 15, 2, 'pcradle'], ['sign', 5, 15, 2, 'psign'], ['report', 8, 15, 1, 'preport'], ['love', 10, 15, 1, 'plove'], ['plate', 12, 15, 1, 'pplate'], ['cage', 16, 15, 1, 'kcage'], ['books', 18, 15, 3, 'kbooks'],
   ['whiteball', 2, 19, 1, 'pwball'], ['yellowumb', 4, 19, 1, 'pyumb'], ['starlamp', 6, 19, 1, 'pstar'], ['buttons', 10, 19, 3, 'kbuttons'],
   ['guest', 14, 11, 1, 'pguest'], ['bell', 17, 19, 1, 'pbell'], ['sack', 17, 21, 1, 'psack', { not: 'c18b_kite' }], ['boots', 11, 21, 1, 'pboots'],
-  ['bed', 24, 4, 2, 'kbed', { not: 'c18b_call' }], ['bed', 24, 4, 2, 'kbedf', { flag: 'c18b_call' }], ['cane', 27, 4, 1, 'pcane', { flag: 'c18b_call' }], ['basin', 22, 3, 1, 'kbasin'],
+  ['bed', 24, 4, 2, 'kbed', { not: 'c18b_call' }], ['bed', 24, 4, 2, 'kbedf', { flag: 'c18b_call' }], ['cane', 26, 4, 1, 'pcane', { flag: 'c18b_call', s: 0.62 }], ['basin', 22, 3, 1, 'kbasin'],
   ['medicine', 23, 12, 3, 'kmedi'], ['stove', 28, 12, 1, 'kstove'], ['desk', 25, 15, 2, 'kdesk'], ['bag', 28, 15, 1, 'pbag'], ['table', 25, 19, 3, 'ktable'],
 ].map(item);
 // かべに ある 物（y … かべの 一番 下の 列。すぐ 下の マスから 調べる）

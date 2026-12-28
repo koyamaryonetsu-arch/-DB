@@ -26,6 +26,6 @@ import { pic, hush } from './story-c18a-kit.js';
 const P7 = BOTTLE_POS18B[0].arrive;
 export const stage7 = (more = [], light = NOW) => [
   fadeOut, ['guestHide', true], ['teleport', C18B_MAP.b1, ...c(P7), 'up'], ['hideNpc', 'c18b_haruka_b1'], ['hideNpc', 'c18b_yama_kuga'], light,
-  hk('', P7.x - 2, P7.y - 1, 'up'), ku('_hi', P7.x + 3, P7.y - 1.4, 'up'), sp(P7.x - 1.2, P7.y + 1.3, 'up'), no(P7.x + 2, P7.y + 1.4, 'up'), ['look', P7.x + 0.5, P7.y - 2], ...more, fadeIn,
+  hk('', P7.x - 1.9, P7.y - 1.7, 'up'), ku('_hi', P7.x + 3, P7.y - 1.4, 'up'), sp(P7.x - 1.2, P7.y + 1.3, 'up'), no(P7.x + 2, P7.y + 1.4, 'up'), ['look', P7.x + 0.5, P7.y - 2], ...more, fadeIn,
 ];
 export const gone7 = () => [...gone('hk', 'ku', 'sp', 'no'), ['hideNpc', 'c18b_haruka_b1', false], ['hideNpc', 'c18b_yama_kuga', false], ['look'], NOW];

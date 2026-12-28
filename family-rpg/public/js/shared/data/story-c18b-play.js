@@ -28,13 +28,13 @@ const basket = (pair) => (x) => {
 
 // ───── 1-3 落ちて 来る 荷 ─────
 const dropScene = () => [
-  fadeOut, ['guestHide', true], ['teleport', W.r1, CX, CY + 2, 'right'], ['hideNpc', 'c18b_haruka_r1'], hk('', CX + 1.2, CY + 1.4, 'right'), sp(CX - 1.4, CY + 1.4, 'right'), no(CX - 0.6, CY + 2.8, 'right'), ['look', CX + 1.4, CY + 1], fadeIn, act('ba', 'c18x_barrel', CX + 2.6, CY + 2, 'down', { lift: 9 }),
-  sfx('c18a_creak'), hush(800), mv('ba', CX + 2.8, CY + 2, 0.6, { keepDir: true, lift: 8.6 }), sfx('c18a_creak'), mv('ba', CX + 2.5, CY + 2, 0.6, { keepDir: true, lift: 8.2 }), sfx('c18a_creak'), hk('_odoroku', CX + 1.2, CY + 1.4, 'down'), ...S(HN, '止まって！'),
-  mv('ba', CX + 2.6, CY + 2, 26, { keepDir: true, lift: 0 }), sfx('trap_load18'), ['shake'], hush(500), ...gone('ba'), ...N('板が割れて、霧の中へ、\n落ちて行く。'), hush(2600), hk('', CX + 1.2, CY + 1.4, 'right'), ...S(NO, '……底は。'), ...S(HN, '聞いた事、ない。'), ...mark(K.drop), ...gone('hk', 'sp', 'no'), ['hideNpc', 'c18b_haruka_r1', false], ['look'],
+  fadeOut, ['guestHide', true], ['teleport', W.r1, CX, CY + 2, 'right'], ['hideNpc', 'c18b_haruka_r1'], hk('', CX + 1.6, CY + 0.8, 'right'), sp(CX - 2, CY + 1.2, 'right'), no(CX - 1.1, CY + 3, 'right'), ['look', CX + 1.4, CY + 1], fadeIn, act('ba', 'c18x_barrel', CX + 2.6, CY + 2, 'down', { lift: 9 }),
+  sfx('c18a_creak'), hush(800), mv('ba', CX + 2.8, CY + 2, 0.6, { keepDir: true, lift: 8.6 }), sfx('c18a_creak'), mv('ba', CX + 2.5, CY + 2, 0.6, { keepDir: true, lift: 8.2 }), sfx('c18a_creak'), hk('_odoroku', CX + 1.6, CY + 0.8, 'down'), ...S(HN, '止まって！'),
+  mv('ba', CX + 2.6, CY + 2, 26, { keepDir: true, lift: 0 }), sfx('trap_load18'), ['shake'], hush(500), ...gone('ba'), ...N('板が割れて、霧の中へ、\n落ちて行く。'), hush(2600), hk('', CX + 1.6, CY + 0.8, 'right'), ...S(NO, '……底は。'), ...S(HN, '聞いた事、ない。'), ...mark(K.drop), ...gone('hk', 'sp', 'no'), ['hideNpc', 'c18b_haruka_r1', false], ['look'],
 ];
 
 // ───── 7-3 走るな（クガの 灯は、7-1 で 消した まま）─────  cont … 7-2 の 月の すぐ 後（人は もう 立って いる）。false … 切れた 人の やり直し
-const P7 = BOTTLE_POS18B[0].arrive, HX = P7.x - 2, HY = P7.y - 1, UX = P7.x + 3, UY = P7.y - 1.4;
+const P7 = BOTTLE_POS18B[0].arrive, HX = P7.x - 1.9, HY = P7.y - 1.7, UX = P7.x + 3, UY = P7.y - 1.4;
 export const slopeScene18b = (cont = true) => [
   ...(cont ? [] : stage7([], NIGHT)), ['look', P7.x, P7.y - 2], ku('_kie', UX, UY, 'left'), ...S(KG, '上に、たながある。先に行け。', '一つだけだ。……走るな。'), hk('', HX, HY, 'right'), ...S(HN, 'なんで。'),
   hk('', HX, HY, 'up'), ['look', HX, HY - 3], mv('hk', HX - 0.4, HY - 2.6, 5), mv('hk', HX - 0.8, HY - 4.6, 6), sfx('trap_glass18'), ['shake'], hk('_fall', HX - 0.8, HY - 4.6, 'down'), hush(300), hk('_sit', HX - 0.8, HY - 4.6, 'down'), mv('hk', HX, HY - 0.4, 4.4, { keepDir: true }), sfx('hit'), hush(1600),

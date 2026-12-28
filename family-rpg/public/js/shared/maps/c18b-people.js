@@ -64,8 +64,8 @@ export function attachPeople18b(maps) {
   if (sea) {
     for (const id of ['c18a_hata', 'c18a_haha', 'c18a_hata_n']) hide(sea.npcs.find((q) => q.id === id), B.kuga); // 旗の 子は、札の 家の 後は この 幕の 人（昼も 夜も いる）
     const wait = { solid: false };
-    sea.npcs.push(N('c18b_hata_n', HATA18, Q.hata, 'c18b_ko', 'c18b_call_event', after(B.kuga, B.call), wait), N('c18b_hata_2', HATA18, Q.hata, 'c18b_ko', 'c18b_x_hata', after(B.call), wait), N('c18b_haha_n', HAHA18, Q.haha, 'c18b_haha', 'c18b_x_haha', after(B.call), wait), N('c18b_isaki_p', ISAKI18, Q.isaki, 'c18b_chichi_sit', 'c18b_kite_event', after(B.call, K.flown), wait), N('c18b_isaki_2', ISAKI18, Q.isaki, 'c18b_chichi_sit', 'c18b_x_isaki', after(K.flown), wait),
-      N('c18b_apron', 'くいの前かけ', { x: 28, y: 45 }, 'c18x_maekake', 'c18b_x_apron', after(B.kuga, B.call), wait));
+    sea.npcs.push(N('c18b_hata_n', HATA18, Q.hata, 'c18b_ko', 'c18b_call_event', after(B.kuga, B.call), wait), N('c18b_hata_2', HATA18, Q.hata2, 'c18b_ko', 'c18b_x_hata', after(B.call), wait), N('c18b_haha_n', HAHA18, Q.haha, 'c18b_haha', 'c18b_x_haha', after(B.call), wait), N('c18b_isaki_p', ISAKI18, Q.isaki, 'c18b_chichi_sit', 'c18b_kite_event', after(B.call, K.flown), wait), N('c18b_isaki_2', ISAKI18, Q.isaki, 'c18b_chichi_sit', 'c18b_x_isaki', after(K.flown), wait),
+      N('c18b_apron', 'くいの前かけ', { x: 29, y: 45 }, 'c18x_maekake', 'c18b_x_apron', after(B.kuga, B.call), wait));
   }
   // ───── 丘・ルミナの 町 ─────
   if (hill) hill.npcs.push(N('c18b_shavings', '草の上の木切れ', { x: HILL17D.stand.x + 2, y: HILL17D.stand.y + 2 }, 'c18x_kezuri', 'c18b_x_shavings', after(B.call), { solid: false }));

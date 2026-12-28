@@ -73,13 +73,31 @@ export const twins = (b, where, from, has) => {
     for (const [who, x, y] of on.values()) for (const n of MAPS[map]?.npcs || []) if (FOLK(n.sprite) === who && !hide.has(n.id) && Math.abs(n.x - x) < 14 && Math.abs(n.y - y) < 14)  if (has.every((h) => condOk(n.show, h))) bad.add(`${n.id} が 2人（${map}）`); }
   assert.deepEqual([...bad], [], where);
 };
+// 役の 人が、いつも そこに いる 人の 上に 立たない（桟橋の まわりには、仕事の 人・野球の 子・サーカスの 魔物が いる）
+export const crowd = (b, where, from, has) => {
+  const on = new Map(), hide = new Set(), bad = new Set(), l = steps(b, from); let dark = false, map = l.some((st) => st[0] === 'teleport') ? null : b.s.map;
+  for (const st of l) { const [k, a, v] = st; if (k === 'actor') { if (v?.sprite && !/^(c18x_|c18a_mark)/.test(v.sprite)) on.set(a, [v.x, v.y]); } else if (k === 'move') { const p = Array.isArray(v) && v.at(-1); if (p && on.has(a)) on.set(a, [p[0], p[1]]); } else if (k === 'remove') on.delete(a); else if (k === 'fade') dark = a === 'out'; else if (k === 'teleport') map = a; else if (k === 'hideNpc') v === false ? hide.delete(a) : hide.add(a);
+    if (!['say', 'wait'].includes(k) || dark) continue;
+    for (const [id, [x, y]] of on) for (const n of MAPS[map]?.npcs || []) if (!hide.has(n.id) && Math.hypot(n.x + 0.5 - x, n.y + 0.5 - y) < 0.7 && has.every((h) => condOk(n.show, h))) bad.add(`${id} と ${n.id}（${map} ${x},${y}）`); }
+  assert.deepEqual([...bad], [], where);
+};
+// 場面の 中で 家族（4人まで）が 立つ 所に、役の 人は 立たない（world/scripts.js の teleport の offs と 同じ ならび）
+const SEATS = [[0, 0], [-1, 0], [1, 0], [0, 1]];
+export const seats = (b, where, from) => {
+  const on = new Map(), bad = new Set(), l = steps(b, from); let dark = false, me = true, at0 = null, map = null;
+  for (const st of l) { const [k, a, v] = st; if (k === 'actor') { if (v?.sprite && !/^(c18x_|c18a_mark)/.test(v.sprite)) on.set(a, [v.x, v.y]); } else if (k === 'move') { const p = Array.isArray(v) && v.at(-1); if (p && on.has(a)) on.set(a, [p[0], p[1]]); } else if (k === 'remove') on.delete(a); else if (k === 'fade') dark = a === 'out'; else if (k === 'teleport') { map = a; at0 = [st[2], st[3]]; } else if (k === 'hideMe') me = !a;
+    if (!['say', 'wait'].includes(k) || dark || !at0 || !me) continue;
+    const has = b.s.world?.hasFlagFn?.(b.s) || (() => true);
+    SEATS.forEach(([ox, oy], i) => { let x = at0[0] + ox, y = at0[1] + oy; if (isBlocked(MAPS[map], Math.floor(x), Math.floor(y), has)) [x, y] = at0; for (const [id, [p, q]] of on) if (Math.abs(p - x) < 0.6 && Math.abs(q - y) < 0.7) bad.add(`${where} ${map} ${i + 1}人目 と ${id}（${p.toFixed(1)},${q.toFixed(1)}）`); }); }
+  assert.deepEqual([...bad], [], where);
+};
 // 戦いに 入る 時、画面 いっぱいの 絵は しまって ある（戦いの 上に かぶさらない）
 export const bare = (b, where, from = 0) => { let pic = null, n = 0; for (const m of b.msgs.slice(from)) { if (m.t === 'script') for (const st of m.steps) if (st[0] === 'pic18') pic = st[1] || null; if (m.t === 'battleStart') { n++; assert.equal(pic, null, `${where}: 絵を 出した まま 戦い`); } } return n; };
 export const whole = async (l, o = {}) => {
   const c = l[0].s.char, w = l[0].world, t0 = w.now(), fought = []; for (const b of l) answers(b, YES);
   for (const [f, go] of NEXT) {
     if (c.flags[f]) continue; const n = new Map(l.map((b) => [b, b.msgs.length])), f0 = { ...c.flags }, night = isNightFor(w, l[0].s); await go(l, { fought, ...o }); if (o.lose && !c.flags[f]) return { c, fought, stop: f }; assert.ok(c.flags[f], `${f} まで 行けない（${l[0].s.map}）`); obj(c); assert.ok(!w.runs.size, f);
-    for (const b of l) { assert.ok(!b.s.busy, `${f} ${b.name} 動けない`); assert.ok(stands(b), `${f} ${b.name} かべの 中 ${b.s.map} ${at(b)}`); if (!o.loose) { clean(b, `${f} ${b.name}`); cast(b, `${f} ${b.name}`, n.get(b)); twins(b, `${f} ${b.name}`, n.get(b), [(q) => (q === '@night' ? night : !!f0[q]), (q) => (q === '@night' ? night : !!c.flags[q])]); } bare(b, `${f} ${b.name}`, n.get(b)); }
+    for (const b of l) { assert.ok(!b.s.busy, `${f} ${b.name} 動けない`); assert.ok(stands(b), `${f} ${b.name} かべの 中 ${b.s.map} ${at(b)}`); if (!o.loose) { clean(b, `${f} ${b.name}`); cast(b, `${f} ${b.name}`, n.get(b)); twins(b, `${f} ${b.name}`, n.get(b), [(q) => (q === '@night' ? night : !!f0[q]), (q) => (q === '@night' ? night : !!c.flags[q])]); seats(b, `${f}`, n.get(b)); crowd(b, `${f} ${b.name}`, n.get(b), [(q) => (q === '@night' ? night : !!f0[q]), (q) => (q === '@night' ? night : !!c.flags[q])]); } bare(b, `${f} ${b.name}`, n.get(b)); }
   }
   return { c, fought, sec: Math.round((w.now() - t0) / 1000) };
 };
