@@ -48,15 +48,15 @@ export const TOWN_ROWS18C = (() => {
   for (const q of STAIRS18C) fill(g, q.x, q.y, q.x + q.w - 1, q.y + q.h - 1, '=');
   for (const [, x, y, w, id] of HOUSES18C) { const a = x - Math.floor((w - 1) / 2); fill(g, a, y - 1, a + w - 1, y, 'o'); if (id) g[y][P[id].x] = 'd'; }
   for (const [, x, y, w] of DECO_T) for (let i = 0; i < w; i++) g[y][x - Math.floor((w - 1) / 2) + i] = 'o';
-  put(g, [[P.ladder.x, P.ladder.y]], 'f'); put(g, [[P.south.x, P.south.y]], 'm'); put(g, [[P.hold.x, P.hold.y]], 'k');
+  put(g, [[P.ladder.x, P.ladder.y]], 'f'); fill(g, 25, 47, 27, 49, 'm'); put(g, [[P.hold.x, P.hold.y]], 'k');
   const S = g.map((r) => [...r]); for (let y = 1; y < H; y++) for (let x = 0; x < W; x++) if (S[y][x] === 'S' && [1, 2, 3].some((d) => S[y - d] && S[y - d][x] !== 'S')) g[y][x] = 'z'; // 手前（南）に 立つ 帆は 低い すそ（後ろの 物を かくさない）
   for (let x = 0; x < W; x++) for (const y of [48, 49]) if (g[y][x] === 'S') g[y][x] = 'z'; return toRows(g);
 })();
 const half = (w) => (w % 2 ? 0 : 0.5);
 export const TOWN_SCENERY18C = [...HOUSES18C.map(([k, x, y, w]) => at(k, x + half(w), y)), ...DECO_T.map(([k, x, y, w]) => at(k, x + half(w || 1), y))];
-// 家を つる 綱の つづき（白い 布の 空へ きえる。render/c18c-air.js）: [x, y（家の 足もと）]
-const ROPE_AT = { htowa: [46], hguest: [86, 30], hhall: [76, 0], hwin: [38], hcab: [46], hbar: [25], hrnd: [38], hbow: [20] }; // 絵の 中の 綱の 所（まん中から 何ドット）
-export const TOWN_LINES18C = HOUSES18C.flatMap(([k, x, y, w]) => ROPE_AT[k].flatMap((d) => (d ? [-d, d] : [0])).map((d) => [x + 0.5 + half(w) + d / 16, y + 0.84]));
+// 家を つる 綱の つづき（白い 布の 空へ きえる。render/c18c-air.js）: [x, y（家の 足もと）, 綱の 根もとの 高さ]
+const ROPE_AT = { htowa: [50, 46], hguest: [56, 86, 30], hhall: [56, 76, 0], hwin: [50, 38], hcab: [50, 46], hbar: [51, 25], hrnd: [52, 38], hbow: [52, 20] }; // 絵の 中の 綱の 根もと（高さ, まん中から 何ドット…）
+export const TOWN_LINES18C = HOUSES18C.flatMap(([k, x, y, w]) => ROPE_AT[k].slice(1).flatMap((d) => (d ? [-d, d] : [0])).map((d) => [x + 0.5 + half(w) + d / 16, y + 0.84, ROPE_AT[k][0] / 16]));
 const tiles = (rows, ch) => { const l = []; rows.forEach((r, y) => [...r].forEach((c, x) => { if (ch.includes(c)) l.push([x, y]); })); return l; };
 export const TOWN_PRINTS18C = [
   { art: 'under18', mask: TOWN_ROWS18C, x: 26.5, y: 24.5, w: 54, h: 50, id: 't' },

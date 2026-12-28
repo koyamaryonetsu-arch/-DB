@@ -30,7 +30,7 @@ export function buildC18c() {
   ];
   { const m = list.find((v) => v.id === top), h = TOP_HOLE18C; for (let y = h.y0; y <= h.y1; y++) for (let x = h.x0; x <= h.x1; x++) gate(m, { x, y }, D('HOLE'), y === h.y1 && x === 17 ? D('PROP') : D('SEAM'), C18C.tear); } // 裂け目 → ぬい目（針の 所だけ 物）
   const by = Object.fromEntries(list.map((m) => [m.id, m])), go = (a, p, b, t, dir, show) => warp(by[a], p, b, t, dir, show);
-  go(edge, E.north, town, V.arrive, 'up'); go(town, V.south, edge, E.back, 'down');
+  go(edge, E.north, town, V.arrive, 'up'); for (const x of [-1, 0, 1]) go(town, { x: V.south.x + x, y: V.south.y }, edge, E.back, 'down');
   for (const [id, p, P] of [[intowa, V.towa, TOWA_POS18C], [inguest, V.guest, GUEST_POS18C], [inhall, V.hall, HALL_POS18C]]) { go(town, { x: p.x, y: p.y - 1 }, id, P.arrive, 'up'); go(id, P.south, town, p, 'down'); }
   go(town, { x: V.window.x, y: V.window.y - 1 }, inwin, WIN_POS18C.arrive, 'up', after(C18C.window)); go(inwin, WIN_POS18C.south, town, V.window, 'down'); // 窓の 家へ 入れるのは、手紙の 後（7 は 窓の 外から 見る）
   go(town, V.hold, hold, HOLD_POS18C.arrive, 'up'); go(hold, HOLD_POS18C.south, town, { x: V.hold.x, y: V.hold.y + 1 }, 'down');
