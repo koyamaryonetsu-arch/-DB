@@ -33,12 +33,12 @@ const dropScene = () => [
   mv('ba', CX + 2.6, CY + 2, 26, { keepDir: true, lift: 0 }), sfx('trap_load18'), ['shake'], hush(500), ...gone('ba'), ...N('板が割れて、霧の中へ、\n落ちて行く。'), hush(2600), hk('', CX + 1.2, CY + 1.4, 'right'), ...S(NO, '……底は。'), ...S(HN, '聞いた事、ない。'), ...mark(K.drop), ...gone('hk', 'sp', 'no'), ['look'],
 ];
 
-// ───── 7-3 走るな ─────  cont … 7-2 の 月の すぐ 後（人は もう 立って いる）。false … 切れた 人の やり直し
+// ───── 7-3 走るな（クガの 灯は、7-1 で 消した まま）─────  cont … 7-2 の 月の すぐ 後（人は もう 立って いる）。false … 切れた 人の やり直し
 const P7 = BOTTLE_POS18B[0].arrive, HX = P7.x - 2, HY = P7.y - 1, UX = P7.x + 3, UY = P7.y - 1.4;
 export const slopeScene18b = (cont = true) => [
-  ...(cont ? [] : stage7([], NIGHT)), ['look', P7.x, P7.y - 2], ku('_hi', UX, UY, 'left'), ...S(KG, '上に、たながある。先に行け。', '一つだけだ。……走るな。'), hk('', HX, HY, 'right'), ...S(HN, 'なんで。'),
+  ...(cont ? [] : stage7([], NIGHT)), ['look', P7.x, P7.y - 2], ku('_kie', UX, UY, 'left'), ...S(KG, '上に、たながある。先に行け。', '一つだけだ。……走るな。'), hk('', HX, HY, 'right'), ...S(HN, 'なんで。'),
   hk('', HX, HY, 'up'), ['look', HX, HY - 3], mv('hk', HX - 0.4, HY - 2.6, 5), mv('hk', HX - 0.8, HY - 4.6, 6), sfx('trap_glass18'), ['shake'], hk('_fall', HX - 0.8, HY - 4.6, 'down'), hush(300), hk('_sit', HX - 0.8, HY - 4.6, 'down'), mv('hk', HX, HY - 0.4, 4.4, { keepDir: true }), sfx('hit'), hush(1600),
-  ['look', P7.x, P7.y - 2], ...S(KG, '今、分かったか。'), hk('_sit', HX, HY - 0.4, 'right'), ...S(HN, '……先に言ってよ。'), ...S(KG, '言った。'), hush(700), hk('', HX, HY - 0.4, 'right'), ku('_hi', UX, UY, 'right'), ['look', P7.x + 6, P7.y - 6], hush(1500), ...S(KG, '布の上は、走っていい。\nおれが、しいた。'), hush(500),
+  ['look', P7.x, P7.y - 2], ...S(KG, '今、分かったか。'), hk('_sit', HX, HY - 0.4, 'right'), ...S(HN, '……先に言ってよ。'), ...S(KG, '言った。'), hush(700), hk('', HX, HY - 0.4, 'right'), ku('_kie', UX, UY, 'right'), ['look', P7.x + 6, P7.y - 6], hush(1500), ...S(KG, '布の上は、走っていい。\nおれが、しいた。'), hush(500),
   ...mark(K.norun), ...gone7(), back, obj(),
 ];
 
@@ -51,7 +51,7 @@ const murmurLine = () => [quietBgm, hush(1200), ...N('ガラスの音の中に�
 const roll = (q) => (x) => (x.flag(q.flag) ? [] : [['choice', '巻いた布だ。ひもが、付いている。', ['ほどいて、しく', 'そのまま'], [[['look', q.strip.x + q.strip.w / 2, q.strip.y + 2], sfx('c18a_reel'), hush(500), ['flag', q.flag], ['flag', K.roll], ['sync'], sfx('c18a_cloth'), hush(1300), ['look', q.strip.x + q.strip.w / 2, q.strip.y + q.strip.h - 1], hush(900), ['look'], ...N('布が、坂を転がり下りて、\n道になった。')], []]]]);
 
 // ───── 寄り道3 夜の 山番 ─────
-const [YX, YY] = [P7.x + 3.5, P7.y - 0.4], MET = 'c18b_m_yama'; // MET … クガの 話を 聞いた
+const [YX, YY] = [P7.x + 3.5, P7.y - 0.4], MET = K.yama; // MET … クガの 話を 聞いた
 const hello = () => [...S(KG, '夜は、上の連中が、起きる。', '放っておくと、坂が流れる。\n流れると、たなまで来る。'), ...S(NO, '何匹だ。'), ...S(KG, '数えられるなら、おれが行く。'), ['flag', MET]];
 const begin = () => [...N('5分の間に、山をしずめます。\nいつでも、入口から抜けられます。'), ['call', (run) => { run.world.play18?.startYama(run.world, run.init); }]];
 const kugaTalk = (x) => {
