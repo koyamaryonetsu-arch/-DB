@@ -493,13 +493,40 @@ export function lord17Phase(enemies = [], track = '') {
 // 第6部 第1章 第1幕の 主（HP の だんは 使わない。戦いの pub だけを 見る。shared/battle-c18a.js）
 //   中ボス（c18_mid。c18Kind 'ikari'）: mode18 'stand' 0・'down' 1（下ろして いる）・'lift' 2（引き上げる ＝ 攻めどき）
 //   ボス（c18_boss。c18Kind 'nomi'）: pos18（人ごとの 所。0 遠い・1 近い・2 口の 前・3 口の 中）の いちばん 近い 人 → だん 0〜2 ／ 終わった down18 3
+//   第2幕 中ボス（c18_mid を つかう。c18Kind 'tsuna'）: blade18 刃を 上げて いる 1 ／ open18 攻めどき 2 ／ ほか 0
+//   第2幕 ボス（c18b_boss。c18Kind 'koe'）: rest18（響き合い・攻めどき）1 ／ 終わった down18 2 ／ ほか 0。びんの 中の 声は koe18Tags
+//   第3幕 中ボス（c18_mid を つかう。c18Kind 'hikui'）: dark18 だれも 灯を かかげて いない 1 ／ open18 攻めどき 2 ／ ほか 0
+//   第3幕 ボス（c18c_boss。c18Kind 'hokorobi'）: down18 3 ／ shut18 口が ふさがって いる 1 ／ broke18 針が 折れて いる 2 ／ ほか 0。ぬい目の 数は seam18Tags
 export function lord18Phase(enemies = [], track = '') {
   const e = (enemies || []).find((x) => x && x.side !== 'ally' && x.c18Kind);
   if (!e) return null;
+  if (track === 'c18_mid' && e.c18Kind === 'tsuna') return swarmFlag(e.open18) ? 2 : swarmFlag(e.blade18) ? 1 : 0;
+  if (track === 'c18_mid' && e.c18Kind === 'hikui') return swarmFlag(e.open18) ? 2 : swarmFlag(e.dark18) ? 1 : 0;
+  if (track === TEAR6_TRACK) return swarmFlag(e.down18) ? 3 : swarmFlag(e.shut18) ? 1 : swarmFlag(e.broke18) ? 2 : 0;
+  if (track === KOE6_TRACK) return swarmFlag(e.down18) ? 2 : swarmFlag(e.rest18) ? 1 : 0;
   if (track === 'c18_mid') return e.mode18 === 'lift' ? 2 : e.mode18 === 'down' ? 1 : 0;
   if (track === 'c18_boss') return swarmFlag(e.down18) ? 3 : Math.min(2, Math.max(0, ...Object.values(e.pos18 || {}).map((n) => Math.floor(Number(n)) || 0)));
   return null;
 }
+// びんに 入った 声（jars18）の ふしだけ 重ねる。響き合いと 終わった あとは 三つとも。ボスが いなければ null
+export const KOE6_TRACK = 'c18b_boss';
+const KOE6_VOICES = ['atk', 'heal', 'def'];
+export function koe18Tags(enemies = []) {
+  const e = (enemies || []).find((x) => x && x.side !== 'ally' && x.c18Kind === 'koe');
+  if (!e) return null;
+  return swarmFlag(e.rest18) || swarmFlag(e.down18) ? KOE6_VOICES : KOE6_VOICES.filter((k) => (e.jars18 || []).includes(k));
+}
+// ぬい目（seam18 … 今の 数、need18 … 口が ふさがる 数。8 か 6）→ ふしの 小節 s1〜s8（いっぱいに なると いつも 8つ ぜんぶ）。ボスが いなければ null
+export const TEAR6_TRACK = 'c18c_boss';
+export function seam18Tags(enemies = []) {
+  const e = (enemies || []).find((x) => x && x.side !== 'ally' && x.c18Kind === 'hokorobi');
+  if (!e) return null;
+  const need = Math.max(1, Number(e.need18) || 8), n = Math.max(0, Math.min(8, Math.floor(((Number(e.seam18) || 0) * 8) / need + 1e-9)));
+  return Array.from({ length: n }, (_, i) => `s${i + 1}`);
+}
+// 帆の 上（c18c_sail）: 今 いる 面の 帆が 'tight' 張って いる → haru ／ 'loose' ゆるんで いる → yurumu ／ ほか → どちらも 鳴らない
+export const SAIL6_TRACK = 'c18c_sail';
+export const sail18Tags = (state) => (state === 'tight' ? ['haru'] : state === 'loose' ? ['yurumu'] : []);
 export function swarmPhase(phase, on) {
   const n = Math.max(0, Math.min(3, Math.floor(Number(phase) || 0)));
   return on ? SWARM_PHASE + n : Math.max(0, Math.floor(Number(phase) || 0));
@@ -721,6 +748,15 @@ export function end17State(qs = null) {
 }
 // 第6部 第1章 第1幕: 重なった 山の 曲（c18_wreck）は、上の 階ほど 楽器が ふえる（c18a_wreck_1〜4 → 0.4・0.6・0.8・1。ほかの 所は 1）
 export const WRECK6_TRACK = 'c18_wreck';
+// 第2幕: びんの 山の 曲（c18b_bottle）は、上の 階ほど ふしが 重なる（c18b_bottle_1〜3 → 0.4・0.7・1。ほかの 所は 1）
+export const BOTTLE6_TRACK = 'c18b_bottle';
+export function bottleIntensity(mapId) {
+  const m = /^c18b_bottle_(\d+)/.exec(String(mapId || ''));
+  return m ? [0.4, 0.7, 1][Math.max(0, Math.min(2, Number(m[1]) - 1))] : 1;
+}
+// 第2幕: たなの 曲（c18b_shelf）は、場面が 終わった あと（印 c18b_m_shelf）だけ だん 2（44の あとに 17拍の 休み）。場面の 間は 送らない（台本の ['bgm', id, { phase: 1 }] の まま）
+export const SHELF6_TRACK = 'c18b_shelf';
+export const shelfPhase = (hasFlag = () => false) => (hasFlag('c18b_m_shelf') ? 2 : null);
 export function wreckIntensity(mapId) {
   const m = /^c18a_wreck_(\d+)/.exec(String(mapId || ''));
   return m ? [0.4, 0.6, 0.8, 1][Math.max(0, Math.min(3, Number(m[1]) - 1))] : 1;
@@ -883,6 +919,9 @@ export class SceneAudio {
     if (boss) this.send('phase', sent, (v) => this.audio.setPhase(v));
     // 第4部 第3章 第3幕 F班: ほしがり戦は その 国の 楽器（と、ほかの 組が おわった 国の 楽器）
     if (C14C_TAG_TRACKS.includes(this.audio.music?.id)) this.sendTags(landTags(landOfFoes(foes), hasFlag));
+    // 第6部 第1章 第2幕: びんの 中の 声（0本でも [] を 送る。null だと ぜんぶ 鳴る）
+    if (this.audio.music?.id === TEAR6_TRACK) { const v = seam18Tags(foes); if (v) this.send('tags', v.join(','), (x) => this.audio.setTags?.(x ? x.split(',') : [])); }
+    if (this.audio.music?.id === KOE6_TRACK) { const v = koe18Tags(foes); if (v) this.send('tags', v.join(','), (x) => this.audio.setTags?.(x ? x.split(',') : [])); }
   }
 
   battleEnd() {
@@ -923,6 +962,9 @@ export class SceneAudio {
     else if (LAND16_TRACKS.includes(id) && Number.isFinite(st.land16Intensity?.[id])) this.send('intensity', st.land16Intensity[id], (v) => this.audio.setIntensity(v));
     else if (LAND17_TRACKS.includes(id) && Number.isFinite(st.land17Intensity?.[id])) this.send('intensity', st.land17Intensity[id], (v) => this.audio.setIntensity(v));
     else if (id === WRECK6_TRACK && Number.isFinite(st.wreckIntensity)) this.send('intensity', st.wreckIntensity, (v) => this.audio.setIntensity(v));
+    else if (id === BOTTLE6_TRACK && Number.isFinite(st.bottleIntensity)) this.send('intensity', st.bottleIntensity, (v) => this.audio.setIntensity(v));
+    if (id === SAIL6_TRACK && st.sail18) this.send('tags', st.sail18.join(','), (v) => this.audio.setTags?.(v ? v.split(',') : []));
+    if (id === SHELF6_TRACK && Number.isFinite(st.shelfPhase)) this.send('phase', st.shelfPhase, (v) => this.audio.setPhase(v));
     if (id === CREW5_TRACK) this.send('phase', CREW5_FIELD, (v) => this.audio.setPhase(v));
     if (id === RUN5_TRACK && Number.isFinite(st.runPhase)) this.send('phase', st.runPhase, (v) => this.audio.setPhase(v));
     if (id === BACK5_TRACK && st.backPhase !== null && st.backPhase !== undefined) this.send('phase', st.backPhase, (v) => this.audio.setPhase(v));
@@ -983,6 +1025,7 @@ export class SceneAudio {
     else if (LAND16_TRACKS.includes(areaTrack)) intensity = land16Intensity(mapId, hasFlag)[areaTrack];
     else if (LAND17_TRACKS.includes(areaTrack)) intensity = land17Intensity(mapId, hasFlag)[areaTrack];
     else if (areaTrack === WRECK6_TRACK) intensity = wreckIntensity(mapId);
+    else if (areaTrack === BOTTLE6_TRACK) intensity = bottleIntensity(mapId);
     else if (areaTrack === C9B_UNDER_TRACK) intensity = pillarIntensity(pillarStageOf(game, hasFlag));
     else if (areaTrack === C10R_RUN_TRACK) intensity = lavaIntensity(lavaStageOf(game));
     else if (areaTrack === C10B_WHITE_TRACK) intensity = alertIntensity(alertStageOf(game));
@@ -1063,6 +1106,9 @@ export class SceneAudio {
       land16Intensity: land16Intensity(mapId, hasFlag),
       land17Intensity: land17Intensity(mapId, hasFlag),
       wreckIntensity: wreckIntensity(mapId),
+      bottleIntensity: bottleIntensity(mapId),
+      shelfPhase: shelfPhase(hasFlag),
+      sail18: sail18Tags(f.sail18 ?? f.qs?.sail18),
       name17: name17State(f.actors?.has?.('song17') ? { song17: 1 } : f.qs, hasFlag),
       end17: end17State(end17Of(f)),
       tod: timeOfDayFor({ kind: map.kind, indoor, night, hasNightTrack }),
