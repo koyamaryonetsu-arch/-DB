@@ -92,6 +92,14 @@ const FU = {
   spit: { c: [4, -112], a: 56, b: 41, d: -4, r: 0.2, g: [0.36, 0.3], th: 0.25, tp: 52 },
   down: { c: [-6, -44], a: 64, b: 15, d: 7, r: -0.07, g: [0.26, 0], th: 0, tp: 62 },
 };
+// 歯 1本（帆柱・ろっ骨・板。(0,0) から 下へ l）。物語の 大きな 絵（c18-maw.js）も おなじ 物を つかう
+export function shipTooth(G, i, l, big = 1, bi = 0, s = 1) {
+  const k = i % 3;
+    if (k === 0) { G.tube([[0, -3], [0, l * 0.6], [0.6, l]], [5, 4, 2.6], WOOD, { cast: true, bias: bi }); G.poly([[-2.8, l - 2], [-2.4, l + 5, 1], [-0.6, l + 1], [1.4, l + 14, 1], [3.4, l - 2]], WOOD, { cast: false, bias: bi + 0.14 }, 0); G.tube([[-4.6, l * 0.3], [0, l * 0.36], [4.6, l * 0.3]], 1.7, IRON, { cast: false }); G.crease([[-1.6, 0], [-1.2, l]], 0.8, 0.3); if (big > 0.9) { for (const q of [0.56, 0.68]) G.tube([[-4.2, l * q], [4.2, l * q + 2]], 1.1, ROPE, { cast: false }); G.poly([[3, l * 0.6], [11, l * 0.64], [9, l * 0.86, 1], [6, l * 0.76], [4, l * 0.94, 1]], SAIL, { cast: false, bias: -0.2 }, 2); } }
+    else if (k === 1) { G.tube([[0, -3], [s * -3.4, l * 0.5], [s * 2.4, l * 1.08]], [4.4, 3.5, 1.1], WOODG, { cast: true, bias: bi + 0.06 }); G.crease([[-1, 0], [s * -4, l * 0.5], [s * 1, l * 0.9]], 0.8, 0.3); nail(G, s * -2.6, l * 0.36, 1.3); }
+    else { G.poly([[-5, -3], [5, -3], [4, l * 0.66], [2.6, l * 1.22, 1], [0.4, l * 0.8], [-2, l * 0.98, 1], [-4.2, l * 0.56]], WOOD, { cast: true, bias: bi + 0.1 }, 0); G.crease([[0.4, 0], [0.8, l * 0.7]], 0.8, -0.3); nail(G, -1.6, l * 0.2, 1.2); }
+}
+export const FUNA18 = { DEEP, PALE, SKY, OLDS, LIP };
 const wall = (x) => Math.max(0, Math.min(1, (166 - Math.abs(x)) / 34));
 const funanomi = (pose = '') => (cv, S) => {
   const Q = FU[S.down ? 'down' : S.hit ? 'bite' : S.wind ? 'wind' : pose], K = stand(cv, S, { go: 5, rot: 0.06, fall: 0 }), w = S.sway, br = S.breath * (Q === FU.down ? 0.4 : 1), T = S.idle ? S.t : 0.2, a = Q.a + br * (Q.b > 30 ? 1.6 : 0.6), b = Math.max(2, Q.b + br * (Q.b > 10 ? 2 : 0));
@@ -136,10 +144,7 @@ const funanomi = (pose = '') => (cv, S) => {
   // くちびる
   const lip = (s0, s1, r, bi) => { const P = Array.from({ length: 17 }, (_, i) => M(mix(s0, s1, i / 16), 1, 5)); const id = H.tube(P, [r * 0.6, r * 0.9, r * 1.1, r * 0.86, r * 1.06, r * 0.92, r * 0.6], LIP, { cast: true, bias: bi }); for (let i = 1; i < 16; i++) { const [x, y] = P[i], [cx, cy] = M(mix(s0, s1, i / 16), 1, 5 + r); H.crease([[mix(x, cx, -0.9), mix(y, cy, -0.9)], [mix(x, cx, i % 3 ? 0.2 : 1), mix(y, cy, i % 3 ? 0.2 : 1)]], 1 + (i % 3) * 0.4, i % 2 ? -0.32 : 0.2, gp(cv, id)); } return id; };
   // 歯: 帆柱・ろっ骨・板
-  const tooth = (t, up, i) => { const [x, y] = M(t, 1, 3), sg = up ? 1 : -1, big = [1, 0.62, 0.86, 0.5, 1.08, 0.7, 0.94, 0.56][i % 8], l = Math.max(up ? 26 : 20, Math.min(up ? 52 : 42, b * 0.7 + 20)) * big, ln = -x / a * 0.3, G = H.sub(x, y + sg * 2, up ? ln : Math.PI - ln), k = i % 3, bi = up ? 0 : -0.06;
-    if (k === 0) { G.tube([[0, -3], [0, l * 0.6], [0.6, l]], [5, 4, 2.6], WOOD, { cast: true, bias: bi }); G.poly([[-2.8, l - 2], [-2.4, l + 5, 1], [-0.6, l + 1], [1.4, l + 14, 1], [3.4, l - 2]], WOOD, { cast: false, bias: bi + 0.14 }, 0); G.tube([[-4.6, l * 0.3], [0, l * 0.36], [4.6, l * 0.3]], 1.7, IRON, { cast: false }); G.crease([[-1.6, 0], [-1.2, l]], 0.8, 0.3); if (big > 0.9) { for (const q of [0.56, 0.68]) G.tube([[-4.2, l * q], [4.2, l * q + 2]], 1.1, ROPE, { cast: false }); G.poly([[3, l * 0.6], [11, l * 0.64], [9, l * 0.86, 1], [6, l * 0.76], [4, l * 0.94, 1]], SAIL, { cast: false, bias: -0.2 }, 2); } }
-    else if (k === 1) { const s = x > 0 ? -1 : 1; G.tube([[0, -3], [s * -3.4, l * 0.5], [s * 2.4, l * 1.08]], [4.4, 3.5, 1.1], WOODG, { cast: true, bias: bi + 0.06 }); G.crease([[-1, 0], [s * -4, l * 0.5], [s * 1, l * 0.9]], 0.8, 0.3); nail(G, s * -2.6, l * 0.36, 1.3); }
-    else { G.poly([[-5, -3], [5, -3], [4, l * 0.66], [2.6, l * 1.22, 1], [0.4, l * 0.8], [-2, l * 0.98, 1], [-4.2, l * 0.56]], WOOD, { cast: true, bias: bi + 0.1 }, 0); G.crease([[0.4, 0], [0.8, l * 0.7]], 0.8, -0.3); nail(G, -1.6, l * 0.2, 1.2); } };
+  const tooth = (t, up, i) => { const [x, y] = M(t, 1, 3), sg = up ? 1 : -1, big = [1, 0.62, 0.86, 0.5, 1.08, 0.7, 0.94, 0.56][i % 8], l = Math.max(up ? 26 : 20, Math.min(up ? 52 : 42, b * 0.7 + 20)) * big, ln = -x / a * 0.3, G = H.sub(x, y + sg * 2, up ? ln : Math.PI - ln); shipTooth(G, i, l, big, up ? 0 : -0.06, x > 0 ? -1 : 1); };
   for (let i = 0; i < 9; i++) tooth(Math.PI - 0.3 - i * (Math.PI - 0.6) / 8, false, i + 2); lip(0.02, Math.PI - 0.02, 5.8, -0.1); for (let i = 0; i < 10; i++) tooth(Math.PI + 0.24 + i * (Math.PI - 0.48) / 9, true, i); lip(Math.PI + 0.02, TAU - 0.02, 6.6, 0.02); // 歯の ねもとは くちびるの うら
   { const [x, y] = M(Math.PI + 0.9, 1, 4), [p, q] = M(TAU - 1.1, 1, 4); rope(H, [[x, y], [mix(x, p, 0.3), y + 8 + b * 0.16 + w], [mix(x, p, 0.7), q + 7 + b * 0.14 - w], [p, q]], 1.3); } // 歯に からんだ 綱
 };
