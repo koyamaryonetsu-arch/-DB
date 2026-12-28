@@ -4,7 +4,7 @@ import { C18A } from '../maps/c18a-flags.js';
 
 export const C18A_OBJ = {
   go: '野営地の様子を、見に行こう',
-  start: '夜、丘の船へ行こう',
+  start: '夜、丘のただいま号へ行こう',
   bird: 'カモメ港へ、行ってみよう',
   port: '東の海へ、行ってみよう',
   wall: '丘へ、もどろう',
@@ -12,7 +12,7 @@ export const C18A_OBJ = {
   through: '船の山へ、向かおう',
   wreck: '船の山を、上まで登ろう',
   eater: '頂から、外を見よう',
-  act1: '帆の下の町へ…（続きはアップデートで！）',
+  act1: 'ハルカに、ついて行こう（続きはアップデートで！）',
 };
 export const C18A_OBJ_ALL = Object.values(C18A_OBJ);
 export const objective18a = (has) => { for (const k of ['act1', 'eater', 'wreck', 'through', 'off', 'wall', 'port', 'bird', 'start']) if (has(C18A[k])) return C18A_OBJ[k]; return C18A_OBJ.go; };
