@@ -16,6 +16,8 @@ export function closePic18(fade = false) {
   if (!fade) { cancelAnimationFrame(c.raf); c.box.remove(); return; }
   c.box.classList.add('bye'); setTimeout(() => { cancelAnimationFrame(c.raf); c.box.remove(); }, FADE);
 }
+// 戦いが 始まった: 絵も（しまって いる とちゅうの 物も）声も、すぐ 消す（game.js の onBattleStart・script.js の skipForBattle）
+export function clear18() { closePic18(); document.querySelectorAll('#fx .pic18, #fx .voice18').forEach((q) => q.remove()); }
 export const pic18On = () => cur?.kind || null;
 
 function size(c) { const k = Math.min(devicePixelRatio || 1, 1.5), W = Math.max(2, Math.round(innerWidth * k)), H = Math.max(2, Math.round(innerHeight * k)); c.cv.width = W; c.cv.height = H; c.W = innerWidth; c.H = innerHeight; try { c.draw = c.pics?.[c.kind]?.(W, H, c.to, c.env) || null; } catch (e) { console.warn('pic18', e); c.draw = null; } }
