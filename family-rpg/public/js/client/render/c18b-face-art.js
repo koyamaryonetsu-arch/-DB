@@ -107,3 +107,4 @@ const HAHA = { n: 'ruddy', jw: 0.9, cl: 0, ew: 1.08, eh: 1.08, iris: ['#2c1a10',
   front(K, S) { K.poly([[-19.6, 10, 1], [-22, -6], [-17, -23], [-6, -31], [7, -31], [18, -23], [22, -6], [19.6, 10, 1], [17.8, -2], [13, -11], [-1.4, -22], [-13, -9], [-17.6, -1]], HR.brown, { sph: [-5, -20, 28, 26] }, 5); CR(K, [[[-1.4, -22], [8, -18.6], [16.6, -6]], [[-1, -26], [10, -23], [19, -9]], [[-1.4, -22], [-10, -17], [-17, -5]], [[-2, -26], [-12, -22], [-19.6, -8]]], 0.9, 0.28); CR(K, [[[-1.4, -22], [-1.6, -26], [0, -30.6]]], 1, -0.5); LK(K, [[[-17, -8], [-20.6, 4], [-17, 18], 2.6], [[17, -8], [20.6, 4], [17.6, 17], 2.6], [[-2, -21], [-9, -15], [-12, -3], 2]], HR.brown); void S; } };
 const PEOPLE = { kuga: KUGA, seto: SETO, homori_a: HOMA, homori_b: HOMB, chichi: CHICHI, nakama: NAKAMA, gyosho: GYOSHO, ko: KO, haha: HAHA };
 export const faces18b = Object.fromEntries(Object.entries(PEOPLE).map(([k, P]) => [k, (K, S) => face(K, P, S)]));
+export { face, LK, CR, shoulders };

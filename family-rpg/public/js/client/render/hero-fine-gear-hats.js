@@ -413,6 +413,8 @@ function guess(it) {
 const NARROW = { straw: 0.83, kasa: 0.82, cowboy: 0.86, leaf: 0.88 };
 const SKIP = new Set(['spy_glasses', 'kappa_sara']); // 職業の 顔・頭の 一部として かいて ある 品（hero-gear.js の FACE_HEADS）
 const itemOf = (a) => { const b = baseItem(a.eq?.head); return b && b.it.type === 'head' && !SKIP.has(b.id) ? b : null; };
+// かぶって いる 品の 形と、髪の かくれ方（hero-fine-acc.js の めがね・かんざしの 置き場）
+export const hatLook = (head) => { const b = itemOf({ eq: { head } }); if (!b) return null; const { S } = buildHat(b.id, b.it, '#3f7fd0'); return { type: S.type, hides: BAND.has(S.type) && !S.cap ? 'band' : 'top' }; };
 export function hatHides(a) {
   const b = itemOf(a); if (!b) return;
   const S = buildHat(b.id, b.it, a.O.clothC).S;
