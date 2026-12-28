@@ -26,7 +26,7 @@ const climb = () => [sfx('c18a_creak'), fadeOut, ['teleport', W.s1, SL[0].arrive
 // ───── 9-2 白い 丘（字は、2人の 1行ずつだけ）・9-3 船の 名前 ─────
 const [HX, HY] = c(SL[0].arrive);
 const hillScene = () => [
-  ['bgm', M.sail], sp(HX - 1.3, HY - 0.2, 'up'), no(HX + 1.3, HY, 'up'), ['look', HX, HY - 3], hush(900), ...[7, 12, 17].flatMap((d) => [['look', HX + (d - 7) * 0.4, HY - d], hush(1100)]), hush(2600), ['look', HX, HY - 2], hush(700), ...S(SP, '……お布団みたい。'), ...S(NO, '穴のあいた、な。'), ['look', HX + 6, HY - 8], sfx('c18a_flap'), hush(500), gust, hush(900), sfx('c18a_call'), hush(1500), ...mark(K.hill), ...gone('sp', 'no'), ['look'],
+  ['bgm', M.sail], sp(HX - 1.3, HY - 0.2, 'up'), no(HX + 1.3, HY, 'up'), ['look', HX, HY - 3], hush(900), ...[7, 12, 17].flatMap((d) => [['look', HX + (d - 7) * 0.4, HY - d], hush(1100)]), hush(2600), ['look', HX, HY - 2], hush(700), ...S(SP, '……お布団みたい。'), ...S(NO, '穴のあいた、な。'), ['look', HX + 6, HY - 8], sfx('c18a_flap'), hush(500), gust, hush(900), sfx('c18a_call'), hush(1500), ...mark(K.hill), ...gone('sp', 'no'), ['look'], ['bgm', 'resume'],
 ];
 const nameLine = (k, l) => (x) => (x.flag(k) ? [] : [...l, ['flag', k]]);
 

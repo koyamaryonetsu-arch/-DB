@@ -14,4 +14,4 @@ export const SL = S.map((p) => ({ ...p }));
 export const TT = { ...P, trig: P.line };
 export const PIERC = { base: q(25, 46), mid: q(23, 49), tip: q(23, 53), sand: q(18, 47), shelf: q(29, 48), box: q(26, 45), stand: q(20, 45),
   // home の 後に いる 所
-  yohei: q(22, 44), yonaga: q(26, 44), bungo: q(27, 45), kozue: q(27, 46), taizou: q(29, 45), ude: q(30, 46), kanna: q(31, 45), inada: q(19, 46), kasago: q(18, 46), mebaru: q(20, 47), haze: q(21, 47), sawara: q(22, 47), hata: q(21, 44), ita: q(32, 47) }; // カモメ港（maps/sea.js）
+  yohei: q(22, 44), yonaga: q(26, 44), bungo: q(27, 45), kozue: q(27, 46), taizou: q(29, 45), ude: q(30, 46), kanna: q(31, 45), inada: q(19, 46), kasago: q(18, 47), mebaru: q(20, 47), haze: q(21, 47), sawara: q(22, 47), hata: q(21, 44), ita: q(32, 47) }; // カモメ港（maps/sea.js）

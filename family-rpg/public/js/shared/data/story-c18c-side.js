@@ -1,6 +1,7 @@
 // 第6部 第1章 第3幕の 台本 6（物語の 係）: 町の 人の 一言・調べられる 物・前からの 人の 一言・より道1 三つの 返事・市・ハルカを さがす・夜の 声 ※ ネタバレ注意（docs/part6/serifu-c18c.txt）
 //   より道2 引っ越し屋・より道3 夜の 屋根番・巻き上げ機は しかけの 係（story-c18c-play.js）。印だけ（持ち物は ふえない。見た目の 品は 1人 1回）
 //   ★ 前からの 人（クガ）から より道が 始まる 時は、sceneOf が 'c18c_side' を 返す（画面の 版が 古い 人には 知らせて、前からの 用事だけ）
+import { ITEMS } from './items.js';
 import { gift16 } from './story-c16b.js';
 import { ED } from '../maps/c18c-spots.js';
 import { screenOld, tellScreenOld } from '../screen-maps.js';
@@ -155,7 +156,7 @@ const kuga = (prev) => (x) => {
   if (!x.flag(C.start)) return run0(prev, x);
   if (readyYa(x)) return OLDSCREEN(x) ? [TELL, ...run0(prev, x)] : start3();
   const l = run0(prev, x); if (l.some(BUSY)) return x.flag(C.act3) && !x.flag(KB.lend) && once(x, 'three') ? [...S(KG, 'たなの上に、三本、残ってる。\n先に、それだ。'), ...l] : l;
-  return x.flag(K.yend) && !mine(x, G.eri) && once(x, 'pin') ? pin() : TALK.c18b_x_kuga(x) || l;
+  return x.flag(K.yend) && ITEMS[I.eri] && !mine(x, G.eri) && once(x, 'pin') ? pin() : TALK.c18b_x_kuga(x) || l;
 };
 export function applySide18c(SCRIPTS) {
   const over = (id, g, scene) => { const prev = SCRIPTS[id]; if (!prev) return; const f = Object.assign(g(prev), prev); if (scene || prev.sceneOf) f.sceneOf = (x) => (scene?.(x) && !OLDSCREEN(x) ? 'c18c_side' : prev.sceneOf?.(x) || null); SCRIPTS[id] = f; };

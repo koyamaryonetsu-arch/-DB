@@ -28,6 +28,7 @@ export function attachPeople18c(maps) {
   const seto = (m, id, p, show, dir = 'down', art = '', script = 'c18c_t_seto') => N(m, id, SETO18, p, spr18c('seto', art), script, show, { dir });
   // ───── 0・1 町側の 道 → 町（案内は セト）─────
   hide(r3.npcs.find((n) => n.id === 'c18b_seto_n'), B.act2); for (let i = 1; i < 5; i++) hide(r3.npcs.find((n) => n.id === `c18b_sail${i}`), K.came); // 第2幕の 人 → この 幕の 人
+  for (const m of [r3, kuga]) for (const n of m?.npcs || []) if (/^c18b_haruka/.test(n.id)) hide(n, K.came); // ハルカは いっしょに 町へ
   seto(r3, 'seto_g', RP[2].seto, after(B.act2, C.start), 'right', '_hi', 'c18c_start_event');
   for (const m of [town, edge]) trig(m, 'c18c_start_event', all(m), after(K.came, C.start)); // おかみの 前で 切れた 時
   seto(town, 'seto_n', TN.seto, after(C.start, C.guest)); seto(town, 'seto_n2', TN.seto, after(K.went, K.kane)); seto(town, 'seto_up', TN.setoUp, after(K.kane, C.act3), 'down', '_hi'); seto(town, 'seto_a', TN.seto, after(C.act3)); seto(edge, 'seto_e', ED.seto, after(C.guest, K.went), 'down', '_hi');

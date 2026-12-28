@@ -58,7 +58,7 @@ const turn = (st) => call(() => {
   return [['choice', '', ['左の滑車を回す', '右の滑車を回す', 'やめておく'], [[go(() => { st.l ^= 1; })], [go(() => { st.r = (st.r + 1) % 4; })], [fadeOut, ...gone('taizou', 'nb', 'sp', 'no', 'h1', 'h2'), ...hideN(POTN, true), ['look'], fadeIn]]]];
 });
 const potEnd = () => [
-  tap, hush(900), sfx('c18a_creak'), man('nabe', HX - 3.4, HY + 1, 'left'), ['look', HX - 3, HY + 0.6], hush(700), ...S(FK.nabe, 'あら。来てくれたの。', 'うちの方が、行ったのかしら。'), ...S(SH.taizou, '鍋、返しに来た。'), ...gone('nb'), rustle, hush(1500), ...S(FK.nabe, '……こげてない。'), ...S(SH.taizou, '親父に、こげた鍋は返すなと、\n言われてる。'), ...S(FK.nabe, '帰るのね。'), ...S(SH.taizou, '……たぶん。'), ...S(FK.nabe, 'じゃあ、これ。ふた。', '次に来る時の分。\nふただけ持ってなさい。'), act('ft', 'c18x_futa', PX + 1.9, PY + 0.4, 'down', { shadow: false }), tap, ['face', 'taizou', 'down'], hush(2000), ['face', 'taizou', 'right'], ...S(SH.taizou, '……借りて行く。'), hush(700),
+  tap, hush(900), sfx('c18a_creak'), man('nabe', HX - 1.6, HY - 0.45, 'left'), ['look', HX - 3, HY + 0.6], hush(700), ...S(FK.nabe, 'あら。来てくれたの。', 'うちの方が、行ったのかしら。'), ...S(SH.taizou, '鍋、返しに来た。'), ...gone('nb'), rustle, hush(1500), ...S(FK.nabe, '……こげてない。'), ...S(SH.taizou, '親父に、こげた鍋は返すなと、\n言われてる。'), ...S(FK.nabe, '帰るのね。'), ...S(SH.taizou, '……たぶん。'), ...S(FK.nabe, 'じゃあ、これ。ふた。', '次に来る時の分。\nふただけ持ってなさい。'), act('ft', 'c18x_futa', PX + 1.9, PY + 0.4, 'down', { shadow: false }), tap, ['face', 'taizou', 'down'], hush(2000), ['face', 'taizou', 'right'], ...S(SH.taizou, '……借りて行く。'), hush(700),
   ...mark(K.pot), fadeOut, ...gone('taizou', 'nabe', 'ft', 'sp', 'no', 'h1', 'h2'), ...hideN(POTN, true), ['look'], fadeIn, obj(), edgeNext(),
 ];
 
