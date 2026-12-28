@@ -14,7 +14,7 @@ export const C18C_MARK = {
   talk: 'c18c_m_talk', pot: 'c18c_m_pot', knot: 'c18c_m_knot', say: 'c18c_m_say', // 3 呼ぶ 声の 話・借りた 物・三日だけの 弟子・言えない 人
   went: 'c18c_m_went', // 4 返事（桟橋の 前）
   foot: 'c18c_m_foot', letter: 'c18c_m_letter', // 6 くつの 跡・7 窓の 家（次の 朝の 前）
-  ask1: 'c18c_m_ask1', ask2: 'c18c_m_ask2', ask3: 'c18c_m_ask3', ask4: 'c18c_m_ask4', // 9 ハルカを さがす（3人に 聞くと 鐘）
+  ask1: 'c18c_m_ask1', ask2: 'c18c_m_ask2', ask3: 'c18c_m_ask3', ask4: 'c18c_m_ask4', kane: 'c18c_m_kane', // 9 ハルカを さがす（3人に 聞くと kane。夜の 鐘）
   up: 'c18c_m_up', hill: 'c18c_m_hill', reel: 'c18c_m_reel', tsugi: 'c18c_m_tsugi', // 9 はしごを 通して もらった・白い 丘・巻き上げ機・2階の ツギ
   n1: 'c18c_m_n1', n2: 'c18c_m_n2', n3: 'c18c_m_n3', n4: 'c18c_m_n4', // 9-3 船の 名前（1回ずつ）
   try1: 'c18c_m_try1', won1: 'c18c_m_won1', // 中ボス
