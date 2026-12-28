@@ -537,7 +537,7 @@ export function paintHero(look, job, equip, dir, f, res = 4, motion = null, room
   // こまかい 部品（K.xx が あれば それを、なければ 今の 部品を かく）
   const K = fine ? fineKit(cv, { Lk, B, O, HD, fem, hairStyle, hairM, hairO, faceO, W, SH, expr: motion?.expr, mo, job, eq, worn: wearsJob(eq.armor), ownHat: !eq.head && wearsJob(eq.armor) }) : NO_KIT;
   if (K.body) B = K.body;
-  const HL = fine && SHOWN_ACC.has(e0.acc) && !wear ? hatLook(eq.head) || { type: HD?.kind, hides: hat } : null;
+  const HL = fine && SHOWN_ACC.has(e0.acc) && !wear ? hatLook(eq.head) || { type: HD?.kind, hides: HD?.kind === 'regal' && !K.hat ? null : hat } : null;
   const AC = HL && wornAcc(cv, { acc: e0.acc, O, B, hides: HL.hides, hatType: HL.type, style: hairStyle }); // 体に 見える アクセサリー
   const dressed = (draw) => { const from = cv.parts.length; torso(draw); deco('over'); if (AC?.body) AC.body(P, from, G); };
   const hatted = HD || K.hat;
