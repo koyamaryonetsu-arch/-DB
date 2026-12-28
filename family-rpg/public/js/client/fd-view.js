@@ -37,7 +37,7 @@ const CSS = `
 .fd-photo.many .fp-title { top: 6%; }
 .fd-photo.many .fp-boss { width: 23%; bottom: 47%; }
 .fd-photo.many .fp-boss.side { width: 44%; bottom: 66%; }
-.fd-photo.many .fp-boss.tennis { width: 38%; bottom: 62%; }
+.fd-photo.many .fp-boss.tennis { width: 40%; bottom: 64%; right: -4%; }
 .fd-photo.many .fp-title.top { top: 3%; }
 .fd-photo.many .fp-title.long { top: 2.5%; }
 .fd-photo.many .fp-boss.side_kairyu { width: 62%; }
@@ -82,7 +82,7 @@ export function noteFdPhoto(f, ph) {
   const boss = slot(ph.tb ? { tb: ph.tb } : { mon: ph.arts?.[0] || ph.art }), big = ph.arts?.[1] && slot({ mon: ph.arts[1] }); slots.push(boss); // arts … 竜のとりでの ★ごとの 主（2つ目は うしろの 巨竜）
   const pic = el('div', { class: 'fp-pic' }, el('div', { class: 'fp-sun' }), el('div', { html: flags() }), ...(big ? [el('div', { class: 'fp-boss side big' }, big)] : []), el('div', { class: `fp-boss${ph.arts ? ` side ${ph.arts[0]}` : ph.tb ? ' side tennis' : ''}` }, boss),
     ...Array.from({ length: 34 }, (_, i) => el('i', { class: 'fp-c', style: { left: `${(i * 37) % 100}%`, background: COLORS[i % 6], animationDuration: `${2.6 + (i * 7 % 10) / 5}s`, animationDelay: `${-(i * 13 % 30) / 10}s` } })),
-    ...(back ? [el('div', { class: 'fp-row back two' }, ...people.slice(0, back))] : []), el('div', { class: `fp-row${n - back === 2 ? ' two' : ''}` }, ...people.slice(back)), el('div', { class: `fp-title${ph.t ? ' long' : ph.tb || ph.arts ? ' top' : ''}`, text: ph.t || 'クリア！' }));
+    ...(back ? [el('div', { class: 'fp-row back two' }, ...people.slice(0, back))] : []), el('div', { class: `fp-row${n - back === 2 ? ' two' : ''}` }, ...people.slice(back)), el('div', { class: `fp-title${ph.t ? ' long' : ph.tb || ph.arts?.length === 1 ? ' top' : ''}`, text: ph.t || 'クリア！' }));
   const box = el('div', { class: `fd-photo${back ? ' many' : n > 3 ? ' tight' : ''}` }, el('div', { class: 'fp-card' }, pic, el('div', { class: 'fp-foot' }, el('span', {}, ph.name, el('b', { text: ph.star })), el('span', { class: 'fp-tm' }, ph.time, best ? el('small', best[1] ? { class: 'rec', text: '新記録！' } : { text: `ベストタイム ${best[0]}` }) : null))));
   document.getElementById('ui').append(box);
   f.fdPhoto = { id: ph.id, box, timer: setInterval(() => {
