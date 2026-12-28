@@ -1,0 +1,44 @@
+// 第6部（第173回 物語の 係）: 画面 いっぱいの 絵と、遠くの 声 ※ ネタバレ注意
+//   ['pic18', 絵, { … }] … すぐ 次へ 進む（見せる 間は 台本の ['wait', ms, true]）。同じ 絵を 続けて 出すと、数の 物（かべの はし・竜の 所 など）が ゆっくり うつる。['pic18'] で しまう
+//   ['voice18', 文] … うすい 小さな 字が 浮かんで 消える（待たない）
+//   絵が かけない 端末でも 話は 止まらない（暗い 幕だけ）。文の 窓は この 絵の 上に 出る（#fx は #ui の 下）
+import { el } from './dom.js';
+import { makeCanvas } from '../render/pixel.js';
+
+let cur = null; // { kind, box, cv, draw, o 今・from・to, t0, tk, raf }
+const now = () => performance.now(), ease = (v) => { const u = Math.max(0, Math.min(1, v)); return u * u * (3 - 2 * u); };
+const FADE = 700, MOVE = 1700;
+const tween = (a, b, k) => (typeof a === 'number' && typeof b === 'number' ? a + (b - a) * k : Array.isArray(a) && Array.isArray(b) ? b.map((v, i) => tween(a[i] ?? v, v, k)) : b);
+const blend = (a, b, k) => Object.fromEntries(Object.entries(b).map(([n, v]) => [n, n in a ? tween(a[n], v, k) : v]));
+
+export function closePic18(fade = false) {
+  const c = cur; cur = null; if (!c) return; document.body.classList.remove('pic18-on');
+  if (!fade) { cancelAnimationFrame(c.raf); c.box.remove(); return; }
+  c.box.classList.add('bye'); setTimeout(() => { cancelAnimationFrame(c.raf); c.box.remove(); }, FADE);
+}
+export const pic18On = () => cur?.kind || null;
+
+function size(c) { const k = Math.min(devicePixelRatio || 1, 1.5), W = Math.max(2, Math.round(innerWidth * k)), H = Math.max(2, Math.round(innerHeight * k)); c.cv.width = W; c.cv.height = H; c.W = innerWidth; c.H = innerHeight; try { c.draw = c.pics?.[c.kind]?.(W, H, c.to, c.env) || null; } catch (e) { console.warn('pic18', e); c.draw = null; } }
+function tick(c) {
+  c.raf = requestAnimationFrame(() => tick(c)); const n = now(); if (n - (c.last || 0) < 30 || !c.pics) return; c.last = n;
+  if (c.W !== innerWidth || c.H !== innerHeight) size(c); if (!c.draw) return;
+  const o = c.from ? blend(c.from, c.to, ease((n - c.at) / (c.to.ms || MOVE))) : c.to, g = c.cv.getContext('2d'); c.o = o; g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; g.globalCompositeOperation = 'source-over';
+  try { c.draw(g, (n - c.t0) / 1000, o, (n - c.at) / 1000); } catch (e) { console.warn('pic18', e); c.draw = null; }
+}
+export function pic18(g, kind, o = {}) {
+  if (!kind) { closePic18(true); return null; }
+  g.script?.closeDialog?.();
+  if (cur?.kind === kind && kind !== 'title') { cur.from = cur.o || cur.to; cur.to = o.keep ? { ...cur.to, ...o } : o; cur.at = now(); return null; }
+  const old = cur, cv = makeCanvas(2, 2), c = { kind, cv, to: o, from: null, t0: now(), at: now(), env: { npcSprite: null } };
+  c.box = el('div', { class: `pic18 p18-${kind}` }, cv); if (o.lines) c.box.append(el('div', { class: 'p18-lines' }, ...o.lines.map((t, i) => el('div', { class: i ? 'big' : 'small', text: t }))));
+  document.getElementById('fx').append(c.box); document.body.classList.add('pic18-on'); cur = c;
+  if (old) setTimeout(() => { cancelAnimationFrame(old.raf); old.box.remove(); }, FADE);
+  Promise.all([import('../render/c18-pics.js'), import('../field.js')]).then(([m, f]) => { c.pics = m.PICS18; c.env.npcSprite = f.npcSprite; size(c); c.t0 = c.at = now(); c.box.classList.add('on'); }).catch((e) => { console.warn('pic18', e); c.box.classList.add('on'); });
+  tick(c); return null;
+}
+
+// 遠くの 声: 1つずつ 下から うすく 浮かぶ。前の 声が のこって いる 間は、その 下に
+let n = 0;
+export function voice18(g, text) {
+  g.script?.closeDialog?.(); const v = el('div', { class: 'voice18', text }), slot = n++ % 4; v.style.top = `${26 + slot * 7}%`; document.getElementById('fx').append(v); g.audio?.sfx?.('c18_voice'); setTimeout(() => v.remove(), 4200); return null;
+}
