@@ -3,7 +3,7 @@
 //   しるし（題の 曲の 出だし AWAY6_MOTIF）は、どの 曲にも 1か所だけ。元の 音へ 帰るのは c18c_home だけ（長調か 短調かを 決める 音は、そこでも 鳴らさない）
 //
 // ・c18c_town … 帆の 下（変ロ 4分の3 88）。木の 音と 低い 弦。まん中まで 行くと、来た 道を 1音ずつ 逆に もどる ＝ さいごの 音が、はじめの 音
-// ・c18c_towa … おかみ（ホ短調 8分の6 80）。1針 ＝ 2つ 進んで 1つ もどる。だん 0 ぬう ／ 1 もどらない（1回 上がり切って、手が 止まる）／ 2 ほどいて、ぬい直す（だん 0 の 形へ）
+// ・c18c_towa … おかみ（ホ短調 8分の6 80）。1針 ＝ 2つ 進んで 1つ もどる。だん 0 ぬう ／ 1 もどらない（1回 上がり切って、手が 止まる）／ 2 ほどいて、ぬい直す（だん 0 の 形へ）／ 3 とても 小さく、手の 音だけ
 // ・c18c_home … 返事と 桟橋（レ 60）。c18b_call の ふしが、人の 数だけ 重なる（homeLevel(人数)）。だん 0 返事 ／ 1 桟橋 ／ 2 着いて 終わる
 // ・c18c_window … 窓（ト 54。ピアノだけ）。左手は いつも 3つの 音。だん 1 左手が 2つに なって、上で 終わる（そのあと 風の 音 ＝ sfx c18c_kaze）
 // ・c18c_sail … 帆の 上（嬰ハ短調 96）。張ると 高い 弦（しるし haru）、ゆるむと 低い 弦（yurumu）。曲は 止まらずに 入れかわる
@@ -74,7 +74,7 @@ const c18cTown = {
 };
 
 // ═════════════ c18c_towa: おかみ（ホ短調 8分の6 80）═════════════
-export const TOWA6_PHASES = { sew: 0, straight: 1, undo: 2 };
+export const TOWA6_PHASES = { sew: 0, straight: 1, undo: 2, faint: 3 };
 const EM = ['E4', 'F#4', 'G4', 'A4', 'B4', 'C5', 'D5', 'E5', 'F#5'];
 const stitch = (i) => `${EM[i]}:2 ${EM[i + 2]}:2 ${EM[i + 1]}:2?`; // 1針: 2つ 進んで、1つ もどる
 export const TOWA6_ROWS = [[0, 1], [2, 3], [1, 2], [3, 4], [2, 3], [4, 5], [4, 3], [2, 1]];
@@ -83,12 +83,13 @@ export const TOWA6_STRAIGHT = ['E4:3 F#4:3 G4:3 A4:3', 'B4:3 C5:3 D5:3 E5:3', 'F
 // しるし（1か所だけ）
 const TOWA_THREAD = ['E3:4 B3:2 A3:3 B3:3', 'D4:4 F#4:8', 'G4:6 E4:6', 'D4:12', 'C4:6 E4:6', 'B3:12', 'A3:6 C4:6', 'B3:12'];
 const TOWA_INNER = TWA.A.map((c) => ({ D: '[D4 A3]:12?', G: '[D4 G3]:12?' })[c] || pad([c], { center: 57, ...S, ...B12, mods: '?' })); // 手の 音の となりの 音は 鳴らさない
-const towaSec = (prog, hand, thread, { needle = '1:4! r:2 5:4? r:2', inner = 1, deep = '1:12?' } = {}) => {
+const towaSec = (prog, hand, thread, { needle = '1:4! r:2 5:4? r:2', inner = 1, deep = '1:12?', faint = null } = {}) => {
   const n = prog.length;
   return [
     hand ? bars(hand) : arp(prog, '0:2? 2:2? 1:2? 0:2? 2:2? 1:2?', { center: 66, ...S, ...B12 }),
     thread ? bars(thread) : rest(n, 12), needle ? bassLine(prog, needle, { lo: 40, ...S, ...B12 }) : rest(n, 12),
     deep ? bassLine(prog, deep, { lo: 36, ...S, ...B12 }) : rest(n, 12), prog === TWA.A ? bars(TOWA_INNER) : inner ? pad(prog, { center: 57, ...S, ...B12, mods: '?' }) : rest(n, 12),
+    faint ? bars(faint) : rest(n, 12),
   ];
 };
 const c18cTowa = {
@@ -99,18 +100,20 @@ const c18cTowa = {
     { i: 'pizz', v: 0.11, role: 'harmony', minIntensity: 0, pan: 0.2 },
     { i: 'cello', v: 0.06, role: 'bass', minIntensity: 0, pan: 0 },
     { i: 'strings', v: 0.028, role: 'harmony', minIntensity: 0, pan: -0.32 },
+    { i: 'piano', v: 0.045, role: 'harmony', minIntensity: 0, pan: 0.1 }, // だん 3 だけ（level は 楽器の 数で、音の 大きさは かわらない）
   ],
   sections: {
     A: towaSec(TWA.A, TOWA6_ROWS.map((r) => r.map(stitch).join(' ')), null),
     B: towaSec(TWA.B, null, TOWA_THREAD),
     // もどらない: 針の 音が 消えて、まっすぐ 先へ 行く。上で 手が 止まる（そのまま 次の 合図を 待つ）
     up: towaSec(TWA.up, TOWA6_STRAIGHT, null, { needle: null, inner: 0, deep: null }),
-    hold: Array(5).fill(R12),
+    hold: Array(6).fill(R12),
+    faint: [...Array(5).fill(rest(8, 12)), bars(TOWA6_ROWS.map((r) => r.map(stitch).join(' ')))],
     undo: towaSec(TWA.undo, ['F#5:3? E5:3? D5:3? C5:3?', 'B4:3? A4:3? G4:3? F#4:3?'], null, { needle: null, inner: 0, deep: null }),
   },
   form: ['A', 'B'],
   loopFrom: 0,
-  phases: [{ transpose: 0, tempo: 1, form: ['A', 'B'], loopFrom: 0 }, { transpose: 0, tempo: 1, form: ['up', 'hold'], loopFrom: 1 }, { transpose: 0, tempo: 1, form: ['undo', 'A', 'B'], loopFrom: 1 }],
+  phases: [{ transpose: 0, tempo: 1, form: ['A', 'B'], loopFrom: 0 }, { transpose: 0, tempo: 1, form: ['up', 'hold'], loopFrom: 1 }, { transpose: 0, tempo: 1, form: ['undo', 'A', 'B'], loopFrom: 1 }, { transpose: 0, tempo: 0.9, form: ['faint'], loopFrom: 0 }],
 };
 
 // ═════════════ c18c_home: 返事と 桟橋（レ 60）═════════════
