@@ -34,7 +34,7 @@ export function attachPeople18(maps) {
   // 港: 桟橋で 待つ 人（通り道を ふさがない）
   if (sea) {
     trig(sea, 'c18a_port_event', { x: 9, y: 34, w: 30, h: 5 }, after(A.bird, K.pier)); trig(sea, 'c18a_port_event', { x: 27, y: 44, w: 10, h: 2 }, after(A.bird, K.pier));
-    const on = after(A.bird), wait = [['bento', '包みを二つ持った人', 24, 45, 'woman'], ['kasa', 'かさを持った人', 26, 45, 'girl'], ['hata', '旗を持った子', 22, 45, 'boy']];
+    const on = after(A.bird), wait = [['bento', '包みを二つ持った人', 24, 45, 'woman'], ['kasa', 'かさを持った人', 26, 45, 'girl'], ['hata', '旗を持った子', 22, 45, 'c18b_ko']];
     for (const [k, name, x, y, art] of wait) add('sea', N(`c18a_${k}`, name, { x, y }, art, `c18a_${k}`, { solid: false, show: on }));
     thing('sea', 'c18a_post', 'カモメの止まり木', { x: 19, y: 45 }, 'c18x_post', 'c18a_x_post', on); thing('sea', 'c18a_board', '船着き場の板', { x: 27, y: 44 }, 'c18x_board', 'c18a_x_board', on); thing('sea', 'c18a_cups', '茶わん', { x: 25, y: 44 }, 'c18x_cups', 'c18a_x_cups', on); thing('sea', 'c18a_fish', '魚のかご', { x: 13, y: 45 }, 'c18x_fish', 'c18a_x_fish', on);
   }
