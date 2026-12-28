@@ -1,6 +1,6 @@
 // 第6部 第1章 第1幕（第173回 物語の 係）: 画面 いっぱいの 絵（台本の ['pic18', 絵, { … }]。出し入れは client/ui/pic18.js）※ ネタバレ注意
 //   cut_… 人の 係の 大写し（render/c18a-cut-art.js の CUTS18。cut_nade は 12秒の 手。{ sand: 1 } … かわいた 砂）/ wall 嵐の かべ（{ x かべの はし, dragon, bird, ship }）/ maw 船呑み（{ open, body, eye, puff }）
-//   cut_pier・cut_flag・cut_kite・cut_kited・cut_shelf・cut_rei … 第2幕の 大写し（render/c18b-cut-art.js の CUTS18B）
+//   cut_b_pier・cut_b_flag・cut_b_kite・cut_b_kited・cut_b_forty・cut_b_seto・cut_b_book … 第2幕の 大写し（render/c18b-cut-art.js の CUTS18B）
 //   door ドアの 向こう（{ n }。c18-doors.js）/ birds 頂の 鳥（土地の 係 render/c18-birds.js）/ title 題 / white・dark
 //   どの 絵も、かならず どこかが ゆっくり 動く（長い 間に、止まって 見えない ように）。make(W, H, o) → (g, 秒, o) => 1コマ
 import { makeCanvas } from './pixel.js';
@@ -25,7 +25,7 @@ const edge = (g, W, H, a = 0.5) => { g.fillStyle = rad(g, W / 2, H / 2, Math.min
 const cut = (id) => (W, H) => {
   const P = paintCut18(id, W, H) || paintCut18b(id, W, H), u = Math.min(W, H);
   return (g, t, o) => {
-    if (P.tick) P.tick(g, t); else g.drawImage(P.base, 0, 0);
+    if (P.tick) P.tick(g, t, o); else g.drawImage(P.base, 0, 0);
     if (o.sand) for (let i = 0; i < 70; i++) { const a = R(i, 110) * TAU, r = Math.sqrt(R(i, 111)) * u * 0.2, s = u * (0.004 + R(i, 112) * 0.004); oval(g, W * 0.5 + Math.cos(a) * r * 1.5, H * 0.5 + u * 0.16 + Math.sin(a) * r * 0.5, s, s * 0.8, i % 3 ? '#f2ead6' : '#d8c8a4'); } // かわいた 砂
   };
 };

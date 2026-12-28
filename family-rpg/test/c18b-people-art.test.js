@@ -16,3 +16,8 @@ test('気もちの ある 名前も かける・知らない 名前は かかな
   for (const k of ['c18b_kuga_tome_odoroku', 'c18b_seto_rei_warau', 'c18b_ko_sage_tojiru', 'c18b_homori_b_hi_nayamu']) assert.ok(paintC18bSpecial(k, 'left', 0)?.done, k);
   for (const k of ['c18b_kuga_nai', 'c18b_dareka', 'c18a_haruka', 'c18b_seto_hi_warau_x']) assert.equal(paintC18bSpecial(k, 'left', 0), null, k);
 });
+test('帳面: 61行・丸 44・丸なし 17。カメラの 通る 所は 頁の 順', async () => {
+  const { BOOK_ROWS, BOOK_BLANK, BOOK_STOPS, bookRow, PG } = await import('../public/js/shared/data/c18b-book.js');
+  const all = Array.from({ length: 61 }, (_, i) => bookRow(i + 1)); assert.equal(BOOK_ROWS.reduce((a, b) => a + b), 61); assert.equal(all.filter((r) => r.blank).length, 17); assert.equal(all.filter((r) => !r.blank).length, 44); assert.equal(new Set(BOOK_BLANK).size, 17);
+  assert.ok(all.every((r) => r.page < 4 && r.y > PG.y0 && r.y < PG.y1)); assert.ok(BOOK_STOPS.some((s) => s.spread === 0) && BOOK_STOPS.some((s) => s.spread === 1)); assert.ok(BOOK_STOPS.every((s, i) => !i || s.spread >= BOOK_STOPS[i - 1].spread));
+});
