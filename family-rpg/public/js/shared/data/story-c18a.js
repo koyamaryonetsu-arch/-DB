@@ -65,7 +65,7 @@ const seamScene = () => [
   ...S(CZ, '布、ですね。すごく厚い。'), ...S(NO, '帆だ。…古いな。'), pic('cut_seam'), hush(2200), ...S(SP, '見て。一針ごとに、少しもどってる。'), ...S(NO, 'ほどけないように、か。'), ...S(SP, 'うん。…何回も、何回も。'), pic(), hush(700),
   or('', 39, 44, 'right'), mv('or', 44, 43.4, 1.2), hush(900), or('_te', 44, 43.4, 'right'), hush(900), ...gone('nu'), or('_mochi', 44, 43.4, 'right'), sfx('c18a_cloth'), hush(1300), or('_nade', 44, 43.4, 'right'), hush(700),
   pic('cut_nade'), hush(12000), pic('cut_knot'), hush(3400), pic(), or('_musubi', 44, 43.4, 'right'), hush(2300), or('_nuno', 44, 43.4, 'right'), sfx('c18a_cloth'), hush(1500),
-  ...S(OR, '……いい布だ。'), act('nu', 'c18x_nuno', 45, 42.9, 'down', { lift: 0.7, shadow: false }), or('', 44, 43.4, 'left'), mv('or', 36, 45.4, 1.3), hush(500), ...gone('or'), hush(2000), ...S(NO, '……。'), ...S(CZ, 'あの。明日、カモメ港へ、行きませんか。\nほかの海の事が、分かるかもしれません。'), ...S(NO, '…そうだな。'), fu('_east', 48.6, 42.4, 'left'), ['look', 46.4, 42], hush(2600),
+  ...S(OR, '……いい布だ。'), hush(700), act('nu', 'c18x_nuno', 45, 42.9, 'down', { lift: 0.7, shadow: false }), or('', 44, 43.4, 'left'), mv('or', 36, 45.4, 1.3), hush(500), ...gone('or'), hush(2000), ...S(NO, '……。'), ...S(CZ, 'あの。明日、カモメ港へ、行きませんか。\nほかの海の事が、分かるかもしれません。'), ...S(NO, '…そうだな。'), fu('_east', 48.6, 42.4, 'left'), ['look', 46.4, 42], hush(2600),
   ['fade', 'out'], toTime('morning'), DAY, ...gone('nu', 'sp', 'no', 'cz'), fu('_rest', 48.6, 42.4, 'left'), act('mo', 'c18x_quilt', 48.7, 42.5, 'down', { lift: 0.75, shadow: false }), bd(50.2, 43.4, 'left', 'sleep'), ['fade', 'in'], hush(2600), ['fade', 'out'], ...mark(A.bird), ['hideNpc', 'c15a_orca', false], ['hideNpc', 'c15a_chizu', false], ['hideNpc', 'c17d_keeper', false], ...endStage('fu', 'bd', 'mo'), ['fade', 'in'], obj(),
 ];
 
