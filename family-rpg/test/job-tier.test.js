@@ -71,7 +71,7 @@ test('レース: 基本職は 前と 同じ・上の 段は 一回り 大きく 
     const m = { i: 0, n: 1, form, t: 1000, s: 100, x: 0, v: 40, foes: [[1, 120, 2], [2, 150, -3]] }, a = entsOf(m, 7), b = entsOf(m, 7, 'gold', TIER_FX[0]), c = entsOf(m, 7, 'gold', TIER_FX[1]);
     assert.deepEqual(a, b); assert.equal(a.length, c.length);
     c.forEach((e, i) => { assert.ok(Math.abs(e.rx / a[i].rx - TIER_FX[1].race) < 1e-9 && Math.abs(e.rs / a[i].rs - TIER_FX[1].race) < 1e-9 && e.t0 === a[i].t0 && e.t1 === a[i].t1); if (e.kind === 'slow') assert.ok(e.hold > HOLD_S && e.hold < HOLD_S * 1.4); const p = entAt(e, e.t0); assert.ok(!entHits(e, e.t0, 0, { s: p.s, x: p.x, y: 0 })); });
-    const go = (T) => { const r = newRacer({ st: { v: 3, a: 3, t: 3, w: 3 } }); r.gauge = 1; selfSkill(r, form, 0, T); assert.equal(r.gauge, 0); return r; }, l = [undefined, ...TIER_FX].map(go);
+    const go = (T) => { const r = newRacer({ st: { v: 3, a: 3, t: 3, w: 3 } }); r.gauge = 1; selfSkill(r, form, 0, T); assert.equal(r.gauge, T?.keep || 0); return r; }, l = [undefined, ...TIER_FX].map(go);
     for (const k of ['boost', 'ram', 'guard', 'cheer', 'ward']) { assert.equal(l[0][k], l[1][k], `${form} ${k}`); for (let t = 2; t < 6; t++) assert.ok(l[t][k] >= l[t - 1][k], `${form} ${k} 段${t - 1}`); } assert.ok(l[2].boost > l[1].boost && l[3].boost > l[2].boost, `${form} 加速`); assert.ok(l[4].ward > 0 && !l[3].ward);
   }
 });

@@ -42,9 +42,9 @@ export function entHits(e, t, i, r) {
   const p = entAt(e, t); return Math.abs(p.s - r.s) < e.rs && Math.abs(p.x - r.x) < e.rx;
 }
 // 使った 人 自身に かかる 物。gap … 1つ 前の 人までの 間（m）
-//   T … 段の 効き目: 長さが race 倍・加速が again 秒 のびる・ward … 次の 妨害を 1回 防ぐ
+//   T … 段の 効き目: 長さが race 倍・加速が again 秒 のびる・ゲージが keep だけ 残る・ward … 次の 妨害を 1回 防ぐ
 export function selfSkill(r, form, gap = 0, T = null) {
-  const z = T?.race || 1; r.gauge = 0; if (T?.ward) r.ward = WARD_S;
+  const z = T?.race || 1; r.gauge = T?.keep || 0; if (T?.ward) r.ward = WARD_S;
   const up = (s) => { r.boost = Math.max(r.boost, s * z + (T?.again || 0)); };
   if (form === 'rush') { up(2.1); r.ram = 2.1 * z; } else if (form === 'combo') up(1.3); else if (form === 'heal') { r.spin = r.slow = 0; r.safe = Math.max(r.safe, 2.5); up(1.4 + Math.min(1.1, gap / 110)); } else if (form === 'guard') { r.guard = 5 * z; up(0.5); } else if (form === 'cheer') { r.cheer = 8 * z; up(0.8); } else up(form === 'drop' ? 0.75 : 0.45);
 }

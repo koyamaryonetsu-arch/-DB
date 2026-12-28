@@ -4,6 +4,7 @@ import assert from 'node:assert/strict';
 import { heartsOf, HEARTS, DOWN, LAST_MS, HELP_HP, BOSS, SIDE_STARS } from '../public/js/shared/data/famact.js';
 import { GAUGE, GUARD, powerOf, moveOf } from '../public/js/shared/data/famact-skills.js';
 import { jobSign } from '../public/js/shared/data/job-signs.js';
+import { tierFx } from '../public/js/shared/data/job-tier.js';
 import { bossAt, bossDur } from '../public/js/shared/famact-phys.js';
 import { FD_LOBBY, fdOf, clearedOf, bestOf } from '../public/js/shared/data/family-dungeon.js';
 import { playSide, cutLine } from './famact-play.js';
@@ -75,7 +76,7 @@ test('防御を 押しっぱなしでは ★1でも 勝てない', { timeout: 30
 test('技の 効き目: 回復は 遠くの 仲間も・守りは 全員・応援は 全員の 攻撃・足止めは ボスも。1回の 技で 入る 力には 上が ある', async () => {
   const S = (p, i, e) => { p.ps[i].g.ev(e); p.ps[i].g.send(true); }, x = (p, i) => p.ps[i].g.st.b;
   await play({ jobs: ['priest', 'guardian'] }, [[60, toBoss], [400, (p) => { p.run.st.boss.seg.dur = 1e9; weak(p, 1); fall(p.ps[1]); p.ps[1].g.st.b.x += 9; }], [440, (p) => S(p, 0, ['S', x(p, 0).x, 11, 1])], [520, (p) => { assert.equal(p.ps[1].g.st.hp, heartsOf(2), '回復の 技は 元気いっぱいに'); S(p, 1, ['S', x(p, 1).x, 11, 1]); }], [560, (p) => { assert.ok(p.ps.every((q) => q.g.st.wall > q.g.srv())); [...p.run.st.ps.values()][0].inv = 0; S(p, 0, ['o']); }], [580, (p) => assert.equal([...p.run.st.ps.values()][0].hp, heartsOf(2), '守りの 間は へらない')]]);
-  await play({ jobs: ['idol', 'comedian'] }, [[60, toBoss], [400, (p, o) => { p.run.st.boss.seg = { ...p.run.st.boss.seg, m: 'fire', pts: [1], dur: 1e9 }; S(p, 0, ['S', x(p, 0).x, 11, 1]); o.gp = p.ps[1].g.st.gp; }], [430, (p, o) => { assert.ok(p.ps[1].g.st.gp >= o.gp + GAUGE.cheer, '応援は ゲージも'); const B = p.run.st.boss, h = B.hp; o.h = h; S(p, 0, ['h', 'B', 1, 1e12]); }], [440, (p, o) => { const d = o.h - p.run.st.boss.hp; assert.ok(d >= 6, `${d}`); S(p, 1, ['S', x(p, 1).x, 11, 1]); o.h = p.run.st.boss.hp; for (let i = 0; i < 9; i++) p.ps[1].g.ev(['H', 'B', 1]); }], [470, (p, o) => { const B = p.run.st.boss; assert.equal(B.seg.m, 'rest'); assert.ok(B.seg.z); assert.equal(o.h - B.hp, powerOf(jobSign('comedian'), true), '1つの 相手に 決まった 回数まで'); }]]);
+  await play({ jobs: ['idol', 'comedian'] }, [[60, toBoss], [400, (p, o) => { p.run.st.boss.seg = { ...p.run.st.boss.seg, m: 'fire', pts: [1], dur: 1e9 }; S(p, 0, ['S', x(p, 0).x, 11, 1]); o.gp = p.ps[1].g.st.gp; }], [430, (p, o) => { assert.ok(p.ps[1].g.st.gp >= o.gp + GAUGE.cheer, '応援は ゲージも'); const B = p.run.st.boss, h = B.hp; o.h = h; S(p, 0, ['h', 'B', 1, 1e12]); }], [440, (p, o) => { const d = o.h - p.run.st.boss.hp; assert.ok(d >= 6, `${d}`); S(p, 1, ['S', x(p, 1).x, 11, 1]); o.h = p.run.st.boss.hp; for (let i = 0; i < 9; i++) p.ps[1].g.ev(['H', 'B', 1]); }], [470, (p, o) => { const B = p.run.st.boss; assert.equal(B.seg.m, 'rest'); assert.ok(B.seg.z); assert.equal(o.h - B.hp, powerOf(jobSign('comedian'), true, tierFx('comedian').pow), '1つの 相手に 決まった 回数まで'); }]]);
   for (const j of ['warrior', 'mage', 'saiyan', 'okan', 'star_diva', 'monk', 'railman']) { const K = jobSign(j), n = (moveOf(K).n || 1) * powerOf(K, true); assert.ok(n >= 75 && n <= 100, `${j} ${n}`); }
 });
 test('形ごとに 1つの 職業: 使って いる 間に 切れる・場面が 変わる・全員 たおれる・ボスを たおす、でも 止まらない（絵も かく）', { timeout: 600000 }, async () => {
