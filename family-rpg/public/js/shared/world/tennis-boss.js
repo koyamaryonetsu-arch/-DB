@@ -1,7 +1,7 @@
 // テニスの サーバー: ボス（打って くる 球・当たった 分・目を 回す）
 import { COURTS, BOSS_Y, HP_N, HEARTS, DMG, TENNIS_FORMS, DIZZY_MS, DIZZY_AT, ballsOf } from '../data/tennis.js';
 import { cl } from '../tennis-ball.js';
-import { DT, r2, rnd, pick, near, tier } from './tennis-util.js';
+import { DT, r2, rnd, pick, near, tier, serve } from './tennis-util.js';
 
 export const refill = (G, t) => { const B = G.boss; B.q = []; for (let k = 0; k < ballsOf(G.star, G.n); k++) B.q.push(t + k * 700); };
 export function land(world, st, b, now) { // ボスに 当たった
@@ -11,15 +11,17 @@ export function land(world, st, b, now) { // ボスに 当たった
   if (B.hp <= 0) { G.endT = now; G.over = now + 3400; G.balls = []; B.wind = null; st.out.push(['O', 1]); return; }
   if (b.big) { B.big = null; B.bigAt = now + COURTS[G.star - 1].b.big; refill(G, now + 1200); }
   const line = DIZZY_AT[B.dizN]; if (line && was > line && B.hp / B.max <= line && !B.big) { B.dizN++; B.diz = Math.round(now + DIZZY_MS); B.wind = null; B.q = []; G.balls = []; B.feed = new Map(); st.out.push(['D', B.diz]); return; } // 目を 回した: 全員で 打ちこむ
+  if (b.kind === 'serve') { refill(G, now + 500); return; }
   if (!b.free && !b.big) B.q.push(now + COURTS[G.star - 1].b.rest);
 }
 export function bossStep(world, st, now) {
   const G = st.G, B = G.boss, C = COURTS[G.star - 1].b, live = G.on[0].map((i) => st.ps.get(i)), slow = B.slow > now ? 1.5 : 1, mad = [1, 0.93, 0.86][B.dizN];
   if (B.diz) {
-    if (now > B.diz) { B.diz = 0; G.balls = []; st.out.push(['D', 0]); refill(G, now + 1000); return; }
+    if (now > B.diz) { B.diz = 0; G.balls = []; st.out.push(['D', 0]); serve(st, 0, B.dizN, now); return; }
     for (const p of live) if (!G.balls.some((b) => b.for === p.i) && now > (B.feed.get(p.i) || 0) && now < B.diz - 1300) { B.feed.set(p.i, now + 300); const t0 = Math.round(now + 120), b = { id: ++G.ids, by: 'B', side: 0, kind: 'high', free: 1, t0, t1: t0 + 1150, from: [r2(p.x * 0.5), 8, 5], to: near(world, G, p, 1), h: 1.6, curve: 0, pow: 0, for: p.i }; G.balls.push(b); st.out.push(['b', b, 0, 'feed']); }
     return;
   }
+  if (G.sv || G.balls.some((b) => b.kind === 'serve')) { B.x += cl(-B.x, -DT * 3, DT * 3); return; } // こちらの サーブを 待つ
   B.x += cl((B.wind ? B.wind.x : B.tx * 0.7) - B.x, -DT * 5, DT * 5);
   if (B.wind) { if (now >= B.wind.t1) { const w = B.wind; B.wind = null; throwBall(world, st, w, now, live, mad); } return; }
   if (C.big && now > B.bigAt && !B.big) { B.big = 1; B.q = []; } // 大技: ほかの 球が なくなってから

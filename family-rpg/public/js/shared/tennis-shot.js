@@ -33,6 +33,6 @@ export function shotOf(h, c) {
   if (h.kind === 'high') return mk({ to: [X(4.2), (q === 'weak' ? 6.6 : q === 'just' ? 10.3 : 9.5) * S], h: q === 'weak' ? 3.4 : 4.7, d: q === 'just' ? 1330 : 1480 });
   if (q === 'weak') return mk({ to: [X(2.6), 6.2 * S], h: 3.5, d: 1340 });
   if (smash) { const to = [X(4.5), (ay < -0.5 ? 5 : ay > 0.5 ? 10 : 8.4) * S]; return mk({ to, h: 0.1, d: (dist(to[0], to[1] * S) / (SHOT.smash * sp)) * 1000 }); }
-  const y = ay > 0.5 ? 10.3 : ay < -0.5 ? 3.5 : how === 'ground' ? 8.8 : 7.6, drop = ay < -0.5, to = [X(q === 'just' ? 4.5 : 4), y * S];
+  const y = ay > 0.5 ? 10.3 : ay < -0.5 ? 3.5 : how === 'ground' ? 8.8 : 7.6, drop = ay < -0.5, to = [X(q === 'just' ? 4.5 : 3.4), y * S];
   return mk({ to, h: drop ? 1.5 : 0.8 + Math.max(0, 0.03 * (18 - Math.abs(y - h.y * S))), d: drop ? (how === 'ground' ? 960 : 700) : (dist(to[0], y) / ((how === 'volley' ? SHOT.volley : q === 'just' ? SHOT.just : SHOT.good) * sp)) * 1000 });
 }

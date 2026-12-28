@@ -8,6 +8,7 @@ export const GOAL = 7, LIMIT_MS = 5 * 60000; // 対戦: 先に 7点（6対6 は 
 // 打つ 時こく（ちょうどよい 時との 差）: just … ちょうどよい・good … ふつう・early/late … 弱い 返し（ここより 早い … 空振り・おそい … 落とす）
 export const TIMING = { just: 95, good: 230, early: 400, late: 430 };
 export const REACH = 1.1, LUNGE = 0.75, LONG = 1.2; // とどく きょり・もう少しで とどかない 時に 飛びつく 分（弱い 返しに なる）・救いの手の 分
+export const fastOf = (G) => COURTS[G.star - 1].vs.fast * (G.on[0].length + G.on[1].length < 3 ? 0.9 : 1); // 対戦の 球の 速さ（1対1は 1人で ぜんぶ 走るので、少し ゆっくり）
 export const DIVE_MS = 520; // 飛びついた 後、起き上がるまで 動けない 時間
 // ネットの 近くで、はずむ 前に とる: deep … ボレーの できる 前からの きょり・smash … 高い 球なら ここまで・top とどく 高さ・hi これより 高ければ スマッシュ・low これより ひくいと 弱く なる・time 時こくの はば
 export const AIR = { deep: 4.4, smash: 6, top: 3.1, hi: 1.6, low: 0.5, time: { just: 95, good: 200, early: 320, late: 190 } };

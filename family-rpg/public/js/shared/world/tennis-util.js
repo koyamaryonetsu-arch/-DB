@@ -1,6 +1,7 @@
 // テニスの サーバーの 小さな 道具（world/tennis*.js が つかう。ようす st・G の 形は tennis.js の newSt・load）
 import { SPEED, FAST } from '../data/tennis.js';
 import { cl, sgn, shapeAt } from '../tennis-ball.js';
+import { WALK_MS } from '../tennis-serve.js';
 import { tierFx } from '../data/job-tier.js';
 
 export const DT = 1 / 30, GONE = 1500, r2 = (v) => Math.round(v * 100) / 100;
@@ -17,3 +18,5 @@ export const onCourt = (G) => { G.on = G.teams.map((l, k) => (G.mode === 'vs' &&
 // 立つ 所（はじめと、交代で 入った 時）
 export const spot = (G, team, i) => { const l = G.on[team], k = l.indexOf(i), S = sgn(team); return k < 0 ? [6.1 * S, -9.5 * S] : [(l.length < 2 ? 0 : (k / (l.length - 1) - 0.5) * (l.length > 2 ? 7.6 : 5)) * S, (G.mode === 'boss' && k % 2 ? -6.2 : -8.4) * S]; };
 export function place(st, p) { const [x, y] = spot(st.G, p.team, p.i); Object.assign(p, { x, y, vx: 0, vy: 0 }); }
+// サーブの 位置に つく: 打つ 人と 右・左は、順番に かわる（k … その 組の 何回目の サーブか）
+export function serve(st, team, k, now) { const G = st.G, l = G.on[team], o = G.on[1 - team], t = Math.round(now); G.rally = 0; G.sv = { i: l[k % l.length], team, s: (k + (l.length > 1 ? k >> 1 : 0)) % 2 ? -1 : 1, r: o.length ? o[k % o.length] : -1, at: t + WALK_MS, auto: t + WALK_MS + 3600 }; st.out.push(['S', G.sv]); }

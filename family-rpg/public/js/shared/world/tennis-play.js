@@ -1,9 +1,9 @@
 // テニスの サーバー: 試合の 1こま（しかけ・落とした・サーブ・点）
 import { COURTS, GOAL, LIMIT_MS, TIMING, ENV_MS, ENV_GAP, ENV_WARN } from '../data/tennis.js';
-import { sgn } from '../tennis-ball.js';
 import { shotOf } from '../tennis-shot.js';
-import { r2, rnd, auto, fill, onCourt, place } from './tennis-util.js';
+import { r2, rnd, auto, fill, onCourt, place, serve } from './tennis-util.js';
 import { brain } from './tennis-cpu.js';
+import { strike, toss } from './tennis-hit.js';
 import { land, bossStep, refill } from './tennis-boss.js';
 
 const GRACE = 450;
@@ -13,8 +13,9 @@ export function step(world, st, now) {
   if (G.over) { return now > G.over; }
   if (COURTS[G.star - 1][G.boss ? 'b' : 'vs'].env.length) envStep(world, st, now);
   for (const k of [0, 1]) for (const i of G.on[k]) { const p = st.ps.get(i); if (p && auto(p, now)) brain(world, st, p, now); }
-  for (const b of [...G.balls]) { if (!G.balls.includes(b)) continue; if (b.fly) { if (now >= b.t1) land(world, st, b, now); } else if (now > b.t1 + TIMING.late + (G.on[b.side].some((i) => !auto(st.ps.get(i), now)) ? GRACE : 0)) lost(world, st, b, now); if (G.over) return false; }
-  if (G.boss) bossStep(world, st, now); else if (G.serveAt && now >= G.serveAt) serve(world, st, now); return false;
+  for (const b of [...G.balls]) { if (!G.balls.includes(b)) continue; if (b.fly) { if (now >= b.t1) land(world, st, b, now); } else if (b.kind === 'toss') { if (now > b.t1 + (auto(st.ps.get(b.by) || {}, now) ? 260 : 420)) soft(world, st, b, now); } else if (now > b.t1 + TIMING.late + (G.on[b.side].some((i) => !auto(st.ps.get(i), now)) ? GRACE : 0)) lost(world, st, b, now); if (G.over) return false; }
+  if (G.sv && now >= G.sv.auto && !G.balls.some((b) => b.kind === 'toss')) toss(world, st, st.ps.get(G.sv.i), now); // 待ちすぎ
+  if (G.boss) bossStep(world, st, now); else if (G.serveAt && now >= G.serveAt) { G.serveAt = 0; serve(st, G.srv, G.score[0] + G.score[1] >> 1, now); } return false;
 }
 // しかけ（★4・5）: 前ぶれ → 出て いる → 間
 function envStep(world, st, now) {
@@ -32,11 +33,11 @@ function lost(world, st, b, now) { // 落とした
 }
 
 // ───── 対戦 ─────
-function serve(world, st, now) { const G = st.G, l = G.on[G.srv], p = st.ps.get(l[(G.score[0] + G.score[1] >> 1) % l.length]), S = sgn(G.srv); G.serveAt = 0; G.rally = 0; const t0 = Math.round(now + 700), b = { id: ++G.ids, by: p.i, side: 1 - G.srv, kind: 'serve', t0, t1: t0 + 1500, from: [r2(p.x), r2(p.y), 1.2], to: [r2((rnd(world) * 2 - 1) * 2.8), 7.8 * S], h: 1.4, curve: 0, pow: 1, n: 0 }; G.balls.push(b); st.out.push(['b', b, 0, 'serve']); }
+const soft = (world, st, b, now) => { const p = st.ps.get(b.by); if (p) strike(world, st, p, b, { kind: 'hit', ax: 0, ay: 0, t: now, how: 'serve', q: 'weak', z: 1.2 }); else st.G.balls = st.G.balls.filter((q) => q !== b); }; // 打たなかった: ゆるい サーブに
 function point(world, st, k, now, b) {
   const G = st.G; G.score[k]++; G.balls = []; G.srv ^= 1; const [a, c] = G.score, late = now - G.t0 > LIMIT_MS, win = Math.max(a, c) >= GOAL || (late && a !== c); // 5分を こえたら: 点の 多い 方。同じなら 次の 1点
   for (const i of G.on[1 - k]) fill(st.ps.get(i), 0.06);
   st.out.push(['x', b.id, 1, -1], ['p', k, [a, c], b.by, G.rally, late && a === c ? 1 : 0]);
   if (win) { G.endT = now; G.over = now + 2800; st.out.push(['O', k]); return; }
-  G.serveAt = now + 1900; if (G.teams.some((l) => l.length > 2)) { for (const j of [0, 1]) if (G.teams[j].length > 2) { G.rest[j]++; } const was = G.on.flat(); onCourt(G); for (const i of G.teams.flat()) if (was.includes(i) !== G.on.flat().includes(i)) place(st, st.ps.get(i)); st.out.push(['r', G.on]); }
+  G.serveAt = now + 1350; if (G.teams.some((l) => l.length > 2)) { for (const j of [0, 1]) if (G.teams[j].length > 2) { G.rest[j]++; } const was = G.on.flat(); onCourt(G); for (const i of G.teams.flat()) if (was.includes(i) !== G.on.flat().includes(i)) place(st, st.ps.get(i)); st.out.push(['r', G.on]); }
 }
