@@ -101,9 +101,9 @@ export const WAIT_NAME_MS = 60000; // 名前を 付ける 番の 間は、画面
 const QUIET_FROM = 12000; // 画面は 10びょうごとに 知らせを 送る（client/net.js）
 // 見せる だけの 段。これしか 出して いない 台本は、頭から やり直しても 何も 二重に ならない
 export const SHOW_ONLY = new Set(['if', 'choice', 'sync', 'say', 'fade', 'flash', 'shake', 'night', 'bgm', 'sfx', 'wait', 'actor', 'move', 'face', 'remove', 'chapter', 'guestHide',
-  'followSeats', 'chestOpen', 'hideNpc', 'showMon', 'crest', 'hideMe', 'weather', 'roll', 'look', 'stage', 'timeShift', 'showEgg', 'monReady', 'c10Wide']);
+  'followSeats', 'chestOpen', 'hideNpc', 'showMon', 'crest', 'hideMe', 'weather', 'roll', 'look', 'stage', 'timeShift', 'showEgg', 'monReady', 'c10Wide', 'choiceFree', 'pic18', 'voice18']);
 // 舞台の ようす（役者・夜・カメラ など）。もどった 人の 画面に、つづきの 前に ならべ直す
-const STAGE_SETS = new Set(['actor', 'move', 'face', 'remove', 'hideNpc', 'guestHide', 'followSeats', 'hideMe', 'stage', 'night', 'weather', 'look', 'c10Wide']);
+const STAGE_SETS = new Set(['actor', 'move', 'face', 'remove', 'hideNpc', 'guestHide', 'followSeats', 'hideMe', 'stage', 'night', 'weather', 'look', 'c10Wide', 'pic18']);
 const STAGE_STAYS = new Set(['guestHide', 'followSeats', 'hideMe', 'night', 'weather']); // マップが かわっても のこる 物
 export function tickWaits(world, dt) {
   if (world.offline) return;
@@ -112,6 +112,7 @@ export function tickWaits(world, dt) {
     if (run.gather) tickTogether(run, d);
     const s = run.awaited; // 名前を つける 番の 人が いれば その 人
     if (!run.waiting) { run.goneMs = run.quietMs = 0; run.lost = false; continue; }
+    if (run.auto && (run.auto.left -= d * (s.away || s.hidden ? 4 : 1)) <= 0) { run.autoPick(); continue; } // 選ばない まま（切れた・閉じた 人は 早く）
     run.quietMs = !s.away && (s.conn?.quietMs?.() || 0) > QUIET_FROM ? run.quietMs + d : 0;
     run.goneMs = s.away || s.hidden ? run.goneMs + d : 0;
     const shut = run.turn ? WAIT_NAME_MS : WAIT_HIDDEN_MS, quietMax = run.turn && s.hidden ? WAIT_NAME_MS : WAIT_QUIET_MS; // turn … 名前を 付ける 番
@@ -468,6 +469,13 @@ export class ScriptRun {
     w.resolve(msg);
   }
 
+  // 第6部: 時間が すぎたら、決まった 物で 進む 選ぶ所（['choiceFree', 問い, [選ぶ物], [段], { def, ms }]）。選んで いた 窓は 閉じる
+  autoPick() {
+    const w = this.waiting, def = this.auto.def; this.waiting = this.auto = null;
+    for (const m of this.everyone) this.world.send(m, { t: 'choiceClose', runId: this.id, n: this.n });
+    w.resolve({ choice: def });
+  }
+
   // 第150回: その 1歩だけ、ほかの 人（who）に 答えて もらう（名前を つける）。もどり値 … 答えの 文字（通信が 切れたら undefined）
   async askTurn(who, step) {
     const r0 = await this.flush();
@@ -561,6 +569,17 @@ export class ScriptRun {
           if (r.aborted) return this.abort();
           const idx = Math.max(0, Math.min(a[1].length - 1, Number(r.choice) || 0));
           await this.runSteps(a[2][idx] || []);
+          break;
+        }
+        case 'choiceFree': {
+          const r0 = await this.flush(); // ここまでの 文を 読み終わってから 数える
+          if (r0.aborted) return this.abort();
+          this.batch.push(['choice', a[0], a[1]]);
+          this.auto = { def: a[3]?.def || 0, left: a[3]?.ms || 45000 };
+          const r = await this.flush();
+          this.auto = null;
+          if (r.aborted) return this.abort();
+          await this.runSteps(a[2][Math.max(0, Math.min(a[1].length - 1, Number(r.choice) || 0))] || []);
           break;
         }
         case 'askText': {
