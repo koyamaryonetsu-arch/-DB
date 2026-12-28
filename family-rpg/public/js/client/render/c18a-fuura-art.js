@@ -4,15 +4,16 @@
 //   うしろに 足せる もの: _nuno 足に 帆布の 切れはし・_ara 羽の 乱れ（例 c18a_fuura_rest_nuno_ara）
 import { renderNpc } from './c15-buddy-art.js';
 import { M6 } from './mon-fine-kit.js';
+import { backStitch, SAILC } from './c18a-stitch.js';
 import { kit, FM, PLUMES, plume, tails, headSide, neck, pendant, leg, bodySide, folded, spread, standSide, standFront, standBack } from './fuura-art.js';
 
 const so = (r, l) => M6(r, l, [-0.48, -0.16, 0.18, 0.54, 0.88]);
-const SAIL = so(['#6e6656', '#8e866e', '#b0a888', '#d0c8aa', '#e8e0c6', '#fffaec'], '#3c363a'), WOOD = so(['#4c3a30', '#685042', '#886c54', '#a88c6c', '#c8b08c', '#e8d8b8'], '#2a1e1c'), ROPE = so(['#7c6848', '#9c865c', '#bca678', '#d8c498', '#eedcb8', '#fff6dc'], '#40321f');
+const SAIL = SAILC, WOOD = so(['#4c3a30', '#685042', '#886c54', '#a88c6c', '#c8b08c', '#e8d8b8'], '#2a1e1c'), ROPE = so(['#7c6848', '#9c865c', '#bca678', '#d8c498', '#eedcb8', '#fff6dc'], '#40321f');
 
 // 足に からまった 古い 帆布の 切れはし（ふちは ほつれ、こまかい 返しぬいが 残る）
 function rag(K, x, y, w, a = 0, s = 1.3) {
   const T = K.sub(x, y, a, s), id = T.poly([[0.4, -1.4], [4, -2.4 + w * 0.4], [8.4, -1 + w * 0.8, 1], [7.6, 1 + w * 0.7, 1], [9.6, 3 + w * 0.8, 1], [7, 4 + w * 0.6, 1], [6.8, 6 + w * 0.6, 1], [3, 4.6], [0.6, 2.4]], SAIL, { cast: false }, 3);
-  T.crease([[1, 0], [4, 1], [7, 0.6 + w * 0.7]], 0.6, -0.34, [id]); for (let i = 0; i < 6; i++) T.ink([[1.6 + i * 1.05, 2.4 + i * 0.3], [2.2 + i * 1.05, 2.65 + i * 0.3]], 2, '#4a6a88', 0); for (const [p, q] of [[8.4, -1], [9.6, 3], [6.8, 6]]) T.ink([[p, q + w * 0.7], [p + 1.5, q + 0.5 + w]], 2, '#d8d0b4', 0);
+  T.crease([[1, 0], [4, 1], [7, 0.6 + w * 0.7]], 0.6, -0.34, [id]); backStitch(T, [[1.4, 2.2], [7.8, 4]], 7, { t: 2 }); for (const [p, q] of [[8.4, -1], [9.6, 3], [6.8, 6]]) T.ink([[p, q + w * 0.7], [p + 1.5, q + 0.5 + w]], 2, '#d8d0b4', 0);
   for (const q of [-1.2, 0.1, 1.3]) T.tube([[-1.7, q + 0.4], [0, q + 0.8], [1.8, q - 0.2]], 0.74, SAIL, { cast: false });
 }
 const stray = (K, l) => { for (const [x, y, a, m, s = 1] of l) { const T = K.sub(x, y, a, s * 1.3), id = T.poly([[-4, 0, 1], [-1, -1.3], [3, -1.1], [4.6, 0, 1], [3, 1.1], [-1, 1.2]], m, { cast: false }, 3); T.crease([[-4, 0], [4, 0]], 0.3, -0.4, [id]); } };
@@ -50,8 +51,8 @@ function mast(K, v, S, pole, out) {
 
 const V = (d) => (d === 'left' ? 's' : d === 'up' ? 'b' : 'f');
 const ACT = {
-  '': [[92, 57], (K, v, S) => pick(K, v, S)], land: [[106, 72], land], rest: [[92, 34], rest],
-  leg: [[104, 48], (K, v, S) => { const h = S.w * 0.4; pick(K, v, S, { leg: (Q) => { leg(Q, [-6, -25], [-20, -9], { side: 1, k: [-10, -14], t: 0.1 }); if (S.nuno) rag(Q, -17.4, -15, S.w, 0); }, neck: [[-17, -50], [-28, -60], [-38, -62], [-44, -52 + h]], head: [-46, -47 + h, -0.62], pend: [[-29, -60], [-26, -49], [-13, -56]] }); }],
+  '': [[92, 57], (K, v, S) => pick(K, v, S)], land: [[106, 72], land], rest: [[92, 40], rest],
+  leg: [[104, 57], (K, v, S) => { const h = S.w * 0.4; pick(K, v, S, { leg: (Q) => { leg(Q, [-6, -25], [-20, -9], { side: 1, k: [-10, -14], t: 0.1 }); if (S.nuno) rag(Q, -17.4, -15, S.w, 0); }, neck: [[-17, -50], [-28, -60], [-38, -62], [-44, -52 + h]], head: [-46, -47 + h, -0.62], pend: [[-29, -60], [-26, -49], [-13, -56]] }); }],
   // 体は 左、顔は 右（東）。首が かるく ゆれる
   east: [[92, 57], (K, v, S) => { const h = S.w * 1.1; pick(K, v, S, { flip: 1, neck: [[-17, -50], [-29, -59], [-32, -72], [-24, -83], [-14 + h, -88]], head: [-11 + h, -90, 0.06] }, { hx: h }); }],
   neck: [[92, 66], (K, v, S) => { const h = S.w * 0.5; pick(K, v, { ...S, lid: 0.16 }, { neck: [[-17, -50], [-28, -63], [-32, -80], [-35, -101 + h]], head: [-38, -104 + h, 0.12], pend: [[-30, -60], [-27, -50], [-13, -56]] }, { hy: -102 + h }); }],

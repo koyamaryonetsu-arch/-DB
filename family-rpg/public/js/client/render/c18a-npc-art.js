@@ -5,6 +5,8 @@
 import { kit, renderNpc } from './c15-buddy-art.js';
 import { M6, at } from './mon-fine-kit.js';
 import { harukaFace } from './c18a-face-art.js';
+import { paintOrca, ORCA_KINDS } from './c18a-orca-art.js';
+import { backStitch } from './c18a-stitch.js';
 import { paintC18aFuura, C18A_FUURA } from './c18a-fuura-art.js';
 
 const so = (r, l) => M6(r, l, [-0.48, -0.16, 0.18, 0.54, 0.88]);
@@ -147,7 +149,7 @@ function crouch(K, dir, f, S = {}) { const w = f ? 1 : -1; figure(K, { v: 's', h
 // 羽を ひざに のせて ぬう。look … 手を 止めて、声の した 方（画面の 右上）を 振り向く
 function sew(K, dir, f, S = {}, look = 0) {
   const w = look ? 0 : f ? 1 : -1, hy = look ? -17.4 : f ? -20 : -13.6, hx = look ? -9 : f ? -10.4 : -8.6;
-  const lap = () => { const id = K.poly([[-17, -2], [-19, -7], [-12, -10.4], [-2, -9], [5, -5], [10, -1.4], [6, 0.4], [-6, 0.6], [-14, 0.4]], OLDS, { cast: true }); K.poly([[-19.4, -7, 1], [-25, -3], [-22, 0.4, 1], [-15, -1], [-14, -8]], REDK, { cast: false }); K.poly([[-3, -9, 1], [5, -5], [10.4, -1.4, 1], [3, -1.6], [-4, -3.4, 1]], UMBR, { cast: false }); for (const l of [[[-13, -10], [-20, -3], [-25, 0]], [[-12, -10], [-9, -4], [-5, 0]], [[-11, -10], [0, -7], [11, -1]]]) K.tube(l, [0.6, 0.5, 0.4], RIBS, { cast: false, ol: 'soft' }); for (let i = 0; i < 6; i++) K.ink([[-13.4 + i * 1.3, -6 + i * 0.5], [-12.6 + i * 1.3, -5.7 + i * 0.5]], 2, '#4a6a88', 0); void id; };
+  const lap = () => { const id = K.poly([[-17, -2], [-19, -7], [-12, -10.4], [-2, -9], [5, -5], [10, -1.4], [6, 0.4], [-6, 0.6], [-14, 0.4]], OLDS, { cast: true }); K.poly([[-19.4, -7, 1], [-25, -3], [-22, 0.4, 1], [-15, -1], [-14, -8]], REDK, { cast: false }); K.poly([[-3, -9, 1], [5, -5], [10.4, -1.4, 1], [3, -1.6], [-4, -3.4, 1]], UMBR, { cast: false }); for (const l of [[[-13, -10], [-20, -3], [-25, 0]], [[-12, -10], [-9, -4], [-5, 0]], [[-11, -10], [0, -7], [11, -1]]]) K.tube(l, [0.6, 0.5, 0.4], RIBS, { cast: false, ol: 'soft' }); backStitch(K, [[-13.4, -6], [-5.6, -3]], 7, { t: 2 }); void id; };
   figure(K, { v: 's', hip: [3, -4], lean: -0.16, S: { ...S, w, look: look ? [-0.4, -0.3] : [-0.4, 0.8], mood: S.mood }, flip: look, head: look ? [0, -26.6, -0.16] : [-2.6, -25.4 + (f ? 0.2 : 0), -0.22], arms: [[[-0.6, -9.6], [hx, hy]], [[-5, -10], [-14.4, -8.4]]], legs: [[[-9.4, -7], [-1, -0.6]], [[-7.4, -6], [-10, -0.6]]], mid: lap });
   K.ink([[hx - 1.8, hy - 0.4], [hx - 4.8, hy - 1.6]], 3, '#e8eef2', 0); K.ink([[hx - 1.8, hy - 0.2], [mix2(hx, -11), mix2(hy, -5) + 1.6], [-11.4, -5.4]], 2, '#6a8aa8', 4); // 針と 糸
 }
@@ -165,8 +167,8 @@ const HK = 0.9; // 背: 25ドット（人は 21）
 const ONEWAY = new Set(['turn', 'out', 'kaze']); // むきが 1つだけの 形
 const memo = new Map();
 export function paintC18aSpecial(kind, dir, f) {
-  if (!kind.startsWith('c18a_haruka')) return paintC18aFuura(kind, dir, f); const l = kind.slice(12).split('_').filter(Boolean), act = ACTS[l[0]], big = l[0] === 'face', mood = act || big ? l[1] || '' : l[0] || ''; if (!MOODS.includes(mood)) return null;
+  if (!kind.startsWith('c18a_haruka')) return paintOrca(kind, dir, f) || paintC18aFuura(kind, dir, f); const l = kind.slice(12).split('_').filter(Boolean), act = ACTS[l[0]], big = l[0] === 'face', mood = act || big ? l[1] || '' : l[0] || ''; if (!MOODS.includes(mood)) return null;
   const d = dir === 'right' ? 'left' : dir, key = `${kind}|${dir}|${f % 2}`; if (memo.has(key)) return { done: memo.get(key) };
   const [fn, size] = act || [stand, [38, 32]], p = big ? renderNpc([40, 40], 2, (cv, F) => harukaFace(kit(cv, F).sub(0, -39), { mood })) : renderNpc(size, 2, (cv, F) => fn(kit(cv, F).sub(0, 0, 0, HK), d, f % 2, { mood })), q = !big && dir === 'right' && !ONEWAY.has(l[0]) ? p.flipX() : p; if (memo.size > 60) memo.clear(); memo.set(key, q); return { done: q };
 }
-export const C18A_SPECIALS = [...C18A_FUURA, ...['', ...Object.keys(ACTS), 'face'].flatMap((a) => MOODS.map((m) => ['c18a_haruka', a, m].filter(Boolean).join('_')))];
+export const C18A_SPECIALS = [...ORCA_KINDS, ...C18A_FUURA, ...['', ...Object.keys(ACTS), 'face'].flatMap((a) => MOODS.map((m) => ['c18a_haruka', a, m].filter(Boolean).join('_')))];
