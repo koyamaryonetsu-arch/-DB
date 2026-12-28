@@ -22,7 +22,7 @@ export class StoryView {
   // ───── サーバーから ─────
   onState(s) {
     if (!s) { this.end(); return; }
-    const was = this.s; this.s = s;
+    const was = this.s; this.s = s; this.sAt = performance.now();
     if (!was || was.star !== s.star) this.pg = [{ k: 'room' }];
     if (was && was.room !== s.room) { this.msg = null; if (['talk', 'pick', 'part'].includes(this.top.k)) this.pg = [{ k: 'room' }]; }
     if (this.pg.some((p) => (p.k === 'talk' || p.k === 'pick') && !s.people?.some((x) => x.id === p.who))) this.pg = [{ k: 'room' }];
@@ -66,6 +66,7 @@ export class StoryView {
   // まいフレーム（mystery.js の frame から）。ok … いま 出して よいか
   frame(ok) {
     if (this.w && (!ok || !this.w.root.isConnected)) this.hide();
+    if (this.w && performance.now() - (this.tickAt || 0) > 250) { this.tickAt = performance.now(); for (const e of this.w.root.querySelectorAll('.sy-left')) e.tick?.(); }
     if (ok && this.s && !this.w && !this.game.busy && !this.game.menuOpen) this.show();
   }
   show() {
@@ -125,6 +126,8 @@ export class StoryView {
   twice(sel) { if (!sel || !this.m.viaA || !this.w.go) return false; this.w.go.click(); return true; }
   opt(k, t, sel, fn, cls = '', ...more) { return this.btn(k, t, () => { if (this.twice(sel)) return; this.sfx('cursor'); fn(); this.paint(); }, `${sel ? 'sel' : ''} ${cls}`, ...more); }
   who(id) { return this.s.who?.[id]?.name || this.s.people?.find((p) => p.id === id)?.name || ''; }
+  // 残りの 秒: とどいた 時の 値から、画面で 数える（frame が 書きかえる）
+  count(left, post = '秒で、先へ進む') { const e = el('span', { class: 'sy-left' }); e.end = this.sAt + left * 1000; e.tick = () => { const t = `あと${Math.max(0, Math.ceil((e.end - performance.now()) / 1000))}${post}`; if (e.textContent !== t) e.textContent = t; }; e.tick(); return e; }
   title(id, ...more) { return el('div', {}, el('span', { class: 'sy-t', text: this.who(id) }), el('span', { class: 'sy-sub', text: `　${this.s.who?.[id]?.job || ''}` }), ...more); }
   row(a, b, cls = '') { return el('div', { class: `sy-row ${cls}` }, el('div', { class: 'sy-t', text: a }), typeof b === 'string' ? el('div', { class: 'sy-sub', text: b }) : b); }
   q1(id) { return this.s.board.qs.find((q) => q.id === id); }
