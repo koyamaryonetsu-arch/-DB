@@ -121,7 +121,7 @@ export class MysteryView {
   // 下に まだ 続きが ある 時の 印（押すと 進む）。sc … スクロールする 所
   more(root, sc, w = this.w) {
     const b = el('button', { class: 'my-more', text: '▼ 続きがある', onclick: stop(() => { this.sfx('cursor'); sc.scrollBy({ top: sc.clientHeight * 0.7, behavior: 'smooth' }); }) });
-    const see = () => { if (!sc.isConnected) return; const a = sc.getBoundingClientRect(), r = root.getBoundingClientRect(); b.hidden = sc.scrollHeight - sc.scrollTop - sc.clientHeight < 7; b.style.bottom = `${Math.round(r.bottom - a.bottom + 2 + (sc.querySelector('.now')?.offsetHeight || 0))}px`; }; // .now … 下に 残る 行（名探偵の 答え選び）
+    const see = () => { if (!sc.isConnected) return; const a = sc.getBoundingClientRect(), r = root.getBoundingClientRect(); b.hidden = sc.scrollHeight - sc.scrollTop - sc.clientHeight < 7; b.style.bottom = `${Math.round(r.bottom - a.bottom + 2)}px`; };
     root.append(b); if (w) w.sc = sc; sc.addEventListener('scroll', see, { passive: true }); const ro = new ResizeObserver(() => (sc.isConnected ? see() : ro.disconnect())); ro.observe(sc); for (const c of sc.children) { ro.observe(c); for (const d of c.children) ro.observe(d); } see();
   }
   btnOf(cls, text, fn) { return el('button', { class: `btn ${cls}`, text, onclick: stop(fn) }); }
