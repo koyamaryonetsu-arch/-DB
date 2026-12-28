@@ -13,8 +13,8 @@ export const FRIENDS_C18A = {
   // いやし・水
   c18a_fumi: {
     rate: 1 / 20, mix: ['spirit'], names: ['フミノ', 'アテナ', 'シオリ', 'ナギサ'],
-    growth: { hp: 1.05, mp: 1.45, str: 0.55, def: 0.8, agi: 0.95, mag: 1.3, heal: 1.4 },
-    learn: [[1, 'gira'], [11, 'm18_fm_ink'], [23, 'behoimi'], [37, 'm18_fm_light'], [64, 'behomara']],
+    growth: { hp: 1.05, mp: 1.3, str: 0.55, def: 0.8, agi: 0.95, mag: 1.3, heal: 1.4 },
+    learn: [[1, 'gira'], [10, 'm18_fm_ink'], [23, 'behoimi'], [37, 'm18_fm_light'], [64, 'behomara']],
     gear: { weapons: ['staff'], armor: ['robe'], shield: false, head: false },
     note: '文くらげ。仲間になると、手紙を一通だけ、あずけてくれる。読めなくても、ぬらさずに持っていると、よく懐く。',
   },
@@ -37,18 +37,18 @@ export const FRIENDS_C18A = {
   // 歌・魔法
   c18a_zou: {
     rate: 1 / 22, mix: ['human', 'spirit'], names: ['ミヨシ', 'カナデ', 'ミナト', 'ウタハ'],
-    growth: { hp: 1.0, mp: 1.45, str: 0.6, def: 1.15, agi: 0.8, mag: 1.45, heal: 1.1 },
-    learn: [[1, 'gira'], [12, 'm18_zo_song'], [27, 'behoimi'], [40, 'm18_zo_calm'], [62, 'begirama'], [85, 'behomara']],
+    growth: { hp: 1.0, mp: 1.35, str: 0.6, def: 1.1, agi: 0.8, mag: 1.4, heal: 1.1 },
+    learn: [[1, 'gira'], [10, 'm18_zo_song'], [27, 'behoimi'], [40, 'm18_zo_calm'], [62, 'begirama'], [85, 'behomara']],
     gear: { weapons: ['staff', 'fan'], armor: ['robe'], shield: false, head: true },
     note: 'さまよう船首像。仲間になると、いつも列の先頭に立つ。目は閉じたままなのに、道をまちがえた事がない。',
   },
   // つりあい・剣
   c18a_sencho: {
-    rate: 1 / 24, mix: ['human'], names: ['センドウ', 'カイズ', 'ノーバディ', 'ロジャー'],
+    rate: 1 / 22, mix: ['human'], names: ['センドウ', 'カイズ', 'ノーバディ', 'ロジャー'],
     growth: { hp: 1.05, mp: 1.0, str: 1.4, def: 0.95, agi: 1.25, mag: 1.05, heal: 0.4 },
     learn: [[1, 'm_bite'], [7, 'm18_sn_blade'], [30, 'mikawashi'], [39, 'm18_sn_chart'], [63, 'issen'], [84, 'chikaratame']],
     gear: { weapons: ['sword', 'dagger'], armor: ['heavy', 'cloth'], shield: false, head: true },
-    note: '姿なき船長。仲間になると、海図に、みんなの家を書きこむ。線は、そこから外へ向かって引かれている。',
+    note: '姿なき船長。仲間になると、海図に、みんなの家を書き込む。線は、そこから外へ向かって引かれている。',
   },
 };
 for (const sp of Object.keys(FRIENDS_C18A)) FRIENDS_C18A[sp].noFamily = true;
