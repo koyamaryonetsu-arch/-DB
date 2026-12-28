@@ -10,6 +10,7 @@ import { C18_CHAPTER_TITLE, C18A_MAP, C18A_TRACKS } from '../maps/c18a-flags.js'
 import { TP } from '../maps/c18a-spots.js';
 import { C18B_ACT_TITLE, C18B_BATTLE } from '../maps/c18b-flags.js';
 import { RP, KP18 as P } from '../maps/c18b-spots.js';
+import { TOP_GATE18B } from '../maps/c18b-rows.js';
 import { C18B_OBJ as O } from './c18b-objective.js';
 import { S, N, SP, NO, KA, A, B, K, W, HN, KG, ME, I0, IS, mark, hush, sfx, act, mv, gone, obj, DAY, NOW, sp, no, hk, ku, is, me, c, fadeOut, fadeIn, ask, free } from './story-c18b-kit.js';
 import { callScripts18b, CALL18B_STORY, CALL18B_TARGETS, CALL18B_TALK } from './story-c18b-call.js';
@@ -21,13 +22,13 @@ export const C18B_TITLE = { chapter: `第1章　${C18_CHAPTER_TITLE}`, act: `第
 export const c18bTitleSteps = () => [['chapter', C18B_TITLE.chapter, C18B_TITLE.act]];
 
 // ───── 0 口の 悪い 案内 ─────
-const [HX, HY] = c(TP.haruka, 0.5, 0.6), GX = 10.5, GY = 21.5; // 裏の 下り口
+const [HX, HY] = c(TP.haruka, 0.5, 0.6), [GX, GY] = c(TOP_GATE18B); // 裏の 下り口
 const guideScene = () => [
   ['bgm', C18A_TRACKS.drift], fadeOut, ['guestHide', true], ['teleport', C18A_MAP.top, HX + 1.6, HY + 2.6, 'up'], ['hideNpc', 'c18b_haruka_t'], DAY, hk('_crouch', HX, HY), sp(HX + 3, HY + 1.6, 'left'), no(HX + 4, HY + 2.8, 'left'), act('ks', 'c18x_kasa', HX - 1.6, HY + 1.3, 'down', { shadow: false }), ['look', HX + 1, HY + 1], fadeIn, hush(1500), sfx('c18a_cloth'), hush(900),
   ...S(HN, 'ついて来るなら、足元見て。'), ...S(NO, '道が悪いのか。'), hk('', HX, HY, 'right'), ...S(HN, '道が、ないの。'), hk('', HX, HY, 'left'), mv('hk', HX - 1.5, HY + 0.7, 2), hush(700), hk('', HX - 1.5, HY + 0.7, 'right'), ...S(HN, 'あと、一つだけ。', '外の物に、さわるな。'), ...S(SP, '外の物？'), ...S(HN, '嵐が運んで来た物。全部。\nここの、決まり。'),
   ['look', HX - 1.5, HY], hush(2200), ...S(HN, '……。', 'これは、道具。'), ...S(NO, 'そうか。'), ...S(HN, 'そうだよ。'), hk('_crouch', HX - 1.5, HY + 0.7, 'down'), sfx('c15b_rustle'), hush(700), ...gone('ks'), sfx('c15c_tap'), hk('', HX - 1.5, HY + 0.7, 'right'), hush(1100), ...S(NO, 'それは。'), ...S(HN, '見てない。'),
   // 0-2 外
-  fadeOut, ['teleport', C18A_MAP.top, 13.5, 22.2, 'left'], hk('', GX + 0.9, GY, 'left'), sp(14.8, 21.4, 'left'), no(15, 23, 'left'), ['look', 12, 21], fadeIn, hush(1500), sfx('c18a_creak'), hush(700), ...S(HN, 'ねえ。'), hk('', GX + 0.9, GY, 'right'), ...S(HN, '外って、広いの？'),
+  fadeOut, ['teleport', C18A_MAP.top, GX + 3.4, GY - 1, 'left'], hk('', GX + 0.9, GY, 'left'), sp(GX + 4.6, GY - 2, 'left'), no(GX + 4.8, GY - 0.3, 'left'), ['look', GX + 2, GY - 1], fadeIn, hush(1500), sfx('c18a_creak'), hush(700), ...S(HN, 'ねえ。'), hk('', GX + 0.9, GY, 'right'), ...S(HN, '外って、広いの？'),
   free(['広い', '思ったより、せまい', 'まだ、全部見てない'], [
     [...S(HN, 'どのくらい。'), ...S(NO, '歩くと、足が痛くなるくらいだ。'), hush(500), ...S(HN, '……それは、ここもなるけど。')],
     [hk('_warau', GX + 0.9, GY, 'right'), hush(900), ...S(HN, 'なにそれ。', '夢がないなあ、外の人。')],

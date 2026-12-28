@@ -81,7 +81,7 @@ export const ROPE_SCENERY18B = SHIPS18B.map((l, n) => [
   ...SCALES18B[n].flatMap((q) => [0, 1, 2, 3].map((k) => at(`fbask${k}`, q.x, q.y, { flag: `@sc${q.pair}:${k}` }))), ...DECO[n].map(([x, y, k]) => at(k, x, y)), ...scene(ROPE_ITEMS18B[n].filter((q) => q.k)),
   ...(n === 2 ? [at('khouse', 17, 1.4)] : []),
 ]);
-export const TOP_GATE18B = { x: 10, y: 21 }, TOP_BACK18B = { x: 13, y: 21 }; // 第1幕の 頂上の 裏の 下り口
+export const TOP_GATE18B = { x: 12, y: 26 }, TOP_BACK18B = { x: 14, y: 24 }; // 第1幕の 頂上の 裏の 下り口（左下の 手すり。帆柱の 帆に かくれない 所。はしごの 先が 見える）
 
 // ───── 札の 家（30×24）─────  種類ごとに 棚 1つ。まん中の 通り道 → 北の 裏の 戸（びんの 山）。北西の すみに 小さな 木の ドア。東の おく … 寝台の 部屋、東の 手前 … 台所と 机
 export const KUGA_POS18B = {
