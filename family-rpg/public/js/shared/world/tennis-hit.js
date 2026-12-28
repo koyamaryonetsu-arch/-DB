@@ -2,20 +2,20 @@
 import { FIRE_AT, GOLD, BEHIND, KMH, LONG, DIVE_MS, fastOf, GAUGE, BUFF_MS, STOP_MS } from '../data/tennis.js';
 import { touchOf, bound, shapeAt } from '../tennis-ball.js';
 import { shotOf } from '../tennis-shot.js';
-import { tossBall } from '../tennis-serve.js';
+import { tossBall, svKeep } from '../tennis-serve.js';
 import { jobSign } from '../data/job-signs.js';
 import { pushBig } from './tennis-boss.js';
 import { num, rnd, room, fill, tier } from './tennis-util.js';
 
 // サーブの トスを 上げた
-export function toss(world, st, p, t) { const G = st.G, b = tossBall(++G.ids, p, t); G.balls = G.balls.filter((q) => q.kind !== 'toss'); G.balls.push(b); st.out.push(['b', b, 'V', 'toss']); return b; }
+export function toss(world, st, p, t) { const G = st.G; svKeep(G, p); const b = tossBall(++G.ids, p, t); G.balls = G.balls.filter((q) => q.kind !== 'toss'); G.balls.push(b); st.out.push(['b', b, 'V', 'toss']); return b; }
 export function onToss(world, st, p, e, now) { const G = st.G, t = Number(e[1]); if (G.sv?.i !== p.i || G.balls.some((q) => q.kind === 'toss') || !(t > now - 1000 && t < now + 150) || t < G.sv.at - 80) return; toss(world, st, p, t); }
 // 打ち返した: ありえる 物だけ（受ける 組・時こく・とどく 所・動ける 速さ・技は ゲージが 満タンの 時だけ）
 export function onHit(world, st, p, e, now) {
   const G = st.G, b = G.balls.find((q) => q.id === e[1] || (e[1] === 'V' && q.kind === 'toss' && q.by === p.i)), no = () => { if (p.s) world.send(p.s, { t: 'tn', k: 's', n: now, no: st.no, p: [], e: [['n', e[1]]] }); };
   const t = Number(e[2]), x = Number(e[6]), y = Number(e[7]), kind = ['hit', 'high', 'skill'].includes(e[3]) ? e[3] : 'hit';
   if (!b || b.fly || b.side !== p.team || !G.on[p.team].includes(p.i) || (b.only && b.for !== p.i) || !(t > now - 1000 && t < now + 150) || !Number.isFinite(x + y) || t - (p.hitAt || 0) < 200 || t < (p.down || 0) - 80) return no();
-  if (Math.hypot(x - p.x, y - p.y) > room(p, now) + 0.8 || (kind === 'skill' && p.gauge < 0.99)) return no();
+  if ((b.kind !== 'toss' && Math.hypot(x - p.x, y - p.y) > room(p, now) + 0.8) || (kind === 'skill' && p.gauge < 0.99)) return no();
   const c = touchOf(b, t, x, y, { long: p.long > now - 300 ? LONG : 0, combo: p.combo, skill: kind === 'skill' }); if (!c) return no();
   p.x = x; p.y = y; bound(p, p.team); strike(world, st, p, b, { kind: c.how === 'serve' ? 'hit' : kind, ax: num(e[4], -1, 1), ay: num(e[5], -1, 1), t, ...c, q: guarded(st, p, c.q) });
 }
@@ -30,7 +30,7 @@ export function guarded(st, p, q) { if (q !== 'weak' || !p.ward) return q; p.war
 // 球を 打った（人も コンピューターも）
 export function strike(world, st, p, b, h) {
   const G = st.G, now = world.now(), sk = h.kind === 'skill', S = jobSign(p.job), id = ++G.ids, T = tier(p);
-  G.balls = G.balls.filter((q) => q !== b); p.hitAt = h.t; p.down = h.far ? h.t + DIVE_MS : 0; const sv = h.how === 'serve'; if (sv) { G.sv = null; G.rally = 0; } else { p.hits++; if (h.q === 'just') p.justs++; G.rally++; } G.top = Math.max(G.top, G.rally);
+  G.balls = G.balls.filter((q) => q !== b); p.hitAt = h.t; p.down = h.far ? h.t + DIVE_MS : 0; const sv = h.how === 'serve'; if (sv) { svKeep(G, p); G.sv = null; G.rally = 0; } else { p.hits++; if (h.q === 'just') p.justs++; G.rally++; } G.top = Math.max(G.top, G.rally);
   if (sk) p.gauge = T.keep; else if (!sv) { fill(p, GAUGE[h.q] * (G.boss ? 1 : GAUGE.vs * (G.score[1 - p.team] - G.score[p.team] > 1 ? BEHIND : 1))); if (p.combo) p.combo--; }
   const B = G.boss; if (B && !sv) B.run++; let nb;
   if (b.big) nb = pushBig(world, st, p, b, h, id); // 大玉

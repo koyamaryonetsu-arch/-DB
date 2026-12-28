@@ -19,7 +19,7 @@ export const SCENES = {
 export const FIGHTS = [
   { hp: 78, dur: 1240, run: 3.2, wind: 720, rest: 260, more: 0, drop: 2, base: [['rally', 3], ['one', 3], ['lob', 2]], half: [['big', 4], ['many', 2]], last: [['shake', 3]] },
   { hp: 86, dur: 1150, run: 3.4, wind: 680, rest: 230, more: 0, drop: 2, base: [['curve', 3], ['shake', 3], ['many', 3], ['rally', 1]], half: [['big', 4], ['one', 2]], last: [['lob', 2]] },
-  { hp: 108, dur: 1060, run: 3.5, wind: 640, rest: 240, more: 1, drop: 2, base: [['ghost', 3], ['lob', 2], ['one', 2]], half: [['many', 3], ['big', 3]], last: [['shake', 4]] },
+  { hp: 108, dur: 1060, run: 3.5, wind: 640, rest: 240, more: 1, drop: 2, base: [['ghost', 3], ['lob', 2], ['one', 2]], half: [['big', 3], ['many', 3]], last: [['shake', 4]] },
   { hp: 124, dur: 930, run: 3.9, wind: 570, rest: 180, more: 1, drop: 3, base: [['ice', 3], ['wind', 3], ['shake', 2], ['one', 2]], half: [['big', 4], ['half', 3]], last: [['many', 4]] },
   { hp: 136, dur: 920, run: 4, wind: 580, rest: 220, more: 1, drop: 3, base: [['shake', 2], ['ghost', 3], ['wind', 2], ['one', 2], ['many', 2]], half: [['big', 5], ['half', 2], ['ice', 2]], last: [['lob', 3], ['curve', 3]] },
 ];

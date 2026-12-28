@@ -32,3 +32,10 @@ test('金の 球と 燃える 球: ボスは ハート・対戦は ゲージ。�
     assert.ok(gold, `${mode} 金の 球`); for (const l of p.res[0].l) { assert.equal(l.length, 8); assert.ok(l[4] > 40 && l[4] < 400, `速さ ${l[4]}`); assert.ok(l[7] >= 1); }
   } assert.ok(st0.gold > 0 && st0.fire > 0 && st0.up > 0, JSON.stringify(st0)); assert.ok(GOLD.gauge > GOLD.all);
 });
+test('大玉: どの ★でも、体力が 半分に なった 後の はじめの 場面で かならず 出る', async () => {
+  for (const star of [1, 2, 3, 4, 5]) {
+    assert.equal(FIGHTS[star - 1].half[0][0], 'big', `★${star} の 先頭`);
+    let after = 0, first = '', ball = false; const p = await playTennis({ n: 2 + (star % 3), mode: 'boss', star, seed: 90 + star, skill: 0.7, stay: true, up: 60, down: 60, on: (k, q) => { const G = q.run.st?.G, B = G?.boss; if (!B || q.run.st.ph !== 'race') return; B.hearts = B.hmax; if (B.step && !after) after = B.sc?.no || B.no || 1; if (B.step && !B.diz && B.sc && !first) first = B.sc.k; if (G.balls.some((b) => b.big)) ball = true; } });
+    assert.ok(p.res[0].win); assert.equal(first, 'big', `★${star}`); assert.ok(ball, `★${star} の 球`);
+  }
+});

@@ -15,4 +15,6 @@ export function svMove(p, q, t, at, dt) {
   const dx = q[0] - p.x, dy = q[1] - p.y, d = Math.hypot(dx, dy); if (t < at && d > 0.05) { const v = Math.min(d / Math.max(0.05, (at - t) / 1000), 16), k = Math.min(1, (v * dt) / d); p.x += dx * k; p.y += dy * k; p.vx = (dx / d) * Math.min(v, 7); p.vy = (dy / d) * Math.min(v, 7); return true; }
   const x = cl(p.x, q[0] - q[2], q[0] + q[2]), y = cl(p.y, q[1] - q[3], q[1] + q[3]); if (x !== p.x) { p.x += (x - p.x) * Math.min(1, dt * 14); p.vx = 0; } if (y !== p.y) { p.y += (y - p.y) * Math.min(1, dt * 14); p.vy = 0; } return false;
 }
+// サーバー: サーブを 打つ 人を、線の 後ろの 決まった 所へ もどす（画面の 知らせより こちらを 信じる。ふつうの 人は もう 中に いるので 動かない）
+export function svKeep(G, p) { const q = G.sv?.i === p.i && svSpot(G, p.i); if (!q) return; const w = q[2] + 0.15, h = q[3] + 0.15; p.x = cl(p.x, q[0] - w, q[0] + w); p.y = cl(p.y, q[1] - h, q[1] + h); }
 export const tossBall = (id, p, t) => ({ id, by: p.i, side: p.team || 0, kind: 'toss', for: p.i, only: 1, t0: Math.round(t), t1: Math.round(t) + TOSS_MS, from: [p.x, p.y, 1.2].map((v) => Math.round(v * 100) / 100), to: [p.x, p.y].map((v) => Math.round(v * 100) / 100), h: 1, curve: 0, pow: 0, n: -1 });

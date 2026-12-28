@@ -80,3 +80,19 @@ test('サーブの 番: 打ったら どの 画面でも 消える・番の 間�
     } }); assert.equal(p.res.length, 1); assert.ok(serves >= 2, `${mode} ${serves}`); assert.ok(long < 6000, `${mode} ${long}`);
   }
 });
+test('サーブの 位置: ネットぎわから 打つと 言われても、線の 後ろから 打つ事に なる（取り消しは しない）。ふつうの 人は おくれても 動かされない', () => withClock(async () => {
+  for (const mode of ['vs', 'boss']) { // 作りかえた 画面: サーブの 人だけ ネットの 前に いると 言いつづける
+    let step = 0, id = 0; const p = await playTennis({ n: 2, mode, seed: 8, stay: true, on: (k, q) => {
+      const st = q.run.st, G = st?.G; if (st?.ph !== 'race' || step > 2) return step > 2 ? false : undefined; const w = q.world, now = w.now(), me = st.ps.get(G.on[0][0]), say = (...e) => onTennis(w, me.s, { t: 'tn', no: st.no, n: now, p: [0.5, -0.6, 0, 0], e: [e] });
+      if (step < 2 && (!G.sv || G.sv.i !== me.i)) return; q.ps.find((x) => x.bot.s === me.s).off = true; me.last = now; const v = G.sv;
+      if (step === 0) { say('c', 0); if (now < v.at + 100) return; me.x = 0.5; me.y = -0.6; say('V', Math.round(now)); const b = G.balls.find((o) => o.kind === 'toss'); assert.ok(b, 'トスは 上がる'); assert.ok(b.from[1] < -11.2 && b.from[0] * v.s > 0.4, `トス ${b.from}`); step = 1; id = b.id; return; }
+      if (step === 1) { const b = G.balls.find((o) => o.id === id); if (now < b.t1) { say('c', 1); return; } say('h', id, Math.round(now), 'hit', 0.3, 0, 0.5, -0.6); const n = G.balls.find((o) => o.by === me.i); assert.ok(n && !G.sv, '打てる'); assert.ok(n.from[1] < -11.2 && n.from[0] * v.s > 0.4, `サーブ ${n.from}`); assert.ok(me.y < -11.2); step = 3; return false; }
+    } }); assert.equal(step, 3, `${mode} ${p.run.st?.ph}`);
+  }
+  for (const [mode, n, lag, seed] of [['vs', 2, 60, 1], ['vs', 4, 210, 2], ['boss', 3, 150, 3], ['vs', 2, 330, 4]]) { // ふつうの 画面: 走り回って いても、おくれても
+    let serves = 0, far = 0, soft = 0; const p = await playTennis({ n, mode, seed, star: 2, up: lag, down: lag, jit: 90, stay: true, on: (k, q) => {
+      if (q.hooked) return; q.hooked = 1; for (const x of q.ps) { const ev = x.g.ev; x.g.ev = (e) => { const tm = e[0] === 'V' || (e[0] === 'h' && x.g.st.G.sv), y = x.g.st.my; if (tm) x.svAt = [y.x, y.y]; if (e[0] === 'h' && tm) x.svHit = 1; ev(e); }; const event = x.g.event; x.g.event = (e, m) => { if (e[0] === 'n' && x.svHit) assert.fail(`${mode} ${lag}: サーブが 取り消された`); if (e[0] === 'b' && e[4] === 'serve') { if (e[1].by === x.g.st.me && x.svHit) { serves++; far = Math.max(far, Math.hypot(e[1].from[0] - x.svAt[0], e[1].from[1] - x.svAt[1])); if (e[3] === 'weak') soft++; } x.svHit = 0; } event(e, m); }; }
+    } }); assert.ok(p.res.length && serves >= 1, `${mode} ${lag} ${serves}`); assert.ok(far < 0.35, `${mode} ${lag}: ずれ ${far}`);
+    if (process.env.SHOW) console.log(mode, n, lag, 'サーブ', serves, 'ずれ', far.toFixed(2), 'ゆるい', soft);
+  }
+}));
