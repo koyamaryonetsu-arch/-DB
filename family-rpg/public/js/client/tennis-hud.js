@@ -27,7 +27,7 @@ body.tennis-on #hud,body.tennis-on #labels,body.tennis-on #touch,body.tennis-on 
 #tennis.lefty .bt.H{right:auto;left:calc(var(--l) + 4px)}#tennis.lefty .bt.G{right:auto;left:calc(var(--l) + 98px)}#tennis.lefty .bt.S{right:auto;left:calc(var(--l) + 26px)}#tennis.lefty .stk{left:auto;right:calc(var(--r) + 8px)}
 #tennis .chs{left:0;right:0;bottom:calc(var(--b) + 6px);display:flex;flex-wrap:wrap;gap:8px;justify-content:center;pointer-events:auto}#tennis .chs button{font:inherit;color:#fff;font-weight:900;font-size:16px;padding:.7em 1em;border-radius:12px;border:2px solid #ffd25a;background:rgba(40,28,72,.9);touch-action:manipulation}#tennis .chs p{flex-basis:100%;text-align:center;margin:0;font-size:14px}
 #tennis .sts{left:var(--l);top:calc(var(--t) + 52px);display:flex;flex-direction:column;gap:4px;font-size:14px}#tennis .sts span{padding:.35em .7em;border-radius:10px;background:rgba(14,10,32,.85);border-left:4px solid var(--k)}
-@media(orientation:landscape) and (max-height:520px){#tennis .tip,#tennis .jd{bottom:calc(var(--b) + 2px)}#tennis .msg{font-size:27px;top:27%}#tennis .skn{top:18%}#tennis .bos{right:auto;width:34%}#tennis .bt.H{width:78px;height:78px}#tennis .bt.S{width:62px;height:62px;bottom:calc(var(--b) + 88px)}#tennis .bt.G{width:58px;height:58px;right:calc(var(--r) + 88px)}#tennis.lefty .bt.G{right:auto;left:calc(var(--l) + 88px)}}
+@media(orientation:landscape) and (max-height:520px){#tennis .jd{bottom:calc(var(--b) + 2px)}#tennis .tip{bottom:calc(var(--b) + 40px)}#tennis .msg{font-size:27px;top:27%}#tennis .skn{top:18%}#tennis .bos{right:auto;width:34%}#tennis .bt.H{width:78px;height:78px}#tennis .bt.S{width:62px;height:62px;bottom:calc(var(--b) + 88px)}#tennis .bt.G{width:58px;height:58px;right:calc(var(--r) + 88px)}#tennis.lefty .bt.G{right:auto;left:calc(var(--l) + 88px)}}
 `;
 export class TennisHud {
   constructor(el, g) {
@@ -70,7 +70,7 @@ export class TennisHud {
     if (this.v.g !== gg) { if (gg >= 100 && this.v.g !== null && this.v.g !== undefined && this.v.g < 100) { g.snd('full'); } this.v.g = gg; this.S.style.setProperty('--g', gg); this.S.classList.toggle('full', gg >= 100); this.gg.querySelector('u').style.width = `${gg}%`; }
     this.t('ct', this.cnt.firstChild, s.count && s.count < 4 ? String(s.count) : ''); if (this.v.cs !== s.count) { this.v.cs = s.count; if (s.count && s.count < 4) g.snd('tick'); else if (!s.count && t < G.t0 + 500) { g.snd('go'); this.say(B ? '試合開始！' : '試合開始！', 'gold'); } }
     { const n = B ? s.run || 0 : Math.max(0, ...G.balls.map((b) => b.n || 0)), k = n > 3 && !G.over ? n : 0; if (this.v.ral !== k) { this.v.ral = k; this.ral.innerHTML = k ? `<b>${k}</b>${B ? '回連続' : '回'}` : ''; this.ral.classList.toggle('f', k >= (B ? FIRE_AT.boss : FIRE_AT.vs)); } }
-    { const v = G.sv, me = v?.i === s.me, on = v && t > v.at - 300 && !G.over && !this.jAt; /* 打った 時の 文字と 同じ 所に 重ねない */ this.t('tip', this.tip, !on ? '' : me ? (g.toss() ? '輪が重なる時に、打つ' : `「打つ」でトスを上げる`) : `${s.ps.get(v.i)?.name || ''}のサーブ`); }
+    { const v = G.sv, me = v?.i === s.me, on = v && t > v.at - 300 && !G.over; this.t('tip', this.tip, !on ? '' : me ? (g.toss() ? '輪が重なる時に、打つ' : `「打つ」でトスを上げる`) : `${s.ps.get(v.i)?.name || ''}のサーブ`); }
     if (this.m && now - this.m > 1500) { this.m = 0; this.msg.style.opacity = 0; } if (this.jAt && now - this.jAt > 520) { this.jAt = 0; this.jd.style.opacity = 0; } if (this.sAt && now - this.sAt > 1000) { this.sAt = 0; this.skn.style.opacity = 0; }
   }
 }
