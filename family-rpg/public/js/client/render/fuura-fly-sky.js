@@ -126,3 +126,9 @@ export function drawPuffs(c, C, P, D, n, front) {
   for (let i = 0; i < n; i++) { const run = D * (0.9 + 0.2 * rnd(i, 41)) + rnd(i, 42) * span, z = span - (run % span) - 8, cyc = Math.floor(run / span); if (front ? z > 0 : z <= 0) continue; const x = (rnd(i + cyc * 31, 43) - 0.5) * 46, y = -6 - rnd(i + cyc * 17, 44) * 11 + (i % 4 === 0 ? 17 : 0); if (C.near + z < 1.2) continue; const k = C.f / (C.near + z), X = C.hx + (x - C.x) * k, Y = C.hy - (y - C.y) * k, s = k * (13 + 9 * rnd(i, 45)); if (X < -s || X > C.w + s) continue; c.globalAlpha = cl((span - z) / 70) * cl((z + 7) / 10) * 0.3; c.drawImage(cs[i % 3], X - s / 2, Y - s * 0.2, s, s * 0.4); }
   c.globalAlpha = 1;
 }
+// かべの 中: まわりを ぐるぐる 流れる 布の トンネル。al … こさ
+export function drawSwirl(c, C, P, D, t, al) {
+  const T = TEX, m = Math.hypot(C.w, C.h), body = dye(T.wall, P.wall, P.wall2), veil = dye(T.veil, P.wall, P.wall2), N = 30; c.save(); c.globalAlpha = al; c.fillStyle = rad(c, C.hx, C.hy, m * 0.7, [0, mixC(P.fog, P.low, 0.4)], [0.35, P.wall], [1, mixC(P.wall, '#04060e', 0.55)]); c.fillRect(-90, -90, C.w + 180, C.h + 180); c.translate(C.hx, C.hy);
+  for (const [tex, sp, tw, a, z0] of [[body, 1, 1, 0.75, 0], [veil, 1.7, -1.4, 0.6, 0.5]]) for (let ring = 0; ring < 5; ring++) { const u = (((ring + z0) / 5 + D * 0.0045 * sp) % 1 + 1) % 1, r0 = m * 0.07 * Math.exp(u * 2.7), r1 = r0 * 1.86; c.globalAlpha = al * a * Math.sin(Math.PI * u) ** 0.7; for (let i = 0; i < N; i++) { c.save(); c.rotate((i / N) * TAU + tw * (t * 0.00022 + ring * 1.7)); c.drawImage(tex, (i * 34 + ring * 210) % 990, 40, 34, 430, r0, (-Math.PI * r1) / N - 0.6, r1 - r0, (TAU * r1) / N + 1.2); c.restore(); } }
+  c.restore(); c.globalAlpha = 1;
+}
