@@ -116,7 +116,7 @@ test('第6部の 画面 いっぱいの 絵・遠くの 声: 戦いの 上に �
   const gone = (what) => { assert.equal(ids.fx.kids.length, 0, `${what}: 絵も 声も ない`); assert.ok(!body.cls.has('pic18-on'), `${what}: ボタンが かくれた まま に ならない`); };
   const start = (g) => Game.prototype.onBattleStart.call(Object.assign(g, { staleAgain: () => false, menu: { close() {} }, waitNote() {}, script: g.p, closeFieldUI: () => { g.input.stack.length = 0; }, flash: () => new Promise(() => {}), audio: { sfx() {} } }), { id: 'b' });
   // 見て いる 人: 今の 所と、まだ 見て いない 所（絵を 出した まま・しまう・2まい 続く・声）
-  for (const [what, now, rest] of [['絵の 間', [P, W, S], []], ['声の 後', [V, W, S], []], ['絵と 声', [P, V, W], []], ['会話の 後に 絵', [S, P, W, ['pic18']], []], ['会話の 後に 絵を 出した まま', [S, P], []],
+  for (const [what, now, rest] of [['絵の 間', [P, W, S], []], ['声の 後', [V, W, S], []], ['絵と 声', [P, V, W], []], ['あとで 浮かぶ 声', [['voice18', '夜の声', { name: 'ユウ', delay: 90 }], W], []], ['会話の 後に 絵', [S, P, W, ['pic18']], []], ['会話の 後に 絵を 出した まま', [S, P], []],
     ['次の 段に 絵', [S], [P, W, V, S]], ['次の 段で 絵が かわる', [P, W], [['pic18', 'white', {}], W, P, W, ['pic18']]], ['しまって いる とちゅう', [P, ['wait', 20], ['pic18'], S], []], ['絵が かわる とちゅう', [P, ['wait', 20], ['pic18', 'white', {}], S], []]]) {
     const { g, p, log, clean } = screen(); g.p = p;
     p.enqueue(msg(now)); if (rest.length) p.enqueue(msg(rest));

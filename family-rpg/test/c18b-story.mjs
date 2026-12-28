@@ -63,11 +63,13 @@ export const cast = (b, where, from = 0) => {
     if (k === 'say' || k === 'wait') for (const [id, name] of Object.entries(NAME)) { if (!hid && !dark && on.has(id)) bad.add(`${name} が 2人`); if (k === 'say' && a === name && hid && !dark && !on.has(id)) bad.add(`${name} が いない: ${st[2]}`); } }
   if (hid) bad.add('ついて 来る 人が 消えた まま'); assert.deepEqual([...bad], [], where);
 };
+// 戦いに 入る 時、画面 いっぱいの 絵は しまって ある（戦いの 上に かぶさらない）
+export const bare = (b, where, from = 0) => { let pic = null, n = 0; for (const m of b.msgs.slice(from)) { if (m.t === 'script') for (const st of m.steps) if (st[0] === 'pic18') pic = st[1] || null; if (m.t === 'battleStart') { n++; assert.equal(pic, null, `${where}: 絵を 出した まま 戦い`); } } return n; };
 export const whole = async (l, o = {}) => {
   const c = l[0].s.char, w = l[0].world, t0 = w.now(), fought = []; for (const b of l) answers(b, YES);
   for (const [f, go] of NEXT) {
     if (c.flags[f]) continue; const n = new Map(l.map((b) => [b, b.msgs.length])); await go(l, { fought, ...o }); if (o.lose && !c.flags[f]) return { c, fought, stop: f }; assert.ok(c.flags[f], `${f} まで 行けない（${l[0].s.map}）`); obj(c); assert.ok(!w.runs.size, f);
-    for (const b of l) { assert.ok(!b.s.busy, `${f} ${b.name} 動けない`); assert.ok(stands(b), `${f} ${b.name} かべの 中 ${b.s.map} ${at(b)}`); if (!o.loose) { clean(b, `${f} ${b.name}`); cast(b, `${f} ${b.name}`, n.get(b)); } }
+    for (const b of l) { assert.ok(!b.s.busy, `${f} ${b.name} 動けない`); assert.ok(stands(b), `${f} ${b.name} かべの 中 ${b.s.map} ${at(b)}`); if (!o.loose) { clean(b, `${f} ${b.name}`); cast(b, `${f} ${b.name}`, n.get(b)); } bare(b, `${f} ${b.name}`, n.get(b)); }
   }
   return { c, fought, sec: Math.round((w.now() - t0) / 1000) };
 };
@@ -77,7 +79,7 @@ const PICS = ['cut_b_pier', 'cut_b_flag', 'cut_b_kite', 'moon18b', 'cut_b_book',
 async function main(mode) {
   if (mode === 'one') {
     const w = fixedWorld(18301), b = await person(w, 'ソラ', C18A_LINE), r = await whole([b]); assert.deepEqual(r.fought, [C18B_BATTLE.tsuna, C18B_BATTLE.koe]); for (const f of C18B_LINE) assert.ok(r.c.flags[f], f);
-    for (const t of TEXT) assert.ok(saw(b, t), t); for (const k of PICS) assert.ok(steps(b).some((q) => q[0] === 'pic18' && q[1] === k), k); assert.equal(r.c.objective, C18B_OBJ.act2); assert.equal(b.s.map, W.r3); print({ one: r.sec });
+    for (const t of TEXT) assert.ok(saw(b, t), t); for (const k of PICS) assert.ok(steps(b).some((q) => q[0] === 'pic18' && q[1] === k), k); assert.equal(r.c.objective, C18B_OBJ.act2); assert.equal(b.s.map, W.r3); assert.ok(bare(b, '通し') >= 2); print({ one: r.sec });
   }
   if (mode === 'two') {
     const w = fixedWorld(18302), a = await person(w, 'ソラ', C18A_LINE), b = await person(w, 'ママ'); await joinParty(w, a, b); const r = await whole([a, b]);
