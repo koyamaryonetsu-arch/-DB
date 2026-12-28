@@ -31,13 +31,15 @@ export class StoryView {
     if (this.pg.some((p) => (p.k === 'talk' || p.k === 'pick') && !s.people?.some((x) => x.id === p.who))) this.pg = [{ k: 'room' }];
     if (!s.next || s.ask || s.ch !== was?.ch) this.sure = false;
     if (s.hint && s.hint.text !== was?.hint?.text) { if (!this.inFlash) this.msg = { hint: s.hint.lv, t: s.hint.text }; if (was && !s.hint.ask) { this.hitAt = this.sAt; this.sfx('sparkle'); } }
-    if (s.scene && s.scene.no !== this.scn?.no) { clearTimeout(this.stepT); this.scn = { no: s.scene.no, id: s.scene.id, steps: s.scene.steps, i: -1 }; }
+    if (s.scene && s.scene.no !== this.scn?.no) { clearTimeout(this.scn?.timer); this.scn = { no: s.scene.no, id: s.scene.id, steps: s.scene.steps, i: -1 }; }
     if (s.ask && !was?.ask && !s.ask.mine && this.ev) this.tellNews(`「${s.next?.t || '答え合わせへ'}」と言っている。読み終わったら、返事をしよう`, s.ask.by); // 紙を 読んで いる 人にも 知らせる
+    if (!!s.hurry !== !!was?.hurry || s.hurry?.left !== was?.hurry?.left) { if (s.hurry && !was?.hurry) this.sfx('confirm'); this.paintNews(); }
     this.silence(); this.paint();
   }
   onEv(m) {
+    if (m.e !== 'news') clearTimeout(this.lostT);
     if (m.e === 'news') { this.tellNews(m.tx); return; }
-    if (m.e === 'line') { this.msg = { name: m.name, t: m.tx }; this.sfx('confirm'); this.paint(); return; }
+    if (m.e === 'line') { this.msg = { name: m.name, t: m.tx }; this.hitAt = performance.now(); this.sfx('confirm'); this.paint(); return; }
     if (m.e === 'say') { const e = this.ev; if (e?.e === 'card' && e.card.id === m.card) { if (m.ok) { e.mode = 'ok'; e.res = m.tx; this.sfx('hirameki'); } else { e.no = m.tx; this.sfx('buzz'); this.home?.(); } e.sel = null; this.paint(); } return; }
     if (m.e === 'hint') { this.hitAt = performance.now(); if (!this.inFlash) this.msg = { hint: m.lv, t: m.tx }; this.sfx('sparkle'); this.paint(); return; } // 同じ 文でも、押すたびに 音と ゆれで 返す
     if (m.e === 'flash' && !m.ok) { this.miss = { t: list(m.lines)[0] || m.tx || 'この2つは、つながらないようだ。', near: m.near }; this.hitAt = performance.now(); this.sfx('buzz'); this.paint(); return; }
@@ -50,13 +52,13 @@ export class StoryView {
       if (e.e === 'card') { e.mode = 'read'; e.st = 0; this.sfx(e.again ? 'card' : 'item'); }
       else if (e.e === 'break') { if (list(e.pre).length) e.mode = 'pre'; else { e.i = -1; this.sfx('odd'); } }
       else if (e.e === 'flash') { this.pg = this.pg.filter((p) => p.k !== 'flash'); this.pick = null; this.sfx('yes'); }
-      else if (e.e === 'reveal' || e.e === 'sum') this.sfx(e.e === 'sum' || e.ok ? 'win' : 'confirm');
+      else if (e.e === 'reveal' && e.who && e.ok) { /* 犯人が 当たった 時は、静かに */ } else if (e.e === 'reveal' || e.e === 'sum') this.sfx(e.e === 'sum' || e.ok ? 'win' : 'confirm');
       else if (e.e === 'ch') { this.pg = [{ k: 'room' }]; this.msg = null; this.sfx('bell'); }
       else if (e.e === 'scene') this.replay(e.id, e.steps);
     }
     this.paint();
   }
-  replay(id, steps) { clearTimeout(this.stepT); this.scn2 = { no: `r:${id}:${performance.now()}`, id, steps, i: -1, again: 1 }; }
+  replay(id, steps) { clearTimeout(this.scn2?.timer); this.scn2 = { no: `r:${id}:${performance.now()}`, id, steps, i: -1, again: 1 }; }
   shut() { this.ev = null; this.next(); }
   tellNews(t, from = '') { const n = { t, from }; this.news.push(n); if (this.news.length > 3) this.news.shift(); this.paintNews(); setTimeout(() => { this.news = this.news.filter((x) => x !== n); this.paintNews(); }, NEWS); }
   chat(from, t) { if (this.w) this.tellNews(t, from); return !!this.w; }
@@ -67,7 +69,9 @@ export class StoryView {
   }
 
   // ───── 出す・かくす ─────
-  end() { this.hide(); clearInterval(this.windT); if (this.quiet) hush(this.game.audio, false); clearTimeout(this.stepT); this.clear(); }
+  end() { if (this.w && this.s?.scene?.id === 'end') this.dusk(); this.hide(); clearInterval(this.windT); if (this.quiet) hush(this.game.audio, false); clearTimeout(this.scn?.timer); clearTimeout(this.scn2?.timer); clearTimeout(this.lostT); this.clear(); }
+  // 終わりの 話の 後: 暗いまま 少し おいて、ゆっくり もどる
+  dusk() { const d = el('div', { class: 'sy-dusk' }); document.body.append(d); setTimeout(() => d.remove(), 5000); }
   hide() { const w = this.w; if (!w) return; this.w = null; this.kind = this.stKey = ''; this.game.input.pop(w.nav); w.root.remove(); w.back.remove(); this.m.shutAt = performance.now(); }
   // まいフレーム（mystery.js の frame から）。ok … いま 出して よいか
   frame(ok) {
@@ -78,16 +82,19 @@ export class StoryView {
   show() {
     if (!document.getElementById('sy-css')) document.head.append(el('style', { id: 'sy-css', text: CSS }));
     const w = (this.w = { keys: {} }); Object.assign(w, this.m.frameOf(w, 'sy', '名探偵', 'sy-back', () => w.body, () => w.first?.() || w.go || w.body.querySelector('button') || w.x));
-    w.head = el('div', { class: 'sy-head' }); w.stage = el('div', { class: 'sy-stage' }); w.fix = el('div', { class: 'sy-fix', 'aria-live': 'polite' }); w.body = el('div', { class: 'sy-body' }); w.bar = el('div', { class: 'sy-bar' }); w.more = el('div', { class: 'sy-more', text: '▼ 続きがある' }); w.pan = el('div', { class: 'sy-pan' }, w.fix, w.body, w.bar, w.more); w.newsBox = el('div', { class: 'sy-news', 'aria-live': 'polite' });
+    // more … 送れる 時だけ、専用の 1行（札や ボタンに かぶせない）
+    w.head = el('div', { class: 'sy-head' }); w.stage = el('div', { class: 'sy-stage' }); w.fix = el('div', { class: 'sy-fix', 'aria-live': 'polite' }); w.body = el('div', { class: 'sy-body' }); w.bar = el('div', { class: 'sy-bar' }); w.more = el('div', { class: 'sy-more', text: '▼ 続きがある' }); w.wrap = el('div', { class: 'sy-wrap' }, w.body, w.more); w.pan = el('div', { class: 'sy-pan' }, w.fix, w.wrap, w.bar); w.newsBox = el('div', { class: 'sy-news', 'aria-live': 'polite' });
     w.root.append(w.head, w.stage, w.pan, w.newsBox); w.body.addEventListener('scroll', () => this.seeMore(), { passive: true });
     if (globalThis.ResizeObserver) { const ro = new ResizeObserver(() => { if (!w.root.isConnected) ro.disconnect(); else this.size(); }); ro.observe(w.stage); ro.observe(w.body); }
     this.paint(); this.paintNews();
   }
-  seeMore() { const w = this.w; if (!w) return; const b = w.body, a = b.getBoundingClientRect(), r = w.pan.getBoundingClientRect(); w.more.hidden = b.scrollHeight - b.scrollTop - b.clientHeight < 8; this.placeNews(); w.more.style.bottom = `${Math.round((r.height ? r.bottom : innerHeight) - a.bottom + 2)}px`; }
+  seeMore() {
+    const w = this.w; if (!w) return; const b = w.body, long = b.scrollHeight - b.clientHeight > (w.more.hidden ? 8 : w.more.offsetHeight + 8); w.more.hidden = !long; w.more.classList.toggle('end', b.scrollHeight - b.scrollTop - b.clientHeight < 8); this.placeNews();
+  }
   size() { const w = this.w; if (!w) return; if (this.wasWide !== wide()) { this.paint(); return; } w.stage.children[0]?.fit?.(); for (const c of w.body.querySelectorAll('canvas')) c.fit?.(); if (this.stW !== w.stage.clientWidth || this.stH !== w.stage.clientHeight) this.layer(); this.seeMore(); }
   // 知らせは 絵の 上の はし（題や 文に かぶせない）
   placeNews() { const w = this.w, b = w?.newsBox, g = w?.stage; if (!b) return; const on = g.clientHeight > 60, r = g.getBoundingClientRect(), a = w.root.getBoundingClientRect(); b.style.cssText = on ? `top:${Math.max(8, Math.round(r.top - a.top + (w.root.classList.contains('room') ? 36 : 6)))}px;left:${Math.max(6, Math.round(r.left - a.left + 4))}px;right:${Math.max(6, Math.round(a.right - r.right + 4))}px` : ''; }
-  paintNews() { this.placeNews(); this.w?.newsBox.replaceChildren(...this.news.map((n) => el('div', {}, n.from ? el('b', { text: `${n.from}　` }) : null, n.t))); }
+  paintNews() { const h = this.s?.hurry; this.placeNews(); this.w?.newsBox.replaceChildren(...(h ? [el('div', { class: 'hurry' }, el('b', { text: 'みんなが、待っている。' }), h.left !== null && h.left !== undefined ? this.count(h.left, '秒で、先へ進む') : null)] : []), ...this.news.map((n) => el('div', {}, n.from ? el('b', { text: `${n.from}　` }) : null, n.t))); }
 
   get top() { return this.pg[this.pg.length - 1]; }
   open(p) { this.pg.push(p); this.miss = null; this.paint(); }
@@ -98,6 +105,7 @@ export class StoryView {
   page() {
     const s = this.s, e = this.ev; let p = null;
     if (e) { p = this[`ev_${e.e}`]?.(e); if (p) return p; this.ev = this.q.shift() || null; return this.page(); }
+    if (s.skip?.length) return this.skipPage(s.skip);
     if (s.scene) p = this.scene(this.scn, s.scene.done); else if (s.quiz) p = this.quiz(s.quiz);
     else { const f = s.flash?.find((x) => x.force && !x.done); p = f ? this.flash({ k: 'flash', id: f.id, force: 1 }) : (this[`pg_${this.top.k}`] || this.pg_room).call(this, this.top); if (s.ask) { p.bar = null; p.veil = this.askBox(s.ask); } else if (this.sure && s.next) { p.bar = null; p.veil = this.sureBox(); } }
     return p;
@@ -164,9 +172,9 @@ export class StoryView {
   look(c) { this.ev = { e: 'card', card: c, again: 1, i: 0, st: c.need ? list(c.act).length : 0, at: performance.now(), mode: c.need ? 'ask' : 'read' }; }
   line(st, def) { return Array.isArray(st) ? { who: st[0], t: st[1], face: st[2] } : { who: def ?? null, t: st }; }
   // 1人の 時は、話す 相手が いない
-  tellBtn(c) { return this.s.solo ? null : ['みんなに話す', () => { if (c) this.send('chat', { card: c.id }); else this.m.openTell(); }]; }
+  tellBtn(c) { return this.s.solo ? null : [c ? 'この手掛かりを話す' : 'みんなに話す', () => { if (c) this.send('chat', { card: c.id }); else this.m.openTell(); }]; }
   // 先へ 進む 前に 残って いる 物（止めは しない。知らせる だけ）
-  rest() { const s = this.s, n = s.next; return !n ? '' : n.lack ? `まだ見つけていない手掛かりが、${n.lack}つある` : n.talk ? 'まだ聞いていない話がある' : s.rooms.some((r) => r.left) ? 'まだ見ていない所がある' : ''; }
+  rest() { const s = this.s, n = s.next; return !n ? '' : n.lack > (n.hush || 0) ? `まだ見つけていない手掛かりが、${n.lack - (n.hush || 0)}つある` : n.hush || n.talk ? 'まだ聞いていない話がある' : s.rooms.some((r) => r.left) ? 'まだ見ていない所がある' : ''; }
   man(id, mood, key = '', o = {}) { return { key: `man:${id}:${mood}:${key}`, cls: o.cls, layer: o.layer, draw: (x, w, h) => person(x, id, mood, w, h, { z: w > h ? 1.05 : h < 300 ? 1.12 : 1, dy: h > w * 1.15 ? -h * 0.05 : h * 0.06, under: o.under }) }; }
   mark(kind, lit) { return this.small(`m:${kind}:${lit ? 1 : 0}`, 52, 52, (c) => spotMark(c, kind, lit)); }
   shoutEl(t) { const b = el('div', { class: 'sy-shout' }); fill(b, (x, w, h) => shout(x, w, h, t)); return b; }

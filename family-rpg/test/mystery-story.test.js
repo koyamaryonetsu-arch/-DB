@@ -77,28 +77,33 @@ test('自分の 札・答えは、ほかの 人の 画面へ 出ない。知ら�
   act(b, 'chat', { card: 'bag' }); assert.ok(!JSON.stringify(a.msgs.filter((m) => m.t === 'chat')).includes(T.cards.bag.chat), '持って いない 札は 話せない');
 });
 
-test('答え合わせ: もう少し調べたい・1人が 答えない → 30秒で 先へ・外れても 正しい 答えと 札が 入る。当たった 人だけ 名前', async () => {
+test('答え合わせ: もう少し調べたい・1人が 答えない → 2分で 先へ・外れても 正しい 答えと 札が 入る。当たった 人だけ 名前', async () => {
   const r = await open(5501, 3), { world, bots, G } = r, [a, b, c] = bots; act(a, 'next'); assert.equal(G.ph, 'ask'); assert.equal(sy(b).ask.mine, 0); act(b, 'no'); assert.equal(G.ph, 'look');
   act(a, 'next'); agree(bots); assert.equal(G.ph, 'quiz'); for (let i = 0; i < 4; i++) { answerNow(a, goodAnswer(T)); answerNow(b, badAnswer(T)); } assert.ok(sy(a).quiz.done); assert.equal(sy(a).wait.n, 2);
-  assert.ok(!JSON.stringify(sy(c)).includes('"mine":[')); await spin(world, bots, r.run, 5000); assert.equal(sy(a).wait.left, null, '読んで いる かもしれない 間は 出さない'); await spin(world, bots, r.run, 22000); assert.equal(G.ph, 'quiz'); assert.ok(sy(a).wait.left >= 19 && sy(a).wait.left <= 20); { const n = a.msgs.length; await spin(world, bots, r.run, 1000); assert.ok(!a.msgs.slice(n).some((m) => m.k === 'sy'), '数える だけで 送り直さない'); a.send({ t: 'my', k: 'in' }); assert.ok(sy(a).wait.left <= 3); } await spin(world, bots, r.run, 5000); await readAll(world, bots); assert.equal(G.ch, 2);
+  assert.ok(!JSON.stringify(sy(c)).includes('"mine":[')); await spin(world, bots, r.run, 5000); assert.equal(sy(a).wait.left, null, '読んで いる かもしれない 間は 出さない'); await spin(world, bots, r.run, 57000); assert.equal(G.ph, 'quiz'); assert.ok(sy(a).wait.left >= 57 && sy(a).wait.left <= 60); { const n = a.msgs.length; await spin(world, bots, r.run, 1000); assert.ok(!a.msgs.slice(n).some((m) => m.k === 'sy'), '数える だけで 送り直さない'); a.send({ t: 'my', k: 'in' }); assert.ok(sy(a).wait.left <= 58); } await spin(world, bots, r.run, 60000); await readAll(world, bots); assert.equal(G.ch, 2);
   const v = evs(b, 'reveal'); assert.equal(v.length, T.checks[1].length); assert.deepEqual(v[0].hit, [a.s.char.name]); assert.equal(v[0].mine, 0); assert.ok(v.at(-1).cards.length); assert.ok(sy(b).board.qs.find((q) => q.id === 'cause').a); assert.deepEqual([sy(b).board.qs.find((q) => q.id === 'when').tmp, sy(b).board.qs.find((q) => q.id === 'when').a], [1, T.qs.find((q) => q.id === 'when').tmp]);
   for (const x of bots) assert.ok(sy(x).cards.some((k) => k.id === 'wound'));
 });
 
-test('最後の 1人: ページを 送って いる 間は 待つ・さわると 秒は 消える・それでも 3分で 先へ。話・ask・答え合わせ・鐘・推理ショーの どれも', async () => {
-  const hi = (b) => b.send({ t: 'my', k: 'hi' });
-  // 話（始まりの 場面）
-  const r = await start(5551, 3), { world, bots, G, run } = r, [a, b, c] = bots; for (const x of [a, b]) act(x, 'read', { no: 1 });
+test('待つ: さわって いる 間は いつまでも 待つ・止まって 1分で 読んで いる 人にも 知らせる・2分で 先へ。飛んだ 話は その場で 読める', async () => {
+  const hi = (b) => b.send({ t: 'my', k: 'hi' }), r = await start(5551, 3), { world, bots, G, run } = r, [a, b, c] = bots; for (const x of [a, b]) act(x, 'read', { no: 1 });
   const busy = async (ms) => { for (let i = 0; i < ms / 5000; i++) { hi(c); await spin(world, bots, run, 5000); } };
-  await busy(100000); assert.equal(G.scene.no, 1, '読んで いる 間は 待つ'); assert.equal(sy(a).wait.left, null);
-  await spin(world, bots, run, 15000); assert.ok(sy(a).wait.left > 0 && sy(a).wait.left <= 20, '止まって いると 秒が 出る'); hi(c); await tick(world, bots, 12); assert.equal(sy(a).wait.left, null, 'さわると 消える');
-  await busy(40000); assert.equal(G.scene.no, 1); assert.ok(sy(a).wait.left > 0 && sy(a).wait.left <= 30, '上限の 30秒前から 出る'); await busy(30000); assert.equal(G.scene.no, 2, '3分で 先へ'); assert.ok(evs(c, 'news').some((m) => m.tx.includes('先へ進んだ')));
-  await readAll(world, bots); assert.equal(G.ph, 'look');
-  // ほかの 所も、さわって いる 間は 待ち、止まって 30秒で 先へ
-  const holds = async (what) => { const was = JSON.stringify([G.ph, G.ch, G.scene.no, G.quiz?.i]), now = () => JSON.stringify([G.ph, G.ch, G.scene.no, G.quiz?.i]); await busy(45000); assert.equal(now(), was, `${what}: 待つ`); await spin(world, bots, run, 32000); assert.notEqual(now(), was, `${what}: 先へ`); };
+  await busy(300000); assert.equal(G.scene.no, 1, '読んで いる 間は、5分でも 待つ'); assert.equal(sy(a).wait.left, null); assert.deepEqual(sy(a).wait.who, [c.s.char.name]);
+  hi(c); await spin(world, bots, run, 55000); assert.equal(sy(c).hurry, null); await spin(world, bots, run, 7000); assert.ok(sy(c).hurry.left > 0 && sy(c).hurry.left <= 60, '1分を こえたら、読んで いる 人にも'); assert.equal(sy(a).hurry, null); assert.ok(sy(a).wait.left > 0);
+  hi(c); await tick(world, bots, 12); assert.equal(sy(c).hurry, null, 'さわると 消える'); assert.equal(sy(a).wait.left, null); await spin(world, bots, run, 110000); assert.equal(G.scene.no, 1, '2分までは 待つ');
+  await spin(world, bots, run, 12000); assert.equal(G.scene.no, 2); assert.ok(evs(c, 'news').some((m) => m.tx.includes('先へ進んだ'))); assert.deepEqual(sy(c).skip.map((x) => x.id), ['intro']); assert.deepEqual(sy(a).skip, []);
+  // つぎに さわるまでは 数えない（2つ目の 話で、また 2分 待たせない）。2つとも 後で 読める
+  act(a, 'read', { no: 2 }); act(b, 'read', { no: 2 }); assert.equal(G.ph, 'look'); assert.deepEqual(sy(c).skip.map((x) => x.id), ['intro', 'morning']);
+  const e = act(c, 'again', { id: 'intro' }); assert.equal(e.e, 'scene'); assert.ok(e.steps.length > 5); assert.deepEqual(sy(c).skip.map((x) => x.id), ['morning']); act(c, 'skipok'); assert.deepEqual(sy(c).skip, []); assert.ok(sy(c).rep.some((x) => x.id === 'morning'));
+  // ほかの 所も 同じ
+  const now = () => JSON.stringify([G.ph, G.ch, G.scene.no, G.quiz?.i]), holds = async (what) => { hi(c); const was = now(); await busy(130000); assert.equal(now(), was, `${what}: 待つ`); await spin(world, bots, run, 122000); assert.notEqual(now(), was, `${what}: 先へ`); hi(c); await tick(world, bots, 2); };
   act(a, 'next'); act(b, 'yes'); await holds('ask'); assert.equal(G.ph, 'quiz'); for (let i = 0; i < 9; i++) for (const x of [a, b]) answerNow(x, goodAnswer(T)); await holds('答え合わせ'); await readAll(world, bots); assert.equal(G.ch, 2);
   act(a, 'next'); act(b, 'yes'); act(c, 'yes'); for (let i = 0; i < 9; i++) for (const x of bots) answerNow(x, goodAnswer(T)); await readAll(world, bots); assert.equal(G.ph, 'bell'); for (const x of [a, b]) doIt(x, ['pairs', { id: G.bell }]); await holds('鐘'); await readAll(world, bots); assert.equal(G.ch, 3);
   act(a, 'next'); act(b, 'yes'); act(c, 'yes'); await readAll(world, bots); assert.equal(G.ph, 'quiz'); for (const x of [a, b]) answerNow(x, goodAnswer(T)); await holds('推理ショー');
+});
+test('札を 見せたら、かならず 何か 返る（どの 章・どの 人・どの 札でも）', async () => {
+  const r = await open(5561, 1, { prac: true }), { bots, G } = r, [b] = bots; tie(bots, G); const id = b.s.charId;
+  for (const ch of [1, 2, 3]) for (const c of Object.keys(T.cards)) { G.ch = ch; G.p[id].got = Object.keys(T.cards); for (const who of Object.keys(T.talk)) { const n = b.msgs.length; act(b, 'show', { who, card: c }); const e = b.msgs.slice(n).filter((m) => m.k === 'ev' && m.e !== 'news'); assert.ok(e.length && e.every((m) => m.tx || m.lines?.length), `${ch} ${c} ${who}`); } }
 });
 
 test('推理ショー: 多い 答え・同じ 数なら 正しい 方・1回目は 返し・2回 外れたら 先へ。強い ボスは 問3だけ', async () => {
@@ -115,11 +120,11 @@ test('推理ショー: 多い 答え・同じ 数なら 正しい 方・1回目�
 
 test('抜ける・もどる・つなぎ直し・放って おく・とちゅうから 入る人で 止まらない', async () => {
   const r = await start(5701, 3), { world, bots, G, run, M } = r, [a, b, c] = bots; tie(bots, G);
-  act(a, 'read', { no: 1 }); act(b, 'read', { no: 1 }); assert.equal(G.scene.no, 1); assert.equal(sy(a).wait.n, 2); await spin(world, bots, run, 32000); assert.equal(G.scene.no, 2, '1人 放って おいても 30秒で 次の 場面'); assert.ok(evs(c, 'news').length);
+  act(a, 'read', { no: 1 }); act(b, 'read', { no: 1 }); assert.equal(G.scene.no, 1); assert.equal(sy(a).wait.n, 2); await spin(world, bots, run, 122000); assert.equal(G.scene.no, 2, '1人 放って おいても 2分で 次の 場面'); assert.ok(evs(c, 'news').length);
   c.s.away = true; await readAll(world, [a, b]); assert.equal(G.ph, 'look', '切れた 人は 数えない'); chase(a); act(a, 'next'); act(b, 'yes'); for (let i = 0; i < 4; i++) { answerNow(b, goodAnswer(T)); } await readAll(world, [a, b]); assert.equal(G.ch, 2);
   c.s.away = false; c.s.conn = c.conn = { ...c.conn }; const n = c.msgs.length; await tick(world, bots, 3); const s = c.msgs.slice(n).filter((m) => m.k === 'sy').pop()?.s; assert.equal(s?.ch, 2, 'つなぎ直しで 全部 送り直す'); assert.ok(s.cards.some((q) => q.id === 'wound'), '配られた 札は もどった 人にも'); assert.ok(s.board.qs.find((q) => q.id === 'cause').a);
-  // 2分 放った 人は 数えない
-  for (let i = 0; i < 125; i++) { a.send({ t: 'my', k: 'hi' }); b.send({ t: 'my', k: 'hi' }); await tick(world, bots, 20); } assert.ok(!M.ids().includes(c.s.charId)); act(a, 'next'); act(b, 'yes'); assert.equal(G.ph, 'quiz');
+  // 放って ある 人は、1回だけ 2分 待つ。その 後は 数えない
+  for (let i = 0; i < 125; i++) { a.send({ t: 'my', k: 'hi' }); b.send({ t: 'my', k: 'hi' }); await tick(world, bots, 20); } assert.ok(!M.ids().includes(c.s.charId)); act(a, 'next'); act(b, 'yes'); assert.equal(G.ph, 'ask', '知らせずに 飛ばさない'); await spin(world, bots, run, 122000); assert.equal(G.ph, 'quiz'); assert.equal(sy(a).quiz.names.length, 2, '1回 待った 後は 数えない');
   leaveFd(world, b.s); for (let i = 0; i < 9; i++) answerNow(a, goodAnswer(T)); await spin(world, bots, run, 32000); assert.equal(G.ph, 'scene'); assert.equal(G.scene.id, 'none');
   joinFdRun(world, run, b.s); await tick(world, bots, 3); assert.equal(sy(b).scene.id, 'none', 'もどった 人は 今の 場面から'); await readAll(world, bots); assert.equal(G.ph, 'bell');
   doIt(a, ['pairs', { id: 'bell' }]); doIt(b, ['pairs', { id: 'bell' }]); assert.equal(sy(a).wait.n, 2); await spin(world, bots, run, 31000); assert.equal(G.scene.id, 'flash:bell'); await readAll(world, bots); assert.equal(G.ch, 3); assert.ok(evs(c, 'flash').some((m) => m.ok && m.id === 'bell')); assert.equal(sy(c).board.qs.find((q) => q.id === 'when').tmp, 0);

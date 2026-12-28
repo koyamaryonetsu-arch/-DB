@@ -10,13 +10,11 @@
 import { STORY1 } from '../data/mystery-story1.js';
 import { MY_MODES } from './mystery.js';
 
-const LATE = 30000; // 最後の 1人が、これだけ さわって いなければ 先へ（ほかの 全員が 終わってから 数える）。ページを 送って いる 間は 待つ
-const TOP = 180000; // …それでも、ほかの 全員が 終わって これだけ たったら 先へ
-const SHOW = 10000; // さわらない 時間が これを こえたら、残りの 秒を 出す（さわった 知らせは 5秒に 1回まで なので、読んで いる 間に ちらつかない）
-const STILL = 60000; // 2人 以上が まだの 時: だれかが 終わって いて、のこりの 全員が これだけ さわって いなければ 先へ
+const LATE = 120000; // まだの 人が、最後に さわってから これだけ たったら 先へ（だれかが 終わってから 数える）。ページを 送って いる 間は、いつまでも 待つ
+const WARN = 60000; // さわらない 時間が これを こえたら、残りの 秒と、読んで いる 人への 知らせを 出す
 export const HINT_AT = [60000, 120000, 180000, 240000]; // 進まない 時間 → 光る・1段目・2段目・3段目（ひらめきの 答えは、自分で 押した 時だけ）
 const chapterOf = (T, ch) => T.chapters?.[ch] || { t: '推理ショー', goal: '' };
-const REP = { intro: '昨日の夜', morning: '今朝' };
+const REP = { intro: '昨日の夜', morning: '今朝', after1: '第1章の終わり', none: '第2章の終わり', 'flash:bell': '鐘のひらめきの後', show: '推理ショーの始まり', truth: '真相の再現', end: '終わりの話' }; // もう 一度 見る 時の 名前
 const arr = (x) => (x === undefined || x === null ? [] : Array.isArray(x) ? x : [x]);
 const has = (o, k) => Object.prototype.hasOwnProperty.call(o || {}, k); // 画面から 来た 名前で 表を 引く 時は、かならず これで 確かめる
 const S = (G) => STORIES[G.story];
@@ -38,7 +36,7 @@ export function addStory(star, T) { STORIES[T.id] = T; if (!T.ix) Object.defineP
 function me(G, id) {
   if (G.p[id]) return G.p[id];
   const T = S(G), seat = Object.keys(G.p).length;
-  return (G.p[id] = { room: startRoom(T, chNow(G), seat), seat, got: [], seen: {}, box: {}, talk: {}, shown: {}, lies: {}, fl: {}, said: {}, saw: {}, done: {}, mood: {}, stall: 0, lv: 0, glow: 0, hint: null, fresh: [] });
+  return (G.p[id] = { room: startRoom(T, chNow(G), seat), seat, got: [], seen: {}, box: {}, talk: {}, shown: {}, lies: {}, fl: {}, said: {}, saw: {}, done: {}, mood: {}, stall: 0, lv: 0, glow: 0, hint: null, fresh: [], skip: [], off: 0 });
 }
 const startRoom = (T, ch, seat) => { const l = T.starts?.[ch] || T.starts?.[1] || [Object.keys(T.rooms)[0]]; return l[seat % l.length]; };
 const chNow = (G) => Math.min(3, G.ch);
@@ -89,9 +87,13 @@ function freshShow(G, id, who) {
   return P.got.some((c) => { const r = replyOf(T, who, c, 3), was = P.shown[c]?.[who]; if (!r || T.cards[c].hold || unready(G, id, who, c) || was >= 3) return false; return arr(r.give).some((x) => !owns(G, id, x)) || (r.breaks && !old.includes(r.breaks.word)) || (!!was && r !== replyOf(T, who, c, was)); });
 }
 const talksIn = (G, id, r) => peopleIn(G, r).filter((who) => freshTalk(G, id, who) || freshShow(G, id, who)).length;
-const spotDone = (G, id, room, s) => (cardsAt(s).length ? cardsAt(s).every((c) => owns(G, id, c)) : !!me(G, id).seen[`${room}/${s.id}`]);
+// 見たけれど、まだ 開けられない 物（条件が そろうと、また まだの 印に もどる）
+const spotShut = (G, id, room, s) => !s.parts && !!me(G, id).seen[`${room}/${s.id}`] && cardsAt(s).some((c) => locked(G, id, c));
+const spotDone = (G, id, room, s) => (cardsAt(s).length ? spotShut(G, id, room, s) || cardsAt(s).every((c) => owns(G, id, c)) : !!me(G, id).seen[`${room}/${s.id}`]);
 const locked = (G, id, c) => { const n = S(G).cards[c].need; return n && !owns(G, id, c) && !meets(G, id, n) ? n : null; };
-const leftIn = (G, id, room) => S(G).rooms[room].spots.reduce((n, s) => n + cardsAt(s).filter((c) => !owns(G, id, c) && !locked(G, id, c)).length, 0);
+// 「あと3」… 絵の 上の、まだの 印の 数と 同じ ／ must … その うち、手掛かりに なる 物
+const leftIn = (G, id, room) => S(G).rooms[room].spots.filter((s) => !spotDone(G, id, room, s)).length;
+const mustIn = (G, id, room) => S(G).rooms[room].spots.reduce((n, s) => n + cardsAt(s).filter((c) => !owns(G, id, c) && !locked(G, id, c)).length, 0);
 const liesOf = (G, id, who) => Object.entries(me(G, id).lies[who] || {}).map(([c, ch]) => replyOf(S(G), who, c, ch).breaks);
 function boardOf(G, id) {
   const T = S(G), P = me(G, id), goal = goals(G);
@@ -121,7 +123,7 @@ function quizView(M, id) {
   return {
     show: show ? 1 : 0, i, n: l.length, q: q.q || '', ...(q.id ? { id: q.id } : {}), ...(q.who ? { about: q.who } : {}), ...(q.quiet ? { quiet: 1 } : {}), text: q.text, pick, mine: last ?? null, done: end ? 1 : 0, tries: Q.tries, back: Q.back ? says(Q.back) : [],
     opts: pick === 'card' ? [] : q.opts.filter((o) => !pick || o.who).map((o) => (pick ? { id: o.who, t: T.people[o.who].name } : o.t)),
-    names: crewOf(M, quizDone).map((x) => ({ n: M.name(x), ok: quizDone(G, x) ? 1 : 0, ...(show || quizDone(G, x) ? {} : { at: thinkOf(G, x) }) })), ...(!show && !todo.length ? { pre: 1 } : {}), left: secs(G),
+    names: crewOf(M).map((x) => ({ n: M.name(x), ok: quizDone(G, x) ? 1 : 0, ...(show || quizDone(G, x) ? {} : { at: thinkOf(G, x) }) })), ...(!show && !todo.length ? { pre: 1 } : {}), left: secs(G),
   };
 }
 // 今 考えて いる 問いの 短い 名前（待って いる 人に 見せる）
@@ -129,7 +131,7 @@ const thinkOf = (G, id) => { const T = S(G), Q = G.quiz, i = (Q.todo[id] || []).
 const secs = (G) => (G.left === null || G.left === undefined ? null : Math.max(0, Math.ceil(G.left / 1000)));
 function waitView(M, id) {
   const G = M.G, f = DONE[G.ph]; if (!f || G.ph === 'ask' || !f(G, id)) return null;
-  const ids = crewOf(M, f); return { n: ids.filter((x) => f(G, x)).length, of: ids.length, left: secs(G) };
+  const ids = crewOf(M), rest = ids.filter((x) => !f(G, x)); return { n: ids.length - rest.length, of: ids.length, left: secs(G), who: rest.map((x) => M.name(x)) };
 }
 export function stateOf(M, id) {
   const G = M.G, T = S(G), P = me(G, id); if (G.ph === 'off') return null;
@@ -137,16 +139,16 @@ export function stateOf(M, id) {
   return {
     star: M.star, name: T.name, ch: G.ch, chn: chapterOf(T, G.ch).t, goal: chapterOf(T, G.ch).goal || '', room: P.room,
     who: Object.fromEntries(Object.entries(T.people).map(([k, p]) => [k, { name: p.name, job: p.job, ...(G.ph === 'look' && T.talk[k] && roomOfMan(G, k) ? { at: T.rooms[roomOfMan(G, k)].name } : {}) }])), solo: M.sess().length < 2 ? 1 : 0, victim: T.victim, // 名前（話の 場面・ボードで 使う）
-    rooms: Object.keys(T.rooms).filter((r) => roomOpen(G, r)).map((r) => ({ id: r, name: T.rooms[r].name, left: leftIn(G, id, r), talk: talksIn(G, id, r), who: other(r) })),
-    spots: R.spots.map((s) => ({ id: s.id, name: s.name, clue: cardsAt(s).length ? 1 : 0, seen: spotDone(G, id, P.room, s) ? 1 : 0, ...(s.parts ? { parts: s.parts.map((q) => ({ id: q.id, name: q.name, seen: owns(G, id, q.card) ? 1 : 0 })) } : {}) })),
+    rooms: Object.keys(T.rooms).filter((r) => roomOpen(G, r)).map((r) => ({ id: r, name: T.rooms[r].name, left: leftIn(G, id, r), must: mustIn(G, id, r), talk: talksIn(G, id, r), who: other(r) })),
+    spots: R.spots.map((s) => ({ id: s.id, name: s.name, clue: cardsAt(s).length ? 1 : 0, seen: spotDone(G, id, P.room, s) ? 1 : 0, ...(spotShut(G, id, P.room, s) ? { shut: 1 } : {}), ...(s.parts ? { parts: s.parts.map((q) => ({ id: q.id, name: q.name, seen: owns(G, id, q.card) ? 1 : 0 })) } : {}) })),
     people: peopleIn(G, P.room).map((who) => { const p = T.people[who], l = topicsOf(G, who); return { id: who, name: p.name, job: p.job, mood: P.mood[who] || 'norm', left: freshTalk(G, id, who), more: freshShow(G, id, who) ? 1 : 0, hello: talkOf(T, who, chNow(G)).hello, topics: l.map((t) => ({ id: t.id, label: t.label, seen: P.talk[who]?.[t.id] ? 1 : 0 })) }; }),
     scene: G.ph === 'scene' ? { no: G.scene.no, id: G.scene.id, steps: stepsFor(G, id, G.scene.id, G.scene.solo), done: G.scene.done[id] ? 1 : 0 } : null,
-    wait: waitView(M, id), ask: G.ph === 'ask' ? { by: M.name(G.ask.by), mine: G.ask.yes[id] ? 1 : 0, left: secs(G) } : null,
+    wait: waitView(M, id), hurry: hurryOf(M, id), skip: P.skip.map((x) => ({ id: x, name: REP[x] || '話の続き' })), ask: G.ph === 'ask' ? { by: M.name(G.ask.by), mine: G.ask.yes[id] ? 1 : 0, left: secs(G) } : null,
     board: boardOf(G, id), papers: Object.fromEntries(Object.entries(T.people).map(([who, p]) => [who, { line: p.line, said: P.said[who] || [], saw: P.saw[who] || [] }])),
     cards: P.got.map((c) => cardView(G, id, c)),
     flash: Object.keys(T.flash).filter((f) => flashOn(G, id, f)).map((f) => { const F = T.flash[f], done = !!P.fl[f]; return { id: f, q: F.q, ready: F.pair.some((q) => q.every((c) => owns(G, id, c))) ? 1 : 0, done: done ? 1 : 0, lines: done ? F.lines : [], ...(done && F.t ? { t: F.t } : {}), ...(done && F.pic ? { pic: F.pic } : {}), ...(F.big ? { big: 1 } : {}), ...(isBell(G, f) ? { force: 1 } : {}) }; }),
     quiz: quizView(M, id), hint: P.hint, glow: P.glow && ['look', 'bell'].includes(G.ph) ? glowOf(G, id) : null,
-    next: G.ph === 'look' || G.ph === 'ask' ? { t: G.ch < 3 ? '答え合わせへ' : 'ベルを鳴らす', lack: lackOf(G, id), talk: Object.keys(T.rooms).filter((r) => roomOpen(G, r)).reduce((n, r) => n + talksIn(G, id, r), 0) } : null,
+    next: G.ph === 'look' || G.ph === 'ask' ? { t: G.ch < 3 ? '答え合わせへ' : 'ベルを鳴らす', lack: lackOf(G, id), hush: hushOf(G, id), talk: Object.keys(T.rooms).filter((r) => roomOpen(G, r)).reduce((n, r) => n + talksIn(G, id, r), 0) } : null,
     rep: G.rep.map((x) => ({ id: x, name: REP[x] })),
   };
 }
@@ -154,7 +156,7 @@ const sent = (M) => { if (!M.st.sy) Object.defineProperty(M.st, 'sy', { value: n
 // 前と 同じなら 送らない
 //   left（待つ 秒）は 画面が 自分で 数える。1秒ごとに 全部を 送らない
 const still = (G, x) => x && { ...x, left: G.why }; // why … 1 さわって いない・2 上限。かわった 時は 送る
-function push(M, id, force = false) { const s = stateOf(M, id), k = JSON.stringify(s && { ...s, wait: still(M.G, s.wait), ask: still(M.G, s.ask), quiz: still(M.G, s.quiz) }); if (!force && sent(M).get(id) === k) return; sent(M).set(id, k); M.send(id, { k: 'sy', s }); }
+function push(M, id, force = false) { const s = stateOf(M, id), k = JSON.stringify(s && { ...s, wait: still(M.G, s.wait), hurry: still(M.G, s.hurry), ask: still(M.G, s.ask), quiz: still(M.G, s.quiz) }); if (!force && sent(M).get(id) === k) return; sent(M).set(id, k); M.send(id, { k: 'sy', s }); }
 function pushAll(M) { for (const s of M.sess()) if (s.away) sent(M).delete(s.charId); else push(M, s.charId); } // 切れて いる 人には 届かない → もどった 時に かならず 送る
 const ev = (M, id, e, o = {}) => M.send(id, { k: 'ev', e, ...o }); // 文字は tx（t は 送り物の 種類の 名前）
 const news = (M, t, but = null) => { for (const s of M.sess()) if (s.charId !== but) ev(M, s.charId, 'news', { tx: t }); };
@@ -197,22 +199,23 @@ const AFTER = {
 // ───── 待つ（だれか 1人が 放って おいても、止めない）─────
 const quizDone = (G, id) => { const Q = G.quiz, a = Q.ans[id]; if (Q.kind === 'show') return !!a; const l = Q.todo[id]; return !!l && l.every((i) => has(a, i)); };
 const DONE = { scene: (G, id) => !!G.scene.done[id], ask: (G, id) => !!G.ask.yes[id], quiz: quizDone, bell: (G, id) => !!me(G, id).fl[G.bell] };
-//   抜けた 人・長く さわって いない 人は 数えない（M.ids）。もう 終わって、だまって 待って いる 人は、さわって いなくても 数える
-function crewOf(M, f) { const l = M.ids(); for (const s of M.sess()) if (!s.away && !l.includes(s.charId) && f(M.G, s.charId)) l.push(s.charId); return l; }
+//   切れた 人は 数えない。1回 飛ばした 人は、つぎに さわるまで 数えない（off）。それまでは、みんなが その 人を 待つ
+function crewOf(M) { return M.sess().filter((s) => { const P = me(M.G, s.charId); if (P.off && M.calm(s.charId) < LATE) P.off = 0; return !s.away && (!P.off || DONE[M.G.ph]?.(M.G, s.charId)); }).map((s) => s.charId); }
+const idle = (M, id) => Math.min(M.calm(id), M.G.late); // だれかが 待ち始めてからの、さわって いない 時間
 function settled(M, dt) {
-  const G = M.G, f = DONE[G.ph], ids = crewOf(M, f), rest = ids.filter((id) => !f(G, id)); if (!ids.length) return false;
-  G.t += dt; G.left = null; G.why = 0;
+  const G = M.G, f = DONE[G.ph], ids = crewOf(M), rest = ids.filter((id) => !f(G, id)); if (!ids.length) return false;
+  G.left = null; G.why = 0;
   if (!rest.length) return true;
   if (rest.length === ids.length) { G.late = 0; return false; }
-  if (rest.length === 1) {
-    G.late += dt; const calm = Math.min(M.calm(rest[0]), G.late), top = TOP - G.late;
-    if (calm >= SHOW && LATE - calm <= top) { G.left = LATE - calm; G.why = 1; } else if (top <= LATE) { G.left = top; G.why = 2; }
-    return calm >= LATE || top <= 0;
-  }
-  G.late = 0; return rest.every((id) => Math.min(M.calm(id), G.t) >= STILL);
+  G.late += dt; const t = Math.min(...rest.map((id) => idle(M, id))); // いちばん 近くに さわった 人で 数える
+  if (t >= WARN) { G.left = LATE - t; G.why = 1; }
+  return t >= LATE;
 }
+// 読んで いる 人へ: みんなが 待って いる（left … 全員が 止まって いる 時だけ、先へ 進むまでの 秒）
+const hurryOf = (M, id) => { const G = M.G, f = DONE[G.ph]; return f && G.late > 0 && !f(G, id) && !me(G, id).off && idle(M, id) >= WARN ? { left: secs(G) } : null; };
 function go(M) {
   const G = M.G, cut = M.sess().filter((s) => !s.away && !DONE[G.ph](G, s.charId)).map((s) => s.charId);
+  for (const id of cut) { const P = me(G, id); P.off = 1; if (G.ph === 'scene' && !P.skip.includes(G.scene.id)) P.skip.push(G.scene.id); } // 飛んだ 話は、もどった 時に すぐ 読める
   if (G.ph === 'scene') { const q = G.scene; scenes(M, q.rest, q.then); } else if (G.ph === 'ask') begin(M); else if (G.ph === 'bell') endBell(M); else if (G.quiz.kind === 'check') openCheck(M); else decide(M);
   for (const id of cut) ev(M, id, 'news', { tx: 'みんなが待っていたので、先へ進んだ' });
   pushAll(M);
@@ -220,7 +223,7 @@ function go(M) {
 
 // ───── 答え合わせ（章1・章2）─────
 function begin(M) {
-  const G = M.G, T = S(G); M.wake?.(); reset(G);
+  const G = M.G, T = S(G); reset(G);
   if (G.ch >= 3) {
     G.ch = 4; giveAll(M, T.bell?.give || []);
     scenes(M, ['show'], 'show'); return;
@@ -271,7 +274,7 @@ function decide(M) {
   const i = Q.i, hit = l.filter((x) => x.ok).map((x) => x.id), lines = says([...(r.ok ? [] : [...r.no, ...(T.showPass || [])]), ...(q.yes || [])]);
   if (i + 1 < T.show.length) { Object.assign(Q, { i: i + 1, ans: {}, tries: 0, back: null }); reset(G); } else scenes(M, ['truth'], 'boss');
   pushAll(M);
-  for (const s of M.sess()) ev(M, s.charId, 'reveal', { show: 1, i, n: T.show.length, q: q.text, tx: showText(T, q), ok: r.ok ? 1 : 0, mine: hit.includes(s.charId) ? 1 : 0, hit: M.sess().length < 2 ? [] : hit.map((x) => M.name(x)), lines });
+  for (const s of M.sess()) ev(M, s.charId, 'reveal', { show: 1, ...(q.pick === 'both' ? { who: 1 } : {}), i, n: T.show.length, q: q.text, tx: showText(T, q), ok: r.ok ? 1 : 0, mine: hit.includes(s.charId) ? 1 : 0, hit: M.sess().length < 2 ? [] : hit.map((x) => M.name(x)), lines });
 }
 const validAns = (G, id, q, v) => (q.pick === 'both' ? Array.isArray(v) && q.opts.some((o) => o.who === v[0]) && owns(G, id, v[1]) : q.pick === 'card' ? typeof v === 'string' && owns(G, id, v) : Number.isInteger(v) && !!q.opts[v]);
 function answer(M, id, v) {
@@ -292,7 +295,8 @@ function met(G, id, g) {
   return k === 'q' ? boxOf(G, id, x) !== undefined : k === 'card' ? owns(G, id, x) : k === 'lie' ? broke(G, id, x) : k === 'talk' ? !!P.talk[x]?.[y] : k === 'flash' ? !!P.fl[x] : k !== 'next';
 }
 // 答え合わせ・ベルに まだ 足りない 物の 数（押す 事は いつでも 出来る）
-const lackOf = (G, id) => goals(G).filter((g) => (chNow(G) < 3 ? g !== 'next' : g.startsWith('flash:')) && !met(G, id, g)).length;
+const lacks = (G, id) => goals(G).filter((g) => (chNow(G) < 3 ? g !== 'next' : g.startsWith('flash:')) && !met(G, id, g)), lackOf = (G, id) => lacks(G, id).length;
+const hushOf = (G, id) => lacks(G, id).filter((g) => /^(lie|talk):/.test(g)).length; // その うち、人から まだ 聞き出して いない 話（くずれて いない うそも）
 // その 札を 手に 入れる 次の 一手
 function way(G, id, c, deep = 0) {
   const T = S(G); if (deep > 8 || !T.cards[c]) return null;
@@ -344,7 +348,7 @@ const ACT = {
     const q = s.parts ? s.parts.find((x) => x.id === m.part) : null, c = s.parts ? q?.card : s.card;
     if (s.parts && !q) return;
     if (!c) { P.seen[key] = 1; return () => ev(M, id, 'line', { name: s.name, tx: s.line }); }
-    const n = locked(G, id, c); if (n) return () => ev(M, id, 'line', { name: s.name, tx: n.line || 'まだ、調べられない。' });
+    const n = locked(G, id, c); if (n) { P.seen[key] = 1; const t = M.sess().some((x) => x.charId !== id && owns(G, x.charId, c)) ? n.tip || (n.shown ? `${T.people[n.shown[0]].name}に「${T.cards[n.shown[1]].t}」を見せて、自分でも聞いてみよう。` : '') : ''; return () => ev(M, id, 'line', { name: s.name, tx: `${n.line || 'まだ、調べられない。'}${t}` }); } // t … 家族は もう 見た 時、どうすれば 開くか
     const again = owns(G, id, c); if (give(G, id, [c]).length) news(M, `${M.name(id)}が、手掛かりを見つけた`, id);
     return () => ev(M, id, 'card', { card: cardView(G, id, c), ...(again ? { again: 1 } : {}) });
   },
@@ -355,23 +359,24 @@ const ACT = {
   },
   talk(M, id, m) {
     const G = M.G, P = me(G, id), who = m.who; if (!here(G, id, who)) return;
-    const t = topicsOf(G, who).find((x) => x.id === m.topic); if (!t) return;
+    const t0 = topicsOf(G, who).find((x) => x.id === m.topic), t = t0?.after && broke(G, id, who) ? { ...t0, lines: t0.after } : t0; if (!t) return; // after … うそを 認めた 後の 言い方
     const got = hear(M, id, who, t); return () => ev(M, id, 'talk', { who, topic: t.id, lines: t.lines, face: t.face || P.mood[who] || 'norm', ...(got ? { give: cardView(G, id, got) } : {}) });
   },
   show(M, id, m) {
-    const G = M.G, T = S(G), P = me(G, id), who = m.who, c = m.card; if (!here(G, id, who) || !P.got.includes(c)) return;
+    const G = M.G, T = S(G), P = me(G, id), who = m.who, c = m.card; if (!has(T.talk, who) || !P.got.includes(c)) return;
+    if (!here(G, id, who)) return () => ev(M, id, 'line', { name: T.people[who].name, tx: '今は、ここにいない。' }); // 押したのに 何も 出ない 事が 無い ように、どの 道でも かならず 返す
     if (T.cards[c].hold) return () => ev(M, id, 'line', { name: T.cards[c].t, tx: T.cards[c].hold });
     const ch = chNow(G), r = replyOf(T, who, c, ch), wait = unready(G, id, who, c); if (!wait) (P.shown[c] ||= {})[who] = ch;
-    if (!r || wait) { const l = arr(wait?.other || talkOf(T, who, ch).other); return () => ev(M, id, 'talk', { who, card: c, lines: l, face: P.mood[who] || 'norm' }); }
+    if (!r || wait) { let l = arr(wait?.other || talkOf(T, who, ch).other); if (!l.length) l = [[null, `（${T.people[who].name}は、だまって首を振った。）`]]; return () => ev(M, id, 'talk', { who, card: c, lines: l, face: P.mood[who] || 'norm' }); }
     const b = r.breaks, fresh = b && !P.lies[who]?.[c], first = fresh && !liesOf(G, id, who).some((x) => x.word === b.word); // 同じ 言葉が もう くずれて いれば、ふつうの 話として
     let pre = [];
     if (fresh) { // まだ 聞いて いない 話題の うそなら、先に 聞いた 事に する
       const t = topicsOf(G, who).find((x) => x.id === b.from); if (t && !P.talk[who]?.[t.id]) { hear(M, id, who, t); pre = t.lines; }
       (P.lies[who] ||= {})[c] = ch; progress(P); if (r.face) P.mood[who] = r.face; if (first) news(M, `${M.name(id)}が、何かに気づいた！`, id);
     }
-    const lines = [...arr(r.lines), ...arr(b?.then)], got = give(G, id, arr(r.give))[0]; note(P, who, lines);
+    const lines = [...arr(r.lines), ...arr(b?.then)], some = lines.length ? lines : [[null, `（${T.people[who].name}は、だまって見ている。）`]], got = give(G, id, arr(r.give))[0]; note(P, who, lines);
     if (got && !first) news(M, `${M.name(id)}が、手掛かりを見つけた`, id);
-    return () => ev(M, id, first ? 'break' : 'talk', { who, card: c, ...(first ? { word: b.word, ...(pre.length ? { pre } : {}) } : {}), lines, face: r.face || P.mood[who] || 'norm', ...(got ? { give: cardView(G, id, got) } : {}) });
+    return () => ev(M, id, first ? 'break' : 'talk', { who, card: c, ...(first ? { word: b.word, ...(pre.length ? { pre } : {}) } : {}), lines: some, face: r.face || P.mood[who] || 'norm', ...(got ? { give: cardView(G, id, got) } : {}) });
   },
   flash(M, id, m) {
     const G = M.G, T = S(G), P = me(G, id), f = m.id, F = has(T.flash, f) && flashOn(G, id, f) ? T.flash[f] : null; const [x, y] = arr(m.c); if (!F || P.fl[f] || x === y || !P.got.includes(x) || !P.got.includes(y)) return;
@@ -381,7 +386,8 @@ const ACT = {
     return () => { ev(M, id, 'flash', flashEv(F, f, [x, y])); if (all && T.scenes.ready?.length) ev(M, id, 'scene', { id: 'ready', steps: T.scenes.ready }); };
   },
   chat(M, id, m) { const s = M.sess().find((x) => x.charId === id), c = me(M.G, id).got.includes(m.card) ? S(M.G).cards[m.card] : null; if (s && c?.chat) M.world.onChat(s, { text: c.chat }); },
-  again(M, id, m) { const G = M.G; if (G.rep.includes(m.id)) return () => ev(M, id, 'scene', { id: m.id, steps: stepsFor(G, id, m.id, G.solo) }); },
+  skipok(M, id) { me(M.G, id).skip = []; }, // 飛んだ 話を、今は 読まない
+  again(M, id, m) { const G = M.G, P = me(G, id), k = P.skip.includes(m.id); if (k) P.skip = P.skip.filter((x) => x !== m.id); if (k || (G.rep.includes(m.id) && ['look', 'bell'].includes(G.ph))) return () => ev(M, id, 'scene', { id: m.id, steps: stepsFor(G, id, m.id, G.solo) }); },
   // 押すたびに、かならず 返事を 送る（段が 終わりでも）。flash … その ひらめきの ヒント
   hint(M, id, m) {
     const G = M.G, P = me(G, id), f = m.flash, g = has(S(G).flash, f) && flashOn(G, id, f) && !P.fl[f] ? `flash:${f}` : nowGoal(G, id) || 'next';
@@ -396,7 +402,7 @@ function hear(M, id, who, t) {
   const G = M.G, P = me(G, id), first = !P.talk[who]?.[t.id]; (P.talk[who] ||= {})[t.id] = 1; if (first) progress(P); note(P, who, t.lines);
   const got = give(G, id, arr(t.give))[0]; if (got) news(M, `${M.name(id)}が、手掛かりを見つけた`, id); return got;
 }
-const WHEN = { again: ['look', 'bell'], hint: ['look', 'bell'], flash: ['look', 'bell'], chat: ['look', 'bell', 'quiz', 'ask', 'scene'], read1: ['look', 'bell', 'quiz', 'ask', 'scene'] }; // ほかは 'look' の 間だけ
+const WHEN = { again: ['look', 'bell', 'quiz', 'ask', 'scene'], skipok: ['look', 'bell', 'quiz', 'ask', 'scene'], hint: ['look', 'bell'], flash: ['look', 'bell'], chat: ['look', 'bell', 'quiz', 'ask', 'scene'], read1: ['look', 'bell', 'quiz', 'ask', 'scene'] }; // ほかは 'look' の 間だけ
 function msg(M, id, m) {
   const G = M.G; if (M.st.ph !== 'play' || G.ph === 'off') { push(M, id, true); return; }
   me(G, id); const a = String(m.a || ''); let say = null;
