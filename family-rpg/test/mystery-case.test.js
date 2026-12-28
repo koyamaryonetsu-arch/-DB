@@ -111,6 +111,16 @@ test('答え選び: ほかの 全員が 答えて 30秒、のこりの 人が �
     assert.equal(G.ph, busy ? 'vote' : 'end'); if (!busy) assert.equal(G.right, true);
   }
 });
+test('手を 止めて いる 人の 手掛かりは、のこりの 人も 気づける。その 人の 分は 消えない', async () => {
+  const { world, bots, run, P } = await begin(4220, 3, 2, { mode: 'case', lv: 60 }), G = run.st.G, M = run.st.M, [a, b, c] = bots, id = c.s.charId, own = { ...G.own }, got = [];
+  findMine(world, [a], run, P); const n = G.found[a.s.charId].length;
+  M.gain = (who, at) => got.push([who, at]); MY_MODES.case.idle(M, id); MY_MODES.case.idle(M, id);
+  assert.deepEqual(G.own, own); assert.deepEqual(got.map((x) => x[0]).sort(), [a, b].map((x) => x.s.charId).sort(), '1度だけ 知らせる');
+  const spots = MY_MODES.case.spots(M).map((s) => s.id).concat(P.spots.map((s) => s.id)); for (const [, at] of got) for (const x of at) assert.ok(spots.includes(x), x);
+  for (const k of G.clues.filter((x) => own[x.id] === id)) { if (k.spot) { const s = P.spots.find((x) => x.id === k.spot); look(world, a, s.at, s.wall); } else { const w = look(world, a, man(P, G, k.by)); act(a, w.id, 'more'); } }
+  assert.equal(G.found[a.s.charId].length, n + Object.values(own).filter((x) => x === id).length);
+  assert.ok(!JSON.stringify(b.msgs).includes('"any"')); findMine(world, [c], run, P);
+});
 test('ヒント: 何も 見つけて いない 時も、全部 見つけた あとも、4だん とも 文が 出る（犯人の 名前だけを 言わない）', async () => {
   const { world, bots, run, P } = await begin(4301, 2, 5, { mode: 'case' }), M = run.st.M, G = run.st.G;
   const all = () => { for (const b of bots) for (let lv = 1; lv <= 4; lv++) { const h = MY_MODES.case.hint(M, b.s.charId, lv); assert.ok(h.title && h.lines.length && h.lines.every((t) => t && !/undefined|\{/.test(t)), JSON.stringify(h)); const names = CASES[5].people.filter((p) => h.lines.join().includes(p.name)); assert.ok(!h.lines.join().includes('疑い') || names.length === 2, h.lines.join()); } };

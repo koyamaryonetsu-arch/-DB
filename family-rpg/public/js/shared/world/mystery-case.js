@@ -2,6 +2,7 @@
 //   G（この 事件の 秘密。ふつうの データだけ）= makeCase の 形 ＋
 //     found … { 人: [見つけた 手掛かりの id] } ／ said … { 人: { 容疑者: 1 } } 「本当は」を 聞いた ／ ph … 'look' 調べる・'ask' 推理を 始めて よいか・'vote' 答えを 選ぶ
 //     votes … { 人: { who, clue } }（全員の 答えが 出るまで、だれにも 送らない）
+//     clues[].any … 長く 手を 止めて いる 人の 分。だれでも 気づける
 //     wait … 'ask'・'vote' に なってからの 時間 ／ last … さいごに だれかが 答えた 時の wait（G.t は 事件の 時こく。時計に 使わない）
 import { CASE_RULES, CASE_RULE_SOLO } from '../data/mystery-cases.js';
 import { makeCase, moveClues, present, breaks, verdict, fits, openingLines, truthLines, endLines, caseOf, personOf, clueOf, caseWords } from '../mystery-logic.js';
@@ -12,7 +13,14 @@ export { MY_MODES };
 const ASK_MS = 40000, VOTE_MS = 120000, LATE_MS = 30000; // 返事の ない 人を 待つ 時間 ／ ほかの 全員が 答えて、のこりの 人が さわって いない 時間
 const OK = ['ask', 'vote'];
 const found = (G, id) => (G.found[id] ||= []);
-const mine = (G, id) => G.clues.filter((c) => G.own[c.id] === id && !found(G, id).includes(c.id));
+// 気づける 物: 自分の 分・見つけた 物・長く 手を 止めて いる 人の 分（any。みんなが 気づける）
+const can = (G, id, c) => G.own[c.id] === id || !!c.any || found(G, id).includes(c.id);
+const mine = (G, id) => G.clues.filter((c) => can(G, id, c) && !found(G, id).includes(c.id));
+// 新しく 気づける 物が 増えた 人へ（どこが 増えたかは 言わない。l … 手掛かり）
+function gain(M, id, l) {
+  const at = [...new Set(l.filter((c) => !found(M.G, id).includes(c.id)).map((c) => (c.by ? cardId(c.by) : c.spot)))]; if (!at.length) return;
+  if (M.gain) M.gain(id, at); else M.tell(id, '新しく気づける物が、増えたようだ');
+}
 const slots = (G) => caseOf(G).slots;
 const man = (G, who) => `${personOf(G, who).name}（${personOf(G, who).job}${personOf(G, who).mask ? `・${personOf(G, who).mask}の仮面` : ''}）`;
 const roomOf = (M, room) => M.place.rooms[room]?.name || '';
@@ -43,7 +51,7 @@ function take(M, id, c) {
 
 // ───── 物を 調べる ─────
 function lookSpot(M, id, s) {
-  const G = M.G, here = G.clues.filter((c) => c.spot === s.id), my = here.filter((c) => G.own[c.id] === id || found(G, id).includes(c.id));
+  const G = M.G, here = G.clues.filter((c) => c.spot === s.id), my = here.filter((c) => can(G, id, c));
   const fog = here.length > my.length;
   if (!my.length) return { lines: [s.line.replace(/\{f\}/g, slots(G)[G.f]), ...(fog ? ['何か気になる。でも、自分には分からない…'] : [])], ...(fog ? { fog: 1 } : {}) };
   if (my.some((c) => !found(G, id).includes(c.id))) M.sfx('quest');
@@ -54,7 +62,7 @@ function lookSpot(M, id, s) {
 // ───── 話を 聞く ─────
 const cardId = (who) => `man:${who}`;
 function talkCard(M, id, who, say, o = {}) {
-  const G = M.G, p = personOf(G, who), about = caseOf(G).people.find((x) => x.motive.by === who), more = G.clues.some((c) => c.by === who && G.own[c.id] === id && !found(G, id).includes(c.id));
+  const G = M.G, p = personOf(G, who), about = caseOf(G).people.find((x) => x.motive.by === who), more = mine(G, id).some((c) => c.by === who);
   const acts = [
     { a: 'claim', label: '昨夜の事' }, { a: 'why', label: `${about.name}の事` },
     { a: 'more', label: more ? '気になる事！' : '気になる事' }, { a: 'show', label: '証拠を見せる', off: !found(G, id).length },
@@ -75,7 +83,7 @@ function talk(M, id, who, a, v) {
     return talkCard(M, id, who, q(x.motive.text), { words: [x.name, p.name] });
   }
   if (a === 'more') {
-    const l = G.clues.filter((c) => c.by === who), my = l.filter((c) => G.own[c.id] === id || found(G, id).includes(c.id));
+    const l = G.clues.filter((c) => c.by === who), my = l.filter((c) => can(G, id, c));
     if (my.length) { if (my.some((c) => !found(G, id).includes(c.id))) M.sfx('quest'); for (const c of my) take(M, id, c); return talkCard(M, id, who, my.map((c) => q(c.text)), { words: [...my.map((c) => c.short), ...slots(G)] }); }
     return talkCard(M, id, who, l.length ? `${p.name}は、何か言いかけて、やめた。\n（ほかの人になら、話すかもしれない）` : `${p.name}は、少し考えて首をふった。\nほかに話す事は、ないようだ。`);
   }
@@ -147,9 +155,14 @@ MY_MODES.case = {
     return { memo: [G.c], found: {}, said: {}, talk: {}, votes: {}, yes: {}, ph: 'look', wait: 0, last: Infinity, by: '', begun: 0, right: null, ...G }; // くじの 中身を 上書き しない
   },
   seats(M, ids) {
-    const G = M.G, moved = new Set(moveClues(G, ids).map(([, to]) => to));
-    for (const id of ids) { if (G.begun) baseNotes(M, id); if (moved.has(id)) M.tell(id, '新しく気づける物が、増えたようだ'); }
+    const G = M.G, moved = moveClues(G, ids);
+    for (const id of ids) { if (G.begun) baseNotes(M, id); gain(M, id, moved.filter(([cid, to]) => to === id && !clueOf(G, cid).any).map(([cid]) => clueOf(G, cid))); }
     if (OK.includes(G.ph)) check(M);
+  },
+  // 長く 手を 止めて いる 人の 分を、のこりの 人も 気づけるように（その 人の 分は そのまま）
+  idle(M, id) {
+    const G = M.G, l = G.clues.filter((c) => G.own[c.id] === id && !c.any); for (const c of l) c.any = 1;
+    for (const s of M.sess()) if (s.charId !== id && !s.away) gain(M, s.charId, l);
   },
   spots(M) {
     const G = M.G, P = M.place;

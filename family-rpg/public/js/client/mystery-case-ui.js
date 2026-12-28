@@ -24,9 +24,9 @@ function face(id) {
   const c = el('canvas', { width: 128, height: 128 }), x = c.getContext('2d');
   drawFace(x, id, 'norm', { x: 0, y: 0, w: 128, h: 128 }); return c;
 }
-function evidence(h, l, key) {
+function evidence(h, l, key, after) {
   const m = h.mem, box = el('div', { class: 'myc-ev' });
-  const paint = () => { [...box.children].forEach((b, i) => { const on = !!l[i] && m[key] === l[i].id; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); }); h.paint(); };
+  const paint = () => { [...box.children].forEach((b, i) => { const on = !!l[i] && m[key] === l[i].id; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); }); after?.(); h.paint(); };
   box.append(...(l.length ? l.map((c) => el('button', { 'aria-label': c.t, onclick: stop(() => { m[key] = m[key] === c.id ? null : c.id; h.sfx('cursor'); paint(); }) }, el('b', { text: c.t }), el('small', { text: c.s }))) : [el('div', { class: 'none', text: 'まだ、証拠を見つけていない。' })]));
   return [box, paint];
 }
@@ -47,14 +47,14 @@ MY_UIS.accwait = (ui) => { css(); return el('div', { class: 'myc', style: { text
 MY_UIS.accuse = (ui, h) => {
   css(); const m = h.mem, notes = [...(h.game.myst?.st?.notes || [])].sort((a, b) => b.no - a.no);
   const who = el('div', { class: 'myc-who' }, ui.who.map((p) => el('button', { 'aria-label': p.n, onclick: stop(() => { m.who = p.id; h.sfx('cursor'); paint(); }) }, face(p.id), el('b', { text: p.n }), el('small', { text: p.j }))));
-  const [box, ev] = evidence(h, ui.l, 'clue');
+  const [box, ev] = evidence(h, ui.l, 'clue', () => names());
   const pick = el('span', { class: 'a' }), swap = el('button', { class: 'btn', 'aria-label': '手帳', onclick: stop(() => { m.book = !m.book; h.sfx('cursor'); paint(); root.closest('.my-body')?.scrollTo(0, 0); }) });
   const book = el('div', { class: 'myc-book' }, notes.map((n) => el('div', {}, el('b', { text: n.where ? `${n.title}（${n.where}）` : n.title }), (n.lines || []).join('\n'))));
   const left = el('div', {}, el('h3', { text: '犯人' }), who), right = el('div', {}, el('h3', { text: '決め手の証拠' }), box);
   const root = el('div', { class: 'myc acc' }, left, right, book, el('div', { class: 'now' }, pick, clock(ui.left), swap, ui.late ? el('span', { class: 'late', text: `ほかのみんなは、もう決めた。手を止めたまま${ui.late}秒たつと、締め切りになる` }) : null));
+  const names = () => pick.replaceChildren('犯人：', el('b', { text: ui.who.find((p) => p.id === m.who)?.n || 'まだ' }), '　証拠：', el('b', { text: ui.l.find((c) => c.id === m.clue)?.t || 'まだ' }));
   const paint = () => {
     [...who.children].forEach((b, i) => { const on = m.who === ui.who[i].id; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
-    pick.replaceChildren('犯人：', el('b', { text: ui.who.find((p) => p.id === m.who)?.n || 'まだ' }), '　証拠：', el('b', { text: ui.l.find((c) => c.id === m.clue)?.t || 'まだ' }));
     left.hidden = right.hidden = !!m.book; book.hidden = !m.book; swap.textContent = m.book ? '答えにもどる' : '手帳を見る'; ev();
   };
   h.go('この答えに決める', () => (m.who && (m.clue || !ui.l.length) ? { who: m.who, clue: m.clue || '' } : null)); paint();
