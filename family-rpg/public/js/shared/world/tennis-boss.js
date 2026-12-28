@@ -7,7 +7,7 @@ import { cl, shapeAt } from '../tennis-ball.js';
 import { DT, r2, rnd, pick, near, tier, serve } from './tennis-util.js';
 
 const START = 1100, GAP = 700; // 名前が 出てから 1球目まで・場面と 場面の 間
-export function newBoss(star, n) { const max = Math.round(FIGHTS[star - 1].hp * HP_N[n - 1]), h = HEARTS[star - 1][n - 1]; return { hp: max, max, hearts: h, hmax: h, x: 0, gx: 0, gt: 0, sc: null, last: '', no: 0, next: 0, q: [], wind: null, weak: null, diz: 0, dizN: 0, step: 0, slow: 0, run: 0, turn: new Map(), feed: new Map() }; }
+export function newBoss(star, n) { const max = Math.round(FIGHTS[star - 1].hp * HP_N[n - 1]), h = HEARTS[star - 1][n - 1]; return { hp: max, max, hearts: h, hmax: h, x: 0, gx: 0, gt: 0, sc: null, last: '', no: 0, next: 0, q: [], wind: null, weak: null, diz: 0, dizN: 0, step: 0, fresh: 0, slow: 0, run: 0, turn: new Map(), feed: new Map() }; }
 export function grow(G) { const n = cl(G.teams[0].length, 1, 5), b = G.boss, was = G.n; G.n = n; const max = Math.round(FIGHTS[G.star - 1].hp * HP_N[n - 1]), H = HEARTS[G.star - 1], add = Math.max(0, H[n - 1] - H[was - 1]); b.hp = (b.hp / b.max) * max; b.max = max; b.hmax += add; b.hearts = Math.max(1, b.hearts + add); }
 
 // ───── 当たった ─────
@@ -54,7 +54,7 @@ export function bossStep(world, st, now) {
 }
 // 場面を えらぶ・始める
 function open(world, st, now, C, mad) {
-  const G = st.G, B = G.boss, l = [...C.base, ...(B.step > 0 ? C.half : []), ...(B.step > 1 ? C.last : [])].filter(([k]) => k !== B.last), k = !B.no && !B.last ? C.base[0][0] : B.fresh !== B.step && B.step ? (B.step > 1 ? C.last : C.half)[0][0] : pick(world, l), S = SCENES[k], n = ballsOf(G.star, G.n), t = now + START; B.fresh = B.step; // 体力が へった 時は、新しい 場面から
+  const G = st.G, B = G.boss, l = [...C.base, ...(B.step > 0 ? C.half : []), ...(B.step > 1 ? C.last : [])].filter(([k]) => k !== B.last), k = !B.no && !B.last ? C.base[0][0] : B.fresh < B.step ? (B.fresh ? C.last : C.half)[0][0] : pick(world, l), S = SCENES[k], n = ballsOf(G.star, G.n), t = now + START; B.fresh = Math.min(B.step, B.fresh + 1); // 体力が へった 時は、新しい 場面から（半分の 分 → 4分の1の 分）
   B.no++; B.sc = { k, no: B.no, t0: now, until: now + S.ms, miss: 0, pw: 0, n: 0, i: 0, side: rnd(world) < 0.5 ? -1 : 1 }; B.q = []; st.out.push(['Q', say(B, now)]);
   if (k === 'many') { let q = t; for (let j = 0; j < 4 + G.n * 2; j++) { B.q.push(q); q += (rnd(world) < 0.25 ? 760 : 190 + rnd(world) * 330) * mad * (G.n < 2 ? 1.9 : G.n < 3 ? 1.35 : 1); } B.sc.until = q + 200; } else if (k === 'one' || k === 'big') { B.q.push(t); } else for (let j = 0; j < (k === 'lob' ? Math.min(n, G.n) : n); j++) B.q.push(t + j * 620);
   if (S.env) { const t1 = Math.round(t - 100); G.env = { k: S.env, t1, t2: Math.round(now + S.ms + 400), d: envOf(world, S.env) }; st.out.push(['E', G.env]); }
