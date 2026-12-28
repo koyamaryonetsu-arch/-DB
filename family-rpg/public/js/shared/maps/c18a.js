@@ -3,6 +3,7 @@
 //   旗が 閉じて いる 間は、地図そのものを 足さない。いまは 下じき（仮の 床・行き来だけ）
 import { base, add, warp, tableOr } from './c16-kit.js';
 import { T } from '../tiles.js';
+import { attachPeople18 } from './c18a-people.js';
 import { C18A_MAP, C18A_TABLE, C18A_TRACKS, PART6_C18A_OPEN } from './c18a-flags.js';
 import { C18A_DRIFT_NAME, C18A_WRECK_NAME, C18A_TOP_NAME } from './c18a-names.js';
 import { DRIFT_ROWS18A, DRIFT_POS18A, WRECK_ROWS18A, WRECK_POS18A, TOP_ROWS18A, TOP_POS18A } from './c18a-rows.js';
@@ -29,4 +30,5 @@ export function buildC18a() {
 export function attachC18a(maps, open = PART6_C18A_OPEN) {
   if (!open) return;
   add(maps, buildC18a());
+  attachPeople18(maps); // 人・線（物語の 係）
 }

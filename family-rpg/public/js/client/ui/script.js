@@ -250,7 +250,7 @@ export class ScriptPlayer {
       case 'pic18': // 第6部: ['pic18', 絵, { … }]・['pic18'] で しまう。待たない（間は 台本の wait）
         return pic18(g, a[0], a[1] || {});
       case 'voice18':
-        return voice18(g, this.fill(a[0], msg));
+        return voice18(g, this.fill(a[0], msg), a[1]);
       case 'skyName':
         this.closeDialog();
         return skyName(g, a[0], a[1]);

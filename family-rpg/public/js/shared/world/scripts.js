@@ -944,6 +944,8 @@ export class ScriptRun {
         case 'monReady':
         // 第159回: 空の 大きな 名前 ['skyName', 名前, つけた 人]・題の 字が かわる ['title17', { … }]（client/ui/title17.js）
         case 'skyName': case 'title17':
+        // 第6部: 画面 いっぱいの 絵 ['pic18', 絵, { … }]・うすい 遠くの 声 ['voice18', 文]（client/ui/pic18.js）
+        case 'pic18': case 'voice18':
         // 第94回 A班: 見はらし台で 画面を 広く 引く（['c10Wide', true/false]。client/c10a-view.js）
         case 'c10Wide':
           this.batch.push(step);

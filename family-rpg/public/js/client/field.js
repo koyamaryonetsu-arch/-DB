@@ -44,6 +44,7 @@ import { el, toast } from './ui/dom.js';
 import { syncTreasureGates } from './ui/treasure.js';
 import { skyNpcSprite } from './render/sky-art.js';
 import { wagonDraws } from './render/wagon.js';
+import { prop18 } from './render/c18-props.js';
 import { drawTreasureGlow } from './render/treasure-glow.js';
 import { drawStairShine, tmFlagCanvas } from './render/tiles-tmap.js'; // 第142回 T: 宝の地図の 階段
 import { Weather } from './render/weather.js';
@@ -292,6 +293,7 @@ function fdDoorSprite(kind) {
 }
 export function npcSprite(kind, dir, frame) {
   if (kind === 'c14dx_shade') return longShade(); // 第148回: 朝の 足もと
+  if (kind.startsWith('c18x_') || kind.startsWith('c18on:')) return prop18(kind, frame, (k) => npcSprite(k, dir, frame)); // 第6部: 小さな 物・頭の 上に のせた 人
   if (kind.startsWith('shade17:')) return shade17(kind, (k) => npcSprite(k, 'down', 0));
   if (kind.startsWith('ice16:')) return ice16(kind, (k) => npcSprite(k, 'down', 0));
   if (kind.startsWith('breath:')) return breathWord(kind.slice(7)); // 第157回: 息の 文字

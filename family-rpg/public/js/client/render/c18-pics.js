@@ -47,12 +47,13 @@ function thumb(g, x, y, u, press) {
   line(g, [[s * 0.4, s * 0.1], [s * 0.56, s * 0.04]], s * 0.016, 'rgba(240,208,180,0.6)'); g.restore();
 }
 // 手の 道: 右から 左へ なでる → 止まる → 少し もどる → もう一度 / knot … 結び目を 押さえたまま
-const HAND = { trace: [[0, 0.86], [1, 0.84], [5, 0.44], [6.4, 0.44], [7.4, 0.56], [8, 0.56], [10, 0.42], [99, 0.42]], knot: [[0, 0.6], [1.4, 0.36], [99, 0.355]], needle: [[0, 0.7], [99, 0.7]] };
+const HAND = { trace: [[0, 0.86], [1, 0.84], [5, 0.44], [6.4, 0.44], [7.4, 0.56], [8, 0.56], [10, 0.42], [99, 0.42]], knot: [[0, 0.42], [1.6, 0.36], [99, 0.355]], needle: [[0, 0.7], [99, 0.7]] };
 const seam = (W, H, o) => {
   const u = Math.min(W, H) * 0.44, c = weave(Math.ceil(W * 1.06), H, o.tone, u);
   return (g, t, q, tk) => {
     const dx = -W * 0.03 + Math.sin(t * 0.3) * W * 0.012; g.save(); g.translate(dx, 0); g.drawImage(c, 0, 0); stitches(g, W * 1.06, H, u, q.tone); if (q.hand === 'knot') { oval(g, W * 0.36, H * 0.43, u * 0.07, u * 0.06, '#7c7054'); oval(g, W * 0.355, H * 0.424, u * 0.05, u * 0.042, '#efe4c8'); } g.restore();
     const L = HAND[q.hand]; if (L) { const i = L.findIndex(([s]) => s > tk), [a, x0] = L[Math.max(0, i - 1)], [b, x1] = L[Math.max(0, i)], x = mix(x0, x1, ez((tk - a) / Math.max(0.01, b - a))); if (q.hand === 'needle') { const k = (Math.sin(t * 1.5) + 1) / 2; line(g, [[W * 0.42 + k * u * 0.3, H * 0.415], [W * 0.68 + k * u * 0.3, H * 0.33]], u * 0.02, '#d8dce0'); } thumb(g, W * x + Math.sin(t * 1.1) * u * 0.006, H * 0.47 + Math.sin(t * 1.7) * u * 0.004, u, q.hand === 'knot' ? 1 : 0); }
+    if (q.sand) for (let i = 0; i < 70; i++) { const a = R(i, 110) * TAU, r = Math.sqrt(R(i, 111)) * u * 0.34; oval(g, W * 0.4 + Math.cos(a) * r * 1.5 + dx, H * 0.6 + Math.sin(a) * r * 0.5, u * (0.008 + R(i, 112) * 0.01), u * 0.008, i % 3 ? '#f2ead6' : '#d8c8a4'); } // かわいた 砂
     fire(g, W, H, t, 0.24); edge(g, W, H, 0.62);
   };
 };
@@ -113,6 +114,8 @@ const wall = (W, H) => {
     if (o.blow) for (let i = 0; i < 9; i++) { const v = (t * 0.5 + i / 9) % 1, b = o.bird || [0.4, 0.4]; g.beginPath(); for (let k = 0; k < 14; k++) { const q = k / 13; g.lineTo(W * b[0] + (q - 0.4) * u * 0.8, H * b[1] + (i - 4) * u * 0.035 * (1 + q) - Math.sin(q * 3 + v * 2) * u * 0.07 * Math.sign(4.5 - i)); } g.strokeStyle = `rgba(248,250,246,${0.5 * Math.sin(v * Math.PI)})`; g.lineWidth = u * 0.006; g.stroke(); }
     if (o.dragon) beastAt(g, 'star_dragon', W * o.dragon[0], H * o.dragon[1] + Math.sin(t * 1.6) * u * 0.012, u / 470 * (o.dragon[2] || 1), t, { flip: !o.turn, tilt: o.tilt || 0 });
     if (o.bird) beastAt(g, 'sky_bird', W * o.bird[0], H * o.bird[1] + Math.sin(t * 1.1 + 2) * u * 0.014, u / 560 * (o.bird[2] || 1), t, { flip: !o.face, glide: true, tilt: o.blow ? -0.14 + Math.sin(t * 0.8) * 0.06 : 0 });
+    if (o.cloth) { const [x, y] = o.cloth, z = u * 0.018; g.save(); g.translate(W * x, H * y); g.rotate(Math.sin(t * 3) * 0.4); poly(g, [[-z, -z * 0.6], [z * 1.1, -z * 0.5], [z * 0.8, z * 0.7], [-z * 0.8, z * 0.5]], '#c4bca4'); g.restore(); }
+    if (o.dim) { g.fillStyle = `rgba(14,18,40,${o.dim})`; g.fillRect(0, 0, W, H); }
     if (o.white) { g.fillStyle = `rgba(236,240,240,${o.white})`; g.fillRect(0, 0, W, H); } edge(g, W, H, 0.26);
   };
 };
@@ -129,7 +132,7 @@ const maw = (W, H) => (g, t, o) => {
 };
 
 // ───── 頂の 鳥: ゆっくり 横へ。光の すじと 雲の かげだけが 動く ─────
-const birds = (W, H) => { const P = paintBirds18(Math.round(W * 1.12), H); return (g, t) => { const p = ez(t / 26), dx = -W * 0.12 * p; g.save(); g.translate(dx, 0); g.drawImage(P.base, 0, 0); P.tick?.(g, t); g.restore(); for (let i = 0; i < 3; i++) { const x = ((t * 0.012 + i / 3) % 1) * W * 1.6 - W * 0.3, a = 0.05 + 0.035 * Math.sin(t * 0.5 + i * 2); g.save(); g.globalCompositeOperation = 'soft-light'; poly(g, [[x, 0], [x + W * 0.16, 0], [x - W * 0.02, H], [x - W * 0.3, H]], `rgba(255,250,230,${a * 3})`); g.restore(); } }; };
+const birds = (W, H) => { const P = paintBirds18(Math.round(W * 1.12), H); return (g, t) => { const p = ez(t / 15), dx = -W * 0.12 * p; g.save(); g.translate(dx, 0); g.drawImage(P.base, 0, 0); P.tick?.(g, t); g.restore(); for (let i = 0; i < 3; i++) { const x = ((t * 0.012 + i / 3) % 1) * W * 1.6 - W * 0.3, a = 0.05 + 0.035 * Math.sin(t * 0.5 + i * 2); g.save(); g.globalCompositeOperation = 'soft-light'; poly(g, [[x, 0], [x + W * 0.16, 0], [x - W * 0.02, H], [x - W * 0.3, H]], `rgba(255,250,230,${a * 3})`); g.restore(); } }; };
 
 // ───── 目だけの 顔（火の 明かり）─────
 const face = (W, H, o, env) => (g, t, q) => { const c = env.npcSprite?.(q.sprite, 'down', 0), u = Math.min(W, H); g.fillStyle = '#0e0c12'; g.fillRect(0, 0, W, H); if (c) { const w = Math.max(W, u * 1.5), h = w * c.height / c.width; g.imageSmoothingEnabled = true; g.drawImage(c, (W - w) / 2, H * 0.42 - h * 0.52 + Math.sin(t * 1.2) * u * 0.004, w, h); } fire(g, W, H, t, 0.3); g.fillStyle = lin(g, 0, 0, 0, H, [0, '#0a080e'], [0.2, 'rgba(10,8,14,0.6)'], [0.38, 'rgba(10,8,14,0.05)'], [0.5, 'rgba(10,8,14,0.08)'], [0.57, 'rgba(10,8,14,0.7)'], [0.64, '#0a080e'], [1, '#0a080e']); g.fillRect(0, 0, W, H); };

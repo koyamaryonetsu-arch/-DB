@@ -1,6 +1,6 @@
 // 第6部（第173回 物語の 係）: 画面 いっぱいの 絵と、遠くの 声 ※ ネタバレ注意
 //   ['pic18', 絵, { … }] … すぐ 次へ 進む（見せる 間は 台本の ['wait', ms, true]）。同じ 絵を 続けて 出すと、数の 物（かべの はし・竜の 所 など）が ゆっくり うつる。['pic18'] で しまう
-//   ['voice18', 文] … うすい 小さな 字が 浮かんで 消える（待たない）
+//   ['voice18', 文] … うすい 小さな 字が 浮かんで 消える（待たない）。{ note: true } … 歩きながら 読む 場所の 字（音は なし。1つだけ）
 //   絵が かけない 端末でも 話は 止まらない（暗い 幕だけ）。文の 窓は この 絵の 上に 出る（#fx は #ui の 下）
 import { el } from './dom.js';
 import { makeCanvas } from '../render/pixel.js';
@@ -39,6 +39,6 @@ export function pic18(g, kind, o = {}) {
 
 // 遠くの 声: 1つずつ 下から うすく 浮かぶ。前の 声が のこって いる 間は、その 下に
 let n = 0;
-export function voice18(g, text) {
-  g.script?.closeDialog?.(); const v = el('div', { class: 'voice18', text }), slot = n++ % 4; v.style.top = `${26 + slot * 7}%`; document.getElementById('fx').append(v); g.audio?.sfx?.('c18_voice'); setTimeout(() => v.remove(), 4200); return null;
+export function voice18(g, text, o = {}) {
+  g.script?.closeDialog?.(); if (o?.note) { document.querySelectorAll('.voice18.note').forEach((q) => q.remove()); const v = el('div', { class: 'voice18 note', text }); document.getElementById('fx').append(v); setTimeout(() => v.remove(), 5200); return null; } const v = el('div', { class: 'voice18', text }), slot = n++ % 4; v.style.top = `${26 + slot * 7}%`; document.getElementById('fx').append(v); g.audio?.sfx?.('c18_voice'); setTimeout(() => v.remove(), 4200); return null;
 }
