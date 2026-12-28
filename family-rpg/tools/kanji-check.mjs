@@ -841,6 +841,7 @@ export function gameFiles() {
     'public/js/client/c14c-view.js', 'public/js/client/render/c14c-npc-x.js', 'public/js/client/render/tiles-c14cx.js',
     // 第151回: 第5部 第1章 第2幕（物語の 係）
     // 第173回: 第6部 第1章 第1幕（c18a）
+    ...['maps/c18b-flags', 'maps/c18b-names', 'maps/c18b-rows', 'maps/c18b', 'data/c18b-objective', 'data/story-c18b'].map((f) => `public/js/shared/${f}.js`), // 第2幕（c18b）
     ...['maps/c18a-flags', 'maps/c18a-names', 'maps/c18a-rows', 'maps/c18a', 'maps/c18a-spots', 'maps/c18a-people', 'data/c18a-objective', 'data/story-c18a', 'data/story-c18a-kit', 'data/story-c18a-in', 'data/story-c18a-side', 'world/fuura-fly', 'world/wind18'].map((f) => `public/js/shared/${f}.js`),
     // 第159回: 第3章 第4幕（c17d）
     ...['maps/c17d-flags', 'maps/c17d-names', 'maps/c17d', 'data/c17d-objective', 'data/story-c17d', 'world/together'].map((f) => `public/js/shared/${f}.js`), 'public/js/client/ui/together.js', 'public/js/client/ui/title17.js',
