@@ -15,4 +15,4 @@ export const BP18 = [
 ];
 export const SP18 = { ...S, all: box(0, 0, 24, 18), ladderFoot: q(9, 5) };
 // 港の 桟橋（maps/sea.js。待つ 人は y = 44〜45）
-export const PIER18 = { hata: q(22, 45), haha: q(20, 45), isaki: q(21, 46), end: q(23, 48), path: q(23, 38), gate: q(23, 43), back: q(33, 46), nakama: [q(31, 45), q(32, 46), q(33, 45)] };
+export const PIER18 = { hata: q(22, 45), haha: q(20, 45), isaki: q(21, 46), end: q(23, 48), gate: q(24, 44), back: q(33, 46), nakama: [q(31, 45), q(32, 46), q(33, 45)] };
