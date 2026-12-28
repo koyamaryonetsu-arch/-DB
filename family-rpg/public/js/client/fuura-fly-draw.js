@@ -3,18 +3,19 @@ import { cl, mix, ease, rnd, mk, lin, rad, glow, hexA, TAU } from './render/tenn
 import { HUES } from '../shared/data/job-signs.js';
 import { secAt, thingAt } from '../shared/fuura-path.js';
 import { paletteAt, drawSky, drawSea, drawWall, drawPuffs, drawSwirl } from './render/fuura-fly-sky.js';
-import { drawBird, drawDown } from './render/fuura-fly-bird.js';
+import { drawBird, drawDown, drawWake, lightBird, camera } from './render/fuura-fly-bird.js';
+import { drawRiders, seats } from './render/fuura-fly-riders.js';
 import { drawThing, drawWind, drawStreaks } from './render/fuura-fly-things.js';
 
-const SEAT = [[0, 0.6], [-0.19, 0.2], [0.19, 0.2], [-0.19, -0.18], [0.19, -0.18], [0, -0.46], [-0.33, 0.02], [0.33, 0.02], [0, 0.02]], DOT = 0.029; // 背の 上の 席 [横, 前]・主人公の 1ドットは 何マスか
+const BW = [8.6, 7.2, 4.3, 4]; // 鳥の 紙: はば・高さ・鳥の まん中（マス）
 export const DRAW = {
   draw(now) {
     const s = this.st, c = this.x, C = this.C, p = s.p, r = this.r, t = this.srv(), S = secAt(s.F, p.D); if (!s.loaded || s.ph === 'load') { this.blk.style.opacity = 1; return; }
-    const P = paletteAt(S, p.D), hurt = s.pose.hurt || 0, u = 0.1, D = p.D; C.x += (p.x * (this.port ? 0.74 : 0.62) - C.x) * u; C.y += (p.y * 0.5 + (this.port ? 2.5 : 1.35) - C.y) * u; const jolt = hurt * C.U * 0.16 + (s.gust ? C.U * 0.03 : 0) + C.U * 0.012 * S.hum;
+    const P = paletteAt(S, p.D), hurt = s.pose.hurt || 0, u = 0.1, D = p.D; C.x += (p.x * (this.port ? 0.74 : 0.62) - C.x) * u; C.y += ((this.port ? p.y * 0.5 + 2.5 : p.y * 0.62 + 0.8) - C.y) * u; const jolt = hurt * C.U * 0.16 + (s.gust ? C.U * 0.03 : 0) + C.U * 0.012 * S.hum;
     c.setTransform(r, 0, 0, r, 0, 0); c.save(); c.translate(C.w / 2 + Math.sin(now / 23) * jolt, C.h / 2 + Math.cos(now / 29) * jolt); c.rotate(-s.pose.roll * 0.09); c.scale(1.04, 1.04); c.translate(-C.w / 2, -C.h / 2);
     const into = S.swirl ? 1 : S.wall ? ease((D - S.base - S.len * 0.84) / (S.len * 0.15)) : 0; if (into < 1) { drawSky(c, C, P, t); drawWall(c, C, P, D, S, t); if (S.sea) drawSea(c, C, P, D, S, t); } if (into > 0) drawSwirl(c, C, P, D, t, into); drawPuffs(c, C, P, D, 12, false); drawStreaks(c, C, P, D, t, 40, false, P.lit);
     const list = this.all().map((q) => [q, q.d - D]).filter(([q, z]) => z < 150 && z > -8 && (!(s.gone.get(q.id) >= 90) || (s.dead.get(q.id) || 0) > now)).sort((a, b) => b[1] - a[1]); let done = false;
-    const mid = () => { if (done) return; done = true; for (const q of [S, s.F.secs[S.k + 1]]) for (const w of q?.winds || []) if (w.d0 < D + 92 && w.d1 > D - 7) drawWind(c, C, P, w, D, t, s.wind); this.shots(c, C, now, t); this.bird(c, C, P, now); };
+    const mid = () => { if (done) return; done = true; for (const q of [S, s.F.secs[S.k + 1]]) for (const w of q?.winds || []) if (w.d0 < D + 92 && w.d1 > D - 7) drawWind(c, C, P, w, D, t, s.wind); if (into < 0.7 && S.sea) { const k = C.U * 1.05, high = cl((p.y + 3.2) / 6.4), Y = C.hy + (C.h - C.hy) * (0.8 - 0.1 * high) + C.y * 4; drawWake(c, P, C.hx + (p.x - C.x) * C.U * 0.9, Y, k * (0.85 + 0.2 * high), D, t, (1 - into / 0.7) * (1 - 0.4 * high), Math.sin(s.pose.ph) * s.pose.power, s.pose.roll); } this.shots(c, C, now, t); this.bird(c, C, P, now); };
     for (const [q, z] of list) { if (z < 0) mid(); drawThing(c, C, P, q, D, t); } mid(); drawPuffs(c, C, P, D, 12, true); drawStreaks(c, C, P, D, t, 40, true, P.lit); this.sparks(c, C, now, t); c.restore();
     // ふちの 暗さ・息が 少ない 時の 赤み
     const m = Math.max(C.w, C.h), low = cl((0.36 - s.bv) / 0.36), edge = (a, col) => { c.fillStyle = rad(c, C.w / 2, C.h / 2, m * 0.72, [0, hexA(col, 0)], [0.6, hexA(col, 0)], [1, hexA(col, a)]); c.fillRect(0, 0, C.w, C.h); }; edge(0.4 + low * 0.3, '#060818'); if (low > 0 && s.ph === 'fly') edge(low * (0.3 + 0.12 * Math.sin(now / 300)), '#aa182c');
@@ -23,21 +24,15 @@ export const DRAW = {
   },
   // フウラと 背の 家族: 1まいの 絵に してから、空の 光を のせる
   bird(c, C, P, now) {
-    const s = this.st, p = s.p, o = s.pose, U = C.U, r = this.r, W = Math.ceil(U * 7.8 * r), H = Math.ceil(U * 6.4 * r), X = C.hx + (p.x - C.x) * U, Y = C.hy - (p.y - C.y) * U + o.dive * o.dive * C.h * 0.55; if (!this.bc || this.bc.width !== W || this.bc.height !== H) { this.bc = mk(W, H); this.bx = this.bc.getContext('2d'); }
-    const x = this.bx; x.setTransform(1, 0, 0, 1, 0, 0); x.globalCompositeOperation = 'source-over'; x.clearRect(0, 0, W, H); x.setTransform(r, 0, 0, r, 0, 0); drawBird(x, { x: U * 3.9, y: U * 3, U, t: now, ph: o.ph, power: o.power, roll: o.roll, pitch: o.pitch, ruf: o.ruf, hurt: o.hurt || 0, dive: o.dive || 0, riders: (a, b, pj) => this.riders(a, b, pj, now) });
-    x.setTransform(1, 0, 0, 1, 0, 0); x.globalCompositeOperation = 'source-atop'; const g = P.gx < 0 ? [0, W] : [W, 0]; x.fillStyle = lin(x, g[0], H * 0.3, g[1], H * 0.6, [0, hexA(P.glow, 0.34 * P.ga)], [0.34, hexA(P.glow, 0.08 * P.ga)], [0.55, `rgba(16,20,56,${P.dim * 0.62})`], [1, `rgba(12,14,44,${P.dim * 1.15})`]); x.fillRect(0, 0, W, H); if (o.hurt > 0.05) { x.fillStyle = `rgba(255,240,240,${o.hurt * 0.25})`; x.fillRect(0, 0, W, H); }
-    if (s.wind) glow(c, X, Y, U * 2.6, '#bff2ff', 0.16); c.drawImage(this.bc, X - U * 3.9, Y - U * 3, U * 7.8, U * 6.4);
+    const s = this.st, p = s.p, o = s.pose, U = C.U, r = this.r, [w, h, cx, cy] = BW, W = Math.ceil(U * w * r), H = Math.ceil(U * h * r), X = C.hx + (p.x - C.x) * U, Y = C.hy - (p.y - C.y) * U + o.dive * o.dive * C.h * (s.ph === 'fall' ? 0.55 : 0.1); if (!this.bc || this.bc.width !== W || this.bc.height !== H) { this.bc = mk(W, H); this.bx = this.bc.getContext('2d'); }
+    const x = this.bx, fine = [2, 1, 1, 0][this.q], l = this.crew(); x.setTransform(1, 0, 0, 1, 0, 0); x.globalCompositeOperation = 'source-over'; x.clearRect(0, 0, W, H); x.setTransform(r, 0, 0, r, 0, 0);
+    const riders = (a, b, pj, yaw) => drawRiders(a, b, pj, l.map((q) => { const k = q.sw ? (now - q.sw) / 460 : 9, hit = k < 1; return { id: q.i, f: this.men.frame(q, 'up', hit ? 'swing' : 'idle', hit ? (k < 0.16 ? 1 : k < 0.3 ? 2 : k < 0.5 ? 3 : 4) : 0) }; }), { t: now, roll: o.roll, ruf: o.ruf, yaw });
+    drawBird(x, { x: U * cx, y: U * cy, U, t: now, ph: o.ph, power: o.power, roll: o.roll, pitch: o.pitch, ruf: o.ruf, hurt: o.hurt || 0, dive: o.dive || 0, yaw: o.yaw, sun: cl(P.ga * 1.4, 0.15, 1), fine, riders }); lightBird(this.bc, x, U * cx * r, U * cy * r, U * r, P, fine); if (o.hurt > 0.05) { x.setTransform(1, 0, 0, 1, 0, 0); x.globalCompositeOperation = 'source-atop'; x.fillStyle = `rgba(255,240,240,${o.hurt * 0.25})`; x.fillRect(0, 0, W, H); }
+    if (s.wind) glow(c, X, Y, U * 2.6, '#bff2ff', 0.16); c.drawImage(this.bc, X - U * cx, Y - U * cy, U * w, U * h);
   },
-  riders(c, U, pj, now) {
-    const s = this.st, l = [...s.ps.values()].filter((o) => o.on && o.look), rein = l.find((o) => o.i === s.rein), list = [rein, ...l.filter((o) => o !== rein)].map((o, k) => o && [o, ...(SEAT[k] || SEAT[8]), k]).filter(Boolean).sort((a, b) => b[2] - a[2]), d = U * DOT;
-    for (const [o, x, z, k] of list) {
-      const [X, Y] = pj([x, 0.34, z]), a = o.sw ? (now - o.sw) / 460 : 9, hit = a < 1, f = this.men.frame(o, 'up', hit ? 'swing' : 'idle', hit ? (a < 0.16 ? 1 : a < 0.3 ? 2 : a < 0.5 ? 3 : 4) : 0), bob = Math.sin(now / 260 + o.i * 2) * 0.2, oval = (y, w, h, col) => { c.fillStyle = col; c.beginPath(); c.ellipse(X, Y + d * y, d * w, d * h, 0, 0, TAU); c.fill(); };
-      oval(1.4, 7.6, 3.6, 'rgba(50,60,90,.36)'); oval(0.5, 6.6, 3, '#3b2a34'); oval(0.4, 6.1, 2.6, k ? '#9a3f58' : '#b8862e'); if (!f?.cv) continue; const h = f.ay - 5.6; // 腰から 下は くらに かくれる
-      c.save(); c.translate(X, Y + bob * d); c.rotate(-s.pose.roll * 0.22); c.drawImage(f.cv, 0, 0, f.cv.width, (f.cv.height * h) / f.h, -f.ax * d, (1 - h) * d, f.w * d, h * d); c.restore();
-      if (!k) { const [hx, hy] = pj([s.pose.roll * 0.1, 0.32, 1.02]); for (const [w, col] of [[1.3, '#2e1c1c'], [0.7, '#a8643a']]) { c.strokeStyle = col; c.lineWidth = Math.max(0.8, d * w); for (const q of [-1, 1]) { c.beginPath(); c.moveTo(X + q * d * 5, Y - d * 4.6); c.quadraticCurveTo(X + q * d * 7.4, Y - d * 9, hx + q * U * 0.17, hy); c.stroke(); } } }
-    }
-  },
-  seatXY(i) { const s = this.st, C = this.C, l = [...s.ps.values()].filter((o) => o.on && o.look && o.i !== s.rein), k = l.findIndex((o) => o.i === i), [x, z] = SEAT[k + 1] || SEAT[0]; return [C.hx + (s.p.x - C.x + x) * C.U, C.hy - (s.p.y - C.y) * C.U - (0.62 + z * 0.67) * C.U]; },
+  // 背に いる 人（はじめが 手綱）と、その 席の 画面の 所
+  crew() { const s = this.st, l = [...s.ps.values()].filter((o) => o.on && o.look), rein = l.find((o) => o.i === s.rein); return (rein ? [rein, ...l.filter((o) => o !== rein)] : l).slice(0, 5); },
+  seatXY(i) { const s = this.st, C = this.C, l = this.crew(), k = Math.max(0, l.findIndex((o) => o.i === i)), q = seats(l.length)[k] || [0, 0.4, 0], [x, y] = camera(C.U, s.pose.roll, s.pose.pitch * 0.16)([q[0], q[1] + 0.25, q[2]]); return [C.hx + (s.p.x - C.x) * C.U + x, C.hy - (s.p.y - C.y) * C.U + y]; },
   // 打った 光: 色は 職業の しるし
   shots(c, C, now, t) {
     const s = this.st; c.save(); c.globalCompositeOperation = 'lighter'; c.lineCap = 'round';

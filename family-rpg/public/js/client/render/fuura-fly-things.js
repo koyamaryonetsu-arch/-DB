@@ -80,7 +80,8 @@ function hazy(k, lv, col, dim) {
 // 1つ。C … カメラ・q … 物・D … 進み
 export function drawThing(c, C, P, q, D, t) {
   const p = thingAt(q, D, t), d = C.near + p.z; if (d < 1.4 || !cache.has(q.k)) return null; const s = C.f / d, X = C.hx + (p.x - C.x) * s, Y = C.hy - (p.y - C.y) * s, T = cache.get(q.k); if (X < -s * 5 || X > C.w + s * 5 || Y < -s * 5 || Y > C.h + s * 5) return null;
-  const flip = (q.h || 0) > 0.5 && !q.a ? -1 : 1; c.save(); c.globalAlpha = cl((150 - p.z) / 35) * cl((d - 1.4) / 2.6); c.translate(X, Y); c.rotate(-p.a + Math.sin(t / 500 + (q.h || 0) * 30) * 0.06); c.scale(flip, 1); c.drawImage(hazy(q.k, cl(Math.floor(p.z / 30), 0, 3), P.fog, P.dim), -T.a * s, -T.b * s, T.a * 2 * s, T.b * 2 * s); c.restore(); return { X, Y, s, z: p.z, r: Math.max(KINDS[q.k].r, 0.5) * s };
+  const flip = (q.h || 0) > 0.5 && !q.a ? -1 : 1; c.save(); c.globalAlpha = cl((150 - p.z) / 35) * (p.z < 0 ? cl(1 + p.z / 4) * 0.8 : 1); // 通りすぎた 物は すぐ うすく（フウラを かくさない）
+    c.translate(X, Y); c.rotate(-p.a + Math.sin(t / 500 + (q.h || 0) * 30) * 0.06); c.scale(flip, 1); c.drawImage(hazy(q.k, cl(Math.floor(p.z / 30), 0, 3), P.fog, P.dim), -T.a * s, -T.b * s, T.a * 2 * s, T.b * 2 * s); c.restore(); return { X, Y, s, z: p.z, r: Math.max(KINDS[q.k].r, 0.5) * s };
 }
 // 風の 筋: 光の 糸が 流れる 管
 export function drawWind(c, C, P, w, D, t, on) {

@@ -10,7 +10,7 @@ import { flightOf, secAt, easeOf, touches, inWind, fly, autoFly, cl } from '../f
 import { equipLook } from './world.js';
 import { worn } from '../worn.js';
 
-export const LOAD_MS = 9000, FALL_MS = 3000, OUT_MS = 2200, GONE_MS = 1800, SNAP = 100, SEATS = 5;
+export const LOAD_MS = 14000, FALL_MS = 3000, OUT_MS = 2200, GONE_MS = 1800, SNAP = 100, SEATS = 5;
 const r2 = (v) => Math.round(v * 100) / 100, num = (v, a, b) => { const n = Number(v); return Number.isFinite(n) ? cl(n, a, b) : a; };
 const canSee = (s) => !!(s?.inWorld && !s.away && s.conn?.fly === 1);
 

@@ -3,7 +3,7 @@
 //   ・流れて くる 物は、表と 道のり D だけで きまる。どの 画面でも 同じ 所に ある
 //   かく 所: fuura-fly-draw.js（コマの 組み立て）・render/fuura-fly-sky.js（空・海・かべ）・-bird.js（フウラ）・-things.js（流れる 物・風の 筋）・fuura-fly-hud.js（息・説明・さわる 所）・fuura-fly-snd.js（音）
 import { V0, SAFE_MS, SHOT_MS, SHOT_V } from '../shared/data/fuura-fly.js';
-import { cl, flightOf, secAt, easeOf, touches, thingAt, fly, autoFly, KINDS } from '../shared/fuura-path.js';
+import { cl, flightOf, secAt, easeOf, touches, thingAt, fly, autoFly, windAt, KINDS } from '../shared/fuura-path.js';
 import { jobSign } from '../shared/data/job-signs.js';
 import { warmSky } from './render/fuura-fly-sky.js';
 import { warmBird } from './render/fuura-fly-bird.js';
@@ -12,13 +12,15 @@ import { TennisMen } from './render/tennis-men.js';
 import { FlyHud } from './fuura-fly-hud.js';
 import { DRAW } from './fuura-fly-draw.js';
 import { SND } from './fuura-fly-snd.js';
+import { pic18On } from './ui/pic18.js';
 
 const SEND_MS = 85, REST_MS = 6000; // 送る 間・これだけ さわらないと、フウラが 自分で 飛ぶ
 const bird = ([D, x, y, vx, vy, v]) => ({ D, x, y, vx, vy, v, wind: false });
 export class FuuraFly {
   constructor(game) { this.game = game; this.st = null; this.el = null; }
   frame(dt) { // 毎コマ（game.js の frame から）。true … この 画面を 出して いる
-    if (!this.st) { if (this.el) this.close(); return false; } if (!this.el) this.open();
+    if (!this.st) { if (this.el) this.close(); if (!this.ready && pic18On() === 'wall') this.ready = warmBird(3); return false; } // 前の 場面で かべの 絵を 見て いる 間に、フウラの 部品を 少しずつ 作る
+    if (!this.el) this.open();
     const now = performance.now(), d = Math.min(500, now - (this.prevAt || now - dt)); this.prevAt = now; this.tick(d, now); if (!this.st) { this.close(); return false; }
     this.pace(now); this.draw(now); this.hud.update(this, now); if (this.st.ph === 'load') this.game.field.heroes.tick(); return true;
   }
@@ -63,7 +65,7 @@ export class FuuraFly {
   begin(m, now) {
     const old = this.st, same = old && old.run === m.run, again = same && old.no === m.no; if (this.off === undefined || !same) { this.off = this.want = m.n - now; this.pings = 0; this.rtts = []; }
     const s = this.st = { ...m, F: flightOf(m.fly), ps: same ? old.ps : new Map(), evs: same ? old.evs : [], sentAt: 0, pingAt: 0, gone: new Map(m.gone), p: again && m.rein === m.me && old.rein === m.me ? old.p : bird(m.p), bt: m.b, loaded: same && old.loaded, aim: same ? old.aim : { x: 0, y: 0.6 }, tipAt: same ? old.tipAt : 0, touchAt: now };
-    Object.assign(s, again ? { dead: old.dead, bv: old.bv, fx: old.fx, shots: old.shots, startAt: old.startAt, pose: old.pose, hits: old.hits } : { dead: new Map(), bv: m.b, fx: [], shots: [], startAt: now, pose: { ph: 0, power: 0.7, roll: 0, pitch: 0, ruf: 0 }, hits: new Set() });
+    Object.assign(s, again ? { dead: old.dead, bv: old.bv, fx: old.fx, shots: old.shots, startAt: old.startAt, pose: old.pose, hits: old.hits } : { dead: new Map(), bv: m.b, fx: [], shots: [], startAt: now, pose: { ph: 0, power: 0.7, roll: 0, pitch: 0, ruf: 0, yaw: 0 }, hits: new Set() });
     s.net = { t: m.n, p: bird(m.p) }; for (const w of [...m.who, ...m.autos.map((a) => ({ ...a, on: 1, auto: 1 }))]) s.ps.set(w.i, Object.assign(s.ps.get(w.i) || {}, w, { form: jobSign(w.job) })); for (const [i, o] of s.ps) if (o.auto && !m.autos.some((a) => a.i === i)) s.ps.delete(i); s.my = s.ps.get(m.me); if (!same) this.hud?.off();
   }
   event(e, now) {
@@ -87,7 +89,7 @@ export class FuuraFly {
   // ───── 1コマの 計算 ─────
   tick(dt, now) {
     const s = this.st, h = dt / 1000; this.off += cl(this.want - this.off, -dt * 0.05, dt * 0.05); const t = this.srv();
-    if (!s.loaded && warmSky() && warmBird() && warmThings() && this.men.warm([...s.ps.values()])) { s.loaded = true; this.ev(['L']); } if (now - this.heard > 20000) { this.st = null; return; } // つながらない まま: 物語の 画面へ もどる
+    if (!s.loaded && warmBird(70) && warmSky() && warmThings() && this.men.warm([...s.ps.values()])) { s.loaded = true; this.ev(['L']); } if (now - this.heard > 20000) { this.st = null; return; } // つながらない まま: 物語の 画面へ もどる
     const i = this.read(), P = this.press; this.press = []; const p = s.p;
     if (s.ph === 'fly' && s.loaded) {
       if (this.mine) this.steer(i, P, dt, now, t);
@@ -117,10 +119,12 @@ export class FuuraFly {
   // 手綱を わたせる 時か・わたす
   get swap() { const s = this.st, S = secAt(s.F, s.p.D); return this.mine && [...s.ps.values()].some((o) => o.on && !o.auto && o.i !== s.me) && (s.ph === 'fall' || (s.ph === 'fly' && S.k < s.F.secs.length - 1 && s.p.D > S.end - S.calm)); }
   pass(to) { const s = this.st; if (!this.swap) return; const l = [...s.ps.values()].filter((o) => o.on && !o.auto && o.i !== s.me), q = to ?? (l.find((o) => o.i > s.me) || l[0])?.i; if (q !== undefined) { this.ev(['R', q]); this.send(true); } }
+  // 首の むき: つぎの 風の 筋の 方（まだ 乗って いない 時ほど 大きく 向く。3秒 先から）。筋が ない 時は 行く 方
+  look(S) { const s = this.st, p = s.p, F = s.F; for (const q of [S, F.secs[S.k + 1]]) for (const w of q?.winds || []) if (w.d1 > p.D + 8 && w.d0 < p.D + 70) { const m = windAt(w, Math.max(w.d0 + 0.1, Math.min(w.d1 - 0.1, p.D + 15))), dx = m[0] - p.x; return cl(dx * 0.5 + Math.sign(dx) * Math.min(0.35, Math.abs(dx) * 0.4), -1.15, 1.15); } return s.pose.roll * 0.7; }
   // はばたき・かたむき
   pose(h, now) {
     const s = this.st, o = s.pose, p = s.p, S = secAt(s.F, p.D), k = 1 - Math.exp(-h * 5), hurt = cl(1 - (now - (s.hurtAt || -9999)) / 900), up = cl(p.vy / 4.9, -1, 1), fall = s.ph === 'fall'; s.wind = this.mine ? !!p.wind : p.v > V0 * 1.12;
-    const pw = fall ? 0.2 : s.wind ? 0.22 : cl(0.62 + up * 0.42 + (p.v < V0 * 0.9 ? 0.3 : 0), 0.2, 1.05), gust = S.gusts.some(([a, b]) => p.D > a - 6 && p.D < b); o.power += (pw - o.power) * k * 0.6; o.ph += h * (s.wind ? 3 : 5.4 + 2.4 * cl(up) + hurt * 5); o.roll += (cl(p.vx / 6.4, -1, 1) * 0.52 + hurt * 0.3 * Math.sin(now / 45) - o.roll) * k; o.pitch += (up - o.pitch) * k; o.ruf += (cl(S.hum * 0.75 + (gust ? 0.6 : 0) + hurt) - o.ruf) * k; s.gust = gust; o.hurt = hurt; o.dive = fall ? cl((now - s.fallAt) / 900) : 0;
+    const pw = fall ? 0.2 : s.wind ? 0.22 : cl(0.62 + up * 0.42 + (p.v < V0 * 0.9 ? 0.3 : 0), 0.2, 1.05), gust = S.gusts.some(([a, b]) => p.D > a - 6 && p.D < b); o.power += (pw - o.power) * k * 0.6; o.ph += h * (s.wind ? 3 : 5.4 + 2.4 * cl(up) + hurt * 5); o.roll += (cl(p.vx / 6.4, -1, 1) * 0.52 + hurt * 0.3 * Math.sin(now / 45) - o.roll) * k; o.pitch += (up - o.pitch) * k; o.ruf += (cl(S.hum * 0.75 + (gust ? 0.6 : 0) + hurt) - o.ruf) * k; s.gust = gust; o.hurt = hurt; o.yaw += (this.look(S) - o.yaw) * (1 - Math.exp(-h * 3.4)); o.dive = fall ? cl((now - s.fallAt) / 900) : 0;
   }
 }
 Object.assign(FuuraFly.prototype, DRAW, SND);
