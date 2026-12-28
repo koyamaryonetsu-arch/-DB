@@ -126,35 +126,42 @@ export function c18Mark(c) {
 }
 
 // ───────────── 人の まどの しるし（サーバーの ようすが かわった 時だけ）─────────────
-const CSS = `.b-mem.c18-p1::after, .b-mem.c18-p2::after, .b-mem.c18-risk::after { position: absolute; right: 46px; top: -5px; padding: 0 6px; border-radius: 8px; font-size: 11px; font-weight: 700; line-height: 17px; color: #fff; z-index: 3; pointer-events: none; }
-.b-mem.c18-p1::after { content: '近い'; background: #34607c; }
+// 札は まどの いちばん 下の 段（.sts。状態の 印の 行の 先頭）に ならべる: HP・MP・名前・職業・Lv・矢印・ゲージの どれにも かさならない
+//   c18-row … この 戦いの 間は、札が ない 人の まども 段を あけて おく（札が 出入り しても、まどの 高さ・絵・命令が 動かない）
+//   c18-in（口の中）… 上に はみ出す 地割れの 札（battle-earth.js）の 代わりに、おなじ 段に 出す
+const CSS = `.b-status .b-mem.c18-row .sts { display: block; min-height: 18px; }
+.b-mem.c18-tag .sts::before { display: inline-block; margin-right: 5px; padding: 0 6px; border-radius: 7px; font-size: 11px; font-weight: 700; line-height: 16px; color: #fff; white-space: nowrap; }
+.b-mem.c18-row.n1-trap::after { display: none; }
+.b-mem.c18-p1 .sts::before { content: '近い'; background: #34607c; }
 .b-mem.c18-p2 { box-shadow: 0 0 0 2px #e0a048 inset; }
-.b-mem.c18-p2::after { content: '口の前'; background: #96560c; }
+.b-mem.c18-p2 .sts::before { content: '口の前'; background: #96560c; }
+.b-mem.c18-in .sts::before { content: '口の中'; background: #3a2230; outline: 1px solid #d8a060; }
 .b-mem.c18-risk { box-shadow: 0 0 0 2px #e8604c inset, 0 0 10px rgba(232, 96, 76, 0.55); }
-.b-mem.c18-risk::after { content: '飲まれる！'; background: #a82c1c; }
-.b-mem.c18-load::after, .b-mem.c18-fall::after, .b-mem.c18-last::after { position: absolute; right: 46px; top: -5px; padding: 0 6px; border-radius: 8px; font-size: 11px; font-weight: 700; line-height: 17px; color: #fff; z-index: 3; pointer-events: none; }
-.b-mem.c18-load::after { content: '荷'; background: #6c5030; }
+.b-mem.c18-risk .sts::before { content: '飲まれる！'; background: #a82c1c; }
+.b-mem.c18-load .sts::before { content: '荷'; background: #6c5030; }
 .b-mem.c18-fall { box-shadow: 0 0 0 2px #e8604c inset, 0 0 10px rgba(232, 96, 76, 0.55); }
-.b-mem.c18-fall::after { content: '荷が落ちる！'; background: #a82c1c; }
-.b-mem.c18-last::after { content: '最後：' attr(data-c18v); background: #44406c; }
-@media (orientation: landscape) and (max-height: 500px) { ${['p1', 'p2', 'risk', 'load', 'fall', 'last'].map((k) => `.b-mem.c18-${k}::after`).join(', ')} { right: auto; left: 62px; } }`;
+.b-mem.c18-fall .sts::before { content: '荷が落ちる！'; background: #a82c1c; }
+.b-mem.c18-last .sts::before { content: '最後：' attr(data-c18v); background: #44406c; }
+@media (orientation: landscape) and (max-height: 500px) { .b-status .b-mem.c18-row .sts { min-height: 14px; } .b-mem.c18-tag .sts::before { line-height: 13px; } }`;
 let css = false;
 const LAMPS = {
-  nomi: [(c) => `${JSON.stringify(c.pos18)}|${c.air18}|${(c.risk18 || []).join()}`, (c, k) => { const p = posOf(c, k), r = risk18(c, k); return { 'c18-risk': r, 'c18-p2': !r && p === 2, 'c18-p1': !r && p === 1 }; }],
+  nomi: [(c) => `${JSON.stringify(c.pos18)}|${c.air18}|${(c.risk18 || []).join()}`, (c, k) => { const p = posOf(c, k), r = risk18(c, k); return { 'c18-risk': r, 'c18-in': !r && p === 3, 'c18-p2': !r && p === 2, 'c18-p1': !r && p === 1 }; }],
   tsuna: [(c) => `${JSON.stringify(c.load18)}|${c.blade18}`, (c, k) => { const n = !!c.load18?.[k]; return { 'c18-fall': n && !!c.blade18, 'c18-load': n && !c.blade18 }; }],
-  koe: [(c) => `${c.call18}|${c.last18?.id}|${c.last18?.v}`, (c, k, box) => { const l = c.last18, n = !!c.call18 && !!l && String(l.id) === String(k); if (n) box?.setAttribute?.('data-c18v', VOICE[l.v]?.name || ''); return { 'c18-last': n }; }],
+  koe: [(c) => `${c.call18}|${c.last18?.id}|${c.last18?.v}`, (c, k, sts) => { const l = c.last18, n = !!c.call18 && !!l && String(l.id) === String(k); if (n) sts?.setAttribute?.('data-c18v', VOICE[l.v]?.name || ''); return { 'c18-last': n }; }],
 };
-const MARKS = ['c18-risk', 'c18-p2', 'c18-p1', 'c18-fall', 'c18-load', 'c18-last'];
+const MARKS = ['c18-risk', 'c18-in', 'c18-p2', 'c18-p1', 'c18-fall', 'c18-load', 'c18-last'];
 function boxes(scene, c) {
   const L = LAMPS[c.c18Kind];
   if (!L) return;
   const on = c.alive && !c.down18, key = on ? L[0](c) : '';
-  if ((scene.c18Boxes ?? '') === key && scene.c18BoxN === scene.statusBoxes?.size || typeof document === 'undefined') return;
-  scene.c18Boxes = key; scene.c18BoxN = scene.statusBoxes?.size;
+  const first = scene.statusBoxes?.values?.().next().value?.box; // まどを 作り直した 時（人の 出入り）も つけ直す
+  if ((scene.c18Boxes ?? '') === key && scene.c18BoxN === scene.statusBoxes?.size && scene.c18Box0 === first || typeof document === 'undefined') return;
+  scene.c18Boxes = key; scene.c18BoxN = scene.statusBoxes?.size; scene.c18Box0 = first;
   if (!css) { css = true; const s = document.createElement('style'); s.textContent = CSS; document.head.append(s); }
   for (const [k, s] of scene.statusBoxes || []) {
-    const now = on ? L[1](c, k, s.box) : {};
-    for (const m of MARKS) s.box?.classList?.toggle(m, !!now[m]);
+    const now = on ? L[1](c, k, s.sts) : {};
+    now['c18-tag'] = Object.values(now).some(Boolean); now['c18-row'] = on;
+    for (const m of ['c18-row', 'c18-tag', ...MARKS]) s.box?.classList?.toggle(m, !!now[m]);
   }
 }
 
@@ -190,7 +197,7 @@ function floor(scene, x, c, cx, py, w, h, base) {
     x.beginPath(); x.ellipse(cx, Y0 - 4, rowR(p), D * ROW[p] + 9, 0, 0.06, Math.PI - 0.06); x.stroke();
   }
   x.setLineDash([]);
-  for (let p = 0; p < 3; p++) label(x, PLACE18[p], cx - R - 13, rowY(p) - 5, base * 0.95, RING[p]);
+  for (let p = 0; p < 3; p++) label(x, PLACE18[p], Math.max(21, cx - R - 13), rowY(p) - 5, base * 0.95, RING[p]);
   // 吸う 風: 手前から 口へ（吸い始めたら 太く・速く。ふだんは うすく）
   const n = c.air18 ? 14 : 5, len = c.air18 ? 1100 : 2600;
   for (let i = 0; i < n; i++) {
@@ -232,6 +239,24 @@ function floor(scene, x, c, cx, py, w, h, base) {
     label(x, '吐き出させる', cx, gy + 13, base, '#ffe9b8', 9);
   }
   x.restore();
+}
+
+// ───────────── 画面の 札（HTML）を よける ─────────────
+// 絵の 上の はし・下の はしに 出る 札の ぶんを のぞいた、字を 置ける 高さ（絵の 中の ドット）: top … ここより 下・bottom … ここより 上
+//   「星の子の光」の 帯（.c9a-hud。よこ・PCは 左上、たては 左下）・「選ぶまで、待っているよ」（.b-hold。よこは 右下、たては 左上。出たり 消えたり するので、一度 見えたら 同じ 高さの まま）
+const FREE = { top: 0, bottom: 144 };
+function free(scene) {
+  const t = scene.time ?? 0, cv = scene.canvas, had = scene.c18Free;
+  if (!cv?.getBoundingClientRect || !scene.stage) return FREE;
+  if (had && Math.abs(t - had.t) < 250) return had; // はかるのは 0.25秒に 1回
+  const v = cv.getBoundingClientRect(), k = v.height / 144, same = had && had.h === v.height, f = same ? { ...had, t } : { ...FREE, h: v.height, t };
+  for (const e of [scene.c9hud?.el, scene.holdEl]) {
+    const r = e?.getBoundingClientRect?.();
+    if (!(k > 0 && r?.height > 0) || r.right <= v.left || r.left >= v.right) continue; // 絵の 外（PCの 右はし など）
+    if (r.bottom < v.top + v.height / 2) f.top = Math.max(f.top, (r.bottom - v.top) / k);
+    else f.bottom = Math.min(f.bottom, (r.top - v.top) / k);
+  }
+  return (scene.c18Free = f);
 }
 
 // ───────────── 荷と びん（綱切り・声集め）─────────────
@@ -279,12 +304,13 @@ function cargo(scene, x, c, cx, py, w, h, base) {
 }
 function vials(scene, x, c, cx, py, w, h, base) {
   if (c.down18) return;
-  const t = scene.time ?? 0, up = portrait(), jars = c.jars18 || [], y = py + h - (up ? 25 : 16), S = up ? 44 : 40, gap = up ? 50 : 54, ring = !!c.rest18;
+  const t = scene.time ?? 0, up = portrait(), jars = c.jars18 || [], S = up ? 44 : 40, gap = up ? 50 : 54, ring = !!c.rest18;
+  const y = Math.min(py + h - (up ? 25 : 16), free(scene).bottom - S * 0.62 - 7.5); // 名前が、下の 札（星の子の光・選ぶまで…）に かくれない 所まで
   if (ring) fig(x, 'c18b_chord', 'm17wa', cx, y - 4 + Math.sin(t / 600) * 1.5, 62, base);
   for (let i = 0; i < 3; i++) {
     const v = ring ? ['atk', 'heal', 'def'][i] : jars[i], V = VOICE[v], next = !ring && i === jars.length && !!c.call18, soon = next && VOICE[c.last18?.v];
     const px = cx + (i - 1) * (ring ? gap * 1.35 : gap), q = y + (next ? Math.sin(t / 420) * 1.6 : 0);
-    if (ring && i === 1) { label(x, '響き合い', cx, y + S * 0.62 + 6, base, '#ffe9b8', 10); continue; }
+    if (ring && i === 1) { label(x, '響き合い', cx, y + S * 0.62, base, '#ffe9b8', 10); continue; }
     x.save(); x.globalAlpha = base * 0.3; x.fillStyle = '#081018'; x.beginPath(); x.ellipse(px, y + S * 0.46, S * 0.32, 3.4, 0, 0, 7); x.fill(); x.restore();
     if (next) { x.save(); x.globalAlpha = base; x.strokeStyle = '#ffe9a0'; x.lineWidth = 2; x.beginPath(); x.ellipse(px, y + S * 0.46, S * 0.46, 6, 0, 0, 7); x.stroke(); x.restore(); }
     fig(x, V ? `c18b_vial~${v}` : 'c18b_vial', V ? V.prop : 'm17vial', px, q, S, base * (V || next ? 1 : 0.7));
@@ -311,8 +337,8 @@ export function c18Draw(scene, x, m, c, px, py, w, h, base) {
   if (!k) return;
   const top = Math.max(18, py + 2);
   if (k.art) { x.save(); x.globalAlpha = base; for (const s of [-1, 1]) P(x, k.art, cx + s * w * 0.4, top + 8 + Math.sin(now * 2 + s) * 2, 28, { a: base, sx: s, ...(k.art === 'bigstar' ? { c: '#ffe04a', sx: 1 } : {}) }); x.restore(); }
-  const said = (scene.time ?? 0) - (scene.c18Said ?? -1e9); // たて画面: 大きな 知らせが 出て いる 間は、札を 重ねない
-  if (!(c.c18Kind === 'nomi' && portrait() && said < 1500)) scene.c14Tag = { m: x.getTransform?.(), x: cx + (SIDE[c.c18Kind] || 0), y: SIDE[c.c18Kind] ? py + 36 : c.c18Kind === 'nomi' ? Math.max(12, py + 4) : portrait() ? py + h * 0.84 : py + h + 4, text: k.text, base, col: k.col };
+  const said = (scene.time ?? 0) - (scene.c18Said ?? -1e9); // 船呑み: 大きな 知らせが 出て いる 間は、札を 重ねない
+  if (!(c.c18Kind === 'nomi' && said < 1500)) scene.c14Tag = { m: x.getTransform?.(), x: cx + (SIDE[c.c18Kind] || 0), y: SIDE[c.c18Kind] ? py + 36 : c.c18Kind === 'nomi' ? Math.max(12, py + 4, free(scene).top + 7) : portrait() ? py + h * 0.84 : py + h + 4, text: k.text, base, col: k.col };
   x.globalAlpha = base;
 }
 // コマンドの まどを 開いて いる 間に、えらべる 命令が かわったら、いちばん 上の まどを 開き直す（ようすが かわった 時に 1回だけ）
