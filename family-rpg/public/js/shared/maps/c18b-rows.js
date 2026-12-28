@@ -16,11 +16,11 @@ export const ROPE_POS18B = [
   { arrive: { x: 9, y: 35 }, south: { x: 9, y: 38 }, north: { x: 33, y: 1 }, back: { x: 33, y: 3 }, talk: { x: 9, y: 33 }, scale: { x: 12, y: 24 } },
   { arrive: { x: 34, y: 35 }, south: { x: 34, y: 38 }, north: { x: 17, y: 2 }, back: { x: 17, y: 4 }, talk: { x: 34, y: 33 }, scale: { x: 34, y: 25 }, boss: { x: 17, y: 12 }, bossStart: { x: 17, y: 16 }, bossTrig: { x: 9, y: 17, w: 4, h: 1 } }, // 中ボス 綱切り: 一番 大きな 船。北は 札の 家の 戸
 ];
-// 船: x・y（まん中）・rx・ry。pair・lv … つり合いの 組と、荷 0（空）・1（たる）・2（いかり）・3（石）の 時の 高さ（1〜6階）。lv が 数なら いつも その 高さ。gap … 南の 板の 所（腹の 絵を あける）。計算は shared/c18b-scales.js の heightAt18b と おなじ
+// 船: x・y（まん中）・rx・ry。pair・lv … つり合いの 組と、荷 0（空）・1（たる）・2（いかり）・3（石）の 時の 高さ（1〜6階）。lv が 数なら いつも その 高さ。計算は shared/c18b-scales.js の heightAt18b と おなじ
 export const SHIPS18B = [
-  [{ x: 22, y: 25, rx: 9.5, ry: 3.7, pair: 1, lv: [1, 2, 3, 4], gap: [21, 22] }, { x: 33, y: 14, rx: 6.6, ry: 3.7, pair: 1, lv: [3, 2, 1, 1], gap: [29, 30] }, { x: 11, y: 14, rx: 6.6, ry: 3.7, lv: 3, gap: [14, 15] }],
-  [{ x: 11, y: 25, rx: 8, ry: 3.7, pair: 2, lv: [1, 2, 3, 4], gap: [9, 10] }, { x: 32, y: 26, rx: 8, ry: 3.7, pair: 2, lv: [3, 2, 1, 1] }, { x: 11, y: 13, rx: 7, ry: 3.7, pair: 3, lv: [5, 4, 3, 2], gap: [8, 9] }, { x: 32, y: 13, rx: 8, ry: 3.7, pair: 3, lv: [1, 2, 3, 4], gap: [32, 33] }],
-  [{ x: 33, y: 26, rx: 8, ry: 3.7, pair: 4, lv: [1, 2, 3, 4], gap: [33, 34] }, { x: 11, y: 27, rx: 8, ry: 3.7, pair: 4, lv: [5, 4, 3, 2] }, { x: 36, y: 14, rx: 5.6, ry: 3.7, lv: 4, gap: [33, 34] }, { x: 17, y: 13.5, rx: 10.4, ry: 5.4, pair: 5, lv: [6, 5, 4, 3], gap: [10, 11] }],
+  [{ x: 22, y: 25, rx: 9.5, ry: 3.7, pair: 1, lv: [1, 2, 3, 4] }, { x: 33, y: 14, rx: 6.6, ry: 3.7, pair: 1, lv: [3, 2, 1, 1] }, { x: 11, y: 14, rx: 6.6, ry: 3.7, lv: 3 }],
+  [{ x: 11, y: 25, rx: 8, ry: 3.7, pair: 2, lv: [1, 2, 3, 4] }, { x: 32, y: 26, rx: 8, ry: 3.7, pair: 2, lv: [3, 2, 1, 1] }, { x: 11, y: 13, rx: 7, ry: 3.7, pair: 3, lv: [5, 4, 3, 2] }, { x: 32, y: 13, rx: 8, ry: 3.7, pair: 3, lv: [1, 2, 3, 4] }],
+  [{ x: 33, y: 26, rx: 8, ry: 3.7, pair: 4, lv: [1, 2, 3, 4] }, { x: 11, y: 27, rx: 8, ry: 3.7, pair: 4, lv: [5, 4, 3, 2] }, { x: 36, y: 14, rx: 5.6, ry: 3.7, lv: 4 }, { x: 17, y: 13.5, rx: 10.4, ry: 5.4, pair: 5, lv: [6, 5, 4, 3] }],
 ];
 // わたり板: いつも ある 物（flag なし）と、同じ 高さに なった 時だけ 渡る 物（flag … '@sc<組>:<荷>'）。c18b_rope … 中ボスの 後の、帰り道の 近道
 export const PLANKS18B = [
@@ -64,11 +64,18 @@ export const ROPE_ROWS18B = [0, 1, 2].map((n) => {
   for (const q of SCALES18B[n]) g[q.y][q.x] = 'L'; for (const [x, y] of [...DECO[n], ...MARK[n]]) g[y][x] = 'o'; const P = ROPE_POS18B[n]; for (const q of [P.south, P.north]) g[q.y][q.x] = 'l'; if (n === 2) { fill(g, 11, 0, 23, 1, 'C'); put(g, [[17, 2]], 'l'); } else for (const y of [0]) g[y][P.north.x] = 'C';
   return toRows(g);
 });
-const hull = (s, lv) => { const w = Math.round((s.rx * 2 + 1) * (0.86 + lv * 0.047) * 4) / 4, o = w / 2 - 0.5 - s.x; return { art: 'hull18', lv, x: s.x, y: s.y + s.ry + 0.55 + (1 + lv * 0.5) / 2, w, h: 1 + lv * 0.5, gap: s.gap && [s.gap[0] + o, s.gap[1] + 1 + o], id: `${s.x}.${s.y}.${lv}` }; }; // 上の 船ほど 大きい
+const hull = (n, s, lv) => { // 腹は 甲板の ふちの すぐ 下から（列ごとの 下はしに そわせる）。甲板は うごかない ので、荷が かわる 間も はなれない
+  const x0 = Math.ceil(s.x - s.rx), x1 = Math.floor(s.x + s.rx), low = []; for (let x = x0; x <= x1; x++) { let y = Math.ceil(s.y); while (Math.abs((x - s.x) / s.rx) ** 3 + Math.abs((y + 1 - s.y) / s.ry) ** 3 <= 1) y++; low.push(y + 1); }
+  const top = Math.min(...low) - 0.5, w = x1 - x0 + 3, h = Math.max(...low) - top + 1 + lv * 0.5; return { art: 'hull18', lv, x: (x0 + x1) / 2, y: top + h / 2 - 0.5, w, h, edge: low.map((y) => y - top), id: `${n}.${s.x}.${s.y}.${lv}` }; };
+const plank = (n, q0) => { // 甲板・岩だなに かかる 分は かかない
+  const q = { ...q0 }, up = q.h > q.w, on = (k) => { for (let i = 0; i < (up ? q.w : q.h); i++) if ('~r='.includes(ROPE_ROWS18B[n][up ? k : q.y + i][up ? q.x + i : k])) return true; return false; };
+  if (up) { while (!on(q.y)) { q.y++; q.h--; } while (!on(q.y + q.h - 1)) q.h--; } else { while (!on(q.x)) { q.x++; q.w--; } while (!on(q.x + q.w - 1)) q.w--; }
+  return { art: 'plank18', x: q.x + (q.w - 1) / 2, y: q.y + (q.h - 1) / 2, w: q.w, h: q.h, id: `${n}.${q.x}.${q.y}`, ...(q.flag ? { flag: q.flag } : {}) }; };
 // 甲板（地面の 高さ）と 船べり（台の 上 up）の 明るさ
 const tone = (n, s, lv) => { const X = Math.floor(s.x - s.rx) - 1, Y = Math.floor(s.y - s.ry) - 1, w = Math.ceil(s.rx * 2) + 4, h = Math.ceil(s.ry * 2) + 4, C = [[], []]; for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) { const c = ROPE_ROWS18B[n][Y + y]?.[X + x]; if (c && 'soLr'.includes(c)) C[c === 'r' ? 1 : 0].push([x, y]); } return C.map((cells, i) => ({ art: 'tone18', lv, cells, x: X + (w - 1) / 2, y: Y + (h - 1) / 2, w, h, id: `${n}.${s.x}.${lv}.${i}`, ...(i ? { up: 0.44 } : {}) })); };
 const each = (s, f) => (s.pair ? s.lv.flatMap((lv, n) => [f(lv)].flat().map((q) => ({ ...q, flag: `@sc${s.pair}:${n}` }))) : [f(s.lv)].flat());
-export const ROPE_PRINTS18B = SHIPS18B.map((l, n) => { const m = ROPE_ROWS18B[n], w = m[0].length, h = m.length; return [{ art: 'valley18', n, mask: m, x: (w - 1) / 2, y: (h - 1) / 2, w, h, id: `v${n}` }, ...l.flatMap((s) => each(s, (lv) => [hull(s, lv), ...(lv === 3 ? [] : tone(n, s, lv))]))]; });
+const PAD18 = 14; // 谷の 絵は、地図の 外まで つづける（切れ目を 見せない）
+export const ROPE_PRINTS18B = SHIPS18B.map((l, n) => { const m = ROPE_ROWS18B[n], w = m[0].length, h = m.length; const side = '~'.repeat(PAD18), row = '~'.repeat(w + PAD18 * 2), gap = Array(PAD18).fill(row); return [{ art: 'valley18', n, pad: PAD18, mask: [...gap, ...m.map((r) => side + r + side), ...gap], x: (w - 1) / 2, y: (h - 1) / 2, w: w + PAD18 * 2, h: h + PAD18 * 2, id: `v${n}` }, ...l.flatMap((s) => each(s, (lv) => [hull(n, s, lv), ...(lv === 3 ? [] : tone(n, s, lv))])), ...PLANKS18B[n].map((q) => plank(n, q))]; });
 export const ROPE_SCENERY18B = SHIPS18B.map((l, n) => [
   ...l.flatMap((s, i) => [...each(s, (lv) => at(`fmark${lv}`, ...MARK[n][i]))]), // 高さの 旗（船を つる 綱は render/c18b-valley.js）
   ...SCALES18B[n].flatMap((q) => [0, 1, 2, 3].map((k) => at(`fbask${k}`, q.x, q.y, { flag: `@sc${q.pair}:${k}` }))), ...DECO[n].map(([x, y, k]) => at(k, x, y)), ...scene(ROPE_ITEMS18B[n].filter((q) => q.k)),
