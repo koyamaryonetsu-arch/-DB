@@ -113,6 +113,17 @@ test('文字を 打つ 窓の Escape: その 窓だけ 閉じ、打ちかけは 
   assert.equal(esc(), false, '後ろの 窓へ とどかない'); await null; assert.equal(field(), null); assert.ok(t.v.tell && t.v.w); assert.equal(t.root().querySelector('.my-line').textContent, 'みぎは');
   t.key('b'); t.wait(); t.key('y'); assert.equal(t.root().querySelector('.my-line').textContent, 'みぎは'); assert.ok(!t.sent.some((m) => m.t === 'chat'));
 });
+test('文字を 全部 消して 閉じる（Escape・決定）: 空の まま。前の 文は もどらない・送らない', async () => {
+  for (const how of ['Escape', 'Enter']) {
+    const t = begin(); t.card(LOOK); t.wait(); t.key('y'); t.wait(); t.press('右'); const line = () => t.root().querySelector('.my-line'), field = () => document.getElementById('ui').querySelector('.textin'); assert.equal(line().textContent, '右');
+    line().click(); assert.ok(field()); field().value = ''; for (const [k, f] of field().fs) if (k === 'keydown') f({ key: how, stopPropagation() {} }); await null; await null; assert.equal(field(), null, how); assert.ok(t.v.tell, how);
+    assert.match(line().textContent, /文字で打てる/, how); assert.ok(t.root().querySelector('.go').disabled, '空は 送れない'); t.key('b'); t.wait(); t.key('y'); assert.match(line().textContent, /文字で打てる/, `${how}: 開き直しても 空`); assert.ok(!t.sent.some((m) => m.t === 'chat'));
+  }
+});
+test('レバー: コントローラーで 動かしても、選んで いる 印が 残る', () => {
+  const t = begin(); t.card({ id: 'dev:x', title: '取っ手', lines: [], ui: make('lever', 1, 2).ui }); t.wait(3000); const b = t.root().querySelectorAll('button').find((x) => x.getAttribute('aria-label') === '1番のレバー'); t.v.w.nav.focusEl(b); assert.ok(b.classList.contains('pad-focus'));
+  for (const up of [true, false, true]) { b.click(); assert.equal(b.classList.contains('up'), up); assert.ok(b.classList.contains('pad-focus'), '印が 残る'); }
+});
 test('左手用・片手は 左右の 印が つく。言葉は「戻る」に そろえる', () => {
   globalThis.localStorage = { getItem: (k) => (k === 'kizuna_hand' ? 'oneL' : null), setItem() {} };
   try { const t = begin(), w = t.card(LOOK); assert.ok(w.root.classList.contains('lh') && w.root.classList.contains('one')); globalThis.innerWidth = 900; t.v.hand(); assert.ok(!w.root.classList.contains('lh'), '横持ちは 今までの 並び'); } finally { delete globalThis.localStorage; globalThis.innerWidth = 390; }
