@@ -8,6 +8,7 @@ import { useLand } from '../shared/land-names.js'; // 第150回: 家族が つ�
 import { closeNameLand } from './ui/name-land.js';
 import { onTogether, closeTogether } from './ui/together.js'; // 第159回
 import { clearTitle17 } from './ui/title17.js';
+import { clear18 } from './ui/pic18.js'; // 第6部: 画面 いっぱいの 絵
 import { setDishes } from './dish-field.js';
 import { updateTreasureAsk } from './ui/treasure.js';
 import { stuckNow, turnLost, recallTurns } from './battle-ready.js';
@@ -1063,6 +1064,7 @@ export class Game {
     if (this.field) this.field.stageView = null;
     if (this.ackRun) (this.ackRun.fights ||= []).push(m.snap?.id); // もう 見た 戦い（1つの 返事の あとに 戦いが 2つ 続く ことも ある）
     this.script.skipForBattle();
+    clear18(); // 進めて いる 人・もう 読み終えた 人も（絵が 戦いの 上に かぶさらない）
     this.closeFieldUI();
     if (this.battle) {
       this.battle.destroy();
