@@ -20,7 +20,7 @@ import { FD_MAPS_NIGHT, FD_NIGHT_PRIZES, FD_TITLES } from '../data/fd-night.js';
 import { VEHICLES } from '../data/vehicles.js';
 import { FD_MAPS_STORM, FD_STORM_RIDE } from '../data/fd-storm.js';
 import { MAPS, isBlocked } from '../maps/index.js';
-import { FD_OUT, FD_IN, HALL_ROOM } from '../maps/family-dungeon.js';
+import { FD_OUT, FD_IN, HALL_ROOM, LOBBY_ROOM, oldDoor } from '../maps/family-dungeon.js';
 import { noRuraText, escapeMapOk } from '../data/warp-kinds.js';
 import { warpOwner } from './travel.js';
 import { partyOf, PARTY_MAX } from './party.js';
@@ -272,6 +272,7 @@ async function pick(run, title, rows, last = 'やめる') {
 }
 // 広間の 扉（i … FD_LIST の 番号）: 前で 押すと ★を 選ぶ。1人の 時・まだの 時は、どう すれば よいかを 短く
 FD_HOOKS.door = async (run, i) => {
+  const old = oldDoor(run.init.conn, run.init.x - LOBBY_ROOM.x); if (old >= 0) i = old; // 前の 画面の 人
   const w = run.world, s = run.init, note = (t) => run.runSteps([['say', null, t]]); let d = FD_LIST[i]; const two = twinOf(d), door = d?.door || d?.name;
   if (inPrep(w, s)) return undefined; // 職業と 装備を 選んで いる 所
   if (!d?.ready || !FD_GAMES[d.id]) return note('？？？\n（新しい遊びを、準備している所。お楽しみに！）');

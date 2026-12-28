@@ -3,7 +3,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { FD_LIST, FD_LOBBY, fdOf, isFdRunMap, clearedOf, bestOf, markClear } from '../public/js/shared/data/family-dungeon.js';
-import { MAPS } from '../public/js/shared/maps/index.js';
+import { MAPS, isBlocked } from '../public/js/shared/maps/index.js';
 import { startFdRun, joinFdRun, leaveFd, fdRunOf } from '../public/js/shared/world/family-dungeon.js';
 import { FD_IN } from '../public/js/shared/maps/family-dungeon.js';
 import { realData } from '../public/js/shared/world/level-cap.js';
@@ -116,8 +116,11 @@ test('決まり: 記録の 場所 4・5・★5つ・番人は 5体とも 絵と 
   assert.deepEqual([fdOf('escape').no, fdOf('case').no], [4, 5]); assert.equal(fdOf('escape').lv.length, 5); assert.equal(FD_LIST.at(-1).id, 'case'); assert.equal(WINDOW_TYPES.length, 14);
   for (let i = 1; i <= 5; i++) { const m = MONSTERS[`my_g${i}`]; assert.equal(m.art, `mys_g${i}`); assert.ok(m.desc.length < 70 && m.boss); }
 });
+// 広間の 入口から、その 扉の まん中の 前まで 歩いて 行けるか
+function reach(from, o) { const m = MAPS[FD_LOBBY], g = [Math.floor(o.x), Math.ceil(o.y)], q = [[Math.floor(from.x), Math.floor(from.y)]], seen = new Set([String(q[0])]); for (const [x, y] of q) { if (x === g[0] && y === g[1]) return true; for (const [a, b] of [[0, 1], [0, -1], [1, 0], [-1, 0]]) { const n = [x + a, y + b]; if (!seen.has(String(n)) && !isBlocked(m, ...n, () => true)) { seen.add(String(n)); q.push(n); } } } return false; }
 test('扉: 1つの 扉で 遊びを 選ぶ → 練習（1人）／挑戦（2人）→ ★。★は 遊びごと。家族が 中に いれば、とちゅうから 入る', async () => {
   const { world, bots } = await crew(31, 2), [A, B] = bots, q = MAPS[FD_LOBBY].fdProps.find((o) => o.door !== undefined && FD_LIST[o.door].id === 'escape');
+  for (const o of MAPS[FD_LOBBY].fdProps.filter((o) => o.door !== undefined)) assert.ok(reach(FD_IN, o), `扉${o.door}の 前まで 歩ける`);
   const door = async (b, pick) => { answers(b, pick); world.placeSession(b.s, FD_LOBBY, q.x, Math.ceil(q.y) + 0.5, 'up', true); await tick(world, bots, 3); const n = b.msgs.length; b.send({ t: 'interact', kind: 'tile', x: Math.floor(q.x), y: Math.ceil(q.y) - 1 }); for (let k = 0; k < 80 && b.s.busy; k++) await tick(world, bots); await tick(world, bots, 6); return JSON.stringify(b.msgs.slice(n).filter((m) => m.t === 'script')); };
   let t = await door(A, []); assert.match(t, /クリアすると開く/); assert.ok(!world.fdRuns?.size);
   for (const b of bots) markClear(b.s.char, fdOf('chase'), 1);

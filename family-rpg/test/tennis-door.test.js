@@ -31,7 +31,7 @@ test('扉: 1つ目の ★1で 開く。旗を 閉じると「？？？」。4つ
   assert.equal(FD_LIST[3], D); assert.equal(D.lv.length, TENNIS_OPEN); assert.ok(FD_LIST.every((d) => MONSTERS[d.art]), '絵の 魔物が ある'); assert.equal(NEWS.some((n) => n.id === 'fd-tennis'), FAMILY_DUNGEON_OPEN && D.ready);
   const { world, bots } = await lobby(4, 2), [A] = bots; assert.match(await press(world, bots, A, 15.5), /おいかけっこの森.*★をクリアすると開く/); assert.equal(world.fdRuns?.size || 0, 0);
   markClear(A.s.char, chase, 1); assert.match(await press(world, bots, A, 15.5, 1), /打ち返せ！大陸テニス.*2人で中へ入る/); D.ready = false; try { assert.match(await press(world, bots, A, 15.5), /？？？/); } finally { D.ready = true; } assert.equal(world.fdRuns?.size || 0, 0);
-  markClear(A.s.char, fdOf('side'), 1); for (const l of [[5.5, 9.5, 13.5, 17.5, 1.5], [3.5, 7.5, 11.5, 15.5]]) for (const [i, x] of l.entries()) assert.match(await press(world, bots, A, x, 1), new RegExp(FD_LIST[i].door || FD_LIST[i].name), `${x}`);
+  markClear(A.s.char, fdOf('side'), 1); for (const [l, conn] of [[[6, 9.5, 13, 16.5, 2.5], {}], [[3.5, 7.5, 11.5, 15.5], { web: true, fdTennis: true, fdMy: false }], [[5.2, 9.2, 13.2], { web: true, fdTennis: false, fdMy: false }]]) { Object.assign(A.s.conn, { web: false }, conn); for (const [i, x] of l.entries()) assert.match(await press(world, bots, A, x, 1), new RegExp(FD_LIST[i].door || FD_LIST[i].name), `${x}`); } A.s.conn.web = false;
   const o = await lobby(6, 2); markClear(o.bots[0].s.char, chase, 1); const run = await enter(o.world, o.bots, 15.2); assert.deepEqual([run.game, run.st.ph, run.st.host], ['tennis', 'menu', 0]);
 });
 test('古い 画面の 人は 入れない（広間までは 今までどおり）', async () => {
