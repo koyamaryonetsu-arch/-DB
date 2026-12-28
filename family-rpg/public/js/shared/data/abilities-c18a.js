@@ -32,10 +32,10 @@ export const C18A_ABILITIES = {
   m18_sn_chart: own('海図の針路', 'かいずのしんろ', 9, 'allies', two({ type: 'buff', stat: 'atk', mult: 1.14, dur: 28 }, { type: 'buff', stat: 'mag', mult: 1.14, dur: 28 }), '{a}が、海図を広げた。筆の先が、進む方を指す。', 'heal_dance', '海図に針路を引いて、味方みんなの力と魔力を上げる。', SUP),
 
   // ── 錨鳴らし ──
-  m18i_claw: { name: 'かぎ爪', kana: 'かぎづめ', ...M, target: 'enemy', effect: { type: 'phys', mult: 0.4 }, cast: '{a}の、いかりの爪が、{t}を引っかけた！', anim: 'slash_heavy', desc: 'いかりの先で引っかける。1体にダメージ。' },
+  m18i_claw: { name: 'かぎ爪', kana: 'かぎづめ', ...M, target: 'enemy', effect: { type: 'phys', mult: 0.4 }, cast: '{a}の、いかりの爪が、{t}を引っ掛けた！', anim: 'slash_heavy', desc: 'いかりの先で引っ掛ける。1体にダメージ。' },
   m18i_chain: { name: '鎖なぎ', kana: 'くさりなぎ', ...M, target: 'enemies', effect: { type: 'phys', mult: 0.28 }, cast: '{a}が鎖を振り回した！甲板の板が、順にはがれていく！', anim: 'whirl', desc: '長い鎖でなぎ払う。全員にダメージ。' },
   m18i_toll: { name: 'いかりの音', kana: 'いかりのおと', ...M, target: 'enemies', effect: two({ type: 'magic', base: [236, 258], thr: 99, element: 'dark' }, { type: 'debuff', stat: 'agi', mult: 0.9, chance: 0.3 }), cast: 'いかりが鳴った。重い音が、船の底から、もう一度返って来る。', anim: 'void', desc: '船の底まで響く音。全員に闇のダメージ。素早さを下げることがある。' },
-  [DROP]: me('いかりを下ろす', 'c18iDrop', 'いかりを床に打ちこむ。動けない代わりに、とても固い。'),
+  [DROP]: me('いかりを下ろす', 'c18iDrop', 'いかりを床に打ち込む。動けない代わりに、とても固い。'),
   [DRAG]: { name: '鎖をたぐる', kana: 'くさりをたぐる', ...M, target: 'enemies', effect: { type: 'phys', mult: 0.22 }, cast: '{a}は動かない。張った鎖だけが、うなって走った！', anim: 'whip', desc: 'いかりを下ろしたまま、鎖だけで打つ。全員にダメージ。' },
   [LIFT]: me('いかりを引き上げる', 'c18iLift', '両腕でいかりを引き上げる。胸の中が、むき出しになる。攻めるなら今。'),
   [SWING]: { name: '振り下ろすいかり', kana: 'ふりおろすいかり', ...M, target: 'enemies', effect: { type: 'phys', mult: 0.6 }, cast: '{a}が、引き上げたいかりを、そのまま振り下ろした！', anim: 'smash', desc: 'いかりの重さを、全部落とす。全員に大きなダメージ。身を守ると半分になる。' },

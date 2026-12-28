@@ -6,7 +6,7 @@ import './boss-hints-c18a.js'; // 負けた 時の ヒントの 文
 export const ENCOUNTERS_C18A = {
   // 吹きだまりの浜
   [C18A_TABLE.drift]: [
-    { w: 4, group: [['c18a_tako', 1, 2]] },
+    { w: 3, group: [['c18a_tako', 1, 2]] },
     { w: 4, group: [['c18a_fumi', 1, 2]] },
     { w: 3, group: [['c18a_ho', 1, 2]] },
     { w: 2, group: [['c18a_ho', 1, 1], ['c18a_tako', 1, 1]] },
