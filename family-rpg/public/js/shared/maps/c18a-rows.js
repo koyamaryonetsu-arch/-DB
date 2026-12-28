@@ -59,34 +59,34 @@ export const DRIFT_ROWS18A = (() => {
 //   Y シャンデリア / q 重ねた 皿 / n 献立の 札 / C 逆さの 時計 / k 机 / L ランプ / W つり床（よこ3の まん中）/ B 青い 帆の 船（よこ5の まん中）/ e 倒れた 荷 / i 風の 見える 布 / u 風の 抜ける あな / Z 星の つぎの 帆 / . 足もと
 // 綱: 引くと 印が つき、もう一度 引くと 消える（どちらの 向きでも、出られなく なる 所は ない。test/c18a-land.test.js）。印の 名前は ROPES18A の flag
 export const ROPES18A = [
-  { floor: 1, flag: 'c18a_rope1', x: 24, y: 24 }, { floor: 2, flag: 'c18a_rope2', x: 37, y: 15 },
-  { floor: 4, flag: 'c18a_rope3', x: 8, y: 34 }, { floor: 4, flag: 'c18a_rope4', x: 38, y: 20 }, { floor: 4, flag: 'c18a_rope5', x: 6, y: 18 },
+  { floor: 1, flag: 'c18a_r1', x: 24, y: 24 }, { floor: 2, flag: 'c18a_r2', x: 37, y: 15 },
+  { floor: 4, flag: 'c18a_r3', x: 8, y: 34 }, { floor: 4, flag: 'c18a_r4', x: 38, y: 20 }, { floor: 4, flag: 'c18a_r5', x: 6, y: 18 },
 ];
 // 帆の とびら（x・y・w・h の マス）。open: true … 印が つくと 開く、false … 印が つくと 下りる
 export const SAILS18A = [
-  { floor: 1, flag: 'c18a_rope1', x: 9, y: 22, w: 4, h: 1, open: true }, { floor: 1, flag: 'c18a_rope1', x: 35, y: 22, w: 4, h: 1, open: false },
-  { floor: 2, flag: 'c18a_rope2', x: 21, y: 13, w: 4, h: 1, open: true }, { floor: 2, flag: 'c18a_rope2', x: 9, y: 26, w: 4, h: 1, open: true },
-  { floor: 4, flag: 'c18a_rope3', x: 20, y: 28, w: 4, h: 1, open: true }, { floor: 4, flag: 'c18a_rope3', x: 6, y: 14, w: 4, h: 1, open: false },
-  { floor: 4, flag: 'c18a_rope4', x: 14, y: 20, w: 1, h: 4, open: true }, { floor: 4, flag: 'c18a_rope4', x: 6, y: 28, w: 4, h: 1, open: true }, { floor: 4, flag: 'c18a_rope4', x: 34, y: 14, w: 4, h: 1, open: false },
-  { floor: 4, flag: 'c18a_rope5', x: 20, y: 14, w: 4, h: 1, open: true }, { floor: 4, flag: 'c18a_rope5', x: 29, y: 33, w: 1, h: 4, open: true },
+  { floor: 1, flag: 'c18a_r1', x: 9, y: 22, w: 4, h: 1, open: true }, { floor: 1, flag: 'c18a_r1', x: 35, y: 22, w: 4, h: 1, open: false },
+  { floor: 2, flag: 'c18a_r2', x: 21, y: 13, w: 4, h: 1, open: true }, { floor: 2, flag: 'c18a_r2', x: 9, y: 26, w: 4, h: 1, open: true },
+  { floor: 4, flag: 'c18a_r3', x: 20, y: 28, w: 4, h: 1, open: true }, { floor: 4, flag: 'c18a_r3', x: 6, y: 14, w: 4, h: 1, open: false },
+  { floor: 4, flag: 'c18a_r4', x: 14, y: 20, w: 1, h: 4, open: true }, { floor: 4, flag: 'c18a_r4', x: 6, y: 28, w: 4, h: 1, open: true }, { floor: 4, flag: 'c18a_r4', x: 34, y: 14, w: 4, h: 1, open: false },
+  { floor: 4, flag: 'c18a_r5', x: 20, y: 14, w: 4, h: 1, open: true }, { floor: 4, flag: 'c18a_r5', x: 29, y: 33, w: 1, h: 4, open: true },
 ];
 // 突風の 道（shared/c18a-wind.js）。階ごと。back … 当たった 人が 落ちる、一つ 下の 足場
 export const WIND18A = [
   [{ id: 'w1a', at: 0, x: 15, y: 31, w: 19, h: 2, dir: 'right', flag: { x: 20, y: 30 }, back: { x: 24, y: 37 } },
-    { id: 'w1b', at: 1900, x: 5, y: 17, w: 12, h: 2, dir: 'left', flag: { x: 14, y: 16 }, back: { x: 11, y: 26 }, on: 'c18a_rope1' },
-    { id: 'w1c', at: 3100, x: 31, y: 17, w: 12, h: 2, dir: 'right', flag: { x: 33, y: 16 }, back: { x: 36, y: 26 }, off: 'c18a_rope1' }],
+    { id: 'w1b', at: 1900, x: 5, y: 17, w: 12, h: 2, dir: 'left', flag: { x: 14, y: 16 }, back: { x: 11, y: 26 }, on: 'c18a_r1' },
+    { id: 'w1c', at: 3100, x: 31, y: 17, w: 12, h: 2, dir: 'right', flag: { x: 33, y: 16 }, back: { x: 36, y: 26 }, off: 'c18a_r1' }],
   [{ id: 'w2a', at: 0, x: 6, y: 20, w: 34, h: 2, dir: 'left', flag: { x: 31, y: 19 }, back: { x: 34, y: 29 } },
     { id: 'w2b', at: 2600, x: 6, y: 9, w: 34, h: 2, dir: 'right', flag: { x: 14, y: 8 }, back: { x: 10, y: 16 } }],
   [],
-  [{ id: 'w4a', at: 0, x: 16, y: 24, w: 13, h: 2, dir: 'right', flag: { x: 18, y: 23 }, back: { x: 22, y: 34 }, on: 'c18a_rope3' },
-    { id: 'w4b', at: 2100, x: 31, y: 23, w: 9, h: 2, dir: 'left', flag: { x: 37, y: 22 }, back: { x: 22, y: 34 }, off: 'c18a_rope4' },
+  [{ id: 'w4a', at: 0, x: 16, y: 24, w: 13, h: 2, dir: 'right', flag: { x: 18, y: 23 }, back: { x: 22, y: 34 }, on: 'c18a_r3' },
+    { id: 'w4b', at: 2100, x: 31, y: 23, w: 9, h: 2, dir: 'left', flag: { x: 37, y: 22 }, back: { x: 22, y: 34 }, off: 'c18a_r4' },
     { id: 'w4c', at: 3700, x: 16, y: 9, w: 13, h: 2, dir: 'left', flag: { x: 27, y: 8 }, back: { x: 22, y: 21 } }],
 ];
 export const WRECK_POS18A = [
-  { arrive: { x: 24, y: 41 }, south: { x: 24, y: 43 }, north: { x: 24, y: 3 }, back: { x: 24, y: 5 }, talk: { x: 24, y: 38 }, window: { x: 23, y: 39 }, rope: { x: 24, y: 24 }, cargo: { x: 29, y: 38 }, blueShip: { x: 10, y: 11 }, steps: { x: 16, y: 11 }, barrel: { x: 22, y: 31 }, spouts: [{ x: 28, y: 10 }, { x: 33, y: 9 }], spoutTo: { x: 24, y: 37 } }, // 1階 荷船の 腹（barrel … 飛んで 行く たる。穴は x 33〜34・y 31〜32）
-  { arrive: { x: 8, y: 36 }, south: { x: 8, y: 38 }, north: { x: 36, y: 3 }, back: { x: 36, y: 5 }, talk: { x: 12, y: 35 }, plates: { x: 23, y: 31 }, menu: { x: 28, y: 28 }, rope: { x: 37, y: 15 }, spouts: [{ x: 38, y: 6 }], spoutTo: { x: 10, y: 34 } }, // 2階 客船の 食堂
-  { arrive: { x: 22, y: 37 }, south: { x: 22, y: 39 }, north: { x: 22, y: 4 }, back: { x: 22, y: 9 }, talk: { x: 22, y: 35 }, desk: { x: 17, y: 32 }, log: { x: 17, y: 32 }, lamp: { x: 19, y: 32 }, hammock: { x: 27, y: 34 }, clock: { x: 25, y: 29 }, rest: { x: 24, y: 34 }, deck: { x: 7, y: 7, w: 30, h: 14 }, boss: { x: 22, y: 12 }, bossStart: { x: 22, y: 18 }, bossTrig: { x: 20, y: 20, w: 5, h: 1 }, bossAfter: { x: 17, y: 11 } }, // 3階 逆さの 船長室（休み所）と 平らな 甲板
-  { arrive: { x: 22, y: 36 }, south: { x: 22, y: 38 }, north: { x: 22, y: 3 }, back: { x: 22, y: 5 }, talk: { x: 22, y: 33 }, patch: { x: 25, y: 18 }, spouts: [{ x: 7, y: 6 }, { x: 37, y: 6 }, { x: 37, y: 33 }, { x: 11, y: 18 }, { x: 27, y: 6 }], spoutTo: { x: 22, y: 34 } }, // 4階 帆の 迷路（spouts … 風の 抜ける あな。はじめの 部屋へ もどれる）
+  { arrive: { x: 24, y: 41 }, south: { x: 24, y: 43 }, north: { x: 24, y: 3 }, back: { x: 24, y: 5 }, first: { x: 17, y: 38, w: 15, h: 1 }, stand: { x: 24, y: 37 }, window: { x: 23, y: 39 }, rope: [{ x: 24, y: 24 }], cargo: { x: 29, y: 38 }, blue: { x: 10, y: 11 }, steps: { x: 16, y: 11 }, barrel: [{ x: 20, y: 31 }, { x: 33, y: 31 }], spouts: [{ x: 28, y: 10 }, { x: 33, y: 9 }], spoutTo: { x: 24, y: 37 } }, // 1階 荷船の 腹（barrel … 飛んで 行く たるの はじめと、落ちる 穴）
+  { arrive: { x: 8, y: 36 }, south: { x: 8, y: 38 }, north: { x: 36, y: 3 }, back: { x: 36, y: 5 }, first: { x: 6, y: 34, w: 34, h: 1 }, stand: { x: 10, y: 33 }, dishes: { x: 23, y: 31 }, menu: { x: 28, y: 28 }, rope: [{ x: 37, y: 15 }], spouts: [{ x: 38, y: 6 }], spoutTo: { x: 10, y: 34 } }, // 2階 客船の 食堂
+  { arrive: { x: 22, y: 37 }, south: { x: 22, y: 39 }, north: { x: 22, y: 4 }, back: { x: 22, y: 9 }, first: { x: 14, y: 36, w: 17, h: 1 }, stand: { x: 22, y: 35 }, log: { x: 17, y: 32 }, lamp: { x: 19, y: 32 }, bed: { x: 27, y: 34 }, clock: { x: 25, y: 29 }, rest: { x: 24, y: 34 }, line: { x: 7, y: 19, w: 30, h: 1 }, deck: { x: 7, y: 7, w: 30, h: 14 }, boss: { x: 22, y: 11 }, bossStand: { x: 22, y: 16 }, rope: [] }, // 3階 逆さの 船長室（休み所）と 平らな 甲板
+  { arrive: { x: 22, y: 36 }, south: { x: 22, y: 38 }, north: { x: 22, y: 3 }, back: { x: 22, y: 5 }, first: { x: 16, y: 34, w: 13, h: 1 }, stand: { x: 22, y: 32 }, sail: { x: 25, y: 18 }, hole: { x: 27, y: 31 }, rope: [{ x: 8, y: 34 }, { x: 38, y: 20 }, { x: 6, y: 18 }], spouts: [{ x: 7, y: 6 }, { x: 37, y: 6 }, { x: 37, y: 33 }, { x: 11, y: 18 }, { x: 27, y: 6 }], spoutTo: { x: 22, y: 34 } }, // 4階 帆の 迷路（spouts … 風の 抜ける あな。はじめの 部屋へ もどれる）
 ];
 export const WRECK_CHESTS18A = [[[8, 38], [40, 11]], [[7, 16], [7, 6]], [], [[10, 6], [40, 7], [40, 35]]]; // 宝箱の 所（中身は 物語の 係）
 export const WRECK_PRINTS18A = [
@@ -108,19 +108,19 @@ export const WRECK_ROWS18A = (() => {
   const flags = (g, n) => { for (const l of WIND18A[n]) g[l.flag.y][l.flag.x] = 'i'; for (const r of ROPES18A) if (r.floor === n + 1) g[r.y][r.x] = 'r'; for (const q of [P[n].north, P[n].south]) g[q.y][q.x] = 'T'; for (const q of P[n].spouts || []) g[q.y][q.x] = 'u'; }, wide = (g, q, r, k) => { fill(g, q.x - r, q.y, q.x + r, q.y, '.'); g[q.y][q.x] = k; };
   return [
     make(48, 46, '#', [[17, 36, 31, 42, 'g'], [24, 43, 24, 43, 'g'], [5, 36, 14, 41, 'g'], [15, 38, 16, 40, 'g'], [22, 30, 26, 35, 'g'], [15, 30, 34, 33, 'g'], [5, 24, 42, 29, 'g'], [9, 14, 12, 23, 'g'], [35, 14, 38, 23, 'g'], [5, 15, 16, 20, 'g'], [31, 15, 42, 20, 'g'], [5, 7, 18, 14, 'g'], [31, 8, 42, 14, 'g'], [19, 5, 29, 11, 'g'], [24, 3, 24, 4, 'g']], (g) => {
-      fill(g, 33, 31, 34, 32, 'x'); fill(g, 5, 17, 5, 18, 'x'); fill(g, 42, 17, 42, 18, 'x'); fill(g, 22, 39, 24, 39, 'o'); put(g, [[19, 41], [29, 40], [8, 27], [16, 26], [32, 27], [40, 26], [26, 8], [36, 11], [10, 39]], 'o'); flags(g, 0); wide(g, P[0].blueShip, 2, 'B'); g[P[0].cargo.y][P[0].cargo.x] = 'e'; scat(g, 'go', 20, 'e', 1741, busy(0));
+      fill(g, 33, 31, 34, 32, 'x'); fill(g, 5, 17, 5, 18, 'x'); fill(g, 42, 17, 42, 18, 'x'); fill(g, 22, 39, 24, 39, 'o'); put(g, [[19, 41], [29, 40], [8, 27], [16, 26], [32, 27], [40, 26], [26, 8], [36, 11], [10, 39]], 'o'); flags(g, 0); wide(g, P[0].blue, 2, 'B'); g[P[0].cargo.y][P[0].cargo.x] = 'e'; scat(g, 'go', 20, 'e', 1741, busy(0));
     }),
-    make(46, 42, '#', [[6, 28, 39, 37, 'c'], [8, 38, 8, 38, 'c'], [6, 15, 39, 25, 'c'], [6, 5, 39, 12, 'c'], [33, 26, 36, 27, 'c'], [9, 26, 12, 27, 'c'], [9, 13, 12, 14, 'c'], [21, 13, 24, 14, 'c'], [36, 3, 36, 4, 'c']], (g) => { flags(g, 1); g[P[1].plates.y][P[1].plates.x] = 'q'; g[P[1].menu.y][P[1].menu.x] = 'n'; put(g, [[13, 30], [33, 33], [19, 35], [16, 17], [27, 24], [31, 6], [21, 11]], 'Y'); fill(g, 38, 20, 39, 21, 'x', ['c']); scat(g, 'c', 7, 'e', 1743, busy(1)); }),
-    make(44, 42, '#', [[14, 29, 30, 38, 'a'], [22, 39, 22, 39, 'a'], [20, 22, 24, 28, 'g'], [0, 0, 43, 21, 'f'], [6, 6, 37, 21, 'd'], [20, 4, 24, 5, 'd']], (g) => { fill(g, 6, 21, 37, 21, '='); fill(g, 20, 21, 24, 21, 'd'); fill(g, 6, 6, 6, 21, '='); fill(g, 37, 6, 37, 21, '='); fill(g, 6, 6, 37, 6, '='); fill(g, 21, 5, 23, 6, 'd'); fill(g, 20, 4, 20, 5, '='); fill(g, 24, 4, 24, 5, '='); fill(g, 21, 4, 23, 4, '='); flags(g, 2); g[P[2].desk.y][P[2].desk.x] = 'k'; g[P[2].lamp.y][P[2].lamp.x] = 'L'; wide(g, P[2].hammock, 1, 'W'); g[P[2].clock.y][P[2].clock.x] = 'C'; put(g, [[15, 30], [29, 30], [15, 37]], 'e'); }),
+    make(46, 42, '#', [[6, 28, 39, 37, 'c'], [8, 38, 8, 38, 'c'], [6, 15, 39, 25, 'c'], [6, 5, 39, 12, 'c'], [33, 26, 36, 27, 'c'], [9, 26, 12, 27, 'c'], [9, 13, 12, 14, 'c'], [21, 13, 24, 14, 'c'], [36, 3, 36, 4, 'c']], (g) => { flags(g, 1); g[P[1].dishes.y][P[1].dishes.x] = 'q'; g[P[1].menu.y][P[1].menu.x] = 'n'; put(g, [[13, 30], [33, 33], [19, 35], [16, 17], [27, 24], [31, 6], [21, 11]], 'Y'); fill(g, 38, 20, 39, 21, 'x', ['c']); scat(g, 'c', 7, 'e', 1743, busy(1)); }),
+    make(44, 42, '#', [[14, 29, 30, 38, 'a'], [22, 39, 22, 39, 'a'], [20, 22, 24, 28, 'g'], [0, 0, 43, 21, 'f'], [6, 6, 37, 21, 'd'], [20, 4, 24, 5, 'd']], (g) => { fill(g, 6, 21, 37, 21, '='); fill(g, 20, 21, 24, 21, 'd'); fill(g, 6, 6, 6, 21, '='); fill(g, 37, 6, 37, 21, '='); fill(g, 6, 6, 37, 6, '='); fill(g, 21, 5, 23, 6, 'd'); fill(g, 20, 4, 20, 5, '='); fill(g, 24, 4, 24, 5, '='); fill(g, 21, 4, 23, 4, '='); flags(g, 2); g[P[2].log.y][P[2].log.x] = 'k'; g[P[2].lamp.y][P[2].lamp.x] = 'L'; wide(g, P[2].bed, 1, 'W'); g[P[2].clock.y][P[2].clock.x] = 'C'; put(g, [[15, 30], [29, 30], [15, 37]], 'e'); }),
     make(44, 41, 'S', [[4, 30, 13, 36, 'd'], [16, 30, 28, 37, 'd'], [31, 30, 41, 36, 'd'], [4, 16, 13, 26, 'd'], [16, 16, 28, 26, 'd'], [31, 16, 41, 26, 'd'], [4, 5, 13, 12, 'd'], [16, 5, 28, 12, 'd'], [31, 5, 41, 12, 'd'], [22, 3, 22, 4, 'd'], [22, 38, 22, 38, 'd'], [14, 32, 15, 35, 'd'], [29, 20, 30, 23, 'd']], (g) => { // 部屋 3×3。とびらは SAILS18A
-      for (const s of SAILS18A) if (s.floor === 4) fill(g, s.x - (s.h > 1 ? 1 : 0), s.y - (s.w > 1 ? 1 : 0), s.x + s.w - 1 + (s.h > 1 ? 1 : 0), s.y + s.h - 1 + (s.w > 1 ? 1 : 0), 'd', ['S']); flags(g, 3); g[P[3].patch.y][P[3].patch.x] = 'Z'; scat(g, 'd', 9, 'e', 1747, busy(3));
+      for (const s of SAILS18A) if (s.floor === 4) fill(g, s.x - (s.h > 1 ? 1 : 0), s.y - (s.w > 1 ? 1 : 0), s.x + s.w - 1 + (s.h > 1 ? 1 : 0), s.y + s.h - 1 + (s.w > 1 ? 1 : 0), 'd', ['S']); flags(g, 3); g[P[3].sail.y][P[3].sail.x] = 'Z'; g[P[3].hole.y][P[3].hole.x] = 'u'; scat(g, 'd', 9, 'e', 1747, busy(3));
     }),
   ];
 })();
 // ───── 頂上（44×36）─────  灰色の 空に、甲板が 1まい。船首が 右上へ 突き出す。鳥の 帆柱は 印 c18a_eater の あと
-export const TOP_POS18A = { arrive: { x: 20, y: 29 }, south: { x: 20, y: 31 }, north: { x: 22, y: 2 }, back: { x: 20, y: 28 }, bow: { x: 32, y: 10 }, tip: { x: 30, y: 11 }, boss: { x: 22, y: 9 }, bossStart: { x: 22, y: 17 }, bossTrig: { x: 12, y: 20, w: 21, h: 1 }, fuura: { x: 25, y: 13 }, fuuraMast: { x: 24, y: 11 }, haruka: { x: 17, y: 12 }, harukaMast: { x: 15, y: 11 }, fire: { x: 28, y: 14 }, sit: [{ x: 26, y: 15 }, { x: 28, y: 16 }, { x: 30, y: 15 }] };
+export const TOP_POS18A = { arrive: { x: 20, y: 29 }, south: { x: 20, y: 31 }, north: { x: 22, y: 2 }, back: { x: 20, y: 28 }, bow: { x: 32, y: 10 }, tip: { x: 30, y: 11 }, boss: { x: 22, y: 8 }, stand: { x: 21, y: 16 }, line: { x: 7, y: 20, w: 29, h: 1 }, climb: { x: 26, y: 14 }, haruka: { x: 25, y: 13 }, fire: { x: 27, y: 14 }, birds: { x: 12, y: 13 }, gull: { x: 30, y: 15 }, small: { x: 10, y: 17 } };
 export const TOP_SCENERY18A = [
-  at('wbow', 32, 10, { s: 1.7 }), ...[[8, 15, 0], [12, 9, 1], [34, 19, 2], [31, 25, 0], [9, 24, 2], [15, 11, 2], [24, 11, 0]].flatMap(([x, y, s]) => [at(`wmast${s}`, x, y, { s: 1.3, not: 'c18a_eater' }), at(`wbmast${s}`, x, y, { s: 1.3, flag: 'c18a_eater' })]),
+  at('wbow', 32, 10, { s: 1.7 }), ...[[8, 15, 0], [12, 9, 1], [34, 19, 2], [31, 25, 0], [9, 24, 2], [15, 11, 2], [24, 11, 0], [27, 12, 1]].flatMap(([x, y, s]) => [at(`wmast${s}`, x, y, { s: 1.3, not: 'c18a_eater' }), at(`wbmast${s}`, x, y, { s: 1.3, flag: 'c18a_eater' })]),
 ];
-export const TOP_ROWS18A = (() => { const g = grid(44, 36, 'f'); disc(g, 21, 18, 15, 12.6, 'd'); fill(g, 27, 10, 33, 16, 'd'); fill(g, 18, 28, 22, 30, 'd'); g[31][20] = 'T'; g[30][20] = 'd'; const o = g.map((r) => [...r]); o.forEach((r, y) => r.forEach((c, x) => { if (c === 'd' && !(x >= 18 && x <= 22 && y > 27) && [[1, 0], [-1, 0], [0, 1], [0, -1]].some(([a, b]) => o[y + b]?.[x + a] === 'f')) g[y][x] = '='; })); fill(g, 30, 10, 34, 10, '.'); for (const [x, y] of [[8, 15], [12, 9], [34, 19], [31, 25], [9, 24], [15, 11], [24, 11]]) g[y][x] = '.'; return toRows(g); })();
+export const TOP_ROWS18A = (() => { const g = grid(44, 36, 'f'); disc(g, 21, 18, 15, 12.6, 'd'); fill(g, 27, 10, 33, 16, 'd'); fill(g, 18, 28, 22, 30, 'd'); g[31][20] = 'T'; g[30][20] = 'd'; const o = g.map((r) => [...r]); o.forEach((r, y) => r.forEach((c, x) => { if (c === 'd' && !(x >= 18 && x <= 22 && y > 27) && [[1, 0], [-1, 0], [0, 1], [0, -1]].some(([a, b]) => o[y + b]?.[x + a] === 'f')) g[y][x] = '='; })); fill(g, 30, 10, 34, 10, '.'); for (const [x, y] of [[8, 15], [12, 9], [34, 19], [31, 25], [9, 24], [15, 11], [24, 11], [27, 12]]) g[y][x] = '.'; return toRows(g); })();
 export const DRIFT_CHESTS18A = [[6, 53], [56, 11], [10, 29]];

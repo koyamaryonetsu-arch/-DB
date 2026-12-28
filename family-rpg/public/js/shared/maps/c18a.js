@@ -1,10 +1,10 @@
 // 第6部 第1章 第1幕「鳥のいない朝」の マップを まとめる（maps/index.js の buildMaps で まぜる。第5部 第3章の あと）※ ネタバレ注意（docs/plan-part6.md）
 //   吹きだまりの浜 c18a_drift →（北）船の 山 c18a_wreck_1〜4 → 頂上 c18a_top。外からは 飛んで 入る（場面 6）
 //   旗が 閉じて いる 間は、地図そのものを 足さない。いまは 下じき（仮の 床・行き来だけ）
-import { base, add, warp, gate, tableOr } from './c16-kit.js';
+import { base, add, warp, gate, act, tableOr } from './c16-kit.js';
 import { T } from '../tiles.js';
 import { attachPeople18 } from './c18a-people.js';
-import { C18A_MAP, C18A_TABLE, C18A_TRACKS, PART6_C18A_OPEN } from './c18a-flags.js';
+import { C18A, C18A_MAP, C18A_TABLE, C18A_TRACKS, PART6_C18A_OPEN } from './c18a-flags.js';
 import { C18A_DRIFT_NAME, C18A_WRECK_NAME, C18A_TOP_NAME } from './c18a-names.js';
 import { DRIFT_ROWS18A, DRIFT_POS18A, DRIFT_SCENERY18A, DRIFT_PRINTS18A, WRECK_ROWS18A, WRECK_POS18A, WRECK_PRINTS18A, WRECK_SCENERY18A, ROPES18A, SAILS18A, WIND18A, TOP_ROWS18A, TOP_POS18A, TOP_SCENERY18A } from './c18a-rows.js';
 
@@ -36,5 +36,10 @@ export function buildC18a() {
 export function attachC18a(maps, open = PART6_C18A_OPEN) {
   if (!open) return;
   add(maps, buildC18a());
+  if (maps.sea) maps.sea.wall18 = { x: maps.sea.w + 1, flag: C18A.start }; // 東の 海に 立つ 嵐の かべ（client/render/c18-wall.js）
   attachPeople18(maps); // 人・線（物語の 係）
+  // 地図の 絵に もう ある 物（綱・皿・机 など）は、小さな 絵を 重ねない。調べる 文は そのまま
+  const drawn = new Set(['ROPE', 'PLATES', 'MENU', 'CLOCK', 'DESK', 'HAMMOCK', 'WLAMP', 'BSHIP', 'SPOUT', 'PATCH', 'BOXES'].map(D)); for (const id of Object.values(C18A_MAP)) { const m = maps[id]; for (const n of m.npcs) if (String(n.sprite).startsWith('c18x_') && drawn.has(m.tiles[Math.floor(n.y) * m.w + Math.floor(n.x)])) { n.sprite = 'c18x_none'; n.noShadow = true; } }
+  // 風の 抜ける あな: その 階の はじめの 所へ 下りられる（綱を 引いた 人と はぐれても、閉じこめられない）
+  WRECK_POS18A.forEach((P, i) => { for (const q of P.spouts || []) act(maps[Object.values(C18A_MAP)[i + 1]], q.x, q.y, `c18a_x_spout${i + 1}`); });
 }

@@ -90,6 +90,7 @@ export const inScripts18 = (on) => ({
   ...Object.fromEntries(Object.keys(ZONE).map((k) => [`c18a_zone_${k}`, on(zone(k))])),
   c18a_w1_event: on((x) => (own(x, K.gust) ? gustScene() : [])), c18a_w2_event: on((x) => (own(x, K.dish) ? [...S(SP, 'お皿、だれかが、重ねたんだね。'), ...mark(K.dish)] : [])), c18a_w3_event: on((x) => (own(x, K.room) ? roomScene() : [])), c18a_w4_event: on((x) => (own(x, K.sails) ? [...S(NO, '…息みたいだな。この風。'), ...S(SP, 'すってばっかりだね。'), ...mark(K.sails)] : [])),
   ...Object.fromEntries(['r1', 'r2', 'r3', 'r4', 'r5'].map((k) => [`c18a_x_${k}`, on(ropeSteps(k))])), c18a_x_rest: on(restSteps),
+  ...Object.fromEntries([1, 2, 4].map((i) => [`c18a_x_spout${i}`, on(() => [...N('板のあなから、風が下へ抜けている。'), ['choice', '', ['下りる', 'やめる'], [[sfx('gust'), ['fade', 'out'], ['teleport', W[`w${i}`], ...c(WP[i - 1].spoutTo), 'down'], ['fade', 'in']], []]]])])),
   c18a_ikari_event: on((x) => (own(x, A.wreck) ? (x.flag(K.won1) ? ikariAfter() : ikariScene()) : [])), c18a_top_event: on(topEvent), c18a_x_haruka: on(haruka),
 });
 export const IN18_STORY = ['c18a_fall_event', 'c18a_call_event', 'c18a_w1_event', 'c18a_w2_event', 'c18a_w3_event', 'c18a_w4_event', 'c18a_ikari_event', 'c18a_top_event'];

@@ -49,7 +49,7 @@ const wwface = (X, Y, y) => { const u = X & 15, n = wide(X, Y, 16, 1971), g = H(
 const wwtop = (X, Y) => { const n = wide(X, Y, 8, 1975), g = mod(Y, 8); return g === 0 ? '#282425' : n > 0.62 ? '#3e3836' : n < 0.34 ? '#2e2a2b' : '#35302f'; };
 // 下がった 帆: たての ひだ。上は 帆げたと 折りこんだ 布
 const swface = (X, Y, y) => { const a = Math.sin(X * TAU / 16) + Math.sin(X * TAU / 32 + 1.3) * 0.7, n = wide(X, Y, 8, 1981); if (y < 1) return '#6c5e50'; if (y > 13 && Math.sin(X * TAU / 32) > 0.2) return y > 14 ? '#5c544c' : '#a89d8a'; if (a > 1.1) return '#f2ebda'; if (a > 0.4) return n > 0.6 ? '#e6dcc6' : '#ddd2bc'; if (a < -1) return '#9a907e'; return a < -0.3 ? '#b8ac98' : '#cabfaa'; };
-const swtop = (X, Y) => { const n = wide(X, Y, 8, 1983), g = mod(Y + Math.sin(X * TAU / 32) * 1.4, 8); return g < 1 ? '#8c8271' : g < 2 ? '#e2d8c4' : n > 0.6 ? '#c8bda8' : '#b9ae9a'; };
+const swtop = (X, Y) => { const n = wide(X, Y, 8, 1983), g = mod(Y + Math.sin(X * TAU / 32) * 1.4, 8); return g < 1 ? '#5e574e' : g < 2 ? '#a69c8a' : n > 0.6 ? '#857c70' : '#786f64'; };
 const all = (px) => (p, v, f) => { const X = (v & 3) * 16, Y = ((v >> 2) & 3) * 16; for (let y = 0; y < 16; y++) for (let x = 0; x < 16; x++) p.set(x, y, px(X + x, Y + y, f)); };
 const sand = all(sandPx), wave = all(wavePx), letter = all(letterPx), board = over(boardPx, sandPx, ['#ded2ba', 0.12, '#786e62', 0.16], 0.5), hard = over(hardPx, sandPx, ['#d8ccb4', 0.1, '#998b75', 0.1], 0.5), sea = over(seaPx, [hardPx], ['#f4f5f0', 0.17, '#b4c2c4', 0.16], 0.5);
 const sandG = over(sandPx, letterPx, ['#e2d8c2', 0.08, '#a89a84', 0.1], 0.5);

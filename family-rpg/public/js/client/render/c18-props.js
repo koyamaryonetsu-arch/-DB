@@ -83,7 +83,7 @@ const NEST = (x) => { fill(x, '#6e5230', [[1, 5], [8, 1.6, 15, 5], [13, 10.6, 8,
 const put = (k, make) => { let c = memo.get(k); if (!c) { if (memo.size > 260) memo.clear(); memo.set(k, (c = make())); } return c; };
 export function prop18(kind, frame = 0, person = () => null) {
   if (kind.startsWith('c18on:')) { const [, what, ...rest] = kind.split(':'), base = person(rest.join(':')), cvs = base?.getContext ? base : base?.canvas?.(); return cvs ? onHead(base, cvs, what) : base; }
-  const n = kind.slice(5); if (n === 'fire') { const f = Math.floor(performance.now() / 160) % 4; return put(`fire${f}`, () => cv(16, 16, (x) => FIRE(x, f))); }
+  const n = kind.slice(5); if (n === 'none') return put(n, () => cv(2, 2, () => {})); if (n === 'fire') { const f = Math.floor(performance.now() / 160) % 4; return put(`fire${f}`, () => cv(16, 16, (x) => FIRE(x, f))); }
   return put(n, () => cv(...(ART[n] || ART.chip)));
 }
 // 頭の 上に のせる: 人の 絵の 一番 上の 見える 所を さがして、その 上に おく（絵が まだ 出来て いない 時は、人だけ）
