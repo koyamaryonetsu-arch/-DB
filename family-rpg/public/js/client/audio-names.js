@@ -315,6 +315,13 @@ export const TRACK_NAMES = {
   c18b_bottle: '月明かりの坂道',
   c18b_boss: '耳を近づける影',
   c18b_shelf: '小さな切れ端',
+  // 第6部 第1章 第3幕（audio-c18c.js）
+  c18c_town: 'やわらかい明かり',
+  c18c_towa: '少し進んで、少しもどる',
+  c18c_home: '集まって来る音',
+  c18c_window: 'お茶が冷めるまで',
+  c18c_sail: '白い丘の上',
+  c18c_boss: '風の来る所',
 };
 
 // 曲の 名前（heard … 聞いた 曲の { id: 場所の 名前 }）

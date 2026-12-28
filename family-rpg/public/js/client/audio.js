@@ -51,6 +51,7 @@ import { C14B_TRACKS } from './audio-c14b.js';
 import { SFX_C14B } from './sfx-c14b.js';
 import { SFX_C15AX } from './sfx-c15ax.js';
 import { SFX_C18A } from './sfx-c18a.js';
+import { SFX_C18C } from './sfx-c18c.js';
 // 第4部 第3章 第3幕・第4幕（第147回 F班）
 import { hideC14c } from '../shared/maps/c14c-flags.js';
 import { hideC14d } from '../shared/maps/c14d-flags.js';
@@ -82,6 +83,7 @@ import { hideC18a } from '../shared/maps/c18a-flags.js';
 import { C18A_MUSIC } from './audio-c18a.js';
 import { hideC18b } from '../shared/maps/c18b-flags.js';
 import { C18B_MUSIC } from './audio-c18b.js';
+import { C18C_MUSIC, hideC18cMusic } from './audio-c18c.js';
 
 // 第77回: 音を 作る ところは music-engine.js（新しい音・前の音）。ここは 曲の データと こうかおん
 import { MusicEngine, AdaptiveState, legacyParse, blipFreq } from './music-engine.js';
@@ -948,6 +950,7 @@ export class GameAudio {
         else if (SFX_C15AX[id]) SFX_C15AX[id](this, T);
         // 第6部 第1章 第1幕の 場面の 音（sfx-c18a.js）
         else if (SFX_C18A[id]) SFX_C18A[id](this, T);
+        else if (SFX_C18C[id]) SFX_C18C[id](this, T);
     }
   }
 }
@@ -1060,6 +1063,9 @@ hideC18a(TRACKS, C18A_MUSIC);
 // 第6部: 第1章 第2幕の 曲（audio-c18b.js。新しい id だけ）
 overlayTracks(TRACKS, C18B_MUSIC);
 hideC18b(TRACKS, C18B_MUSIC);
+// 第6部: 第1章 第3幕の 曲（audio-c18c.js。新しい id だけ）
+overlayTracks(TRACKS, C18C_MUSIC);
+hideC18cMusic(TRACKS);
 export const TRACK_IDS = Object.keys(TRACKS);
 export const _TRACKS = TRACKS;
 export const _parse = parse;

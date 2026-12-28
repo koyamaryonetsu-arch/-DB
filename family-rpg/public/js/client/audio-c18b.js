@@ -98,7 +98,7 @@ const c18bKuga = {
 
 // ═════════════ c18b_call: 着く（60。8秒。くり返さない）═════════════
 // しるしを 逆に: 上の ミ → ド → ラ → ソ → ラ → レ。3ばんめの 音（ファ・ファ#）は どこにも ない
-const CALL6 = 'E5:6 C5:4 A4:3 G4:2 A4:3 D4:14';
+export const CALL6 = 'E5:6 C5:4 A4:3 G4:2 A4:3 D4:14';
 const c18bCall = {
   bpm: 60, bar: 16, reverb: 0.6, fill: 0, night: {}, once: true,
   parts: [

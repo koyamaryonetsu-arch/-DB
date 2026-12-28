@@ -15,7 +15,7 @@ function shape(param, t, points) {
   for (const [s, v] of points.slice(1)) param.linearRampToValueAtTime(v, t + s);
 }
 // 声・こすれ: 波（または ざあざあ）→ フィルター → 大きさ。f・env・cut は [[秒, 値], …]
-function voice(a, { type = 'sawtooth', f = null, env, cut = null, filter = 'lowpass', q = 1, delay = 0, vib = null, trem = null }) {
+export function voice(a, { type = 'sawtooth', f = null, env, cut = null, filter = 'lowpass', q = 1, delay = 0, vib = null, trem = null }) {
   const ctx = a.ctx;
   if (!ctx) return;
   const t = ctx.currentTime + delay, end = env[env.length - 1][0];
