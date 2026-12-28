@@ -53,7 +53,7 @@ const PEOPLE = [ // 主の 強さ（★ごと・1〜5人の 時の 倍）。家�
   { hp: [0.28, 0.29, 0.35, 0.49, 0.53], atk: [3.3, 5.45, 6.3, 6.85, 7.65], spd: SPD },
 ];
 export const MY_CASES = ['雪に閉ざされた山荘（容疑者4人）　めやす　レベル30', '夜の豪華客船（容疑者5人）　めやす　レベル90', '古い劇場（容疑者5人）　めやす　レベル150', '霧の島の灯台屋敷（容疑者6人）　めやす　レベル165', '仮面舞踏会の城（容疑者7人）　めやす　レベル175']; // 名探偵の ★ごとの 1行
-export const STRONG = 1.1; // 名探偵で 外した 時（体力と 攻撃）
+export const STRONG = 1.05; // 名探偵で 外した 時（体力と 攻撃）
 export const FIXED_MY = Object.fromEntries(['e', 'c'].flatMap((k) => MY_LV.map((lv, i) => [`my_${k}${i + 1}`, {
   group: [[`my_${k === 'e' ? 'g' : 'k'}${i + 1}`, 1, 1]], bg: `mys_${k}${i + 1}`, bgm: 'boss', canFlee: false, boss: true, loseOk: true, famOnly: true, enemyLv: lv, enemyCurve: true,
   people: PEOPLE[i],
