@@ -35,7 +35,7 @@ test('船団: 板が 渡るのは、同じ 高さの 時だけ（旗の 色と �
   R.PLANKS18B.forEach((l, i) => l.filter((q) => q.flag?.startsWith('@')).forEach((q, j) => { const [a, b] = ends[i][j].map((n) => R.SHIPS18B[i][n]); for (const on of states(i)) assert.equal(has(on, q.flag), lv(a, on) === lv(b, on), `${i + 1} 板${j} [${key(on)}]`); }));
 });
 test('札の 家: 台本の 物の ぜんぶへ、どの 時でも 行ける。裏の 戸は、ふたの たなが 動くまで 見えない', () => {
-  const P = R.KUGA_POS18B; assert.ok(new Set(R.KUGA_ITEMS18B.filter((q) => !q.blank).map((q) => q.id)).size + R.KUGA_WALL18B.length >= 25);
+  const P = R.KUGA_POS18B; assert.ok(new Set(R.KUGA_ITEMS18B.map((q) => q.id)).size + R.KUGA_WALL18B.length >= 33);
   for (const fl of [[], ['c18b_call'], ['c18b_call', 'c18b_kite']]) { const on = new Set(fl), S = flood(kuga, P.arrive, on); for (const k of ['south', 'back', 'door7', 'door7Back', 'kuga', 'mate', 'rest', 'peddler', 'haruka', 'talk']) assert.ok(can(S, P[k]), `${k} [${fl}]`); assert.equal(can(S, P.north), on.has('c18b_kite'));
     for (const q of [...R.KUGA_ITEMS18B, ...R.KUGA_WALL18B]) if ((!q.flag || on.has(q.flag)) && !on.has(q.not) && (q.id !== 'back' || on.has('c18b_kite'))) assert.ok(near(S, q), `${q.id} [${fl}]`); }
 });

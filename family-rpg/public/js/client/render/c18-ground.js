@@ -2,6 +2,7 @@
 //   art: 'hats18' … ぼうしの 丘の 上（しきつもった ぼうし）／'steps18' … 砂や ほこりに のこる 4人分の 足あと（pts … マスの 点の ならび。まん中から はかる）／'light18' … 上から さす 光の たまり／'shade18' … 頭の 上の 長い テーブルの かげ
 import { makeCanvas } from './pixel.js';
 import { hash2 } from '../../shared/rng.js';
+import { stamp18 } from './c18b-glass.js';
 const R = (i, s) => hash2(i, s, 1733), TAU = Math.PI * 2, PR = 48;
 const HC = [['#7c6440', '#b69a68', '#dcc698'], ['#4a3a30', '#765c4c', '#9c7e6a'], ['#53585e', '#7c8288', '#a8acae'], ['#98958c', '#d4d1c8', '#f4f2ec'], ['#2a2c34', '#484a54', '#70737e'], ['#80683e', '#c0a470', '#e4d0a2'], ['#525a46', '#7c846a', '#a6ac94'], ['#7c5854', '#ae8680', '#d4b4aa'], ['#807868', '#bcb2a0', '#e0d8c8'], ['#6c5038', '#a07c58', '#c8a680']];
 function hats(p) {
@@ -50,7 +51,16 @@ function hull18(p) { // lv 1〜6 … 高いほど 腹が 下まで 見え、霧�
   g.fillStyle = 'rgba(20,14,12,0.5)'; g.fillRect(0, 0, W, 5); g.fillStyle = LV18[p.lv - 1]; g.fillRect(0, 8, W, 9); g.fillStyle = 'rgba(255,255,255,0.35)'; g.fillRect(0, 8, W, 2); g.restore();
   g.globalCompositeOperation = 'destination-out'; const f = g.createLinearGradient(0, H * (0.16 + u6 * 0.5), 0, H * (0.62 + u6 * 0.38)); f.addColorStop(0, 'rgba(0,0,0,0)'); f.addColorStop(1, `rgba(0,0,0,${1 - u6 * 0.5})`); g.fillStyle = f; g.fillRect(0, 0, W, H); if (p.gap) g.clearRect((p.gap[0] + 0.5) * Z, 0, (p.gap[1] - p.gap[0]) * Z, H); g.globalCompositeOperation = 'source-over'; c.pr = Z; return [c];
 }
+// びんの 坂: よこたわって 重なる びん。mask … マスごとの 色（a 青・b 緑・c 茶・それいがい … 坂では ない）。下の 段は 暗く、上の 段は 光が 通る。絵は c18b-glass.js の 使い回し
+const HEAP = { a: ['#0f3048', [0, 0, 0, 4, 3, 1]], b: ['#0e3a30', [1, 1, 1, 3, 0, 1]], c: ['#38240f', [2, 2, 2, 3, 2, 1]] };
+function heap(p) {
+  const Z = 40, m = 12, W = p.w * Z + m * 2, H = p.h * Z + m * 2, c = makeCanvas(W, H), g = c.getContext('2d'), at = (x, y) => HEAP[p.mask[Math.floor((y - m) / Z)]?.[Math.floor((x - m) / Z)]], L = [];
+  for (let y = 0; y < p.h; y++) for (let x = 0; x < p.w; x++) { const q = HEAP[p.mask[y][x]]; if (q) { g.fillStyle = q[0]; g.beginPath(); g.ellipse(m + (x + 0.5) * Z, m + (y + 0.5) * Z, Z * 0.68, Z * 0.6, 0, 0, TAU); g.fill(); } }
+  const N = p.w * p.h; for (const [k, n, z0, z1] of [[0, 2.4, 40, 50], [1, 2.6, 42, 58]]) { L.length = 0; for (let i = 0; i < N * n; i++) { const s = p.seed + k * 7, x = m + R(i, s + 1) * p.w * Z, y = m + R(i, s + 2) * p.h * Z, q = at(x, y); if (q) L.push([x, y, z0 + R(i, s + 3) * (z1 - z0), (R(i, s + 4) > 0.5 ? 1 : -1) * (1.5 + (R(i, s + 5) - 0.5) * 1.5), Math.floor(R(i, s + 6) * 6), q[1][Math.floor(R(i, s + 7) * 6)], k ? (R(i, s + 8) > 0.86 ? 2 : R(i, s + 8) > 0.3 ? 1 : 0) : 0]); }
+    L.sort((a, b) => a[1] - b[1]); for (const [x, y, z, a, sh, cl, lit] of L) stamp18(g, x - Math.sin(a) * z * 0.5, y + Math.cos(a) * z * 0.5, z, a, sh, cl, lit); if (!k) { g.globalCompositeOperation = 'source-atop'; g.fillStyle = 'rgba(8,22,38,0.52)'; g.fillRect(0, 0, W, H); g.globalCompositeOperation = 'source-over'; } }
+  g.globalCompositeOperation = 'source-atop'; const f = g.createLinearGradient(0, 0, 0, H); f.addColorStop(0, 'rgba(255,255,255,0.12)'); f.addColorStop(0.5, 'rgba(255,255,255,0)'); f.addColorStop(1, 'rgba(6,18,34,0.26)'); g.fillStyle = f; g.fillRect(0, 0, W, H); c.pr = Z; return [c];
+}
 const POOL = ['110,196,240', '116,224,172', '244,184,104', '255,214,150']; // ガラスを 通った 光が、足もとに 落とす 色（水の 底の あみ目）
 function pool(p) { const Z = 32, W = p.w * Z, H = p.h * Z, c = makeCanvas(W, H), g = c.getContext('2d'), C = POOL[p.c || 0]; g.save(); g.scale(W / 2, H / 2); g.translate(1, 1); const q = g.createRadialGradient(0, 0, 0, 0, 0, 1); q.addColorStop(0, `rgba(${C},0.4)`); q.addColorStop(0.6, `rgba(${C},0.2)`); q.addColorStop(1, `rgba(${C},0)`); g.fillStyle = q; g.fillRect(-1, -1, 2, 2); g.restore(); if (p.c !== 3) for (let i = 0; i < 13; i++) { const a = R(i, 95) * TAU, d = Math.sqrt(R(i, 96)) * 0.7, x = W / 2 + Math.cos(a) * d * W / 2, y = H / 2 + Math.sin(a) * d * H / 2, r = 7 + R(i, 97) * 9; g.strokeStyle = `rgba(255,255,255,${0.34 * (1 - d)})`; g.lineWidth = 2; g.beginPath(); g.ellipse(x, y, r, r * 0.55, R(i, 98) - 0.5, 0, TAU); g.stroke(); } c.pr = Z; return [c]; }
 function marks(p) { const Z = 48, c = makeCanvas(p.w * Z, p.h * Z), g = c.getContext('2d'); for (let i = 0; i < 6; i++) { const x = (0.5 + (i % 3) * 0.62) * Z, y = (0.42 + Math.floor(i / 3) * 0.5) * Z; g.strokeStyle = 'rgba(240,232,212,0.85)'; g.lineWidth = 3.4; g.beginPath(); g.ellipse(x, y, 9, 7, 0, 0, TAU); g.stroke(); g.fillStyle = 'rgba(240,232,212,0.3)'; for (let k = 0; k < 7; k++) g.fillRect(x + (R(k, i + 99) - 0.5) * 30, y + (R(k, i + 109) - 0.5) * 24, 2, 2); } c.pr = Z; return [c]; } // びんを 立てて 置いた、丸い 砂の 跡 6つ
-export const ground18 = (p) => ({ hull18, pool18: pool, marks18: marks,  beam18: beam, rug18: rug, chain18: chain, hats18: hats, steps18: steps, light18: light, shade18: shade })[p.art](p);
+export const ground18 = (p) => ({ hull18, heap18: heap, pool18: pool, marks18: marks,  beam18: beam, rug18: rug, chain18: chain, hats18: hats, steps18: steps, light18: light, shade18: shade })[p.art](p);

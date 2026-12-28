@@ -17,6 +17,9 @@ const near = (hor, k) => hor + 1 + k ** 1.5 * (BH - hor), bar = (x, l, w, c = ['
 const mist = (x, y, n, s, c, a) => { for (let i = 0; i < n; i++) { x.save(); x.translate(rnd(i, s) * 290 - 17, y + (rnd(i, s + 1) - 0.5) * 10); x.scale(1, 0.16); glow(x, 0, 0, 30 + rnd(i, s + 2) * 34, c, a); x.restore(); } };
 const pile = (x, l) => { for (const [a, y, z, r, s, c, lit] of l) stamp18(x, a, y, z, r, s % B18.n, c, lit); };
 
+// 夜の 地面: 青く 暗く して、月の 光の 落ちる 所だけ 明るく（cx … 光の まん中）
+const nightFloor = (x, hor, cx, w) => { x.save(); x.beginPath(); x.rect(0, 0, BW, BH); x.clip(); x.globalCompositeOperation = 'multiply'; x.fillStyle = grad(x, hor, BH, '#4c608a', '#33446c'); x.fillRect(0, hor, BW, BH - hor); x.globalCompositeOperation = 'screen'; for (const [r, a] of [[w, 0.3], [w * 0.62, 0.3], [w * 0.32, 0.2]]) { x.save(); x.beginPath(); x.rect(0, hor, BW, BH); x.clip(); x.translate(cx, hor + 20); x.scale(1, 0.26); glow(x, 0, 0, r, '176,204,240', a); x.restore(); } x.restore(); };
+
 // ───── 宙づりの 船団 ─────
 const ship = (x, a, y, z, C, d = 1) => { for (const u of [-13, 13]) line(x, [[a + u * z, y - 6 * z], [a + u * z * 0.5, -4]], 0.7 * z + 0.25, C[3]); x.save(); x.translate(a, y); x.scale(z * d, z); smooth(x, [[-22, -7], [-14, -5], [10, -5], [24, -11], [19, 3], [10, 9], [-10, 9], [-19, 3]], C[0]); smooth(x, [[-20, -6], [-14, -4.4], [10, -4.4], [22, -9.4], [17.6, 2.4], [9, 7.6], [-9, 7.6], [-17.6, 2.4]], C[1]); for (const v of [-1, 2.4, 5.4]) line(x, [[-17 + v * 0.7, v], [0, v + 0.8], [18 - v, v - 1]], 0.5, C[0]); line(x, [[-20, -6.4], [-13, -5], [10, -5], [23, -10.4]], 1.4, C[2]); line(x, [[-2, -5], [-2, -13]], 0.9, C[0]); line(x, [[-2, -12.6], [3.4, -11], [-2, -9]], 1, C[4]); x.restore(); };
 function ropeBack(x, hor, n) {
@@ -59,7 +62,7 @@ function topBack(x, hor, n) {
   sky(x, hor, n ? ['#0c1424', '#1a2638', '#33465a', '#5a6e7a'] : C18B_BGS.c18b_shelf.sky); wallCloth(x, hor, n, 14.7, 0.3);
   // 嵐の かべの 切れ間: 光が さしこむ 縦の すき間（少し 右）
   for (const [r, sx, a] of [[96, 0.62, 0.34], [90, 0.3, 0.5], [84, 0.12, 0.6]]) { x.save(); x.translate(131, 24); x.scale(sx, 1); glow(x, 0, 0, r, '226,238,240', n ? a * 0.5 : a); x.restore(); }
-  for (const [s, D] of [[-1, 0], [1, 256]]) { const f = (a) => { const u = Math.abs(a - D) / 92; return u < 1 ? 58 * (1 - u) ** 1.3 + 4 * Math.sin(a * 0.2) + 3 : 0; }; const P = [[D + s * 6, hor + 2]]; for (let i = 0; i <= 24; i++) { const a = D - s * i * 4; P.push([a, hor + 2 - f(a) * 0.92]); } P.push([D - s * 100, hor + 2]); poly(x, P, n ? '#12293c' : '#264e64'); pile(x, heap(hor, 760, 33 + s, f, 9, 15)); }
+  for (const [s, D] of [[-1, 0], [1, 256]]) { const f = (a) => { const u = Math.abs(a - D) / 92; return u < 1 ? 58 * (1 - u) ** 1.3 + 4 * Math.sin(a * 0.2) + 3 : 0; }; const P = [[D + s * 6, hor + 2]]; for (let i = 0; i <= 24; i++) { const a = D - s * i * 4; P.push([a, hor + 2 - f(a) * 0.92]); } P.push([D - s * 100, hor + 2]); poly(x, P, n ? '#12293c' : '#264e64'); pile(x, heap(hor, 760, 33 + s, f, 9, 15)); if (n) { x.save(); x.beginPath(); P.forEach(([a, b], i) => (i ? x.lineTo(a, b - 9) : x.moveTo(a, b))); x.clip(); x.globalCompositeOperation = 'multiply'; x.fillStyle = grad(x, hor - 70, hor, '#8ea4d0', '#546a9c'); x.fillRect(0, 0, BW, hor + 2); x.restore(); } }
   mist(x, hor, 9, 17.1, n ? '100,124,150' : '200,214,216', 0.36);
 }
 function topFloor(x, hor) {
@@ -68,4 +71,4 @@ function topFloor(x, hor) {
   pile(x, [[16, BH + 6, 60, -0.2, 0, 1, 2], [44, BH + 4, 38, 0.36, 4, 0, 1], [244, BH + 6, 58, 0.18, 5, 0, 2], [216, BH + 4, 34, -0.44, 1, 2, 1]]); for (const [a, w] of [[16, 26], [44, 16], [244, 26], [216, 15]]) { oval(x, a, BH + 2, w, 5, '#8c8a86'); oval(x, a - 2, BH + 1, w * 0.7, 3, '#a09d94'); }
 }
 const BACK = { c18b_rope: ropeBack, c18b_bottle: bottleBack, c18b_shelf: topBack }, FLOOR = { c18b_rope: ropeFloor, c18b_bottle: bottleFloor, c18b_shelf: topFloor };
-export const drawC18bBg = (x, d, hor) => BACK[d.deco](x, hor, !!d.night), drawC18bFloorBg = (x, d, hor) => FLOOR[d.deco](x, hor, !!d.night);
+export const drawC18bBg = (x, d, hor) => BACK[d.deco](x, hor, !!d.night), drawC18bFloorBg = (x, d, hor) => { FLOOR[d.deco](x, hor); if (d.night) nightFloor(x, hor, d.deco === 'c18b_shelf' ? 131 : 128, d.deco === 'c18b_shelf' ? 96 : 120); };
