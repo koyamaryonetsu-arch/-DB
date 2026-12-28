@@ -7,10 +7,10 @@ import { jobSign } from '../data/job-signs.js';
 import { pushBig } from './tennis-boss.js';
 import { num, rnd, room, fill, tier } from './tennis-util.js';
 
-// 打ち返した: ありえる 物だけ（受ける 組・時こく・とどく 所・動ける 速さ・技は ゲージが 満タンの 時だけ）
 // サーブの トスを 上げた
 export function toss(world, st, p, t) { const G = st.G, b = tossBall(++G.ids, p, t); G.balls = G.balls.filter((q) => q.kind !== 'toss'); G.balls.push(b); st.out.push(['b', b, 'V', 'toss']); return b; }
 export function onToss(world, st, p, e, now) { const G = st.G, t = Number(e[1]); if (G.sv?.i !== p.i || G.balls.some((q) => q.kind === 'toss') || !(t > now - 1000 && t < now + 150) || t < G.sv.at - 80) return; toss(world, st, p, t); }
+// 打ち返した: ありえる 物だけ（受ける 組・時こく・とどく 所・動ける 速さ・技は ゲージが 満タンの 時だけ）
 export function onHit(world, st, p, e, now) {
   const G = st.G, b = G.balls.find((q) => q.id === e[1] || (e[1] === 'V' && q.kind === 'toss' && q.by === p.i)), no = () => { if (p.s) world.send(p.s, { t: 'tn', k: 's', n: now, no: st.no, p: [], e: [['n', e[1]]] }); };
   const t = Number(e[2]), x = Number(e[6]), y = Number(e[7]), kind = ['hit', 'high', 'skill'].includes(e[3]) ? e[3] : 'hit';
@@ -19,13 +19,13 @@ export function onHit(world, st, p, e, now) {
   const c = touchOf(b, t, x, y, { long: p.long > now - 300 ? LONG : 0, combo: p.combo, skill: kind === 'skill' }); if (!c) return no();
   p.x = x; p.y = y; bound(p, p.team); strike(world, st, p, b, { kind: c.how === 'serve' ? 'hit' : kind, ax: num(e[4], -1, 1), ay: num(e[5], -1, 1), t, ...c, q: guarded(st, p, c.q) });
 }
-// 伝説・幻の 職業: 対戦で 技を 使った 後、弱い 返しを 1回だけ ふつうの 球に
 // 金の 球を 返した: ボス戦は ハート（満タンなら 全員の ゲージ）・対戦は 取った 人の ゲージ
 function gold(st, p) { const G = st.G, B = G.boss; if (B && B.hearts < B.hmax) { B.hearts++; st.out.push(['H', B.hearts, 1]); } else if (B) for (const i of G.on[0]) fill(st.ps.get(i), GOLD.all); else fill(p, GOLD.gauge); st.out.push(['$', p.i, B ? 1 : 0]); }
 // 結果の 画面に 出す 記録: いちばん 速い 球・スマッシュ・ファインプレー（飛びついて 返した）・いちばん 続いた 打ち合い
 function note(G, p, b, h) { if (b.kind !== 'big') p.top = Math.max(p.top, Math.round((Math.hypot(b.to[0] - b.from[0], b.to[1] - b.from[1]) / (b.t1 - b.t0)) * 1000 * KMH)); if (b.kind === 'smash') p.smash++; if (h.far) p.fine++; p.long_ = Math.max(p.long_, G.boss ? G.boss.run : G.rally); }
 // 弱点: 打った 時こくに 光って いた 所（かわった すぐ後は、前の 所も みとめる）
 const weakAt = (B, t) => (B.weak && t >= B.weak.t - 60 ? B.weak.k : B.weak?.was ?? null);
+// 伝説・幻の 職業: 対戦で 技を 使った 後、弱い 返しを 1回だけ ふつうの 球に
 export function guarded(st, p, q) { if (q !== 'weak' || !p.ward) return q; p.ward = 0; st.out.push(['g', p.i]); return 'good'; }
 // 球を 打った（人も コンピューターも）
 export function strike(world, st, p, b, h) {

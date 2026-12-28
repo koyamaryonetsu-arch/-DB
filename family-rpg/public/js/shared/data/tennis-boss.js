@@ -20,12 +20,12 @@ export const FIGHTS = [
   { hp: 78, dur: 1240, run: 3.2, wind: 720, rest: 260, more: 0, drop: 2, base: [['rally', 3], ['one', 3], ['lob', 2]], half: [['big', 4], ['many', 2]], last: [['shake', 3]] },
   { hp: 86, dur: 1150, run: 3.4, wind: 680, rest: 230, more: 0, drop: 2, base: [['curve', 3], ['shake', 3], ['many', 3], ['rally', 1]], half: [['big', 4], ['one', 2]], last: [['lob', 2]] },
   { hp: 108, dur: 1060, run: 3.5, wind: 640, rest: 240, more: 1, drop: 2, base: [['ghost', 3], ['lob', 2], ['one', 2]], half: [['many', 3], ['big', 3]], last: [['shake', 4]] },
-  { hp: 118, dur: 990, run: 3.7, wind: 610, rest: 230, more: 1, drop: 3, base: [['ice', 3], ['wind', 3], ['shake', 2], ['one', 2]], half: [['big', 4], ['half', 3]], last: [['many', 4]] },
-  { hp: 130, dur: 920, run: 3.9, wind: 580, rest: 220, more: 1, drop: 3, base: [['shake', 2], ['ghost', 3], ['wind', 2], ['one', 2], ['many', 2]], half: [['big', 5], ['half', 2], ['ice', 2]], last: [['lob', 3], ['curve', 3]] },
+  { hp: 124, dur: 930, run: 3.9, wind: 570, rest: 180, more: 1, drop: 3, base: [['ice', 3], ['wind', 3], ['shake', 2], ['one', 2]], half: [['big', 4], ['half', 3]], last: [['many', 4]] },
+  { hp: 136, dur: 920, run: 4, wind: 580, rest: 220, more: 1, drop: 3, base: [['shake', 2], ['ghost', 3], ['wind', 2], ['one', 2], ['many', 2]], half: [['big', 5], ['half', 2], ['ice', 2]], last: [['lob', 3], ['curve', 3]] },
 ];
 // 人数ごと（1〜5人）: 球の 数・ボスの 体力（2人を 1と して）
 export const BALLS = [1, 2, 3, 3, 4], HP_N = [0.5, 1, 1.35, 1.65, 1.95];
-export const HEARTS = [[6, 9, 11, 13, 15], [6, 9, 11, 13, 15], [6, 9, 12, 14, 16], [6, 9, 12, 14, 16], [6, 9, 12, 14, 16]]; // ★ごと・人数ごと（自動で 遊ぶ 人で はかった 数: test/tennis-play.js）
+export const HEARTS = [[5, 5, 5, 6, 6], [5, 4, 5, 6, 6], [5, 7, 9, 11, 11], [5, 5, 7, 7, 7], [5, 5, 7, 8, 9]]; // ★ごと・人数ごと（自動で 遊ぶ 人で はかった 数: test/tennis-play.js）
 export const ballsOf = (star, n) => Math.min(4, BALLS[n - 1] + (n > 1 ? FIGHTS[star - 1].more : 0));
 export const DIZZY_MS = 7500, DIZZY_AT = 0.5, LAST_AT = 0.25; // ボスが 目を 回す 所（体力の わりあい）・本気に なる 所
 export const MAD = [1, 0.94, 0.88]; // 体力が へると 速く なる（はじめ・半分・4分の1）

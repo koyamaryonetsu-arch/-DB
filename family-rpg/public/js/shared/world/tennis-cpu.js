@@ -5,7 +5,7 @@ import { svSpot, svMove } from '../tennis-serve.js';
 import { DT, rnd, gauss, auto, spot } from './tennis-util.js';
 import { strike, guarded, toss } from './tennis-hit.js';
 
-const LV = { sd: 100, flub: 0.05, vs: [0.2, 0.18, 0.18, 0.16, 0.15], k: 0.92, react: 240 }; // vs … 対戦で、もっと 落とす 分（★ごと。家族の ふつうの 人が ★1で 6〜7わり、★5で 4わり 勝つ くらい）
+const LV = { sd: 100, flub: 0.05, vs: [0.09, 0.1, 0.11, 0.09, 0.07], k: 0.92, react: 240 }; // vs … 対戦で、もっと 落とす 分（★ごと。家族の ふつうの 人が ★1で 6〜7わり、★5で 4わり 勝つ くらい）
 // その 人が 球を とれる 所と、よゆう（秒）: ネットの 近くなら はずむ 前にも とれる
 function best(q, b, now) {
   const slack = (x, y, t) => (t - now) / 1000 - Math.max(0, Math.hypot(x - q.x, y - q.y) - REACH) / SPEED, a = airAt(b, q.y), g = { x: b.to[0], y: b.to[1], t1: b.t1, how: 'ground', s: slack(b.to[0], b.to[1], b.t1) };
