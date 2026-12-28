@@ -36,7 +36,7 @@
 ## 品
 - 店ランク26（`C18A_SHOP_ADD` 10こ）: カモメ港の武具屋に `c18a_start` から（`data/shops.js`）
 - 合わせの品2（`C18A_RECIPES`）: 錨星の剣・継ぎ帆の外とう。どちらも「錨のかけら」1つ
-- 見た目4（`C18A_FUN`）: `c18af_coat`・`c18af_glove`・`c18af_mimi`・`c18af_hane`。**渡す場面は物語の係**
+- 見た目4（`C18A_FUN`）: `c18af_coat`・`c18af_glove`・`c18af_mimi`・`c18af_hane`。人が手渡す（宝箱に入れると `data/chest-swap.js` が別の物にかえる）。コートは丘のオルカ（`data/gift18.js`）
 - 素材: 嵐の帆布・古船の鉄（魔物）／錨のかけら（錨鳴らし）／飲まれた風（船呑み）
 - メダル: `boss_c18a_ikari`・`boss_c18a_funanomi`
 

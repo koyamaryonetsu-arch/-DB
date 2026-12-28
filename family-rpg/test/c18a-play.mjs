@@ -1,10 +1,11 @@
-// 第6部 第1章 第1幕を 幕を 開けた 形で 通す（node --import ./test/c18a-open-hook.mjs test/c18a-play.mjs [one|two|cuts|cut|lose|stay|free|gust|side|after|old|night|miss]。test/c18a-a.test.js から べつの node で）
+// 第6部 第1章 第1幕を 幕を 開けた 形で 通す（node --import ./test/c18a-open-hook.mjs test/c18a-play.mjs [one|two|cuts|cut|lose|stay|free|gust|side|coat|after|old|night|miss]。test/c18a-a.test.js から べつの node で）
 import assert from 'node:assert/strict';
 import { player15 } from './c15a-play.js';
 import { place, stepOn, talkTo, examine, fixedWorld } from './c9a-play.js';
 import { step, quiet, joinParty, answers } from './qb-helpers.js';
 import { Bot } from './helpers.js';
 import { record, resume } from './c17-cuts.mjs';
+import { ITEMS } from '../public/js/shared/data/items.js';
 import { MAPS, isBlocked } from '../public/js/shared/maps/index.js';
 import { C15A } from '../public/js/shared/maps/c15a-flags.js';
 import { C16A } from '../public/js/shared/maps/c16a-flags.js';
@@ -17,11 +18,12 @@ import { C17C } from '../public/js/shared/maps/c17c-flags.js';
 import { C17D } from '../public/js/shared/maps/c17d-flags.js';
 import { HILL17D, MORN17D } from '../public/js/shared/maps/c17d-names.js';
 import { C18A as A, C18A_LINE, C18A_MAP as M, C18A_BATTLE } from '../public/js/shared/maps/c18a-flags.js';
-import { C18A_MARK as K, C18A_GIFT } from '../public/js/shared/maps/c18a-names.js';
+import { C18A_MARK as K, C18A_GIFT, C18A_CHESTS } from '../public/js/shared/maps/c18a-names.js';
 import { DP, WP, TP } from '../public/js/shared/maps/c18a-spots.js';
 import { WIND18A, SAILS18A } from '../public/js/shared/maps/c18a-rows.js';
 import { windAt } from '../public/js/shared/c18a-wind.js';
 import { GUST_TEXT } from '../public/js/shared/world/wind18.js';
+import { partyOf } from '../public/js/shared/world/party.js';
 import { objective18a } from '../public/js/shared/data/c18a-objective.js';
 import { runScript } from '../public/js/shared/world/scripts.js';
 import { condOk } from '../public/js/shared/maps/index.js';
@@ -146,6 +148,21 @@ async function main(mode) {
     const got = [...(c.items || []).map((e) => [e.id, e.n || 1]), ...(c.gear || []).map((g) => [g.id || g, 1])].filter(([k]) => /^c18af_/.test(k)); assert.deepEqual(got.map(([k, n]) => `${k}${n}`).sort(), ['c18af_glove1', 'c18af_hane1', 'c18af_mimi1']);
     for (const id of ['c15a_orca', 'c15a_chizu', 'c16a_doko', 'c17d_keeper', 'harbor_master', 'old_sailor', 'port_kid', 'c5_sorane', 'c18a_bento', 'c18a_kasa', 'c18a_robo', 'c18a_orca_h', 'c18a_buddy_h', 'c18a_x_nest', 'c18a_x_garden', 'c18a_x_drum', 'c18a_x_chart', 'c18a_x_tools', 'c18a_x_post', 'c18a_x_board', 'c18a_x_cups', 'c18a_x_fish', 'c17d_ship', 'wind_altar']) { const f = n0(); await go(id); assert.ok(steps(b, f).length, id); }
     print({ side: t });
+  }
+  if (mode === 'coat') {
+    // 宝箱: 表の とおりの 物が 出る（装備は 入れない。data/chest-swap.js が かえた 箱が ない）
+    { const w = fixedWorld(18170), b = await person(w, 'ソラ', NEXT.map(([f]) => f)), c = b.s.char, seen = []; for (const map of Object.values(M)) for (const q of MAPS[map].chests || []) { assert.ok(!q.was, `${map} ${q.id}: ${q.was} が かわって いる`); const want = C18A_CHESTS[q.id], n = b.msgs.length, gold = c.gold, own = () => (c.items || []).filter((e) => e.id === want.item).reduce((s, e) => s + (e.n || 1), 0), had = own(); b.s.map = map; w.openChest(b.s, q); assert.ok(await quiet(w, [b])); if (want.gold) assert.equal(c.gold - gold, want.gold, q.id); else { assert.equal(own() - had, want.n, q.id); assert.ok(saw(b, ITEMS[want.item].name, n), q.id); } seen.push(q.id); } assert.deepEqual(seen.sort(), Object.keys(C18A_CHESTS).sort()); }
+    // コート: 帰って 来てから。いっしょの 家族 みんなに 1人 1つ・いなかった 人・切れた 人は 後で・二重に ならない
+    const COAT = 'c18af_coat', far = NEXT.map(([f]) => f), many = (q) => [...(q.s.char.items || []).map((e) => [e.id, e.n || 1]), ...(q.s.char.gear || []).map((g) => [g.id || g, 1])].filter(([k]) => k === COAT).reduce((s, [, n]) => s + n, 0), is = (l, ...n) => l.forEach((q, i) => { assert.equal(many(q), n[i], q.name); assert.equal(!!q.s.char.flags[C18A_GIFT.coat], !!n[i], q.name); });
+    const orca = async (q, l) => { const n = q.msgs.length; runScript(q.world, q.s, 'c18a_orca_h'); assert.ok(await quiet(q.world, l)); return n; }, hill = async (q, l) => place(q, HILL17D.map, H.x - 2, H.y + 1, 'up', { bots: l.filter((e) => e !== q) });
+    const again = async (w, a, b) => { if (!partyOf(w, b.s)?.members.includes(a.s.id)) await joinParty(w, a, b); }; // 切れた あと、また いっしょに
+    { const w = fixedWorld(18171), b = await person(w, 'ソラ', far.slice(0, far.indexOf(A.through))); await hill(b, [b]); await orca(b, [b]); is([b], 0); b.s.char.flags[A.through] = true; const n = await orca(b, [b]); assert.ok(saw(b, '……帰ったか。', n) && saw(b, 'すそは、見るな', n) && saw(b, '帆布のコート', n)); is([b], 1); for (let k = 0; k < 3; k++) { const m = await orca(b, [b]); assert.ok(!saw(b, '余った', m)); } is([b], 1); }
+    { const w = fixedWorld(18172), a = await person(w, 'ソラ', far), b = await person(w, 'ママ'), c = await person(w, 'パパ'), old = await person(w, 'ユキ'), l = [a, b, c, old]; for (const q of l.slice(1)) await joinParty(w, a, q); for (const q of [a, b, old]) await hill(q, l); await place(c, 'sea', 22, 33, 'up', { bots: [a, b, old] }); old.conn.web = true; old.conn.maps = 17; const n = b.msgs.length; await orca(a, l); is(l, 1, 1, 0, 0); assert.ok(b.msgs.slice(n).some((m) => m.t === 'toast' && /帆布のコート/.test(m.text))); assert.ok(!b.s.busy); await orca(b, l); await orca(a, l); is(l, 1, 1, 0, 0); old.conn.maps = 99; await hill(c, l); await orca(c, l); is(l, 1, 1, 1, 1); for (const q of l) await orca(q, l); is(l, 1, 1, 1, 1); }
+    // 2人が 同時に 話す・文の とちゅうで 切れる（どの 所でも、もどって もう一度 話せば ちょうど 1つ）
+    { const w = fixedWorld(18173), a = await person(w, 'ソラ', far), b = await person(w, 'ママ'), l = [a, b]; await joinParty(w, a, b); for (const q of l) await hill(q, l); runScript(w, a.s, 'c18a_orca_h'); runScript(w, b.s, 'c18a_orca_h'); assert.ok(await quiet(w, l)); is(l, 1, 1); }
+    for (const k of [0, 1, 2, 4, 8, 20]) for (const who of [0, 1]) { const w = fixedWorld(18174), a = await person(w, 'ソラ', far), b = await person(w, 'ママ'), l = [a, b]; await joinParty(w, a, b); for (const q of l) await hill(q, l); runScript(w, a.s, 'c18a_orca_h'); for (let i = 0; i < k; i++) await step(w, l); cut(l[who]); for (let i = 0; i < 40; i++) await step(w, [l[1 - who]]); l[who] = await back(l[who]); assert.ok(await quiet(w, l)); await again(w, ...l); assert.ok(l.every((q) => many(q) < 2)); for (const q of l) { await orca(q, l); await orca(q, l); } is(l, 1, 1); }
+    { const w = fixedWorld(18175), a = await person(w, 'ソラ', far), b = await person(w, 'ママ'), l = [a, b]; await joinParty(w, a, b); for (const q of l) await hill(q, l); cut(b); for (let i = 0; i < 5; i++) await step(w, [a]); await orca(a, [a]); is([a], 1); const b2 = await back(b); await quiet(w, [a, b2]); await again(w, a, b2); is([a, b2], 1, 0); await orca(b2, [a, b2]); is([a, b2], 1, 1); }
+    print({ coat: 1 });
   }
   if (mode === 'old') {
     // 前の 版の 画面（maps 17）: 新しい 場面は 始まらない・知らせが 出る・ただいま号と 祭壇の 前からの 用事は 使える。いっしょの 新しい 画面の 人だけ 見る
