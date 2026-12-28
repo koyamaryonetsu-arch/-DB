@@ -14,7 +14,8 @@ const CSS = `
 .fd-photo .fp-sun { position: absolute; left: 50%; top: 58%; width: 190%; aspect-ratio: 1; transform: translate(-50%, -50%); background: repeating-conic-gradient(rgba(255, 244, 170, 0.55) 0 9deg, transparent 9deg 18deg); border-radius: 50%; -webkit-mask: radial-gradient(#000 20%, transparent 62%); mask: radial-gradient(#000 20%, transparent 62%); }
 .fd-photo .fp-flags { position: absolute; inset: 0 0 auto; width: 100%; height: 20%; }
 .fd-photo .fp-title { position: absolute; left: 50%; top: 9%; transform: translateX(-50%) rotate(-3deg); font-size: clamp(30px, 11vmin, 64px); font-weight: 900; letter-spacing: 0.06em; color: #ff5a4d; white-space: nowrap; -webkit-text-stroke: 0.16em #fff; paint-order: stroke fill; text-shadow: 0 0.1em 0 rgba(120, 50, 30, 0.35); }
-.fd-photo .fp-title.long { font-size: clamp(22px, 7vmin, 44px); letter-spacing: 0.02em; }
+.fd-photo .fp-title.top { left: 5%; top: 5%; transform: rotate(-3deg); transform-origin: 0 100%; }
+.fd-photo .fp-title.long { left: 5%; top: 4%; transform: rotate(-1.5deg); transform-origin: 0 100%; font-size: clamp(20px, 6.6vmin, 40px); letter-spacing: 0.02em; }
 .fd-photo .fp-row { position: absolute; left: 0; right: 0; bottom: 4%; z-index: 2; display: flex; align-items: flex-end; justify-content: center; }
 .fd-photo .fp-p { display: flex; flex-direction: column; align-items: center; margin: 0 -1%; }
 .fd-photo .fp-p canvas { animation: fdhop 0.7s ease-in-out infinite alternate; width: 100%; height: auto; image-rendering: auto; filter: drop-shadow(0 4px 0 rgba(40, 90, 40, 0.35)); }
@@ -23,6 +24,7 @@ const CSS = `
 .fd-photo .fp-row.back canvas { animation-delay: -0.6s; }
 .fd-photo .fp-boss { position: absolute; right: 0; bottom: 34%; width: 27%; transform: rotate(-8deg); z-index: 1; }
 .fd-photo .fp-boss.side { width: 42%; bottom: 46%; right: 1%; z-index: 0; transform: none; }
+.fd-photo .fp-boss.tennis { width: 40%; bottom: 44%; }
 .fd-photo .fp-boss.side_kairyu { width: 62%; bottom: 45%; right: -3%; -webkit-mask: linear-gradient(#000 84%, transparent 97%); mask: linear-gradient(#000 84%, transparent 97%); }
 .fd-photo .fp-boss.side_shou { width: 38%; bottom: 49%; }
 .fd-photo .fp-boss.big { right: auto; left: -4%; width: 50%; bottom: 40%; transform: scaleX(-1); }
@@ -35,6 +37,9 @@ const CSS = `
 .fd-photo.many .fp-title { top: 6%; }
 .fd-photo.many .fp-boss { width: 23%; bottom: 47%; }
 .fd-photo.many .fp-boss.side { width: 44%; bottom: 66%; }
+.fd-photo.many .fp-boss.tennis { width: 38%; bottom: 62%; }
+.fd-photo.many .fp-title.top { top: 3%; }
+.fd-photo.many .fp-title.long { top: 2.5%; }
 .fd-photo.many .fp-boss.side_kairyu { width: 62%; }
 .fd-photo.many .fp-boss.big { width: 54%; bottom: 62%; }
 .fd-photo .fp-boss canvas { width: 100%; height: auto; }
@@ -77,7 +82,7 @@ export function noteFdPhoto(f, ph) {
   const boss = slot(ph.tb ? { tb: ph.tb } : { mon: ph.arts?.[0] || ph.art }), big = ph.arts?.[1] && slot({ mon: ph.arts[1] }); slots.push(boss); // arts … 竜のとりでの ★ごとの 主（2つ目は うしろの 巨竜）
   const pic = el('div', { class: 'fp-pic' }, el('div', { class: 'fp-sun' }), el('div', { html: flags() }), ...(big ? [el('div', { class: 'fp-boss side big' }, big)] : []), el('div', { class: `fp-boss${ph.arts ? ` side ${ph.arts[0]}` : ph.tb ? ' side tennis' : ''}` }, boss),
     ...Array.from({ length: 34 }, (_, i) => el('i', { class: 'fp-c', style: { left: `${(i * 37) % 100}%`, background: COLORS[i % 6], animationDuration: `${2.6 + (i * 7 % 10) / 5}s`, animationDelay: `${-(i * 13 % 30) / 10}s` } })),
-    ...(back ? [el('div', { class: 'fp-row back two' }, ...people.slice(0, back))] : []), el('div', { class: `fp-row${n - back === 2 ? ' two' : ''}` }, ...people.slice(back)), el('div', { class: `fp-title${ph.t ? ' long' : ''}`, text: ph.t || 'クリア！' }));
+    ...(back ? [el('div', { class: 'fp-row back two' }, ...people.slice(0, back))] : []), el('div', { class: `fp-row${n - back === 2 ? ' two' : ''}` }, ...people.slice(back)), el('div', { class: `fp-title${ph.t ? ' long' : ph.tb || ph.arts ? ' top' : ''}`, text: ph.t || 'クリア！' }));
   const box = el('div', { class: `fd-photo${back ? ' many' : n > 3 ? ' tight' : ''}` }, el('div', { class: 'fp-card' }, pic, el('div', { class: 'fp-foot' }, el('span', {}, ph.name, el('b', { text: ph.star })), el('span', { class: 'fp-tm' }, ph.time, best ? el('small', best[1] ? { class: 'rec', text: '新記録！' } : { text: `ベストタイム ${best[0]}` }) : null))));
   document.getElementById('ui').append(box);
   f.fdPhoto = { id: ph.id, box, timer: setInterval(() => {

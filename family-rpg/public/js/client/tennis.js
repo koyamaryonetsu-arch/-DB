@@ -6,6 +6,7 @@
 import { COURTS, HALF, BOSS_Y, TIMING, LONG, REACH, CHEERS, LIMIT_MS } from '../shared/data/tennis.js';
 import { cl, sgn, ballAt, bounceAt, qualityOf, reachOf, shotOf, moveOf, bound, onIce, shapeAt } from '../shared/tennis-ball.js';
 import { jobSign } from '../shared/data/job-signs.js';
+import { tierFx } from '../shared/data/job-tier.js';
 import { colorOf } from './render/race-view.js';
 import { makeView, drawCourt, drawNet, drawMark } from './render/tennis-court.js';
 import { drawBoss, warmBoss, bossNeed } from './render/tennis-boss.js';
@@ -77,7 +78,7 @@ export class TennisGame {
   begin(m, now) {
     const old = this.st, same = old && old.seq === m.seq; if (this.off === undefined) { this.off = this.want = m.n - now; this.pings = 0; } this.drawn = false;
     const s = this.st = { ...m, G: m.g || null, ps: same ? old.ps : new Map(), evs: same ? old.evs : [], sentAt: same ? old.sentAt : 0, pingAt: same ? old.pingAt : 0, fx: same ? old.fx : [], loaded: same ? old.loaded : false, sw: same ? old.sw : 0, untilAt: m.until ? now + m.until : 0 };
-    for (const w of m.who) { const o = s.ps.get(w.i) || { i: w.i, x: 0, y: 0, vx: 0, vy: 0, f: 0, g: 0, fresh: 1 }; Object.assign(o, w, { form: jobSign(w.job) }); s.ps.set(w.i, o); } for (const i of [...s.ps.keys()]) if (!m.who.some((w) => w.i === i)) s.ps.delete(i);
+    for (const w of m.who) { const o = s.ps.get(w.i) || { i: w.i, x: 0, y: 0, vx: 0, vy: 0, f: 0, g: 0, fresh: 1 }; Object.assign(o, w, { form: jobSign(w.job), T: tierFx(w.cpu ? '' : w.job) }); s.ps.set(w.i, o); } for (const i of [...s.ps.keys()]) if (!m.who.some((w) => w.i === i)) s.ps.delete(i);
     s.my = s.ps.get(m.me);
     if (s.G) {
       this.sides(); s.star = s.G.star; s.f = sgn(s.my.team || 0); s.G.balls.forEach((b) => { b.at = 0; }); if (same && old.G?.boss && s.G.boss) Object.assign(s.G.boss, { act: old.G.boss.act, hurtAt: old.G.boss.hurtAt }); if (s.G.boss) s.G.boss.nx = s.G.boss.x;
@@ -101,6 +102,7 @@ export class TennisGame {
       case 'H': if (B) { B.hearts = e[1]; if (e[2] < 0) { this.shake = now; this.fx({ k: 'heart', x: 0, y: -6 }); } else this.say('ハート回復！', 'good'); this.hud.beat = now; } break;
       case 'D': if (B) { B.diz = e[1]; G.balls = []; B.wind = null; if (e[1]) { this.say('ボスが目を回した！', 'gold', '全員で打ちこめ！　落としても平気'); this.fx({ k: 'chance', x: 0, y: 4 }); this.snd('chance'); } else this.say('ボスが立ち直った', ''); } break;
       case 'E': G.env = e[1]; this.say({ ice: '床がこおる！', wind: '風が来る！', half: 'コートがせまくなる！' }[e[1].k], ''); this.snd('warn'); break;
+      case 'g': if (o) { this.fx({ k: 'save', x: o.x, y: o.y, z: 1 }); if (o === s.my) { this.hud.judge('弱い返しを防いだ！', 'good'); this.snd('block'); } } break;
       case 'w': G.wall[e[1]] = e[2]; break;
       case 'c': if (o) { this.hud.stamp(o, CHEERS[e[2]]); this.snd('cheer', 0.5); } break;
       case 'O': G.over = now; G.won = e[1]; if (B) { this.say(e[1] ? '勝利！' : 'ハートがなくなった…', e[1] ? 'gold' : 'bad'); G.balls = []; } else this.say(`${TEAMS[e[1]][0]}の勝ち！`, 'gold'); this.fx({ k: B && !e[1] ? 'lose' : 'win', x: 0, y: 0, text: '' }); this.game.audio.play?.(B && !e[1] ? 'lose' : 'victory'); this.bgm = ''; for (const q of s.ps.values()) q.mood = [B ? (e[1] ? 'joy' : 'sad') : q.team === e[1] ? 'joy' : 'sad', now + 2000]; break;
@@ -111,7 +113,7 @@ export class TennisGame {
   num(d, x, now) { (this.st.nums ||= []).push({ d, x, at: now }); if (this.st.nums.length > 12) this.st.nums.shift(); }
   say(t, c = '', sub = '') { this.hud.say(t, c, sub); }
   hitFx(b, q, o) { this.fx({ k: q === 'just' ? 'just' : q === 'weak' ? 'weak' : 'hit', x: b.from[0], y: b.from[1], z: 1, hue: o?.form?.hue || 'gold' }); this.snd(q === 'just' ? 'just' : q === 'weak' ? 'weak' : 'hit'); }
-  skillFx(o, b) { this.fx({ ...o.form, k: 'skill', x: b.from[0], y: b.from[1], z: 1, tx: b.to[0], ty: b.to[1] }); this.snd('skill'); this.hud.skill(o.form, o === this.st.my ? '' : o.name); }
+  skillFx(o, b) { this.fx({ ...o.form, up: o.T?.up, glow: o.T?.glow, k: 'skill', x: b.from[0], y: b.from[1], z: 1, tx: b.to[0], ty: b.to[1] }); this.snd('skill'); this.hud.skill(o.form, o === this.st.my ? '' : o.name, o.T?.glow); }
 
   // ───── 1コマの 計算 ─────
   tick(dt, now) {
@@ -135,11 +137,11 @@ export class TennisGame {
     const o = { long: r.f & 2 ? LONG : 0, combo: r.combo, skill: kind === 'skill' }, c = G.balls.filter((b) => !b.fly && !b.tmp && !b.miss && b.side === r.team && (!b.only || b.for === s.me) && !(b.only && kind === 'skill')).map((b) => [b, qualityOf(b, t, r.x, r.y, o)]).filter((q) => q[1]).sort((a, b) => (this.mineOf(b[0]) ? 1 : 0) - (this.mineOf(a[0]) ? 1 : 0) || Math.abs(a[0].t1 - t) - Math.abs(b[0].t1 - t))[0];
     s.swAt = now; r.sw = { at: now - 60, kind: kind === 'high' ? 'high' : 'swing' };
     if (!c) { s.stun = now + WHIFF; this.fx({ k: 'whiff', x: r.x, y: r.y, z: 1 }); this.snd('whiff'); return; }
-    const [b, q] = c, ax = Math.abs(d.x) < 0.25 ? 0 : d.x, ay = Math.abs(d.y) < 0.4 ? 0 : d.y, f2 = (v) => Math.round(v * 100) / 100, T = Math.round(t), h = { i: s.me, team: r.team, x: f2(r.x), y: f2(r.y), t: T, kind, ax: f2(ax), ay: f2(ay), q, form: r.form.form };
+    const [b, q0] = c, q = q0 === 'weak' && r.f & 16 ? 'good' : q0, ax = Math.abs(d.x) < 0.25 ? 0 : d.x, ay = Math.abs(d.y) < 0.4 ? 0 : d.y, f2 = (v) => Math.round(v * 100) / 100, T = Math.round(t), h = { i: s.me, team: r.team, x: f2(r.x), y: f2(r.y), t: T, kind, ax: f2(ax), ay: f2(ay), q, form: r.form.form, up: r.T.up };
     if (reachOf(b, r.x, r.y, o.long) === 'far') { r.sw.kind = 'dive'; r.lean = [b.to[0], b.to[1], now]; }
     this.ev(['h', b.id, T, kind, h.ax, h.ay, h.x, h.y]); this.send(true); G.balls = G.balls.filter((x) => x !== b);
     const nb = b.chain ? { ...b, id: `t${b.id}`, from: [h.x, h.y, 1], to: b.chain.length ? [h.x * 0.6, h.y] : [0, BOSS_Y], t0: T, t1: T + 1500, h: 4.6, fly: 1, kind: 'big' } : shotOf(h, { id: `t${b.id}`, boss: !!G.boss, fast: COURTS[G.star - 1].vs.fast, n: G.boss ? 0 : (b.n || 0) + 1, wind: shapeAt(G.env, T).wind });
-    G.balls.push({ ...nb, tmp: 1, prev: b.id, was: b }); this.hitFx(nb, q, r); if (kind === 'skill') { this.skillFx(r, nb); r.g = 0; s.gHold = t + 700; }
+    G.balls.push({ ...nb, tmp: 1, prev: b.id, was: b }); this.hitFx(nb, q, r); if (kind === 'skill') { this.skillFx(r, nb); r.g = r.T.keep; s.gHold = t + 700; }
     this.hud.judge(q === 'just' ? 'ちょうど！' : q === 'weak' ? (b.heavy ? '重い球…' : t < b.t1 - TIMING.good ? '早い' : t > b.t1 + TIMING.good ? 'おそい' : 'とどいた！') : '', q);
   }
   others(t, dt) { const s = this.st; for (const o of s.ps.values()) { if (o === s.my || !o.net) continue; const n = o.net, a = cl((t - n.t) / 1000, 0, 0.35), ex = n.x + n.vx * a, ey = n.y + n.vy * a, k = Math.min(1, dt * 10); if (Math.hypot(ex - o.x, ey - o.y) > 5) { o.x = ex; o.y = ey; } const px = o.x, py = o.y; o.x += (ex - o.x) * k; o.y += (ey - o.y) * k; if (dt > 0) { o.vx = (o.x - px) / dt; o.vy = (o.y - py) / dt; } } if (s.rest) { const f = s.f; s.my.x = 6.1 * f; s.my.y = -9.5 * f; s.my.vx = s.my.vy = 0; } }
@@ -154,7 +156,7 @@ export class TennisGame {
     const L = [], P = new Map(); // [奥ゆき, かく]
     for (const b of G.balls) { const a = ballAt(b, t), k = b.off ? 1 - cl((now - b.offAt) / 170) : 0; if (k > 0) { a.x += b.off[0] * k; a.y += b.off[1] * k; a.z = Math.max(0, a.z + b.off[2] * k); } P.set(b, a); if (t < b.t0 - 30 && b.kind !== 'serve') continue;
       if (!b.fly && b.side === s.my.team && t < b.t1 + TIMING.late && !b.tmp) { const show = b.fakes ? 0.42 : b.form === 'drop' ? 0.6 : 0; if (a.u > show && a.u >= 0) { const mine = this.mineOf(b); drawMark(c, V, { x: b.to[0] * f, y: b.to[1] * f, u: a.u, mine, just: Math.abs(t - b.t1) < TIMING.just, t: now }); if (!mine && b.for !== undefined && s.ps.get(b.for)) this.tag(c, s.ps.get(b.for).name, b.to[0] * f, b.to[1] * f, colorOf(s.ps.get(b.for))); } }
-      const tr = []; for (let j = 5; j > 0; j--) { const q = t - j * 28; if (q > b.t0) { const p = ballAt(b, q); tr.push([p.x * f, p.y * f, p.z]); } } const hue = b.form ? s.ps.get(b.by)?.form?.hue || 'gold' : s.ps.has(b.by) ? this.hueOf(s.ps.get(b.by)) : 'red', y = a.y * f, one = (dx, fake) => L.push([y, () => drawBall(c, V, { x: (a.x + dx) * f, y, z: a.z, kind: b.form ? 'skill' : b.kind, hue, t: now, trail: dx ? tr.map(([p, q, r]) => [p + dx * f, q, r]) : tr, fake })]);
+      const tr = []; for (let j = 5; j > 0; j--) { const q = t - j * 28; if (q > b.t0) { const p = ballAt(b, q); tr.push([p.x * f, p.y * f, p.z]); } } const hue = b.form ? s.ps.get(b.by)?.form?.hue || 'gold' : s.ps.has(b.by) ? this.hueOf(s.ps.get(b.by)) : 'red', y = a.y * f, one = (dx, fake) => L.push([y, () => drawBall(c, V, { x: (a.x + dx) * f, y, z: a.z, kind: b.form ? 'skill' : b.kind, up: b.form ? s.ps.get(b.by)?.T?.up : 1, glow: b.form ? s.ps.get(b.by)?.T?.glow : 0, hue, t: now, trail: dx ? tr.map(([p, q, r]) => [p + dx * f, q, r]) : tr, fake })]);
       const sp = Math.sin(Math.PI * cl(a.u * 0.5)); for (const d of b.fakes || []) if (a.u < 0.97) one(d * sp, true); one(0, false); }
     if (B) { const pose = this.bossPose(t, now); L.push([BOSS_Y + 0.5, () => drawBoss(c, V, { star: G.star, x: B.x, y: BOSS_Y, t: now, face: 0, hp: B.hp / B.max, ...pose })]); }
     for (const o of s.ps.values()) { if (B && o.out) continue; const S = o.team === s.my.team ? 1 : -1, [ox, oy] = o.out ? [6.1 * S * sgn(0), -9.5 * S] : [o.x * f, o.y * f]; L.push([oy, () => this.man(c, V, o, ox, oy, S, now)]); }

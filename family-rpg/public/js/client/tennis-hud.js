@@ -3,6 +3,7 @@
 import { GOAL, LIMIT_MS, CHEERS, COURTS } from '../shared/data/tennis.js';
 import { HUES } from '../shared/data/job-signs.js';
 import { colorOf } from './render/race-view.js';
+import { EDGE } from './render/famact-tier.js';
 
 const GOLD = 'background:linear-gradient(#fffbe0 10%,#ffd25a 52%,#c9822a);-webkit-background-clip:text;background-clip:text;color:transparent';
 const CSS = `
@@ -16,7 +17,7 @@ body.tennis-on #hud,body.tennis-on #labels,body.tennis-on #touch,body.tennis-on 
 #tennis .msg{left:0;right:0;top:33%;text-align:center;font-size:31px;font-style:italic;letter-spacing:.04em;opacity:0;transition:opacity .25s}#tennis .msg small{display:block;font-size:14px;font-style:normal;margin-top:7px;white-space:normal}#tennis .msg.gold b{color:#ffd95a}#tennis .msg.bad b{color:#ff8f80}#tennis .msg.good b{color:#a8f5c4}
 #tennis .cnt{left:50%;top:40%;transform:translate(-50%,-50%);font-size:92px;font-style:italic}#tennis .cnt b{${GOLD};filter:drop-shadow(0 3px 0 #120e24);padding:0 .15em}#tennis .cnt,#tennis .skn b{text-shadow:none}
 #tennis .jd{left:50%;bottom:30%;transform:translateX(-50%);font-size:21px;font-style:italic;opacity:0}#tennis .jd.just{color:#ffe45c;font-size:25px}#tennis .jd.weak{color:#c8d0e8}
-#tennis .skn{left:0;right:0;top:25%;text-align:center;padding:.3em 0;font-size:23px;opacity:0;transition:opacity .2s}#tennis .skn small{font-size:13px;margin-right:.8em}
+#tennis .skn{left:0;right:0;top:25%;text-align:center;padding:.3em 0;border:0 solid transparent;font-size:23px;opacity:0;transition:opacity .2s}#tennis .skn small{font-size:13px;margin-right:.8em}
 #tennis .gg{left:50%;bottom:var(--b);transform:translateX(-50%);font-size:14px;text-align:center}#tennis .gg div{width:230px;height:7px;margin:0 auto 6px;background:rgba(12,8,28,.75);border-radius:4px;overflow:hidden}#tennis .gg u{display:block;height:100%;width:0;background:var(--c)}
 #tennis .pad{position:absolute;inset:0}#tennis .bt{position:absolute;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:900;text-align:center;line-height:1.15;border:3px solid rgba(255,255,255,.6);background:rgba(20,14,44,.62);font-size:15px;text-shadow:0 1px 2px #000}#tennis .bt.on{background:rgba(255,207,74,.75);transform:scale(.94)}
 #tennis .bt.H{width:86px;height:86px;right:calc(var(--r) + 4px);bottom:calc(var(--b) + 4px);font-size:21px;border-color:#ffd25a}#tennis .bt.G{width:64px;height:64px;right:calc(var(--r) + 98px);bottom:calc(var(--b) + 0px);font-size:13px}#tennis .bt.S{width:68px;height:68px;right:calc(var(--r) + 26px);bottom:calc(var(--b) + 98px);background:conic-gradient(var(--d) calc(var(--g,0)*1%),rgba(20,14,44,.62) 0);color:#fff;opacity:.82}#tennis .bt.S.full{opacity:1;border-color:#fff;box-shadow:0 0 16px 3px var(--c)}
@@ -56,7 +57,7 @@ export class TennisHud {
   h(k, el, v) { if (this.v[k] !== v) { this.v[k] = v; el.hidden = v; } }
   say(t, c, sub = '') { this.m = performance.now(); const W = this.box.clientWidth || 360; this.msg.className = `o msg ${c || ''}`; this.msg.style.fontSize = t.length * 32 > W * 0.9 ? `${((W * 0.9) / t.length).toFixed(1)}px` : ''; this.msg.firstChild.textContent = t; this.msg.lastChild.textContent = sub; this.msg.style.opacity = 1; }
   judge(t, q) { if (!t) return; this.jd.className = `o jd ${q}`; this.jd.textContent = t; this.jd.style.opacity = 1; this.jAt = performance.now(); }
-  skill(S, name) { this.skn.innerHTML = '<small></small><b></b>'; this.skn.firstChild.textContent = name; this.skn.lastChild.textContent = S.name; this.skn.style.background = `linear-gradient(90deg,transparent,${HUES[S.hue][2]} 22%,${HUES[S.hue][1]} 78%,transparent)`; this.skn.style.opacity = 1; this.sAt = performance.now(); }
+  skill(S, name, glow = 0) { const E = EDGE[glow]; this.skn.style.borderImage = E ? `linear-gradient(90deg,transparent,${E[1]} 25%,${E[0]} 50%,${E[1]} 75%,transparent) 1` : ''; this.skn.style.borderWidth = E ? `${glow + 1}px 0` : '0'; this.skn.innerHTML = '<small></small><b></b>'; this.skn.firstChild.textContent = name; this.skn.lastChild.textContent = S.name; this.skn.style.background = `linear-gradient(90deg,transparent,${HUES[S.hue][2]} 22%,${HUES[S.hue][1]} 78%,transparent)`; this.skn.style.opacity = 1; this.sAt = performance.now(); }
   stamp(o, t) { const s = document.createElement('span'); s.textContent = `${o.name}「${t}」`; s.style.setProperty('--k', colorOf(o)); this.sts.append(s); while (this.sts.children.length > 3) this.sts.firstChild.remove(); setTimeout(() => s.remove(), 2200); }
   update(g, now) {
     const s = g.st, G = s.G, live = s.ph === 'race' && !!G; if (this.v.live !== live) { this.v.live = live; this.el.classList.toggle('idle', !live); } if (!live) return; const t = g.srv(), B = G.boss, touch = this.touchy(), P = !!g.game.input.pad?.on; if (this.v.touch !== touch) { this.v.touch = touch; g.fit(); }

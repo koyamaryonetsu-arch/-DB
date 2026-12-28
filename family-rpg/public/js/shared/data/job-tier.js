@@ -12,8 +12,9 @@ export const tierFx = (job) => TIER_FX[tierOf(job)];
 // 選ぶ 窓に 出す 短い 文（段が 上がるごとに 1つずつ ふえる）。新しい ゲームは ここに 1行 足す
 export const TIER_LINES = {
   side: ['技が大きく強い', '使った後もゲージが3割残る', '近くの家族のハートが1つ回復'],
+  tennis: ['技の球が大きく、速く、強い', '使った後もゲージが3割残る', 'ボス戦は1人1回、ハートも1つ回復。対戦は弱い返しを1回防ぐ'],
   race: ['技が大きく、使うと加速', '加速が長く、ゲージも3割残る', '次の妨害を1回防ぐ'],
 };
 // 大きさや 力の ない 形の 技は、上級の 1行を かえる（form … jobSign(職業).form）
-const FIRST = { side: { heal: '回復した後、少しの間守られる', guard: '守りが長く続く', stop: '足止めが長く強い', cheer: '応援が長く強い' } };
+const FIRST = { side: { heal: '回復した後、少しの間守られる', guard: '守りが長く続く', stop: '足止めが長く強い', cheer: '応援が長く強い' }, tennis: { combo: '強い球が4回に増える', heal: '手が届く時間が長い', guard: '壁が返す球も、強い球になる', stop: 'おそくする時間が長い', cheer: '足が速い時間が長い' } };
 export const tierLines = (game, job, form) => (TIER_LINES[game] || []).slice(0, tierOf(job)).map((t, i) => (!i && FIRST[game]?.[form]) || t);

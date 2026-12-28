@@ -21,7 +21,9 @@ export function reachOf(b, x, y, more = 0) { const d = Math.hypot(b.to[0] - x, b
 // どの 強さの 球に なるか（combo … 連打の 技の のこり。heavy な 球は 弱い 返しに）
 export function qualityOf(b, t, x, y, { long = 0, combo = 0, skill = false } = {}) { const q = timingOf(b, t), r = reachOf(b, x, y, long); return !q || !r ? null : skill || combo ? 'just' : b.heavy || r === 'far' ? 'weak' : q; }
 
-// 打った 球。h … { i 番, team, x, y, t 打った 時こく, kind 'hit'|'high'|'skill', ax, ay 方向（自分から 見て 右・前が プラス）, q 'just'|'good'|'weak', form }
+// 上の 段の 職業（up … data/job-tier.js）の 技の 球は、少し 速く・大きく 曲がる
+const fastBy = (up) => 1 + ((up || 1) - 1) / 2;
+// 打った 球。h … { i 番, team, x, y, t 打った 時こく, kind 'hit'|'high'|'skill', ax, ay 方向（自分から 見て 右・前が プラス）, q 'just'|'good'|'weak', form, up 技の 大きさ }
 //   長い 打ち合いは だんだん 速く なる（いつまでも 終わらない 試合に しない）
 //   c … { fast 球の 速さ, wind [横, 前], boss: ボス戦か, id 新しい 球の 番号, n 何回目の 打ち合い }。乱数は つかわない（どの 画面でも 同じ 球）
 export function shotOf(h, c) {
@@ -37,6 +39,7 @@ export function shotOf(h, c) {
   if (f) {
     const o = { to: [X(4.1), (ay < -0.5 ? 5.5 : 9.2) * S], h: 0.75, d: 1000 }, e = (Math.abs(ax) < 0.25 ? -Math.sign(h.x * S || 1) : Math.sign(ax)) * S;
     if (f === 'rush') Object.assign(o, { heavy: 1, d: 960 }); else if (f === 'shot') o.d = 900; else if (f === 'sweep') Object.assign(o, { to: [e * 4.5, 6.4 * S], curve: -e * 2.6 }); else if (f === 'storm') Object.assign(o, { d: 1080, fakes: o.to[0] > 0 ? [-5.2, -2.6] : [5.2, 2.6] }); else if (f === 'drop') Object.assign(o, { to: [X(4.1), 9.8 * S], h: 9, d: 1700 });
+    if (h.up > 1 && ['rush', 'shot', 'sweep', 'storm', 'drop'].includes(f)) { const v = fastBy(h.up); o.curve = (o.curve || 0) * h.up; return { ...mk(o), t1: t0 + Math.round(cl(o.d, least, 1900) / v) }; }
     return mk(o);
   }
   if (h.kind === 'high') return mk({ to: [X(4.1), (q === 'weak' ? 6.4 : q === 'just' ? 10.2 : 9.4) * S], h: q === 'weak' ? 3.4 : 4.4, d: q === 'just' ? 1500 : 1720 });

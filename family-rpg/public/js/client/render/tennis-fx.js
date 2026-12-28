@@ -4,6 +4,7 @@
 import { TAU, INK, sin, cos, cl, mix, ease, out, rnd, hexA, rad, lin, ell, line, poly, starPath, store } from './tennis-kit.js';
 import { HUES } from '../../shared/data/job-signs.js';
 import { thing, THINGS } from './famact-things.js';
+import { EDGE } from './famact-tier.js';
 export { TennisMen, drawRacket, RACKETS } from './tennis-men.js';
 
 export const BALLS = ['hit', 'high', 'weak', 'serve', 'curve', 'drop', 'skill', 'big']; // drawBall の kind
@@ -17,8 +18,8 @@ const ballArt = (k, n) => kept(`b${k}|${n}`, 80, 80, (x) => { // 中の 半径 3
   const C = SKIN[k] || SKIN.hit; ell(x, 40, 40, 38, 38, 'rgba(255,255,255,.92)'); ell(x, 40, 40, 35.5, 35.5, '#1a1430'); ell(x, 40, 40, 30.5, 30.5, rad(x, 30, 28, 46, C[0], C[1], C[2])); x.save(); x.beginPath(); x.arc(40, 40, 30.5, 0, TAU); x.clip(); x.translate(40, 40); x.rotate((n * TAU) / 8); x.lineWidth = 4.6; x.strokeStyle = 'rgba(255,255,255,.95)'; for (const s of [-1, 1]) { x.beginPath(); x.arc(s * 36, 0, 27, 0, TAU); x.stroke(); } x.restore(); ell(x, 29, 27, 8, 5.5, 'rgba(255,255,255,.85)', -0.7);
 });
 const TAIL = { hit: '#fff7a0', serve: '#fff7a0', high: '#9fe4ff', weak: '#d8dccc', curve: '#8dff9a', drop: '#ffc45a', big: '#ffb03a' };
-export function drawBall(ctx, V, { x, y, z = 0, kind = 'hit', hue = 'gold', t = 0, trail = [], fake = false }) {
-  const x0 = ctx, [sx, sy, sk] = V.pt(x, y, 0), [X, Y, k] = V.pt(x, y, z), C = HUES[hue] || HUES.gold, big = kind === 'big', r = Math.max(big ? 14 : 6, k * (big ? 0.78 : kind === 'skill' ? 0.36 : 0.3)), col = fake ? '#b98aff' : kind === 'skill' ? C[1] : TAIL[kind] || TAIL.hit; x0.save();
+export function drawBall(ctx, V, { x, y, z = 0, kind = 'hit', hue = 'gold', t = 0, trail = [], fake = false, up = 1, glow = 0 }) {
+  const x0 = ctx, [sx, sy, sk] = V.pt(x, y, 0), [X, Y, k] = V.pt(x, y, z), C = HUES[hue] || HUES.gold, big = kind === 'big', r = Math.max(big ? 14 : 6, k * (big ? 0.78 : kind === 'skill' ? 0.36 * (1 + (up - 1) * 2) : 0.3)), col = fake ? '#b98aff' : kind === 'skill' ? C[1] : TAIL[kind] || TAIL.hit; x0.save();
   // かげ（本物だけ。分身には かげが ない）。高いほど うすく 広く
   if (!fake) { const q = cl(z / 7), R = Math.max(5, (big ? 0.7 : 0.34) * sk) * (1 + q * 0.5); ell(x0, sx, sy, R, R * Math.max(0.34, V.tilt * 0.8), `rgba(8,4,24,${0.62 - q * 0.26})`); if (z > 1.1) { x0.strokeStyle = 'rgba(255,255,255,.34)'; x0.lineWidth = 1.5; x0.setLineDash([2.5, 4]); x0.beginPath(); x0.moveTo(X, Y + r); x0.lineTo(sx, sy); x0.stroke(); x0.setLineDash([]); } }
   // 尾: 太さが だんだん 細く
@@ -28,7 +29,21 @@ export function drawBall(ctx, V, { x, y, z = 0, kind = 'hit', hue = 'gold', t = 
   const n = Math.floor(t / (kind === 'high' || kind === 'weak' ? 90 : 38)) & 7, R = (r * 40) / 32; x0.drawImage(ballArt(fake ? 'fake' : big ? 'big' : SKIN[kind] ? kind : 'hit', n), X - R, Y - R, R * 2, R * 2); x0.lineCap = 'round';
   if (kind === 'curve') for (const e of [0, Math.PI]) for (const [w, c] of [[4.4, 'rgba(12,40,24,.8)'], [2.4, '#c8ffc0']]) { x0.beginPath(); x0.arc(X, Y, r * 1.7, t / 90 + e, t / 90 + e + 1.5); x0.lineWidth = w; x0.strokeStyle = c; x0.stroke(); }
   if (kind === 'drop') for (const [w, c] of [[5, 'rgba(60,24,8,.85)'], [2.6, '#ffd77a']]) line(x0, [[X - r * 0.8, Y + r * 1.5], [X, Y + r * 2.2], [X + r * 0.8, Y + r * 1.5]], c, w); if (kind === 'skill') { starPath(x0, X, Y, r * 1.9, 0.3, 4, t / 140); x0.globalAlpha = 0.5; x0.fillStyle = C[0]; x0.fill(); }
+  if (glow && !fake) halo(x0, X, Y, r, t, glow);
   x0.restore();
+}
+
+// 上の 段の 職業（data/job-tier.js の glow）の 技の 球: 1 … ふちの 輪・2 … 回る 光の 弧も・3 … 金の 星も
+function halo(x, X, Y, r, t, n) {
+  const C = EDGE[n]; x.globalAlpha = 0.9; ring(x, X, Y, r * 1.55, C[1], r * 0.2); if (n > 1) for (const e of [0, Math.PI]) { x.beginPath(); x.arc(X, Y, r * 2.05, t / 110 + e, t / 110 + e + 1.7); x.strokeStyle = C[0]; x.lineWidth = r * 0.18; x.stroke(); }
+  if (n > 2) for (let i = 0; i < 3; i++) { const a = -t / 170 + (i * TAU) / 3; starPath(x, X + cos(a) * r * 2.6, Y + sin(a) * r * 2.6, r * 0.55, 0.45, 5, a); x.fillStyle = C[i % 2]; x.fill(); } x.globalAlpha = 1;
+}
+// 使った 人の 足もと（はじめの 0.75秒。横から見る 冒険の famact-tier.js と 同じ 考え）
+function crown(x, X, Y, q, ms, n, V) {
+  const k = ms / 750, C = EDGE[n]; if (k >= 1) return; const o = x.globalAlpha; x.globalAlpha = o * (1 - k);
+  for (let i = 0; i < n; i++) { const e = cl(k * 1.5 - i * 0.16); if (e > 0) ring(x, X, Y, q * (0.8 + (2.4 + i * 0.6) * out(e)), C[i % 2], q * 0.14, V.tilt); }
+  if (n > 1) { const l = q * 2.7 * out(k * 1.8); for (let i = 0; i < 7; i++) { const a = Math.PI * (1.1 + (0.8 * i) / 6), h = l * (i % 2 ? 1 : 0.75), Yy = Y - q * 1.1; poly(x, [[X + cos(a) * q * 0.7, Yy + sin(a) * q * 0.7], [X + cos(a - 0.06) * h, Yy + sin(a - 0.06) * h], [X + cos(a + 0.06) * h, Yy + sin(a + 0.06) * h]], hexA(C[i % 2], 0.75)); } }
+  if (n > 2) for (let i = 0; i < 6; i++) { const a = (i * TAU) / 6 + ms / 420, d = q * (0.9 + 1.5 * out(k * 1.4)); starPath(x, X + cos(a) * d, Y - q * 1.1 + sin(a) * d * 0.7, q * 0.26 * (1 - k * 0.5), 0.45, 5, a); x.fillStyle = C[i % 2]; x.fill(); } x.globalAlpha = o;
 }
 
 // ───── 一しゅんの 絵 ─────
@@ -80,8 +95,8 @@ function icon(x, skin, X, Y, r, C, t, rot = 0, i = 0, a = 1) {
 // 打つ 人の 足もと: どの 技も 同じ 始まり（レースと 同じ 光の すじ）
 function open(x, X, Y, q, ms, C, V) { const u = cl(ms / 560); if (u >= 1) return; const o = x.globalAlpha; x.globalAlpha = o * (1 - u); shine(x, X, Y - q, q * 2.8, C[1], 1); x.globalCompositeOperation = 'lighter'; spokes(x, X, Y - q, q * (0.7 + out(u) * 1.6), q * (1.3 + out(u) * 2.6), 12, C[1], Math.max(2, q * 0.12), u * 0.9); x.globalCompositeOperation = 'source-over'; for (const [r, w, c] of [[2.3, 0.2, C[1]], [1.7, 0.1, C[0]]]) ring(x, X, Y, q * r * out(u * 1.5), c, q * w, V.tilt); x.globalAlpha = o; }
 function skill(x, V, f, ms, u, C) {
-  const { form = 'rush', skin = 'star', x: ax, y: ay, tx = 0, ty = 6, t = 0 } = f, [X, Y, q] = V.pt(ax, ay, 0), [TX, TY, tq] = V.pt(tx, ty, 0), S = Math.sign(ty - ay) || 1, fly = cl((ms - 60) / 620), at = (e, z = 1) => V.pt(mix(ax, tx, e), mix(ay, ty, e), z), fade = cl((1 - u) * 3), ang = Math.atan2(TY - Y, TX - X); x.globalAlpha = fade;
-  open(x, X, Y, q, ms, C, V);
+  const { form = 'rush', skin = 'star', x: ax, y: ay, tx = 0, ty = 6, t = 0 } = f, [X, Y, q0] = V.pt(ax, ay, 0), [TX, TY, tq0] = V.pt(tx, ty, 0), q = q0 * (f.up || 1), tq = tq0 * (f.up || 1), S = Math.sign(ty - ay) || 1, fly = cl((ms - 60) / 620), at = (e, z = 1) => V.pt(mix(ax, tx, e), mix(ay, ty, e), z), fade = cl((1 - u) * 3), ang = Math.atan2(TY - Y, TX - X); x.globalAlpha = fade;
+  open(x, X, Y, q, ms, C, V); if (f.glow) crown(x, X, Y, q0, ms, f.glow, V);
   if (form === 'rush') { // 重い 球の 通り道: 太い 光の 道と、かける もの
     for (let i = 0; i < 6; i++) { const e = fly - i * 0.07; if (e <= 0 || fly >= 1.0) continue; const [a, b, k] = at(e), w = k * (0.95 - i * 0.12); x.globalAlpha = fade * (0.75 - i * 0.11); x.save(); x.translate(a, b); x.rotate(ang); for (const [z, c] of [[w * 0.36, C[2]], [w * 0.2, C[0]]]) line(x, [[-w * 0.8, -w], [w * 0.25, 0], [-w * 0.8, w]], c, z); x.restore(); } x.globalAlpha = fade; if (fly < 1) { const [a, b, k] = at(fly, 1.1); shine(x, a, b, k * 1.8, C[1], 0.9); icon(x, skin, a, b, k * 0.95, C, t, skin === 'ship' || skin === 'beast' ? 0 : ang); } else quake(x, TX, TY, tq, (ms - 680) / 700, C, V);
   } else if (form === 'sweep') { // 大きな 三日月が、外へ 曲がって 進む
