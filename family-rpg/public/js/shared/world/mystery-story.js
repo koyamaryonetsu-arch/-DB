@@ -137,7 +137,9 @@ export function stateOf(M, id) {
 }
 const sent = (M) => { if (!M.st.sy) Object.defineProperty(M.st, 'sy', { value: new Map(), enumerable: false }); return M.st.sy; };
 // 前と 同じなら 送らない
-function push(M, id, force = false) { const s = stateOf(M, id), k = JSON.stringify(s); if (!force && sent(M).get(id) === k) return; sent(M).set(id, k); M.send(id, { k: 'sy', s }); }
+//   left（待つ 秒）は 画面が 自分で 数える。1秒ごとに 全部を 送らない
+const still = (x) => x && { ...x, left: x.left === null ? 0 : 1 };
+function push(M, id, force = false) { const s = stateOf(M, id), k = JSON.stringify(s && { ...s, wait: still(s.wait), ask: still(s.ask), quiz: still(s.quiz) }); if (!force && sent(M).get(id) === k) return; sent(M).set(id, k); M.send(id, { k: 'sy', s }); }
 function pushAll(M) { for (const s of M.sess()) if (s.away) sent(M).delete(s.charId); else push(M, s.charId); } // 切れて いる 人には 届かない → もどった 時に かならず 送る
 const ev = (M, id, e, o = {}) => M.send(id, { k: 'ev', e, ...o }); // 文字は tx（t は 送り物の 種類の 名前）
 const news = (M, t, but = null) => { for (const s of M.sess()) if (s.charId !== but) ev(M, s.charId, 'news', { tx: t }); };
