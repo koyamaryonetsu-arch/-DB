@@ -16,7 +16,7 @@ const CSS = `
 .my-body:has(.myc.acc) { grid-template-columns: minmax(0, 1fr); } .my-body:has(.myc.acc) .my-look { display: none; }
 .myc .now { position: sticky; bottom: 0; z-index: 1; display: flex !important; flex-wrap: wrap; align-items: center; gap: 2px 10px !important; padding: 6px 2px 2px; background: #0a0b1c; border-top: 1px solid rgba(255, 255, 255, 0.25); line-height: 1.35; } .myc .now .a { flex: 1 1 12em; min-width: 0; } .myc .now .a b { color: var(--accent); } .myc-left { color: #ffd9a0; white-space: nowrap; } .myc .now .late { flex: 1 1 100%; font-size: 0.86em; color: #ffd9a0; }
 .myc-book { display: grid; gap: 6px; } .myc-book > div { padding: 6px 10px; border: 1px solid rgba(255, 255, 255, 0.2); border-radius: 8px; background: #14162e; line-height: 1.5; white-space: pre-line; } .myc-book b { display: block; color: var(--accent); }
-.myc.acc [hidden] { display: none !important; }
+.myc.acc [hidden] { display: none !important; } .my:has(.myc.acc) .my-more { transform: translate(-50%, calc(-1 * var(--now, 60px))); }
 @media (orientation: landscape) { .myc.acc .now, .myc.acc .myc-book { grid-column: 1 / -1; } .myc-book { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; } .myc.acc { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 14px; } }`;
 const css = () => { if (!document.getElementById('myc-css')) document.head.append(el('style', { id: 'myc-css', text: CSS })); };
 const stop = (fn) => (e) => { e.stopPropagation(); fn(); };
@@ -52,12 +52,14 @@ MY_UIS.accuse = (ui, h) => {
   const book = el('div', { class: 'myc-book' }, notes.map((n) => el('div', {}, el('b', { text: n.where ? `${n.title}（${n.where}）` : n.title }), (n.lines || []).join('\n'))));
   const left = el('div', {}, el('h3', { text: '犯人' }), who), right = el('div', {}, el('h3', { text: '決め手の証拠' }), box);
   const root = el('div', { class: 'myc acc' }, left, right, book, el('div', { class: 'now' }, pick, clock(ui.left), swap, ui.late ? el('span', { class: 'late', text: `ほかのみんなは、もう決めた。手を止めたまま${ui.late}秒たつと、締め切りになる` }) : null));
-  const names = () => pick.replaceChildren('犯人：', el('b', { text: ui.who.find((p) => p.id === m.who)?.n || 'まだ' }), '　証拠：', el('b', { text: ui.l.find((c) => c.id === m.clue)?.t || 'まだ' }));
+  // 「続きがある」の 印は、下の 段（選んだ 答え・残り時間）の 上に
+  const lift = () => root.closest('.my')?.style.setProperty('--now', `${root.lastChild.offsetHeight}px`);
+  const names = () => { pick.replaceChildren('犯人：', el('b', { text: ui.who.find((p) => p.id === m.who)?.n || 'まだ' }), '　証拠：', el('b', { text: ui.l.find((c) => c.id === m.clue)?.t || 'まだ' })); lift(); };
   const paint = () => {
     [...who.children].forEach((b, i) => { const on = m.who === ui.who[i].id; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
     left.hidden = right.hidden = !!m.book; book.hidden = !m.book; swap.textContent = m.book ? '答えにもどる' : '手帳を見る'; ev();
   };
   h.go('この答えに決める', () => (m.who && (m.clue || !ui.l.length) ? { who: m.who, clue: m.clue || '' } : null)); paint();
-  requestAnimationFrame(() => { const b = root.closest('.my-body'); if (b) { b.scrollTop = m.top || 0; b.onscroll = () => { m.top = b.scrollTop; }; } }); // ほかの 人が 答えて 描き直されても、見て いた 所の まま
+  requestAnimationFrame(() => { lift(); const b = root.closest('.my-body'); if (b) { b.scrollTop = m.top || 0; b.onscroll = () => { m.top = b.scrollTop; }; } }); // ほかの 人が 答えて 描き直されても、見て いた 所の まま
   return root;
 };
