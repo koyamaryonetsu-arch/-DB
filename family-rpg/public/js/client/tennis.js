@@ -159,8 +159,8 @@ export class TennisGame {
     }
     if (!c) { this.whiff(kind, now); return; } if (c[0].kind === 'toss') { this.strike(c[0], touchOf(c[0], t, r.x, r.y), kind, d, t, t, now); return; } s.pend = { id: c[0].id, kind, d, tp: t, T: c[1], far: 99 }; this.meet(d, t, now);
   }
-  // 球が 入れかわる 時（味方と 同じ 球を 打った・ほかの 人の 返し）: 今 見えて いる 所から、なめらかに つなぐ。はなれて いる ほど ゆっくり
-  slide(b, a, c, old, now) { const o = this.offOf(old, now); b.off = [a.x + o[0] - c.x, a.y + o[1] - c.y, a.z + o[2] - c.z]; b.offAt = now; b.offMs = cl(70 * Math.hypot(b.off[0], b.off[1]), 170, 420); }
+  // 球が 入れかわる 時（味方と 同じ 球を 打った・ほかの 人の 返し）: 今 見えて いる 所から、なめらかに つなぐ。はなれて いる ほど ゆっくり。自分たちへ 来る 球は 短く（打つ 時に、見える 所と 本当の 所が ずれない）
+  slide(b, a, c, old, now) { const o = this.offOf(old, now); b.off = [a.x + o[0] - c.x, a.y + o[1] - c.y, a.z + o[2] - c.z]; b.offAt = now; b.offMs = b.side === this.st.my.team && !b.fly && !b.miss ? cl((b.t1 - this.srv()) * 0.4, 60, 170) : cl(70 * Math.hypot(b.off[0], b.off[1]), 170, 420); }
   offOf(b, now) { if (!b.off) return [0, 0, 0]; const k = 1 - cl((now - b.offAt) / (b.offMs || 170)), q = k * k * (3 - 2 * k); return b.off.map((v) => v * q); }
   how(kind, tp) { const r = this.st.my; return { long: r.f & 2 ? LONG : 0, combo: r.combo, skill: kind === 'skill', tp }; }
   whiff(kind, now) { const s = this.st, r = s.my; r.sw = { at: now - 60, kind: kind === 'high' ? 'high' : 'swing', back: r.sw?.back, how: kind === 'soft' ? 'soft' : '' }; s.stun = now + WHIFF; this.fx({ k: 'whiff', x: r.x, y: r.y, z: 1 }); this.snd('whiff'); }

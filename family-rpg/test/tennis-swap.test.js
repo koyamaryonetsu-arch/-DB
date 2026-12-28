@@ -29,3 +29,6 @@ test('2対2・おくれ 150ミリ秒: 味方と 重なっても、点は どの 
   let back = 0; const p = await playTennis({ n: 4, mode: 'vs', up: 150, down: 150, jit: 30, skill: 0.6, seed: 5, stay: true, maxMin: 4, on: (k, q) => { for (const o of q.ps) if (o.g.st && !o.w) { o.w = 1; const e = o.g.event.bind(o.g); o.g.event = (x, n) => { const was = o.g.st.G.balls.length; if (x[0] === 'p') (o.pts ||= []).push(x[2].join()); e(x, n); if (x[0] === 'n' && o.g.st.G.balls.some((b) => b.miss) && was) back++; }; } } });
   assert.equal(p.res.length, 1); const L = p.ps.map((o) => o.pts), n = Math.min(...L.map((l) => l.length)); assert.ok(n > 5); for (const l of L) assert.deepEqual(l.slice(0, n), L[0].slice(0, n)); assert.ok(back <= 2, `もどった ${back}`);
 });
+test('自分たちへ 来る 球: 打つ 時には、見える 所と 本当の 所が ずれない（おくれ 40・150ミリ秒）', async () => {
+  for (const up of [40, 150]) { let n = 0, bad = 0; await playTennis({ n: 2, mode: 'vs', star: 3, up, down: up, jit: up / 5, skill: 'home', seed: 2, stay: true, maxMin: 3, on: (k, q) => { for (const o of q.ps) if (o.g.st && !o.w) { o.w = 1; const g = o.g, S = g.strike.bind(g); g.strike = (b, ...a) => { if (b.kind !== 'toss') { n++; const f = g.offOf(b, performance.now()); if (Math.hypot(f[0], f[1]) > 0.5) bad++; } S(b, ...a); }; } } }); assert.ok(n > 20 && bad / n < 0.03, `${up}: ${bad}/${n}`); }
+});
