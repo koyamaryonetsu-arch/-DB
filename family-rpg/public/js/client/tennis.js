@@ -129,6 +129,7 @@ export class TennisGame {
     if (s.ph === 'load' && !s.loaded && this.artOk()) { s.loaded = true; this.ev(['L']); }
     if (s.ph === 'race' && G) {
       s.count = t < G.t0 ? Math.ceil((G.t0 - t) / 1000) : 0; const d = this.read(), P = this.press; this.press = [];
+      if (G.sv && t > G.sv.auto + 3000) G.sv = null; // サーブの 番は、サーバーが 自動で 打つ 時こくを すぎたら かならず 外す（知らせを 受けそこねても 動けなく ならない）
       const sh = s.sh = shapeAt(G.env, t); if (!s.rest && G.sv && svSpot(G, s.me)) { const q = svSpot(G, s.me), r = s.my; if (t >= G.sv.at && !this.toss()) moveOf(r, { x: d.x * s.f, y: d.y * s.f }, Math.min(0.05, dt / 1000), { team: r.team, k: 0.5 }); svMove(r, q, t, G.sv.at, dt / 1000); } else if (!s.rest) { const n = Math.max(1, Math.ceil(dt / 17)), w = { x: d.x * s.f, y: d.y * s.f }, busy = now - (s.swAt || 0) < 150, r = s.my, dash = dashOf(r, w, G.balls); for (let k = 0; k < n; k++) moveOf(s.my, G.over ? { x: 0, y: 0 } : w, dt / 1000 / n, { team: s.my.team, fast: s.my.f & 1, slow: s.my.f & 4, ice: onIce(sh.ice, s.my.x, s.my.y), wind: sh.wind, half: sh.half, k: now < (r.down || 0) ? 0 : busy ? 0.45 : dash }); }
       if (s.rest) { const k = P.length ? { hit: 0, high: 1, skill: 2 }[P[0]] : -1; if (k >= 0) this.cheer(k); } else if (!G.over && t >= G.t0) for (const k of P) this.swing(k, d, t, now);
       this.others(t, dt / 1000); for (const b of G.balls) if (!b.fly && b.kind !== 'toss' && !b.bo && t > bounceAt(b)) { b.bo = 1; const a = ballAt(b, bounceAt(b)); this.fx({ k: 'bounce', x: a.x, y: a.y }); this.snd('bounce', this.mineOf(b) ? 1 : 0.45); }

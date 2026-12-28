@@ -70,7 +70,7 @@ export class TennisHud {
     if (this.v.g !== gg) { if (gg >= 100 && this.v.g !== null && this.v.g !== undefined && this.v.g < 100) { g.snd('full'); } this.v.g = gg; this.S.style.setProperty('--g', gg); this.S.classList.toggle('full', gg >= 100); this.gg.querySelector('u').style.width = `${gg}%`; }
     this.t('ct', this.cnt.firstChild, s.count && s.count < 4 ? String(s.count) : ''); if (this.v.cs !== s.count) { this.v.cs = s.count; if (s.count && s.count < 4) g.snd('tick'); else if (!s.count && t < G.t0 + 500) { g.snd('go'); this.say(B ? '試合開始！' : '試合開始！', 'gold'); } }
     { const n = B ? s.run || 0 : Math.max(0, ...G.balls.map((b) => b.n || 0)), k = n > 3 && !G.over ? n : 0; if (this.v.ral !== k) { this.v.ral = k; this.ral.innerHTML = k ? `<b>${k}</b>${B ? '回連続' : '回'}` : ''; this.ral.classList.toggle('f', k >= (B ? FIRE_AT.boss : FIRE_AT.vs)); } }
-    { const v = G.sv, me = v?.i === s.me, on = v && t > v.at - 300 && !G.over; this.t('tip', this.tip, !on ? '' : me ? (g.toss() ? '輪が重なる時に、打つ' : `「打つ」でトスを上げる`) : `${s.ps.get(v.i)?.name || ''}のサーブ`); }
+    { const v = G.sv, me = v?.i === s.me, on = v && t > v.at - 300 && !G.over && !this.jAt; /* 打った 時の 文字と 同じ 所に 重ねない */ this.t('tip', this.tip, !on ? '' : me ? (g.toss() ? '輪が重なる時に、打つ' : `「打つ」でトスを上げる`) : `${s.ps.get(v.i)?.name || ''}のサーブ`); }
     if (this.m && now - this.m > 1500) { this.m = 0; this.msg.style.opacity = 0; } if (this.jAt && now - this.jAt > 520) { this.jAt = 0; this.jd.style.opacity = 0; } if (this.sAt && now - this.sAt > 1000) { this.sAt = 0; this.skn.style.opacity = 0; }
   }
 }

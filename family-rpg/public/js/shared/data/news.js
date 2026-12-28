@@ -11,6 +11,13 @@ import { PART5_C16A_OPEN } from '../maps/c16a-flags.js';
 import { PART5_C17A_OPEN } from '../maps/c17a-flags.js';
 
 export const NEWS = [
+  // テニスの 作り直し（data/tennis.js・tennis-boss.js）
+  ...(FAMILY_DUNGEON_OPEN && fdOf('tennis').ready ? [{
+      id: 'fd-tennis2',
+      date: '2026-12-28',
+      title: 'テニスを作り直した',
+      text: '家族ダンジョンのテニスです。球が速くなり、たくさん走って打ち返します。\nサーブは線の後ろから。ネットの前では、ボレーとスマッシュが打てます。\nボス戦は、場面が次々に変わります。光る弱点をねらおう。\n中身が大きく変わったので、タイムは新しく数え直します。',
+  }] : []),
   // 家族と 一緒に 戦った 魔物を、1人ずつ えらぶ（world/recruit-share.js）
   {
     id: 'befriend-each',

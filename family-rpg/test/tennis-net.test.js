@@ -70,3 +70,13 @@ test('目を 回す 所: どの 場面の 間に 半分を 切っても、つぎ
     } }); assert.ok(cut && diz > cut && diz - cut < 12000, `${scene} ${diz - cut}`); if (at < LAST_AT) assert.ok(mad && told, scene);
   }
 });
+test('サーブの 番: 打ったら どの 画面でも 消える・番の 間に ボスは 打って こない・だれも 打たなくても 自動で 進む', async () => {
+  for (const [mode, n, lazy] of [['boss', 4, false], ['boss', 3, true], ['vs', 4, false], ['vs', 2, true], ['vs', 5, false]]) {
+    let on = 0, long = 0, serves = 0, was = false; const late = new Map(); const p = await playTennis({ n, mode, star: 2, seed: 40 + n, skill: 0.6, up: 120, down: 120, jit: 60, stay: true, on: (k, q) => {
+      const st = q.run.st, G = st?.G, now = q.world.now(); if (st?.ph !== 'race' || !G || G.over) return; if (G.boss) G.boss.hearts = G.boss.hmax;
+      if (lazy) for (const x of q.ps) if (!x.lazy) { x.lazy = 1; const f = x.g.read; x.g.read = () => (x.g.st.G.sv ? { x: 0, y: 0 } : f()); }
+      if (G.sv) { if (!was) { on = now; serves++; } long = Math.max(long, now - Math.max(on, G.sv.at)); assert.ok(!G.balls.some((b) => b.by === 'B' && b.t0 > on + 50 && !b.free), '番の 間に ボスの 球'); } was = !!G.sv;
+      q.ps.forEach((x, i) => { const v = x.g.st?.G?.sv; if (v && !G.sv) { late.set(i, (late.get(i) || 0) + 1); assert.ok(late.get(i) < 30, `${mode} ${i}: 番が 残る`); } else late.set(i, 0); });
+    } }); assert.equal(p.res.length, 1); assert.ok(serves >= 2, `${mode} ${serves}`); assert.ok(long < 6000, `${mode} ${long}`);
+  }
+});
