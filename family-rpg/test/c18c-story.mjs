@@ -1,4 +1,4 @@
-// 第6部 第1章 第3幕を 幕を 開けた 形で 通す（node --import ./test/c18c-open-hook.mjs test/c18c-story.mjs spots|one|two|late|cuts|cut|lose|auto|sees|errand|side|night|old|after。test/c18c-story.test.js から べつの node で）※ ネタバレ注意
+// 第6部 第1章 第3幕を 幕を 開けた 形で 通す（node --import ./test/c18c-open-hook.mjs test/c18c-story.mjs spots|one|two|late|cuts|cut|lose|sees|errand|side|night|old|after。test/c18c-story.test.js から べつの node で）※ ネタバレ注意
 //   しかけ（巻き上げ機・引っ越し屋・屋根番）は c18c-play-run.mjs
 import assert from 'node:assert/strict';
 import { person, YES as YES0 } from './c18a-play.mjs';
@@ -108,7 +108,8 @@ async function main(mode) {
   if (mode === 'cuts') {
     const w0 = fixedWorld(18550), a = await person(w0, 'ソラ', BEFORE), list = record(a); await whole([a]); assert.ok(list.length >= NEXT.length, `${list.length}`); let seed = 18551;
     const make = async (q) => { const w = fixedWorld(seed++), b = await person(w, 'ソラ', q.flags); answers(b, YES()); await place(b, q.map, Math.floor(q.x), Math.floor(q.y)); await quiet(w, [b], 9000); return b; };
-    print({ saves: list.length, tries: await resume(list, make, NEXT.map(([f, go]) => [f, (b) => go([b], {})])) });
+    const from = process.env.CUT_FROM ? list.findIndex((q) => q.flags.includes(process.env.CUT_FROM)) : 0; // CUT_FROM=印 … その 印から 後だけ
+    print({ saves: list.length, from, tries: await resume(list.slice(from), make, NEXT.map(([f, go]) => [f, (b) => go([b], {})])) });
   }
   if (mode === 'cut') {
     // 2人: 場面の いろいろな 所で 切れる → のこった 人は 自由に → もどったら つづき。who 0 リーダー・1 家族

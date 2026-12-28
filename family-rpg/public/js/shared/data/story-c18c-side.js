@@ -58,7 +58,7 @@ const haruka = (x) => (x.flag(C.act3) && voiced.has(x.c) && once(x, 'hk_voice') 
 // ───── ハルカを さがす（3人に 聞くと、夜の 鐘）─────
 const LOOKFOR = { ask1: S(FK.kassha, 'ハルカ？　上へ行く綱が、\n一本、ゆれてたよ。'), ask2: S(FK.ko, '走ってた。\nくつ、片方だった。'), ask3: N('ハルカのくつだ。\n中から、白い砂が、少し出た。'), ask4: S(MD, 'あの子の分、まだ、\nいれてあるの。') }, ASKS = Object.keys(LOOKFOR);
 const askAll = (k) => [...LOOKFOR[k], ['flag', K[k]], ['sync'], call((run) => (ASKS.filter((q) => run.owner.char.flags[K[q]]).length >= 3 && !run.owner.char.flags[K.kane] ? [sfx('c18a_creak_all'), hush(900), ...mark(K.kane)] : []))];
-const asking = (x, k) => (x.flag(C.window) && !x.flag(K.kane) && !x.flag(K[k]) ? askAll(k) : null);
+const asking = (x, k) => (x.flag(C.window) && !x.flag(K.kane) && (!x.flag(K[k]) || ASKS.filter((q) => x.flag(K[q])).length >= 3) ? askAll(k) : null); // 3人目の 後、鐘の 前で 切れても、だれに 聞いても 鐘が 鳴る
 
 // ───── 市・箱の 店 ─────
 const market = (x) => {
