@@ -54,7 +54,7 @@ const joint = (K, x, y, a, r, old, ids) => { const T = K.sub(x, y, a); if (old) 
 const nail = (K, x, y, a, l, w, N, old) => { const T = K.sub(x, y, a), n = T.poly([[-l * 0.55, -w * 0.4], [-l * 0.35, -w * 0.52], [l * 0.32, -w * 0.48], [l * 0.45, 0], [l * 0.32, w * 0.46], [-l * 0.35, w * 0.5], [-l * 0.55, w * 0.36], [-l * 0.62, 0]], N, { cast: false, ol: 'soft', n: [-0.2, -0.36] }, 4); T.poly([[-l * 0.7, -w * 0.5], [-l * 0.42, -w * 0.5], [-l * 0.4, w * 0.5], [-l * 0.7, w * 0.5]], BAND, { clip: n, ol: 'none', cast: false, bias: -0.1 }, 0); if (old) for (const q of [-0.24, 0, 0.2]) T.crease([[-l * 0.4, q * w], [l * 0.3, q * w]], 0.3, -0.1, [n]); };
 function finger(K, P, R, M, N, old, G) { const ids = []; for (let i = 0; i < P.length - 1; i++) ids.push(K.tube([P[i], [mix(P[i][0], P[i + 1][0], 0.5), mix(P[i][1], P[i + 1][1], 0.5)], P[i + 1]], old ? [R[i] * (i ? 1.07 : 1), mix(R[i], R[i + 1], 0.5) * 0.9, R[i + 1] * (i < P.length - 2 ? 1.1 : 1)] : [R[i], mix(R[i], R[i + 1], 0.5) * 0.95, R[i + 1]], i ? M : G || M, { cast: i === 0, ol: i ? 'soft' : 'line' })); for (let i = 1; i < P.length - 1; i++) joint(K, ...P[i], Math.atan2(P[i][1] - P[i + 1][1], P[i][0] - P[i + 1][0]), R[i], old, ids); const e = P[P.length - 1], q = P[P.length - 2], a = Math.atan2(q[1] - e[1], q[0] - e[0]); if (N) nail(K, e[0] - cos(a) * 0.6, e[1] - sin(a) * 0.6, a, R[R.length - 1] * 1.9, R[R.length - 1] * 1.5, N, old); }
 function thumbHand(K, o = {}) {
-  const old = o.old, M = old ? OLD : YOUNG, N = old ? OLDN : YNAIL, k = old ? 1 : 0.86, G = o.glove ? GLOVE : M, pose = o.pose || 'pinch', all = !o.part;
+  const old = o.old, M = o.skin || (old ? OLD : YOUNG), N = o.nails || (old ? OLDN : YNAIL), k = old ? 1 : 0.86, G = o.glove ? GLOVE : M, pose = o.pose || 'pinch', all = !o.part;
   if (all || o.part === 'back') {
     if (o.sleeve) o.sleeve(K);
     if (pose === 'lay') { finger(K, [[45, 12], [45, -8], [40, -23], [36.4, -31]], [5.6, 5.3, 4.8, 4.2], M, N, old); finger(K, [[41, 6], [37, -15], [29, -31], [24.6, -38]], [6, 5.7, 5.2, 4.5], M, N, old); }
@@ -213,3 +213,4 @@ export const CUTS18 = Object.keys(CUTS);
 export const paintCut18 = (id, W, H) => CUTS[id]?.(W, H) || null;
 // 第2幕の 大写し（c18b-cut-art.js）でも おなじ どうぐを 使う
 export { scene, fine, put, glow, vig, tone, weave, folds, joint, nail, SU, so, mix, sm, cl, rnd, OLD, YOUNG, YNAIL, WOOD };
+export { thumbHand, holdHand, rr, THR, IRON, FELT, SAIL };
