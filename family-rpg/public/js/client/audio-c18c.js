@@ -10,6 +10,7 @@
 // ・c18c_boss … ほころび（ヘ短調 144）。8小節の ふしの 1小節ずつが、ぬい目の 1つ（しるし s1〜s8）。だん 0 裂けて いる ／ 1 ふさがった ／ 2 針が 折れた ／ 3 終わった あと
 import { C9A_TOOLS } from './audio-c9a.js';
 import { CALL6 } from './audio-c18b.js';
+import { C18C_TRACKS, PART6_C18C_OPEN } from '../shared/maps/c18c-flags.js';
 
 const { SHARP, FLAT, bassLine, arp, pad, drums, rest, bars, oldView } = C9A_TOOLS;
 const S = { sp: SHARP };
@@ -19,9 +20,9 @@ const R12 = 'r:12';
 const B12 = { bar: 12 };
 const each = (n, map, blank = R) => Array.from({ length: n }, (_, i) => map[i] || blank); // 決めた 小節だけ 書く（0 から）
 
-// 名前の 約束と 旗。★ maps/c18c-flags.js が できたら、OPEN は そこの PART6_C18C_OPEN に かえる（いまは まだ 無いので ここで 閉じて おく）
-export const C18C_TRACKS = { town: 'c18c_town', towa: 'c18c_towa', home: 'c18c_home', window: 'c18c_window', sail: 'c18c_sail', boss: 'c18c_boss' };
-export const C18C_MUSIC_OPEN = false;
+// 名前の 約束と 旗は maps/c18c-flags.js
+export { C18C_TRACKS };
+export const C18C_MUSIC_OPEN = PART6_C18C_OPEN;
 export function hideC18cMusic(table, open = C18C_MUSIC_OPEN) {
   if (!open) for (const k of Object.values(C18C_TRACKS)) Object.defineProperty(table, k, { enumerable: false });
   return table;

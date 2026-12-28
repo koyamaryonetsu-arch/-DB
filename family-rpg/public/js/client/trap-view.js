@@ -7,6 +7,7 @@ import { makeCanvas, ctxOf } from './render/pixel.js';
 import { TS } from './render/tiles.js';
 import { toast } from './ui/dom.js';
 import { hurt18 } from './c18b-play.js';
+import { hurt18c } from './c18c-play.js';
 
 // 画面の 中の わなの マス（地図ごとに 1回 作る）
 const cells = new WeakMap();
@@ -112,6 +113,7 @@ export function onTrapHurt(g, m) {
   if (f && m.slow) f.trapSlowT = m.slow;
   if (f && (m.trap === 'thud' || m.trap === 'icicle')) f.shakeT = Math.max(f.shakeT || 0, 220);
   hurt18(g, m); // 第6部: 落ちる 荷・くずれる 坂
+  hurt18c(g, m); // 第3幕: 帆の 破れ目
   const at = (g.trapTextAt ||= {}), now = performance.now();
   if (!(at[m.trap] > now - TEXT_GAP)) { at[m.trap] = now; toast(m.text, 3200); }
   return true;

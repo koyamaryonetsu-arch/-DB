@@ -32,6 +32,7 @@ import { PART5_C16D_OPEN } from '../public/js/shared/maps/c16d-flags.js';
 import { PART5_C17A_OPEN } from '../public/js/shared/maps/c17a-flags.js';
 import { PART6_C18A_OPEN } from '../public/js/shared/maps/c18a-flags.js'; // 第173回
 import { PART6_C18B_OPEN } from '../public/js/shared/maps/c18b-flags.js';
+import { PART6_C18C_OPEN } from '../public/js/shared/maps/c18c-flags.js';
 import { PART5_C17C_OPEN } from '../public/js/shared/maps/c17c-flags.js';
 import { PART5_C15A_OPEN } from '../public/js/shared/maps/c15a-flags.js';
 import { PART5_C16A_OPEN } from '../public/js/shared/maps/c16a-flags.js';
@@ -245,7 +246,7 @@ test('しおり: 第4部は「第4部 第1章」（中の 番号は 12〜14）�
 // ───────────── 店の ランク 17 ─────────────
 test('店の ランク 17: 物語の しるしで 17・装備の ランクは 10 に まるめる（ガチャの 写し・鍛冶屋・物語の 店）', () => {
   assert.equal(C12A_SHOP_RANK, 17);
-  assert.equal(SHOP_RANK_TOP, PART6_C18B_OPEN ? 27 : PART6_C18A_OPEN ? 26 : PART5_C17C_OPEN ? 25 : PART5_C17A_OPEN ? 24 : PART5_C16D_OPEN ? 23 : PART5_C16A_OPEN ? 22 : PART5_C15D_OPEN ? 21 : PART5_C15A_OPEN ? 20 : 18, '第4部 第3章で もう 1段（第5部は 20・21、第2章は 22・23、第3章は 24・25）');
+  assert.equal(SHOP_RANK_TOP, PART6_C18C_OPEN ? 28 : PART6_C18B_OPEN ? 27 : PART6_C18A_OPEN ? 26 : PART5_C17C_OPEN ? 25 : PART5_C17A_OPEN ? 24 : PART5_C16D_OPEN ? 23 : PART5_C16A_OPEN ? 22 : PART5_C15D_OPEN ? 21 : PART5_C15A_OPEN ? 20 : 18, '第4部 第3章で もう 1段（第5部は 20・21、第2章は 22・23、第3章は 24・25）');
   assert.equal(C12A_SHOP_OPEN, C12A.start);
   assert.equal(STORY_SHOP_RANK_OPEN[17], 'c12a_start');
   assert.equal(STORY_SHOP_RANK_OPEN[18], 'c14a_start');

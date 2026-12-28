@@ -14,6 +14,7 @@ import { C17B } from '../maps/c17b-flags.js';
 import { C17C } from '../maps/c17c-flags.js';
 import { C17D, C17D_MAP } from '../maps/c17d-flags.js';
 import { SEES18B, LATER18B } from './c18b-sees.js';
+import { SEES18C, LATER18C } from './c18c-sees.js';
 
 const inShip = () => (m) => m.map.startsWith('c12a_ship'), inWood = () => (m) => m.map === 'c12a_forest', inWorld = () => (m) => m.map.startsWith('c14c_'); // べつの 所を 進めて いる 人は 待たない
 const NOW = { place: '谷の村', hold: 0, talk: true };
@@ -55,3 +56,4 @@ export const LATER = {
 export const LATER_AT = { c17a_tuck_event: C17A_MAP.room };
 // 第6部 第1章 第2幕（表は data/c18b-sees.js）
 Object.assign(OWNER_SEES, SEES18B); Object.assign(LATER, LATER18B);
+Object.assign(OWNER_SEES, SEES18C); Object.assign(LATER, LATER18C); // 第3幕（data/c18c-sees.js）

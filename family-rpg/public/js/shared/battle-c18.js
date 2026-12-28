@@ -13,8 +13,9 @@ import { pickPeople } from './battle-c9a.js';
 import { fighters, hide } from './battle-c17-kit.js';
 import { IKARI_KIT, NOMI_KIT } from './battle-c18a.js';
 import { TSUNA_KIT, KOE_KIT } from './battle-c18b.js';
+import { KITS18C } from './battle-c18c.js'; // 第3幕: 灯食い・ほころび
 
-const KITS = { ikari: IKARI_KIT, nomi: NOMI_KIT, tsuna: TSUNA_KIT, koe: KOE_KIT };
+const KITS = { ikari: IKARI_KIT, nomi: NOMI_KIT, tsuna: TSUNA_KIT, koe: KOE_KIT, ...KITS18C };
 const FX = Object.assign({}, ...Object.values(KITS).map((k) => k.fx));
 export const c18State = (b) => b?.c18 || null;
 export const body18 = (b) => (b?.c18 ? b.get(b.c18.body) : null);
