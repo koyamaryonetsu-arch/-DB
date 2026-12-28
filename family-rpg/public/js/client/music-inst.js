@@ -151,20 +151,20 @@ export const INSTRUMENTS = {
   pizz: {
     osc: 'cello', a: 0.002, d: 0.75, s: 0, r: 0.3, ring: true, gate: 1,
     filter: { type: 'lowpass', f: 650, q: 0.9, env: 2400, decay: 0.16, key: 0.45 },
-    gain: 1.4, alt: 'pluck',
+    gain: 1.9, alt: 'pluck',
   },
   // ガラスの びん（すんだ 高い 音。bell より かたく なく、短い）
   glass: {
     osc: 'sine', fm: { ratio: 2.41, index: 0.45, decay: 0.3 },
     a: 0.002, d: 1.6, s: 0, r: 0.8, ring: true, gate: 1,
-    gain: 0.95, alt: 'bell',
+    gain: 0.85, alt: 'bell',
   },
   // きしみ（綱と 木。音の 高さは 聞こえず、こすれる 速さに なる）
   creak: {
     osc: 'sawtooth', a: 0.05, d: 0.3, s: 0.6, r: 0.12,
-    vib: { delay: 0.05, rate: 3, depth: 60 },
+    vib: { delay: 0.05, rate: 3, depth: 30 },
     filter: { type: 'bandpass', f: 620, q: 6, env: 260, decay: 0.4, key: 0 },
-    gain: 2.4, alt: 'marimba',
+    gain: 5, alt: 'marimba',
   },
   // ── ファミコンふう ──
   chip_lead: {
