@@ -3,7 +3,7 @@
 //     _sit ひざを かかえて すわる・_crouch しゃがんで くつの どろを 見る・_sew 羽を ぬう・_sewlook 針を 持った まま 振り向く・_face 大きい 顔（40×40）。うしろに 気もち _warau _odoroku _sabishii _okoru
 //   1たんい = 半ドット（4マス目）。原点は 足もとの まん中。左むきが もと、右は うらがえし。骨組み（こし・むね・ひじ・手・ひざ・足）を きめて、服を 着せる
 import { kit, renderNpc } from './c15-buddy-art.js';
-import { M6, at } from './mon-fine-kit.js';
+import { M6, MonCanvas, at } from './mon-fine-kit.js';
 import { harukaFace } from './c18a-face-art.js';
 import { paintOrca, ORCA_KINDS } from './c18a-orca-art.js';
 import { backStitch } from './c18a-stitch.js';
@@ -172,3 +172,9 @@ export function paintC18aSpecial(kind, dir, f) {
   const [fn, size] = act || [stand, [38, 32]], p = big ? renderNpc([40, 40], 2, (cv, F) => harukaFace(kit(cv, F).sub(0, -39), { mood })) : renderNpc(size, 2, (cv, F) => fn(kit(cv, F).sub(0, 0, 0, HK), d, f % 2, { mood })), q = !big && dir === 'right' && !ONEWAY.has(l[0]) ? p.flipX() : p; if (memo.size > 60) memo.clear(); memo.set(key, q); return { done: q };
 }
 export const C18A_SPECIALS = [...ORCA_KINDS, ...C18A_FUURA, ...['', ...Object.keys(ACTS), 'face'].flatMap((a) => MOODS.map((m) => ['c18a_haruka', a, m].filter(Boolean).join('_')))];
+// 「フウラと飛ぶ」の 船の 列で、遠くを 飛ぶ 人（まだ だれだか 分からない）。後ろ姿で 羽を 広げる。look … こちらへ 顔を 向ける・u … 細かさ（絵は この 4ばい）→ { w, h, rgba }。足もとが 下の まん中
+export function harukaSky(look, f = 0, u = 2) {
+  const W = Math.round(35 * u) * 2, H = Math.round(48 * u), cv = new MonCanvas(W, H, u), K = kit(cv, at(0, 0, 0, u / 2)), w = f ? 1 : -1; for (const d of [-1, 1]) kiteTail(K, [d * 4, -21], d > 0 ? 0.9 : Math.PI - 0.9, 21, w * d, d > 0 ? REDK : MUST);
+  figure(K, { v: 'b', hip: [0, -22], S: { w, wind: 0.8, look: [-0.7, 0.2] }, ...(look ? { hv: 's', flip: 1, head: [0.8, -45, -0.08] } : {}), wings: [[1, w], [1, w]], arms: [[[-9.4, -33.6], [-11, -39.6]], [[9.4, -33.6], [11, -39.6]]], legs: [[[-3.4, -13], [-2.4, -4]], [[2.6, -12.4], [3.4, -2.4]]], toe: [0, 0] });
+  const m = cv.finish({ cast: 0.6 }); return { w: m.w, h: m.h, rgba: m.rgba };
+}

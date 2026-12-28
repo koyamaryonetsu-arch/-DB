@@ -37,7 +37,7 @@ const CSS = `
 .my-main { min-width: 0; display: grid; justify-items: center; align-content: start; gap: 8px; }
 .my-main > * { max-width: 100%; }
 .my-foot { display: grid; gap: 8px; grid-template-columns: repeat(2, minmax(0, 1fr)); } .my-foot:empty { display: none; }
-.my .btn.go { font-weight: bold; color: #1a1000; background: linear-gradient(#ffe08a, #e8a92a); border-color: #fff; } .my .btn.go:disabled { opacity: 0.45; }
+.my .btn.go { font-weight: bold; color: #1a1000; background: linear-gradient(#ffe08a, #e8a92a); border-color: #fff; } .my .btn.go:disabled, .my .btn.go.soon { opacity: 0.45; }
 .my-talk { font-size: 0.86em; line-height: 1.4; color: #dfe2fa; max-height: 4.2em; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-end; border-top: 1px solid rgba(255, 255, 255, 0.18); padding-top: 5px; } .my-talk:empty { display: none; } .my-talk b, .my-log b { color: var(--accent); font-weight: normal; } .my-talk .no, .my-log .no { color: #ffd98a; }
 .my-bd { display: block; max-width: 100%; } .my-cap { font-size: 0.9em; color: #cdd0ee; text-align: center; line-height: 1.45; }
 .my-row:has(> .my-ov) { width: 100%; --oh: min(36vh, 300px); } .my-col { width: 100%; display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; justify-items: center; } .my-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: center; } .my-eqs { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
@@ -213,6 +213,8 @@ export class MysteryView {
     if (w.alt) w.leave = w.alt.leave; w.go = go; w.x = x;
     const note = c.ui && !c.force ? this.btnOf('', '手帳', () => this.peek()) : null; tell = this.btnOf('', '伝える', () => this.openTell(c.words, c));
     if (go) { go.classList.add('go'); this.put('go', go); }
+    // 開いた すぐ後の、押しても 受けとらない 間（GO.ui）は 暗く 見せる（見た目だけ。押せない 台と 同じ 色）
+    const soon = c.ui && go ? w.goAt - performance.now() : 0; if (soon > 0) { go.classList.add('soon'); setTimeout(() => go.classList.remove('soon'), soon + 20); }
     w.keys = { y: () => tell.click(), chat: () => tell.click(), ...(note ? { map: () => note.click(), quick: () => note.click() } : {}), ...(go ? { r: () => { if (!go.disabled) { this.sfx('cursor'); w.nav.focusEl(go); } } } : {}) };
     w.root.replaceChildren(this.top(c), body = el('div', { class: `my-body ${main ? 'two' : 'one'} ${FLAT.includes(c.ui?.k) ? 'flat' : ''}` }, el('div', { class: 'my-look' }, art, lines), main ? el('div', { class: 'my-main' }, main) : null), (w.talk = el('div', { class: 'my-talk' })), foot, this.bar(...[note && this.put('note', note), go, this.put('tell', tell), x && this.put('back', x)].filter(Boolean)));
     this.paintLog(); h.paint(); this.more(w.root, body);
@@ -294,7 +296,7 @@ export class MysteryView {
     const t = (this.tell = { line: this.draft }), { root } = Object.assign(t, this.frameOf(t, 'my my-tell', '伝える', 'my-back2', () => root.querySelector('.my-ws'), () => root.querySelector('.my-ws button')));
     const say = (x) => { this.game.net.send({ t: 'chat', text: x.slice(0, 80) }); this.sfx('confirm'); if (x === t.line) t.line = ''; this.shutTell(); };
     t.leave = () => { this.sfx('cancel'); this.shutTell(); }; // 作りかけの 文は 残す
-    const line = el('button', { class: 'my-line', onclick: stop(async () => { const x = await askText(this.game.input, { title: 'みんなへ伝える', max: 80, initial: t.line, placeholder: '文字で打つ', onCancel: (v) => { if (v) { t.line = v; if (this.tell === t) paint(); else this.draft = v; } } }); if (x === null || this.tell !== t) return; if (x) { t.line = ''; say(x); } }) }), paint = () => { line.textContent = t.line || '（ここを押すと、文字で打てる）'; line.classList.toggle('no', !t.line); ok.disabled = !t.line; };
+    const line = el('button', { class: 'my-line', onclick: stop(async () => { const x = await askText(this.game.input, { title: 'みんなへ伝える', max: 80, initial: t.line, placeholder: '文字で打つ', onCancel: (v) => { t.line = v; if (this.tell === t) paint(); else this.draft = v; } }); if (x === null || this.tell !== t) return; t.line = ''; if (x) say(x); else paint(); }) }), paint = () => { line.textContent = t.line || '（ここを押すと、文字で打てる）'; line.classList.toggle('no', !t.line); ok.disabled = !t.line; };
     const add = (x) => { this.sfx('click'); if ((t.line + x).length <= 80) t.line += x; paint(); }, ok = this.btnOf('go', '送る', () => say(t.line)), del = this.btnOf('', '1つ消す', () => { this.sfx('cancel'); t.line = t.line.replace(/(.{1,2}|　)$/u, ''); paint(); }), chip = (x, fn) => el('button', { text: x, onclick: stop(() => fn(x)) }), kana = (words || []).includes('@かな'), own = [...new Set(words || [])].filter((x) => x[0] !== '@'), rooms = this.st.rooms || [];
     root.append(el('div', { class: 'my-top' }, el('div', { class: 't' }, '伝える', el('small', { text: '家族みんなに届く' }))), this.see(src), (t.log = el('div', { class: 'my-log' })), line, el('div', { class: 'my-ws' },
       own.length ? el('h3', { text: '言葉をつなぐ' }) : null, el('div', {}, [...own, ...NUM.filter((n) => !own.includes(n)), 'は', 'が', 'と', 'の', 'を', 'より', '、', '→'].map((x) => chip(x, add))),
