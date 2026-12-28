@@ -1,6 +1,6 @@
 // 第6部 第1章「帰らずの嵐」の ボスの 土台（battle-c9a.js・battle-c9b.js から 短い よびだしで よぶ。ほかの たたかいは かわらない）
 // ※ ネタバレ注意。docs/plan-part6.md・docs/part6-c18a.md。1つの ボスに しかけは 1つ（中みは それぞれの ファイル）
-//   'ikari' 錨鳴らし・'nomi' 船呑み（battle-c18a.js）・'tsuna' 綱切り・'koe' 声集め（battle-c18b.js）
+//   'ikari' 錨鳴らし・'nomi' 船呑み（battle-c18a.js）・'tsuna' 綱切り・'koe' 声集め（battle-c18b.js）・'hikui' 灯食い・'hokorobi' ほころび（battle-c18c.js）
 // ここに ある 物（どの ボスも 同じ）:
 //   ・数は monsters-c18a.js の c18。人数で 合わせる きまり（few・bare・solo・monK）は 前の 部と 同じ
 //   ・たおさない: HP が 1 に なると 勝ち（KIT.down の 文。口の 中の 人などは KIT.clear で もどす）
@@ -13,7 +13,7 @@ import { pickPeople } from './battle-c9a.js';
 import { fighters, hide } from './battle-c17-kit.js';
 import { IKARI_KIT, NOMI_KIT } from './battle-c18a.js';
 import { TSUNA_KIT, KOE_KIT } from './battle-c18b.js';
-import { KITS18C } from './battle-c18c.js'; // 第3幕: 灯食い・ほころび
+import { KITS18C, c18cHold, c18cNeedle } from './battle-c18c.js'; // 第3幕: 灯食い・ほころび
 
 const KITS = { ikari: IKARI_KIT, nomi: NOMI_KIT, tsuna: TSUNA_KIT, koe: KOE_KIT, ...KITS18C };
 const FX = Object.assign({}, ...Object.values(KITS).map((k) => k.fx));
@@ -114,8 +114,11 @@ export function c18Plan(b, c, decide) {
 }
 // しくみの 用（シミュレーターの「知って いる 人」。合体技より 先）: この 人が いま えらぶ 命令（技の id か、命令そのもの）。ない 時 null
 export const needs18 = (b, c, decide = null) => (live18(b) ? kitOf(b).needs(b, c, b.c18, conf(b), decide) : null);
-// いまは 選べない しかけの 命令（battle.js の validate から）: わけの 文。選べる 時 null
-export const c18Block = (b, id) => (live18(b) ? kitOf(b).block?.(b, b.c18, id) || null : null);
+// いまは 選べない 命令（battle.js の validate・battle-dual.js から）: わけの 文。選べる 時 null。cmd … 命令・c … えらぶ 人
+export const c18Block = (b, cmd, c) => (live18(b) ? kitOf(b).block?.(b, b.c18, cmd, c) || null : null);
+// ほころびの 針の 場面（battle-c18c.js）: 戦いを 止める（tick の はじめ から）・家族の ボタン（command の はじめ から）
+export const c18Hold = (b, dt, pub) => !!b.c18 && c18cHold(b, dt, pub, conf(b));
+export const c18Needle = (b, c, controller) => c18cNeedle(b, c, controller);
 
 // ───────────── がめんへ（battle-c9b.js の c9bPub から。敵）─────────────
 export function c18Pub(c, b = c?._b18) {

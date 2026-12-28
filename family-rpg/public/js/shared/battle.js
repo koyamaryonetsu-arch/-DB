@@ -120,7 +120,7 @@ import { r85aLocked, r85aMagic, r85aEffect, r85aTurnStart, r85aAfter, r85aDamage
 import { c9aAfter, c9aPub, c9aSnap, c9aHealMul } from './battle-c9a.js';
 // 第3部 第1章 第2幕: 暗い 所の 魔物の「見えにくい」（スピカの てらすで 消える。battle-c9b.js）
 import { c9bEva } from './battle-c9b.js';
-import { c18Block } from './battle-c18.js'; // 第6部
+import { c18Block, c18Hold, c18Needle } from './battle-c18.js'; // 第6部
 // 第3部 第1章 第4幕: おかし（動けない・受ける ダメージが ふえる。魔人ムウの おかしビーム。battle-c9d.js）
 import { c9dTaken, c9dIncap } from './battle-c9d.js';
 // 第3部 第2章 第1幕: のぼせた・きのこ・炎で あつく なる・カビで 回復が へる（battle-c10a.js）
@@ -544,6 +544,8 @@ export class Battle {
     if (this.over) return this.flush();
     // 第105回: 会話の 読み終わりを 待って いる 間は 何も すすめない（ゲージ・どく・前ぶれ・合体技の さそい・時間。battle-talk.js）
     if (this.talk && talkHold(this)) return this.flush();
+    // 第6部: ほころびの 針の 場面（家族 みんなの ボタン。その間 戦いは 止まる。battle-c18c.js）
+    if (this.hold18 && this.lock <= 0 && !this.pendingEnd && c18Hold(this, dtReal, pub)) return this.flush();
     const dt = dtReal * this.speed;
     // 合体技の さそいは リアル時間で まつ（えんしゅつ中も へる）
     if (this.invites.size) {
@@ -677,6 +679,7 @@ export class Battle {
   // プレイヤーの コマンド
   command(actorId, cmd, controller) {
     const c = this.get(actorId);
+    if (cmd?.type === 'needle18') return c18Needle(this, c, controller); // 第6部: 倒れて いる 人・番で ない 人も 押せる
     if (!c || !c.alive || this.over) return { ok: false, reason: 'no' };
     if (controller !== undefined && c.controller !== controller) return { ok: false, reason: 'notyours' };
     // 前の 版の きずな技（なくなった）
@@ -758,6 +761,9 @@ export class Battle {
   // コマンドが つかえるか
   validate(c, cmd) {
     if (!cmd || !cmd.type) return { ok: false, reason: 'bad' };
+    // 第6部: いまは 選べない しかけの 命令・両手が ふさがって いる 人（battle-c18b.js・battle-c18c.js）
+    const no18 = this.c18 && c18Block(this, cmd, c);
+    if (no18) return { ok: false, reason: no18 };
     switch (cmd.type) {
       case 'attack': case 'defend': return { ok: true };
       case 'flee':
@@ -779,8 +785,6 @@ export class Battle {
         if (!reiOk(c, a)) return { ok: false, reason: reiReason(c, a) };
         // 第119回 R8: 玉がえは YAIBA の 職業の 時 だけ（battle-r82b.js）
         if (tamaBlock(c, a)) return { ok: false, reason: tamaBlock(c, a) };
-        // 第6部: 引ける 荷が 無い 番の「引く」（battle-c18b.js）
-        if (c18Block(this, cmd.id)) return { ok: false, reason: c18Block(this, cmd.id) };
         return { ok: true };
       }
       case 'mahouken': {
