@@ -68,6 +68,7 @@ import { C17C, C17C_ACT_TITLE, PART5_C17C_OPEN } from '../maps/c17c-flags.js';
 import { C17D, C17D_ACT_TITLE, PART5_C17D_OPEN } from '../maps/c17d-flags.js';
 import { C18A, C18A_ACT_TITLE, C18_CHAPTER_TITLE, PART6_C18A_OPEN } from '../maps/c18a-flags.js'; // 第6部
 import { C18B, C18B_ACT_TITLE, PART6_C18B_OPEN } from '../maps/c18b-flags.js';
+import { C18C, C18C_ACT_TITLE, PART6_C18C_OPEN } from '../maps/c18c-flags.js';
 import { C17D_OBJ } from '../data/c17d-objective.js';
 
 const flagFn = (c) => (k) => !!c?.flags?.[k];
@@ -223,6 +224,7 @@ export const CHAPTERS = [
     acts: [
       { n: 1, start: C18A.start, title: C18A_ACT_TITLE, seen: C18A.act1, clear: C18A.act1 },
       ...(PART6_C18B_OPEN ? [{ n: 2, start: C18B.start, title: C18B_ACT_TITLE, seen: C18B.act2, clear: C18B.act2 }] : []),
+      ...(PART6_C18C_OPEN ? [{ n: 3, start: C18C.start, title: C18C_ACT_TITLE, seen: C18C.act3, clear: C18C.act3 }] : []),
     ],
   }] : []),
 ];

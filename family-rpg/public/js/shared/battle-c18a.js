@@ -19,7 +19,7 @@ import { careCmd, freeAllies, healing, hide, people17 as people, post, push17, s
 
 export { BRACE };
 // 早めの 回復（オート「バッチリがんばれ」と 自動の 仲間）
-function early(b, c, decide, at) {
+export function early(b, c, decide, at) {
   if (!c.auto || (c.tactics || 'balanced') !== 'balanced' || !b.allies.some((x) => x.alive && !x.status?.rift && x.hp / x.maxHp <= at)) return null;
   const was = c.tactics;
   c.tactics = 'heal';

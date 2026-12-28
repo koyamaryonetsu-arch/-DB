@@ -26,15 +26,17 @@ const seamPx = (X, Y) => { const x = mod(X, 16); return x === 8 ? '#5c6890' : (x
 // 布の 丘の 南の 面: たてに 下がる 大きな ひだ。下ほど、町の 灯が すける
 const hillF = (X, Y, y) => { const f = Math.sin((X + Math.sin(Y * TAU / 64) * 1.6) * TAU / 16) * 0.6 + Math.sin(X * TAU / 32 + 1) * 0.4, k = y / 15; if (y < 2) return y ? '#aab6d6' : '#f2f5fd'; if (k > 0.62 + f * 0.16) return f > 0.2 ? '#d8b496' : f < -0.4 ? '#6d5a72' : '#a88c90'; return f > 0.5 ? '#c2cce6' : f > 0 ? '#95a2c8' : f > -0.55 ? '#65719c' : '#434d7a'; };
 const hillT = (X, Y) => { const n = wide(X, Y, 4, 2451); return n > 0.6 ? '#dfe6f5' : n < 0.36 ? '#aab6d6' : '#c5cfe6'; };
+const highT = (X, Y) => { const x = X & 15, y = Y & 15; return (x === 0 && y % 4 < 2) || (y === 0 && x % 4 < 2) ? '#8a96be' : hillT(X, Y + 7) === '#aab6d6' ? '#d4dcf0' : '#f0f4fc'; }; // 丘の 上の、歩ける 所
+const hatchPx = (X, Y) => { const x = X & 15, y = Y & 15; if (x < 2 || x > 13 || y < 2 || y > 13) return x === 0 || y === 0 ? '#f6e8ca' : '#b48c5c'; if ((x === 5 || x === 10) || y % 4 === 1) return x > 4 && x < 11 ? '#e8cc94' : '#4a2c1c'; return y < 5 ? '#2c1a12' : '#4a2c1c'; };
 const doorPx = (X, Y) => { const y = Y & 15; return y > 11 ? '#c98a66' : floorPx(X, Y); };
 const G = { SKYW: wallOf(skyPx, skyT, ['#fffdf4', '#e2cda6', '#a98a62']), HEM: wallOf((X, Y, y) => (y < 3 ? ['#fffdf4', '#d9c096', '#8d6c48'][y] : skyPx(X, Y)), skyT, ['#fffdf4', '#e2cda6', '#a98a62']), SHAFT: all(shaftPx), FLOOR: all(floorPx), MAT: all(matPx), RAIL: wallOf(railF, (X, Y) => (mod(X, 16) === 0 ? '#c9a878' : '#f0dab0'), ['#fff2d4', '#c9a878', '#7f5a38']), FRONT: all(frontPx), STEP: all(stepPx), DOOR: all(doorPx),
-  NSKY: all(nskyPx), HILL: wallOf(hillF, hillT, ['#ffffff', '#dfe6f5', '#39436e']), SAIL: all(sailPx), SEAM: all(seamPx), TAUT: all(tautPx), SLACK: all(slackPx), TEAR: all(tearPx) };
+  NSKY: all(nskyPx), HILL: wallOf(hillF, hillT, ['#ffffff', '#dfe6f5', '#39436e']), HIGH: wallOf(hillF, highT, ['#ffffff', '#dfe6f5', '#39436e']), HPROP: wallOf(hillF, highT, ['#ffffff', '#dfe6f5', '#39436e']), HATCH: all(hatchPx), SAIL: all(sailPx), SEAM: all(seamPx), TAUT: all(tautPx), SLACK: all(slackPx), TEAR: all(tearPx) };
 const STAND = { FILL: [floorPx, '#c69a6a'], PROP: [sailPx, '#8a7a68'] };
 export const C18C_PAINTERS = Object.fromEntries([...Object.entries(G), ...Object.entries(STAND).map(([k, [px]]) => [k, all(px)])].map(([k, f]) => [t(k), f]));
-const W = of('SKYW', 'HEM', 'HILL'), RAIL = t('RAIL');
+const W = of('SKYW', 'HEM', 'HILL', 'HIGH', 'HPROP'), RAIL = t('RAIL');
 function look(k, at, x, y) { const p = ((y & 3) << 2) | (x & 3); if (!W.has(k) && k !== RAIL) return [p, 0]; const same = (q) => (k === RAIL ? q === k : W.has(q)), o = (i, j) => { const q = at(i, j); return q !== -1 && !same(q); }; return [p, 64 | (o(x, y - 1) ? 1 : 0) | (o(x + 1, y) ? 2 : 0) | (o(x, y + 1) ? 4 : 0) | (o(x - 1, y) ? 8 : 0)]; }
 const prev = C15A_EXT.look; C15A_EXT.look = (k, at, x, y) => (k >= 2201 && k <= 2270 ? look(k, at, x, y) : prev?.(k, at, x, y));
-C15A_EXT.under.push([of('SKYW', 'HEM', 'FLOOR', 'RAIL', 'FILL'), t('FLOOR')], [of('HILL', 'SAIL', 'PROP'), t('SAIL')], ...['MAT', 'STEP', 'SEAM', 'TAUT', 'SLACK'].map((k) => [of(k), t(k)]));
-for (const k of Object.keys(STAND)) C15A_STAND.add(t(k)); for (const k of W) C16A_WALLS.add(k);
-const HI = { [t('SKYW')]: 3.4, [t('HEM')]: 0.5, [RAIL]: 0.42, [t('HILL')]: 1 };
+C15A_EXT.under.push([of('SKYW', 'HEM', 'FLOOR', 'RAIL', 'FILL'), t('FLOOR')], [of('HILL', 'HIGH', 'HPROP', 'SAIL', 'PROP'), t('SAIL')], ...['MAT', 'STEP', 'SEAM', 'TAUT', 'SLACK', 'HATCH'].map((k) => [of(k), t(k)]));
+for (const k of Object.keys(STAND)) C15A_STAND.add(t(k)); for (const k of W) if (k !== t('HIGH') && k !== t('HPROP')) C16A_WALLS.add(k);
+const HI = { [t('SKYW')]: 3.4, [t('HEM')]: 0.5, [RAIL]: 0.42, [t('HILL')]: 1, [t('HIGH')]: 1, [t('HPROP')]: 1 };
 export function c18cBlockSpec(id, v) { const h = HI[id]; return h ? { h, top: ['t', id, v & 15, TOP], side: ['t', id, v & 15, SIDE], south: ['t', id, v & 15, SIDE] } : null; }

@@ -15,9 +15,11 @@ const GIGA_K = 1.8; // battle-c8c.js と おなじ
 const state14b = (c) => (c.shake14 ? 'shake' : c.cover14 ? 'sara' : c.tool14 || (c.egg14 === 1 ? 'crack' : ''));
 const state14d = (c) => (c.small14d ? 'small' : c.calm14d ? 'calm' : c.grow14d ? `grow${Math.min(2, c.grow14d)}` : '');
 const state15a = (c) => (c.c15aKind === 'twin' ? (c.dizzy15 ? 'dizzy' : c.up15 ? 'up' : '') : c.naked15 ? 'naked' : c.tight15 ? 'tight' : c.shell15 === 'mirror' ? 'mirror' : '');
+// 綱切り: hang つるして いる・blade 刃を 上げた・dizzy ふらつく／声集め: call 栓を 抜いた・sing びんが 開く 前・crack 聞きほれて いる
+const state18b = { tsuna: (c) => (c.rest18 ? 'dizzy' : c.blade18 ? 'blade' : Object.keys(c.load18 || {}).length ? 'hang' : ''), koe: (c) => (c.rest18 ? 'crack' : c.full18 ? 'sing' : c.call18 ? 'call' : '') };
 // カゾエール: count 数えて いる・dizzy 目が 回る・calm おちついた
 // ツマミーア: hold つまんで いる・drop 荷物が 頭に 落ちた・calm つめを 開いた
-const state18 = (c) => (c.down18 ? 'down' : c.c18Kind === 'ikari' ? { down: 'drop', lift: 'lift' }[c.mode18] || '' : c.rest18 ? 'spit' : c.eat18?.length ? 'hold' : c.air18 ? 'inhale' : '');
+const state18 = (c) => (c.down18 ? 'down' : state18b[c.c18Kind] ? state18b[c.c18Kind](c) : c.c18Kind === 'ikari' ? { down: 'drop', lift: 'lift' }[c.mode18] || '' : c.rest18 ? 'spit' : c.eat18?.length ? 'hold' : c.air18 ? 'inhale' : '');
 const state17 = (c) => (c.c17Kind === 'zero' ? (c.down17 ? 'calm' : c.rest17 && !c.hush17 ? 'oh' : '') : c.c17Kind === 'claw' ? (c.down17 ? 'calm' : c.rest17 ? 'drop' : c.held17 ? 'hold' : '') : c.c17Kind === 'counter' ? (c.down17 ? 'calm' : c.rest17 ? 'dizzy' : c.count17 ? 'count' : '') : c.c17Kind === 'cleaner' ? (c.down17 ? 'clean' : c.rest17 ? 'shine' : c.foam17 ? 'foam' : '') : '');
 // いまの ようすの 絵の 名前と 大きさ。ふだんの 絵なら null。has … その 名前の 絵が あるか（ふつうは こまかい 絵。formOf は これまでの 絵）
 export function monState(c, has = fineOf) {

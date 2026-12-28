@@ -32,6 +32,8 @@ export function screenOld(s, id) {
   if (/^famdun_s/.test(String(id || ''))) return !!s?.conn?.web && !s.conn.fdStorm; // 同 ★5（あらしの森）
   if (/^famdun_n/.test(String(id || ''))) return !!s?.conn?.web && !s.conn.fdNight; // おいかけっこの森の ★4（夜の遊園地）も 同じ
   if (/^famdun/.test(String(id || ''))) return !!s?.conn?.web && !s.conn.fd; // 家族ダンジョン（章の 番号が ない 地図）
+  if (/^c18b_/.test(String(id || ''))) return !!s?.conn?.web && !s.conn.c18b; // 第6部 第1章 第2幕（章の 番号は 第1幕と 同じ なので、別に 見る）
+  if (/^c18c_/.test(String(id || ''))) return !!s?.conn?.web && !s.conn.c18c; // 第3幕
   const need = chapterOfId(id);
   return need >= SCREEN_FROM && !!s?.conn?.web && !((s.conn.maps || 0) >= need);
 }

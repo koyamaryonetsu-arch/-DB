@@ -107,6 +107,8 @@ import { drawFdDark2D, drawFdDark3D, drawFdFace, drawFdRain } from './render/fd-
 import { noteQs, clearQs, updateQs, drawQs2D, addQs3D, drawQsPops, qsHides, qsBlocks, qsOpens, qsLook, drawLit2D, drawLit3D } from './qv-scene-view.js'; // 第142回 Q: サブクエストの その場で 遊ぶ 場面
 import { noteC14c, lights14c } from './c14c-view.js'; // 第147回 A役: 第4部 第3章 第3幕の 明かり・組の ようす
 import { updateTraps, trapSlowRate, noteTraps, drawTraps2D, drawTrapMarks } from './trap-view.js'; // 時間の わな: 合図・おそい・毒の しるし
+import { notePlay18, play18FieldFlag, updatePlay18 } from './c18b-play.js'; // 第6部 第1章 第2幕の しかけ
+import { notePlay18c, play18cFieldFlag, updatePlay18c } from './c18c-play.js'; // 第3幕の しかけ
 import { noteC11dSnap, noteC11dStage, drawC11d2D, drawC11d3D } from './c11d-view.js';
 import { dishSeat, dishSprite, dishSpriteOf } from './dish-field.js'; // 第147回: わが家の一品
 // 第150回: 第5部の 相棒（恐竜の 子。client/c15-view.js）
@@ -554,6 +556,7 @@ export class Field {
     if (f[0] === '@') { const r = c10cFieldFlag(this, f); if (r !== undefined) return r; }
     // 第103回 A班: '@cf<g>'・'@lb<g>' … パーティーの アルゴルと 家族の 台（はかりの 回ろう。client/c11c-view.js）
     if (f[0] === '@') { const r = c11cFieldFlag(this, f); if (r !== undefined) return r; }
+    if (f[0] === '@') { const r = play18FieldFlag(this, f) ?? play18cFieldFlag(this, f); if (r !== undefined) return r; } // 第6部: つり合いの かご
     if (f === '@rain') return isWet(this.skyFx.w?.kind) && this.skyFx.w.k > 0.3; // 第143回: 今 いる 所が 雨
     if (f[0] === '@') return this.game.sky ? timeFlag(f, this.game.sky.frac()) : false;
     const world = this.game.worldFlagSet;
@@ -751,6 +754,7 @@ export class Field {
     this.reveal();
     if (this.shakeT > 0) this.shakeT -= dt;
     updateTraps(this, dt);
+    updatePlay18(this); updatePlay18c(this);
   }
 
   // かどを すりぬけやすくする（client/walk.js の nudgeStep。pref … 先に ためす ずれの 向き）
@@ -982,6 +986,7 @@ export class Field {
     const me = this.me;
     if (this.game.invulnUntil > performance.now()) return;
     for (const s of this.syms.values()) {
+      if (s.zz) continue; // 眠って いる（第6部）
       if (Math.hypot(s.x - me.x, s.y - 0.1 - me.y) < 0.75) {
         const last = this.touchCooldown.get(s.id) || 0;
         if (performance.now() - last < 800) continue;
@@ -1112,6 +1117,8 @@ export class Field {
     noteC14c(this, msg.c14); // 第147回 A役: 四つの 国の 組の ようす
     noteBuddy(this, msg); // 第150回: 相棒
     noteTraps(this, msg.tr); // 時間の わな
+    notePlay18(this, msg.sc18); // 第6部: つり合いの かご
+    notePlay18c(this, msg.sc18c); // 第3幕
     if (msg.fc) this.fchests = msg.fc.map(([id, x, y]) => ({ id, x, y }));
     const seen = new Set(), now = performance.now();
     for (const p of msg.players) {
@@ -1148,7 +1155,7 @@ export class Field {
         o = { id: s.id, x: s.x, y: s.y };
         this.syms.set(s.id, o);
       }
-      Object.assign(o, { sp: parcel17(this.map, s, (k) => this.hasFlag(k)), tx: s.x, ty: s.y, dir: s.dir, st: s.st, gs: s.gs || null, w: s.w || null });
+      Object.assign(o, { sp: parcel17(this.map, s, (k) => this.hasFlag(k)), tx: s.x, ty: s.y, dir: s.dir, st: s.st, gs: s.gs || null, w: s.w || null, zz: s.zz || 0 });
     }
     for (const id of [...this.syms.keys()]) if (!seenS.has(id)) this.syms.delete(id);
   }

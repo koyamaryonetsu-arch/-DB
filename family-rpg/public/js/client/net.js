@@ -4,6 +4,8 @@
 
 import { MAPS } from '../shared/maps/index.js';
 import { knownChapter } from '../shared/screen-maps.js';
+import { PART6_C18B_OPEN } from '../shared/maps/c18b-flags.js';
+import { PART6_C18C_OPEN } from '../shared/maps/c18c-flags.js';
 import { SIDE_STARS } from '../shared/data/famact.js';
 
 export class Net {
@@ -66,7 +68,7 @@ export class Net {
   send(msg) {
     // 第137回 T: 'self' を 軽い 形（shared/slim-self.js）で うけとれる 画面だと 知らせる
     // maps … この 画面が 知って いる いちばん 新しい 章（shared/screen-maps.js）
-    if (msg.t === 'hello') msg = { ...msg, slim: 1, note: 1, maps: knownChapter(MAPS), fd: 1, side: 1, sideLv: SIDE_STARS.length, race: 1, tennis: 2, my: 1, night: 2, warpAsk: 1, fdz: 2, kit: 1, calm: 1 };
+    if (msg.t === 'hello') msg = { ...msg, slim: 1, note: 1, maps: knownChapter(MAPS), c18b: PART6_C18B_OPEN ? 1 : 0, c18c: PART6_C18C_OPEN ? 1 : 0, fd: 1, side: 1, sideLv: SIDE_STARS.length, race: 1, tennis: 2, my: 1, night: 2, warpAsk: 1, fdz: 2, kit: 1, calm: 1 };
     if (this.mode === 'offline') {
       this.local?.send(msg);
       return;

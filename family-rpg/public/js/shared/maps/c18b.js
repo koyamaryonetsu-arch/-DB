@@ -8,6 +8,7 @@ import { C18A_MAP } from './c18a-flags.js';
 import { DRIFT_POS18A } from './c18a-rows.js';
 import { C18B, C18B_MAP, C18B_TABLE, C18B_TRACKS, PART6_C18B_OPEN } from './c18b-flags.js';
 import { C18B_ROPE_NAME, C18B_KUGA_NAME, C18B_BOTTLE_NAME, C18B_SHELF_NAME } from './c18b-names.js';
+import { attachPeople18b } from './c18b-people.js';
 import { ROPE_ROWS18B, ROPE_POS18B, ROPE_PRINTS18B, ROPE_SCENERY18B, PLANKS18B, SCALES18B, LOADS18B, KUGA_ROWS18B, KUGA_POS18B, KUGA_SCENERY18B, KUGA_PRINTS18B, KUGA_ITEMS18B, ROPE_ITEMS18B, BOTTLE_ITEMS18B, SHELF_ITEMS18B, BOTTLE_ROWS18B, BOTTLE_POS18B, BOTTLE_SCENERY18B, BOTTLE_PRINTS18B, CLOTHS18B, SLIDES18B, SHELF_ROWS18B, SHELF_POS18B, SHELF_SCENERY18B, SHELF_PRINTS18B, TOP_GATE18B, TOP_BACK18B } from './c18b-rows.js';
 
 const D = (k) => T[`C18B_${k}`];
@@ -46,4 +47,5 @@ export function attachC18b(maps, open = PART6_C18B_OPEN) {
   const top = maps[C18A_MAP.top], drift = maps[C18A_MAP.drift], r1 = maps[C18B_MAP.r1], kuga = maps[C18B_MAP.kuga], d7 = DRIFT_POS18A.doors[6];
   warp(top, TOP_GATE18B, r1.id, ROPE_POS18B[0].arrive, 'up', after(C18B.start)); warp(r1, ROPE_POS18B[0].south, top.id, TOP_BACK18B, 'right');
   warp(kuga, KUGA_POS18B.door7, drift.id, { x: d7.x, y: d7.y + 1 }, 'down', after(C18B.kuga)); // 浜 → 札の 家は、ドアを 調べる 台本（story-c18a-side.js の 7つ目）の 方で
+  attachPeople18b(maps); // 人・線・調べる 物・宝箱（物語の 係）。その 終わりで しかけ（c18b-play.js）
 }

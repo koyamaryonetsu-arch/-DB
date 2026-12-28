@@ -103,7 +103,7 @@ import { attachC16d } from './c16d.js'; // 第158回: 第2章 第4幕「燃え�
 import { attachC17b } from './c17b.js'; // 第159回: 第3章 第2幕「ねむる卵の船」
 import { attachC18a } from './c18a.js'; // 第173回: 第6部 第1章 第1幕「鳥のいない朝」
 import { attachC18b } from './c18b.js'; // 第6部 第1章 第2幕「びんの山」
-import { attachC18c } from './c18c.js'; // 第3幕
+import { attachC18c } from './c18c.js'; // 第3幕「帆の下の町」
 import { attachC17d } from './c17d.js'; // 第159回: 第3章 第4幕「名前をよぶ」（星の甲板）
 import { attachC17c } from './c17c.js'; // 第159回: 第3章 第3幕「名前が消える朝」
 import { attachC17a } from './c17a.js'; // 第159回: 第3章 第1幕「とびらの中」（第2章 第4幕の とびらから）

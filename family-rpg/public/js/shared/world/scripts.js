@@ -241,6 +241,7 @@ export class ScriptRun {
   join(s) {
     const w = this.world, i = this.init;
     if (this.aborted || this.gather || this.turn || s.busy || s.away || s.flying || s.battleId || !s.partyId || s.partyId !== i.partyId) return false;
+    if (this.closed) return false; // 途中から 入れない 所（第6部の「声」。台本が run.closed を つけ外し する）
     if (s.map !== i.map && s.map !== this.from) return false; // ほかの 所で 始まった 場面へは 運ばない
     if (screenOld(s, this.meta.scriptId) || screenOld(s, i.map)) return false;
     const ctx = [...w.battles.values()].find((c) => c.runId === this.id && !c.battle.over);
