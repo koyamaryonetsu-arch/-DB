@@ -8,7 +8,8 @@ import { C18A_LINE } from '../public/js/shared/maps/c18a-flags.js';
 import { C18B as B, C18B_LINE, C18B_MAP } from '../public/js/shared/maps/c18b-flags.js';
 import { C18B_MARK as K, C18B_GIFT, C18B_CHESTS } from '../public/js/shared/maps/c18b-names.js';
 import { CH18B_STORY_SCRIPTS, CH18B_OBJECTIVE_TALK, CH18B_OBJECTIVE_TARGETS } from '../public/js/shared/data/story-c18b.js';
-import { C18B_OBJ } from '../public/js/shared/data/c18b-objective.js';;;
+import { C18B_OBJ } from '../public/js/shared/data/c18b-objective.js';
+import { TALK18B } from '../public/js/shared/data/story-c18b-side.js';
 
 const len = (l) => [...String(l).replace(/\{n:[^}]*\}/g, '□'.repeat(8)).replace(/\{buddy\}/g, '□'.repeat(4)).replace(/\{name\}/g, '□'.repeat(8))].length;
 const NG = /さようなら|さよなら|もう会えない|消えた|死|永遠|わるもの|悪者|カイ|本当は。/, FREE = new Set(['広い', '話す', '読んでいない']); // 「やめる 側」が ない 問い
@@ -31,6 +32,14 @@ const used = new Set(Object.values(MAPS).flatMap((m) => [...(m.npcs || []), ...(
 for (const m of Object.values(C18B_MAP)) { const l = MAPS[m].npcs.map((n) => n.id); assert.equal(new Set(l).size, l.length, m); }
 for (const t of Object.values(C18B_OBJ)) { assert.ok(CH18B_OBJECTIVE_TALK[t], t); assert.equal(Object.keys(CH18B_OBJECTIVE_TALK[t]).length, 4, t); for (const q of Object.values(CH18B_OBJECTIVE_TALK[t])) text(t, q); assert.ok(CH18B_OBJECTIVE_TARGETS[t], t); }
 for (const q of Object.values(C18B_CHESTS)) assert.ok(q.gold || ITEMS[q.item], q.item); assert.equal(C18B_LINE.at(-1), B.act2);
+// 前からの 用事（選ぶ 所・店・場面・まだ もらって いない 品）は、第2幕の ひとことが 付いても のこる（c18a-words.mjs と 同じ。浜の 七つ目の ドアは 別の 所へ つながる）
+let kept = 0;
+for (const id of Object.keys(TALK18B)) if (id !== 'c18a_x_door7') { assert.ok(SCRIPTS[id], id); for (const gifts of [false, true]) for (const fl of states.slice(0, ORDER.length + 1)) for (const night of [false, true]) {
+  const at = (now) => SCRIPTS[id]({ flag: (q) => (/^c18b/.test(q) ? now && fl.includes(q) : q !== 'c15d_missed'), quest: () => 0, c: { quests: {}, flags: gifts ? { c18a_g_coat: true } : {}, items: [] }, night }) || [], was = at(false), now = at(true), key = (q) => JSON.stringify(q) + (q[1] || '');
+  if (now.some((q) => q[0] === 'flag')) continue;
+  if (was.length > 1) for (const q of was) if (!['say', 'sfx', 'wait'].includes(q[0])) { assert.ok(now.some((z) => key(z) === key(q)), `${id} 用事が 消えた: ${key(q).slice(0, 160)}`); kept++; }
+} }
+assert.ok(kept > 0);
 if (process.argv[2] === 'dump') for (const t of texts) console.log(t.replace('\n', '／'));
 assert.deepEqual([...backs], []);
 console.log(JSON.stringify({ ok: true, says: n, kinds: texts.size, op: [...op] }));

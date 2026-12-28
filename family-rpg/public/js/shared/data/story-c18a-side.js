@@ -90,8 +90,9 @@ const TALK18 = {
   c17d_x_feather: (x) => F(x, A.bird, () => N('フウラの羽だ。\n…ずっと前から、来ていたらしい。')),
 };
 // 前の 用事（選ぶ 所・店・場面 など）が ある 時は、一言の あとに つづける。印の つく 場面の 時は、その場面だけ
+//   call は、まだ 渡して いない 品（オルカの 板・ドコの 牛乳と ぬいぐるみ）。前の 言葉は 言わずに、品だけ のこす。call 1つだけは ただの 会話（story-c17d.js の plain と 同じ）
 const BUSY = (st) => !['say', 'sfx', 'wait', 'call'].includes(st[0]);
-const wrap = (prev, talk) => (x) => { const say = talk(x); if (!say) return list(prev, x); if (say.some((q) => q[0] === 'flag')) return say; const l = list(prev, x); return l.some(BUSY) ? [...say, ...l] : say; };
+const wrap = (prev, talk) => (x) => { const say = talk(x); if (!say) return list(prev, x); if (say.some((q) => q[0] === 'flag')) return say; const l = list(prev, x); return l.some(BUSY) ? [...say, ...l] : l.length > 1 ? [...say, ...l.filter((q) => q[0] === 'call')] : say; };
 export function applySide18(SCRIPTS) {
   for (const [id, talk] of Object.entries(TALK18)) { const prev = SCRIPTS[id]; if (!prev) continue; const f = wrap(prev, talk); for (const k of ['split', 'storyIf', 'sameMap', 'needOwner', 'was17']) if (prev[k]) f[k] = prev[k]; SCRIPTS[id] = f; }
 }

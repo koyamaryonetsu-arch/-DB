@@ -39,7 +39,7 @@ export const FRIENDS_C18A = {
     rate: 1 / 22, mix: ['human', 'spirit'], names: ['ミヨシ', 'カナデ', 'ミナト', 'ウタハ'],
     growth: { hp: 1.0, mp: 1.35, str: 0.6, def: 1.1, agi: 0.8, mag: 1.4, heal: 1.1 },
     learn: [[1, 'gira'], [10, 'm18_zo_song'], [27, 'behoimi'], [40, 'm18_zo_calm'], [62, 'begirama'], [85, 'behomara']],
-    gear: { weapons: ['staff', 'fan'], armor: ['robe'], shield: false, head: true },
+    gear: { weapons: ['staff', 'fan'], armor: ['robe'], shield: false, head: 'hat' },
     note: 'さまよう船首像。仲間になると、いつも列の先頭に立つ。目は閉じたままなのに、道をまちがえた事がない。',
   },
   // つりあい・剣
@@ -47,7 +47,7 @@ export const FRIENDS_C18A = {
     rate: 1 / 22, mix: ['human'], names: ['センドウ', 'カイズ', 'ノーバディ', 'ロジャー'],
     growth: { hp: 1.05, mp: 1.0, str: 1.4, def: 0.95, agi: 1.25, mag: 1.05, heal: 0.4 },
     learn: [[1, 'm_bite'], [7, 'm18_sn_blade'], [30, 'mikawashi'], [39, 'm18_sn_chart'], [63, 'issen'], [84, 'chikaratame']],
-    gear: { weapons: ['sword', 'dagger'], armor: ['heavy', 'cloth'], shield: false, head: true },
+    gear: { weapons: ['sword', 'dagger'], armor: ['heavy', 'cloth'], shield: false, head: 'helm' },
     note: '姿なき船長。仲間になると、海図に、みんなの家を書き込む。線は、そこから外へ向かって引かれている。',
   },
 };

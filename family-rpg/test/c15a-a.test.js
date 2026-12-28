@@ -167,7 +167,7 @@ const SEA_PORT = (p) => p.shore.x > p.shadow.x && p.shadow.x > p.chart.x;
 test('みんなで 見る 場面の 名前が 台本に ある', () => {
   const S = c15aScripts(c15aTitleSteps, true);
   for (const id of CH15A_STORY_SCRIPTS) assert.ok(S[id], id);
-  for (const id of C15A_MAP_IDS) { const m = MAPS[id]; for (const k of [...m.npcs, ...m.triggers, ...m.actions].map((q) => q.script)) assert.ok(S[k] || /^(c15b_|qv_)/.test(k) || (/^c1[67][a-ds]_/.test(k) && SCRIPTS[k]), `${id}: ${k}`); } // c16・c17 … 先の 章が 足した 人（台本に あること）・qv_ … クエスト・c15b_ … 第2幕で 足した 人（首長の 子）
+  for (const id of C15A_MAP_IDS) { const m = MAPS[id]; for (const k of [...m.npcs, ...m.triggers, ...m.actions].map((q) => q.script)) assert.ok(S[k] || /^(c15b_|qv_)/.test(k) || (/^c1[678][a-ds]_/.test(k) && SCRIPTS[k]), `${id}: ${k}`); } // c16・c17・c18 … 先の 章が 足した 人（台本に あること）・qv_ … クエスト・c15b_ … 第2幕で 足した 人（首長の 子）
   assert.ok(C15A_OBJ.go === C15A_GO_OBJ);
 });
 

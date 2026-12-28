@@ -5,8 +5,13 @@ import { fileURLToPath } from 'node:url';
 import { chapterShut } from '../public/js/shared/screen-maps.js';
 import assert from 'node:assert/strict';
 import { Field } from '../public/js/client/field.js';
-import { TRACK_IDS } from '../public/js/client/audio.js';
+import { GameAudio, TRACK_IDS } from '../public/js/client/audio.js';
 import { MAPS } from '../public/js/shared/maps/index.js';
+import { C18A_MAP } from '../public/js/shared/maps/c18a-flags.js';
+import { DP } from '../public/js/shared/maps/c18a-spots.js';
+
+// 無音で 正しい 所は ここだけ（第6部 第1章 第1幕: 吹きだまりの浜の、ドアだけの 原。風も なく、足音だけ）
+const [QX, QY, QW, QH] = DP.zones.doors, quiet = (m, x, y) => m.id === C18A_MAP.drift && x >= QX && y >= QY && x < QX + QW && y < QY + QH;
 
 const bgmOf = (map, x = 1, y = 1) => Field.prototype.areaBgm.call({
   map, me: { x, y }, game: { sky: { isNight: () => false } }, hasFlag: () => false, areaName: () => map.areaName?.(x, y) || map.name,
@@ -27,9 +32,20 @@ test('曲: どの マップの どの マスでも、本当に ある 曲（ミ�
   const list = Object.values(MAPS).filter((m) => !chapterShut(m.id));
   assert.ok(list.length > 300, `${list.length}`);
   for (const m of list) {
-    for (let y = 1; y < m.h; y += 7) for (let x = 1; x < m.w; x += 7) assert.ok(ids.has(bgmOf(m, x, y)), `${m.id} (${x},${y}) ${bgmOf(m, x, y)}`);
+    for (let y = 1; y < m.h; y += 7) for (let x = 1; x < m.w; x += 7) { const id = bgmOf(m, x, y); assert.ok(quiet(m, x, y) ? id === null : ids.has(id), `${m.id} (${x},${y}) ${id}`); }
   }
   assert.equal(bgmOf(MAPS.overworld, 60, 100), 'field');
+});
+
+test('曲: 無音の 所は ドアだけの 原だけ（1マスずつ）・入ると 曲が 止まるだけ・出ると また 鳴る', { skip: chapterShut(C18A_MAP.drift) }, () => {
+  const m = MAPS[C18A_MAP.drift]; let n = 0;
+  for (let y = 0; y < m.h; y++) for (let x = 0; x < m.w; x++) { const id = bgmOf(m, x, y); assert.equal(id, quiet(m, x, y) ? null : m.bgm, `(${x},${y})`); if (id === null) n++; }
+  assert.equal(n, QW * QH);
+  const log = [], au = new GameAudio(); au.markHeard = () => {};
+  au.play(null); assert.equal(au.pending ?? null, null, 'まだ 音を 出せない 画面でも 止まらない');
+  au.ctx = {}; au.engine = { start: (id) => log.push(id), stop: () => log.push('stop') };
+  for (const [x, y] of [[QX - 1, QY], [QX, QY], [QX + 1, QY], [QX - 1, QY]]) au.play(bgmOf(m, x, y));
+  assert.deepEqual(log, [m.bgm, 'stop', m.bgm]); assert.equal(au.music.id, m.bgm);
 });
 
 test('曲: 章を 全部 開けた 形でも、上の 2つが 正しい', { skip: !Object.values(MAPS).some((m) => chapterShut(m.id)) }, () => {

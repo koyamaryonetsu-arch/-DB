@@ -11,6 +11,8 @@ import { PART5_C17D_OPEN, C17D, C17D_LINE, C17D_NEED, C17D_MAP } from '../public
 import { C17D_GIFT, C17D_MARK } from '../public/js/shared/maps/c17d-names.js';
 import { c17dScripts, CH17D_OBJECTIVE_TALK, CH17D_OBJECTIVE_TARGETS } from '../public/js/shared/data/story-c17d.js';
 import { C17D_OBJ, objective17d } from '../public/js/shared/data/c17d-objective.js';
+import { PART6_C18A_OPEN } from '../public/js/shared/maps/c18a-flags.js';
+import { C18A_OBJ } from '../public/js/shared/data/c18a-objective.js'; // 第6部が 開いて いれば、朝の あとの 目標は 第6部への 案内
 import { size17 } from '../public/js/client/ui/title17.js';
 import { LAND } from '../public/js/shared/land-names.js';
 import { gameFiles, checkFile } from '../tools/kanji-check.mjs';
@@ -24,7 +26,7 @@ shutForm(import.meta.url, PART5_C17D_OPEN, '下じき: 幕は 閉じて いる�
 });
 test('目標・ひとこと・品・名前の 案', () => {
   for (const t of Object.values(C17D_OBJ)) { assert.equal(Object.keys(CH17D_OBJECTIVE_TALK[t]).length, 4, t); if (t !== C17D_OBJ.walk) assert.ok(CH17D_OBJECTIVE_TARGETS[t], t); }
-  const on = new Set([C17D_NEED]), has = (f) => on.has(f); assert.equal(objective17d(has), C17D_OBJ.wake); for (const f of C17D_LINE) on.add(f); assert.equal(objective17d(has), C17D_OBJ.walk);
+  const on = new Set([C17D_NEED]), has = (f) => on.has(f); assert.equal(objective17d(has), C17D_OBJ.wake); for (const f of C17D_LINE) on.add(f); assert.equal(objective17d(has), PART6_C18A_OPEN ? C18A_OBJ.go : C17D_OBJ.walk);
   const src = readFileSync(new URL('../public/js/shared/data/story-c17d.js', import.meta.url), 'utf8'), gifts = [...src.matchAll(/gift16\(C17D_GIFT\.(\w+), '(c17[a-d]f_\w+)'/g)]; assert.equal(gifts.length, 12); assert.equal(new Set(gifts.map((g) => g[1])).size, 12); for (const g of gifts) assert.ok(ITEMS[g[2]]?.name, g[2]);
   assert.equal(LAND.land.ideas.length, 14); for (const n of LAND.land.ideas) assert.ok([...n].length <= 8, n);
 });

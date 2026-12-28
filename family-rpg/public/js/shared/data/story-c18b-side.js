@@ -3,7 +3,6 @@
 //   ★ 前からの 人から この 幕の より道が 始まる 時は、sceneOf が 'c18b_side' を 返す（画面の 版が 古い 人には 知らせて、前からの 用事だけ）
 import { gift16 } from './story-c16b.js';
 import { hand18 } from './gift18.js';
-import { coat18 } from './story-c18a-side.js';
 import { C18A_GIFT } from '../maps/c18a-names.js';
 import { C18B_GIFT as G, C18B_ITEM as I } from '../maps/c18b-names.js';
 import { KP18 as P, RP } from '../maps/c18b-spots.js';
@@ -145,7 +144,7 @@ const QUEST = { // より道（印が つく）
   fq_galley_v1: (x) => quest(x, K.pack, K.l1, cook), c8rd_last_host: (x) => quest(x, K.pack, K.l2, post), c17d_x_uki: (x) => quest(x, K.pack, K.l3, brother), c17d_x_cap: (x) => quest(x, K.pack, K.l3, brother),
   wxq_rui: (x) => quest(x, K.o1, K.r1, rui), fq_ball_kid2: (x) => quest(x, K.o2, K.r2, minami), elder: (x) => quest(x, K.o3, K.r3, hoshimi),
 };
-const TALK18B = {
+export const TALK18B = {
   // より道の 後
   fq_galley_v1: (x) => F(x, K.l1, () => S(CK, '三十年、か。……わしのより、\nうまくなっとるかもしれんな。')), c8rd_last_host: (x) => F(x, K.l2, () => S(PO, 'もらうと、重いもんじゃな。\n……もう四十年、続けるか。')),
   c17d_x_uki: (x) => F(x, K.l3, () => S(UK, '船長が、ロープを\n付けてくれましたー。')), c17d_x_cap: (x) => F(x, K.l3, () => S(CP, 'あれは、わしの、ロープの練習だ。')),
@@ -185,7 +184,7 @@ const wrap = (prev, id) => (x) => {
   const q = QUEST[id]?.(x); if (q && !OLDSCREEN(x)) return q;
   const l = list(prev, x); if (q) return [TELL, ...l]; if (l.some((s) => s[0] === 'flag') && id !== 'c18a_x_door7') return l;
   const say = TALK18B[id]?.(x); if (!say) return l; if (id === 'c18a_x_door7') return OLDSCREEN(x) ? [TELL, ...l] : say;
-  return l.some(BUSY) ? [...say, ...l] : id === 'c18a_orca_h' ? [...say, ...coat18(x)] : say; // 第1幕の コートを まだ もらって いない 人
+  return l.some(BUSY) ? [...say, ...l] : l.length > 1 ? [...say, ...l.filter((s) => s[0] === 'call')] : say; // call は まだ 渡して いない 品（第1幕の コート・ドコの 牛乳 など。story-c18a-side.js の wrap と 同じ）
 };
 // ただいま号（丘）: 「おかえりなさい」の 所だけ 入れかえて、前からの 用事（甲板へ 上がる・行き先）は そのまま
 const ship = (x) => stage(x, [[B.act2, () => S(SV, '呼んでほしい方のお名前が、\nありましたら、うかがいます。')], [B.eater, () => next(x, 'svb', [S(SV, 'ゆうべ、上の方から、声が、\nたくさん通って行きました。'), S(SV, 'お名前が分からず、\nおかえりなさい、とだけ。')])], [B.call, () => S(SV, '港の皆さんの声も、お預かりして、\n夜に、お届けしています。')]]);
