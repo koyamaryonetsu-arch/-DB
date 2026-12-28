@@ -14,7 +14,7 @@ import { playRace } from './race-play.js';
 
 const pick = (form, t) => Object.keys(JOB_SIGNS).find((j) => jobSign(j).form === form && tierOf(j) === t); // その 形・その 段の 本物の 職業
 test('表: 上の 段ほど 多く、下の 段の 物は 全部 持つ。基本職・知らない 職業は そのまま', () => {
-  assert.deepEqual(TIER_FX[0], { up: 1, pow: 1, race: 1, keep: 0, again: 0, heart: 0, ward: 0, glow: 0 }); assert.equal(TIER_FX.length, 5);
+  assert.deepEqual(TIER_FX[0], { up: 1, pow: 1, race: 1, keep: 0, pause: 0, again: 0, heart: 0, ward: 0, glow: 0 }); assert.equal(TIER_FX.length, 5);
   for (let t = 1; t < 5; t++) for (const k of Object.keys(TIER_FX[0])) assert.ok(TIER_FX[t][k] >= TIER_FX[t - 1][k], `${t} ${k}`);
   for (const j of Object.keys(JOBS)) assert.equal(tierOf(j), JOBS[j].tier || 0, j); for (const j of ['', undefined, null, 'nai', '__proto__', 'constructor']) assert.equal(tierFx(j), TIER_FX[0]);
   for (const g of Object.keys(TIER_LINES)) { assert.equal(TIER_LINES[g].length, 3); assert.deepEqual([0, 1, 2, 3].map((t) => tierLines(g, Object.keys(JOBS).find((j) => tierOf(j) === t)).length), [0, 1, 2, 3]); } assert.deepEqual(tierLines('chase', 'maou'), []);
@@ -66,6 +66,13 @@ test('竜のとりで: 上級からの 回復の 技は、少しの 間 みん�
   for (const [t, on] of [[0, false], [1, true]]) { let n = 0; await once([pick('heal', t), 'warrior'], (k, a, b, st) => { if (k < 40) return true; n++; const w = st.wall - a.world.now(); assert.equal(w > 1000 && w < HEAL_AT + HEAL.safe, on, `${t} ${w}`); assert.equal(b.g.st.wall > b.g.srv(), on); return false; }); assert.ok(n); }
   const j = pick('heal', 3), l = tierLines('side', j, 'heal'); assert.equal(l.length, 3); assert.notEqual(l[0], tierLines('side', j)[0]); assert.deepEqual(l.slice(1), tierLines('side', j).slice(1)); assert.deepEqual(tierLines('side', pick('heal', 0), 'heal'), []);
 });
+test('竜のとりで: 上の 段の 守り・応援の 後は、少しの 間 ゲージが たまらない。基本職と ほかの 形は 今まで どおり', { timeout: 100000 }, async () => {
+  for (const [f, t] of [['guard', 1], ['guard', 2], ['cheer', 0], ['cheer', 3], ['sweep', 2]]) {
+    const j = pick(f, t), T = tierFx(j), ms = f === 'sweep' ? 0 : T.pause * 1000, k1 = Math.ceil((ms + 1500) / 16.6), at = {}; assert.equal(T.pause > 0, t > 0); let n = 0;
+    await once([j, 'warrior'], (k, a) => { const s = a.g.st, q = s.gp; if (k === 0) at.g = q; if (ms && k === Math.floor(ms / 16.7) - 6) { assert.ok(Math.abs(q - GAUGE.max * T.keep) < 0.01, `${j} 止まる ${q}`); n++; } if (k < k1 + 60) return true; n++; assert.ok(q > at.g + 1, `${j} また たまる ${at.g} ${q}`); return false; }); assert.equal(n, ms ? 2 : 1, j);
+  }
+});
+test('レースの 説明: 長さだけ かわる 形には「大きく」と 出さない', () => { for (const f of Object.keys(RACE_FORMS)) { const l = tierLines('race', 'maou', f); assert.equal(l.length, 3); assert.equal(l[0].includes('大きく'), ['sweep', 'shot', 'storm', 'drop', 'combo'].includes(f), f); assert.ok(l[0].length <= 16); } });
 test('竜のとりで: 空から 落とす 技は、近くの 敵の 上に 落ちる（いない 時は 前の 方）', { timeout: 100000 }, async () => {
   const j = pick('drop', 1), T = tierFx(j); let ok = 0;
   await once([j, 'warrior'], (k, a, b, st) => {

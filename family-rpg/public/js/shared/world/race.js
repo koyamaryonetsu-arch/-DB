@@ -198,8 +198,7 @@ function step(world, run, now) {
   if (!left.length && !st.endAt) st.endAt = now + 2200;
   if ((st.endAt && now > st.endAt) || (st.first && now > st.first + AFTER_MS)) end(world, run, now);
 }
-// 相手役の 技は、どの 職業でも 段の 効き目なし（前と 同じ 強さ）
-// 技を 使った（画面の 人は、自分に かかる 分は もう 画面で すんで いる）
+// 技を 使った（画面の 人は、自分に かかる 分は もう 画面で すんで いる）。段の 効き目は 家族だけ（相手役は、どの 職業でも 基本職と 同じ）
 function cast(world, st, p, t, e, now) {
   const { form, hue } = jobSign(p.job), F = tierFx(p.id ? p.job : ''), r = p.r, foes = e && Array.isArray(e[6]) ? e[6].slice(0, 7).filter(Array.isArray).map((q) => [q[0] === 'B' ? 'B' : Number(q[0]), num(q[1], 0, 1e5), num(q[2], -20, 20)]) : foesOf(st, p);
   const m = { i: p.i, n: ++p.n, form, t, s: e ? num(e[3], r.s - 120, r.s + 120) : r.s, x: e ? num(e[4], -20, 20) : r.x, v: e ? num(e[5], 0, 80) : r.v, foes }, l = entsOf(m, st.T.w, hue, F);

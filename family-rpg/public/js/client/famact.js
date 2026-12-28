@@ -477,7 +477,7 @@ export class SideGame {
     }
     if (F === 'heal') q.to = [...s.ps.values()].filter((p) => p !== o && !p.away && (p === s.my ? s.down : p.down)).map((p) => ({ i: p.i, x: p.x, y: p.y }));
     s.sks = s.sks.filter((k) => k.o !== o); s.sks.push(q); this.snd(`sk_${F}`, own ? 1 : 0.6); if (F === 'guard' || F === 'cheer') s.buffC = { ...s.buffC, [F]: q.C };
-    if (own) { s.gp = GAUGE.max * T.keep; s.usedT = now; s.gd = 0; s.stop = 90; this.snd('cast'); s.shake = Math.max(s.shake, 6); s.inv = Math.max(s.inv, now + (F === 'rush' ? q.ms : q.busy + 250)); this.ev(['S', Math.round(x * 100) / 100, Math.round(y * 100) / 100, f]); } else s.fx.pop(o.x, o.y - 0.9, q.C, 8, true);
+    if (own) { s.gp = GAUGE.max * T.keep; s.mineT = F === 'guard' || F === 'cheer' ? now + T.pause * 1000 : 0; s.usedT = now; s.gd = 0; s.stop = 90; this.snd('cast'); s.shake = Math.max(s.shake, 6); s.inv = Math.max(s.inv, now + (F === 'rush' ? q.ms : q.busy + 250)); this.ev(['S', Math.round(x * 100) / 100, Math.round(y * 100) / 100, f]); } else s.fx.pop(o.x, o.y - 0.9, q.C, 8, true);
   }
   // 技の 当たり（自分の 技だけ。強さは サーバーも 同じ 表で 決める）
   skills(now, t) {
@@ -499,7 +499,7 @@ export class SideGame {
     }
   }
   fill(v) {
-    const s = this.st; if (s.ph === 'boss') v *= GAUGE.boss; if (!(v > 0) || s.sks.some((q) => q.own)) return;
+    const s = this.st; if (s.ph === 'boss') v *= GAUGE.boss; if (!(v > 0) || s.sks.some((q) => q.own) || s.gpAt < s.mineT) return; // mineT … 上の 段の 守り・応援を 使った 後、少しの 間は たまらない（長く なった 分と 3割 残る 分で、切れ目なく 続けて 使えない ように。ゲージを 数えるのは 画面だけ）
     const was = s.gp; s.gp = Math.min(GAUGE.max, s.gp + v);
     if (s.gp >= GAUGE.max && was < GAUGE.max) { this.snd('full'); s.fx.text(s.b.x, s.b.y - 2.7, '技が使える！', '#ffe45c'); s.fx.pop(s.b.x, s.b.y - 0.9, ['#ffe45c', '#fff', '#ffae3d'], 9, true); }
   }

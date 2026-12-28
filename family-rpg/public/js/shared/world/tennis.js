@@ -162,7 +162,7 @@ function grow(G) { const n = cl(G.teams[0].length, 1, 5), b = G.boss, was = G.n;
 
 // ───── おわり ─────
 export const VS_LEAST = 30000; // 対戦は、これより 早く 終わると 宝箱なし（点を わざと あげる くり返しを ふせぐ だけ。1本も 返さない 7対0でも 36秒）
-export const LEAST_MS = 40000; // これより 早い 勝ちは、記録に しない（ふつうは 3分より 長い）
+export const LEAST_MS = 15000; // これより 早い 勝ちは、★も 記録も つけない（はかった いちばん 早い 勝ちは 30秒。ボスの 体力を へらす 時は ここも 見る）
 function end(world, run, now) {
   const st = run.st, G = st.G, boss = G.mode === 'boss', win = boss ? (G.boss.hp <= 0 ? 1 : 0) : G.score[0] > G.score[1] ? 0 : 1, ms = Math.max(1, Math.round((G.endT || now) - G.t0)), rec = {}, news = [], recs = new Set();
   if (!run.prac && boss && win && ms >= LEAST_MS) for (const p of humans(st)) if (p.s?.char && G.teams[0].includes(p.i)) { // ★と タイムは ボスに 勝った 時だけ。練習は 何も 書かない
