@@ -12,7 +12,7 @@ import { C18B_ACT_TITLE, C18B_BATTLE } from '../maps/c18b-flags.js';
 import { RP, KP18 as P } from '../maps/c18b-spots.js';
 import { TOP_GATE18B } from '../maps/c18b-rows.js';
 import { C18B_OBJ as O } from './c18b-objective.js';
-import { S, N, SP, NO, KA, A, B, K, W, HN, KG, ME, I0, IS, mark, hush, sfx, act, mv, gone, obj, DAY, NOW, sp, no, hk, ku, is, me, c, fadeOut, fadeIn, ask, free } from './story-c18b-kit.js';
+import { S, N, SP, NO, KA, A, B, K, W, HN, KG, ME, I0, IS, mark, hush, sfx, act, mv, gone, obj, DAY, NOW, sp, no, hk, ku, is, me, c, fadeOut, fadeIn, ask, free, lookAll, folk } from './story-c18b-kit.js';
 import { callScripts18b, CALL18B_STORY, CALL18B_TARGETS, CALL18B_TALK } from './story-c18b-call.js';
 import { binScripts18b, BIN18B_STORY, BIN18B_TARGETS, BIN18B_TALK } from './story-c18b-bin.js';
 import { playScripts18b, PLAY18B_STORY } from './story-c18b-play.js';
@@ -54,16 +54,17 @@ export const mon18b = (id, art, or) => (MONSTERS[id] ? `monf:${id}${art}` : or),
 const [TX, TY] = c(R3.bossStart), [UX, UY] = c(R3.boss), SX = 20.5, SY = 15.5; // SX, SY … 大ばさみ（場面の 後に 置いて ある fshears と 同じ 所）
 const tsuna = (x, y, o) => act('tk', mon18b(C18B_BATTLE.tsuna, '@124', 'c18x_hasami'), x, y, 'down', o);
 const deck = (more) => [fadeOut, ['guestHide', true], ['teleport', W.r3, TX, TY, 'up'], ['hideNpc', 'c18b_haruka_r3'], hk('', TX + 2.4, TY + 0.2, 'up'), sp(TX - 2, TY + 0.6, 'up'), no(TX + 1, TY + 1.2, 'up'), ...more];
+const crew = [[TX + 1, TY + 1.2], [TX + 2.4, TY + 0.2], [TX - 2, TY + 0.6]]; // 甲板の 3人（ノクト・ハルカ・スピカ）
 const cutterComes = () => [
-  ['bgm', null], ...deck([['look', TX, UY - 5]]), fadeIn, hush(1900), sfx('trap_blade'), hush(700), sfx('c18a_creak'), hush(3000), hk('_odoroku', TX + 2.4, TY + 0.2, 'up'), ...S(HN, '……うそ。あれ、先週まで\n四本とも、つながってた。'),
-  sfx('trap_blade'), ['shake'], hush(900), tsuna(UX + 5, UY - 1), ['look', UX + 2, UY], sfx('c18a_reel'), hush(1100), mv('tk', UX, UY - 0.6, 1.1, { keepDir: true }), sfx('trap_blade'), hush(1700), sfx('c18a_creak'), mv('tk', UX, UY, 0.8, { keepDir: true }), hush(1100), ...S(NO, '渡る前に、片づけるぞ。'), hk('', TX + 2.4, TY + 0.2, 'left'), ...S(HN, '簡単に言うなあ。'),
+  ['bgm', null], ...deck([['look', TX, UY - 5]]), fadeIn, hush(1900), sfx('trap_blade'), hush(700), sfx('c18a_creak'), hush(3000), hk('_odoroku', TX + 2.4, TY + 0.2, 'up'), lookAll(TX, TY - 3, folk(...crew), 'talk'), ...S(HN, '……うそ。あれ、先週まで\n四本とも、つながってた。'),
+  sfx('trap_blade'), ['shake'], hush(900), tsuna(UX + 5, UY - 1), lookAll(UX + 1, UY, [...folk(...crew), [UX - 2, UY, 5.8], [UX + 2, UY]], 'talk'), sfx('c18a_reel'), hush(1100), mv('tk', UX, UY - 0.6, 1.1, { keepDir: true }), sfx('trap_blade'), hush(1700), sfx('c18a_creak'), mv('tk', UX, UY, 0.8, { keepDir: true }), hush(1100), ...S(NO, '渡る前に、片づけるぞ。'), hk('', TX + 2.4, TY + 0.2, 'left'), ...S(HN, '簡単に言うなあ。'),
 ];
 const cutterScene = () => [
   ...cutterComes(),
   ask([...fight18b(C18B_BATTLE.tsuna), ['flag', K.won1], ['sync'], ...scissorsScene()], [fadeOut, ...gone('tk', 'hk', 'sp', 'no'), ['hideNpc', 'c18b_haruka_r3', false], ['look'], ['bgm', 'resume'], ['teleport', W.r3, R3.line.x + 2, R3.line.y + 3.5, 'down'], fadeIn]),
 ];
 const scissorsScene = () => [
-  ['bgm', null], ...deck([...gone('tk'), act('hs', 'c18x_hasamio', SX, SY, 'down', { lift: 1.2 }), ['look', TX + 1, UY + 1.6]]), fadeIn, hush(700), mv('hs', SX, SY + 0.05, 5, { lift: 0, keepDir: true }), sfx('c18a_anchor'), hush(2200), hk('', TX + 2.4, TY + 0.2, 'left'), mv('hk', SX + 0.6, SY - 0.9, 1.8), hk('', SX + 0.6, SY - 0.9, 'down'), ...S(HN, '帆守りの、はさみだ。'), hk('_crouch', SX + 0.6, SY - 0.9, 'down'), sfx('c15b_rustle'), hush(1900), ...S(HN, '置いて行ったんだ。…使い道、\nなくなったから。'),
+  ['bgm', null], ...deck([...gone('tk'), act('hs', 'c18x_hasamio', SX, SY, 'down', { lift: 1.2 }), lookAll(TX + 1, UY + 1.6, [...folk(...crew), [SX + 1.4, SY - 0.9, 1.9], [SX - 1.4, SY]], 'talk')]), fadeIn, hush(700), mv('hs', SX, SY + 0.05, 5, { lift: 0, keepDir: true }), sfx('c18a_anchor'), hush(2200), hk('', TX + 2.4, TY + 0.2, 'left'), mv('hk', SX + 0.6, SY - 0.9, 1.8), hk('', SX + 0.6, SY - 0.9, 'down'), ...S(HN, '帆守りの、はさみだ。'), hk('_crouch', SX + 0.6, SY - 0.9, 'down'), sfx('c15b_rustle'), hush(1900), ...S(HN, '置いて行ったんだ。…使い道、\nなくなったから。'),
   hush(500), sfx('c15c_tap'), act('hs', 'c18x_hasamit', SX, SY + 0.05, 'down'), hush(1100), sfx('c18a_cloth'), hush(700), sfx('c15b_rustle'), hush(700), sfx('c15b_rustle'), hush(900), ...S(NO, '何してる。'), ...S(HN, '使ったら、閉じて、結ぶ。'), hk('', SX + 0.6, SY - 0.9, 'down'), ...S(HN, '……そういうのが、うるさい\nじいさんが、一人いるの。'), hush(700),
   ['together', { kind: 'shout', label: '綱を、ゆるめる', auto: 8000 }], ['look', TX, UY - 3], sfx('c18a_reel'), hush(1300), sfx('c18a_creak'), ['shake'], hush(1500), sfx('c18a_reel'), hush(1500), sfx('c18a_anchor'), hush(1600), ...N('船が、平らに下りて、止まった。\n小さな家の、窓の明かりが近い。'), ...mark(B.rope), ...gone('hs', 'hk', 'sp', 'no'), ['hideNpc', 'c18b_haruka_r3', false], ['look'], ['bgm', 'resume'], obj(),
 ];
@@ -72,10 +73,10 @@ const scissorsScene = () => [
 const [FX, FY] = c(R3.front), [EX, EY] = c(P.hall), [DX, DY] = c(P.side), [QX, QY] = c(P.kuga), [LX, LY] = c(P.beds), KU = ['c18b_kuga_n', 'c18b_isaki_n', 'c18b_mebaru_n', 'c18b_peddler'];
 const inside = (p, dir, more) => [fadeOut, ['guestHide', true], ['teleport', W.kuga, ...p, dir], ...KU.map((k) => ['hideNpc', k]), ...more, fadeIn];
 const tagScene = (x) => [
-  ['bgm', null], fadeOut, ['guestHide', true], ['teleport', W.r3, FX, FY + 0.6, 'up'], ['hideNpc', 'c18b_haruka_r3b'], hk('', FX + 1.6, FY, 'up'), sp(FX - 1.6, FY + 0.8, 'up'), no(FX + 0.3, FY + 2.7, 'up'), ['look', FX, FY - 1.6], fadeIn, hush(1200), ...N('「家。屋根あり。すきま風なし。\n持ち主、探し中」'), ...S(NO, '……家にも、札か。'), ...S(HN, 'この家も、流れて来たんだって。'), mv('hk', FX, FY - 0.8, 2), sfx('door'), ['hideNpc', 'c18b_haruka_r3b', false],
+  ['bgm', null], fadeOut, ['guestHide', true], ['teleport', W.r3, FX, FY + 0.6, 'up'], ['hideNpc', 'c18b_haruka_r3b'], hk('', FX + 1.6, FY, 'up'), sp(FX - 1.6, FY + 0.8, 'up'), no(FX + 0.3, FY + 2.7, 'up'), lookAll(FX, FY - 1.6, [...folk([FX + 0.3, FY + 2.7], [FX - 1.6, FY + 0.8], [FX + 1.6, FY]), [FX, FY - 1, 3.4]], 'talk'), fadeIn, hush(1200), ...N('「家。屋根あり。すきま風なし。\n持ち主、探し中」'), ...S(NO, '……家にも、札か。'), ...S(HN, 'この家も、流れて来たんだって。'), mv('hk', FX, FY - 0.8, 2), sfx('door'), ['hideNpc', 'c18b_haruka_r3b', false],
   ...inside([EX, EY + 0.6], 'up', [ku('', QX, QY, 'right'), hk('', EX - 1.8, EY, 'up'), sp(EX + 2.1, EY + 0.8, 'up'), no(EX - 0.9, EY + 1.7, 'up'), ['bgm', 'resume'], ['look', EX - 3, EY - 6]]), hush(3000), ['look', EX, EY], ...S(KG, '開けたら、閉めろ。'), sfx('door'), hush(700),
   // 2-2
-  mv('sp', EX + 2.1, EY + 0.1, 1.6), sfx('c18a_rin'), hush(700), ['look', EX + 5, EY - 1], ku('_te', QX, QY, 'left'), ...S(KG, 'それには、さわるな。'), ...S(SP, 'ごめんなさい。'), ...S(KG, '……ほかのは、さわっていい。'),
+  mv('sp', EX + 2.1, EY + 0.1, 1.6), sfx('c18a_rin'), hush(700), lookAll(EX + 6, EY - 1, folk([QX, QY], [EX + 2.1, EY + 0.1]), 'talk'), ku('_te', QX, QY, 'left'), ...S(KG, 'それには、さわるな。'), ...S(SP, 'ごめんなさい。'), ...S(KG, '……ほかのは、さわっていい。'),
   ...inside([DX, DY + 0.8], 'right', [ku('_te', QX, QY, 'left'), hk('', DX, DY - 0.6, 'right'), no(DX - 1.3, DY - 0.2, 'right'), sp(DX - 1, DY + 1.8, 'right'), ['look', DX + 1.4, DY]]), hush(900), ...S(KG, '何針だ。'), ...S(HN, '今日は、落ちてない。'), ...S(KG, '昨日は。'), ...S(HN, '……二針。自分でぬった。'), ...S(KG, '見せろ。'), mv('hk', QX - 1.1, QY, 1.8), hush(1600), sfx('c15b_rustle'), hush(900), mv('hk', DX + 0.4, DY - 1.6, 2.4), hk('', DX + 0.4, DY - 1.6, 'down'),
   mv('no', DX + 0.5, DY - 0.2, 2), mv('ku', DX + 1.6, DY + 0.1, 1.2), ku('', DX + 1.6, DY + 0.1, 'left'), hush(1500), ku('_nameru', DX + 1.6, DY + 0.1, 'left'), hush(1000), ku('_fuda', DX + 1.6, DY + 0.1, 'left'), sfx('c15b_rustle'), hush(500), ...S(KG, '背、高い。口数、少ない。\nぬれた跡、なし。持ち主——'), ...S(NO, '待て。おれは、落とし物じゃない。'), ...S(KG, '流れついた物は、書く。'), ...S(NO, '自分で来た。'), ku('_tome', DX + 1.6, DY + 0.1, 'left'), hush(2000), ...S(KG, '自分で。'), ...S(HN, '変でしょ。'), ...S(KG, '……変だな。'),
   sfx('c15b_rustle'), hush(500), ku('_te', DX + 1.6, DY + 0.1, 'right'), mv('ku', QX, QY, 1.4), sfx('fire'), ku('_te', QX, QY, 'left'), hush(1100),

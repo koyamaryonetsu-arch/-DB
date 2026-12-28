@@ -1,6 +1,8 @@
 // 第6部 第1章 第2幕の 台本の 小さな 道具（物語の 係。story-c18b.js・-call.js・-bin.js・-side.js・-play.js）※ ネタバレ注意
 //   第1幕の 道具（S・N・SP・NO・mark・hush・act・mv・gone・pic・voice・obj …）は そのまま ここから 出る。KA・A は 第1幕の 印、K・B が この 幕の 印
-export { S, N, SP, NO, CZ, OR, KP, SV, DK, GM, RB, A, K as KA, mark, w, hush, sfx, act, mv, call, obj, shout, toTime, NIGHT, DAY, NOW, pic, voice, names18, sp, no, cz, or, bd, fu, hk, next, list } from './story-c18a-kit.js';
+export { S, N, SP, NO, CZ, OR, KP, SV, DK, GM, RB, A, K as KA, mark, w, hush, sfx, act, mv, call, obj, shout, toTime, NIGHT, DAY, NOW, pic, voice, names18, sp, no, cz, or, bd, fu, hk, next, list, lookAll } from './story-c18a-kit.js';
+// lookAll に わたす 点: そこに 立って いる 人たち（頭から 足まで。大事な じゅん。入らない 時は 後ろの 人から あきらめる）
+export const folk = (...l) => l.flatMap(([x, y]) => [[x - 0.5, y, 1.9], [x + 0.5, y, 0]]);
 import { act, gone as gone0, hk, sp, no, NOW } from './story-c18a-kit.js';
 import { C18B, C18B_MAP } from '../maps/c18b-flags.js';
 import { C18B_MARK } from '../maps/c18b-names.js';
