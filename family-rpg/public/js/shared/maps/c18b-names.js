@@ -7,7 +7,7 @@ export const C18B_MARK = {
   met: 'c18b_m_met', dusk: 'c18b_m_dusk', sent: 'c18b_m_sent', // 2 クガに 会った・4 夕方の 桟橋で 話した・丘で 呼んだ（朝の 前）
   flown: 'c18b_m_flown', // 5 凧を 上げた（札の 家へ もどる 前）
   window: 'c18b_m_window', // 6 窓の 凧
-  moon: 'c18b_m_moon', norun: 'c18b_m_norun', sleep: 'c18b_m_sleep', roll: 'c18b_m_roll', blue: 'c18b_m_blue', big: 'c18b_m_big', murmur: 'c18b_m_murmur', // 7 月・走るな・歩きながらの ひとこと（norun から 先は data/story-c18b-play.js）
+  moon: 'c18b_m_moon', norun: 'c18b_m_norun', yama: 'c18b_m_yama', sleep: 'c18b_m_sleep', roll: 'c18b_m_roll', blue: 'c18b_m_blue', big: 'c18b_m_big', murmur: 'c18b_m_murmur', // 7 月・走るな・歩きながらの ひとこと（norun から 先は data/story-c18b-play.js）
   won2: 'c18b_m_won2', try2: 'c18b_m_try2', book: 'c18b_m_book', // 8 ボス・9 帳面を 見た
   shelf: 'c18b_m_shelf', // 9・10 上の たなを 見た
   pack: 'c18b_l_pack', l1: 'c18b_l_1', l2: 'c18b_l_2', l3: 'c18b_l_3', lend: 'c18b_l_end', // より道1: 三本を 預かった・返事 3つ・クガへ 渡した
