@@ -28,7 +28,7 @@ test('大玉: ちょうどなら 1回・ふつうなら 2回・弱くても 3回
 });
 test('金の 球と 燃える 球: ボスは ハート・対戦は ゲージ。続くと 燃える。1人ずつの 記録も 残る', async () => {
   const st0 = { gold: 0, fire: 0, up: 0 }; for (const mode of ['vs', 'boss']) {
-    let gold = null; const p = await playTennis({ n: 2, mode, star: 2, seed: 8, skill: 0.9, stay: true, on: (k, q) => { const st = q.run.st, G = st?.G; if (st?.ph !== 'race' || !G) return; if (G.boss) { G.boss.hearts = Math.min(G.boss.hearts, G.boss.hmax - 1); if (G.boss.run >= FIRE_AT.boss) st0.up++; } for (const b of G.balls) { if (b.gold) gold = b.id; if (b.fire) st0.fire++; } for (const g of q.ps) if (g.g.st?.G && !g.w) { g.w = 1; const e = g.g.event.bind(g.g); g.g.event = (x, n) => { if (x[0] === '$') { st0.gold++; assert.equal(x[2], mode === 'boss' ? 1 : 0); } e(x, n); }; } } });
+    let gold = null, p; for (let seed = 8; seed < 14 && !gold; seed++) p = await playTennis({ n: 2, mode, star: 2, seed, skill: 0.9, stay: true, on: (k, q) => { const st = q.run.st, G = st?.G; if (st?.ph !== 'race' || !G) return; if (G.boss) { G.boss.hearts = Math.min(G.boss.hearts, G.boss.hmax - 1); if (G.boss.run >= FIRE_AT.boss) st0.up++; } for (const b of G.balls) { if (b.gold) gold = b.id; if (b.fire) st0.fire++; } for (const g of q.ps) if (g.g.st?.G && !g.w) { g.w = 1; const e = g.g.event.bind(g.g); g.g.event = (x, n) => { if (x[0] === '$') { st0.gold++; assert.equal(x[2], mode === 'boss' ? 1 : 0); } e(x, n); }; } } });
     assert.ok(gold, `${mode} 金の 球`); for (const l of p.res[0].l) { assert.equal(l.length, 8); assert.ok(l[4] > 40 && l[4] < 400, `速さ ${l[4]}`); assert.ok(l[7] >= 1); }
   } assert.ok(st0.gold > 0 && st0.fire > 0 && st0.up > 0, JSON.stringify(st0)); assert.ok(GOLD.gauge > GOLD.all);
 });

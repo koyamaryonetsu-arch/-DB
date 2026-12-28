@@ -13,7 +13,7 @@ export class TennisBot {
   constructor(world, bot, { up = 5, down = 5, jit = 0, skill = 0.5, rng = Math.random, plan = {} } = {}) {
     Object.assign(this, { world, bot, up, down, jit, skill, rng, plan, out: [], inn: [], bytes: 0, gotBytes: 0, off: false, says: [], jump: 0, no: 0, sent: 0, qs: {}, minds: new Map() });
     const game = { input: { dir: { x: 0, y: 0 }, stack: [], hot: null }, net: { send: (m) => this.toServer(m) }, audio: { play: noop, sfx: noop, tone: noop, noise: noop }, field: { mapId: bot.s.map, heroes: { tick: noop }, resize: noop }, bgmTimer: 0 }, g = this.g = new TennisGame(game);
-    g.open = () => { g.el = { remove: noop }; g.press = []; g.men = { warm: () => true, draw() {} }; g.hud = { say: (t) => this.says.push(t), off: noop, skill: noop, judge: (w, q) => { if (q) this.qs[q] = (this.qs[q] || 0) + 1; }, stamp: noop }; g.ui = { show: noop, askBox: { hidden: true } }; g.bossOk = true; g.fit = noop; g.artOk = () => true; }; g.close = () => { g.el = g.st = null; }; g.fx = noop;
+    g.open = () => { g.el = { remove: noop }; g.press = []; g.men = { warm: () => true, draw() {} }; g.hud = { touchy: () => false, dir: { x: 0, y: 0 }, say: (t) => this.says.push(t), off: noop, skill: noop, judge: (w, q) => { if (q) this.qs[q] = (this.qs[q] || 0) + 1; }, stamp: noop }; g.ui = { show: noop, askBox: { hidden: true } }; g.bossOk = true; g.fit = noop; g.artOk = () => true; }; g.close = () => { g.el = g.st = null; }; g.fx = noop;
     g.read = () => this.think(); const ev = g.ev.bind(g); g.ev = (e) => { if (e[0] === 'h') { this.sent++; this.could?.has(e[1]) && this.hits.add(e[1]); if (e[3] === 'skill') this.uses = (this.uses || 0) + 1; } ev(e); }; const event = g.event.bind(g); g.event = (e, n) => { if (e[0] === 'n') { this.no++; this.hits?.delete(e[1]); } event(e, n); };
     const conn = bot.s.conn, send = conn.send; conn.send = (m) => { send(m); if (this.off) return; if (m.t === 'tn' || m.t === 'setPos') { const c = JSON.stringify(m); this.gotBytes += c.length; this.inn.push([Math.max(this.inn.at(-1)?.[0] || 0, clock.now + down + rng() * jit), JSON.parse(c)]); } };
   }
@@ -43,7 +43,7 @@ export class TennisBot {
     if (b) {
       const m = mind(b), p = plan(b); gx = (p.x + m.ex) * S; gy = p.how === 'ground' ? (p.y + m.ey) * S : me.y * S;
       if (!m.done && !m.no && t >= p.t1 + m.d) { m.done = 1; this.idle = t + K.idle; let ax = 0, ay = 0; if (G.boss) ax = m.u < K.aim * 1.3 && G.boss.weak ? G.boss.weak.k : m.r * 2 - 1; else { const f = G.on[1 - me.team].map((i) => s.ps.get(i)).filter(Boolean), sp = [-1, 0, 1].sort((p, q) => Math.min(...f.map((o) => Math.abs(o.x * S - q * 4))) - Math.min(...f.map((o) => Math.abs(o.x * S - p * 4)))); ax = m.u < K.aim ? sp[0] : sp[Math.floor(m.r * 3)]; if (m.r > 0.9) ay = -1; }
-        this.aim = [ax, ay]; const big = b.only, sk = me.g >= 1 && !big && r() < K.skill; g.push(sk ? 'skill' : m.r < 0.1 && !G.boss && p.how !== 'smash' ? 'high' : 'hit'); return { x: ax, y: ay }; }
+        this.aim = [ax, ay]; const big = b.only, sk = me.g >= 1 && !big && r() < K.skill, back = G.boss ? G.boss.back > t + 500 && !big && r() < K.soft : m.u > 0.93 && p.how === 'ground' && G.on[1 - me.team].every((i) => Math.abs(s.ps.get(i)?.y || 0) > 6.5); this.softs = (this.softs || 0) + (back ? 1 : 0); g.push(back ? 'soft' : sk ? 'skill' : m.r < 0.1 && !G.boss && p.how !== 'smash' ? 'high' : 'hit'); return { x: ax, y: ay }; }
     } else if (t < (this.idle || 0)) return { x: 0, y: 0 }; // 打った 後、少し 見とれる
     const dx = gx - me.x * S, dy = gy - me.y * S, d = Math.hypot(dx, dy); return d < (b ? 0.25 : K.lazy) ? { x: 0, y: 0 } : { x: dx / d, y: dy / d };
   }
@@ -56,8 +56,8 @@ export class TennisBot {
   // 腕前: 0〜1 の 数（1 … とても 上手）か、'home' … 家族の ふつうの 人（気づくのが おそい・立つ 所が ずれる・前ぶれを よく 見落とす・技を ためた まま 忘れる）
   get kind() { return this.kind_ ||= kindOf(this.skill); }
 }
-export const HOME = { late: 330, sd: 120, bias: 25, no: 0.07, curve: 0.05, fakes: 0.09, fast: 0.05, off: 0.45, lost: 0.35, lapse: 0.08, idle: 350, lazy: 1.2, aim: 0.3, skill: 0.22, help: false };
-const kindOf = (k) => (k === 'home' ? HOME : k === 'run' ? { ...HOME, run: true, late: 280, no: 0, curve: 0, fakes: 0, fast: 0, lost: 0, lapse: 0, off: 0.35 } : { late: lerp(330, 200, k), sd: lerp(140, 58, k), bias: lerp(25, 0, k), no: lerp(0.12, 0.012, k), curve: lerp(0.05, 0.004, k), fakes: lerp(0.1, 0.015, k), fast: lerp(0.08, 0.01, k), off: lerp(0.45, 0.12, k), lost: 0, lapse: 0, idle: 0, lazy: 0.35, aim: lerp(0.3, 0.88, k), skill: lerp(0.35, 0.8, k), help: k > 0.7 });
+export const HOME = { late: 330, sd: 120, bias: 25, no: 0.07, curve: 0.05, fakes: 0.09, fast: 0.05, off: 0.45, lost: 0.35, lapse: 0.08, idle: 350, lazy: 1.2, aim: 0.3, skill: 0.22, soft: 0.4, help: false };
+const kindOf = (k) => (k === 'home' ? HOME : k === 'run' ? { ...HOME, run: true, late: 280, no: 0, curve: 0, fakes: 0, fast: 0, lost: 0, lapse: 0, off: 0.35 } : { late: lerp(330, 200, k), sd: lerp(140, 58, k), bias: lerp(25, 0, k), no: lerp(0.12, 0.012, k), curve: lerp(0.05, 0.004, k), fakes: lerp(0.1, 0.015, k), fast: lerp(0.08, 0.01, k), off: lerp(0.45, 0.12, k), lost: 0, lapse: 0, idle: 0, lazy: 0.35, aim: lerp(0.3, 0.88, k), skill: lerp(0.35, 0.8, k), soft: lerp(0.3, 0.8, k), help: k > 0.7 });
 // 通す。opt: { n, mode, star, up, down, jit, skill:[…], jobs:[…], seed, maxMin, stay, on(k, play) }
 export const playTennis = (opt = {}) => withClock(async () => {
   const { n = 2, up = 5, down = 5, jit = 0, skill = 0.5, seed = 1, star = 1, maxMin = 12, on = null, mode = 'vs', stay = false } = opt, rng = mul(seed), { world, bots } = opt.crew || await crew(seed, n), t0 = world.now();

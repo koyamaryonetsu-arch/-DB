@@ -12,8 +12,9 @@ export function toss(world, st, p, t) { const G = st.G; svKeep(G, p); const b = 
 export function onToss(world, st, p, e, now) { const G = st.G, t = Number(e[1]); if (G.sv?.i !== p.i || G.balls.some((q) => q.kind === 'toss') || !(t > now - 1000 && t < now + 150) || t < G.sv.at - 80) return; toss(world, st, p, t); }
 // 打ち返した: ありえる 物だけ（受ける 組・時こく・とどく 所・動ける 速さ・技は ゲージが 満タンの 時だけ）
 export function onHit(world, st, p, e, now) {
-  const G = st.G, b = G.balls.find((q) => q.id === e[1] || (e[1] === 'V' && q.kind === 'toss' && q.by === p.i)), no = () => { if (p.s) world.send(p.s, { t: 'tn', k: 's', n: now, no: st.no, p: [], e: [['n', e[1]]] }); };
-  const t = Number(e[2]), x = Number(e[6]), y = Number(e[7]), kind = ['hit', 'high', 'skill'].includes(e[3]) ? e[3] : 'hit', q0 = Number(e[8]), tp = q0 <= t && q0 > t - 700 ? q0 : t; // tp … ボタンを おした 時こく（前の 版の 画面は 送らない）
+  const G = st.G, b = G.balls.find((q) => q.id === e[1] || (e[1] === 'V' && q.kind === 'toss' && q.by === p.i)), no = () => { if (p.s && !st.out.some((q) => q[0] === 'b' && q[2] === e[1])) world.send(p.s, { t: 'tn', k: 's', n: now, no: st.no, p: [], e: [['n', e[1]]] }); };
+  // 味方が 先に 打った 知らせ（'b'）が これから 出る 時は、取り消しを 送らない: 画面は その 知らせで 味方の 球へ うつる
+  const t = Number(e[2]), x = Number(e[6]), y = Number(e[7]), kind = ['hit', 'high', 'skill', 'soft'].includes(e[3]) ? e[3] : 'hit', q0 = Number(e[8]), tp = q0 <= t && q0 > t - 700 ? q0 : t; // tp … ボタンを おした 時こく（前の 版の 画面は 送らない）
   if (!b || b.fly || b.side !== p.team || !G.on[p.team].includes(p.i) || (b.only && b.for !== p.i) || !(t > now - 1000 && t < now + 150) || !Number.isFinite(x + y) || t - (p.hitAt || 0) < 200 || t < (p.down || 0) - 80) return no();
   if ((b.kind !== 'toss' && Math.hypot(x - p.x, y - p.y) > room(p, now) + 0.8) || (kind === 'skill' && p.gauge < 0.99)) return no();
   const c = touchOf(b, t, x, y, { long: p.long > now - 300 ? LONG : 0, combo: p.combo, skill: kind === 'skill', tp }); if (!c) return no();
@@ -30,15 +31,16 @@ export function guarded(st, p, q) { if (q !== 'weak' || !p.ward) return q; p.war
 // 球を 打った（人も コンピューターも）
 export function strike(world, st, p, b, h) {
   const G = st.G, now = world.now(), sk = h.kind === 'skill', S = jobSign(p.job), id = ++G.ids, T = tier(p);
-  G.balls = G.balls.filter((q) => q !== b); p.hitAt = h.t; p.down = h.far ? h.t + DIVE_MS : 0; const sv = h.how === 'serve'; if (sv) { svKeep(G, p); G.sv = null; G.rally = 0; } else { p.hits++; if (h.q === 'just') p.justs++; G.rally++; } G.top = Math.max(G.top, G.rally);
+  G.balls = G.balls.filter((q) => q !== b); p.hitAt = h.t; p.down = h.far ? h.t + DIVE_MS : 0; const sv = h.how === 'serve'; if (sv) { svKeep(G, p); G.sv = null; G.rally = 0; G.soft = [0, 0]; } else { p.hits++; if (h.q === 'just') p.justs++; G.rally++; } G.top = Math.max(G.top, G.rally);
   if (sk) p.gauge = T.keep; else if (!sv) { fill(p, GAUGE[h.q] * (G.boss ? 1 : GAUGE.vs * (G.score[1 - p.team] - G.score[p.team] > 1 ? BEHIND : 1))); if (p.combo) p.combo--; }
   const B = G.boss; if (B && !sv) B.run++; let nb;
   if (b.big) nb = pushBig(world, st, p, b, h, id); // 大玉
-  else nb = shotOf({ i: p.i, team: p.team, x: h.at?.[0] ?? p.x, y: h.at?.[1] ?? p.y, z: h.z, how: h.how, t: h.t, kind: h.kind, ax: h.ax, ay: h.ay, q: h.q, form: S.form, up: T.up }, { id, boss: !!B, ...(B ? { bx: B.x, wk: weakAt(B, h.t), fire: B.run >= FIRE_AT.boss } : { fast: fastOf(G) }), n: B ? 0 : G.rally, wind: shapeAt(G.env, h.t).wind });
+  else nb = shotOf({ i: p.i, team: p.team, x: h.at?.[0] ?? p.x, y: h.at?.[1] ?? p.y, z: h.z, how: h.how, t: h.t, kind: h.kind, back: h.back, ax: h.ax, ay: h.ay, q: h.q, form: S.form, up: T.up }, { id, boss: !!B, ...(B ? { bx: B.x, wk: weakAt(B, h.t), fire: B.run >= FIRE_AT.boss } : { fast: fastOf(G) }), n: B ? 0 : G.rally, wind: shapeAt(G.env, h.t).wind });
   if (B && ['mini', 'duel'].includes(b.kind)) nb.was = b.kind;
+  { const l = (G.soft ||= [0, 0]); l[p.team] = nb.kind === 'soft' ? l[p.team] + 1 : Math.max(0, l[p.team] - 0.34); } // 続けて 使った ドロップ（コンピューターが 読む）
   if (b.gold) gold(st, p); if (!B && !sv && G.rally > 1 && !b.gold && rnd(world) < GOLD.vs) nb.gold = 1; note(G, p, nb, h);
   if (b.free) nb.free = 1;
-  G.balls.push(nb); st.out.push(['b', nb, b.id, h.q, h.how || '', h.far ? 1 : 0]);
+  G.balls.push(nb); st.out.push(['b', nb, b.id, h.q, h.how || '', h.far ? 1 : 0, h.back ? 1 : 0]);
   if (sk) skill(st, p, S.form, now);
 }
 function skill(st, p, f, now) {

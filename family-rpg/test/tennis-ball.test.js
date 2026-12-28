@@ -57,3 +57,14 @@ test('走りながら 打つ: 通り道の いちばん 近い 所で あたる�
   for (let x = -2.4; x <= 2.4; x += 0.2) for (let y = -11; y < -6; y += 0.4) { const c = touchOf(b, b.t1, b.to[0] + x, y); if (!c) continue; assert.ok(Math.hypot(c.to[0] - b.to[0] - x, c.to[1] - y) <= PULL + 0.02); assert.ok(Math.hypot(c.at[0] - c.to[0], c.at[1] - c.to[1]) <= 1.02); } assert.equal(touchOf(b, g.t, b.to[0] + 0.5, -7.2, { tp: g.t - 340 }).q, 'good'); assert.equal(touchOf(b, g.t, b.to[0] + 0.5, -7.2, { tp: g.t - 600 }), null);
   for (const up of [40, 200]) { let could = 0, hits = 0, no = 0, sent = 0; for (const seed of [1, 2]) { const r = await playTennis({ n: 2, mode: 'vs', up, down: up, jit: up / 5, skill: 'run', seed, maxMin: 1.5, stay: true }); for (const p of r.ps) { could += p.could?.size || 0; hits += p.hits?.size || 0; no += p.no; sent += p.sent; } } assert.ok(could > 40 && hits / could > 0.9, `${up}: ${hits}/${could}`); assert.ok(no / sent < 0.03, `取り消し ${no}/${sent}`); }
 });
+test('バックハンド: 体の 左に 来た 球・組 1でも 同じ。強さは フォアと 同じで、低く すべる', () => {
+  for (const S of [1, -1]) {
+    const team = S > 0 ? 0 : 1, b = shotOf({ i: 1, team: 1 - team, x: 0, y: 9 * S, z: 1, t: 1000, kind: 'hit', how: 'ground', q: 'good', ax: 0, ay: 0 }, { id: 1, fast: 1, n: 0 }), at = (dx) => touchOf(b, b.t1, b.to[0] + dx * S, b.to[1]); assert.equal(at(1.2).back, true, '球が 左'); assert.equal(at(-1.2).back, false, '球が 右'); assert.equal(at(1.2).q, at(-1.2).q);
+    const h = { i: 0, team, x: 0, y: -8 * S, z: 1, t: 2000, kind: 'hit', how: 'ground', q: 'just', ax: 0.5, ay: 0 }, f = shotOf(h, { id: 2, n: 0 }), k = shotOf({ ...h, back: true }, { id: 2, n: 0 }); assert.deepEqual([k.to, k.pow], [f.to, f.pow]); assert.ok(k.h < f.h && k.t1 <= f.t1 && k.t1 > f.t1 - 40);
+  }
+});
+test('ドロップショット: どこから 打っても、ネットを こえて、すぐ向こうで はずむ。後ろの 人には 遠く、弱い ドロップは 浮く。ボスへは 手前に 落ちる', () => {
+  for (const team of [0, 1]) for (const x of [-4, 0, 4]) for (const y of [-11, -8, -5, -2]) for (const ax of [-1, 0, 1]) for (const q of ['just', 'good', 'weak']) {
+    const S = team ? -1 : 1, h = { i: 0, team, x: x * S, y: y * S, z: 1, t: 1000, kind: 'soft', how: 'ground', q, ax, ay: 0 }, b = shotOf(h, { id: 1, fast: 1, n: 30 }), p = ballAt(b, bounceAt(b)); assert.equal(b.kind, 'soft'); assert.equal(b.pow, 0); assert.ok(p.z < 0.05 && p.y * S > 1 && p.y * S < (q === 'weak' ? 3.8 : 2.4) && Math.abs(p.x) < HALF, `${p.x},${p.y}`); assert.ok(b.to[1] * S < 4.6 && ballAt(b, b.t1 + 160).y * S < 6.5);
+    for (let t = b.t0; t < b.t1; t += 4) { const o = ballAt(b, t); if (Math.abs(o.y) < 0.06) assert.ok(o.z > 0.95, `ネット ${y} ${q} ${o.z}`); } if (q !== 'weak') { assert.equal(touchOf(b, b.t1, 0, 9 * S), null); const X = ballAt(b, b.t0 + (b.t1 - b.t0) * 0.92).x; assert.ok(touchOf(b, b.t0 + (b.t1 - b.t0) * 0.92, X, 3 * S), '前に いる 人は 打ちこめる'); } const B = shotOf({ ...h, team: 0, x, y }, { id: 1, boss: true, bx: 1, wk: 0 }); assert.ok(B.fly && B.to[1] < 9 && ballAt(B, B.t1).z < 0.2); }
+});

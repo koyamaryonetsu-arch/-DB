@@ -19,7 +19,7 @@ const MORE = `
 #tennis .tb div{grid-template-columns:.8em 1fr 6em 8em;max-height:80px}#tennis .tb small{grid-column:2/-1;font-size:.74em;color:#cfd6ea;white-space:normal;line-height:1.35}#tennis .tb small i{display:inline-block;white-space:nowrap;font-style:normal;margin-right:.9em}@media(max-width:370px){#tennis .tb small{font-size:.66em}#tennis .tb small i{margin-right:.7em}}#tennis .sc{font-size:2.6em;font-weight:900;font-style:italic;text-align:center;line-height:1.1;text-shadow:0 2px 0 #120e24}#tennis .sc i{font-size:.5em;margin:0 .5em;color:#cfd6ea}
 @media(max-width:350px){#tennis .ld{font-size:13px;max-width:98%}}@media(orientation:portrait){#tennis .tm2.boss{flex:none}#tennis .tb div{grid-template-columns:.6em 1fr 4.6em 6.4em}#tennis .seg .who{flex-basis:100%}}
 `;
-const HELP = (boss) => [['動く', '球の落ちる印へ走る'], ['打つ', '印の輪が重なる時に押すと、強い球'], ['ねらう', boss ? '光っている弱点の方へ、左右を入れて打つ' : '打つ時に、左右や前後を入れる'], ['前に出る', '高い球は、はずむ前にスマッシュ'], ...(boss ? [] : [['高く打つ', '前に出た相手の頭をこえる']]), ['技', '打つとたまる。満タンで使える']];
+const HELP = (boss, k = null) => [['動く', '球の落ちる印へ走る'], ['打つ', '印の輪が重なる時に押すと、強い球'], ['ねらう', boss ? '光っている弱点の方へ、左右を入れて打つ' : '打つ時に、左右や前後を入れる'], ['左の球', '自動でバックハンドになる'], ['ドロップ', `${boss ? '下がったボスの手前へ落とす' : '後ろの相手の手前へ落とす'}${k ? `（${k[0]}）` : ''}`], ['前に出る', '高い球は、はずむ前にスマッシュ'], ...(boss ? [] : [['高く打つ', '前に出た相手の頭をこえる']]), ['技', `打つとたまる。満タンで使える${k ? `（${k[1]}）` : ''}`]];
 const LINES = { vs: '落としたら相手の1点', boss: '光っている弱点へ打ち返して、体力を減らす。落とすとハートが減る' };
 export class TennisUi extends RaceUi {
   get cssText() { return super.cssText.replaceAll('#race', '#tennis') + MORE; }
@@ -50,7 +50,7 @@ export class TennisUi extends RaceUi {
   }
   move1(i) { this.g.ev(['t', i]); this.g.send(true); this.g.snd('cursor'); }
   kit() { const g = this.g, k = g.st.kit; g.snd('confirm'); g.game.fdKit.openRace({ game: 'tennis', sub: '決めると、テニスの画面へ戻る', base: { ...g.game.me, job: k.job, equip: k.equip, lookEquip: k.lookEquip }, pick: k.pick, leftMs: () => (g.st?.untilAt || 0) - performance.now(), send: (pick) => { g.ev(['k', pick]); g.send(true); } }); }
-  load(s) { const G = s.G, c = COURTS[G.star - 1], boss = G.mode === 'boss'; this.box.append(el('div', 'ld', `<span class="ss">${'★'.repeat(G.star)}</span> <b style="font-size:1.4em">${boss ? c.boss : c.name}</b><br><span class="mm">${boss ? c.name : c.sub}</span><ul>${HELP(boss).map(([k, t]) => `<li><b>${k}</b>${t}</li>`).join('')}</ul>`)); }
+  load(s) { const G = s.G, c = COURTS[G.star - 1], boss = G.mode === 'boss'; this.box.append(el('div', 'ld', `<span class="ss">${'★'.repeat(G.star)}</span> <b style="font-size:1.4em">${boss ? c.boss : c.name}</b><br><span class="mm">${boss ? c.name : c.sub}</span><ul>${HELP(boss, this.g.game.input.pad?.on ? ['Yボタン', 'XかRT'] : this.g.hud.touchy() ? null : ['Vキー', 'Cキー']).map(([k, t]) => `<li><b>${k}</b>${t}</li>`).join('')}</ul>`)); }
   result(s) {
     const R = s.res, boss = R.mode === 'boss', name = (i) => esc(s.ps.get(i)?.name || ''), port = innerHeight > innerWidth, C = COURTS[R.star - 1];
     const d0 = el('div', `hd${boss && !R.win ? ' lose' : ''}`, `<span>${boss ? (R.win ? `${C.boss}に勝った！` : `${C.boss}に負けた…`) : `${TEAMS[R.win][0]}の勝ち！`}</span>`); this.box.append(d0); const w = Math.max(160, d0.clientWidth - (port ? 148 : 170)), n = d0.firstChild.offsetWidth; if (n > w) d0.style.fontSize = `${Math.floor((parseFloat(getComputedStyle(d0).fontSize) * w) / n)}px`;
