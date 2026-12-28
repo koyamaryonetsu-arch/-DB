@@ -71,6 +71,10 @@ test('人: 全部の 動きと 向き（絵が まだ 無い 間も・できた 
   assert.equal(men.warm(O), false); for (const j of heroes.extra) assert.match(j.hero.ek, /^chalk,[^,]*,,/, 'ラケットの ために、武器と 盾は 持たない'); all();
   const paint = (l) => { while (l.length) l.shift().done({ w: 80, h: 100, res: 4, ax: 10, ay: 22, rgba: new Uint8ClampedArray(80 * 100 * 4).fill(200) }); }; paint(heroes.extra); assert.equal(men.warm(O), true); assert.ok(heroes.later.length, '残りは 後まわし'); paint(heroes.later); all(); men.close();
 });
+test('人: 足した うでの そでは、髪型を かえても 同じ 色（髪の 色を とらない）', () => {
+  const men = new TennisMen({ extra: [], later: [] }), S = (style, hcol, job) => men.sleeve({ look: { body: 1, style, hcol, tone: 'light', face: 'brave', color: 2 }, job });
+  for (const job of ['hero', 'mage', 'priest', 'shacho']) { const want = S('short', 'green', job); assert.match(want, /^rgb/); for (const style of ['long', 'twin', 'bob', 'wavy', 'hime', 'wild', 'pony', 'braid']) for (const hcol of ['green', 'pink']) assert.equal(S(style, hcol, job), want, `${job} ${style}`); }
+});
 test('選ぶ札・広間の 4つ目の 扉', async () => {
   for (let star = 1; star <= 5; star++) for (const mode of ['vs', 'boss']) for (const [w, h] of [[300, 210], [110, 150]]) assert.equal(pickArt(star, w, h, mode, 1).width, w);
   const { fdProp } = await import('../public/js/client/render/fd-props.js'); for (const k of ['fd_d_3_o_2_テニス', 'fd_d_3_q']) assert.ok(fdProp(k).width > 0);

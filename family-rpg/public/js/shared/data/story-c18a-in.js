@@ -17,7 +17,7 @@ const PERCH = c(DP.perch, 0.5, 0.6);
 // 飛び直した 人・後から 来た 家族: 着く だけ
 export const land18 = () => [['fade', 'out'], ['teleport', D, ...c(DP.stand), 'down'], pic(), ['fade', 'in']];
 export const fallScene = () => [
-  ['bgm', null], ['sync'], pic('white'), hush(900), ['fade', 'out'], ['guestHide', false], ['teleport', D, ...c(DP.stand), 'down'], ['hideNpc', 'c18a_fuura_m'], act('no', 'c18on:hat:nocto', ...c(DP.noct), 'down', { lift: -0.25 }), sp(...c(DP.spica), 'left', { lift: -0.25 }), fu('_rest', ...c(DP.fuura), 'left'), ['look', ...c(DP.stand)], ['fade', 'in'], hush(1300), pic(), hush(2600), ['look', DP.stand.x + 0.5, DP.stand.y - 2.5], hush(2600), ['look', ...c(DP.stand)], hush(700),
+  ['bgm', null], ['sync'], pic('white'), hush(900), ['fade', 'out'], ['guestHide', true], ['teleport', D, ...c(DP.stand), 'down'], ['hideNpc', 'c18a_fuura_m'], act('no', 'c18on:hat:nocto', ...c(DP.noct), 'down', { lift: -0.25 }), sp(...c(DP.spica), 'left', { lift: -0.25 }), fu('_rest', ...c(DP.fuura), 'left'), ['look', ...c(DP.stand)], ['fade', 'in'], hush(500), pic(), hush(2600), ['look', DP.stand.x + 0.5, DP.stand.y - 2.5], hush(2600), ['look', ...c(DP.stand)], hush(700),
   ...S(NO, '……全員、いるか。'), ...S(SP, 'いる。……ぼうしの上。'), act('no', 'c18on:hat:nocto', ...c(DP.noct), 'right'), hush(1500), sp(...c(DP.spica), 'left'), ...S(SP, '…似合うよ。'), hush(500), no(...c(DP.noct), 'right'), act('hat', 'c18x_hat', DP.noct.x + 1.1, DP.noct.y + 0.6, 'down', { lift: 0.7, shadow: false }), hush(900), mv('hat', ...c(DP.flower), 1.6, { lift: 0 }), ['face', 'no', 'left'], hush(400), ...S(NO, 'だれかのだ。'), hush(500),
   // フウラと 風
   ['look', ...c(DP.fuura)], fu('', ...c(DP.fuura), 'left'), hush(900), fu('_land', ...c(DP.fuura), 'left'), hush(3000), fu('', ...c(DP.fuura), 'right'), hush(500), fu('_land', ...c(DP.fuura), 'right'), mv('fu', ...c(DP.run), 3.4), hush(300), fu('', ...c(DP.run), 'right'), mv('fu', DP.run.x + 1.1, DP.run.y + 0.5, 1), hush(2000), ...S(SP, 'けが、したの？'), ...S(NO, 'ちがう。……風が、ないんだ。'), hush(500),
@@ -59,7 +59,7 @@ const ikariAfter = () => [
 ];
 
 // ───── 9 頂上 ─────
-const [TX, TY] = c(TP.stand), top = (more) => [['fade', 'out'], ['guestHide', false], ['teleport', W.top, TX, TY, 'up'], ['hideNpc', 'c18a_haruka_n'], ['hideNpc', 'c18a_fuura_t'], ...more];
+const [TX, TY] = c(TP.stand), top = (more) => [['fade', 'out'], ['guestHide', true], ['teleport', W.top, TX, TY, 'up'], ['hideNpc', 'c18a_haruka_n'], ['hideNpc', 'c18a_fuura_t'], ...more];
 const eaterScene = () => [
   ['bgm', null], act('ki', 'c18x_chip', TP.stand.x - 2, TP.stand.y + 0.4, 'down', { shadow: false }), ['look', TX, TY - 3], mv('ki', TP.boss.x + 0.5, TP.boss.y + 1, 1.5, { keepDir: true }), ...gone('ki'), hush(500), pic('maw', { open: 0, ship: 0 }), hush(1500), pic('maw', { open: 0, ship: 0.62, ms: 3400 }), hush(3800), pic('maw', { open: 1, ship: 0.62, ms: 900 }), hush(1300), sfx('c18a_inhale'), pic('maw', { open: 1, ship: 1, ms: 1500 }), hush(1700), pic('maw', { open: 0, ship: 1, body: 0, ms: 800 }), hush(1500), ...S(SP, '……今の。'), ...S(NO, '口だ。'), pic('maw', { open: 0.12, ship: 1, body: 1, ms: 5200 }), hush(5600), pic('maw', { open: 0.8, ship: 1, body: 1, ms: 2200 }), hush(2600), pic('maw', { open: 0.8, ship: 1, body: 1, eye: 1 }), hush(2600), pic(), hush(1000), sfx('c18a_inhale'), ['shake'], ...S(NO, '足に力を入れろ。\n…引かれるぞ。'),
   ['choice', '', ['行く', '準備をしてから'], [[...fight(C18A_BATTLE.funanomi), ['flag', K.won2], ['sync'], ...birdsScene(), ...someoneScene()], [['fade', 'out'], ['bgm', 'resume'], ['look'], ['teleport', W.top, TX, TP.line.y + 3.5, 'down'], ['fade', 'in']]]],
