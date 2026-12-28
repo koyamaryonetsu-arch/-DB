@@ -5,7 +5,7 @@
 import { grid, toRows, fill, put, disc } from './c16b-rows.js';
 import { hash2 } from '../rng.js';
 const R = (x, y, s) => hash2(x, y, s), noise = (x, s) => { const i = Math.floor(x / 4), u = x / 4 - i, a = u * u * (3 - 2 * u); return R(i, 1, s) * (1 - a) + R(i + 1, 1, s) * a; };
-// 置き物: [id, x（まん中）, y, よこの マス, 絵, { flag … 印が ついてから 出る・not … 印が つくと なくなる・blank … 台本に 言葉が まだ 無い }]。id ごとの 言葉は 台本（docs/part6/serifu-c18b.txt「調べられる 物」）
+// 置き物: [id, x（まん中）, y, よこの マス, 絵, { flag … 印が ついてから 出る・not … 印が つくと なくなる }]。id ごとの 言葉は 台本（docs/part6/serifu-c18b.txt「調べられる 物」）
 const item = ([id, x, y, w, k, o = {}]) => ({ id, x, y, w, k, ...o }), scene = (l) => l.map((q) => at(q.k, q.x + (q.w === 2 ? 0.5 : 0), q.y, { ...(q.flag ? { flag: q.flag } : {}), ...(q.not ? { not: q.not } : {}) }));
 const at = (k, x, y, o = {}) => ({ k, x: x + 0.5, y: y + 0.84, ...o }), wallAt = (k, x, y, o = {}) => at(k, x, y, { y: y + 1.03, ...o });
 
@@ -64,11 +64,13 @@ export const ROPE_ROWS18B = [0, 1, 2].map((n) => {
   for (const q of SCALES18B[n]) g[q.y][q.x] = 'L'; for (const [x, y] of [...DECO[n], ...MARK[n]]) g[y][x] = 'o'; const P = ROPE_POS18B[n]; for (const q of [P.south, P.north]) g[q.y][q.x] = 'l'; if (n === 2) { fill(g, 11, 0, 23, 1, 'C'); put(g, [[17, 2]], 'l'); } else for (const y of [0]) g[y][P.north.x] = 'C';
   return toRows(g);
 });
-const hull = (s, lv) => ({ art: 'hull18', lv, x: s.x, y: s.y + s.ry + 0.55 + (1 + lv * 0.5) / 2, w: s.rx * 2 + 1, h: 1 + lv * 0.5, gap: s.gap && [s.gap[0] - s.x + s.rx, s.gap[1] + 1 - s.x + s.rx], id: `${s.x}.${s.y}.${lv}` });
-const each = (s, f) => (s.pair ? s.lv.map((lv, n) => ({ ...f(lv), flag: `@sc${s.pair}:${n}` })) : [f(s.lv)]);
-export const ROPE_PRINTS18B = SHIPS18B.map((l) => l.flatMap((s) => each(s, (lv) => hull(s, lv))));
+const hull = (s, lv) => { const w = Math.round((s.rx * 2 + 1) * (0.86 + lv * 0.047) * 4) / 4, o = w / 2 - 0.5 - s.x; return { art: 'hull18', lv, x: s.x, y: s.y + s.ry + 0.55 + (1 + lv * 0.5) / 2, w, h: 1 + lv * 0.5, gap: s.gap && [s.gap[0] + o, s.gap[1] + 1 + o], id: `${s.x}.${s.y}.${lv}` }; }; // 上の 船ほど 大きい
+// 甲板（地面の 高さ）と 船べり（台の 上 up）の 明るさ
+const tone = (n, s, lv) => { const X = Math.floor(s.x - s.rx) - 1, Y = Math.floor(s.y - s.ry) - 1, w = Math.ceil(s.rx * 2) + 4, h = Math.ceil(s.ry * 2) + 4, C = [[], []]; for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) { const c = ROPE_ROWS18B[n][Y + y]?.[X + x]; if (c && 'soLr'.includes(c)) C[c === 'r' ? 1 : 0].push([x, y]); } return C.map((cells, i) => ({ art: 'tone18', lv, cells, x: X + (w - 1) / 2, y: Y + (h - 1) / 2, w, h, id: `${n}.${s.x}.${lv}.${i}`, ...(i ? { up: 0.44 } : {}) })); };
+const each = (s, f) => (s.pair ? s.lv.flatMap((lv, n) => [f(lv)].flat().map((q) => ({ ...q, flag: `@sc${s.pair}:${n}` }))) : [f(s.lv)].flat());
+export const ROPE_PRINTS18B = SHIPS18B.map((l, n) => { const m = ROPE_ROWS18B[n], w = m[0].length, h = m.length; return [{ art: 'valley18', n, mask: m, x: (w - 1) / 2, y: (h - 1) / 2, w, h, id: `v${n}` }, ...l.flatMap((s) => each(s, (lv) => [hull(s, lv), ...(lv === 3 ? [] : tone(n, s, lv))]))]; });
 export const ROPE_SCENERY18B = SHIPS18B.map((l, n) => [
-  ...l.flatMap((s, i) => [...[-1, 1].map((d) => at('fsling', s.x + d * (s.rx - 2.4), s.y - s.ry + 0.5, { flip: d > 0 })), ...each(s, (lv) => at(`fmark${lv}`, ...MARK[n][i]))]), // 船を つる 綱（船首と 船尾）・高さの 旗
+  ...l.flatMap((s, i) => [...each(s, (lv) => at(`fmark${lv}`, ...MARK[n][i]))]), // 高さの 旗（船を つる 綱は render/c18b-valley.js）
   ...SCALES18B[n].flatMap((q) => [0, 1, 2, 3].map((k) => at(`fbask${k}`, q.x, q.y, { flag: `@sc${q.pair}:${k}` }))), ...DECO[n].map(([x, y, k]) => at(k, x, y)), ...scene(ROPE_ITEMS18B[n].filter((q) => q.k)),
   ...(n === 2 ? [at('khouse', 17, 1.4)] : []),
 ]);
@@ -80,14 +82,14 @@ export const KUGA_POS18B = {
   kuga: { x: 25, y: 16 }, bed: { x: 24, y: 4 }, father: { x: 24, y: 5 }, mate: { x: 26, y: 6 }, window: { x: 27, y: 2 }, desk: { x: 25, y: 15 }, rest: { x: 22, y: 20 }, peddler: { x: 19, y: 19 }, haruka: { x: 12, y: 17 }, talk: { x: 14, y: 17 },
 };
 export const KUGA_ITEMS18B = [
-  ['umbs', 7, 2, 3, 'kumb', { blank: true }], ['lids', 14, 2, 3, 'klids', { not: 'c18b_kite' }], ['lids', 10, 2, 3, 'klids', { flag: 'c18b_kite' }], ['clock', 18, 2, 3, 'kclocks'], // なべの ふたの たなの 後ろが、裏の 戸
-  ['hats', 3, 7, 3, 'khats'], ['shoes', 7, 7, 3, 'kshoes'], ['gloves', 11, 7, 3, 'kgloves'], ['keys', 17, 7, 3, 'kkeys', { blank: true }],
-  ['teeth', 2, 11, 1, 'pteeth'], ['mirror', 4, 11, 1, 'pmirror'], ['piano', 6, 11, 1, 'ppiano'], ['ball', 8, 11, 1, 'pball'], ['ring', 10, 11, 1, 'pring'], ['glasses', 17, 11, 3, 'kglasses', { blank: true }],
-  ['cradle', 2, 15, 2, 'pcradle'], ['sign', 5, 15, 2, 'psign'], ['report', 8, 15, 1, 'preport'], ['love', 10, 15, 1, 'plove'], ['plate', 12, 15, 1, 'pplate'], ['cage', 16, 15, 1, 'kcage'], ['books', 18, 15, 3, 'kbooks', { blank: true }],
-  ['whiteball', 2, 19, 1, 'pwball'], ['yellowumb', 4, 19, 1, 'pyumb'], ['starlamp', 6, 19, 1, 'pstar'], ['buttons', 10, 19, 3, 'kbuttons', { blank: true }],
+  ['umbs', 7, 2, 3, 'kumb'], ['lids', 14, 2, 3, 'klids', { not: 'c18b_kite' }], ['lids', 10, 2, 3, 'klids', { flag: 'c18b_kite' }], ['clock', 18, 2, 3, 'kclocks'], // なべの ふたの たなの 後ろが、裏の 戸
+  ['hats', 3, 7, 3, 'khats'], ['shoes', 7, 7, 3, 'kshoes'], ['gloves', 11, 7, 3, 'kgloves'], ['keys', 17, 7, 3, 'kkeys'],
+  ['teeth', 2, 11, 1, 'pteeth'], ['mirror', 4, 11, 1, 'pmirror'], ['piano', 6, 11, 1, 'ppiano'], ['ball', 8, 11, 1, 'pball'], ['ring', 10, 11, 1, 'pring'], ['glasses', 17, 11, 3, 'kglasses'],
+  ['cradle', 2, 15, 2, 'pcradle'], ['sign', 5, 15, 2, 'psign'], ['report', 8, 15, 1, 'preport'], ['love', 10, 15, 1, 'plove'], ['plate', 12, 15, 1, 'pplate'], ['cage', 16, 15, 1, 'kcage'], ['books', 18, 15, 3, 'kbooks'],
+  ['whiteball', 2, 19, 1, 'pwball'], ['yellowumb', 4, 19, 1, 'pyumb'], ['starlamp', 6, 19, 1, 'pstar'], ['buttons', 10, 19, 3, 'kbuttons'],
   ['guest', 14, 11, 1, 'pguest'], ['bell', 17, 19, 1, 'pbell'], ['sack', 17, 21, 1, 'psack', { not: 'c18b_kite' }], ['boots', 11, 21, 1, 'pboots'],
-  ['bed', 24, 4, 2, 'kbed', { not: 'c18b_call' }], ['bed', 24, 4, 2, 'kbedf', { flag: 'c18b_call' }], ['cane', 27, 4, 1, 'pcane', { flag: 'c18b_call' }], ['basin', 22, 3, 1, 'kbasin', { blank: true }],
-  ['medicine', 23, 12, 3, 'kmedi'], ['stove', 28, 12, 1, 'kstove', { blank: true }], ['desk', 25, 15, 2, 'kdesk'], ['bag', 28, 15, 1, 'pbag'], ['table', 25, 19, 3, 'ktable', { blank: true }],
+  ['bed', 24, 4, 2, 'kbed', { not: 'c18b_call' }], ['bed', 24, 4, 2, 'kbedf', { flag: 'c18b_call' }], ['cane', 27, 4, 1, 'pcane', { flag: 'c18b_call' }], ['basin', 22, 3, 1, 'kbasin'],
+  ['medicine', 23, 12, 3, 'kmedi'], ['stove', 28, 12, 1, 'kstove'], ['desk', 25, 15, 2, 'kdesk'], ['bag', 28, 15, 1, 'pbag'], ['table', 25, 19, 3, 'ktable'],
 ].map(item);
 // かべに ある 物（y … かべの 一番 下の 列。すぐ 下の マスから 調べる）
 export const KUGA_WALL18B = [['door7', 3, 1, 1, 'kdoor7'], ['back', 14, 1, 3, 'kback'], ['window', 27, 1, 1, 'kwin'], ['kite', 25, 1, 1, 'pkite', { flag: 'c18b_kite' }], ['poster', 26, 11, 1, 'pposter']].map(item);
@@ -129,7 +131,7 @@ const GDECO = [ // [x, y, 絵, よこの マス]
 export const BOTTLE_ITEMS18B = [
   [['foot', 20, 39, 1, 'gone0'], ['broken', 19, 25, 1, 'gbroke'], ['clothstone', 27, 27, 1, 'gstone']],
   [['small', 33, 25, 1, 'gflower'], ['fat', 11, 22, 1, 'gfat'], ['buried', 12, 9, 1, 'gburied']],
-  [['carved', 26, 38, 1, 'gcarved'], ['stormwall', 38, 25, 1, ''], ['moongap', 22, 1, 1, 'ggap', { night: true }]],
+  [['carved', 26, 38, 1, 'gcarved'], ['stormwall', 38, 25, 1, ''], ['moongap', 22, 1, 1, 'ggap', { night: true, flag: '@night' }]],
 ].map((l) => l.map(item));
 export const SHELF_ITEMS18B = [['letter', 14, 10, 1, 'gletter'], ['book', 11, 8, 1, 'gbook'], ['cups', 7, 10, 1, 'gcups'], ['forty', 19, 9, 5, 'gforty'], ['ladder', 3, 14, 1, 'gback']].map(item), SHELF_WALL18B = [['window', 22, 1, 1, 'gswin']].map(item);
 const LAND = [ // [x0, y0, x1, y1, 文字]
@@ -147,10 +149,12 @@ export const BOTTLE_ROWS18B = [0, 1, 2].map((n) => {
   for (const s of LAID18B[n]) { fill(g, s.x - 1, s.y, s.x + s.w, s.y + s.h - 1, 'W'); fill(g, s.x, s.y, s.x + s.w - 1, s.y + s.h - 1, 't'); }
   if (n === 1) fill(g, 33, 3, 35, 6, 't'); // はじめから しいて ある 布（走れる 事が 分かる）
   const open = (x, y) => g[y]?.[x] && !'yW'.includes(g[y][x]); const rim = []; for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) if (g[y][x] === 'y') { let d = 9; for (let j = -3; j < 4; j++) for (let i = -3; i < 4; i++) if (open(x + i, y + j)) d = Math.min(d, Math.max(Math.abs(i), Math.abs(j))); if (d < 2 || (d < 4 && R(x, y, 2341 + n) > 0.12 * d)) rim.push([x, y]); } put(g, rim, 'W');
+  for (let k = 0; k < 3; k++) { const add = []; for (let y = 1; y < H - 1; y++) for (let x = 1; x < W - 1; x++) if (g[y][x] === 'y') { let c = 0; for (let j = -1; j < 2; j++) for (let i = -1; i < 2; i++) if (g[y + j][x + i] === 'W') c++; if (c > 4) add.push([x, y]); } put(g, add, 'W'); } // かべの 中の 穴を うめる
   for (const [x, y, , w] of GDECO[n]) for (let i = 0; i < w; i++) g[y][x - (w >> 1) + i] = 'o'; for (const q of [P.south, P.north, P.arrive, P.back]) g[q.y][q.x] = 'g'; return toRows(g);
 });
 export const BOTTLE_SCENERY18B = GDECO.map((l, n) => [...scene(BOTTLE_ITEMS18B[n].filter((q) => q.k)), ...l.map(([x, y, k]) => at(k, x, y)), ...(n === 0 ? [at('garch', 22, 36.9)] : []), ...LAID18B[n].flatMap((s) => [at('gpeg', s.x - 0.6, s.y - 0.7), at('gpeg', s.x + s.w - 0.4, s.y - 0.7), at('gpeg', s.x - 0.6, s.y + s.h - 0.1), at('gpeg', s.x + s.w - 0.4, s.y + s.h - 0.1)]), ...CLOTHS18B[n].flatMap((q) => [at('groll', q.x, q.y, { not: q.flag }), at('gpeg', q.x, q.y, { flag: q.flag }), at('gpeg', q.strip.x - 0.6, q.strip.y - 0.7, { flag: q.flag }), at('gpeg', q.strip.x + q.strip.w - 0.4, q.strip.y - 0.7, { flag: q.flag })])]);
-export const BOTTLE_PRINTS18B = LAND.map((l, n) => l.filter((q) => q[4] === 'g' && q[2] - q[0] > 8).flatMap(([x0, y0, x1, y1], i) => Array.from({ length: Math.floor((x1 - x0) / 6) }, (_, j) => ({ art: 'pool18', x: x0 + 2.5 + j * 6 + R(j, i, 2351 + n) * 2, y: y0 + 1.4 + R(j, i, 2353 + n) * (y1 - y0 - 2.4), w: 5, h: 3, c: Math.floor(R(j, i, 2355 + n) * 3), id: `c${Math.floor(R(j, i, 2355 + n) * 3)}` })))); // 足もとに 落ちる 色の 光
+const HEAPS = LAND.map((l, n) => l.filter((q) => 'abc'.includes(q[4])).map(([x0, y0, x1, y1], i) => { const X = x0 - 1, w = x1 - x0 + 3, h = y1 - y0 + 1; return { art: 'heap18', x: X + (w - 1) / 2, y: y0 + (h - 1) / 2, w, h, seed: 2400 + n * 40 + i * 13, mask: BOTTLE_ROWS18B[n].slice(y0, y1 + 1).map((r) => r.slice(X, X + w).replace(/[^abc]/g, '.')), id: `h${n}.${i}` }; })); // 坂の びんの 絵（坂 1つに 1まい）
+export const BOTTLE_PRINTS18B = LAND.map((l, n) => [...HEAPS[n], ...l.filter((q) => q[4] === 'g' && q[2] - q[0] > 8).flatMap(([x0, y0, x1, y1], i) => Array.from({ length: Math.floor((x1 - x0) / 6) }, (_, j) => ({ art: 'pool18', x: x0 + 2.5 + j * 6 + R(j, i, 2351 + n) * 2, y: y0 + 1.4 + R(j, i, 2353 + n) * (y1 - y0 - 2.4), w: 5, h: 3, c: Math.floor(R(j, i, 2355 + n) * 3), id: `c${Math.floor(R(j, i, 2355 + n) * 3)}` })))]); // 足もとに 落ちる 色の 光
 
 // ───── 上の たな（24×18）─────  北の かべに 札の 付いた たな 3つ（四十四本）、まん中に 帳面、東の すみに 札の 無い 四十本
 export const SHELF_POS18B = { arrive: { x: 11, y: 14 }, south: { x: 11, y: 16 }, north: { x: 11, y: 4 }, back: { x: 11, y: 5 }, book: { x: 11, y: 8 }, forty: { x: 19, y: 9 }, shelves: [{ x: 4, y: 2 }, { x: 11, y: 2 }, { x: 17, y: 2 }], kuga: { x: 9, y: 9 }, chair: { x: 9, y: 8 }, haruka: { x: 13, y: 10 }, talk: { x: 11, y: 11 } };
