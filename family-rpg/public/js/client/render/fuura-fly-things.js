@@ -4,7 +4,7 @@ import { TAU, cl, mix, rnd, mk, lin, rad, hexA, mixC, poly, ell } from './tennis
 import { harukaSky } from './c18a-npc-art.js';
 import { thingAt, windAt } from '../../shared/fuura-path.js';
 
-const RES = { ship: 64, tall: 60, old: 60 }; // 1マスの 画素（もとの 絵。書いて いない 物は 40）
+const RES = { ship: 64, hull: 60, tall: 60, old: 60 }; // 1マスの 画素（もとの 絵。書いて いない 物は 40）
 const WOOD = ['#2a1d1a', '#4c352b', '#76543f', '#a37a58', '#cfa67c'];
 function planks(x, X, Y, w, h, n, seed, dir = 0) { // 板の ならび。dir 1 … たて板
   for (let i = 0; i < n; i++) {
@@ -60,6 +60,13 @@ const DRAW = {
     for (let i = 0; i < 8; i++) { const X = -2.5 + i * 0.72, Y = 0.02 + 0.22 * Math.sin((i / 7) * Math.PI); x.fillStyle = '#0e0c18'; x.fillRect(X - 0.12, Y - 0.12, 0.24, 0.24); x.strokeStyle = WOOD[4]; x.lineWidth = 0.03; x.strokeRect(X - 0.14, Y - 0.14, 0.28, 0.28); } shade(x, -4.2, -1.9, 8.8, 3.8, [0, 'rgba(255,230,200,.22)'], [0.35, 'rgba(0,0,0,0)'], [1, 'rgba(8,8,28,.78)']); x.restore();
     x.fillStyle = '#d9b468'; for (let i = 0; i < 3; i++) x.fillRect(-3.75 + i * 0.36, -1.42, 0.2, 0.26); x.fillStyle = WOOD[3]; x.save(); x.translate(4.1, -1.3); x.rotate(-0.42); x.fillRect(-0.2, -0.05, 1.7, 0.1); x.restore(); x.strokeStyle = WOOD[4]; x.lineWidth = 0.09; x.beginPath(); x.moveTo(-2.55, -0.85); x.quadraticCurveTo(0.6, -0.45, 3, -0.95); x.lineTo(4.3, -1.35); x.stroke();
   },
+  hull(x) { // 折れた 船の 後ろ半分（よける 物）: ぎざぎざの 折れ目・むき出しの 骨・赤い 帯
+    const H = [[-2.05, -1.75], [-0.75, -1.5], [-0.6, -0.72], [0.55, -0.62], [0.8, -0.98], [1.05, -0.5], [1.5, -0.62], [1.3, -0.12], [1.85, 0], [1.35, 0.32], [1.6, 0.72], [1, 0.78], [0.9, 1.12], [-0.6, 1.24], [-1.7, 0.86], [-2.15, -0.3]];
+    x.strokeStyle = WOOD[3]; x.lineWidth = 0.13; for (const [u, h] of [[0.75, 0.55], [1.15, 0.75], [1.55, 0.6]]) { x.beginPath(); x.moveTo(u, 0.9); x.quadraticCurveTo(u + 0.62, 0.1, u + 0.35, -h - 0.35); x.stroke(); }
+    x.fillStyle = lin(x, -0.3, 0, -0.06, 0, [0, WOOD[4]], [1, WOOD[0]]); poly(x, [[-0.3, -0.6], [-0.24, -2.1], [-0.12, -1.86], [-0.02, -2.02], [-0.04, -0.6]]); x.fill();
+    x.save(); poly(x, H); x.fillStyle = WOOD[2]; x.fill(); x.clip(); planks(x, -2.3, -1.8, 4.4, 3.2, 11, 131); x.strokeStyle = '#c2453a'; x.lineWidth = 0.24; x.beginPath(); x.moveTo(-2.3, -0.5); x.quadraticCurveTo(0, -0.1, 2, -0.3); x.stroke(); x.strokeStyle = '#e8c06a'; x.lineWidth = 0.08; x.beginPath(); x.moveTo(-2.3, -0.68); x.quadraticCurveTo(0, -0.28, 2, -0.48); x.stroke();
+    for (const u of [-1.72, -1.32, -0.96]) { x.fillStyle = '#1a1420'; x.fillRect(u, -1.36, 0.24, 0.32); x.strokeStyle = '#e8c06a'; x.lineWidth = 0.05; x.strokeRect(u, -1.36, 0.24, 0.32); } x.fillStyle = '#150f18'; ell(x, 0.15, 0.42, 0.42, 0.3, 0.3); x.fill(); shade(x, -2.4, -1.8, 4.6, 3.2, [0, 'rgba(255,238,210,.24)'], [0.45, 'rgba(0,0,0,0)'], [1, 'rgba(8,8,28,.62)']); x.restore();
+  },
   old(x) { // 古い 船: そり上がった へさき・1枚の 四角い 帆・貝と こけ
     const M = ['#2c2a28', '#4a4740', '#6b665a', '#8e8874', '#b6ae94']; x.fillStyle = lin(x, -0.1, 0, 0.1, 0, [0, M[4]], [1, M[0]]); x.fillRect(-0.12, -3.6, 0.2, 3.3); x.fillStyle = M[3]; x.fillRect(-1.75, -3.42, 3.5, 0.11); cloth(x, torn(-1.6, 1.6, -3.32, -1.15, 9, 77), '#b9ad92', '#5f5a5c', 78); x.strokeStyle = 'rgba(120,52,44,.5)'; x.lineWidth = 0.2; for (const u of [-1.05, 0, 1.05]) { x.beginPath(); x.moveTo(u, -3.3); x.lineTo(u * 1.04, -1.75); x.stroke(); }
     x.save(); x.beginPath(); x.moveTo(-3, -1.9); x.quadraticCurveTo(-2.7, -0.55, -1.7, -0.32); x.quadraticCurveTo(0, -0.05, 1.8, -0.36); x.quadraticCurveTo(2.9, -0.7, 3.15, -2.2); x.quadraticCurveTo(3.65, -0.4, 2.2, 0.55); x.quadraticCurveTo(0, 1.25, -2, 0.55); x.quadraticCurveTo(-3.3, -0.2, -3, -1.9); x.closePath(); x.fillStyle = M[1]; x.fill(); x.clip();
@@ -86,9 +93,11 @@ const DRAW = {
   },
   sail(x) { cloth(x, [[-1.6, -0.9], [-0.4, -1.15], [0.9, -0.75], [1.75, -0.95], [1.35, -0.1], [1.7, 0.7], [0.8, 0.55], [0.3, 1.1], [-0.4, 0.6], [-1.2, 0.95], [-1.05, 0.1]], '#f0e7d6', '#9d9196', 13); x.strokeStyle = '#cdbb97'; x.lineWidth = 0.04; for (const [a, b, q, z] of [[1.75, -0.95, 2.4, -0.3], [-1.6, -0.9, -2.3, -0.5]]) { x.beginPath(); x.moveTo(a, b); x.quadraticCurveTo(q, b, q * 0.95, z); x.stroke(); } },
 };
-const HALF = { mast: [3.4, 1.6], roof: [2.3, 1.4], roof2: [2.45, 1.5], tile: [0.95, 0.95], leaf: [1.6, 1.15], ship: [3.7, 3.3], tall: [5.6, 6.1], old: [3.8, 3.8], boat: [1.7, 1.25], plank: [1.2, 0.8], barrel: [0.75, 0.8], kite: [1.1, 2], kasa: [1.05, 0.95], sail: [2.6, 1.4] };
-const cache = new Map();
-export function warmThings() { for (const k in DRAW) if (!cache.has(k)) { const [a, b] = HALF[k], R = RES[k] || 40, c = mk(a * 2 * R, b * 2 * R), x = c.getContext('2d'); x.scale(R, R); x.translate(a, b); x.lineCap = x.lineJoin = 'round'; DRAW[k](x); cache.set(k, { c, a, b }); return false; } return true; }
+const HALF = { mast: [3.4, 1.6], roof: [2.3, 1.4], roof2: [2.45, 1.5], tile: [0.95, 0.95], leaf: [1.6, 1.15], ship: [3.7, 3.3], tall: [5.6, 6.1], old: [3.8, 3.8], hull: [2.6, 2.5], boat: [1.7, 1.25], plank: [1.2, 0.8], barrel: [0.75, 0.8], kite: [1.1, 2], kasa: [1.05, 0.95], sail: [2.6, 1.4] };
+const cache = new Map(), FAR_ONLY = new Set(['tall', 'old']); // FAR_ONLY … 背景だけの 船（当たらない。ふちを 光らせない）
+// よける 物・打つ 物の ふち: 明るい 線（背景の 船と すぐ 見分けが つく）
+function rimOf(c, R) { const w = mk(c.width, c.height), x = w.getContext('2d'), k = R * 0.034; for (let i = 0; i < 10; i++) x.drawImage(c, Math.cos((i / 10) * TAU) * k, Math.sin((i / 10) * TAU) * k); x.globalCompositeOperation = 'source-in'; x.fillStyle = '#ffe7b8'; x.fillRect(0, 0, w.width, w.height); return w; }
+export function warmThings() { for (const k in DRAW) if (!cache.has(k)) { const [a, b] = HALF[k], R = RES[k] || 40, c = mk(a * 2 * R, b * 2 * R), x = c.getContext('2d'); x.scale(R, R); x.translate(a, b); x.lineCap = x.lineJoin = 'round'; DRAW[k](x); cache.set(k, { c, a, b, rim: rimOf(c, R) }); return false; } return true; }
 let fogKey = '', fog = new Map(); // 空の 色に とかした 絵（色が かわったら 作り直す）
 function hazy(k, lv, col, dim) {
   const key = col + dim.toFixed(2); if (key !== fogKey) { fogKey = key; fog = new Map(); } const id = `${k}${lv}`; let c = fog.get(id); if (c) return c; const T = cache.get(k); c = mk(T.c.width, T.c.height); const x = c.getContext('2d'); x.drawImage(T.c, 0, 0); x.globalCompositeOperation = 'source-atop';
@@ -98,39 +107,52 @@ function hazy(k, lv, col, dim) {
 export function drawThing(c, C, P, q, D, t) {
   const p = q.p || thingAt(q, D, t), d = C.near + p.z; if (d < 1.4 || !cache.has(q.k)) return null; const s0 = C.f / d, X = C.hx + (p.x - C.x) * s0, Y = C.hy - (p.y - C.y) * s0, T = cache.get(q.k), s = s0 * (q.s || 1); if (X < -s * 5 || X > C.w + s * 5 || Y < -s * 5 || Y > C.h + s * 5) return null;
   const flip = (q.h || 0) > 0.5 && !q.a ? -1 : 1; c.save(); c.globalAlpha = (q.al ?? 1) * cl((150 - p.z) / 35) * (p.z < 0 ? cl(1 + p.z / 4) * 0.8 : 1); // 通りすぎた 物は すぐ うすく（フウラを かくさない）
-    c.translate(X, Y); c.rotate(-p.a + Math.sin(t / 500 + (q.h || 0) * 30) * 0.06); c.scale(flip, 1); c.drawImage(hazy(q.k, cl(Math.floor(p.z / 30) + (q.far || 0), 0, 3), P.fog, P.dim), -T.a * s, -T.b * s, T.a * 2 * s, T.b * 2 * s); c.restore(); return { X, Y, s, z: p.z };
+    const hot = !FAR_ONLY.has(q.k), box = [-T.a * s, -T.b * s, T.a * 2 * s, T.b * 2 * s]; c.translate(X, Y); c.rotate(-p.a + Math.sin(t / 500 + (q.h || 0) * 30) * 0.06); c.scale(flip, 1); if (hot && p.z < 95) { const a = c.globalAlpha; c.globalAlpha = a * 0.8 * cl((95 - p.z) / 40); c.drawImage(T.rim, ...box); c.globalAlpha = a; }
+    c.drawImage(hazy(q.k, cl(Math.floor(p.z / (hot ? 42 : 30)) + (q.far || 0), 0, hot ? 3 : 2), P.fog, P.dim * (hot ? 0.42 : 0.75)), ...box); c.restore(); return { X, Y, s, z: p.z };
 }
-// 風の 筋: 光の 糸が 流れる 管
-export function drawWind(c, C, P, w, D, t, on) {
-  const pts = []; for (let z = 92; z > -7; z -= 4) { const e = D + z; if (e < w.d0 - 2 || e > w.d1 + 2) continue; const m = windAt(w, cl(e, w.d0 + 0.01, w.d1 - 0.01)); pts.push([m[0], m[1], z]); } if (pts.length < 2) return; const at = (x, y, z) => { const s = C.f / (C.near + z); return [C.hx + (x - C.x) * s, C.hy - (y - C.y) * s, s]; };
-  c.save(); c.lineCap = 'round'; c.globalCompositeOperation = 'lighter';
-  for (let i = 0; i < pts.length; i += 2) { const [x, y, z] = pts[i], [X, Y, s] = at(x, y, z), r = w.r * s * 1.2; c.globalAlpha = 0.11 * cl((92 - z) / 30) * cl((z + 7) / 6); c.fillStyle = rad(c, X, Y, r, [0, 'rgba(190,245,255,0)'], [0.7, 'rgba(170,235,255,.55)'], [1, 'rgba(150,215,255,0)']); c.beginPath(); c.arc(X, Y, r, 0, TAU); c.fill(); }
-  for (let k = 0; k < 15; k++) { const a0 = (k / 15) * TAU, rr = w.r * (0.72 + 0.4 * rnd(k, 3)); let last = null; for (const [x, y, z] of pts) { const a = a0 + (D + z) * 0.024 + t * 0.00025, [X, Y, s] = at(x + Math.cos(a) * rr, y + Math.sin(a) * rr, z), run = (((D + z) * 0.055 + rnd(k, 5) * 9 - t * 0.0022) % 2 + 2) % 2, al = cl(1 - Math.abs(run - 0.6) * 1.7) * cl((92 - z) / 30) * cl((z + 4) / 9); if (last && al > 0.02) { c.globalAlpha = al * (on ? 0.95 : 0.7); c.strokeStyle = k % 4 ? '#c9f4ff' : '#ffe9b8'; c.lineWidth = cl(s * 0.024, 0.5, 2.6); c.beginPath(); c.moveTo(last[0], last[1]); c.lineTo(X, Y); c.stroke(); } last = [X, Y]; } } c.restore();
+// 風の 筋: 空を 流れる 川。筋の まん中の 少し 下を、うすい 絹の 帯が おくから 手前へ 曲がりながら 流れて 来る（近いほど 広く 明るい。帯の 上に 来れば 乗れる）
+//   on … 乗って いる・swirl … かべの 中（おくは 渦の むきへ 大きく 曲がる）。海の 上では 空から 下りて 来る
+const HUE = ['#bff0ff', '#f2fdff', '#8fdcf6', '#ffe6b0'], RZ = []; for (let z = 88; z >= -5; z -= z > 40 ? 6 : z > 12 ? 3.5 : 1.5) RZ.push(z);
+export function drawWind(c, C, P, w, D, t, on, swirl = 0) {
+  const th = swirl ? w.d0 * 0.7 + D * 0.009 : 1.1, B = swirl ? 34 : 20;
+  const at = (z, v) => { const e = cl(D + z, w.d0 + 0.01, w.d1 - 0.01), m = windAt(w, e), q = B * cl((z - 12) / 76) ** 1.8, tl = 0.5 * Math.sin((D + z) * 0.05 + w.d0), x = m[0] + Math.cos(th) * q + v * w.r * 1.15 + 0.22 * Math.sin((D + z) * 0.16 - t * 0.0016 + v) + 0.3 * cl((22 - z) / 18) * Math.sin(z * 0.46 + t * 0.0042 + v * 1.3), y = m[1] + Math.sin(th) * q * 0.8 - 0.95 + 0.42 * v * v + v * tl * 0.6 + 0.1 * Math.sin((D + z) * 0.22 + v * 2 - t * 0.002), s = C.f / (C.near + z); return [C.hx + (x - C.x) * s, C.hy - (y - C.y) * s, s]; };
+  const amp = (z) => cl((86 - z) / 50) * cl((z + 5) / 15) * cl((D + z - w.d0) / 16) * cl((w.d1 - D - z) / 16), zs = RZ.filter((z) => D + z > w.d0 && D + z < w.d1); if (zs.length < 4) return;
+  const smooth = (l) => { for (let j = 1; j < l.length - 1; j++) c.quadraticCurveTo(l[j][0], l[j][1], (l[j][0] + l[j + 1][0]) / 2, (l[j][1] + l[j + 1][1]) / 2); c.lineTo(...l.at(-1).slice(0, 2)); }, band = (L, R) => { c.beginPath(); c.moveTo(L[0][0], L[0][1]); smooth(L); R.reverse(); c.lineTo(R[0][0], R[0][1]); smooth(R); c.closePath(); c.fill(); };
+  c.save(); c.globalCompositeOperation = 'lighter';
+  // 川の 面: おくから 手前へ 明るく、いちばん 手前で 消える
+  { const a = at(zs[0], 0), b = at(zs.at(-1), 0), st = []; for (let k = 0; k < zs.length; k++) { const q = at(zs[k], 0), u = ((q[0] - a[0]) * (b[0] - a[0]) + (q[1] - a[1]) * (b[1] - a[1])) / ((b[0] - a[0]) ** 2 + (b[1] - a[1]) ** 2 || 1); if (u >= (st.at(-1)?.[0] ?? 0) && u <= 1) st.push([u, `rgba(150,222,250,${(amp(zs[k]) * (on ? 0.16 : 0.11)).toFixed(3)})`]); } st.push([1, 'rgba(150,222,250,0)']); if (st.length > 2) for (const k of [1, 0.82, 0.62, 0.4]) { c.fillStyle = lin(c, a[0], a[1], b[0], b[1], ...st); band(zs.map((z) => at(z, -k)), zs.map((z) => at(z, k))); } }
+  // 流れる 糸: ふちほど はっきり
+  const N = 42, span = 112; for (let i = 0; i < N; i++) {
+    const run = D * 0.5 + t * 0.017 * (0.8 + 0.4 * rnd(i, 111)) + rnd(i, 112) * span, z0 = span - (run % span) - 22, k = i + Math.floor(run / span) * 31, L = 16 + 20 * rnd(k, 113), edge = i % 3 === 0, v = edge ? (i % 2 ? 1 : -1) * (0.9 + 0.12 * rnd(k, 115)) : (rnd(k, 115) * 2 - 1) * 0.82, wide = (edge ? 0.05 : 0.02) + 0.05 * rnd(k, 114), A = [], Z = []; let sum = 0;
+    for (let j = 0; j <= 14; j++) { const z = z0 + L * (1 - j / 14), m = amp(z), sc = (C.f / (C.near + z)) / C.U; /* 手前ほど 太く なりすぎない ように */ if (z < -5 || z > 88 || m <= 0) continue; const h = (wide * Math.sin(Math.PI * cl(j / 14, 0.01, 0.99)) * Math.min(1, m * 2) * Math.min(1, 1.15 / sc)) / w.r, vv = v + 0.1 * Math.sin(z * 0.12 + k); A.push(at(z, vv - h)); Z.push(at(z, vv + h)); sum += m; }
+    if (A.length < 4) continue; c.fillStyle = HUE[k % 9 === 0 ? 3 : k % 3]; c.globalAlpha = cl((sum / A.length) * (on ? 1.1 : 0.8)); band(A, Z);
+  }
+  c.restore();
 }
 // 風で 流れる 細い 線と 木の葉。n … 数・front … 鳥より 手前
 export function drawStreaks(c, C, P, D, t, n, front, col = '#ffffff') {
   const span = 80, p = (x, y, z) => { const s = C.f / Math.max(0.6, C.near + z); return [C.hx + (x - C.x) * s, C.hy - (y - C.y) * s, s]; }; c.save(); c.lineCap = 'round';
   for (let i = 0; i < n; i++) {
     const run = D * 1.6 + rnd(i, 61) * span, z = span - (run % span) - 6, cyc = Math.floor(run / span); if (front ? z > 0.5 : z <= 0.5) continue; const a = rnd(i + cyc * 13, 62) * TAU, r = 3.2 + rnd(i + cyc * 7, 63) * 9, x = Math.cos(a) * r * 1.2, y = Math.sin(a) * r * 0.75, [X, Y, s] = p(x, y, z); if (X < -80 || X > C.w + 80 || Y < -80 || Y > C.h + 80) continue; const al = cl((span - z) / 30) * cl((z + 6) / 4);
-    if (i % 5 === 0) { const q = s * 0.12; c.globalAlpha = al * 0.9; c.save(); c.translate(X, Y); c.rotate(t / 170 + i * 2); c.scale(1, 0.35 + 0.6 * Math.abs(Math.sin(t / 130 + i))); c.fillStyle = mixC(['#5f7a4a', '#8a6b3c', '#7b4a3a'][i % 3], P.fog, cl(cl(z / 80) * 0.7 + P.dim * 0.5)); c.beginPath(); c.moveTo(-q, 0); c.quadraticCurveTo(0, -q * 0.8, q, 0); c.quadraticCurveTo(0, q * 0.8, -q, 0); c.fill(); c.restore(); } else { const [X2, Y2] = p(x, y, z + 3.4 + r * 0.12); c.globalAlpha = al * 0.32; c.strokeStyle = col; c.lineWidth = cl(s * 0.014, 0.5, 2.4); c.beginPath(); c.moveTo(X, Y); c.lineTo(X2, Y2); c.stroke(); }
+    if (i % 5 === 0) { const q = s * 0.12; c.globalAlpha = al * 0.9; c.save(); c.translate(X, Y); c.rotate(t / 170 + i * 2); c.scale(1, 0.35 + 0.6 * Math.abs(Math.sin(t / 130 + i))); c.fillStyle = mixC(['#5f7a4a', '#8a6b3c', '#7b4a3a'][i % 3], P.fog, cl(cl(z / 80) * 0.7 + P.dim * 0.5)); c.beginPath(); c.moveTo(-q, 0); c.quadraticCurveTo(0, -q * 0.8, q, 0); c.quadraticCurveTo(0, q * 0.8, -q, 0); c.fill(); c.restore(); } else { const a2 = a + 0.2, [X2, Y2] = p(Math.cos(a2) * r * 1.2, Math.sin(a2) * r * 0.75, z + 3.4 + r * 0.12), [X1, Y1] = p(Math.cos(a + 0.13) * r * 1.23, Math.sin(a + 0.13) * r * 0.78, z + 1.4 + r * 0.05); c.globalAlpha = al * 0.32; c.strokeStyle = col; c.lineWidth = cl(s * 0.014, 0.5, 2.4); c.beginPath(); c.moveTo(X, Y); c.quadraticCurveTo(X1, Y1, X2, Y2); c.stroke(); }
   }
   c.restore();
 }
 
-// 船の 列: うずに 乗って ゆっくり 流れる。古い 船ほど 内側、大きい 船ほど 外側。al … こさ
+// 船の 列（背景だけ。当たらない）: うずに 乗って ゆっくり 流れる。古い 船ほど 内側、新しい 船ほど 外側。34マスより 手前には 来ない・うすい まま。al … こさ
 export function drawFleet(c, C, P, D, t, n, al = 1) {
-  const span = 250, l = []; for (let i = 0; i < n; i++) { const u = rnd(i, 101), k = u < 0.36 ? 'old' : u < 0.7 ? 'ship' : 'tall', run = D * 0.6 + rnd(i, 102) * span, z = span - (run % span) - 7, cyc = Math.floor(run / span), r = (k === 'old' ? 10 + 3 * rnd(i, 103) : k === 'ship' ? 14 + 5 * rnd(i, 103) : 21 + 9 * rnd(i, 103)), a = rnd(i + cyc * 37, 104) * TAU - t * 0.00016 * (20 / r) - D * 0.0016; l.push({ k, h: rnd(i, 105), s: 0.7 + 0.6 * rnd(i, 106), far: 1, al: al * cl((z + 7) / 9), p: { x: Math.cos(a) * r * 1.15, y: Math.sin(a) * r * 0.85, z, a: -Math.cos(a) * 0.32 + 0.1 * Math.sin(t / 900 + i) } }); }
+  const span = 125, l = []; for (let i = 0; i < n; i++) { const k = rnd(i, 101) < 0.5 ? 'old' : 'tall', run = D * 0.3 + rnd(i, 102) * span, z = 34 + span - (run % span), cyc = Math.floor(run / span), r = k === 'old' ? 8 + 5 * rnd(i, 103) : 16 + 11 * rnd(i, 103), a = rnd(i + cyc * 37, 104) * TAU - t * 0.00016 * (20 / r) - D * 0.0016; l.push({ k, h: rnd(i, 105), s: 0.62 + 0.4 * rnd(i, 106), far: 1, al: 0.8 * al * cl((z - 34) / 22), p: { x: C.x + Math.cos(a) * r * 1.15, y: C.y + Math.sin(a) * r * 0.85, z, a: -Math.cos(a) * 0.32 + 0.1 * Math.sin(t / 900 + i) } }); }
   l.sort((a, b) => b.p.z - a.p.z); for (const q of l) if (q.p.z < 150) drawThing(c, C, P, q, D, t);
 }
 // 船の かげを 飛ぶ 人。u … 出来事からの 秒: 0 大きな 船が 右から → 1.2 人が 見える → 1.5 こちらを 向く → 2.75 別の 船が 間を 通る → もう いない
 let MAN = null;
 export function warmGhost() { if (MAN) return true; MAN = [0, 1].map((k) => { const m = harukaSky(k), a = mk(m.w, m.h); a.getContext('2d').putImageData(new ImageData(new Uint8ClampedArray(m.rgba.buffer, m.rgba.byteOffset, m.w * m.h * 4), m.w, m.h), 0, 0); return a; }); return true; }
 export function drawGhost(c, C, P, u, t) {
-  if (u < 0 || u > 5.4 || !MAN) return; const UC = 2.75, tall = cl(C.h / C.w - 0.6), wide = mix(1.7, 1, tall), up = mix(0.62, 1.5, tall), man = (v) => [mix(8.4, 3.6, cl((v - 0.8) / 2.2)) * wide, 2.5 + 0.35 * Math.sin(v * 2.6), 11], gone = u > UC, [x, y, z] = man(u);
-  drawThing(c, C, P, { k: 'tall', h: 0.1, p: { x: mix(17, -13, u / 5.2) * wide, y: (3.6 + 0.3 * Math.sin(t / 900)) * up, z: 23, a: 0.07 * Math.sin(t / 800) } }, 0, t);
-  if (!gone) { const s = C.f / (C.near + z), X = C.hx + (x - C.x) * s, Y = C.hy - (y * up - C.y) * s, h = 6 * s, look = u > 1.5 ? 1 : 0, A = MAN[look], w = (h * A.width) / A.height; c.save(); c.globalAlpha = cl((u - 0.85) / 0.4); c.translate(X, Y); c.rotate(0.12 * Math.sin(u * 3.1) - 0.1); c.scale(1, 0.96 + 0.05 * Math.sin(u * 9)); c.drawImage(tinted(A, look, P), -w / 2, -h * 0.55, w, h); c.restore(); }
+  if (u < 0 || u > 5.4 || !MAN) return; const UC = 2.75, tall = cl(C.h / C.w - 0.6), wide = mix(1.7, 1, tall), up = mix(0.55, 1, tall), man = (v) => [C.x + mix(4.7, 2.3, cl((v - 0.8) / 2)) * wide, C.y + 2.3 * up + 0.4 * Math.sin(v * 2.6), 11], gone = u > UC, [x, y, z] = man(u); // 目の 前の 空の 決まった 所（鳥が どこに いても 全身が 見える）
+  drawThing(c, C, P, { k: 'tall', h: 0.1, p: { x: C.x + mix(15, -13, u / 5.2) * wide, y: C.y + (3.8 + 0.3 * Math.sin(t / 900)) * up, z: 23, a: 0.07 * Math.sin(t / 800) } }, 0, t);
+  if (!gone) { const s = C.f / (C.near + z), X = C.hx + (x - C.x) * s, Y = C.hy - (y - C.y) * s, h = 5.4 * s, look = u > 1.5 ? 1 : 0, A = MAN[look], w = (h * A.width) / A.height; c.save(); c.globalAlpha = cl((u - 0.8) / 0.35); c.translate(X, Y); c.rotate(0.12 * Math.sin(u * 3.1) - 0.1); c.scale(1, 0.96 + 0.05 * Math.sin(u * 9)); c.drawImage(tinted(A, look, P), -w / 2, -h * 0.55, w, h); c.restore(); }
   // 間を 通る 船: 人が いる 所と 画面で ちょうど 重なるように（手前なので 目からの きょりの ぶん ちぢめる）
-  const [mx, my] = man(UC), q = 15.5 / 20, bx = C.x + (mx - C.x) * q - (u - UC) * 13 * wide; if (bx > -26 && bx < 30) drawThing(c, C, P, { k: 'old', h: 0.1, s: 2.2, p: { x: bx, y: C.y + (my * up - C.y) * q + 0.1, z: 6.5, a: 0.1 + 0.06 * Math.sin(t / 700) } }, 0, t);
+  const [mx, my] = man(UC), q = 15.5 / 20, bx = C.x + (mx - C.x) * q - (u - UC) * 13 * wide; if (bx > -26 && bx < 30) drawThing(c, C, P, { k: 'old', h: 0.1, s: 2, p: { x: bx, y: C.y + (my - C.y) * q + 0.1, z: 6.5, a: 0.1 + 0.06 * Math.sin(t / 700) } }, 0, t);
 }
 let tk = '', tc = []; // 空の 色に なじませた 人（まわりの 布と おなじ 暗さ）
 function tinted(A, i, P) { const key = P.fog + P.dim.toFixed(2); if (key !== tk) { tk = key; tc = []; } if (tc[i]) return tc[i]; const q = mk(A.width, A.height), x = q.getContext('2d'); x.drawImage(A, 0, 0); x.globalCompositeOperation = 'source-atop'; x.fillStyle = `rgba(14,20,48,${P.dim * 0.6})`; x.fillRect(0, 0, q.width, q.height); x.fillStyle = hexA(P.fog, 0.16); x.fillRect(0, 0, q.width, q.height); return (tc[i] = q); }

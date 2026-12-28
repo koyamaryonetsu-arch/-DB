@@ -14,8 +14,11 @@ function plan() {
   put(KIT, 'teal', () => feather(130, { col: 'teal', r: 0.19, cut: 0.5, sh: 0.26, seed: 11 })); put(KIT, 'w1', () => feather(110, { col: 'white', r: 0.22, cut: 0.46, sh: 0.15, seed: 13 })); put(KIT, 'uc', () => feather(110, { col: 'under', r: 0.22, cut: 0.46, sh: 0.2, seed: 14 }));
   for (const [i, c] of ['teal', 'pink', 'sky'].entries()) put(KIT.tail, i, () => plume(400, 60, c, i + 1));
   put(KIT, 'body', () => bodyArt(RES, E + NOSE)); jobs.push(function* () { const B = KIT.body, x = B.c.getContext('2d'); x.globalCompositeOperation = 'source-atop'; for (let j = -1; j < 9; j++, yield) { const z = -1 + j * 0.2, n = 3 + Math.round(3.4 * sin(Math.PI * cl(0.18 + j * 0.09, 0.05))), R = 0.52 * sin(Math.PI * cl(0.16 + j * 0.085, 0.1)); for (let i = 0; i < n; i++) { const v = n > 1 ? (i / (n - 1)) * 2 - 1 : 0, X = v * R * 0.94, a = flat([X, 0.4 * Math.sqrt(1 - v * v * 0.86), z + 0.2]), b = flat([X * 1.1, 0.4 * Math.sqrt(1 - v * v * 0.86) - 0.03, z - 0.2]), q = (p) => [(B.x + p[0]) * B.s, (B.y - p[1]) * B.s]; lay(x, KIT.w1, q(a), q(b), 0.13 * B.s, cl(0.46 - v * 0.5), 0.7); } } });
-  for (let i = 0; i < HEADS; i++) put(KIT.head, i, () => headArt(RES, mix(-YAW, YAW, i / (HEADS - 1)), E - 0.02));
+  for (const i of [4, 2, 6, 0, 8, 1, 3, 5, 7]) put(KIT.head, i, () => headArt(RES, mix(-YAW, YAW, i / (HEADS - 1)), E - 0.02));
+  put(KIT, 'cry', () => headArt(RES, CRY, E - 0.02, 1));
 }
+export const CRY = 0.95; // 鳴く 時の 首の むき
+export const birdReady = () => !!KIT?.head[4]; // 飛べるだけの 部品が ある（ほかの むきの 頭は、できた 物から 使う）
 // 部品を 作る。1回に ms ミリ秒だけ 進む（毎コマ よぶ）。全部 できたら true
 export function warmBird(ms = 12) {
   if (!KIT) plan(); const end = performance.now() + ms; while (job || jobs.length) { job ||= jobs.shift()(); if (job.next().done) job = null; if (performance.now() >= end) break; } return !job && !jobs.length;
@@ -64,9 +67,9 @@ function wing(c, P, side, o) {
 function trail(c, F, pts, w, lit) { const n = pts.length - 1; for (let i = 0; i < n; i++) { const a = pts[i], b = pts[i + 1], dx = b[0] - a[0], dy = b[1] - a[1], L = Math.hypot(dx, dy); if (L < 0.1) continue; const h = F.h / n, y = F.h - (i + 1) * h, ex = i < n - 1 ? 1.2 : 1, W = w * (a[2] + b[2]); c.save(); c.translate(a[0], a[1]); c.rotate(Math.atan2(dy, dx) + Math.PI / 2); const g = c.globalAlpha, sy = Math.max(0, y - h * (ex - 1)), sh = y + h - sy; c.drawImage(F.S, 0, sy, F.w, sh, -W / 2, -L * (sh / h), W, L * (sh / h) + 0.4); c.globalAlpha = g * lit; c.drawImage(F.L, 0, sy, F.w, sh, -W / 2, -L * (sh / h), W, L * (sh / h) + 0.4); c.restore(); } }
 
 // ───── フウラ 1羽 ─────
-// o { x, y 画面の 所, U 1マスの 画素, t ミリ秒, ph はばたきの 位相, power はばたきの 大きさ, roll かたむき（＋ 右へ）, pitch 上下（＋ 上）, ruf 風の 乱れ 0〜1, hurt 当たった 後, dive 0〜1 頭を 下げて 落ちる, tuck 0〜1 羽を 後ろへ たたんで まっすぐ 進む, yaw 首の むき（＋ 右）, sun 朝の 光 0〜1, riders(c, U, P) }
+// o { x, y 画面の 所, U 1マスの 画素, t ミリ秒, ph はばたきの 位相, power はばたきの 大きさ, roll かたむき（＋ 右へ）, pitch 上下（＋ 上）, ruf 風の 乱れ 0〜1, hurt 当たった 後, dive 0〜1 頭を 下げて 落ちる, tuck 0〜1 羽を 後ろへ たたんで まっすぐ 進む, yaw 首の むき（＋ 右）, cry 0〜1 鳴く 頭, sun 朝の 光 0〜1, riders(c, U, P) }
 export function drawBird(c, o) {
-  const { U, t } = o, tuck = o.tuck || 0, roll = o.roll * 1.05, pw = o.power * (1 - o.dive) * (1 - tuck), ruf = 0.18 + o.ruf + o.hurt * 0.8, P = camera(U, roll, o.pitch * 0.16 - o.dive * 0.9), sun = o.sun ?? 1, cr = cos(roll), sr = sin(roll), turn = (v) => [v[0] * cr + v[1] * sr, v[1] * cr - v[0] * sr, v[2]], yaw = o.yaw ?? roll * 1.2;
+  const { U, t } = o, tuck = o.tuck || 0, roll = o.roll * 1.05, pw = o.power * (1 - o.dive) * (1 - tuck), ruf = 0.18 + o.ruf + o.hurt * 0.8, P = camera(U, roll, o.pitch * 0.16 - o.dive * 0.9), sun = o.sun ?? 1, cr = cos(roll), sr = sin(roll), turn = (v) => [v[0] * cr + v[1] * sr, v[1] * cr - v[0] * sr, v[2]], bk = [...KIT.head.keys()].filter((i) => KIT.head[i]).map((i) => mix(-YAW, YAW, i / (HEADS - 1))), yaw = cl(o.yaw ?? roll * 1.2, bk[0], bk.at(-1)); // まだ 頭が そろって いない 間は、ある むきまで
   c.save(); c.translate(o.x, o.y + sin(o.ph - 0.2) * 0.09 * pw * U); c.imageSmoothingEnabled = true; c.imageSmoothingQuality = 'high';
   // かざり羽 5本
   for (const i of [0, 4, 1, 3, 2]) { const v = i - 2, pts = []; for (let k = 0; k <= 9; k++) { const u = k / 9, w = sin(t / 380 + i * 1.1 - u * 2.6) * 0.16 * u + sin(t / 95 + i * 2.3 - u * 4) * 0.05 * ruf * u, a = v * 0.23 * (1 - o.dive * 0.6 - tuck * 0.72); pts.push(P([v * 0.07 + sin(a) * 2.2 * u + w - roll * 0.5 * u * u, 0.02 - 0.3 * u * u - o.pitch * 0.4 * u * u + w * 0.5, -0.95 - cos(a) * 2.05 * u + Math.abs(v) * 0.16 * u])); } trail(c, KIT.tail[[0, 1, 0, 1, 2][i]], pts, 0.15, cl(0.5 - v * 0.16) * sun); }
@@ -75,8 +78,9 @@ export function drawBird(c, o) {
   // 首と 頭（むこう）→ 体
   const B = KIT.body, stamp = (A, p, al = 1) => { const k = p[2] / A.s; c.save(); c.translate(p[0], p[1]); c.rotate(tiltOf(roll)); c.globalAlpha = al; c.drawImage(A.c, -A.x * A.s * k, -A.y * A.s * k, A.c.width * k, A.c.height * k); c.restore(); };
   stamp(B, P([0, 0, 0]));
-  const f = (cl(yaw / YAW, -1, 1) * 0.5 + 0.5) * (HEADS - 1), i0 = Math.min(HEADS - 2, Math.floor(f)), nk = P([0, 0.2, 0.84]); stamp(KIT.head[i0], nk); const fq = cl((f - i0 - 0.32) / 0.36); if (fq > 0.01) stamp(KIT.head[i0 + 1], nk, fq);
-  { const a = P(collarAt(yaw, -1.15)), b = P(collarAt(yaw, 1.15)), m = P(collarAt(yaw, 0)); c.lineCap = 'round'; for (const [w, col, dy] of [[0.075, '#4a2a2c', 0.008], [0.058, '#a8683c', 0], [0.02, '#e8b878', -0.012]]) { c.strokeStyle = col; c.lineWidth = m[2] * w; c.beginPath(); c.moveTo(a[0], a[1] + dy * m[2]); c.quadraticCurveTo(m[0], m[1] + (0.09 + dy) * m[2], b[0], b[1] + dy * m[2]); c.stroke(); } }
+  const f = (cl(yaw / YAW, -1, 1) * 0.5 + 0.5) * (HEADS - 1), nk = P([0, 0.2, 0.84]), cry = KIT.cry ? cl(o.cry || 0) : 0; let lo = -1, hi = -1; for (let i = 0; i < HEADS; i++) if (KIT.head[i]) { if (i <= f || lo < 0) lo = i; if (i >= f && hi < 0) hi = i; } if (hi < 0) hi = lo; // できて いる 頭の うち、近い 2つ
+  if (cry < 1) { stamp(KIT.head[lo], nk); const fq = hi > lo ? cl(((f - lo) / (hi - lo) - 0.32) / 0.36) : 0; if (fq > 0.01) stamp(KIT.head[hi], nk, fq); } if (cry > 0) stamp(KIT.cry, nk, cry);
+  { const cy = yaw * (1 - 0.45 * cry), a = P(collarAt(cy, -1.15)), b = P(collarAt(cy, 1.15)), m = P(collarAt(cy, 0)); c.lineCap = 'round'; for (const [w, col, dy] of [[0.075, '#4a2a2c', 0.008], [0.058, '#a8683c', 0], [0.02, '#e8b878', -0.012]]) { c.strokeStyle = col; c.lineWidth = m[2] * w; c.beginPath(); c.moveTo(a[0], a[1] + dy * m[2]); c.quadraticCurveTo(m[0], m[1] + (0.09 + dy) * m[2], b[0], b[1] + dy * m[2]); c.stroke(); } }
   o.riders?.(c, U, P, yaw); c.restore();
 }
 // 首の わ（手綱の 先）: 体の 座標
