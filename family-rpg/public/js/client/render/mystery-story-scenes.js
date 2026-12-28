@@ -2,18 +2,19 @@
 import { M, LINE, TAU, alpha, mixC, rnd, K3, lin, mix, sm, cl, cos, sin, max, min, abs, PI, floor, stage, part, putPart, vig, tint, snowfall, bust, whole, arm, hand, hexLamp, lampGlow, redHat, swallow, text, penned, PEOPLE, HAT } from './mystery-story-kit.js';
 import { gus, gusBody, gusHead, SKG, KNIT } from './mystery-story-gus.js';
 import { logs, planks, win, rope, candle, flame, bowl, spoon, bread, chairBack, wingChair, wing, WOODW, LEATH } from './mystery-story-set.js';
+import { PICS2 } from './mystery-story-scenes2.js';
 import { mysSpec } from './mystery-props.js';
 const prop = (g, n, x, y, k, st = '', a = 0) => { const s = mysSpec(n); if (s) g.at(x, y, 0, k, () => s[3](g, st, a)); };
 // 夕食の 席の 場所（x は f.sp で 広がる）。グスタフの 右（画面の 左）に ヴィクトル。左（画面の 右）は 空いた いす・ロザリー・エルザ・ヨナス
 const SEAT = (f) => { const q = 1 + (f.sp - 1) * 0.55; return { q, vic: -36 * q, gus: -10.5 * q, gap: 10 * q, elsa: 32.6 * q, jon: 35.4 * q }; };
-const tag = (g, s, x, y) => { g.R(x - 9, y - 4, 18, 8, ['#2c3c78', '#1c2858', '#101838'], { rad: 2, lw: 1.4, line: '#ffe08a' }); text(g, s, x, y + 0.3, 4.6, '#ffffff'); };
-function hallBack(g, f, o = {}) {
+export const tag = (g, s, x, y) => { g.R(x - 9, y - 4, 18, 8, ['#2c3c78', '#1c2858', '#101838'], { rad: 2, lw: 1.4, line: '#ffe08a' }); text(g, s, x, y + 0.3, 4.6, '#ffffff'); };
+export function hallBack(g, f, o = {}) {
   logs(g, f.x0, f.y0, f.x1, 34, 9.4, { seed: 7 }); planks(g, f.x0, 34, f.x1, f.y1); const c = g.c, S = SEAT(f), wx = -20 * S.q; g.glow(0, -10, 80, '#ffc070', 0.34, 60);
   const gl = win(g, wx, -35, 24, 21, { lamp: !o.noLamp, lk: 0.36, lx: 0 }); rope(g, f.wide ? -58 * S.q * 0.72 : -45, f.y0, -30, 8); if (f.wide) { prop(g, 'fireplace', f.x0 + 34, 34, 1.5); prop(g, 'stones', f.x1 - 26, 34, 1.2); }
   // 戸（ヨナスの うしろ）
   const dx = S.jon + (f.wide ? 8 : 3); g.R(dx - 13, -52, 27, 90, M.dark, { rad: 1, lw: 1.2 }); g.R(dx - 10.6, -49, 22, 90, WOODW, { rad: 0.6, lw: 1 }); g.grain(dx - 10.6, -49, 22, 90, '#2c1608', 5, 3, true); for (const y of [-42, -18]) g.R(dx - 10.6, y, 22, 2.4, M.iron, { rad: 0.4, lw: 0.7 }); void c; return { S, gl, wx };
 }
-function table(g, f, S, y = 17) {
+export function table(g, f, S, y = 17) {
   const c = g.c, L = max(f.x0 - 4, -62 * S.q), R = min(f.x1 + 4, 62 * S.q); g.P([[L + 9, y - 3], [R - 9, y - 3], [R, y + 17], [L, y + 17]], ['#fffaf0', '#f0e2cc', '#d4bc9c'], { lw: 1.2 }); g.P([[L, y + 17], [R, y + 17], [R - 1, f.y1 + 4], [L + 1, f.y1 + 4]], ['#f4e6d0', '#d8c0a0', '#8c6c58'], { lw: 1 }); // 白い 布
   g.clip((q) => q.rect(L, y + 17, R - L, f.y1), () => { for (let x = L; x < R; x += 9) { c.fillStyle = lin(c, x, 0, x + 9, 0, [0, 'rgba(120,80,60,0.28)'], [0.5, 'rgba(255,255,255,0.2)'], [1, 'rgba(120,80,60,0.28)']); c.fillRect(x, y + 17, 9, f.y1); } c.fillStyle = '#a83840'; c.fillRect(L, y + 22, R - L, 2.6); for (let x = L; x < R; x += 5) g.P([[x, y + 28.4], [x + 2.5, y + 25.8], [x + 5, y + 28.4], [x + 2.5, y + 31]], '#a83840', { lw: 0 }); }); g.glow(0, y + 6, 46, '#ffe0a0', 0.4, 12);
 }
@@ -44,6 +45,7 @@ function dinner(f, o = {}) {
       const px = S.gus + 9.4; g.E(px, Y + 3.6, 7.4, 2.7, ['#ffffff', '#eceaf2', '#a8a2b8'], { lw: 0.9 }); g.E(px, Y + 3, 5.2, 1.7, ['#dcd8e6', '#f6f4fa', '#ffffff'], { lw: 0.5 }); for (const [a, b, r, m] of [[-2, 0.4, 2, K3('#b86c34')], [1.6, 0.8, 1.7, K3('#b86c34')], [0, -0.6, 1.8, K3('#c87c3c')], [3, -0.2, 0.9, K3('#6ca048')], [-3.8, 1.2, 0.8, K3('#e88034')]]) g.E(px + a, Y + 2 + b, r, r * 0.76, m, { lw: 0.6 }); // 自信作の 煮こみ
       arm(g, [[S.gap - 4, Y - 14], [S.gap - 5, Y - 3], [px + 9.4, Y + 1.4]], K3('#5c8c54'), PEOPLE.c1_1.skin, { w: 4.6, h: 0.5 });
       bread(g, -20 * S.q, Y + 12.4, 0.8); candle(g, S.gap + 7 * S.q, Y + 13, 0.86); if (f.wide) { candle(g, -52 * S.q, Y + 10, 0.86); bowl(g, 54 * S.q, Y + 9, bs, { empty: 1 }); }
+      if (o.shade) { const c = g.c, X = S.gus + 6; c.save(); c.globalCompositeOperation = 'saturation'; c.fillStyle = lin(c, X - 6, 0, X + 8, 0, [0, 'rgba(128,128,128,0)'], [1, 'rgba(128,128,128,0.85)']); c.fillRect(X - 6, f.y0, f.x1 - X + 8, f.h); c.globalCompositeOperation = 'multiply'; c.fillStyle = lin(c, X - 6, 0, X + 8, 0, [0, 'rgba(120,136,200,0)'], [1, 'rgba(120,136,200,0.75)']); c.fillRect(X - 6, f.y0, f.x1 - X + 8, f.h); c.restore(); }
       vig(g, f, 0.62, '30,10,16');
     },
     tick(g, s) {
@@ -55,9 +57,7 @@ function dinner(f, o = {}) {
     } };
 }
 export const dinnerDef = dinner;
-export const PICS = {
-  dinner: (f, o) => dinner(f, o),
-};
+export const PICS = { dinner: (f, o) => dinner(f, o), ...PICS2 };
 export const PIC_IDS = Object.keys(PICS);
 export function drawPic(ctx, id, w, h, ms = 0, o = {}) { const n = PICS[id] ? id : 'dinner', pad = o.pad ?? (h > 260 ? min(150, h * (h > w ? 0.27 : 0.385)) : 0); stage(ctx, `p:${n}${o.tags ? 't' : ''}`, w, h, (f) => PICS[n](f, o), ms, pad); }
 void TAU; void mixC; void rnd; void mix; void sm; void cl; void cos; void abs; void floor; void part; void putPart; void tint; void whole; void hand; void hexLamp; void redHat; void swallow; void penned; void HAT; void gusBody; void gusHead; void planks; void wingChair; void wing; void LEATH;
