@@ -15,6 +15,7 @@ import { KUMOI_VORTEX10C, KUMOI_BACK10C } from '../maps/c10c-rows.js';
 import { C17C, C17C_HOME, PART5_C17C_OPEN } from '../maps/c17c-flags.js';
 import { PART5_C17D_OPEN } from '../maps/c17d-flags.js';
 import { HILL17D } from '../maps/c17d-names.js';
+import { PART6_C18A_OPEN, C18A_MAP } from '../maps/c18a-flags.js';
 import { landName } from '../land-names.js';
 
 const KINDS = {
@@ -60,6 +61,7 @@ export const noNameText = (from, to, flags = null) => (inLand17(to) && noNameLan
 // 出入り口の ない 所へ 台本で 入る ダンジョンの「入口の すぐ 外」
 export const SCRIPT_ENTRY = {
   ...(PART5_C17D_OPEN ? { c17d_ship: { map: HILL17D.map, x: HILL17D.stand.x + 0.5, y: HILL17D.stand.y + 1.5, dir: 'down' } } : {}), // 丘に すわった 船（下りる 時と 同じ 所）
+  ...(PART6_C18A_OPEN ? { [C18A_MAP.drift]: { map: HILL17D.map, x: HILL17D.stand.x + 0.5, y: HILL17D.stand.y + 1.5, dir: 'down' } } : {}), // 嵐の 内側の 浜 → 丘（船の 山からは、まず 浜の 船の 口へ）
   temple_dome: { map: 'sand_sea', x: SANDSEA_POS.nest.x + 0.5, y: SANDSEA_POS.nest.y - 3.5, dir: 'up' }, // 砂クジラが はこぶ 所と 同じ
   c10b_blue1: { map: 'c9c_river', x: RIVER_POS.shore.x + 1.5, y: RIVER_POS.gate.y + 1.5, dir: 'right' }, // ピラミッドの 岸の いかだ乗り場
   c10c_isles1: { map: KUMOI_VORTEX10C.map, x: KUMOI_BACK10C.x + 0.5, y: KUMOI_BACK10C.y + 0.5, dir: 'down' }, // 光の うずの そば
@@ -79,6 +81,7 @@ const REGIONS = [
   ['星ふるえの森・大地の下', ['c9a_', 'c9b_', 'c9c_', 'c10g_']],
   ['星の海・月の都', ['c11']],
   ['まだ見ぬ大陸', ['c12', 'c13', 'c14']],
+  ['嵐の内', ['c18']],
   ['名もない大地', ['c15', 'c16', 'c17']], // 家族が 名前を つけた あとは、その 名前（regionName）
 ];
 export function regionName(mapId) {

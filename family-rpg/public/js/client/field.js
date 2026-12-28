@@ -15,6 +15,8 @@ import { paleGround2D, paleNpc, palePick } from './render/c17c-pale.js';
 import { drawC17 } from './render/c17c-air.js'; // 第159回 第3章 第3幕（番号の 大地・歌・光）
 import { number17, parcel17 } from '../shared/maps/c17c-names.js';
 import { drawB17 } from './render/c17b-air.js'; // 第159回 第3章 第2幕（ゆりかごの 灯り・庭の 空・白い 空）
+import { drawAir18 } from './render/c18-air.js'; // 第173回 第6部
+import { drawWall18, wallPad18 } from './render/c18-wall.js'; // 東の 海の 嵐の かべ
 import { drawAir17 } from './render/c17a-air.js'; // 第159回: 鉄の森の 光
 import { stepSnow16, snowOver2D } from './render/c16a-snow.js';
 import { stepC16d, drawSteps2D } from './render/c16d-steps.js'; // 第158回: 光る 森の 足あと
@@ -44,6 +46,7 @@ import { el, toast } from './ui/dom.js';
 import { syncTreasureGates } from './ui/treasure.js';
 import { skyNpcSprite } from './render/sky-art.js';
 import { wagonDraws } from './render/wagon.js';
+import { prop18 } from './render/c18-props.js';
 import { drawTreasureGlow } from './render/treasure-glow.js';
 import { drawStairShine, tmFlagCanvas } from './render/tiles-tmap.js'; // 第142回 T: 宝の地図の 階段
 import { Weather } from './render/weather.js';
@@ -109,6 +112,7 @@ import { dishSeat, dishSprite, dishSpriteOf } from './dish-field.js'; // 第147�
 // 第150回: 第5部の 相棒（恐竜の 子。client/c15-view.js）
 import { noteBuddy, buddyObjs2D, buddyObjs3D, buddyFacing } from './c15-view.js';
 import { drawNames17 } from './render/c17d-names.js';
+import { lookFit } from './render/look-fit.js'; // 第6部: 見せたい 物を 画面に 入れる カメラ
 import { deckLook17, lookEarth17 } from './render/c17d-deck.js'; // 第159回: 星の 甲板へ 入った 時
 import { updateFar, updateFace, stepTrail, trailSlow, trailGround2D, updateDrum, drift2D, far2D, HIDDEN15 } from './c15b-view.js'; // 第151回: 草の 道・太鼓の 方・流れる けしき
 import { seaShade2D, SHADE_SPRITE } from './render/c15ax-shade.js';
@@ -292,6 +296,7 @@ function fdDoorSprite(kind) {
 }
 export function npcSprite(kind, dir, frame) {
   if (kind === 'c14dx_shade') return longShade(); // 第148回: 朝の 足もと
+  if (kind.startsWith('c18x_') || kind.startsWith('c18on:')) return prop18(kind, frame, (k) => npcSprite(k, dir, frame)); // 第6部: 小さな 物・頭の 上に のせた 人
   if (kind.startsWith('shade17:')) return shade17(kind, (k) => npcSprite(k, 'down', 0));
   if (kind.startsWith('ice16:')) return ice16(kind, (k) => npcSprite(k, 'down', 0));
   if (kind.startsWith('breath:')) return breathWord(kind.slice(7)); // 第157回: 息の 文字
@@ -525,7 +530,7 @@ export class Field {
   }
 
   // カメラが 見る 所: だいほんの ['look', x, y] の 間は その 場所・遊びの 場面では 相手の ほうへ すこし
-  viewAt() { return lookEarth17(this) || qsLook(this) || deckLook17(this) || this.me; }
+  viewAt() { return lookFit(this, lookEarth17(this)) || qsLook(this) || deckLook17(this) || this.me; }
 
   targetCam() {
     const mw = this.map.w * TS, mh = this.map.h * TS;
@@ -533,7 +538,7 @@ export class Field {
     let cx = at.x * TS - this.vw / 2;
     let cy = (at.y - 0.5) * TS - this.vh / 2;
     // 第93回 A班: map.camPadR … 右の はしで カメラを その マス数 だけ 外へ 出せる（地下の川の 岸。主人公が 右の ボタンの 下に かくれない）
-    const padR = (this.map.camPadR || 0) * TS;
+    const padR = ((this.map.camPadR || 0) + wallPad18(this)) * TS;
     if (mw > this.vw) cx = Math.max(0, Math.min(mw - this.vw + padR, cx)); else cx = (mw - this.vw) / 2;
     if (mh > this.vh) cy = Math.max(0, Math.min(mh - this.vh, cy)); else cy = (mh - this.vh) / 2;
     return { x: cx, y: cy };
@@ -1580,6 +1585,8 @@ export class Field {
     drawC17(this, ctx, P); drawB17(this, ctx, P); // 第159回: ゆりかごの 灯り・船の 庭の 空・白い 空
     if (this.map.deck17) drawNames17(this, ctx, npcSprite); // 第159回: 星の 間の 名前
     if (this.map.air17) drawAir17(this, ctx, P, flat);
+    if (this.map.air18) drawAir18(this, ctx, P); // 第173回 第6部
+    if (this.map.wall18) drawWall18(this, ctx, P);
     if (this.map.half || this.map.steam) drawAir16(this, ctx, P, flat, na); // 第156回: 湯けむりの 谷の 湯気・半分だけの 雪
   }
 
@@ -2424,6 +2431,7 @@ export class Field {
     // 第90回 A班: bgmAt が 何も 返さない 時は いつもの 曲（ミドリナ地方の 星祭りの 村）
     const at = this.map.bgmAt?.(Math.floor(this.me.x), Math.floor(this.me.y), !!this.game.sky?.isNight(), (f) => this.hasFlag(f));
     if (at) return at;
+    if (at === '') return null; // 第6部: 曲を 止める 所（''。audio.play(null) は 止める）
     if (this.map.kind === 'dungeon') return this.map.bgm || 'cave';
     const name = this.areaName();
     for (const p of Object.values(PLACES)) if (p.name === name) return p.bgm;

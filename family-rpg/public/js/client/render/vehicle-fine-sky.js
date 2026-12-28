@@ -3,83 +3,27 @@
 import {
   VX, VY, cloth6, fineMat, tone, gem6, shape, at, curve, lock, eye, ink, tufted, fur, scales, wing, batWing, starPts, wave, mix, TAU,
 } from './vehicle-fine-kit.js';
+import { kit } from './paint-kit.js';
+import { flySide, flyFront, flyBack } from './fuura-art.js';
 import { bushy } from './vehicle-fine-beast.js';
 import { dragonSide, dragonFront } from './vehicle-fine-dragon.js';
 
 const gold = tone('gold');
 
-// ───────────── 風の大鳥フウラ ─────────────
-const fuura = (() => {
-  const W = fineMat({ r: ['#7a6e84', '#b4a8b4', '#dcd2cc', '#f5eee0', '#fffdf6', '#ffffff'], th: [-0.44, -0.14, 0.18, 0.54, 0.9], ln: '#5c5068' });
-  const teal = cloth6('#3fbfa4'), sky = cloth6('#7ad2f4'), vio = cloth6('#9a72de'), pink = cloth6('#f07ab4'), gd = cloth6('#ffcf48'), far = cloth6('#2c8a86'), beak = cloth6('#f2a03a');
-  const wg = { m: sky, m2: teal, m3: W, far, tip: pink, n: 9 }, tails = [pink, gd, sky, vio, teal], iris = ['#123c4c', '#1f8a9a', '#a8f6e4'];
-  // かざり羽（目だまの もよう）
-  const plume = (cv, p, a, L, m, S, k, r = 1.5) => {
-    const w = wave(S.t, k) * 0.12, b = a + w, q = [p[0] + Math.cos(b - 0.12) * L * 0.55, p[1] + Math.sin(b - 0.12) * L * 0.55 + wave(S.t, k - 0.2) * 1.2], e = [p[0] + Math.cos(b) * L, p[1] + Math.sin(b) * L + wave(S.t, k - 0.35) * 2.2];
-    const P = curve([p, q, e], 8), n = P.length - 1; cv.part({ ol: 'line', cast: false }); cv.stroke(P, P.map((_, i) => { const u = i / n; return u < 0.5 ? 0.5 + u * 0.5 : u < 0.86 ? mix(0.75, r * 1.75, (u - 0.5) / 0.36) : mix(r * 1.75, 0.3, (u - 0.86) / 0.14); }), m);
-    const id = cv.cur, c = P[Math.round(n * 0.85)]; cv.crease(P, 0.16, -0.35, { parts: [id] }); cv.part({ ol: 'soft', cast: false }); cv.ell(c[0], c[1], r * 0.95, r * 0.95, gd); cv.part({ ol: 'none', cast: false }); cv.ell(c[0], c[1], r * 0.48, r * 0.48, vio);
-  };
-  const crown = (cv, p, S, s, list) => { for (const [a, L, k, m] of list) { const b = a + wave(S.t, k) * 0.08; lock(cv, p, [p[0] + Math.cos(b - 0.2) * L * 0.6 * s, p[1] + Math.sin(b - 0.2) * L * 0.6 * s], [p[0] + Math.cos(b) * L * s, p[1] + Math.sin(b) * L * s], 1.2 * s, m, { tip: 0.6, ol: 'line', root: false }); const e = [p[0] + Math.cos(b) * L * s, p[1] + Math.sin(b) * L * s]; cv.part({ ol: 'line', cast: false }); cv.ell(e[0], e[1], 1.05 * s, 1.05 * s, m === gd ? pink : gd); } };
-  const flap = (S) => -0.12 + wave(S.t, 0) * 0.52;
-  return {
-    ms: 113, dim: [88 + VX * 2, 84 + VY + 8], size: [88, 84], crop: 28, seat: (v) => (v === 'side' ? [30, 20] : [28, 18]), still: true,
-    paint(cv, v, layer, S) {
-      const f = flap(S), b = -wave(S.t, 0.2) * 0.4; cv.home(0, b);
-      if (v === 'side') {
-        if (layer === 'back') {
-          wing(cv, [46, 44], -0.62 + f * 0.9, 34, 1, { ...wg, m: far, m2: far, m3: far, tip: vio, bias: -0.08 });
-          [[-0.34, 25, 0], [0.42, 24, 2], [-0.12, 27, 1], [0.24, 26, 3], [0.06, 29, 4]].forEach(([a, L, i]) => plume(cv, [59, 50], a, L * 0.86, tails[i], S, i * 0.12, 1.25));
-          return;
-        }
-        // あし
-        for (const [x, m] of [[52, far], [48, beak]]) { cv.part({ ol: 'line' }); cv.stroke([[x, 59], [x + 6, 62.6], [x + 11, 63]], [1, 0.75, 0.6], m); }
-        const id = cv.part({ ol: 'line' });
-        cv.poly(shape([[29, 46], [32, 54], [40, 60], [51, 61], [60, 57], [66, 50.6], [60, 46], [51, 43.4], [42, 42.6], [34, 40]], 5), W, { n: 'sphere', sph: [47, 50.6, 19, 11] });
-        fur(cv, id, [[38, 54, 0.5, 2], [43, 56, 0.4, 2], [48, 57, 0.3, 2], [36, 50, 0.6, 2], [54, 55, 0.2, 2]], 0.24);
-        const nd = wave(S.t, 0.15) * 0.8, T = at(19.4, 34 + nd, nd * 0.03), N = curve([[37, 50], [30, 48.6], [26, 43], T([3, 3])], 6), nid = cv.part({ ol: 'soft', root: true });
-        cv.stroke(N, N.map((_, i) => mix(7.4, 4.4, i / (N.length - 1))), W); void nid;
-        crown(cv, T([3.4, -6]), S, 1, [[-0.75, 9, 0, gd], [-0.2, 10, 0.3, pink], [-0.48, 12, 0.15, gd]]);
-        const h = cv.part({ ol: 'soft' }), c = T([0, 0]);
-        cv.poly(T.all(shape([[-7.4, -1], [-5, -6], [1, -7.8], [6.8, -5], [8, 1], [4.4, 6.4], [-2, 6.8], [-6.6, 3.6]], 4)), W, { n: 'sphere', sph: [c[0], c[1], 9, 8.4] });
-        // 目の うしろの 青い もよう
-        cv.part({ ol: 'none', clip: h, cast: false }); { const P = T.all(curve([[0, -4.4], [3.4, -3.4], [7.8, 0.4]], 5)); cv.stroke(P, P.map((_, i) => 1.4 - i * 0.1), teal); }
-        cv.part({ ol: 'line', cast: false }); cv.poly(T.all(shape([[-6, 2.4], [-11, 3.4], [-6, 4.8]], 3)), beak, { bias: -0.2 }); cv.part({ ol: 'line' }); cv.poly(T.all(shape([[-5.6, -1.4], [-10.4, 0], [-14.6, 3.6], [-9.6, 3.2], [-5.4, 2.8]], 3)), beak, { n: 'sphere' });
-        cv.glaze(...T([1.6, 3.2]), 2, 1.3, '#ff9ab8', 0.65);
-        { const p = T([-1.2, -0.8]); eye(cv, p[0], p[1], 4, 4.8, { side: 1, iris, lid: 0.12, tilt: 0.06, pr: 0.52, lash: true, shut: S.shut, smile: true, look: [-0.3, 0] }); }
-        { const p = T([-2.2, -5.6]); cv.part({ ol: 'soft', cast: false }); cv.ell(p[0], p[1], 0.95, 1.1, gem6('#38c8a8')); }
-        // むねの かざり
-        cv.part({ ol: 'line' }); cv.stroke(curve([[25, 46.4], [30, 47.8], [34, 42.6]], 4), 0.8, gold); cv.part({ ol: 'line' }); cv.poly(starPts(28.6, 49, 2), gold, { n: 'bevel', bw: 0.6 });
-        wing(cv, [44, 47], -0.42 + f, 35, 1, wg);
-        return;
-      }
-      const cx = 44, up = v === 'back';
-      if (layer === 'back') {
-        if (up) { const T = at(cx, 33); crown(cv, T([0, -5]), S, 0.9, [[-2.3, 8, 0, gd], [-0.84, 8, 0.3, gd], [-1.57, 9.6, 0.15, pink]]); cv.part({ ol: 'line' }); cv.ell(cx, 34, 7.6, 7, W); } else [[-2.35, 0], [-0.79, 1], [-2.02, 2], [-1.12, 3], [-1.57, 4]].forEach(([a, i]) => plume(cv, [cx, 40], a, 24, tails[i], S, i * 0.12, 1.2));
-        for (const d of [-1, 1]) wing(cv, [cx + d * 8, 45], -0.18 + f, 34, d, { ...wg, sweep: 1.3 });
-        cv.part({ ol: 'line' }); cv.poly(shape([[cx - 12, 48], [cx - 8.6, 42], [cx, 40], [cx + 8.6, 42], [cx + 12, 48], [cx + 8, 58], [cx, 61], [cx - 8, 58]], 4), W, { n: 'sphere' });
-        return;
-      }
-      if (up) {
-        const id = cv.part({ ol: 'soft', root: true }); cv.poly(shape([[cx - 11.6, 47], [cx, 45.4], [cx + 11.6, 47], [cx + 9, 56], [cx + 4, 61], [cx - 4, 61], [cx - 9, 56]], 4), W, { n: 'sphere' }); fur(cv, id, [[cx - 6, 50, 1.7, 2], [cx + 6, 50, 1.4, 2], [cx - 2, 53, 1.6, 2], [cx + 3, 54, 1.5, 2]], 0.24);
-        [[2.35, 0], [0.79, 4], [2, 1], [1.14, 3], [1.57, 2]].forEach(([a, i]) => plume(cv, [cx, 57], a, 21, tails[i], S, i * 0.12, 1.35));
-        return;
-      }
-      const id = cv.part({ ol: 'soft', root: true }); cv.poly(shape([[cx - 11.4, 47], [cx, 45], [cx + 11.4, 47], [cx + 8.4, 57], [cx, 61], [cx - 8.4, 57]], 4), W, { n: 'sphere' }); fur(cv, id, [[cx - 7, 49, 1.7, 2], [cx + 7, 49, 1.4, 2]], 0.24);
-      const T = at(cx, 61 + wave(S.t, 0.15) * 0.5, 0, 1.04), hf = [[0, -8.4], [5.4, -7.2], [8.8, -3], [9, 2], [5.6, 6.6], [0, 8]];
-      crown(cv, T([0, -6.4]), S, 0.92, [[-2.35, 8, 0, gd], [-0.79, 8, 0.3, gd], [-1.57, 9.4, 0.15, pink]]);
-      const h = cv.part({ ol: 'line' }), c = T([0, 0]); cv.poly(T.all(shape([...hf, ...hf.slice(1, -1).reverse().map(([x, y]) => [-x, y])], 4)), W, { n: 'sphere', sph: [c[0], c[1], 10, 9.4] });
-      for (const d of [-1, 1]) { cv.part({ ol: 'none', clip: h, cast: false }); const P = T.all(curve([[d * 3, -5.6], [d * 6.4, -4], [d * 9.4, 0.6]], 5)); cv.stroke(P, P.map((_, i) => 1.4 - i * 0.1), teal); cv.glaze(...T([d * 6.4, 3.4]), 1.9, 1.3, '#ff9ab8', 0.65); const p = T([d * 4.6, -0.6]); eye(cv, p[0], p[1], 4.3, 5.2, { side: d, iris, lid: 0.12, tilt: 0.06, pr: 0.52, lash: true, shut: S.shut, smile: true, look: [-d * 0.16, 0.05] }); }
-      { const p = T([0, -5.4]); cv.part({ ol: 'line', cast: false }); cv.ell(p[0], p[1], 1.15, 1.4, gem6('#38c8a8')); }
-      cv.part({ ol: 'line' }); cv.poly(T.all(shape([[-2.6, 1.8], [0, 0.4], [2.6, 1.8], [1.9, 5], [0, 8.6], [-1.9, 5]], 4)), beak, { n: 'sphere' }); cv.crease(T.all([[0, 1.4], [0, 7]]), 0.3, 0.3);
-    },
-    fx(g, v, S, l) {
-      if (l !== 'over') return;
-      // 風の すじ と 光の つぶ
-      for (let i = 0; i < 4; i++) { const p = (S.t + i * 0.27) % 1, a = 0.75 * Math.sin(p * Math.PI); if (v === 'side') { const y = [66, 70, 30, 62][i], x = [28, 44, 62, 60][i] + p * 12; g.line([[x, y], [x + 7, y - 0.6], [x + 12, y - 0.2]], '#d8fff4', a, 1); } else { const x = [10, 78, 24, 64][i], y = [62, 60, 70, 72][i] - p * 6 * (v === 'back' ? -1 : 1); g.line([[x, y], [x + 0.4, y + 5]], '#d8fff4', a, 1); } }
-      for (let i = 0; i < 6; i++) { const p = (S.t + i * 0.23) % 1; g.star(10 + ((i * 0.618) % 1) * 70 + p * 4, 60 + (i * 5) % 14 + p * 2, 1.2 * Math.sin(p * Math.PI) + 0.1, ['#ffe99a', '#a8f6e4', '#ffc4e0'][i % 3]); }
-    },
-  };
-})();
+// ───────────── 風の大鳥フウラ ─────────────（体の 部品は fuura-art.js。地上の すがたと おなじ 鳥）
+const FS = 0.86; // sky.js の big 1.15 と あわせて、地上の 人・フウラと おなじ 大きさに なる
+const fuura = {
+  ms: 160, dim: [136 + VX * 2, 104 + VY + 8], size: [136, 104], crop: 28, seat: (v) => (v === 'side' ? [44, 23] : [52, 23]), still: true,
+  paint(cv, v, layer, S) {
+    cv.home(0, 0); const a = S.t * TAU, q = { k: -Math.cos(a) * 0.96, w: a, shut: S.shut ? 1 : 0, L: 72 };
+    if (v === 'side') flySide(kit(cv, at(64, 92, 0, FS)), q, layer); else (v === 'back' ? flyBack : flyFront)(kit(cv, at(68, 96, 0, FS)), q, layer);
+  },
+  fx(g, v, S, l) {
+    if (l !== 'over') return;
+    // 風の すじ
+    for (let i = 0; i < 5; i++) { const p = (S.t + i * 0.27) % 1, a = 0.6 * Math.sin(p * Math.PI); if (v === 'side') { const y = [86, 94, 36, 78, 100][i], x = [30, 58, 88, 84, 16][i] + p * 18; g.line([[x, y], [x + 11, y - 0.8], [x + 20, y - 0.2]], '#d8f4fc', a, 1); } else { const x = [12, 122, 30, 104, 68][i], y = [78, 74, 84, 82, 86][i] - p * 9 * (v === 'back' ? -1 : 1); g.line([[x, y], [x + 0.4, y + 8]], '#d8f4fc', a, 1); } }
+  },
+};
 
 // ───────────── 星の竜アステル ─────────────
 function asterArt(o = {}) {

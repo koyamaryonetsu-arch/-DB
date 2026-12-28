@@ -10,7 +10,7 @@ import { addItem } from '../public/js/shared/stats.js';
 import { STORY_STEPS } from '../public/js/shared/data/story.js';
 
 // 入り方: 地上（field/town）から 出入り口で。台本で 入る 所は 手で
-const EXTRA = [['sand_sea', 'temple_dome'], ['c9c_river', 'c10b_blue1'], ['kumoi', 'c10c_isles1'], ['c9c_p1', 'c9c_p2'], ['north', 'fq_mine_room'], ['c11b_front', 'c11b_back'],
+const EXTRA = [['sand_sea', 'temple_dome'], ['c9c_river', 'c10b_blue1'], ['kumoi', 'c10c_isles1'], ['c9c_p1', 'c9c_p2'], ['north', 'fq_mine_room'], ['c11b_front', 'c11b_back'], ['c16a_valley', 'c18a_drift'],
   ...Object.values(MAPS).filter((m) => m.timePair && MAPS[m.timePair]).map((m) => [m.id, m.timePair, 1]), ...Object.values(MAPS).filter((m) => m.c11b?.other).map((m) => [m.id, m.c11b.other, 1])];
 const spot = (m) => { for (let y = m.h - 2; y > 0; y--) for (let x = 1; x < m.w - 1; x++) if (canStand(m, x + 0.5, y + 0.5, () => true) && !m.warpAt?.has(y * m.w + x)) return { x: x + 0.5, y: y + 0.5 }; return { x: 2.5, y: 2.5 }; };
 // id → { from: 前の 地図, door: 前の 地図の 出入り口, to: 着く 所 }（地上は null）

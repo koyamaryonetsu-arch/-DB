@@ -11,6 +11,7 @@ import { partyOf } from './party.js';
 import { hurtChar, hurtWalkers, tellHurt, walkersOf } from './party-hurt.js';
 import { POISON_RATE, POISON_STEPS, clearTrapPoison, setTrapPoison, stepTrapPoison, trapPoisonLeft } from '../trap-poison.js';
 import { sceneLive } from './qv-scenes.js';
+import { stepGust } from './wind18.js';
 
 // リーダーに「ついていく」で 歩いて いる（リーダーが 同じ 地図に いる 時だけ）
 function following(world, s) {
@@ -26,6 +27,7 @@ export function stepTrap(world, s) {
   if (s.trapMap !== s.map || s.busy || s.away) { s.trapMap = s.map; s.trapSafe = now + TRAP_BACK; }
   const tx = Math.floor(s.x), ty = Math.floor(s.y), spot = `${s.map}:${tx},${ty}`;
   if (s.trapSpot !== spot) s.trapSpot = null;
+  if (map?.wind18?.length && now >= (s.trapSafe || 0) && !(s.busy || s.away || s.flying || !(s.char?.hp > 0) || following(world, s) || sceneLive(world, s))) return stepGust(world, s, map); // 第6部の 突風
   if (!map || !trapGate(map, tx, ty) || s.trapSpot || now < (s.trapSafe || 0)) return false;
   if (s.busy || s.away || s.flying || !(s.char?.hp > 0) || following(world, s) || sceneLive(world, s)) return false;
   const ms = firePhaseMs(fracFor(world, s));

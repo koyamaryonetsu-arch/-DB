@@ -17,6 +17,7 @@ const state14d = (c) => (c.small14d ? 'small' : c.calm14d ? 'calm' : c.grow14d ?
 const state15a = (c) => (c.c15aKind === 'twin' ? (c.dizzy15 ? 'dizzy' : c.up15 ? 'up' : '') : c.naked15 ? 'naked' : c.tight15 ? 'tight' : c.shell15 === 'mirror' ? 'mirror' : '');
 // カゾエール: count 数えて いる・dizzy 目が 回る・calm おちついた
 // ツマミーア: hold つまんで いる・drop 荷物が 頭に 落ちた・calm つめを 開いた
+const state18 = (c) => (c.down18 ? 'down' : c.c18Kind === 'ikari' ? { down: 'drop', lift: 'lift' }[c.mode18] || '' : c.rest18 ? 'spit' : c.eat18?.length ? 'hold' : c.air18 ? 'inhale' : '');
 const state17 = (c) => (c.c17Kind === 'zero' ? (c.down17 ? 'calm' : c.rest17 && !c.hush17 ? 'oh' : '') : c.c17Kind === 'claw' ? (c.down17 ? 'calm' : c.rest17 ? 'drop' : c.held17 ? 'hold' : '') : c.c17Kind === 'counter' ? (c.down17 ? 'calm' : c.rest17 ? 'dizzy' : c.count17 ? 'count' : '') : c.c17Kind === 'cleaner' ? (c.down17 ? 'clean' : c.rest17 ? 'shine' : c.foam17 ? 'foam' : '') : '');
 // いまの ようすの 絵の 名前と 大きさ。ふだんの 絵なら null。has … その 名前の 絵が あるか（ふつうは こまかい 絵。formOf は これまでの 絵）
 export function monState(c, has = fineOf) {
@@ -56,6 +57,9 @@ export function monState(c, has = fineOf) {
   // 第3章: ピカピカン「c17a_pikapikan~foam」・「~shine」・「~clean」／カゾエール「c17b_kazoeru~count」・「~dizzy」・「~calm」／ツマミーア「c17c_tsumamia~hold」・「~drop」・「~calm」／ゼロバン「c17d_zeroban~oh」・「~calm」（battle-c17.js の c17Pub）
   const s17 = c.c17Kind ? state17(c) : '';
   if (s17) { const sp = `${c.species}~${s17}`; if (has(sp)) return { sp, k: 1 }; }
+  // 第6部: 錨鳴らし「c18a_ikari~drop」（下ろして いる）・「~lift」（引き上げ）・「~down」（ひざをつく）／船呑み「c18a_funanomi~inhale」・「~hold」（だれかを 口に 入れて いる）・「~spit」（せきこむ）・「~down」（battle-c18a.js の pub）
+  const s18 = c.c18Kind ? state18(c) : '';
+  if (s18) { const sp = `${c.species}~${s18}`; if (has(sp)) return { sp, k: 1 }; }
   if (c.fdDizzy && c.alive && has(`${c.species}~dizzy`)) return { sp: `${c.species}~dizzy`, k: 1 }; // 家族ダンジョンの 主
   if (c.giga && has(c.species)) return { sp: c.species, k: GIGA_K };
   return null;

@@ -125,6 +125,9 @@ const FORMS = [
   ...[['c17a_pikapikan', 'cleaner', { foam17: 2 }, 'foam'], ['c17a_pikapikan', 'cleaner', { rest17: 2 }, 'shine'], ['c17a_pikapikan', 'cleaner', { down17: 1 }, 'clean'], ['c17b_kazoeru', 'counter', { count17: 9 }, 'count'], ['c17b_kazoeru', 'counter', { rest17: 2 }, 'dizzy'], ['c17b_kazoeru', 'counter', { down17: 1 }, 'calm'],
     ['c17c_tsumamia', 'claw', { held17: ['a0'] }, 'hold'], ['c17c_tsumamia', 'claw', { rest17: 2 }, 'drop'], ['c17c_tsumamia', 'claw', { down17: 1 }, 'calm'], ['c17d_zeroban', 'zero', { rest17: 1 }, 'oh'], ['c17d_zeroban', 'zero', { down17: 1 }, 'calm']].map(([sp, k, o, s]) => [sp, { c17Kind: k, ...o }, `${sp}~${s}`]),
   ...[[{ quake16c: 1 }, 'quake'], [{ rest16c: 1 }, 'calm']].map(([o, s]) => ['c16c_mofu', { c16cKind: 'mofu', ...o }, `c16c_mofu~${s}`]),
+  // 第6部 第1章 第1幕（錨鳴らし・船呑み）
+  ...[[{ mode18: 'down' }, 'drop'], [{ mode18: 'lift', open18: 1 }, 'lift'], [{ down18: 1 }, 'down']].map(([o, s]) => ['c18a_ikari', { c18Kind: 'ikari', ...o }, `c18a_ikari~${s}`]),
+  ...[[{ air18: 1 }, 'inhale'], [{ eat18: ['a0'] }, 'hold'], [{ rest18: 1 }, 'spit'], [{ down18: 1 }, 'down']].map(([o, s]) => ['c18a_funanomi', { c18Kind: 'nomi', ...o }, `c18a_funanomi~${s}`]),
 ];
 const PLAIN = { c15c_cage: { c15cKind15: 'cage' } }; // ふだんの しるし（おりは いつも 大きい）
 const SCENE = ['c17a_pikapikan~sleep', 'c15d_king~egg', 'c15c_barrel~back']; // 場面の 絵（戦いの 姿では ない）

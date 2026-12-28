@@ -158,7 +158,8 @@ test('第77回: 古い チャンネル（w だけ）を 役わりで 新しい �
     // 第5部 第3章の c17c（色の ない 大地）と c17_end（おわり）だけは、七つの 音を ならべる 曲（SEVEN5 の 順）。ふしは 川の 笛（role: 'lead' と 書いて ある）
     assert.equal(c.parts[c.leadIdx], c.parts.find((p) => !p.drums && (!['c17c', 'c17_end'].includes(id) || p.inst === 'wood_flute')), `${id}: 最初の メロディが リード`);
     for (const p of c.parts) if (!p.drums) assert.ok(INSTRUMENTS[p.inst], `${id}: ${p.inst}`);
-    assert.ok(c.bar === 16 || c.bar === 12, id);
+    // 第6部 第1章 第1幕の c18_wreck（傾いた階段）だけは、わざと 4分の5拍子（5拍 × 4 = 20）。どの 区切りも 20ずつで 割り切れる（書きまちがいでは ない）
+    if (id === 'c18_wreck') { assert.equal(c.bar, 20, id); for (const [nm, s] of Object.entries(c.segs)) assert.equal(s.steps % 20, 0, `${id} ${nm}`); } else assert.ok(c.bar === 16 || c.bar === 12, id);
     assert.ok(c.tonic >= 0 && c.tonic < 12, id);
   }
   // 6/8 の 曲は 1小節 12

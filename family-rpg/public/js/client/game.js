@@ -3,10 +3,12 @@ import { withCap } from '../shared/level-cap.js';
 import { SideGame } from './famact.js';
 import { RaceGame } from './race.js';
 import { TennisGame } from './tennis.js';
+import { FuuraFly } from './fuura-fly.js';
 import { useLand } from '../shared/land-names.js'; // 第150回: 家族が つけた 名前
 import { closeNameLand } from './ui/name-land.js';
 import { onTogether, closeTogether } from './ui/together.js'; // 第159回
 import { clearTitle17 } from './ui/title17.js';
+import { clear18 } from './ui/pic18.js'; // 第6部: 画面 いっぱいの 絵
 import { setDishes } from './dish-field.js';
 import { updateTreasureAsk } from './ui/treasure.js';
 import { stuckNow, turnLost, recallTurns } from './battle-ready.js';
@@ -79,6 +81,7 @@ export class Game {
     this.side = new SideGame(this);
     this.race = new RaceGame(this);
     this.tennis = new TennisGame(this);
+    this.fly = new FuuraFly(this); // フウラと飛ぶ（第6部）
     this.fdKit = new FdKitWindow(this);
     this.myst = new MysteryView(this); // 謎解きの扉（client/mystery.js）
     this.hud = new Hud(this);
@@ -269,6 +272,8 @@ export class Game {
     if (!inField && this.tennis.el) this.tennis.close();
     if (inField && this.race.frame(dt)) return; // 3つ目: レース（client/race.js）
     if (inField && this.tennis.frame(dt)) return; // 4つ目: テニス（client/tennis.js）
+    if (!inField && this.fly.el) this.fly.close();
+    if (inField && this.fly.frame(dt)) return; // フウラと飛ぶ（client/fuura-fly.js）
     this.myst.frame();
     if (inField) {
       const canMove = !this.busy && !this.menuOpen && !this.input.busy;
@@ -514,6 +519,7 @@ export class Game {
       case 'together': // 第159回: 家族の だれかが 答えた（ui/together.js）
         onTogether(this, m);
         break;
+      case 'choiceClose': this.script.closeChoice(m.runId, m.n); break; // 選ぶ 時間が すぎた
       case 'landClose': // 名前を つける 人の 通信が 切れた（待って いる 窓を とじる）
         closeNameLand();
         break;
@@ -577,6 +583,7 @@ export class Game {
       case 'tn':
         this.tennis.onMsg(m);
         break;
+      case 'ff': this.fly.onMsg(m); break;
       case 'setPos':
         this.applyPos(m.map, m.x, m.y, m.dir, m.seq, m.fly);
         if (this.hud?.obj) this.hud.obj.hidden = isFdMap(m.map); // 家族ダンジョン
@@ -1057,6 +1064,7 @@ export class Game {
     if (this.field) this.field.stageView = null;
     if (this.ackRun) (this.ackRun.fights ||= []).push(m.snap?.id); // もう 見た 戦い（1つの 返事の あとに 戦いが 2つ 続く ことも ある）
     this.script.skipForBattle();
+    clear18(); // 進めて いる 人・もう 読み終えた 人も（絵が 戦いの 上に かぶさらない）
     this.closeFieldUI();
     if (this.battle) {
       this.battle.destroy();

@@ -24,6 +24,7 @@ import {
 } from '../public/js/shared/stats.js';
 import { addMonsterCompanion, growCompanion } from '../public/js/shared/world/party.js';
 import { upgradeSave } from '../public/js/shared/world/save.js';
+import { PART6_C18A_OPEN } from '../public/js/shared/maps/c18a-flags.js'; // 第173回
 import { wildRecruits, rankPoints, BANDS } from '../tools/gen-monster-ranks.mjs';
 import { Bot } from './helpers.js';
 const PART5_C2_OPEN = PART5_C16A_OPEN || PART5_C16B_OPEN || PART5_C16C_OPEN;
@@ -111,7 +112,7 @@ test('ランクの 散らばり: どの 章にも F〜C が いて、B〜S は �
     (by[band] = by[band] || []).push(rankIdx(sp, MONSTERS));
   }
   // 第141回: 第4部 第3章の 幕が 閉じて いる 間は、その 魔物は 一覧に 出ない（maps/c14a-flags.js の hideC14a）
-  const open = BANDS.filter((b) => (PART4_C14A_OPEN || b !== '第4部 第3章') && (PART5_C15A_OPEN || b !== '第5部 第1章') && (PART5_C2_OPEN || b !== '第5部 第2章') && (PART5_C17A_OPEN || PART5_C17B_OPEN || b !== '第5部 第3章'));
+  const open = BANDS.filter((b) => (PART4_C14A_OPEN || b !== '第4部 第3章') && (PART5_C15A_OPEN || b !== '第5部 第1章') && (PART5_C2_OPEN || b !== '第5部 第2章') && (PART5_C17A_OPEN || PART5_C17B_OPEN || b !== '第5部 第3章') && (PART6_C18A_OPEN || b !== '第6部 第1章'));
   assert.deepEqual(Object.keys(by).sort(), open.slice().sort());
   for (const b of open) {
     const list = by[b];

@@ -55,6 +55,7 @@ import './mystery-case.js';
 import './mystery-story.js'; // 名探偵の ★1（物語）
 import { onRace, tickRace } from './race.js'; // その 3つ目（レース）
 import { onTennis, tickTennis } from './tennis.js'; // その 4つ目（テニス）
+import { onFuuraFly, tickFuuraFly } from './fuura-fly.js'; // フウラと飛ぶ（第6部）
 import './qv-scenes-c15b.js'; // 第151回: 首長の 群れ・背中の 上の 1日
 import { tickC15b } from './c15b-steps.js'; // 第151回: かき分けた 草の 道
 import { tickC16 } from './c16-steps.js'; // 第158回: 湯だまりの 中に 立って いる 人を 岸へ
@@ -475,6 +476,7 @@ export class GameWorld {
       case 'rc': return onRace(this, s, msg);
       case 'my': return onMy(this, s, msg);
       case 'tn': return onTennis(this, s, msg);
+      case 'ff': return onFuuraFly(this, s, msg);
       case 'fdKit': return onFdKit(this, s, msg);
       case 'fdSeen': return rewardsSeen(this, s, msg);
       case 'touch': return this.onTouch(s, msg);
@@ -537,6 +539,7 @@ export class GameWorld {
     if (s.conn) s.conn.fdMy = msg.my === 1; // 謎解きの扉を 知って いる 画面
     if (s.conn) s.conn.fdStory = msg.mys === 1; // 名探偵の ★1（物語。client/mystery-story-ui.js）を 知って いる 画面
     if (s.conn) s.conn.fdTennis = msg.tennis === 2; // その 4つ目（テニス）も（2 … 作り直した 後の 計算。1 の 画面は 読みこみ直す まで 入れない）
+    if (s.conn) s.conn.fly = Number(msg.fly) || 0; // 「フウラと飛ぶ」を 知って いる 画面
     if (s.conn) s.conn.fdz = Number(msg.fdz) || 0; // 家族ダンジョンの ごほうびの 窓（client/fd-prize.js）
     if (s.conn) s.conn.fdKit = msg.kit === 1; // 出発の 前の「職業と装備」の 窓（client/fd-kit.js）
     if (s.conn) s.conn.calm = msg.calm === 1; // 窓が 開いて いない 時を 教えて くれる 画面（client/calm.js）
@@ -1596,6 +1599,7 @@ export class GameWorld {
     tickFa(this, dt);
     tickRace(this, dt);
     tickTennis(this, dt);
+    tickFuuraFly(this, dt);
     sceneTick(this, byMap, dt);
     pruneTreasureStates(this, byMap);
     pruneSecretStates(this, byMap);

@@ -5,7 +5,7 @@
 import { el, toast, ListMenu } from './ui/dom.js';
 import { dayFrac, isNightFrac, darkness } from '../shared/world/clock.js';
 import { SKY_MAPS, FLUTE_ID, SKY_FLAG, RIDE_ASK_MS, edgeAt, regionsFrom, skyBox, clampSkyBox, mountKind, mountOfKind, mountsAt, callBlock, VEIL, veilShown } from '../shared/data/sky.js';
-import { birdCanvas, birdRideCanvas, BIRD_W, BIRD_H, RIDE_TOP } from './render/sky-art.js';
+import { birdCanvas, birdRideCanvas } from './render/sky-art.js';
 import { dragonCanvas, dragonRideCanvas } from './render/dragon-art.js';
 import { starDragonCanvas, starDragonRideCanvas } from './render/ch5-dragon.js';
 import { equipKey } from './render/chars.js';
@@ -14,7 +14,6 @@ import { shownEquip } from '../shared/look-equip.js';
 export const FLY_SPEED = 1.9; // 歩く はやさの この ばい
 const CRUISE = 1.45; // とんでいる たかさ（マス）
 const HIGH = 7; // 空の たかい ところ（よぶ・かえる えんしゅつ）
-const BIG = 1.3; // 大鳥は 大きく かく
 const ACTOR_LIFT = 1.1; // イベントの 大鳥の たかさ
 const TS = 16;
 const SWAP_MS = 1100, SWAP_AT = 450; // 空の 上の 乗り換え（自動の 時だけ）: ぜんぶの 長さ・うつる 時（ミリびょう）
@@ -25,7 +24,7 @@ const ease = (t) => 1 - (1 - t) * (1 - t);
 // fine … こまかい え（render/vehicle-fine-sky.js。res 8 の 画面）、only … のりもの だけの え、ride … 人を のせた え、flap … はばたきの はやさ（ミリびょう）
 // big … 大きさ、shadow … 2D の かげの はば、anchor・anchorOnly・shadowScale … 2.5D の たてた え
 const MOUNTS = {
-  bird: { fine: 'sky_bird', only: birdCanvas, ride: birdRideCanvas, flap: 170, big: BIG, shadow: 13, anchor: 14, anchorOnly: 16, shadowScale: 2.4 },
+  bird: { fine: 'sky_bird', only: birdCanvas, ride: birdRideCanvas, flap: 480, big: 1.15, shadow: 19, anchor: 17, anchorOnly: 19, shadowScale: 3.4 },
   dragon: { fine: 'sky_dragon', only: dragonCanvas, ride: dragonRideCanvas, flap: 240, big: 1.15, shadow: 17, anchor: 17, anchorOnly: 19, shadowScale: 3 },
   // 第5章: 星の羽を えた 竜（c5_wings。render/ch5-dragon.js）
   star_dragon: { fine: 'star_dragon', only: starDragonCanvas, ride: starDragonRideCanvas, flap: 240, big: 1.15, shadow: 17, anchor: 17, anchorOnly: 19, shadowScale: 3 },
@@ -571,4 +570,3 @@ export class SkyClient {
   }
 }
 
-export { BIRD_W, BIRD_H, RIDE_TOP };

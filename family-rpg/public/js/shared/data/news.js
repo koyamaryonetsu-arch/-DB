@@ -9,8 +9,22 @@
 import { FAMILY_DUNGEON_OPEN, fdOf, starsOf } from './family-dungeon.js';
 import { PART5_C16A_OPEN } from '../maps/c16a-flags.js';
 import { PART5_C17A_OPEN } from '../maps/c17a-flags.js';
+import { PART6_C18A_OPEN } from '../maps/c18a-flags.js';
 
 export const NEWS = [
+  ...(PART6_C18A_OPEN ? [{
+      id: 'r187-c18',
+      date: '2026-12-29',
+      title: '第6部が始まる',
+      text: 'まだだれも行った事の無い、新しい土地への旅が始まります。第5部の第3章を終えた人は、目標を見て進んでください。\n大鳥フウラが大活躍します。新しい魔物、お店の品、着られる見た目の品も増えました。',
+  }] : []),
+  // 大鳥フウラの 新しい 姿（client/render/fuura-art.js）
+  {
+    id: 'fuura-look',
+    date: '2026-12-29',
+    title: '大鳥フウラの新しい姿',
+    text: '大鳥フウラの姿を、羽の1枚1枚まで描き直しました。地面に立っている時も、空を飛んでいる時も、レースの時も、新しい姿です。',
+  },
   // 謎解きの 扉の 画面の 直し（client/mystery.js）
   ...(FAMILY_DUNGEON_OPEN && fdOf('escape').ready ? [{
       id: 'fd-mystery2', date: '2026-12-28', title: '謎解きの扉を遊びやすく',

@@ -30,6 +30,7 @@ import { eggCanvas } from './eggs.js';
 import { ensureVariantId } from '../../shared/data/variants.js';
 // 第94回 A班: 見はらし台で 画面を 広く 引く（client/c10a-view.js）
 import { setWide10a } from '../c10a-view.js';
+import { pic18, voice18, closePic18, clear18 } from './pic18.js'; // 第6部: 画面 いっぱいの 絵・遠くの 声
 
 const TYPE_MS = 28;
 // おぼえて ある 絵（1まいを 使いまわす canvas）を、画面に 置く ための 写し
@@ -109,7 +110,7 @@ export class ScriptPlayer {
         this.now = null;
         this.skipNow = null;
         this.closeDialog();
-        if (this.game.scriptEnded) { closeNameLand(); closeTogether(); clearTitle17(); }
+        if (this.game.scriptEnded) { closeNameLand(); closeTogether(); clearTitle17(); closePic18(); }
         if (this.game.scriptEnded) this.game.endScript();
       }
     }
@@ -127,7 +128,7 @@ export class ScriptPlayer {
     if (!mark) try { mark = JSON.parse(sessionStorage.getItem(MARK) || 'null'); } catch { mark = null; }
     const i = resumeAt(mark, msg, this.game.me?.id), last = {};
     for (const st of msg.steps.slice(0, i)) {
-      if (['fade', 'bgm', 'showMon', 'showEgg'].includes(st[0])) { last[st[0]] = st; continue; } // さいごの 1つだけ
+      if (['fade', 'bgm', 'showMon', 'showEgg', 'pic18'].includes(st[0])) { last[st[0]] = st; continue; } // さいごの 1つだけ
       try { this.fastStep(st, msg); } catch (e) { reportError(this.game, e, `script:${st?.[0]}`); }
     }
     for (const st of Object.values(last)) if (st[0] !== 'fade' || st[1] === 'out') this.step(st, msg);
@@ -148,7 +149,7 @@ export class ScriptPlayer {
     this.sayClose?.();
     this.rolling = false;
     document.querySelectorAll('#fx .roll, #fx .chapter, #fx .crest-fx').forEach((x) => x.remove());
-    clearTimeShift(); closeTogether(); clearTitle17(); // 第159回
+    clearTimeShift(); closeTogether(); clearTitle17(); clear18(); // 第159回
     document.getElementById('curtain')?.classList.remove('on', 'flash');
     this.closeDialog();
     this.skipNow?.();
@@ -164,12 +165,15 @@ export class ScriptPlayer {
     this.skipNow?.();
   }
 
+  // 選ぶ 時間が すぎた（サーバーは もう 先へ。world/scripts.js の autoPick）
+  closeChoice(runId, n) { if (this.now?.runId === runId && this.now.n === n) this.choiceClose?.(0); }
+
   // 飛ばす 時の 1つ: 見せる だけの 物（文・待つ・音・光・題）は 出さない。あとに のこる 物は すぐに おわりの 形に
   fastStep(st, msg) {
     const g = this.game;
     const [op, ...a] = st;
     switch (op) {
-      case 'actor': case 'face': case 'remove': case 'hideNpc': case 'guestHide': case 'followSeats': case 'hideMe': case 'stage': case 'night': case 'weather': case 'objective': case 'teleport': case 'clock':
+      case 'actor': case 'face': case 'remove': case 'hideNpc': case 'guestHide': case 'followSeats': case 'hideMe': case 'stage': case 'night': case 'weather': case 'objective': case 'teleport': case 'clock': // 'pic18' は 出さない（見せる だけの 物。飛ばす 時は 戦い・飛ぶ 画面・場面の 終わりが 先に 来て いる。出すと 戦いの 上に かぶさる）
         this.step(st, msg);
         return;
       case 'move':
@@ -181,7 +185,7 @@ export class ScriptPlayer {
         g.field.finishMoves();
         return;
       case 'look':
-        g.field.lookAt = a.length >= 2 ? { x: a[0], y: a[1] } : null;
+        g.field.lookAt = a.length >= 2 ? { x: a[0], y: a[1], fit: a[2] || null } : null;
         return;
       case 'c10Wide':
         setWide10a(g.field, !!a[0]);
@@ -209,6 +213,7 @@ export class ScriptPlayer {
     closeNameLand();
     closeTogether();
     clearTitle17();
+    closePic18();
     this.closeDialog();
   }
 
@@ -242,6 +247,10 @@ export class ScriptPlayer {
       case 'together':
         this.closeDialog();
         return togetherUI(g, a[0] || {}, msg);
+      case 'pic18': // 第6部: ['pic18', 絵, { … }]・['pic18'] で しまう。待たない（間は 台本の wait）
+        return pic18(g, a[0], a[1] || {});
+      case 'voice18':
+        return voice18(g, this.fill(a[0], msg), a[1]);
       case 'skyName':
         this.closeDialog();
         return skyName(g, a[0], a[1]);
@@ -369,7 +378,7 @@ export class ScriptPlayer {
         setWide10a(g.field, !!a[0]);
         return wait(a[0] ? 400 : 100);
       case 'look':
-        g.field.lookAt = a.length >= 2 ? { x: a[0], y: a[1] } : null;
+        g.field.lookAt = a.length >= 2 ? { x: a[0], y: a[1], fit: a[2] || null } : null;
         return wait(a.length >= 2 ? 650 : 250);
       default:
         return null;
@@ -581,11 +590,13 @@ export class ScriptPlayer {
       if (hasInfo) document.body.classList.add('big-choice');
       menu.focus();
       const finish = (v) => {
+        if (this.choiceClose === finish) this.choiceClose = null;
         menu.blur();
         box.remove();
         if (hasInfo) document.body.classList.remove('big-choice');
         resolve(v);
       };
+      this.choiceClose = finish;
     });
   }
 

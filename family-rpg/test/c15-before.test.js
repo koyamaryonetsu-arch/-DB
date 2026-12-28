@@ -12,6 +12,7 @@ import { SHOPS } from '../public/js/shared/data/shops.js';
 import { C15A, C15A_MAP } from '../public/js/shared/maps/c15a-flags.js';
 import { PART5_C16A_OPEN } from '../public/js/shared/maps/c16a-flags.js';
 import { PART5_C17A_OPEN } from '../public/js/shared/maps/c17a-flags.js';
+import { PART6_C18A_OPEN } from '../public/js/shared/maps/c18a-flags.js';
 import { screenOld, knownChapter, chapterOfId, CHAPTER_START, SCREEN_OLD_TEXT } from '../public/js/shared/screen-maps.js';
 import { runScript, runSteps, ScriptRun } from '../public/js/shared/world/scripts.js';
 import { player15 } from './c15a-play.js';
@@ -20,7 +21,7 @@ import { step, joinParty } from './qb-helpers.js';
 
 const isNew = (sp) => (MONSTERS[sp].region || 0) >= 8;
 const before = { items: [], keyItems: [], flags: {} }, after = { items: [], keyItems: [], flags: { [C15A.start]: true } };
-const LATER = [16, 17].filter((n) => knownChapter(MAPS) >= n); // 第1章より 先の 開いて いる 章
+const LATER = [16, 17, 18].filter((n) => knownChapter(MAPS) >= n); // 第1章より 先の 開いて いる 章
 
 test('配合: 第5部の 前は 第5部の 子が 出ない・ほかの 子と ならびは 1つも かわらない。始まった 人は 全部', () => {
   const old = Object.keys(MONSTER_FRIENDS).filter((sp) => MONSTERS[sp] && !isNew(sp)), lv = (species) => ({ species, level: 60, plus: 10 });
@@ -73,7 +74,7 @@ test('手に入る 所: 第5部の 前は 店・場所の 名前が「まだ見�
 const asOld = (l, maps) => { l.bot.s.conn.web = true; if (maps) l.bot.s.conn.maps = maps; };
 
 test('画面の 版: 章の 番号は 地図の id から・番号の ない 画面は 第5部だけ 入れない', () => {
-  assert.equal(knownChapter(MAPS), PART5_C17A_OPEN ? 17 : PART5_C16A_OPEN ? 16 : 15); // 開いて いる いちばん 新しい 章
+  assert.equal(knownChapter(MAPS), PART6_C18A_OPEN ? 18 : PART5_C17A_OPEN ? 17 : PART5_C16A_OPEN ? 16 : 15); // 開いて いる いちばん 新しい 章
   const s = (maps, web = true) => ({ conn: { web, maps } });
   assert.ok(screenOld(s(0), C15A_MAP.beach) && screenOld(s(undefined), 'c15a_land_event'));
   for (const id of ['overworld', 'c14d_square', 'village', undefined]) assert.ok(!screenOld(s(0), id));

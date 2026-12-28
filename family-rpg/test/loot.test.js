@@ -29,6 +29,7 @@ import { MONSTERS_C16D } from '../public/js/shared/data/monsters-c16d.js';
 import { MONSTERS_C17A } from '../public/js/shared/data/monsters-c17a.js';
 import { MONSTERS_C17B } from '../public/js/shared/data/monsters-c17b.js';
 import { MONSTERS_C17C } from '../public/js/shared/data/monsters-c17c.js';
+import { MONSTERS_C18A } from '../public/js/shared/data/monsters-c18a.js';
 import { MONSTERS_C17D } from '../public/js/shared/data/monsters-c17d.js';
 import { SHOPS, STAR_TRADES, shopItems } from '../public/js/shared/data/shops.js';
 import { monsterDrops, rollDrops, stealPick, DROP_N, RARE_DROP_DIV } from '../public/js/shared/data/loot.js';
@@ -90,7 +91,7 @@ test('お店: 売るのは その章の ランク。★や ボスの 品は 売�
   assert.ok(ranks(SHOPS.armor.items).every((r) => r <= 2));
   assert.ok(ranks(all('weapon')).some((r) => r === 3), '森の主の 後で ランク3');
   // 第120回 A班: 第4部が 始まると（c12a_start）カモメ港の 武具屋に 店の ランク 17 の 潮風の 品（c12as_）も ならぶ
-  assert.ok(ranks(all('port_arms').filter((id) => !id.startsWith('c12as_'))).every((r) => r === 4), 'カモメ港は ランク4');
+  assert.ok(ranks(all('port_arms').filter((id) => !/^c1[28]as_/.test(id))).every((r) => r === 4), 'カモメ港は ランク4');
   for (const id of Object.keys(SHOPS)) for (const it of all(id)) assert.ok(!ITEMS[it].star && !ITEMS[it].unique, `${id}: ${it}`);
   for (const t of STAR_TRADES) assert.ok(ITEMS[t.item], t.item);
 });
@@ -108,7 +109,7 @@ test('落とす物: 普通の 魔物は「よく」と「レア」、ボスは �
       continue;
     }
     // 第4部 第1章 第1幕 B班: 第4部の ボスは 装備を 落とさない（第117回の きまり。ごほうびは お金・素材・小さな メダル）
-    if (m.boss && (MONSTERS_C12A[sp] || MONSTERS_C12B[sp] || MONSTERS_C12C[sp] || MONSTERS_C12D[sp] || MONSTERS_C13A[sp] || MONSTERS_C13B[sp] || MONSTERS_C13C[sp] || MONSTERS_C13D[sp] || MONSTERS_C14A[sp] || MONSTERS_C14B[sp] || MONSTERS_C14C[sp] || MONSTERS_C14D[sp] || MONSTERS_C15A[sp] || MONSTERS_C15B[sp] || MONSTERS_C15C[sp] || MONSTERS_C15D[sp] || MONSTERS_C16A[sp] || MONSTERS_C16B[sp] || MONSTERS_C16C[sp] || MONSTERS_C16D[sp] || MONSTERS_C17A[sp] || MONSTERS_C17B[sp] || MONSTERS_C17C[sp] || MONSTERS_C17D[sp])) {
+    if (m.boss && (MONSTERS_C12A[sp] || MONSTERS_C12B[sp] || MONSTERS_C12C[sp] || MONSTERS_C12D[sp] || MONSTERS_C13A[sp] || MONSTERS_C13B[sp] || MONSTERS_C13C[sp] || MONSTERS_C13D[sp] || MONSTERS_C14A[sp] || MONSTERS_C14B[sp] || MONSTERS_C14C[sp] || MONSTERS_C14D[sp] || MONSTERS_C15A[sp] || MONSTERS_C15B[sp] || MONSTERS_C15C[sp] || MONSTERS_C15D[sp] || MONSTERS_C16A[sp] || MONSTERS_C16B[sp] || MONSTERS_C16C[sp] || MONSTERS_C16D[sp] || MONSTERS_C17A[sp] || MONSTERS_C17B[sp] || MONSTERS_C17C[sp] || MONSTERS_C17D[sp] || MONSTERS_C18A[sp])) {
       assert.ok(list.every((d) => !SLOTS.includes(ITEMS[d.item].type)), `${sp}: 装備は 落とさない`);
       assert.ok(list.filter((d) => d.kind === 'bonus').every((d) => ITEMS[d.item].type === 'mat'), `${sp}: 素材`);
       continue;

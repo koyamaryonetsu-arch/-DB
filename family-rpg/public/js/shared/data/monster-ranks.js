@@ -412,4 +412,11 @@ export const MONSTER_RANKS = {
   c17b_petal: 'D', // 出0＋仲3
   c17c_parcel: 'F', // 出0＋仲1
   c17d_fuda: 'D', // 出0＋仲3
+  // 第6部 第1章（F2 E1 D2 C1 B0 A0 S0）
+  c18a_tako: 'E', // 出1＋仲1
+  c18a_fumi: 'D', // 出0＋仲3
+  c18a_ho: 'F', // 出0＋仲1
+  c18a_keel: 'F', // 出0＋仲1
+  c18a_zou: 'D', // 出0＋仲3
+  c18a_sencho: 'C', // 出1＋仲3
 };
