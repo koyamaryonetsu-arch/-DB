@@ -308,6 +308,13 @@ export const TRACK_NAMES = {
   c18_boss: '一歩ずつ、近く',
   battle6: '戦い・その6',
   c18_birds: '息をひそめて',
+  // 第6部 第1章 第2幕（audio-c18b.js）
+  c18b_rope: '揺れる板の上',
+  c18b_kuga: '一つずつ、丁寧に',
+  c18b_call: '下りて来る音',
+  c18b_bottle: '月明かりの坂道',
+  c18b_boss: '耳を近づける影',
+  c18b_shelf: '小さな切れ端',
 };
 
 // 曲の 名前（heard … 聞いた 曲の { id: 場所の 名前 }）

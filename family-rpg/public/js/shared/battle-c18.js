@@ -1,6 +1,6 @@
 // 第6部 第1章「帰らずの嵐」の ボスの 土台（battle-c9a.js・battle-c9b.js から 短い よびだしで よぶ。ほかの たたかいは かわらない）
 // ※ ネタバレ注意。docs/plan-part6.md・docs/part6-c18a.md。1つの ボスに しかけは 1つ（中みは それぞれの ファイル）
-//   'ikari' 錨鳴らし・'nomi' 船呑み（battle-c18a.js）
+//   'ikari' 錨鳴らし・'nomi' 船呑み（battle-c18a.js）・'tsuna' 綱切り・'koe' 声集め（battle-c18b.js）
 // ここに ある 物（どの ボスも 同じ）:
 //   ・数は monsters-c18a.js の c18。人数で 合わせる きまり（few・bare・solo・monK）は 前の 部と 同じ
 //   ・たおさない: HP が 1 に なると 勝ち（KIT.down の 文。口の 中の 人などは KIT.clear で もどす）
@@ -12,9 +12,11 @@ import { peopleOf10 } from './battle-c10a.js';
 import { pickPeople } from './battle-c9a.js';
 import { fighters, hide } from './battle-c17-kit.js';
 import { IKARI_KIT, NOMI_KIT } from './battle-c18a.js';
+import { TSUNA_KIT, KOE_KIT } from './battle-c18b.js';
 
-const KITS = { ikari: IKARI_KIT, nomi: NOMI_KIT };
-const FX = Object.assign({}, ...Object.values(KITS).map((k) => k.fx));
+// 使う 時に 引く（ボスの ファイルと 読み合って いる ので、読む 順で 止まらない ように）
+const KITS = { get ikari() { return IKARI_KIT; }, get nomi() { return NOMI_KIT; }, get tsuna() { return TSUNA_KIT; }, get koe() { return KOE_KIT; } };
+let fx = null; const fxOf = () => (fx ||= Object.assign({}, ...Object.values(KITS).map((k) => k.fx)));
 export const c18State = (b) => b?.c18 || null;
 export const body18 = (b) => (b?.c18 ? b.get(b.c18.body) : null);
 export const live18 = (b) => !!b?.c18 && !b.c18.won && !!body18(b)?.alive;
@@ -58,7 +60,7 @@ export function c18TurnStart(b, c, ev, stuck) {
 
 // ───────────── 技の こうか（battle-c9b.js の c9bEffect から）─────────────
 export function c18Effect(b, c, a, eff, ev) {
-  const f = FX[eff.type];
+  const f = fxOf()[eff.type];
   if (!f) return false;
   f(b, c, ev, b.c18, conf(b), a);
   return true;
@@ -110,8 +112,10 @@ export function c18Plan(b, c, decide) {
   if (c.side !== 'ally' || b.c9Inner || c.status?.rift || c.status?.prison || st.won) return null;
   return kitOf(b).plan(b, c, st, conf(b), decide);
 }
-// しくみの 用（シミュレーターの「知って いる 人」。合体技より 先）: この 人が いま えらぶ 命令。ない 時 null
-export const needs18 = (b, c) => (live18(b) ? kitOf(b).needs(b, c, b.c18, conf(b)) : null);
+// しくみの 用（シミュレーターの「知って いる 人」。合体技より 先）: この 人が いま えらぶ 命令（技の id か、命令そのもの）。ない 時 null
+export const needs18 = (b, c, decide = null) => (live18(b) ? kitOf(b).needs(b, c, b.c18, conf(b), decide) : null);
+// いまは 選べない しかけの 命令（battle.js の validate から）: わけの 文。選べる 時 null
+export const c18Block = (b, id) => (live18(b) ? kitOf(b).block?.(b, b.c18, id) || null : null);
 
 // ───────────── がめんへ（battle-c9b.js の c9bPub から。敵）─────────────
 export function c18Pub(c, b = c?._b18) {

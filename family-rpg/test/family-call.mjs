@@ -6,11 +6,13 @@ import { SCRIPTS, STORY_SCRIPTS } from '../public/js/shared/data/story.js';
 
 export function table() {
   const trig = new Map(), bad = []; for (const m of Object.values(MAPS)) for (const t of m.triggers || []) if (CALLS16[t.script]) { if (!trig.has(t.script)) trig.set(t.script, []); trig.get(t.script).push([m, t]); }
+  // 話して 始まる 場面（線は ない。c18b-story.mjs が 通す）
+  const talked = new Set(['c18b_start_event', 'c18b_call_event', 'c18b_kite_event']);
   for (const [id, o] of Object.entries(CALLS16)) {
     if (!SCRIPTS[id] || !STORY_SCRIPTS.has(id)) bad.push(`${id} 台本`);
-    const l = trig.get(id) || []; if (!l.length && !Object.values(MAPS).some((m) => (m.actions || []).some((a) => a.script === id))) bad.push(`${id} 線が ない`);
+    const l = trig.get(id) || []; if (!l.length && !Object.values(MAPS).some((m) => (m.actions || []).some((a) => a.script === id)) && !talked.has(id)) bad.push(`${id} 線が ない`);
     for (const [m, t] of l) {
-      const at = typeof o.at === 'function' ? o.at({ x: t.x + 1, y: t.y }, { flag: () => false }) : o.at; if (!at || (id === 'c17d_deck_event' && t.h > 40) || (t.w === m.w && t.h === m.h)) continue; // 地図 ぜんぶの 線は、つづきの 場面（どこに いても 始まる）
+      const at = typeof o.at === 'function' ? o.at({ map: m.id, x: t.x + 1, y: t.y }, { flag: () => false }) : o.at; if (!at || (id === 'c17d_deck_event' && t.h > 40) || (t.w === m.w && t.h === m.h)) continue; // 地図 ぜんぶの 線は、つづきの 場面（どこに いても 始まる）
       const open = (x, y) => !isBlocked(m, x, y, () => true), inT = (x, y) => x >= t.x && x < t.x + t.w && y >= t.y && y < t.y + t.h;
       for (const q of [at, ...(o.to ? [o.to] : [])]) { if (!open(q[0], q[1])) bad.push(`${id} ${m.id} ${q} 歩けない`); if (inT(q[0], q[1])) bad.push(`${id} ${q} 線の 中`); }
       // 待つ 所から 歩いて、また 線を ふめる

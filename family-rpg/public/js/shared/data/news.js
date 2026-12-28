@@ -10,8 +10,14 @@ import { FAMILY_DUNGEON_OPEN, fdOf, starsOf } from './family-dungeon.js';
 import { PART5_C16A_OPEN } from '../maps/c16a-flags.js';
 import { PART5_C17A_OPEN } from '../maps/c17a-flags.js';
 import { PART6_C18A_OPEN } from '../maps/c18a-flags.js';
+import { PART6_C18B_OPEN } from '../maps/c18b-flags.js';
 
 export const NEWS = [
+  // 第6部 第1章 第2幕
+  ...(PART6_C18B_OPEN ? [{
+      id: 'r189-c18b', date: '2026-12-29', title: '第6部 第2幕が始まる',
+      text: '新しい土地の奥へ進めます。第1幕を終えた人は、目標を見て進んでください。\n綱でつながった船団と、びんの山を冒険します。新しい魔物とボス、町の人の用事、着られる見た目の品も増えました。',
+    }] : []),
   // 名探偵 ★1 の 作り直し（shared/data/mystery-story1.js）
   ...(FAMILY_DUNGEON_OPEN && fdOf('escape').ready ? [{
       id: 'r188-story1', date: '2026-12-29', title: '名探偵★1が新しい物語に',

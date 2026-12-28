@@ -155,13 +155,14 @@ export function retrySpot(id, mapId, hasFlag = () => false) {
     }
     bossSide = hi >= lo ? -1 : 1;
   }
-  const side = -bossSide;
+  // 第6部 第1章 第2幕の 船団: かごが もとに もどって いて 板が 外れて いる 時は、同じ 船の 上の 反対がわから（ほかの 階は 今までどおり 手前だけ）
+  const sides = map.scales18 ? [-bossSide, bossSide] : [-bossSide];
   const span = flat ? [tr.x, tr.w] : [tr.y, tr.h];
   const mid = span[0] + Math.floor((span[1] - 1) / 2);
   const offs = [0];
   for (let k = 1; k <= span[1]; k++) offs.push(k, -k);
   // 2〜8マス はなれた 所から さがす。ない 時は となりの 列（時計塔 5階のように マスの すぐ 下が かべの 階）
-  for (const d of [2, 3, 4, 5, 6, 7, 8, 1]) {
+  for (const side of sides) for (const d of [2, 3, 4, 5, 6, 7, 8, 1]) {
     const line = side > 0 ? (flat ? tr.y + tr.h - 1 : tr.x + tr.w - 1) + d : (flat ? tr.y : tr.x) - d;
     for (const o of offs) {
       const along = mid + o;

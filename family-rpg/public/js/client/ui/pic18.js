@@ -1,6 +1,6 @@
 // 第6部（第173回 物語の 係）: 画面 いっぱいの 絵と、遠くの 声 ※ ネタバレ注意
 //   ['pic18', 絵, { … }] … すぐ 次へ 進む（見せる 間は 台本の ['wait', ms, true]）。同じ 絵を 続けて 出すと、数の 物（かべの はし・竜の 所 など）が ゆっくり うつる。['pic18'] で しまう
-//   ['voice18', 文] … うすい 小さな 字が 浮かんで 消える（待たない）。{ note: true } … 歩きながら 読む 場所の 字（音は なし。1つだけ）
+//   ['voice18', 文] … うすい 小さな 字が 浮かんで 消える（待たない）。{ name } … 上に 小さく 名前・{ delay } … その ms あとに。{ note: true } … 歩きながら 読む 場所の 字（音は なし。1つだけ）
 //   絵が かけない 端末でも 話は 止まらない（暗い 幕だけ）。文の 窓は この 絵の 上に 出る（#fx は #ui の 下）
 import { el } from './dom.js';
 import { makeCanvas } from '../render/pixel.js';
@@ -17,7 +17,8 @@ export function closePic18(fade = false) {
   c.box.classList.add('bye'); setTimeout(() => { cancelAnimationFrame(c.raf); c.box.remove(); }, FADE);
 }
 // 戦いが 始まった: 絵も（しまって いる とちゅうの 物も）声も、すぐ 消す（game.js の onBattleStart・script.js の skipForBattle）
-export function clear18() { closePic18(); document.querySelectorAll('#fx .pic18, #fx .voice18').forEach((q) => q.remove()); }
+const later = new Set(); // あとで 浮かぶ 声（{ delay }）
+export function clear18() { closePic18(); later.forEach(clearTimeout); later.clear(); document.querySelectorAll('#fx .pic18, #fx .voice18').forEach((q) => q.remove()); }
 export const pic18On = () => cur?.kind || null;
 
 function size(c) { const k = Math.min(devicePixelRatio || 1, 1.5), W = Math.max(2, Math.round(innerWidth * k)), H = Math.max(2, Math.round(innerHeight * k)); c.cv.width = W; c.cv.height = H; c.W = innerWidth; c.H = innerHeight; try { c.draw = c.pics?.[c.kind]?.(W, H, c.to, c.env) || null; } catch (e) { console.warn('pic18', e); c.draw = null; } }
@@ -43,8 +44,9 @@ export function pic18(g, kind, o = {}) {
 //   読む 間（長い 文ほど 長く）は 濃いまま。後ろに うすい 影を しいて、明るい 砂・たき火・夜の どこでも 読める
 const LIVE = 2900, LONG = 3900, NOTE = 5200;
 export function voice18(g, text, o = {}) {
-  g.script?.closeDialog?.(); const note = !!o?.note, fx = document.getElementById('fx'), ms = note ? NOTE : text.length > 8 ? LONG : LIVE;
+  if (o?.delay) { const t = setTimeout(() => { later.delete(t); if (!g.busy && !g.battle) voice18(g, text, { ...o, delay: 0, late: true }); }, o.delay); later.add(t); return null; } // 夜の 声: 台本を 止めずに、画面の 側で 間を 空ける（場面・会話・戦いが 始まって いたら、のこりは 出さない）
+  if (!o?.late) g.script?.closeDialog?.(); const note = !!o?.note, fx = document.getElementById('fx'), ms = note ? NOTE : text.length > 8 ? LONG : LIVE;
   if (note) document.querySelectorAll('.voice18.note').forEach((q) => q.remove());
-  const used = new Set([...document.querySelectorAll('.voice18:not(.note)')].map((q) => q.dataset.slot)), slot = ['0', '1', '2'].find((k) => !used.has(k)) || '1', v = el('div', { class: note ? 'voice18 note' : 'voice18', text });
+  const used = new Set([...document.querySelectorAll('.voice18:not(.note)')].map((q) => q.dataset.slot)), slot = ['0', '1', '2'].find((k) => !used.has(k)) || '1', v = el('div', { class: note ? `voice18 note${o.note === 'low' ? ' low' : ''}` : 'voice18' }, !note && o?.name ? el('span', { class: 'v18-who', text: o.name }) : null, text);
   if (!note) v.dataset.slot = slot; v.style.animationDuration = `${ms}ms`; fx.append(v); if (!note) g.audio?.sfx?.('c18_voice'); setTimeout(() => v.remove(), ms - 40); return null;
 }

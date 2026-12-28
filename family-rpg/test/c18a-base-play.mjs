@@ -5,6 +5,7 @@ import { fixedWorld } from './c9a-play.js';
 import { quiet } from './qb-helpers.js';
 import { MAPS, isBlocked } from '../public/js/shared/maps/index.js';
 import { C18A, C18A_LINE, C18A_MAP_IDS, C18A_NEED, PART6_C18A_OPEN } from '../public/js/shared/maps/c18a-flags.js';
+import { PART6_C18B_OPEN } from '../public/js/shared/maps/c18b-flags.js';
 import { C18A_OBJ } from '../public/js/shared/data/c18a-objective.js';
 import { C15A } from '../public/js/shared/maps/c15a-flags.js';
 import { C16A } from '../public/js/shared/maps/c16a-flags.js';
@@ -29,7 +30,7 @@ const world = fixedWorld(18001), P = await player15(world, 'ソラ', 'c15_act2',
 for (const f of ['c15_act3', 'c15_clear', ...[C15A, C16A, C16B, C16C, C16D, C17A, C17B, C17C, C17D].flatMap((o) => Object.values(o)).filter((f) => typeof f === 'string'), C18A_NEED]) c.flags[f] = true;
 c.objective = C17D_OBJ.walk; repairObjective(c); assert.equal(c.objective, C18A_OBJ.go, '前の 版の 目標の 人も、つづきの 目標に');
 assert.equal(storyPlace(c).part, 5);
-const want = C18A_LINE.map((f) => C18A_OBJ[Object.keys(C18A).find((k) => C18A[k] === f)]); C18A_LINE.forEach((f, i) => { c.flags[f] = true; assert.equal(objectiveFromFlags(c), want[i], f); const p = storyPlace(c); assert.equal(p.label, '第6部 第1章 第1幕'); assert.equal(!!p.title, f === C18A.act1, '章の 名前は 題の 札の あと'); });
+const want = C18A_LINE.map((f) => C18A_OBJ[Object.keys(C18A).find((k) => C18A[k] === f)]); C18A_LINE.forEach((f, i) => { c.flags[f] = true; assert.equal(objectiveFromFlags(c), PART6_C18B_OPEN ? want[i].replace(/（続きは.*）$/, '') : want[i], f); const p = storyPlace(c); assert.equal(p.label, '第6部 第1章 第1幕'); assert.equal(!!p.title, f === C18A.act1, '章の 名前は 題の 札の あと'); });
 assert.equal(chapterLabel(18), '第1章'); assert.equal(chapterLabel(15), '第1章');
 // 飛ぶ 場面の 入口: 終わると つづきへ（いまは すぐ）
 let after = 0; SCRIPTS.c18a_test = () => [['say', null, 'ア'], ['fuuraFly', { id: 'c18a' }], ['call', () => { after++; }], ['say', null, 'イ']]; runScript(world, s, 'c18a_test'); await quiet(world, [P.bot]); assert.equal(after, 1); assert.ok(!s.busy);

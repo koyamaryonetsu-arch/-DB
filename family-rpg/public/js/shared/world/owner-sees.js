@@ -96,7 +96,7 @@ function laterCheck(world, s) {
   const c = s.char, p = partyOf(world, s);
   if ((p && p.leader !== s.id) || c.soloPos) return; // 今は ほかの 人の 物語の 中
   for (const id of LIST) {
-    if (!c.flags[lateFlag(id)]) continue;
+    if (!c.flags[lateFlag(id)] || screenOld(s, id)) continue; // 画面が 古い 間は、印だけ のこして おく
     if (s.laterNo?.[id]) { if (s.laterNo[id] === s.map) continue; delete s.laterNo[id]; }
     if (placeOf(id).has(s.map) && laterRun(world, s, id)) return;
   }

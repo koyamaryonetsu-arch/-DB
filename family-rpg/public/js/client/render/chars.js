@@ -5,6 +5,7 @@
 import { Painter, shade, mix, scale2x, outline2, rimShade } from './pixel.js';
 import { ITEMS, baseItemId, lookBaseId, wornId } from '../../shared/data/items.js';
 import { STARTER_EQUIP } from '../../shared/stats.js';
+import { accKey } from '../../shared/look-equip.js';
 import { paintMiraPrison, paintWaterStar } from './temple-chars.js';
 import { LAB_NPC_LOOKS } from './lab-art.js';
 import { paintCh5Special } from './ch5-art.js';
@@ -448,15 +449,15 @@ Object.assign(NPC_LOOKS, CH6_NPC_LOOKS);
 export function parseEquip(eq, job) {
   if (eq === undefined || eq === null) return { ...(STARTER_EQUIP[job] || {}) };
   if (typeof eq === 'string') {
-    const [weapon, armor, shield, head] = eq.split(',');
-    return { weapon: weapon || null, armor: armor || null, shield: shield || null, head: head || null };
+    const [weapon, armor, shield, head, acc] = eq.split(',');
+    return { weapon: weapon || null, armor: armor || null, shield: shield || null, head: head || null, ...(acc ? { acc } : {}) };
   }
   return eq;
 }
 
 export function equipKey(eq, job) {
   const e = parseEquip(eq, job);
-  return [e.weapon, e.armor, e.shield, e.head].map((id) => wornId(id) || '').join(','); // 第145回: 写しの 品は もとの 品の id で
+  return [e.weapon, e.armor, e.shield, e.head].map((id) => wornId(id) || '').join(',') + accKey(e.acc); // 第145回: 写しの 品は もとの 品の id で
 }
 
 // みため・しょくぎょう・そうび → パーツの せってい

@@ -1,0 +1,11 @@
+// 第6部 第1章 第1幕と 第2幕の 旗を、この node の 中だけ true に して 読む（c18a-open-hook.mjs と 同じ しくみ。第2幕だけ 開く 事は ない）
+// つかいかた: node --import ./test/c18b-open-hook.mjs …（C18B_SHUT=1 … 第2幕だけ 閉じた 形。c18b-hidden.test.js）
+import { register } from 'node:module';
+register('data:text/javascript,' + encodeURIComponent(`export async function load(url, ctx, next) {
+  const r = await next(url, ctx), m = /\\/maps\\/c18([ab])-flags\\.js/.exec(url);
+  if (!m) return r;
+  const { readFile } = await import('node:fs/promises');
+  const name = 'PART6_C18' + m[1].toUpperCase() + '_OPEN', s = await readFile(new URL(url), 'utf8'), re = new RegExp('export const ' + name + ' = (true|false);');
+  if (!re.test(s)) throw new Error('旗の 形が かわった');
+  return { ...r, format: 'module', source: s.replace(re, 'export const ' + name + ' = ' + (m[1] === 'b' ? SECOND : true) + ';'), shortCircuit: true };
+}`.replace('SECOND', String(process.env.C18B_SHUT !== '1'))));

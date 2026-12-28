@@ -70,9 +70,9 @@ const ANIM = { jtuft0: [2, 1100], glampon0: [2, 760], gdrumon0: [2, 420], hearta
 const SIZE = { vbloom0: 0.8, vbloom1: 0.8, vbloom2: 0.8, vbloom3: 0.8, vbloom4: 0.8, vbush0: 0.9, vbush1: 0.9, vbush2: 0.9, palm: 0.72, tree: 0.86, umbrella: 0.92, bigshell: 0.94 };
 const LOW = new Set(['nest', 'birdnest']); // 人が 上に のる
 // 第157回: かべの すぐ 前に 立つ 高い 物。2.5D では 上へ いくほど 手前に よせる（かべの 上の 面に 切られない ように）。OPEN … 人が 中に 立つ 口は、人の うしろに かく
-export const WALLY = /^(wclock|wspout|wpatch|wtables|wrope|jdoor|jmoon|jbump|igate|ilines|iback|gdoor|froot|iroot|idoor|iword|ifossil)/, OPEN = /^((froot|iroot)on|igateon|gdooron|jdooron)/;
+export const WALLY = /^(wclock|wspout|wpatch|wtables|wrope|jdoor|jmoon|jbump|igate|ilines|iback|gdoor|froot|iroot|idoor|iword|ifossil|kumb|klids|kclocks|kmedi|kstove)/, OPEN = /^((froot|iroot)on|igateon|gdooron|jdooron)/;
 // 第173回: かべに ぴったり 付いた 大きな 絵。地面と かべの すぐ 後・人の 前に かく（かべの 面に 切られず、人は いつも 手前）
-export const ONWALL = /^(whangt|wdeckw|wbunkw|wstairw|wports|wcap[lr])$/;
+export const ONWALL = /^(whangt|wdeckw|wbunkw|wstairw|wports|wcap[lr]|kdoor7|kback|kwin|kpict|pposter|pkite|gswin)$/;
 const FLIPS = /^(whats|wdune|wroof|wflot|wumb|wlets|wboat|wboxes|irock|gshroom|gcaps|gfern|gbell|gstone|fgem|frock|fpillar|ftree|ispike|idrift|ipillar|vtree[02]|vpine|vbush[02]|vrock[02]|vbloom|ystal|redgem|icegem|yshard|jtree|broad|orchid|bones|dtree|redbush|drock|tusk|glowshroom|tall|thick|reed|fern|rock|tree|umbrella|bone|coral)/;
 let set = null, last = null; const sets = new Map();
 const FIRST = /^(jtuft|glampon|gdrumon|heart|flampon|ftableice|frooton|ilampon|iovenon|itableem|irooton|fire|pearl|fall|pot|lamp|blamp|ylamp)/, half = () => (globalThis.navigator?.deviceMemory || 8) <= 2; // コマの ある 絵は さいしょに（おなじ 段に ならべる）
@@ -240,11 +240,11 @@ function swayDraw(ctx, src, X, Y, top, lean) {
 const yuNow = (f) => f.yu16 || 'cold'; // 湯かげん（第156回。client/qv-scene-view.js が 入れる）
 const laidOn = (f, p) => (!p.yu || yuNow(f) === p.yu) && (!p.flag || !!f.hasFlag(p.flag)) && !(p.not && f.hasFlag(p.not));
 // 印で 出たり 消えたり する 地面の 絵・景色の いまの ならび（2.5D が 作りなおす 合図。湯けむりの 谷の 地図だけ）
-export const landSig = (f) => { const m = f.map; return m.land16 ? [...(m.prints || []), ...(m.scenery || [])].map((p) => +laidOn(f, p)).join('') : ''; };
+export const landSig = (f) => { const m = f.map; return m.land16 || m.flip18 ? [...(m.prints || []), ...(m.scenery || [])].map((p) => +laidOn(f, p)).join('') : ''; };
 export function scenePrints2D(f, ctx, camX, camY, vw, vh) {
   for (const p of f.map.prints || []) {
     if (!laidOn(f, p)) continue;
-    const cs = printCanvas(p), c = cs[Math.floor(f.time / 520) % cs.length], w = c.width / (c.pr || PR) * TS, h = c.height / (c.pr || PR) * TS, x = p.x * TS + 8 - w / 2 - camX, y = p.y * TS + 8 - h / 2 - camY;
+    const cs = printCanvas(p), c = cs[Math.floor(f.time / 520) % cs.length]; c.live?.(f); const w = c.width / (c.pr || PR) * TS, h = c.height / (c.pr || PR) * TS, x = p.x * TS + 8 - w / 2 - camX, y = p.y * TS + 8 - h / 2 - camY;
     if (x > vw || y > vh || x + w < 0 || y + h < 0) continue;
     ctx.imageSmoothingEnabled = true; ctx.drawImage(c, x, y, w, h); ctx.imageSmoothingEnabled = false;
   }
@@ -371,7 +371,7 @@ export function printCanvas(p) {
   if (p.art === 'kingnest' || p.art === 'iron' || p.art === 'shade15') return art15d(p); // 第154回（第4幕）
   if (p.art === 'melt16') { const k = `melt|${p.w}|${p.h}|${p.seed}`; if (!prints.has(k)) prints.set(k, meltSheet(p, makeCanvas)); return prints.get(k); } // 第157回: 灯りで とけた 所
   if (p.art === 'bath' || p.art === 'starhole') return land16(p, makeCanvas); // 第156回
-  const key = p.art ? `${p.art}|${p.w}|${p.h}` : `${p.s}|${p.rot || 0}|${+!!p.dry}`;
+  const key = p.art ? `${p.art}|${p.w}|${p.h}${p.id ? `|${p.id}|${p.gap || ''}` : ''}` : `${p.s}|${p.rot || 0}|${+!!p.dry}`;
   if (prints.has(key)) return prints.get(key);
   if (/18$/.test(p.art || '')) { const c = ground18(p); prints.set(key, c); return c; } // 第173回 第6部
   if (p.art) { const c = groundArt(p); prints.set(key, c); return c; }
@@ -416,7 +416,7 @@ function outerHay(m, list) {
   }
   return [...list, ...out].sort((p, q) => p.y - q.y);
 }
-export const C15A_OUTSIDE = { c18hold: { tile: T.C18A_WWALL, v: 0, m: 17, big: 4, y: -0.03, light: 0.8 }, c18fog: { tile: T.C18A_FOG, v: 0, m: 0, big: 4, y: -0.03, light: 1 }, c18sail: { tile: T.C18A_SAILW, v: 0, m: 17, big: 4, y: -0.03, light: 0.9 }, c18sea: { tile: T.C18A_SEA, v: 0, m: 0, big: 4, y: -0.03, light: 0.94 }, c17iron: { tile: T.C17A_CLIFF, v: 0, m: 17, big: 24, pick: hull17, y: -0.03, light: 0.86 }, c17yard: { tile: T.C17B_SKY, v: 0, m: 17, big: 4, y: -0.03, light: 0.9 }, c17hall: { tile: T.C17B_WALL, v: 0, m: 17, big: 4, y: -0.03, light: 0.8 }, c17room: { tile: T.C17A_WALL, v: 0, m: 17, big: 4, y: -0.03, light: 0.8 }, c16steam: { tile: T.C16A_CWALL, v: 0, m: 128, big: 4, pick: () => 8, y: -0.03, light: 0.8 }, c16valley: { tile: T.C16A_CLIFF, v: 0, m: 128, big: 4, y: -0.03, light: 0.9 }, c16forest: { tile: T.C16D_CLIFF, v: 0, m: 17, big: 4, y: -0.03, light: 0.86 }, c16heart: { tile: T.C16D_WALL, v: 0, m: 17, big: 4, y: -0.03, light: 0.8 }, c16hall: { tile: T.C16B_WALL, v: 0, m: 17, big: 4, y: -0.03, light: 0.8 }, c16rock: { tile: T.C16B_CLIFF, v: 0, m: 17, big: 4, y: -0.03, light: 0.86 }, c16ice: { tile: T.C16C_CLIFF, v: 0, m: 17, big: 4, y: -0.03, light: 1 }, c16cave: { tile: T.C16C_WALL, v: 0, m: 17, big: 4, y: -0.03, light: 0.8 }, c15bone: { tile: T.C15D_CLIFF, v: 64, y: -0.03, light: 0.9 }, c15sea: { tile: T.C15A_SEA, v: 17, y: -0.03, light: 1 }, c15grass: { tile: T.C15A_TALL, v: 1, y: -0.03, light: 0.94 }, c15sky: { tile: T.C15A_SKY, v: 0, y: -0.03, light: 1, big: 4 }, c15drift: { tile: T.C15A_TALL, v: 1, y: -3.4, light: 0.86 }, c15leaf: { tile: T.C15C_CANOPY, v: 0, y: -0.03, light: 1, big: 4 } };
+export const C15A_OUTSIDE = { c18valley: { tile: T.C18B_VFOG, v: 0, m: 0, big: 4, y: -0.03, light: 1 }, c18house: { tile: T.C18B_KWALL, v: 0, m: 17, big: 4, y: -0.03, light: 0.7 }, c18glass: { tile: T.C18B_GSKY, v: 0, m: 0, big: 4, y: -0.03, light: 1 }, c18shelf: { tile: T.C18B_SWALL, v: 0, m: 17, big: 4, y: -0.03, light: 0.7 }, c18hold: { tile: T.C18A_WWALL, v: 0, m: 17, big: 4, y: -0.03, light: 0.8 }, c18fog: { tile: T.C18A_FOG, v: 0, m: 0, big: 4, y: -0.03, light: 1 }, c18sail: { tile: T.C18A_SAILW, v: 0, m: 17, big: 4, y: -0.03, light: 0.9 }, c18sea: { tile: T.C18A_SEA, v: 0, m: 0, big: 4, y: -0.03, light: 0.94 }, c17iron: { tile: T.C17A_CLIFF, v: 0, m: 17, big: 24, pick: hull17, y: -0.03, light: 0.86 }, c17yard: { tile: T.C17B_SKY, v: 0, m: 17, big: 4, y: -0.03, light: 0.9 }, c17hall: { tile: T.C17B_WALL, v: 0, m: 17, big: 4, y: -0.03, light: 0.8 }, c17room: { tile: T.C17A_WALL, v: 0, m: 17, big: 4, y: -0.03, light: 0.8 }, c16steam: { tile: T.C16A_CWALL, v: 0, m: 128, big: 4, pick: () => 8, y: -0.03, light: 0.8 }, c16valley: { tile: T.C16A_CLIFF, v: 0, m: 128, big: 4, y: -0.03, light: 0.9 }, c16forest: { tile: T.C16D_CLIFF, v: 0, m: 17, big: 4, y: -0.03, light: 0.86 }, c16heart: { tile: T.C16D_WALL, v: 0, m: 17, big: 4, y: -0.03, light: 0.8 }, c16hall: { tile: T.C16B_WALL, v: 0, m: 17, big: 4, y: -0.03, light: 0.8 }, c16rock: { tile: T.C16B_CLIFF, v: 0, m: 17, big: 4, y: -0.03, light: 0.86 }, c16ice: { tile: T.C16C_CLIFF, v: 0, m: 17, big: 4, y: -0.03, light: 1 }, c16cave: { tile: T.C16C_WALL, v: 0, m: 17, big: 4, y: -0.03, light: 0.8 }, c15bone: { tile: T.C15D_CLIFF, v: 64, y: -0.03, light: 0.9 }, c15sea: { tile: T.C15A_SEA, v: 17, y: -0.03, light: 1 }, c15grass: { tile: T.C15A_TALL, v: 1, y: -0.03, light: 0.94 }, c15sky: { tile: T.C15A_SKY, v: 0, y: -0.03, light: 1, big: 4 }, c15drift: { tile: T.C15A_TALL, v: 1, y: -3.4, light: 0.86 }, c15leaf: { tile: T.C15C_CANOPY, v: 0, y: -0.03, light: 1, big: 4 } };
 const VERT = `
   vec3 b15 = vec3(aBase.x, 0.0, aBase.y); float up15 = aBase.z, w15 = aBase.w, lean15 = 0.0, low15 = 1.0;
   if (w15 > 0.0) {
@@ -456,9 +456,9 @@ export class Scene3D {
     this.prints = [];
     for (const p of m.prints || []) {
       if (!laidOn(f, p)) continue;
-      const cs = printCanvas(p), w = cs[0].width / (cs[0].pr || PR), h = cs[0].height / (cs[0].pr || PR), tx = cs.map((c) => this.texOf(c)), g = new THREE.BufferGeometry(), x = p.x + 0.5 - w / 2, z = p.y + 0.5 - h / 2;
-      g.setAttribute('position', new THREE.Float32BufferAttribute([x, 0.015, z, x, 0.015, z + h, x + w, 0.015, z + h, x + w, 0.015, z], 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute([0, 1, 0, 0, 1, 0, 1, 1], 2)); g.setIndex([0, 1, 2, 0, 2, 3]);
-      const mat = new THREE.MeshBasicMaterial({ map: tx[0], transparent: true, depthWrite: false }), me = new THREE.Mesh(g, mat); me.renderOrder = 1; group.add(me); materials.push(mat); this.prints.push({ mat, tx });
+      const cs = printCanvas(p), w = cs[0].width / (cs[0].pr || PR), h = cs[0].height / (cs[0].pr || PR), tx = cs.map((c) => this.texOf(c)), g = new THREE.BufferGeometry(), x = p.x + 0.5 - w / 2, z = p.y + 0.5 - h / 2, up = p.up || 0.015; // up … 台の 上に かさねる 絵（第2幕の 船べり）
+      g.setAttribute('position', new THREE.Float32BufferAttribute([x, up, z, x, up, z + h, x + w, up, z + h, x + w, up, z], 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute([0, 1, 0, 0, 1, 0, 1, 1], 2)); g.setIndex([0, 1, 2, 0, 2, 3]);
+      const mat = new THREE.MeshBasicMaterial({ map: tx[0], transparent: true, depthWrite: false }), me = new THREE.Mesh(g, mat); me.renderOrder = 1 + (m.flip18 ? this.prints.length * 1e-3 : 0); group.add(me); /* 第6部: ならべた 順に 重ねる（まかせると 奥の 絵から かかれ、谷の 大きな 絵が 船の 腹を かくす） */ materials.push(mat); this.prints.push({ mat, tx, live: cs[0].live });
     }
     if (!S?.list?.length) return;
     const A = S.set || sceneSet(); A.start();
@@ -487,7 +487,7 @@ export class Scene3D {
   }
   update(f, dt) {
     this.now.value = f.time / 1000;
-    for (const p of this.prints || []) { const x = p.tx[Math.floor(f.time / 520) % p.tx.length]; if (p.mat.map !== x) p.mat.map = x; }
+    for (const p of this.prints || []) { const x = p.tx[Math.floor(f.time / 520) % p.tx.length]; if (p.mat.map !== x) p.mat.map = x; if (p.live?.(f)) x.needsUpdate = true; } // live … 自分で かきなおす 絵（谷の 霧）
     if (!this.mesh) return;
     const laid = layGrass(f);
     if (laid.length) { const S = sceneOf(f); for (const j of laid) { const e = S.list[j], i = this.where.get(e); if (i !== undefined) for (let k = 0; k < 4; k++) this.lay.array.set([e.flat, e.lay], (i * 4 + k) * 2); } this.lay.needsUpdate = true; }

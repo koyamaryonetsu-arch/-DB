@@ -2370,5 +2370,7 @@ body.pic18-on #hud > *, body.pic18-on #touch * { pointer-events: none; }
 .voice18[data-slot='1'] { top: calc(var(--top) + var(--fs) * 2.7); }
 .voice18[data-slot='2'] { top: calc(var(--top) - var(--fs) * 2.7); }
 .voice18.note { width: max-content; max-width: 96vw; padding: 0.5em 2em; font-size: var(--fs); white-space: pre-line; text-align: center; line-height: 1.7; letter-spacing: 0.08em; color: #fbf7ec; }
-@media (orientation: landscape) { .voice18 { --top: 15%; } }
+.voice18.note.low { --top: 25.6%; } /* 上の たなの 手紙。横は、たなの びんに 重ならない 床の 上 */
+@media (orientation: landscape) { .voice18 { --top: 15%; } .voice18.note.low { --top: 46%; } }
+.voice18 .v18-who { display: block; font-size: 0.72em; line-height: 1.3; text-align: center; opacity: 0.85; }
 @keyframes voice18 { 0% { opacity: 0; } 13%, 80% { opacity: 1; } 100% { opacity: 0; } }

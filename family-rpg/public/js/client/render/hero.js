@@ -37,6 +37,9 @@ import { MotionCanvas, startMotion, marginOf, MARGIN } from './hero-motion.js';
 // こまかい 部品（res 8 の とき。登録された 部品だけ さしかえる。hero-fine.js）
 import { FineCanvas, FINE_RES, fineKit } from './hero-fine.js';
 import { regalHat } from './hero-fine-regal.js';
+import { wornAcc } from './hero-fine-acc.js';
+import { hatLook } from './hero-fine-gear-hats.js';
+import { SHOWN_ACC } from '../../shared/look-equip.js';
 import { lookIds, HCOL_BY_ID, TONE_BY_ID, CLOTH_COLORS } from '../../shared/data/looks.js';
 import { STARTER_EQUIP } from '../../shared/stats.js';
 import { wornId } from '../../shared/data/items.js';
@@ -45,8 +48,8 @@ import { wornId } from '../../shared/data/items.js';
 export function parseEquip(eq, job) {
   if (eq === undefined || eq === null) return { ...(STARTER_EQUIP[job] || {}) };
   if (typeof eq === 'string') {
-    const [weapon, armor, shield, head] = eq.split(',');
-    return { weapon: weapon || null, armor: armor || null, shield: shield || null, head: head || null };
+    const [weapon, armor, shield, head, acc] = eq.split(',');
+    return { weapon: weapon || null, armor: armor || null, shield: shield || null, head: head || null, ...(acc ? { acc } : {}) };
   }
   return eq;
 }
@@ -534,6 +537,9 @@ export function paintHero(look, job, equip, dir, f, res = 4, motion = null, room
   // こまかい 部品（K.xx が あれば それを、なければ 今の 部品を かく）
   const K = fine ? fineKit(cv, { Lk, B, O, HD, fem, hairStyle, hairM, hairO, faceO, W, SH, expr: motion?.expr, mo, job, eq, worn: wearsJob(eq.armor), ownHat: !eq.head && wearsJob(eq.armor) }) : NO_KIT;
   if (K.body) B = K.body;
+  const HL = fine && SHOWN_ACC.has(e0.acc) && !wear ? hatLook(eq.head) || { type: HD?.kind, hides: HD?.kind === 'regal' && !K.hat ? null : hat } : null;
+  const AC = HL && wornAcc(cv, { acc: e0.acc, O, B, hides: HL.hides, hatType: HL.type, style: hairStyle }); // 体に 見える アクセサリー
+  const dressed = (draw) => { const from = cv.parts.length; torso(draw); deco('over'); if (AC?.body) AC.body(P, from, G); };
   const hatted = HD || K.hat;
   const deco = (where) => { if (K.deco) K.deco(P, where); else drawR26(cv, P, O, where); };
   const pauldron = (A) => { if (K.pauldron) K.pauldron(P, A); else drawPauldron(cv, P, A, O); };
@@ -663,8 +669,7 @@ export function paintHero(look, job, equip, dir, f, res = 4, motion = null, room
     G('head');
     body();
     legs(P.legs);
-    torso(drawTorsoFront);
-    deco('over');
+    dressed(drawTorsoFront);
     if (K.neck) K.neck(P); else neckShape(cv, P, O);
     neckwear();
     if (O.pack) drawPack(cv, P, O, 'straps');
@@ -679,7 +684,8 @@ export function paintHero(look, job, equip, dir, f, res = 4, motion = null, room
     if (K.face) K.face(H); else if (!B?.hana) faceFront(cv, H, faceO);
     if (B) faceMarks(cv, H, B, 'front');
     if (B) face26(cv, H, B, 'front', 'face');
-    if (O.glasses) { if (K.glasses) K.glasses(H); else drawGlasses(cv, P, H); }
+    if (O.glasses && !AC?.face) { if (K.glasses) K.glasses(H); else drawGlasses(cv, P, H); }
+    if (AC?.face) AC.face(H);
     cv.part();
     G('hair');
     hair('head', 'front');
@@ -687,6 +693,7 @@ export function paintHero(look, job, equip, dir, f, res = 4, motion = null, room
     if (K.brow) K.brow(H);
     if (B) face26(cv, H, B, 'front', 'top');
     if (over) faceOver(cv, H, B, 'front');
+    if (AC?.hair) AC.hair(H, 'front');
     if (hatted) { G(hatG()); hatOn('front'); G('head'); }
     if (B) cardOr('front');
     body();
@@ -695,8 +702,7 @@ export function paintHero(look, job, equip, dir, f, res = 4, motion = null, room
     body();
     farHands();
     legs(P.legs);
-    torso(drawTorsoBack);
-    deco('over');
+    dressed(drawTorsoBack);
     if (O.tail) { G('cape'); drawTail(cv, P, O, 'back'); G('torso'); }
     for (const A of P.arms) {
       armIn(A, { sleeveOnly: held.includes(A) && !(A === shieldArm && SH?.kind === 'case') });
@@ -721,6 +727,7 @@ export function paintHero(look, job, equip, dir, f, res = 4, motion = null, room
     if (B) faceMarks(cv, H, B, 'back');
     if (B) face26(cv, H, B, 'back', 'top');
     if (over) faceOver(cv, H, B, 'back');
+    if (AC?.hair) AC.hair(H, 'back');
     if (hatted) { G(hatG()); hatOn('back'); G('head'); }
     if (B) cardOr('back');
     body();
@@ -744,8 +751,7 @@ export function paintHero(look, job, equip, dir, f, res = 4, motion = null, room
     G('head');
     body();
     legs([P.legs[1]]);
-    torso(drawTorsoSide);
-    deco('over');
+    dressed(drawTorsoSide);
     if (K.neck) K.neck(P); else neckShape(cv, P, O);
     if (K.mantle) K.mantle(P);
     neckwear();
@@ -756,7 +762,8 @@ export function paintHero(look, job, equip, dir, f, res = 4, motion = null, room
     if (K.face) K.face(H); else if (!B?.hana) faceSide(cv, H, faceO);
     if (B) faceMarks(cv, H, B, 'side');
     if (B) face26(cv, H, B, 'side', 'face');
-    if (O.glasses) { if (K.glasses) K.glasses(H); else drawGlasses(cv, P, H); }
+    if (O.glasses && !AC?.face) { if (K.glasses) K.glasses(H); else drawGlasses(cv, P, H); }
+    if (AC?.face) AC.face(H);
     cv.part();
     G('hair');
     hair('head', 'side');
@@ -764,6 +771,7 @@ export function paintHero(look, job, equip, dir, f, res = 4, motion = null, room
     if (K.brow) K.brow(H);
     if (B) face26(cv, H, B, 'side', 'top');
     if (over) faceOver(cv, H, B, 'side');
+    if (AC?.hair) AC.hair(H, 'side');
     if (hatted) { G(hatG()); hatOn('side'); G('head'); }
     if (B) cardOr('side');
     body();

@@ -13,6 +13,7 @@ import { C17A_MARK } from '../maps/c17a-names.js';
 import { C17B } from '../maps/c17b-flags.js';
 import { C17C } from '../maps/c17c-flags.js';
 import { C17D, C17D_MAP } from '../maps/c17d-flags.js';
+import { SEES18B, LATER18B } from './c18b-sees.js';
 import { PART6_C18A_OPEN, C18A } from '../maps/c18a-flags.js';
 import { C18A_MARK } from '../maps/c18a-names.js';
 import { HILL17D } from '../maps/c17d-names.js';
@@ -63,3 +64,5 @@ export const LATER = {
 };
 // 線も 人も ない 場面（遊びの 終わりに 始まる）を、後で 見られる 地図
 export const LATER_AT = { c17a_tuck_event: C17A_MAP.room, ...(PART6_C18A_OPEN ? Object.fromEntries(['bird', 'altar', 'wall', 'plan'].map((k) => [`c18a_${k}_event`, HILL17D.map])) : {}) };
+// 第6部 第1章 第2幕（表は data/c18b-sees.js）
+Object.assign(OWNER_SEES, SEES18B); Object.assign(LATER, LATER18B);
