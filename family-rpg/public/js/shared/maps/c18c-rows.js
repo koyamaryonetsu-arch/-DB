@@ -131,7 +131,7 @@ const NAMES18C = [ // 帆に のこる 船の 名前（うすく）
 export const SAIL_PRINTS18C = SAIL_ROWS18C.map((m, n) => { const w = 48, h = 44, box = { x: (w - 1) / 2, y: (h - 1) / 2, w, h }, common = { lamps: LAMPS18C[n] };
   return [{ art: 'sail18', part: 'floor', mask: m, seams: SEAMS18C[n], names: NAMES18C[n], covers: COVERS18C[n], ...box, ...common, id: `f${n}` }, { art: 'sail18', part: 'hill', mask: m, drops: DROPS18C[n], ...box, ...common, up: 1.02, id: `h${n}` },
     ...PANELS18C[n].flatMap((p) => [true, false].map((tight) => ({ art: 'panel18', tight, ch: p.ch, hop: p.hop, mask: m.slice(p.y, p.y + p.h).map((r) => r.slice(p.x, p.x + p.w)), px: p.x, py: p.y, x: p.x + (p.w - 1) / 2, y: p.y + (p.h - 1) / 2, w: p.w, h: p.h, ...common, id: `p${n}.${p.id}.${+tight}`, [tight === p.tight ? 'not' : 'flag']: `@tn${p.id}` }))),
-    ...TEARS18C[n].map((t, i) => ({ art: 'tear18', x: t.x + (t.w - 1) / 2, y: t.y + (t.h - 1) / 2, w: t.w + 1, h: t.h + 1, seed: n * 9 + i, id: `r${n}.${i}` }))]; });
+    ...TEARS18C[n].map((t, i) => ({ art: 'tear18', tear: t, x: t.x + (t.w - 1) / 2, y: t.y + (t.h - 1) / 2, w: t.w + 1, h: t.h + 1, seed: n * 9 + i, id: `r${n}.${i}` }))]; });
 
 export * from './c18c-rooms.js'; // しおり場・家の 中・綱倉・一番 高い 所
 // 第2幕の 地図との つなぎ目（かりの 所。土地の 係が 決め直して よい）: 船団 3階の 奥、町側の 道
