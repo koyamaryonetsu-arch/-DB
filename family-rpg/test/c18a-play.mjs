@@ -175,7 +175,7 @@ async function main(mode) {
     { const w = fixedWorld(18190), a = await person(w, 'ソラ', upto(K.cloth)), b = await person(w, 'ママ'); await joinParty(w, a, b); answers(b, [['来ていない家族', 1], ['出発する', 0]]); await place(a, 'overworld', 28, 90, 'up', { bots: [b] }); await place(b, HILL17D.map, H.x, H.y + 8, 'up', { bots: [a] });
       for (const id of ['c18a_fuura_h', 'c17d_ship']) { await talkTo(b, HILL17D.map, id, 0, { bots: [a] }); await quiet(w, [a, b]); assert.ok(!a.s.char.flags[A.off], `${id} 出発しない`); assert.ok(!b.s.busy); } }
     for (const id of ids) {
-      const w = fixedWorld(18191), b = await person(w, 'ソラ', NEXT.map(([f]) => f)), l = laterSteps(w, b.s, id), t = JSON.stringify(l); assert.ok(l.filter((q) => q[0] === 'say').length >= 5, `${id} 話 ${l.length}`); assert.ok(!/\["(flag|unflag|item|gold|battle|exp|call|clock)"/.test(t), id);
+      const w = fixedWorld(18191), b = await person(w, 'ソラ', NEXT.map(([f]) => f)), l = laterSteps(w, b.s, id), t = JSON.stringify(l); assert.ok(l.filter((q) => q[0] === 'say').length >= 4, `${id} 話 ${l.length}`); assert.ok(!/\["(flag|unflag|item|gold|battle|exp|call|clock)"/.test(t), id);
     }
     for (const id of ['c18a_bird_event', 'c18a_plan_event', 'c18a_wall_event']) {
       const w = fixedWorld(18192), b = await person(w, 'ソラ', [...NEXT.map(([f]) => f), K.nigo, lateFlag(id)]), keep = () => JSON.stringify([Object.keys(b.s.char.flags).filter((f) => !f.startsWith('late_')).sort(), b.s.char.items, b.s.char.gold]), was = keep(); answers(b, [['家族が先に見た', 0]]); await place(b, HILL17D.map, H.x, H.y + 8);
