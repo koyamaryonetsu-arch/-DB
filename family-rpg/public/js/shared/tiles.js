@@ -262,6 +262,9 @@ export const T = {
   C17C_NECK: 1961, C17C_NECK_E: 1962, C17C_KING: 1963, C17C_KING_E: 1964, C17C_DORO: 1965, C17C_DORO_E: 1966, C17C_MOFU: 1967, C17C_MOFU_E: 1968, C17C_HAND: 1969, C17C_HAND_E: 1970,
   // 第5部 第3章 第4幕「星の甲板」1971〜1973（第159回。絵は 1まい絵 render/c17d-deck.js。BED … 大きな ゆりかごの 下）
   C17D_DECK: 1971, C17D_RAIL: 1972, C17D_BED: 1973,
+  // 第6部 第1章 第1幕（第173回 土地の 係。2011〜2070）
+  C18A_SAND: 2011, C18A_HARD: 2012, C18A_WAVE: 2013, C18A_LETTER: 2014, C18A_BOARD: 2015, C18A_SEA: 2016, C18A_BANK: 2017, C18A_FILL: 2018, C18A_DOOR: 2019, C18A_FILLW: 2020, C18A_HATS: 2021, C18A_MAST: 2022, C18A_STUB: 2023, C18A_ROOF: 2024, C18A_FLOT: 2025, C18A_UMB: 2026, C18A_LETS: 2027, C18A_BOTTLE: 2028, C18A_ANCHOR: 2029, C18A_BOAT: 2030, C18A_CRATE: 2031, C18A_KITE: 2032, C18A_GATE: 2033, C18A_DUNE: 2034, C18A_DOOR1: 2035, C18A_DOOR2: 2036, C18A_DOOR3: 2037, C18A_DOOR4: 2038, C18A_DOOR5: 2039, C18A_DOOR6: 2040, C18A_DOOR7: 2041, C18A_PERCH: 2042, C18A_KITES: 2043, C18A_UROCK: 2044,
+  C18A_HULL: 2045, C18A_PORT: 2046, C18A_WWALL: 2047, C18A_GAP: 2048, C18A_CEIL: 2049, C18A_CABIN: 2050, C18A_DECK: 2051, C18A_SAILW: 2052, C18A_SAILO: 2053, C18A_ROPE: 2054, C18A_ROPEON: 2055, C18A_FLAG: 2056, C18A_BOXES: 2057, C18A_LUSTER: 2058, C18A_PLATES: 2059, C18A_MENU: 2060, C18A_CLOCK: 2061, C18A_DESK: 2062, C18A_HAMMOCK: 2063, C18A_WLAMP: 2064, C18A_BSHIP: 2065, C18A_SPOUT: 2066, C18A_STEPS: 2067, C18A_FOG: 2068, C18A_RAILW: 2069, C18A_PATCH: 2070,
   // 2011〜2070 … 第6部 第1章 第1幕の 土地（土地の 係）・2071〜2090 … 同じ 幕の 物語の 係（第173回）
   // 謎解きの扉 1981〜2010（render/tiles-mystery.js。E … 脱出の 場所、C … 名探偵の 事件）
   MY_E1_FLOOR: 1981, MY_E1_RUG: 1982, MY_E1_WALL: 1983, MY_E2_FLOOR: 1984, MY_E2_RUG: 1985, MY_E2_WALL: 1986, MY_E3_FLOOR: 1987, MY_E3_RUG: 1988, MY_E3_WALL: 1989, MY_E4_FLOOR: 1990, MY_E4_RUG: 1991, MY_E4_WALL: 1992, MY_E5_FLOOR: 1993, MY_E5_RUG: 1994, MY_E5_WALL: 1995, MY_C1_FLOOR: 1996, MY_C1_RUG: 1997, MY_C1_WALL: 1998, MY_C2_FLOOR: 1999, MY_C2_RUG: 2000, MY_C2_WALL: 2001, MY_C3_FLOOR: 2002, MY_C3_RUG: 2003, MY_C3_WALL: 2004, MY_C4_FLOOR: 2005, MY_C4_RUG: 2006, MY_C4_WALL: 2007, MY_C5_FLOOR: 2008, MY_C5_RUG: 2009, MY_C5_WALL: 2010,
@@ -1607,6 +1610,60 @@ def(T.C17C_HAND_E, 'c17c_hand_e', { solid: true, mapColor: '#d8a848' });
 def(T.C17D_DECK, 'c17d_deck', { mapColor: '#d8b888' });
 def(T.C17D_RAIL, 'c17d_rail', { solid: true, mapColor: '#8ca080' });
 def(T.C17D_BED, 'c17d_bed', { solid: true, mapColor: '#f4ead0' });
+def(T.C18A_SAND, 'c18a_sand', { mapColor: '#dddad1' }); // 白い 砂
+def(T.C18A_HARD, 'c18a_hard', { mapColor: '#c5c1b6' }); // かたく しまった 砂
+def(T.C18A_WAVE, 'c18a_wave', { mapColor: '#a89e90' }); // 寄った 物の 線（通れる）
+def(T.C18A_LETTER, 'c18a_letter', { mapColor: '#f2efe6' }); // 手紙の 雪（通れる）
+def(T.C18A_BOARD, 'c18a_board', { mapColor: '#a09484' }); // 船の 板
+def(T.C18A_SEA, 'c18a_sea', { solid: true, anim: true, mapColor: '#81939b' }); // 灰色の 海
+def(T.C18A_BANK, 'c18a_bank', { solid: true, mapColor: '#aca89f' }); // 砂の 土手
+def(T.C18A_FILL, 'c18a_fill', { solid: true, talkThrough: true, mapColor: '#dddad1' }); // 大きな 物の のこりの マス
+def(T.C18A_DOOR, 'c18a_door', { solid: true, talkThrough: true, mapColor: '#8c5a48' }); // 立つ ドア
+def(T.C18A_FILLW, 'c18a_fillw', { solid: true, talkThrough: true, mapColor: '#8a7d70' }); // 船の 中の 大きな 物の のこりの マス
+for (let n = 1; n < 8; n++) def(T[`C18A_DOOR${n}`], `c18a_door${n}`, { solid: true, talkThrough: true, mapColor: n === 1 ? '#34689e' : '#8c5a48' }); // 台本の 七つの ドア
+def(T.C18A_PERCH, 'c18a_perch', { solid: true, talkThrough: true, mapColor: '#5c544c' }); // フウラの 帆柱
+def(T.C18A_KITES, 'c18a_kites', { solid: true, talkThrough: true, mapColor: '#b8402c' }); // 凧の 木
+def(T.C18A_UROCK, 'c18a_urock', { solid: true, talkThrough: true, mapColor: '#5c6269' }); // かさの 岩かげ（よこ5の まん中）
+def(T.C18A_HATS, 'c18a_hats', { solid: true, talkThrough: true, mapColor: '#b89c6c' }); // 小さな ぼうしの 山
+def(T.C18A_MAST, 'c18a_mast', { solid: true, mapColor: '#7a7068' }); // 帆柱
+def(T.C18A_STUB, 'c18a_stub', { solid: true, mapColor: '#7a7068' }); // 折れた 帆柱
+def(T.C18A_ROOF, 'c18a_roof', { solid: true, talkThrough: true, mapColor: '#8a6a58' }); // 流れ着いた 屋根（よこ3の まん中）
+def(T.C18A_FLOT, 'c18a_flot', { solid: true, talkThrough: true, mapColor: '#8c7c68' }); // 寄った 物の 山
+def(T.C18A_UMB, 'c18a_umb', { solid: true, talkThrough: true, mapColor: '#5a6c7c' }); // かさ
+def(T.C18A_LETS, 'c18a_lets', { solid: true, talkThrough: true, mapColor: '#f4f0e6' }); // 手紙の 吹きだまり
+def(T.C18A_BOTTLE, 'c18a_bottle', { solid: true, talkThrough: true, mapColor: '#8cb0a8' }); // 板の かげの びん（よこ3の まん中）
+def(T.C18A_ANCHOR, 'c18a_anchor', { solid: true, talkThrough: true, mapColor: '#4c4e56' }); // いかり
+def(T.C18A_BOAT, 'c18a_boat', { solid: true, talkThrough: true, mapColor: '#a89a84' }); // ふせた 小舟（よこ3の まん中）
+def(T.C18A_CRATE, 'c18a_crate', { solid: true, talkThrough: true, mapColor: '#98886c' }); // 木箱
+def(T.C18A_KITE, 'c18a_kite', { solid: true, talkThrough: true, mapColor: '#b8402c' }); // 赤い 凧の 引っかかった 帆柱
+def(T.C18A_DUNE, 'c18a_dune', { solid: true, talkThrough: true, mapColor: '#c9c5bb' }); // 砂の 小山（よこ5の まん中）
+def(T.C18A_GATE, 'c18a_gate', { mapColor: '#5c5048' }); // 船の 山の 入り口
+def(T.C18A_HULL, 'c18a_hull', { mapColor: '#82766a' }); // 横倒しの 船の 腹（床）
+def(T.C18A_PORT, 'c18a_port', { mapColor: '#c8d0d2' }); // 足元の 丸窓（通れる）
+def(T.C18A_WWALL, 'c18a_wwall', { solid: true, mapColor: '#3c3634' }); // 船の 中の かべ
+def(T.C18A_GAP, 'c18a_gap', { solid: true, mapColor: '#16161c' }); // 板の 抜けた 穴
+def(T.C18A_CEIL, 'c18a_ceil', { mapColor: '#c4bca6' }); // 食堂の 天井（いまは 床）
+def(T.C18A_CABIN, 'c18a_cabin', { mapColor: '#a08468' }); // 船長室の 天井（いまは 床）
+def(T.C18A_DECK, 'c18a_deck', { mapColor: '#a89c8a' }); // 甲板
+def(T.C18A_SAILW, 'c18a_sailw', { solid: true, mapColor: '#d4cab4' }); // 下がった 帆（かべの 代わり）
+def(T.C18A_SAILO, 'c18a_sailo', { mapColor: '#a89c8a' }); // 開いた 帆（通れる）
+def(T.C18A_ROPE, 'c18a_rope', { solid: true, talkThrough: true, mapColor: '#b69c6c' }); // 帆の 綱
+def(T.C18A_ROPEON, 'c18a_ropeon', { solid: true, talkThrough: true, mapColor: '#b69c6c' }); // 引いた 綱
+def(T.C18A_FLAG, 'c18a_flag', { solid: true, talkThrough: true, mapColor: '#a03e30' }); // 風の 見える 布の さお
+def(T.C18A_BOXES, 'c18a_boxes', { solid: true, talkThrough: true, mapColor: '#98886c' }); // 倒れた 荷
+def(T.C18A_LUSTER, 'c18a_luster', { solid: true, talkThrough: true, mapColor: '#c8b47c' }); // 床から 立つ シャンデリア
+def(T.C18A_PLATES, 'c18a_plates', { solid: true, talkThrough: true, mapColor: '#ece8dc' }); // 重ねた 皿
+def(T.C18A_MENU, 'c18a_menu', { solid: true, talkThrough: true, mapColor: '#6c5c4c' }); // 献立の 札
+def(T.C18A_CLOCK, 'c18a_clock', { solid: true, talkThrough: true, mapColor: '#c8b48c' }); // 逆さの 時計
+def(T.C18A_DESK, 'c18a_desk', { solid: true, talkThrough: true, mapColor: '#7c5c44' }); // 船長の 机
+def(T.C18A_HAMMOCK, 'c18a_hammock', { solid: true, talkThrough: true, mapColor: '#c2b9a7' }); // つり床（よこ3の まん中）
+def(T.C18A_WLAMP, 'c18a_wlamp', { solid: true, talkThrough: true, mapColor: '#ffc46c' }); // ランプ
+def(T.C18A_BSHIP, 'c18a_bship', { solid: true, talkThrough: true, mapColor: '#34689e' }); // 青い 帆の 船（よこ5の まん中）
+def(T.C18A_SPOUT, 'c18a_spout', { solid: true, talkThrough: true, mapColor: '#30323a' }); // 風の 抜ける あな
+def(T.C18A_STEPS, 'c18a_steps', { mapColor: '#b8a890' }); // 上への 階段（通れる）
+def(T.C18A_FOG, 'c18a_fog', { solid: true, mapColor: '#cdd2d3' }); // 灰色の 空
+def(T.C18A_RAILW, 'c18a_railw', { solid: true, mapColor: '#6c6054' }); // 甲板の 手すり
+def(T.C18A_PATCH, 'c18a_patch', { solid: true, talkThrough: true, mapColor: '#c2b9a7' }); // 星の つぎの ある 古い 帆
 // 謎解きの扉
 def(T.MY_E1_FLOOR, 'my_e1_floor', { mapColor: '#74492f' }); def(T.MY_E1_RUG, 'my_e1_rug', { mapColor: '#a03040' }); def(T.MY_E1_WALL, 'my_e1_wall', { solid: true, mapColor: '#3c2a20' }); // 古い洋館
 def(T.MY_E2_FLOOR, 'my_e2_floor', { mapColor: '#42606a' }); def(T.MY_E2_RUG, 'my_e2_rug', { mapColor: '#1a4450' }); def(T.MY_E2_WALL, 'my_e2_wall', { solid: true, mapColor: '#22363e' }); // 海の底の研究所
