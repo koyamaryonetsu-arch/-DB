@@ -101,7 +101,7 @@ test('放って おく 人が いても 止まらない: 話は、ほかの 全�
   read(B); await tick(world, bots, 900); assert.equal(ok, 0, '読んで いる 人が いる 間は 待つ'); read(C); await tick(world, bots, 500); assert.equal(ok, 0, '30秒 たつまでは 待つ'); await tick(world, bots, 160); assert.equal(ok, 1);
   assert.ok(A.msgs.some((m) => m.t === 'scriptCut' && m.runId === no) && !B.msgs.some((m) => m.t === 'scriptCut')); assert.equal(run.st.ph, 'play'); assert.ok(bots.every((b) => !b.s.busy));
   M.boss(); await tick(world, bots, 60); assert.equal(run.st.ph, 'fight'); const auto = (b) => { for (const m of b.msgs.splice(0)) if (m.t === 'script' && m.spectator) b.send({ t: 'my', k: 'read', run: m.runId }); };
-  for (let i = 0; i < 300 && !run.hall; i++) { for (const c of world.battles.values()) for (const e of c.battle.enemies) e.hp = Math.min(e.hp, 1); await tick(world, bots, 20); auto(B); auto(C); } assert.ok(run.hall, `止まった: ${run.st.ph}`);
+  for (let i = 0; i < 300 && !run.hall; i++) { for (const c of world.battles.values()) for (const e of c.battle.enemies) e.hp = Math.min(e.hp, 1); await tick(world, bots, 20); auto(B); auto(C); } assert.ok(run.hall, `止まった: ${run.st.ph}`); assert.ok(bots.every((b) => !b.s.reading), '結果の 窓は 閉じてから 宝箱の 部屋へ');
 });
 test('放って おく 人の 気づける 物は、3分で ほかの 人へ。さわると もどる。結果の 窓は 30秒で みんなの 分を 閉じる', async () => {
   const { world, bots, run, P } = await begin(29, 2), M = myKit(world, run), G = run.st.G, [A, B] = bots, own = (b) => G.clues.filter((c) => !G.gates[c.gate].open && c.own === b.s.charId).length; assert.ok(own(A) && own(B)); leave(B);

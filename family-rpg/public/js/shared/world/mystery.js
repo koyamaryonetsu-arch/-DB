@@ -168,7 +168,7 @@ const PH = {
     healAll(M.world, M.sess()); M.say('みんな元気になった！　相手は弱っているぞ。もう一度！', 3200); M.st.ph = 'ready'; M.st.t = -1500;
   },
   won(M) {
-    const st = M.st; if (busy(M) && st.t < 15000) return;
+    const st = M.st; if (busy(M) && st.t < PASS + 5000) return; // 結果の 窓は 30びょうで 閉じる（closeResults）。閉じてから 宝箱の 部屋へ
     if (MY_MODES[M.mode].outro && !st.outro) { st.outro = 1; M.scene(MY_MODES[M.mode].outro(M), () => { st.ph = 'won'; st.t = 0; }); return; } // 勝った あとの 短い 話
     endFd(M.world, M.run);
   },
