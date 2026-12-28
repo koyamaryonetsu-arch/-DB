@@ -63,6 +63,8 @@ import { C17A_BOSS } from './mon-fine-c17a-boss.js';
 import { C17B_BOSS } from './mon-fine-c17b-boss.js';
 import { C17C_BOSS } from './mon-fine-c17c-boss.js';
 import { C17D_BOSS } from './mon-fine-c17d-boss.js';
+import { C18A } from './mon-fine-c18a.js'; // 第6部 第1章 第1幕
+import { C18A_BOSS } from './mon-fine-c18a-boss.js';
 import { SIDE_FINE } from './mon-fine-side.js'; // 横から見る 冒険の ★4・★5の ボス（図鑑には 出ない ので、MON_FINE には 入れない）
 import { NUSHI1 } from './mon-fine-nushi.js';
 import { C15B } from './mon-fine-c15b.js';
@@ -101,6 +103,7 @@ export const MON_FINE = {
   ...C16D, ...C16D_BOSS, // 第158回 第5部 第2章 第4幕
   ...C17A, ...C17B, ...C17C, ...C17D, // 第159回 第5部 第3章の ふつうの 魔物
   ...C17A_BOSS, ...C17B_BOSS, ...C17C_BOSS, ...C17D_BOSS, // 第159回 第5部 第3章の ボス
+  ...C18A, ...C18A_BOSS, // 第173回 第6部 第1章 第1幕
   ...C15B, ...C15B_BOSS, // 第151回 第5部 第1章 第2幕
   ...C15C, ...C15C_BOSS, // 第153回 第5部 第1章 第3幕
   ...FD4_ART, ...FD5_ART, ...FD_ART, ...MYS_GUARD, ...MYS_TRUE, // 家族ダンジョンの 主・小さな 魔物
@@ -147,6 +150,7 @@ export function paintMon({ art, f = 0, tint = null, W, H, res, up = false }) {
   const cv = new MonCanvas(B.W, B.H, B.foot);
   A.paint(cv, S);
   let img = thicken(cv.finish({ cast: 0.7 }));
+  if (cv.thin) thinOut(img, cv, B); // すける 部品（第173回: ガラス・風に とける 布・雲に 消える 体）
   for (const k of ['under', 'over']) {
     if (!A[k]) continue;
     const g = new MonGlow(B.W, B.H, B.foot);
@@ -156,6 +160,20 @@ export function paintMon({ art, f = 0, tint = null, W, H, res, up = false }) {
   if (tint) tintPixels(img.rgba, tint);
   if (W && H && (W < B.w || (up && W > B.w))) return { ...fitTo(img.rgba, B.w, B.h, W, H), res };
   return { w: B.w, h: B.h, res: res || B.res, rgba: img.rgba };
+}
+// 部品の 番号 → こさ（0〜1 か、たんいの (x, y) → こさ）。りんかくの 線は、となりの 部品と おなじ こさに
+function thinOut(img, cv, B) {
+  const { w, h, pt, m } = cv, q = w / B.W, fy = h - B.foot * q, a = img.rgba, all = cv.thin.get('all');
+  for (let y = 0, i = 0; y < h; y++) for (let x = 0; x < w; x++, i++) {
+    if (!a[i * 4 + 3]) continue;
+    let j = i;
+    if (m[i] < 0) { j = -1; for (let r = 1; r < 5 && j < 0; r++) for (const [u, v] of [[r, 0], [-r, 0], [0, r], [0, -r], [r - 1, 1], [1 - r, 1], [r - 1, -1], [1 - r, -1], [1, r - 1], [-1, r - 1], [1, 1 - r], [-1, 1 - r]]) { const X = x + u, Y = y + v; if (X >= 0 && Y >= 0 && X < w && Y < h && m[Y * w + X] >= 0) { j = Y * w + X; break; } } }
+    let k = j < 0 ? 1 : cv.thin.get(pt[j]) ?? 1;
+    const X = (x - w / 2) / q, Y = (y - fy) / q;
+    if (typeof k === 'function') k = k(X, Y);
+    if (all) k *= all(X, Y);
+    if (k < 1) a[i * 4 + 3] *= Math.max(0, k);
+  }
 }
 // 面積の 平均で ちぢめる（すけた 所は 色を まぜない）。よこ → たての 2回
 export function shrink(s, w, h, W, H) {
