@@ -14,7 +14,13 @@ export const LOAD_MS = 9000, FALL_MS = 3000, OUT_MS = 2200, GONE_MS = 1800, SNAP
 const r2 = (v) => Math.round(v * 100) / 100, num = (v, a, b) => { const n = Number(v); return Number.isFinite(n) ? cl(n, a, b) : a; };
 const canSee = (s) => !!(s?.inWorld && !s.away && s.conn?.fly === 1);
 
-// ───── 始める（台本から）。終わったら もどる。{ skip } … 見られる 画面が ない
+// ───── 始める（台本から）─────
+// true … 飛び終えた（台本は つづきへ）／ false … 台本が 止まった
+export async function fuuraFly(run, o) {
+  const r = await run.flush(); if (r.aborted) { run.abort(); return false; } // ここまでの 場面を 見せ終わってから
+  const e = await startFuuraFly(run.world, run, o?.id); return !(e.aborted || run.aborted);
+}
+// 終わったら もどる。{ skip } … 見られる 画面が ない
 export function startFuuraFly(world, run, id) {
   const F = flightOf(id); if (!F || !run.everyone.some(canSee)) return Promise.resolve({ skip: true });
   const now = world.now(), st = { id: `ff${(world.flySeq = (world.flySeq || 0) + 1)}`, run, F, ph: 'load', until: now + LOAD_MS, no: 1, ps: [], rein: -1, sec: 0, fails: 0, falls: 0, b: BREATH.start, p: newBird(0), gone: new Map(), dyn: [], did: new Set(), out: [], acc: 0, safe: 0, autos: helpers(run) };
