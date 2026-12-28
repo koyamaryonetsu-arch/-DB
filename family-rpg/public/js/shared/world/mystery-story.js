@@ -4,12 +4,14 @@
 //     ph … 'scene' 話・'look' 調べる・'ask' 進んで よいか・'quiz' 答え合わせと 推理ショー・'bell' 全員で 解く ひらめき・'off' 画面を 閉じて いる（ボスから 後）
 //     ch … 章 1〜3・4 推理ショー ／ box … { 箱: 文字 } 全員に 開いた 答え ／ all … 全員に 配った 札 ／ tab … 夜の 表が うまった ／ rep … 見直せる 場面
 //     p … { 人: { room, seat, got 札, seen 調べた 所, box 自分の 答え, talk 聞いた 話題, shown 見せた 人 { 札: { 人: 章 } }, lies くずした うそ { 人: { 札: 章 } }, fl 解けた ひらめき, said, mood, stall, lv, glow, hint } }
-//     scene { no, id, done } ／ ask { by, yes } ／ quiz { kind 'check'|'show', i, ans, tries, back } ／ t・late … 待つ 時計
+//     scene { no, id, done } ／ ask { by, yes } ／ quiz { kind 'check'|'show', i, ans, tries, back } ／ t・late・left・why … 待つ 時計
 //   自分が 見つけた 物は、その 人だけに 送る（M.send）。ほかの 人には「見つけた」と、今 いる 部屋の 名前まで
 import { STORY1 } from '../data/mystery-story1.js';
 import { MY_MODES } from './mystery.js';
 
-const LATE = 30000; // ほかの 全員が 終わってから、最後の 1人を 待つ 時間
+const LATE = 30000; // 最後の 1人が、これだけ さわって いなければ 先へ（ほかの 全員が 終わってから 数える）。ページを 送って いる 間は 待つ
+const TOP = 180000; // …それでも、ほかの 全員が 終わって これだけ たったら 先へ
+const SHOW = 10000; // さわらない 時間が これを こえたら、残りの 秒を 出す（さわった 知らせは 5秒に 1回まで なので、読んで いる 間に ちらつかない）
 const STILL = 60000; // 2人 以上が まだの 時: だれかが 終わって いて、のこりの 全員が これだけ さわって いなければ 先へ
 export const HINT_AT = [60000, 120000, 180000, 240000]; // 進まない 時間 → 光る・1段目・2段目・3段目
 const chapterOf = (T, ch) => T.chapters?.[ch] || { t: '推理ショー', goal: '' };
@@ -109,13 +111,13 @@ function quizView(M, id) {
   return {
     show: show ? 1 : 0, i, n: l.length, q: q.q || '', ...(q.id ? { id: q.id } : {}), ...(q.who ? { about: q.who } : {}), ...(q.quiet ? { quiet: 1 } : {}), text: q.text, pick, mine: last ?? null, done: end ? 1 : 0, tries: Q.tries, back: Q.back ? says(Q.back) : [],
     opts: pick === 'card' ? [] : q.opts.filter((o) => !pick || o.who).map((o) => (pick ? { id: o.who, t: T.people[o.who].name } : o.t)),
-    names: M.ids().map((x) => ({ n: M.name(x), ok: quizDone(G, x) ? 1 : 0 })), left: secs(G),
+    names: crewOf(M, quizDone).map((x) => ({ n: M.name(x), ok: quizDone(G, x) ? 1 : 0 })), left: secs(G),
   };
 }
 const secs = (G) => (G.left === null || G.left === undefined ? null : Math.max(0, Math.ceil(G.left / 1000)));
 function waitView(M, id) {
   const G = M.G, f = DONE[G.ph]; if (!f || G.ph === 'ask' || !f(G, id)) return null;
-  const ids = M.ids(); return { n: ids.filter((x) => f(G, x)).length, of: ids.length, left: secs(G) };
+  const ids = crewOf(M, f); return { n: ids.filter((x) => f(G, x)).length, of: ids.length, left: secs(G) };
 }
 export function stateOf(M, id) {
   const G = M.G, T = S(G), P = me(G, id); if (G.ph === 'off') return null;
@@ -138,8 +140,8 @@ export function stateOf(M, id) {
 const sent = (M) => { if (!M.st.sy) Object.defineProperty(M.st, 'sy', { value: new Map(), enumerable: false }); return M.st.sy; };
 // 前と 同じなら 送らない
 //   left（待つ 秒）は 画面が 自分で 数える。1秒ごとに 全部を 送らない
-const still = (x) => x && { ...x, left: x.left === null ? 0 : 1 };
-function push(M, id, force = false) { const s = stateOf(M, id), k = JSON.stringify(s && { ...s, wait: still(s.wait), ask: still(s.ask), quiz: still(s.quiz) }); if (!force && sent(M).get(id) === k) return; sent(M).set(id, k); M.send(id, { k: 'sy', s }); }
+const still = (G, x) => x && { ...x, left: G.why }; // why … 1 さわって いない・2 上限。かわった 時は 送る
+function push(M, id, force = false) { const s = stateOf(M, id), k = JSON.stringify(s && { ...s, wait: still(M.G, s.wait), ask: still(M.G, s.ask), quiz: still(M.G, s.quiz) }); if (!force && sent(M).get(id) === k) return; sent(M).set(id, k); M.send(id, { k: 'sy', s }); }
 function pushAll(M) { for (const s of M.sess()) if (s.away) sent(M).delete(s.charId); else push(M, s.charId); } // 切れて いる 人には 届かない → もどった 時に かならず 送る
 const ev = (M, id, e, o = {}) => M.send(id, { k: 'ev', e, ...o }); // 文字は tx（t は 送り物の 種類の 名前）
 const news = (M, t, but = null) => { for (const s of M.sess()) if (s.charId !== but) ev(M, s.charId, 'news', { tx: t }); };
@@ -151,7 +153,7 @@ function stepsFor(G, id, scene, solo) {
   const T = S(G), n = T.seats?.length || 0;
   return sceneOf(T, scene).map((x) => (x[0] === 'seat' ? ['seat', solo ? T.seats.map((q) => q.text) : n ? [T.seats[me(G, id).seat % n].text] : []] : x));
 }
-const reset = (G) => Object.assign(G, { t: 0, late: 0, left: null });
+const reset = (G) => Object.assign(G, { t: 0, late: 0, left: null, why: 0 });
 function scenes(M, l, then) {
   const G = M.G, T = S(G), id = l[0]; if (!id) { AFTER[then](M); return; }
   if (!sceneOf(T, id).length) { scenes(M, l.slice(1), then); return; }
@@ -182,13 +184,18 @@ const AFTER = {
 // ───── 待つ（だれか 1人が 放って おいても、止めない）─────
 const quizDone = (G, id) => { const Q = G.quiz, a = Q.ans[id]; if (Q.kind === 'show') return !!a; const l = Q.todo[id]; return !!l && l.every((i) => has(a, i)); };
 const DONE = { scene: (G, id) => !!G.scene.done[id], ask: (G, id) => !!G.ask.yes[id], quiz: quizDone, bell: (G, id) => !!me(G, id).fl[G.bell] };
-//   抜けた 人・長く さわって いない 人は 数えない（M.ids）
+//   抜けた 人・長く さわって いない 人は 数えない（M.ids）。もう 終わって、だまって 待って いる 人は、さわって いなくても 数える
+function crewOf(M, f) { const l = M.ids(); for (const s of M.sess()) if (!s.away && !l.includes(s.charId) && f(M.G, s.charId)) l.push(s.charId); return l; }
 function settled(M, dt) {
-  const G = M.G, f = DONE[G.ph], ids = M.ids(), rest = ids.filter((id) => !f(G, id)); if (!ids.length) return false;
-  G.t += dt; G.left = null;
+  const G = M.G, f = DONE[G.ph], ids = crewOf(M, f), rest = ids.filter((id) => !f(G, id)); if (!ids.length) return false;
+  G.t += dt; G.left = null; G.why = 0;
   if (!rest.length) return true;
   if (rest.length === ids.length) { G.late = 0; return false; }
-  if (rest.length === 1) { G.late += dt; G.left = LATE - G.late; return G.late >= LATE; }
+  if (rest.length === 1) {
+    G.late += dt; const calm = Math.min(M.calm(rest[0]), G.late), top = TOP - G.late;
+    if (calm >= SHOW && LATE - calm <= top) { G.left = LATE - calm; G.why = 1; } else if (top <= LATE) { G.left = top; G.why = 2; }
+    return calm >= LATE || top <= 0;
+  }
   G.late = 0; return rest.every((id) => Math.min(M.calm(id), G.t) >= STILL);
 }
 function go(M) {
@@ -385,7 +392,7 @@ function msg(M, id, m) {
 function modeFor(T) {
   return {
     flat: true,
-    make: () => ({ memo: [], story: T.id, ch: 1, ph: 'scene', begun: 0, p: {}, box: {}, all: arr(T.start).slice(), tab: 0, tmp: 0, rep: [], no: 0, scene: { no: 0, id: '', rest: [], then: '', done: {} }, ask: null, quiz: null, bell: '', strong: 0, solo: false, t: 0, late: 0, left: null, clock: 0 }),
+    make: () => ({ memo: [], story: T.id, ch: 1, ph: 'scene', begun: 0, p: {}, box: {}, all: arr(T.start).slice(), tab: 0, tmp: 0, rep: [], no: 0, scene: { no: 0, id: '', rest: [], then: '', done: {} }, ask: null, quiz: null, bell: '', strong: 0, solo: false, t: 0, late: 0, left: null, why: 0, clock: 0 }),
     seats(M, ids) { const G = M.G; for (const id of ids) { me(G, id); give(G, id, G.all); if (G.ph === 'quiz' && G.quiz.kind === 'check') todoFor(G, id); } if (G.begun) pushAll(M); },
     hello(M, id) { if (M.G?.begun) { me(M.G, id); push(M, id, true); } },
     msg,
