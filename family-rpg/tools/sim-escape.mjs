@@ -1,6 +1,6 @@
 // 脱出ゲームが どの くじでも 解ける事の 確かめ（★×人数×くじ）。node tools/sim-escape.mjs [くじの 数=200]
 //   1回ごとに: 段ごとに 手がかりが 手の とどく 部屋に ある・1つの 謎が 2人 いじょうに 分かれる・手がかりだけで 答えが 1つ・ひとりの 分だけでは 決まらない・
-//   とちゅうで 1人 抜けても 1人 入っても、残った 人だけで 全部 気づける
+//   どの 扉の 先にも、次の 段の 手がかりが 1つは ある（とばせる 扉は ない）・とちゅうで 1人 抜けても 1人 入っても、残った 人だけで 全部 気づける
 import { MY_PLACES } from '../public/js/shared/maps/mystery-maps.js';
 import { makeEscape, share } from '../public/js/shared/world/mystery-escape.js';
 import { TYPES } from '../public/js/shared/mystery-puzzles.js';
@@ -21,6 +21,7 @@ export function tryOne(star, n, seed, past = new Set()) {
       if (l.length !== q.p.clues.length || l.length < 2) bad.push(`${tag} 手がかりの 数`);
       for (const c of l) if (!rooms.has(spot(c.spot).room)) bad.push(`${tag} まだ 入れない 部屋に 手がかり`);
       own(l, who, tag);
+      if (L) for (const f of P.flow[L - 1]) if (!G.clues.some((c) => layer.includes(c.gate) && spot(c.spot).room === P.gates.find((g) => g.id === f).to)) bad.push(`${tag} ${f}の 扉を 開けなくても 先へ 行ける`);
       const ds = l.map((c) => q.p.clues[c.i].d), v = T.solve(q.p.ui, ds, q.p.pub); if (v.length !== 1) bad.push(`${tag} 答えが ${v.length}こ`); else if (!T.floor && !T.check(q.p, v[0])) bad.push(`${tag} 答えが 合わない`);
       for (const p of who) { const my = l.filter((c) => c.own === p).map((c) => q.p.clues[c.i].d); if (who.length > 1 && my.length && T.solve(q.p.ui, my, q.p.pub).length === 1) solo++; }
     }

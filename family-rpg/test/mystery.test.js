@@ -8,8 +8,8 @@ import { startFdRun, joinFdRun, leaveFd, fdRunOf } from '../public/js/shared/wor
 import { FD_IN } from '../public/js/shared/maps/family-dungeon.js';
 import { realData } from '../public/js/shared/world/level-cap.js';
 import { STALL, myKit } from '../public/js/shared/world/mystery.js';
-import { FOG } from '../public/js/shared/world/mystery-escape.js';
-import { TYPES, WINDOW_TYPES } from '../public/js/shared/mystery-puzzles.js';
+import { FOG, stepPath } from '../public/js/shared/world/mystery-escape.js';
+import { TYPES, WINDOW_TYPES, SYM, COL, AZ, makePath } from '../public/js/shared/mystery-puzzles.js';
 import { MY_PLACES } from '../public/js/shared/maps/mystery-maps.js';
 import { MONSTERS } from '../public/js/shared/data/monsters.js';
 import { tryOne, rngOf } from '../tools/sim-escape.mjs';
@@ -33,6 +33,50 @@ test('謎 16種: どの ★でも 手掛かりだけから 答えが 1つに 決
     for (let j = 0; j < ds.length; j++) assert.notEqual(T.solve(p.ui, ds.filter((_, q) => q !== j), p.pub).length, 1, `${t}: ${j}枚目が なくても 解ける`);
     assert.ok(p.clues.length >= 2 && p.hints.length === 3, t); if (!T.floor) for (const bad of [null, undefined, [], '', {}, 'x', [99], -1, [[1]]]) assert.ok(!T.check(p, bad), `${t}: へんな 答え`);
   }
+});
+// 床の 上を 点から 点へ 歩く（v … 1びょうに 何マス）。返す: { over わたれた, on … 深く 入った 床板 }
+const WAY = { at: [10, 20], w: 4, h: 4 };
+function walk(ans, pts, v, dt = 50) {
+  const w = {}, on = new Set(); let [x, y] = pts[0];
+  for (const [tx, ty] of pts.slice(1)) for (;;) {
+    const d = Math.hypot(tx - x, ty - y), m = v * dt / 1000; if (d <= m) { x = tx; y = ty; } else { x += (tx - x) / d * m; y += (ty - y) / d * m; }
+    if (stepPath(WAY, ans, w, [WAY.at[0] + x, WAY.at[1] + y], dt)) return { over: false, on }; if (y > 0 && y < 8) for (const e of [-0.36, 0.36]) on.add(Math.max(0, Math.min(3, Math.floor((x + e) / 2))) + Math.floor(y / 2) * 4);
+    if (d <= m) break;
+  }
+  return { over: y < -0.3, on };
+}
+test('見えない床: さかい目・ななめ・小刻みに 歩いても、道を 知らなければ わたれない。道を 知って いれば、ふらついても 落ちない', () => {
+  const P = Array.from({ length: 400 }, (_, i) => TYPES.path.make(rngOf(i), 1 + i % 5, WAY).ans); let tries = 0, luck = 0;
+  // 道を 見ない 歩き方。まっすぐ（さかい目を ふくむ）・ななめ・ジグザグ・さかい目を たてと 横に 伝う・小刻み
+  const L = []; for (let x = 0.1; x < 8; x += 0.1) L.push([[x, 9], [x, -1]]);
+  for (let a = 0.2; a < 8; a += 0.6) for (let b = 0.2; b < 8; b += 0.6) L.push([[a, 9], [a, 8], [b, 0], [b, -1]]);
+  for (const a of [2, 4, 6]) for (const e of [0.05, 0.2, 0.34, 0.6]) L.push([[a, 9], ...Array.from({ length: 80 }, (_, i) => [a + (i % 2 ? e : -e), 8.4 - i * 0.115]), [a, -1]]);
+  const seam = L.length; for (const a of [2, 4, 6]) for (const b of [2, 4, 6]) for (const c of [2, 4, 6]) for (const s of [0, 0.15, -0.15]) L.push([[a + s, 9], [a + s, 6 + s], [b + s, 6 + s], [b + s, 4 + s], [c + s, 4 + s], [c + s, 2 + s], [a + s, 2 + s], [a + s, -1]]);
+  P.forEach((ans, i) => { for (const v of [1.5, 4.6, 6.2]) L.forEach((l, k) => { if ((k + i) % 5) return; tries++; const r = walk(ans, l, v); if (!r.over) return; luck++; assert.ok(k >= 80, `まっすぐで わたれた ${ans} ${JSON.stringify(l)} v${v}`); assert.ok(new Set([...r.on].map((c) => Math.floor(c / 4))).size === 4); for (const row of [0, 1, 2, 3]) assert.ok([...r.on].some((c) => Math.floor(c / 4) === row && ans.includes(c)), `${ans} を 通らずに わたった ${JSON.stringify(l)}`); }); });
+  console.log('道を 知らずに わたれた', luck, '/', tries); assert.ok(luck / tries < 0.02, `道を 知らずに わたれた ${luck}/${tries}`); assert.ok(seam > 0);
+  // 道を 知って いる 人: まん中を 通る・よれて 歩く・角を 切る・止まる
+  P.forEach((ans, i) => { const r = rngOf(i + 9000), mid = ans.map((c) => [(c % 4) * 2 + 1, Math.floor(c / 4) * 2 + 1]), a = mid[0], z = mid[mid.length - 1], wob = (e) => mid.map(([x, y]) => [x + (r() - 0.5) * 2 * e, y + (r() - 0.5) * 2 * e]);
+    for (const v of [1.5, 4.6, 6.2]) for (const dt of [50, 100]) for (const m of [mid, wob(0.6), wob(0.8), mid.flatMap((p, k) => (k ? [[(p[0] + mid[k - 1][0]) / 2, (p[1] + mid[k - 1][1]) / 2]] : [])).concat([z]), mid.flatMap((p) => Array(6).fill(p))]) assert.ok(walk(ans, [[a[0], 9], ...m, [z[0], -1]], v, dt).over, `${ans} v${v} ${JSON.stringify(m)}`); });
+  assert.ok(makePath(rngOf(1), 4, 4).length >= 4);
+});
+test('伝える札: 16種の どの 手掛かりも、札だけで 言える', () => {
+  const C = COL, link = ['は', 'が', 'と', 'の', 'を', 'より', '、', '→', ...'0123456789'], cell = (c, w) => [AZ[c % w], String(Math.floor(c / w) + 1)], num = (n) => [...String(n)];
+  const say = {
+    digit: (d) => d.f.flatMap((f) => [AZ[f.a], AZ[f.b], ...(f.k === undefined || f.o === 'odd' ? [] : num(f.k)), ...{ sum: ['足すと'], dif: ['大きい'], mul: ['倍'], all: ['全部', '足すと'], odd: [f.k ? '奇数' : '偶数'], big: ['一番', '大きい'], small: ['一番', '小さい'] }[f.o]]),
+    book: (d) => d.f.flatMap((f) => [C[f.a], C[f.b], C[f.c], ...{ left: ['左'], next: ['すぐ右'], gap: ['間', '冊'], end: ['端'], mid: ['端ではない'], btw: ['間'] }[f.o]]),
+    lever: (d) => d.f.flatMap((f) => [f.a, f.b].filter((x) => x !== undefined).map((x) => `${x + 1}番`).concat({ cnt: ['上がっている', '本'], eq: ['同じ'], ne: ['反対'], if: ['上', 'なら', '下'], nif: ['下', 'なら', '上'], top: ['上がっている', '一番右'], sep: ['上がっている', '隣り合わない'] }[f.o])),
+    lamp: (d) => (d.rule ? { rev: ['逆の順'], swap: [C[d.rule.a], C[d.rule.b], '入れ替える'], skip: [C[d.rule.a], '飛ばす'] }[d.rule.o] : Object.entries(d.at).flatMap(([i, c]) => [`${Number(i) + 1}つ目`, C[c]])),
+    clock: (d, p, k) => (d.off ? ['館の時計', d.off > 0 ? '進んでいる' : '遅れている', '分'] : ['分', ...(d.t0 ? ['時'] : ['すぐ後']), ...['夕食', '演奏', '読書', '交代', '見回り', '掃除', '点検'].filter((w) => k.lines[0].includes(w) && (w !== '読書' || k.lines[0].includes('読書')))]),
+    mirror: (d, p) => (d.out ? [`${SYM[p.ui.outs.find((o) => o[0] === d.out[0] && o[1] === d.out[1])[2]]}の窓`] : (d.yes || d.no).flatMap((i) => [`${C[p.ui.gems[i][2]]}の宝石`, d.yes ? '通る' : '通らない'])),
+    scale: (d, p) => d.f.flatMap((f) => [...[...f.l, ...f.r].map((i) => SYM[p.ui.items[i]]), ...num(f.k), '同じ重さ']),
+    bell: (d, p) => (d.rank ? ['大きい順', ...d.rank.map((s) => SYM[s])] : d.l.flatMap((q, i) => [`${d.a + i + 1}つ目`, `下から${q + 1}番目`])),
+    slab: (d) => (d.row ? Object.entries(d.row).flatMap(([s, y]) => [SYM[s], `${'あかさたなはまら'[y]}行`]) : [1, 2, 3, 4, 5].map((n) => `点${n}つ`).concat([...'あいうえお'].map((c) => `${c}段`))),
+    map: (d, p) => ['上が北', '上が南', '印', ...d.on.flatMap((c) => cell(c, p.ui.w))], star: () => ['大きい星', '左', '右', '上', '下', ...[1, 2, 3, 4].map((n) => `${n}ます`)],
+    frame: (d, p) => d.g.flatMap((q, i) => [...cell(i, p.ui.w), SYM[q[0]], C[q[1]]]), kana: (d) => [`${d.i + 1}番`, '@かな'], gem: (d, p) => d.f.flatMap((f) => [...cell(f.i, 4), C[p.ui.cols[f.v]]]),
+    path: (d) => d.l.flatMap((c) => cell(c, 4)), plate: (d, p) => d.f.flatMap((f) => [...f.l.map((i) => SYM[p.ui.syms[i]]), { or: 'どちらか1つ', no: '踏まない', yes: '踏む' }[f.o]]),
+  };
+  assert.deepEqual(Object.keys(say).sort(), Object.keys(TYPES).sort());
+  for (const [k, T] of Object.entries(TYPES)) for (let star = 1; star <= 5; star++) for (let i = 0; i < 40; i++) { const p = T.make(rngOf(i * 31 + star), star, k === 'path' ? WAY : { n: 6 }); for (const c of p.clues) for (const w of say[k](c.d, p, c)) if (w !== undefined) assert.ok(c.words.includes(w) || link.includes(w), `${k} ★${star}: 「${w}」の 札が ない（${c.lines.join('／')}）`); }
 });
 test('くじ: ★×人数で、手掛かりは 入れる 部屋に あり、2人 いじょうに 分かれ、抜けても 入っても 全部 気づける', () => { for (const star of [1, 2, 3, 4, 5]) for (const n of [1, 2, 3, 5]) for (let i = 0; i < 4; i++) assert.deepEqual(tryOne(star, n, 900 + i).bad, []); });
 test('地図: 5つとも、どの 物・台・扉の 前にも 立てる', () => { assert.equal(KEYS.length, 5); for (const k of KEYS) assert.deepEqual(checkPlace(k), [], k); });
@@ -103,10 +147,12 @@ test('放って おく 人が いても 止まらない: 話は、ほかの 全�
   M.boss(); await tick(world, bots, 60); assert.equal(run.st.ph, 'fight'); const auto = (b) => { for (const m of b.msgs.splice(0)) if (m.t === 'script' && m.spectator) b.send({ t: 'my', k: 'read', run: m.runId }); };
   for (let i = 0; i < 300 && !run.hall; i++) { for (const c of world.battles.values()) for (const e of c.battle.enemies) e.hp = Math.min(e.hp, 1); await tick(world, bots, 20); auto(B); auto(C); } assert.ok(run.hall, `止まった: ${run.st.ph}`); assert.ok(bots.every((b) => !b.s.reading), '結果の 窓は 閉じてから 宝箱の 部屋へ');
 });
-test('放って おく 人の 気づける 物は、3分で ほかの 人へ。さわると もどる。結果の 窓は 30秒で みんなの 分を 閉じる', async () => {
+test('放って おく 人の 気づける 物は、2分で ほかの 人も 気づける。もどって きても その 人の 分は そのまま。結果の 窓は 30秒で みんなの 分を 閉じる', async () => {
   const { world, bots, run, P } = await begin(29, 2), M = myKit(world, run), G = run.st.G, [A, B] = bots, own = (b) => G.clues.filter((c) => !G.gates[c.gate].open && c.own === b.s.charId).length; assert.ok(own(A) && own(B)); leave(B);
-  for (let i = 0; i < 37; i++) { A.send({ t: 'my', k: 'hi' }); await tick(world, bots, 100); if (i === 30) assert.ok(own(B), 'まだ 3分 たって いない'); } assert.equal(own(B), 0); assert.deepEqual(M.ids(), [A.s.charId]);
-  B.send({ t: 'my', k: 'hi' }); await tick(world, bots, 3); assert.equal(M.ids().length, 2); assert.ok(own(B), 'さわった 人にも また 分ける'); assert.ok(P);
+  const c = G.clues.find((q) => !G.gates[q.gate].open && q.own === B.s.charId), s = spotOf(P, c.spot), n0 = own(B); assert.equal(look(world, A, s.at, s.wall).fog, 1); await tick(world, bots, 3); assert.match(JSON.stringify(run.st.M.st.who.get(A.s.charId).seen.has(c.spot)), /true/);
+  for (let i = 0; i < 25; i++) { A.send({ t: 'my', k: 'hi' }); await tick(world, bots, 100); if (i === 21) assert.ok(!c.any, 'まだ 2分 たって いない'); } assert.equal(own(B), n0, 'その 人の 分は そのまま'); assert.deepEqual(M.ids(), [A.s.charId]); assert.ok(!run.st.who.get(A.s.charId).seen.has(c.spot), '「見た」は 消える');
+  assert.deepEqual(look(world, A, s.at, s.wall).lines, G.gates[c.gate].p.clues[c.i].lines); assert.ok(!JSON.stringify(my(B)).includes(JSON.stringify(G.gates[c.gate].p.clues[c.i].lines)), 'B には まだ 出ない');
+  B.send({ t: 'my', k: 'hi' }); await tick(world, bots, 3); assert.equal(M.ids().length, 2); assert.deepEqual(look(world, B, s.at, s.wall).lines, G.gates[c.gate].p.clues[c.i].lines, 'もどった 人も 気づける');
   for (const b of bots) { b.s.reading = true; b.s.invuln = 120000; } B.s.resultFollowers = [A.s.id]; await tick(world, bots, 500); assert.ok(B.s.reading); await tick(world, bots, 160); assert.ok(!A.s.reading && !B.s.reading); for (const b of bots) assert.ok(b.msgs.some((m) => m.t === 'resultClose' && m.all));
 });
 test('練習: 1人で 全部の 手掛かりに 気づけて、終わりまで。記録も ごほうびも 付かない', async () => {

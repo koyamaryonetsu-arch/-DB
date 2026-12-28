@@ -13,7 +13,7 @@ import { MY_PLACES, MY_OFF, roomAt } from '../maps/mystery-maps.js';
 export const MY_MODES = {};
 export const STALL = [180000, 90000, 90000, 90000]; // 進まない 時間 → ヒント（1つ目・2つ目…）
 const AWAY = 8000; // 切れて これだけ たったら、その 人の 気づける 物を 残った 人へ
-const LEFT = 180000; // 画面を 開いた まま、これだけ さわって いない 人も 同じ
+const LEFT = 120000; // 画面を 開いた まま、これだけ さわって いない 人の 分は、残った 人も 気づける（その 人の 分も そのまま）
 const PASS = 30000; // ほかの 全員が 待って いる 時間（これで 先へ）
 const SEATS = [[0, 0], [-1, 0], [1, 0], [-2, 0], [2, 0]];
 const off = ([x, y]) => [x + MY_OFF, y + MY_OFF];
@@ -22,7 +22,7 @@ const off = ([x, y]) => [x + MY_OFF, y + MY_OFF];
 const inMy = (world, run) => fdInside(world, run).filter((s) => s.map === myMap(run.st.key, run.slot));
 const sessOf = (M, id) => M.sess().find((s) => s.charId === id);
 const sendTo = (M, id, m) => { const s = sessOf(M, id); if (s) M.world.send(s, { t: 'my', ...m }); };
-const me = (st, id) => { let p = st.who.get(id); if (!p) st.who.set(id, (p = { notes: [], hints: [], seen: new Set(), calm: 0, card: null, book: false, stall: 0, lv: 0, gone: 0 })); return p; };
+const me = (st, id) => { let p = st.who.get(id); if (!p) st.who.set(id, (p = { notes: [], hints: [], seen: new Set(), calm: 0, idle: false, card: null, book: false, stall: 0, lv: 0, gone: 0 })); return p; };
 const left = (st, id) => me(st, id).calm >= LEFT; // 画面を 開いた まま、放って ある
 const shown = (M, id) => { const f = M.st.ph === 'play' ? MY_MODES[M.mode].force?.(M, id) : null; return f ? { ...f, force: 1 } : me(M.st, id).card; };
 function hello(M, id) {
@@ -51,12 +51,15 @@ function kit(world, run) {
     },
     card(id, c) {
       me(st, id).card = c || null;
-      if (c?.note) M.note(id, Object.fromEntries(['id', 'title', 'where', 'mark', 'art', 'face', 'lines', 'view', 'words'].filter((k) => c[k] !== undefined).map((k) => [k, c[k]])));
+      if (c?.note) M.note(id, Object.fromEntries(['id', 'title', 'where', 'mark', 'art', 'face', 'lines', 'view', 'words', 'done'].filter((k) => c[k] !== undefined).map((k) => [k, c[k]])));
       sendTo(M, id, { k: 'card', card: shown(M, id) });
     },
     refresh() { for (const s of M.sess()) hello(M, s.charId); },
     step() { for (const p of st.who.values()) { p.stall = 0; p.lv = 0; } }, // 進んだ: みんなの ヒントの 時計を 0に
     tell: (id, text) => { const s = sessOf(M, id); if (s) world.send(s, { t: 'toast', text }); }, // その 人だけへ 短い 知らせ
+    // 新しく 気づける 物が ふえた（spots … 置いた 物の id）: 「（見た）」を 消して 知らせる
+    gain(id, spots) { const p = me(st, id); for (const x of spots) p.seen.delete(x); if (spots.length) M.tell(id, '新しく気づける物が、増えたようだ'); },
+    solved(mark) { for (const [id, p] of st.who) for (const n of p.notes) if (n.mark === mark && !n.done) { n.done = 1; sendTo(M, id, { k: 'note', note: n }); } }, // 解けた 謎の 手がかり（手帳の 下へ）
     sfx: (n) => st.k?.sfx(n),
     say: (t, ms = 4000) => st.k?.say(t, ms),
     pop: (x, y, t, ms) => st.k?.pop(x + MY_OFF, y + MY_OFF, t, ms),
@@ -92,9 +95,10 @@ const GAME = {
 FD_GAMES.escape = GAME; FD_GAMES.case = GAME;
 // 今 いる 人（切れて 8びょう いないなら 数えない）。かわったら、遊びへ 知らせる
 function seats(M, now = false) {
-  const ids = M.sess().filter((s) => (!s.away || me(M.st, s.charId).gone < AWAY) && !left(M.st, s.charId)).map((s) => s.charId), key = [...ids].sort().join();
-  if (!ids.length || (!now && key === M.st.seats)) return;
-  M.st.seats = key; MY_MODES[M.mode].seats?.(M, ids);
+  const ids = M.sess().filter((s) => !s.away || me(M.st, s.charId).gone < AWAY).map((s) => s.charId), key = [...ids].sort().join(), on = ids.some((id) => !left(M.st, id)), F = MY_MODES[M.mode];
+  if (ids.length && (now || key !== M.st.seats)) { M.st.seats = key; F.seats?.(M, ids); for (const id of ids) me(M.st, id).idle = false; }
+  // 放って ある 人の 分は、残った 人も 気づける（1回だけ。人が かわったら もう 一度）
+  for (const id of ids) { const p = me(M.st, id); if (!left(M.st, id)) p.idle = false; else if (on && !p.idle) { p.idle = true; F.idle?.(M, id); } }
 }
 
 // ───── 画面から ─────
