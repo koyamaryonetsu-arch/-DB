@@ -9,7 +9,7 @@ import './render/skfx-m18-props.js';
 
 export const C18_RAISE = 'c18raise', C18_HOLD = 'c18hold', C18_SWAP = 'c18swap', C18_LETGO = 'c18letgo';
 export const SEND18C = { [C18_RAISE]: RAISE, [C18_HOLD]: HOLD, [C18_SWAP]: HOLD, [C18_LETGO]: LETGO };
-export const POSES18C = { hikui: ['oriru', 'kaji', 'mayou', 'tojiru', 'kieru'], hokorobi: ['n1', 'n2', 'n3', 'n4', 'n5', 'n6', 'n7', 'n8', 'suu'] };
+export const POSES18C = { hikui: ['oriru', 'mayou', 'tojiru'], hokorobi: ['n1', 'n2', 'n3', 'n4', 'n5', 'n6', 'n7', 'n8', 'suu', 'shut'] };
 const NOW = ['#3a2a08', '#ffe9a0'], DARK = ['#20283c', '#dce4f4'], WIND = ['#1c3044', '#e4f2f8'], BAD = ['#6c1c14', '#ffe8dc'], SEAM = ['#38302c', '#f8f0e0'];
 const item = (text, value, tag, disabled = false) => ({ html: `<span class="dual-cmd">${text}</span>${tag ? `<span class="tag">${tag}</span>` : ''}`, value, cls: 'k-dual', disabled });
 const nameOf = (scene, id) => scene?.c?.get?.(id)?.name || (scene?.allies?.() || []).find((a) => a.id === id)?.name || '仲間';
@@ -22,7 +22,7 @@ export const KIT18C = {
     note: (c) => `${c.lost18}|${c.lamp18}|${c.prev18}|${c.solo18}|${JSON.stringify(c.ate18 || {})}`,
     items: (c, me, scene) => {
       const n = c.ate18?.[me] || 0, up = c.lamp18 != null, high = !up && !c.lost18;
-      const it = [item('灯をかかげる', C18_RAISE, n ? '灯が、ない' : !high ? '今は、いらない' : '灯食いを、呼び下ろす', !!n || !high)];
+      const it = [item('灯をかかげる', C18_RAISE, n ? '灯がない' : !high ? '今は不要' : '呼び下ろす', !!n || !high)];
       if (c.lost18) return { items: it, info: '灯食いが、迷っている。今のうちに、思い切り攻撃だ！' };
       if (n) return { items: it, info: `灯が、ない。あと${n}回で、つく。` };
       if (up) return { items: it, info: same(c.lamp18, me) ? '灯食いが、あなたの灯へ来る。今なら、攻撃がよく効く！' : `灯食いが、${nameOf(scene, c.lamp18)}の灯へ来る。今なら、攻撃がよく効く！` };
@@ -46,7 +46,7 @@ export const KIT18C = {
     note: (c) => `${c.shut18}|${c.gasp18}|${c.hold18}|${c.seam18 >= 5}`,
     items: (c, me, scene) => {
       const mine = same(c.hold18, me), t = c.hold18 != null && !mine;
-      const it = [mine ? item('手を放す', C18_LETGO, '押さえるのを、やめる') : t ? item('代わる', C18_SWAP, '押さえている人と交代') : item('押さえる', C18_HOLD, '帆のふちを、押さえ続ける')];
+      const it = [mine ? item('手を放す', C18_LETGO, '攻撃できる') : t ? item('代わる', C18_SWAP, '押さえ役に') : item('押さえる', C18_HOLD, '早くぬえる')];
       if (c.shut18) return { items: it, info: '口が、ふさがった。今、大きな技だ！' };
       if (c.gasp18) return { items: it, info: mine ? 'あなたがいる。このまま、こらえよう。' : t ? `${nameOf(scene, c.hold18)}がいる。このまま、こらえよう。` : '次の番、引き裂きに来る！だれかが、押さえていれば防げる。' };
       if (mine) return { items: it, info: '続けるほど、早くぬえる。風も、強くなる。' };
