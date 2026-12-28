@@ -57,47 +57,61 @@ const wall = (W, H) => {
   };
 };
 
-// ───── 船呑み ─────  { open 口 0〜1, body 雲から 出た 長さ 0〜1（0 … うずの 真ん中の 暗い 口 だけ）, eye 奥の 目, ship 船の いち 0〜1 }
+// ───── 船呑み ─────  { open 口 0〜1, body 雲から 出た 長さ 0〜1（0 … うずの 真ん中の 暗い 口 だけ）, eye 奥の 目, ship 船の いち 0〜1, puff えらの ふくらみ }
 //   うつぼの ように 長い、大昔の 深い 海の 魚。歯は 帆柱と ろっ骨の 木組み・えらは 破れた 帆・ひげの ような 帆の 綱・小さな 目が 奥で 光る だけ
+const WAY = [[0, 0], [0.06, 0.03], [0.3, 0.1], [0.47, 0.34], [0.38, 0.62], [0.12, 0.7], [-0.06, 0.66]]; // うずから 頭の つけねまで
+const way = (v) => { const n = WAY.length - 1, q = cl(v) * n, i = Math.min(n - 1, Math.floor(q)), f = q - i, P = (m) => WAY[Math.max(0, Math.min(n, m))], c = (d) => { const [a, b, e, h] = [P(i - 1)[d], P(i)[d], P(i + 1)[d], P(i + 2)[d]]; return 0.5 * (2 * b + (e - a) * f + (2 * a - 5 * b + 4 * e - h) * f * f + (3 * b - a - 3 * e + h) * f * f * f); }; return [c(0), c(1)]; };
+const curve = (g, c, ...S) => { g.fillStyle = c; g.beginPath(); S.forEach((q, i) => (i === 0 ? g.moveTo(...q) : q.length === 2 ? g.lineTo(...q) : q.length === 4 ? g.quadraticCurveTo(...q) : g.bezierCurveTo(...q))); g.closePath(); g.fill(); };
+const swirl = (u, s) => { const n = 560, c = makeCanvas(n, n), g = c.getContext('2d'); g.translate(n / 2, n / 2); g.lineCap = 'round'; for (let i = 0; i < 520; i++) { const r = n * (0.05 + 0.44 * Math.sqrt(R(i, 104 + s))), a = R(i, 105 + s) * TAU, l = 0.35 + R(i, 106 + s) * 1.1, q = r / n; g.strokeStyle = R(i, 107 + s) > 0.5 ? `rgba(206,210,208,${0.03 + q * 0.12})` : `rgba(40,46,56,${0.17 - q * 0.24})`; g.lineWidth = 3 + R(i, 108 + s) * 15 * (0.4 + q); g.beginPath(); for (let k = 0; k <= 10; k++) { const v = k / 10; g.lineTo(Math.cos(a + v * l) * r * (1 - v * l * 0.13), Math.sin(a + v * l) * r * (1 - v * l * 0.13)); } g.stroke(); } g.globalCompositeOperation = 'destination-in'; g.fillStyle = rad(g, 0, 0, 0, n / 2, [0, '#000'], [0.72, '#000'], [1, 'rgba(0,0,0,0)']); g.fillRect(-n / 2, -n / 2, n, n); return c; };
 const maw = (W, H) => {
-  const u = Math.min(W, H), cx = W / 2, cy = H * 0.3, N = 46, at = (v, t) => [cx + Math.sin(v * 3.5 + 0.35 + t * 0.12) * u * 0.33 * ez(v * 1.3) * (1.15 - v * 0.85), mix(cy, H * 0.56, Math.pow(v, 1.25)) + Math.sin(t * 0.5 - v * 5) * u * 0.012 * v], rad0 = (v) => u * (0.04 + 0.24 * Math.pow(v, 1.5));
-  const fog = (v, a, b) => { const q = cl(0.12 + v * 0.95), f = (m, n) => Math.round(mix(m, n, q)); return `rgb(${f(128, a[0])},${f(134, a[1])},${f(140, a[2])})`; };
-  // 破れた 帆（えら）。s … 左右・p … 息の ふくらみ
-  const gill = (g, x, y, s, l, p, i, v) => {
-    const n = 6, P = [[x, y - l * 0.5]], b = 1 + p * 0.35; for (let k = 0; k <= n; k++) { const q = k / n, w = l * (0.95 + R(i * 9 + k, 120) * 0.5) * b * (0.72 + 0.28 * Math.sin(q * Math.PI)); P.push([x + s * w, y - l * 0.62 + q * l * 1.3], [x + s * w * (0.62 + R(i * 9 + k, 121) * 0.2), y - l * 0.62 + (q + 0.07) * l * 1.3]); } P.push([x, y + l * 0.5]);
-    poly(g, P, fog(v, i & 1 ? [118, 112, 98] : [98, 94, 86])); for (let k = 1; k < 4; k++) line(g, [[x, y - l * 0.5 + k * l * 0.25], [x + s * l * 0.86 * b, y - l * 0.62 + (k / 4) * l * 1.3]], u * 0.004, 'rgba(38,34,32,0.55)'); // 帆の ぬい目
+  const u = Math.min(W, H), cx = W / 2, cy = H * (H > W ? 0.27 : 0.3), sy = Math.min(1, (H * 0.97 - cy) / (u * 0.98)), N = 84, S = [swirl(u, 0), swirl(u, 20)];
+  const at = (v, t) => { const [x, y] = way(v); return [cx + x * u + Math.sin(t * 0.45 - v * 5) * u * 0.014 * v, cy + y * u * sy + Math.cos(t * 0.4 - v * 4) * u * 0.012 * v]; }, big = (v) => u * 0.128 * (0.24 + 0.76 * Math.pow(v, 0.8)) * (0.86 + sy * 0.14);
+  const fog = (v, a) => { const q = cl(0.06 + v * 1.25), f = (m, n) => Math.round(mix(m, n, q)); return `rgb(${f(118, a[0])},${f(124, a[1])},${f(131, a[2])})`; };
+  const mouth = (g, a, b, x0, y0) => { g.fillStyle = rad(g, 0, 0, 0.55, 1.18, [0, '#07080c'], [0.74, 'rgba(10,12,18,0.96)'], [1, 'rgba(20,24,32,0)']); g.save(); g.translate(x0, y0); g.scale(a * 1.3, Math.max(1, b)); g.beginPath(); g.arc(0, 0, 1.18, 0, TAU); g.fill(); g.restore(); };
+  // 歯 1本: 帆柱（横木と 切れた 綱）か ろっ骨。(0,0) から 下へ l
+  const tooth = (g, i, l, w) => {
+    if (i % 3 === 1) { g.strokeStyle = '#73684f'; g.lineWidth = w * 1.5; g.lineCap = 'round'; g.beginPath(); g.moveTo(0, -l * 0.12); g.quadraticCurveTo(l * 0.3, l * 0.45, -l * 0.06, l); g.stroke(); return; }
+    poly(g, [[-w, -l * 0.14], [w, -l * 0.14], [w * 0.3, l], [-w * 0.3, l]], i % 2 ? '#978b74' : '#857962'); if (i % 3 === 0) { line(g, [[-l * 0.24, l * 0.42], [l * 0.24, l * 0.36]], w * 0.66, '#a6997e'); line(g, [[-l * 0.24, l * 0.42], [0, l * 0.82]], w * 0.26, 'rgba(170,158,130,0.6)'); }
   };
+  const gill = (g, r, p, t) => { for (let q = 2; q >= 0; q--) { const x = -r * (0.5 + q * 0.5), l = r * (1.5 - q * 0.14) * (1 + p * 0.28), P = [[x + r * 0.2, -r * 0.62]]; for (let k = 0; k <= 7; k++) { const v = k / 7, z = Math.sin(t * 1.1 + q + v * 3) * r * 0.05; P.push([x - l * (0.7 + R(q * 9 + k, 120) * 0.42) * (0.75 + 0.25 * Math.sin(v * Math.PI)) + z, -r * 0.72 + v * r * 1.75], [x - l * (0.42 + R(q * 9 + k, 121) * 0.2) + z, -r * 0.72 + (v + 0.06) * r * 1.75]); } P.push([x + r * 0.2, r * 0.72]); poly(g, P, ['#8d8471', '#7a7262', '#676153'][q]); for (let k = 1; k < 5; k++) line(g, [[x + r * 0.15, -r * 0.62 + k * r * 0.27], [x - l * 0.8, -r * 0.72 + (k / 5) * r * 1.75]], r * 0.022, 'rgba(34,30,28,0.55)'); if (q < 2) poly(g, [[x - l * 0.3, -r * 0.1], [x - l * 0.52, r * 0.02], [x - l * 0.34, r * 0.26]], '#2a2d33'); } };
   return (g, t, o) => {
-    const op = o.open || 0, k = cl(o.body || 0), out = ez(k * 2.6), blow = o.puff ? Math.sin(cl(o.puff) * Math.PI) : 0.12 + 0.12 * Math.sin(t * 0.8); g.fillStyle = lin(g, 0, 0, 0, H, [0, '#666c76'], [1, '#8c9092']); g.fillRect(0, 0, W, H);
-    // うず
-    g.lineCap = 'butt'; for (let r = 15; r > 0; r--) { const q = r / 15, rr = u * (0.1 + q * 0.92); for (let a = 0; a < 3; a++) { g.strokeStyle = (r + a) & 1 ? `rgba(200,204,202,${0.05 + q * 0.09})` : `rgba(48,54,64,${0.26 - q * 0.15})`; g.lineWidth = u * (0.05 + R(r * 3 + a, 104) * 0.05); g.beginPath(); for (let i = 0; i <= 22; i++) { const v = i / 22, th = a * TAU / 3 + v * 2.1 + t * (0.32 + (1 - q) * 0.6) + r * 0.7, z = rr * (1 - v * 0.2); g.lineTo(cx + Math.cos(th) * z * 1.3, cy + Math.sin(th) * z * 0.66); } g.stroke(); } }
-    g.fillStyle = rad(g, cx, cy, 0, u * 0.3, [0, 'rgba(18,20,28,0.85)'], [1, 'rgba(18,20,28,0)']); g.fillRect(cx - u * 0.3, cy - u * 0.3, u * 0.6, u * 0.6);
-    const [hx, hy] = at(k, t), hr = rad0(k), a = mix(u * (0.13 + op * 0.16), hr * (0.66 + op * 0.12), out), b = mix(a * (0.42 + op * 0.36), hr * (0.05 + op * 0.86), out), my = hy + hr * 0.1 * out;
-    if (k > 0.02) {
-      for (let i = 0; i <= N; i++) { const v = (i / N) * k, [x, y] = at(v, t), r = rad0(v); // 体: 遠い 方から
-        if (i % 3 === 0 && i < N - 3) { const f = r * (0.5 + R(i, 122) * 0.35); poly(g, [[x - r * 0.5, y - r * 0.7], [x - r * 0.1, y - r - f], [x + r * 0.16, y - r * 0.95 - f * 0.4], [x + r * 0.5, y - r * 0.66]], fog(v, [70, 70, 70])); } // 背の ひれ（やぶれた 布）
-        oval(g, x, y, r * 1.02, r, fog(v, [34, 38, 46])); oval(g, x - r * 0.1, y - r * 0.16, r * 0.84, r * 0.78, fog(v, [56, 62, 70])); oval(g, x - r * 0.2, y - r * 0.4, r * 0.46, r * 0.34, fog(v, [76, 82, 88]));
-        if (R(i, 123) > 0.45) { const th = R(i, 124) * 2.4 + 0.3, q = r * 0.78; oval(g, x + Math.cos(th) * q, y - Math.sin(th) * q * 0.6, r * 0.07, r * 0.05, fog(v, [128, 126, 114])); } } // ふじつぼ
-      g.globalAlpha = out; for (const s of [-1, 1]) for (let i = 2; i >= 0; i--) gill(g, hx + s * hr * (0.72 - i * 0.05), hy - hr * (0.12 - i * 0.02), s, hr * (0.98 - i * 0.2), blow, i + (s > 0 ? 3 : 0), k - i * 0.04);
-      // 頭: 上あご・下あご
-      oval(g, hx, hy, hr * 1.04, hr * (0.94 + op * 0.12), '#23272f'); oval(g, hx, hy - hr * 0.12, hr * 0.96, hr * 0.84, '#383e47'); oval(g, hx - hr * 0.12, hy - hr * 0.5, hr * 0.6, hr * 0.34, '#4b525b');
-      for (let i = 0; i < 9; i++) line(g, [[hx + (R(i, 125) - 0.5) * hr * 1.3, hy - hr * (0.5 + R(i, 126) * 0.36)], [hx + (R(i, 125) - 0.46) * hr * 1.45, hy - hr * (0.4 + R(i, 126) * 0.34)]], u * 0.004, 'rgba(18,20,26,0.55)'); // 古い きず
-      g.globalAlpha = 1;
+    const op = o.open || 0, k = cl(o.body || 0), out = ez(k * 5), puff = o.puff ? Math.sin(cl(o.puff) * Math.PI) : 0.1 + 0.1 * Math.sin(t * 0.8); g.fillStyle = lin(g, 0, 0, 0, H, [0, '#666c76'], [1, '#8a8f92']); g.fillRect(0, 0, W, H);
+    S.forEach((c, i) => { g.save(); g.translate(cx, cy); g.scale(1.3, 0.68); g.rotate(t * (i ? 0.2 : 0.11) + i); const z = u * (i ? 1.5 : 2.3); g.drawImage(c, -z / 2, -z / 2, z, z); g.restore(); });
+    g.fillStyle = rad(g, cx, cy, 0, u * 0.3, [0, 'rgba(18,20,28,0.88)'], [1, 'rgba(18,20,28,0)']); g.fillRect(cx - u * 0.3, cy - u * 0.3, u * 0.6, u * 0.6);
+    if (out < 1) { // うずの 中の 口（正面）
+      const a = u * (0.13 + op * 0.16), b = a * (0.42 + op * 0.36); g.save(); g.globalAlpha = 1 - out; mouth(g, a, b, cx, cy);
+      if (op > 0.05) for (const up of [1, 0]) for (let i = 0; i < 13; i++) { const th = ((i + 0.5) / 13) * Math.PI * 0.94 + 0.1, l = b * (0.42 + R(i + up * 20, 100) * 0.42) * Math.sin(th * 0.8 + 0.5); g.save(); g.translate(cx - Math.cos(th) * a * 1.14, cy + (up ? -1 : 1) * Math.sin(th) * b * 0.96); g.rotate((up ? 0 : Math.PI) + (R(i, 101) - 0.5) * 0.24); tooth(g, i, l, u * 0.008); g.restore(); }
+      g.restore();
     }
-    // 口の 中
-    g.fillStyle = rad(g, 0, 0, 0.55, 1.18, [0, '#07080c'], [0.74, 'rgba(10,12,18,0.96)'], [1, `rgba(20,24,32,${out * 0.5})`]); g.save(); g.translate(hx, my); g.scale(a * mix(1.3, 1.06, out), Math.max(1, b)); g.beginPath(); g.arc(0, 0, 1.18, 0, TAU); g.fill(); g.restore();
-    const wx = a * mix(1.14, 1.08, out); // 歯: 帆柱（横木つき）と ろっ骨
-    if (op > 0.05) for (const up of [1, 0]) for (let i = 0; i < 13; i++) {
-      const q = (i + 0.5) / 13, th = q * Math.PI * 0.94 + 0.1, x = hx - Math.cos(th) * wx, y = my + (up ? -1 : 1) * Math.sin(th) * b * 0.96, d = up ? 1 : -1, rib = i % 3 === 1, l = Math.max(u * 0.02, b * (0.42 + R(i + up * 20, 100) * 0.42)) * Math.sin(th * 0.8 + 0.5), lean = (hx - x) * 0.12 + (R(i, 101) - 0.5) * l * 0.2;
-      if (rib) { g.strokeStyle = '#6d6252'; g.lineWidth = u * 0.014; g.lineCap = 'round'; g.beginPath(); g.moveTo(x, y - d * l * 0.15); g.quadraticCurveTo(x + (x < hx ? -1 : 1) * l * 0.3, y + d * l * 0.5, x + lean * 1.8, y + d * l); g.stroke(); continue; }
-      poly(g, [[x - u * 0.009, y - d * l * 0.2], [x + u * 0.009, y - d * l * 0.2], [x + lean + u * 0.003, y + d * l], [x + lean - u * 0.003, y + d * l]], i % 2 ? '#8f8470' : '#7d725f');
-      if (i % 3 === 0) { line(g, [[x + lean * 0.4 - l * 0.24, y + d * l * 0.42], [x + lean * 0.4 + l * 0.24, y + d * l * 0.36]], u * 0.006, '#a0937a'); line(g, [[x + lean * 0.4 - l * 0.24, y + d * l * 0.42], [x + lean * 0.8, y + d * l * 0.8]], u * 0.0025, 'rgba(160,148,122,0.6)'); }
+    let hx = cx, hy = cy;
+    if (k > 0.01) {
+      const [x1, y1] = at(k, t), [x0, y0] = at(Math.max(0, k - 0.04), t), dir = Math.atan2(y1 - y0, x1 - x0), r = big(k), flip = Math.cos(dir) < 0 ? -1 : 1; g.save(); g.globalAlpha = out;
+      for (let i = 0; i <= N; i++) { // 体: 遠い 方から。背びれは 帆の ぼろ
+        const v = (i / N) * k, [x, y] = at(v, t), [q, z] = at(v + 0.02, t), th = Math.atan2(z - y, q - x), m = big(v), nx = -Math.sin(th), ny = Math.cos(th); g.globalAlpha = out * cl((v - 0.015) * 7);
+        if (i % 2 === 0 && i < N - 5) { const f = m * (1.2 + R(i, 122) * 0.55 + 0.08 * Math.sin(t + i)), c = Math.cos(th), s = Math.sin(th); poly(g, [[x + nx * m * 0.8 + c * m * 0.5, y + ny * m * 0.8 + s * m * 0.5], [x + nx * f - c * m * 0.1, y + ny * f - s * m * 0.1], [x + nx * f * 0.92 - c * m * 0.45, y + ny * f * 0.92 - s * m * 0.45], [x + nx * m * 0.8 - c * m * 0.6, y + ny * m * 0.8 - s * m * 0.6]], fog(v, [104, 98, 84])); }
+        oval(g, x, y, m, m, fog(v, [30, 34, 42])); oval(g, x + nx * m * 0.14, y + ny * m * 0.14, m * 0.82, m * 0.82, fog(v, [50, 56, 64])); oval(g, x + nx * m * 0.42, y + ny * m * 0.42, m * 0.42, m * 0.42, fog(v, [68, 74, 80]));
+        if (R(i, 123) > 0.68) { const e = (R(i, 124) - 0.6) * 1.3; oval(g, x + nx * m * e, y + ny * m * e, m * 0.09, m * 0.07, fog(v, [132, 130, 118])); }
+      }
+      // 頭（横顔。右が 前）
+      g.globalAlpha = out;
+      g.translate(x1, y1); g.rotate(dir + Math.sin(t * 0.5) * 0.02); g.scale(1, flip); hx = x1 + Math.cos(dir) * r * 2; hy = y1 + Math.sin(dir) * r * 2;
+      gill(g, r, puff, t); const up = -op * 0.34, lo = op * 0.6, turn = (a, f) => { g.save(); g.translate(r * 0.1, r * 0.22); g.rotate(a); g.translate(-r * 0.1, -r * 0.22); f(); g.restore(); }, L = 3.3;
+      const end = (a, y) => { const x = (L - 0.35) * r, q = y * r - r * 0.22; return [r * 0.1 + Math.cos(a) * (x - r * 0.1) - Math.sin(a) * q, r * 0.22 + Math.sin(a) * (x - r * 0.1) + Math.cos(a) * q]; };
+      poly(g, [[-r * 0.3, 0], end(up, 0.05), end(lo, 0.36), [-r * 0.2, r * 0.5]], '#090a0f'); // のどの 奥
+      if (o.eye) { const n = 0.72 + 0.28 * Math.sin(t * 0.9), e = [r * 0.62, r * (0.26 + op * 0.1)]; g.fillStyle = rad(g, ...e, 0, r * 0.5, [0, `rgba(140,214,190,${0.42 * n})`], [1, 'rgba(140,214,190,0)']); g.fillRect(e[0] - r * 0.5, e[1] - r * 0.5, r, r); oval(g, ...e, r * 0.06, r * 0.05, `rgba(200,236,218,${n})`); }
+      const row = (n, d, y) => { for (let i = 0; i < n; i++) { const q = (i + 0.6) / n, l = r * (0.4 + R(i + (d > 0 ? 0 : 30), 100) * 0.5) * (0.5 + op * 0.5) * (0.62 + 0.5 * q); g.save(); g.translate(r * (0.5 + q * (L - 0.85)), r * y(q)); g.scale(1, d); g.rotate(0.12 - R(i, 101) * 0.3); tooth(g, i, l, r * 0.055); g.restore(); } };
+      turn(lo, () => { // 下あごと 綱
+        for (let i = 0; i < 9; i++) { const q = (i + 0.5) / 9, x = r * (0.1 + q * (L - 0.6)), y = r * (1.02 - q * 0.42), l = r * (0.9 + R(i, 127) * 1.1), P = []; for (let m = 0; m <= 8; m++) { const v = m / 8, a = -lo; const dx = Math.sin(t * 0.9 + i * 1.7 + v * 3) * r * 0.16 * v - v * r * 0.3, dy = l * v; P.push([x + Math.cos(a) * dx - Math.sin(a) * dy, y + Math.sin(a) * dx + Math.cos(a) * dy]); } line(g, P, r * (0.06 - (i % 3) * 0.014), i & 1 ? '#6f6656' : '#857a66'); if (i % 3 === 0) { const e = P[8]; poly(g, [e, [e[0] + r * 0.26, e[1] + r * 0.06], [e[0] + r * 0.06, e[1] + r * 0.34]], '#8e8878'); } }
+        row(10, -1, (q) => 0.32 - q * 0.02); curve(g, '#262a32', [-r, r * 0.4], [r * 0.2, r * 0.26], [r * 1.2, r * 0.36, r * 2, r * 0.36, r * (L - 0.5), r * 0.26], [r * (L - 0.2), r * 0.34, r * (L - 0.45), r * 0.58], [r * 2, r * 0.98, r * 0.5, r * 1.12, -r * 0.8, r * 0.9], [-r * 1.3, r * 0.6, -r, r * 0.4]); curve(g, '#3a4049', [-r * 0.2, r * 0.46], [r * 1.2, r * 0.5, r * 2, r * 0.46, r * (L - 0.5), r * 0.36], [r * 1.8, r * 0.76, r * 0.6, r * 0.86, -r * 0.2, r * 0.8]);
+      });
+      turn(up, () => { row(12, 1, (q) => 0.06 + Math.sin(q * 3) * 0.04); // 上あご
+        curve(g, '#2b3038', [-r, -r * 0.98], [r * 0.2, -r * 1.3, r * 1.7, -r * 0.92, r * (L - 0.25), -r * 0.42], [r * (L + 0.08), -r * 0.18, r * (L - 0.2), r * 0.08], [r * 2.2, r * 0.2, r * 1.2, r * 0.12, r * 0.1, r * 0.28], [-r * 0.5, r * 0.5], [-r * 1.5, r * 0.1, -r, -r * 0.98]); curve(g, '#444b54', [-r * 0.9, -r * 0.8], [r * 0.3, -r * 1.12, r * 1.7, -r * 0.78, r * (L - 0.4), -r * 0.34], [r * 1.9, -r * 0.36, r * 0.6, -r * 0.42, -r * 0.9, -r * 0.2]); curve(g, '#59616a', [-r * 0.2, -r * 0.86], [r * 0.8, -r * 0.98, r * 1.6, -r * 0.72, r * 2.3, -r * 0.5], [r * 1.4, -r * 0.62, r * 0.6, -r * 0.7, -r * 0.2, -r * 0.7]);
+        for (let i = 0; i < 9; i++) { const x = r * (0.1 + R(i, 125) * 2.4), y = -r * (0.18 + R(i, 126) * 0.4); line(g, [[x, y], [x + r * 0.24, y + r * (0.06 - R(i, 128) * 0.14)]], r * 0.026, 'rgba(16,18,24,0.6)'); } for (let i = 0; i < 6; i++) oval(g, r * (-0.6 + R(i, 129) * 1.4), -r * (0.1 + R(i, 130) * 0.7), r * 0.07, r * 0.055, '#87857a'); oval(g, r * (L - 0.45), -r * 0.24, r * 0.05, r * 0.035, '#14161c'); // 鼻の あな
+      });
+      g.restore();
     }
-    // ひげの ような 帆の 綱
-    if (k > 0.02) { g.globalAlpha = out; for (let i = 0; i < 8; i++) { const q = (i + 0.5) / 8, x = hx + (q - 0.5) * hr * 1.7, y = my + b * 0.7 + hr * (0.34 - Math.abs(q - 0.5) * 0.7), l = hr * (0.7 + R(i, 127) * 0.8), P = []; for (let m = 0; m <= 8; m++) { const v = m / 8; P.push([x + Math.sin(t * 0.9 + i * 1.7 + v * 3) * hr * 0.12 * v - (q - 0.5) * -hr * 0.5 * v, y + l * v]); } line(g, P, u * (0.009 - i % 3 * 0.002), i & 1 ? '#6f6656' : '#857a66'); if (i % 3 === 0) { const e = P[8]; poly(g, [e, [e[0] + hr * 0.16, e[1] + hr * 0.04], [e[0] + hr * 0.05, e[1] + hr * 0.2]], '#8e8878'); } } g.globalAlpha = 1; }
-    if (o.eye) { const n = 0.7 + 0.3 * Math.sin(t * 0.9), ex = hx + u * 0.012, ey = my - b * 0.1; g.fillStyle = rad(g, ex, ey, 0, u * 0.05, [0, `rgba(140,214,190,${0.4 * n})`], [1, 'rgba(140,214,190,0)']); g.fillRect(ex - u * 0.06, ey - u * 0.06, u * 0.12, u * 0.12); oval(g, ex, ey, u * 0.007, u * 0.006, `rgba(196,232,214,${n})`); }
     if (o.ship !== undefined) { const v = o.ship, x = mix(W * 1.05, cx, v), y = mix(H * 0.1, cy, v), s = u * 0.0046 * (1 - v * 0.62); if (v < 0.995) { g.save(); g.translate(x, y); g.rotate(-v * 0.5); boat(g, 0, 0, s, false); g.restore(); } }
-    for (let i = 0; i < 18; i++) { const v = (t * 0.22 + R(i, 102)) % 1, th = R(i, 103) * TAU + v * 3, z = u * 0.95 * (1 - v); oval(g, hx + Math.cos(th) * z * 1.2, my + Math.sin(th) * z * 0.8, u * 0.007 * (1.4 - v), u * 0.003, 'rgba(70,60,52,0.8)', th); } // 引かれる 木切れ
+    for (let i = 0; i < 18; i++) { const v = (t * 0.22 + R(i, 102)) % 1, th = R(i, 103) * TAU + v * 3, z = u * 0.95 * (1 - v); oval(g, hx + Math.cos(th) * z * 1.2, hy + Math.sin(th) * z * 0.8, u * 0.007 * (1.4 - v), u * 0.003, 'rgba(70,60,52,0.8)', th); } // 引かれる 木切れ
     edge(g, W, H, 0.4);
   };
 };
