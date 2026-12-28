@@ -65,7 +65,7 @@ export function spotMark(x, kind, glow) {
 }
 // 2つの 札を つなぐ 赤い 糸
 export function thread(x, w, h, a, b, lit) {
-  const g = brush(x, true), m = [(a[0] + b[0]) / 2, Math.max(a[1], b[1]) + h * 0.2], l = [a, [a[0] * 0.72 + m[0] * 0.28, a[1] * 0.35 + m[1] * 0.65], m, [b[0] * 0.72 + m[0] * 0.28, b[1] * 0.35 + m[1] * 0.65], b];
+  const g = brush(x, true), m = [(a[0] + b[0]) / 2, Math.max(a[1], b[1]) + Math.min(h * 0.16, (b[0] - a[0]) * 0.24)], l = [a, [a[0] * 0.72 + m[0] * 0.28, a[1] * 0.35 + m[1] * 0.65], m, [b[0] * 0.72 + m[0] * 0.28, b[1] * 0.35 + m[1] * 0.65], b];
   x.save(); if (lit) for (const [s, k] of [[16, 0.25], [8, 0.5]]) { x.shadowColor = '#ffd860'; x.shadowBlur = 14; g.L(l, `rgba(255,216,96,${k})`, s, { s: 1 }); }
   g.L(l, lit ? '#e83c48' : 'rgba(232,60,72,.55)', 4.5, { s: 1 }); x.shadowBlur = 3; x.shadowColor = '#000'; for (const [X, Y] of [a, b]) g.E(X, Y, 7, 7, ['#ff9a94', '#d8283c', '#7c0c20'], { lw: 3 }); x.restore();
 }

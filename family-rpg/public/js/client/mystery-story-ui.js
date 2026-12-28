@@ -7,7 +7,7 @@
 import { el } from './ui/dom.js';
 import { CSS } from './mystery-story-css.js';
 import { PAGES } from './mystery-story-pages.js';
-import { fill, list, person, spotMark, thread, sound, hush, shout, wide } from './mystery-story-fx.js';
+import { fill, list, person, spotMark, thread, sound, hush, shout, starburst, wide } from './mystery-story-fx.js';
 import * as PIC from './render/mystery-story-pics.js';
 
 const GUARD = 350, SLOW = 700, NEWS = 4200; // ページが かわった すぐ後の 押しすぎ ／ 答えを 決める ボタンを 受けとらない 間 ／ 知らせを 出す 間
@@ -40,7 +40,7 @@ export class StoryView {
   next() {
     this.ev = this.q.shift() || null; const e = this.ev;
     if (e) {
-      e.i = 0; e.at = performance.now();
+      e.no = e.i; e.i = 0; e.at = performance.now(); // no … 答え合わせの 何番目か
       if (e.e === 'card') { e.mode = 'read'; e.st = 0; this.sfx(e.again ? 'card' : 'item'); }
       else if (e.e === 'break') { if (list(e.pre).length) e.mode = 'pre'; else { e.i = -1; this.sfx('odd'); } }
       else if (e.e === 'flash') { this.pg = this.pg.filter((p) => p.k !== 'flash'); this.pick = null; this.sfx('yes'); }
@@ -102,7 +102,7 @@ export class StoryView {
     // 右下の ボタン
     const mk = (kind) => { const d = p.bar?.[kind]; if (!d) return null; const [t, fn, o = {}] = d, b = el('button', { class: `sy-b ${kind === 'go' && !o.plain ? 'gold' : ''} ${o.dot ? 'dot' : ''} ${o.lit ? 'lit' : ''}`, 'data-k': `bar:${kind}`, text: t, onclick: (e) => { e.stopPropagation(); if (kind !== 'back' && !o.mute) this.sfx('confirm'); fn(); } }); b.disabled = !!o.off; return this.m.put(kind, b); };
     const [note, go, tell, back] = ['note', 'go', 'tell', 'back'].map(mk); w.go = go && !go.disabled ? go : null; w.x = back; w.leave = p.bar?.back ? p.bar.back[1] : null;
-    w.bar.className = `sy-bar ${tell || back ? '' : 'sy-1'}`; w.bar.replaceChildren(...[note, go, tell, back].filter(Boolean));
+    w.bar.className = `sy-bar ${tell || back ? (note || go ? '' : 'sy-2') : 'sy-1'}`; w.bar.replaceChildren(...[note, go, tell, back].filter(Boolean));
     w.keys = { ...(tell ? { y: () => tell.click(), chat: () => tell.click() } : {}), map: () => this.board(), quick: () => this.board(), ...(go ? { r: () => { if (!go.disabled) { this.sfx('cursor'); w.nav.focusEl(go); } } } : {}) };
     // 絵（同じ 物なら かき直さない）
     const st = p.stage; if (st && st.key !== this.stKey) { this.stKey = st.key; w.stage.className = `sy-stage ${st.cls || ''}`; w.stage.replaceChildren(); fill(w.stage, st.draw, st.live).redraw(); } else if (!st && this.stKey) { this.stKey = ''; w.stage.replaceChildren(); }
@@ -148,6 +148,7 @@ export class StoryView {
   man(id, mood, key = '', o = {}) { return { key: `man:${id}:${mood}:${key}`, cls: o.cls, layer: o.layer, draw: (x, w, h) => person(x, id, mood, w, h, { z: w > h ? 1.05 : h < 300 ? 1.12 : 1, dy: h > w * 1.15 ? -h * 0.05 : h * 0.06, under: o.under }) }; }
   mark(kind, lit) { return this.small(`m:${kind}:${lit ? 1 : 0}`, 52, 52, (c) => spotMark(c, kind, lit)); }
   shoutEl(t) { const b = el('div', { class: 'sy-shout' }); fill(b, (x, w, h) => shout(x, w, h, t)); return b; }
+  star(x, y, z) { const b = el('div', { class: 'sy-star' }); b.style.cssText = `left:${Math.round(x)}px;top:${Math.round(y)}px;width:${Math.round(z)}px;height:${Math.round(z)}px`; fill(b, (c, a) => starburst(c, a)); return b; }
   // 選んだ 2枚。lit … つながった
   slots(w, h, a, b, lit) {
     const cw = Math.min(w * 0.42, 168, h * 0.8), top = Math.max(8, (h - cw * 1.02) * (lit ? 0.12 : 0.42)), x1 = Math.max(8, w * 0.25 - cw / 2), x2 = Math.min(w - cw - 8, w * 0.75 - cw / 2), pair = el('div', { class: 'sy-pair' });

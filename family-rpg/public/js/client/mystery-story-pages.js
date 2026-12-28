@@ -3,7 +3,7 @@
 //   pg_○○ … 自分で 開いた ページ ／ ev_○○ … 見せ場 ／ scene … 話の 場面 ／ quiz … 答え合わせ・推理ショー
 import { el } from './ui/dom.js';
 import { mysMan, isFace } from './render/mystery-face.js';
-import { fill, list, quote, wide, person, rays, loupe, starburst, stageLight, night, hexPaper } from './mystery-story-fx.js';
+import { fill, list, quote, wide, person, rays, loupe, stageLight, night, hexPaper } from './mystery-story-fx.js';
 import * as PIC from './render/mystery-story-pics.js';
 
 const GOAL = { 1: 'グスタフと、部屋を調べよう。', 2: '4人の話を聞いて、うそを見つけよう。', 3: '残ったなぞを、ひらめきでつなごう。' };
@@ -16,26 +16,29 @@ export const PAGES = {
   pg_room() {
     const s = this.s, r = s.rooms.find((x) => x.id === s.room) || s.rooms[0], g = s.glow || {}, spots = s.spots || [], men = (s.people || []).map((p) => p.id), n = s.next, ready = n && !n.lack, m = this.msg, left = s.cards.filter((c) => c.need).length;
     const seen = Object.fromEntries(spots.filter((x) => x.seen).map((x) => [x.id, 1])), done = (o) => (o.parts ? o.parts.every((p) => p.seen) : o.seen);
-    const mark = (o, kind, lit, fn, w, h) => { const [x, y] = PIC.roomSpot(r.id, o.id, w, h) || [w / 2, h / 2], b = el('button', { class: `sy-spot ${lit ? 'lit' : ''}`, 'data-k': `st:${o.id}`, 'aria-label': `${o.name}${kind === 'done' ? '（見た）' : ''}`, onclick: (e) => { e.stopPropagation(); fn(); } }, this.mark(kind, lit), el('span', { text: o.name })); b.style.left = `${Math.round(Math.max(34, Math.min(w - 34, x)))}px`; b.style.top = `${Math.round(Math.max(30, Math.min(h - 40, y)))}px`; return b; };
+    const mark = (o, kind, lit, fn, w, h) => this.spot(o, kind, lit, fn, PIC.roomSpot(r.id, o.id, w, h, men), w, h);
     const layer = (w, h) => [
       ...spots.map((o) => mark(o, done(o) ? 'done' : 'new', g.spot === o.id && (!g.room || g.room === r.id), () => { if (o.parts) { this.sfx('confirm'); this.open({ k: 'part', spot: o.id }); } else this.send('look', { spot: o.id }); }, w, h)),
       ...(s.people || []).map((o) => mark(o, 'talk', g.who === o.id, () => { this.sfx('confirm'); this.msg = null; this.open({ k: 'talk', who: o.id }); }, w, h)), el('div', { class: 'sy-here', text: r.name })];
     const rooms = el('div', { class: 'sy-rooms' }, s.rooms.map((x) => this.btn(`r:${x.id}`, x.name, () => { if (x.id === r.id) return; this.sfx('door'); this.send('go', { room: x.id }); }, `${x.id === r.id ? 'sel' : ''} ${g.room === x.id && x.id !== r.id ? 'lit' : ''}`, el('small', { class: x.left ? '' : 'z', text: `${x.left ? `あと${x.left}` : '✓'}${x.who?.length ? `　${x.who.length > 1 ? `${x.who.length}人` : x.who[0]}` : ''}` })))); rooms.style.setProperty('--n', s.rooms.length === 4 ? 4 : 3);
     return {
-      key: `room:${r.id}`, cls: 'room', head: [this.row(`第${s.ch}章　${s.chn || ''}`, wide() ? null : `手掛かり ${s.cards.length}`), this.boxes(4)],
+      key: `room:${r.id}`, cls: 'room', head: [el('div', {}, el('span', { class: 'sy-sub', text: `第${s.ch}章　` }), el('span', { class: 'sy-t', text: s.chn || '' })), this.boxes(4)],
       stage: { key: `room:${r.id}:${Object.keys(seen)}:${men}`, draw: (x, w, h, ms) => PIC.drawRoom(x, r.id, w, h, { seen, people: men, ms }), layer },
       body: [el('div', { class: 'sy-msg sy-in' }, el('div', {}, ...(m ? [el('i', { text: m.hint ? 'ヒント　' : m.name ? `${m.name}　` : '' }), m.t] : g.need || left ? ['「何が言える？」が、残っている手掛かりがある。'] : ready ? [el('i', { text: '手掛かりが、そろった！　' }), s.ch === 3 ? 'ベルを鳴らして、皆を集めよう。' : '皆の考えを合わせよう。'] : [s.goal || GOAL[s.ch] || '']))), rooms],
       bar: { note: [`手掛かり　${s.cards.length}`, () => this.open({ k: 'cards' }), { dot: !!left || s.cards.some((c) => c.new && !this.looked.has(c.id)), lit: !!g.need }], go: n ? [n.t, () => this.send('next'), { plain: !ready, lit: !!g.next, off: !!s.ask }] : null, tell: this.tellBtn(), back: ['事件ボード', () => { this.sfx('confirm'); this.open({ k: 'board' }); }, { dot: s.flash?.some((f) => f.ready && !f.done), lit: !!g.flash }] },
     };
   },
+  // 絵の 上の 押せる 印
+  spot(o, kind, lit, fn, at, w, h) {
+    const [x, y] = at || [w / 2, h / 2], b = el('button', { class: `sy-spot ${lit ? 'lit' : ''}`, 'data-k': `st:${o.id}`, 'aria-label': `${o.name}${kind === 'done' ? '（見た）' : ''}`, onclick: (e) => { e.stopPropagation(); fn(); } }, this.mark(kind, lit), el('span', { text: o.name })); b.style.left = `${Math.round(Math.max(34, Math.min(w - 34, x)))}px`; b.style.top = `${Math.round(Math.max(30, Math.min(h - 40, y)))}px`; return b;
+  },
   // 1つの 物の、どこを 見るか（グスタフの 顔と姿・帽子・手）
   pg_part(p) {
     const s = this.s, o = (s.spots || []).find((x) => x.id === p.spot); if (!o?.parts) { this.pg = [{ k: 'room' }]; return this.pg_room(); }
-    const c = s.cards.find((x) => o.parts.some((q) => q.card === x.id)), g = s.glow || {};
+    const g = s.glow || {}, left = o.parts.filter((q) => !q.seen).length;
     return {
-      key: `part:${o.id}`, head: [el('div', { class: 'sy-t', text: o.name }), sub('どこを調べる？')], stage: { key: `part:${o.id}`, draw: (x, w, h) => { night(x, w, h); }, layer: (w, h) => { const z = Math.min(w * 0.94, h * 1.02, 420), b = el('div', { class: 'sy-loupe' }); b.style.width = `${Math.round(z)}px`; b.style.transform = 'translate(-50%, -50%)'; fill(b, (x, a) => loupe(x, a, (y, u, v) => PIC.drawClue(y, c ? 'pose' : 'pose', u, v, 0))); return [b]; } },
-      body: [el('div', { class: 'sy-ops' }, o.parts.map((q) => this.btn(`q:${q.id}`, q.name, () => this.send('look', { spot: o.id, part: q.id }), g.part === q.id ? 'lit' : '', q.seen ? el('span', { class: 'ok', text: '　✓ 見た' }) : null)))],
-      bar: { tell: this.tellBtn(), back: ['戻る', () => this.back()] }, focus: `q:${(o.parts.find((q) => !q.seen) || o.parts[0]).id}`,
+      key: `part:${o.id}`, head: el('div', { class: 'sy-t', text: o.name }), stage: { key: `part:${o.id}`, draw: (x, w, h) => PIC.drawClue(x, o.id, w, h, 0), layer: (w, h) => o.parts.map((q) => this.spot(q, q.seen ? 'done' : 'new', g.part === q.id, () => this.send('look', { spot: o.id, part: q.id }), PIC.partSpot(q.id, w, h), w, h)) },
+      body: el('div', { class: 'sy-msg' }, el('div', { text: left ? 'どこを調べる？　絵の印を押そう。' : '3つとも調べた。' })), bar: { tell: this.tellBtn(), back: ['戻る', () => this.back()] }, focus: `st:${(o.parts.find((q) => !q.seen) || o.parts[0]).id}`,
     };
   },
   // 「答え合わせへ」と だれかが 言った 時
@@ -142,7 +145,7 @@ export const PAGES = {
     const pn = (id, s, bd, lie, tone) => { const c = this.faceEl(id, lie ? 'worry' : 'norm', s), e = el('button', { class: 'sy-pn', 'data-k': `p:${id}`, onclick: (v) => { v.stopPropagation(); this.sfx('confirm'); this.open({ k: 'paper', who: id }); } }, c, this.who(id), el('small', { text: this.s.who?.[id]?.job || '' }), lie ? el('span', { class: 'sy-ng', text: 'うそ' }) : null); void tone; c.style.borderColor = bd; if (lie) e.lastChild.style.top = `${s - 17}px`; return e; };
     const put = (e, x, y) => { e.style.left = x; e.style.top = y; box.append(e); };
     put(pn(C, 72, '#ffd66b'), '50%', '50%');
-    T.forEach((t, i) => { const [a, d] = P[i]; put(pn(t.who, F, t.lie ? '#ff7a80' : col[t.tone] || '#ecebf3', t.lie, t.tone), a ? 'calc(100% - 48px)' : '48px', d ? 'calc(100% - 46px)' : '48px'); if (t.t) put(el('div', { class: `sy-rl ${t.lie ? 'bad' : t.tone || ''}`, text: t.t }), a ? 'calc(74% - 4px)' : 'calc(26% + 4px)', d ? 'calc(74% - 12px)' : 'calc(26% + 8px)'); });
+    T.forEach((t, i) => { const [a, d] = P[i]; put(pn(t.who, F, t.lie ? '#ff7a80' : col[t.tone] || '#ecebf3', t.lie, t.tone), a ? 'calc(100% - 48px)' : '48px', d ? 'calc(100% - 46px)' : '48px'); if (t.t) put(el('div', { class: `sy-rl ${t.t.length < 6 ? 's' : ''} ${t.lie ? 'bad' : t.tone || ''}`, text: t.t, style: { maxWidth: `${{ 6: 3.6, 7: 4.6 }[t.t.length] || 5.6}em` } }), a ? 'calc(75% - 18px)' : 'calc(25% + 18px)', d ? 'calc(100% - 52px)' : '30px'); });
     return box;
   },
   pg_paper(g) {
@@ -177,7 +180,7 @@ export const PAGES = {
     const last = e.i >= l.length - 1, n = this.line(l[e.i] ?? ''), pic = e.pic || f?.pic, view = pic && e.i > 0;
     return {
       key: `flashed:${e.at}:${e.i}`, guard: e.i ? NEXT : 900, head: [el('div', { class: 'sy-t', text: e.q || f?.q || '' }), last && qs.length ? this.boxes(1, qs[0], qs[0]) : null],
-      stage: view ? { key: `fpic:${pic}`, cls: 'fade', live: true, draw: (x, w, h, ms) => PIC.drawPic(x, pic, w, h, ms, { pad: 0 }) } : { key: `flashed:${e.at}`, draw: night, layer: (w, h) => { const z = Math.min(140, h * 0.36), b = el('div'), t = el('div', { class: 'sy-big', text: 'ひらめいた！' }); b.style.cssText = `position:absolute;left:${w / 2 - z / 2}px;top:${h * 0.72 - z / 2}px;width:${z}px;height:${z}px`; fill(b, (x, a) => starburst(x, a)); t.style.bottom = `${Math.round(h * 0.03)}px`; return [this.slots(w, h, cs[0], cs[1], true), b, t, e.i ? null : el('div', { class: 'sy-white' })]; } },
+      stage: view ? { key: `fpic:${pic}`, cls: 'fade', live: true, draw: (x, w, h, ms) => PIC.drawPic(x, pic, w, h, ms, { pad: 0 }) } : { key: `flashed:${e.at}`, draw: night, layer: (w, h) => { const z = Math.min(w * 0.8, h * 0.62, 300), t = el('div', { class: 'sy-big', text: 'ひらめいた！' }); t.style.bottom = `${Math.round(h * (h > 400 ? 0.12 : 0.03))}px`; return [this.star(w / 2, h * 0.66, z), this.slots(w, h, cs[0], cs[1], true), t, e.i ? null : el('div', { class: 'sy-white' })]; } },
       body: [el('div', { class: 'sy-txt sy-in' }, last ? el('b', { text: n.t }) : quote(n.who, n.t)), last && qs.length ? el('div', {}, el('span', { class: 'sy-tag', text: `問い「${this.q1(qs[0])?.label || ''}」の答えが、変わった` })) : null],
       bar: { note: e.i ? ['1つ前へ', () => { e.i--; this.paint(); }] : null, go: last ? ['推理に加える', () => this.shut()] : ['次へ', () => { e.i++; this.sfx('talk'); this.paint(); }, { mute: 1 }] },
     };
@@ -188,7 +191,7 @@ export const PAGES = {
   crowd(focus, mood) {
     const ids = this.s.board.rows.map((r) => r.who);
     return (x, w, h) => {
-      stageLight(x, w, h); x.imageSmoothingQuality = 'high'; const big = focus && isFace(focus), k = Math.max(1.5, Math.min(3, h / (big ? 110 : 80), w / (big ? 130 : 118))), l = ids.filter((i) => i !== focus), n = l.length;
+      stageLight(x, w, h); x.imageSmoothingQuality = 'high'; const big = focus && isFace(focus), k = big ? Math.max(1.5, Math.min(3, h / 110, w / 130)) : Math.max(1.5, Math.min(6, h / 58, w / 84)), l = ids.filter((i) => i !== focus), n = l.length;
       l.forEach((id, i) => { const left = i < n / 2, j = left ? i : n - 1 - i, X = big ? (left ? 13 * k + 4 + j * 17 * k : w - 13 * k - 4 - j * 17 * k) : w * (i + 0.5) / n; x.drawImage(mysMan(`mysman:${id}`, big ? (left ? 'right' : 'left') : 'down'), X - 13 * k, h - 10 - 34 * k, 26 * k, 34 * k); });
       if (big) person(x, focus, mood || 'norm', w, h, { z: h > w ? 0.72 : 0.86, nobg: 1 });
     };
@@ -203,7 +206,7 @@ export const PAGES = {
     }
     if (q.done || !q.text) { const w = s.wait; return { key: `wait:${id}`, head, stage: stage(), body: [q.text ? el('div', { class: 'sy-txt', text: q.text }) : null, el('div', { class: 'sy-yes', text: w?.of > 1 ? `答えを決めた。ほかの人を待っている　${w.n}／${w.of}` : '答えを決めた。' }), w?.left ? sub(`あと${w.left}秒で、先へ進む`) : null, this.fam(q)], bar: { tell: this.tellBtn() } }; }
     if (this.peek) return { key: 'peek', cls: 'full', head: this.row('手掛かり', `${s.cards.length}枚`, 'sy-top'), body: this.cards().map((c) => this.showCard(c)), bar: { back: ['問いへ戻る', () => { this.peek = false; this.sfx('cancel'); this.paint(); }] } };
-    const got = !!this.sel2 && s.cards.some((c) => c.id === this.sel2), ok = q.pick ? (!who || this.sel !== null) && (!cards || got) : this.sel !== null, focus = who ? this.sel : q.who || (q.show && q.i >= q.n - 1 ? 'c1_4' : null);
+    const got = !!this.sel2 && s.cards.some((c) => c.id === this.sel2), ok = q.pick ? (!who || this.sel !== null) && (!cards || got) : this.sel !== null, focus = who ? this.sel : isFace(q.about) && q.about !== s.victim ? q.about : null;
     return {
       key: `quiz:${id}`, slow: 1, head: [head, q.show ? null : q.q ? this.boxes(wide() ? 2 : 4, q.q) : null], stage: stage(focus, q.show && q.i >= q.n - 1 ? 'worry' : ''),
       body: [el('div', { class: 'sy-txt' }, el('b', { text: q.text })),
@@ -214,16 +217,16 @@ export const PAGES = {
     };
   },
   ev_reveal(e) {
-    const l = list(e.lines), n = e.i ? this.line(l[e.i - 1]) : null, hit = list(e.hit), head = this.row(e.show || this.s.ch >= 4 ? '推理ショー' : '答え合わせ', e.n ? `問い ${e.no ?? e.q_i ?? e.at_i ?? ''}`.replace(/問い $/, '') : ''), cs = list(e.cards), more = e.i < l.length;
+    const l = list(e.lines), n = e.i ? this.line(l[e.i - 1]) : null, hit = list(e.hit), head = this.row(e.show || this.s.ch >= 4 ? '推理ショー' : '答え合わせ', e.n && e.no >= 0 ? `問い ${e.no + 1}／${e.n}` : ''), cs = list(e.cards), more = e.i < l.length;
     const go = ['次へ', more ? () => { e.i++; this.sfx('talk'); this.paint(); } : () => this.shut(), { mute: more }];
     if (n) return { key: `rev:${e.at}:${e.i}`, guard: NEXT, head, stage: { key: `st:${n.who || ''}:${n.face || ''}`, draw: this.crowd(n.who, n.face || 'norm') }, body: [n.who ? el('div', { class: 'sy-name', text: this.who(n.who) }) : null, say(quote(n.who, n.t))], bar: { note: ['1つ前へ', () => { e.i--; this.paint(); }], go } };
     return {
       key: `rev:${e.at}`, guard: 700, head: [head, sub(e.q || '')],
-      stage: { key: `rev:${e.at}`, draw: night, layer: (w, h) => { const z = Math.min(150, h * 0.52), b = el('div'), t = el('div', { class: 'sy-big', text: e.ok ? 'そのとおり！' : '本当は、こうだ' }); b.style.cssText = `position:absolute;left:${w / 2 - z / 2}px;top:${Math.max(4, h * 0.36 - z / 2)}px;width:${z}px;height:${z}px`; fill(b, (x, a) => starburst(x, a)); t.style.bottom = `${Math.round(h * 0.07)}px`; return [b, t]; } },
+      stage: { key: `rev:${e.at}`, draw: night, layer: (w, h) => { const t = el('div', { class: 'sy-big', text: e.ok ? 'そのとおり！' : '本当は、こうだ' }); t.style.bottom = `${Math.round(h * 0.07)}px`; return [this.star(w / 2, h * 0.42, Math.min(w * 0.8, h * 0.84, 320)), t]; } },
       body: [el('div', { class: 'sy-txt sy-in' }, el('b', { text: e.tx })), hit.length ? el('div', { class: 'sy-yes', text: `${hit.join('、')}が、見事に当てた！` }) : null, cs.length ? sub('この手掛かりが、皆のボードに入った') : null, cs.length ? el('div', { class: 'sy-cards' }, cs.map((c) => el('div', { class: 'sy-card' }, this.thumb(c), el('b', { text: c.t })))) : null], bar: { go },
     };
   },
-  ev_ch(e) { return { key: `ch:${e.ch}`, guard: 900, cls: 'scene', stage: { key: `ch:${e.ch}`, draw: night, layer: () => [el('div', { class: 'sy-chap' }, el('span', { text: `第${e.ch}章` }), el('b', { text: e.tx }))] }, body: el('div', { class: 'sy-txt', text: this.s.goal || GOAL[e.ch] || '' }), bar: { go: ['始める', () => this.shut()] } }; },
+  ev_ch(e) { return { key: `ch:${e.ch}`, guard: 900, cls: 'scene', stage: { key: `ch:${e.ch}`, draw: night, layer: () => [el('div', { class: 'sy-chap' }, el('span', { text: `第${e.ch}章` }), el('b', { text: e.tx.length > 10 ? e.tx.replace('、', '、\n') : e.tx }))] }, body: el('div', { class: 'sy-txt', text: this.s.goal || GOAL[e.ch] || '' }), bar: { go: ['始める', () => this.shut()] } }; },
 
   // ───── 話の 場面（1人1人の 速さで 送る）─────
   ev_scene() { return this.scene(this.scn2, false, () => this.shut()); },
