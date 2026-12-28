@@ -79,15 +79,16 @@ const KIT = {
     items: (c, me) => {
       const n = loadsOf(c).length, mine = !!c.load18?.[me], it = [item('引く', C18_PULL, n ? '荷を、綱切りの上へ' : '荷が無い', !n)];
       if (c.rest18) return { items: it, info: 'ふらついている。今のうちに、思い切り攻撃しよう！' };
-      if (c.blade18) return { items: it, info: mine ? '次の番、あなたの上に荷が落ちる！「引く」か、防御だ。' : n ? '次の番に、荷が落ちる！「引く」で、綱切りの上へ送ろう。' : 'みんなの上に、荷はもう無い。今は、攻撃だ！' };
-      if (mine) return { items: it, info: 'あなたの頭の上に、荷がある。「引く」で、綱切りの上へ送れる。' };
+      if (c.blade18) return { items: it, info: mine ? '次の番、あなたの上に荷が落ちる！倒れるほど重い。「引く」か、防御で助かる！' : n ? '次の番、仲間の上に荷が落ちる！倒れるほど重い。「引く」で、助けよう！' : 'みんなの上に、荷はもう無い。今は、攻撃だ！' };
+      if (mine) return { items: it, info: '頭の上の荷は、当たると倒れるほど重い。「引く」で、綱切りの上へ送ろう。' };
       if (n) return { items: it, info: `仲間の頭の上に、荷が${n}つ。「引く」で、綱切りの上へ送れる。` };
       return { items: it, info: c.over18 ? `綱切りの上に、荷が${c.over18}つ。重なるほど、大きくふらつく。` : '荷がつるされるまで、ふつうに攻撃しよう。' };
     },
     say: (ev, warn, good) => {
       const f = ev.c18tFall;
       if (f) return f.n > 1 ? good('荷が、重なって落ちた！') : f.n ? good('綱切りが、ふらついた！') : f.ids.length ? warn('荷が、落ちた！', 'smash') : false;
-      if (ev.c18tBlade) return warn(ev.c18tBlade.ids.length ? '刃が上がった！引け！' : '刃が、上がった');
+      if (ev.c18tHang?.first) return warn('荷は、倒れるほど重い！');
+      if (ev.c18tBlade) return warn(ev.c18tBlade.ids.length ? '荷が落ちる！引くか防御！' : '刃が、上がった');
       return false;
     },
     down: '刃が、止まった',

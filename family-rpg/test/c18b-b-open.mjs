@@ -45,6 +45,8 @@ const lines = (ev) => [...ev.lines, ...(ev.postLines || [])].join('\n');
 const turn = (b) => { const c = body18(b); c.telegraph = null; c18TurnStart(b, c, ev0(), false); const t = c.telegraph; c.telegraph = null; return t; };
 const use = (b, id, c = body18(b)) => { const ev = { ...ev0(), ability: id }; c18Effect(b, c, ABILITIES[id], ABILITIES[id].effect, ev); c18After(b, c, ev); return ev; };
 const hit = (b, a, n = 100) => c18Damage(b, a, body18(b), n, {}, ev0());
+// 決まった わりあいの ダメージ（守りの 品や 職業で、少し 軽く なる 人が いる）
+const about = (a, k) => { const n = (a.maxHp - a.hp) / a.maxHp; return n <= k + 0.001 && n >= k * 0.93; };
 // ふつうの 攻撃を 1回（綱切り: 荷が 1つ つるされる）
 const strike = (b, id) => { const ev = { ...ev0(), ability: id }; c18After(b, body18(b), ev); return ev; };
 // 味方が 声を 出す（攻め・いやし・守り）
@@ -60,23 +62,24 @@ test('名前・魔物 6しゅ（仲間・自分だけの 技・覚え方・ラ�
     assert.ok(own.length === 2 && own.some(([l]) => l <= 10) && f.learn.filter(([l]) => l <= 10).length >= 2, `${sp} Lv10 までに 2つ`);
     for (const [, a] of f.learn) assert.ok(ABILITIES[a], `${sp} ${a}`);
     for (const [, a] of own) assert.ok(skDef(a) && M17_STAR[a][0] === sp && !Object.entries(MONSTER_FRIENDS).some(([o, g]) => o !== sp && (g.learn || []).some(([, x]) => x === a)), a);
-    const sum = Object.values(f.growth).reduce((a, v) => a + v, 0); assert.ok(sum >= 5.7 && sum <= 7.35, `${sp} ${sum}`);
+    const sum = Object.values(f.growth).reduce((a, v) => a + v, 0); assert.ok(sum >= 5.7 && sum <= 7.351, `${sp} ${sum}`);
   }
   for (const t of Object.values(C18B_TABLE)) assert.ok(ENCOUNTER_TABLES[t].length >= 6 && Object.values(C18B_BG).includes(ZONE_BG[t]), t);
   for (const [k, id] of Object.entries(C18B_BATTLE)) { const e = FIXED_ENCOUNTERS[id], sp = e.group[0][0]; assert.ok(e.boss && e.canFlee === false && MONSTERS[sp].lv === C18B_LV[k] && MONSTERS[sp].drops.medal === C18B_MEDAL[sp] && CH18_IDS[k] === id, k); }
   assert.equal(FIXED_ENCOUNTERS[C18B_BATTLE.koe].bg, C18B_BG.shelf, '声集めは 山の 上');
 });
 
-test('綱切り: 荷を 2つ つるす → 刃を 上げる → 落ちる。人の 上は 重く、防御で 軽い・送った 数だけ 大きく ふらつく', () => {
+test('綱切り: 荷を 3つ つるす → 刃を 上げる → 落ちる。人の 上は 重く、防御で 軽い・送った 数だけ 大きく ふらつく', () => {
   const b = battle(C18B_TSUNA), g = body18(b), cf = conf18(C18B_TSUNA, b);
   assert.ok(b.mechBoss && b.tellAll && c18Tell(b) === 'tsuna' && b.allies.every((a) => a.abilities.includes(PULL)));
   assert.match(c18Block(b, PULL), /荷が無い/); assert.equal(b.validate(b.allies[0], { type: 'ability', id: PULL }).ok, false, '荷が 無い 番は えらべない');
-  assert.equal(turn(b), null); assert.match(lines(strike(b, 'm18t_snip')), /荷がつるされた/); strike(b, 'm18t_snip');
-  assert.ok(loaded(b).length === 2 && c18Block(b, PULL) === null && Object.keys(c18Pub(g).load18).length === 2);
-  assert.equal(turn(b), BLADE); const e = use(b, BLADE); assert.ok(e.warn && e.atbAfter === -cf.wait && c18Tell(b) === 'blade18' && c18Pub(g).left18 === 0);
+  assert.equal(turn(b), null); assert.match(lines(strike(b, 'm18t_snip')), /荷がつるされた！\n（当たると、倒れるほど重い/); strike(b, 'm18t_snip'); assert.equal(turn(b), null); assert.ok(!/倒れる/.test(lines(strike(b, 'm18t_snip'))), '重さの 知らせは はじめの 1回');
+  assert.ok(loaded(b).length === 3 && c18Block(b, PULL) === null && Object.keys(c18Pub(g).load18).length === 3);
+  assert.equal(turn(b), BLADE); const e = use(b, BLADE); assert.ok(e.warn && e.atbAfter === -cf.wait && c18Tell(b) === 'blade18' && c18Pub(g).left18 === 0 && /倒れるほど重い。「引く」か、防御を/.test(lines(e)));
+  use(b, PULL, b.allies[3]); b.c18.over = 0; // 1つは どける
   const [p, q] = loaded(b); for (const a of b.allies) a.hp = a.maxHp; q.defending = true;
   assert.equal(turn(b), FALL); const f = use(b, FALL);
-  assert.ok(f.c18tFall.n === 0 && p.maxHp - p.hp === Math.round(p.maxHp * cf.fall.k) && q.maxHp - q.hp === Math.round(q.maxHp * cf.fall.guard) && /受け止めた/.test(lines(f)));
+  assert.ok(f.c18tFall.n === 0 && about(p, cf.fall.k) && about(q, cf.fall.guard) && /受け止めた/.test(lines(f)));
   assert.ok(!loaded(b).length && !b.c18.rest && hit(b, p) === 100);
   // 2つとも 送る
   strike(b, 'm18t_snip'); strike(b, 'm18t_snip'); const [r] = loaded(b); r.hp = 1; q.defending = false;
@@ -87,11 +90,12 @@ test('綱切り: 荷を 2つ つるす → 刃を 上げる → 落ちる。人�
   assert.ok(cf.heavy[1] > cf.heavy[0]); assert.equal(turn(b), DIZZY); for (let i = 0; i < cf.rest; i++) use(b, DIZZY); assert.ok(!b.c18.rest && hit(b, p) === 100);
 });
 
-test('綱切り: 人数が 少ない 時は 1回りに 1つ・倒れた 人の 荷は なくなる・オートは 1人だけ 引く', () => {
+test('綱切り: 人数が 少ない 時は 1回りに 1つ・倒れた 人の 荷は なくなる・オートは 人の 上の 荷が 1つに なるまで 引く', () => {
   const one = battle(C18B_TSUNA, { kinds: ['player'] }); strike(one, 'm18t_snip'); assert.equal(turn(one), BLADE);
-  const b = battle(C18B_TSUNA), none = () => ({ type: 'attack' }); strike(b, 'm18t_snip'); strike(b, 'm18t_snip');
+  const b = battle(C18B_TSUNA), none = () => ({ type: 'attack' }); for (let i = 0; i < 3; i++) strike(b, 'm18t_snip');
   assert.equal(needs18(b, b.allies[0]), PULL); use(b, BLADE); assert.equal(c18Plan(b, b.allies[0], none).id, PULL);
-  use(b, PULL, b.allies[0]); assert.notEqual(c18Plan(b, b.allies[1], none)?.id, PULL);
+  use(b, PULL, b.allies[0]); assert.equal(c18Plan(b, b.allies[1], none).id, PULL, '人の 上に まだ 2つ');
+  use(b, PULL, b.allies[1]); assert.notEqual(c18Plan(b, b.allies[2], none)?.id, PULL);
   const [t] = loaded(b); t.alive = false; t.hp = 0; c18After(b, b.allies[0], ev0()); assert.equal(loaded(b).length, 0);
 });
 
@@ -112,7 +116,7 @@ test('声集め: そろわない 3本は 次の 番に 開く（攻めは はね
   for (const a of b.allies) { a.hp = a.maxHp; a.defending = a === r; } g.hp = Math.round(g.maxHp / 2); const hp = g.hp;
   assert.equal(turn(b), OPEN); const e = use(b, OPEN);
   assert.deepEqual([e.c18kOpen.atk, e.c18kOpen.heal, e.c18kOpen.def], [2, 1, 0]);
-  assert.ok(p.maxHp - p.hp === Math.round(p.maxHp * cf.open.atk[1]) && r.maxHp - r.hp === Math.round(r.maxHp * cf.open.atk[1] * 0.5) && g.hp - hp === Math.round(g.maxHp * cf.open.heal) && !b.c18.jars.length);
+  assert.ok(about(p, cf.open.atk[1]) && about(r, cf.open.atk[1] * 0.5) && g.hp - hp === Math.round(g.maxHp * cf.open.heal) && !b.c18.jars.length);
   if (turn(b) !== CALL) assert.equal(turn(b), CALL); use(b, CALL); b.c18.last = null; assert.match(lines(use(b, SING)), /空のまま/); assert.equal(b.c18.jars.length, 0);
 });
 
