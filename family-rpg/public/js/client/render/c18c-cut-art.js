@@ -5,7 +5,7 @@ import { backStitch } from './c18a-stitch.js';
 import { makeCanvas } from './pixel.js';
 import { AI } from './c18c-towa-art.js';
 import { drawFolk, poseFolk, umbrella } from './c18c-folk-art.js';
-import { drawC18b, ROPE, WOOD } from './c18b-npc-art.js';
+import { drawC18b, lantern, ROPE, WOOD } from './c18b-npc-art.js';
 
 const { sin, cos, abs, PI } = Math, TAU = PI * 2;
 const lin = (g, x0, y0, x1, y1, ...s) => { const q = g.createLinearGradient(x0, y0, x1, y1); s.forEach(([t, c]) => q.addColorStop(t, c)); return q; };
@@ -196,6 +196,107 @@ function sanbashi(W, H) {
     };
   });
 }
-const CUTS = { c_hari: hari, ...Object.fromEntries(['massugu', 'hodoku', 'ana'].map((k) => [`c_${k}`, (w, h) => nuime(w, h, k)])), c_mado: (w, h) => mado(w, h, 1), c_mado0: (w, h) => mado(w, h, 0), c_sanbashi: sanbashi };
+// ═════ ぬった 字 ═════  1字は 10×10 の ますの 中の 線（どの スマホでも おなじ 形に 見える ように、字の データは 使わない）
+const ZI = {
+  ヨ: '1.8,1.8 8,1.8! 8,8.8|2.2,5.1 7.8,5.1|1.6,8.4 8,8.4', ヘ: '.8,6 3.8,2.8! 9.2,7.8', イ: '7.6,.8 5,4 1.4,6|5.2,4 5.2,9.4', タ: '4,.8 3,3.2 1.2,5|3.6,2.2 8,2.2! 6.4,6 2.4,9.4|3.6,4.6 6.6,6.4', ゾ: '1.4,2.4 2.6,4.8|7,2.2 6.2,6 2.8,9.4|7.8,.6 8.4,1.8|9.2,.2 9.8,1.4', ウ: '5,.6 5,2.4|1.6,2.6 1.6,5|1.6,2.6 8.4,2.6! 7.4,6.4 3.6,9.4', カ: '1.2,3 8,3! 7.4,8.8! 5.8,8.2|4.6,.8 4,5.4 1.4,9.2', ン: '1.6,2.2 4,3.8|1.8,8.8 5.6,7.4 8.8,3', ナ: '1,3.4 9,3.4|5.4,.8 5,5.6 2.4,9.4', サ: '1,3.2 9,3.2|3.2,1.2 3.2,6|6.8,1 6.6,6 4,9.4', ワ: '1.8,1.8 1.8,4.6|1.8,1.8 8.2,1.8! 7.4,6 3.8,9.4', ラ: '2.4,1.4 7.6,1.4|1.6,4.2 8.2,4.2! 7,7 3.2,9.4', ハ: '3.4,2.4 2.8,5.6 1,8.6|6.4,2 7.6,5 9.2,8.4', ゼ: '1,4.4 8.2,3.4! 6.4,6|3.6,1 3.6,8.4! 8.4,8.6|8,.4 8.6,1.6|9.4,.1 9.9,1.2', コ: '1.8,2 8,2! 8,8.4|1.6,8.2 8,8.2', ズ: '2,1.8 7.4,1.8! 5.4,5.6 1.2,9.2|5.4,5.8 8.6,9|8.2,.3 8.8,1.5|9.5,0 9.9,1.1', エ: '2,2 8,2|5,2 5,8.4|1.2,8.4 8.8,8.4', ブ: '1.6,2.2 7.8,2.2! 6.4,6.4 2.8,9.4|8.3,.3 8.8,1.4|9.5,0 9.9,1.1', ゴ: '1.6,2.4 7.6,2.4! 7.6,8.6|1.4,8.4 7.6,8.4|8.2,.5 8.8,1.6|9.4,.1 9.9,1.2', ダ: '4,1 3,3.4 1.2,5.2|3.6,2.4 7.8,2.4! 6.4,6.2 2.4,9.4|3.6,4.8 6.4,6.6|8.4,.3 8.9,1.4|9.5,0 9.9,1.1', ガ: '1.2,3.2 7.6,3.2! 7,8.8! 5.6,8.2|4.4,1 3.8,5.4 1.4,9.2|8.4,.6 8.9,1.7|9.5,.2 9.9,1.3',
+};
+// 線 1本 → なめらかな 点の 列（! は 角）
+const strokes = (c) => (ZI[c] || '').split('|').map((q) => { const P = q.split(' ').map((p) => { const k = p.endsWith('!'), [x, y] = p.replace('!', '').split(',').map(Number); return [x, y, k]; }), o = []; for (let i = 0; i < P.length - 1; i++) { const a = P[i], b = P[i + 1], p = a[2] || !i ? a : P[i - 1], n = b[2] || i === P.length - 2 ? b : P[i + 2], N = Math.max(3, Math.ceil(Math.hypot(b[0] - a[0], b[1] - a[1]) * 5)); for (let j = 0; j < N; j++) { const t = j / N, h = (u, v, w, z) => 0.5 * (2 * v + (w - u) * t + (2 * u - 5 * v + 4 * w - z) * t * t + (3 * v - u - 3 * w + z) * t * t * t); o.push([h(p[0], a[0], b[0], n[0]), h(p[1], a[1], b[1], n[1])]); } } o.push(P[P.length - 1].slice(0, 2)); return o; });
+
+// ═════ 手紙（7-2）═════  三十八年前の 紙だけ。字は 描かない（ゲームが 上に 出す）。動くのは 灯だけ
+//   字を 置く 所。たんい … 画面の 短い 辺 ÷ 100、原点は 画面の まん中、右と 下が ＋（よこ画面も たて画面も おなじ）。紙と いっしょに 少し かたむく
+export const TEGAMI18C = { rot: -2, lines: [[0, -31], [0, -20], [0, -9]], size: 7, wide: 60, date: [0, 27], dateSize: 3.6, ink: '#3a2a24' }; // 折り目は 0 の よこ 1本と たて 1本。行は よこの 折り目より 上
+const TBL = so(['#3a2620', '#52382c', '#6e4e3a', '#8c684c', '#ac8864', '#d2b088'], '#1e1414');
+function tegami(W, H) {
+  return scene(W, H, (f) => {
+    const PW = 76, PH = 88, Q = 10, desk = fine(f.w, f.h, (K) => { for (let i = -5; i < 6; i++) { const y = i * 21 + 6, a = K.poly([[-160, y], [160, y + 1], [160, y + 20.6], [-160, y + 19.6]], TBL, { n: [-0.05, -0.2], bias: (rnd(i + 9, 1) - 0.5) * 0.16, cast: false }, 0); for (let q = 0; q < 7; q++) { const x = mix(f.x0, f.x1, rnd(i + 9, 10 + q)), v = y + 4 + rnd(i + 9, 20 + q) * 13, l = 14 + rnd(i + 9, 30 + q) * 26; K.crease([[x, v], [x + l * 0.5, v + 0.8], [x + l, v + 0.2]], 0.6, q % 3 ? -0.2 : 0.14, [a]); } } });
+    const pap = makeCanvas(PW * Q, PH * Q); { const g = pap.getContext('2d'); g.scale(Q, Q); const E = []; const side = (x0, y0, x1, y1, s) => { for (let i = 0; i < 40; i++) { const t = i / 40, d = (rnd(i, s) - 0.5) * 0.7 + sin(t * 9 + s) * 0.5; E.push([mix(x0, x1, t) + (x0 === x1 ? d : 0), mix(y0, y1, t) + (y0 === y1 ? d : 0)]); } }; side(1.6, 1.6, PW - 1.6, 1.6, 1); side(PW - 1.6, 1.6, PW - 1.6, PH - 1.6, 2); side(PW - 1.6, PH - 1.6, 1.6, PH - 1.6, 3); side(1.6, PH - 1.6, 1.6, 1.6, 4);
+      g.beginPath(); E.forEach((p) => g.lineTo(...p)); g.closePath(); g.clip(); g.fillStyle = '#e2d3ac'; g.fillRect(0, 0, PW, PH);
+      for (let i = 0; i < 60; i++) glow(g, rnd(i, 11) * PW, rnd(i, 12) * PH, 5 + rnd(i, 13) * 14, i % 3 ? '190,160,108' : '250,242,216', 0.16, 4 + rnd(i, 14) * 10); for (let i = 0; i < 700; i++) { const x = rnd(i, 15) * PW, y = rnd(i, 16) * PH, a = rnd(i, 17) * PI, l = 0.6 + rnd(i, 18) * 2; g.strokeStyle = i % 2 ? 'rgba(140,108,62,0.2)' : 'rgba(255,250,230,0.28)'; g.lineWidth = 0.1; g.beginPath(); g.moveTo(x, y); g.lineTo(x + cos(a) * l, y + sin(a) * l); g.stroke(); }
+      for (const [a, b, c, d] of [[0, 0, 9, 0], [PW, 0, PW - 9, 0], [0, 0, 0, 9], [0, PH, 0, PH - 11]]) { g.fillStyle = lin(g, a, b, c, d, [0, 'rgba(112,66,28,0.72)'], [0.3, 'rgba(140,90,42,0.36)'], [1, 'rgba(150,104,56,0)']); g.fillRect(0, 0, PW, PH); } for (let i = 0; i < 26; i++) { const e = i % 4, t = rnd(i, 21); glow(g, e === 0 ? t * PW : e === 1 ? PW : e === 2 ? t * PW : 0, e === 0 ? 0 : e === 2 ? PH : t * PH, 3 + rnd(i, 22) * 5, '108,62,26', 0.3); } // ふちが 茶色い
+      // 折り目（四つに たたんだ あと）
+      for (const [x0, y0, x1, y1] of [[PW / 2, 0, PW / 2 + 0.4, PH], [0, PH / 2, PW, PH / 2 + 0.6]]) { const v = x1 - x0 < 1; for (const [d, w, c] of [[-1.4, 3, 'rgba(120,86,46,0.2)'], [0, 0.4, 'rgba(92,60,34,0.6)'], [0.5, 0.36, 'rgba(255,248,226,0.7)']]) { g.strokeStyle = c; g.lineWidth = w; g.beginPath(); g.moveTo(x0 + (v ? d : 0), y0 + (v ? 0 : d)); g.lineTo(x1 + (v ? d : 0), y1 + (v ? 0 : d)); g.stroke(); } }
+      glow(g, PW / 2, PH / 2 + 27, 15, '250,238,204', 0.55, 5); // 日付の 所
+      glow(g, 60, 74, 9, '150,110,62', 0.24); glow(g, 61, 75, 6.4, '232,216,178', 0.3); }
+    return { paint(g) { box(g, f, '#241612'); full(g, desk); g.save(); g.rotate(-0.035); g.globalCompositeOperation = 'multiply'; for (let i = 0; i < 5; i++) { g.fillStyle = 'rgba(58,34,34,0.2)'; g.fillRect(-PW / 2 + 1 + i * 0.4, -PH / 2 + 2 + i * 0.5, PW, PH); } g.globalCompositeOperation = 'source-over'; g.drawImage(pap, -PW / 2, -PH / 2, PW, PH); g.restore(); },
+      tick(g, s) { const k = 1 + 0.03 * sin(s * 2.3) + 0.02 * sin(s * 5.1); g.save(); g.globalCompositeOperation = 'multiply'; const q = g.createRadialGradient(8, -16, 10, 0, 0, 96 * k); q.addColorStop(0, '#fff4dc'); q.addColorStop(0.5, '#f0cfa4'); q.addColorStop(1, '#5a4660'); g.fillStyle = q; g.fillRect(f.x0, f.y0, f.w, f.h); g.restore(); vig(g, f, '26,14,28', 0.5); } };
+  });
+}
+
+// ═════ 布の 名札の 列（2-1）═════  くぎの 列。字は 全部 ぬって ある。はしの くぎは、すりへって いて、何も かかって いない
+const TAGS = ['ヨヘイ', 'タイゾウ', 'カンナ', 'サワラ', 'ハゼ', 'コズエ', 'ブンゴ', 'イナダ', 'カサゴ', 'ヨナガ'], WALL = so(['#6a5240', '#856a52', '#a28668', '#bea284', '#d8c0a2', '#f0dec4'], '#3a2a24'), PEG = so(['#5a3e2c', '#7a583e', '#9c7652', '#bc966c', '#d8b68c', '#f2dab4'], '#2e1e18');
+function nafuda(W, H) {
+  return scene(W, H, (f) => {
+    const wide = f.wide, n = wide ? 11 : 6, dx = wide ? 16 : 16.4, rows = wide ? [-22] : [-50, 14], k = wide ? 1.12 : 1.2, st = fine(f.w, f.h, (K) => {
+      for (let i = -8; i < 9; i++) { const a = K.poly([[i * 15 - 7.4, f.y0 - 4], [i * 15 + 7.4, f.y0 - 4], [i * 15 + 7.4, f.y1 + 4], [i * 15 - 7.4, f.y1 + 4]], WALL, { n: [-0.1, -0.16], bias: (rnd(i + 9, 1) - 0.5) * 0.12, cast: false }, 0); for (let q = 0; q < 5; q++) { const y = mix(f.y0, f.y1, rnd(i + 9, 5 + q)), x = i * 15 - 5 + rnd(i + 9, 12 + q) * 9; K.crease([[x, y], [x + 0.6, y + 9], [x, y + 17]], 0.5, q % 2 ? -0.18 : 0.12, [a]); } }
+      rows.forEach((y, r) => { K.poly([[f.x0 - 6, y - 5], [f.x1 + 6, y - 5], [f.x1 + 6, y + 3.6], [f.x0 - 6, y + 3.6]], PEG, { cast: true, n: 'row' }, 0); K.crease([[f.x0, y + 1.6], [f.x1, y + 1.8]], 0.5, -0.24);
+        for (let i = 0; i < n; i++) { const j = r * n + i, x = (i - (n - 1) / 2) * dx; if (!wide && j > 10) continue; const name = TAGS[j];
+          if (!name) { K.ball(x, y - 0.6, 2.4, 2.4, PEG, { cast: true, bias: 0.24 }); K.ball(x - 0.3, y - 0.9, 1.4, 1.3, PEG, { cast: false, ol: 'none', bias: 0.5 }); continue; } // すりへった くぎ
+          K.ball(x, y - 0.8, 1.9, 1.9, PEG, { cast: true }); const T = K.sub(x, y + 0.6, (rnd(j, 3) - 0.5) * 0.09, k), len = [...name].length, h = 9 + len * 5.4, c = T.poly([[-4.9, 6.6, 1], [-4.7 + rnd(j, 5) * 0.4, h], [4.9, h + (rnd(j, 6) - 0.5) * 1.2, 1], [4.8, 6.4, 1], [0, 5.6]], SAIL, { cast: true, n: [-0.1, -0.14], bias: (rnd(j, 4) - 0.5) * 0.22 }, 1); T.tube([[-3.4, 7], [-0.8, -1.4], [0.8, -1.4], [3.4, 7]], 0.42, ROPE, { cast: true }); T.crease([[-3, 8], [-3.4, h * 0.6], [-2.8, h - 1]], 0.7, -0.14, [c]); T.crease([[3.6, 9], [3.2, h * 0.7]], 0.7, 0.12, [c]);
+          for (const q of [-1, 1]) for (let e = 8; e < h - 1; e += 2.2) T.ink([[q * 4, e], [q * 4, e + 1.1]], 2, '#a89c84', 0); // ふちの ぬい目
+          [...name].forEach((ch, m) => strokes(ch).forEach((P) => { const X = (p) => [-2.4 + p[0] * 0.5, 8.2 + m * 5.4 + p[1] * 0.5], L = P.map(X); T.ink(L, 4, '#6a86a0', 0); for (let e = 0; e < L.length - 1; e += 4) T.ink(L.slice(e, e + 3), 4, '#26425e', 0); })); } });
+      const by = f.y1 - 11; K.poly([[f.x0 - 6, by], [f.x1 + 6, by - 0.6], [f.x1 + 6, f.y1 + 6], [f.x0 - 6, f.y1 + 6]], so(['#5c7088', '#7288a0', '#8ea4b8', '#acbfcc', '#cad8de', '#eaf2f2'], '#2c3a4c'), { cast: true, n: 'row' }, 0); for (let i = 0; i < 9; i++) { const x = mix(f.x0, f.x1, (i + 0.5) / 9); K.crease([[x, by + 1], [x + 1.4, by + 8], [x, f.y1]], 0.9, i % 2 ? -0.2 : 0.16); } K.tube([[f.x0 - 6, by], [f.x1 + 6, by - 0.6]], 1.1, SAIL, { cast: false });
+    });
+    return { paint(g) { box(g, f, '#6a4e3e'); full(g, st); g.save(); g.globalCompositeOperation = 'multiply'; box(g, f, lin(g, f.x0, f.y0, f.x1 * 0.8, f.y1, [0, '#fffaf0'], [0.6, '#fbe8cc'], [1, '#c8a8a0'])); g.restore(); g.save(); g.globalCompositeOperation = 'screen'; for (const d of [0, 34]) pg(g, [[f.x0 + d, f.y0], [f.x0 + d + 22, f.y0], [f.x0 + d + 78, f.y1], [f.x0 + d + 48, f.y1]], 'rgba(255,240,206,0.13)'); g.restore(); vig(g, f, '70,44,40', 0.3); },
+      tick(g, s) { g.save(); g.globalCompositeOperation = 'screen'; for (let i = 0; i < 12; i++) { const x = f.x0 + 20 + rnd(i, 60) * 70 + sin(s * 0.3 + i) * 4, y = mix(f.y0, f.y1, (rnd(i, 61) + s * 0.012) % 1); g.fillStyle = `rgba(255,246,222,${0.2 + 0.2 * sin(s + i)})`; g.fillRect(x, y, 0.5, 0.5); } g.restore(); } };
+  });
+}
+// ═════ からの いすの 列と、くつの 跡（4-6）═════  夜。灯は 一つ。外（こちら）へ 向いた いす 11。だれも いない。前の 砂に くつの 跡（どれも 前の 方が 深い）。一組だけ 両足が そろって いる
+const STN = so(['#4c4e5c', '#646672', '#80828a', '#9e9ea2', '#bebcba', '#e0dcd2'], '#262632'), SANDN = so(['#5c5260', '#786a6e', '#96867e', '#b29e8e', '#ccb8a0', '#e6d4b8'], '#2e2636'), CHW = [WALL, PEG, so(['#4c4440', '#665a52', '#847468', '#a29080', '#beae9c', '#dccfbe'], '#241e20')], MOFU = [['#4a5a7c', '#64769a', '#8294b4', '#a4b2c8'], ['#7c4a48', '#9c6660', '#b8867c', '#d0a89c'], ['#5a6a50', '#768868', '#96a686', '#b6c2a6']].map((c) => so(['#2e2c40', c[0], c[1], c[2], c[3], '#e6e4da'], '#1e1a2a'));
+function chair(K, i, k, tag) { // こちら向き。足もとの まん中が 原点
+  const T = K.sub(0, 0, 0, k), M = CHW[i % 3], b = (P, o = {}) => T.poly(P, M, { cast: true, ...o }, 0);
+  for (const d of [-1, 1]) b([[d * 5 - 0.8, -25], [d * 5 + 0.8, -25], [d * 4.8 + 0.8, -2.4], [d * 4.8 - 0.8, -2.4]], { bias: -0.1 }); // 後ろの 足と 背
+  if (i % 3 === 1) for (const x of [-2.4, 0, 2.4]) b([[x - 0.6, -23], [x + 0.6, -23], [x + 0.6, -11], [x - 0.6, -11]], { bias: -0.08 }); else b([[-4.6, -17.6], [4.6, -17.6], [4.6, -15], [-4.6, -15]]);
+  b(i % 3 === 2 ? [[-5.6, -25.4], [0, -27.2], [5.6, -25.4], [5.6, -21.8], [-5.6, -21.8]] : [[-5.6, -25.6], [5.6, -25.6], [5.6, -21.8], [-5.6, -21.8]], { bias: 0.1 });
+  if (tag) { T.tube([[-1.6, -20], [-1, -25.8], [1, -25.8], [1.6, -20]], 0.36, ROPE, { cast: false }); T.poly([[-2.3, -20.2], [2.3, -20], [2.2, -13.6], [-2.2, -13.8]], SAIL, { cast: true }, 0); for (const y of [-18.6, -16.8, -15]) T.ink([[-0.9, y - 0.4], [0.9, y - 0.2]], 3, '#26425e', 0); }
+  for (const d of [-1, 1]) b([[d * 5.8 - 0.95, -9], [d * 5.8 + 0.95, -9], [d * 5.8 + 0.8, 0], [d * 5.8 - 0.8, 0]]); b([[-5.6, -4.6], [5.6, -4.6], [5.6, -3.4], [-5.6, -3.4]], { bias: -0.14 });
+  b([[-5.6, -12.6], [5.6, -12.6], [7, -9.4], [-7, -9.4]], { bias: 0.24, n: 'flat' }); b([[-7, -9.4], [7, -9.4], [7, -7.6], [-7, -7.6]], { bias: -0.04 }); return T;
+}
+// くつの 跡 1つ: かかとは 浅く、つま先（こちら）は 深い。前に 砂が 少し もり上がる
+const FT = [[-1.2, -1.5], [1.2, -1.5], [2, 1.6], [1.5, 4.2], [0, 5], [-1.5, 4.2], [-2, 1.6]], sole = (K, x, y, a, k = 1.55) => { const T = K.sub(x, y, a, k), o = { cast: false, ol: 'none', n: 'flat' }, P = (p, b, q = 3) => T.poly(p, SANDN, { ...o, bias: b }, q); P([[-2.5, 1.6], [-1.9, 4.6], [0, 6.2], [1.9, 4.6], [2.5, 1.6], [1.6, 3.4], [-1.6, 3.4]], 0.62); P([[-1.2, -5], [1.2, -5], [1.35, -3.4], [1, -2.2], [-1, -2.2], [-1.35, -3.4]], -0.34); P(FT, -0.62); T.poly([[-1.8, 1.6], [1.8, 1.6], [1.5, 4.2], [0, 5], [-1.5, 4.2]], so(['#241e30', '#2c2538', '#352d42', '#40364c', '#4c4058', '#5a4c64'], '#1c1828'), o, 3); };
+// [まん中からの 所, いすの 形, 0 立つ・1 たおれた・2 毛布が かかる, 名札]。間の 23 は、いすを 1つ 出した あと
+const ROWI = [[-84, 0, 0, 1], [-69, 2, 0, 1], [-54, 1, 0, 1], [-39, 0, 1, 0], [-23.6, 2, 0, 1], [-7.4, 1, 0, 0], [7.4, 0, 0, 1], [39, 2, 2, 1], [54, 1, 1, 0], [69, 0, 0, 1], [84, 2, 0, 1]];
+function isu(W, H) {
+  return scene(W, H, (f) => {
+    const wide = f.wide, G = wide ? -8 : -6, HY = G - 13, LX = 24, LY = G - 3, st = fine(f.w, f.h, (K) => {
+      K.poly([[f.x0 - 6, HY - 2], [f.x1 + 6, HY - 2], [f.x1 + 6, f.y1 + 6], [f.x0 - 6, f.y1 + 6]], SANDN, { n: [0, -0.2], cast: false, ol: 'none' }, 0); for (let i = 0; i < 26; i++) { const y = mix(HY + 5, f.y1, rnd(i, 1) ** 0.8), x = mix(f.x0, f.x1, rnd(i, 2)), l = 7 + rnd(i, 3) * 14; K.crease([[x, y], [x + l * 0.5, y - 0.7], [x + l, y + 0.2]], 0.7, i % 2 ? -0.13 : 0.12); }
+      // 後ろは 帆の すそ。大きな 石で 押さえて ある
+      const top = f.y0 - 6, hem = Array.from({ length: 25 }, (_, i) => [mix(f.x1 + 6, f.x0 - 6, i / 24), HY - 1.4 + sin(i * 1.7) * 0.9]), sl = K.poly([[f.x0 - 6, top], [f.x1 + 6, top], ...hem], SAIL, { cast: true, n: [-0.1, -0.1], bias: -0.1 }, 2); for (let i = 0; i < 13; i++) { const x = mix(f.x0, f.x1, (i + 0.5) / 13), d = (rnd(i, 5) - 0.5) * 8; K.crease([[x + d, top + 6], [x + d * 0.4, (top + HY) / 2], [x, HY - 3]], 1.2, i % 2 ? -0.24 : 0.14, [sl]); } backStitch(K, [[f.x0 - 4, HY - 5.4], [0, HY - 4.6], [f.x1 + 4, HY - 5.4]], wide ? 40 : 24, { t: 2, c: '#7e90a8' });
+      for (const [x, r] of [[-76, 7], [-47, 6], [-15, 7.4], [15, 5.6], [47, 7], [75, 6]]) K.poly([[x - r, HY + 2.4], [x - r * 0.8, HY - r * 0.6], [x - r * 0.1, HY - r * 0.86], [x + r * 0.8, HY - r * 0.5], [x + r, HY + 2.2], [x, HY + 3.2]], STN, { cast: true }, 3);
+      // くつの 跡: 立ち上がって 前へ 出る 一歩（左右が ずれる）
+      const steps = (x, i) => { const s = rnd(i, 7) < 0.5 ? 1 : -1; const y = G + 17 + rnd(i, 8) * 3; sole(K, x - 3.4, y + (s > 0 ? 0 : 9), (rnd(i, 9) - 0.3) * 0.24); sole(K, x + 3.4, y + (s > 0 ? 9 : 0), (rnd(i, 11) - 0.7) * 0.24); };
+      ROWI.forEach(([x], i) => { if (i === 5) for (const d of [-1, 1]) sole(K, x + d * 3.3, G + 18, 0); else if (i !== 6) steps(x, i); }); steps(23.6, 20); 
+      const cloth = (x, y, i, k = 1) => { const T = K.sub(x, y, 0, k), c = T.poly([[-8, 1.6], [-7, -1.6], [-3, -3.4], [1.4, -2.2], [5, -3.6], [8, -0.8], [8.6, 2], [4, 3.2], [0, 2.2], [-4, 3.4]], MOFU[i], { cast: true }, 3); T.crease([[-6, 0.6], [-2, -1.6], [2, 0.4], [6, -1.8]], 0.8, -0.3, [c]); T.crease([[-3, 2], [1, 0.6], [6, 1.6]], 0.7, 0.24, [c]); };
+      ROWI.forEach(([x, i, how, tag], n) => {
+        if (how === 1) { const T = K.sub(x + (n === 3 ? 7 : -8), G - 1, n === 3 ? -1.46 : 1.42, 1); chair(T, i, 0.98, 0); cloth(x + (n === 3 ? 2 : -3), G + 3.2, n === 3 ? 0 : 2, 0.92); return; }
+        const T = chair(K.sub(x, G, (rnd(n, 12) - 0.5) * 0.03), i, 1.04, tag);
+        if (n === 5) { T.poly([[-3.4, -13.6], [3.2, -13.8], [3.8, -11.6], [-3.8, -11.4]], SAIL, { cast: true, bias: 0.4, n: 'flat' }, 0); for (const q of [0, 0.9]) T.poly([[-3.8, -11.4 + q], [3.8, -11.6 + q], [3.8, -10.8 + q], [-3.8, -10.6 + q]], SAIL, { cast: false, bias: 0.06 }, 0); T.ink([[-1.6, -13], [0.2, -13.1]], 3, '#26425e', 0); T.ink([[-0.8, -12.4], [1.4, -12.5]], 3, '#26425e', 0); } // 四つに たたんだ 名札
+        if (how === 2) { const c = T.poly([[-6.4, -12.6], [3.4, -13], [5.2, -9.8], [5.6, -3], [6.4, 1.4], [1.4, 2.4], [-1.4, 0], [-1, -6], [-6.8, -9.4]], MOFU[1], { cast: true }, 3); T.crease([[1, -11], [2.4, -5], [3, 1]], 0.9, -0.3, [c]); T.crease([[-1, -10], [0.4, -4], [0.6, 0]], 0.7, 0.24, [c]); } });
+      cloth(-61, G + 4, 1, 0.8);
+      lantern(K, LX, LY - 9.6, 0, 0.92);
+    });
+    return { paint(g) { full(g, st); g.save(); g.globalCompositeOperation = 'multiply'; box(g, f, '#5c6696'); g.restore(); },
+      tick(g, s) { const k = 1 + 0.04 * sin(s * 2.1) + 0.02 * sin(s * 5.3), R = wide ? 74 : 58; g.save(); g.globalCompositeOperation = 'lighter'; glow(g, LX - 4, G + 2, R * k, '176,104,44', 0.42, R * 0.52); glow(g, LX, LY - 1.6, 20 * k, '255,190,100', 0.34); glow(g, LX, LY - 1.6, 5.4, '255,226,160', 0.6); glow(g, -7.4, G - 12, 6, '255,226,190', 0.16); g.restore(); vig(g, f, '10,12,30', 0.72, 0.36); } };
+  });
+}
+
+// ═════ 折れた 針（10-3）═════  太い 針が 二つに 折れて いる。頭の 方は 布の 上に のこり、先の 方が 布を すべって 裂け目へ 落ちて 行く（4秒で 見えなく なる。その あと 止まる）
+const SHN = new WeakMap(), RIP = [[-150, 30], [-70, 27], [-34, 22], [0, 18], [28, 20], [60, 15], [150, 8]];
+function oreta(W, H) {
+  return scene(W, H, (f) => {
+    const z = f.wide ? 1 : 0.76, cloth = fine(f.w, f.h, (K) => { const c = K.poly([[-160, -160], [160, -160], ...[...RIP].reverse()], SAIL, { n: [-0.14, -0.26], bias: -0.02, cast: true }, 2); weave(K, c, f.x0 - 4, f.y0 - 4, f.x1 + 4, 32, 0, 2.8); across(K, f, [[[-30, -34, -26, -32]], [[-6, -12, -2, -14], 0.8], [[12, 4, 10, 0], 0.8]], [c]);
+        for (let i = 0; i < 44; i++) { const t = (i + 0.5) / 44, x = mix(-130, 130, t), j = RIP.findIndex((p) => p[0] > x), a = RIP[j - 1], b = RIP[j], y = mix(a[1], b[1], (x - a[0]) / (b[0] - a[0])), l = 2.4 + rnd(i, 1) * 5; K.lock([x, y - 0.6], [x + (rnd(i, 2) - 0.5) * 3, y + l * 0.5], [x + (rnd(i, 3) - 0.5) * 5, y + l], 0.5, SAIL, { cast: false }); }
+        K.sub(0, 0, 0, z).tube([[-20, -34], [-32, -38], [-44, -30], [-40, -20], [-54, -20], [-58, -12], [-50.4, -11.4]], 0.8, THR, { cast: true }); }), // 糸は 頭の 穴に 通った まま
+      low = fine(f.w, f.h, (K) => { const c = K.poly([[-160, 52], [-60, 47], [0, 44], [60, 40], [160, 32], [160, 160], [-160, 160]], SAIL, { n: [0, -0.3], bias: -0.24, cast: false }, 2); across(K, f, [[[62, 58, 60, 52]]], [c]); }),
+      zig = [[7, -3.2], [5, -1.4], [8.4, 0.2], [4.6, 1.6], [7, 3.2]], half = (tip) => fine(76, 16, (K) => { sailNeedle(K, tip ? -45 : -31, 0, 76, 3, tip ? -400 : 0); }), cutN = (c, tip) => { const g = c.getContext('2d'), w = c.width, h = c.height; g.save(); g.setTransform(4, 0, 0, 4, w / 2, h / 2); g.globalCompositeOperation = 'destination-out'; g.beginPath(); const o = tip ? -14 : 0; if (tip) { zig.forEach(([x, y]) => g.lineTo(x + o, y * 1.3)); g.lineTo(-60, 9); g.lineTo(-60, -9); } else { zig.forEach(([x, y]) => g.lineTo(x + o, y * 1.3)); g.lineTo(60, 9); g.lineTo(60, -9); } g.closePath(); g.fill(); g.restore(); g.save(); g.setTransform(4, 0, 0, 4, w / 2, h / 2); g.globalCompositeOperation = 'source-atop'; g.strokeStyle = '#f4f8fa'; g.lineWidth = 0.7; g.beginPath(); zig.forEach(([x, y]) => g.lineTo(x + o + (tip ? 0.3 : -0.3), y * 1.3)); g.stroke(); g.restore(); return c; }, A = cutN(half(0), 0), B = cutN(half(1), 1);
+    const sh = (g, c, x, y, a, k) => { g.save(); g.globalAlpha = k; const m = SHN.get(c) || (() => { const q = makeCanvas(c.width, c.height), z = q.getContext('2d'); z.drawImage(c, 0, 0); z.globalCompositeOperation = 'source-in'; z.fillStyle = '#2a2438'; z.fillRect(0, 0, c.width, c.height); SHN.set(c, q); return q; })(); put(g, m, x, y, a, z); g.restore(); };
+    return { paint(g) { box(g, f, '#0c0c1c'); full(g, low); g.save(); g.globalCompositeOperation = 'multiply'; g.fillStyle = lin(g, 0, 16, 0, 60, [0, '#1c1c34'], [1, '#54587c']); g.fillRect(f.x0, 0, f.w, f.y1); g.restore(); },
+      tick(g, s) { // 先の 方: 少し 止まって（0.7秒）、すべり出し、ふちで 傾いて、落ちる
+        const t = Math.max(0, s - 0.7), u = Math.min(1, t / 1.9), q = u * u * (3 - 2 * u) * 0.6 + u * u * 0.4, over = Math.max(0, t - 1.7), x = (22 + 15 * q + over * 3) * z, y = -6 * z + (28 - 6 * z) * q + over * over * 34, a = 0.16 + 0.5 * q + over * 0.9, gone = y > 100;
+        if (!gone && over > 0) put(g, B, x, y, a, z); full(g, cloth); sh(g, A, -24.6 * z, -4.4 * z, 0.2, 0.4); put(g, A, -26 * z, -6 * z, 0.2, z); if (!gone && !over) { sh(g, B, x + 1.4, y + 1.6, a, 0.4); put(g, B, x, y, a, z); }
+        g.save(); g.globalCompositeOperation = 'multiply'; box(g, f, lin(g, f.x0 * 0.5, f.y0, f.x1 * 0.6, f.y1, [0, '#f4ecdc'], [0.5, '#c8bcc4'], [1, '#6a7096'])); g.restore(); vig(g, f, '14,14,34', 0.6); } };
+  });
+}
+const CUTS = { c_hari: hari, ...Object.fromEntries(['massugu', 'hodoku', 'ana'].map((k) => [`c_${k}`, (w, h) => nuime(w, h, k)])), c_mado: (w, h) => mado(w, h, 1), c_mado0: (w, h) => mado(w, h, 0), c_sanbashi: sanbashi, c_tegami: tegami, c_nafuda: nafuda, c_isu: isu, c_oreta: oreta };
 export const CUTS18C = Object.keys(CUTS);
 export const paintCut18c = (id, W, H) => CUTS[id]?.(W, H) || null;
