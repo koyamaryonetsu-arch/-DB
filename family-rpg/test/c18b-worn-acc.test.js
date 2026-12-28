@@ -26,9 +26,10 @@ test('装備の もじれつ: 体に 見える アクセサリーだけ 5つめ�
 test('4方向・男女で 絵が かわる。後ろむきの めがねは 見えない', () => {
   for (const body of [0, 1]) for (const d of DIRS) for (const acc of ACC) {
     const look = { body, style: 'short' }, n = diff(paintHero(look, 'warrior', ',,,', d, 0, 8), paintHero(look, 'warrior', `,,,,${acc}`, d, 0, 8));
-    if (acc === 'c18bf_megane' && d === 'up') assert.equal(n, 0); else assert.ok(n > 40, `${acc} ${d} ${n}`);
+    if (['c18bf_megane', 'c18cf_eri'].includes(acc) && d === 'up') assert.equal(n, 0); else assert.ok(n > 40, `${acc} ${d} ${n}`);
   }
 });
+test('第3幕の 丸窓の耳飾り: 後ろむきの 長い 毛では かくれる', () => { const L = { body: 1, style: 'long' }; assert.equal(diff(paintHero(L, 'mage', ',,,', 'up', 0, 8), paintHero(L, 'mage', ',,,,c18cf_mado', 'up', 0, 8)), 0); assert.ok(SHOWN_ACC.has('c18cf_akari')); });
 test('頭を ぜんぶ かくす 物・自分の めがねが ある 職業では、ぶつからない', () => {
   const same = (job, acc) => diff(paintHero({}, job, ',,,', 'down', 0, 8), paintHero({}, job, `,,,,${acc}`, 'down', 0, 8));
   assert.equal(same('neko_robot', 'c18bf_kanzashi'), 0);

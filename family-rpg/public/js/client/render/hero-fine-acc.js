@@ -1,12 +1,15 @@
 // 体に 着けて 見える アクセサリー（どれが 見えるかは shared/look-equip.js の SHOWN_ACC）。こまかい 絵（res 8・10）だけ
 //   obi 綱の帯 … 服の 上に 三重に 巻く。服の 部品の 上だけに ぬるので、どの 服・よろいの はばにも 合う
 //   megane びん底のめがね … 顔の 上・前髪の 下。頭の 品や 職業に めがね・面が ある 時は そちらが 先
+//   akari 腰の灯 … 帯の 高さに 細い ひもを 回して、わきに 小さな ランプ（帯と おなじで どの 服にも 合う）
+//   eri ぬい針のえり止め … のどの 下に よこむきの 針。後ろむきは 見えない
+//   mado 丸窓の耳飾り … 耳たぶの 下。前は 両方、よこは 手前だけ
 //   kanzashi ガラスのかんざし … 髪の 上・かぶり物の 下。かぶり物の 時は 耳の 所まで 下げる
 import { bez, curve, arc, fineMat } from './hero-fine-canvas.js';
 import { metalOf } from './hero-fine-regal-kit.js';
 import { crystal } from './hero-fine-arms.js';
 
-const FORM = { c18bf_obi: 'obi', c18bf_megane: 'megane', c18bf_kanzashi: 'kanzashi' };
+const FORM = { c18bf_obi: 'obi', c18bf_megane: 'megane', c18bf_kanzashi: 'kanzashi', c18cf_akari: 'akari', c18cf_eri: 'eri', c18cf_mado: 'mado' };
 let R = 0;
 const rope = () => R || (R = fineMat({ r: ['#5c4630', '#84684a', '#ac9068', '#ccb488', '#e6d4ac', '#fbf0d2'], th: [-0.42, -0.08, 0.3, 0.68, 0.93], ln: '#3a2a20' }));
 
@@ -39,6 +42,34 @@ function obi(cv, P, body, G) {
   cv.part({ ol: 'line' }); const id = cv.cur;
   cv.ell(X(k), 27.9, P.side ? 0.95 : 1.4, 1.35, rope(), { bulge: 0.95 });
   for (const v of [-0.55, 0.15]) cv.crease(bez([X(k - 1.2), 27.7 + v], [X(k), 28.5 + v], [X(k + 1.2), 27.3 + v], 5), 0.14, -0.55, { parts: [id] });
+}
+
+function akari(cv, P, body, G) {
+  const X = P.side ? P.X : (u) => 16 + u, m = metalOf('bronze'), d = P.back ? -0.4 : 0.6, k = P.side ? 1.6 : P.back ? -5.4 : 5.4, y = 29.2;
+  cv.part({ ol: 'line', clip: body }); cv.stroke(bez([X(-8), 27.6 - d * 0.6], [X(0), 27.6 + d], [X(8), 27.6 - d * 0.6], 10), 0.5, strap(), { lw: 0.8 });
+  G('skirt', null, { y0: 28, y1: 35 });
+  const at = (l) => l.map(([u, v]) => [X(k) + u, y + v]);
+  cv.glaze(X(k), y + 2.7, 3.2, 3.2, '#ffc868', 0.2); // まわりの 明るさ
+  cv.part({ ol: 'line' }); cv.stroke(at([[0, -1.6], [0, 0.4]]), 0.3, m, { lw: 0.6 });
+  cv.part({ ol: 'line' }); cv.poly(at([[-1.25, 1.3], [1.25, 1.3], [1.5, 4.2], [-1.5, 4.2]]), glow());
+  cv.glaze(X(k), y + 3.0, 0.62, 0.95, '#ff8c34', 0.95); cv.glaze(X(k), y + 3.3, 0.3, 0.5, '#fff8d0', 1);
+  cv.part({ ol: 'line' }); cv.poly(at([[-0.7, 0.3], [0.7, 0.3], [1.75, 1.5], [-1.75, 1.5]]), m); cv.part({ ol: 'line' }); cv.poly(at([[-1.8, 4.0], [1.8, 4.0], [1.5, 5.0], [-1.5, 5.0]]), m);
+}
+let ST = 0, GW = 0;
+const strap = () => ST || (ST = fineMat({ r: ['#1c2438', '#2c384c', '#3c4c68', '#54688a', '#7488a8', '#9cb0c8'], th: [-0.42, -0.08, 0.3, 0.68, 0.93], ln: '#141a28' })), glow = () => GW || (GW = fineMat({ r: ['#c87c2c', '#e89c3c', '#ffb84a', '#ffcc6c', '#ffe09c', '#fff4d0'], th: [-0.6, -0.3, 0.1, 0.6, 0.9], ln: '#6c3c1c' }));
+function eri(cv, P) { // よこむきの 針と、短い 白い 糸
+  const X = P.side ? P.X : (u) => 16 + u, k = P.side ? 2.6 : 0, y = P.side ? 23.0 : 22.6, w = P.side ? 1.9 : 3.4, sv = metalOf('silver'), at = (l) => l.map(([u, v]) => [X(k + u), y + v]);
+  cv.part({ ol: 'line' }); const p = at(curve([[w * 0.55, 0.0], [w * 0.8, 1.3], [w * 0.5, 2.4], [w * 0.75, 3.5]], 5)); cv.stroke(p, 0.34, strapW(), { lw: 0.6 });
+  cv.part({ ol: 'line' }); cv.stroke(at([[-w, 0.75], [w, -0.55]]), [0.46, 0.86], sv, { lw: 0.8 }); const [a, b] = at([[-w, 0.75]])[0]; cv.part({ ol: 'line' }); cv.ell(a, b, 0.8, 0.8, metalOf('bronze'));
+}
+let SW = 0;
+const strapW = () => SW || (SW = fineMat({ r: ['#b8ac90', '#d0c6ac', '#e8e0cc', '#f4eee0', '#fffaf0', '#ffffff'], th: [-0.42, -0.08, 0.3, 0.68, 0.93], ln: '#5c4c3c' }));
+function madoAcc(cv, H, view) {
+  const br = metalOf('bronze'), sv = metalOf('silver'), side = view === 'side', L = side ? [[-3.0, 3.4]] : [[-7.0, 3.6], [7.0, 3.6]];
+  for (const [u, v] of L) {
+    const x = H.X(u), y = H.y + v; cv.part({ ol: 'none', cast: false }); cv.stroke([[x, y - 1.7], [x, y - 0.8]], 0.2, sv, { lw: 0.5 });
+    cv.part({ ol: 'line' }); cv.ell(x, y + 0.5, 1.4, 1.4, br, { bulge: 0.9 }); cv.glaze(x, y + 0.5, 0.92, 0.92, '#1c2c4c', 1); cv.glaze(x, y + 0.75, 0.5, 0.55, '#ffb84a', 1); cv.glaze(x, y + 0.85, 0.22, 0.28, '#fff8d0', 1); cv.glaze(x - 0.7, y - 0.3, 0.3, 0.2, '#ffffff', 0.8);
+  }
 }
 
 function megane(cv, H) {
@@ -79,9 +110,13 @@ function kanzashi(cv, H, view, low, style) {
 export function wornAcc(cv, { acc, O, B, hides, hatType, style }) {
   const f = FORM[acc];
   if (f === 'obi') return { body: (P, from, G) => obi(cv, P, Array.from({ length: cv.cur - from + 1 }, (_, i) => from + i), G) };
+  if (f === 'akari') return { body: (P, from, G) => akari(cv, P, Array.from({ length: cv.cur - from + 1 }, (_, i) => from + i), G) };
+  if (f === 'eri') return { body: (P, from, G) => { if (P.back) return; G('torso'); eri(cv, P); } };
+  if (f === 'mado') return hides === 'all' || B?.hana || DEEP.has(hatType) ? null : { hair: (H, view) => (view === 'back' && LONG.has(style) ? null : madoAcc(cv, H, view)) };
   if (f === 'megane') return B?.hana || B?.cardGlasses || B?.monocle33 || COVER.has(hatType) ? null : { face: (H) => megane(cv, H), own: !!O.glasses };
   if (f === 'kanzashi') return hides === 'all' || B?.hana || DEEP.has(hatType) ? null : { hair: (H, view) => kanzashi(cv, H, view, !!hides, style) };
   return null;
 }
+const LONG = new Set(['long', 'wavy', 'hime', 'afro', 'curly', 'braid']); // 後ろむきは、毛が 耳を かくす
 const TIED = new Set(['pony', 'twin', 'topknot']), BARE = new Set(['bald', 'buzz', 'mohawk', 'none']); // むすび目を よける・毛が ない 所は 耳に かける
 const COVER = new Set(['glasses', 'mask', 'scouter', 'arhelmet']), DEEP = new Set(['hood', 'cowl', 'kigu']);
