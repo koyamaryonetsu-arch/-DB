@@ -219,7 +219,7 @@ function cork(b, g, ev, st, cf) {
   }
   st.mode = 'full';
   const n = st.jars.filter((v) => v === 'atk').length;
-  post(ev).push(n ? '（三本たまった。次の番に開く。攻めの声が、はね返って来る。防御を！）' : '（三本たまった。次の番に、びんが開く）');
+  post(ev).push(n ? '（三本たまった。次の番に開く。攻めの声が、跳ね返って来る。防御を！）' : '（三本たまった。次の番に、びんが開く）');
 }
 function open(b, c, ev, st, cf) {
   selfFx(c, ev);
