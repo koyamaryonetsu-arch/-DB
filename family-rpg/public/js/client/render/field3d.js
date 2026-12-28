@@ -1274,7 +1274,7 @@ export class Field3D {
     }
     if (this.sprites.size > SPRITE_KEEP) this.pruneSprites(now);
     for (const [key, q] of this.lays || []) if (!used.has(key)) { this.scene.remove(q); q.material.dispose(); this.lays.delete(key); }
-    this.shadows.count = ns; this.shadowMat.opacity = f.map.soft18 ? 0.1 : 0.26; // soft18 … 影の 無い、やわらかい 光の 地図（第6部）
+    this.shadows.count = ns; if (this.shadowMat) this.shadowMat.opacity = f.map.soft18 ? 0.1 : 0.26; // soft18 … 影の 無い、やわらかい 光の 地図（第6部）
     this.shadows.instanceMatrix.needsUpdate = true;
   }
 

@@ -2,7 +2,7 @@
 //   もとの 表は 土地の 係の c18c-rows.js（*_POS18C）。ここは 台本だけが 使う 所を 足す。形が かわった 時は、test/c18c-story.mjs の spots が、ふさがった 所を 教える
 import { TOWN_POS18C as T, EDGE_POS18C as E, TOWA_POS18C as O, GUEST_POS18C as G, HALL_POS18C as H, WIN_POS18C as V, SAIL_POS18C as S, TOP_POS18C as P } from './c18c-rows.js';
 const q = (x, y) => ({ x, y });
-export const TN = { ...T, road: q(26, 39), winSide: q(43, 24), pulley: q(26, 23), shaft: q(35, 22), hatome: q(46, 43), sawara: q(44, 43), kozue: q(40, 39), seto: q(28, 10), setoUp: q(36, 6), row: q(41, 23), narabi: q(8, 22), narabiN: q(10, 23), shoe: q(24, 25), // 2段目: 滑車・列（窓の 家の 前から 左へ）・男の 家
+export const TN = { ...T, road: q(26, 39), winSide: q(43, 24), pulley: q(26, 23), shaft: q(35, 22), hatome: q(46, 43), sawara: q(44, 42), kozue: q(40, 39), seto: q(28, 10), setoUp: q(36, 6), row: q(41, 23), narabi: q(8, 22), narabiN: q(10, 23), shoe: q(24, 25), // 2段目: 滑車・列（窓の 家の 前から 左へ）・男の 家
   kassha: q(30, 39), hi: q(33, 9), arai: q(12, 24), nuno: q(18, 24), tokei: q(30, 17), ichi: q(22, 43), mohei: q(38, 39), nabe: q(33, 40), haha: q(16, 41), ko: q(16, 43), ko2: q(14, 40), mado: q(44, 23), namari: q(48, 40), harukaA: q(35, 7), homori: q(16, 9), hatsuse: q(20, 24) };
 export const ED = { ...E, chair: (i) => q(E.chairs.x + i * E.chairs.dx, E.chairs.y), watch: q(20, 10), marks: q(17, 16), row: E.chairs.y + 1 }; // chair いす・watch 家族の 立つ 所（いすの 後ろ）・marks くつの 跡を 見る 所・row いすの 前の 線
 export const OK = { ...O, seat: O.table, door: q(9, 10) }; // おかみの 家: seat 机の 手前・door 戸の 前
