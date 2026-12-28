@@ -1,0 +1,97 @@
+// 第6部 第1章 第1幕を 幕を 開けた 形で 通す（node --import ./test/c18a-open-hook.mjs test/c18a-play.mjs [one|two|cuts|cut|lose|free|gust|side|after]。test/c18a-a.test.js から べつの node で）
+import assert from 'node:assert/strict';
+import { player15 } from './c15a-play.js';
+import { place, stepOn, talkTo, touch, examine, fixedWorld } from './c9a-play.js';
+import { step, quiet, joinParty, answers, pathTo, goTo } from './qb-helpers.js';
+import { Bot } from './helpers.js';
+import { record, resume } from './c17-cuts.mjs';
+import { MAPS, isBlocked } from '../public/js/shared/maps/index.js';
+import { C15A } from '../public/js/shared/maps/c15a-flags.js';
+import { C16A } from '../public/js/shared/maps/c16a-flags.js';
+import { C16B } from '../public/js/shared/maps/c16b-flags.js';
+import { C16C } from '../public/js/shared/maps/c16c-flags.js';
+import { C16D } from '../public/js/shared/maps/c16d-flags.js';
+import { C17A } from '../public/js/shared/maps/c17a-flags.js';
+import { C17B } from '../public/js/shared/maps/c17b-flags.js';
+import { C17C } from '../public/js/shared/maps/c17c-flags.js';
+import { C17D } from '../public/js/shared/maps/c17d-flags.js';
+import { HILL17D, MORN17D } from '../public/js/shared/maps/c17d-names.js';
+import { C18A as A, C18A_LINE, C18A_MAP as M, C18A_BATTLE } from '../public/js/shared/maps/c18a-flags.js';
+import { C18A_MARK as K, C18A_GIFT } from '../public/js/shared/maps/c18a-names.js';
+import { DP, WP, TP } from '../public/js/shared/maps/c18a-spots.js';
+import { WIND18A, SAILS18A } from '../public/js/shared/maps/c18a-rows.js';
+import { WIND18, windAt } from '../public/js/shared/c18a-wind.js';
+import { GUST_TEXT } from '../public/js/shared/world/wind18.js';
+import { objective18a } from '../public/js/shared/data/c18a-objective.js';
+import { SCRIPTS } from '../public/js/shared/data/story.js';
+import { runScript } from '../public/js/shared/world/scripts.js';
+
+export const BEFORE = ['c2_port_seen', 'c15_act3', 'c15_clear', ...[C15A, C16A, C16B, C16C, C16D, C17A, C17B, C17C, C17D].flatMap((o) => Object.values(o)).filter((f) => typeof f === 'string')];
+const print = (o) => console.log(JSON.stringify({ ok: true, ...o })), H = HILL17D.stand, S = MORN17D.stand;
+export const person = async (w, name, flags = []) => { const q = await player15(w, name, 'c15_act2', [...BEFORE, ...flags]); q.bot.s.repelUntil = w.now() + 1e9; q.bot.s.char.objective = objective18a((k) => !!q.bot.s.char.flags[k]); w.data.names = { ...(w.data.names || {}), land: { n: 'テストの大地', by: 'ソラ', t: 1, ch: 0 } }; return q.bot; };
+const steps = (b, from = 0) => b.msgs.slice(from).filter((m) => m.t === 'script').flatMap((m) => m.steps), saw = (b, txt, from) => steps(b, from).some((q) => ['say', 'voice18'].includes(q[0]) && (String(q[2]).includes(txt) || String(q[1]).includes(txt))), used = (b, op) => steps(b).filter((q) => q[0] === op);
+const obj = (c) => assert.equal(c.objective, objective18a((f) => !!c.flags[f]));
+const until = async (w, bots, ok, max = 9000) => { for (let k = 0; k < max; k++) { if (ok()) return true; await step(w, bots); } return false; };
+const cut = (b) => { b.queue = []; b.world.disconnect(b.s, b.conn); }, back = async (b) => { const n = new Bot(b.world, b.name); await n.login(); n.send({ t: 'play', id: b.s.char.id }); n.s.repelUntil = 1e15; return n; };
+// [B の ない 選ぶ所, えらぶ 番号]
+export const YES = [['夜まで待つ', 0], ['東の海へ行く', 0], ['出発する', 0], ['嵐のかべへ飛ぶ', 0], ['嵐の内へ行く', 0], ['行く', 0]];
+const others = (l) => l.slice(1);
+const all = async (l, map, x, y, o = {}) => { for (const [i, q] of l.entries()) if (i) await place(q, map, x, y, 'up', { bots: l.filter((e) => e !== q), ...o }); await place(l[0], map, x, y, 'up', { bots: others(l), ...o }); };
+const on = async (l, x, y, o = {}) => { await stepOn(l[0], x, y, { bots: others(l), ...o }); assert.ok(await quiet(l[0].world, l), `${l[0].s.map} ${x},${y} 終わらない`); };
+// 今の 印の つぎの 1つを する（どこで 切れても、ここから つづけられる）
+export const NEXT = [
+  [A.start, async (l) => { await all(l, MORN17D.map, S.x, S.y + 5); await on(l, S.x, S.y + 1); }],
+  [A.bird, async (l) => { const c = l[0].s.char; if (c.flags[K.bird]) { await all(l, MORN17D.map, S.x, S.y + 5); await on(l, S.x, S.y + 1); } else { await all(l, HILL17D.map, H.x, H.y + 2); await talkTo(l[0], HILL17D.map, 'c17d_ship', 0, { bots: others(l) }); await quiet(l[0].world, l); } }],
+  [K.pier, async (l) => { if (l[0].s.char.flags[A.port]) return; await all(l, 'sea', 22, 33); await on(l, 22, 35); }],
+  [A.port, async (l) => { await all(l, 'sea', 23, 32); await talkTo(l[0], 'sea', 'wind_star', 0, { bots: others(l) }); await quiet(l[0].world, l); }],
+  [A.wall, async (l) => { await all(l, 'sea', 23, 32); await talkTo(l[0], 'sea', 'wind_star', 0, { bots: others(l) }); await quiet(l[0].world, l); }],
+  [K.cloth, async (l) => { await all(l, HILL17D.map, H.x, H.y + 8); await on(l, H.x, H.y + 3); }],
+  [A.off, async (l) => { await all(l, HILL17D.map, H.x, H.y + 8); await talkTo(l[0], HILL17D.map, 'c18a_fuura_h', 0, { bots: others(l) }); await quiet(l[0].world, l); }],
+  [A.through, async (l) => { if (l[0].s.map === M.drift) { await on(l, DP.stand.x, DP.stand.y + 1); return; } await all(l, HILL17D.map, H.x, H.y + 8); await talkTo(l[0], HILL17D.map, 'c18a_fuura_h', 0, { bots: others(l) }); await quiet(l[0].world, l); }],
+  [K.voice, async (l) => { await all(l, M.drift, DP.callStand.x, DP.callStand.y); await on(l, DP.call.x + 8, DP.call.y); }],
+  [K.gust, async (l) => { await all(l, M.w1, WP[0].arrive.x, WP[0].arrive.y); await on(l, WP[0].arrive.x, WP[0].first.y); }],
+  [K.dish, async (l) => { await all(l, M.w2, WP[1].first.x - 2, WP[1].arrive.y); await on(l, WP[1].first.x, WP[1].arrive.y); }],
+  [K.room, async (l) => { await all(l, M.w3, WP[2].arrive.x, WP[2].arrive.y); await on(l, WP[2].arrive.x, WP[2].first.y); }],
+  [A.wreck, async (l, o) => { await all(l, M.w3, 22, 23); await on(l, WP[2].line.x + 2, WP[2].line.y, o); }],
+  [K.sails, async (l) => { await all(l, M.w4, WP[3].arrive.x, WP[3].arrive.y); await on(l, WP[3].arrive.x, WP[3].first.y); }],
+  [A.eater, async (l, o) => { await all(l, M.top, TP.back.x, 23); await on(l, TP.stand.x, TP.line.y, o); }],
+  [A.act1, async (l) => { await all(l, M.top, TP.back.x, 23); await on(l, TP.stand.x, TP.line.y); }],
+];
+export const whole = async (l, o = {}) => {
+  const c = l[0].s.char, w = l[0].world, t0 = w.now(), fought = []; for (const b of l) answers(b, YES);
+  for (const [f, go] of NEXT) { if (c.flags[f]) continue; await go(l, { fought, ...o }); if (o.lose && !c.flags[f]) return { c, fought, stop: f }; assert.ok(c.flags[f], `${f} まで 行けない（${l[0].s.map}）`); obj(c); for (const b of l) assert.ok(!b.s.busy, f); }
+  return { c, fought, sec: Math.round((w.now() - t0) / 1000) };
+};
+async function main(mode) {
+  if (mode === 'one') {
+    const w = fixedWorld(18101), b = await person(w, 'ソラ'), r = await whole([b]); assert.deepEqual(r.fought, [C18A_BATTLE.ikari, C18A_BATTLE.funanomi]); for (const f of C18A_LINE) assert.ok(r.c.flags[f], f);
+    for (const t of ['お客様が', 'まだ、途中、ですか', '……いい布だ', '出る風が、ありません', '丁寧に、もどされた', '行って、らっしゃい', '使うやつが、いるかも', 'おかえりなさい、ハギレ', 'だれかのだ', '明かりは、ついています', '布が、先に動いたよ', '止めててくれたんだ', 'だれも、鳴かなかった', '帰れないよ', '……ソラ。', 'スピカ。……ノクト。']) assert.ok(saw(b, t), t);
+    for (const k of ['cut_nest', 'cut_map', 'cut_nade', 'cut_knot', 'cut_case', 'wall', 'maw', 'birds', 'cut_sew', 'cut_eyes', 'title']) assert.ok(used(b, 'pic18').some((q) => q[1] === k), k); const last = used(b, 'pic18').at(-1); assert.ok(!last[1], '絵を しまう');
+    assert.equal(b.s.map, M.top); assert.equal(used(b, 'fuuraFly').length || 1, 1); print({ one: r.sec });
+  }
+  if (mode === 'two') {
+    const w = fixedWorld(18102), a = await person(w, 'ソラ'), b = await person(w, 'ママ'); await joinParty(w, a, b); const r = await whole([a, b]); for (const t of ['……いい布だ', '行って、らっしゃい', 'だれも、鳴かなかった', '帰れないよ', '……ママ。']) assert.ok(saw(b, t), t); assert.ok(!b.s.char.flags[A.start], '印は リーダーに'); assert.equal(b.s.map, M.top); print({ two: r.sec });
+  }
+  if (mode === 'cuts') {
+    const w0 = fixedWorld(18150), a = await person(w0, 'ソラ'), list = record(a); await whole([a]); assert.ok(list.length >= 14, `${list.length}`); let seed = 18151;
+    const make = async (q) => { const w = fixedWorld(seed++), b = await person(w, 'ソラ', q.flags); answers(b, YES); await place(b, q.map, Math.floor(q.x), Math.floor(q.y)); return b; };
+    print({ saves: list.length, tries: await resume(list, make, NEXT.filter(([f]) => ![K.pier].includes(f)).map(([f, go]) => [f, (b) => go([b])])) });
+  }
+  if (mode === 'cut') {
+    // 2人: 場面の いろいろな 所で リーダーが 切れる → 家族は 自由に → もどったら つづき
+    const upto = (f) => NEXT.slice(0, NEXT.findIndex(([k]) => k === f) + 1).map(([k]) => k);
+    for (const [fl, txt] of [[[], 'お客様が'], [[], 'はみ出しました'], [upto(A.start), 'まだ、途中'], [upto(A.start), '帆だ。'], [upto(K.pier), '丁寧に'], [upto(A.wall), '名前が、要りますね'], [upto(K.cloth), 'さびちゃ'], [upto(A.off), 'だれかのだ'], [upto(A.through), 'あっちへ行けば'], [upto(K.room), 'つながってる'], [upto(K.room), 'まさか、こいつ'], [upto(K.sails), '口だ。'], [upto(K.sails), 'だれも、鳴かなかった'], [upto(A.eater), '帰れないよ']]) {
+      const w = fixedWorld(18116, { offline: false }); let a = await person(w, 'ソラ', fl); const b = await person(w, 'ママ'); await joinParty(w, a, b); answers(a, YES); answers(b, YES); const nx = NEXT.find(([f]) => !a.s.char.flags[f]); let hit = false; const orig = a.onMsg; a.onMsg = (m) => { orig(m); if (!hit && m.t === 'script' && JSON.stringify(m.steps).includes(txt)) { hit = true; cut(a); } };
+      let k = NEXT.indexOf(nx); for (; k < NEXT.length && !hit; k++) { if (a.s.char.flags[NEXT[k][0]]) continue; try { await NEXT[k][1]([a, b], {}); } catch (e) { if (!hit) throw e; } } assert.ok(hit, txt);
+      await until(w, [b], () => !b.s.busy, 3000); assert.ok(!b.s.busy, `${txt}: 家族は 自由に`); a = await back(a); answers(a, YES); await quiet(w, [a, b]); assert.ok(!a.s.busy);
+      const r = await whole([a, b]); assert.ok(r.c.flags[A.act1], `${txt}: つづき`); assert.ok(!a.s.busy && !b.s.busy && !w.runs.size, txt);
+    }
+    print({ cut: 1 });
+  }
+  if (mode === 'lose') {
+    for (const id of Object.values(C18A_BATTLE)) { const w = fixedWorld(18120), b = await person(w, 'ソラ'); let n = 0; const r = await whole([b], { lose: (k) => k === id && n++ === 0 }); assert.equal(r.stop, id === C18A_BATTLE.ikari ? A.wreck : A.eater); assert.ok(!r.c.flags[r.stop]); obj(r.c); await quiet(w, [b]); const q = await whole([b]); assert.ok(q.c.flags[A.act1]); }
+    print({ lose: 1 });
+  }
+}
+if (process.argv[1].endsWith('c18a-play.mjs')) { await main(process.argv[2] || 'one'); process.exit(0); }
+void [touch, examine, pathTo, goTo, isBlocked, MAPS, C18A_GIFT, WIND18A, SAILS18A, WIND18, windAt, GUST_TEXT, SCRIPTS, runScript];

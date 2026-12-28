@@ -29,8 +29,8 @@ export const voice = (t, o) => (o ? ['voice18', t, o] : ['voice18', t]);
 // 遠くの 声が、いっしょに 遊んで いる 家族の 名前を 1人ずつ
 export const names18 = () => call((run) => run.everyone.flatMap((m, i) => [voice(`${i ? '' : '……'}${m.char.name}。`), hush(1500)]));
 export const cloth18 = (f) => (f(K.shikaku) ? '四角' : f(K.nigo) ? 'ノクト二号' : 'ハギレ');
-// 人（役者）。フウラ … c18a_fuura（_nuno 足の 布・_ara 羽の 乱れ）
-export const sp = (x, y, dir = 'down', o) => act('sp', 'c9a_spica', x, y, dir, o), no = (x, y, dir = 'down', o) => act('no', 'nocto', x, y, dir, o), cz = (x, y, dir = 'down', o) => act('cz', 'c15_chizu', x, y, dir, o), or = (x, y, dir = 'down', o) => act('or', 'c12a_orca', x, y, dir, o);
+// 人（役者）。オルカ … c18a_orca（_sea 海を 見る・_nade なでる・_hari 針を わたす など。render/c18a-orca-art.js）。フウラ … c18a_fuura（_nuno 足の 布・_ara 羽の 乱れ）
+export const sp = (x, y, dir = 'down', o) => act('sp', 'c9a_spica', x, y, dir, o), no = (x, y, dir = 'down', o) => act('no', 'nocto', x, y, dir, o), cz = (x, y, dir = 'down', o) => act('cz', 'c15_chizu', x, y, dir, o), or = (art, x, y, dir = 'down', o) => act('or', `c18a_orca${art}`, x, y, dir, o);
 export const dk = (x, y, dir = 'down', o) => act('dk', 'c15c_doko', x, y, dir, o), bd = (x, y, dir = 'down', mood = '', o) => act('bd', `c15_buddy_6${mood ? `_${mood}` : ''}`, x, y, dir, o), fu = (art, x, y, dir = 'left', o) => act('fu', `c18a_fuura${art}`, x, y, dir, o), hk = (art, x, y, dir = 'down', o) => act('hk', `c18a_haruka${art}`, x, y, dir, o);
 // 人ごとに じゅん番に（セーブに のこさない）
 const turns = new WeakMap();
