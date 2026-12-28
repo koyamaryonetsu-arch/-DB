@@ -28,7 +28,7 @@ export const ENCOUNTERS_C18B = {
 // きまった 戦い。台本は ['battle', 'c18b_tsuna']・['battle', 'c18b_koe']。にげられない
 export const FIXED_C18B = {
   [C18B_BATTLE.tsuna]: { group: [[C18B_TSUNA, 1, 1]], bg: C18B_BG.rope, bgm: C18A_TRACKS.mid, canFlee: false, boss: true },
-  [C18B_BATTLE.koe]: { group: [[C18B_KOE, 1, 1]], bg: C18B_BG.bottle, bgm: C18B_TRACKS.boss, canFlee: false, boss: true },
+  [C18B_BATTLE.koe]: { group: [[C18B_KOE, 1, 1]], bg: C18B_BG.shelf, bgm: C18B_TRACKS.boss, canFlee: false, boss: true },
 };
 // 出現表 → 戦いの 背景
 export const ZONE_BG_C18B = { [C18B_TABLE.rope]: C18B_BG.rope, [C18B_TABLE.bottle]: C18B_BG.bottle };
