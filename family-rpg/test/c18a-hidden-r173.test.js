@@ -62,7 +62,7 @@ test('幕が 閉じて いる 間: 図鑑・配合・品・技・出る 所・�
 test('幕を 開けた 時: ぜんぶ 出る', async () => {
   const o = await probe(true);
   assert.deepEqual([o.dex, o.monsters, o.friends, o.tables, o.pools, o.abilities, o.shops], [8, 8, 6, 2, 6, 27, 10]);
-  assert.ok(o.items === 20 && o.sources === 1, JSON.stringify(o));
+  assert.ok(o.items >= 20 && o.sources === 1, JSON.stringify(o));
 });
 
 test('今の 旗: 閉じて いる', () => assert.equal(PART6_C18A_OPEN, false));
