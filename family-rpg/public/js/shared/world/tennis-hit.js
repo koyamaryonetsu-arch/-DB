@@ -13,11 +13,11 @@ export function onToss(world, st, p, e, now) { const G = st.G, t = Number(e[1]);
 // 打ち返した: ありえる 物だけ（受ける 組・時こく・とどく 所・動ける 速さ・技は ゲージが 満タンの 時だけ）
 export function onHit(world, st, p, e, now) {
   const G = st.G, b = G.balls.find((q) => q.id === e[1] || (e[1] === 'V' && q.kind === 'toss' && q.by === p.i)), no = () => { if (p.s) world.send(p.s, { t: 'tn', k: 's', n: now, no: st.no, p: [], e: [['n', e[1]]] }); };
-  const t = Number(e[2]), x = Number(e[6]), y = Number(e[7]), kind = ['hit', 'high', 'skill'].includes(e[3]) ? e[3] : 'hit';
+  const t = Number(e[2]), x = Number(e[6]), y = Number(e[7]), kind = ['hit', 'high', 'skill'].includes(e[3]) ? e[3] : 'hit', q0 = Number(e[8]), tp = q0 <= t && q0 > t - 700 ? q0 : t; // tp … ボタンを おした 時こく（前の 版の 画面は 送らない）
   if (!b || b.fly || b.side !== p.team || !G.on[p.team].includes(p.i) || (b.only && b.for !== p.i) || !(t > now - 1000 && t < now + 150) || !Number.isFinite(x + y) || t - (p.hitAt || 0) < 200 || t < (p.down || 0) - 80) return no();
   if ((b.kind !== 'toss' && Math.hypot(x - p.x, y - p.y) > room(p, now) + 0.8) || (kind === 'skill' && p.gauge < 0.99)) return no();
-  const c = touchOf(b, t, x, y, { long: p.long > now - 300 ? LONG : 0, combo: p.combo, skill: kind === 'skill' }); if (!c) return no();
-  p.x = x; p.y = y; bound(p, p.team); strike(world, st, p, b, { kind: c.how === 'serve' ? 'hit' : kind, ax: num(e[4], -1, 1), ay: num(e[5], -1, 1), t, ...c, q: guarded(st, p, c.q) });
+  const c = touchOf(b, t, x, y, { long: p.long > now - 300 ? LONG : 0, combo: p.combo, skill: kind === 'skill', tp }); if (!c) return no();
+  [p.x, p.y] = c.to || [x, y]; bound(p, p.team); strike(world, st, p, b, { kind: c.how === 'serve' ? 'hit' : kind, ax: num(e[4], -1, 1), ay: num(e[5], -1, 1), t, ...c, q: guarded(st, p, c.q) });
 }
 // 金の 球を 返した: ボス戦は ハート（満タンなら 全員の ゲージ）・対戦は 取った 人の ゲージ
 function gold(st, p) { const G = st.G, B = G.boss; if (B && B.hearts < B.hmax) { B.hearts++; st.out.push(['H', B.hearts, 1]); } else if (B) for (const i of G.on[0]) fill(st.ps.get(i), GOLD.all); else fill(p, GOLD.gauge); st.out.push(['$', p.i, B ? 1 : 0]); }
@@ -34,7 +34,7 @@ export function strike(world, st, p, b, h) {
   if (sk) p.gauge = T.keep; else if (!sv) { fill(p, GAUGE[h.q] * (G.boss ? 1 : GAUGE.vs * (G.score[1 - p.team] - G.score[p.team] > 1 ? BEHIND : 1))); if (p.combo) p.combo--; }
   const B = G.boss; if (B && !sv) B.run++; let nb;
   if (b.big) nb = pushBig(world, st, p, b, h, id); // 大玉
-  else nb = shotOf({ i: p.i, team: p.team, x: p.x, y: p.y, z: h.z, how: h.how, t: h.t, kind: h.kind, ax: h.ax, ay: h.ay, q: h.q, form: S.form, up: T.up }, { id, boss: !!B, ...(B ? { bx: B.x, wk: weakAt(B, h.t), fire: B.run >= FIRE_AT.boss } : { fast: fastOf(G) }), n: B ? 0 : G.rally, wind: shapeAt(G.env, h.t).wind });
+  else nb = shotOf({ i: p.i, team: p.team, x: h.at?.[0] ?? p.x, y: h.at?.[1] ?? p.y, z: h.z, how: h.how, t: h.t, kind: h.kind, ax: h.ax, ay: h.ay, q: h.q, form: S.form, up: T.up }, { id, boss: !!B, ...(B ? { bx: B.x, wk: weakAt(B, h.t), fire: B.run >= FIRE_AT.boss } : { fast: fastOf(G) }), n: B ? 0 : G.rally, wind: shapeAt(G.env, h.t).wind });
   if (B && ['mini', 'duel'].includes(b.kind)) nb.was = b.kind;
   if (b.gold) gold(st, p); if (!B && !sv && G.rally > 1 && !b.gold && rnd(world) < GOLD.vs) nb.gold = 1; note(G, p, nb, h);
   if (b.free) nb.free = 1;

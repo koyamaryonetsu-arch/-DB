@@ -12,7 +12,7 @@ export function bossAim(ax, bx, wk) { const k = ax < -0.25 ? -1 : ax > 0.25 ? 1 
 export function shotOf(h, c) {
   const S = sgn(h.team), ax = cl(h.ax || 0, -1, 1), ay = cl(h.ay || 0, -1, 1), t0 = Math.round(h.t), how = h.how || 'ground', serve = how === 'serve', f = !serve && h.kind === 'skill' ? h.form : '', q = f ? 'just' : h.q, smash = how === 'smash' && h.kind === 'hit' && q !== 'weak', N = c.n || 0, from = [r2(h.x), r2(h.y), r2(h.z || 1)];
   // 長い 打ち合いは だんだん 速く なる（いつまでも 終わらない 試合に しない）
-  const sp = (c.fast || 1) * (1 + cl((N - 4) * 0.012, 0, 0.2) + cl((N - 10) * 0.03, 0, 0.5) + cl((N - 40) * 0.02, 0, 0.6)), least = (smash ? SHOT.least[2] : how === 'volley' ? SHOT.least[1] : SHOT.least[0]) - cl((N - 10) * 12, 0, 180);
+  const sp = (c.fast || 1) * (1 + cl((N - 4) * 0.012, 0, 0.2) + cl((N - 10) * 0.03, 0, 0.5) + cl((N - 25) * 0.02, 0, 0.6)), least = (smash ? SHOT.least[2] : how === 'volley' ? SHOT.least[1] : SHOT.least[0]) - cl((N - 10) * 12, 0, 180) - cl((N - 25) * 10, 0, 110);
   const mk = ({ d, ...o }) => ({ id: c.id, by: h.i, side: 1 - h.team, t0, t1: t0 + Math.round(cl(d, least, 1900)), from, curve: 0, pow: smash ? 3 : { just: 2, good: 1, weak: 0 }[q], kind: serve ? 'serve' : smash ? 'smash' : q === 'weak' ? 'weak' : h.kind, n: N, ...(c.fire || (!c.boss && N >= FIRE_AT.vs) ? { fire: 1 } : {}), ...(f ? { form: f, pow: 3 } : {}), ...o, to: o.to.map(r2), h: r2(o.h) });
   if (c.boss) { // ボスへ: 方向で 右・左を ねらう。落ちずに 体へ とどく
     const [tx, aim] = bossAim(ax, c.bx || 0, c.wk ?? null), to = [tx, BOSS_Y], far = Math.hypot(BOSS_Y - h.y, 2);

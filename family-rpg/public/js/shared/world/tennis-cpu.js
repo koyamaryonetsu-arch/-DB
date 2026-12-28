@@ -1,14 +1,14 @@
 // テニスの サーバー: コンピューターと、切れた 人の かわり（強さは 真ん中 くらい）
-import { REACH, SPEED, LONG, AIR } from '../data/tennis.js';
+import { REACH_CPU, SPEED, LONG, AIR } from '../data/tennis.js';
 import { cl, sgn, touchOf, airAt, moveOf, dashOf, shapeAt } from '../tennis-ball.js';
 import { svSpot, svMove } from '../tennis-serve.js';
 import { DT, rnd, gauss, auto, spot } from './tennis-util.js';
 import { strike, guarded, toss } from './tennis-hit.js';
 
-const LV = { sd: 100, flub: 0.05, vs: [0.09, 0.1, 0.11, 0.09, 0.07], k: 0.92, react: 240 }; // vs … 対戦で、もっと 落とす 分（★ごと。家族の ふつうの 人が ★1で 6〜7わり、★5で 4わり 勝つ くらい）
+const LV = { sd: 100, flub: 0.05, vs: [0.05, 0.03, 0.01, 0.02, 0.03], k: 0.92, react: 240 }; // vs … 対戦で、もっと 落とす 分（★ごと。家族の ふつうの 人が ★1で 6〜7わり、★5で 4わり 勝つ くらい）
 // その 人が 球を とれる 所と、よゆう（秒）: ネットの 近くなら はずむ 前にも とれる
 function best(q, b, now) {
-  const slack = (x, y, t) => (t - now) / 1000 - Math.max(0, Math.hypot(x - q.x, y - q.y) - REACH) / SPEED, a = airAt(b, q.y), g = { x: b.to[0], y: b.to[1], t1: b.t1, how: 'ground', s: slack(b.to[0], b.to[1], b.t1) };
+  const slack = (x, y, t) => (t - now) / 1000 - Math.max(0, Math.hypot(x - q.x, y - q.y) - REACH_CPU) / SPEED, a = airAt(b, q.y), g = { x: b.to[0], y: b.to[1], t1: b.t1, how: 'ground', s: slack(b.to[0], b.to[1], b.t1) };
   if (a) { const o = { x: a.x, y: a.y, t1: a.t1, how: a.how, s: slack(a.x, a.y, a.t1) }; if (o.s > 0.05 && a.how !== 'low') return o; } return g;
 }
 export function brain(world, st, p, now) {
@@ -23,7 +23,7 @@ export function brain(world, st, p, now) {
   }
   const dx = gx - p.x, dy = gy - p.y, d = Math.hypot(dx, dy), v = Math.min(1, d / 0.5), w = d > 0.15 ? { x: (dx / d) * v, y: (dy / d) * v } : { x: 0, y: 0 }; moveOf(p, w, DT, { team, fast: p.fast > now, slow: p.slow > now, k: p.down > now ? 0 : LV.k * dashOf(p, w, G.balls), wind: sh.wind, half: sh.half }); p.at = now;
   const P = p.plan; if (!b || P?.id !== b.id || P.no || now < o.t1 + P.d || p.down > now) return;
-  const c = touchOf(b, now, p.x, p.y, { long: p.long > now ? LONG : 0, combo: p.combo }); if (!c) { if (now > o.t1 + 300) P.no = true; return; }
+  const c = touchOf(b, now, p.x, p.y, { long: p.long > now ? LONG : 0, combo: p.combo, cpu: true }); if (!c) { if (now > o.t1 + 300) P.no = true; return; }
   const foes = G.boss ? [] : G.on[1 - team].map((i) => st.ps.get(i)), net = foes.some((q) => Math.abs(q.y) < AIR.deep + 0.6), sk = p.gauge >= 1 && P.u < 0.45, kind = sk ? 'skill' : c.how !== 'smash' && (c.far ? P.r < 0.5 : P.r < (net ? 0.42 : 0.1)) ? 'high' : 'hit';
   if (!G.boss && mates.length < 2) p.rush = P.w < 0.16 && c.q !== 'weak'; // 1人の 時も、時々 前へ
   const ax = G.boss?.weak && P.w < 0.45 ? G.boss.weak.k : Math.abs(P.ax) < 0.25 ? 0 : P.ax;

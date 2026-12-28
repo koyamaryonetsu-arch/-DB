@@ -5,13 +5,15 @@ export const TENNIS_MAPS = ['famdun_tennis', 'famdun_tennis2'], TENNIS_NAME = '�
 export const HALF = 5, DEEP = 11, BOSS_Y = 12;
 export const GOAL = 7, LIMIT_MS = 5 * 60000; // 対戦: 先に 7点（6対6 は 次の 1点）・5分を こえたら 今の 点で（同点なら 次の 1点）
 
-// 打つ 時こく（ちょうどよい 時との 差）: just … ちょうどよい・good … ふつう・early/late … 弱い 返し（ここより 早い … 空振り・おそい … 落とす）
-export const TIMING = { just: 95, good: 230, early: 400, late: 430 };
-export const REACH = 1.1, LUNGE = 0.75, LONG = 1.2; // とどく きょり・もう少しで とどかない 時に 飛びつく 分（弱い 返しに なる）・救いの手の 分
+// 打つ 時こく（ちょうどよい 時との 差）: just … ちょうどよい・ahead … 先に おして ふつうの 球に なる 分・good … おそくても ふつう・early/late … 弱い 返し（ここより 早い … 空振り・おそい … 落とす）
+//   先に おした 時は 引いて 待ち、球が いちばん 近くに 来た 時に ふる（強さは おした 時こくで きまる）
+export const TIMING = { just: 95, ahead: 350, good: 260, early: 480, late: 430 };
+export const PULL = 0.85, ARM = 0.55; // ふった 時に 球へ 体が 吸いつく いちばん 長い きょり・これより 近ければ 吸いつかない
+export const REACH = 1.7, LUNGE = 0.75, LONG = 1.2, REACH_CPU = 1.2; // とどく きょり・もう少しで とどかない 時に 飛びつく 分（弱い 返しに なる）・救いの手の 分・コンピューターの とどく きょり
 export const fastOf = (G) => COURTS[G.star - 1].vs.fast; // 対戦の 球の 速さ
 export const DIVE_MS = 520; // 飛びついた 後、起き上がるまで 動けない 時間
 // ネットの 近くで、はずむ 前に とる: deep … ボレーの できる 前からの きょり・smash … 高い 球なら ここまで・top とどく 高さ・hi これより 高ければ スマッシュ・low これより ひくいと 弱く なる・time 時こくの はば
-export const AIR = { deep: 4.4, smash: 6, top: 3.1, hi: 1.6, low: 0.5, time: { just: 95, good: 200, early: 320, late: 190 } };
+export const AIR = { deep: 4.4, smash: 6, top: 3.1, hi: 1.6, low: 0.5, mid: 8, time: { just: 95, ahead: 300, good: 220, early: 420, late: 210 } }; // mid … ここまで 下がって いても、はずむ 前の ひくい 球に 手が とどく（強さは「ふつう」まで）
 // 打った 球の 速さ（1秒に 何マス）・着くまでの いちばん 短い 時間 [ふつう, ボレー, スマッシュ]・サーブ [ふつう, ちょうど]
 export const SHOT = { good: 20, just: 25, volley: 23, smash: 31, serve: [21, 27], least: [690, 600, 440] };
 export const SPEED = 8.2, FAST = 1.3, SLOW = 0.55, DASH = 1.35; // DASH … 遠い 球へ まっすぐ 走って いる 間（shared/tennis-ball.js の dashOf）

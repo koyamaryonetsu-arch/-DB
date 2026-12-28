@@ -2,7 +2,7 @@
 //   球 b: { id, by 打った 番（ボス … 'B'・光の壁 … 'W'）, side 受ける 組, kind, t0, t1 ちょうどよい 時こく, from:[x,y,z], to:[x,y], h 山の 高さ, curve 曲がり, pow 0〜3, fly 落ちずに 飛ぶ（ボスへ）, form 技, fakes:[横の ずれ…], for ねらわれた 番, only その 人だけ, heavy, n 何回目の 打ち合い }
 //   居場所は 時こくだけで きまる（どの 画面でも 同じ 所）。印（to）の 少し 手前で 1回 はずんで、t1 に 印の 上へ 腰の 高さで 来る。t1 + late に 2回目に 落ちる
 //   kind 'toss' … サーブの トス: その場で 上がって 落ちる。t1 が ちょうど よい 高さ
-import { HALF, DEEP, TIMING, REACH, LUNGE, SPEED, FAST, SLOW, DASH, NARROW, AIR } from './data/tennis.js';
+import { HALF, DEEP, TIMING, REACH, REACH_CPU, PULL, ARM, LUNGE, SPEED, FAST, SLOW, DASH, NARROW, AIR } from './data/tennis.js';
 
 export const cl = (v, a = 0, b = 1) => (v < a ? a : v > b ? b : v);
 export const BOUNCE = 0.8;
@@ -17,21 +17,35 @@ export function ballAt(b, t) {
 }
 export const bounceAt = (b) => b.t0 + (b.t1 - b.t0) * BOUNCE;
 // 早い・おそい → 'just' | 'good' | 'weak' | null（空振り・もう おそい）
-export function timingOf(b, t, T = TIMING) { const d = t - b.t1; return Math.abs(d) <= T.just ? 'just' : Math.abs(d) <= T.good ? 'good' : d >= -T.early && d <= T.late ? 'weak' : null; }
+export function timingOf(b, t, T = TIMING) { const d = t - b.t1; return Math.abs(d) <= T.just ? 'just' : d >= -T.ahead && d <= T.good ? 'good' : d >= -T.early && d <= T.late ? 'weak' : null; }
 // とどくか: 'ok' | 'far'（飛びついて 弱い 返し）| null
-const near = (d, more) => (d <= REACH + more ? 'ok' : d <= REACH + LUNGE + more ? 'far' : null);
-export const reachOf = (b, x, y, more = 0) => near(Math.hypot(b.to[0] - x, b.to[1] - y), more);
-// ネットの 近く（たて y の 所）を、はずむ 前の 球が 通る 時こくと 場所。とれない 球は null
-export function airAt(b, y) {
-  if (b.fly || b.heavy || b.big || b.kind === 'toss') return null; const [, y0] = b.from, w = (y - y0) / (b.to[1] - y0), a = Math.abs(y); if (!(w > 0.12 && w < BOUNCE - 0.04) || a > AIR.smash || y * b.to[1] < 0) return null;
-  const t1 = b.t0 + (b.t1 - b.t0) * w, p = ballAt(b, t1); return p.z > AIR.top || (p.z < AIR.hi && a > AIR.deep) ? null : { t1, x: p.x, y, z: p.z, how: p.z >= AIR.hi ? 'smash' : p.z < AIR.low ? 'low' : 'volley' };
+const near = (d, more, reach = REACH) => (d <= reach + more ? 'ok' : d <= reach + LUNGE + more ? 'far' : null);
+// はずんだ 後の 球の 通り道で、(x, y) に いちばん 近い 所と 時こく
+export function pathAt(b, x, y) {
+  const D = b.t1 - b.t0, lo = BOUNCE + 0.03, hi = 1 + (TIMING.late - 30) / D, [x0, y0] = b.from, ux = b.to[0] - x0, uy = b.to[1] - y0, go = (k) => { const t = b.t0 + D * k, p = ballAt(b, t); return { t, x: p.x, y: p.y, d: Math.hypot(p.x - x, p.y - y) }; };
+  if (!b.curve) return go(cl(((x - x0) * ux + (y - y0) * uy) / (ux * ux + uy * uy || 1), lo, hi)); let m = go(lo); for (let i = 1; i <= 24; i++) { const q = go(lo + ((hi - lo) * i) / 24); if (q.d < m.d) m = q; } return m;
 }
-const RANK = { just: 3, good: 2, weak: 1 };
-// 打てるか → { q どの 強さの 球に なるか, how 'ground'|'volley'|'low'|'smash'|'serve', far 飛びついたか, t1, z } | null（combo … 連打の 技の のこり。heavy な 球は 弱い 返しに）
-export function touchOf(b, t, x, y, { long = 0, combo = 0, skill = false } = {}) {
+export const reachOf = (b, x, y, more = 0) => near(pathAt(b, x, y).d, more);
+// ネットの 近く（たて y の 所）を、はずむ 前の 球が 通る 時こくと 場所。とれない 球は null。mid … 後ろでも とれる 分を ふくむ
+export function airAt(b, y, mid = false) {
+  if (b.fly || b.heavy || b.big || b.kind === 'toss') return null; const [, y0] = b.from, w = (y - y0) / (b.to[1] - y0), a = Math.abs(y); if (!(w > 0.12 && w < BOUNCE - 0.04) || a > (mid ? AIR.mid : AIR.smash) || y * b.to[1] < 0) return null;
+  const t1 = b.t0 + (b.t1 - b.t0) * w, p = ballAt(b, t1); return p.z > AIR.top || (p.z < AIR.hi && a > (mid ? AIR.mid : AIR.deep)) ? null : { t1, x: p.x, y, z: p.z, how: p.z >= AIR.hi && a <= AIR.smash ? 'smash' : p.z < AIR.low ? 'low' : 'volley' };
+}
+const RANK = { just: 3, good: 2, weak: 1 }, r2 = (v) => Math.round(v * 100) / 100;
+// 打てるか → { q どの 強さの 球に なるか, how 'ground'|'volley'|'low'|'smash'|'serve', far 飛びついたか, t1 球が いちばん 近い 時こく, z, d きょり, at 当たる 所, to 吸いついた 後の 体の 所 } | null
+//   tp … ボタンを おした 時こく（強さは これで きまる。なければ t）・combo … 連打の 技の のこり・heavy な 球は 弱い 返しに・cpu … コンピューター（印の 近くで ふつうに 打つ だけ）
+export function touchOf(b, t, x, y, { long = 0, combo = 0, skill = false, tp = t, cpu = false } = {}) {
   if (b.kind === 'toss') { const q = timingOf(b, t) || (t > b.t0 + 200 ? 'weak' : null); return q && { q, how: 'serve', far: false, t1: b.t1, z: 2.5 }; }
-  const l = [], a = airAt(b, y), add = (q, r, how, t1, z) => { if (q && r) l.push({ q: skill || combo ? 'just' : b.heavy || r === 'far' ? 'weak' : how === 'low' ? (q === 'just' ? 'good' : 'weak') : q, how, far: r === 'far', t1, z }); };
-  if (a) add(timingOf(a, t, AIR.time), near(Math.abs(a.x - x), long), a.how, a.t1, a.z); add(timingOf(b, t), reachOf(b, x, y, long), 'ground', b.t1, 1);
+  const l = [], add = (q, d, how, t1, z, cx, cy, top) => {
+    const r = near(d, long, cpu ? REACH_CPU : REACH); if (!q || !r) return; const m = d > ARM && !cpu ? Math.min(PULL, d - ARM) / d : 0, X = x + (cx - x) * m, Y = y + (cy - y) * m, e = Math.hypot(cx - X, cy - Y), k = Math.min(1, 1 / (e || 1));
+    l.push({ q: skill || combo ? 'just' : b.heavy || r === 'far' ? 'weak' : how === 'low' || top ? (q === 'just' ? 'good' : how === 'low' ? 'weak' : q) : q, how, far: r === 'far', t1, z, d, at: [r2(X + (cx - X) * k), r2(Y + (cy - Y) * k)], to: [r2(X), r2(Y)] });
+  };
+  const a = airAt(b, y); if (a) add(timingOf(a, tp, AIR.time), Math.abs(a.x - x), a.how, a.t1, a.z, a.x, y);
+  if (cpu) add(timingOf(b, tp), Math.hypot(b.to[0] - x, b.to[1] - y), 'ground', b.t1, 1, b.to[0], b.to[1]);
+  else {
+    const g = pathAt(b, x, y), q = timingOf({ t1: g.t }, tp), n = timingOf(b, tp); add(RANK[n] > (RANK[q] || 0) ? n : q, g.d, 'ground', g.t, 1, g.x, g.y);
+    if (!a && g.d > REACH) { const m = airAt(b, y, true); if (m) add(timingOf(m, tp, AIR.time), Math.abs(m.x - x), m.how === 'smash' ? 'volley' : m.how, m.t1, m.z, m.x, y, true); }
+  }
   return l.sort((p, q) => RANK[q.q] - RANK[p.q] || p.t1 - q.t1)[0] || null;
 }
 export const qualityOf = (b, t, x, y, o) => touchOf(b, t, x, y, o)?.q || null;
