@@ -37,7 +37,7 @@ const dropScene = () => [
 const P7 = BOTTLE_POS18B[0].arrive, HX = P7.x - 1.9, HY = P7.y - 1.7, UX = P7.x + 3, UY = P7.y - 1.4;
 export const slopeScene18b = (cont = true) => [
   ...(cont ? [] : stage7([], NIGHT)), ['look', P7.x, P7.y - 2], ku('_kie', UX, UY, 'left'), ...S(KG, '上に、たながある。先に行け。', '一つだけだ。……走るな。'), hk('', HX, HY, 'right'), ...S(HN, 'なんで。'),
-  hk('', HX, HY, 'up'), ['look', HX, HY - 3], mv('hk', HX - 0.4, HY - 2.6, 5), mv('hk', HX - 0.8, HY - 4.6, 6), sfx('trap_glass18'), ['shake'], hk('_fall', HX - 0.8, HY - 4.6, 'down'), hush(300), hk('_sit', HX - 0.8, HY - 4.6, 'down'), mv('hk', HX, HY - 0.4, 4.4, { keepDir: true }), sfx('hit'), hush(1600),
+  hk('', HX, HY, 'up'), ['look', HX - 1.4, HY - 3], mv('hk', HX - 1, HY - 1.2, 5), mv('hk', HX - 2.6, HY - 3.2, 5.5), mv('hk', HX - 3.3, HY - 4.6, 6), sfx('trap_glass18'), ['shake'], hk('_fall', HX - 3.3, HY - 4.6, 'down'), hush(300), hk('_sit', HX - 3.3, HY - 4.6, 'down'), mv('hk', HX, HY - 0.4, 4.4, { keepDir: true }), sfx('hit'), hush(1600),
   ['look', P7.x, P7.y - 2], ...S(KG, '今、分かったか。'), hk('_sit', HX, HY - 0.4, 'right'), ...S(HN, '……先に言ってよ。'), ...S(KG, '言った。'), hush(700), hk('', HX, HY - 0.4, 'right'), ku('_kie', UX, UY, 'right'), ['look', P7.x + 6, P7.y - 6], hush(1500), ...S(KG, '布の上は、走っていい。\nおれが、しいた。'), hush(500),
   ...mark(K.norun), ...gone7(), back, obj(),
 ];
