@@ -166,3 +166,7 @@ test('物語の 画面: 秒は 画面で 数え、null に もどったら 消�
   const t = story({ scene: { no: 1, id: 'intro', steps: [], done: 1 }, wait: { n: 1, of: 2, left: 20 }, next: null }), see = () => t.y.w.body.textContent; assert.ok(see().includes('1／2')); const at = t.y.w.body.querySelector('.sy-left'); assert.match(at.textContent, /あと\d+秒/); t.wait(5000); at.tick(); assert.ok(+at.textContent.match(/\d+/)[0] <= 15);
   t.s({ scene: { no: 1, id: 'intro', steps: [], done: 1 }, wait: { n: 1, of: 2, left: null }, next: null }); assert.ok(!/秒/.test(see()));
 });
+test('物語の 画面: 推理ショーの 証拠は、見つけた 順に よらず 部屋の 順。「新」を 出さない。ほかの 所は 新しい 順', () => {
+  const ids = ['bell', 'bag', 'glass', 'pose', 'lock'], no = { pose: 0, lock: 3, glass: 9, bag: 12, bell: 20 }, cards = ids.map((id) => cardOf(id, { no: no[id], new: 1 })), t = story({ cards }), order = () => t.y.w.body.querySelectorAll('.sy-card').map((b) => b.dataset.k.slice(2)), quiz = { show: 1, i: 4, n: 5, text: '問い', pick: 'card', names: [], tries: 0, back: [] };
+  t.press('手掛かり'); assert.deepEqual(order(), [...ids].reverse()); assert.ok(t.y.w.body.querySelectorAll('.sy-new').length); t.s({ cards, quiz, next: null, glow: { card: 'bag' } }); assert.deepEqual(order(), ['pose', 'lock', 'glass', 'bag', 'bell']); assert.equal(t.y.w.body.querySelectorAll('.sy-new').length, 0); assert.equal(t.y.w.body.querySelectorAll('.lit').length, 0); t.v.onMsg({ k: 'sy', s: null }); // 風の 音も 止める
+});

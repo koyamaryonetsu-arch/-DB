@@ -293,7 +293,8 @@ export class MysteryView {
     const v = n?.view && MY_VIEWS[n.view.k] ? MY_VIEWS[n.view.k](n.view, { el, sfx: (x) => this.sfx(x), audio: this.game.audio, game: this.game, mem: {} }) : null;
     return el('div', { class: 'my-see' }, n?.lines?.length || v ? [el('b', { text: n.title || '' }), n.lines?.length ? el('div', { class: 'my-txt', text: n.lines.join('\n') }) : null, v] : []);
   }
-  async quit() { this.sfx('confirm'); if (await confirmBox(this.game.input, 'この冒険をやめて、広間へ帰る？\n（見つけた物は、消えてしまう）', '広間へ帰る', '続ける', (x) => this.sfx(x))) this.send({ k: 'quit' }); }
+  async quit() { this.sfx('confirm'); const more = this.story?.on && this.story.s.rooms.some((r) => r.who?.length); // 物語の 事件: 家族が 残って いれば、扉から 続きに もどれる
+    if (await confirmBox(this.game.input, `この冒険をやめて、広間へ帰る？\n（${more ? '家族がいる間は、扉からまた続きに入れる' : '見つけた物は、消えてしまう'}）`, '広間へ帰る', '続ける', (x) => this.sfx(x))) this.send({ k: 'quit' }); }
 
   // ───── 伝える（チャットの 札）─────
   paintLog() {
@@ -306,7 +307,7 @@ export class MysteryView {
     const say = (x) => { this.game.net.send({ t: 'chat', text: x.slice(0, 80) }); this.sfx('confirm'); if (x === t.line) t.line = ''; this.shutTell(); };
     t.leave = () => { this.sfx('cancel'); this.shutTell(); }; // 作りかけの 文は 残す
     const line = el('button', { class: 'my-line', onclick: stop(async () => { const x = await askText(this.game.input, { title: 'みんなへ伝える', max: 80, initial: t.line, placeholder: '文字で打つ', onCancel: (v) => { t.line = v; if (this.tell === t) paint(); else this.draft = v; } }); if (x === null || this.tell !== t) return; t.line = ''; if (x) say(x); else paint(); }) }), paint = () => { line.textContent = t.line || '（ここを押すと、文字で打てる）'; line.classList.toggle('no', !t.line); ok.disabled = !t.line; };
-    const add = (x) => { this.sfx('click'); if ((t.line + x).length <= 80) t.line += x; paint(); }, ok = this.btnOf('go', '送る', () => say(t.line)), del = this.btnOf('', '1つ消す', () => { this.sfx('cancel'); t.line = t.line.replace(/(.{1,2}|　)$/u, ''); paint(); }), chip = (x, fn) => el('button', { text: x, onclick: stop(() => fn(x)) }), kana = (words || []).includes('@かな'), own = [...new Set(words || [])].filter((x) => x[0] !== '@'), rooms = this.st.rooms || [];
+    const add = (x) => { this.sfx('click'); if ((t.line + x).length <= 80) t.line += x; paint(); }, ok = this.btnOf('go', '送る', () => say(t.line)), del = this.btnOf('', '1つ消す', () => { this.sfx('cancel'); t.line = t.line.replace(/(.{1,2}|　)$/u, ''); paint(); }), chip = (x, fn) => el('button', { text: x, onclick: stop(() => fn(x)) }), kana = (words || []).includes('@かな'), own = [...new Set(words || [])].filter((x) => x[0] !== '@'), rooms = this.story?.on ? this.story.s.rooms.map((r) => r.name) : this.st.rooms || [];
     root.append(el('div', { class: 'my-top' }, el('div', { class: 't' }, '伝える', el('small', { text: '家族みんなに届く' }))), this.see(src), (t.log = el('div', { class: 'my-log' })), line, el('div', { class: 'my-ws' },
       own.length ? el('h3', { text: '言葉をつなぐ' }) : null, el('div', {}, [...own, ...NUM.filter((n) => !own.includes(n)), 'は', 'が', 'と', 'の', 'を', 'より', '、', '→'].map((x) => chip(x, add))),
       kana ? el('h3', { text: 'ひらがな' }) : null, kana ? el('div', { class: 'kn' }, [...'あいうえおかきくけこさしすせそたちつてとなにぬねのはひふへほまみむめもやゆよらりるれろわん'].map((x) => chip(x, add))) : null,

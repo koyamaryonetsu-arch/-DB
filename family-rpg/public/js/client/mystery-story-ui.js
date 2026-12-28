@@ -148,11 +148,11 @@ export class StoryView {
   clue(c, x, w, h, st = 0) { if (c.by && !c.art) person(x, c.by, 'norm', w, h, { z: 1.12, dy: h * 0.06 }); else PIC.drawClue(x, c.art || c.id, w, h, st); }
   thumb(c) { return this.small(`c:${c.id}`, 96, 64, (x, w, h) => this.clue(c, x, w, h, 0)); }
   card(c, sel, fn, cls = '') { return el('button', { class: `sy-card ${sel ? 'sel' : ''} ${cls} ${this.lit(c) ? 'lit' : ''}`, 'data-k': `c:${c.id}`, onclick: (e) => { e.stopPropagation(); if (this.twice(sel)) return; this.sfx('cursor'); fn(c); this.paint(); } }, this.thumb(c), el('b', { text: c.t }), c.need ? el('i', { class: 'sy-dot' }) : this.isNew(c) ? el('i', { class: 'sy-new', text: '新' }) : null, cls.includes('used') ? el('i', { class: 'sy-new was', text: '見せた' }) : null); }
-  isNew(c) { return !!c.new && !this.looked.has(c.id); }
-  lit(c) { const g = this.s.glow || {}; return g.card === c.id || g.need === c.id; }
+  isNew(c) { return !!c.new && !this.looked.has(c.id) && !this.s.quiz?.show; } // 推理ショーでは 出さない（答えを 教えて しまう）
+  lit(c) { const g = (!this.s.quiz && this.s.glow) || {}; return g.card === c.id || g.need === c.id; }
   showCard(c) { return el('div', { class: 'sy-card sy-show' }, this.thumb(c), el('div', {}, el('b', { text: c.t }), el('span', { text: c.chat || c.pages?.[0] || '' }))); }
-  // 並びは「物」→「話」、どちらも 新しい 順
-  cards() { const l = [...this.s.cards].reverse(); return [...l.filter((c) => !c.by), ...l.filter((c) => c.by)]; }
+  // 並びは「物」→「話」、どちらも 新しい 順。推理ショーは 部屋の 順（いつも 同じ）
+  cards() { const l = this.s.quiz?.show ? [...this.s.cards].sort((a, b) => a.no - b.no) : [...this.s.cards].reverse(); return [...l.filter((c) => !c.by), ...l.filter((c) => c.by)]; }
   grid(mk) { const l = this.cards(), a = l.filter((c) => !c.by), b = l.filter((c) => c.by), h = (t, q) => (q.length ? el('div', { class: 'sy-kind', text: `${t}　${q.length}` }) : null); return el('div', { class: 'sy-cards' }, b.length ? h('物', a) : null, a.map(mk), h('話', b), b.map(mk)); }
   look(c) { this.ev = { e: 'card', card: c, again: 1, i: 0, st: c.need ? list(c.act).length : 0, at: performance.now(), mode: c.need ? 'ask' : 'read' }; }
   line(st, def) { return Array.isArray(st) ? { who: st[0], t: st[1], face: st[2] } : { who: def ?? null, t: st }; }

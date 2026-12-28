@@ -67,10 +67,12 @@ function give(G, id, cards) {
 function giveAll(M, cards) { const G = M.G; for (const c of cards) if (!G.all.includes(c)) G.all.push(c); const r = {}; for (const id of Object.keys(G.p)) r[id] = give(G, id, cards); return r; }
 
 // ───── 画面へ 送る 状態 ─────
+// 札の 決まった 並び: 部屋の 順（書斎 → … → 裏口）→ 部屋に 無い 物。推理ショーで、見つけた 順から 答えが 分からない ように
+const orderOf = (T, c) => { const l = [...Object.values(T.rooms).flatMap((R) => R.spots.flatMap(cardsAt)), ...Object.keys(T.cards)]; return l.indexOf(c); };
 const cardView = (G, id, c) => {
   const P = me(G, id), C = S(G).cards[c], a = askOf(G, id, c);
   return {
-    id: c, t: C.t, art: C.art || c, by: C.by || null, q: arr(C.q), pages: C.pages || [], chat: C.chat || '', new: P.fresh.includes(c) ? 1 : 0,
+    id: c, t: C.t, art: C.art || c, by: C.by || null, q: arr(C.q), pages: C.pages || [], chat: C.chat || '', new: P.fresh.includes(c) ? 1 : 0, no: orderOf(S(G), c),
     ...(C.act ? { act: arr(C.act) } : {}), ...(C.hold ? { hold: 1 } : {}),
     shown: Object.keys(P.shown[c] || {}).filter((who) => replyOf(S(G), who, c, P.shown[c][who]) === replyOf(S(G), who, c, chNow(G)) && !unready(G, id, who, c)), // 章が かわって 返事が 新しく なれば、また 見せて いない 事に
     ...(a ? { need: { text: a.text, ...(a.fit || C.fit ? { fit: 1 } : {}), opts: a.opts.map((o) => (o.s ? { t: o.t, s: o.s } : o.t)) } } : {}),

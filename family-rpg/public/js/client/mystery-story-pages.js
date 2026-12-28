@@ -126,7 +126,7 @@ export const PAGES = {
     if (e.mode === 'pre') return this.lines(e, e.pre, e.who, { end: '…待って', done: () => { e.mode = ''; e.i = -1; e.at = performance.now(); this.sfx('odd'); this.paint(); } });
     if (e.i >= 0) return this.lines(e, e.lines?.length ? e.lines : ['…'], e.who, red);
     return {
-      key: `break:${e.at}`, guard: 900, head: this.title(e.who), stage: this.man(e.who, e.face || 'worry', 'shout', { under: rays, cls: 'shake', layer: () => [el('div', { class: 'sy-white' }), this.shoutEl('それは、おかしい！')] }),
+      key: `break:${e.at}`, cls: 'btm', guard: 900, head: this.title(e.who), stage: this.man(e.who, e.face || 'worry', 'shout', { under: rays, cls: 'shake', layer: () => [el('div', { class: 'sy-white' }), this.shoutEl('それは、おかしい！')] }),
       body: [el('div', { class: 'sy-bad', text: `「${String(e.word || '').replace(/^「|」$/g, '')}」` }), c ? this.showCard(c) : null], bar: { go: ['話の続きを聞く', () => { e.i = 0; this.paint(); }] },
     };
   },
@@ -183,7 +183,7 @@ export const PAGES = {
     if (e.steps?.length && !e.shown) { if (!e.scn) { e.scn = 1; this.replay(`f${e.id}`, e.steps); } return this.scene(this.scn2, false, () => { e.shown = 1; e.i = 0; this.paint(); }); }
     const last = e.i >= l.length - 1, n = this.line(l[e.i] ?? ''), pic = e.pic || f?.pic, view = pic && e.i > 0;
     return {
-      key: `flashed:${e.at}:${e.i}`, guard: e.i ? NEXT : 900, head: [el('div', { class: 'sy-t', text: e.q || f?.q || '' }), last && qs.length ? this.boxes(1, qs[0], qs[0]) : null],
+      key: `flashed:${e.at}:${e.i}`, cls: 'btm', guard: e.i ? NEXT : 900, head: [el('div', { class: 'sy-t', text: e.q || f?.q || '' }), last && qs.length ? this.boxes(1, qs[0], qs[0]) : null],
       stage: view ? { key: `fpic:${pic}`, cls: 'fade', live: true, draw: (x, w, h, ms) => PIC.drawPic(x, pic, w, h, ms, { pad: 0 }) } : { key: `flashed:${e.at}`, draw: night, layer: (w, h) => { const z = Math.min(w * 0.8, h * 0.62, 300), t = el('div', { class: 'sy-big', text: 'ひらめいた！' }); t.style.bottom = `${Math.round(h * (h > 400 ? 0.12 : 0.03))}px`; return [this.star(w / 2, h * 0.66, z), this.slots(w, h, cs[0], cs[1], true), t, e.i ? null : el('div', { class: 'sy-white' })]; } },
       body: [el('div', { class: 'sy-txt sy-in' }, last ? el('b', { text: n.t }) : quote(n.who, n.t)), last && qs.length ? el('div', {}, el('span', { class: 'sy-tag', text: `問い「${this.q1(qs[0])?.label || ''}」の答えが、変わった` })) : null],
       bar: { note: e.i ? ['1つ前へ', () => { e.i--; this.paint(); }] : null, go: last ? ['推理に加える', () => this.shut()] : ['次へ', () => { e.i++; this.sfx('talk'); this.paint(); }, { mute: 1 }] },
@@ -206,7 +206,7 @@ export const PAGES = {
     const head = this.row(q.show ? '推理ショー' : '答え合わせ', q.show && q.i >= q.n - 1 ? '最後の問い' : `問い ${Math.min(q.i + 1, q.n)}／${q.n}`), cards = q.pick === 'card' || q.pick === 'both', who = q.pick === 'who' || q.pick === 'both', stage = (f, m) => ({ key: `st:${f || ''}:${m || ''}`, draw: this.crowd(f, m) });
     if (this.bk) { // はずれた 後の 返し
       const l = list(q.back), n = this.line(l[this.bi]), more = this.bi < l.length - 1;
-      return { key: `back:${id}:${this.bi}`, guard: this.bi ? NEXT : 600, head, stage: stage(n.who, n.face || 'norm'), body: [el('div', {}, el('span', { class: 'sy-rib', text: 'まだ、合わない所がある' })), n.who ? el('div', { class: 'sy-name', text: this.who(n.who) }) : null, say(quote(n.who, n.t))], bar: { go: [more ? '次へ' : 'もう一度考える', () => { if (more) { this.bi++; this.sfx('talk'); } else this.bk = 0; this.paint(); }, { mute: 1 }] } };
+      return { key: `back:${id}:${this.bi}`, cls: 'btm', guard: this.bi ? NEXT : 600, head, stage: stage(n.who, n.face || 'norm'), body: [el('div', {}, el('span', { class: 'sy-rib', text: 'まだ、合わない所がある' })), n.who ? el('div', { class: 'sy-name', text: this.who(n.who) }) : null, say(quote(n.who, n.t))], bar: { go: [more ? '次へ' : 'もう一度考える', () => { if (more) { this.bi++; this.sfx('talk'); } else this.bk = 0; this.paint(); }, { mute: 1 }] } };
     }
     if (q.done || !q.text) { const w = s.wait; return { key: `wait:${id}`, head, stage: stage(), body: [q.text ? el('div', { class: 'sy-txt', text: q.text }) : null, el('div', { class: 'sy-yes', text: w?.of > 1 ? `答えを決めた。ほかの人を待っている　${w.n}／${w.of}` : '答えを決めた。' }), w?.left ? el('div', { class: 'sy-sub' }, this.count(w.left)) : null, this.fam(q)], bar: { tell: this.tellBtn() } }; }
     if (this.peek) return { key: 'peek', cls: 'full', head: this.row('手掛かり', `${s.cards.length}枚`, 'sy-top'), body: this.cards().map((c) => this.showCard(c)), bar: { back: ['問いへ戻る', () => { this.peek = false; this.sfx('cancel'); this.paint(); }] } };
@@ -223,9 +223,9 @@ export const PAGES = {
   ev_reveal(e) {
     const l = list(e.lines), n = e.i ? this.line(l[e.i - 1]) : null, hit = list(e.hit), head = this.row(e.show || this.s.ch >= 4 ? '推理ショー' : '答え合わせ', e.n && e.no >= 0 ? `問い ${e.no + 1}／${e.n}` : ''), cs = list(e.cards), more = e.i < l.length;
     const go = ['次へ', more ? () => { e.i++; this.sfx('talk'); this.paint(); } : () => this.shut(), { mute: more }];
-    if (n) return { key: `rev:${e.at}:${e.i}`, guard: NEXT, head, stage: { key: `st:${n.who || ''}:${n.face || ''}`, draw: this.crowd(n.who, n.face || 'norm') }, body: [n.who ? el('div', { class: 'sy-name', text: this.who(n.who) }) : null, say(quote(n.who, n.t))], bar: { note: ['1つ前へ', () => { e.i--; this.paint(); }], go } };
+    if (n) return { key: `rev:${e.at}:${e.i}`, cls: 'btm', guard: NEXT, head, stage: { key: `st:${n.who || ''}:${n.face || ''}`, draw: this.crowd(n.who, n.face || 'norm') }, body: [n.who ? el('div', { class: 'sy-name', text: this.who(n.who) }) : null, say(quote(n.who, n.t))], bar: { note: ['1つ前へ', () => { e.i--; this.paint(); }], go } };
     return {
-      key: `rev:${e.at}`, guard: 700, head: [head, sub(e.q || '')],
+      key: `rev:${e.at}`, cls: 'btm', guard: 700, head: [head, sub(e.q || '')],
       stage: { key: `rev:${e.at}`, draw: night, layer: (w, h) => { const t = el('div', { class: 'sy-big', text: e.ok ? 'そのとおり！' : '本当は、こうだ' }); t.style.bottom = `${Math.round(h * 0.07)}px`; return [this.star(w / 2, h * 0.42, Math.min(w * 0.8, h * 0.84, 320)), t]; } },
       body: [el('div', { class: 'sy-txt sy-in' }, el('b', { text: e.tx })), hit.length ? el('div', { class: 'sy-yes', text: `${hit.join('、')}が、見事に当てた！` }) : null, cs.length ? sub('この手掛かりが、皆のボードに入った') : null, cs.length ? el('div', { class: 'sy-cards' }, cs.map((c) => el('div', { class: 'sy-card' }, this.thumb(c), el('b', { text: c.t })))) : null], bar: { go },
     };
