@@ -23,7 +23,7 @@ import { CALLS18C, LATER18C, SEES18C } from '../public/js/shared/data/c18c-sees.
 import { runScript } from '../public/js/shared/world/scripts.js';
 import { lateFlag } from '../public/js/shared/world/owner-sees.js';
 import { isNightFor } from '../public/js/shared/world/clock.js';
-import { screenOld } from '../public/js/shared/screen-maps.js';
+import { screenOld, knownActs } from '../public/js/shared/screen-maps.js';
 
 const FIGHTS = Object.values(C18C_BATTLE).filter((k) => FIXED_ENCOUNTERS[k]), noFight = Object.values(C18C_BATTLE).filter((k) => !FIXED_ENCOUNTERS[k]); // 戦いの 係が まだ 入れて いない 間は、戦い なしで 進む
 const print = (o) => console.log(JSON.stringify({ ok: true, ...o })), others = (l) => l.slice(1);
@@ -164,6 +164,8 @@ async function main(mode) {
     print({ night: 1 });
   }
   if (mode === 'old') {
+    // 幕の 見分け: 章の 番号だけ・第2幕まで・第3幕も（あいさつから）
+    { const q = new Bot(fixedWorld(18583), 'ソラ'); q.conn.web = true; for (const [m, b2, c2] of [[{}, true, true], [{ c18b: 1 }, false, true], [{ c18b: 1, c18c: 0 }, false, true], [knownActs(), false, false]]) { q.send({ t: 'hello', pw: '', maps: 18, ...m }); for (const id of [...Object.values(W), 'c18c_start_event', 'c18c_side']) assert.equal(screenOld(q.s, id), c2, id); assert.equal(screenOld(q.s, 'c18b_call_event'), b2); assert.ok(!screenOld(q.s, 'c18a_top')); } }
     // 第2幕までの 画面の 人: この 幕の 場面は 始まらない・前からの 人の 用事は 動く・止まらない
     const w = fixedWorld(18580), b = await person(w, 'ソラ', [...UPTO(C.act3), KB.pack, KB.lend, KB.l1, KB.l2, KB.l3]); Object.assign(b.s.conn, { web: true, maps: 18, c18b: true, c18c: false }); assert.ok(screenOld(b.s, 'c18c_side') && !screenOld(b.s, 'c18b_side')); for (const id of ['c18b_x_kuga', 'c18a_orca_h', 'c17d_ship', 'harbor_master', 'c8rd_last_host']) await go(w, b, id); assert.ok(!b.s.char.flags[K.ya]); assert.ok(b.msgs.some((m) => m.t === 'toast' && /開き直/.test(m.text)));
     for (const [f, id, map, x, y] of [[null, 'c18c_start_event', WB.r3, RP[2].seto.x, RP[2].seto.y + 1], [K.went, 'c18c_pier_event', 'sea', Q.stand.x, Q.stand.y + 1]]) {

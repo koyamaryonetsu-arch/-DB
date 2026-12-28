@@ -38,7 +38,7 @@ function seat(world, run, s) {
 }
 const who = (p) => ({ i: p.i, sid: p.s?.id || 0, name: p.name, look: p.look, job: p.job, eq: p.eq || null, ok: p.ok ? 1 : 0, cpu: p.id ? 0 : 1, away: p.id && !p.s ? 1 : 0 });
 const row = (st, p, now) => [p.i, r2(p.x), r2(p.y), r2(p.vx), r2(p.vy), (p.fast > now ? 1 : 0) | (p.long > now ? 2 : 0) | (p.slow > now ? 4 : 0) | (p.id && auto(p, now) ? 8 : 0) | (p.ward ? 16 : 0) | (p.down > now ? 32 : 0), r2(p.gauge), p.combo || 0];
-const wire = (G) => ({ mode: G.mode, star: G.star, t0: G.t0, teams: G.teams, on: G.on, score: G.score, balls: G.balls, sv: G.sv, env: G.env, wall: G.wall, boss: G.boss && { hp: r2(G.boss.hp), max: G.boss.max, hearts: G.boss.hearts, hmax: G.boss.hmax, x: r2(G.boss.x), diz: G.boss.diz, wind: G.boss.wind, weak: G.boss.weak, step: G.boss.step, sc: G.boss.sc && { k: G.boss.sc.k, no: G.boss.sc.no, t: G.boss.sc.t0 } } });
+const wire = (G) => ({ mode: G.mode, star: G.star, t0: G.t0, teams: G.teams, on: G.on, score: G.score, balls: G.balls, sv: G.sv, env: G.env, wall: G.wall, boss: G.boss && { hp: r2(G.boss.hp), max: G.boss.max, hearts: G.boss.hearts, hmax: G.boss.hmax, x: r2(G.boss.x), diz: G.boss.diz, wind: G.boss.wind, weak: G.boss.weak, step: G.boss.step, back: G.boss.back, trip: G.boss.trip, sc: G.boss.sc && { k: G.boss.sc.k, no: G.boss.sc.no, t: G.boss.sc.t0 } } });
 function hello(world, run, s, take = 1) { // take … 居場所を サーバーの 物に そろえる（0 … 画面の 自分は そのまま）
   const st = run.st, now = world.now(), p = seat(world, run, s), cs = here(st, now).map((q) => q.s.char);
   if (comeIn(world, st, p)) { all(world, run, true); take = 1; } // 試合の 席が まだ ない 人（とちゅうから 来た・切れて いた 間に 始まって いた）は、ここで かならず 席に つく

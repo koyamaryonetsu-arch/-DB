@@ -371,6 +371,7 @@ export class Game {
       return;
     }
     if (this.state !== 'field' || this.busy || this.menuOpen) return;
+    if (this.myst.hold(a)) return; // 謎解きの扉の 窓を 閉じた すぐ後の 押しすぎ
     if (a === 'a') this.field.interact();
     else if (a === 'b' || a === 'menu') this.openMenu();
     else if (this.myst.on && (a === 'map' || a === 'quick')) this.myst.book();

@@ -11,6 +11,21 @@ import { PART5_C16A_OPEN } from '../maps/c16a-flags.js';
 import { PART5_C17A_OPEN } from '../maps/c17a-flags.js';
 
 export const NEWS = [
+  // 謎解きの 扉の 画面の 直し（client/mystery.js）
+  ...(FAMILY_DUNGEON_OPEN && fdOf('escape').ready ? [{
+      id: 'fd-mystery2', date: '2026-12-28', title: '謎解きの扉を遊びやすく',
+      text: '「戻る」「決める」「伝える」のボタンを、右下のA・Bボタンと同じ場所へ移しました。窓の外を押しても戻れます。\n仕掛けの途中で手帳を見ても、入れた答えはそのまま残ります。\n「伝える」の窓では、見ていた手掛かりも一緒に見えます。歩く時の手帳のボタンも、A・Bのそばです。',
+    }] : []),
+  // テニスの バックハンドと ドロップショット（shared/tennis-shot.js・world/tennis-boss.js）
+  ...(FAMILY_DUNGEON_OPEN && fdOf('tennis').ready ? [{
+      id: 'fd-tennis4', date: '2026-12-28', title: 'テニスに新しい打ち方',
+      text: '球が体の左に来ると、自動で両手のバックハンドになります。\nネットの近くへ落とす、ドロップショットも打てます。ボタンは、コントローラーがY、キーボードがV、スマホは「打つ」の左上です。\nボスが後ろへ下がった時に落とすと、くずれて、次の1球が大きく効きます。',
+    }] : []),
+  // テニスの 当たりの 判定（data/tennis.js の REACH・先に 押して よい）
+  ...(FAMILY_DUNGEON_OPEN && fdOf('tennis').ready ? [{
+      id: 'fd-tennis3', date: '2026-12-28', title: 'テニスが打ちやすくなった',
+      text: '走りながらでも、球を打ち返しやすくなりました。少し早めにボタンを押すと、構えて待ち、いちばん良い所で自動で振ります。\n届く広さも増えました。その分、ボスの球は少し速く、左右に散るようになっています。',
+    }] : []),
   // テニスの 作り直し（data/tennis.js・tennis-boss.js）
   ...(FAMILY_DUNGEON_OPEN && fdOf('tennis').ready ? [{
       id: 'fd-tennis2',

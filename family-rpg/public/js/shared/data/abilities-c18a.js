@@ -41,7 +41,7 @@ export const C18A_ABILITIES = {
   [SWING]: { name: '振り下ろすいかり', kana: 'ふりおろすいかり', ...M, target: 'enemies', effect: { type: 'phys', mult: 0.6 }, cast: '{a}が、引き上げたいかりを、そのまま振り下ろした！', anim: 'smash', desc: 'いかりの重さを、全部落とす。全員に大きなダメージ。身を守ると半分になる。' },
 
   // ── 船呑み ──
-  m18n_bite: { name: 'かみ合わせ', kana: 'かみあわせ', ...M, target: 'enemy', effect: { type: 'phys', mult: 0.4 }, cast: '{a}の口が、{t}のいた所で閉じた！', anim: 'smash', desc: '大きな口でかむ。口に近い人ほど、ねらわれる。' },
+  m18n_bite: { name: 'かみ合わせ', kana: 'かみあわせ', ...M, target: 'enemy', effect: { type: 'phys', mult: 0.33 }, cast: '{a}の口が、{t}のいた所で閉じた！', anim: 'smash', desc: '大きな口でかむ。口に近い人ほど、ねらわれる。' },
   m18n_mast: { name: '折れた帆柱', kana: 'おれたほばしら', ...M, target: 'enemies', effect: { type: 'phys', mult: 0.28 }, cast: '{a}が身じろぎした。折れた帆柱が、何本も転がり落ちて来る！', anim: 'quake', desc: '船の山がくずれる。全員にダメージ。' },
   m18n_growl: { name: '腹の中の鐘', kana: 'はらのなかのかね', ...M, target: 'enemies', effect: { type: 'magic', base: [236, 258], thr: 99, element: 'dark' }, cast: '飲まれた船の鐘が、{a}の腹の底で鳴った。', anim: 'void', desc: '飲まれた船の鐘が響く。全員に闇のダメージ。' },
   [AIR]: me('吸い始める', 'c18nAir', 'まわりの風を集めている。次の番に、全員が引き寄せられる。'),

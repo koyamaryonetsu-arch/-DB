@@ -163,7 +163,7 @@ function breath(b, c, ev, st, cf) {
     const up = Math.min(c.maxHp - c.hp, Math.round(c.maxHp * (cf.eat.feed || 0) * eat.length)); // 飲むたびに 傷が ふさがる
     c.hp += up;
     if (up) ev.results.push({ id: c.id, heal: up });
-    ev.lines.push(`${eat.map((t) => t.name).join('と')}は、飲まれた！${up ? `${c.name}の傷が、少しふさがった。` : ''}`, freeAllies(b).some((a) => a.kind !== 'guest') ? '（強い一撃で、吐き出させよう）' : '（中で、こらえるしかない…）');
+    ev.lines.push(`${eat.map((t) => t.name).join('と')}は、飲まれた！${up ? `${c.name}の傷が、ふさがっていく。` : ''}`, freeAllies(b).some((a) => a.kind !== 'guest') ? '（強い一撃で、吐き出させよう）' : '（中で、こらえるしかない…）');
   }
   Object.assign(st, { air: 0, acts: 0, next: cf.breath.every });
   st.step = stepOf(b, st, cf);
