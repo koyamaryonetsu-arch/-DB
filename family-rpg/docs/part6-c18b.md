@@ -39,7 +39,7 @@
 ## 品
 - 店ランク27（`C18B_SHOP_ADD` 10こ・97000〜103200G）: 店 `c18b_shop`（`['shop', 'c18b_shop']`）
 - 合わせの品2（`C18B_RECIPES`）: 響きびんのつえ・月びんのたて
-- 見た目4（強さ無し・売れない・1人1回）: `c18bf_obi`・`c18bf_megane`・`c18bf_maekake`・`c18bf_kanzashi`。**渡す場面は物語の係**
+- 見た目4（強さ無し・売れない・1人1回）: `c18bf_obi`・`c18bf_megane`・`c18bf_maekake`・`c18bf_kanzashi`。人が手渡す（宝箱に入れると `data/chest-swap.js` が別の物にかえる）。帯は札の家のメバル（`data/gift18.js`）
 - 素材: 海みがきのガラス（山の魔物）／大ばさみのかけら（綱切り）／響きの栓（声集め）
 - メダル: `boss_c18b_tsuna`・`boss_c18b_koe`
 

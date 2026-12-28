@@ -2,6 +2,8 @@
 //   印だけ（持ち物は ふえない。見た目の 品は 1人 1回）。前からの 人は、前の 場面・用事が ある 時は 前の 方を 先に（下の wrap）
 //   ★ 前からの 人から この 幕の より道が 始まる 時は、sceneOf が 'c18b_side' を 返す（画面の 版が 古い 人には 知らせて、前からの 用事だけ）
 import { gift16 } from './story-c16b.js';
+import { hand18 } from './gift18.js';
+import { coat18 } from './story-c18a-side.js';
 import { C18A_GIFT } from '../maps/c18a-names.js';
 import { C18B_GIFT as G, C18B_ITEM as I } from '../maps/c18b-names.js';
 import { KP18 as P, RP } from '../maps/c18b-spots.js';
@@ -75,6 +77,9 @@ const haruka = (x) => [...(stage(x, [
   [B.call, () => [...S(HN, '……ねえ。どんな顔してた。\nその子。'), ...S(SP, '『おそいよ』って。'), hush(900), ...S(HN, '……ふうん。')]],
   [B.kuga, () => S(HN, 'あのじいさん、札の字だけは、\nきれいでしょ。')], [B.start, () => next(x, 'hkb', [S(HN, '足元。……見てる？'), S(HN, 'あの山の上から飛ぶと、\nここの真上に落ちるんだよね。')])],
 ]) || []), ...hane(x)];
+
+// ───── 綱の 帯: 待つ 係の メバル（二人を 待つ 間に 結んだ。いっしょに いる 家族にも 1人 1つ。第3幕は 港の メバルも）─────
+export const obi18 = (x) => (x.flag(B.call) && !x.c?.flags[G.obi] ? [hand18(G.obi, I.obi, [hush(700), ...S(ME, '待ってると、手が、勝手に\n綱を結ぶんです。', '……帯に、なりました。')], 'c18b_side')] : []);
 
 // ───── 行商（帆守りの 若い者 ツギ）─────
 const goldOf = (run) => Number(run.init.char.gold) || 0;
@@ -165,7 +170,7 @@ const HARBOR = { // この 幕の 人（桟橋）
   c18b_x_hata: (x) => stage(x, [[B.kite, () => [...S(SP, '届いたよ。窓に、ことんって。'), ...S(KO, '……字、読めたって？'), ...S(NO, '読めた。へただ、と言ってた。'), ...S(KO, 'なんだよ。'), sfx('c18a_flap')]], [K.flown, () => S(KO, '『た』、はみ出してなかった？')], [B.call, () => S(KO, '旗？　まだ立ててるよ。\nあと三人、いるから。')]]) || [],
   c18b_x_haha: (x) => next(x, 'hha', [S(HH, 'あの人、三杯食べて、\nそれから、寝ました。'), S(HH, '夜の番は、続けています。\n……もう、くせですね。')]), c18b_x_isaki: (x) => stage(x, [[K.shelf, () => S(IS, '着いた、と書くだけの事が、\nこんなに、時間を食うとはな。')], [K.flown, () => S(IS, 'つえは、もう借りてる。\n……ほら、旗のさおだ。')]]) || [],
   c18b_x_father: (x) => next(x, 'fth', [S(x.flag(B.kuga) ? IS : I0, '……子どもの字を、忘れそうになる。\nへたな所は、覚えてるんだが。'), S(x.flag(B.kuga) ? IS : I0, '女房には、足の事は、\n後から言ってくれ。先に怒る。')]),
-  c18b_x_mebaru: (x) => stage(x, [[B.act2, () => S(ME, '灯の人たち、二人の事を\n聞いたら、下を向きました。')], [B.kite, () => S(ME, '『ついた』だけで、いいんですね。\n……それだけで、いいんだ。')], [B.call, () => S(ME, 'おれは、ここで、あとの二人を\n待ちます。待つ係です。')], [B.kuga, () => S(ME, '先生、寝言でも、件数を\n数えてるんです。')]]) || [],
+  c18b_x_mebaru: (x) => [...(stage(x, [[B.act2, () => S(ME, '灯の人たち、二人の事を\n聞いたら、下を向きました。')], [B.kite, () => S(ME, '『ついた』だけで、いいんですね。\n……それだけで、いいんだ。')], [B.call, () => S(ME, 'おれは、ここで、あとの二人を\n待ちます。待つ係です。')], [B.kuga, () => S(ME, '先生、寝言でも、件数を\n数えてるんです。')]]) || []), ...obi18(x)],
   c18b_x_seto: (x) => next(x, 'set', [S(SE, 'お支度が、済みましたら、\nお声がけください。'), S(SE, '急ぎません。\n帆の下は、いつも同じ明るさですので。')]),
 };
 export const sideScripts18b = (on) => ({
@@ -180,7 +185,7 @@ const wrap = (prev, id) => (x) => {
   const q = QUEST[id]?.(x); if (q && !OLDSCREEN(x)) return q;
   const l = list(prev, x); if (q) return [TELL, ...l]; if (l.some((s) => s[0] === 'flag') && id !== 'c18a_x_door7') return l;
   const say = TALK18B[id]?.(x); if (!say) return l; if (id === 'c18a_x_door7') return OLDSCREEN(x) ? [TELL, ...l] : say;
-  return l.some(BUSY) ? [...say, ...l] : say;
+  return l.some(BUSY) ? [...say, ...l] : id === 'c18a_orca_h' ? [...say, ...coat18(x)] : say; // 第1幕の コートを まだ もらって いない 人
 };
 // ただいま号（丘）: 「おかえりなさい」の 所だけ 入れかえて、前からの 用事（甲板へ 上がる・行き先）は そのまま
 const ship = (x) => stage(x, [[B.act2, () => S(SV, '呼んでほしい方のお名前が、\nありましたら、うかがいます。')], [B.eater, () => next(x, 'svb', [S(SV, 'ゆうべ、上の方から、声が、\nたくさん通って行きました。'), S(SV, 'お名前が分からず、\nおかえりなさい、とだけ。')])], [B.call, () => S(SV, '港の皆さんの声も、お預かりして、\n夜に、お届けしています。')]]);
