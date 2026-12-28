@@ -36,6 +36,7 @@ export function buildC18b() {
   // わたり板（同じ 高さに なった 時だけ 渡る）・布の 道（印で おりる）。印が 無い 時の 姿は、地図の マスの 方
   const swap = (m, q, tile) => { for (let y = q.y; y < q.y + q.h; y++) for (let x = q.x; x < q.x + q.w; x++) { const was = m.tiles[y * m.w + x]; if (tile === D('PLANK') && was !== D('VFOG') && was !== D('RAIL')) continue; gate(m, { x, y }, was, tile, q.flag); } };
   PLANKS18B.forEach((l, i) => l.forEach((q) => q.flag && swap(list[i], q, D('PLANK'))));
+  list[6].moon18 = BOTTLE_ITEMS18B[2].filter((q) => q.id === 'moongap').map((q) => ({ x: q.x, y: q.y }));
   SCALES18B.forEach((l, i) => { list[i].scales18 = l; }); CLOTHS18B.forEach((l, i) => { list[4 + i].cloths18 = l; l.forEach((q) => swap(list[4 + i], { ...q.strip, flag: q.flag }, D('CLOTH'))); });
   return list;
 }
