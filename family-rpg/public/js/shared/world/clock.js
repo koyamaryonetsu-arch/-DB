@@ -15,7 +15,7 @@ export const NIGHT_FROM = 0.7;
 export const NIGHT_TO = 0.95;
 export const DAY_FROM = 0.05;
 // 宿屋で 休んだ あとの 時間（noon … 昼の 12時の すこし 前。王都サファラの 宿屋の「昼まで休む」。第4章 Step 3）
-export const REST_TO = { morning: 0.02, night: 0.72, noon: 0.23 };
+export const REST_TO = { morning: 0.02, night: 0.72, noon: 0.23, dusk: 0.63, dawn: 0.965 }; // dusk・dawn … 物語の 夕方・明け方（第6部。data/story-c18b-call.js）
 
 export const PHASE_NAMES = { dawn: '明け方', day: '昼', dusk: '夕方', night: '夜' };
 
