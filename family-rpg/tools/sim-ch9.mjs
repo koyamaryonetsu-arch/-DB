@@ -139,7 +139,9 @@ export const KIT9 = process.env.KIT === 'shop' ? 'shop' : process.env.KIT === 'n
 // 第4部 第2章 第1幕 B班: 13a（店は ランク 17 の まま … 新しい 店の 品は ない）。第2幕 B班: 13b・第3幕 B班: 13c（同じ）
 //   （幕の ならびは tools/gear-kits.mjs の SHOP_ACTS）
 // その ボスの 幕（戦いの id の c11a_… から。第2章 第1幕の 2つは c10r・c10g）
+export const ACT9_AS = {}; // 店の 品を どの 幕までに するか（戦いの id の 幕と ちがう 時だけ。例 { tsuna: '18a' }）
 export function actOf9(boss) {
+  if (ACT9_AS[boss]) return ACT9_AS[boss];
   const m = /^c(\d+)([a-z])/.exec(CH9_IDS[boss] || '');
   if (!m) return null;
   return `${m[1]}${'abcd'.includes(m[2]) ? m[2] : 'a'}`;

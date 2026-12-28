@@ -28,6 +28,10 @@ import { KAI_GUEST } from './companions-c7s.js';
 // 第6部 第1章 第1幕: 店の ランク 26（items-c18a.js。幕が 開いて いる 時だけ）
 import { C18A_SHOP_ADD } from './items-c18a.js';
 import { C18A_SHOP_OPEN, PART6_C18A_OPEN } from '../maps/c18a-flags.js';
+// 第2幕: 店の ランク 27（札の 家の 裏口の 行商）
+import { C18B_SHOP, C18B_SHOP_ADD } from './items-c18b.js';
+import { C15A_SHOP_TOOLS } from './items-c15a.js';
+import { hideC18b } from '../maps/c18b-flags.js';
 
 export const SHOPS = {
   village: {
@@ -112,6 +116,9 @@ for (const [id, add] of Object.entries(R33_SHOP_ADD)) {
 
 // 第6部 第1章 第1幕: カモメ港の 武具屋に、帆布と 船の 鉄の 品（ランク 26）
 if (PART6_C18A_OPEN) SHOPS.port_arms.more = [...(SHOPS.port_arms.more || []), { show: { all: [C18A_SHOP_OPEN] }, items: [...C18A_SHOP_ADD], hello: 'いらっしゃい。\n海が荒れて、船が出せないんでね。\n古い帆と船の鉄を、武具に打ち直したよ。' }];
+// 第2幕: 札の 家の 行商ツギ（台本からは ['shop', 'c18b_shop']。幕が 閉じて いる 間は 店の 一覧に 出ない）
+SHOPS[C18B_SHOP] = { name: '帆守りの切れ端', kind: 'general', keeper: '帆守りの若い者ツギ', hello: 'いらっしゃい。\n小さい声で、どうぞ。', items: [...C18B_SHOP_ADD, ...C15A_SHOP_TOOLS] };
+hideC18b(SHOPS, { [C18B_SHOP]: 1 });
 
 // 物語で ふえた 品ぞろえ（hasFlag: その人の 世界の フラグ）
 function moreOpen(shop, hasFlag) {

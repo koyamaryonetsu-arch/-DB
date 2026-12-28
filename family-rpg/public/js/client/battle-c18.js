@@ -1,23 +1,27 @@
-// 第6部 第1章「帰らずの嵐」の ボスの がめん（client/battle-c9b.js から よぶ。サーバーがわは shared/battle-c18.js・battle-c18a.js）※ ネタバレ注意
-// ・技の 絵は render/skfx-m16.js。ここは「今 どこに いるか・次に 何が 来るか」の 絵と 命令だけ
+// 第6部 第1章「帰らずの嵐」の ボスの がめん（client/battle-c9b.js から よぶ。サーバーがわは shared/battle-c18.js・battle-c18a.js・battle-c18b.js）※ ネタバレ注意
+// ・技の 絵は render/skfx-m16.js・skfx-m17.js。ここは「今 どこに いるか・次に 何が 来るか」の 絵と 命令だけ
 // ・船呑み: 床の 三つの 輪（遠い・近い・口の前）に、仲間の 姿が 立つ。息の 時は 口へ 流れる 風。次の 番に 飲まれる 人の 頭の 上に しるし
+// ・綱切り: 床に 仲間の 姿。つるされた 荷が 頭の 上に（綱つき）、送った 荷は 綱切りの 上に 重なる
+// ・声集め: 手前に 三本の びん。中みは 色・形（炎・しずく・盾）・字（攻め・いやし・守り）の 3つで 分かる。次に 入る 声も びんの 下に
 // ・★ 色だけで 見分けさせない: 輪に 字・人の まどにも 字（「近い」「口の前」「飲まれる！」）
 // ・目に 安全に: 流れる 線は ゆっくり（点めつ しない）
-// ・ようすの 絵（c18a_funanomi~inhale など）は battle-mon-state.js
+// ・ようすの 絵（c18a_funanomi~inhale・c18b_tsuna~blade・c18b_koe~call など）は battle-mon-state.js
 import { BRACE } from '../shared/data/abilities-c18a.js';
+import { PULL } from '../shared/data/abilities-c18b.js';
 import { P } from './render/skfx-k1-kit.js';
 import './render/skfx-m16-props.js';
+import './render/skfx-m17-props.js'; // 荷・びん（こまかい 絵が 無い 間）
 import { TRAP_LABEL, NO_REACH_TRAPS } from './battle-earth.js';
 import { warmArt } from './render/skfx-m10.js';
 import { MONS, fineOf } from './render/mon-fine-cache.js';
 import { personArt, personFine } from './battle-mon-state.js';
 
-export const C18_BRACE = 'c18brace';
-const SEND = { [C18_BRACE]: BRACE };
+export const C18_BRACE = 'c18brace', C18_PULL = 'c18pull';
+const SEND = { [C18_BRACE]: BRACE, [C18_PULL]: PULL };
 export const C18_CMDS = new Set(Object.keys(SEND)); 
-// 次の 番に 飲まれる 時だけ、カーソルを はじめから ここに（ふだんは、近くに のこるかを 自分で えらぶ。battle.js の cmdAt）
-export const c18Urgent = (scene, a) => { const g = a && bodyOf(scene); return !!g && risk18(g, a.id); };
-export const C18_POSES = { ikari: ['drop', 'lift', 'down'], nomi: ['inhale', 'hold', 'spit', 'down'] };
+// 次の 番に 飲まれる 時・自分の 上に 荷が 落ちる 時だけ、カーソルを はじめから ここに（ふだんは、近くに のこるかを 自分で えらぶ。battle.js の cmdAt）
+export const c18Urgent = (scene, a) => { const g = a && bodyOf(scene); return !!g && (g.c18Kind === 'tsuna' ? !!g.blade18 && !!g.load18?.[a.id] : risk18(g, a.id)); };
+export const C18_POSES = { ikari: ['drop', 'lift', 'down'], nomi: ['inhale', 'hold', 'spit', 'down'], tsuna: ['hang', 'blade', 'cut', 'dizzy', 'down'], koe: ['call', 'sing', 'crack', 'down'] };
 const MOUTH = 'c18nomi';
 TRAP_LABEL[MOUTH] = '口の中';
 NO_REACH_TRAPS.add(MOUTH);
@@ -27,8 +31,12 @@ const bodyOf = (scene) => (scene.enemies?.() || []).find((e) => e.c18Kind && e.a
 const posOf = (c, id) => c.pos18?.[id] ?? 0;
 export const risk18 = (c, id) => !!c.air18 && (c.risk18 || []).includes(id);
 const NOW = ['#3a2a08', '#ffe9a0'], WIND = ['#1c3044', '#e4f2f8'], IRON = ['#2c2a30', '#ece4d8'], BAD = ['#6c1c14', '#ffe8dc'];
-const item = (text, value, tag) => ({ html: `<span class="dual-cmd">${text}</span>${tag ? `<span class="tag">${tag}</span>` : ''}`, value, cls: 'k-dual' });
+const item = (text, value, tag, disabled = false) => ({ html: `<span class="dual-cmd">${text}</span>${tag ? `<span class="tag">${tag}</span>` : ''}`, value, cls: 'k-dual', disabled });
 const STEP = ['', '一歩', '二歩'];
+const loadsOf = (c) => Object.keys(c.load18 || {});
+// 声: 名前・びんの 絵（shared/battle-c18b.js の VOICES・VOICE_NAME と 同じ 順）
+const VOICE = { atk: { name: '攻め', col: '#ffb0a0', prop: 'm17vialA' }, heal: { name: 'いやし', col: '#b8f0c4', prop: 'm17vialH' }, def: { name: '守り', col: '#b4d4ff', prop: 'm17vialD' } };
+const voices = (l) => l.map((v) => VOICE[v].name).join('か');
 
 const KIT = {
   // 錨鳴らし: いかりが 今 どこに あるか（立っている・下りている・上がっている）
@@ -64,6 +72,49 @@ const KIT = {
     },
     down: '雲の中へ、もぐって行く',
   },
+  // 綱切り: 頭の 上の 荷。「引く」は いつも 見せて、引ける 荷が 無い 番は えらべない
+  tsuna: {
+    mark: (c) => (c.rest18 ? { text: c.heavy18 ? '大きくふらついた：今だ！' : 'ふらついている：今だ！', col: NOW, art: 'bigstar' } : c.blade18 ? { text: '次の番、荷が落ちる！', col: BAD } : { text: `荷が落ちるまで、あと${c.left18 + 1}回`, col: IRON }),
+    state: (c, me) => `${c.rest18 ? 'rest' : c.blade18 ? 'blade' : ''}${loadsOf(c).length ? 'n' : ''}${c.load18?.[me] ? '!' : ''}`,
+    items: (c, me) => {
+      const n = loadsOf(c).length, mine = !!c.load18?.[me], it = [item('引く', C18_PULL, n ? '荷を、綱切りの上へ' : '荷が無い', !n)];
+      if (c.rest18) return { items: it, info: 'ふらついている。今のうちに、思い切り攻撃しよう！' };
+      if (c.blade18) return { items: it, info: mine ? '次の番、あなたの上に荷が落ちる！「引く」か、防御だ。' : n ? '次の番に、荷が落ちる！「引く」で、綱切りの上へ送ろう。' : 'みんなの上に、荷はもう無い。今は、攻撃だ！' };
+      if (mine) return { items: it, info: 'あなたの頭の上に、荷がある。「引く」で、綱切りの上へ送れる。' };
+      if (n) return { items: it, info: `仲間の頭の上に、荷が${n}つ。「引く」で、綱切りの上へ送れる。` };
+      return { items: it, info: c.over18 ? `綱切りの上に、荷が${c.over18}つ。重なるほど、大きくふらつく。` : '荷がつるされるまで、ふつうに攻撃しよう。' };
+    },
+    say: (ev, warn, good) => {
+      const f = ev.c18tFall;
+      if (f) return f.n > 1 ? good('荷が、重なって落ちた！') : f.n ? good('綱切りが、ふらついた！') : f.ids.length ? warn('荷が、落ちた！', 'smash') : false;
+      if (ev.c18tBlade) return warn(ev.c18tBlade.ids.length ? '刃が上がった！引け！' : '刃が、上がった');
+      return false;
+    },
+    down: '刃が、止まった',
+  },
+  // 声集め: 三本の びん。命令は ふだんの まま（何を するかで、入る 声が かわる）
+  koe: {
+    mark: (c) => (c.rest18 ? { text: '聞きほれている：今だ！', col: NOW, art: 'bigstar' } : c.full18 ? { text: '次の番、びんが開く！', col: BAD } : c.call18 ? { text: '次の番、声がびんに入る', col: WIND } : { text: `栓を抜くまで、あと${c.left18}回`, col: IRON }),
+    state: () => '',
+    // だれかが 動くたびに かわる 一行（まどは 開き直さない）
+    note: (c) => `${c.rest18 ? 'r' : c.full18 ? 'f' : c.call18 ? 'c' : ''}|${(c.jars18 || []).join()}|${c.last18?.name || ''}${c.last18?.v || ''}`,
+    items: (c) => {
+      const l = c.last18, w = c.want18 || [], n = (c.jars18 || []).filter((v) => v === 'atk').length;
+      const now = l && VOICE[l.v] ? `今のままだと、${l.name}の「${VOICE[l.v].name}」が入る。` : '最後に動いた人の声が、びんに入る。';
+      if (c.rest18) return { items: [], info: '三つの声に、聞きほれている。今のうちに、思い切り攻撃しよう！' };
+      if (c.full18) return { items: [], info: n ? '次の番に、びんが開く。攻めの声が跳ね返る！弱っている人は、防御だ。' : '次の番に、びんが開く。攻めの声は、入っていない。' };
+      if (c.call18) return { items: [], info: `${now}${!w.length || w.length > 2 ? '' : w.includes(l?.v) ? 'ちょうど、ほしい声だ。' : `ほしいのは、${voices(w)}の声だ。`}` };
+      return { items: [], info: w.length && w.length < 3 ? `あと、${w.map((v) => VOICE[v].name).join('と')}の声がそろえば、響き合う。` : w.length ? '攻め・いやし・守り。ちがう声が三つそろうと、響き合う。' : '同じ声が、重なった。三本たまると、びんが開く。' };
+    },
+    say: (ev, warn, good) => {
+      if (ev.c18kChord) return good('三つの声が、響き合った！');
+      if (ev.c18kOpen) return ev.c18kOpen.atk ? warn('攻めの声が、返って来た！', 'dark') : warn('三本のびんが、開いた');
+      if (ev.c18kCork?.n === 3) return warn('三本たまった。次に開く！');
+      if (ev.c18kCall) return warn('栓が抜けた。最後の声は？');
+      return false;
+    },
+    down: '声が、ほどけて行く',
+  },
 };
 // いまの 札。ない 時 null
 export function c18Mark(c) {
@@ -77,19 +128,29 @@ const CSS = `.b-mem.c18-p1::after, .b-mem.c18-p2::after, .b-mem.c18-risk::after 
 .b-mem.c18-p2 { box-shadow: 0 0 0 2px #e0a048 inset; }
 .b-mem.c18-p2::after { content: '口の前'; background: #96560c; }
 .b-mem.c18-risk { box-shadow: 0 0 0 2px #e8604c inset, 0 0 10px rgba(232, 96, 76, 0.55); }
-.b-mem.c18-risk::after { content: '飲まれる！'; background: #a82c1c; }`;
+.b-mem.c18-risk::after { content: '飲まれる！'; background: #a82c1c; }
+.b-mem.c18-load::after, .b-mem.c18-fall::after, .b-mem.c18-last::after { position: absolute; right: 46px; top: -5px; padding: 0 6px; border-radius: 8px; font-size: 11px; font-weight: 700; line-height: 17px; color: #fff; z-index: 3; pointer-events: none; }
+.b-mem.c18-load::after { content: '荷'; background: #6c5030; }
+.b-mem.c18-fall { box-shadow: 0 0 0 2px #e8604c inset, 0 0 10px rgba(232, 96, 76, 0.55); }
+.b-mem.c18-fall::after { content: '荷が落ちる！'; background: #a82c1c; }
+.b-mem.c18-last::after { content: '最後：' attr(data-c18v); background: #44406c; }`;
 let css = false;
+const LAMPS = {
+  nomi: [(c) => `${JSON.stringify(c.pos18)}|${c.air18}|${(c.risk18 || []).join()}`, (c, k) => { const p = posOf(c, k), r = risk18(c, k); return { 'c18-risk': r, 'c18-p2': !r && p === 2, 'c18-p1': !r && p === 1 }; }],
+  tsuna: [(c) => `${JSON.stringify(c.load18)}|${c.blade18}`, (c, k) => { const n = !!c.load18?.[k]; return { 'c18-fall': n && !!c.blade18, 'c18-load': n && !c.blade18 }; }],
+  koe: [(c) => `${c.call18}|${c.last18?.id}|${c.last18?.v}`, (c, k, box) => { const l = c.last18, n = !!c.call18 && !!l && String(l.id) === String(k); if (n) box?.setAttribute?.('data-c18v', VOICE[l.v]?.name || ''); return { 'c18-last': n }; }],
+};
+const MARKS = ['c18-risk', 'c18-p2', 'c18-p1', 'c18-fall', 'c18-load', 'c18-last'];
 function boxes(scene, c) {
-  if (c.c18Kind !== 'nomi') return;
-  const on = c.alive && !c.down18, key = on ? `${JSON.stringify(c.pos18)}|${c.air18}|${(c.risk18 || []).join()}` : '';
+  const L = LAMPS[c.c18Kind];
+  if (!L) return;
+  const on = c.alive && !c.down18, key = on ? L[0](c) : '';
   if ((scene.c18Boxes ?? '') === key && scene.c18BoxN === scene.statusBoxes?.size || typeof document === 'undefined') return;
   scene.c18Boxes = key; scene.c18BoxN = scene.statusBoxes?.size;
   if (!css) { css = true; const s = document.createElement('style'); s.textContent = CSS; document.head.append(s); }
   for (const [k, s] of scene.statusBoxes || []) {
-    const p = on ? posOf(c, k) : 0, r = on && risk18(c, k);
-    s.box?.classList?.toggle('c18-risk', r);
-    s.box?.classList?.toggle('c18-p2', !r && p === 2);
-    s.box?.classList?.toggle('c18-p1', !r && p === 1);
+    const now = on ? L[1](c, k, s.box) : {};
+    for (const m of MARKS) s.box?.classList?.toggle(m, !!now[m]);
   }
 }
 
@@ -169,6 +230,64 @@ function floor(scene, x, c, cx, py, w, h, base) {
   x.restore();
 }
 
+// ───────────── 荷と びん（綱切り・声集め）─────────────
+// 小さい 絵を 1つ。こまかい 絵（art）が まだなら 仮の 絵（prop）。(cx, cy) は まん中・size は たて
+function fig(x, art, prop, cx, cy, size, a, r = 0) {
+  const c = MONS.on() && fineOf(art) ? MONS.small(art, 0, 64, { first: false }) : null;
+  if (!c) { P(x, prop, cx, cy, size, { a, r }); return; }
+  const W = (c.width / c.height) * size;
+  x.save(); x.globalAlpha = a; x.imageSmoothingEnabled = true; x.translate(cx, cy); if (r) x.rotate(r);
+  x.drawImage(c, -W / 2, -size / 2, W, size);
+  x.restore();
+}
+const LOAD = [null, ['c18b_load', 'm17taru'], ['c18b_load~ikari', 'm16ikari'], ['c18b_load~ishi', 'm17ishi']];
+function cord(x, px, y0, y1, a, tight) {
+  x.save(); x.lineCap = 'round';
+  for (const [w, col, k] of [[tight ? 3 : 3.6, '#4c3c28', 0.8], [tight ? 1.6 : 2, '#d8c49c', 1]]) { x.globalAlpha = a * k; x.lineWidth = w; x.strokeStyle = col; x.beginPath(); x.moveTo(px, y0); x.lineTo(px, y1); x.stroke(); }
+  x.restore();
+}
+function cargo(scene, x, c, cx, py, w, h, base) {
+  if (c.down18) return;
+  const list = (scene.allies?.() || []).filter((a) => a.kind !== 'guest'), t = scene.time ?? 0, up = portrait(), me = scene.myActor?.id ?? scene.myActor;
+  const y = py + h + (up ? -3 : 8), gap = Math.min(up ? 44 : 50, 190 / Math.max(1, list.length - 1 || 1)), H = up ? 32 : 28, S = 26;
+  // 綱切りの 上に 重なった 荷（頭の 上。綱で つるして ある）
+  const n = Math.min(4, c.over18 || 0);
+  for (let i = 0; i < n; i++) {
+    const px = cx + (i - (n - 1) / 2) * 24, q = py + 10 + (i % 2) * 7 + Math.sin(t / 700 + i) * 1.2, k = LOAD[1 + (i % 3)];
+    cord(x, px, Math.min(0, py - 30), q - 9, base, c.blade18);
+    fig(x, k[0], k[1], px, q, 28, base, Math.sin(t / 900 + i) * 0.05);
+  }
+  if (n) label(x, `荷 ${n}つ`, cx, py + 34, base, '#ffe9b8', 10);
+  list.forEach((a, i) => {
+    const px = cx + (i - (list.length - 1) / 2) * gap, img = faceOf(a), HH = H * (a.mon ? 0.9 : 1), W = (img.width / img.height) * HH, k = LOAD[c.load18?.[a.id]];
+    x.save();
+    x.globalAlpha = base * 0.3; x.fillStyle = '#081018'; x.beginPath(); x.ellipse(px, y, W * 0.4, 3, 0, 0, 7); x.fill();
+    x.globalAlpha = base * (a.alive ? 1 : 0.35); x.imageSmoothingEnabled = true;
+    x.drawImage(img, px - W / 2, y - HH, W, HH);
+    if (a.id === me) { x.globalAlpha = base; x.fillStyle = '#ffe9a0'; x.beginPath(); x.moveTo(px - 4, y + 5); x.lineTo(px + 4, y + 5); x.lineTo(px, y + 1); x.fill(); }
+    x.restore();
+    if (!k) return;
+    const q = y - HH - S * 0.55 - 3, sway = c.blade18 ? 0 : Math.sin(t / 800 + i * 2) * 0.06;
+    cord(x, px, q - S - (up ? 26 : 20), q - S * 0.4, base, c.blade18); // 上の はしは、綱切りの 体に かかりすぎない 長さ
+    fig(x, k[0], k[1], px, q, S, base, sway);
+    if (c.blade18) label(x, '！', px + S * 0.62, q - 4 - Math.abs(Math.sin(t / 420)) * 2, base, '#ff9a80', 15);
+  });
+}
+function vials(scene, x, c, cx, py, w, h, base) {
+  if (c.down18) return;
+  const t = scene.time ?? 0, up = portrait(), jars = c.jars18 || [], y = py + h - (up ? 22 : 12), S = up ? 38 : 34, gap = up ? 50 : 54, ring = !!c.rest18;
+  if (ring) fig(x, 'c18b_chord', 'm17wa', cx, y - 4 + Math.sin(t / 600) * 1.5, 54, base);
+  for (let i = 0; i < 3; i++) {
+    const v = ring ? ['atk', 'heal', 'def'][i] : jars[i], V = VOICE[v], next = !ring && i === jars.length && !!c.call18, soon = next && VOICE[c.last18?.v];
+    const px = cx + (i - 1) * (ring ? gap * 1.35 : gap), q = y + (next ? Math.sin(t / 420) * 1.6 : 0);
+    if (ring && i === 1) { label(x, '響き合い', cx, y + S * 0.62 + 6, base, '#ffe9b8', 10); continue; }
+    x.save(); x.globalAlpha = base * 0.3; x.fillStyle = '#081018'; x.beginPath(); x.ellipse(px, y + S * 0.46, S * 0.32, 3.4, 0, 0, 7); x.fill(); x.restore();
+    if (next) { x.save(); x.globalAlpha = base; x.strokeStyle = '#ffe9a0'; x.lineWidth = 2; x.beginPath(); x.ellipse(px, y + S * 0.46, S * 0.46, 6, 0, 0, 7); x.stroke(); x.restore(); }
+    fig(x, V ? `c18b_vial~${v}` : 'c18b_vial', V ? V.prop : 'm17vial', px, q, S, base * (V || next ? 1 : 0.7));
+    label(x, V ? V.name : soon ? `${soon.name}？` : '空', px, y + S * 0.62, base, V ? V.col : next ? '#ffe9a0' : '#c4d0d8', 10);
+  }
+}
+
 // ───────────── たたかいの え（battle-c9b.js の c9bDraw の さいご）─────────────
 export function c18Draw(scene, x, m, c, px, py, w, h, base) {
   void m;
@@ -181,6 +300,8 @@ export function c18Draw(scene, x, m, c, px, py, w, h, base) {
     if (!scene.c18Warm && now > 1) { scene.c18Warm = 1; warmArt(c.species, [0]); }
     if (now > 3 && !scene.c18Pose) { scene.c18Pose = 1; for (const k of C18_POSES[c.c18Kind]) if (MONS.on() && fineOf(`${c.species}~${k}`)) MONS.battle(`${c.species}~${k}`, 0); }
     if (c.c18Kind === 'nomi') floor(scene, x, c, cx, py, w, h, base);
+    if (c.c18Kind === 'tsuna') cargo(scene, x, c, cx, py, w, h, base);
+    if (c.c18Kind === 'koe') vials(scene, x, c, cx, py, w, h, base);
   }
   const k = c18Mark(c);
   if (!k) return;
@@ -192,8 +313,12 @@ export function c18Draw(scene, x, m, c, px, py, w, h, base) {
 }
 // コマンドの まどを 開いて いる 間に、えらべる 命令が かわったら、いちばん 上の まどを 開き直す（ようすが かわった 時に 1回だけ）
 export function refresh18(scene, c) {
-  const now = KIT[c.c18Kind].state(c, scene.myActor?.id ?? scene.myActor), was = scene.c18Now;
+  const K = KIT[c.c18Kind], now = K.state(c, scene.myActor?.id ?? scene.myActor), was = scene.c18Now, note = K.note?.(c);
   scene.c18Now = now;
+  if (note !== scene.c18Note) { // 一行だけ かわる 時は、まどを 開き直さない（カーソルが とばない）
+    scene.c18Note = note;
+    if (c.alive && scene.myActor && scene.menu && scene.cmdEl?.querySelector?.('.who')?.textContent?.includes('はどうする？')) scene.info?.(K.items(c, scene.myActor?.id ?? scene.myActor).info);
+  }
   if (was === undefined || was === now || !scene.myActor || !scene.menu || typeof scene.openCommand !== 'function') return false;
   const title = scene.cmdEl?.querySelector?.('.who')?.textContent || '';
   if (!title.includes('はどうする？')) return false; // 技や 相手を えらんで いる とちゅうは そのまま
@@ -219,6 +344,6 @@ export function c18Present(scene, ev) {
   if (!g || typeof scene.banner !== 'function') return;
   const warn = (t, s = 'warn') => { g.audio?.sfx?.(s); scene.c18Said = scene.time ?? 0; scene.banner(t, 'danger'); return true; };
   const good = (t, s = 'sparkle') => { g.audio?.sfx?.(s); scene.c18Said = scene.time ?? 0; scene.banner(t, 'combo'); return true; };
-  if (ev.c18Down) { good(KIT[ev.c18Down.kind].down); return; }
+  if (ev.c18Down && KIT[ev.c18Down.kind]) { good(KIT[ev.c18Down.kind].down); return; }
   for (const K of Object.values(KIT)) if (K.say(ev, warn, good, scene)) return;
 }

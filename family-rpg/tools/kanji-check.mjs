@@ -9,7 +9,7 @@
 //   node tools/kanji-check.mjs --quiet    … 数だけ
 //   node tools/kanji-check.mjs --mix      … まぜ書きと むずかしすぎる 漢字と スペースだけ
 //   node tools/kanji-check.mjs --foreign  … 小学校で習わない漢字の一覧
-import { readFileSync, readdirSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join, relative } from 'node:path';
 import { KANJI_BY_GRADE } from './kanji-grades.mjs';
@@ -841,7 +841,7 @@ export function gameFiles() {
     'public/js/client/c14c-view.js', 'public/js/client/render/c14c-npc-x.js', 'public/js/client/render/tiles-c14cx.js',
     // 第151回: 第5部 第1章 第2幕（物語の 係）
     // 第173回: 第6部 第1章 第1幕（c18a）
-    ...['maps/c18b-flags', 'maps/c18b-names', 'maps/c18b-rows', 'maps/c18b', 'data/c18b-objective', 'data/story-c18b'].map((f) => `public/js/shared/${f}.js`), // 第2幕（c18b）
+    ...['maps/c18b-flags', 'maps/c18b-names', 'maps/c18b-rows', 'maps/c18b', 'data/c18b-objective', 'data/story-c18b-kit', 'data/story-c18b'].concat(['maps/c18b-people', 'maps/c18b-spots', 'data/c18b-sees', 'maps/c18b-play', 'data/story-c18b-call', 'data/story-c18b-bin', 'data/story-c18b-side', 'data/story-c18b-play'].filter((f) => existsSync(new URL(`../public/js/shared/${f}.js`, import.meta.url)))).map((f) => `public/js/shared/${f}.js`), // 第2幕（c18b）
     ...['maps/c18a-flags', 'maps/c18a-names', 'maps/c18a-rows', 'maps/c18a', 'maps/c18a-spots', 'maps/c18a-people', 'data/c18a-objective', 'data/story-c18a', 'data/story-c18a-kit', 'data/story-c18a-in', 'data/story-c18a-side', 'world/fuura-fly', 'world/wind18'].map((f) => `public/js/shared/${f}.js`),
     // 第159回: 第3章 第4幕（c17d）
     ...['maps/c17d-flags', 'maps/c17d-names', 'maps/c17d', 'data/c17d-objective', 'data/story-c17d', 'world/together'].map((f) => `public/js/shared/${f}.js`), 'public/js/client/ui/together.js', 'public/js/client/ui/title17.js',
@@ -961,8 +961,8 @@ export function gameFiles() {
     ...['monsters', 'abilities', 'encounters', 'companions', 'items', 'boss-hints'].map((k) => `public/js/shared/data/${k}-c17c.js`),
     ...['monsters', 'abilities', 'encounters', 'companions', 'items', 'boss-hints'].map((k) => `public/js/shared/data/${k}-c17d.js`),
     // 第6部 第1章 第1幕（魔物 6・錨鳴らし・船呑み・店の ランク 26・合わせの品・見た目の 品・ヒント・技の 絵）
-    ...['monsters', 'abilities', 'encounters', 'companions', 'items', 'boss-hints'].map((k) => `public/js/shared/data/${k}-c18a.js`),
-    'public/js/shared/battle-c18.js', 'public/js/shared/battle-c18a.js', 'public/js/client/battle-c18.js', 'public/js/client/render/skfx-m16.js', 'public/js/client/render/skfx-m16-props.js',
+    ...['monsters', 'abilities', 'encounters', 'companions', 'items', 'boss-hints'].flatMap((k) => ['a', 'b'].map((x) => `public/js/shared/data/${k}-c18${x}.js`)), // 第2幕 … 魔物 6・綱切り・声集め・店の ランク 27
+    'public/js/shared/battle-c18.js', 'public/js/shared/battle-c18a.js', 'public/js/client/battle-c18.js', 'public/js/client/render/skfx-m16.js', 'public/js/client/render/skfx-m16-props.js', 'public/js/shared/battle-c18b.js', 'public/js/client/render/skfx-m17.js', 'public/js/client/render/skfx-m17-props.js',
     'public/js/shared/battle-c17c.js', 'public/js/client/render/skfx-m15c.js', 'public/js/client/render/skfx-m15c-props.js',
     'public/js/shared/battle-c17d.js', 'public/js/client/render/skfx-m15d.js', 'public/js/client/render/skfx-m15d-props.js', 'public/js/client/battle-c17d.js', 'public/js/shared/data/c17d-friends.js',
     // 第5部 第2章 第4幕（魔物 4・ヒエモエ・相棒の 助け・光る 森の 品・ヒント・技の 絵）

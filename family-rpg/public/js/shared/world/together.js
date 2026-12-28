@@ -37,6 +37,7 @@ function check(run) {
 }
 export function tickTogether(run, dt) {
   const g = run.gather;
+  if (g?.o?.auto && run.waiting && (g.all = (g.all || 0) + dt) >= g.o.auto) { done(run); return; } // auto … だれも 押さない 時は、この ms で 進む（第6部）
   if (!g?.got.has(run.init.id)) return;
   if (g.left && (g.left -= dt) <= 0) { done(run); return; }
   check(run);
