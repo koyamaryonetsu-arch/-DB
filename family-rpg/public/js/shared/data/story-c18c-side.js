@@ -5,7 +5,9 @@ import { ITEMS } from './items.js';
 import { gift16 } from './story-c16b.js';
 import { ED } from '../maps/c18c-spots.js';
 import { screenOld, tellScreenOld } from '../screen-maps.js';
-import { QUIET18, questNow18b } from './story-c18b-side.js';
+import { hand18 } from './gift18.js';
+import { coat18 } from './story-c18a-side.js';
+import { QUIET18, questNow18b, obi18 } from './story-c18b-side.js';
 import { C18C_GIFT as G, C18C_ITEM as I } from '../maps/c18c-names.js';
 import { S, N, SP, NO, CZ, OR, KP, SV, DK, GM, RB, KB, HN, KG, SE, ME, IS, KO, HH, TW, HT, MD, NR, HZ, NM, MH, MA, SH, FK, PT, C, K, W, mark, hush, sfx, act, gone, call, obj, toTime, NIGHT, NOW, sp, no, man, c, fadeOut, fadeIn, names18, next, hideN, far, kan, SHIPN, BACKN, shopT, shopM } from './story-c18c-kit.js';
 import { SHIPS } from './story-c18c-guest.js';
@@ -132,10 +134,12 @@ const TALK = {
 const talk = Object.fromEntries(Object.entries(FOLK).map(([k, l]) => [k, say(k, l)]));
 const PEOPLE = {
   ...talk, kassha: (x) => asking(x, 'ask1') || hikkoshiTalk(x) || talk.kassha(x), ko: (x) => asking(x, 'ask2') || talk.ko(x), mado: (x) => asking(x, 'ask4') || talk.mado(x), ichi: market, hako: box, haruka,
+  hi: (x) => { const l = talk.hi(x); return l && x.flag(C.moth) && !mine(x, G.akari) ? [...l, hand18(G.akari, I.akari, [hush(700), ...S(FK.hi, '夜、歩くんだろう。\n腰に、下げていきな。', '足元は、へらさん方がいい。')], 'c18c_side')] : l; },
   mohei: (x) => (x.flag(K.ya) && !x.flag(K.y1) ? cook3() : talk.mohei(x)), hatsuse: (x) => (x.flag(K.ya) && !x.flag(K.y2) ? door3() : talk.hatsuse(x)), namari: (x) => (x.flag(K.ya) && !x.flag(K.y3) ? rope3() : talk.namari(x)),
   // その 後: しおり場（夜だけ）・ホシフル村
   mohei_e: () => S(MH, '来ませんね。……いや、来られても\n困る。火が、ついてる。'), namari_e: () => S(NM, '綱、少し長くしました。\n返事をした時、届くように。'), hatsuse_h: (x) => next(x, 'hzh', [S(HZ, '今は、うちが最初です。'), S(HZ, 'それで、最後まで、いるんですよ。\nこの人。')]),
   ...Object.fromEntries(Object.entries(HARBOR).filter(([k]) => !['hata', 'hatahaha', 'isaki'].includes(k)).map(([k, l]) => [`${k}_h`, say(`${k}_h`, l)])),
+  mebaru_h: (x) => { const l = say('mebaru_h', HARBOR.mebaru)(x); return l && [...l, ...obi18(x)]; }, // 第2幕の 綱の 帯を まだ もらって いない 人
 };
 export const sideScripts18c = (on) => ({
   ...Object.fromEntries(Object.entries(LOOK).map(([k, f]) => [`c18c_x_${k}`, on(f)])), ...Object.fromEntries(Object.entries(PEOPLE).map(([k, f]) => [`c18c_t_${k}`, on((x) => f(x) || [])])),
@@ -149,6 +153,7 @@ const run0 = (f, x) => (typeof f === 'function' ? f(x) || [] : f || []);
 const base = (f, x) => { QUIET18.on = true; try { return run0(f, x); } finally { QUIET18.on = false; } }; // 第2幕の 一言は ぬいた、前の 用事だけ
 const wrap = (prev, id) => (x) => {
   const now = questNow18b(id)(x) ? null : TALK[id](x); if (!now) return run0(prev, x);
+  if (id === 'c18a_orca_h') return [...now, ...coat18(x)]; // 第1幕の コートを まだ もらって いない 人
   const l = base(prev, x); if (l.some((q) => q[0] === 'flag')) return l;
   return id === 'c17d_ship' ? [...now, ...l.filter((q) => !(q[0] === 'say' && q[1] === SV))] : l.some(BUSY) ? [...now, ...l] : now;
 };

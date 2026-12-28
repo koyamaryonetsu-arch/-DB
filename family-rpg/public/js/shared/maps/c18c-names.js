@@ -24,12 +24,12 @@ export const C18C_MARK = {
   h1: 'c18c_h_1', h2: 'c18c_h_2', h3: 'c18c_h_3', h4: 'c18c_h_4', h5: 'c18c_h_5', // より道2 引っ越し屋（しかけの 係）
   yane: 'c18c_m_yane', // より道3 夜の 屋根番（初めて 全部 守れた）
 };
-export const C18C_GIFT = { eri: 'c18c_g_eri', mado: 'c18c_g_mado', gaitou: 'c18c_g_gaitou' }; // 見た目の 品（1人ずつ 1回）。腰の 灯は 宝箱
+export const C18C_GIFT = { akari: 'c18c_g_akari', eri: 'c18c_g_eri', mado: 'c18c_g_mado', gaitou: 'c18c_g_gaitou' }; // 見た目の 品（1人ずつ 1回。宝箱には 入れない: data/chest-swap.js が、装備の 入った 箱を ほかの 物に かえる）
 export const C18C_ITEM = { cloth: 'c18a_cloth', iron: 'c18a_iron', thread: 'c18c_thread', akari: 'c18cf_akari', eri: 'c18cf_eri', mado: 'c18cf_mado', gaitou: 'c18cf_gaitou' }; // thread 白帆の糸（合わせの 素材）・c18cf_ 見た目 4つ（品の 係。まだ 無い 間は、箱は ゴールド・もらう 所は 何も 出ない）
 export const C18C_CHESTS = { // 綱倉の 床下 2・帆の 上 1階 3・2階 3・3階 3（場所は c18c-rows.js の HOLD_CHESTS18C・SAIL_CHESTS18C）
   c18c_b1: { item: C18C_ITEM.cloth, n: 5 }, c18c_b2: { item: C18C_ITEM.iron, n: 5 },
   c18c_b3: { item: C18C_ITEM.thread, n: 3 }, c18c_b4: { gold: 52000 }, c18c_b5: { item: 'silver_shard', n: 28 },
-  c18c_b6: { item: C18C_ITEM.akari, n: 1 }, c18c_b7: { item: 'land_shard', n: 26 }, c18c_b8: { item: 'star_sand', n: 26 },
+  c18c_b6: { item: C18C_ITEM.thread, n: 3 }, c18c_b7: { item: 'land_shard', n: 26 }, c18c_b8: { item: 'star_sand', n: 26 },
   c18c_b9: { item: 'star_shard', n: 26 }, c18c_b10: { gold: 64000 }, c18c_b11: { item: C18C_ITEM.thread, n: 4 },
 };
 export const C18C_CHEST_IDS = Object.keys(C18C_CHESTS);

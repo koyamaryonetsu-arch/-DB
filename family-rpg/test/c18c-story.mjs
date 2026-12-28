@@ -7,6 +7,8 @@ import { step, quiet, joinParty, answers } from './qb-helpers.js';
 import { Bot } from './helpers.js';
 import { record, resume } from './c17-cuts.mjs';
 import { MAPS, isBlocked, condOk } from '../public/js/shared/maps/index.js';
+import { HILL17D } from '../public/js/shared/maps/c17d-names.js';
+import { partyOf } from '../public/js/shared/world/party.js';
 import { C18A_LINE } from '../public/js/shared/maps/c18a-flags.js';
 import { C18B as B, C18B_LINE, C18B_MAP as WB } from '../public/js/shared/maps/c18b-flags.js';
 import { C18B_MARK as KB } from '../public/js/shared/maps/c18b-names.js';
@@ -155,13 +157,23 @@ async function main(mode) {
     for (const id of ['c8rd_last_host', 'fq_galley_v1', 'c17d_x_uki', 'c18c_t_hatsuse_h', 'c18c_t_mohei_e', 'c18c_t_namari_e']) { n = await go(w, b, id); assert.ok(steps(b, n).length, id); } print({ errand: 1 });
   }
   if (mode === 'gifts') {
-    // 見た目の 品: 箱（腰の 灯）・クガ（えり止め）・滑車番（耳飾り）から、1人 1つ。2回目は 出ない（屋根番の 外とうは c18c-play-run.mjs の yane）
+    // 見た目の 品: 灯の 番（腰の 灯）・クガ（えり止め）・滑車番（耳飾り）から、1人 1つ。2回目は 出ない（屋根番の 外とうは c18c-play-run.mjs の yane）
     const have = (b, id) => b.s.char.items.find((q) => q.id === id)?.n || 0, w = fixedWorld(18580), I = C18C_ITEM, l = [await person(w, 'ソラ', [...UPTO(C.act3), KB.pack, KB.lend, KB.l1, KB.l2, KB.l3, K.ya, K.y1, K.y2, K.y3, K.yend, K.h1, K.h2, K.h3, K.h4, K.h5]), await person(w, 'ママ')]; await joinParty(w, ...l); for (const q of l) answers(q, YES());
     for (const id of [I.akari, I.eri, I.mado, I.gaitou]) assert.ok(ITEMS[id], id); const run = async (q, id) => { runScript(w, q.s, id); assert.ok(await quiet(w, l, 9000), id); };
     await all(l, WB.kuga, 14, 17); for (let i = 0; i < 6; i++) for (const q of l) await run(q, 'c18b_x_kuga'); await all(l, W.town, TN.road.x, TN.road.y - 3); for (let i = 0; i < 2; i++) for (const q of l) await run(q, 'c18c_hikkoshi');
-    const box = MAPS[W.s2].chests.find((q) => q.item === I.akari); assert.ok(box, '腰の 灯の 箱'); const has = w.hasFlagFn(l[0].s), side = [[0, 1], [0, -1], [1, 0], [-1, 0]].find(([p, r]) => !isBlocked(MAPS[W.s2], box.x + p, box.y + r, has));
-    for (const q of l) { await place(q, W.s2, box.x + side[0], box.y + side[1], 'up', { bots: l.filter((e) => e !== q) }); for (let i = 0; i < 2; i++) { await examine(q, box.x, box.y, { bots: l.filter((e) => e !== q) }); assert.ok(await quiet(w, l, 9000)); } }
-    for (const q of l) assert.deepEqual([I.eri, I.mado, I.akari].map((id) => have(q, id)), [1, 1, 1], q.name); print({ gifts: 1 });
+    { const n = l[1].msgs.length; await run(l[0], 'c18c_t_hi'); assert.ok(saw(l[0], '足元は、へらさん方がいい')); for (const q of l) assert.equal(have(q, I.akari), 1, `${q.name} いっしょに いる 家族にも`); assert.ok(l[1].msgs.slice(n).some((m) => m.t === 'toast' && m.text.includes(ITEMS[I.akari].name))); for (let i = 0; i < 2; i++) for (const q of l) await run(q, 'c18c_t_hi'); }
+    for (const q of l) assert.deepEqual([I.eri, I.mado, I.akari].map((id) => have(q, id)), [1, 1, 1], q.name);
+    // 宝箱: 表の とおりの 物が 出る（装備は 入れない）
+    { const q = l[0], c = q.s.char, seen = []; for (const map of Object.values(W)) for (const e of MAPS[map].chests || []) { assert.ok(!e.was, `${map} ${e.id}: ${e.was} が かわって いる`); const want = C18C_CHESTS[e.id], gold = c.gold, had = have(q, want.item); q.s.map = map; w.openChest(q.s, e); assert.ok(await quiet(w, l)); if (want.gold) assert.equal(c.gold - gold, want.gold, e.id); else assert.equal(have(q, want.item) - had, want.n, e.id); seen.push(e.id); } assert.deepEqual(seen.sort(), Object.keys(C18C_CHESTS).sort()); }
+    // 人が 手渡す 3つ（腰の 灯・まだ もらって いない 綱の 帯〈港の メバル〉・コート〈オルカ〉）: 家族 みんなに・いなかった 人は 後で・切れても 二重に ならない
+    for (const [id, item, map, p, line, shy] of [['c18c_t_hi', I.akari, W.town, [TN.road.x, TN.road.y - 3], '足元は、へらさん方がいい', C.window], ['c18c_t_mebaru_h', 'c18bf_obi', 'sea', [22, 43], '……帯に、なりました。'], ['c18a_orca_h', 'c18af_coat', HILL17D.map, [HILL17D.stand.x - 2, HILL17D.stand.y + 1], 'すそは、見るな']]) {
+      const is = (g, ...n) => g.forEach((q, i) => assert.equal(have(q, item), n[i], `${id} ${q.name}`)), ask = async (q, g) => { const n = q.msgs.length; runScript(q.world, q.s, id); assert.ok(await quiet(q.world, g, 9000), id); return n; }, near = (q, g) => place(q, map, ...p, 'up', { bots: g.filter((e) => e !== q) }), again = async (z, a, b) => { if (!partyOf(z, b.s)?.members.includes(a.s.id)) await joinParty(z, a, b); };
+      if (shy) { const z = fixedWorld(18581), a = await person(z, 'ソラ', UPTO(shy)); await ask(a, [a]); is([a], 0); }
+      { const z = fixedWorld(18582), a = await person(z, 'ソラ', UPTO(C.act3)), b = await person(z, 'ママ'), d = await person(z, 'パパ'), g = [a, b, d]; await joinParty(z, a, b); await joinParty(z, a, d); await near(a, g); await near(b, g); await place(d, 'overworld', 50, 58, 'up', { bots: [a, b] }); const n = await ask(a, g); assert.ok(saw(a, line, n), id); assert.ok(!saw(a, '……帰ったか。', n)); is(g, 1, 1, 0); assert.ok(!saw(a, line, await ask(a, g))); await near(d, g); await ask(d, g); is(g, 1, 1, 1); for (const q of g) await ask(q, g); is(g, 1, 1, 1); }
+      { const z = fixedWorld(18583), a = await person(z, 'ソラ', UPTO(C.act3)), b = await person(z, 'ママ'), g = [a, b]; await joinParty(z, a, b); for (const q of g) await near(q, g); if (item === I.akari) { b.s.conn.web = true; b.s.conn.maps = 18; b.s.conn.c18b = 1; b.s.conn.c18c = 0; await ask(a, g); is(g, 1, 0); b.s.conn.c18c = 1; await ask(b, g); is(g, 1, 1); } }
+      for (const k of [0, 1, 2, 4, 8]) for (const who of [0, 1]) { const z = fixedWorld(18584), a = await person(z, 'ソラ', UPTO(C.act3)), b = await person(z, 'ママ'), g = [a, b]; await joinParty(z, a, b); for (const q of g) await near(q, g); runScript(z, a.s, id); for (let i = 0; i < k; i++) await step(z, g); cut(g[who]); for (let i = 0; i < 40; i++) await step(z, [g[1 - who]]); g[who] = await back(g[who]); assert.ok(await quiet(z, g)); await again(z, ...g); for (const q of g) { await ask(q, g); await ask(q, g); } is(g, 1, 1); }
+    }
+    print({ gifts: 1 });
   }
   if (mode === 'side') {
     let t = 0, i = 0; const w = fixedWorld(18561), pass = /^c18c_(reel|t_ichi|t_hako|tsugi$)/;

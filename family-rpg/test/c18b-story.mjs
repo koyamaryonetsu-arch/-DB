@@ -1,4 +1,4 @@
-// 第6部 第1章 第2幕を 幕を 開けた 形で 通す（node --import ./test/c18b-open-hook.mjs test/c18b-story.mjs one|two|late|cuts|cut|lose|auto|sees|side|errand|night|old|acts|after。test/c18b-story.test.js から べつの node で）※ ネタバレ注意
+// 第6部 第1章 第2幕を 幕を 開けた 形で 通す（node --import ./test/c18b-open-hook.mjs test/c18b-story.mjs one|two|late|cuts|cut|lose|auto|sees|side|errand|obi|night|old|acts|after。test/c18b-story.test.js から べつの node で）※ ネタバレ注意
 //   しかけ（つり合い・落ちる 荷・坂・布・山番）は c18b-play-run.mjs
 import assert from 'node:assert/strict';
 import { person, YES as YES0 } from './c18a-play.mjs';
@@ -9,10 +9,11 @@ import { record, resume } from './c17-cuts.mjs';
 import { MAPS, isBlocked, condOk } from '../public/js/shared/maps/index.js';
 import { HILL17D } from '../public/js/shared/maps/c17d-names.js';
 import { C18A_LINE, C18A_MAP as M } from '../public/js/shared/maps/c18a-flags.js';
-import { C18A_MARK as KA } from '../public/js/shared/maps/c18a-names.js';
+import { C18A_MARK as KA, C18A_GIFT } from '../public/js/shared/maps/c18a-names.js';
 import { TP, DP } from '../public/js/shared/maps/c18a-spots.js';
 import { C18B as B, C18B_LINE, C18B_MAP as W, C18B_BATTLE } from '../public/js/shared/maps/c18b-flags.js';
 import { C18B_MARK as K, C18B_GIFT as G, C18B_CHESTS } from '../public/js/shared/maps/c18b-names.js';
+import { partyOf } from '../public/js/shared/world/party.js';
 import { objective18a } from '../public/js/shared/data/c18a-objective.js';
 import { C18B_OBJ } from '../public/js/shared/data/c18b-objective.js';
 import { SCRIPTS } from '../public/js/shared/data/story.js';
@@ -139,6 +140,20 @@ async function main(mode) {
     // 後から 来た 家族も 1人 1つ
     const m = await person(w, 'ママ'); await joinParty(w, b, m); for (let i = 0; i < 2; i++) { runScript(w, m.s, 'c18b_x_kuga'); await quiet(w, [b, m]); } assert.ok(m.s.char.flags[G.megane] && m.s.char.flags[G.maekake]);
     n = await go(w, b, 'c18a_x_door7'); assert.equal(b.s.map, W.kuga); assert.ok(c.flags[K.door]); print({ errand: 1 });
+  }
+  if (mode === 'obi') {
+    // 宝箱: 表の とおりの 物が 出る（装備は 入れない）
+    { const w = fixedWorld(18362), b = await person(w, 'ソラ', UPTO(B.act2)), c = b.s.char, seen = []; for (const map of Object.values(W)) for (const q of MAPS[map].chests || []) { assert.ok(!q.was, `${map} ${q.id}: ${q.was} が かわって いる`); const want = C18B_CHESTS[q.id], gold = c.gold, own = () => (c.items || []).filter((e) => e.id === want.item).reduce((t, e) => t + (e.n || 1), 0), had = own(); b.s.map = map; w.openChest(b.s, q); assert.ok(await quiet(w, [b])); if (want.gold) assert.equal(c.gold - gold, want.gold, q.id); else assert.equal(own() - had, want.n, q.id); seen.push(q.id); } assert.deepEqual(seen.sort(), Object.keys(C18B_CHESTS).sort()); }
+    // 綱の 帯（メバル）・まだ もらって いない コート（オルカ。第2幕の 一言の 後に つづく）: 家族 みんなに 1人 1つ・いなかった 人は 後で・切れても 二重に ならない
+    for (const [id, item, flag, map, p, has, line] of [['c18b_x_mebaru', 'c18bf_obi', G.obi, W.kuga, [14, 19], B.call, '……帯に、なりました。'], ['c18a_orca_h', 'c18af_coat', C18A_GIFT.coat, HILL17D.map, [HILL17D.stand.x - 2, HILL17D.stand.y + 1], K.flown, 'すそは、見るな']]) {
+      const many = (q) => [...(q.s.char.items || []).map((e) => [e.id, e.n || 1]), ...(q.s.char.gear || []).map((g) => [g.id || g, 1])].filter(([k]) => k === item).reduce((t, [, n]) => t + n, 0), is = (l, ...n) => l.forEach((q, i) => { assert.equal(many(q), n[i], `${id} ${q.name}`); assert.equal(!!q.s.char.flags[flag], !!n[i], q.name); });
+      const ask = async (q, l) => { const n = q.msgs.length; runScript(q.world, q.s, id); assert.ok(await quiet(q.world, l)); return n; }, near = async (q, l) => place(q, map, ...p, 'up', { bots: l.filter((e) => e !== q) }), again = async (w, a, b) => { if (!partyOf(w, b.s)?.members.includes(a.s.id)) await joinParty(w, a, b); };
+      if (item === 'c18bf_obi') { const w = fixedWorld(18363), b = await person(w, 'ソラ', UPTO(B.kuga)); await ask(b, [b]); is([b], 0); }
+      { const w = fixedWorld(18364), a = await person(w, 'ソラ', UPTO(has)), b = await person(w, 'ママ'), c = await person(w, 'パパ'), l = [a, b, c]; await joinParty(w, a, b); await joinParty(w, a, c); await near(a, l); await near(b, l); await place(c, 'sea', 22, 33, 'up', { bots: [a, b] }); const n = await ask(a, l); assert.ok(saw(a, line, n)); is(l, 1, 1, 0); const m = await ask(a, l); assert.ok(!saw(a, line, m)); await near(c, l); await ask(c, l); is(l, 1, 1, 1); for (const q of l) await ask(q, l); is(l, 1, 1, 1); }
+      if (item === 'c18bf_obi') { const w = fixedWorld(18365), a = await person(w, 'ソラ', UPTO(has)), b = await person(w, 'ママ'), l = [a, b]; await joinParty(w, a, b); for (const q of l) await near(q, l); b.s.conn.web = true; b.s.conn.maps = 18; b.s.conn.c18b = 0; await ask(a, l); is(l, 1, 0); b.s.conn.c18b = 1; await ask(b, l); is(l, 1, 1); }
+      for (const k of [0, 1, 2, 4, 8]) for (const who of [0, 1]) { const w = fixedWorld(18366), a = await person(w, 'ソラ', UPTO(has)), b = await person(w, 'ママ'), l = [a, b]; await joinParty(w, a, b); for (const q of l) await near(q, l); runScript(w, a.s, id); for (let i = 0; i < k; i++) await step(w, l); cut(l[who]); for (let i = 0; i < 40; i++) await step(w, [l[1 - who]]); l[who] = await back(l[who]); assert.ok(await quiet(w, l)); await again(w, ...l); for (const q of l) { await ask(q, l); await ask(q, l); } is(l, 1, 1); }
+    }
+    print({ obi: 1 });
   }
   if (mode === 'side') {
     let t = 0; const w = fixedWorld(18361); let i = 0;
