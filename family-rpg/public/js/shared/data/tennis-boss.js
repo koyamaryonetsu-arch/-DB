@@ -25,7 +25,7 @@ export const FIGHTS = [
 ];
 // 人数ごと（1〜5人）: 球の 数・ボスの 体力（2人を 1と して）
 export const BALLS = [1, 2, 3, 3, 4], HP_N = [0.5, 1, 1.35, 1.65, 1.95];
-export const HEARTS = [[5, 5, 5, 6, 6], [5, 4, 5, 6, 6], [5, 7, 9, 11, 11], [5, 5, 7, 7, 7], [5, 5, 7, 8, 9]]; // ★ごと・人数ごと（自動で 遊ぶ 人で はかった 数: test/tennis-play.js）
+export const HEARTS = [[5, 5, 5, 6, 6], [5, 4, 5, 6, 6], [5, 7, 9, 11, 11], [5, 5, 6, 6, 6], [5, 5, 7, 8, 9]]; // ★ごと・人数ごと（自動で 遊ぶ 人で はかった 数: test/tennis-play.js）
 export const ballsOf = (star, n) => Math.min(4, BALLS[n - 1] + (n > 1 ? FIGHTS[star - 1].more : 0));
 export const DIZZY_MS = 7500, DIZZY_AT = 0.5, LAST_AT = 0.25; // ボスが 目を 回す 所（体力の わりあい）・本気に なる 所
 export const MAD = [1, 0.94, 0.88]; // 体力が へると 速く なる（はじめ・半分・4分の1）
