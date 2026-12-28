@@ -1,6 +1,7 @@
 // 「フウラと飛ぶ」の 1コマを 組み立てる（奥 → 手前: 空・かべ・海・雲・流れる 物・風の 筋・フウラと 家族・手前の 葉・光）
 import { cl, mix, ease, rnd, mk, lin, rad, glow, hexA, TAU } from './render/tennis-kit.js';
 import { HUES } from '../shared/data/job-signs.js';
+import { closePic18, pic18On } from './ui/pic18.js';
 import { V0 } from '../shared/data/fuura-fly.js';
 import { secAt, thingAt } from '../shared/fuura-path.js';
 import { paletteAt, drawSky, drawSea, drawWall, drawPuffs, drawSwirl, drawFlash, drawExit } from './render/fuura-fly-sky.js';
@@ -8,10 +9,12 @@ import { drawBird, drawDown, drawWake, lightBird, camera } from './render/fuura-
 import { drawRiders, seats } from './render/fuura-fly-riders.js';
 import { drawThing, drawWind, drawStreaks, drawFleet, drawGhost } from './render/fuura-fly-things.js';
 
+const WHITE = '#e8ecec'; // 物語の 白い 絵（pic18 white）と 同じ 色
 const BW = [8.6, 7.2, 4.3, 4]; // 鳥の 紙: はば・高さ・鳥の まん中（マス）
 export const DRAW = {
   draw(now) {
-    const s = this.st, c = this.x, C = this.C, p = s.p, r = this.r, t = this.srv(), S = secAt(s.F, p.D); if (!s.loaded || s.ph === 'load') { this.blk.style.opacity = 1; return; }
+    const s = this.st, c = this.x, C = this.C, p = s.p, r = this.r, t = this.srv(), S = secAt(s.F, p.D); if (!s.loaded || s.ph === 'load') { this.blk.style.background = this.white ? WHITE : ''; this.blk.style.opacity = 1; return; }
+    if (s.ph !== 'out' && pic18On()) { closePic18(true); this.white = true; s.startAt = now; } // 物語の 白い 絵の 中から、飛び出す
     const P = paletteAt(S, p.D), hurt = s.pose.hurt || 0, u = 1 - Math.exp(-Math.min(120, now - (this.camAt || now)) / 150), D = p.D; this.camAt = now; C.x += (p.x * (this.port ? 0.74 : 0.62) - C.x) * u; C.y += ((this.port ? p.y * 0.5 + 2.5 : p.y * 0.62 + 0.8) - C.y) * u; { const mx = Math.max(0.6, C.w / 2 / C.U - 1.9), t0 = C.hy / C.U - 1.5, b0 = (C.h - C.hy) / C.U - 1.7; C.x = cl(C.x, p.x - mx, p.x + mx); C.y = cl(C.y, p.y - t0, p.y + Math.max(-t0, b0)); } const jolt = hurt * C.U * 0.16 + (s.gust ? C.U * 0.03 : 0) + C.U * 0.012 * S.hum;
     c.setTransform(r, 0, 0, r, 0, 0); c.save(); c.translate(C.w / 2 + Math.sin(now / 23) * jolt, C.h / 2 + Math.cos(now / 29) * jolt); c.rotate(-s.pose.roll * 0.09); c.scale(1.04, 1.04); c.translate(-C.w / 2, -C.h / 2);
     const into = S.swirl ? 1 : S.wall ? ease((D - S.base - S.len * 0.84) / (S.len * 0.15)) : 0; if (into < 1) { drawSky(c, C, P, t); drawWall(c, C, P, D, S, t); if (S.sea) drawSea(c, C, P, D, S, t); } if (into > 0) drawSwirl(c, C, P, D, t, into);
@@ -25,7 +28,7 @@ export const DRAW = {
     // ふちの 暗さ・息が 少ない 時の 赤み
     const m = Math.max(C.w, C.h), low = cl((0.36 - s.bv) / 0.36), edge = (a, col) => { c.fillStyle = rad(c, C.w / 2, C.h / 2, m * 0.72, [0, hexA(col, 0)], [0.6, hexA(col, 0)], [1, hexA(col, a)]); c.fillRect(0, 0, C.w, C.h); }; edge((0.4 + low * 0.3) * (1 - white), '#060818'); if (low > 0 && s.ph === 'fly') edge(low * (0.3 + 0.12 * Math.sin(now / 300)), '#aa182c');
     if (!this.mine && s.ph === 'fly' && (!this.hud.touchy() || now - (this.hud.aimUse || 0) < 2500)) this.aim(c, C, now);
-    this.blk.style.background = s.ph === 'out' ? '#fafcfc' : ''; this.blk.style.opacity = (s.ph === 'fall' ? ease((now - s.fallAt - 1300) / 1000) : s.ph === 'out' ? ease((now - s.outAt) / 300) : 1 - ease((now - s.startAt - 100) / 1500)).toFixed(2);
+    this.blk.style.background = s.ph === 'out' ? '#fafcfc' : this.white ? WHITE : ''; this.blk.style.opacity = (s.ph === 'fall' ? ease((now - s.fallAt - 1300) / 1000) : s.ph === 'out' ? ease((now - s.outAt) / 300) : 1 - ease((now - s.startAt - 100) / 1500)).toFixed(2);
   },
   // フウラと 背の 家族: 1まいの 絵に してから、空の 光を のせる
   bird(c, C, P, now) {

@@ -13,7 +13,7 @@ import { ease } from './render/tennis-kit.js';
 import { FlyHud } from './fuura-fly-hud.js';
 import { DRAW } from './fuura-fly-draw.js';
 import { SND } from './fuura-fly-snd.js';
-import { pic18On } from './ui/pic18.js';
+import { pic18, pic18On } from './ui/pic18.js';
 
 const LOAD = 2600, FROM = new Set(Object.values(FLIGHTS).flatMap((f) => f.from || [])); // 暗い 間の 長さの 目あて・先に 作り始める 地図
 const SEND_MS = 85, REST_MS = 6000; // 送る 間・これだけ さわらないと、フウラが 自分で 飛ぶ
@@ -28,7 +28,7 @@ export class FuuraFly {
   }
   // 先に 作る: 出発の 会話の 間（FLIGHTS の from の 地図で、台本が 動いて いる 時）に、1コマ 4ミリ秒ずつ。空の 絵は 1つが 重いので、1まい絵の 間だけ
   early(now) {
-    if (this.ready) return; const wall = pic18On() === 'wall'; if (!wall && !(this.game.busy && FROM.has(this.game.field?.mapId))) return;
+    if (this.ready) return; const wall = ['wall', 'white'].includes(pic18On()); if (!wall && !(this.game.busy && FROM.has(this.game.field?.mapId))) return;
     if (!warmBird(wall ? 6 : 4) || !warmThings() || !wall || now < (this.nextWarm || 0)) return; this.nextWarm = now + 350; if (warmSky() && warmGhost()) this.ready = true;
   }
   // 暗い 間: 飛べるだけの 部品が そろったら 始める（LOAD ミリ秒 たったら、家族の 絵は かんたんな 物で 先に 始める）。のこりは 飛びながら 作る
@@ -37,7 +37,7 @@ export class FuuraFly {
   }
   open() {
     const el = this.el = document.createElement('div'); el.id = 'ffly'; el.innerHTML = '<canvas></canvas><div class="blk"></div>'; document.getElementById('hud').before(el); document.body.classList.add('ffly-on');
-    this.cv = el.querySelector('canvas'); this.x = this.cv.getContext('2d', { alpha: false }); this.blk = el.querySelector('.blk'); this.men = new TennisMen(this.game.field.heroes); this.game.field.heroes.wake?.(); this.hud = new FlyHud(el, this); this.q ??= 0; this.fit(); this.prevAt = 0; this.press = [];
+    this.cv = el.querySelector('canvas'); this.x = this.cv.getContext('2d', { alpha: false }); this.blk = el.querySelector('.blk'); this.men = new TennisMen(this.game.field.heroes); this.game.field.heroes.wake?.(); this.hud = new FlyHud(el, this); this.q ??= 0; this.fit(); this.prevAt = 0; this.press = []; this.white = !!pic18On();
     this.on = [['keydown', (e) => { if (e.repeat) return; const k = { KeyZ: 'hit', Space: 'hit', Enter: 'hit', KeyC: 'pass' }[e.code]; if (k) this.press.push(k); }], ['blur', () => this.hud.off()], ['resize', () => this.fit()]]; for (const [k, f] of this.on) addEventListener(k, f);
     this.oldHot = this.game.input.hot; this.game.input.hot = () => !this.game.input.stack.length; this.game.input.hotDirs = () => false;
   }
@@ -87,8 +87,8 @@ export class FuuraFly {
       case 'z': { const o = s.ps.get(e[1]), q = e[2] && this.find(e[2]); if (e[1] !== s.me) this.shot(o || { i: -1 }, q, now); if (!q) break; const at = now + Math.max(60, e[3] - t); if (e[4]) { s.gone.set(q.id, 99); s.dead.set(q.id, at); } else s.fx.push({ k: e[5] ? 'ting' : 'chip', q, at }); break; } // 打った
       case 'o': s.dyn.push(e[1]); if (s.dyn.length > 60) s.dyn.shift(); this.snd('warn', 0.7); break;
       case 'R': { const was = this.mine; s.rein = e[1]; s.touchAt = now; if (this.mine !== was) { this.hud.off(); if (this.mine) s.p = { ...s.p, ...s.net.p, D: Math.max(s.p.D, s.net.p.D) }; else s.net = { t, p: { ...s.p } }; } break; }
-      case 'F': s.ph = 'fall'; s.fallAt = now; this.snd('fall'); break;
-      case 'O': s.ph = 'out'; s.outAt = now; break;
+      case 'F': this.white = false; s.ph = 'fall'; s.fallAt = now; this.snd('fall'); break;
+      case 'O': s.ph = 'out'; s.outAt = now; pic18(this.game, 'white'); break; // 次の 場面の 白い 絵を 先に 出す（間に 丘が 見えない）
       default:
     }
   }
