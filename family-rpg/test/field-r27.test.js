@@ -119,14 +119,15 @@ test('仲間の 上限: 100ひき（酒場の 知らせ・家族の 酒場・配
   const full = addMonsterEntry(c, 'pururin', 1);
   assert.equal(full.ok, false);
   assert.ok(full.full && /100ひきまで/.test(full.reason), full.reason);
-  // 家族の 酒場（recruit-share.js）: 100ひきの 人には 入らない・99ひきの 人には 入る
+  // 一緒に 戦った 家族（recruit-share.js）: きくだけで、まだ 入らない（100ひきの 人も 同じ）
   const other = { id: 'o1', name: 'ママ', level: 5, companions: [] };
   world.data.characters.o1 = repairChar(other);
   for (let i = 0; i < ROSTER_MAX - 1; i++) addMonsterEntry(other, 'pururin', 1);
-  let sh = shareBefriend(world, bot.s, 'wolf', 1, ['o1']);
-  assert.deepEqual(sh.got, ['ママ']);
-  sh = shareBefriend(world, bot.s, 'wolf', 1, ['o1']);
-  assert.deepEqual(sh.full, ['ママ'], '100ひきで いっぱい');
+  assert.deepEqual(shareBefriend(world, bot.s, 'wolf', 1, ['o1']), ['o1']);
+  assert.equal(other.companions.length, ROSTER_MAX - 1);
+  assert.ok(addMonsterEntry(other, 'wolf', 1).ok);
+  assert.deepEqual(shareBefriend(world, bot.s, 'wolf', 1, ['o1']), ['o1'], '100ひきで いっぱいでも きく');
+  assert.equal(other.companions.length, ROSTER_MAX);
   // 配合: 2ひきが 1ぴきに（いっぱいでも 配合できる）
   const lv10 = c.companions.filter((e) => e.kind === 'monster').slice(0, 2);
   for (const e of lv10) { e.char.level = 20; e.char.exp = expForLevel(20); }

@@ -12,7 +12,8 @@ import { befriendFullSteps, rosterIsFull } from './farewell.js';
 import { depositMonster, storeText } from './storage.js';
 import { tavernInfo, ensureStorage } from './party.js';
 import { MONSTERS } from '../data/monsters.js';
-import { shareBefriend, dropBefriendWait } from './recruit-share.js';
+import { dropBefriendWait, tellBefriended } from './recruit-share.js';
+import { askLetGo } from './ask-free.js';
 import { openService } from './services.js';
 import { isNightFor, advanceClock, fracFor } from './clock.js';
 import { skyCtx } from './weather.js';
@@ -222,7 +223,7 @@ export class ScriptRun {
     const w = this.world, s = this.init, back = [];
     this.paused = false;
     for (const m of this.let.splice(0)) {
-      if (!w.sessions.has(m.id) || !m.inWorld || m.away || m.busy || m.battleId || m.flying || m.map !== s.map || !s.partyId || m.partyId !== s.partyId) continue;
+      if (!w.sessions.has(m.id) || !m.inWorld || m.away || m.battleId || m.flying || m.map !== s.map || !s.partyId || m.partyId !== s.partyId || !askLetGo(w, m)) continue;
       m.busy = 'script';
       m.runId = this.id;
       this.parts.push(m);
@@ -326,7 +327,7 @@ export class ScriptRun {
     const w = this.world, i = this.init;
     for (const id of partyOf(w, i)?.members || []) {
       const m = w.sessions.get(id);
-      if (!m || this.parts.includes(m) || !m.inWorld || m.map !== i.map || m.busy || m.battleId || m.flying || m.away || m.napping || (m === this.owner && m.hidden) || screenOld(m, this.meta.scriptId)) continue;
+      if (!m || this.parts.includes(m) || !m.inWorld || m.map !== i.map || m.battleId || m.flying || m.away || m.napping || (m === this.owner && m.hidden) || screenOld(m, this.meta.scriptId) || !askLetGo(w, m)) continue;
       m.busy = 'script';
       m.runId = this.id;
       this.parts.push(m);
@@ -370,6 +371,7 @@ export class ScriptRun {
   async start() {
     this.stageMap = this.init.map;
     for (const m of this.everyone) {
+      askLetGo(this.world, m); // 前の「仲間に するか」の 窓を のこさない
       m.busy = 'script';
       m.runId = this.id;
     }
@@ -758,7 +760,7 @@ export class ScriptRun {
           const off = s.befriendOffer;
           if (!off || off.id !== a[0]) break;
           s.befriendOffer = null;
-          // 第131回 M: まっていた 魔物（家族の 冒険で 酒場が いっぱいだった）は、えらび おわったので けす（world/recruit-share.js）
+          // まっていた 魔物（家族と 一緒に 戦った）は、えらび おわったので けす（world/recruit-share.js）
           if (off.wait) dropBefriendWait(s.char, off.wait);
           if (a[1] === false) break;
           // 仲間が いっぱいの ときは a[2] の 仲間と さよならしてから（world/farewell.js）
@@ -766,7 +768,7 @@ export class ScriptRun {
           // a[3] の 魔物を あずかり所へ 送ってから（world/storage.js。第43回 C）
           if (a[3]) this.say(storeText(depositMonster(w, s, a[3])));
           // たたかいで なかまに なった まものは いつも レベル1（party.js の befriendLevel）
-          const r = addMonsterCompanion(w, s, off.species, befriendLevel(), a[1]);
+          const r = addMonsterCompanion(w, s, off.species, befriendLevel(), off.wait ? '__tavern' : a[1]);
           if (!r.ok) {
             this.say(r.reason);
             break;
@@ -778,11 +780,8 @@ export class ScriptRun {
           } else if (r.joined) this.say(`${r.name}が仲間に加わった！`);
           else this.say(`${r.name}が仲間になった！\n${r.name}はルミナの町の酒場で待っている。`);
           if (r.benchedName) this.say(`${r.benchedName}は酒場へもどった。${r.stowed?.length ? '\n（装備は袋にしまった）' : ''}`);
-          this.say(`（名前は酒場で変えられるよ）`);
-          // 家族の パーティー: いっしょに 戦った 家族の 酒場にも 入る（world/recruit-share.js）
-          const sh = shareBefriend(w, s, off.species, befriendLevel(), off.share);
-          if (sh.got.length) this.say(`一緒に戦った${sh.got.join('と')}の酒場にも、\n${sh.spName}が仲間になってくれた！`);
-          if (sh.full.length) this.say(`${sh.full.join('と')}の酒場はいっぱいなので、\n${sh.spName}をどうするか、後で選んでもらおう。`);
+          if (!off.wait) this.say(`（名前は酒場で変えられるよ）`);
+          tellBefriended(w, s, `${MONSTERS[off.species].name}を`); // 一緒に いる 家族へ 短い 知らせ
           w.sendSelf(s);
           break;
         }
@@ -951,7 +950,7 @@ export function runScript(world, s, scriptId, opts = {}) {
     if (leader?.inWorld) {
       // fn.sameMap … 同じ マップなら 遠くても（第4章の 砂の古城の 2つの 石の 板。家族が はなれた 板を べつべつに ふむ）
       const split = fn.split || fn.splitIf?.(scriptCtx(s, leader, world));
-      const near = leader.map === s.map && !(split && fn.sees && ownerGone(world, leader)) && !leader.busy && !leader.away && !leader.napping && (fn.sameMap || Math.hypot(leader.x - s.x, leader.y - s.y) <= STORY_NEAR);
+      const near = leader.map === s.map && !(split && fn.sees && ownerGone(world, leader)) && !leader.away && !leader.napping && (fn.sameMap || Math.hypot(leader.x - s.x, leader.y - s.y) <= STORY_NEAR) && askLetGo(world, leader);
       // 第120回 A班: fn.split … 家族が 分かれて 同時に 進めて よい 場面（第4部 第1章 第1幕の 材料 集め）。
       //   リーダーが そばに いなくても、その 場に いる 人で 見て 戦う。物語の フラグは リーダーの もの（owner）
       // 第146回: fn.splitIf … その 時だけ（50年前と 今の 行き来。後から 来た 人・残った 人が、リーダーの いる 方へ 自分で 行ける）
@@ -1006,7 +1005,7 @@ export function runScript(world, s, scriptId, opts = {}) {
   if (story) {
     for (const sid of p?.members || []) {
       const m = world.sessions.get(sid);
-      if (m && !participants.includes(m) && m.inWorld && m.map === init.map && !m.busy && !m.away && !m.napping && !(m === splitOwner && fn.sees && ownerGone(world, m))) participants.push(m);
+      if (m && !participants.includes(m) && m.inWorld && m.map === init.map && !m.away && !m.napping && !(m === splitOwner && fn.sees && ownerGone(world, m)) && askLetGo(world, m)) participants.push(m);
     }
   }
   for (const m of participants.filter((q) => screenOld(q, scriptId))) {

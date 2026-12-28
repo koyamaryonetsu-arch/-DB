@@ -49,6 +49,9 @@ import './qv-scenes-fd.js'; import './qv-scenes-fd-hall.js'; // 家族ダンジ�
 import { fdOnPlay, tickFd, fdCame, bellAgain, fdBack, leaveFd, fdMayEnter, sameRun, fdSettle } from './family-dungeon.js';
 import { FD_HOOKS } from '../data/story-fd.js';
 import { onFa, tickFa } from './famact.js'; // 家族ダンジョン 2つ目（横から見る 冒険）
+import { onMy } from './mystery.js'; // 同 謎解きの扉
+import './mystery-escape.js';
+import './mystery-case.js';
 import { onRace, tickRace } from './race.js'; // その 3つ目（レース）
 import { onTennis, tickTennis } from './tennis.js'; // その 4つ目（テニス）
 import './qv-scenes-c15b.js'; // 第151回: 首長の 群れ・背中の 上の 1日
@@ -71,7 +74,8 @@ import { addInvite, takeInvite, invitesOf, forBell, dropInvite } from './invites
 import { newParty, partyOf, partyState, syncParty, ensureCompanions, companionWait, PARTY_MAX, befriendLevel, rosterFull, nameOfKey, dropMissingFam, companionOf, treasureSig } from './party.js';
 import { rosterIsFull, befriendFullSteps } from './farewell.js';
 import { hasWagon, dropGoneFamily } from '../data/wagon.js';
-import { takeTavernNews, checkBefriendWait } from './recruit-share.js';
+import { takeTavernNews, checkBefriendWait, pickWaiting } from './recruit-share.js';
+import { askLetGo } from './ask-free.js';
 // 第51回 B: 家族のけいじ板（world/family-board.js）
 import { boardPost, boardMessage } from './family-board.js';
 import { MONSTERS } from '../data/monsters.js';
@@ -468,6 +472,7 @@ export class GameWorld {
       case 'race16': return raceMsg16(this, s, msg);
       case 'fa': return onFa(this, s, msg);
       case 'rc': return onRace(this, s, msg);
+      case 'my': return onMy(this, s, msg);
       case 'tn': return onTennis(this, s, msg);
       case 'fdKit': return onFdKit(this, s, msg);
       case 'fdSeen': return rewardsSeen(this, s, msg);
@@ -491,6 +496,7 @@ export class GameWorld {
       case 'mission': return missionMessage(this, s, s.prac && msg.action === 'claim' ? { t: 'mission' } : msg); // 練習中は 見るだけ（ごほうびは 広間へ 出てから）
       case 'explored': return this.onExplored(s, msg);
       case 'warpTo': return this.onMenu(s, { t: 'menu', action: 'useItem', id: 'return_wing', place: msg.place });
+      case 'calm': return void checkBefriendWait(this, s, true); // 画面の 手が あいた（client/calm.js）
       case 'warpAns': return answerWarp(this, s, msg); // 「一緒に行く？」の 答え
       case 'fly': return onFly(this, s, msg); // 風の大鳥（travel.js）
       // 動けなく なった 人の 立てなおし（client の rescue）
@@ -527,9 +533,11 @@ export class GameWorld {
     if (s.conn) s.conn.fdSide = msg.side === 1; // その 2つ目（横から見る 冒険）も 知って いる 画面
     if (s.conn) s.conn.sideLv = Number(msg.sideLv) || 3; // 横から見る 冒険の、★いくつまで 知って いる 画面か
     if (s.conn) s.conn.fdRace = msg.race === 1; // その 3つ目（レース）も
+    if (s.conn) s.conn.fdMy = msg.my === 1; // 謎解きの扉を 知って いる 画面
     if (s.conn) s.conn.fdTennis = msg.tennis === 2; // その 4つ目（テニス）も（2 … 作り直した 後の 計算。1 の 画面は 読みこみ直す まで 入れない）
     if (s.conn) s.conn.fdz = Number(msg.fdz) || 0; // 家族ダンジョンの ごほうびの 窓（client/fd-prize.js）
     if (s.conn) s.conn.fdKit = msg.kit === 1; // 出発の 前の「職業と装備」の 窓（client/fd-kit.js）
+    if (s.conn) s.conn.calm = msg.calm === 1; // 窓が 開いて いない 時を 教えて くれる 画面（client/calm.js）
     if (s.conn) s.conn.warpAsk = msg.warpAsk === 1; // 「一緒に行く？」の 窓を 知って いる 画面（world/warp-ask.js）
     if (s.conn) s.conn.fdNight = msg.night >= 1, s.conn.fdStorm = msg.night >= 2; // おいかけっこの森の ★4（夜の遊園地）・★5（あらしの森）も
     if (s.conn) s.conn.maps = Number(msg.maps) || 0; // 画面が 知って いる 章（shared/screen-maps.js）
@@ -755,8 +763,8 @@ export class GameWorld {
 
   // たおした まものが なかまに なりたがっている（レベルは いつも 1。party.js の befriendLevel）
   //   パーティーが あいていれば パーティー、いっぱいなら あいている 馬車、どちらも いっぱいの ときだけ だれが 酒場へ もどるか えらぶ
-  //   share: いっしょに 戦った 家族の キャラの id（「はい」の とき その 人たちの 酒場にも 入る。world/recruit-share.js）
-  //   opts.wait … 第131回 M: 家族の 冒険で 自分の 酒場が いっぱいだった 魔物（c.befriendWait の id。world/recruit-share.js）/ opts.from … いっしょに 戦った 人
+  //   share: べつに きいて いる 家族の キャラの id（なりたそうに している 知らせを 出さない。world/recruit-share.js）
+  //   opts.wait … 一緒に 戦った 家族に きく 時（c.befriendWait の id。world/recruit-share.js）。「はい」なら いつも 酒場へ（パーティー・馬車は かえない）/ opts.from … いっしょに 戦った 人
   offerBefriend(s, species, level = befriendLevel(), share = null, opts = {}) {
     const m = MONSTERS[species];
     if (!m || s.busy) return;
@@ -764,11 +772,12 @@ export class GameWorld {
     ensureCompanions(c);
     dropMissingFam(this, c);
     const id = 'o' + (++this.offerSeq || (this.offerSeq = 1)) + Math.floor(this.rng.next() * 1e6).toString(36);
-    s.befriendOffer = { id, species, level, share: Array.isArray(share) ? share : [], wait: opts.wait || null };
+    s.befriendOffer = { id, species, level, wait: opts.wait || null };
     const p = partyOf(this, s);
     let yes;
     // 仲間が いっぱい（ROSTER_MAX）: 配合して あける・あずかり所へ 送る・さよなら・やめる（world/farewell.js。第35回・第43回 C）
-    if (rosterIsFull(c)) yes = befriendFullSteps(c, id, m.name);
+    if (rosterIsFull(c)) yes = [['call', (run) => { run.meta.ask = false; }], ...befriendFullSteps(c, id, m.name)];
+    else if (opts.wait) yes = [['befriend', id, '__tavern']];
     else if (!rosterFull(c)) {
       yes = [['befriend', id, null]];
     } else {
@@ -789,17 +798,31 @@ export class GameWorld {
           [...keys.map((k) => [['befriend', id, k]]), [['befriend', id, '__tavern']]]],
       ];
     }
-    runSteps(this, s, [
+    const run = runSteps(this, s, [
       ['showMon', species],
       ['sfx', 'sparkle'],
-      ['say', null, opts.wait ? `${opts.from ? `${opts.from}と一緒に戦った` : ''}${m.name}が\n${c.name}の仲間にもなりたそうに\nこちらを見ている！` : `なんと${m.name}が起き上がり\n仲間になりたそうにこちらを見ている！`],
+      ['say', null, opts.wait ? `${opts.from ? `${opts.from}と一緒に倒した` : ''}${m.name}が\n起き上がり、${c.name}の仲間に\nなりたそうにこちらを見ている！` : `なんと${m.name}が起き上がり\n仲間になりたそうにこちらを見ている！`],
       ['choice', `${m.name}を仲間にしてあげますか？`, ['はい', 'いいえ'], [
         yes,
         [['say', null, `${m.name}はさびしそうに去っていった…`], ['befriend', id, false]],
       ]],
       ['showMon', null],
     ]);
-    if (p && p.members.length > 1 && !opts.wait) this.broadcastToParty(p, { t: 'toast', text: `${m.name}が${c.name}の仲間になりたそうにしている！` });
+    if (opts.wait) run.meta.ask = true; // 家族の 戦い などが 始まったら とじて よい（ask-free.js の askLetGo）
+    if (p && p.members.length > 1 && !opts.wait) for (const sid of p.members) {
+      const q = this.sessions.get(sid);
+      if (q && !share?.includes(q.charId)) this.send(q, { t: 'toast', text: `${m.name}が${c.name}の仲間になりたそうにしている！` });
+    }
+  }
+
+  // 家族と 一緒に 戦った 魔物が 2ひき 以上 まって いる: 1つの 一らんで えらぶ（world/recruit-share.js の pickWaiting）
+  offerWaiting(s, n) {
+    dropMissingFam(this, ensureCompanions(s.char));
+    runSteps(this, s, [
+      ['sfx', 'sparkle'],
+      ['say', null, `家族と一緒に倒した魔物が${n}ひき、\n${s.char.name}の仲間になりたそうに\nこちらを見ている！`],
+      ['call', pickWaiting],
+    ]).meta.ask = true;
   }
 
   broadcastPlayers() {
@@ -972,8 +995,8 @@ export class GameWorld {
     let i = 0;
     for (const sid of p.members) {
       const m = this.sessions.get(sid);
-      if (!m || m === s || skip?.has(m) || !m.follow || m.busy || m.away || !m.inWorld || m.map !== fromMap) continue;
-      if (Math.hypot(m.x - fx, m.y - fy) > 12) continue;
+      if (!m || m === s || skip?.has(m) || !m.follow || m.away || !m.inWorld || m.map !== fromMap) continue;
+      if (Math.hypot(m.x - fx, m.y - fy) > 12 || !askLetGo(this, m)) continue;
       const at = this.besideSpot(to, i++, s, m);
       this.placeSession(m, to.map, at.x, at.y, to.dir, true);
     }
@@ -1529,8 +1552,8 @@ export class GameWorld {
       }
       // 第80回 E班: ボスに 負けた あと（いのりの場所で 目を 覚まして、けっかを 読みおわった あと）に ヒント（world/boss-hints.js）
       if (s.bossHint && !s.busy && !s.away && !(s.reading && s.invuln > 0)) bossHintCheck(this, s);
-      // 第131回 M: 家族の 冒険で 自分の 酒場が いっぱいだった 魔物（手が あいたら その 人だけに えらぶ まど。world/recruit-share.js）
-      if (s.char?.befriendWait !== undefined && !s.prac) checkBefriendWait(this, s);
+      // 家族と 一緒に 戦った 魔物を 仲間に するか（手が あいたら その 人だけに えらぶ まど。world/recruit-share.js）
+      if (s.char?.befriendWait !== undefined) checkBefriendWait(this, s);
       if (s.char?.tmNote) checkTreasureNote(this, s); // 第142回 T: 宝の地図の 場所を 移した 知らせ
       // 夜か（パーティーの 時計。夜の まものが 見える）
       s.night = isNightFor(this, s);

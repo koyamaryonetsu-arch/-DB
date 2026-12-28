@@ -28,9 +28,11 @@ import { showServerDown } from './ui/syncui.js';
 import { toast, confirmBox, el } from './ui/dom.js';
 import { pracTag } from './ui/prac-tag.js'; // 家族ダンジョンの 練習中の 札
 import { fdPrizeMsg } from './fd-prize.js'; // 家族ダンジョンの ごほうび（自分の 分だけ）
+import { MysteryView } from './mystery.js';
 import { FdKitWindow } from './fd-kit.js'; // 家族ダンジョンの 出発の 前に 選ぶ 職業と 装備
 import { fdInvite } from './fd-invite.js'; // 家族ダンジョンの 鐘の 窓
 import { warpAsk, warpAskEnd } from './warp-ask.js'; // 「一緒に行く？」の 窓
+import { calmAsk } from './calm.js'; // 画面の 手が あいたら 教える
 import { partyInvite } from './party-invite.js'; // パーティーの さそいの 窓
 import { MAPS } from '../shared/maps/index.js';
 import { noteTrail } from './c15b-view.js'; // 第151回: 草の 海の 道
@@ -78,6 +80,7 @@ export class Game {
     this.race = new RaceGame(this);
     this.tennis = new TennisGame(this);
     this.fdKit = new FdKitWindow(this);
+    this.myst = new MysteryView(this); // 謎解きの扉（client/mystery.js）
     this.hud = new Hud(this);
     // 昼・夜の 時計と 大鳥フウラ（sky.js）
     this.sky = new SkyClient(this);
@@ -266,6 +269,7 @@ export class Game {
     if (!inField && this.tennis.el) this.tennis.close();
     if (inField && this.race.frame(dt)) return; // 3つ目: レース（client/race.js）
     if (inField && this.tennis.frame(dt)) return; // 4つ目: テニス（client/tennis.js）
+    this.myst.frame();
     if (inField) {
       const canMove = !this.busy && !this.menuOpen && !this.input.busy;
       this.watchStuck(dt, canMove);
@@ -368,6 +372,8 @@ export class Game {
     if (this.state !== 'field' || this.busy || this.menuOpen) return;
     if (a === 'a') this.field.interact();
     else if (a === 'b' || a === 'menu') this.openMenu();
+    else if (this.myst.on && (a === 'map' || a === 'quick')) this.myst.book();
+    else if (this.myst.on && a === 'chat') this.myst.openTell();
     else if (a === 'map') openWorldMap(this);
     else if (a === 'chat') this.hud.chatInput();
     else if (a === 'fly') this.sky.toggle();
@@ -451,6 +457,7 @@ export class Game {
     clearBack15(this.field);
     this.hud.show(false);
     document.getElementById('ui').innerHTML = '';
+    this.myst.reset();
     this.me = null;
     this.keepAwake(false);
   }
@@ -562,6 +569,7 @@ export class Game {
       case 'fa':
         this.side.onMsg(m);
         break;
+      case 'my': this.myst.onMsg(m); break;
       case 'rc':
         this.race.onMsg(m);
         break;
@@ -574,6 +582,9 @@ export class Game {
         break;
       case 'fly':
         this.sky.onFly(m);
+        break;
+      case 'calmAsk':
+        calmAsk(this, wait);
         break;
       case 'warpAsk':
         warpAsk(this, m, wait, confirmBox, toast);
@@ -612,11 +623,13 @@ export class Game {
           const n = this.battleCount || 0;
           await this.waitBattleClosed();
           if (m.spectator && n !== (this.battleCount || 0)) m.skip = true;
+          if (m.runId === this.cutRun) m.skip = m.spectator = true;
         }
         // 見て いる 場面は、リーダーが 次へ 進めるまで 続いて いる（scriptEnd まで。watchStuck が「止まった」と まちがえない ように。第135回 F6）
         this.watchRun = m.spectator ? m.runId : null;
         this.script.enqueue(m);
         break;
+      case 'scriptCut': this.cutRun = m.runId; this.script.cutShort(m.runId); break; // みんなが 先へ 進んだ（謎解きの扉。world/mystery.js の passOn）
       case 'scriptEnd':
         if (this.staleAgain(m)) break;
         // 次の 台本が もう 始まって いる: 前の 台本の おわりの 知らせで、次の 台本を 終わらせない
@@ -665,7 +678,7 @@ export class Game {
       case 'battleEnd': return this.onBattleEnd(m);
       // 第61回: リーダーが けっかの まどを とじた（パーティーで いっしょに たたかった 時）
       case 'resultClose':
-        if (this.battle && (m.id === undefined || this.battle.id === m.id)) this.battle.leaderClose();
+        if (this.battle && (m.id === undefined || this.battle.id === m.id)) { this.battle.leaderClose(); if (m.all) this.battle.closeResult?.(); }
         break;
       // 第155回: 待って いた リーダーの 通信が 切れた・画面が 閉じた → 自分で 閉じられる
       case 'resultFree':
@@ -686,11 +699,11 @@ export class Game {
         });
         else {
           if (m.sfx) this.audio.sfx(m.sfx);
-          toast(m.text, m.afterBattle ? 6000 : m.ms, { tap: !!m.tap });
+          if (!this.myst.notice(m.text)) toast(m.text, m.afterBattle ? 6000 : m.ms, { tap: !!m.tap });
         }
         break;
       case 'chat':
-        this.hud.addChat(m.from, m.text, m.stamp);
+        this.hud.addChat(m.from, m.text, m.stamp); this.myst.onChat(m.from, m.stamp ? `「${m.stamp}」` : m.text);
         if (this.state === 'field') this.field.bubble(m.sid === this.sid ? this.sid : m.sid, m.stamp || m.text);
         this.audio.sfx('stamp');
         break;

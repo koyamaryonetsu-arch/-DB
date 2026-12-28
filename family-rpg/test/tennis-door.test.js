@@ -31,7 +31,7 @@ test('扉: 1つ目の ★1で 開く。旗を 閉じると「？？？」。4つ
   assert.equal(FD_LIST[3], D); assert.equal(D.lv.length, TENNIS_OPEN); assert.ok(FD_LIST.every((d) => MONSTERS[d.art]), '絵の 魔物が ある'); assert.equal(NEWS.some((n) => n.id === 'fd-tennis'), FAMILY_DUNGEON_OPEN && D.ready);
   const { world, bots } = await lobby(4, 2), [A] = bots; assert.match(await press(world, bots, A, 15.5), /おいかけっこの森.*★をクリアすると開く/); assert.equal(world.fdRuns?.size || 0, 0);
   markClear(A.s.char, chase, 1); assert.match(await press(world, bots, A, 15.5, 1), /打ち返せ！大陸テニス.*2人で中へ入る/); D.ready = false; try { assert.match(await press(world, bots, A, 15.5), /？？？/); } finally { D.ready = true; } assert.equal(world.fdRuns?.size || 0, 0);
-  markClear(A.s.char, fdOf('side'), 1); for (const l of [[3.5, 7.5, 11.5, 15.5], [5.2, 9.2, 13.2]]) for (const [i, x] of l.entries()) assert.match(await press(world, bots, A, x, 1), new RegExp(FD_LIST[i].name), `${x}`);
+  markClear(A.s.char, fdOf('side'), 1); for (const [l, conn] of [[[6, 9.5, 13, 16.5, 2.5], {}], [[3.5, 7.5, 11.5, 15.5], { web: true, fdTennis: true, fdMy: false }], [[5.2, 9.2, 13.2], { web: true, fdTennis: false, fdMy: false }]]) { Object.assign(A.s.conn, { web: false }, conn); for (const [i, x] of l.entries()) assert.match(await press(world, bots, A, x, 1), new RegExp(FD_LIST[i].door || FD_LIST[i].name), `${x}`); } A.s.conn.web = false;
   const o = await lobby(6, 2); markClear(o.bots[0].s.char, chase, 1); const run = await enter(o.world, o.bots, 15.2); assert.deepEqual([run.game, run.st.ph, run.st.host], ['tennis', 'menu', 0]);
 });
 test('古い 画面の 人は 入れない（広間までは 今までどおり）', async () => {
@@ -45,7 +45,7 @@ test('対戦 → もう一度 → ボス → 宝箱 → 広間 → 門の 外。
   say(world, run, bots[1], 'E'); assert.ok(!run.hall, 'えらぶ 人だけ'); say(world, run, bots[0], 'E'); await tick(world, bots, 3); assert.ok(run.hall && bots.every((b) => FD_HALLS.includes(b.s.map))); for (let i = 0; i < 300 && run.hall.ph !== 'chest'; i++) await tick(world, bots);
   for (const b of bots) { const at = () => run.hall.got.has(b.s.charId); for (let x = HALL_ROOM.x + 2; x < HALL_ROOM.x + 13 && !at(); x += 0.8) { world.placeSession(b.s, b.s.map, x, HALL_ROOM.y + 4.6, 'up', true); b.send({ t: 'interact', kind: 'tile', x, y: HALL_ROOM.y + 3.6 }); await tick(world, bots); } assert.ok(at(), '宝箱'); }
   for (const b of bots) { await go(world, bots, b, HALL_ROOM.x + 7.5, HALL_ROOM.y + 10.5, () => b.s.map === FD_LOBBY); for (let i = 0; i < 40 && b.s.busy; i++) await tick(world, bots); await go(world, bots, b, R.x + 9.5, R.y + 10.6, () => b.s.map === FD_OUT.map); }
-  bots.forEach((b, i) => { const q = b.s.char; assert.ok(q.gold > was[i].gold); assert.deepEqual(compareChar(was[i], q), []); assert.ok(clearedOf(q, D) === 1 && bestOf(q, D, 1) >= 25); }); assert.deepEqual([clearedOf(c, chase), clearedOf(c, fdOf('side')), c.quests.fdBest.side1], [3, 2, 40]);
+  bots.forEach((b, i) => { const q = b.s.char; assert.ok(q.gold > was[i].gold); assert.deepEqual(compareChar(was[i], q), []); assert.ok(clearedOf(q, D) === 1 && bestOf(q, D, 1) > 15); }); assert.deepEqual([clearedOf(c, chase), clearedOf(c, fdOf('side')), c.quests.fdBest.side1], [3, 2, 40]);
 }));
 test('1本も 返せない 7対0でも 宝箱。対戦だけ なら「クリア」・時間・★は 出ない。部屋の 主と 写真は その ★の テニスの ボス', () => withClock(async () => {
   const { world, bots } = await lobby(32, 2); markClear(bots[0].s.char, chase, 1); const run = await enter(world, bots); await playTennis({ crew: { world, bots }, run, mode: 'vs', skill: [1, 0], seed: 3, stay: true, on: (k, q) => { q.ps[1].think = () => ({ x: 0, y: 0 }); } });

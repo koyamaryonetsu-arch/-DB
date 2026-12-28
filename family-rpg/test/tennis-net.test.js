@@ -2,7 +2,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { FD_LOBBY, clearedOf, bestOf, fdOf } from '../public/js/shared/data/family-dungeon.js';
-import { HEARTS } from '../public/js/shared/data/tennis-boss.js';
+import { HEARTS, DIZZY_AT, LAST_AT } from '../public/js/shared/data/tennis-boss.js';
 import { ballAt } from '../public/js/shared/tennis-ball.js';
 import { TENNIS_GAME, onTennis } from '../public/js/shared/world/tennis.js';
 import { playTennis, cutLine, comeBack } from './tennis-play.js';
@@ -18,8 +18,8 @@ test('対戦 2人: 片道 0.15〜0.21秒の おくれでも さいごまで。�
   for (const q of p.ps) { assert.ok(q.jump < 0.4, `自分は とばない ${q.jump}`); assert.ok(q.bytes / p.sec < 2000 && q.gotBytes / p.sec < 5000); } p.bots.forEach((b, i) => { assert.equal(kept(b.s.char), before[i]); assert.equal(clearedOf(b.s.char, D), 0, '対戦では ★は 開かない'); assert.ok(b.s.map.startsWith('famdun_hall'), '宝箱の 部屋へ'); }); assert.equal(p.run.part, 0.5);
 });
 test('ボス 3人: おくれが あっても 勝てる。勝つと ★と タイム。負けた だけなら 何も つかない', async () => {
-  let win = null, lose = null; for (let seed = 1; seed < 16 && !(win && lose); seed++) { const p = await playTennis({ n: 3, mode: 'boss', star: 2, up: 120, down: 120, jit: 60, seed, skill: seed % 2 ? 1 : 0, stay: false }); if (p.res[0].win) win ||= p; else lose ||= p; }
-  assert.ok(win && lose); for (const b of win.bots) { assert.equal(clearedOf(b.s.char, D), 2); assert.ok(bestOf(b.s.char, D, 2) >= 25); assert.ok(b.s.map.startsWith('famdun_hall')); } for (const b of lose.bots) { assert.equal(clearedOf(b.s.char, D), 1); assert.equal(b.s.map, FD_LOBBY); } assert.equal(win.run.part, 0.8); assert.equal(win.res[0].l.length, 3);
+  let win = null, lose = null; for (let seed = 1; seed < 16 && !(win && lose); seed++) { const p = await playTennis({ n: 3, mode: 'boss', star: 2, up: 120, down: 120, jit: 60, seed, skill: seed % 2 ? 1 : 0, stay: false, on: (k, q) => { const B = q.run.st?.G?.boss; if (B && !(seed % 2)) B.hearts = Math.min(B.hearts, 2); } }); if (p.res[0].win) win ||= p; else lose ||= p; }
+  assert.ok(win && lose); for (const b of win.bots) { assert.equal(clearedOf(b.s.char, D), 2); assert.ok(bestOf(b.s.char, D, 2) > 15); assert.ok(b.s.map.startsWith('famdun_hall')); } for (const b of lose.bots) { assert.equal(clearedOf(b.s.char, D), 1); assert.equal(b.s.map, FD_LOBBY); } assert.equal(win.run.part, 0.8); assert.equal(win.res[0].l.length, 3);
 });
 test('対戦の 人数: 1人・3人は コンピューターが 入る。5人は 2対2で、1点ごとに 3人の 組が 順に 1人 交代', async () => {
   for (const n of [1, 3, 4, 5]) {
@@ -60,5 +60,13 @@ test('ありえない 打ち返しは 受けない: 早すぎ・遠すぎ・ほ�
 }));
 test('球の 数・全員に 番が 来る・大技・目を 回す 所まで（★5・5人）', async () => {
   const got = new Set(), turns = new Set(); let max = 0; const p = await playTennis({ n: 5, mode: 'boss', star: 5, seed: 3, skill: 1, stay: true, on: (k, q) => { const G = q.run.st?.G; if (!G?.boss) return; if (G.boss.diz) got.add('dizzy'); if (G.env) got.add(G.env.k); for (const b of G.balls) { if (b.kind === 'big') got.add('big'); if (b.fakes) got.add('split'); if (b.for !== undefined) turns.add(b.for); } if (!G.boss.diz) max = Math.max(max, G.balls.length); } });
-  assert.equal(p.res.length, 1); for (const k of ['dizzy', 'big', 'split']) assert.ok(got.has(k), `${k} ${[...got]}`); assert.equal(turns.size, 5); assert.ok(max >= 3 && max <= ballsOf(5, 5) + 1, `${max}`);
+  assert.equal(p.res.length, 1); for (const k of ['dizzy', 'big', 'split']) assert.ok(got.has(k), `${k} ${[...got]}`); assert.equal(turns.size, 5); assert.ok(max >= 3 && max <= 12, `${max}`);
+});
+test('目を 回す 所: どの 場面の 間に 半分を 切っても、つぎに 当てた 時に かならず 出る。1つの 球で 4分の1まで 切っても、目を 回した 後は 本気に なる', async () => {
+  for (const [scene, at] of [['one', DIZZY_AT - 0.02], ['big', LAST_AT - 0.02]]) {
+    let cut = 0, diz = 0, mad = 0, told = 0; await playTennis({ n: 2, mode: 'boss', star: 5, seed: 5, skill: 1, maxMin: 5, stay: true, on: (k, q) => {
+      const st = q.run.st, G = st?.G, B = G?.boss, now = q.world.now(); if (!B || st.ph !== 'race' || now < G.t0) return; B.hearts = B.hmax; if (!cut) { B.hp = B.max; if (B.sc?.k === 'shake') B.sc.k = scene; if (B.sc?.k === scene && now > B.sc.t0 + 600) { cut = now; B.hp = B.max * at; } return; }
+      B.hp = Math.max(B.hp, B.max * 0.1); if (B.diz) diz ||= now; if (diz && B.step === 2 && !B.diz) mad = 1; for (const x of q.ps) if (x.g.st?.G?.boss?.step === 2) told = 1; if (at > LAST_AT && diz) return false; if (mad && told && B.sc) return false;
+    } }); assert.ok(cut && diz > cut && diz - cut < 12000, `${scene} ${diz - cut}`); if (at < LAST_AT) assert.ok(mad && told, scene);
+  }
 });

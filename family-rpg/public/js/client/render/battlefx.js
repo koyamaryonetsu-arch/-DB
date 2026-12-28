@@ -110,6 +110,7 @@ import { C8R_BG, C8R_DECOS, drawC8rBg, drawC8rFloorBg } from './c8r-bg.js';
 // 第3部 第1章 第1幕（星ふるえの森・星の石の地下道。c9a-bg.js）
 import { FD_NIGHT_BG, drawFdNightBg, drawFdNightFloor } from './fd-night-bg.js'; // おいかけっこの森 ★4
 import { FD_STORM_BG, drawFdStormBg, drawFdStormFloor } from './fd-storm-bg.js'; // 同 ★5
+import { MYS_BG, drawMysBattle } from './mystery-bg.js'; // 謎解きの扉
 import { C9A_BG, C9A_DECOS, drawC9aBg, drawC9aFloorBg } from './c9a-bg.js';
 
 export const BW = 256;
@@ -234,6 +235,7 @@ const BG = {
   // 第3部 第1章 第1幕（星ふるえの森・星の石の地下道）
   ...C9A_BG,
   ...FD_NIGHT_BG, ...FD_STORM_BG, // おいかけっこの森 ★4・★5
+  ...MYS_BG, // 謎解きの扉（脱出 mys_e1〜5・名探偵 mys_c1〜5）
 };
 
 // はいけいの データ（〜_night は 夜空の はいけい。night-art.js）。ない ときは null
@@ -248,6 +250,7 @@ export function battleBackground(id) {
   const x = ctxOf(c);
   if (hi > 1) x.scale(hi, hi);
   const hor = 78;
+  if (d.mys) { drawMysBattle(x, d.mys, hor); return c; } // 謎解きの扉の 部屋
   // そら（だんだん）
   const bands = d.sky;
   for (let y = 0; y < hor; y++) {

@@ -15,6 +15,7 @@ import { T } from '../tiles.js';
 import { C11B_PAIRS, C11B_HELP_STEPS, C11B } from '../maps/c11b-flags.js';
 import { C11B_SECTIONS } from '../maps/c11b-rows.js';
 import { partyOf } from './party.js';
+import { askLetGo } from './ask-free.js';
 import { unstickAll, nearestFree } from './hazards.js';
 import { runSteps } from './scripts.js';
 
@@ -174,8 +175,8 @@ function moveFollowers(world, s, fromMap, fx, fy, to, x, y) {
   if (!p || p.leader !== s.id) return;
   for (const sid of p.members) {
     const m = world.sessions.get(sid);
-    if (!m || m === s || !m.follow || m.busy || m.away || !m.inWorld || m.map !== fromMap) continue;
-    if (Math.hypot(m.x - fx, m.y - fy) > 12) continue;
+    if (!m || m === s || !m.follow || m.away || !m.inWorld || m.map !== fromMap) continue;
+    if (Math.hypot(m.x - fx, m.y - fy) > 12 || !askLetGo(world, m)) continue;
     world.placeSession(m, to, x, y, m.dir, true);
   }
 }

@@ -12,7 +12,7 @@ export function grow(G) { const n = cl(G.teams[0].length, 1, 5), b = G.boss, was
 
 // ───── 当たった ─────
 export function land(world, st, b, now) {
-  const G = st.G, B = G.boss, was = B.hp / B.max, sc = B.sc, p = st.ps.get(b.by), dizzy = now < B.diz, form = b.form && b.kind !== 'big'; G.balls = G.balls.filter((q) => q !== b);
+  const G = st.G, B = G.boss, sc = B.sc, p = st.ps.get(b.by), dizzy = now < B.diz, form = b.form && b.kind !== 'big'; G.balls = G.balls.filter((q) => q !== b);
   let d = (form ? TENNIS_FORMS[b.form].dmg * tier(p).pow : DMG.q[b.pow] || 0.5) * (b.aim === 'weak' ? DMG.weak : b.aim === 'open' ? DMG.open : 1) * (dizzy ? DMG.dizzy : 1) * (b.was === 'mini' && !form ? DMG.mini : 1) * (b.kind === 'serve' ? DMG.serve : 1) * (b.fire ? DMG.fire : 1), how = b.aim || '';
   if (b.kind === 'big') { d = DMG.big * (1 + (G.n - 1) * 0.35) * (b.pow > 2 ? 1.25 : 1); how = 'big'; if (sc?.k === 'big') sc.until = 0; }
   else if (sc?.k === 'one' && b.was === 'duel') { // 一球勝負: 威力が たまると 決まる。たまるまでは 打ち返して くる
@@ -21,7 +21,7 @@ export function land(world, st, b, now) {
   B.hp = Math.max(0, B.hp - d); if (p) p.dmg = (p.dmg || 0) + d; st.out.push(['d', r2(B.hp), r2(d), b.id, how, b.fire ? 1 : 0]); if (b.aim === 'weak') turnWeak(world, st, now);
   if (B.hp <= 0) { G.endT = now; G.over = now + 3400; G.balls = []; B.wind = null; st.out.push(['O', 1]); return; }
   const k = B.hp / B.max; if (!B.dizN && k <= DIZZY_AT) { B.dizN = 1; B.step = 1; B.diz = Math.round(now + DIZZY_MS); close(st); G.balls = []; G.env = null; B.feed = new Map(); st.out.push(['D', B.diz]); return; } // 目を 回した: 全員で 打ちこむ
-  if (B.step < 2 && k <= LAST_AT && was > LAST_AT) { B.step = 2; st.out.push(['A']); }
+  if (B.step < 2 && !dizzy && k <= LAST_AT) { B.step = 2; st.out.push(['A']); }
   if (b.kind === 'serve') { B.next = now + 300; return; }
   if (!b.free && sc && !['one', 'many', 'big'].includes(sc.k)) again(B, now + FIGHTS[G.star - 1].rest);
 }

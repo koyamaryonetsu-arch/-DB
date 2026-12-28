@@ -11,6 +11,7 @@
 //         第151回: light(g) … 場面の 時こく 0〜1・face(g) … のぞきこむ 大きな 顔・tag(g, s) … 近くで できる ことの 札 [x, y, 文]（perHud の 場面だけ）・low / side … 横長の 画面で 上の 帯を 下へ / 左の はしへ・glow(g) … 夜の 明かり [[x, y, 広さ]]。音の 名前 'shake:ミリ秒' … 画面が ゆれる
 //         objs(g, k, s) … s は 見る 人（人ごとに ちがう 絵に できるのは perHud の 場面だけ。風鈴合わせの 手がかり）
 //     k … { parts … 手の あいて いる 人, say・sfx・tone・pop, run(steps, s), all(steps), finish(steps), near(x, y, r), put(s, x, y) }
+import { askLetGo, handsFree } from './ask-free.js';
 import { fightLevel } from '../level-cap.js'; // 家族と 一緒の 時の 今の 強さの レベル
 import { MAPS, isBlocked } from '../maps/index.js';
 import { QV_MEET_BY_ID, qvFlag, qvKey, qvStep, qvBits, setQv, racesOf } from '../data/quests-v2.js';
@@ -131,7 +132,8 @@ function chars(world, g) {
   return out;
 }
 function startRun(world, g, steps, s, only) {
-  const free = g.people.filter((m) => !m.busy && !m.away && m.inWorld && m.map === g.map);
+  for (const m of only || []) askLetGo(world, m);
+  const free = g.people.filter((m) => !m.away && m.inWorld && m.map === g.map && (only ? handsFree(world, m) : askLetGo(world, m)));
   const init = s && !s.busy ? s : !only && free.includes(g.lead) ? g.lead : free.includes(g.os) ? g.os : free[0];
   if (!init || init.busy) return false;
   const parts = only || [init, ...free.filter((m) => m !== init)];
@@ -180,7 +182,9 @@ export function sceneTick(world, players, dt) {
 }
 function step(world, g, dt) {
   const k = g.k;
+  for (const s of g.people) if (waits(g, s)) askLetGo(world, s); // 「仲間に するか」の 窓の 人を 待たない・はぶかない
   k.parts = g.people.filter((s) => !s.busy && !s.away && !s.battleId);
+  g.d.always?.(g, dt); // みんなが 話・戦いの 間も（待ちすぎない ため。謎解きの扉）
   if (g.ending) {
     // 文を 読んで いる 人が いる 間は まつ（みんなで 見る）
     if (g.people.length && g.people.every((s) => s.away || (!s.busy && !s.battleId)) && startRun(world, g, g.ending, null, null)) { g.ending = null; g.idle2 = 0; for (const s of g.people) s.qvEnd = true; }
@@ -213,7 +217,7 @@ export function sceneUse(world, s) {
   const g = sceneOf(world, s);
   if (!g || g.over || !g.d.use) return false;
   const [dx, dy] = AHEAD[s.dir] || [0, 0];
-  g.k.parts = g.people.filter((m) => !m.busy && !m.away && !m.battleId);
+  g.k.parts = g.people.filter((m) => !m.away && !m.battleId && handsFree(world, m));
   return !!g.d.use(g, s, { x: s.x + dx * 0.8, y: s.y - 0.1 + dy * 0.8 }, g.k);
 }
 // いちばん 近い 物（向いて いる 所か、足もと）
@@ -268,7 +272,11 @@ export function sceneSnap(world, s) {
   return g.snap;
 }
 // 遊んで いる 間は 魔物を 出さない（world.js の snap）
-export const sceneLive = (world, s) => { if (s.qvEnd) return true; const g = sceneOf(world, s); return !!g && (g.d.liveFor ? g.d.liveFor(g, s) : !!g.live); };
+const liveFor = (g, s) => (g.d.liveFor ? !!g.d.liveFor(g, s) : !!g.live);
+export const sceneLive = (world, s) => { if (s.qvEnd) return true; const g = sceneOf(world, s); return !!g && liveFor(g, s); };
+const waits = (g, s) => !!(g.ending || g.queue || g.over || liveFor(g, s));
+// 遊びの 間と、その 話を 待って いる 間（「仲間に するか」の 窓を 出さない。recruit-share.js）
+export const sceneOn = (world, s) => !!s.qvEnd || [...(world.qvScenes?.values() || [])].some((g) => g.people.includes(s) && waits(g, s));
 // その 間だけ 立てる マス（空の 上の 凧。world.js の onMove）
 export const sceneOpens = (world, s, x, y) => { const g = sceneOf(world, s); const tx = Math.floor(x), ty = Math.floor(y); return !!g?.d.open && g.d.open(g).some(([a, b]) => a === tx && b === ty); };
 

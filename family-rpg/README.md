@@ -2394,13 +2394,14 @@ npm start                 # 家族サーバー
   - 絵：タイル `render/tiles-memory.js`（10しゅるい。ID 62〜69・83・84。もやは `MEMORY_LIQUIDS`〈ゆかよりずっと下〉）・人 `render/ch5-hoshiyomi-art.js`（`HOSHIYOMI_NPC_LOOKS`）。大事な物 `star_lamp` は `data/sky.js` の `SKY_ITEMS`
   - `test/ch5-step5.test.js`（12こ。光と影の じょうたいを ぜんぶ ためして、とじこめられないことも。**c5_shard から c5_nocto までの通し**）
 - 家族の酒場にも仲間の魔物（マルチプレイ）：`shared/world/recruit-share.js`
-  - 流れ：`battles.js` の `finishBattle` で、仲間になりたがる魔物が決まった時（`rollBefriend`。受け取る人は今までどおり、戦いに出ていたリーダー、いなければ魔物にふれた人）に、`befriendShare(sessions, 受け取る人)` で「戦いのおわりの `ctx.sids` の人のキャラ」をおぼえる → `world.offerBefriend(s, species, level, share)` が `s.befriendOffer.share` に入れる → 台本の `['befriend', …]`（`scripts.js`）で「はい」の時だけ `shareBefriend` がその人たちの酒場に入れる。「いいえ」ならだれにも入らない
+  - 2026-12-28（家族の声「1人ずつ別々に選べるようにして」）：一緒に戦った家族の全員に、それぞれの画面で「はい／いいえ」をきく。1人の答えは、ほかの人にひびかない。流れ：`battles.js` の `finishBattle` で、仲間になりたがる魔物が決まった時（`rollBefriend`。なつかれる人は今までどおり、戦いに出ていたリーダー、いなければ魔物にふれた人）に、`befriendShare(sessions, なつかれた人)` で「戦いのおわりの `ctx.sids` の人のキャラ」を集め、`shareBefriend` がその人たちの `c.befriendWait`（30まで）に入れる。なつかれた人には、今までどおりその場で `world.offerBefriend`
+  - ほかの人には、手があいた時（`world.js` の tick → `checkBefriendWait`）に、その人だけに窓を出す。1ぴきなら「はい／いいえ」（`offerBefriend` の `opts.wait`。「はい」はいつも酒場へ）、2ひき以上なら1つの一覧（`offerWaiting` → `pickWaiting`）。酒場がいっぱいなら、ふだんの4たく（第131回 M）。答えるまでならびから消えない（通信が切れても、次に入った時にきく）
+  - 選んでいる間に家族の戦い・物語・移動が始まったら、`askLetGo` が窓をとじて一緒に行かせ、後でまたきく（「はい」の後の4たく・配合の画面はとじない）
   - 入れ方は `party.js` の `addMonsterEntry(c, species, level)`（`addMonsterCompanion` も中で使う。名前 `monsterName`・番号 `monsterSeq`・図鑑の `friend`・`ROSTER_MAX` でいっぱいなら `{ full: true }`）。パーティー・馬車（`partyKeys`・`wagonKeys`）はかえない。レベルは `befriendLevel()`
   - 入る人：とちゅうから参加した人・戦いの中で馬車に乗った人・通信がとぎれてオートで戦っていた人。入らない人：同じパーティーでも戦いに出ていない人・オフラインの人・家族のキャラの「うつし」（サポート。その人は遊んでいないので。家族サーバーでひとりで遊ぶ時も今とまったく同じにするため）
-  - 知らせ：遊んでいる人には `{ t: 'toast', afterBattle: true, sfx: 'join' }`。今いない人（通信がとぎれた人）は `char.tavernNews`（10こまで）にのこし、`enter`（ログイン・つなぎなおし・立てなおし）の `tavernNews`（文）で出して消す（`takeTavernNews`）。`merge.js` は `tavernNews` を `supportLog` のように合わせる（「わかれる前」にあって片方で消した知らせは、もう出さない）
+  - 知らせ：だれかが仲間にしたら、一緒にいる家族へ短い知らせ（`tellBefriended`）。`char.tavernNews` は、前の版がのこした知らせと家族のおくり物だけ（`takeTavernNews`）。`merge.js` は `tavernNews` と `befriendWait` を同じ形で合わせる（「わかれる前」にあって片方で消した物は、もう出さない）
   - データ合わせ：酒場に来た魔物はふつうの仲間と同じ（`mergeCompanions`。同じ番号でべつべつにできた魔物は両方のこして番号をかえる）
-  - 第131回 M：一緒に戦った家族の酒場がいっぱいなら、その人のキャラに `c.befriendWait`（5まで）をのこし、その人の手があいた時（`world.js` の tick → `checkBefriendWait`）に、その人だけにふだんと同じ「はい／いいえ」→ 4たく（`offerBefriend` の `opts.wait`）を出す。えらび終わるまで消さない（通信が切れても、次に入った時にまたたずねる）。くわしくは `docs/plan-monsters.md` の「R131M の 実装メモ」・`test/recruit-multi-r131.test.js`
-  - `test/shared-recruit.test.js`（3人で・招待された人が受け取る時・いいえ・オフラインととぎれた人・酒場がいっぱい・ひとり／サポート・知らせ・データ合わせとセーブ）
+  - `test/befriend-ask.test.js`（はい・いいえ・切れた人・連戦・次の戦いや移動）・`test/recruit-multi-r131.test.js`（いっぱい）・`test/shared-recruit.test.js`（3人で・招待された人が受け取る時・いいえ・オフラインととぎれた人・酒場がいっぱい・ひとり／サポート・知らせ・データ合わせとセーブ）
 - 全滅して教会で目を覚ます時は、教会の人・かべ・宝箱と重ならない、いちばん近い所におく（`maps/index.js` の `standSpot`・`canStand`。体の大きさ `BODY` は画面のあたり判定と同じ）。もし人と重なっても、その人からはなれる方へは歩ける（`client/field.js` の `leavingNpcs`。`test/stuck.test.js`）
 - 動けなくなった時のしくみ：画面の見張りは `client/game.js` の `watchStuck`・`watchBattle`・`rescue`、不具合の記録は `client/errlog.js`。サーバーの立てなおしは `world.js` の `resync`、こわれた戦いを終わらせるのは `world/battles.js` の `abortBattle`（`test/stuck.test.js`）
 

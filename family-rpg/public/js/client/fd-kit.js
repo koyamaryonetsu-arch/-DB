@@ -37,6 +37,7 @@ const LINES = {
 };
 // 上の 段の 職業の 技に つく 追加の 効き目の 色（文は data/job-tier.js の tierLines）
 export const TIER_COLORS = ['', '#cfe0ff', '#ffe27a', '#ffc46a', '#ffc46a'];
+LINES.escape = LINES.case = LINES.chase; // 謎解きの扉: 選んだ 職業と 装備は、終わりの ボス戦で 使う
 export const lineOf = (game, job) => (LINES[game] || ((q) => FORMS[q.form]))({ ...jobSign(job), job }) || '';
 const ARMS = { sword: '前を広く切る', spear: '遠くまで届く', claw: '速く攻撃できる', shot: '遠くへ飛ばす' };
 const STATS = [['atk', '攻撃'], ['dfn', '守備'], ['agi', '素早さ'], ['mag', '魔力'], ['heal', '回復'], ['maxHp', 'HP']];
@@ -46,6 +47,7 @@ const NOTES = {
   race: () => '<span class="fk-lab">装備</span>レースでは見た目だけが変わる',
   tennis: () => '<span class="fk-lab">装備</span>テニスでは見た目だけが変わる',
 };
+NOTES.escape = NOTES.case = NOTES.chase;
 
 const CSS = `
 .fk-back { z-index: 2; }
@@ -85,14 +87,15 @@ const CSS = `
 @media ${LOW} { .fk { gap: 5px; padding: 7px 9px; } .fk-top small { display: inline; margin-left: 0.8em; } .fk-gear button { height: 88px; --tw: min(100%, 64px); } .fk-foot .btn { min-height: 38px; } .fk-job { display: grid; grid-template-columns: auto 1fr auto; align-content: center; align-items: center; gap: 0 0.8em; padding: 0.3em 0.7em; } .fk-job .fk-lab { display: none; } .fk-job .d { grid-column: 1 / -1; font-size: 0.9em; line-height: 1.35; } .fk-job .tr { grid-column: 1 / -1; font-size: 0.84em; line-height: 1.3; } .fk-job .ch { margin: 0; grid-row: 1; grid-column: 3; } .fk-note { font-size: 0.86em; line-height: 1.4; } .fk-who { font-size: 0.84em; } }
 @media (orientation: landscape) and (min-width: 900px) and (min-height: 600px) { .fk { max-height: 660px; gap: 12px; padding: 16px; } .fk .gs-stage { --u: 1.4; } .fk-gear button { height: 132px; --tw: min(100%, 88px); } .fk-gear .gt-star, .fk-gear .gt-slot, .fk-gear .gt-nm { font-size: 13px !important; } }
 
-.fkj { z-index: 5; grid-template-rows: auto minmax(120px, 0.55fr) minmax(0, 1fr) auto; grid-template-areas: 'top top' 'stage job' 'list list' 'foot foot'; }
-.fkj .menu { grid-area: list; min-height: 0; overflow-y: auto; overscroll-behavior: contain; margin: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 5px; align-content: start; padding: 3px; }
+.fkj { z-index: 5; grid-template-rows: auto minmax(120px, max-content) minmax(0, 1fr) auto; grid-template-areas: 'top top' 'stage job' 'list list' 'foot foot'; }
+.fkj .fk-job .d, .fkj .fk-job .tr { flex: none; } /* 長い技の名の職業でも、説明が切れない */
+.fkj .menu { grid-area: list; min-height: 0; overflow-y: auto; overscroll-behavior: contain; margin: 0; display: grid; grid-template-columns: minmax(0, 1fr); grid-auto-rows: max-content; gap: 5px; align-content: start; padding: 3px; }
 .fkj .menu .item { min-height: 3.1em; margin: 0; padding: 0.25em 0.7em; border: 2px solid rgba(255, 255, 255, 0.22); border-left: 5px solid var(--h, #fff); border-radius: 8px; background: #0f1336; }
 .fkj .menu .item::before { display: none; }
 .fkj .menu .item.sel { border-color: var(--accent); background: #2a2f6a; }
 .fkj .menu .item .l { display: block; width: 100%; min-width: 0; padding: 0; white-space: normal; line-height: 1.35; }
 .fkj .menu .item .n { font-weight: bold; margin-right: 0.7em; } .fkj .menu .item .k { color: var(--h, #fff); font-size: 0.92em; }
-.fkj .menu .item .e { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: 0.86em; color: #cfd2f0; } .fkj .fk-tag { font-size: 0.74em; margin-left: 0.6em; padding: 0 0.5em; border-radius: 3px; background: #fff; color: #0b0e2a; font-weight: bold; }
+.fkj .menu .item .e { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: 0.86em; color: #cfd2f0; } .fkj .fk-tag { display: inline-block; white-space: nowrap; font-size: 0.74em; margin-left: 0.6em; padding: 0 0.5em; border-radius: 3px; background: #fff; color: #0b0e2a; font-weight: bold; }
 .fkj .menu .hdr { color: var(--muted); padding: 0.4em; }
 @media (orientation: landscape) { .fkj { grid-template-rows: auto minmax(0, 0.9fr) minmax(0, 1fr) auto; grid-template-areas: 'top top' 'stage list' 'job list' 'foot foot'; } }
 @media ${LOW} { .fkj { grid-template-rows: auto minmax(0, 1.5fr) auto auto; } .fkj .fk-job { display: block; } .fkj .fk-job .j { font-size: 1.05em; margin-right: 0.7em; } .fkj .fk-job .d, .fkj .fk-job .tr { display: block; } }`;

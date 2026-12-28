@@ -11,6 +11,20 @@ import { PART5_C16A_OPEN } from '../maps/c16a-flags.js';
 import { PART5_C17A_OPEN } from '../maps/c17a-flags.js';
 
 export const NEWS = [
+  // 家族と 一緒に 戦った 魔物を、1人ずつ えらぶ（world/recruit-share.js）
+  {
+    id: 'befriend-each',
+    date: '2026-12-28',
+    title: '魔物の仲間入りは1人ずつ',
+    text: '家族と一緒に戦った魔物が仲間になりたがった時、1人ずつ「はい／いいえ」を選べるようになりました。ほかの人の答えには、左右されません。\n選ぶ前に次の戦いや移動が始まっても、後でまた聞かれます。たまっている時は、一覧からまとめて選べます。\nさそわれた人の魔物は、ルミナの町の酒場で待ちます。',
+  },
+  // 謎解きの扉（world/mystery.js）
+  ...(FAMILY_DUNGEON_OPEN && fdOf('escape').ready ? [{
+      id: 'fd-mystery',
+      date: '2026-12-28',
+      title: '謎解きの扉が開いた',
+      text: '家族ダンジョンに、脱出ゲームと名探偵の扉が増えました。\n調べて分かった事は、自分の画面にだけ出ます。チャットで伝え合って解こう。\n最後はボス戦です。1人でも、練習なら遊べます。',
+  }] : []),
   // 上の 段の 職業の 技（data/job-tier.js）
   ...(FAMILY_DUNGEON_OPEN && fdOf('side').ready ? [{
       id: 'fd-tier',

@@ -36,6 +36,7 @@ import { attachCh6 } from './ch6.js';
 import { attachFamilyDungeon } from './family-dungeon.js';
 import { attachSide } from './famdun-side.js';
 import { attachRace } from './famdun-race.js';
+import { attachMystery } from './mystery-maps.js'; // 謎解きの扉
 import { attachTennis } from './famdun-tennis.js';
 import { attachMonArena } from './monarena-a.js';
 // 第88回 G4班: 作品の ガチャガチャ（maps/gacha-r88.js）
@@ -413,6 +414,7 @@ function buildMaps() {
   attachFamilyDungeon(maps); // 家族ダンジョン（maps/family-dungeon.js。町の 入口は 旗が 開いてから）
   attachSide(maps); // 横から見る 冒険
   attachRace(maps); // レース
+  attachMystery(maps);
   attachTennis(maps); // テニス
   // 第88回 G4班: 作品の ガチャガチャ・七つの玉の 宝箱・竜神の ほこら（maps/gacha-r88.js）
   attachGachaR88(maps);

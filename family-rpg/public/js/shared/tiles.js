@@ -262,6 +262,8 @@ export const T = {
   C17C_NECK: 1961, C17C_NECK_E: 1962, C17C_KING: 1963, C17C_KING_E: 1964, C17C_DORO: 1965, C17C_DORO_E: 1966, C17C_MOFU: 1967, C17C_MOFU_E: 1968, C17C_HAND: 1969, C17C_HAND_E: 1970,
   // 第5部 第3章 第4幕「星の甲板」1971〜1973（第159回。絵は 1まい絵 render/c17d-deck.js。BED … 大きな ゆりかごの 下）
   C17D_DECK: 1971, C17D_RAIL: 1972, C17D_BED: 1973,
+  // 謎解きの扉 1981〜2010（render/tiles-mystery.js。E … 脱出の 場所、C … 名探偵の 事件）
+  MY_E1_FLOOR: 1981, MY_E1_RUG: 1982, MY_E1_WALL: 1983, MY_E2_FLOOR: 1984, MY_E2_RUG: 1985, MY_E2_WALL: 1986, MY_E3_FLOOR: 1987, MY_E3_RUG: 1988, MY_E3_WALL: 1989, MY_E4_FLOOR: 1990, MY_E4_RUG: 1991, MY_E4_WALL: 1992, MY_E5_FLOOR: 1993, MY_E5_RUG: 1994, MY_E5_WALL: 1995, MY_C1_FLOOR: 1996, MY_C1_RUG: 1997, MY_C1_WALL: 1998, MY_C2_FLOOR: 1999, MY_C2_RUG: 2000, MY_C2_WALL: 2001, MY_C3_FLOOR: 2002, MY_C3_RUG: 2003, MY_C3_WALL: 2004, MY_C4_FLOOR: 2005, MY_C4_RUG: 2006, MY_C4_WALL: 2007, MY_C5_FLOOR: 2008, MY_C5_RUG: 2009, MY_C5_WALL: 2010,
   // 第4部 第3章 第3幕の A役の 物（第147回 A役。1201〜1240。render/tiles-c14cx.js）
   C14CX_CREAK: 1201, C14CX_STRAW: 1202, C14CX_STREAM: 1203, C14CX_BELL: 1204, C14CX_BELL_ON: 1205, C14CX_LEDGE: 1206, C14CX_ROCK: 1207,
   // 第5部 第1章 第1幕「大きな足跡」（第150回。絵の 係 1301〜1400 … render/tiles-c15a.js・物語の 係 1401〜1440 … render/tiles-c15ax.js。maps/c15a*.js）
@@ -1604,6 +1606,17 @@ def(T.C17C_HAND_E, 'c17c_hand_e', { solid: true, mapColor: '#d8a848' });
 def(T.C17D_DECK, 'c17d_deck', { mapColor: '#d8b888' });
 def(T.C17D_RAIL, 'c17d_rail', { solid: true, mapColor: '#8ca080' });
 def(T.C17D_BED, 'c17d_bed', { solid: true, mapColor: '#f4ead0' });
+// 謎解きの扉
+def(T.MY_E1_FLOOR, 'my_e1_floor', { mapColor: '#74492f' }); def(T.MY_E1_RUG, 'my_e1_rug', { mapColor: '#a03040' }); def(T.MY_E1_WALL, 'my_e1_wall', { solid: true, mapColor: '#3c2a20' }); // 古い洋館
+def(T.MY_E2_FLOOR, 'my_e2_floor', { mapColor: '#42606a' }); def(T.MY_E2_RUG, 'my_e2_rug', { mapColor: '#1a4450' }); def(T.MY_E2_WALL, 'my_e2_wall', { solid: true, mapColor: '#22363e' }); // 海の底の研究所
+def(T.MY_E3_FLOOR, 'my_e3_floor', { mapColor: '#8a7258' }); def(T.MY_E3_RUG, 'my_e3_rug', { mapColor: '#b8883a' }); def(T.MY_E3_WALL, 'my_e3_wall', { solid: true, mapColor: '#4c3a2a' }); // 止まった時計塔
+def(T.MY_E4_FLOOR, 'my_e4_floor', { mapColor: '#cba66c' }); def(T.MY_E4_RUG, 'my_e4_rug', { mapColor: '#2c5cac' }); def(T.MY_E4_WALL, 'my_e4_wall', { solid: true, mapColor: '#9c7440' }); // 王の墓
+def(T.MY_E5_FLOOR, 'my_e5_floor', { mapColor: '#5e6a84' }); def(T.MY_E5_RUG, 'my_e5_rug', { mapColor: '#a4bce0' }); def(T.MY_E5_WALL, 'my_e5_wall', { solid: true, mapColor: '#2e3648' }); // 空の牢獄
+def(T.MY_C1_FLOOR, 'my_c1_floor', { mapColor: '#b07c4c' }); def(T.MY_C1_RUG, 'my_c1_rug', { mapColor: '#a83a34' }); def(T.MY_C1_WALL, 'my_c1_wall', { solid: true, mapColor: '#dfeaf8' }); // 雪の山荘
+def(T.MY_C2_FLOOR, 'my_c2_floor', { mapColor: '#b8885a' }); def(T.MY_C2_RUG, 'my_c2_rug', { mapColor: '#24386a' }); def(T.MY_C2_WALL, 'my_c2_wall', { solid: true, mapColor: '#ccc8bc' }); // 客船
+def(T.MY_C3_FLOOR, 'my_c3_floor', { mapColor: '#5e4038' }); def(T.MY_C3_RUG, 'my_c3_rug', { mapColor: '#b42c3c' }); def(T.MY_C3_WALL, 'my_c3_wall', { solid: true, mapColor: '#34181e' }); // 劇場
+def(T.MY_C4_FLOOR, 'my_c4_floor', { mapColor: '#8a8a84' }); def(T.MY_C4_RUG, 'my_c4_rug', { mapColor: '#448a88' }); def(T.MY_C4_WALL, 'my_c4_wall', { solid: true, mapColor: '#526068' }); // 灯台屋敷
+def(T.MY_C5_FLOOR, 'my_c5_floor', { mapColor: '#a8a0a4' }); def(T.MY_C5_RUG, 'my_c5_rug', { mapColor: '#58297a' }); def(T.MY_C5_WALL, 'my_c5_wall', { solid: true, mapColor: '#52475e' }); // 舞踏会の城
 def(T.C14C_W_BED, 'c14c_w_bed', { mapColor: '#a08668' }); // かれた 水路の 底
 def(T.C14C_W_BANK, 'c14c_w_bank', { mapColor: '#9aa0a8' }); // 水路の わきの 石の 道
 def(T.C14C_W_WALL, 'c14c_w_wall', { solid: true, mapColor: '#5a6272' }); // 石の かべ

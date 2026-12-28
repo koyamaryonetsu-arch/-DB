@@ -78,7 +78,7 @@ export class ScriptPlayer {
         const msg = this.queue.shift();
         this.now = msg;
         // 見て いる 人の 場面は、とちゅうで 戦いが 始まったら のこりを 飛ばす（skipForBattle）
-        const skip = msg.spectator ? new Promise((r) => { this.skipNow = r; }) : null;
+        const skip = new Promise((r) => { this.skipNow = r; });
         let choice;
         const from = this.resume(msg), mark = msg.skip || msg.n === undefined ? null : { runId: msg.runId, n: msg.n, sig: scriptSig(msg.steps), who: this.game.me?.id, i: from };
         for (const step of from ? msg.steps.slice(from) : msg.steps) {
@@ -86,7 +86,7 @@ export class ScriptPlayer {
           this.restUntil = msg.skip ? 0 : performance.now() + (step[0] === 'wait' ? (Number(step[1]) || 0) + 400 : step[0] === 'move' ? 8000 : step[0] === 'names17' && step[1] !== 'off' ? 111000 : 0); // 終わりの 分かって いる 長い 間・役者が 歩いて いる 間（game.js の watchStuck: 止まって いない）
           try {
             if (msg.skip) this.fastStep(step, msg);
-            else r = await (skip ? Promise.race([this.step(step, msg), skip]) : this.step(step, msg));
+            else r = await Promise.race([this.step(step, msg), skip]);
           } catch (e) {
             // 1つの えんしゅつが こわれても とまらない（「だいほん中」の まま うごけなく ならない ように つぎへ）
             reportError(this.game, e, `script:${step?.[0]}`);
@@ -150,6 +150,16 @@ export class ScriptPlayer {
     document.querySelectorAll('#fx .roll, #fx .chapter, #fx .crest-fx').forEach((x) => x.remove());
     clearTimeShift(); closeTogether(); clearTitle17(); // 第159回
     document.getElementById('curtain')?.classList.remove('on', 'flash');
+    this.closeDialog();
+    this.skipNow?.();
+  }
+
+  // その 台本を ここで 終わりに（返事は 送らない。みんなが 先へ 進んだ 時）
+  cutShort(runId) {
+    for (const m of [this.now, ...this.queue]) if (m?.runId === runId) m.skip = m.spectator = true;
+    if (this.now?.runId !== runId) return;
+    this.popClose?.();
+    this.sayClose?.();
     this.closeDialog();
     this.skipNow?.();
   }

@@ -22,7 +22,8 @@ import { nushiScale, dexSpecies } from '../data/monsters-nushi.js';
 import { jqBattleMod, jqRoadMod, jqPartyLv } from '../data/jq-monsters.js';
 // 第38回 B: 職業レベルの 上限（超級職からは 職業の試練で 上がる）・試練の 修行（その 職業の 技を 使って 勝つ）
 import { jobLevelCap } from '../data/job-trials.js';
-import { befriendShare } from './recruit-share.js';
+import { befriendShare, shareBefriend } from './recruit-share.js';
+import { askLetGo } from './ask-free.js';
 import { GUESTS } from '../data/shops.js';
 import { guestForBattle, scaleGuestActor, guestAfterBattle } from '../guest-rule.js';
 import { partyOf, creditSupportOwner, growCompanion, rollBefriend, befriendChance, befriendLevel, noteSeen, noteTried, noteDrop, selfPosOf, PARTY_MAX } from './party.js';
@@ -88,8 +89,8 @@ export function battleSessions(world, s) {
     if (sid === s.id) continue;
     const m = world.sessions.get(sid);
     // 大鳥で 空を とんでいる 人・たたかいの けっかを 読んでいる 人は まきこまれない（travel.js）
-    if (!m || !m.inWorld || m.busy || m.away || m.flying || m.map !== s.map || readingResult(m)) continue;
-    if (Math.hypot(m.x - s.x, m.y - s.y) > JOIN_RADIUS) continue;
+    if (!m || !m.inWorld || m.away || m.flying || m.map !== s.map || readingResult(m)) continue;
+    if (Math.hypot(m.x - s.x, m.y - s.y) > JOIN_RADIUS || !askLetGo(world, m)) continue;
     out.push(m);
   }
   return out;
@@ -769,8 +770,8 @@ function finishBattle(world, ctx) {
       // 仲間が いっぱいで 入れなかった（だまって 消えると「仲間に ならない」と 思うので 知らせる）
       if (info.full && perSession[target.id]) perSession[target.id].lines.push(`${MONSTERS[info.full].name}が仲間になりたそうにしていたが、仲間がいっぱいだ…`, '（酒場でだれかと別れると、また仲間になる）');
     }
-    // 家族の パーティー: いっしょに 戦った 家族の 酒場にも（「はい」の とき。world/recruit-share.js）
-    if (befriend) befriend.share = befriendShare(sessions, befriend.s);
+    // 家族の パーティー: いっしょに 戦った 家族にも、ひとりずつ べつべつに きく（world/recruit-share.js）
+    if (befriend) befriend.share = shareBefriend(world, befriend.s, befriend.species, befriend.level, befriendShare(sessions, befriend.s));
     if (befriend) missionFriend(world, sessions);
   } else if (outcome === 'lose') {
     // ほんとうの 全滅: それぞれ 自分の 持っている お金が 半分に（預かり所の お金は へらない）

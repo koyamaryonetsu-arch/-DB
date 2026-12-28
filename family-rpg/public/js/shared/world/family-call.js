@@ -4,6 +4,7 @@
 //   ・待たない 人: ほかの 世界へ 飛んで いる（手伝いの 人が 町へ もどった 時に、リーダーを 止めない）・画面が 古くて この 章に 入れない・通信が 切れて いる・画面を 閉じて いる（寝て いる）・2つの 山で となりの 山を 進めて いる
 //   ・聞いて いる 間は、まだ 場面は 始まって いない（steps.asking。world/scripts.js）。答えた あとに、しるしと、だれが いるかを 見直して 始める
 //   ・呼ばれた 人は「行く／後で行く」を 自分で えらぶ。戦い・場面・空の 上など 手が はなせない 人には 知らせ だけ
+import { askLetGo } from './ask-free.js';
 import { partyOf } from './party.js';
 import { MAPS } from '../maps/index.js';
 import { screenOld } from '../screen-maps.js';
@@ -18,12 +19,12 @@ export const farFamily = (world, owner, s, skip = null, away = false) => { // aw
   return [...new Set(p.members)].map((id) => world.sessions.get(id)).filter((m) => m && m !== s && m.inWorld && !m.away && !m.napping && !m.hidden && !screenOld(m, s.map) && m.map !== s.map && (away || m === owner || MAPS[m.map]?.c15) && !skip?.(m));
 };
 const cantLeave = (m) => { const at = MAPS[m.map]; return !at || at.noEscape || at.past || noRuraText(at, m.char.flags); };
-const busyOf = (m, owner, all) => m.busy || m.flying || m.battleId || (!MAPS[m.map]?.c15 && ((m !== owner && !all) || cantLeave(m)));
+const busyOf = (w, m, owner, all) => m.flying || m.battleId || (!MAPS[m.map]?.c15 && ((m !== owner && !all) || cantLeave(m))) || !askLetGo(w, m);
 export function inviteFamily(run, { place, to, skip, only = null, all = false, no = () => {} }) {
   const { world: w, init: s } = run, name = s.char.name, map = s.map;
   for (const m of farFamily(w, run.owner, s, skip, true)) {
     if (only && m !== only) continue;
-    if (busyOf(m, run.owner, all)) { w.send(m, { t: 'toast', text: `${name}が、${place}で待っている。\n手があいたら、行ってみよう` }); continue; }
+    if (busyOf(w, m, run.owner, all)) { w.send(m, { t: 'toast', text: `${name}が、${place}で待っている。\n手があいたら、行ってみよう` }); continue; }
     const go = ['call', async (r) => { const q = to || (s.map === map && w.sessions.has(s.id) ? [Math.floor(s.x), Math.floor(s.y), s.dir || 'up'] : null); if (q) await r.runSteps([['fade', 'out'], ['teleport', map, ...q], ['fade', 'in']]); }];
     new run.constructor(w, m, [m], [['choice', `${name}が、${place}で呼んでいる。`, ['行く', '後で行く'], [[go], [['call', () => no(m)]]]]], { owner: run.owner }).start();
   }
