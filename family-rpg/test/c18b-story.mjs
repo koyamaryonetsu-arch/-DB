@@ -56,11 +56,18 @@ const clean = (b, where, from = 0) => {
   for (const st of steps(b, from)) { const [k, a, v] = st; if (k === 'actor') s.act.add(a); else if (k === 'remove') s.act.delete(a); else if (k === 'hideNpc') v === false ? s.hide.delete(a) : s.hide.add(a); else if (k === 'fade') s.fade = a === 'out'; else if (k === 'hideMe') s.me = a; else if (k === 'pic18') s.pic = a || null; else if (k === 'night') s.night = a ?? null; else if (k === 'bgm') s.bgm = a; }
   assert.deepEqual([[...s.act], [...s.hide], s.fade, !!s.me, s.pic, s.night], [[], [], false, false, null, null], where); assert.ok(!s.bgm || s.bgm === 'resume', `${where} 曲 ${s.bgm}`);
 };
+// スピカ・ノクトは いつも 1人ずつ: 役者が 立って いる 間は、ついて 来る 人を かくす（guestHide）・話す 時は どちらかが いる・終わったら もどる
+export const cast = (b, where, from = 0) => {
+  const on = new Set(), NAME = { sp: 'スピカ', no: 'ノクト' }; let hid = false, dark = false; const bad = new Set();
+  for (const st of steps(b, from)) { const [k, a] = st; if (k === 'actor') on.add(a); else if (k === 'remove') on.delete(a); else if (k === 'guestHide') hid = !!a; else if (k === 'fade') dark = a === 'out';
+    if (k === 'say' || k === 'wait') for (const [id, name] of Object.entries(NAME)) { if (!hid && !dark && on.has(id)) bad.add(`${name} が 2人`); if (k === 'say' && a === name && hid && !dark && !on.has(id)) bad.add(`${name} が いない: ${st[2]}`); } }
+  if (hid) bad.add('ついて 来る 人が 消えた まま'); assert.deepEqual([...bad], [], where);
+};
 export const whole = async (l, o = {}) => {
   const c = l[0].s.char, w = l[0].world, t0 = w.now(), fought = []; for (const b of l) answers(b, YES);
   for (const [f, go] of NEXT) {
-    if (c.flags[f]) continue; await go(l, { fought, ...o }); if (o.lose && !c.flags[f]) return { c, fought, stop: f }; assert.ok(c.flags[f], `${f} まで 行けない（${l[0].s.map}）`); obj(c); assert.ok(!w.runs.size, f);
-    for (const b of l) { assert.ok(!b.s.busy, `${f} ${b.name} 動けない`); assert.ok(stands(b), `${f} ${b.name} かべの 中 ${b.s.map} ${at(b)}`); if (!o.loose) clean(b, `${f} ${b.name}`); }
+    if (c.flags[f]) continue; const n = new Map(l.map((b) => [b, b.msgs.length])); await go(l, { fought, ...o }); if (o.lose && !c.flags[f]) return { c, fought, stop: f }; assert.ok(c.flags[f], `${f} まで 行けない（${l[0].s.map}）`); obj(c); assert.ok(!w.runs.size, f);
+    for (const b of l) { assert.ok(!b.s.busy, `${f} ${b.name} 動けない`); assert.ok(stands(b), `${f} ${b.name} かべの 中 ${b.s.map} ${at(b)}`); if (!o.loose) { clean(b, `${f} ${b.name}`); cast(b, `${f} ${b.name}`, n.get(b)); } }
   }
   return { c, fought, sec: Math.round((w.now() - t0) / 1000) };
 };
@@ -137,7 +144,7 @@ async function main(mode) {
       const b = await person(w, `ソラ${i++}`, UPTO(f)); answers(b, [['預かる', 1], ['座る', 0], ['上る', 1], ['下りる', 1], ['入る', 1], ['ついて行く', 2]]); const has = w.hasFlagFn(b.s);
       for (const id of [...Object.values(W), ...Object.values(M), 'sea', HILL17D.map]) for (const q of [...MAPS[id].npcs, ...(MAPS[id].actions || [])]) {
         if (!/^c18[ab]_x_|^c18a_(orca_h|buddy_h|robo|bento|kasa|hata|haha)/.test(q.script || '') || !condOk(q.show, has)) continue; const map = MAPS[id], same = [...(map.npcs || []), ...(map.actions || [])].filter((e) => e.script === q.script); assert.ok(same.some((e) => [[0, 1], [0, -1], [1, 0], [-1, 0], [0, 2], [0, 0]].some(([p, r]) => !isBlocked(map, Math.floor(e.x) + p, Math.floor(e.y) + r, has))), `${id} ${q.script} ${q.x},${q.y} の となりに 立てない`);
-        if (/peddler/.test(q.script)) continue; const n = await go(w, b, q.script); if (/^c18b/.test(q.script)) assert.ok(steps(b, n).length, `${f} ${q.script} 何も 言わない`); clean(b, `${f} ${q.script}`, n); t++;
+        if (/peddler/.test(q.script)) continue; const n = await go(w, b, q.script); if (/^c18b/.test(q.script)) assert.ok(steps(b, n).length, `${f} ${q.script} 何も 言わない`); clean(b, `${f} ${q.script}`, n); cast(b, `${f} ${q.script}`, n); t++;
       }
       // 宝箱
       if (f === B.act2) for (const id of Object.values(W)) for (const q of MAPS[id].chests) assert.ok(C18B_CHESTS[q.id] && [[0, 1], [0, -1], [1, 0], [-1, 0]].some(([p, r]) => !isBlocked(MAPS[id], q.x + p, q.y + r, has)), `${id} ${q.id}`);

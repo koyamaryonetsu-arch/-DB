@@ -15,7 +15,7 @@ const setLoad = (pair, load, quiet = false) => ['call', (run) => { run.world.pla
 // ───── 1-2 つり合い（ハルカが やって 見せる）─────
 const [CX, CY] = c(ROPE_POS18B[0].scale);
 const basketScene = () => [
-  fadeOut, ['guestHide', false], ['teleport', W.r1, CX, CY + 2, 'up'], hk('', CX + 2.6, CY + 1, 'left'), sp(CX - 1.6, CY + 1.8, 'up'), no(CX + 1.3, CY + 2.8, 'up'), act('ba', 'c18x_barrel', CX + 1.5, CY + 1), ['look', CX, CY + 0.6], fadeIn, hush(1100),
+  fadeOut, ['guestHide', true], ['teleport', W.r1, CX, CY + 2, 'up'], hk('', CX + 2.6, CY + 1, 'left'), sp(CX - 1.6, CY + 1.8, 'up'), no(CX + 1.3, CY + 2.8, 'up'), act('ba', 'c18x_barrel', CX + 1.5, CY + 1), ['look', CX, CY + 0.6], fadeIn, hush(1100),
   mv('hk', CX + 2.2, CY + 1, 5), sfx('hit'), mv('ba', CX + 0.3, CY + 0.3, 7, { keepDir: true }), ...gone('ba'), ['sync'], setLoad(1, 1, true), sfx('c18a_haul'), ['shake'], hush(2300), sfx('c18a_creak'), hush(700),
   ...S(HN, 'はい、二階。'), ...S(NO, '重すぎたら。'), ...S(HN, '三階。'), ...S(NO, '軽すぎたら。'), ...S(HN, 'そこにいる。'), ...mark(K.basket), ...gone('hk', 'sp', 'no'), ['look'], obj(),
 ];
@@ -28,7 +28,7 @@ const basket = (pair) => (x) => {
 
 // ───── 1-3 落ちて 来る 荷 ─────
 const dropScene = () => [
-  fadeOut, ['guestHide', false], ['teleport', W.r1, CX, CY + 2, 'right'], hk('', CX + 1.2, CY + 1.4, 'right'), sp(CX - 1.4, CY + 1.4, 'right'), no(CX - 0.6, CY + 2.8, 'right'), ['look', CX + 1.4, CY + 1], fadeIn, act('ba', 'c18x_barrel', CX + 2.6, CY + 2, 'down', { lift: 9 }),
+  fadeOut, ['guestHide', true], ['teleport', W.r1, CX, CY + 2, 'right'], hk('', CX + 1.2, CY + 1.4, 'right'), sp(CX - 1.4, CY + 1.4, 'right'), no(CX - 0.6, CY + 2.8, 'right'), ['look', CX + 1.4, CY + 1], fadeIn, act('ba', 'c18x_barrel', CX + 2.6, CY + 2, 'down', { lift: 9 }),
   sfx('c18a_creak'), hush(800), mv('ba', CX + 2.8, CY + 2, 0.6, { keepDir: true, lift: 8.6 }), sfx('c18a_creak'), mv('ba', CX + 2.5, CY + 2, 0.6, { keepDir: true, lift: 8.2 }), sfx('c18a_creak'), hk('_odoroku', CX + 1.2, CY + 1.4, 'down'), ...S(HN, '止まって！'),
   mv('ba', CX + 2.6, CY + 2, 26, { keepDir: true, lift: 0 }), sfx('trap_load18'), ['shake'], hush(500), ...gone('ba'), ...N('板が割れて、霧の中へ、\n落ちて行く。'), hush(2600), hk('', CX + 1.2, CY + 1.4, 'right'), ...S(NO, '……底は。'), ...S(HN, '聞いた事、ない。'), ...mark(K.drop), ...gone('hk', 'sp', 'no'), ['look'],
 ];
