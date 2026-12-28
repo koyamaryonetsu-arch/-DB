@@ -26,6 +26,8 @@ test('「話」の 札にも 自分の 絵が あり、調べて 中身が 分�
   for (const [k, c] of Object.entries(S.cards)) if (c.by) assert.ok(clueSteps(c.art || k) > 0, k); // 無いと、赤い 帽子の 絵に なって しまう
   for (const [k, l] of Object.entries(CARD2)) { assert.ok(S.cards[k], k); assert.equal(l.length, 2, k); }
   assert.ok(PIC_IDS.includes('shadow'));
+  for (const p of ['hallam', 'alone', 'fin']) assert.ok(PIC_IDS.includes(p), p); // 朝の 広間・犯人が 分かった 時・おわり
+  assert.equal(clueSteps('match'), 1); // 形合わせの 当たり
 });
 test('体の 触る 所は 重ならない', () => {
   const P = ['hat', 'pose', 'hand'].map((p) => partSpot(p, 340, 255)); for (let i = 0; i < 3; i++) for (let j = i + 1; j < 3; j++) assert.ok(Math.hypot(P[i][0] - P[j][0], P[i][1] - P[j][1]) >= 44);

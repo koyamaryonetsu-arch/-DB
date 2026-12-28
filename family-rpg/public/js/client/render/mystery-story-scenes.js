@@ -3,6 +3,7 @@ import { M, LINE, TAU, alpha, mixC, rnd, K3, lin, mix, sm, cl, cos, sin, max, mi
 import { gus, gusBody, gusHead, SKG, KNIT } from './mystery-story-gus.js';
 import { logs, planks, win, rope, candle, flame, bowl, spoon, bread, chairBack, wingChair, wing, WOODW, LEATH } from './mystery-story-set.js';
 import { PICS2 } from './mystery-story-scenes2.js';
+import { PICS3 } from './mystery-story-scenes3.js';
 import { mysSpec } from './mystery-props.js';
 const prop = (g, n, x, y, k, st = '', a = 0) => { const s = mysSpec(n); if (s) g.at(x, y, 0, k, () => s[3](g, st, a)); };
 // 夕食の 席の 場所（x は f.sp で 広がる）。グスタフの 右（画面の 左）に ヴィクトル。左（画面の 右）は 空いた いす・ロザリー・エルザ・ヨナス
@@ -25,7 +26,7 @@ function dinner(f, o = {}) {
       ({ S, gl } = hallBack(g, f, {}));
       const at = (x, y, s, fn) => g.at(x, y, 0, s, fn);
       // ヨナス（うしろに 立つ。上着から 赤い 毛糸が 1本）
-      at(S.jon, by - 21, 0.35, () => { bust(g, 'c1_2', o.jon || 'norm', { turn: -4, dry: 1 }); g.L([[14, 58], [16, 64], [13, 70], [17, 77]], LINE, 1.7, { s: 1 }); g.L([[14, 58], [16, 64], [13, 70], [17, 77]], '#e8402c', 1.1, { s: 1 }); });
+      at(S.jon, by - 21, 0.35, () => { bust(g, 'c1_2', o.jon || 'norm', { turn: -4, dry: 1 }); if (o.mute) { for (const [q, k] of [[LINE, 1.7], ['#e8402c', 1.1]]) g.L([[14, 58], [16, 64], [13, 70], [17, 77]], q, k, { s: 1 }); return; } const Y0 = [[23, 34], [26, 40], [21.4, 45], [27, 50], [23, 56], [27, 62], [24, 68]]; g.L(Y0, LINE, 3.6, { s: 1 }); g.L(Y0, '#ff4830', 2.2, { s: 1 }); g.E(23, 33.6, 2, 1.7, LINE, { lw: 0 }); g.E(23, 33.6, 1.3, 1.1, '#ff4830', { lw: 0 }); }); // むねの 毛糸（座席の 1まい）
       // グスタフの 大きな いすと、左の 空いた いす
       chairBack(g, S.gus, Y, 30, 36, { crest: 1 });
       // ロザリー（グスタフの 左に 立って、皿を 置く）
@@ -57,7 +58,7 @@ function dinner(f, o = {}) {
     } };
 }
 export const dinnerDef = dinner;
-export const PICS = { dinner: (f, o) => dinner(f, o), ...PICS2 };
+export const PICS = { dinner: (f, o) => dinner(f, o), ...PICS2, ...PICS3 };
 export const PIC_IDS = Object.keys(PICS);
 export function drawPic(ctx, id, w, h, ms = 0, o = {}) { const n = PICS[id] ? id : 'dinner', pad = o.pad ?? (h > 260 ? min(150, h * (h > w ? 0.27 : 0.385)) : 0); stage(ctx, `p:${n}${o.tags ? 't' : ''}`, w, h, (f) => PICS[n](f, o), ms, pad); }
 void TAU; void mixC; void rnd; void mix; void sm; void cl; void cos; void abs; void floor; void part; void putPart; void tint; void whole; void hand; void hexLamp; void redHat; void swallow; void penned; void HAT; void gusBody; void gusHead; void planks; void wingChair; void wing; void LEATH;
