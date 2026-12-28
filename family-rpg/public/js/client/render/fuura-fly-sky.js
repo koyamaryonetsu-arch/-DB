@@ -76,17 +76,21 @@ export function drawSky(c, C, P, t) {
   const bk = dye(T.bank, mixC(P.cloud, P.low, 0.3), P.lit); for (const [k, a, sp] of [[0.1, 0.55, 0.0008], [0.165, 0.95, 0.0015]]) { const H = Math.max(h, 520) * k, W = H * 5.2, o = (t * sp + C.x * 40 * k + W * k * 4) % W, n = Math.ceil(w / W) + 1; c.globalAlpha = a; for (let i = -1; i < n; i++) c.drawImage(bk, i * W - o, hy - H * 0.9, W, H); } c.globalAlpha = 1;
 }
 const altOf = (C, S) => S.sea + C.y * 1.6;
+const SEA_R = 1; let SB = null, sb = null; // 海の 紙と こまかさ
 export function drawSea(c, C, P, D, S, t) {
   const { w, h, hx, hy, f } = C, T = TEX, alt = altOf(C, S), gx = hx + P.gx * w * 0.62; if (hy > h + 40) return;
   c.fillStyle = lin(c, 0, hy, 0, h + 30, [0, mixC(P.sea2, P.low, 0.45)], [0.1, P.sea2], [0.42, mixC(P.sea2, P.sea, 0.7)], [1, P.sea]); c.fillRect(-90, hy, w + 180, h - hy + 90);
   // 波: 横に 細い 帯で、遠くほど つめて 貼る
-  const dark = dye(T.sea, mixC(P.sea, '#000008', 0.35), P.sea2), lit = dye(T.glint, mixC(P.sea2, P.lit, 0.55), mixC(P.lit, P.glow, 0.4)), run = D * 0.9 + t * 0.002, sc = 1.02; let y = hy + 1.5;
-  while (y < h + 40) {
-    const dy = y - hy, step = Math.max(1.4, dy * 0.055), z = (f * alt) / dy, z2 = (f * alt) / (dy + step), v = (((z2 + run) * sc * 2.2) % 512 + 512) % 512, sh = Math.min(512 - v, Math.max(1, (z - z2) * sc * 2.2)), px = f / z, W = (512 / (sc * 2)) * px, far = cl(dy / 26), o = ((C.x * 1.1 + t * 0.0012) * px) % W, n = Math.ceil(w / W / 2) + 1;
-    const nr = cl((dy - h * 0.1) / (h * 0.16)); if (nr > 0) { const s2 = 3.1, v2 = (((z2 + run) * sc * 2.2 * s2) % 512 + 512) % 512, sh2 = Math.min(512 - v2, Math.max(1, (z - z2) * sc * 2.2 * s2)), W2 = W / s2, o2 = ((C.x * 1.1 + t * 0.003) * px) % W2, n2 = Math.ceil(w / W2 / 2) + 1; for (let i = -n2; i <= n2; i++) { const X = hx + i * W2 - o2; if (X > w + 90 || X + W2 < -90) continue; c.globalAlpha = 0.5 * nr; c.drawImage(dark, 0, v2, 512, sh2, X, y, W2 + 0.6, step + 0.7); c.globalAlpha = 0.36 * nr; c.drawImage(lit, 0, v2, 512, sh2, X, y, W2 + 0.6, step + 0.7); } }
-    if (W > 34) for (let i = -n; i <= n; i++) { const X = hx + i * W - o; if (X > w + 90 || X + W < -90) continue; c.globalAlpha = 0.6 * far * (1 - nr * 0.45); c.drawImage(dark, 0, v, 512, sh, X, y, W + 0.6, step + 0.7); c.globalAlpha = 0.55 * far * (1 - nr * 0.78); c.drawImage(lit, 0, v, 512, sh, X, y, W + 0.6, step + 0.7); }
-    y += step;
+  const dark = dye(T.sea, mixC(P.sea, '#000008', 0.35), P.sea2), lit = dye(T.glint, mixC(P.sea2, P.lit, 0.55), mixC(P.lit, P.glow, 0.4)), run = D * 0.9 + t * 0.002, sc = 1.02;
+  // 別の 紙に 画素の ますに そろえて 描いてから 1まいで 貼る（帯の つぎ目が 出ない）。くり返しは 模様（pattern）に まかせる
+  const q = SEA_R, BW = Math.ceil((w + 180) * q), BH = Math.ceil((h + 50 - hy) * q); if (!SB || SB.width !== BW || SB.height < BH || SB.height > BH + 200) { SB = mk(BW, BH + 60); sb = SB.getContext('2d'); } const X = sb; X.setTransform(1, 0, 0, 1, 0, 0); X.clearRect(0, 0, BW, SB.height);
+  const pd = X.createPattern(dark, 'repeat'), pl = X.createPattern(lit, 'repeat'), lay = (pt, al, W, o, v, sh, Y, n) => { if (al < 0.01) return; const a = (W * q) / 512, d = n / sh, e = (hx + 90 - (o % W)) * q; X.setTransform(a, 0, 0, d, e, Y - v * d); X.globalAlpha = al; X.fillStyle = pt; X.fillRect(-e / a, v, BW / a, sh); };
+  for (let Y = 1; Y < BH;) {
+    const n = Math.max(1, Math.round(Y * 0.022)), dy = Y / q, z = (f * alt) / dy, z2 = (f * alt) / (dy + n / q), k = sc * 2.2, v = (((z2 + run) * k) % 512 + 512) % 512, sh = Math.max(0.5, (z - z2) * k), px = f / z, W = (512 / (sc * 2)) * px, far = cl(dy / 26) * cl((W - 26) / 40), nr = cl((dy - h * 0.1) / (h * 0.16)), s2 = 3.1;
+    if (nr > 0) { const v2 = (((z2 + run) * k * s2) % 512 + 512) % 512, o2 = (C.x * 1.1 + t * 0.003) * px; lay(pd, 0.5 * nr, W / s2, o2, v2, sh * s2, Y, n); lay(pl, 0.36 * nr, W / s2, o2, v2, sh * s2, Y, n); }
+    if (far > 0) { const o = (C.x * 1.1 + t * 0.0012) * px; lay(pd, 0.6 * far * (1 - nr * 0.45), W, o, v, sh, Y, n); lay(pl, 0.55 * far * (1 - nr * 0.78), W, o, v, sh, Y, n); } Y += n;
   }
+  X.setTransform(1, 0, 0, 1, 0, 0); X.globalAlpha = 1; c.drawImage(SB, 0, 0, BW, BH, -90, hy, w + 180, BH / q);
   c.globalAlpha = 1;
   if (P.ga > 0.05) { // 明かりの うつり（たてに のびる 光の 道）と きらめき
     const R = Math.max(w * 0.34, 150); c.globalCompositeOperation = 'lighter'; c.save(); c.translate(gx, hy); c.scale(1, ((h - hy) / R) * 0.95); c.fillStyle = rad(c, 0, 0, R, [0, hexA(P.glow, 0.5 * P.ga)], [0.3, hexA(P.glow, 0.2 * P.ga)], [1, hexA(P.glow, 0)]); c.fillRect(-R, 0, R * 2, R); c.restore();
@@ -113,7 +117,7 @@ export function drawWall(c, C, P, D, S, t) {
   x.globalCompositeOperation = 'destination-in'; const e0 = cl((xl + (xr - xl) * 0.1 - v0) / wd), e1 = cl((xr - (xr - xl) * 0.1 - v0) / wd), L0 = xl >= v0 - 1 ? 0 : 1, R0 = xr <= v1 + 1 ? 0 : 1; x.fillStyle = lin(x, 0, 0, GW, 0, [0, `rgba(0,0,0,${L0})`], [Math.max(0.001, e0 * 0.45), `rgba(0,0,0,${L0 || 0.72})`], [Math.max(0.002, e0), '#000'], [Math.min(0.998, e1), '#000'], [Math.min(0.999, e1 + (1 - e1) * 0.55), `rgba(0,0,0,${R0 || 0.72})`], [1, `rgba(0,0,0,${R0})`]); x.fillRect(0, 0, GW, GH);
   if (tall < hy + 60) { x.fillStyle = lin(x, 0, 0, 0, GH * 0.4, 'rgba(0,0,0,0)', '#000'); x.fillRect(0, 0, GW, GH); }
   // 4. 横に 切って、風に はためく ように ずらしながら 貼る（根もとと 上は 広がる）
-  const H = Math.min(tall, hy + 60), n = 420, FW = wd * 1.7, sx = 640 / FW; rx.clearRect(0, 0, 640, 420); for (let i = 0; i < n; i++) { const u = i / n, up = 1 - u, flare = 1 + 0.34 * up ** 2.2 + 0.2 * u ** 9, sw = (Math.sin(up * 5.2 + t / 1700) * 0.05 + Math.sin(up * 11 - t / 1100) * 0.022 + Math.sin(up * 23 + t / 700) * 0.007) * Math.min(wd, w) * (0.35 + 0.65 * Math.sin(Math.PI * cl(up * 0.9 + 0.08))); const mid = (v0 + v1) / 2, ww = wd * flare; rx.drawImage(WC, 0, (GH * i) / n, GW, GH / n, 320 + (mid * (flare - 1) + sw - ww / 2) * sx, i, ww * sx, 1); }
+  const H = Math.min(tall, hy + 60), n = 420, FW = wd * 1.7, sx = 640 / FW, wv = cl(H / (Math.min(wd, w) * 1.25), 0.32, 1); rx.clearRect(0, 0, 640, 420); for (let i = 0; i < n; i++) { const u = i / n, up = 1 - u, flare = 1 + 0.34 * up ** 2.2 + 0.2 * u ** 9, sw = (Math.sin(up * 5.2 * wv + t / 1700) * 0.05 + Math.sin(up * 11 * wv - t / 1100) * 0.022 + Math.sin(up * 23 * wv + t / 700) * 0.007) * Math.min(wd, w) * wv * (0.35 + 0.65 * Math.sin(Math.PI * cl(up * 0.9 + 0.08))); const mid = (v0 + v1) / 2, ww = wd * flare; rx.drawImage(WC, 0, (GH * i) / n, GW, GH / n, 320 + (mid * (flare - 1) + sw - ww / 2) * sx, i, ww * sx, 1); }
   c.drawImage(WR, hx + (v0 + v1) / 2 - FW / 2, base - H, FW, H);
   // 根もとの しぶき・ちぎれて 飛ぶ 布
   const pf = T.puff, mist = dye(pf[0], mixC(P.fog, P.sea2, 0.3), mixC(P.lit, P.fog, 0.35)), rag = dye(pf[1], P.wall, P.wall2), LX = hx + xl, RX = hx + xr, full = xr - xl;

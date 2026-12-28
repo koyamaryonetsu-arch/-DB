@@ -32,8 +32,8 @@ export class FuuraFly {
     for (const [k, f] of this.on || []) removeEventListener(k, f); this.game.input.hot = this.oldHot || null; this.game.input.hotDirs = null; this.men.close(); this.hud.close(); this.el.remove(); this.el = this.st = null; document.body.classList.remove('ffly-on'); this.game.bgmTimer = 0; this.bgm = ''; this.game.field.resize?.();
   }
   fit() {
-    const w = this.el.clientWidth || innerWidth, h = this.el.clientHeight || innerHeight, port = h > w, r = Math.max(0.6, Math.min([2, 1.5, 1.1, 0.8][this.q], globalThis.devicePixelRatio || 1, Math.sqrt(2e6 / (w * h)))), U = port ? Math.min(w / 6.6, h / 9) : Math.min(w / 9, h / 6.8);
-    Object.assign(this, { W: w, H: h, r, port }); this.cv.width = Math.round(w * r); this.cv.height = Math.round(h * r); this.C = { w, h, near: 9, U, f: U * 9, hx: w / 2, hy: h * (port ? 0.42 : 0.4), x: 0, y: 1 };
+    const w = this.el.clientWidth || innerWidth, h = this.el.clientHeight || innerHeight, port = h > w, r = Math.max(0.6, Math.min([2, 1.5, 1.1, 0.8][this.q], globalThis.devicePixelRatio || 1, Math.sqrt(2e6 / (w * h)))), U = port ? Math.min(w / 8.2, h / 11) : Math.min(w / 9, h / 6.8);
+    Object.assign(this, { W: w, H: h, r, port }); this.cv.width = Math.round(w * r); this.cv.height = Math.round(h * r); this.C = { w, h, near: 9, U, f: U * 9, hx: w / 2, hy: h * (port ? 0.38 : 0.36), x: 0, y: 1 };
   }
   // 古い 機械: コマが おそい 時だけ、絵を 少し 粗く
   pace(now) { const P = this.pc ||= { n: 0, from: 0, prev: now }, gap = now - P.prev; P.prev = now; if (this.st.ph !== 'fly' || gap > 250) { P.n = 0; return; } if (!P.n++) { P.from = now; return; } if (now - P.from < 2500) return; const ms = (now - P.from) / (P.n - 1); P.n = 0; if (ms > 21 && this.q < 3) { this.q++; this.fit(); } }

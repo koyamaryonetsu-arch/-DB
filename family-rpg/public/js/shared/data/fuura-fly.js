@@ -7,7 +7,7 @@
 //     aimed  [d, 物, 数] … 今 いる 所へ まっすぐ 飛んで 来る（守りの 出番）,
 //     winds  [始まりの d, [[その 先, x, y]…], 太さ] … 風の 筋,
 //     gusts  [始まり, 終わり, 横, たて] … 横から おす 風,
-//     events [d, 名前, 中み] … 'flash' いなずま・'ghost' だれかの 影・'hush' 音が 消える,
+//     events [d, 名前, 中み] … 'flash' いなずま・'ghost' だれかの 影・'cry' フウラが 鳴く・'hush' 音が 消える,
 //     lines [d, 字] … 1行・3秒。飛んで いる 間の 字は docs/part6/serifu-c18a.txt の「場面6」に ある 分だけ }
 
 export const V0 = 22, FAR = 135; // ふつうの 速さ・見える 遠さ
@@ -77,7 +77,7 @@ export const FLIGHTS = {
         len: 700, calm: 260, hum: 0.8, wall: null, swirl: 1,
         sky: [[0, { ...IN, low: '#59606c', fog: '#4a515e', dim: 0.3 }], [330, { ...IN, low: '#8d96a0', mid: '#4a515e', fog: '#727a86', dim: 0.2 }], [440, OUT], [700, OUT]],
         winds: [[60, [[0, 0, 0], [80, -2.6, 1.2], [160, 1.8, 1.4], [230, 0, 0]], 1.2]],
-        things: [], aimed: [], gusts: [], events: [[430, 'hush']], lines: [[330, 'フウラが、鳴いた。'], [404, '初めて聞く、声だった。']],
+        things: [], aimed: [], gusts: [], events: [[330, 'cry'], [430, 'hush']], lines: [[330, 'フウラが、鳴いた。'], [404, '初めて聞く、声だった。']],
       },
     ],
   },

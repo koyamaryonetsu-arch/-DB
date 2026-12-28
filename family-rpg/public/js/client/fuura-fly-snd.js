@@ -1,4 +1,4 @@
-// 「フウラと飛ぶ」の 音（曲は 表の bgm。まだ ない 時は 鳴らさない だけ）
+// 「フウラと飛ぶ」の 音（曲は 表の bgm）
 export const SND = {
   snd(id, v = 1) {
     const A = this.game.audio, T = (f, d, o = {}) => A.tone?.(f, d, { ...o, vol: (o.vol || 0.1) * v }), N = (d, o = {}) => A.noise?.(d, { ...o, vol: (o.vol || 0.2) * v });
@@ -8,7 +8,9 @@ export const SND = {
   },
   // 風の 音（かさねて 鳴らす。強さは 表の hum と 風の 筋）・はばたき・曲
   wind(now) {
-    const s = this.st, F = s.F, D = s.p.D, S = F.secs.find((q) => D < q.end) || F.secs.at(-1), hush = S.events.some(([d, k]) => k === 'hush' && D > d); if (s.ph === 'fly' && F.bgm !== this.bgm) { this.bgm = F.bgm; this.game.audio.play?.(F.bgm); }
+    const s = this.st, F = s.F, D = s.p.D, S = F.secs.find((q) => D < q.end) || F.secs.at(-1), hush = S.events.some(([d, k]) => k === 'hush' && D > d); if (s.ph === 'fly' && F.bgm !== this.bgm) { this.bgm = F.bgm; this.phase = -1; this.game.audio.play?.(F.bgm); }
+    // 曲の だん: 区切りごとに 0・1・2。フウラが 鳴く 少し 前から 3（曲が 引く）
+    const k = F.secs.indexOf(S), cry = S.events.find(([, q]) => q === 'cry')?.[0], ph = cry !== undefined && D > cry - 33 ? 3 : k; if (s.ph === 'fly' && this.phase !== ph) { this.phase = ph; this.game.audio.setPhase?.(ph); } if (cry !== undefined && D >= cry && D < cry + 20 && s.ph === 'fly' && s.cried !== s.no) { s.cried = s.no; this.game.audio.sfx?.('c18a_fuura'); }
     if (s.ph === 'fly' && !hush && now > (this.windAt || 0)) { this.windAt = now + 700; const h = S.hum * 0.8 + (s.wind ? 0.35 : 0) + (s.gust ? 0.4 : 0), f = 260 + 340 * Math.random(); this.game.audio.noise?.(1.5, { vol: 0.03 + 0.09 * h, type: 'bandpass', from: f, to: f * (0.7 + 0.8 * Math.random()), q: 0.8 }); }
     const beat = Math.floor((s.pose.ph - 1.2) / (Math.PI * 2)); if (beat !== s.beat) { s.beat = beat; if (s.ph === 'fly' && s.pose.power > 0.4) this.snd('flap'); }
   },
