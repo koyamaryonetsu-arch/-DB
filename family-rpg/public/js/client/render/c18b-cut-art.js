@@ -1,10 +1,11 @@
 // 第6部 第1章 第2幕の 大写し（画面 いっぱいの 絵）※ ネタバレ注意。約束は c18a-cut-art.js と おなじ: (W, H) → { base, tick(g, 秒) }。短い 辺が 100たんい・原点は まん中・大事な 物は まん中の 90たんい
-//   pier 呼ぶ 朝の 桟橋（海に 背を 向けて、町を 見て 立つ 人。4-4）・flag 父の 手の 中で 小さい 旗（4-4）・kite 青い 凧「ついた」を 書く（5-2。4秒で 書き おわる）・kited 書いて ある 凧だけ（6-1の 床）
-//   shelf 四十本の おなじ びんの たな。はしの 六本だけ 底に ぬれた 砂（10-1）・rei 灯を 持った セトの 礼（11-2。1.7秒で 深く 下げて、そのまま）
+//   b_pier 呼ぶ 朝の 桟橋（海に 背を 向けて、町を 見て 立つ 人。4-4）・b_flag 父の 手の 中で 小さい 旗（4-4）・b_kite 青い 凧「ついた」を 書く（5-2。4秒で 書き おわる）・b_kited 書いて ある 凧だけ（6-1の 床）
+//   b_forty 四十本の おなじ びんの たな。はしの 六本だけ 底に ぬれた 砂（10-1）・b_seto 灯を 持った セトの 礼（11-2。1.7秒で 深く 下げて、そのまま）・b_book 帳面（9-2。c18b-book-art.js。{ turn, at, k }）
 import { scene, fine, put, glow, vig, tone, weave, folds, joint, nail, so, mix, sm, cl, rnd, YOUNG, YNAIL } from './c18a-cut-art.js';
 import { drawC18b, FLAGC, NAVY, WOOD, ROPE } from './c18b-npc-art.js';
 import { backStitch } from './c18a-stitch.js';
 import { makeCanvas } from './pixel.js';
+import { book } from './c18b-book-art.js';
 
 const { sin, cos, min, max, abs, PI } = Math, TAU = PI * 2;
 const lin = (g, x0, y0, x1, y1, ...s) => { const q = g.createLinearGradient(x0, y0, x1, y1); s.forEach(([t, c]) => q.addColorStop(t, c)); return q; };
@@ -161,6 +162,6 @@ function reiCut(W, H) {
     };
   });
 }
-const CUTS = { pier, flag: flagCut, kite: (w, h) => kiteCut(w, h, 0), kited: (w, h) => kiteCut(w, h, 1), shelf, rei: reiCut };
+const CUTS = { b_pier: pier, b_flag: flagCut, b_kite: (w, h) => kiteCut(w, h, 0), b_kited: (w, h) => kiteCut(w, h, 1), b_forty: shelf, b_seto: reiCut, b_book: book };
 export const CUTS18B = Object.keys(CUTS);
 export const paintCut18b = (id, W, H) => CUTS[id]?.(W, H) || null;

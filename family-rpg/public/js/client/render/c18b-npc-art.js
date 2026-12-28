@@ -1,10 +1,10 @@
 // 第6部 第1章 第2幕の 人（歩く 絵・場面の 形・大きい 顔）※ ネタバレ注意。頭は c18b-heads.js・大きい 顔は c18b-face-art.js
 //   名前: c18b_ + 人（kuga クガ・seto セト・homori_a 若い 帆守り・homori_b 年上の 帆守り・chichi 父イサキ・nakama メバル・gyosho 行商ツギ・ko 旗を 持った 子・haha その 母）+ 形 + 気もち（_warau・_odoroku・_tojiru 目を 閉じる・_nayamu・_kuchi 口を 開ける）
 //   どの 人も: なし（立つ・歩く。4方向 × 2コマ）・_sit（こしかける。行商は なし）・_face（大きい 顔 40×40）
-//   kuga（耳に 筆）: _te 筆なし・_nameru 筆を なめる・_fuda 札に 書く・_tome 手を 止める・_shimau 札を ふところへ しまう・_suri 薬草を する（後ろ姿）・_chomen すわって 帳面を 開く・_yunomi すわって 湯のみ・_tana たなへ びんを 置く（後ろ姿）
+//   kuga（耳に 筆）: _te 筆なし・_nameru 筆を なめる・_fuda 札に 書く・_tome 手を 止める・_shimau 札を ふところへ しまう・_suri 薬草を する（後ろ姿）・_chomen すわって 帳面を 開く・_yunomi すわって 湯のみ・_tana たなへ びんを 置く（後ろ姿）・_hi 灯を 右手に（歩ける）・_kie その 灯を 消した 所（歩ける）
 //   seto・homori_a・homori_b: _hi 灯を 右手に（歩ける）・_hidari 灯を 左手に・_kakage 灯を かかげる・_rei 礼・_reihi 灯を 持った 礼（コマ 0 → 1 で 深く なる）
 //   chichi（つえなし・片足を かばう）: _uwagi 上着を かたに・_tsue つえ・_ne 寝台で ねる・_okiru 寝台で 体を 起こす・_hata 小さい 旗を 手の 中に・_tako 空へ 手を 放す。_sit は 上着を かけて 足を のばす
-//   nakama: _mado 窓の 外を 見あげる（後ろ姿）・_yuka 床に すわる ／ haha: _nomae 前かけなし・_uwagi 上着を 持つ・_fuku 手を ふく・_yuka
+//   nakama: _mado 窓の 外を 見あげる（後ろ姿）・_yuka 床に すわる ／ haha: _nomae 前かけなし・_uwagi 上着を 持つ・_fuku 手を ふく・_yuka・_hata 子の 旗を 持って 立つ（歩ける）
 //   ko（旗を 持つ）: _nashi 旗なし・_ryote 旗を 両手で・_furu ふる・_sage 旗を さげて うつむく・_watasu 旗を 突き出す・_tako・_yuka 旗を ひざに 置いて すわる
 //   1たんい = 半ドット。原点は 足もとの まん中。左むきが もと。こしが -20、かたが -33
 import { kit, renderNpc } from './c15-buddy-art.js';
@@ -21,9 +21,10 @@ export const NAVY = so(['#1c2438', '#28344e', '#374868', '#4b6084', '#6a82a4', '
 export const FLAGC = so(['#234a6c', '#32628a', '#477fa8', '#6a9ec2', '#9cc4da', '#d2e6ee'], '#16304a'); // 旗と 凧: 青い 帆の 残り布
 const GLAS = so(['#2c5a58', '#3e7672', '#5a9690', '#80b6ac', '#aed4c8', '#e4f6ee'], '#1a3436');
 const tag = (K, x, y, a = 0, s = 1) => { const T = K.sub(x, y, a, s); T.poly([[-1.4, 0.8], [0, 0], [1.4, 0.8], [1.5, 5], [-1.5, 5]], PAPR, { cast: true, ol: 'soft' }, 0); T.dot(0, 1.1, 0.36, 0.36, '#5a4634'); T.ink([[-0.8, 2.6], [0.9, 2.5]], 2, '#6a5a50', 0); T.ink([[-0.8, 3.8], [0.4, 3.8]], 2, '#6a5a50', 0); };
-function lantern(K, x, y, w = 0, k = 1) { // 取っ手が 原点
+const DIMG = so(['#262c38', '#343c4a', '#464f5e', '#5c6674', '#7a8690', '#a8b2b6'], '#141822'); // 消えた 灯の ガラス
+function lantern(K, x, y, w = 0, k = 1, off = 0) { // 取っ手が 原点
   const T = K.sub(x, y, w * 0.07, k); T.tube([[-2.6, 4.2], [-2.4, 0.6], [0, -0.6], [2.4, 0.6], [2.6, 4.2]], 0.5, IRON, { cast: false }); T.poly([[-1.6, 2.8], [1.6, 2.8], [3.6, 5], [-3.6, 5]], IRON, { cast: false }, 2);
-  T.poly([[-2.9, 5], [2.9, 5], [3.3, 9], [2.8, 12.4], [-2.8, 12.4], [-3.3, 9]], FLAME, { cast: false, sph: [0, 9, 4, 5] }, 2); T.lock([0, 11.6], [-1.2, 9.4], [0.3 + w * 0.3, 6.6], 1.3, so(['#fff0b0', '#fff6cc', '#fffbe4', '#ffffff', '#ffffff', '#ffffff'], '#e0b860')); for (const d of [-1, 0, 1]) T.tube([[d * 2.8, 5], [d * 3.3, 9], [d * 2.8, 12.4]], 0.34, IRON, { cast: false, ol: 'none' }); T.poly([[-3.4, 12.2], [3.4, 12.2], [3.8, 14.2], [-3.8, 14.2]], IRON, { cast: false }, 2); T.glow(0, 9, 11, 11, '#fff0b8', 0.3);
+  T.poly([[-2.9, 5], [2.9, 5], [3.3, 9], [2.8, 12.4], [-2.8, 12.4], [-3.3, 9]], off ? DIMG : FLAME, { cast: false, sph: [0, 9, 4, 5] }, 2); if (off) { T.tube([[0, 12], [0.2, 10.4], [0.8, 9.6]], 0.34, IRON, { cast: false, ol: 'none' }); T.ink([[-2, 6.2], [-2.2, 9.4]], 2, '#8c98a4', 0); } else T.lock([0, 11.6], [-1.2, 9.4], [0.3 + w * 0.3, 6.6], 1.3, so(['#fff0b0', '#fff6cc', '#fffbe4', '#ffffff', '#ffffff', '#ffffff'], '#e0b860')); for (const d of [-1, 0, 1]) T.tube([[d * 2.8, 5], [d * 3.3, 9], [d * 2.8, 12.4]], 0.34, IRON, { cast: false, ol: 'none' }); T.poly([[-3.4, 12.2], [3.4, 12.2], [3.8, 14.2], [-3.8, 14.2]], IRON, { cast: false }, 2); if (!off) T.glow(0, 9, 11, 11, '#fff0b8', 0.3);
 }
 // 旗: 手ぬいの 小さい 布。棒の にぎる 所が 原点。a … 棒の むき・f … はためき・droop … たれる・m = -1 左へ なびく
 function flag(K, x, y, a, f = 0, k = 1, droop = 0, m = 1) {
@@ -153,11 +154,11 @@ function stand(K, C, who, dir, f, S, o = {}) {
   }
   if (v === 's') {
     const ar = f ? [[[2.8 - z * 0.6, -26.4], [0.6 - z * 0.8, -20]], [[-4 - z * 0.6, -26.6], [-7 - z * 0.7, -21.2]]] : [[[-0.6 - z * 0.5, -26.4], [-3.4 - z * 0.7, -20.4]], [[3 - z * 0.5, -26.4], [2 - z * 0.7, -20]]], P = { v, S: s, hip: [0, -20 + y], arms: ar, legs: f ? [[[1.4 * k, -10.8], [5.6 * k, -0.9], 0.45 * k], [[-3.4 * k, -11], [-4.6 * k, 0]]] : LG.s };
-    if (o.hi) { const near = (o.hi === 'l') === !S.right, h = near ? [-7.6, -23 + y] : [-8.6, -23.6 + y]; P.arms[near ? 0 : 1] = [[near ? -3 : -4, -26.8], h, { grip: 1 }]; if (!near) P.arms[0] = [[0.4, -26.4], [-0.6, -20 + y]]; P[near ? 'mid' : 'fa'] = (Q) => lantern(Q, h[0] - 1, h[1] + 1, w); } if (o.flag) { P.arms[0] = [[-1.6, -26.6], [-6.4, -25 + y], { grip: 1 }]; P.mid = (Q) => flag(Q, -7.4, -25.4 + y, -0.12, f, 1.45, 0, -1); } return figure(K, C, who, P);
+    if (o.hi) { const near = (o.hi === 'l') === !S.right, h = near ? [-7.6, -23 + y] : [-8.6, -23.6 + y]; P.arms[near ? 0 : 1] = [[near ? -3 : -4, -26.8], h, { grip: 1 }]; if (!near) P.arms[0] = [[0.4, -26.4], [-0.6, -20 + y]]; P[near ? 'mid' : 'fa'] = (Q) => lantern(Q, h[0] - 1, h[1] + 1, w, 1, o.off); } if (o.flag) { const q = o.fk ? 4 : 0; P.arms[0] = [[-1.6 - q * 0.6, -26.6 + q * 0.4], [-6.4 - q, -25 + y + q * 0.7], { grip: 1 }]; P.mid = (Q) => flag(Q, -7.4 - q, -25.4 + y + q * 0.7, -0.12 - q * 0.03, f, o.fk || 1.45, 0, -1); } return figure(K, C, who, P);
   }
   const wd = C.ar[0] + 3.2, i = v === 'f' ? 0 : 1, d = i ? 1 : -1, P = { v, S: s, hip: [0, -20 + y], arms: [[[-wd - 2.4, -26.4 + y], [-wd - 2.1, -19.8 + y + a * 0.6]], [[wd + 2.4, -26.4 + y], [wd + 2.1, -19.8 + y - a * 0.6]]], legs: [[[-3, -10.4], [-3.2, f ? -1.6 * k : 0]], [[3, -10.4], [3.2, f ? 0 : -1.6 * k]]] };
-  if (o.hi) { const j = o.hi === 'l' ? 1 - i : i, e = j ? 1 : -1, F = v === 'f', E = [e * (wd + 2.4), -26 + y], h = [e * (wd + 3.4), -21.4 + y]; P.arms[j] = [E, h, { grip: 1 }]; P[F ? 'top' : 'mid'] = (Q) => { lantern(Q, e * (wd + 3.8), -20.2 + y, w); if (F) hand(Q, E, h, C, -e, { grip: 1 }); }; }
-  if (o.flag) { P.arms[i] = [[d * (wd + 2.6), -26 + y], [d * (wd + 2), -24 + y], { grip: 1 }]; P[i ? 'mid' : 'top'] = (Q) => { flag(Q, d * (wd + 2.4), -23.6 + y, d * 0.12, f, 1.45, 0, d); if (!i) hand(Q, [d * (wd + 2.6), -20 + y], [d * (wd + 2.2), -23.6 + y], C, 1, { grip: 1 }); }; }
+  if (o.hi) { const j = o.hi === 'l' ? 1 - i : i, e = j ? 1 : -1, F = v === 'f', E = [e * (wd + 2.4), -26 + y], h = [e * (wd + 3.4), -21.4 + y]; P.arms[j] = [E, h, { grip: 1 }]; P[F ? 'top' : 'mid'] = (Q) => { lantern(Q, e * (wd + 3.8), -20.2 + y, w, 1, o.off); if (F) hand(Q, E, h, C, -e, { grip: 1 }); }; }
+  if (o.flag) { P.arms[i] = [[d * (wd + 2.6), -26 + y], [d * (wd + 2), -24 + y], { grip: 1 }]; P[i ? 'mid' : 'top'] = (Q) => { flag(Q, d * (wd + 2.4), -23.6 + y, d * 0.12, f, o.fk || 1.45, 0, d); if (!i) hand(Q, [d * (wd + 2.6), -20 + y], [d * (wd + 2.2), -23.6 + y], C, 1, { grip: 1 }); }; }
   return figure(K, C, who, P);
 }
 const REST = (wd) => [[[-wd - 2.4, -26.4], [-wd - 2.1, -20]], [[wd + 2.4, -26.4], [wd + 2.1, -20]]];
@@ -239,10 +240,10 @@ const ryote = (K, C, who, dir, f, S) => { const v = V[dir], s = { ...S, w: f ? 1
 
 const all = (fn, o) => (K, C, w, d, f, S) => fn(K, C, w, d, f, S, o), HI = { hi: [all(stand, { hi: 'r' }), [42, 34]], hidari: [all(stand, { hi: 'l' }), [42, 34]], kakage: [kakage, [48, 38]], rei: [rei, [48, 34]], reihi: [all(rei, { hi: 1 }), [52, 34]] }, B = { '': [stand, [36, 32]], sit: [sit, [40, 26]] }, FD = (a) => [all(fuda, a), [46, 30]];
 const ACTS = {
-  kuga: { ...B, te: [all(stand, { pen: 1 }), [36, 32]], nameru: [nameru, [46, 32]], fuda: FD('fuda'), tome: FD('tome'), shimau: FD('shimau'), suri: [suri, [40, 32]], chomen: [all(seated, 'chomen'), [44, 28]], yunomi: [all(seated, 'yunomi'), [42, 28]], tana: [tana, [38, 36]] }, seto: { ...B, ...HI }, homori_a: { ...B, ...HI }, homori_b: { ...B, ...HI }, gyosho: { '': [stand, [44, 32]] },
+  kuga: { ...B, te: [all(stand, { pen: 1 }), [36, 32]], nameru: [nameru, [46, 32]], fuda: FD('fuda'), tome: FD('tome'), shimau: FD('shimau'), suri: [suri, [40, 32]], chomen: [all(seated, 'chomen'), [44, 28]], yunomi: [all(seated, 'yunomi'), [42, 28]], tana: [tana, [38, 36]], hi: HI.hi, kie: [all(stand, { hi: 'r', off: 1 }), [42, 34]] }, seto: { ...B, ...HI }, homori_a: { ...B, ...HI }, homori_b: { ...B, ...HI }, gyosho: { '': [stand, [44, 32]] },
   chichi: { ...B, uwagi: [all(stand, { uwagi: 1 }), [40, 32]], tsue: [all(stand, { tsue: 1 }), [40, 32]], ne: [(K, C, w, d, f, S) => bed(K, C, w, f, S, 0), [36, 30]], okiru: [(K, C, w, d, f, S) => bed(K, C, w, f, S, 1), [36, 34]], hata: [hata, [40, 32]], tako: [tako, [40, 34]] },
   nakama: { ...B, mado: [mado, [36, 32]], yuka: [yuka, [40, 24]] }, ko: { ...B, '': [all(stand, { flag: 1 }), [46, 34]], nashi: [stand, [32, 24]], ryote: [ryote, [46, 36]], furu: [furu, [56, 42]], sage: [sage, [36, 26]], watasu: [watasu, [46, 36]], tako: [tako, [32, 28]], yuka: [yuka, [44, 22]] },
-  haha: { ...B, nomae: [all(stand, { nomae: 1 }), [36, 32]], uwagi: [all(mother, 'uwagi'), [40, 32]], fuku: [all(mother, 'fuku'), [38, 32]], yuka: [yuka, [40, 24]] },
+  haha: { ...B, nomae: [all(stand, { nomae: 1 }), [36, 32]], uwagi: [all(mother, 'uwagi'), [40, 32]], fuku: [all(mother, 'fuku'), [38, 32]], yuka: [yuka, [40, 24]], hata: [all(stand, { flag: 1, fk: 1.45 * 0.68 / 0.91 }), [50, 36]] },
 };
 const MOODS = ['', 'warau', 'odoroku', 'tojiru', 'nayamu', 'kuchi'], ONEWAY = new Set(['tana', 'mado', 'ne', 'okiru', 'suri']), memo = new Map();
 function parse(kind) { const who = Object.keys(WHO18B).find((w) => kind === `c18b_${w}` || kind.startsWith(`c18b_${w}_`)); if (!who) return null; const l = kind.slice(6 + who.length).split('_').filter(Boolean), act = l[0] === 'face' || (l[0] && ACTS[who][l[0]]) ? l.shift() : '', mood = l.shift() || ''; return l.length || !MOODS.includes(mood) ? null : { who, act, mood }; }
