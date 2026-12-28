@@ -14,7 +14,7 @@ import { slopeScene18b } from './story-c18b-play.js';
 // ───── 7-1 根元・7-2 月 ─────
 const M7 = BP18[0].arrive;
 const moonScene = () => [
-  ['bgm', null], ...stage7([ku('_hi', M7.x + 3, M7.y - 1.4, 'left')], NIGHT), hush(1500), sfx('c18a_rin'), ['face', 'sp', 'down'], hush(900), act('b1', 'c18x_bin', M7.x - 0.6, M7.y + 1.5, 'down', { shadow: false }), hush(700), ...N('びんの中に、丸めた紙が一枚。'), sfx('c18a_rin'), ['face', 'no', 'down'], hush(900), sfx('c18a_rin'), ['face', 'hk', 'down'], hush(1200), ['face', 'hk', 'up'], ['look', M7.x + 0.5, M7.y - 5], hush(1500), ...S(HN, 'なに、ここ。'), ['look', M7.x + 0.5, M7.y - 2], hush(300), ku('_te', M7.x + 3, M7.y - 1.4, 'left'), sfx('c18a_cloth'), hush(500), ['face', 'hk', 'right'], ...S(HN, 'ちょっと。'), ...S(KG, '待ってろ。じきに、出る。'), ['face', 'hk', 'up'], ['face', 'sp', 'up'], ['face', 'no', 'up'], ku('_te', M7.x + 3, M7.y - 1.4, 'up'),
+  ['bgm', null], ...stage7([ku('_hi', M7.x + 3, M7.y - 1.4, 'left')], NIGHT), hush(1500), sfx('c18a_rin'), ['face', 'sp', 'down'], hush(900), act('b1', 'c18x_bin', M7.x - 0.6, M7.y + 1.5, 'down', { shadow: false }), hush(700), ...N('びんの中に、丸めた紙が一枚。'), sfx('c18a_rin'), ['face', 'no', 'down'], hush(900), sfx('c18a_rin'), ['face', 'hk', 'down'], hush(1200), ['face', 'hk', 'up'], ['look', M7.x + 0.5, M7.y - 5], hush(1500), ...S(HN, 'なに、ここ。'), ['look', M7.x + 0.5, M7.y - 2], hush(300), ku('_kie', M7.x + 3, M7.y - 1.4, 'left'), sfx('c18a_cloth'), hush(500), ['face', 'hk', 'right'], ...S(HN, 'ちょっと。'), ...S(KG, '待ってろ。じきに、出る。'), ['face', 'hk', 'up'], ['face', 'sp', 'up'], ['face', 'no', 'up'], ku('_kie', M7.x + 3, M7.y - 1.4, 'up'),
   // 7-2（字は 出さない。絵は 光が 下りて、上へ 広がり、上がって、止まる）
   pic('dark'), sfx('c18a_rin'), hush(1500), sfx('c18a_rin'), hush(1500), pic('moon18b'), sfx('sparkle'), hush(5000), sfx('c18a_rin'), hush(5000), sfx('c18a_rin'), hush(4500), ['look', M7.x + 0.5, M7.y - 3], pic(), hush(3000), ['look', M7.x - 0.5, M7.y - 1], hush(2000), ...S(HN, '……これ、全部。'), ...S(KG, '手紙だ。'), hush(3000), ...S(KG, '四十年分ある。'), ...gone('b1'), ...mark(K.moon), ['bgm', C18B_TRACKS.bottle], ...slopeScene18b(true),
 ];
@@ -22,7 +22,8 @@ const moonEvent = (x) => { const f = x.flag; return !f(B.kite) || f(K.norun) ? [
 
 // ───── 8 山の ぬし ─────
 const T = BP18[2], [TX, TY] = c(T.bossStart), [UX, UY] = c(T.boss), fight = (id) => (FIXED_ENCOUNTERS[id] ? [['battle', id]] : []);
-const koe = (x, y, o) => act('kk', MONSTERS[C18B_BATTLE.koe] ? `monf:${C18B_BATTLE.koe}@124` : 'c18x_binyama', x, y, 'down', o);
+// v … 戦いの 絵の ようす（~down 首を 下げる・~moon 青い びんに 月の 光。わくは 同じ ＝ 入れかえても 動かない）
+const koe = (x, y, v = '', o) => act('kk', MONSTERS[C18B_BATTLE.koe] ? `monf:${C18B_BATTLE.koe}${v}@124` : 'c18x_binyama', x, y, 'down', o);
 const top = (more) => [fadeOut, ['guestHide', false], ['teleport', W.b3, TX, TY, 'up'], ['hideNpc', 'c18b_haruka_b3'], hk('', TX + 2.4, TY + 0.3, 'up'), sp(TX - 2, TY + 0.4, 'up'), no(TX + 1, TY + 1.2, 'up'), NIGHT, ...more];
 const murmur = () => [sfx('c18a_exhale'), hush(1100), sfx('c18a_inhale'), hush(900)];
 const koeComes = () => [
@@ -36,8 +37,8 @@ const koeScene = () => [
 // 声が、1つずつ 月の 方へ 上がる（10秒。字は 1つだけ）
 const rise = (i, x, y) => [sfx('c15c_tap'), act(`v${i}`, 'c18x_koe', x, y, 'down', { lift: 1.4, shadow: false, live: 'light' }), ['move', `v${i}`, [[x + 0.5, y - 0.6, 5], [x + 1.6, y - 2, 12]], { speed: 2.6 + (i % 3) * 0.4, nowait: true, keepDir: true }]];
 const calmScene = () => [
-  ['bgm', null], ...top([koe(UX, UY), ['look', UX, UY + 2]]), fadeIn, hush(1500), sfx('c18a_exhale'), hush(900), ...rise(1, UX - 0.6, UY + 0.6), hush(2600), ...rise(2, UX + 1.2, UY + 0.4), hush(1800), ...rise(3, UX - 1.8, UY + 0.8), hush(1300), ...rise(4, UX + 0.4, UY + 0.2), hush(900), ...rise(5, UX - 1, UY), hush(700), ...rise(6, UX + 2, UY + 0.8), hush(500), ...rise(7, UX, UY + 0.9), hush(500), ...rise(8, UX - 2.2, UY + 0.3), hush(2200), ...N('何と言ったかは、分からない。\n書き出しと、結びだけ、分かる。'),
-  sfx('c18a_rin'), mv('kk', UX, UY + 1.4, 0.6, { keepDir: true }), sfx('c18a_drag'), hush(900), ...gone('kk', ...[1, 2, 3, 4, 5, 6, 7, 8].map((i) => `v${i}`)), hush(3000), hk('', TX + 2.4, TY + 0.3, 'left'), ['look', TX, TY - 1], ...S(HN, '……上がって行った。'), hk('', TX + 2.4, TY + 0.3, 'up'), ...S(HN, '外へ、出たの？　今の。'), hush(900), ...S(NO, '分からない。'), ...mark(B.eater), ...gone('hk', 'sp', 'no'), ['hideNpc', 'c18b_haruka_b3', false], ['look'], NOW, ['bgm', 'resume'], obj(),
+  ['bgm', null], ...top([koe(UX, UY), ['look', UX, UY + 2]]), fadeIn, hush(1500), sfx('c18a_exhale'), koe(UX, UY, '~down'), hush(900), ...rise(1, UX - 0.6, UY + 0.6), hush(2600), ...rise(2, UX + 1.2, UY + 0.4), hush(1800), ...rise(3, UX - 1.8, UY + 0.8), hush(1300), ...rise(4, UX + 0.4, UY + 0.2), hush(900), ...rise(5, UX - 1, UY), hush(700), ...rise(6, UX + 2, UY + 0.8), hush(500), ...rise(7, UX, UY + 0.9), hush(500), ...rise(8, UX - 2.2, UY + 0.3), hush(2200), ...N('何と言ったかは、分からない。\n書き出しと、結びだけ、分かる。'),
+  koe(UX, UY, '~moon'), hush(2800), sfx('c18a_rin'), mv('kk', UX, UY + 1.4, 0.6, { keepDir: true }), sfx('c18a_drag'), hush(900), ...gone('kk', ...[1, 2, 3, 4, 5, 6, 7, 8].map((i) => `v${i}`)), hush(3000), hk('', TX + 2.4, TY + 0.3, 'left'), ['look', TX, TY - 1], ...S(HN, '……上がって行った。'), hk('', TX + 2.4, TY + 0.3, 'up'), ...S(HN, '外へ、出たの？　今の。'), hush(900), ...S(NO, '分からない。'), ...mark(B.eater), ...gone('hk', 'sp', 'no'), ['hideNpc', 'c18b_haruka_b3', false], ['look'], NOW, ['bgm', 'resume'], obj(),
 ];
 const topEvent = (x) => { const f = x.flag; return !f(B.kite) || f(B.eater) ? [] : f(K.won2) ? calmScene() : koeScene(); };
 
@@ -52,7 +53,7 @@ const shelfScene = () => [
   ['bgm', null], ...room([ku('_yunomi', KX, KY, 'down'), act('yu', 'c18x_yuge', KX + 1, KY - 0.4, 'down', { shadow: false }), hk('', AX + 1.8, AY + 1.6, 'up'), sp(AX - 1.8, AY + 1.8, 'up'), no(AX - 0.6, AY + 2.4, 'up'), ['look', KX + 1, KY - 1]]), hush(2200), ['bgm', C18B_TRACKS.shelf], ...S(KG, 'おそかったな。'), ...S(NO, '……どうやって来た。'), ...S(KG, '裏に、はしごがある。'), hush(2000), ...S(NO, '先に言え。'), ...S(KG, '年寄り用だ。'), hush(1100),
   // 9-2 着いた（だれも 読み上げない）
   ...LETTER.flatMap((t, i) => [['look', 18.5 - i * 2.8, 4.4], hush(700), voice(t, { note: true }), hush(2300)]), hush(2400), ['look', KX + 1.4, KY], ['face', 'hk', 'up'], ...S(HN, 'これ、', '……だれが、着いたの。'), ...S(KG, '出て行ったやつらだ。', '四十年前。まだ、出る風が、\nあったころに。'), ku('_chomen', KX, KY, 'down'), sfx('c15b_rustle'), hush(900), ...S(KG, '六十一人。出て行った順だ。', '『着いたら、かならず知らせる』。\nみんな、そう言って行った。', 'びんが来たやつに、丸を付けた。'),
-  page(0), hush(2600), ...S(SP, '四十四……。'), hush(500), ['bgm', null], ...stops(0), page(0, { ms: 900 }), hush(900), page(1, { ms: 1600 }), hush(1700), ...stops(1), hush(900), sfx('c15b_rustle'), pic(), hush(900),
+  page(0), hush(2600), ...S(SP, '四十四……。'), hush(500), ['bgm', C18B_TRACKS.shelf, { phase: 1 }], ...stops(0), page(0, { ms: 900 }), hush(900), page(1, { ms: 1600 }), hush(1700), ...stops(1), hush(900), sfx('c15b_rustle'), pic(), hush(900),
   // 9-3 十七の 家
   mv('hk', VX, VY, 1.4), ['face', 'hk', 'up'], ...S(HN, 'なんで、言わなかったの。'), ku('_sit', KX, KY, 'down'), sfx('c15c_tap'), hush(1100), ...S(KG, 'びんの話を、すればな。', '十七の家が、今夜から、\n数え始める。'), hush(3000), ...S(HN, '四十四の家は、', '四十年、数え終わってない。'), hush(4000), ku('_sit_tojiru', KX, KY, 'down'), hush(700), ku('_sit', KX, KY, 'down'), ...S(KG, '……ああ。', 'それも、知ってる。'), hush(700),
   mv('hk', H.shelves[1].x + 1, H.shelves[1].y + 1.9, 1.4), ['face', 'hk', 'up'], ['look', H.shelves[1].x + 0.5, H.shelves[1].y + 3], hush(3000), ...S(HN, 'この字の人。', '町に、夜でも、窓を少しだけ\n開けてる家があるんだよ。', '寒いのに。…ずっと、\n変な家だと思ってた。'), ...gone('yu'), ['look', KX + 1.4, KY], hush(2400), ['face', 'ku', 'right'], ...S(KG, 'おまえなら、話すか。'), free(['話す', '話さない', '分からない'], [[], [], []], 2), hush(2000), ...S(KG, '……そうか。'), hush(1500),

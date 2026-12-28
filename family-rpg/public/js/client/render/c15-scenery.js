@@ -244,7 +244,7 @@ export const landSig = (f) => { const m = f.map; return m.land16 || m.flip18 ? [
 export function scenePrints2D(f, ctx, camX, camY, vw, vh) {
   for (const p of f.map.prints || []) {
     if (!laidOn(f, p)) continue;
-    const cs = printCanvas(p), c = cs[Math.floor(f.time / 520) % cs.length], w = c.width / (c.pr || PR) * TS, h = c.height / (c.pr || PR) * TS, x = p.x * TS + 8 - w / 2 - camX, y = p.y * TS + 8 - h / 2 - camY;
+    const cs = printCanvas(p), c = cs[Math.floor(f.time / 520) % cs.length]; c.live?.(f); const w = c.width / (c.pr || PR) * TS, h = c.height / (c.pr || PR) * TS, x = p.x * TS + 8 - w / 2 - camX, y = p.y * TS + 8 - h / 2 - camY;
     if (x > vw || y > vh || x + w < 0 || y + h < 0) continue;
     ctx.imageSmoothingEnabled = true; ctx.drawImage(c, x, y, w, h); ctx.imageSmoothingEnabled = false;
   }
@@ -456,9 +456,9 @@ export class Scene3D {
     this.prints = [];
     for (const p of m.prints || []) {
       if (!laidOn(f, p)) continue;
-      const cs = printCanvas(p), w = cs[0].width / (cs[0].pr || PR), h = cs[0].height / (cs[0].pr || PR), tx = cs.map((c) => this.texOf(c)), g = new THREE.BufferGeometry(), x = p.x + 0.5 - w / 2, z = p.y + 0.5 - h / 2;
-      g.setAttribute('position', new THREE.Float32BufferAttribute([x, 0.015, z, x, 0.015, z + h, x + w, 0.015, z + h, x + w, 0.015, z], 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute([0, 1, 0, 0, 1, 0, 1, 1], 2)); g.setIndex([0, 1, 2, 0, 2, 3]);
-      const mat = new THREE.MeshBasicMaterial({ map: tx[0], transparent: true, depthWrite: false }), me = new THREE.Mesh(g, mat); me.renderOrder = 1; group.add(me); materials.push(mat); this.prints.push({ mat, tx });
+      const cs = printCanvas(p), w = cs[0].width / (cs[0].pr || PR), h = cs[0].height / (cs[0].pr || PR), tx = cs.map((c) => this.texOf(c)), g = new THREE.BufferGeometry(), x = p.x + 0.5 - w / 2, z = p.y + 0.5 - h / 2, up = p.up || 0.015; // up … 台の 上に かさねる 絵（第2幕の 船べり）
+      g.setAttribute('position', new THREE.Float32BufferAttribute([x, up, z, x, up, z + h, x + w, up, z + h, x + w, up, z], 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute([0, 1, 0, 0, 1, 0, 1, 1], 2)); g.setIndex([0, 1, 2, 0, 2, 3]);
+      const mat = new THREE.MeshBasicMaterial({ map: tx[0], transparent: true, depthWrite: false }), me = new THREE.Mesh(g, mat); me.renderOrder = 1; group.add(me); materials.push(mat); this.prints.push({ mat, tx, live: cs[0].live });
     }
     if (!S?.list?.length) return;
     const A = S.set || sceneSet(); A.start();
@@ -487,7 +487,7 @@ export class Scene3D {
   }
   update(f, dt) {
     this.now.value = f.time / 1000;
-    for (const p of this.prints || []) { const x = p.tx[Math.floor(f.time / 520) % p.tx.length]; if (p.mat.map !== x) p.mat.map = x; }
+    for (const p of this.prints || []) { const x = p.tx[Math.floor(f.time / 520) % p.tx.length]; if (p.mat.map !== x) p.mat.map = x; if (p.live?.(f)) x.needsUpdate = true; } // live … 自分で かきなおす 絵（谷の 霧）
     if (!this.mesh) return;
     const laid = layGrass(f);
     if (laid.length) { const S = sceneOf(f); for (const j of laid) { const e = S.list[j], i = this.where.get(e); if (i !== undefined) for (let k = 0; k < 4; k++) this.lay.array.set([e.flat, e.lay], (i * 4 + k) * 2); } this.lay.needsUpdate = true; }

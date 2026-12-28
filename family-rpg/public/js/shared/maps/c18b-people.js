@@ -60,8 +60,6 @@ export function attachPeople18b(maps) {
   for (const s of H.shelves) for (let i = -3; i <= 3; i++) act(shelf, s.x + i, s.y, 'c18b_x_letter'); // かべの たな 3つ（手紙）
   // ───── 宝箱 ─────
   let n = 0; [...ROPE_CHESTS18B.map((l, i) => [[r1, r2, r3][i], l]), ...BOTTLE_CHESTS18B.map((l, i) => [[b1, b2, b3][i], l])].forEach(([m, l]) => { chests(m, l, C18B_CHEST_IDS.slice(n, n + l.length), C18B_CHESTS); n += l.length; });
-  // ───── 夜の 声 ─────（内側の 土地。家の 中・頂の 部屋は なし。歩いて いる 時に、画面にだけ 浮かぶ）
-  for (const m of [drift, ...[C18A_MAP.w1, C18A_MAP.w2, C18A_MAP.w3, C18A_MAP.w4].map((k) => maps[k]), top, r1, r2, r3, b1, b2, b3]) trig(m, 'c18b_x_night', all(m), after([B.start, '@night'], ['@yama18']));
   // ───── カモメ港の 桟橋 ─────
   if (sea) {
     for (const id of ['c18a_hata', 'c18a_haha', 'c18a_hata_n']) hide(sea.npcs.find((q) => q.id === id), B.kuga); // 旗の 子は、札の 家の 後は この 幕の 人（昼も 夜も いる）
@@ -73,4 +71,6 @@ export function attachPeople18b(maps) {
   if (hill) hill.npcs.push(N('c18b_shavings', '草の上の木切れ', { x: HILL17D.stand.x + 3, y: HILL17D.stand.y + 2 }, 'c18x_kezuri', 'c18b_x_shavings', after(B.call), { solid: false }));
   const rui = town?.npcs.find((q) => q.id === 'wxq_rui'); if (rui) town.npcs.push({ ...rui, id: 'c18b_rui', show: after(B.kuga, WXQ.on) }); // 絵かきの ルイ: 雨の かさの 用事を 受けて いない 人にも いる
   attachPlay18b(maps); // しかけの 線・かご・布・山番（しかけの 係）
+  // ───── 夜の 声 ─────（内側の 土地。家の 中・頂の 部屋は なし。歩いて いる 時に、画面にだけ 浮かぶ。1歩に 始まる 線は 1つ なので、いつも さいごに 足す）
+  for (const m of [drift, ...[C18A_MAP.w1, C18A_MAP.w2, C18A_MAP.w3, C18A_MAP.w4].map((k) => maps[k]), top, r1, r2, r3, b1, b2, b3]) trig(m, 'c18b_x_night', all(m), after([B.start, '@night'], ['@yama18']));
 }
