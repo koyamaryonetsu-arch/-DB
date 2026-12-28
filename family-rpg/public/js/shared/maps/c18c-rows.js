@@ -104,7 +104,7 @@ const DECO_S = [ // [絵, x, y, よこの マス, 印]
   [['smast', 19, 25, 1], ['smast', 31, 26, 1], ['slamp', 25, 41, 1], ['slamp', 32, 3, 1], ['spile', 15, 12, 2], ['smast', 36, 15, 1]],
 ];
 export const SAIL_ITEMS18C = [
-  [it('name', 15, 37), it('below', 30, 40), it('sbroom', 26, 38)], [it('today', 29, 20), it('patch', 16, 36), it('reel', 29, 27)], [it('thin', 27, 40), it('powder', 26, 12, 1, { flag: 'c18c_moth' })],
+  [it('name', 15, 37), it('below', 28, 37), it('sbroom', 26, 38)], [it('today', 29, 20), it('patch', 16, 36), it('reel', 29, 27)], [it('thin', 27, 40), it('powder', 26, 12, 1, { flag: 'c18c_moth' })],
 ];
 export const SAIL_CHESTS18C = [[[6, 40], [34, 26], [16, 13]], [[7, 5], [11, 14], [36, 21]], [[38, 24], [36, 35], [39, 8]]];
 export const SAIL_ROWS18C = PANELS18C.map((panels, n) => {
@@ -121,7 +121,7 @@ export const SAIL_ROWS18C = PANELS18C.map((panels, n) => {
 export const SAIL_SCENERY18C = PANELS18C.map((l, n) => [...l.flatMap((p) => p.reel.flatMap((r) => { const up = SAIL_ROWS18C[n][r.y][r.x] === 'O' ? { up: 1 } : {}; return [at('sreel0', r.x, r.y, { ...up, [p.tight ? 'flag' : 'not']: `@tn${p.id}` }), at('sreel1', r.x, r.y, { ...up, [p.tight ? 'not' : 'flag']: `@tn${p.id}` })]; })), ...DECO_S[n].map(([k, x, y, w]) => at(k, x + half(w), y))]);
 // 絵: 布の 丘の 上（台の 上 up）・下の 面。張る 面は、'@tn<番号>' ＝ はじめと 反対に なって いる
 const LAMPS18C = [ // 下の 町の 灯（x, y, 大きさ）
-  [[10, 31, 5], [33, 27, 6], [16, 13, 6], [29, 40, 4], [38, 15, 4], [23, 23, 3.4], [40, 36, 4], [27, 5, 4], [6, 8, 3.4], [44, 22, 3]],
+  [[10, 31, 5], [33, 27, 6], [16, 13, 6], [28, 37, 4], [38, 15, 4], [23, 23, 3.4], [40, 36, 4], [27, 5, 4], [6, 8, 3.4], [44, 22, 3]],
   [[12, 29, 5], [36, 21, 5], [11, 14, 5], [30, 36, 4], [24, 11, 3.4], [40, 12, 3.4], [22, 25, 3], [8, 41, 3.4]], [[12, 31, 4.4], [36, 36, 4.4], [39, 8, 4.4], [26, 14, 4], [20, 40, 3], [44, 27, 2.6]],
 ];
 const NAMES18C = [ // 帆に のこる 船の 名前（うすく）
