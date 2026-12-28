@@ -15,15 +15,15 @@ export const HOLD = 15000; // 広い 所で 始まる 場面: 呼んでから、
 export const NO_ASK = 60000; // 遊びの 終わりに 始まる 場面: 「後で行く」と 答えた 家族を、つぎに 呼ぶか 聞く まで（その 間は「先に見る」と 同じ）
 const inStory = (m) => { const at = MAPS[m.map]; return !!(at?.c15 || at?.c18); }; // 第5部の 大地・第6部の 嵐の 内側
 // s と いっしょの パーティーで、別の 地図に いる 家族（待てる 人だけ）
-export const farFamily = (world, owner, s, skip = null, away = false) => { // away … ほかの 世界の 人も（知らせ だけ）
+export const farFamily = (world, owner, s, skip = null, away = false, id = null) => { // away … ほかの 世界の 人も（知らせ だけ）
   const p = world && s ? partyOf(world, s) || partyOf(world, owner) : null; if (!p) return [];
-  return [...new Set(p.members)].map((id) => world.sessions.get(id)).filter((m) => m && m !== s && m.inWorld && !m.away && !m.napping && !m.hidden && !screenOld(m, s.map) && m.map !== s.map && (away || m === owner || inStory(m)) && !skip?.(m));
+  return [...new Set(p.members)].map((id) => world.sessions.get(id)).filter((m) => m && m !== s && m.inWorld && !m.away && !m.napping && !m.hidden && !screenOld(m, s.map) && !screenOld(m, id) && m.map !== s.map && (away || m === owner || inStory(m)) && !skip?.(m));
 };
 const cantLeave = (m) => { const at = MAPS[m.map]; return !at || at.noEscape || at.past || noRuraText(at, m.char.flags); };
 const busyOf = (w, m, owner, all) => m.flying || m.battleId || (!inStory(m) && ((m !== owner && !all) || cantLeave(m))) || !askLetGo(w, m);
-export function inviteFamily(run, { place, to, skip, only = null, all = false, no = () => {} }) {
+export function inviteFamily(run, { place, to, skip, only = null, all = false, no = () => {}, id = null }) {
   const { world: w, init: s } = run, name = s.char.name, map = s.map;
-  for (const m of farFamily(w, run.owner, s, skip, true)) {
+  for (const m of farFamily(w, run.owner, s, skip, true, id)) {
     if (only && m !== only) continue;
     if (busyOf(w, m, run.owner, all)) { w.send(m, { t: 'toast', text: `${name}が、${place}で待っている。\n手があいたら、行ってみよう` }); continue; }
     const go = ['call', async (r) => { const q = to || (s.map === map && w.sessions.has(s.id) ? [Math.floor(s.x), Math.floor(s.y), s.dir || 'up'] : null); if (q) await r.runSteps([['fade', 'out'], ['teleport', map, ...q], ['fade', 'in']]); }];
@@ -44,11 +44,11 @@ export function withCall(id, old, o) {
     const steps = old(x), { world, s, owner } = x.here || {};
     if (!steps?.length || !world || o.off?.(x) || o.free?.(x)) return steps;
     const out = o.skip?.(x), need = !!f.needOwner, skip = out && ((m) => !(need && m === owner) && out(m)), h = holds.get(world) || holds.set(world, new Map()).get(world);
-    const far = () => farFamily(world, owner, s, skip, !!o.all).filter((m) => !o.ownerOnly || m === owner);
+    const far = () => farFamily(world, owner, s, skip, !!o.all, f.sceneOf?.(x) || id).filter((m) => !o.ownerOnly || m === owner);
     if (!far().length) { h.delete(key(owner)); return steps; }
     const at = typeof o.at === 'function' ? o.at(s, x) : o.at, to = o.to || at || null, place = typeof o.place === 'function' ? o.place(s) : o.place;
     if (!at && h.get(key(owner)) > world.now()) return [];
-    const call = ['call', (run) => { if (!at) h.set(key(owner), world.now() + keep); inviteFamily(run, { place, to, skip, only: o.ownerOnly ? owner : null, all: !!o.all }); }];
+    const call = ['call', (run) => { if (!at) h.set(key(owner), world.now() + keep); inviteFamily(run, { place, to, skip, only: o.ownerOnly ? owner : null, all: !!o.all, id: f.sceneOf?.(x) || id }); }];
     // リーダーが まだ 見られない（手が ふさがって いる・画面を 閉じた・まだ 遠い）。first …「先に見る」と 答えた
     const lacks = (run, first) => { const st = run && owner !== run.init && f.split && !(owner.map !== run.init.map && skip?.(owner)) ? ownerState(world, run.init, owner, run) : 'ok'; return st !== 'ok' && (need || !first || st === 'busy') && st; };
     // 始める 前の 見直し: 聞いて いる 間に 着いた 家族も いっしょに・もう しるしが 立って いたら 始めない

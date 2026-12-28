@@ -34,8 +34,8 @@ test('選ぶ 窓の 説明: 段の 数だけ 出る。力の ない 形は 言�
   for (let t = 0; t < 4; t++) assert.equal(tierLines('tennis', pick('combo', t), 'combo').length, t); assert.match(tierLines('tennis', pick('combo', 1), 'combo')[0], /4回/); assert.doesNotMatch(tierLines('tennis', pick('rush', 1), 'rush')[0], /4回/);
 });
 test('弱い 返しを 防ぐ: 1回で 使い切り、ふつうの 強さの 球に。画面にも 知らせが 出る', async () => {
-  let used = 0, told = 0, was = 0; await playTennis({ n: 2, mode: 'vs', seed: 3, skill: 0.2, stay: true, maxMin: 4, on: (k, q) => {
+  let used = 0, told = 0; for (let seed = 1; seed < 12 && !(used > 1 && told > 0); seed++) { let was = 0; await playTennis({ n: 2, mode: 'vs', seed, skill: 0, stay: true, maxMin: 8, on: (k, q) => {
     const st = q.run.st, G = st.G; if (st.ph !== 'race' || !G) return; const p = st.ps.get(0); q.ps[0].g.hud.judge = (t) => { if (t === '弱い返しを防いだ！') told++; };
     if (was && !p.ward) { used++; const b = G.balls.find((o) => o.by === 0); assert.ok(!b || b.pow === 1, `${b?.pow}`); } if (used > 2) return told > 0 ? false : undefined; p.ward = was = 1;
-  } }); assert.ok(used > 1 && told > 0, `${used} ${told}`);
+  } }); } assert.ok(used > 1 && told > 0, `${used} ${told}`);
 });

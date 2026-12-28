@@ -110,7 +110,9 @@ test('B: 台本 ぜんぶ … B で 決まる 行で、お金・品・フラグ�
     const act = backAction(c.ask.replace(/^['`]|['`]$/g, ''), labels);
     if (act.pick === undefined) continue;
     const br = c.branches[act.pick] || '';
-    if (LOSS.test(br)) bad.push(`${c.at} ${c.ask}「${labels[act.pick]}」`);
+    // 第173回: 第6部の 2つの 戦いの 前（錨鳴らし・船呑み）。「準備をしてから」は、同じ 階で 3マス 手前に 下がる だけ（何も へらない。test/c18a-play.mjs の stay）
+    const back18 = c.at.startsWith('story-c18a-in.js') && labels[act.pick] === '準備をしてから' && /^\[\['fade', 'out'\]/.test(br.trim());
+    if (LOSS.test(back18 ? br.replace(/\['teleport', W\.(?:w3|top), /, '[') : br)) bad.push(`${c.at} ${c.ask}「${labels[act.pick]}」`);
   }
   assert.ok(seen > 200, `${seen}`);
   assert.deepEqual(bad, []);
@@ -133,6 +135,8 @@ test('B: 「はい・いいえ」の 形の 問い（2つの 行で 1つ目が �
     // 第156〜159回: 第5部 第2章・第3章（返事や 遊び方・どの 山から よぶか・背中に 乗るか 歩くか・のこりを だれが よぶか。どちらでも 損は しない）
     '大事に、届けるね／寒いのに、いいの？', 'やってみる／見ている', 'いっしょに行こう！／となりは、任せた！', '大きな声で／小さな声で', '「もう、帰ったよ」／「王のとなりで、ねてるよ」', 'まだだよ／もう少し、ねてて',
     '{n:mt_red}ー！／{n:mt_blue}ー！', '友達に、乗せてもらう／歩いて行く', 'チズに、まかせる／全部、自分たちで呼ぶ', '待つ／先に見る',
+    // 第173回: 第6部 第1章 第1幕（夜の 丘で 鳥を よぶ。どちらでも 同じ）
+    'フウラ！　と呼ぶ／風の笛を出す',
   ].sort());
 });
 
