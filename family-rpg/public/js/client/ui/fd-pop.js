@@ -56,7 +56,7 @@ const copy = (c) => { const d = document.createElement('canvas'); d.width = c.wi
 function row(r) {
   const star = r.of ? '★'.repeat(r.star || 0) + '☆'.repeat(r.of - (r.star || 0)) : r.done ? 'クリア' : '';
   return el('span', { class: 'l', style: { padding: 0 } }, r.off ? el('span', { class: 'fd-ic q' }, el('span', { text: '？' })) : r.mys ? el('span', { class: 'fd-ic mys' }, copy(pickMys(r.mys[0], r.mys[1], 176, 132))) : r.art ? icon(r.art) : null,
-    el('span', { class: 'fd-t' }, el('div', { class: 'fd-n' }, r.name, star ? el('span', { class: 'fd-s', text: star }) : null), el('div', { class: 'fd-l' }, String(r.line || '').split(/(?=　めやす)/).map((t, i) => (i ? el('span', { style: { display: 'inline-block', whiteSpace: 'nowrap' }, text: t.slice(1) }) : `${t}　`))), r.best ? el('div', { class: 'fd-b', text: `ベストタイム ${r.best}` }) : null));
+    el('span', { class: 'fd-t' }, el('div', { class: 'fd-n' }, r.name, star ? el('span', { class: 'fd-s', text: star }) : null), el('div', { class: 'fd-l' }, String(r.line || '').split(/(?=　めやす)/).map((t, i, l) => (i ? el('span', { style: { display: 'inline-block', whiteSpace: 'nowrap' }, text: t.slice(1) }) : l[1] ? `${t}　` : t))), r.best ? el('div', { class: 'fd-b', text: `ベストタイム ${r.best}` }) : null));
 }
 export function fdPop(sp, p, title, options, spectator, who) {
   const g = sp.game;
