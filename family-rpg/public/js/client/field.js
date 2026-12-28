@@ -15,6 +15,7 @@ import { paleGround2D, paleNpc, palePick } from './render/c17c-pale.js';
 import { drawC17 } from './render/c17c-air.js'; // 第159回 第3章 第3幕（番号の 大地・歌・光）
 import { number17, parcel17 } from '../shared/maps/c17c-names.js';
 import { drawB17 } from './render/c17b-air.js'; // 第159回 第3章 第2幕（ゆりかごの 灯り・庭の 空・白い 空）
+import { drawAir18 } from './render/c18-air.js'; // 第173回 第6部
 import { drawAir17 } from './render/c17a-air.js'; // 第159回: 鉄の森の 光
 import { stepSnow16, snowOver2D } from './render/c16a-snow.js';
 import { stepC16d, drawSteps2D } from './render/c16d-steps.js'; // 第158回: 光る 森の 足あと
@@ -1582,6 +1583,7 @@ export class Field {
     drawC17(this, ctx, P); drawB17(this, ctx, P); // 第159回: ゆりかごの 灯り・船の 庭の 空・白い 空
     if (this.map.deck17) drawNames17(this, ctx, npcSprite); // 第159回: 星の 間の 名前
     if (this.map.air17) drawAir17(this, ctx, P, flat);
+    if (this.map.air18) drawAir18(this, ctx, P); // 第173回 第6部
     if (this.map.half || this.map.steam) drawAir16(this, ctx, P, flat, na); // 第156回: 湯けむりの 谷の 湯気・半分だけの 雪
   }
 

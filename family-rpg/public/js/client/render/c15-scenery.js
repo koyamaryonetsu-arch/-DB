@@ -21,9 +21,10 @@ import { C15A_STAND, isC15a } from './tiles-c15a.js';
 import { hull17 } from './tiles-c17a.js';
 import { meltSheet } from './c16bc-ground.js';
 import { ringNow, glint, glintLean, goldLeaf, GLINT_VERT, GLINT_FRAG } from './c17a-ring.js'; // 第159回: 鉄の 葉
+import { ground18 } from './c18-ground.js'; // 第173回 第6部
 import { groundArt } from './c15b-ground.js'; // 第151回: 岩の 上・うずまきの 草（prints の art）
 
-const TS = 16, t = (k) => T[`C15A_${k}`], c = (k) => T[`C15C_${k}`], d = (k) => T[`C15D_${k}`], e16 = (k) => T[`C16A_${k}`], b16 = (k) => T[`C16B_${k}`], c16 = (k) => T[`C16C_${k}`], g16 = (k) => T[`C16D_${k}`], a17 = (k) => T[`C17A_${k}`], b17 = (k) => T[`C17B_${k}`];
+const TS = 16, t = (k) => T[`C15A_${k}`], c = (k) => T[`C15C_${k}`], d = (k) => T[`C15D_${k}`], e16 = (k) => T[`C16A_${k}`], b16 = (k) => T[`C16B_${k}`], c16 = (k) => T[`C16C_${k}`], g16 = (k) => T[`C16D_${k}`], a17 = (k) => T[`C17A_${k}`], b17 = (k) => T[`C17B_${k}`], a18 = (k) => T[`C18A_${k}`];
 // 第2章: 絵を 場所の 雪の 量（0 夏〜1 冬）で えらぶ。いちばん おわりの 物が、ならびの 番号を かえす
 const by3 = (s) => (s < 0.3 ? 0 : s < 0.72 ? 1 : 2);
 // タイル → [絵の 名前の ならび（場所で えらぶ）, よこ, たて（根もと。マス）, ちらし]
@@ -58,6 +59,10 @@ export const SCENE_OF = {
   [a17('TREE')]: [['itrunk0', 'itrunk1', 'itrunk2'], 0.5, 0.86, 0.1], [a17('TRUNK')]: [['ibig'], 0.5, 0.88, 0], [a17('ROCK')]: [['irock0', 'irock1'], 0.5, 0.88, 0.06], [a17('WORD')]: [['iword17'], 0.5, 0.9, 0], [a17('PILE')]: [['imoss'], 0.5, 0.88, 0], [a17('GATE')]: [['igate'], 0.5, 0.9, 0], [a17('GATE_ON')]: [['igateon'], 0.5, 0.9, 0], [a17('LINES')]: [[0, 1, 2, 3, 4].map((i) => `ilines${i}`), 0.5, 1.02, 0, (n, z, x) => Math.max(0, Math.min(4, x - 4))], [a17('STONE')]: [['istone0', 'istone1'], 0.5, 0.84, 0, (n, z, x) => x & 1],
   [b17('CRADLE')]: [['jcradle0', 'jcradle1', 'jcradle2', 'jcradle3'], 0.5, 0.86, 0], [b17('LAMP')]: [['jlamp'], 0.5, 0.86, 0], [b17('DOOR')]: [['jdoor'], 0.5, 1.02, 0], [b17('DOOR_ON')]: [['jdooron'], 0.5, 1.02, 0], [b17('TREE')]: [['jvtree0', 'jvtree1'], 0.5, 0.88, 0.08], [b17('BED')]: [['jbed0', 'jbed1'], 0.5, 0.86, 0], [b17('MOON')]: [['jmoon'], 0.5, 1.02, 0], [b17('BUMP')]: [['jbump'], 0.5, 1.02, 0], [b17('SLAB')]: [['jslab'], 0.5, 0.9, 0], // 第2幕
   [a17('BASKET')]: [['ibasket'], 0.5, 0.84, 0], [a17('LAMP')]: [['olamp'], 0.5, 0.86, 0], [a17('BACK')]: [['iback'], 0.5, 1.02, 0], [a17('OPEN')]: [['gdooron'], 0.5, 0.96, 0],
+  // 第173回 第6部 第1章 第1幕（絵は c18a-scene-parts.js。ぼうしの 丘 whill は map.scenery で。屋根・小舟は よこ 3マスの まん中）
+  [a18('DOOR')]: [['wdoor0', 'wdoor1', 'wdoor2', 'wdoor3', 'wdoor4', 'wdoor5', 'wdoor6', 'wdoor7'], 0.5, 0.86, 0.12], ...Object.fromEntries([1, 2, 3, 4, 5, 6, 7].map((n) => [a18(`DOOR${n}`), [[`wd${n}`], 0.5, 0.86, 0]])), [a18('ROPE')]: [['wrope'], 0.5, 0.9, 0], [a18('ROPEON')]: [['wropeon'], 0.5, 0.9, 0], [a18('FLAG')]: [['wpole'], 0.5, 0.9, 0], [a18('BOXES')]: [['wboxes0', 'wboxes1', 'wboxes2'], 0.5, 0.88, 0.05], [a18('LUSTER')]: [['wluster'], 0.5, 0.88, 0], [a18('PLATES')]: [['wplates'], 0.5, 0.88, 0], [a18('MENU')]: [['wmenu'], 0.5, 0.9, 0], [a18('CLOCK')]: [['wclock'], 0.5, 0.98, 0], [a18('DESK')]: [['wdesk'], 0.5, 0.9, 0], [a18('HAMMOCK')]: [['whammock'], 0.5, 0.9, 0], [a18('WLAMP')]: [['wlampw'], 0.5, 0.9, 0], [a18('BSHIP')]: [['wbship'], 0.5, 0.94, 0], [a18('SPOUT')]: [['wspout'], 0.5, 0.98, 0], [a18('PATCH')]: [['wpatch'], 0.5, 0.98, 0], [a18('RAILW')]: [['wrail'], 0.5, 0.86, 0],
+  [a18('PERCH')]: [['wperch'], 0.5, 0.86, 0], [a18('KITES')]: [['wkites'], 0.5, 0.86, 0], [a18('UROCK')]: [['wurock'], 0.5, 0.86, 0], [a18('HATS')]: [['whats0', 'whats1'], 0.5, 0.84, 0.1], [a18('MAST')]: [['wmast0', 'wmast1', 'wmast2'], 0.5, 0.86, 0.14], [a18('KITE')]: [['wmastk'], 0.5, 0.86, 0], [a18('STUB')]: [['wstub0', 'wstub1'], 0.5, 0.86, 0.12], [a18('ROOF')]: [['wroof0', 'wroof1'], 0.5, 0.9, 0], [a18('FLOT')]: [['wflot0', 'wflot1', 'wflot2', 'wflot3'], 0.5, 0.84, 0.14],
+  [a18('UMB')]: [['wumb0', 'wumb1'], 0.5, 0.84, 0.12], [a18('LETS')]: [['wlets'], 0.5, 0.86, 0.12], [a18('BOTTLE')]: [['wbottle'], 0.5, 0.8, 0], [a18('ANCHOR')]: [['wanchor'], 0.5, 0.86, 0], [a18('BOAT')]: [['wboat'], 0.5, 0.86, 0], [a18('DUNE')]: [['wdune0', 'wdune1'], 0.5, 0.86, 0.1], [a18('CRATE')]: [['wcrate'], 0.5, 0.86, 0.06],
   [d('ROCK')]: [['drock0', 'drock1'], 0.5, 0.88, 0.06], [d('TUSK')]: [['tusk0', 'tusk1', 'tusk2'], 0.5, 0.86, 0.06], [d('GLOW')]: [['glowshroom'], 0.5, 0.86, 0.06], [d('SKULL')]: [['skullrock'], 1.5, 0.9, 0], [d('LAMP')]: [['blamp0'], 0.5, 0.86, 0], [d('SIGN')]: [['fsign'], 0.5, 0.86, 0],
 };
 const WITH = { itrunk0: 'ileaf0', itrunk1: 'ileaf1', itrunk2: 'ileaf2', ibig: 'ibigleaf' }; // 第159回: いっしょに 出す 絵（手前に かさねる）
@@ -65,8 +70,8 @@ const ANIM = { jtuft0: [2, 1100], glampon0: [2, 760], gdrumon0: [2, 420], hearta
 const SIZE = { vbloom0: 0.8, vbloom1: 0.8, vbloom2: 0.8, vbloom3: 0.8, vbloom4: 0.8, vbush0: 0.9, vbush1: 0.9, vbush2: 0.9, palm: 0.72, tree: 0.86, umbrella: 0.92, bigshell: 0.94 };
 const LOW = new Set(['nest', 'birdnest']); // 人が 上に のる
 // 第157回: かべの すぐ 前に 立つ 高い 物。2.5D では 上へ いくほど 手前に よせる（かべの 上の 面に 切られない ように）。OPEN … 人が 中に 立つ 口は、人の うしろに かく
-export const WALLY = /^(jdoor|jmoon|jbump|igate|ilines|iback|gdoor|froot|iroot|idoor|iword|ifossil)/, OPEN = /^((froot|iroot)on|igateon|gdooron|jdooron)/;
-const FLIPS = /^(irock|gshroom|gcaps|gfern|gbell|gstone|fgem|frock|fpillar|ftree|ispike|idrift|ipillar|vtree[02]|vpine|vbush[02]|vrock[02]|vbloom|ystal|redgem|icegem|yshard|jtree|broad|orchid|bones|dtree|redbush|drock|tusk|glowshroom|tall|thick|reed|fern|rock|tree|umbrella|bone|coral)/;
+export const WALLY = /^(wclock|wspout|wpatch|wtables|jdoor|jmoon|jbump|igate|ilines|iback|gdoor|froot|iroot|idoor|iword|ifossil)/, OPEN = /^((froot|iroot)on|igateon|gdooron|jdooron)/;
+const FLIPS = /^(whats|wdune|wroof|wflot|wumb|wlets|wboat|wboxes|irock|gshroom|gcaps|gfern|gbell|gstone|fgem|frock|fpillar|ftree|ispike|idrift|ipillar|vtree[02]|vpine|vbush[02]|vrock[02]|vbloom|ystal|redgem|icegem|yshard|jtree|broad|orchid|bones|dtree|redbush|drock|tusk|glowshroom|tall|thick|reed|fern|rock|tree|umbrella|bone|coral)/;
 let set = null, last = null; const sets = new Map();
 const FIRST = /^(jtuft|glampon|gdrumon|heart|flampon|ftableice|frooton|ilampon|iovenon|itableem|irooton|fire|pearl|fall|pot|lamp|blamp|ylamp)/, half = () => (globalThis.navigator?.deviceMemory || 8) <= 2; // コマの ある 絵は さいしょに（おなじ 段に ならべる）
 const setOf = (names) => { const tall = (a, b) => SCENE_PARTS[b].h - SCENE_PARTS[a].h, first = names.filter((k) => FIRST.test(k)).sort((a, b) => tall(a, b) || (a < b ? -1 : 1)), S = new DinoSet('scene', half(), [...first, ...names.filter((k) => !FIRST.test(k)).sort(tall)], [], 0); S.lazy = true; return S; };
@@ -88,7 +93,7 @@ function setFor(m) {
 // いまの 地図に 立って いる 物（とびら〈gates〉の 開き方が かわったら 作りなおす）: { list（y の じゅん）, rows（y ごと）, sig }
 export function sceneOf(f) {
   const m = f.map;
-  if (!m || m.c15 === false) return null;
+  if (!m || (m.c15 === false && !m.c18)) return null;
   const mem = f.sceneMem;
   if (mem?.m === m && mem.none) return null;
   const sig = m.gates.map((g) => (g.levels ? g.levels.map(([fl]) => +!!f.gateFlag(fl)).join('') : +!!f.gateFlag(g.flag))).join('') + (m.scenery || []).map((s) => +((!s.flag || !!f.hasFlag(s.flag)) && !(s.not && f.hasFlag(s.not)))).join('');
@@ -366,6 +371,7 @@ export function printCanvas(p) {
   if (p.art === 'bath' || p.art === 'starhole') return land16(p, makeCanvas); // 第156回
   const key = p.art ? `${p.art}|${p.w}|${p.h}` : `${p.s}|${p.rot || 0}|${+!!p.dry}`;
   if (prints.has(key)) return prints.get(key);
+  if (/18$/.test(p.art || '')) { const c = ground18(p); prints.set(key, c); return c; } // 第173回 第6部
   if (p.art) { const c = groundArt(p); prints.set(key, c); return c; }
   const N = Math.ceil(p.s * 1.5) * PR, c = Math.cos(-(p.rot || 0)), n = Math.sin(-(p.rot || 0)), D = new Float32Array(N * N), u = p.s * PR;
   for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) { const X = (x - N / 2 + 0.5) / u, Y = (y - N / 2 + 0.5) / u; D[y * N + x] = printShape(X * c - Y * n, X * n + Y * c + 0.06) * p.s + (fbm(x / 9, y / 9, 12, 2) - 0.5) * 0.3; } // マスで はかった きょり
@@ -408,7 +414,7 @@ function outerHay(m, list) {
   }
   return [...list, ...out].sort((p, q) => p.y - q.y);
 }
-export const C15A_OUTSIDE = { c17iron: { tile: T.C17A_CLIFF, v: 0, m: 17, big: 24, pick: hull17, y: -0.03, light: 0.86 }, c17yard: { tile: T.C17B_SKY, v: 0, m: 17, big: 4, y: -0.03, light: 0.9 }, c17hall: { tile: T.C17B_WALL, v: 0, m: 17, big: 4, y: -0.03, light: 0.8 }, c17room: { tile: T.C17A_WALL, v: 0, m: 17, big: 4, y: -0.03, light: 0.8 }, c16steam: { tile: T.C16A_CWALL, v: 0, m: 128, big: 4, pick: () => 8, y: -0.03, light: 0.8 }, c16valley: { tile: T.C16A_CLIFF, v: 0, m: 128, big: 4, y: -0.03, light: 0.9 }, c16forest: { tile: T.C16D_CLIFF, v: 0, m: 17, big: 4, y: -0.03, light: 0.86 }, c16heart: { tile: T.C16D_WALL, v: 0, m: 17, big: 4, y: -0.03, light: 0.8 }, c16hall: { tile: T.C16B_WALL, v: 0, m: 17, big: 4, y: -0.03, light: 0.8 }, c16rock: { tile: T.C16B_CLIFF, v: 0, m: 17, big: 4, y: -0.03, light: 0.86 }, c16ice: { tile: T.C16C_CLIFF, v: 0, m: 17, big: 4, y: -0.03, light: 1 }, c16cave: { tile: T.C16C_WALL, v: 0, m: 17, big: 4, y: -0.03, light: 0.8 }, c15bone: { tile: T.C15D_CLIFF, v: 64, y: -0.03, light: 0.9 }, c15sea: { tile: T.C15A_SEA, v: 17, y: -0.03, light: 1 }, c15grass: { tile: T.C15A_TALL, v: 1, y: -0.03, light: 0.94 }, c15sky: { tile: T.C15A_SKY, v: 0, y: -0.03, light: 1, big: 4 }, c15drift: { tile: T.C15A_TALL, v: 1, y: -3.4, light: 0.86 }, c15leaf: { tile: T.C15C_CANOPY, v: 0, y: -0.03, light: 1, big: 4 } };
+export const C15A_OUTSIDE = { c18hold: { tile: T.C18A_WWALL, v: 0, m: 17, big: 4, y: -0.03, light: 0.8 }, c18fog: { tile: T.C18A_FOG, v: 0, m: 0, big: 4, y: -0.03, light: 1 }, c18sail: { tile: T.C18A_SAILW, v: 0, m: 17, big: 4, y: -0.03, light: 0.9 }, c18sea: { tile: T.C18A_SEA, v: 0, m: 0, big: 4, y: -0.03, light: 0.94 }, c17iron: { tile: T.C17A_CLIFF, v: 0, m: 17, big: 24, pick: hull17, y: -0.03, light: 0.86 }, c17yard: { tile: T.C17B_SKY, v: 0, m: 17, big: 4, y: -0.03, light: 0.9 }, c17hall: { tile: T.C17B_WALL, v: 0, m: 17, big: 4, y: -0.03, light: 0.8 }, c17room: { tile: T.C17A_WALL, v: 0, m: 17, big: 4, y: -0.03, light: 0.8 }, c16steam: { tile: T.C16A_CWALL, v: 0, m: 128, big: 4, pick: () => 8, y: -0.03, light: 0.8 }, c16valley: { tile: T.C16A_CLIFF, v: 0, m: 128, big: 4, y: -0.03, light: 0.9 }, c16forest: { tile: T.C16D_CLIFF, v: 0, m: 17, big: 4, y: -0.03, light: 0.86 }, c16heart: { tile: T.C16D_WALL, v: 0, m: 17, big: 4, y: -0.03, light: 0.8 }, c16hall: { tile: T.C16B_WALL, v: 0, m: 17, big: 4, y: -0.03, light: 0.8 }, c16rock: { tile: T.C16B_CLIFF, v: 0, m: 17, big: 4, y: -0.03, light: 0.86 }, c16ice: { tile: T.C16C_CLIFF, v: 0, m: 17, big: 4, y: -0.03, light: 1 }, c16cave: { tile: T.C16C_WALL, v: 0, m: 17, big: 4, y: -0.03, light: 0.8 }, c15bone: { tile: T.C15D_CLIFF, v: 64, y: -0.03, light: 0.9 }, c15sea: { tile: T.C15A_SEA, v: 17, y: -0.03, light: 1 }, c15grass: { tile: T.C15A_TALL, v: 1, y: -0.03, light: 0.94 }, c15sky: { tile: T.C15A_SKY, v: 0, y: -0.03, light: 1, big: 4 }, c15drift: { tile: T.C15A_TALL, v: 1, y: -3.4, light: 0.86 }, c15leaf: { tile: T.C15C_CANOPY, v: 0, y: -0.03, light: 1, big: 4 } };
 const VERT = `
   vec3 b15 = vec3(aBase.x, 0.0, aBase.y); float up15 = aBase.z, w15 = aBase.w, lean15 = 0.0, low15 = 1.0;
   if (w15 > 0.0) {
