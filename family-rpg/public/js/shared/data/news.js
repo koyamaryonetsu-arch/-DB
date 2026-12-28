@@ -11,6 +11,11 @@ import { PART5_C16A_OPEN } from '../maps/c16a-flags.js';
 import { PART5_C17A_OPEN } from '../maps/c17a-flags.js';
 
 export const NEWS = [
+  // テニスの 当たりの 判定（data/tennis.js の REACH・先に 押して よい）
+  ...(FAMILY_DUNGEON_OPEN && fdOf('tennis').ready ? [{
+      id: 'fd-tennis3', date: '2026-12-28', title: 'テニスが打ちやすくなった',
+      text: '走りながらでも、球を打ち返しやすくなりました。少し早めにボタンを押すと、構えて待ち、いちばん良い所で自動で振ります。\n届く広さも増えました。その分、ボスの球は少し速く、左右に散るようになっています。',
+    }] : []),
   // テニスの 作り直し（data/tennis.js・tennis-boss.js）
   ...(FAMILY_DUNGEON_OPEN && fdOf('tennis').ready ? [{
       id: 'fd-tennis2',
