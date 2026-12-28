@@ -172,7 +172,7 @@ export class StoryView {
   look(c) { this.ev = { e: 'card', card: c, again: 1, i: 0, st: c.need ? list(c.act).length : 0, at: performance.now(), mode: c.need ? 'ask' : 'read' }; }
   line(st, def) { return Array.isArray(st) ? { who: st[0], t: st[1], face: st[2] } : { who: def ?? null, t: st }; }
   // 1人の 時は、話す 相手が いない
-  tellBtn(c) { return this.s.solo ? null : [c ? 'この手掛かりを話す' : 'みんなに話す', () => { if (c) this.send('chat', { card: c.id }); else this.m.openTell(); }]; }
+  tellBtn(c) { return this.s.solo ? null : [c ? (innerWidth < 350 ? 'この札を話す' : 'この手掛かりを話す') : 'みんなに話す', () => { if (c) this.send('chat', { card: c.id }); else this.m.openTell(); }]; }
   // 先へ 進む 前に 残って いる 物（止めは しない。知らせる だけ）
   rest() { const s = this.s, n = s.next; return !n ? '' : n.lack > (n.hush || 0) ? `まだ見つけていない手掛かりが、${n.lack - (n.hush || 0)}つある` : n.hush || n.talk ? 'まだ聞いていない話がある' : s.rooms.some((r) => r.left) ? 'まだ見ていない所がある' : ''; }
   man(id, mood, key = '', o = {}) { return { key: `man:${id}:${mood}:${key}`, cls: o.cls, layer: o.layer, draw: (x, w, h) => person(x, id, mood, w, h, { z: w > h ? 1.05 : h < 300 ? 1.12 : 1, dy: h > w * 1.15 ? -h * 0.05 : h * 0.06, under: o.under }) }; }

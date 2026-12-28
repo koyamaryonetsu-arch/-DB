@@ -127,7 +127,7 @@ test('抜ける・もどる・つなぎ直し・放って おく・とちゅう�
   for (let i = 0; i < 125; i++) { a.send({ t: 'my', k: 'hi' }); b.send({ t: 'my', k: 'hi' }); await tick(world, bots, 20); } assert.ok(!M.ids().includes(c.s.charId)); act(a, 'next'); act(b, 'yes'); assert.equal(G.ph, 'ask', '知らせずに 飛ばさない'); await spin(world, bots, run, 122000); assert.equal(G.ph, 'quiz'); assert.equal(sy(a).quiz.names.length, 2, '1回 待った 後は 数えない');
   leaveFd(world, b.s); for (let i = 0; i < 9; i++) answerNow(a, goodAnswer(T)); await spin(world, bots, run, 32000); assert.equal(G.ph, 'scene'); assert.equal(G.scene.id, 'none');
   joinFdRun(world, run, b.s); await tick(world, bots, 3); assert.equal(sy(b).scene.id, 'none', 'もどった 人は 今の 場面から'); await readAll(world, bots); assert.equal(G.ph, 'bell');
-  doIt(a, ['pairs', { id: 'bell' }]); doIt(b, ['pairs', { id: 'bell' }]); assert.equal(sy(a).wait.n, 2); await spin(world, bots, run, 31000); assert.equal(G.scene.id, 'flash:bell'); await readAll(world, bots); assert.equal(G.ch, 3); assert.ok(evs(c, 'flash').some((m) => m.ok && m.id === 'bell')); assert.equal(sy(c).board.qs.find((q) => q.id === 'when').tmp, 0);
+  doIt(a, ['pairs', { id: 'bell' }]); doIt(b, ['pairs', { id: 'bell' }]); await tick(world, bots, 3); assert.equal(G.scene?.id, 'flash:bell', '1回 飛ばした 人は、さわるまで 待たない'); await readAll(world, bots); assert.equal(G.ch, 3); assert.ok(evs(c, 'flash').some((m) => m.ok && m.id === 'bell')); assert.equal(sy(c).board.qs.find((q) => q.id === 'when').tmp, 0);
   { const n2 = a.msgs.length; a.send({ t: 'my', k: 'in' }); assert.equal(a.msgs.slice(n2).filter((m) => m.k === 'sy').pop()?.s.ch, 3, '画面を 開き直した 時'); }
 });
 
