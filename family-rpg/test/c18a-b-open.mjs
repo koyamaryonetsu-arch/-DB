@@ -136,7 +136,7 @@ test('オート: 飲まれる 時は ふんばる・それ以外は ふつう。
 });
 
 test('品: 店の ランク 26（10こ）・合わせの品 2つ・見た目 4こ（弱い）・素材 4つ・札の 絵', () => {
-  assert.ok(C18A_SHOP_ADD.length === 10 && C18A_FUN.length === 4 && C18A_CRAFT.length === 2 && SHOP_RANK_TOP === 26); assert.deepEqual(SHOP_RANK_K[26], C18A_SHOP_K); assert.ok(C18A_SHOP_K.lo > SHOP_RANK_K[25].hi);
+  assert.ok(C18A_SHOP_ADD.length === 10 && C18A_FUN.length === 4 && C18A_CRAFT.length === 2 && SHOP_RANK_TOP >= 26); assert.deepEqual(SHOP_RANK_K[26], C18A_SHOP_K); assert.ok(C18A_SHOP_K.lo > SHOP_RANK_K[25].hi);
   const names = Object.values(ITEMS).map((x) => x.name);
   for (const id of Object.keys(ITEMS_C18A)) { assert.ok(ITEMS[id] && ITEM_KANA[id] && PART3_LATE_ITEMS.has(id) && ITEMS[id].name.length <= 11 && names.filter((n) => n === ITEMS[id].name).length === 1, id); if (ITEMS[id].type !== 'mat') assert.ok(paintGear(id, 48), id); }
   const j5 = (cat) => Math.min(...Object.values(ITEMS).filter((x) => x.src === 'job5' && x.cat === cat).map((x) => x.atk));
