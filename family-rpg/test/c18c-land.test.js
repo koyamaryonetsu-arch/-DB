@@ -25,3 +25,9 @@ sails.forEach((m, n) => test(`帆の 上 ${n + 1}階: 道・ぬい目・巻き�
   for (const t of TEARS18C[n]) { assert.ok(cells(t).every((q) => ch(q) === 't'), `破れ目 ${t.x},${t.y}`); if (n) assert.equal(SAIL_ROWS18C[n - 1][t.back.y][t.back.x], 's', `落ちた 先 ${t.back.x},${t.back.y}`); }
   for (const [x, y] of SAIL_CHESTS18C[n]) assert.ok(at({ x, y }) || high.some((f) => f({ x, y })), `箱 ${x},${y}`); for (const q of SAIL_ITEMS18C[n]) assert.ok(near.some(([a, b]) => at({ x: q.x + a, y: q.y + b })), q.id);
 }));
+test('しおり場・家の 中・綱倉・一番 高い 所: 台本の 立つ 所・調べる 物・箱へ 行ける', async () => {
+  const R = await import('../public/js/shared/maps/c18c-rows.js'), S = (id, P, I, extra = []) => { const m = by(id), at = flood(m, P.arrive), pts = Object.entries(P).filter(([k, p]) => !['chairs', 'tear', 'line'].includes(k)); for (const [k, p] of [...pts, ...extra]) assert.ok(at(p), `${id} ${k}`); for (const q of I) assert.ok(near.some(([a, b]) => at({ x: q.x + a, y: q.y + b })), `${id} ${q.id}`); return at; };
+  const E = R.EDGE_POS18C.chairs; S('c18c_edge', R.EDGE_POS18C, R.EDGE_ITEMS18C, Array.from({ length: E.n }, (_, i) => [`いす ${i}`, { x: E.x + i * E.dx, y: E.y }]));
+  S('c18c_in_towa', R.TOWA_POS18C, R.TOWA_ITEMS18C); S('c18c_in_guest', R.GUEST_POS18C, R.GUEST_ITEMS18C); S('c18c_in_hall', R.HALL_POS18C, R.HALL_ITEMS18C); S('c18c_in_window', R.WIN_POS18C, R.WIN_ITEMS18C); S('c18c_hold', R.HOLD_POS18C, [], R.HOLD_CHESTS18C.map(([x, y]) => ['箱', { x, y }]));
+  S('c18c_top', R.TOP_POS18C, []); const top = by('c18c_top'), at = flood({ ...top, tiles: top.tiles.map((t, k) => top.gates.find((g) => g.y * top.w + g.x === k)?.open ?? t) }, R.TOP_POS18C.arrive); for (const q of R.TOP_ITEMS18C) assert.ok(at(q) || near.some(([a, b]) => at({ x: q.x + a, y: q.y + b })), q.id);
+});

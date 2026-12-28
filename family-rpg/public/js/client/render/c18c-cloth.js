@@ -5,6 +5,7 @@
 //   影は 計算しない。面の 明るさは、1マス 4点の 小さな 絵を 引きのばして 1回だけ かく
 import { makeCanvas } from './pixel.js';
 import { hash2 } from '../../shared/rng.js';
+import { tearAt } from '../../shared/c18c-rules.js';
 const R = (i, s) => hash2(i, s, 1961), H2 = (i, j, s) => hash2(i, j, 1970 + s), TAU = Math.PI * 2, cl = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v)), mix = (a, b, t) => a + (b - a) * t, Z = 28, K = 4;
 const hex = (c) => [1, 3, 5].map((i) => parseInt(c.slice(i, i + 2), 16)), blend = (a, b, t) => a.map((v, i) => v + (b[i] - v) * t), css = (c, a = 1) => `rgba(${c.map(Math.round).join()},${a})`;
 const vn = (x, y, s) => { const i = Math.floor(x), j = Math.floor(y), u = x - i, v = y - j, a = u * u * (3 - 2 * u), b = v * v * (3 - 2 * v); return mix(mix(H2(i, j, s), H2(i + 1, j, s), a), mix(H2(i, j + 1, s), H2(i + 1, j + 1, s), a), b); };
@@ -71,11 +72,15 @@ export function panel18(p) {
   for (const e of side) { for (const [lw, col] of [[8, '#1c2346'], [4.6, T ? '#fff2cc' : '#8d8872']]) { g.strokeStyle = col; g.lineWidth = lw; g.beginPath(); for (let i = 0; i <= 48; i++) g.lineTo(...pt(e, i / 48)); g.stroke(); } const n = Math.round(Math.hypot(e[2] - e[0], e[3] - e[1]) / Z); for (let i = 0; i <= n; i++) { const [x, y] = pt(e, i / n); g.fillStyle = '#1c2346'; g.beginPath(); g.arc(x, y, 5, 0, TAU); g.fill(); g.fillStyle = T ? '#ffd98c' : '#6d6a62'; g.beginPath(); g.arc(x, y, 3, 0, TAU); g.fill(); } }
   c.pr = Z; return [c];
 }
-export function tear18(p) { // 破れ目: 下から 町の 灯と 風。ふちが 2コマで はためく
-  return [0, 1].map((f) => { const W = p.w * Z, H = p.h * Z, c = makeCanvas(W, H), g = c.getContext('2d'), N = 22, P = [], X = (a, r) => W / 2 + Math.cos(a) * r * W * 0.44, Y = (a, r) => H / 2 + Math.sin(a) * r * H * 0.4; for (let i = 0; i < N; i++) { const a = i / N * TAU; P.push([a, i & 1 ? 0.56 + R(i, p.seed + 41) * 0.2 : 0.86 + R(i, p.seed + 43) * 0.16]); } const path = (k) => { g.beginPath(); for (const [a, r] of P) g.lineTo(X(a, r * k), Y(a, r * k)); g.closePath(); };
+// 破れ目: 下から 町の 灯と 風。コマ 0 静か（切れはしが ほとんど 口を とじて いる）・1／2 はためく・3 風が 落ちる（大きく 開き、白い すじが 下へ）。時間は しかけの きまり tearAt
+const tearPick = (f, p) => { const t = p.tear; if (!t) return 1 + (Math.floor(f.time / 420) & 1); const s = tearAt(t, f.game?.sky?.now?.() ?? Date.now()); return s === 0 ? 0 : s === 2 ? 3 : 1 + (Math.floor(f.time / 110) & 1); };
+export function tear18(p) {
+  const L = [0, 1, 2, 3].map((F) => { const f = F === 1, close = [0.3, 0.6, 0.6, 0.95][F]; const W = p.w * Z, H = p.h * Z, c = makeCanvas(W, H), g = c.getContext('2d'), N = 22, P = [], X = (a, r) => W / 2 + Math.cos(a) * r * W * 0.44, Y = (a, r) => H / 2 + Math.sin(a) * r * H * 0.4; for (let i = 0; i < N; i++) { const a = i / N * TAU; P.push([a, i & 1 ? 0.56 + R(i, p.seed + 41) * 0.2 : 0.86 + R(i, p.seed + 43) * 0.16]); } const path = (k) => { g.beginPath(); for (const [a, r] of P) g.lineTo(X(a, r * k), Y(a, r * k)); g.closePath(); };
     path(1.12); g.fillStyle = 'rgba(20,24,52,0.5)'; g.fill(); path(1); g.fillStyle = '#2b1a1c'; g.fill(); g.save(); g.clip(); glow(g, W / 2, H * 0.62, W * 0.5, '255,164,82', 0.95, 0.7); for (let i = 0; i < 9; i++) { g.fillStyle = i & 1 ? 'rgba(84,44,30,0.9)' : 'rgba(58,32,30,0.9)'; const x = W * (0.1 + i * 0.1), y = H * (0.5 + R(i, 47) * 0.3); g.beginPath(); g.moveTo(x - 9, y); g.lineTo(x, y - 7); g.lineTo(x + 9, y); g.lineTo(x + 7, y + 14); g.lineTo(x - 7, y + 14); g.fill(); g.fillStyle = '#ffd07c'; g.fillRect(x - 2, y + 3, 4, 5); } g.restore();
-    P.forEach(([a, r], i) => { if (i & 1) return; const b = P[(i + 1) % N], d = (f ? 1 : -1) * (i % 4 ? 0.1 : -0.12); g.fillStyle = i % 4 ? '#c9d2e8' : '#9ca8ca'; g.strokeStyle = '#2a3460'; g.lineWidth = 1.6; g.beginPath(); g.moveTo(X(a, r * 1.04), Y(a, r * 1.04)); g.lineTo(X(b[0], b[1] * 1.26), Y(b[0], b[1] * 1.26)); g.lineTo(X((a + b[0]) / 2 + d, r * (0.6 + d)), Y((a + b[0]) / 2 + d, r * (0.6 + d))); g.closePath(); g.fill(); g.stroke(); }); c.pr = Z; return c; });
+    P.forEach(([a, r], i) => { if (i & 1) return; const b = P[(i + 1) % N], d = (f ? 1 : -1) * (i % 4 ? 0.1 : -0.12); g.fillStyle = i % 4 ? '#c9d2e8' : '#9ca8ca'; g.strokeStyle = '#2a3460'; g.lineWidth = 1.6; g.beginPath(); g.moveTo(X(a, r * 1.04), Y(a, r * 1.04)); g.lineTo(X(b[0], b[1] * 1.26), Y(b[0], b[1] * 1.26)); g.lineTo(X((a + b[0]) / 2 + d, r * (close + d)), Y((a + b[0]) / 2 + d, r * (close + d))); g.closePath(); g.fill(); g.stroke(); }); if (F === 3) { g.lineCap = 'round'; for (let i = 0; i < 12; i++) { const x = W * (0.2 + R(i, p.seed + 71) * 0.6), y = H * (0.18 + R(i, p.seed + 72) * 0.4), q = g.createLinearGradient(0, y, 0, y + H * 0.36); q.addColorStop(0, 'rgba(255,255,255,0)'); q.addColorStop(1, 'rgba(255,255,255,0.85)'); g.strokeStyle = q; g.lineWidth = 3; g.beginPath(); g.moveTo(x, y); g.lineTo(x + (W / 2 - x) * 0.2, y + H * 0.36); g.stroke(); } } c.pr = Z; return c; });
+  L[0].pick = tearPick; return L;
 }
+export function mend18(p) { const c = makeCanvas(p.w * Z, p.h * Z), g = c.getContext('2d'), m = (p.h - 1) / 2; seam(g, [[-0.4, m + 0.25], [p.w * 0.3, m - 0.2], [p.w * 0.6, m + 0.2], [p.w - 1.6, m - 0.15]]); c.pr = Z; return [c]; } // ぬい終わった 裂け目: 長い もどる ぬい目
 // ───── 町 ─────
 const WOODS = [['#e4cba0', '#f2dfba', '#b7966a'], ['#dcc094', '#ecd6ae', '#ad8b60'], ['#ead4ae', '#f8e9ca', '#c0a076'], ['#d3b78e', '#e4cba4', '#a48359']];
 export function tier18(p) { // 段の 正面: 組んだ 柱と 筋かい。おくに だいだいの 灯。下へ いくほど 深い

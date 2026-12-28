@@ -131,27 +131,8 @@ const NAMES18C = [ // 帆に のこる 船の 名前（うすく）
 export const SAIL_PRINTS18C = SAIL_ROWS18C.map((m, n) => { const w = 48, h = 44, box = { x: (w - 1) / 2, y: (h - 1) / 2, w, h }, common = { lamps: LAMPS18C[n] };
   return [{ art: 'sail18', part: 'floor', mask: m, seams: SEAMS18C[n], names: NAMES18C[n], covers: COVERS18C[n], ...box, ...common, id: `f${n}` }, { art: 'sail18', part: 'hill', mask: m, drops: DROPS18C[n], ...box, ...common, up: 1.02, id: `h${n}` },
     ...PANELS18C[n].flatMap((p) => [true, false].map((tight) => ({ art: 'panel18', tight, ch: p.ch, hop: p.hop, mask: m.slice(p.y, p.y + p.h).map((r) => r.slice(p.x, p.x + p.w)), px: p.x, py: p.y, x: p.x + (p.w - 1) / 2, y: p.y + (p.h - 1) / 2, w: p.w, h: p.h, ...common, id: `p${n}.${p.id}.${+tight}`, [tight === p.tight ? 'not' : 'flag']: `@tn${p.id}` }))),
-    ...TEARS18C[n].map((t, i) => ({ art: 'tear18', x: t.x + (t.w - 1) / 2, y: t.y + (t.h - 1) / 2, w: t.w + 1, h: t.h + 1, seed: n * 9 + i, id: `r${n}.${i}` }))]; });
+    ...TEARS18C[n].map((t, i) => ({ art: 'tear18', tear: t, x: t.x + (t.w - 1) / 2, y: t.y + (t.h - 1) / 2, w: t.w + 1, h: t.h + 1, seed: n * 9 + i, id: `r${n}.${i}` }))]; });
 
-// ★ ここから 下は、まだ かりの 四角い 部屋（見本の あとで、同じ 名前の まま 作る）
-const room = (w, h) => Array.from({ length: h }, (_, y) => Array.from({ length: w }, (_, x) => (x && y && x < w - 1 && y < h - 1 ? 'f' : '#')).join(''));
-// ───── しおり場 ─────  chairs … いすの 列（11。左から）
-export const EDGE_ROWS18C = room(44, 30);
-export const EDGE_POS18C = { arrive: q(22, 25), south: q(22, 28), north: q(22, 1), back: q(22, 3), stand: q(22, 5), chairs: { x: 12, y: 14, n: 11, dx: 2 }, seto: q(22, 9), rest: q(33, 8) };
-export const EDGE_ITEMS18C = [it('stone', 7, 12, 3), it('broom', 19, 4), it('sand', 25, 4)];
-// ───── 家の 中 ─────
-export const TOWA_ROWS18C = room(18, 14), TOWA_POS18C = { arrive: q(9, 11), south: q(9, 12), towa: q(9, 5), table: q(5, 7), seto: q(13, 9) };
-export const TOWA_ITEMS18C = [it('bowls', 4, 6, 2), it('sail', 9, 3, 3), it('pins', 12, 4), it('spool', 14, 4), it('stove', 3, 3)];
-export const GUEST_ROWS18C = room(40, 18), GUEST_POS18C = { arrive: q(20, 15), south: q(20, 16), ring: q(20, 9), kanna: q(8, 6), yonaga: q(34, 12), sawara: q(29, 6), wall: q(16, 13) };
-export const GUEST_ITEMS18C = [it('nails', 16, 2, 9), it('kanna', 7, 4, 2), it('pods', 14, 9)];
-export const HALL_ROWS18C = room(24, 16), HALL_POS18C = { arrive: q(12, 13), south: q(12, 14), pan: q(12, 4) };
-export const HALL_ITEMS18C = [it('pan', 12, 3, 3)];
-export const WIN_ROWS18C = room(14, 12), WIN_POS18C = { arrive: q(7, 9), south: q(7, 10), desk: q(7, 5), window: q(10, 2) };
-export const WIN_ITEMS18C = [it('desk', 7, 4, 2)];
-// ───── 綱倉の 床下（魔物が 出る）─────
-export const HOLD_ROWS18C = room(32, 26), HOLD_POS18C = { arrive: q(16, 21), south: q(16, 23) };
-export const HOLD_CHESTS18C = [[5, 4], [26, 6]];
-export const TOP_ROWS18C = room(40, 32), TOP_POS18C = { arrive: q(20, 28), south: q(20, 30), tear: { x: 20, y: 10, w: 9 }, haruka: q(20, 11), towa: q(18, 12), start: q(20, 16), line: { x: 1, y: 19, w: 38, h: 1 } };
-export const TOP_ITEMS18C = [it('seam', 20, 9, 3, { flag: 'c18c_tear' }), it('needle', 17, 10, 1, { flag: 'c18c_tear' })];
+export * from './c18c-rooms.js'; // しおり場・家の 中・綱倉・一番 高い 所
 // 第2幕の 地図との つなぎ目（かりの 所。土地の 係が 決め直して よい）: 船団 3階の 奥、町側の 道
 export const TOWN_GATE18C = q(8, 1), TOWN_BACK18C = q(9, 2);
