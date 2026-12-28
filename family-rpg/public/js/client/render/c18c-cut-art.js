@@ -11,7 +11,7 @@ const full = (g, c) => g.drawImage(c, -c.width / 8, -c.height / 8, c.width / 4, 
 const pg = (g, P, c) => { g.fillStyle = c; g.beginPath(); P.forEach((p) => g.lineTo(...p)); g.closePath(); g.fill(); };
 const circ = (x, y, r, n = 18, b = r) => Array.from({ length: n }, (_, i) => [x + cos(i / n * TAU) * r, y + sin(i / n * TAU) * b]);
 // 画面を よこぎる 長い しわ（crease の 点の 上限に かからない ように、わくの 中だけを ほそく かく）
-const across = (K, f, L, ids) => { for (const [ys, w = 1] of L) { const P = ys.map((y, i) => [mix(f.x0 - 6, f.x1 + 6, i / (ys.length - 1)), y]); K.crease(P.map(([x, y]) => [x, y + 1.6]), 1.5 * w, -0.1, ids); K.crease(P, 0.8 * w, -0.24, ids); K.crease(P.map(([x, y]) => [x, y - 1.3]), 0.5 * w, 0.16, ids); } };
+const across = (K, f, L, ids) => { for (const [ys, w = 1] of L) { const P = ys.map((y, i) => [mix(f.x0 - 6, f.x1 + 15, i / (ys.length - 1)), y]); K.crease(P.map(([x, y]) => [x, y + 1.6]), 1.5 * w, -0.1, ids); K.crease(P, 0.8 * w, -0.24, ids); K.crease(P.map(([x, y]) => [x, y - 1.3]), 0.5 * w, 0.16, ids); } };
 const SKN = so(['#855040', '#a86e58', '#c8907a', '#deae96', '#f0ceb8', '#ffe8d8'], '#46261f');
 const SKNN = so(['#a06a56', '#c08a74', '#d8a892', '#e8c2ac', '#f4d6c4', '#ffeee2'], '#5a3026');
 const cuff = (K) => { K.tube([[84, 88], [66, 67], [55, 53]], [17, 16, 14.6], AI); K.tube([[45, 60], [54, 53.4], [63, 44]], [3.8, 4.2, 3.8], AI, { cast: true, bias: 0.12 }); K.crease([[70, 62], [66, 70], [68, 78]], 1.6, -0.3); };
