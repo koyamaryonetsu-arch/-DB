@@ -1,4 +1,4 @@
-// 謎解きの扉の 名探偵: くじの 確かめ（少しだけ。たくさんは tools/mystery-case-check.mjs）と、本物の 世界で 最後まで
+// 謎解きの扉の 名探偵（★2〜5。★1は 物語 → mystery-story.test.js）: くじの 確かめ（少しだけ。たくさんは tools/mystery-case-check.mjs）と、本物の 世界で 最後まで
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { begin, look, tick, finish, put } from './mystery-play.js';
@@ -62,7 +62,7 @@ test('事件の 部屋の 物・人・外した 時の 言葉・正体が そろ
   }
 });
 
-for (const [star, n] of [[1, 1], [2, 2], [5, 3]]) test(`★${star}・${n}人: 調べて、うそを くずして、犯人を 当てて、ボスに 勝つ`, async () => {
+for (const [star, n] of [[2, 1], [3, 2], [5, 3]]) test(`★${star}・${n}人: 調べて、うそを くずして、犯人を 当てて、ボスに 勝つ`, async () => {
   const { world, bots, run, P } = await begin(4100 + star, n, star, { mode: 'case', prac: n === 1, lv: star > 2 ? 120 : 60 });
   const G = run.st.G, secret = () => JSON.stringify([G.c, G.way, G.t, G.f, G.role, G.at, G.clues]), first = secret(), from = new Map(bots.map((b) => [b, b.msgs.length])); assert.equal(run.st.ph, 'play');
   findMine(world, bots, run, P);
@@ -90,8 +90,8 @@ for (const [star, n] of [[1, 1], [2, 2], [5, 3]]) test(`★${star}・${n}人: �
 });
 
 test('全員が 外しても、真相が 出て、強い ボスに なり、終われる。切れた 人の 手がかりは 残った 人へ', async () => {
-  const { world, bots, run, P } = await begin(4207, 2, 1, { mode: 'case', lv: 60 });
-  const G = run.st.G, [a, b] = bots, wrong = CASES[1].people.find((p) => p.id !== G.c).id;
+  const { world, bots, run, P } = await begin(4207, 2, 2, { mode: 'case', lv: 60 });
+  const G = run.st.G, [a, b] = bots, wrong = CASES[2].people.find((p) => p.id !== G.c).id;
   b.s.away = true; await tick(world, bots, 200);
   assert.ok(Object.values(G.own).every((id) => id === a.s.charId), JSON.stringify(G.own));
   b.s.away = false; await tick(world, bots, 10);
@@ -104,7 +104,7 @@ test('全員が 外しても、真相が 出て、強い ボスに なり、終�
 
 test('答え選び: ほかの 全員が 答えて 30秒、のこりの 人が さわって いなければ 先へ。選んで いる 人は 待つ', async () => {
   for (const busy of [false, true]) {
-    const { world, bots, run, P } = await begin(4211, 3, 1, { mode: 'case', lv: 60 }), G = run.st.G, [a, b, c] = bots;
+    const { world, bots, run, P } = await begin(4211, 3, 2, { mode: 'case', lv: 60 }), G = run.st.G, [a, b, c] = bots;
     look(world, a, P.table); act(a, 'table', 'go'); act(b, 'ready', 'yes'); act(c, 'ready', 'yes'); assert.equal(G.ph, 'vote'); await tick(world, bots, 700); assert.equal(G.ph, 'vote', 'まだ だれも 答えて いない');
     act(a, 'vote', 'try', { who: G.c, clue: '' }); await tick(world, bots, 20); act(b, 'vote', 'try', { who: G.c, clue: '' });
     for (let i = 0; i < 32 && G.ph === 'vote'; i++) { if (busy) c.send({ t: 'my', k: 'hi' }); await tick(world, bots, 20); if (i === 27) assert.equal(G.ph, 'vote', '30秒までは 待つ'); }
@@ -112,7 +112,7 @@ test('答え選び: ほかの 全員が 答えて 30秒、のこりの 人が �
   }
 });
 test('答え選び: 始まる 前に 2分 手を 止めて いた 人も、いっしょに 集まり、30秒は 待って もらえる', async () => {
-  const { world, bots, run, P } = await begin(4212, 3, 1, { mode: 'case', lv: 60 }), G = run.st.G, M = run.st.M, [a, b, c] = bots, id = c.s.charId;
+  const { world, bots, run, P } = await begin(4212, 3, 2, { mode: 'case', lv: 60 }), G = run.st.G, M = run.st.M, [a, b, c] = bots, id = c.s.charId;
   put(world, c, P.seats[personOf(G, G.c).at].map((v, i) => v + i)); const far = M.at(id);
   for (let i = 0; i < 26; i++) { for (const x of [a, b]) x.send({ t: 'my', k: 'hi' }); await tick(world, bots, 100); } assert.ok(!M.ids().includes(id), '2分 さわって いない');
   look(world, a, P.table); act(a, 'table', 'go'); act(b, 'ready', 'yes'); assert.equal(G.ph, 'vote'); assert.equal(M.ids().length, 3);

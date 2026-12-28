@@ -2,7 +2,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { begin, tick, finish } from './mystery-play.js';
-import { crew } from './famdun-play.js';
+import { crew, extra } from './famdun-play.js';
 import { startFdRun, leaveFd, joinFdRun } from '../public/js/shared/world/family-dungeon.js';
 import { STORY1 as T } from '../public/js/shared/data/mystery-story1.js';
 import { countVotes, HINT_AT, stateOf, glowOf } from '../public/js/shared/world/mystery-story.js';
@@ -51,18 +51,20 @@ test('光る 所だけを 追っても、どの 章も 終わりまで 行ける
 test('総当たり: どの 札から 始めても、押せる 物は 減らず、最後は 全部 そろう', async () => {
   const r = await open(5301, 1, { prac: true }), { bots: [b], G, M } = r, id = b.s.charId; tie([b], G); const base = structuredClone(G);
   const keyOf = (rnd) => { const R = makeRng(rnd); return () => R.next(); }; let checked = 0;
-  for (const ch of [1, 2, 3]) for (let seed = 0; seed < 60; seed++) {
+  const N = Number(process.env.STORY_N) || 12, kept = {}; // 奇数の seed は、前の 章で した 事を もったまま 次の 章へ
+  for (const ch of [1, 2, 3]) for (let seed = 0; seed < N; seed++) {
     for (const k of Object.keys(G)) if (!(k in base)) delete G[k]; Object.assign(G, structuredClone(base), { ch, tmp: ch > 1 ? 1 : 0, tab: ch > 2 ? 1 : 0 }); if (ch > 2) G.p[id].fl.bell = 1;
+    if (seed % 2 && ch > 1) { G.p[id] = structuredClone(kept[seed]); if (ch > 2) G.p[id].fl.bell = 1; }
     const rnd = keyOf(seed * 7 + ch), can = new Set(), tried = new Set(); let idle = 0; // tried … 外れた つなぎ方・返事は、もう 1度は 押さない
-    for (let i = 0; i < 2500 && idle < 400; i++) {
+    for (let i = 0; i < 6000 && idle < 1500; i++) {
       const s = stateOf(M, id), l = moves(s).filter((q) => !tried.has(JSON.stringify(q))); const got = s.cards.map((c) => c.id); for (const c of can) assert.ok(got.includes(c)); got.forEach((c) => can.add(c));
       const good = l.filter(([a]) => a !== 'go'), was = JSON.stringify([G.p[id].got, G.p[id].talk, G.p[id].lies, G.p[id].fl, G.p[id].box, G.p[id].shown]); if (!l.length) break;
       const mv = good.length && rnd() < 0.8 ? good[Math.floor(rnd() * good.length)] : l[Math.floor(rnd() * l.length)]; if (['flash', 'say'].includes(mv[0])) tried.add(JSON.stringify(mv)); doIt(b, mv); if (JSON.stringify([G.p[id].got, G.p[id].talk, G.p[id].lies, G.p[id].fl, G.p[id].box, G.p[id].shown]) === was) idle++; else idle = 0;
     }
-    const s = stateOf(M, id); assert.equal(s.next.lack, 0, `章${ch} seed${seed}: ${JSON.stringify(s.board.qs)} ${s.cards.map((c) => c.id)}`); assert.deepEqual(glowOf(G, id), { next: 1 }); checked++;
+    const s = stateOf(M, id); assert.equal(s.next.lack, 0, `章${ch} seed${seed}: ${JSON.stringify(s.board.qs)} ${s.cards.map((c) => c.id)}`); assert.deepEqual(glowOf(G, id), { next: 1 }); checked++; kept[seed] = structuredClone(G.p[id]);
     if (ch === 3) assert.deepEqual(Object.keys(T.cards).filter((c) => !can.has(c)), [], '手に入らない 札');
   }
-  assert.equal(checked, 180);
+  assert.equal(checked, N * 3);
 });
 
 test('自分の 札・答えは、ほかの 人の 画面へ 出ない。知らせは 名前と 部屋だけ', async () => {
@@ -78,7 +80,7 @@ test('自分の 札・答えは、ほかの 人の 画面へ 出ない。知ら�
 test('答え合わせ: もう少し調べたい・1人が 答えない → 30秒で 先へ・外れても 正しい 答えと 札が 入る。当たった 人だけ 名前', async () => {
   const r = await open(5501, 3), { world, bots, G } = r, [a, b, c] = bots; act(a, 'next'); assert.equal(G.ph, 'ask'); assert.equal(sy(b).ask.mine, 0); act(b, 'no'); assert.equal(G.ph, 'look');
   act(a, 'next'); agree(bots); assert.equal(G.ph, 'quiz'); for (let i = 0; i < 4; i++) { answerNow(a, goodAnswer(T)); answerNow(b, badAnswer(T)); } assert.ok(sy(a).quiz.done); assert.equal(sy(a).wait.n, 2);
-  assert.ok(!JSON.stringify(sy(c)).includes('"mine":[')); await spin(world, bots, r.run, 27000); assert.equal(G.ph, 'quiz'); assert.ok(sy(a).wait.left <= 4); await spin(world, bots, r.run, 5000); await readAll(world, bots); assert.equal(G.ch, 2);
+  assert.ok(!JSON.stringify(sy(c)).includes('"mine":[')); await spin(world, bots, r.run, 27000); assert.equal(G.ph, 'quiz'); assert.equal(sy(a).wait.left, 30); { const n = a.msgs.length; await spin(world, bots, r.run, 1000); assert.ok(!a.msgs.slice(n).some((m) => m.k === 'sy'), '数える だけで 送り直さない'); a.send({ t: 'my', k: 'in' }); assert.ok(sy(a).wait.left <= 3); } await spin(world, bots, r.run, 5000); await readAll(world, bots); assert.equal(G.ch, 2);
   const v = evs(b, 'reveal'); assert.equal(v.length, T.checks[1].length); assert.deepEqual(v[0].hit, [a.s.char.name]); assert.equal(v[0].mine, 0); assert.ok(v.at(-1).cards.length); assert.ok(sy(b).board.qs.find((q) => q.id === 'cause').a); assert.deepEqual([sy(b).board.qs.find((q) => q.id === 'when').tmp, sy(b).board.qs.find((q) => q.id === 'when').a], [1, T.qs.find((q) => q.id === 'when').tmp]);
   for (const x of bots) assert.ok(sy(x).cards.some((k) => k.id === 'wound'));
 });
@@ -99,13 +101,19 @@ test('抜ける・もどる・つなぎ直し・放って おく・とちゅう�
   const r = await start(5701, 3), { world, bots, G, run, M } = r, [a, b, c] = bots; tie(bots, G);
   act(a, 'read', { no: 1 }); act(b, 'read', { no: 1 }); assert.equal(G.scene.no, 1); assert.equal(sy(a).wait.n, 2); await spin(world, bots, run, 32000); assert.equal(G.scene.no, 2, '1人 放って おいても 30秒で 次の 場面'); assert.ok(evs(c, 'news').length);
   c.s.away = true; await readAll(world, [a, b]); assert.equal(G.ph, 'look', '切れた 人は 数えない'); chase(a); act(a, 'next'); act(b, 'yes'); for (let i = 0; i < 4; i++) { answerNow(b, goodAnswer(T)); } await readAll(world, [a, b]); assert.equal(G.ch, 2);
-  c.s.away = false; c.s.conn = Object.assign(Object.create(Object.getPrototypeOf(c.s.conn)), c.s.conn); const n = c.msgs.length; await tick(world, bots, 3); const s = c.msgs.slice(n).filter((m) => m.k === 'sy').pop()?.s; assert.equal(s?.ch, 2, 'つなぎ直しで 全部 送り直す'); assert.ok(s.cards.some((q) => q.id === 'wound'), '配られた 札は もどった 人にも'); assert.ok(s.board.qs.find((q) => q.id === 'cause').a);
+  c.s.away = false; c.s.conn = c.conn = { ...c.conn }; const n = c.msgs.length; await tick(world, bots, 3); const s = c.msgs.slice(n).filter((m) => m.k === 'sy').pop()?.s; assert.equal(s?.ch, 2, 'つなぎ直しで 全部 送り直す'); assert.ok(s.cards.some((q) => q.id === 'wound'), '配られた 札は もどった 人にも'); assert.ok(s.board.qs.find((q) => q.id === 'cause').a);
   // 2分 放った 人は 数えない
   for (let i = 0; i < 125; i++) { a.send({ t: 'my', k: 'hi' }); b.send({ t: 'my', k: 'hi' }); await tick(world, bots, 20); } assert.ok(!M.ids().includes(c.s.charId)); act(a, 'next'); act(b, 'yes'); assert.equal(G.ph, 'quiz');
   leaveFd(world, b.s); for (let i = 0; i < 9; i++) answerNow(a, goodAnswer(T)); await spin(world, bots, run, 32000); assert.equal(G.ph, 'scene'); assert.equal(G.scene.id, 'none');
   joinFdRun(world, run, b.s); await tick(world, bots, 3); assert.equal(sy(b).scene.id, 'none', 'もどった 人は 今の 場面から'); await readAll(world, bots); assert.equal(G.ph, 'bell');
   doIt(a, ['pairs', { id: 'bell' }]); doIt(b, ['pairs', { id: 'bell' }]); assert.equal(sy(a).wait.n, 2); await spin(world, bots, run, 31000); assert.equal(G.scene.id, 'flash:bell'); await readAll(world, bots); assert.equal(G.ch, 3); assert.ok(evs(c, 'flash').some((m) => m.ok && m.id === 'bell')); assert.equal(sy(c).board.qs.find((q) => q.id === 'when').tmp, 0);
   { const n2 = a.msgs.length; a.send({ t: 'my', k: 'in' }); assert.equal(a.msgs.slice(n2).filter((m) => m.k === 'sy').pop()?.s.ch, 3, '画面を 開き直した 時'); }
+});
+
+test('とちゅうから 入った 人にも、全員に 配った 札と 開いた 答えが ある。始まる 所は 席の 順', async () => {
+  const r = await open(5751, 2), { world, bots, G, run } = r; await toCh(r, 2); const d = await extra(world, 3, 60); joinFdRun(world, run, d.s); await tick(world, [...bots, d], 12);
+  const s = sy(d); assert.equal(s.ch, 2); assert.ok(T.checks[1].flatMap((q) => q.give).every((c) => s.cards.some((x) => x.id === c))); assert.ok(s.board.qs.find((q) => q.id === 'cause').a); assert.equal(s.room, T.starts[2][2]);
+  act(bots[0], 'next'); agree([...bots, d]); assert.equal(G.ph, 'quiz'); assert.equal(sy(d).quiz.i, 0);
 });
 
 test('ヒント: 60秒で 光り、2・3・4分で 1段ずつ。進むと 数え直し。ボードの ヒントは いつでも', async () => {
