@@ -97,6 +97,8 @@ import { holdObj2D, holdEntity3D, holdFacing } from './hold-view.js';
 // 第104回 A班: 第3部 第3章 第4幕の 音の 間（歌の 絵・鳴らした 台・じゅんが 光る・曲の towerStage。client/c11d-view.js）
 import { FD_LIST } from '../shared/data/family-dungeon.js';
 import { fdProp, isFdProp } from './render/fd-props.js'; // 家族ダンジョン
+import { mysProp, isMysProp } from './render/mystery-props.js'; // 謎解きの扉
+import { mysMan, isMysMan } from './render/mystery-face.js';
 import { fdFieldMax } from './render/fd-art.js';
 import { drawFdDark2D, drawFdDark3D, drawFdFace, drawFdRain } from './render/fd-dark.js';
 import { noteQs, clearQs, updateQs, drawQs2D, addQs3D, drawQsPops, qsHides, qsBlocks, qsOpens, qsLook, drawLit2D, drawLit3D } from './qv-scene-view.js'; // 第142回 Q: サブクエストの その場で 遊ぶ 場面
@@ -274,6 +276,7 @@ function fineFace(sp, k, old) {
 // 広間の 扉（fd_d_番_o_★_名前）: 丸い 窓に、その ダンジョンの 主の 絵を 重ねる（絵が できるまでは 窓だけ）
 const doorCache = new Map();
 function fdDoorSprite(kind) {
+  if (kind.startsWith('fd_d_4_')) return fdProp(kind); // 謎解きの扉は 魔物を かさねない
   if (doorCache.has(kind)) return doorCache.get(kind);
   const base = fdProp(kind), art = kind.split('_')[3] === 'o' && kind.split('_')[2] !== '3' && FD_LIST[+kind.split('_')[2]]?.art, m = art && (monSmall(art, 34, false) || monsterCanvas(art, 0, true));
   if (!m) return base;
@@ -301,6 +304,8 @@ export function npcSprite(kind, dir, frame) {
   if (kind === 'fd_box' || kind === 'fd_box_open') return chestCanvas3d(kind === 'fd_box_open'); // 家族ダンジョンの 宝箱
   if (kind.startsWith('fd_d_')) return fdDoorSprite(kind);
   if (kind.startsWith('fd_') && isFdProp(kind)) return fdProp(kind, performance.now()); // 家族ダンジョンの かざり・遊びの 物
+  if (kind.startsWith('mys_') && isMysProp(kind)) return mysProp(kind, performance.now()); // 謎解きの扉の 部屋の物
+  if (isMysMan(kind)) return mysMan(kind, dir, performance.now()); // 名探偵の 人
   if (kind.startsWith('monf:')) {
     const c = monActor(kind) || monsterCanvas(kind.slice(5).split('@')[0], 0, true);
     if (dir !== 'right' || !kind.startsWith('monf:c16')) return c; // 第157回: 走り回る 主は 右向きも
