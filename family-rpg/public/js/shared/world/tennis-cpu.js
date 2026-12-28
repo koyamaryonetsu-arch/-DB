@@ -14,12 +14,13 @@ function best(q, b, now) {
 export function brain(world, st, p, now) {
   const G = st.G, team = p.team, S = sgn(team), sh = shapeAt(G.env, now), sv = G.sv && svSpot(G, p.i);
   if (sv) { svMove(p, sv, now, G.sv.at, DT); p.at = now; p.rush = false; if (G.sv.i === p.i) serveBy(world, st, p, now); return; }
+  const read = G.boss ? 0 : G.soft?.[1 - team] || 0; // 相手が 続けて 使った ドロップの 数: 2回から 読んで 前へ 出る・3回目からは ほぼ 返す
   const mates = G.on[team].map((i) => st.ps.get(i)), rank = (q, o) => o.s + (o.how !== 'ground' ? 0.6 : 0) + (q !== p && !auto(q, now) ? 0.15 : 0) - q.i * 1e-6;
   const mine = (b) => { const o = best(p, b, now); if (b.only) return null; if (G.boss && b.for !== undefined && b.for !== p.i) { const f = st.ps.get(b.for); if (!f || auto(f, now) || best(f, b, now).s > -0.2) return null; } else if (G.boss && b.for === p.i) return o; const me = rank(p, o); return mates.every((q) => q === p || (G.boss && q.i === b.for) || me > rank(q, best(q, b, now))) ? o : null; };
-  const l = G.balls.filter((q) => !q.fly && q.side === team && now > q.t0 + (q.kind === 'soft' ? Math.max(120, 430 - 130 * (G.soft?.[1 - team] || 0)) : LV.react)).map((q) => [q, mine(q)]).filter((q) => q[1]).sort((a, c) => a[1].t1 - c[1].t1)[0], b = l?.[0], o = l?.[1]; let [gx, gy] = home(G, st, p, mates, S);
+  const l = G.balls.filter((q) => !q.fly && q.side === team && now > q.t0 + (q.kind === 'soft' ? [430, 300, 240, 130, 130][Math.round(read)] : LV.react)).map((q) => [q, mine(q)]).filter((q) => q[1]).sort((a, c) => a[1].t1 - c[1].t1)[0], b = l?.[0], o = l?.[1]; let [gx, gy] = home(G, st, p, mates, S); if (!b && read >= 2 && gy * S < -5) gy = (read >= 3 ? -7.4 : -8) * S;
   if (b) {
     gx = o.x; gy = o.how === 'ground' ? o.y - 0.2 * S : p.y;
-    if (p.plan?.id !== b.id || (p.plan.how === 'ground') !== (o.how === 'ground')) { const D = o.t1 - b.t0, bad = LV.flub + (G.boss ? 0 : LV.vs[G.star - 1]) + (b.pow > 1 ? 0.05 : 0) + (b.pow > 2 ? 0.14 : 0) + (D < 700 ? 0.08 : 0) + Math.min(0.08, G.rally * 0.004); p.plan = { id: b.id, how: o.how, d: gauss(world) * LV.sd + 10, no: rnd(world) < bad, ax: cl((rnd(world) * 2 - 1) * 1.3, -1, 1), r: rnd(world), u: rnd(world), w: rnd(world) }; }
+    if (p.plan?.id !== b.id || (p.plan.how === 'ground') !== (o.how === 'ground')) { const D = o.t1 - b.t0, bad = LV.flub + (G.boss ? 0 : LV.vs[G.star - 1]) + (b.pow > 1 ? 0.05 : 0) + (b.pow > 2 ? 0.14 : 0) + (D < 700 ? 0.08 : 0) + Math.min(0.08, G.rally * 0.004); p.plan = { id: b.id, how: o.how, d: gauss(world) * LV.sd + 10, no: rnd(world) < (b.kind === 'soft' && read >= 2 ? (read >= 3 ? 0.17 : 0.3) : bad), ax: cl((rnd(world) * 2 - 1) * 1.3, -1, 1), r: rnd(world), u: rnd(world), w: rnd(world) }; }
   }
   const dx = gx - p.x, dy = gy - p.y, d = Math.hypot(dx, dy), v = Math.min(1, d / 0.5), w = d > 0.15 ? { x: (dx / d) * v, y: (dy / d) * v } : { x: 0, y: 0 }; moveOf(p, w, DT, { team, fast: p.fast > now, slow: p.slow > now, k: p.down > now ? 0 : LV.k * dashOf(p, w, G.balls), wind: sh.wind, half: sh.half }); p.at = now;
   const P = p.plan; if (!b || P?.id !== b.id || P.no || now < o.t1 + P.d || p.down > now) return;
@@ -27,7 +28,7 @@ export function brain(world, st, p, now) {
   const foes = G.boss ? [] : G.on[1 - team].map((i) => st.ps.get(i)), net = foes.some((q) => Math.abs(q.y) < AIR.deep + 0.6), sk = p.gauge >= 1 && P.u < 0.45, soft = G.boss ? now < G.boss.back && P.u < 0.6 : c.how === 'ground' && !c.far && P.u > 0.85 && foes.every((q) => Math.abs(q.y) > SOFT.deep), kind = sk ? 'skill' : soft ? 'soft' : c.how !== 'smash' && (c.far ? P.r < 0.5 : P.r < (net ? 0.42 : 0.1)) ? 'high' : 'hit';
   if (!G.boss && mates.length < 2) p.rush = P.w < 0.16 && c.q !== 'weak'; // 1人の 時も、時々 前へ
   const ax = G.boss?.weak && P.w < 0.45 ? G.boss.weak.k : Math.abs(P.ax) < 0.25 ? 0 : P.ax;
-  strike(world, st, p, b, { kind, ax, ay: 0, t: now, ...c, q: sk || (b.kind === 'soft' && G.soft?.[1 - team] > 1.5) ? 'just' : guarded(st, p, c.q) });
+  strike(world, st, p, b, { kind, ax, ay: 0, t: now, ...c, q: sk || (b.kind === 'soft' && read >= 3 && !c.far && P.r < 0.25) ? 'just' : guarded(st, p, c.q) });
 }
 // 球を 待つ 所: 組なら 前と 後ろに 分かれる
 function home(G, st, p, mates, S) {

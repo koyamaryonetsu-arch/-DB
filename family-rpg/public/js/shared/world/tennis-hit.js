@@ -31,13 +31,13 @@ export function guarded(st, p, q) { if (q !== 'weak' || !p.ward) return q; p.war
 // 球を 打った（人も コンピューターも）
 export function strike(world, st, p, b, h) {
   const G = st.G, now = world.now(), sk = h.kind === 'skill', S = jobSign(p.job), id = ++G.ids, T = tier(p);
-  G.balls = G.balls.filter((q) => q !== b); p.hitAt = h.t; p.down = h.far ? h.t + DIVE_MS : 0; const sv = h.how === 'serve'; if (sv) { svKeep(G, p); G.sv = null; G.rally = 0; G.soft = [0, 0]; } else { p.hits++; if (h.q === 'just') p.justs++; G.rally++; } G.top = Math.max(G.top, G.rally);
+  G.balls = G.balls.filter((q) => q !== b); p.hitAt = h.t; p.down = h.far ? h.t + DIVE_MS : 0; const sv = h.how === 'serve'; if (sv) { svKeep(G, p); G.sv = null; G.rally = 0; } else { p.hits++; if (h.q === 'just') p.justs++; G.rally++; } G.top = Math.max(G.top, G.rally);
   if (sk) p.gauge = T.keep; else if (!sv) { fill(p, GAUGE[h.q] * (G.boss ? 1 : GAUGE.vs * (G.score[1 - p.team] - G.score[p.team] > 1 ? BEHIND : 1))); if (p.combo) p.combo--; }
   const B = G.boss; if (B && !sv) B.run++; let nb;
   if (b.big) nb = pushBig(world, st, p, b, h, id); // 大玉
   else nb = shotOf({ i: p.i, team: p.team, x: h.at?.[0] ?? p.x, y: h.at?.[1] ?? p.y, z: h.z, how: h.how, t: h.t, kind: h.kind, back: h.back, ax: h.ax, ay: h.ay, q: h.q, form: S.form, up: T.up }, { id, boss: !!B, ...(B ? { bx: B.x, wk: weakAt(B, h.t), fire: B.run >= FIRE_AT.boss } : { fast: fastOf(G) }), n: B ? 0 : G.rally, wind: shapeAt(G.env, h.t).wind });
   if (B && ['mini', 'duel'].includes(b.kind)) nb.was = b.kind;
-  { const l = (G.soft ||= [0, 0]); l[p.team] = nb.kind === 'soft' ? l[p.team] + 1 : Math.max(0, l[p.team] - 0.34); } // 続けて 使った ドロップ（コンピューターが 読む）
+  if (!sv) { const l = (G.soft ||= [0, 0]); l[p.team] = nb.kind === 'soft' ? Math.min(4, l[p.team] + 1) : Math.max(0, l[p.team] - 1.5); } // 続けて 使った ドロップ（点を またいで 数える。コンピューターが 読む: tennis-cpu.js）
   if (b.gold) gold(st, p); if (!B && !sv && G.rally > 1 && !b.gold && rnd(world) < GOLD.vs) nb.gold = 1; note(G, p, nb, h);
   if (b.free) nb.free = 1;
   G.balls.push(nb); st.out.push(['b', nb, b.id, h.q, h.how || '', h.far ? 1 : 0, h.back ? 1 : 0]);

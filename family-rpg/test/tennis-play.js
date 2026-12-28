@@ -43,7 +43,7 @@ export class TennisBot {
     if (b) {
       const m = mind(b), p = plan(b); gx = (p.x + m.ex) * S; gy = p.how === 'ground' ? (p.y + m.ey) * S : me.y * S;
       if (!m.done && !m.no && t >= p.t1 + m.d) { m.done = 1; this.idle = t + K.idle; let ax = 0, ay = 0; if (G.boss) ax = m.u < K.aim * 1.3 && G.boss.weak ? G.boss.weak.k : m.r * 2 - 1; else { const f = G.on[1 - me.team].map((i) => s.ps.get(i)).filter(Boolean), sp = [-1, 0, 1].sort((p, q) => Math.min(...f.map((o) => Math.abs(o.x * S - q * 4))) - Math.min(...f.map((o) => Math.abs(o.x * S - p * 4)))); ax = m.u < K.aim ? sp[0] : sp[Math.floor(m.r * 3)]; if (m.r > 0.9) ay = -1; }
-        this.aim = [ax, ay]; const big = b.only, sk = me.g >= 1 && !big && r() < K.skill, back = G.boss ? G.boss.back > t + 500 && !big && r() < K.soft : m.u > 0.93 && p.how === 'ground' && G.on[1 - me.team].every((i) => Math.abs(s.ps.get(i)?.y || 0) > 6.5); this.softs = (this.softs || 0) + (back ? 1 : 0); g.push(back ? 'soft' : sk ? 'skill' : m.r < 0.1 && !G.boss && p.how !== 'smash' ? 'high' : 'hit'); return { x: ax, y: ay }; }
+        this.aim = [ax, ay]; const big = b.only, sk = me.g >= 1 && !big && r() < K.skill, back = G.boss ? G.boss.back > t + 500 && !big && r() < K.soft : p.how === 'ground' && (this.plan.drop === 'only' || (this.plan.drop === 'mix' ? m.u > 0.7 : this.plan.drop !== 'none' && m.u > 0.93)) && (this.plan.drop === 'only' || G.on[1 - me.team].every((i) => Math.abs(s.ps.get(i)?.y || 0) > 6.5)); this.softs = (this.softs || 0) + (back ? 1 : 0); g.push(back ? 'soft' : sk ? 'skill' : m.r < 0.1 && !G.boss && p.how !== 'smash' ? 'high' : 'hit'); return { x: ax, y: ay }; }
     } else if (t < (this.idle || 0)) return { x: 0, y: 0 }; // 打った 後、少し 見とれる
     const dx = gx - me.x * S, dy = gy - me.y * S, d = Math.hypot(dx, dy); return d < (b ? 0.25 : K.lazy) ? { x: 0, y: 0 } : { x: dx / d, y: dy / d };
   }
@@ -62,7 +62,7 @@ const kindOf = (k) => (k === 'home' ? HOME : k === 'run' ? { ...HOME, run: true,
 export const playTennis = (opt = {}) => withClock(async () => {
   const { n = 2, up = 5, down = 5, jit = 0, skill = 0.5, seed = 1, star = 1, maxMin = 12, on = null, mode = 'vs', stay = false } = opt, rng = mul(seed), { world, bots } = opt.crew || await crew(seed, n), t0 = world.now();
   for (const [i, b] of bots.entries()) { if (star > 1) b.s.char.quests = { ...(b.s.char.quests || {}), fdStar: { tennis: star - 1 } }; if (opt.jobs) b.s.char.job = opt.jobs[i % opt.jobs.length]; }
-  const run = opt.run || startFdRun(world, bots.map((b) => b.s), 'tennis', star), ps = bots.map((b, i) => new TennisBot(world, b, { up, down, jit, skill: Array.isArray(skill) ? skill[i] : skill, rng, plan: { mode, star, stay } })); ps.forEach((p, i) => { p.g.game.field.mapId = bots[i].s.map; });
+  const run = opt.run || startFdRun(world, bots.map((b) => b.s), 'tennis', star), ps = bots.map((b, i) => new TennisBot(world, b, { up, down, jit, skill: Array.isArray(skill) ? skill[i] : skill, rng, plan: { mode, star, stay, drop: opt.drop } })); ps.forEach((p, i) => { p.g.game.field.mapId = bots[i].s.map; });
   const play = { world, bots, ps, run, rng, marks: [], res: [] }; let ph = '', end = 0;
   for (let k = 0; k < maxMin * 3600; k++) {
     clock.step(1000 / 60); if (k % 3 === 0) await worldTick(world, bots); for (const p of ps) p.step(1000 / 60);
