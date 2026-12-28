@@ -18,8 +18,8 @@ test('対戦 2人: 片道 0.15〜0.21秒の おくれでも さいごまで。�
   for (const q of p.ps) { assert.ok(q.jump < 0.4, `自分は とばない ${q.jump}`); assert.ok(q.bytes / p.sec < 2000 && q.gotBytes / p.sec < 5000); } p.bots.forEach((b, i) => { assert.equal(kept(b.s.char), before[i]); assert.equal(clearedOf(b.s.char, D), 0, '対戦では ★は 開かない'); assert.ok(b.s.map.startsWith('famdun_hall'), '宝箱の 部屋へ'); }); assert.equal(p.run.part, 0.5);
 });
 test('ボス 3人: おくれが あっても 勝てる。勝つと ★と タイム。負けた だけなら 何も つかない', async () => {
-  let win = null, lose = null; for (let seed = 1; seed < 16 && !(win && lose); seed++) { const p = await playTennis({ n: 3, mode: 'boss', star: 2, up: 120, down: 120, jit: 60, seed, skill: seed % 2 ? 1 : 0, stay: false }); if (p.res[0].win) win ||= p; else lose ||= p; }
-  assert.ok(win && lose); for (const b of win.bots) { assert.equal(clearedOf(b.s.char, D), 2); assert.ok(bestOf(b.s.char, D, 2) > 60); assert.ok(b.s.map.startsWith('famdun_hall')); } for (const b of lose.bots) { assert.equal(clearedOf(b.s.char, D), 1); assert.equal(b.s.map, FD_LOBBY); } assert.equal(win.run.part, 0.8); assert.equal(win.res[0].l.length, 3);
+  let win = null, lose = null; for (let seed = 1; seed < 16 && !(win && lose); seed++) { const p = await playTennis({ n: 3, mode: 'boss', star: 2, up: 120, down: 120, jit: 60, seed, skill: seed % 2 ? 1 : 0, stay: false, on: (k, q) => { const B = q.run.st?.G?.boss; if (B && !(seed % 2)) B.hearts = Math.min(B.hearts, 2); } }); if (p.res[0].win) win ||= p; else lose ||= p; }
+  assert.ok(win && lose); for (const b of win.bots) { assert.equal(clearedOf(b.s.char, D), 2); assert.ok(bestOf(b.s.char, D, 2) > 15); assert.ok(b.s.map.startsWith('famdun_hall')); } for (const b of lose.bots) { assert.equal(clearedOf(b.s.char, D), 1); assert.equal(b.s.map, FD_LOBBY); } assert.equal(win.run.part, 0.8); assert.equal(win.res[0].l.length, 3);
 });
 test('対戦の 人数: 1人・3人は コンピューターが 入る。5人は 2対2で、1点ごとに 3人の 組が 順に 1人 交代', async () => {
   for (const n of [1, 3, 4, 5]) {
