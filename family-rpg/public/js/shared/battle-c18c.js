@@ -65,11 +65,9 @@ function lostTurn(b, c, ev, st) {
   if (st) Object.assign(st, { rest: 0, mode: 'high', k: 1, soft: 0, prev: null });
   ev.upd.push(c);
 }
-// 次に かかげる 人（オート）: 灯の ある 人の うち、前と ちがう 人・元気な 人。だれも 代われない 時は 前の 人
-const raiser = (b, st) => { const l = lamps(b).filter((a) => a.auto || !a.controller || b.simAll18), o = l.filter((a) => a.id !== st.prev); return byHp(o.length ? o : others(b, { id: st.prev }).length ? [] : l)[0] || null; };
 export const HIKUI_KIT = {
   cmds: [RAISE],
-  init: () => ({ mode: 'high', lamp: null, prev: null, ate: {}, rest: 0, k: 1, soft: 0, fast: 0, raises: 0, bites: 0, losts: 0, softs: 0, eaten: 0 }),
+  init: () => ({ mode: 'high', lamp: null, prev: null, ate: {}, rest: 0, k: 1, soft: 0, fast: 0, raises: 0, bites: 0, losts: 0, softs: 0, eaten: 0, acts18: 0 }),
   hello: () => ['灯食いが、高い所を回っている。'],
   tell: (b, st) => (st.mode === 'high' ? null : st.mode === 'low' ? 'low18' : 'lost18'),
   next: (b, st) => (st.rest ? LOST : null),
@@ -83,11 +81,13 @@ export const HIKUI_KIT = {
     if (c?.id !== st.body) return;
     for (const id of Object.keys(st.ate)) if (--st.ate[id] <= 0) delete st.ate[id];
     if (!ownAct(c, ev, st)) return;
+    st.acts18++;
     if (st.fast) ev.atbAfter = Math.max(ev.atbAfter || 0, cf.fast);
     if (st.mode === 'low' && st.lamp && t?.alive) {
       post(ev).push(t.defending ? `${t.name}は、灯を、腕で囲った！` : `灯食いは、${t.name}の灯をかじった！`);
-      raw(b, g, t, t.defending ? cf.bite.guard : cf.bite.k, ev);
+      raw(b, g, t, byN(t.defending ? cf.bite.guard : cf.bite.k, cf.n), ev);
       ev.c18hBite = { id: t.id };
+      ev.atbAfter = -cf.wait.bite; // 次の 人が かかげる 間
       st.bites++;
       Object.assign(st, { mode: 'high', lamp: null, prev: t.id });
       ev.upd?.push(t);
@@ -96,19 +96,16 @@ export const HIKUI_KIT = {
   },
   plan: (b, c, st, cf, decide) => {
     const cmd = early(b, c, decide, 0.55);
-    if (st.mode === 'high') {
-      const r = raiser(b, st);
-      if (r === c && !waiting(b, RAISE) && !(cmd && ratio(c) < 0.45) && (st.prev || ratio(c) > cf.bite.k + 0.15)) return { type: 'ability', id: RAISE };
-      return cmd;
-    }
+    // かかげると 灯食いが 止まる 間が できる → 代われる 時は すぐ。はじめの 1人は、だれかが 倒れそうなら いやしが 先
+    if (st.mode === 'high') return HIKUI_KIT.needs(b, c, st, cf) && (st.prev || !(cmd && people(b).some((a) => ratio(a) < 0.3))) ? { type: 'ability', id: RAISE } : cmd;
     if (cmd) return cmd;
-    return st.mode === 'low' && st.lamp === c.id && ratio(c) <= cf.bite.k + 0.12 ? { type: 'defend' } : null;
+    return st.mode === 'low' && st.lamp === c.id && ratio(c) <= byN(cf.bite.k, cf.n) + 0.12 ? { type: 'defend' } : null;
   },
   needs: (b, c, st, cf) => {
-    if (st.mode === 'low') return st.lamp === c.id && ratio(c) <= cf.bite.k + 0.08 ? { type: 'defend' } : null;
+    if (st.mode === 'low') return st.lamp === c.id && ratio(c) <= byN(cf.bite.k, cf.n) + 0.08 ? { type: 'defend' } : null;
     if (st.mode !== 'high' || waiting(b, RAISE) || st.ate[c.id]) return null;
     if (st.prev) return st.prev !== c.id || !others(b, c).length ? RAISE : null;
-    return ratio(c) > cf.bite.k + 0.15 ? RAISE : null;
+    return ratio(c) > byN(cf.bite.k, cf.n) + 0.15 ? RAISE : null;
   },
   clear: (b, st) => Object.assign(st, { lamp: null, prev: null, ate: {}, rest: 0, mode: 'high' }),
   down: () => ['羽の灯が、一つずつ、町へ、もどって行く……。'],
@@ -146,6 +143,7 @@ function gasp(b, c, ev, st, cf) {
   if (!st || st.won) { ev.lines.push('布の下で、風が鳴った。'); return; }
   st.gasp = 1;
   ev.lines.push('裂け目が、大きく息をすった。', '（次の番、引き裂きに来る！）');
+  if (!holder(b, st)) ev.lines.push('（だれも押さえないと、倒れるほど重い！）');
   ev.c18rGasp = { id: c.id, hold: st.hold };
   ev.warn = true;
   ev.atbAfter = -cf.wait.gasp;
@@ -159,7 +157,7 @@ function rip(b, c, ev, st, cf) {
   ev.fx = { ...ev.fx, targets: ts.map((x) => x.id) };
   ev.lines.push('裂け目が、帆を引き裂きに来た！');
   if (t) { ev.lines.push(`${t.name}が、押さえこんだ！`, 'ぬい目は、ほどけない。'); st.saved++; }
-  for (const x of ts) raw(b, c, x, (x.defending ? cf.rip.guard : cf.rip.k) * (t ? cf.rip.held : 1), ev);
+  for (const x of ts) raw(b, c, x, byN(x.defending ? cf.rip.guard : cf.rip.k, cf.n) * (t ? cf.rip.held : 1), ev);
   const n = t ? 0 : Math.min(st.seams, byN(cf.rip.loss, cf.n));
   if (n) { st.seams -= n; ev.lines.push(`ぬい目が、${n}つ、ほどけた！`, 'トワ「ぬい直します。」'); }
   ev.talk = false;
@@ -201,24 +199,24 @@ function sew(b, g, ev, st, cf) {
 }
 const strike = (cmd) => cmd?.type === 'attack' || cmd?.type === 'dual' || cmd?.type === 'mahouken' || (cmd?.type === 'ability' && ABILITIES[cmd.id] && /^(enem|group|randomEnemy)/.test(ABILITIES[cmd.id].target));
 // 押さえて いる 人の 番（オート）: いやし → 身を 守る。倒れそうなら 手を 放す
-function heldTurn(b, c, st, decide) {
+function heldTurn(b, c, st, cf, decide) {
   const was = c.tactics;
   c.tactics = 'heal';
   try { const cmd = base(b, c, decide); if (healing(cmd) && !strike(cmd)) return cmd; } finally { c.tactics = was; }
-  return ratio(c) < 0.3 && !st.gasp ? { type: 'ability', id: LETGO } : { type: 'defend' };
+  return !st.gasp && (ratio(c) < 0.3 || cf.n < 2) ? { type: 'ability', id: LETGO } : { type: 'defend' };
 }
 const canCare = (c) => c.abilities.some((id) => ABILITIES[id] && partsOf(ABILITIES[id].effect).some((p) => p.type === 'heal'));
-// 押さえる 人（オート）: 元気で、いやしの 技の ある 人から。1人の 時は ハルカに まかせる
-function keeper(b, st, cf) {
-  if (cf.n < 2) return null;
-  const l = people(b).filter((a) => (a.auto || !a.controller || b.simAll18) && a.id !== st.hold && ratio(a) > 0.6);
+// 押さえる 人（オート）: 元気で、いやしの 技の ある 人から
+function keeper(b, st, cf, all) {
+  if (cf.n < 2 && !st.gasp) return null; // 1人の 時は、引き裂く 前だけ 押さえる
+  const l = people(b).filter((a) => (all || a.auto || !a.controller) && a.id !== st.hold && (ratio(a) > 0.6 || cf.n < 2));
   return l.sort((p, q) => (canCare(q) ? 0.3 : 0) + ratio(q) - (canCare(p) ? 0.3 : 0) - ratio(p))[0] || null;
 }
-function role(b, c, st, cf) {
+function role(b, c, st, cf, all = false) {
   if (st.shut || waiting(b, HOLD)) return null;
   const t = holder(b, st);
   if (t && ratio(t) >= 0.32) return null;
-  return keeper(b, st, cf) === c ? { type: 'ability', id: HOLD } : null;
+  return keeper(b, st, cf, all) === c ? { type: 'ability', id: HOLD } : null;
 }
 export const HOKOROBI_KIT = {
   cmds: [HOLD, LETGO],
@@ -250,13 +248,13 @@ export const HOKOROBI_KIT = {
     if (!st.needle && ratio(g) <= N.at) { st.needle = 1; b.hold18 = { step: 'open', left: N.open.reduce((s, x) => s + x.ms, 0), by: null }; ev.upd?.push(g); }
   },
   plan: (b, c, st, cf, decide) => {
-    if (st.hold === c.id) return heldTurn(b, c, st, decide);
+    if (st.hold === c.id) return heldTurn(b, c, st, cf, decide);
     const cmd = early(b, c, decide, 0.6);
     return cmd || role(b, c, st, cf);
   },
   needs: (b, c, st, cf, decide) => {
-    if (st.hold === c.id) return decide ? heldTurn(b, c, st, decide) : { type: 'defend' };
-    return role(b, c, st, cf);
+    if (st.hold === c.id) return decide ? heldTurn(b, c, st, cf, decide) : { type: 'defend' };
+    return role(b, c, st, cf, true);
   },
   clear: (b, st) => { Object.assign(st, { hold: null, streak: 0, shut: 0, gasp: 0 }); b.hold18 = null; },
   down: () => ['長い息が、一つ。', '裂け目が、閉じた。'],
@@ -295,8 +293,8 @@ export function c18cHold(b, dt, pub, cf) {
 // ボタンを 押した（battle.js の command の はじめ から。自分の 番で なくても・倒れて いても 押せる）
 export function c18cNeedle(b, c, controller) {
   const h = b.hold18;
-  if (!h || h.step !== 'ask' || h.by || !c || c.side !== 'ally' || c.controller !== controller) return { ok: false, reason: 'no' };
-  h.by = c.name;
+  if (!c || c.side !== 'ally' || !c.controller || c.controller !== controller) return { ok: false, reason: 'no' };
+  if (h?.step === 'ask' && !h.by) h.by = c.name; // 少し おくれて 押した 人にも、ことわりの 知らせは 出さない
   return { ok: true };
 }
 export const KITS18C = { hikui: HIKUI_KIT, hokorobi: HOKOROBI_KIT };

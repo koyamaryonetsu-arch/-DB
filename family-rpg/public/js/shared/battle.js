@@ -544,11 +544,9 @@ export class Battle {
     if (this.over) return this.flush();
     // 第105回: 会話の 読み終わりを 待って いる 間は 何も すすめない（ゲージ・どく・前ぶれ・合体技の さそい・時間。battle-talk.js）
     if (this.talk && talkHold(this)) return this.flush();
-    // 第6部: ほころびの 針の 場面（家族 みんなの ボタン。その間 戦いは 止まる。battle-c18c.js）
-    if (this.hold18 && this.lock <= 0 && !this.pendingEnd && c18Hold(this, dtReal, pub)) return this.flush();
     const dt = dtReal * this.speed;
     // 合体技の さそいは リアル時間で まつ（えんしゅつ中も へる）
-    if (this.invites.size) {
+    if (this.invites.size && !this.hold18) {
       for (const inv of [...this.invites.values()]) {
         inv.remaining -= dtReal;
         if (inv.remaining <= 0) this.endInvite(inv, '時間切れ');
@@ -563,6 +561,8 @@ export class Battle {
       this.endBattle(this.pendingEnd);
       return this.flush();
     }
+    // 第6部: ほころびの 針の 場面（家族 みんなの ボタン。その間 戦いは 止まる。さそいの 時間も。battle-c18c.js）
+    if (this.hold18 && c18Hold(this, dtReal, pub)) return this.flush();
     if (this.queue.length) {
       this.executeNext();
       return this.flush();

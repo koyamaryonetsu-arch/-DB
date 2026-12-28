@@ -72,9 +72,9 @@ test('名前・魔物 6しゅ（仲間・自分だけの 技・覚え方・ラ�
 test('綱切り: 荷を 3つ つるす → 刃を 上げる → 落ちる。人の 上は 重く、防御で 軽い・送った 数だけ 大きく ふらつく', () => {
   const b = battle(C18B_TSUNA), g = body18(b), cf = conf18(C18B_TSUNA, b);
   assert.ok(b.mechBoss && b.tellAll && c18Tell(b) === 'tsuna' && b.allies.every((a) => a.abilities.includes(PULL)));
-  assert.match(c18Block(b, PULL), /荷が無い/); assert.equal(b.validate(b.allies[0], { type: 'ability', id: PULL }).ok, false, '荷が 無い 番は えらべない');
+  assert.match(c18Block(b, { type: 'ability', id: PULL }), /荷が無い/); assert.equal(b.validate(b.allies[0], { type: 'ability', id: PULL }).ok, false, '荷が 無い 番は えらべない');
   assert.equal(turn(b), null); assert.match(lines(strike(b, 'm18t_snip')), /荷がつるされた！\n（当たると、倒れるほど重い/); strike(b, 'm18t_snip'); assert.equal(turn(b), null); assert.ok(!/倒れる/.test(lines(strike(b, 'm18t_snip'))), '重さの 知らせは はじめの 1回');
-  assert.ok(loaded(b).length === 3 && c18Block(b, PULL) === null && Object.keys(c18Pub(g).load18).length === 3);
+  assert.ok(loaded(b).length === 3 && c18Block(b, { type: 'ability', id: PULL }) === null && Object.keys(c18Pub(g).load18).length === 3);
   assert.equal(turn(b), BLADE); const e = use(b, BLADE); assert.ok(e.warn && e.atbAfter === -cf.wait && c18Tell(b) === 'blade18' && c18Pub(g).left18 === 0 && /倒れるほど重い。「引く」か、防御を/.test(lines(e)));
   use(b, PULL, b.allies[3]); b.c18.over = 0; // 1つは どける
   const [p, q] = loaded(b); for (const a of b.allies) a.hp = a.maxHp; q.defending = true;
