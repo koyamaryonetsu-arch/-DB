@@ -69,6 +69,8 @@ import { c16bcDraw, c16bcPresent, c16bcCmdItems, c16bcCmdPick } from './battle-c
 import { c16dDraw, c16dPresent, c16dCmdItems, c16dCmdPick } from './battle-c16d.js';
 // 第3章（battle-c17.js。技の 絵は render/skfx-m15.js）
 import { c17Draw, c17Present, c17CmdItems, c17CmdPick } from './battle-c17.js';
+// 第6部（battle-c18.js。技の 絵は render/skfx-m16.js）
+import { c18Draw, c18Present, c18CmdItems, c18CmdPick } from './battle-c18.js';
 
 // 前ぶれの バナーを 自分で 出す（client/battle-c9a.js の C9A_OWN_TELE に まぜる）
 export const C9B_OWN_TELE = [C9B_DEDEDON];
@@ -291,6 +293,7 @@ export function c9bDraw(scene, x, m, c, px, py, w, h, base) {
   c16bcDraw(scene, x, m, c, px, py, w, h, base);
   c16dDraw(scene, x, m, c, px, py, w, h, base); // 第4幕
   c17Draw(scene, x, m, c, px, py, w, h, base); // 第3章
+  c18Draw(scene, x, m, c, px, py, w, h, base); // 第6部
   // 大王
   if (c?.species === C9B_DEDEDON) {
     darkLayer(scene, c.alive && c.kDark, c.alive && c.kLit);
@@ -428,6 +431,7 @@ export function c9bPresent(scene, ev) {
   c16bcPresent(scene, ev);
   c16dPresent(scene, ev); // 第4幕
   c17Present(scene, ev); // 第3章
+  c18Present(scene, ev); // 第6部
 }
 
 // ───────────── コマンド（client/battle-c9a.js の c9aCmdItems・c9aCmdPick）─────────────
@@ -471,21 +475,22 @@ export function c9bCmdItems(scene, a) {
   const ch = c16bcCmdItems(scene, a);
   // 第4幕: 雪玉を投げる・焼き石を投げる（battle-c16d.js。いちばん 上）
   const cj = c16dCmdItems(scene, a);
+  const cr = c18CmdItems(scene, a); // 第6部（battle-c18.js。いちばん 上）
   const cq = c17CmdItems(scene, a); // 第3章（battle-c17.js。いちばん 上）
   // 第3部 第3章 第4幕: 中ボスの 戦いでは「よびかける」を この 幕の 物（前に いる 方の じゅん）だけに する（同じ 行き先の コマンドは 1つ）
   // 第4部 第3章 第4幕: わける（battle-c14d.js。いちばん 上）
   const cs = c14dCmdItems(scene, a);
-  const items = [...cs.items, ...cq.items, ...cj.items, ...ch.items, ...cg.items, ...cw.items, ...cv.items, ...cu.items, ...c4.items, ...ce.items, ...cy.items, ...cp.items, ...cn.items, ...ck.items, ...cx.items, ...cc.items, ...cd.items].filter((it, i, arr) => arr.findIndex((x) => x.value === it.value) === i);
-  let info = cs.info || cq.info || cj.info || ch.info || cg.info || cw.info || cv.info || cu.info || c4.info || ce.info || cy.info || cp.info || cn.info || ck.info || cx.info || cc.info || cd.info || c10aCmdInfo(scene, a);
+  const items = [...cr.items, ...cs.items, ...cq.items, ...cj.items, ...ch.items, ...cg.items, ...cw.items, ...cv.items, ...cu.items, ...c4.items, ...ce.items, ...cy.items, ...cp.items, ...cn.items, ...ck.items, ...cx.items, ...cc.items, ...cd.items].filter((it, i, arr) => arr.findIndex((x) => x.value === it.value) === i);
+  let info = cr.info || cs.info || cq.info || cj.info || ch.info || cg.info || cw.info || cv.info || cu.info || c4.info || ce.info || cy.info || cp.info || cn.info || ck.info || cx.info || cc.info || cd.info || c10aCmdInfo(scene, a);
   const t = scene.c9spica?.teru;
-  if (!a || !t || t.charge < t.max || !(a.abilities || []).includes(TERU) || !teruUseful(scene)) return { items, info };
+  if (!a || !t || t.charge < t.max || !(a.abilities || []).includes(TERU) || !teruUseful(scene)) return { items, info, only: !!cr.info };
   items.push({ html: '<span class="dual-cmd">スピカ：照らす</span>', value: 'c9bteru', cls: 'k-dual' });
   info = info || 'スピカの光がたまっている！「スピカ：照らす」で、暗闇をはらおう（しばらく明るい）。';
-  return { items, info };
+  return { items, info, only: !!cr.info };
 }
 export function c9bCmdPick(scene, a, value) {
   // 第3部 第3章 第4幕: 手をつなぐ・八つの音・中ボスの 戦いの 音を鳴らす／よびかける（battle-c11d.js。先に 受ける）
-  if (c11dCmdPick(scene, a, value) || c14dCmdPick(scene, a, value) || c15bCmdPick(scene, a, value) || c15cCmdPick(scene, a, value) || c15dCmdPick(scene, a, value) || c16aCmdPick(scene, a, value) || c16bcCmdPick(scene, a, value) || c16dCmdPick(scene, a, value) || c17CmdPick(scene, a, value)) return true;
+  if (c11dCmdPick(scene, a, value) || c14dCmdPick(scene, a, value) || c15bCmdPick(scene, a, value) || c15cCmdPick(scene, a, value) || c15dCmdPick(scene, a, value) || c16aCmdPick(scene, a, value) || c16bcCmdPick(scene, a, value) || c16dCmdPick(scene, a, value) || c17CmdPick(scene, a, value) || c18CmdPick(scene, a, value)) return true;
   if (value === 'c9canswer' || value === 'c9cflip') return c9cCmdPick(scene, a, value);
   if (value === 'c9dsong') return c9dCmdPick(scene, a, value);
   if (value === 'c10bring') return c10bCmdPick(scene, a, value);

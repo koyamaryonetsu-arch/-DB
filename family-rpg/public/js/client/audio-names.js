@@ -298,6 +298,16 @@ export const TRACK_NAMES = {
   c17c: '真っ白な朝',
   c17_boss: '同じ音を四つずつ',
   c17_end: '地図の一番上に',
+  // 第6部 第1章 第1幕（audio-c18a.js）
+  c18_title: '遠くを見る朝',
+  c18_quiet: '静かすぎる朝',
+  c18_wall: '向かい風の中へ',
+  c18_drift: '明るい灰色',
+  c18_wreck: '傾いた階段',
+  c18_mid: '引きずる音',
+  c18_boss: '一歩ずつ、近く',
+  battle6: '戦い・その6',
+  c18_birds: '息をひそめて',
 };
 
 // 曲の 名前（heard … 聞いた 曲の { id: 場所の 名前 }）
