@@ -3,6 +3,7 @@ import { withCap } from '../shared/level-cap.js';
 import { SideGame } from './famact.js';
 import { RaceGame } from './race.js';
 import { TennisGame } from './tennis.js';
+import { FuuraFly } from './fuura-fly.js';
 import { useLand } from '../shared/land-names.js'; // 第150回: 家族が つけた 名前
 import { closeNameLand } from './ui/name-land.js';
 import { onTogether, closeTogether } from './ui/together.js'; // 第159回
@@ -79,6 +80,7 @@ export class Game {
     this.side = new SideGame(this);
     this.race = new RaceGame(this);
     this.tennis = new TennisGame(this);
+    this.fly = new FuuraFly(this); // フウラと飛ぶ（第6部）
     this.fdKit = new FdKitWindow(this);
     this.myst = new MysteryView(this); // 謎解きの扉（client/mystery.js）
     this.hud = new Hud(this);
@@ -269,6 +271,8 @@ export class Game {
     if (!inField && this.tennis.el) this.tennis.close();
     if (inField && this.race.frame(dt)) return; // 3つ目: レース（client/race.js）
     if (inField && this.tennis.frame(dt)) return; // 4つ目: テニス（client/tennis.js）
+    if (!inField && this.fly.el) this.fly.close();
+    if (inField && this.fly.frame(dt)) return; // フウラと飛ぶ（client/fuura-fly.js）
     this.myst.frame();
     if (inField) {
       const canMove = !this.busy && !this.menuOpen && !this.input.busy;
@@ -576,6 +580,7 @@ export class Game {
       case 'tn':
         this.tennis.onMsg(m);
         break;
+      case 'ff': this.fly.onMsg(m); break;
       case 'setPos':
         this.applyPos(m.map, m.x, m.y, m.dir, m.seq, m.fly);
         if (this.hud?.obj) this.hud.obj.hidden = isFdMap(m.map); // 家族ダンジョン
