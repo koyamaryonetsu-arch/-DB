@@ -11,6 +11,13 @@ import { PART5_C16A_OPEN } from '../maps/c16a-flags.js';
 import { PART5_C17A_OPEN } from '../maps/c17a-flags.js';
 
 export const NEWS = [
+  // 大鳥フウラの 新しい 姿（client/render/fuura-art.js）
+  {
+    id: 'fuura-look',
+    date: '2026-12-29',
+    title: '大鳥フウラの新しい姿',
+    text: '大鳥フウラの姿を、羽の1枚1枚まで描き直しました。地面に立っている時も、空を飛んでいる時も、レースの時も、新しい姿です。',
+  },
   // 謎解きの 扉の 画面の 直し（client/mystery.js）
   ...(FAMILY_DUNGEON_OPEN && fdOf('escape').ready ? [{
       id: 'fd-mystery2', date: '2026-12-28', title: '謎解きの扉を遊びやすく',
