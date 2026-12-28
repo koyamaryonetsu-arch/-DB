@@ -2,7 +2,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync } from 'node:fs';
-import { roomItems, roomSpot, clueSteps, partSpot, PIC_IDS } from '../public/js/client/render/mystery-story-pics.js';
+import { roomItems, roomSpot, clueSteps, partSpot, PIC_IDS, CARD2 } from '../public/js/client/render/mystery-story-pics.js';
 const url = new URL('../public/js/shared/data/mystery-story1.js', import.meta.url), S = existsSync(url) ? (await import(url)).STORY1 : null;
 const SIZES = [[390, 400], [560, 390], [360, 380], [600, 360]];
 
@@ -21,6 +21,11 @@ test('部屋の 押す 所: 絵の 中に 入り、44ドット いじょうで�
 test('札と 場面の 絵が 全部 ある', { skip: !S }, () => {
   for (const [k, c] of Object.entries(S.cards)) if (!c.by) assert.ok(clueSteps(c.art || k) > (c.act || []).length, k);
   JSON.stringify(S, (k, v) => { const p = Array.isArray(v) && v[0] === 'pic' ? v[1] : k === 'pic' ? v : null; if (typeof p === 'string') assert.ok(PIC_IDS.includes(p), p); return v; });
+});
+test('「話」の 札にも 自分の 絵が あり、調べて 中身が 分かる 札は 前と 後の 2まい', { skip: !S }, () => {
+  for (const [k, c] of Object.entries(S.cards)) if (c.by) assert.ok(clueSteps(c.art || k) > 0, k); // 無いと、赤い 帽子の 絵に なって しまう
+  for (const [k, l] of Object.entries(CARD2)) { assert.ok(S.cards[k], k); assert.equal(l.length, 2, k); }
+  assert.ok(PIC_IDS.includes('shadow'));
 });
 test('体の 触る 所は 重ならない', () => {
   const P = ['hat', 'pose', 'hand'].map((p) => partSpot(p, 340, 255)); for (let i = 0; i < 3; i++) for (let j = i + 1; j < 3; j++) assert.ok(Math.hypot(P[i][0] - P[j][0], P[i][1] - P[j][1]) >= 44);
