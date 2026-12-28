@@ -87,4 +87,5 @@ button.sy-card { padding: 4px 1px; touch-action: manipulation; cursor: pointer; 
 @media (orientation: portrait) and (max-height: 700px) { .sy.room .sy-q { min-height: 28px; padding: 2px; } .sy.room .sy-q b { display: none; } .sy.room .sy-q.ok small { color: #ffe08a; } .sy.room .sy-q.ok small::before { content: '✓ '; } .sy.room .sy-pan { padding: 5px 7px 7px; } }
 @media (orientation: landscape) and (min-height: 521px) { #ui > .sy { --bw: 200px; } .sy-pan { padding: 14px; } .sy-cards { grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)); } }
 @media (prefers-reduced-motion: reduce) { .sy-stage.shake, .sy-shout, .sy-white, .sy-b.lit, .sy-spot.lit canvas { animation: none; } .sy-white { opacity: 0; } }
+@media (orientation: landscape) and (max-width: 660px) { .sy-q small { font-size: 12px; letter-spacing: -0.08em; } .sy-q { padding-left: 0; padding-right: 0; } .sy-who .sy-b { gap: 0; padding: 4px 0; } }
 `;

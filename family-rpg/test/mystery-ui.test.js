@@ -152,7 +152,7 @@ test('物語の 画面: 読みこむのは 始めた 時だけ・部屋では A 
   const t = story(); assert.deepEqual(t.bar(), ['手掛かり　2', '答え合わせへ', 'みんなに話す', '事件ボード']); assert.equal(t.y.w.go, null); const go = () => t.y.w.bar.children[1]; assert.ok(go().classList.contains('dim') && !go().classList.contains('gold')); t.s({ next: { t: '答え合わせへ', lack: 0 } });
   // 残って いる 物が あれば「そろった！」と 言わず、進む 前に ひと言。止めは しない
   assert.ok(!t.y.w.body.textContent.includes('そろった') && t.y.w.body.textContent.includes('まだ見ていない所')); t.wait(); t.press('答え合わせへ'); assert.equal(t.sy().length, 0); assert.ok(t.y.w.root.textContent.includes('このまま')); t.wait(); t.press('もう少し調べたい'); assert.equal(t.sy().length, 0); t.wait(); t.press('答え合わせへ'); t.wait(); t.y.w.root.querySelector('.sy-veil').querySelectorAll('button')[0].click(); assert.equal(t.sy().pop().a, 'next'); t.s({ next: { t: '答え合わせへ', lack: 0, talk: 1 } }); assert.ok(t.y.w.body.textContent.includes('まだ聞いていない話'));
-  const rooms = storyState().rooms.map((r) => ({ ...r, left: 0 })); t.s({ rooms, next: { t: '答え合わせへ', lack: 0, talk: 0 } }); assert.ok(t.y.w.body.textContent.includes('そろった'));
+  const rooms = storyState().rooms.map((r) => ({ ...r, left: 0 })); t.s({ rooms, next: { t: '答え合わせへ', lack: 0, talk: 0 } }); assert.ok(t.y.w.body.textContent.includes('そろった')); t.s({ ch: 2, rooms, next: { t: '答え合わせへ', lack: 2, talk: 0 } }); assert.ok(t.y.w.body.textContent.includes('4人に見せて')); t.s({ rooms, next: { t: '答え合わせへ', lack: 0, talk: 0 } });
   assert.ok(go().classList.contains('gold')); assert.equal(t.y.w.go, null);
   t.wait(); t.press('答え合わせへ'); assert.equal(t.sy().at(-1).a, 'next');
 });

@@ -161,7 +161,7 @@ test('まだ 聞いて いない 話: 手紙を「昨日の夕食」で 解い�
 test('答え合わせ: もう 全員が 解いた 問いは 1まいの まとめ。1人の 時は「見事に当てた」を 出さない。語りは 本人の 言葉に 入れない', async () => {
   for (const n of [1, 2]) {
     const r = await open(6110 + n, n, { prac: n === 1 }), { bots, G, world } = r; for (const b of bots) assert.equal(sy(b).solo, n === 1 ? 1 : 0); assert.ok(Object.values(sy(bots[0]).papers).some((p) => p.saw.length) && Object.values(sy(bots[0]).papers).every((p) => !p.said.length));
-    for (const q of T.checks[1]) { G.p[bots[0].s.charId].box[q.q] = q.opts.findIndex((o) => o.ok); } await tick(world, bots, 1); act(bots[0], 'next'); agree(bots);
+    for (const q of T.checks[1]) { G.p[bots[0].s.charId].box[q.q] = q.opts.findIndex((o) => o.ok); } await tick(world, bots, 1); act(bots[0], 'next'); if (n > 1) { const x = sy(bots[1]); assert.ok(x.ask && !x.ask.mine && x.next.t && x.next.lack > 0); } agree(bots); // 返事を する 人にも、残りが 分かる
     if (n > 1) { assert.equal(sy(bots[0]).quiz.pre, 1); assert.ok(sy(bots[0]).quiz.names.some((x) => !x.ok && x.at)); for (let i = 0; i < 9; i++) answerNow(bots[1], goodAnswer(T)); const l = evs(bots[0], 'reveal'); assert.equal(evs(bots[0], 'sum').length, 0); assert.equal(l.length, 4); for (const e of l) assert.deepEqual(e.hit.length, 1); } // 聞かれなかった 人の 名前は 出さない
     else { assert.equal(evs(bots[0], 'reveal').length, 0); const e = evs(bots[0], 'sum'); assert.equal(e.length, 1); assert.equal(e[0].l.length, 4); assert.ok(e[0].l.every((x) => x.q && x.tx)); }
   }

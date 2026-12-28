@@ -146,7 +146,7 @@ export function stateOf(M, id) {
     cards: P.got.map((c) => cardView(G, id, c)),
     flash: Object.keys(T.flash).filter((f) => flashOn(G, id, f)).map((f) => { const F = T.flash[f], done = !!P.fl[f]; return { id: f, q: F.q, ready: F.pair.some((q) => q.every((c) => owns(G, id, c))) ? 1 : 0, done: done ? 1 : 0, lines: done ? F.lines : [], ...(done && F.t ? { t: F.t } : {}), ...(done && F.pic ? { pic: F.pic } : {}), ...(F.big ? { big: 1 } : {}), ...(isBell(G, f) ? { force: 1 } : {}) }; }),
     quiz: quizView(M, id), hint: P.hint, glow: P.glow && ['look', 'bell'].includes(G.ph) ? glowOf(G, id) : null,
-    next: G.ph === 'look' ? { t: G.ch < 3 ? '答え合わせへ' : 'ベルを鳴らす', lack: lackOf(G, id), talk: Object.keys(T.rooms).filter((r) => roomOpen(G, r)).reduce((n, r) => n + talksIn(G, id, r), 0) } : null,
+    next: G.ph === 'look' || G.ph === 'ask' ? { t: G.ch < 3 ? '答え合わせへ' : 'ベルを鳴らす', lack: lackOf(G, id), talk: Object.keys(T.rooms).filter((r) => roomOpen(G, r)).reduce((n, r) => n + talksIn(G, id, r), 0) } : null,
     rep: G.rep.map((x) => ({ id: x, name: REP[x] })),
   };
 }
