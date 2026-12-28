@@ -3,6 +3,7 @@
 //   1たんい = 半ドット（4マス目）。原点は 足もとの まん中。左むきが もと、右は うらがえし。骨組み（こし・むね・ひじ・手・ひざ・足）を きめて、服を 着せる
 import { kit, renderNpc } from './c15-buddy-art.js';
 import { M6 } from './mon-fine-kit.js';
+import { paintC18aFuura, C18A_FUURA } from './c18a-fuura-art.js';
 
 const so = (r, l) => M6(r, l, [-0.48, -0.16, 0.18, 0.54, 0.88]);
 // 色: 日に 焼けた はだ・日に さらした 布。あざやかな 色は 凧の 赤だけ
@@ -150,8 +151,8 @@ function face(K, S) { const Q = K.sub(-1, -35, 0, 4); K.tube([[0, -12], [0, 4]],
 const ACTS = { open: [open, [66, 38]], fall: [fall, [62, 48]], turn: [turn, [38, 32]], out: [out, [56, 34]], sit: [sit, [44, 25]] }, MOODS = ['', 'warau', 'odoroku', 'sabishii'];
 const memo = new Map();
 export function paintC18aSpecial(kind, dir, f) {
-  if (!kind.startsWith('c18a_haruka')) return null; const l = kind.slice(12).split('_').filter(Boolean), act = ACTS[l[0]], big = l[0] === 'face', mood = act || big ? l[1] || '' : l[0] || ''; if (!MOODS.includes(mood)) return null;
+  if (!kind.startsWith('c18a_haruka')) return paintC18aFuura(kind, dir, f); const l = kind.slice(12).split('_').filter(Boolean), act = ACTS[l[0]], big = l[0] === 'face', mood = act || big ? l[1] || '' : l[0] || ''; if (!MOODS.includes(mood)) return null;
   const d = dir === 'right' ? 'left' : dir, key = `${kind}|${dir}|${f % 2}`; if (memo.has(key)) return { done: memo.get(key) };
   const [fn, size] = act || [stand, [38, 32]], p = big ? renderNpc([40, 40], 2, (cv, F) => face(kit(cv, F), { mood })) : renderNpc(size, 2, (cv, F) => fn(kit(cv, F), d, f % 2, { mood })), q = !big && dir === 'right' ? p.flipX() : p; if (memo.size > 60) memo.clear(); memo.set(key, q); return { done: q };
 }
-export const C18A_SPECIALS = ['', ...Object.keys(ACTS), 'face'].flatMap((a) => MOODS.map((m) => ['c18a_haruka', a, m].filter(Boolean).join('_')));
+export const C18A_SPECIALS = [...C18A_FUURA, ...['', ...Object.keys(ACTS), 'face'].flatMap((a) => MOODS.map((m) => ['c18a_haruka', a, m].filter(Boolean).join('_')))];
