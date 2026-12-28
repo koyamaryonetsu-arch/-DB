@@ -267,6 +267,7 @@ export const T = {
   C18A_HULL: 2045, C18A_PORT: 2046, C18A_WWALL: 2047, C18A_GAP: 2048, C18A_CEIL: 2049, C18A_CABIN: 2050, C18A_DECK: 2051, C18A_SAILW: 2052, C18A_SAILO: 2053, C18A_ROPE: 2054, C18A_ROPEON: 2055, C18A_FLAG: 2056, C18A_BOXES: 2057, C18A_LUSTER: 2058, C18A_PLATES: 2059, C18A_MENU: 2060, C18A_CLOCK: 2061, C18A_DESK: 2062, C18A_HAMMOCK: 2063, C18A_WLAMP: 2064, C18A_BSHIP: 2065, C18A_SPOUT: 2066, C18A_STEPS: 2067, C18A_FOG: 2068, C18A_RAILW: 2069, C18A_PATCH: 2070,
   // 2011〜2070 … 第6部 第1章 第1幕の 土地（土地の 係）・2071〜2090 … 同じ 幕の 物語の 係（第173回）
   // 2091〜2170 … 第2幕の 土地（C18B_ 土地の 係）・2171〜2200 … 同じ 幕の 物語の 係（C18BX_）
+  C18B_SHIP: 2091, C18B_PLANK: 2092, C18B_VFOG: 2093, C18B_CLIFF: 2094, C18B_LEDGE: 2095, C18B_RAIL: 2096, C18B_LOAD: 2097, C18B_LEVER: 2098, C18B_KFLOOR: 2099, C18B_KWALL: 2100, C18B_KFILL: 2101, C18B_KRUG: 2102, C18B_GSAND: 2103, C18B_GLA: 2104, C18B_GLB: 2105, C18B_GLC: 2106, C18B_CLOTH: 2107, C18B_GWALL: 2108, C18B_GSTEEP: 2109, C18B_GFILL: 2110, C18B_GSKY: 2111, C18B_SFLOOR: 2112, C18B_SWALL: 2113, C18B_SFILL: 2114,
   // 謎解きの扉 1981〜2010（render/tiles-mystery.js。E … 脱出の 場所、C … 名探偵の 事件）
   MY_E1_FLOOR: 1981, MY_E1_RUG: 1982, MY_E1_WALL: 1983, MY_E2_FLOOR: 1984, MY_E2_RUG: 1985, MY_E2_WALL: 1986, MY_E3_FLOOR: 1987, MY_E3_RUG: 1988, MY_E3_WALL: 1989, MY_E4_FLOOR: 1990, MY_E4_RUG: 1991, MY_E4_WALL: 1992, MY_E5_FLOOR: 1993, MY_E5_RUG: 1994, MY_E5_WALL: 1995, MY_C1_FLOOR: 1996, MY_C1_RUG: 1997, MY_C1_WALL: 1998, MY_C2_FLOOR: 1999, MY_C2_RUG: 2000, MY_C2_WALL: 2001, MY_C3_FLOOR: 2002, MY_C3_RUG: 2003, MY_C3_WALL: 2004, MY_C4_FLOOR: 2005, MY_C4_RUG: 2006, MY_C4_WALL: 2007, MY_C5_FLOOR: 2008, MY_C5_RUG: 2009, MY_C5_WALL: 2010,
   // 第4部 第3章 第3幕の A役の 物（第147回 A役。1201〜1240。render/tiles-c14cx.js）
@@ -1665,6 +1666,31 @@ def(T.C18A_STEPS, 'c18a_steps', { mapColor: '#b8a890' }); // 上への 階段（
 def(T.C18A_FOG, 'c18a_fog', { solid: true, mapColor: '#cdd2d3' }); // 灰色の 空
 def(T.C18A_RAILW, 'c18a_railw', { solid: true, mapColor: '#6c6054' }); // 甲板の 手すり
 def(T.C18A_PATCH, 'c18a_patch', { solid: true, talkThrough: true, mapColor: '#c2b9a7' }); // 星の つぎの ある 古い 帆
+// 第6部 第1章 第2幕（土地の 係）
+def(T.C18B_SHIP, 'c18b_ship', { mapColor: '#806344' }); // つるされた 船の 甲板
+def(T.C18B_PLANK, 'c18b_plank', { mapColor: '#927448' }); // わたり板
+def(T.C18B_VFOG, 'c18b_vfog', { solid: true, anim: true, mapColor: '#8aa3ad' }); // 谷の 霧
+def(T.C18B_CLIFF, 'c18b_cliff', { solid: true, mapColor: '#4c4f4e' }); // がけ
+def(T.C18B_LEDGE, 'c18b_ledge', { mapColor: '#7a786d' }); // 岩だな
+def(T.C18B_RAIL, 'c18b_rail', { solid: true, mapColor: '#5a4430' }); // 船べり
+def(T.C18B_LOAD, 'c18b_load', { solid: true, talkThrough: true, mapColor: '#98886c' }); // 船の 上の 物
+def(T.C18B_LEVER, 'c18b_lever', { solid: true, talkThrough: true, mapColor: '#b69c6c' }); // つり合いの 取っ手
+def(T.C18B_KFLOOR, 'c18b_kfloor', { mapColor: '#b99a70' }); // 流木の 床
+def(T.C18B_KWALL, 'c18b_kwall', { solid: true, mapColor: '#3e3127' }); // 船の ドアの かべ
+def(T.C18B_KFILL, 'c18b_kfill', { solid: true, talkThrough: true, mapColor: '#7a6248' }); // 札の 付いた 物
+def(T.C18B_KRUG, 'c18b_krug', { mapColor: '#a65a48' }); // しき布
+def(T.C18B_GSAND, 'c18b_gsand', { mapColor: '#b8c4c0' }); // けずれた ガラスの 砂（走れる）
+def(T.C18B_GLA, 'c18b_gla', { mapColor: '#3b8cba' }); // 青い びんの 坂（走ると くずれる）
+def(T.C18B_GLB, 'c18b_glb', { mapColor: '#409a7a' }); // 緑の びんの 坂（走ると くずれる）
+def(T.C18B_GLC, 'c18b_glc', { mapColor: '#ae7c3a' }); // 茶の びんの 坂（走ると くずれる）
+def(T.C18B_CLOTH, 'c18b_cloth', { mapColor: '#b0594a' }); // 布の 道（走れる）
+def(T.C18B_GWALL, 'c18b_gwall', { solid: true, mapColor: '#1f5f8c' }); // 積もった びんの かべ
+def(T.C18B_GSTEEP, 'c18b_gsteep', { solid: true, mapColor: '#68a6c0' }); // 急な びんの がけ
+def(T.C18B_GFILL, 'c18b_gfill', { solid: true, talkThrough: true, mapColor: '#6aa8c4' }); // びんの 山の 物
+def(T.C18B_GSKY, 'c18b_gsky', { solid: true, mapColor: '#5a7086' }); // びんの 山の 外の 空
+def(T.C18B_SFLOOR, 'c18b_sfloor', { mapColor: '#977249' }); // たなの 部屋の 床
+def(T.C18B_SWALL, 'c18b_swall', { solid: true, mapColor: '#2b2934' }); // たなの 部屋の かべ
+def(T.C18B_SFILL, 'c18b_sfill', { solid: true, talkThrough: true, mapColor: '#6a4c34' }); // たな
 // 謎解きの扉
 def(T.MY_E1_FLOOR, 'my_e1_floor', { mapColor: '#74492f' }); def(T.MY_E1_RUG, 'my_e1_rug', { mapColor: '#a03040' }); def(T.MY_E1_WALL, 'my_e1_wall', { solid: true, mapColor: '#3c2a20' }); // 古い洋館
 def(T.MY_E2_FLOOR, 'my_e2_floor', { mapColor: '#42606a' }); def(T.MY_E2_RUG, 'my_e2_rug', { mapColor: '#1a4450' }); def(T.MY_E2_WALL, 'my_e2_wall', { solid: true, mapColor: '#22363e' }); // 海の底の研究所
