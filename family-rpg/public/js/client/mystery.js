@@ -125,7 +125,7 @@ export class MysteryView {
   openStory(m) {
     if (this.story) { if (m.k === 'sy') this.story.onState(m.s); else this.story.onEv(m); return; }
     if (this.wait) { this.wait.push(m); return; } if (m.k === 'sy' && !m.s) return; this.wait = [m];
-    import('./mystery-story-ui.js').then(({ StoryView }) => { const l = this.wait; this.wait = null; this.story = new StoryView(this); for (const x of l) this.openStory(x); }).catch(() => { this.wait = null; toast('画面を読みこめなかった。もう一度つなぎます', 4000); setTimeout(() => { if (this.st) this.send({ k: 'in' }); }, 2500); });
+    import('./mystery-story-ui.js').then(({ StoryView }) => { const l = this.wait; this.wait = null; this.story = new StoryView(this); for (const x of l) this.openStory(x); }).catch(() => { this.wait = null; toast('画面を開けなかった。もう一度つなぎます', 4000); setTimeout(() => { if (this.st) this.send({ k: 'in' }); }, 2500); });
   }
   end() { this.story?.end(); this.wait = null; this.close(true); this.st = null; this.want = null; this.under = null; this.log = []; this.mem = {}; this.run = null; this.draft = ''; if (this.btn) this.btn.hidden = true; }
   // 画面を 作り直した 時（つなぎ直し など）
