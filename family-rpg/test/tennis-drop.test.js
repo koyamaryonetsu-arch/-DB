@@ -34,3 +34,12 @@ test('画面: くずれた 後の 1球で「大きく効いた！」が 出て�
   const now = performance.now(), t = g.srv(); g.event(['T', t + 5000], now); assert.deepEqual([said.at(-1), B.back], ['ボスがくずれた！', 0]); assert.equal(g.bossPose(t, now).pose, 'dizzy'); g.event(['d', 45, 5, 7, 'trip'], now + 300); assert.equal(said.at(-1), '大きく効いた！'); assert.equal(B.trip, 0); assert.equal(B.hp, 45); assert.equal(g.bossPose(t + 1000, now + 1000).pose, 'idle');
   g.event(['d', 40, 5, 7, 'one'], now + 2000); assert.equal(said.at(-1), '決まった！');
 });
+test('4人が 同時に 合図へ ドロップ: おくれて 着いた 球は「読まれた」に ならない。後から 打った 物は 数える', async () => {
+  let ok = 0; await playTennis({ n: 4, mode: 'boss', star: 1, seed: 4, stay: true, maxMin: 3, on: (k, q) => {
+    const st = q.run.st, B = st.G?.boss; if (st.ph !== 'race' || !B?.sc || B.sc.k !== 'rally' || B.diz) return; const now = q.world.now(), drop = (t0, t) => { st.out = []; land(q.world, st, { id: 9000, by: 0, side: 1, kind: 'soft', pow: 0, fly: 1, aim: '', to: [B.x, 12], t0 }, t); return st.out.filter((e) => e[0] === 'T').map((e) => e[1]); };
+    B.hp = B.max; B.sc.until = now + 9e4; B.back = now + 500; B.backAt = now + 9e5; B.trip = 0; B.softN = 0; B.wind = null; assert.ok(drop(now - 900, now)[0] > 0); for (const i of [1, 2, 3]) assert.deepEqual(drop(now - 900 + i * 150, now + i * 150), []); assert.equal(B.softN, 0); drop(now + 1500, now + 2400); assert.deepEqual(drop(now + 3000, now + 3900), [-1]); ok = 1; return false;
+  } }); assert.ok(ok);
+});
+test('1球おきの ドロップも、何回か 続けると 読まれる（普通の 球 1つでは、わすれきらない）', async () => {
+  let max = 0; await playTennis({ n: 1, mode: 'vs', star: 1, up: 40, down: 40, skill: 'home', seed: 3, stay: true, maxMin: 6, drop: 'alt', on: (k, q) => { max = Math.max(max, q.run.st.G?.soft?.[0] || 0); } }); assert.ok(max >= 1.8, `${max}`);
+});
