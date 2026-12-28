@@ -99,13 +99,14 @@ export class MysteryView {
   get on() { return !!this.st && isMyMap(this.game.field?.map?.id); }
   sfx(x) { this.game.audio?.sfx(x); }
   send(m) { this.game.net.send({ t: 'my', ...m }); }
-  hand() { const l = sideCls().split(' '); for (const r of [this.w?.root, this.tell?.root]) for (const k of ['lh', 'one']) r?.classList.toggle(k, l.includes(k)); } // 向きが かわった
+  hand() { const l = sideCls().split(' '); for (const r of [this.w?.root, this.tell?.root, this.story?.w?.root]) for (const k of ['lh', 'one']) r?.classList.toggle(k, l.includes(k)); } // 向きが かわった
   // 閉じた すぐ後の B（同じ 所に 歩く 時の B が 出る。メニューを 開かない）と、A で 閉じた 続きの A（また 開かない）。ほかの 調べる・歩くは 止めない（game.js）
   hold(a) { const t = performance.now() - this.shutAt; return this.on && ((a === 'b' && t < MENU) || (a === 'a' && !!this.byA && t < GUARD)); }
 
   // ───── サーバーから ─────
   onMsg(m) {
     const st = this.st;
+    if (m.k === 'sy' || m.k === 'ev') { this.openStory(m); return; }
     if (m.k === 'st') { this.recall(m.run); if (!st || st.run !== m.run) { this.mem = {}; this.tab = 'all'; this.sel = null; this.fresh = false; this.draft = ''; this.spot = [0, 0]; } this.under = null; this.st = m; this.want = m.card || null; if (this.w && this.w.kind === 'card' && !m.card) this.close(true); else if (this.w?.kind === 'book') this.paintBook(); }
     else if (m.k === 'end') this.end();
     else if (!st) return;
@@ -114,15 +115,21 @@ export class MysteryView {
     else if (m.k === 'hint') { st.hints = m.hints; this.fresh = true; if (!this.notice('手帳に、ヒントが1つ入った')) toast('手帳に、ヒントが1つ入った', 4000); this.sfx('sparkle'); if (this.w?.kind === 'book') this.paintBook(); }
     this.frame();
   }
-  onChat(from, text) { this.log.push([from, text]); if (this.log.length > 20) this.log.shift(); try { if (this.st) sessionStorage.setItem('kizuna_mylog', JSON.stringify([this.st.run, this.log])); } catch { /* 残せない ブラウザ */ } this.paintLog(); }
+  onChat(from, text) { this.story?.chat(from, text); this.log.push([from, text]); if (this.log.length > 20) this.log.shift(); try { if (this.st) sessionStorage.setItem('kizuna_mylog', JSON.stringify([this.st.run, this.log])); } catch { /* 残せない ブラウザ */ } this.paintLog(); }
   // 画面を 読み直しても、この 冒険の チャットは 窓に 残す（この 画面の 中だけ）
   sweep() { for (const t of document.querySelectorAll('#toast > .t')) { this.onChat('', t.textContent); t.remove(); } } // 窓を 開く 前から 出て いた 知らせも
   recall(run) { if (this.run === run) return; this.run = run; if (this.log.length) return; try { const [r, l] = JSON.parse(sessionStorage.getItem('kizuna_mylog') || '[]'); if (r === run) this.log = l; } catch { /* こわれて いたら 使わない */ } }
   // 窓が 開いて いる 間の 短い 知らせ: 文に 重ねず、下の チャットの 行へ。返す: 出したか
-  notice(text) { if (!this.w) return false; this.onChat('', text); return true; }
-  end() { this.close(true); this.st = null; this.want = null; this.under = null; this.log = []; this.mem = {}; this.run = null; this.draft = ''; if (this.btn) this.btn.hidden = true; }
+  notice(text) { if (this.story?.w) { this.story.tellNews(text); return true; } if (!this.w) return false; this.onChat('', text); return true; }
+  // 名探偵の 物語の 事件（★1）: 画面は 始めた 時だけ 読みこむ。読みこむ 間に 来た 分は、とどいた 順に 後から（client/mystery-story-ui.js）
+  openStory(m) {
+    if (this.story) { if (m.k === 'sy') this.story.onState(m.s); else this.story.onEv(m); return; }
+    if (this.wait) { this.wait.push(m); return; } if (m.k === 'sy' && !m.s) return; this.wait = [m];
+    import('./mystery-story-ui.js').then(({ StoryView }) => { const l = this.wait; this.wait = null; this.story = new StoryView(this); for (const x of l) this.openStory(x); }).catch(() => { this.wait = null; toast('画面を読みこめなかった。もう一度つなぎます', 4000); setTimeout(() => { if (this.st) this.send({ k: 'in' }); }, 2500); });
+  }
+  end() { this.story?.end(); this.wait = null; this.close(true); this.st = null; this.want = null; this.under = null; this.log = []; this.mem = {}; this.run = null; this.draft = ''; if (this.btn) this.btn.hidden = true; }
   // 画面を 作り直した 時（つなぎ直し など）
-  reset() { this.readRun = null; this.w = null; this.tell = null; this.under = null; this.btn?.remove(); this.btn = null; if (this.st) this.send({ k: 'in' }); }
+  reset() { this.story?.end(); this.wait = null; this.readRun = null; this.w = null; this.tell = null; this.under = null; this.btn?.remove(); this.btn = null; if (this.st) this.send({ k: 'in' }); }
   // サーバーへ: 見て いる 話を 読み終わった（進める 人だけを ずっと 待たない ため）・画面に さわった（放って ある 画面と 見分ける。5びょうに 1回まで）
   report(g) {
     if (g.watchRun && !g.script.running && this.readRun !== g.watchRun) { this.readRun = g.watchRun; this.send({ k: 'read', run: g.watchRun }); }
@@ -135,6 +142,7 @@ export class MysteryView {
     if (!this.st) return;
     const g = this.game, on = this.on && g.state === 'field';
     if (on) this.report(g);
+    const sy = this.story?.on ? this.story : null; if (sy) { sy.frame(on); if (this.btn) this.btn.hidden = true; if (on) return; }
     if (!on) { if (this.w || this.tell) this.close(true); if (this.btn) this.btn.hidden = true; return; }
     // 手帳: スマホは A・B の そば（自分で 並べた 時は、空いて いる 所を さがす。無ければ 右上の ボタンの 列へ、大きめに）
     if (g.menuOpen) this.laid = ''; // 並べ方を かえた かも しれない
@@ -256,6 +264,7 @@ export class MysteryView {
 
   // ───── 手帳 ─────
   book() {
+    if (this.story?.w) { this.story.board(); return; }
     const g = this.game; if (!this.on || this.w || g.busy || g.menuOpen || g.state !== 'field' || g.input.busy) return;
     this.under = null; this.openBook();
   }
