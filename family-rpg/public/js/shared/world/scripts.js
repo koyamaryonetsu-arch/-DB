@@ -27,6 +27,7 @@ import { pendingEvolve, capEvolve, evolveAskSteps, evolveScriptStep } from './ev
 // 第150回: 名前をつける（第5部。文の 中の '{n:beach}' に 家族が つけた 名前・台本の ['nameLand', かぎ, …]。world/land.js）
 import { nameLandStep, landOf } from './land.js';
 import { together, takeTogether, tickTogether, watchTogether } from './together.js'; // 第159回: みんなで 答える 1歩（第5部 第3章 第4幕）
+import { fuuraFly } from './fuura-fly.js'; // 第6部
 import { fillLand } from '../land-names.js';
 import { repairObjective, part5Stale } from '../data/progress.js';
 import { screenOld, tellScreenOld } from '../screen-maps.js';
@@ -578,6 +579,9 @@ export class ScriptRun {
         // 第159回: みんなで 答える（['together', { kind: 'shout', label }] など。world/together.js）
         case 'together':
           if (!(await together(this, a[0]))) return;
+          break;
+        case 'fuuraFly': // 第6部: フウラと 飛ぶ（終わるまで 待つ。world/fuura-fly.js）
+          if (!(await fuuraFly(this, a[0]))) return;
           break;
         case 'flag':
           setStoryFlag(this.owner.char, a[0]);
