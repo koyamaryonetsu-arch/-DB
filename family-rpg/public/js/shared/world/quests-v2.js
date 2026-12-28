@@ -26,6 +26,7 @@ import {
 import { QV_HOOKS, meetSteps, wantedRewardSteps, befriendSteps } from '../data/quests-v2-scripts.js';
 import { ScriptRun, runScript } from './scripts.js';
 import { partyOf, companionOf, ensureStorage } from './party.js';
+import { askLetGo } from './recruit-share.js';
 import { isNightFor } from './clock.js';
 import { mapState } from './monsters.js';
 import { grantEgg } from './eggs.js';
@@ -190,7 +191,7 @@ function startMeet(world, s, q) {
   const parts = [s];
   for (const sid of partyOf(world, s)?.members || []) {
     const m = world.sessions.get(sid);
-    if (m && m !== s && m.inWorld && m.map === s.map && !m.busy && !m.away) parts.push(m);
+    if (m && m !== s && m.inWorld && m.map === s.map && !m.away && askLetGo(world, m)) parts.push(m);
   }
   const run = new ScriptRun(world, s, parts, meetSteps(q, meetPos(world, s)), { scriptId: `qv_meet_${q.id}`, owner: s });
   run.start();

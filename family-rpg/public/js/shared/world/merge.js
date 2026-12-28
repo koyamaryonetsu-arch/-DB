@@ -199,13 +199,14 @@ function mergeBody(b, a, t, tLater) {
       }
       // 家族の パーティーで 酒場に 来た まものの 知らせ（まだ 見ていない ぶん。world/recruit-share.js）
       // 「わかれる まえ」に あった 知らせは、片方で 見て けした なら もう 出さない
-      case 'tavernNews': {
+      // 一緒に 戦った 魔物を 仲間に するか まだ きいて いない ならびも 同じ（片方で 答えた 魔物を、もう一度 きかない）
+      case 'befriendWait': case 'tavernNews': {
         const arr = (x) => (Array.isArray(x) ? x : []);
         const B = new Set(arr(vb).map(canon));
         const keep = (x) => !B.has(canon(x)) || (va !== undefined && vt !== undefined && arr(va).some((y) => canon(y) === canon(x)) && arr(vt).some((y) => canon(y) === canon(x)));
         const list = [];
         for (const e of [...arr(va), ...arr(vt)]) if (e && keep(e) && !list.some((y) => canon(y) === canon(e))) list.push(clone(e));
-        out.tavernNews = list.length ? list.slice(-10) : undefined;
+        out[k] = list.length ? list.slice(k === 'befriendWait' ? -30 : -10) : undefined; // 30 … BEFRIEND_WAIT_MAX
         break;
       }
       case 'monsterSeq': out.monsterSeq = Math.max(num(va), num(vt), 1); break;

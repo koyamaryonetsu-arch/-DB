@@ -146,11 +146,12 @@ test('加わって いる 人（ケン）の 酒場が いっぱい → ケン�
   assert.equal(monsters(pc).length, 1);
   assert.equal(monsters(yc).length, 1);
   assert.ok(said(papa, /なんと.*が起き上がり/, n.papa), 'リーダーは ふだんと 同じ ことば');
-  assert.ok(said(papa, /ケンの酒場はいっぱいなので/, n.papa), 'リーダーに 知らせ');
+  assert.ok(!said(papa, /ケン/, n.papa), 'リーダーの まどに ほかの 人の 事は 出ない');
+  assert.ok(toasts(papa).some((t) => t === `ケンが、${PURU}を仲間にした！`), '短い 知らせ');
   assert.ok(!choicesOf(papa, n.papa).some((st) => st[1] === QUESTION), 'リーダーには ケンの まどは 出ない');
   assert.ok(!choicesOf(yui).some((st) => st[1] === QUESTION), 'ユイにも 出ない');
   // ケン: ふだんと 同じ「はい／いいえ」→ 4たく（配合できる 組が ないので 3つ）
-  assert.ok(said(ken, /パパと一緒に戦った.+が\nケンの仲間にも/, n.ken));
+  assert.ok(said(ken, /パパと一緒に倒した.+が\n起き上がり、ケンの仲間に/, n.ken));
   assert.equal(d.log[0][0], `${PURU}を仲間にしてあげますか？`);
   assert.deepEqual(d.log[1], [QUESTION, ['預かり所へ送る', 'だれかとさよならする', 'やめる'], '預かり所へ送る']);
   assert.ok(said(ken, /仲間がいっぱいだ/, n.ken));
@@ -164,7 +165,7 @@ test('加わって いる 人（ケン）の 酒場が いっぱい → ケン�
   assert.ok(!ken.s.busy && !ken.s.befriendOffer);
 });
 
-test('ケンが えらぶ 前に 冒険が 進んでも、パパたちは 止まらない・魔物は 待っている（さよならで 入れる）', { timeout: 120000 }, async () => {
+test('ケンが「はい」の あと えらんで いる 間に 冒険が 進んでも、パパたちは 止まらない・魔物は 待っている（さよならで 入れる）', { timeout: 120000 }, async () => {
   const { world, bots, chars } = await family();
   const [papa, yui, ken] = bots;
   const [pc, , kc] = chars;
@@ -186,7 +187,15 @@ test('ケンが えらぶ 前に 冒険が 進んでも、パパたちは 止ま
   await tickN(world, 3);
   assert.equal(ken.s.busy, 'script', 'ケンだけ まどが 出ている');
   assert.ok(!papa.s.busy && !yui.s.busy, 'パパと ユイは 動ける');
-  // その 間に パパたちは 次の 戦いへ（ケンは 入らない）
+  // 「はい」→ どうやって あけるか（4たく）を 考えて いる
+  for (let i = 0; i < 20 && !choicesOf(ken).some((st) => st[1] === QUESTION); i++) {
+    const last = scripts(ken).at(-1);
+    ken.queue = [];
+    ken.send({ t: 'ack', runId: last.runId, n: last.n, choice: 0 });
+    await tickN(world, 1);
+  }
+  assert.ok(choicesOf(ken).some((st) => st[1] === QUESTION));
+  // その 間に パパたちは 次の 戦いへ（ケンは 入らない。えらびなおしに しない）
   ken.queue = [];
   papa.s.invuln = 0;
   yui.s.invuln = 0;
@@ -197,15 +206,13 @@ test('ケンが えらぶ 前に 冒険が 進んでも、パパたちは 止ま
   assert.equal(kc.befriendWait.length, 1, 'まだ 待っている');
   // ケンが こたえる: はい → だれかとさよならする → さいしょの 人
   ken.queue = [];
-  const d = drive(ken, ['はい', 'だれかとさよならする', (q, opts) => opts[0]]);
   // まどの へんじは 1つ前の 台本の 物なので、通信が 切れた 時と 同じく 出しなおす
   world.disconnect(ken.s, ken.conn);
   const ken2 = new Bot(world, 'ケン');
-  const d2 = drive(ken2, ['はい', 'だれかとさよならする', (q, opts) => opts[0]]);
+  const d2 = drive(ken2, ['だれかとさよならする', (q, opts) => opts[0]]);
   await ken2.login();
   ken2.send({ t: 'play', id: kc.id });
   assert.ok(await settleSome(world, [ken2, papa, yui]));
-  d.done();
   d2.done();
   assert.ok(kc.companions.some((e) => e.species === 'pururin'), '待っていた 魔物が 入った');
   assert.equal(kc.companions.length, ROSTER_MAX);
@@ -288,12 +295,12 @@ test('戦いの とちゅうで 通信が とぎれた 人: 魔物は キャラ�
   ken2.send({ t: 'resultDone' });
   assert.ok(await settleSome(world, [ken2, papa]));
   d.done();
-  assert.ok(said(ken2, /パパと一緒に戦った/));
+  assert.ok(said(ken2, /パパと一緒に倒した/));
   assert.ok(kc.companions.some((e) => e.species === 'pururin'));
   assert.equal(kc.befriendWait, undefined);
 });
 
-test('待っている 魔物の ならび（5まで・こわれた 物は 無視・手が ふさがって いる 時は 出さない）', async () => {
+test('待っている 魔物の ならび（30まで・こわれた 物は 無視・手が ふさがって いる 時は 出さない）', async () => {
   const c = { name: 'ケン' };
   for (let i = 0; i < BEFRIEND_WAIT_MAX + 2; i++) assert.ok(queueBefriendWait(c, 'pururin', 1, `p${i}`));
   assert.equal(c.befriendWait.length, BEFRIEND_WAIT_MAX);
@@ -332,25 +339,25 @@ test('待っている 魔物の ならび（5まで・こわれた 物は 無視
   bot.choice = 1;
   await tickN(world, 2);
   assert.ok(await bot.settle());
-  assert.ok(said(bot, /パパと一緒に戦った/));
+  assert.ok(said(bot, /パパと一緒に倒した/));
   assert.equal(kc.befriendWait, undefined);
 });
 
-test('shareBefriend: いっぱいの 人は full に 入り、待っている 魔物に なる（あいて いる 人は 今の まま）', () => {
+test('shareBefriend: いっぱいの 人も あいて いる 人も、同じように 待っている 魔物に なる（かってに 入らない）', () => {
   const world = new GameWorld({ offline: true, rng: makeRng(5), rateLimit: false });
   const full = { id: 'k', name: 'ケン', companions: [], monsterSeq: 1 };
   for (let i = 0; i < ROSTER_MAX; i++) full.companions.push({ key: `m${i + 1}`, kind: 'monster', species: 'goblin', char: newMonsterCompanion({ id: `k:m${i + 1}`, name: `ゴブ${i}`, species: 'goblin', level: 1 }) });
   const room = { id: 'y', name: 'ユイ', companions: [], monsterSeq: 1 };
   world.data.characters.k = full;
   world.data.characters.y = room;
-  const sh = shareBefriend(world, { char: { name: 'パパ' } }, 'pururin', 1, ['k', 'y']);
-  assert.deepEqual(sh.full, ['ケン']);
-  assert.deepEqual(sh.got, ['ユイ']);
+  const asked = shareBefriend(world, { char: { name: 'パパ' } }, 'pururin', 1, ['k', 'y']);
+  assert.deepEqual(asked, ['k', 'y']);
   assert.equal(full.companions.length, ROSTER_MAX);
   assert.deepEqual(befriendWaitList(full).map((w) => [w.species, w.from]), [['pururin', 'パパ']]);
   assert.equal(full.tavernNews, undefined);
-  assert.equal(room.befriendWait, undefined);
-  assert.equal(room.tavernNews.length, 1);
+  assert.deepEqual(befriendWaitList(room).map((w) => [w.species, w.from]), [['pururin', 'パパ']]);
+  assert.equal(room.companions.length, 0);
+  assert.equal(room.tavernNews, undefined);
 });
 
 test('文字の チェック（さわった ファイル）', () => {

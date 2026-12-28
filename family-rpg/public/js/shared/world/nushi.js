@@ -16,6 +16,7 @@ import { NUSHI, NUSHI_BY_SYM, nushiSym, nushiFoe, nushiEnc, nushiFlag } from '..
 import { ScriptRun } from './scripts.js';
 import { startFixedBattle } from './battles.js';
 import { partyOf } from './party.js';
+import { askLetGo } from './recruit-share.js';
 import { isNightFor } from './clock.js';
 import { mapState } from './monsters.js';
 
@@ -155,7 +156,7 @@ export function nushiTouch(world, s, sym) {
   const parts = [s];
   for (const sid of partyOf(world, s)?.members || []) {
     const m = world.sessions.get(sid);
-    if (m && m !== s && m.inWorld && m.map === s.map && !m.busy && !m.away) parts.push(m);
+    if (m && m !== s && m.inWorld && m.map === s.map && !m.away && askLetGo(world, m)) parts.push(m);
   }
   const run = new ScriptRun(world, s, parts, nushiSteps(n), { scriptId: `nushi_${n.id}`, owner: s });
   run.start();

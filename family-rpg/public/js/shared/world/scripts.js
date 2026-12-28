@@ -12,7 +12,7 @@ import { befriendFullSteps, rosterIsFull } from './farewell.js';
 import { depositMonster, storeText } from './storage.js';
 import { tavernInfo, ensureStorage } from './party.js';
 import { MONSTERS } from '../data/monsters.js';
-import { shareBefriend, dropBefriendWait } from './recruit-share.js';
+import { dropBefriendWait, tellBefriended, askLetGo } from './recruit-share.js';
 import { openService } from './services.js';
 import { isNightFor, advanceClock, fracFor } from './clock.js';
 import { skyCtx } from './weather.js';
@@ -758,7 +758,7 @@ export class ScriptRun {
           const off = s.befriendOffer;
           if (!off || off.id !== a[0]) break;
           s.befriendOffer = null;
-          // 第131回 M: まっていた 魔物（家族の 冒険で 酒場が いっぱいだった）は、えらび おわったので けす（world/recruit-share.js）
+          // まっていた 魔物（家族と 一緒に 戦った）は、えらび おわったので けす（world/recruit-share.js）
           if (off.wait) dropBefriendWait(s.char, off.wait);
           if (a[1] === false) break;
           // 仲間が いっぱいの ときは a[2] の 仲間と さよならしてから（world/farewell.js）
@@ -766,7 +766,7 @@ export class ScriptRun {
           // a[3] の 魔物を あずかり所へ 送ってから（world/storage.js。第43回 C）
           if (a[3]) this.say(storeText(depositMonster(w, s, a[3])));
           // たたかいで なかまに なった まものは いつも レベル1（party.js の befriendLevel）
-          const r = addMonsterCompanion(w, s, off.species, befriendLevel(), a[1]);
+          const r = addMonsterCompanion(w, s, off.species, befriendLevel(), off.wait ? '__tavern' : a[1]);
           if (!r.ok) {
             this.say(r.reason);
             break;
@@ -778,11 +778,8 @@ export class ScriptRun {
           } else if (r.joined) this.say(`${r.name}が仲間に加わった！`);
           else this.say(`${r.name}が仲間になった！\n${r.name}はルミナの町の酒場で待っている。`);
           if (r.benchedName) this.say(`${r.benchedName}は酒場へもどった。${r.stowed?.length ? '\n（装備は袋にしまった）' : ''}`);
-          this.say(`（名前は酒場で変えられるよ）`);
-          // 家族の パーティー: いっしょに 戦った 家族の 酒場にも 入る（world/recruit-share.js）
-          const sh = shareBefriend(w, s, off.species, befriendLevel(), off.share);
-          if (sh.got.length) this.say(`一緒に戦った${sh.got.join('と')}の酒場にも、\n${sh.spName}が仲間になってくれた！`);
-          if (sh.full.length) this.say(`${sh.full.join('と')}の酒場はいっぱいなので、\n${sh.spName}をどうするか、後で選んでもらおう。`);
+          if (!off.wait) this.say(`（名前は酒場で変えられるよ）`);
+          tellBefriended(w, s, `${MONSTERS[off.species].name}を`); // 一緒に いる 家族へ 短い 知らせ
           w.sendSelf(s);
           break;
         }
@@ -1006,7 +1003,7 @@ export function runScript(world, s, scriptId, opts = {}) {
   if (story) {
     for (const sid of p?.members || []) {
       const m = world.sessions.get(sid);
-      if (m && !participants.includes(m) && m.inWorld && m.map === init.map && !m.busy && !m.away && !m.napping && !(m === splitOwner && fn.sees && ownerGone(world, m))) participants.push(m);
+      if (m && !participants.includes(m) && m.inWorld && m.map === init.map && !m.away && !m.napping && !(m === splitOwner && fn.sees && ownerGone(world, m)) && askLetGo(world, m)) participants.push(m);
     }
   }
   for (const m of participants.filter((q) => screenOld(q, scriptId))) {

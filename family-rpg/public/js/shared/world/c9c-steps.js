@@ -12,6 +12,7 @@ import { PYR_C_POS, RIVER_POS } from '../maps/c9c-rows.js';
 import { isPyrC, isShaftTile, isPadTile, shaftDest, flipOf } from '../maps/c9c-flip.js';
 import { C9C, C9C_MAP } from '../maps/c9c-flags.js';
 import { partyOf } from './party.js';
+import { askLetGo } from './recruit-share.js';
 import { runScript } from './scripts.js';
 
 // 着いた 時の 場面（その 階に はじめて 来た）
@@ -79,7 +80,7 @@ export function stepC9c(world, s, tx, ty) {
   if (p && p.leader === s.id) {
     for (const sid of p.members) {
       const m = world.sessions.get(sid);
-      if (!m || m === s || !m.follow || m.busy || m.away || !m.inWorld || m.map !== from || Math.hypot(m.x - fx, m.y - fy) > 12) continue;
+      if (!m || m === s || !m.follow || m.away || !m.inWorld || m.map !== from || Math.hypot(m.x - fx, m.y - fy) > 12 || !askLetGo(world, m)) continue;
       const pos = landingNear(MAPS[land.map], land.x + 1, land.y, () => false);
       world.placeSession(m, land.map, pos.x, pos.y, land.dir, true);
       world.sendSelf(m);

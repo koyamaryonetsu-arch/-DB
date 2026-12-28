@@ -33,6 +33,7 @@ import { eggName, eggRarLabel } from '../data/eggs.js';
 import { wearPick, wearAgain, lastPick, startPrep, tickPreps, tidyKits, inPrep } from './fd-kit.js'; // 出発の 前に 選ぶ 職業と 装備
 import { worn } from '../worn.js';
 import { ScriptRun } from './scripts.js';
+import { askLetGo } from './recruit-share.js';
 
 const SLOTS = 2;
 const EMPTY_MS = 3 * 60 * 1000; // だれも いなく なってから 忘れる まで
@@ -145,6 +146,7 @@ export function tickFd(world, dt) {
   // 話を 読み終わった 人から 中へ
   for (const g of world.fdGo?.splice(0) || []) {
     g.wait += dt;
+    for (const m of g.list) if (world.sessions.get(m.id) === m && !m.away) askLetGo(world, m);
     if (g.wait < 4000 && g.list[0]?.busy === 'script') { world.fdGo.push(g); continue; }
     const ok = g.list.filter((m) => world.sessions.get(m.id) === m && m.inWorld && !m.away && m.busy !== 'battle' && !m.flying && (!(g.prac || g.run?.prac) || m.map === FD_LOBBY)); // 練習は 広間に いる 人だけ（待って いる 間に よそへ 行った 人を 引っぱらない）
     if (!ok.length || isFdRunMap(g.list[0].map)) continue; // 2人が 同時に 扉を 押して、先の 人の 冒険が もう 始まって いる: あとの 人が えらんでも、やり直しに しない

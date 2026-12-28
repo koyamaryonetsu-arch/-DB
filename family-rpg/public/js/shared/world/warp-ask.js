@@ -14,6 +14,7 @@ import { fieldUsableAbilities } from '../fieldskills.js';
 import { itemCount } from '../stats.js';
 import { screenOld } from '../screen-maps.js';
 import { partyOf } from './party.js';
+import { askLetGo } from './recruit-share.js';
 import { dungeonExit, sameDungeon } from './escape.js';
 import { answerRide } from './travel.js';
 
@@ -123,7 +124,7 @@ function leaderOf(world, m, a) {
   return p && p.id === a.party && p.leader === a.leader && L?.inWorld && !L.away && L.char ? L : null;
 }
 function tryGo(world, m, a, L) {
-  if (m.busy || m.away || L.busy || shut(m.map, L.char.flags) || shut(L.map, L.char.flags)) return false;
+  if (m.away || L.busy || shut(m.map, L.char.flags) || shut(L.map, L.char.flags) || !askLetGo(world, m)) return false;
   if (L.flying) {
     if (m.flying) return false;
     // 空の 上: いっしょに 乗る（travel.js の answerRide）
