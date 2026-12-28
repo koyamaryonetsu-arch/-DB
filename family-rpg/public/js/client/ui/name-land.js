@@ -44,6 +44,7 @@ function board(key, by) {
 }
 
 let open = null; // 今 開いて いる 物（閉じる ため）
+export const holdLand = (end) => { closeNameLand(); open = end; }; // ほかの 画面（引っ越し屋の 盤）も、同じ 時に 閉じる。end が 無ければ、もう 開いて いない
 export function closeNameLand() {
   open?.();
   open = null;
