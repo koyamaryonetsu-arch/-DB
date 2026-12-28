@@ -5,6 +5,7 @@ import { hand18 } from './gift18.js';
 import { C18A_GIFT } from '../maps/c18a-names.js';
 import { HILL17D } from '../maps/c17d-names.js';
 import { S, N, SP, NO, CZ, OR, KP, DK, GM, K, A, hush, sfx, pic, next, nextStay, list, w } from './story-c18a-kit.js';
+import { lookPerch } from './story-c18a-in.js';
 
 const TO = '灯台守のトーマじい', MA = '船長マリナ', PI = 'ピピ', HA = '旗を持った子', HH = '旗を持った子の母', SO = '長ソラネ';
 const flag = (f) => [['flag', f]];
@@ -70,7 +71,7 @@ export const sideScripts18 = (on) => ({
   // 物語の 印が 何も ないのに 浜に 立って いる 時（古い 保存・見て いない 所での 直し）: 丘へ もどす。丘からは 歩いて どこへでも 行ける
   c18a_home_event: on(() => [...N('遠くで、名前を呼ぶ声がする。'), ...toHill()]),
   // 呼ばれた 人は、かべを 通って 帰れる。呪文も 道具も ない 人が、内側に 閉じこめられない ように（遠くの 声の 場面の あとから）
-  c18a_x_fuura: on((x) => [...next(x, 'fu', [N('上に、フウラがいる。\n外を向いて、座っている。'), N('顔だけ、こちらへ向けた。\n…また、外を見る。')]), ...(x.flag(K.voice) ? [...N('遠くで、名前を呼ぶ声がする。'), ['choice', '', ['声の方へ帰る', 'やめる'], [toHill(), []]]] : [])]),
+  c18a_x_fuura: on((x) => [lookPerch(), ...next(x, 'fu', [N('上に、フウラがいる。\n外を向いて、座っている。'), N('顔だけ、こちらへ向けた。\n…また、外を見る。')]), ...(x.flag(K.voice) ? [...N('遠くで、名前を呼ぶ声がする。'), ['choice', '', ['声の方へ帰る', 'やめる'], [toHill(), []]]] : []), ['look']]),
   c18a_x_bottle: on((x) => next(x, 'bin', [N('字がにじんで、読めない。'), N('栓が、木で出来ている。\n丁寧に、削ってある。')])),
   c18a_x_bow: on((x) => N(x.night ? '灰色のかべの、ずっと向こう。\nほんの少し、だいだい色の所がある。' : '灰色のかべが見える。')),
   c18a_x_ikari: on(() => [sfx('c18a_bell'), ...N('いかりの横に、座っている。\n鐘が、低く鳴った。')]),
