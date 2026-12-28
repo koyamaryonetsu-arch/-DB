@@ -64,13 +64,22 @@ export const cast = (b, where, from = 0) => {
     if (k === 'say' || k === 'wait') for (const [id, name] of Object.entries(NAME)) { if (!hid && !dark && on.has(id)) bad.add(`${name} が 2人`); if (k === 'say' && a === name && hid && !dark && !on.has(id)) bad.add(`${name} が いない: ${st[2]}`); } }
   if (hid) bad.add('ついて 来る 人が 消えた まま'); assert.deepEqual([...bad], [], where);
 };
+// 人は いつも 1人ずつ: 役者が 立って いる 間は、地図に いる 同じ 人を かくす（hideNpc）。has … 場面の 前の 印と 後の 印（どちらでも 見えて いる 人だけを 数える）
+const FOLK = (sp) => /^(c18a_haruka|c18b_(?:kuga|seto|chichi|haha|nakama|gyosho|ko))(?=_|$)/.exec(String(sp))?.[1];
+export const twins = (b, where, from, has) => {
+  const on = new Map(), hide = new Set(), bad = new Set(), l = steps(b, from); let dark = false, map = l.some((st) => st[0] === 'teleport') ? null : b.s.map;
+  for (const st of l) { const [k, a, v] = st; if (k === 'actor') { if (v?.sprite && FOLK(v.sprite)) on.set(a, [FOLK(v.sprite), v.x, v.y]); } else if (k === 'remove') on.delete(a); else if (k === 'fade') dark = a === 'out'; else if (k === 'teleport') map = a; else if (k === 'hideNpc') v === false ? hide.delete(a) : hide.add(a);
+    if (!['say', 'wait', 'fade'].includes(k) || dark) continue;
+    for (const [who, x, y] of on.values()) for (const n of MAPS[map]?.npcs || []) if (FOLK(n.sprite) === who && !hide.has(n.id) && Math.abs(n.x - x) < 14 && Math.abs(n.y - y) < 14)  if (has.every((h) => condOk(n.show, h))) bad.add(`${n.id} が 2人（${map}）`); }
+  assert.deepEqual([...bad], [], where);
+};
 // 戦いに 入る 時、画面 いっぱいの 絵は しまって ある（戦いの 上に かぶさらない）
 export const bare = (b, where, from = 0) => { let pic = null, n = 0; for (const m of b.msgs.slice(from)) { if (m.t === 'script') for (const st of m.steps) if (st[0] === 'pic18') pic = st[1] || null; if (m.t === 'battleStart') { n++; assert.equal(pic, null, `${where}: 絵を 出した まま 戦い`); } } return n; };
 export const whole = async (l, o = {}) => {
   const c = l[0].s.char, w = l[0].world, t0 = w.now(), fought = []; for (const b of l) answers(b, YES);
   for (const [f, go] of NEXT) {
-    if (c.flags[f]) continue; const n = new Map(l.map((b) => [b, b.msgs.length])); await go(l, { fought, ...o }); if (o.lose && !c.flags[f]) return { c, fought, stop: f }; assert.ok(c.flags[f], `${f} まで 行けない（${l[0].s.map}）`); obj(c); assert.ok(!w.runs.size, f);
-    for (const b of l) { assert.ok(!b.s.busy, `${f} ${b.name} 動けない`); assert.ok(stands(b), `${f} ${b.name} かべの 中 ${b.s.map} ${at(b)}`); if (!o.loose) { clean(b, `${f} ${b.name}`); cast(b, `${f} ${b.name}`, n.get(b)); } bare(b, `${f} ${b.name}`, n.get(b)); }
+    if (c.flags[f]) continue; const n = new Map(l.map((b) => [b, b.msgs.length])), f0 = { ...c.flags }, night = isNightFor(w, l[0].s); await go(l, { fought, ...o }); if (o.lose && !c.flags[f]) return { c, fought, stop: f }; assert.ok(c.flags[f], `${f} まで 行けない（${l[0].s.map}）`); obj(c); assert.ok(!w.runs.size, f);
+    for (const b of l) { assert.ok(!b.s.busy, `${f} ${b.name} 動けない`); assert.ok(stands(b), `${f} ${b.name} かべの 中 ${b.s.map} ${at(b)}`); if (!o.loose) { clean(b, `${f} ${b.name}`); cast(b, `${f} ${b.name}`, n.get(b)); twins(b, `${f} ${b.name}`, n.get(b), [(q) => (q === '@night' ? night : !!f0[q]), (q) => (q === '@night' ? night : !!c.flags[q])]); } bare(b, `${f} ${b.name}`, n.get(b)); }
   }
   return { c, fought, sec: Math.round((w.now() - t0) / 1000) };
 };

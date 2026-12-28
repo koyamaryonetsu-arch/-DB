@@ -68,7 +68,7 @@ export function attachPeople18b(maps) {
       N('c18b_apron', 'くいの前かけ', { x: 28, y: 45 }, 'c18x_maekake', 'c18b_x_apron', after(B.kuga, B.call), wait));
   }
   // ───── 丘・ルミナの 町 ─────
-  if (hill) hill.npcs.push(N('c18b_shavings', '草の上の木切れ', { x: HILL17D.stand.x + 3, y: HILL17D.stand.y + 2 }, 'c18x_kezuri', 'c18b_x_shavings', after(B.call), { solid: false }));
+  if (hill) hill.npcs.push(N('c18b_shavings', '草の上の木切れ', { x: HILL17D.stand.x + 2, y: HILL17D.stand.y + 2 }, 'c18x_kezuri', 'c18b_x_shavings', after(B.call), { solid: false }));
   const rui = town?.npcs.find((q) => q.id === 'wxq_rui'); if (rui) town.npcs.push({ ...rui, id: 'c18b_rui', show: after(B.kuga, WXQ.on) }); // 絵かきの ルイ: 雨の かさの 用事を 受けて いない 人にも いる
   attachPlay18b(maps); // しかけの 線・かご・布・山番（しかけの 係）
   // ───── 夜の 声 ─────（内側の 土地。家の 中・頂の 部屋は なし。歩いて いる 時に、画面にだけ 浮かぶ。1歩に 始まる 線は 1つ なので、いつも さいごに 足す）

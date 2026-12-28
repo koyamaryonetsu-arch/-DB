@@ -4,10 +4,10 @@ import { register } from 'node:module';
 register('data:text/javascript,' + encodeURIComponent(`export async function load(url, ctx, next) {
   const r = await next(url, ctx);
   const m = /\\/maps\\/(c1(?:6[abcd]|7[abcd]))-flags\\.js/.exec(url);
-  if (/\\/maps\\/c18a-flags\\.js/.test(url)) { // 第6部は いつも 閉じた 形
-    const t = await (await import('node:fs/promises')).readFile(new URL(url), 'utf8'), re = /export const PART6_C18A_OPEN = (true|false);/;
+  if (/\\/maps\\/c18[a-d]-flags\\.js/.test(url)) { // 第6部は いつも 閉じた 形
+    const t = await (await import('node:fs/promises')).readFile(new URL(url), 'utf8'), re = /export const (PART6_C18[A-D]_OPEN) = (true|false);/;
     if (!re.test(t)) throw new Error('旗の 形が かわった');
-    return { ...r, format: 'module', source: t.replace(re, 'export const PART6_C18A_OPEN = false;'), shortCircuit: true };
+    return { ...r, format: 'module', source: t.replace(re, 'export const $1 = false;'), shortCircuit: true };
   }
   if (!m) return r;
   const { readFile } = await import('node:fs/promises');
