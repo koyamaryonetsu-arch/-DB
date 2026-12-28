@@ -19,8 +19,8 @@ const MORE = `
 #tennis .tb div{grid-template-columns:.8em 1fr 6em 8em;max-height:64px}#tennis .tb small{grid-column:2/-1;font-size:.74em;color:#cfd6ea;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#tennis .sc{font-size:2.6em;font-weight:900;font-style:italic;text-align:center;line-height:1.1;text-shadow:0 2px 0 #120e24}#tennis .sc i{font-size:.5em;margin:0 .5em;color:#cfd6ea}
 @media(max-width:350px){#tennis .ld{font-size:13px;max-width:98%}}@media(orientation:portrait){#tennis .tm2.boss{flex:none}#tennis .tb div{grid-template-columns:.6em 1fr 4.6em 6.4em}#tennis .seg .who{flex-basis:100%}}
 `;
-const HELP = [['動く', '球の落ちる印へ走る'], ['打つ', '印の輪が重なる時に押すと、強い球'], ['ねらう', '打つ時に、左右や前後を入れる'], ['高く打つ', '相手の頭をこえる、ゆっくりの球'], ['技', '打つとたまる。満タンで使える']];
-const LINES = { vs: '落としたら相手の1点', boss: '自分の名前の印へ走って、球を打ち返す。落とすとハートが減る' };
+const HELP = (boss) => [['動く', '球の落ちる印へ走る'], ['打つ', '印の輪が重なる時に押すと、強い球'], ['ねらう', boss ? '光っている弱点の方へ、左右を入れて打つ' : '打つ時に、左右や前後を入れる'], ['前に出る', '高い球は、はずむ前にスマッシュ'], ...(boss ? [] : [['高く打つ', '前に出た相手の頭をこえる']]), ['技', '打つとたまる。満タンで使える']];
+const LINES = { vs: '落としたら相手の1点', boss: '光っている弱点へ打ち返して、体力を減らす。落とすとハートが減る' };
 export class TennisUi extends RaceUi {
   get cssText() { return super.cssText.replaceAll('#race', '#tennis') + MORE; }
   get word() { return 'テニス'; }
@@ -50,13 +50,13 @@ export class TennisUi extends RaceUi {
   }
   move1(i) { this.g.ev(['t', i]); this.g.send(true); this.g.snd('cursor'); }
   kit() { const g = this.g, k = g.st.kit; g.snd('confirm'); g.game.fdKit.openRace({ game: 'tennis', sub: '決めると、テニスの画面へ戻る', base: { ...g.game.me, job: k.job, equip: k.equip, lookEquip: k.lookEquip }, pick: k.pick, leftMs: () => (g.st?.untilAt || 0) - performance.now(), send: (pick) => { g.ev(['k', pick]); g.send(true); } }); }
-  load(s) { const G = s.G, c = COURTS[G.star - 1], boss = G.mode === 'boss'; this.box.append(el('div', 'ld', `<span class="ss">${'★'.repeat(G.star)}</span> <b style="font-size:1.4em">${boss ? c.boss : c.name}</b><br><span class="mm">${boss ? c.name : c.sub}</span><ul>${HELP.map(([k, t]) => `<li><b>${k}</b>${t}</li>`).join('')}</ul>`)); }
+  load(s) { const G = s.G, c = COURTS[G.star - 1], boss = G.mode === 'boss'; this.box.append(el('div', 'ld', `<span class="ss">${'★'.repeat(G.star)}</span> <b style="font-size:1.4em">${boss ? c.boss : c.name}</b><br><span class="mm">${boss ? c.name : c.sub}</span><ul>${HELP(boss).map(([k, t]) => `<li><b>${k}</b>${t}</li>`).join('')}</ul>`)); }
   result(s) {
     const R = s.res, boss = R.mode === 'boss', name = (i) => esc(s.ps.get(i)?.name || ''), port = innerHeight > innerWidth, C = COURTS[R.star - 1];
     const d0 = el('div', `hd${boss && !R.win ? ' lose' : ''}`, `<span>${boss ? (R.win ? `${C.boss}に勝った！` : `${C.boss}に負けた…`) : `${TEAMS[R.win][0]}の勝ち！`}</span>`); this.box.append(d0); const w = Math.max(160, d0.clientWidth - (port ? 148 : 170)), n = d0.firstChild.offsetWidth; if (n > w) d0.style.fontSize = `${Math.floor((parseFloat(getComputedStyle(d0).fontSize) * w) / n)}px`;
     this.box.append(el('div', 'sc', boss ? (R.win ? timeText(Math.round(R.ms / 1000)) : `<span style="font-size:.6em">あと ${R.left}%</span>`) : `<span style="color:${TEAMS[0][1]}">${R.score[0]}</span><i>対</i><span style="color:${TEAMS[1][1]}">${R.score[1]}</span>`));
     if (s.prac) this.box.append(el('div', 'nw', '<b>練習　おわり</b>　<span style="color:#cfd6ea">記録とごほうびはなし</span>')); else if (R.short) this.box.append(el('div', 'nw', '<span style="color:#cfd6ea">すぐに終わった対戦なので、宝箱はなし</span>')); else if (R.news.includes(s.me)) this.box.append(el('div', 'nw', `${'★'.repeat(R.star + 1)}「${COURTS[R.star].name}」が開いた！`)); else if (R.rec[s.me]) this.box.append(el('div', 'nw', '新記録！')); else this.box.append(el('div', 'nw', `<span style="color:#cfd6ea">いちばん続いた打ち合い　${R.top}回</span>`));
-    const tb = el('div', 'tb'); for (const [i, hits, justs, team, top, smash, fine, long] of R.l.slice().sort((a, b) => (boss ? 0 : (a[3] !== R.win) - (b[3] !== R.win)) || b[1] - a[1])) { const o = s.ps.get(i); if (!o) continue; const r = el('div', i === s.me ? 'me' : '', `<b></b><span>${name(i)}</span><span class="p">${hits}打</span><span class="t">強い球 ${justs}</span><small>最速 ${top || 0}km/h　続いた打ち合い ${long || 0}回　スマッシュ ${smash || 0}　ファインプレー ${fine || 0}</small>`); r.style.setProperty('--k', boss ? colorOf(o) : TEAMS[team][1]); tb.append(r); } this.box.append(tb);
+    const tb = el('div', 'tb'); for (const [i, hits, justs, team, top, smash, fine, long] of R.l.slice().sort((a, b) => (boss ? 0 : (a[3] !== R.win) - (b[3] !== R.win)) || b[1] - a[1])) { const o = s.ps.get(i); if (!o) continue; const r = el('div', i === s.me ? 'me' : '', `<b></b><span>${name(i)}</span><span class="p">${hits}打</span><span class="t">強い球 ${justs}</span><small>最速 ${top || 0}km/h　ラリー ${long || 0}回　スマッシュ ${smash || 0}　ファインプレー ${fine || 0}</small>`); r.style.setProperty('--k', boss ? colorOf(o) : TEAMS[team][1]); tb.append(r); } this.box.append(tb);
     const d = this.seg(); d.append(el('span', 'sp0')); if (s.host !== s.me) { d.append(el('span', 'mm', `${name(s.host)}を待っています`)); return; } const ev = (e) => () => { this.g.ev([e]); this.g.send(true); this.g.snd('confirm'); }; this.btn(d, 'もう一度', ev('M')); this.btn(d, !s.prac && s.won ? '広間へ（宝箱）' : '広間へ', ev('E'), 'go');
   }
   move(a) { if (this.g.st.ph === 'ride' && (a === 'up' || a === 'down')) a = a === 'up' ? 'left' : 'right'; super.move(a); }

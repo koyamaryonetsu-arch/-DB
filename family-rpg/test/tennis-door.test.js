@@ -2,7 +2,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import { FAMILY_DUNGEON_OPEN, FD_LIST, FD_LOBBY, FD_HALLS, clearedOf, bestOf, fdOf, isFdRunMap, markClear, openStar } from '../public/js/shared/data/family-dungeon.js';
+import { FAMILY_DUNGEON_OPEN, FD_LIST, FD_LOBBY, FD_HALLS, clearedOf, bestOf, markBest, fdOf, isFdRunMap, markClear, openStar } from '../public/js/shared/data/family-dungeon.js';
 import { TENNIS_MAPS, TENNIS_OPEN } from '../public/js/shared/data/tennis.js';
 import { FD_IN, FD_OUT, HALL_ROOM, LOBBY_ROOM } from '../public/js/shared/maps/family-dungeon.js';
 import { startFdRun } from '../public/js/shared/world/family-dungeon.js';
@@ -57,3 +57,7 @@ test('短い 対戦（25秒より 前）・負けた ボスだけでは 宝箱�
   const r2 = startFdRun(world, bots.map((b) => b.s), 'tennis', 1); await playTennis({ crew: { world, bots }, run: r2, skill: 0.5, seed: 4, maxMin: 0.7 }); assert.equal(r2.st.ph, 'race'); const was = bots.map((b) => story(b.s.char)); let data = null; world.storage = { save: (d) => { data = clone(d); } }; world.markDirty(); world.saveNow({ urgent: true });
   const w2 = fixedWorld(1, { data }), back = []; for (const b of bots) { const q = new Bot(w2, b.name); await q.login(); q.send({ t: 'play', id: b.s.charId }); await q.settle(); back.push(q); } await tick(w2, back, 5); assert.equal(back[0].s.map, FD_LOBBY); assert.ok(back.every((b) => b.s.inWorld && !isFdRunMap(b.s.map)), 'さそわれた 人は、パーティーに 入る 前の 自分の 所から'); assert.deepEqual(back.map((b) => story(b.s.char)), was); assert.ok(realData(w2.data));
 }));
+test('作り直す 前の タイム: セーブに 残し、新しい タイムとは 別に 数える（★の 進みは そのまま）', () => {
+  const D = fdOf('tennis'), c = { quests: { fdBest: { tennis1: 41, race1: 90 }, fdStar: { tennis: 3 } } };
+  assert.equal(bestOf(c, D, 1), 0); assert.equal(clearedOf(c, D), 3); assert.ok(markBest(c, D, 1, 70000)); assert.equal(bestOf(c, D, 1), 70); assert.ok(!markBest(c, D, 1, 80000)); assert.deepEqual(c.quests.fdBest, { tennis1: 41, race1: 90, tennis2_1: 70 }); assert.equal(bestOf(c, fdOf('race'), 1), 90);
+});

@@ -16,15 +16,17 @@ export function markClear(c, d, star) {
   c.quests = { ...obj(c.quests), fdClr: int(c.quests?.fdClr) + (Math.max(old, Math.min(OLD, n)) - old) * place(d.no), fdStar: { ...obj(c.quests?.fdStar), [d.id]: n } };
   return true;
 }
+// 遊びの 作りが 大きく 変わって、前の タイムと くらべられない 時は、FD_LIST の 行に rec（新しい 名前）を 書く: 前の タイムは セーブに のこり、新しい 名前で 1から 記録する
+const keyOf = (d, star) => (d.rec || d.id) + star;
 // いちばん 速い タイム（秒）。ない・おかしな 値は 0（何も 出さない）
 const DAY = 86400, sec = (v) => (typeof v === 'number' && v > 0 && v < DAY ? Math.round(v) : 0);
-export const bestOf = (c, d, star) => { const b = obj(c?.quests?.fdBest), k = d.id + star; return Object.hasOwn(b, k) ? sec(b[k]) : 0; };
+export const bestOf = (c, d, star) => { const b = obj(c?.quests?.fdBest), k = keyOf(d, star); return Object.hasOwn(b, k) ? sec(b[k]) : 0; };
 export const timeText = (s) => `${Math.floor(s / 60)}分${String(s % 60).padStart(2, '0')}秒`;
 // クリアした 時: 前より 速ければ 書いて true（はじめての 時も）
 export function markBest(c, d, star, ms) {
   const v = Math.max(1, Math.round(ms / 1000)), old = bestOf(c, d, star);
   if (!(v < DAY) || (old && v >= old)) return false;
-  c.quests = { ...obj(c.quests), fdBest: { ...obj(c.quests?.fdBest), [d.id + star]: v } };
+  c.quests = { ...obj(c.quests), fdBest: { ...obj(c.quests?.fdBest), [keyOf(d, star)]: v } };
   return true;
 }
 // 2つの セーブを 1つに する 時（world/merge.js）: ★は（前の 入れ物 fdClr も）上の ほう・タイムは 速い ほう。ほかの 項目は undefined（いつもの きまりで）
