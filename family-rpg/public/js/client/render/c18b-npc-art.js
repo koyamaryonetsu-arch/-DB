@@ -257,4 +257,4 @@ export const C18B_SPECIALS = Object.keys(WHO18B).flatMap((w) => [...Object.keys(
 export const drawC18b = (K, who, act, dir = 'left', f = 0, S = {}, o = null) => { const C = WHO18B[who], Q = K.sub(0, 0, 0, C.hk); return o ? rei(Q, C, who, dir, f, S, o) : ACTS[who][act][0](Q, C, who, dir, f, S); };
 export { flag, lantern, tag, crutch, bottle };
 // 第3幕の 人（c18c-towa-art.js など）も おなじ 体で かく
-export { figure, stand, V, LG };
+export { figure, stand, sit, sailCoat, V, LG };
