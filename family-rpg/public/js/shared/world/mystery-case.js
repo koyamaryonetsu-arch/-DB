@@ -2,6 +2,7 @@
 //   G（この 事件の 秘密。ふつうの データだけ）= makeCase の 形 ＋
 //     found … { 人: [見つけた 手掛かりの id] } ／ said … { 人: { 容疑者: 1 } } 「本当は」を 聞いた ／ ph … 'look' 調べる・'ask' 推理を 始めて よいか・'vote' 答えを 選ぶ
 //     votes … { 人: { who, clue } }（全員の 答えが 出るまで、だれにも 送らない）
+//     wait … 'ask'・'vote' に なってからの 時間 ／ last … さいごに だれかが 答えた 時の wait（G.t は 事件の 時こく。時計に 使わない）
 import { CASE_RULES, CASE_RULE_SOLO } from '../data/mystery-cases.js';
 import { makeCase, moveClues, present, breaks, verdict, fits, openingLines, truthLines, endLines, caseOf, personOf, clueOf, caseWords } from '../mystery-logic.js';
 import { makeRng } from '../rng.js';
@@ -97,15 +98,16 @@ function talk(M, id, who, a, v) {
 // ───── 全員で 選ぶ ─────
 const TABLE = 'table';
 const ready = (M, id) => ({ id: 'ready', title: '推理を始める', lines: M.G.yes[id] ? ['ほかの人の返事を待っている…'] : [`${M.name(M.G.by)}が、推理を始めようとしている。`, '始めると、全員が犯人と決め手の証拠を選ぶ。もう調べにはもどれない。'], acts: M.G.yes[id] ? [] : [{ a: 'yes', label: '始めよう！', main: 1 }, { a: 'no', label: 'もう少し調べたい' }] });
+// 残り … 締め切りまでの 時間（だれも 答えない 間は、0に なっても 待つ。1人の 時は 締め切りが ない）
 function voteCard(M, id) {
-  const G = M.G, v = G.votes[id], ids = M.ids(), n = ids.filter((x) => G.votes[x]).length;
-  if (v) return { id: 'vote', title: '犯人は、だれだ', lines: ['自分の答えを決めた。', `ほかの人を待っている…（${n}／${ids.length}人）`] };
-  return { id: 'vote', title: '犯人は、だれだ', sub: '答えは、全員が決めるまで見えない', lines: [], ui: { k: 'accuse', who: caseOf(G).people.map((p) => ({ id: p.id, n: p.name, j: p.mask ? `${p.mask}の仮面` : p.job })), l: evid(M, id) } };
+  const G = M.G, v = G.votes[id], ids = M.ids(), n = ids.filter((x) => G.votes[x]).length, left = ids.length > 1 ? Math.max(0, VOTE_MS - G.wait) : null;
+  if (v) return { id: 'vote', title: '犯人は、だれだ', lines: ['自分の答えを決めた。', `ほかの人を待っている…（${n}／${ids.length}人）`], ui: { k: 'accwait', left } };
+  return { id: 'vote', title: '犯人は、だれだ', sub: '答えは、全員が決めるまで見えない', lines: [], ui: { k: 'accuse', left, late: ids.length > 1 && n >= ids.length - 1 ? LATE_MS / 1000 : 0, who: caseOf(G).people.map((p) => ({ id: p.id, n: p.name, j: p.mask ? `${p.mask}の仮面` : p.job })), l: evid(M, id) } };
 }
 // 集まって、答えを 選ぶ（みんなは 容疑者の 前に 並ぶ）
 function toVote(M) {
   const [x, y] = M.place.start; M.ids().forEach((id, i) => M.put(id, x + [0, -1, 1, -2, 2][i % 5], y + 0.3));
-  M.G.ph = 'vote'; M.G.t = 0; M.G.last = Infinity; M.G.votes = {}; M.sfx('encounter'); M.refresh();
+  M.G.ph = 'vote'; M.G.wait = 0; M.G.last = Infinity; M.G.votes = {}; M.sfx('encounter'); M.refresh();
 }
 function check(M) {
   const G = M.G, ids = M.ids(); if (!ids.length) return;
@@ -142,7 +144,7 @@ MY_MODES.case = {
   make({ star, ids, rng, past = new Set() }) {
     const R = makeRng(Math.floor(rng() * 4294967296));
     let G; for (let i = 0; i < 8; i++) { G = makeCase({ star, rng: R, ids }); if (!past.has(G.c)) break; } // 同じ 犯人を 続けない
-    return Object.assign(G, { memo: [G.c], found: {}, said: {}, talk: {}, votes: {}, yes: {}, ph: 'look', t: 0, by: '', begun: 0, right: null });
+    return { memo: [G.c], found: {}, said: {}, talk: {}, votes: {}, yes: {}, ph: 'look', wait: 0, last: Infinity, by: '', begun: 0, right: null, ...G }; // くじの 中身を 上書き しない
   },
   seats(M, ids) {
     const G = M.G, moved = new Set(moveClues(G, ids).map(([, to]) => to));
@@ -170,10 +172,10 @@ MY_MODES.case = {
     if (cid === 'vote' && G.ph === 'vote') {
       const who = v?.who, clue = String(v?.clue || '');
       if (a !== 'try' || G.votes[id] || !caseOf(G).people.some((p) => p.id === who)) return null;
-      G.votes[id] = { who, clue: found(G, id).includes(clue) ? clue : '' }; G.last = G.t; M.sfx('confirm'); M.refresh(); check(M); return null;
+      G.votes[id] = { who, clue: found(G, id).includes(clue) ? clue : '' }; G.last = G.wait; M.sfx('confirm'); M.refresh(); check(M); return null;
     }
     if (G.ph !== 'look') return null;
-    if (cid === TABLE && a === 'go') { Object.assign(G, { ph: 'ask', by: id, yes: { [id]: 1 }, t: 0 }); M.card(id, null); M.refresh(); check(M); return null; }
+    if (cid === TABLE && a === 'go') { Object.assign(G, { ph: 'ask', by: id, yes: { [id]: 1 }, wait: 0 }); M.card(id, null); M.refresh(); check(M); return null; }
     if (cid.startsWith('man:')) return personOf(G, cid.slice(4)) ? talk(M, id, cid.slice(4), a, v) : null;
     return null;
   },
@@ -190,10 +192,10 @@ MY_MODES.case = {
     const G = M.G;
     if (!G.begun) { G.begun = 1; M.scene([...openingLines(G).map((t) => [null, t]), [null, '自分が見つけた事は、自分の手帳にだけ残る。\nチャットで伝え合って、犯人をつきとめよう！']].slice(0, M.ids().length < 2 ? -1 : undefined), () => { for (const id of M.ids()) baseNotes(M, id); }); return; }
     if (!OK.includes(G.ph)) return;
-    G.t += dt;
-    if (G.ph === 'ask' && G.t > ASK_MS) toVote(M);
-    else if (G.ph === 'vote' && G.t - G.last > LATE_MS && M.ids().every((id) => G.votes[id] || M.calm(id) > LATE_MS)) reveal(M);
-    else if (G.ph === 'vote' && G.t > VOTE_MS && M.ids().some((id) => G.votes[id])) reveal(M);
+    G.wait += dt;
+    if (G.ph === 'ask' && G.wait > ASK_MS) toVote(M);
+    else if (G.ph === 'vote' && G.wait - G.last > LATE_MS && M.ids().every((id) => G.votes[id] || M.calm(id) > LATE_MS)) reveal(M);
+    else if (G.ph === 'vote' && G.wait > VOTE_MS && M.ids().some((id) => G.votes[id])) reveal(M);
   },
   outro: (M) => endLines(M.G), // ボスに 勝った あとの 話（土台が 宝箱の 部屋の 前に 流す）
 };

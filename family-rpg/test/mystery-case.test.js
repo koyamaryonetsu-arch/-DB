@@ -4,7 +4,8 @@ import assert from 'node:assert/strict';
 import { begin, look, tick, finish } from './mystery-play.js';
 import { checkOne } from '../tools/mystery-case-check.mjs';
 import { CASES } from '../public/js/shared/data/mystery-cases.js';
-import { breaks, clueOf, personOf } from '../public/js/shared/mystery-logic.js';
+import { makeCase, breaks, present, clueOf, personOf, openingLines, truthLines, endLines } from '../public/js/shared/mystery-logic.js';
+import { makeRng } from '../public/js/shared/rng.js';
 import { MY_PLACES } from '../public/js/shared/maps/mystery-maps.js';
 import { MY_MODES } from '../public/js/shared/world/mystery.js';
 import { MONSTERS } from '../public/js/shared/data/monsters.js';
@@ -23,7 +24,33 @@ function findMine(world, bots, run, P) {
 const secrets = (b) => JSON.stringify(b.msgs.filter((m) => m.t !== 'chat'));
 
 test('くじ: どの 事件・人数でも、犯人は ただ1人に 決まる', () => {
-  for (let star = 1; star <= 5; star++) for (let n = 1; n <= 5; n++) for (let i = 0; i < 12; i++) { const r = checkOne(star, n, 7000 + i); assert.ok(!r.err && !r.errs?.length, `★${star} ${n}人 種${7000 + i}: ${JSON.stringify(r.err || r.errs)}`); }
+  for (let star = 1; star <= 5; star++) for (let n = 1; n <= 5; n++) for (let i = 0; i < 12; i++) assert.deepEqual(checkOne(star, n, 7000 + i).bad, [], `★${star} ${n}人 種${7000 + i}`);
+});
+
+// 本番と 同じ 作り方（MY_MODES.case.make）で 作る。くじの 形を いろいろ
+const real = (star, seed, n = 3) => { const v = [seed / 4294967296], R = makeRng(seed); return MY_MODES.case.make({ star, ids: ['p1', 'p2', 'p3', 'p4', 'p5'].slice(0, n), rng: () => v.pop() ?? R.next() }); };
+test('遊びが 足す 物は、くじの 中身（事件の 時こく など）を 消さない', () => {
+  for (let star = 1; star <= 5; star++) for (let i = 1; i <= 40; i++) {
+    const n = 1 + i % 5, ids = ['p1', 'p2', 'p3', 'p4', 'p5'].slice(0, n), seed = i * 7919, a = makeCase({ star, ids, rng: makeRng(seed) }), b = real(star, seed, n);
+    for (const k of Object.keys(a)) assert.deepEqual(b[k], a[k], `★${star} 種${seed}: G.${k}`);
+  }
+});
+test('本番と 同じ 作り方で、全員の うそが 証拠で くずせて、どの 話にも うめ忘れが ない（27人 × 方法 × 時こく）', () => {
+  const ng = /[{}]|undefined|\bnull\b|NaN|\[object/, seen = new Set(); let want = 0;
+  for (const [star, C] of Object.entries(CASES)) {
+    want += C.people.reduce((k, p) => k + p.ways.length, 0) * C.slots.length;
+    for (let i = 1; i <= 700; i++) {
+      const G = real(+star, i * 104729, 1 + i % 5), all = [];
+      const key = [G.c, G.way, G.t].join(); if (seen.has(key) && i > 60) continue; seen.add(key);
+      for (const p of C.people) {
+        if (G.role[p.id] !== 'plain') { const c = G.clues.find((x) => breaks(G, x.id).includes(p.id)); assert.ok(c, `★${star} ${i}: ${p.name} の うそを くずせない`); assert.ok(['conf', 'swap'].includes(present(G, c.id, p.id).k)); }
+        for (const c of G.clues) for (const said of [false, true]) all.push(present(G, c.id, p.id, said).text || 'ok');
+      }
+      all.push(...G.clues.flatMap((c) => [c.title, c.text, c.short]), ...openingLines(G), ...[...truthLines(G), ...endLines(G)].map((l) => l[1]));
+      for (const t of all) assert.ok(t && !ng.test(t), `★${star} ${i}: ${t}`);
+    }
+  }
+  assert.equal(seen.size, want, '犯人 × 方法 × 時こくの 組が 全部 出る');
 });
 
 test('事件の 部屋の 物・人・外した 時の 言葉・正体が そろって いる', () => {
@@ -37,7 +64,7 @@ test('事件の 部屋の 物・人・外した 時の 言葉・正体が そろ
 
 for (const [star, n] of [[1, 1], [2, 2], [5, 3]]) test(`★${star}・${n}人: 調べて、うそを くずして、犯人を 当てて、ボスに 勝つ`, async () => {
   const { world, bots, run, P } = await begin(4100 + star, n, star, { mode: 'case', prac: n === 1, lv: star > 2 ? 120 : 60 });
-  const G = run.st.G; assert.equal(run.st.ph, 'play');
+  const G = run.st.G, secret = () => JSON.stringify([G.c, G.way, G.t, G.f, G.role, G.at, G.clues]), first = secret(), from = new Map(bots.map((b) => [b, b.msgs.length])); assert.equal(run.st.ph, 'play');
   findMine(world, bots, run, P);
   // 自分の 手がかりの 文は、ほかの 人へ 届かない
   for (const b of bots) for (const c of G.clues) if (G.own[c.id] !== b.s.charId) assert.ok(!secrets(b).includes(JSON.stringify(c.text).slice(1, -1)), `${c.id} が もれた`);
@@ -49,14 +76,17 @@ for (const [star, n] of [[1, 1], [2, 2], [5, 3]]) test(`★${star}・${n}人: �
   // 推理を 始める → 全員の 返事 → 答え（1人が 答えても、ほかの 人へは 人数だけ）
   const t = look(world, bots[0], P.table); assert.equal(t?.id, 'table'); act(bots[0], 'table', 'go');
   for (const b of bots.slice(1)) act(b, 'ready', 'yes');
-  assert.equal(G.ph, 'vote');
-  const key = G.clues.find((c) => c.id === 'b').id, holder = bots.find((b) => G.found[b.s.charId].includes(key)), rest = bots.filter((b) => b !== holder), before = new Map(rest.map((b) => [b, b.msgs.length]));
+  assert.equal(G.ph, 'vote'); await tick(world, bots, 40); assert.equal(secret(), first, '待つ 時間の 時計が、事件の 時こくを 動かさない');
+  const key = G.clues.find((c) => c.id === `b:${G.c}`).id, holder = bots.find((b) => G.found[b.s.charId].includes(key)), rest = bots.filter((b) => b !== holder), before = new Map(rest.map((b) => [b, b.msgs.length]));
   act(holder, 'vote', 'try', { who: G.c, clue: key });
   for (const b of rest) { const said = JSON.stringify(b.msgs.slice(before.get(b))); assert.ok(!said.includes('votes') && !said.includes('"clue"'), 'ほかの 人の 答えが 見える'); }
   for (const b of rest) act(b, 'vote', 'try', { who: G.c, clue: '' });
   assert.equal(G.ph, 'end'); assert.equal(G.right, true);
   if (n > 1) assert.ok(await finish(world, bots, run)); else { for (let i = 0; i < 400 && bots[0].s.map !== 'famdun_gate'; i++) await tick(world, bots, 20); assert.equal(bots[0].s.map, 'famdun_gate'); } // 練習は 広間へ
   assert.ok(!run.st.strong); assert.ok(run.st.outro);
+  assert.equal(secret(), first, '始まってから 終わるまで、事件の 中身は 変わらない');
+  // 画面に 届いた 文に、うめ忘れが ない。真相の 文が 届いて いる
+  for (const b of bots) { const all = JSON.stringify(b.msgs.slice(from.get(b))), bad = all.match(/.{0,60}(\{[a-z]\w*\}|undefined|NaN).{0,30}/); assert.ok(!bad, bad?.[0]); assert.ok(all.includes(CASES[star].slots[G.t])); }
 });
 
 test('全員が 外しても、真相が 出て、強い ボスに なり、終われる。切れた 人の 手がかりは 残った 人へ', async () => {
@@ -69,7 +99,7 @@ test('全員が 外しても、真相が 出て、強い ボスに なり、終�
   look(world, a, P.table); act(a, 'table', 'go'); act(b, 'ready', 'yes');
   for (const x of bots) act(x, 'vote', 'try', { who: wrong, clue: '' });
   assert.equal(G.right, false); for (let i = 0; i < 200 && !run.st.strong; i++) await tick(world, bots, 10);
-  assert.equal(run.st.strong, true); assert.ok(clueOf(G, 'b')); assert.ok(await finish(world, bots, run));
+  assert.equal(run.st.strong, true); assert.ok(clueOf(G, `b:${G.c}`)); assert.ok(await finish(world, bots, run));
 });
 
 test('答え選び: ほかの 全員が 答えて 30秒、のこりの 人が さわって いなければ 先へ。選んで いる 人は 待つ', async () => {
