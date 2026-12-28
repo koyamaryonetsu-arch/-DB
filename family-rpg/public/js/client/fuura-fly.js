@@ -36,6 +36,7 @@ export class FuuraFly {
     const s = this.st, men = this.men.warm([...s.ps.values()]), end = now + 60; s.loadAt ||= now; while (!birdReady() && performance.now() < end) warmBird(12); while (!warmThings()); if (!birdReady() || !warmSky()) return false; return men || now - s.loadAt > LOAD;
   }
   open() {
+    this.game.script?.skipForBattle?.(); // まだ 出発の 会話を 読んで いる 人（見て いる 側）: のこりを 飛ばして、みんなと 同時に 飛ぶ（飛んだ あとに 前の 会話が 出ない）
     const el = this.el = document.createElement('div'); el.id = 'ffly'; el.innerHTML = '<canvas></canvas><div class="blk"></div>'; document.getElementById('hud').before(el); document.body.classList.add('ffly-on');
     this.cv = el.querySelector('canvas'); this.x = this.cv.getContext('2d', { alpha: false }); this.blk = el.querySelector('.blk'); this.men = new TennisMen(this.game.field.heroes); this.game.field.heroes.wake?.(); this.hud = new FlyHud(el, this); this.q ??= 0; this.fit(); this.prevAt = 0; this.press = []; this.white = !!pic18On();
     this.on = [['keydown', (e) => { if (e.repeat) return; const k = { KeyZ: 'hit', Space: 'hit', Enter: 'hit', KeyC: 'pass' }[e.code]; if (k) this.press.push(k); }], ['blur', () => this.hud.off()], ['resize', () => this.fit()]]; for (const [k, f] of this.on) addEventListener(k, f);
