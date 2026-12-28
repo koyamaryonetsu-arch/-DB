@@ -2,7 +2,7 @@
 // ・技の 絵は render/skfx-m16.js・skfx-m17.js。ここは「今 どこに いるか・次に 何が 来るか」の 絵と 命令だけ
 // ・船呑み: 床の 三つの 輪（遠い・近い・口の前）に、仲間の 姿が 立つ。息の 時は 口へ 流れる 風。次の 番に 飲まれる 人の 頭の 上に しるし
 // ・綱切り: 床に 仲間の 姿。つるされた 荷が 頭の 上に（綱つき）、送った 荷は 綱切りの 上に 重なる
-// ・声集め: 手前に 三本の びん。中みは 色・形（炎・しずく・盾）・字（攻め・いやし・守り）の 3つで 分かる。次に 入る 声も びんの 下に
+// ・声集め: 手前に 三本の びん。中みは 色・びんの 形と 中の 絵（炎・葉〈仮の 絵は しずく〉・盾）・字（攻め・いやし・守り）の 3つで 分かる。次に 入る 声も びんの 下に
 // ・★ 色だけで 見分けさせない: 輪に 字・人の まどにも 字（「近い」「口の前」「飲まれる！」）
 // ・目に 安全に: 流れる 線は ゆっくり（点めつ しない）
 // ・ようすの 絵（c18a_funanomi~inhale・c18b_tsuna~blade・c18b_koe~call など）は battle-mon-state.js
@@ -231,7 +231,7 @@ function floor(scene, x, c, cx, py, w, h, base) {
 }
 
 // ───────────── 荷と びん（綱切り・声集め）─────────────
-// 小さい 絵を 1つ。こまかい 絵（art）が まだなら 仮の 絵（prop）。(cx, cy) は まん中・size は たて
+// 小さい 絵を 1つ。こまかい 絵（art）が まだなら 仮の 絵（prop）。(cx, cy) は まん中・size は わくの たて（荷 40×42・びん 28×30・響き合い 62×50 ドットの わく。輪の 上の ふちは わくの 上から 2ドット ＝ まん中から size の 0.45）
 function fig(x, art, prop, cx, cy, size, a, r = 0) {
   const c = MONS.on() && fineOf(art) ? MONS.small(art, 0, 64, { first: false }) : null;
   if (!c) { P(x, prop, cx, cy, size, { a, r }); return; }
@@ -249,13 +249,13 @@ function cord(x, px, y0, y1, a, tight) {
 function cargo(scene, x, c, cx, py, w, h, base) {
   if (c.down18) return;
   const list = (scene.allies?.() || []).filter((a) => a.kind !== 'guest'), t = scene.time ?? 0, up = portrait(), me = scene.myActor?.id ?? scene.myActor;
-  const y = py + h + (up ? -3 : 8), gap = Math.min(up ? 44 : 50, 190 / Math.max(1, list.length - 1 || 1)), H = up ? 32 : 28, S = 26;
+  const y = py + h + (up ? -3 : 8), gap = Math.min(up ? 44 : 50, 190 / Math.max(1, list.length - 1 || 1)), H = up ? 32 : 28, S = 28;
   // 綱切りの 上に 重なった 荷（頭の 上。綱で つるして ある）
   const n = Math.min(4, c.over18 || 0);
   for (let i = 0; i < n; i++) {
-    const px = cx + (i - (n - 1) / 2) * 24, q = py + 10 + (i % 2) * 7 + Math.sin(t / 700 + i) * 1.2, k = LOAD[1 + (i % 3)];
-    cord(x, px, Math.min(0, py - 30), q - 9, base, c.blade18);
-    fig(x, k[0], k[1], px, q, 28, base, Math.sin(t / 900 + i) * 0.05);
+    const px = cx + (i - (n - 1) / 2) * 30, q = py + 12 + (i % 2) * 7 + Math.sin(t / 700 + i) * 1.2, k = LOAD[1 + (i % 3)];
+    cord(x, px, Math.min(0, py - 30), q - 32 * 0.42, base, c.blade18);
+    fig(x, k[0], k[1], px, q, 32, base, Math.sin(t / 900 + i) * 0.05);
   }
   if (n) label(x, `荷 ${n}つ`, cx, py + 34, base, '#ffe9b8', 10);
   list.forEach((a, i) => {
@@ -268,15 +268,15 @@ function cargo(scene, x, c, cx, py, w, h, base) {
     x.restore();
     if (!k) return;
     const q = y - HH - S * 0.55 - 3, sway = c.blade18 ? 0 : Math.sin(t / 800 + i * 2) * 0.06;
-    cord(x, px, q - S - (up ? 26 : 20), q - S * 0.4, base, c.blade18); // 上の はしは、綱切りの 体に かかりすぎない 長さ
+    cord(x, px, q - S - (up ? 26 : 20), q - S * 0.42, base, c.blade18); // 上の はしは、綱切りの 体に かかりすぎない 長さ
     fig(x, k[0], k[1], px, q, S, base, sway);
     if (c.blade18) label(x, '！', px + S * 0.62, q - 4 - Math.abs(Math.sin(t / 420)) * 2, base, '#ff9a80', 15);
   });
 }
 function vials(scene, x, c, cx, py, w, h, base) {
   if (c.down18) return;
-  const t = scene.time ?? 0, up = portrait(), jars = c.jars18 || [], y = py + h - (up ? 22 : 12), S = up ? 38 : 34, gap = up ? 50 : 54, ring = !!c.rest18;
-  if (ring) fig(x, 'c18b_chord', 'm17wa', cx, y - 4 + Math.sin(t / 600) * 1.5, 54, base);
+  const t = scene.time ?? 0, up = portrait(), jars = c.jars18 || [], y = py + h - (up ? 25 : 16), S = up ? 44 : 40, gap = up ? 50 : 54, ring = !!c.rest18;
+  if (ring) fig(x, 'c18b_chord', 'm17wa', cx, y - 4 + Math.sin(t / 600) * 1.5, 62, base);
   for (let i = 0; i < 3; i++) {
     const v = ring ? ['atk', 'heal', 'def'][i] : jars[i], V = VOICE[v], next = !ring && i === jars.length && !!c.call18, soon = next && VOICE[c.last18?.v];
     const px = cx + (i - 1) * (ring ? gap * 1.35 : gap), q = y + (next ? Math.sin(t / 420) * 1.6 : 0);

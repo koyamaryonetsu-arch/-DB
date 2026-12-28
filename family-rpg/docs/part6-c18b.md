@@ -30,7 +30,7 @@
 - 綱切り `load18 {id: 1たる 2いかり 3石}`・`over18`・`blade18`・`left18`・`heavy18`
 - 声集め `jars18[]`・`last18 {id, name, v}`・`want18[]`・`call18`・`full18`・`left18`（声は `atk`・`heal`・`def`）
 - 姿の絵 `c18b_tsuna~hang／~blade／~cut／~dizzy／~down`、`c18b_koe~call／~sing／~crack／~down`（無い間はふつうの絵）
-- 荷 `c18b_load`・`~ikari`・`~ishi`／びん `c18b_vial`・`~atk`・`~heal`・`~def`／響き合い `c18b_chord`（無い間は `m17…` の仮の絵）
+- 荷 `c18b_load`・`~ikari`・`~ishi`／びん `c18b_vial`・`~atk`・`~heal`・`~def`／響き合い `c18b_chord`（わくは荷40×42・びん28×30・響き合い62×50ドット。無い間は `m17…` の仮の絵）
 - 曲のきっかけ `b.tell`: `tsuna`・`blade18`・`koe`・`call18`・`full18`
 - 背景: 綱切り `C18B_BG.rope`・声集め `C18B_BG.shelf`（山の上）
 
