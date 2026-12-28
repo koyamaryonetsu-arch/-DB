@@ -149,7 +149,11 @@ function story(o) {
 }
 test('物語の 画面: 読みこむのは 始めた 時だけ・部屋では A で「答え合わせへ」を 押さない・そろうまで 控えめ', () => {
   const js = fs.readFileSync(new URL('../public/js/client/mystery.js', import.meta.url), 'utf8'); assert.ok(!/^import .*mystery-story/m.test(js) && /import\('\.\/mystery-story-ui\.js'\)/.test(js)); assert.equal(typeof stateOf, 'function');
-  const t = story(); assert.deepEqual(t.bar(), ['手掛かり　2', '答え合わせへ', 'みんなに話す', '事件ボード']); assert.equal(t.y.w.go, null); const go = () => t.y.w.bar.children[1]; assert.ok(go().classList.contains('dim') && !go().classList.contains('gold')); t.s({ next: { t: '答え合わせへ', lack: 0 } }); assert.ok(go().classList.contains('gold')); assert.equal(t.y.w.go, null);
+  const t = story(); assert.deepEqual(t.bar(), ['手掛かり　2', '答え合わせへ', 'みんなに話す', '事件ボード']); assert.equal(t.y.w.go, null); const go = () => t.y.w.bar.children[1]; assert.ok(go().classList.contains('dim') && !go().classList.contains('gold')); t.s({ next: { t: '答え合わせへ', lack: 0 } });
+  // 残って いる 物が あれば「そろった！」と 言わず、進む 前に ひと言。止めは しない
+  assert.ok(!t.y.w.body.textContent.includes('そろった') && t.y.w.body.textContent.includes('まだ見ていない所')); t.wait(); t.press('答え合わせへ'); assert.equal(t.sy().length, 0); assert.ok(t.y.w.root.textContent.includes('このまま')); t.wait(); t.press('もう少し調べたい'); assert.equal(t.sy().length, 0); t.wait(); t.press('答え合わせへ'); t.wait(); t.y.w.root.querySelector('.sy-veil').querySelectorAll('button')[0].click(); assert.equal(t.sy().pop().a, 'next'); t.s({ next: { t: '答え合わせへ', lack: 0, talk: 1 } }); assert.ok(t.y.w.body.textContent.includes('まだ聞いていない話'));
+  const rooms = storyState().rooms.map((r) => ({ ...r, left: 0 })); t.s({ rooms, next: { t: '答え合わせへ', lack: 0, talk: 0 } }); assert.ok(t.y.w.body.textContent.includes('そろった'));
+  assert.ok(go().classList.contains('gold')); assert.equal(t.y.w.go, null);
   t.wait(); t.press('答え合わせへ'); assert.equal(t.sy().at(-1).a, 'next');
 });
 test('物語の 画面: 手掛かり → 何が言える？ → 分かった。答えた 後に、同じ 問いへ もどらない', () => {
@@ -169,4 +173,15 @@ test('物語の 画面: 秒は 画面で 数え、null に もどったら 消�
 test('物語の 画面: 推理ショーの 証拠は、見つけた 順に よらず 部屋の 順。「新」を 出さない。ほかの 所は 新しい 順', () => {
   const ids = ['bell', 'bag', 'glass', 'pose', 'lock'], no = { pose: 0, lock: 3, glass: 9, bag: 12, bell: 20 }, cards = ids.map((id) => cardOf(id, { no: no[id], new: 1 })), t = story({ cards }), order = () => t.y.w.body.querySelectorAll('.sy-card').map((b) => b.dataset.k.slice(2)), quiz = { show: 1, i: 4, n: 5, text: '問い', pick: 'card', names: [], tries: 0, back: [] };
   t.press('手掛かり'); assert.deepEqual(order(), [...ids].reverse()); assert.ok(t.y.w.body.querySelectorAll('.sy-new').length); t.s({ cards, quiz, next: null, glow: { card: 'bag' } }); assert.deepEqual(order(), ['pose', 'lock', 'glass', 'bag', 'bell']); assert.equal(t.y.w.body.querySelectorAll('.sy-new').length, 0); assert.equal(t.y.w.body.querySelectorAll('.lit').length, 0); t.v.onMsg({ k: 'sy', s: null }); // 風の 音も 止める
+});
+test('物語の 画面: ひらめきの 返事と ヒントは、送っても 動かない 帯に。ヒントは 外れの 文に かくれず、同じ 文でも 毎回 返す', () => {
+  const f = Object.entries(STORY1.flash)[0], cards = ['bell', 'wound', 'lock'].map((id) => cardOf(id)), flash = [{ id: f[0], q: f[1].q, ready: 1, done: 0, force: 1 }], t = story({ cards, flash, next: null }), y = t.y, fix = () => y.w.fix.textContent, hint = (lv) => ({ lv, text: `教える${lv}`, of: `flash:${f[0]}`, ask: 1 });
+  assert.equal(y.w.fix.parentNode, y.w.pan); assert.notEqual(y.w.fix.parentNode, y.w.body); const c = () => y.w.body.querySelectorAll('.sy-card'); c()[0].click(); c()[1].click(); t.wait(); t.press('つなぐ'); assert.deepEqual([t.sy().at(-1).a, t.sy().at(-1).id], ['flash', f[0]]);
+  t.ev({ e: 'flash', ok: 0, id: f[0], tx: 'ちがうよ', near: 0 }); assert.ok(fix().includes('ちがうよ')); t.press('ヒント'); assert.deepEqual([t.sy().at(-1).a, t.sy().at(-1).flash], ['hint', f[0]]); t.s({ hint: hint(1) }); t.ev({ e: 'hint', lv: 1, tx: '教える1' }); assert.ok(fix().includes('教える1') && !fix().includes('ちがうよ'));
+  t.ev({ e: 'flash', ok: 0, id: f[0], tx: '1枚は合う', near: 1 }); assert.ok(fix().includes('教える1') && fix().includes('1枚は合う')); // 後から 外れても、ヒントは 消えない
+  t.s({ hint: hint(3) }); for (let i = 0; i < 3; i++) { t.wait(1000); assert.equal(y.hit, ''); t.ev({ e: 'hint', lv: 3, tx: '教える3' }); assert.equal(y.hit, 'sy-jolt'); assert.ok(fix().includes('教える3')); } assert.equal(y.msg, null);
+});
+test('物語の 画面: 1人の 時は「みんなに話す」を 出さない・解けた 問いは 1まいの まとめ・先に 終わった 人は 手掛かりを 見返せる', () => {
+  const t = story({ solo: 1 }); assert.ok(!t.y.w.root.textContent.includes('みんなに話す')); t.ev({ e: 'sum', l: [{ q: '凶器', tx: 'ランプ' }, { q: '死因', tx: 'あざ' }] }); t.wait(); assert.ok(t.y.w.body.textContent.includes('ランプ') && t.y.w.body.textContent.includes('あざ')); t.press('次へ'); assert.equal(t.y.ev, null);
+  const u = story({ next: null, quiz: { show: 0, i: 3, n: 4, text: '問い', opts: [], done: 1, pre: 1, pick: null, names: [{ n: 'ママ', ok: 1 }, { n: 'ソラ', ok: 0, at: '凶器' }], tries: 0, back: [] }, wait: { n: 1, of: 2, left: null } }); assert.ok(u.y.w.body.textContent.includes('考え中「凶器」') && u.y.w.body.textContent.includes('みんなに話す')); u.press('手掛かり'); u.wait(); u.press('戻る'); assert.ok(u.y.w.body.textContent.includes('もう解けている'));
 });

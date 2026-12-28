@@ -14,7 +14,10 @@ const GUARD = 350, SLOW = 700, NEWS = 4200; // ページが かわった すぐ�
 
 export class StoryView {
   constructor(m) { this.m = m; this.game = m.game; this.thumbs = new Map(); this.clear(); addEventListener('resize', () => this.size()); }
-  clear() { this.s = null; this.q = []; this.ev = null; this.pg = [{ k: 'room' }]; this.w = null; this.scn = null; this.msg = null; this.news = []; this.pick = null; this.miss = ''; this.qid = ''; this.sel = null; this.sel2 = null; this.kind = ''; this.stKey = ''; this.looked = new Set(); this.quiet = false; }
+  clear() { this.s = null; this.q = []; this.ev = null; this.pg = [{ k: 'room' }]; this.w = null; this.scn = null; this.msg = null; this.news = []; this.pick = null; this.miss = null; this.hitAt = 0; this.sure = false; this.qid = ''; this.sel = null; this.sel2 = null; this.kind = ''; this.stKey = ''; this.looked = new Set(); this.quiet = false; }
+  // ひらめきの ページを 見て いるか（ヒントは、部屋の 文では なく そこに 出す）。hit … 今 返事が とどいた ばかり（ゆらす）
+  get inFlash() { return this.top.k === 'flash' || !!this.s?.flash?.some((f) => f.force && !f.done); }
+  get hit() { return performance.now() - this.hitAt < 420 ? 'sy-jolt' : ''; }
   get on() { return !!this.s; }
   send(a, o = {}) { this.game.net.send({ t: 'my', k: 'sy', a, ...o }); }
   sfx(n, v) { sound(this.game.audio, n, v); }
@@ -26,7 +29,8 @@ export class StoryView {
     if (!was || was.star !== s.star) this.pg = [{ k: 'room' }];
     if (was && was.room !== s.room) { this.msg = null; if (['talk', 'pick', 'part'].includes(this.top.k)) this.pg = [{ k: 'room' }]; }
     if (this.pg.some((p) => (p.k === 'talk' || p.k === 'pick') && !s.people?.some((x) => x.id === p.who))) this.pg = [{ k: 'room' }];
-    if (s.hint && s.hint.text !== was?.hint?.text) { this.msg = { hint: s.hint.lv, t: s.hint.text }; if (was) this.sfx('sparkle'); }
+    if (!s.next || s.ask || s.ch !== was?.ch) this.sure = false;
+    if (s.hint && s.hint.text !== was?.hint?.text) { if (!this.inFlash) this.msg = { hint: s.hint.lv, t: s.hint.text }; if (was && !s.hint.ask) { this.hitAt = this.sAt; this.sfx('sparkle'); } }
     if (s.scene && s.scene.no !== this.scn?.no) { clearTimeout(this.stepT); this.scn = { no: s.scene.no, id: s.scene.id, steps: s.scene.steps, i: -1 }; }
     if (s.ask && !was?.ask && !s.ask.mine && this.ev) this.tellNews(`「${s.next?.t || '答え合わせへ'}」と言っている。読み終わったら、返事をしよう`, s.ask.by); // 紙を 読んで いる 人にも 知らせる
     this.silence(); this.paint();
@@ -35,7 +39,8 @@ export class StoryView {
     if (m.e === 'news') { this.tellNews(m.tx); return; }
     if (m.e === 'line') { this.msg = { name: m.name, t: m.tx }; this.sfx('confirm'); this.paint(); return; }
     if (m.e === 'say') { const e = this.ev; if (e?.e === 'card' && e.card.id === m.card) { if (m.ok) { e.mode = 'ok'; e.res = m.tx; this.sfx('hirameki'); } else { e.no = m.tx; this.sfx('buzz'); this.home?.(); } e.sel = null; this.paint(); } return; }
-    if (m.e === 'flash' && !m.ok) { this.miss = list(m.lines)[0] || m.tx || 'この2つは、つながらないようだ。'; this.sfx('buzz'); this.paint(); return; }
+    if (m.e === 'hint') { this.hitAt = performance.now(); if (!this.inFlash) this.msg = { hint: m.lv, t: m.tx }; this.sfx('sparkle'); this.paint(); return; } // 同じ 文でも、押すたびに 音と ゆれで 返す
+    if (m.e === 'flash' && !m.ok) { this.miss = { t: list(m.lines)[0] || m.tx || 'この2つは、つながらないようだ。', near: m.near }; this.hitAt = performance.now(); this.sfx('buzz'); this.paint(); return; }
     this.q.push(m); if (!this.ev) this.next();
   }
   next() {
@@ -45,7 +50,7 @@ export class StoryView {
       if (e.e === 'card') { e.mode = 'read'; e.st = 0; this.sfx(e.again ? 'card' : 'item'); }
       else if (e.e === 'break') { if (list(e.pre).length) e.mode = 'pre'; else { e.i = -1; this.sfx('odd'); } }
       else if (e.e === 'flash') { this.pg = this.pg.filter((p) => p.k !== 'flash'); this.pick = null; this.sfx('yes'); }
-      else if (e.e === 'reveal') this.sfx(e.ok ? 'win' : 'confirm');
+      else if (e.e === 'reveal' || e.e === 'sum') this.sfx(e.e === 'sum' || e.ok ? 'win' : 'confirm');
       else if (e.e === 'ch') { this.pg = [{ k: 'room' }]; this.msg = null; this.sfx('bell'); }
       else if (e.e === 'scene') this.replay(e.id, e.steps);
     }
@@ -73,7 +78,7 @@ export class StoryView {
   show() {
     if (!document.getElementById('sy-css')) document.head.append(el('style', { id: 'sy-css', text: CSS }));
     const w = (this.w = { keys: {} }); Object.assign(w, this.m.frameOf(w, 'sy', '名探偵', 'sy-back', () => w.body, () => w.first?.() || w.go || w.body.querySelector('button') || w.x));
-    w.head = el('div', { class: 'sy-head' }); w.stage = el('div', { class: 'sy-stage' }); w.body = el('div', { class: 'sy-body' }); w.bar = el('div', { class: 'sy-bar' }); w.more = el('div', { class: 'sy-more', text: '▼ 続きがある' }); w.pan = el('div', { class: 'sy-pan' }, w.body, w.bar, w.more); w.newsBox = el('div', { class: 'sy-news', 'aria-live': 'polite' });
+    w.head = el('div', { class: 'sy-head' }); w.stage = el('div', { class: 'sy-stage' }); w.fix = el('div', { class: 'sy-fix', 'aria-live': 'polite' }); w.body = el('div', { class: 'sy-body' }); w.bar = el('div', { class: 'sy-bar' }); w.more = el('div', { class: 'sy-more', text: '▼ 続きがある' }); w.pan = el('div', { class: 'sy-pan' }, w.fix, w.body, w.bar, w.more); w.newsBox = el('div', { class: 'sy-news', 'aria-live': 'polite' });
     w.root.append(w.head, w.stage, w.pan, w.newsBox); w.body.addEventListener('scroll', () => this.seeMore(), { passive: true });
     if (globalThis.ResizeObserver) { const ro = new ResizeObserver(() => { if (!w.root.isConnected) ro.disconnect(); else this.size(); }); ro.observe(w.stage); ro.observe(w.body); }
     this.paint(); this.paintNews();
@@ -85,8 +90,8 @@ export class StoryView {
   paintNews() { this.placeNews(); this.w?.newsBox.replaceChildren(...this.news.map((n) => el('div', {}, n.from ? el('b', { text: `${n.from}　` }) : null, n.t))); }
 
   get top() { return this.pg[this.pg.length - 1]; }
-  open(p) { this.pg.push(p); this.miss = ''; this.paint(); }
-  back() { this.sfx('cancel'); if (this.pg.length > 1) this.pg.pop(); this.miss = ''; this.paint(); }
+  open(p) { this.pg.push(p); this.miss = null; this.paint(); }
+  back() { this.sfx('cancel'); if (this.pg.length > 1) this.pg.pop(); this.miss = null; this.paint(); }
   board() { if (!this.w || this.ev || this.s.scene || this.s.quiz) return; if (this.top.k === 'board') this.back(); else { this.sfx('confirm'); this.open({ k: 'board' }); } }
 
   // ───── 1枚を 出す ─────
@@ -94,7 +99,7 @@ export class StoryView {
     const s = this.s, e = this.ev; let p = null;
     if (e) { p = this[`ev_${e.e}`]?.(e); if (p) return p; this.ev = this.q.shift() || null; return this.page(); }
     if (s.scene) p = this.scene(this.scn, s.scene.done); else if (s.quiz) p = this.quiz(s.quiz);
-    else { const f = s.flash?.find((x) => x.force && !x.done); p = f ? this.flash({ k: 'flash', id: f.id, force: 1 }) : (this[`pg_${this.top.k}`] || this.pg_room).call(this, this.top); if (s.ask) { p.bar = null; p.veil = this.askBox(s.ask); } }
+    else { const f = s.flash?.find((x) => x.force && !x.done); p = f ? this.flash({ k: 'flash', id: f.id, force: 1 }) : (this[`pg_${this.top.k}`] || this.pg_room).call(this, this.top); if (s.ask) { p.bar = null; p.veil = this.askBox(s.ask); } else if (this.sure && s.next) { p.bar = null; p.veil = this.sureBox(); } }
     return p;
   }
   paint() {
@@ -102,7 +107,9 @@ export class StoryView {
     const now = performance.now(), cur = w.nav.current, was = cur?.isConnected ? cur.dataset.k : null, top = w.body.scrollTop, fresh = p.key !== this.kind; this.wasWide = wide();
     if (fresh) { this.kind = p.key; w.at = now; w.guard = p.guard ?? GUARD; } w.goAt = 0; if (p.slow) { if (fresh) this.slowT = now + SLOW; w.goAt = this.slowT; }
     w.root.className = `win sy ${p.cls || ''}`; this.m.hand();
-    w.head.replaceChildren(...list(p.head).filter(Boolean)); w.body.replaceChildren(...list(p.body).filter(Boolean)); for (const c of w.body.querySelectorAll('canvas')) c.fit?.();
+    // fix … 窓の いちばん 上で、送っても 動かない 帯
+    w.head.replaceChildren(...list(p.head).filter(Boolean)); const fix = list(p.fix).filter(Boolean); w.fix.replaceChildren(...fix); w.fix.hidden = !fix.length; w.pan.classList.toggle('fx', !!fix.length);
+    w.body.replaceChildren(...list(p.body).filter(Boolean)); for (const c of w.body.querySelectorAll('canvas')) c.fit?.();
     const find = (k) => [...w.root.querySelectorAll('[data-k]')].find((b) => b.dataset.k === k && !b.disabled);
     // 右下の ボタン
     const mk = (kind) => { const d = p.bar?.[kind]; if (!d) return null; const [t, fn, o = {}] = d, b = el('button', { class: `sy-b ${kind === 'go' && !o.plain ? 'gold' : ''} ${o.dot ? 'dot' : ''} ${o.lit ? 'lit' : ''} ${o.dim ? 'dim' : ''}`, 'data-k': `bar:${kind}`, text: t, onclick: (e) => { e.stopPropagation(); if (kind !== 'back' && !o.mute) this.sfx('confirm'); fn(); } }); b.disabled = !!o.off; return this.put(kind, b); };
@@ -145,8 +152,8 @@ export class StoryView {
   // 小さな 絵（1度 かいたら 写すだけ）
   small(key, w, h, draw) { let c = this.thumbs.get(key); if (!c) { c = el('canvas'); const k = 2.5; c.width = w * k; c.height = h * k; const x = c.getContext('2d'); x.scale(k, k); x.lineJoin = x.lineCap = 'round'; draw(x, w, h); this.thumbs.set(key, c); } const d = el('canvas'); d.width = c.width; d.height = c.height; d.getContext('2d').drawImage(c, 0, 0); d.style.aspectRatio = `${w} / ${h}`; return d; }
   faceEl(id, mood = 'norm', s = 64) { const c = this.small(`f:${id}:${mood}:${s}`, s, s, (x, w, h) => person(x, id, mood, w, h, { z: 1.3, dy: s * 0.1 })); c.style.width = c.style.height = `${s}px`; return c; }
-  clue(c, x, w, h, st = 0) { if (c.by && !c.art) person(x, c.by, 'norm', w, h, { z: 1.12, dy: h * 0.06 }); else PIC.drawClue(x, c.art || c.id, w, h, st); }
-  thumb(c) { return this.small(`c:${c.id}`, 96, 64, (x, w, h) => this.clue(c, x, w, h, 0)); }
+  clue(c, x, w, h, st = 0) { PIC.drawClue(x, c.art || c.id, w, h, st); }
+  thumb(c) { return this.small(`c:${c.id}:${c.done ? 1 : 0}`, 96, 64, (x, w, h) => PIC.drawCard(x, c.art || c.id, w, h, c.done ? 1 : 0)); } // done … 終わりの ページまで 読んだ 後の 絵
   card(c, sel, fn, cls = '') { return el('button', { class: `sy-card ${sel ? 'sel' : ''} ${cls} ${this.lit(c) ? 'lit' : ''}`, 'data-k': `c:${c.id}`, onclick: (e) => { e.stopPropagation(); if (this.twice(sel)) return; this.sfx('cursor'); fn(c); this.paint(); } }, this.thumb(c), el('b', { text: c.t }), c.need ? el('i', { class: 'sy-dot' }) : this.isNew(c) ? el('i', { class: 'sy-new', text: '新' }) : null, cls.includes('used') ? el('i', { class: 'sy-new was', text: '見せた' }) : null); }
   isNew(c) { return !!c.new && !this.looked.has(c.id) && !this.s.quiz?.show; } // 推理ショーでは 出さない（答えを 教えて しまう）
   lit(c) { const g = (!this.s.quiz && this.s.glow) || {}; return g.card === c.id || g.need === c.id; }
@@ -156,14 +163,17 @@ export class StoryView {
   grid(mk) { const l = this.cards(), a = l.filter((c) => !c.by), b = l.filter((c) => c.by), h = (t, q) => (q.length ? el('div', { class: 'sy-kind', text: `${t}　${q.length}` }) : null); return el('div', { class: 'sy-cards' }, b.length ? h('物', a) : null, a.map(mk), h('話', b), b.map(mk)); }
   look(c) { this.ev = { e: 'card', card: c, again: 1, i: 0, st: c.need ? list(c.act).length : 0, at: performance.now(), mode: c.need ? 'ask' : 'read' }; }
   line(st, def) { return Array.isArray(st) ? { who: st[0], t: st[1], face: st[2] } : { who: def ?? null, t: st }; }
-  tellBtn(c) { return ['みんなに話す', () => { if (c) this.send('chat', { card: c.id }); else this.m.openTell(); }]; }
+  // 1人の 時は、話す 相手が いない
+  tellBtn(c) { return this.s.solo ? null : ['みんなに話す', () => { if (c) this.send('chat', { card: c.id }); else this.m.openTell(); }]; }
+  // 先へ 進む 前に 残って いる 物（止めは しない。知らせる だけ）
+  rest() { const s = this.s, n = s.next; return !n ? '' : n.lack ? `まだ見つけていない手掛かりが、${n.lack}つある` : n.talk ? 'まだ聞いていない話がある' : s.rooms.some((r) => r.left) ? 'まだ見ていない所がある' : ''; }
   man(id, mood, key = '', o = {}) { return { key: `man:${id}:${mood}:${key}`, cls: o.cls, layer: o.layer, draw: (x, w, h) => person(x, id, mood, w, h, { z: w > h ? 1.05 : h < 300 ? 1.12 : 1, dy: h > w * 1.15 ? -h * 0.05 : h * 0.06, under: o.under }) }; }
   mark(kind, lit) { return this.small(`m:${kind}:${lit ? 1 : 0}`, 52, 52, (c) => spotMark(c, kind, lit)); }
   shoutEl(t) { const b = el('div', { class: 'sy-shout' }); fill(b, (x, w, h) => shout(x, w, h, t)); return b; }
   star(x, y, z) { const b = el('div', { class: 'sy-star' }); b.style.cssText = `left:${Math.round(x)}px;top:${Math.round(y)}px;width:${Math.round(z)}px;height:${Math.round(z)}px`; fill(b, (c, a) => starburst(c, a)); return b; }
   // 選んだ 2枚。lit … つながった
   slots(w, h, a, b, lit) {
-    const cw = Math.min(w * 0.42, 168, h * 0.8), top = Math.max(8, (h - cw * 1.02) * (lit ? 0.12 : 0.42)), x1 = Math.max(8, w * 0.25 - cw / 2), x2 = Math.min(w - cw - 8, w * 0.75 - cw / 2), pair = el('div', { class: 'sy-pair' });
+    const cw = Math.min(w * 0.42, 168, h * 0.8), top = Math.max(8, (h - cw * 1.02) * (lit ? 0.12 : 0.42)), x1 = Math.max(8, w * 0.25 - cw / 2), x2 = Math.min(w - cw - 8, w * 0.75 - cw / 2), pair = el('div', { class: `sy-pair ${!lit && this.miss ? this.hit : ''}` });
     [[a, x1, -3], [b, x2, 3]].forEach(([c, x, r]) => { const e = el('div', { class: `sy-slot ${c ? '' : 'no'}` }, c ? el('div', { class: `sy-card ${lit ? 'sel' : ''}` }, this.thumb(c), el('b', { text: c.t }), h > 260 ? el('span', { text: c.chat || '' }) : null) : '？'); e.style.cssText = `left:${x}px;top:${top}px;width:${cw}px;transform:rotate(${r}deg)`; pair.append(e); });
     if (a && b) fill(pair, (x) => thread(x, w, h, [x1 + cw / 2, top + 8], [x2 + cw / 2, top + 8], lit)); return pair;
   }
