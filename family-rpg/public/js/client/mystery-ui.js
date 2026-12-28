@@ -86,7 +86,7 @@ export const MY_UIS = {
   },
   lever(ui, h) {
     const v = (h.mem.v ||= range(ui.n).map(() => 0)), l = range(ui.n).map((i) => btn(h, '', [h.el('small', { text: `${i + 1}番` }), h.el('i'), h.el('b')], () => { v[i] ^= 1; h.sfx('click'); paint(); h.paint(); }, `${i + 1}番のレバー`));
-    const paint = () => l.forEach((b, i) => { b.className = v[i] ? 'up' : ''; b.lastChild.textContent = v[i] ? '上' : '下'; }); paint(); h.go('取っ手を引く', () => [...v], () => !v.some(Boolean)); // 答えは いつも 2本 いじょう 上
+    const paint = () => l.forEach((b, i) => { b.classList.toggle('up', !!v[i]); /* className を 書きかえると、コントローラーの 印（pad-focus）が 消える */ b.lastChild.textContent = v[i] ? '上' : '下'; }); paint(); h.go('取っ手を引く', () => [...v], () => !v.some(Boolean)); // 答えは いつも 2本 いじょう 上
     return h.el('div', { class: 'my-lev' }, l);
   },
   seq(ui, h) {
