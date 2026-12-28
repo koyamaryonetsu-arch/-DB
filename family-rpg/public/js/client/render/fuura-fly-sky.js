@@ -30,6 +30,7 @@ export function dye(T, dark, lit) {
   x.globalCompositeOperation = 'source-over'; x.drawImage(t, 0, 0); T.cut.set(key, c); if (T.cut.size > 3) T.cut.delete(T.cut.keys().next().value); return c;
 }
 
+const SWR = 400, SWQ = 2.7; // うずの 絵の 半径と、くり返しの ばいりつ
 let TEX = null; const todo = [];
 // はじめに 作る 型。1コマに 1つずつ（warmSky を 毎コマ よぶ。全部 できたら true）
 export function warmSky() {
@@ -53,6 +54,9 @@ export function warmSky() {
       TEX.sea = pair(w, h, (x, y) => [st(0.03, -0.16, V(x, y)) * 0.85, 0]); TEX.glint = pair(w, h, (x, y) => { const v = V(x, y); return [st(0.012, 0.075, v - V(x, y + 3)) * st(-0.05, 0.08, v), 0.5]; });
     }, () => { // やわらかい 雲の かたまり（すれちがう 雲・しぶき）
       TEX.puff = [0, 1, 2].map((q) => { const w = 256, h = 192, n = noiseMap(w, h, 4, 3, 5, 71 + q * 5, 0.56), D = (x, y) => n[cl(y, 0, h - 1) * w + cl(x, 0, w - 1)] * 1.2 - 0.12 - Math.hypot((x / w - 0.5) * 2.1, (y / h - 0.54) * 2.2) * 0.72; return pair(w, h, (x, y) => { const d = D(x, y), e = Math.min(x / w, 1 - x / w, y / h, 1 - y / h); return [st(0.02, 0.4, d) * st(0, 0.2, e), cl(0.42 + (d - D(x - 6, y - 7)) * 2.6)]; }); });
+    }, () => { // かべの 中の うず: 角と「半径の 対数」で くり返す 模様。長い 布が ななめに まく
+      const w = 1024, h = 512, n = noiseMap(w, h, 5, 4, 6, 91, 0.6), k = noiseMap(w, h, 3, 3, 3, 97), F = (th, L) => { const X = ((Math.round((th / TAU + 2 - L) * w) % w) + w) % w, Y = ((Math.floor((L + (th / TAU) * 5) * h) % h) + h) % h, i = Y * w + X; return 0.5 + 0.22 * Math.sin(TAU * (L * 2 + (th / TAU) * 8) + (k[i] - 0.5) * 9) + 0.1 * Math.sin(TAU * (L * 5 + (th / TAU) * 19) + (k[i] - 0.5) * 17) + (n[i] - 0.5) * 1.15; }, lq = Math.log(SWQ);
+      TEX.swirl = pair(SWR * 2, SWR * 2, (x, y) => { const X = x - SWR, Y = y - SWR, r = Math.hypot(X, Y); if (r < 3 || r > SWR) return [r < 3 ? 1 : 0, 0]; const th = Math.atan2(Y, X), L = Math.log(r) / lq, a = F(th, L); return [st(0, 6, SWR - r), cl(0.16 + (a - 0.4) * 1.05 + (a - F(th, L - 0.02)) * 1.7)]; });
     }, () => { const c = mk(900, 560), x = c.getContext('2d'); for (let i = 0; i < 260; i++) { x.globalAlpha = 0.25 + rnd(i, 3) * 0.75; x.fillStyle = ['#ffffff', '#dfe8ff', '#ffe9d2'][i % 3]; x.beginPath(); x.arc(rnd(i, 1) * 900, rnd(i, 2) ** 1.2 * 560, 0.35 + rnd(i, 5) ** 4 * 1.25, 0, TAU); x.fill(); } TEX.stars = c; });
   }
   if (todo.length) todo.shift()(); return !todo.length;
@@ -130,9 +134,12 @@ export function drawPuffs(c, C, P, D, n, front) {
   for (let i = 0; i < n; i++) { const run = D * (0.9 + 0.2 * rnd(i, 41)) + rnd(i, 42) * span, z = span - (run % span) - 8, cyc = Math.floor(run / span); if (front ? z > 0 : z <= 0) continue; const x = (rnd(i + cyc * 31, 43) - 0.5) * 46, y = -6 - rnd(i + cyc * 17, 44) * 11 + (i % 4 === 0 ? 17 : 0); if (C.near + z < 1.2) continue; const k = C.f / (C.near + z), X = C.hx + (x - C.x) * k, Y = C.hy - (y - C.y) * k, s = k * (13 + 9 * rnd(i, 45)); if (X < -s || X > C.w + s) continue; c.globalAlpha = cl((span - z) / 70) * cl((z + 7) / 10) * 0.3; c.drawImage(cs[i % 3], X - s / 2, Y - s * 0.2, s, s * 0.4); }
   c.globalAlpha = 1;
 }
-// かべの 中: まわりを ぐるぐる 流れる 布の トンネル。al … こさ
+// かべの 中: うずを まく 雲の トンネル。1まいの 円い 絵（SWQ ばいに 広げると、ちょうど 同じ 絵に もどる）を 広げつづけて、奥から 手前へ 流れて 見せる。al … こさ
 export function drawSwirl(c, C, P, D, t, al) {
-  const T = TEX, m = Math.hypot(C.w, C.h), body = dye(T.wall, P.wall, P.wall2), veil = dye(T.veil, P.wall, P.wall2), N = 30; c.save(); c.globalAlpha = al; c.fillStyle = rad(c, C.hx, C.hy, m * 0.7, [0, mixC(P.fog, P.low, 0.4)], [0.35, P.wall], [1, mixC(P.wall, '#04060e', 0.55)]); c.fillRect(-90, -90, C.w + 180, C.h + 180); c.translate(C.hx, C.hy);
-  for (const [tex, sp, tw, a, z0] of [[body, 1, 1, 0.75, 0], [veil, 1.7, -1.4, 0.6, 0.5]]) for (let ring = 0; ring < 5; ring++) { const u = (((ring + z0) / 5 + D * 0.0045 * sp) % 1 + 1) % 1, r0 = m * 0.07 * Math.exp(u * 2.7), r1 = r0 * 1.86; c.globalAlpha = al * a * Math.sin(Math.PI * u) ** 0.7; for (let i = 0; i < N; i++) { c.save(); c.rotate((i / N) * TAU + tw * (t * 0.00022 + ring * 1.7)); c.drawImage(tex, (i * 34 + ring * 210) % 990, 40, 34, 430, r0, (-Math.PI * r1) / N - 0.6, r1 - r0, (TAU * r1) / N + 1.2); c.restore(); } }
+  const m = Math.hypot(C.w, C.h), far = Math.hypot(Math.max(C.hx, C.w - C.hx), Math.max(C.hy, C.h - C.hy)) + 60, body = dye(TEX.swirl, mixC(P.wall, '#04060e', 0.35), P.wall2), s0 = far / (SWR * 0.97);
+  c.save(); c.globalAlpha = al; c.fillStyle = P.wall; c.fillRect(-90, -90, C.w + 180, C.h + 180); c.translate(C.hx, C.hy);
+  for (const [sp, spin, off, a] of [[0.0062, 0.00007, 0, 1], [0.0098, 0.00013, 0.5, 0.42]]) { const u = (((D * sp + off) % 1) + 1) % 1, s = s0 * SWQ ** u; c.save(); c.rotate(t * spin + off * 4); c.scale(s, s); c.globalAlpha = al * a; c.drawImage(body, -SWR, -SWR); c.restore(); }
+  c.globalAlpha = al; c.fillStyle = rad(c, 0, 0, m * 0.36, [0, mixC(P.fog, P.lit, 0.3)], [0.16, hexA(P.fog, 0.92)], [0.5, hexA(P.fog, 0.4)], [1, hexA(P.fog, 0)]); c.fillRect(-m, -m, m * 2, m * 2);
+  c.fillStyle = rad(c, 0, 0, far, [0, 'rgba(4,6,14,0)'], [0.45, 'rgba(4,6,14,0)'], [1, 'rgba(4,6,14,.6)']); c.fillRect(-m, -m, m * 2, m * 2);
   c.restore(); c.globalAlpha = 1;
 }
