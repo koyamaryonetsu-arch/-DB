@@ -4,4 +4,5 @@
 import { C18B_BG, C18B_TABLE } from '../maps/c18b-flags.js';
 export const YAMA_ENC = 'c18b_yama', YAMA_TABLE = C18B_TABLE.bottle, YAMA_MAX = 4; // 1つの 群れの 数の 上限
 export const yamaNext = { group: null }; // 次の 戦いの 群れ（ふれた 群れ。startFixedBattle の すぐ 前に 入れる）
+export const YAMA_TALK = { end: null }; // 終わりの 話（data/story-c18b-play.js が 入れる。(how) => 段）
 export const FIXED_C18B_WATCH = { [YAMA_ENC]: { group: [], pick: () => (yamaNext.group || []).map((sp) => [sp, 1, 1]), bg: C18B_BG.bottle, bgm: 'battle', canFlee: true, loseOk: true } };

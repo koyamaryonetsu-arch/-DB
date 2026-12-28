@@ -9,7 +9,7 @@ import { C18B, C18B_MAP } from '../maps/c18b-flags.js';
 import { BOTTLE_POS18B } from '../maps/c18b-rows.js';
 import { MONSTERS } from '../data/monsters.js';
 import { ENCOUNTER_TABLES } from '../data/encounters.js';
-import { YAMA_ENC, YAMA_MAX, YAMA_TABLE, yamaNext } from '../data/encounters-c18b-watch.js';
+import { YAMA_ENC, YAMA_MAX, YAMA_TABLE, YAMA_TALK, yamaNext } from '../data/encounters-c18b-watch.js';
 import { battleSessions, startFixedBattle } from './battles.js';
 import { mapState, rollGroup } from './monsters.js';
 import { nushiReach } from './nushi.js';
@@ -27,8 +27,8 @@ const herds = (W) => [...mapState(W.world, MAP).symbols.values()].filter((m) => 
 const fightOf = (W, sym) => (sym.ymB ? W.world.battles.get(sym.ymB) : null);
 
 export function startYama(world, s) {
-  const os = ownerOf(world, s), id = os.char?.id; if (!id || s.map !== MAP || !world.worldFlags(s)[C18B.eater] || !ENCOUNTER_TABLES[YAMA_TABLE] || yamaOf(world, s)) return false;
-  const W = { world, id, until: world.now() + YAMA.ms, kills: 0, ph: 'go', n: 0, t: 0, seen: world.now(), tell: null }; LIVE.set(id, W);
+  const os = ownerOf(world, s), id = os.char?.id; if (!id || s.map !== MAP || !world.worldFlags(s)[C18B.eater] || !ENCOUNTER_TABLES[YAMA_TABLE] || (yamaOf(world, s) && yamaOf(world, s).ph !== 'end')) return false;
+  const W = { world, id, until: world.now() + YAMA.ms, kills: 0, ph: 'go', n: 0, t: 0, seen: world.now(), tell: ['夜の山番が、始まった！', 2600] }; LIVE.set(id, W);
   const n = peopleOf(W).length; W.need = YAMA.need[Math.min(YAMA.need.length, Math.max(1, n)) - 1]; return true;
 }
 const clear = (W) => { const ms = mapState(W.world, MAP); for (const m of herds(W)) if (!fightOf(W, m)) ms.symbols.delete(m.id); };
@@ -78,8 +78,7 @@ export function tickYama18(world, dt) {
 // その 人に 送る 魔物: 山番の 人には 山番の 群れだけ・ほかの 人には 山番の 群れいがい
 export function yamaSyms(world, p, syms) { if (p.map !== MAP) return syms; const W = watching18(world, p), k = W && key(W); return syms.filter((m) => (W ? m.id.startsWith(k) : !m.id.startsWith('ym18_'))); }
 
-// 上の 帯（残りの 時間・しずめた 数）と、終わりの 話。文は data/story-c18b-play.js の yamaEnd（YAMA_TALK.end に 入る）
-export const YAMA_TALK = { end: null };
+// 上の 帯（残りの 時間・しずめた 数）と、終わりの 話。文は data/story-c18b-play.js（YAMA_TALK.end）
 const clock = (ms) => { const s = Math.max(0, Math.ceil(ms / 1000)); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; };
 addScenes({
   c18b_yama: {
