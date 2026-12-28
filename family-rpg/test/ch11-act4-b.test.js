@@ -685,7 +685,7 @@ test('品: 宝箱 8こ（★5 は 4つ k 2.54〜2.58・最後の 1つは 第3部
   // さいごの 1つは 第3部で いちばん 強い 品（第3部の 後半の 品の どの 防具より 守りが 高い）
   const best = ITEMS[C11D_BEST];
   for (const id of PART3_LATE_ITEMS) {
-    if (id === C11D_BEST) continue;
+    if (id === C11D_BEST || /^c18/.test(id)) continue; // 第6部の 店の 品（ランク 27〜）は、ここに ならぶ
     const it = ITEMS[id];
     if (it.type !== 'armor') continue;
     assert.ok(best.def > it.def, `${id}: ${it.def} / ${best.def}`);
