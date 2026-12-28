@@ -47,6 +47,7 @@ function hold(dir, act, u, t, back = false, how = '') {
   }
   const K = KEY[dir], m = dir === 'left' ? -1 : 1, at = (i) => { const f = ((i % 6) + 6) % 6, a = K[Math.floor(f)], b = K[(Math.floor(f) + 1) % 6], q = ease(f % 1), g = mix(a[2], b[2], q); return [mix(a[0], b[0], q) - 2.2 * cos((g * Math.PI) / 180), mix(a[1], b[1], q) + 2.2 * sin((g * Math.PI) / 180), g]; };
   const i = hit ? swingI(u, act === 'high') : act === 'joy' ? 2 : 0, [a, b, g] = at(i), r = act === 'run' ? sin(t / 90) * 5 : act === 'joy' ? sin(t / 110) * 20 : sin(t / 420) * 3, ang = act === 'sad' ? (dir === 'down' ? 104 : 74) : g + r;
+  if (back && hit && dir === 'down') { const w = 1 - ease(cl((i - 2.6) / 0.8)); return [a * m, mix(b, Math.min(b, 4.6), w), act === 'high' ? mix(ang, -140, w) : mix(ang, 188, w), false]; } // 前の 姿の バックハンド: 引く 時の 手は 胸の 高さで、ラケットは 横へ（口元と 顔に かからない）
   return [a * m, b, m < 0 ? 180 - ang : ang, dir === 'left' && (!hit || i < 2.4) && act !== 'joy' ? true : false];
 }
 // ふった あとの 光の おび

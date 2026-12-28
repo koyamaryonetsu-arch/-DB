@@ -30,7 +30,8 @@ export function land(world, st, b, now) {
 // 下がる・ドロップで くずれる・ドロップを 読む
 function stance(world, st, b, soft, now) {
   const B = st.G.boss, W = B.wind, wide = W && ['high', 'curve', 'split'].includes(W.act) && now < W.t1 && now > B.backAt; B.read = 0;
-  if (soft && (now < B.back || wide)) { B.back = 0; B.backAt = now + TRIP.gap; B.trip = Math.round(now + TRIP.ms); B.softN = 0; B.easy = 1; if (W) W.act = 'high'; st.out.push(['T', B.trip]); return; }
+  if (soft && (now < B.back || wide)) { B.back = 0; B.backAt = now + TRIP.gap; B.tripAt = now; B.trip = Math.round(now + TRIP.ms); B.softN = 0; B.easy = 1; if (W) W.act = 'high'; st.out.push(['T', B.trip]); return; }
+  if (soft && b.t0 <= (B.tripAt ?? -1e9) + 400) return; // 味方と 同時に、合図へ 打って いた ドロップ: 読まれた ことに しない
   if (soft) { if (++B.softN >= TRIP.read) { B.read = 1; st.out.push(['T', -1]); } return; }
   B.softN = Math.max(0, B.softN - 0.5); if (now > B.backAt && now > B.trip && b.pow > 0 && b.kind !== 'serve' && B.sc && !['one', 'many', 'big'].includes(B.sc.k) && now < B.sc.until - 2500 && rnd(world) < TRIP.p) { B.back = Math.round(now + TRIP.win); B.backAt = B.back + TRIP.gap; st.out.push(['T', 0, B.back]); }
 }

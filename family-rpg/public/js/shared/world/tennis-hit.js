@@ -37,7 +37,7 @@ export function strike(world, st, p, b, h) {
   if (b.big) nb = pushBig(world, st, p, b, h, id); // 大玉
   else nb = shotOf({ i: p.i, team: p.team, x: h.at?.[0] ?? p.x, y: h.at?.[1] ?? p.y, z: h.z, how: h.how, t: h.t, kind: h.kind, back: h.back, ax: h.ax, ay: h.ay, q: h.q, form: S.form, up: T.up }, { id, boss: !!B, ...(B ? { bx: B.x, wk: weakAt(B, h.t), fire: B.run >= FIRE_AT.boss } : { fast: fastOf(G) }), n: B ? 0 : G.rally, wind: shapeAt(G.env, h.t).wind });
   if (B && ['mini', 'duel'].includes(b.kind)) nb.was = b.kind;
-  if (!sv) { const l = (G.soft ||= [0, 0]); l[p.team] = nb.kind === 'soft' ? Math.min(4, l[p.team] + 1) : Math.max(0, l[p.team] - 1.5); } // 続けて 使った ドロップ（点を またいで 数える。コンピューターが 読む: tennis-cpu.js）
+  if (!sv) { const l = (G.soft ||= [0, 0]); l[p.team] = nb.kind === 'soft' ? Math.min(4, l[p.team] + 1) : Math.max(0, l[p.team] - 0.6); } // 続けて 使った ドロップ（点を またいで 数える。コンピューターが 読む: tennis-cpu.js）
   if (b.gold) gold(st, p); if (!B && !sv && G.rally > 1 && !b.gold && rnd(world) < GOLD.vs) nb.gold = 1; note(G, p, nb, h);
   if (b.free) nb.free = 1;
   G.balls.push(nb); st.out.push(['b', nb, b.id, h.q, h.how || '', h.far ? 1 : 0, h.back ? 1 : 0]);
