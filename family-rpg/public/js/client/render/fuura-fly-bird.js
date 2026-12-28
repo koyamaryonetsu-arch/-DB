@@ -36,9 +36,9 @@ function lay(c, F, a, b, w, lit, al = 1) { const dx = b[0] - a[0], dy = b[1] - a
 // ───── 翼 ─────  side … 1 右・-1 左。o … { ph, pw, dive, ruf, t, bias（かたむく 時の 左右の 差）, sun }
 //   u: 0 肩 → 1 手の 先。だんだん おくれて 動く
 function wing(c, P, side, o) {
-  const { ph, pw, dive, ruf, t, fine } = o, beat = (lag) => { const s = sin(ph - lag); return (s > 0 ? s : s * 0.86) * pw * (1 - Math.abs(o.bias) * 3); }, up = Math.max(0, cos(ph - 0.55)) * pw, fold = cl(up * 0.42 + dive * 0.95), dn = -cos(ph - 0.4) * pw;
+  const { ph, pw, dive, tuck, ruf, t, fine } = o, beat = (lag) => { const s = sin(ph - lag); return (s > 0 ? s : s * 0.86) * pw * (1 - Math.abs(o.bias) * 3); }, up = Math.max(0, cos(ph - 0.55)) * pw, fold = cl(up * 0.42 + dive * 0.95 + tuck), dn = -cos(ph - 0.4) * pw;
   const d1 = 0.2 + beat(0) * 0.66 + o.bias, d2 = 0.04 + beat(0.5) * 0.92 + o.bias * 1.2, d3 = -0.1 + beat(1.15) * 1.08 + o.bias * 1.3 - fold * 0.2; // 上腕・前腕・手の 上がり
-  const D = (s, d) => [side * cos(d) * cos(s), sin(d), -sin(s)], S = [side * 0.33, 0.2, 0.42], J1 = add(S, D(-0.3 + fold * 0.62, mix(d1, d1 * 0.6, dive)), 0.78), J2 = add(J1, D(0.02 - fold * 0.5 + dive * 0.9, d2), 0.95), J3 = add(J2, D(0.3 + fold * 0.95, d3), 0.5), J = [S, J1, J2, J3], cut = [0, 0.36, 0.78, 1];
+  const D = (s, d) => [side * cos(d) * cos(s), sin(d), -sin(s)], S = [side * 0.33, 0.2, 0.42], J1 = add(S, D(-0.3 + fold * 0.62 - tuck * 0.12, mix(d1, d1 * 0.6, dive)), 0.78), J2 = add(J1, D(0.02 - fold * 0.5 + dive * 0.9 + tuck * 1.62, d2), 0.95), J3 = add(J2, D(0.3 + fold * 0.95 + tuck * 0.3, d3), 0.5), J = [S, J1, J2, J3], cut = [0, 0.36, 0.78, 1];
   const on = (u) => { const i = u < 0.36 ? 0 : u < 0.78 ? 1 : 2, v = (u - cut[i]) / (cut[i + 1] - cut[i]), a = J[i], b = J[i + 1], l = add(a, add(b, a, -1), v); l[2] += 0.05 * sin(Math.PI * v) * (i ? 1 : -1); return l; }; // 骨の 上の 点
   const dih = (u) => (u < 0.36 ? mix(d1, mix(d1, d2, 0.4), u / 0.36) : u < 0.78 ? mix(mix(d1, d2, 0.4), mix(d2, d3, 0.4), (u - 0.36) / 0.42) : mix(mix(d2, d3, 0.4), d3, (u - 0.78) / 0.22));
   const twist = (u) => 0.3 + dn * -0.1 * (1 - u) - dn * 0.42 * u * u + dive * 0.3; // 前の へりの 上むき: 下げる 時は 先が 前へ たおれる
@@ -64,14 +64,14 @@ function wing(c, P, side, o) {
 function trail(c, F, pts, w, lit) { const n = pts.length - 1; for (let i = 0; i < n; i++) { const a = pts[i], b = pts[i + 1], dx = b[0] - a[0], dy = b[1] - a[1], L = Math.hypot(dx, dy); if (L < 0.1) continue; const h = F.h / n, y = F.h - (i + 1) * h, ex = i < n - 1 ? 1.2 : 1, W = w * (a[2] + b[2]); c.save(); c.translate(a[0], a[1]); c.rotate(Math.atan2(dy, dx) + Math.PI / 2); const g = c.globalAlpha, sy = Math.max(0, y - h * (ex - 1)), sh = y + h - sy; c.drawImage(F.S, 0, sy, F.w, sh, -W / 2, -L * (sh / h), W, L * (sh / h) + 0.4); c.globalAlpha = g * lit; c.drawImage(F.L, 0, sy, F.w, sh, -W / 2, -L * (sh / h), W, L * (sh / h) + 0.4); c.restore(); } }
 
 // ───── フウラ 1羽 ─────
-// o { x, y 画面の 所, U 1マスの 画素, t ミリ秒, ph はばたきの 位相, power はばたきの 大きさ, roll かたむき（＋ 右へ）, pitch 上下（＋ 上）, ruf 風の 乱れ 0〜1, hurt 当たった 後, dive 0〜1 羽を たたんで 落ちる, yaw 首の むき（＋ 右）, sun 朝の 光 0〜1, riders(c, U, P) }
+// o { x, y 画面の 所, U 1マスの 画素, t ミリ秒, ph はばたきの 位相, power はばたきの 大きさ, roll かたむき（＋ 右へ）, pitch 上下（＋ 上）, ruf 風の 乱れ 0〜1, hurt 当たった 後, dive 0〜1 頭を 下げて 落ちる, tuck 0〜1 羽を 後ろへ たたんで まっすぐ 進む, yaw 首の むき（＋ 右）, sun 朝の 光 0〜1, riders(c, U, P) }
 export function drawBird(c, o) {
-  const { U, t } = o, roll = o.roll * 1.05, pw = o.power * (1 - o.dive), ruf = 0.18 + o.ruf + o.hurt * 0.8, P = camera(U, roll, o.pitch * 0.16 - o.dive * 0.9), sun = o.sun ?? 1, cr = cos(roll), sr = sin(roll), turn = (v) => [v[0] * cr + v[1] * sr, v[1] * cr - v[0] * sr, v[2]], yaw = o.yaw ?? roll * 1.2;
+  const { U, t } = o, tuck = o.tuck || 0, roll = o.roll * 1.05, pw = o.power * (1 - o.dive) * (1 - tuck), ruf = 0.18 + o.ruf + o.hurt * 0.8, P = camera(U, roll, o.pitch * 0.16 - o.dive * 0.9), sun = o.sun ?? 1, cr = cos(roll), sr = sin(roll), turn = (v) => [v[0] * cr + v[1] * sr, v[1] * cr - v[0] * sr, v[2]], yaw = o.yaw ?? roll * 1.2;
   c.save(); c.translate(o.x, o.y + sin(o.ph - 0.2) * 0.09 * pw * U); c.imageSmoothingEnabled = true; c.imageSmoothingQuality = 'high';
   // かざり羽 5本
-  for (const i of [0, 4, 1, 3, 2]) { const v = i - 2, pts = []; for (let k = 0; k <= 9; k++) { const u = k / 9, w = sin(t / 380 + i * 1.1 - u * 2.6) * 0.16 * u + sin(t / 95 + i * 2.3 - u * 4) * 0.05 * ruf * u, a = v * 0.23 * (1 - o.dive * 0.6); pts.push(P([v * 0.07 + sin(a) * 2.2 * u + w - roll * 0.5 * u * u, 0.02 - 0.3 * u * u - o.pitch * 0.4 * u * u + w * 0.5, -0.95 - cos(a) * 2.05 * u + Math.abs(v) * 0.16 * u])); } trail(c, KIT.tail[[0, 1, 0, 1, 2][i]], pts, 0.15, cl(0.5 - v * 0.16) * sun); }
+  for (const i of [0, 4, 1, 3, 2]) { const v = i - 2, pts = []; for (let k = 0; k <= 9; k++) { const u = k / 9, w = sin(t / 380 + i * 1.1 - u * 2.6) * 0.16 * u + sin(t / 95 + i * 2.3 - u * 4) * 0.05 * ruf * u, a = v * 0.23 * (1 - o.dive * 0.6 - tuck * 0.72); pts.push(P([v * 0.07 + sin(a) * 2.2 * u + w - roll * 0.5 * u * u, 0.02 - 0.3 * u * u - o.pitch * 0.4 * u * u + w * 0.5, -0.95 - cos(a) * 2.05 * u + Math.abs(v) * 0.16 * u])); } trail(c, KIT.tail[[0, 1, 0, 1, 2][i]], pts, 0.15, cl(0.5 - v * 0.16) * sun); }
   for (const i of [0, 5, 1, 4, 2, 3]) { const v = i - 2.5, a = v * 0.2, r = [v * 0.07, 0.06, -0.72], q = P(r), b = P([r[0] + sin(a) * 0.72, 0.02 + sin(t / 210 + i) * 0.015 * ruf, r[2] - cos(a) * 0.72]); lay(c, i % 2 ? KIT.sec[0] : KIT.w1, q, b, (v < 0 ? -1 : 1) * 0.13 * q[2], cl(0.5 - v * 0.14) * sun); }
-  for (const side of roll > 0 ? [1, -1] : [-1, 1]) wing(c, P, side, { ph: o.ph, pw, dive: o.dive, ruf, fine: o.fine ?? 2, t: t + side * 60, bias: -side * o.roll * 0.1 * (1 - o.dive), turn, sun });
+  for (const side of roll > 0 ? [1, -1] : [-1, 1]) wing(c, P, side, { ph: o.ph, pw, dive: o.dive, tuck, ruf, fine: o.fine ?? 2, t: t + side * 60, bias: -side * o.roll * 0.1 * (1 - o.dive), turn, sun });
   // 首と 頭（むこう）→ 体
   const B = KIT.body, stamp = (A, p, al = 1) => { const k = p[2] / A.s; c.save(); c.translate(p[0], p[1]); c.rotate(tiltOf(roll)); c.globalAlpha = al; c.drawImage(A.c, -A.x * A.s * k, -A.y * A.s * k, A.c.width * k, A.c.height * k); c.restore(); };
   stamp(B, P([0, 0, 0]));

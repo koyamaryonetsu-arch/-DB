@@ -30,7 +30,7 @@ export class FlyHud {
   end(e) { if (e.pointerId === this.id) { this.id = null; this.down = false; this.dir = { x: 0, y: 0 }; this.stk.hidden = true; this.stk.firstChild.style.transform = ''; } }
   // 今 出す 字（表の lines と、落ちた 後の 1行、始めの 案内）
   words(s, now) {
-    if (s.ph !== 'fly' || !s.loaded) return ''; const D = s.p.D, S = s.F.secs.find((q) => D < q.end) || s.F.secs.at(-1), age = now - s.startAt; if (s.first && age > 900 && age < 4900) return this.g.mine ? s.F.tips[0] : s.F.tips[1]; if (!s.first && age > 500 && age < 3500) return s.F.again;
+    if (s.ph !== 'fly' || !s.loaded) return ''; const D = s.p.D, S = s.F.secs.find((q) => D < q.end) || s.F.secs.at(-1), age = now - s.startAt; if (S.k < 2 && s.first && age > 900 && age < 4900) return this.g.mine ? s.F.tips[0] : s.F.tips[1]; if (!s.first && age > 500 && age < 3500) return s.F.again;
     for (const [d, text] of S.lines) if (D >= S.base + d && D < S.base + d + 72) return text; return '';
   }
   update(g, now) {

@@ -28,12 +28,13 @@ export function windAt(w, D) { if (D < w.d0 || D > w.d1) return null; const l = 
 export const inWind = (S, p, D) => S.winds.some((w) => { const c = windAt(w, D); return c && Math.hypot(p.x - c[0], (p.y - c[1]) * 1.15) < w.r + 0.25; });
 export const gustAt = (S, D) => { let x = 0, y = 0; for (const [a, b, gx, gy] of S.gusts) if (D > a && D < b) { const k = Math.min(1, (D - a) / 14, (b - D) / 14); x += gx * k; y += gy * k; } return [x, y]; };
 
+export const diving = (S, D) => S.events.some(([d, k]) => k === 'dive' && D >= d); // さいごに 羽を たたんで 落ちる 所
 // 鳥の 動き p { D, x, y, vx, vy, v }。i … { x, y } 手綱
 export function fly(p, i, dt, F, o = {}) {
-  const S = secAt(F, p.D), g = gustAt(S, p.D), n = Math.hypot(i.x, i.y), m = n > 1 ? 1 / n : 1, k = 1 - Math.exp(-dt * 5.2), wind = !o.hold && inWind(S, p, p.D);
+  const S = secAt(F, p.D); if (diving(S, p.D)) i = { x: cl(-p.x * 0.6, -1, 1), y: cl(-p.y * 0.6, -1, 1) }; const g = gustAt(S, p.D), n = Math.hypot(i.x, i.y), m = n > 1 ? 1 / n : 1, k = 1 - Math.exp(-dt * 5.2), wind = !o.hold && inWind(S, p, p.D);
   p.vx += (i.x * m * 6.4 - p.vx) * k; p.vy += (i.y * m * 4.9 - p.vy) * k; p.x += (p.vx + g[0]) * dt; p.y += (p.vy + g[1]) * dt;
   if (Math.abs(p.x) > BOX.x) { p.x = cl(p.x, -BOX.x, BOX.x); p.vx *= 0.6; } if (Math.abs(p.y) > BOX.y) { p.y = cl(p.y, -BOX.y, BOX.y); p.vy *= 0.6; }
-  p.v += (V0 * (o.slow ? 0.72 : wind ? 1.34 : 1) - p.v) * (1 - Math.exp(-dt * 2.4)); p.D += p.v * dt; p.wind = wind; return p;
+  p.v += (V0 * (diving(S, p.D) ? 1.42 : o.slow ? 0.72 : wind ? 1.34 : 1) - p.v) * (1 - Math.exp(-dt * 2.4)); p.D += p.v * dt; p.wind = wind; return p;
 }
 // 自分で 飛ぶ（手綱の 人が いない・さわって いない 時）: 先を 見て、当たらない 所と 風の 筋へ
 export function autoFly(F, p, list, t) {

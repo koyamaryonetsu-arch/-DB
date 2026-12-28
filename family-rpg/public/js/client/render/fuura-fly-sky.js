@@ -143,3 +143,7 @@ export function drawSwirl(c, C, P, D, t, al) {
   c.fillStyle = rad(c, 0, 0, far, [0, 'rgba(4,6,14,0)'], [0.45, 'rgba(4,6,14,0)'], [1, 'rgba(4,6,14,.6)']); c.fillRect(-m, -m, m * 2, m * 2);
   c.restore(); c.globalAlpha = 1;
 }
+// かべの 中の いなずま: 雲の おくが 1回だけ ふわっと 光る。e … 光ってからの 秒・seed … 場所
+export function drawFlash(c, C, e, seed) { if (e < 0 || e > 1) return; const a = cl(e / 0.07) * Math.exp(-e * 5.2) * 0.5, m = Math.max(C.w, C.h), an = seed * 2.4, X = C.hx + Math.cos(an) * C.w * 0.42, Y = C.hy + Math.sin(an) * C.h * 0.3; c.save(); c.globalCompositeOperation = 'lighter'; c.fillStyle = rad(c, X, Y, m * 0.75, [0, hexA('#c8d6ff', a)], [0.25, hexA('#8ea4dc', a * 0.6)], [1, hexA('#8ea4dc', 0)]); c.fillRect(-90, -90, C.w + 180, C.h + 180); c.restore(); }
+// 出口の 光: うずの まん中から 白く 広がる。u … 0〜1
+export function drawExit(c, C, u) { if (u <= 0) return; const m = Math.hypot(C.w, C.h), R = m * (0.12 + 1.5 * u * u), a = cl(u * 1.6), q = cl((u - 0.35) / 0.65); c.save(); c.fillStyle = rad(c, C.hx, C.hy, R, [0, `rgba(250,252,252,${a})`], [0.12 + 0.6 * q, `rgba(244,248,250,${a * (0.5 + 0.5 * q)})`], [1, 'rgba(232,238,242,0)']); c.fillRect(-90, -90, C.w + 180, C.h + 180); if (u > 0.8) { c.fillStyle = `rgba(250,252,252,${(u - 0.8) * 5})`; c.fillRect(-90, -90, C.w + 180, C.h + 180); } c.restore(); }
