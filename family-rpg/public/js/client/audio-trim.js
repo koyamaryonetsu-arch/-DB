@@ -173,7 +173,7 @@ export const TRACK_TRIM = {
   c18_wreck: -0.3,
   c18b_boss: -1,
   c18b_bottle: 0,
-  c18b_call: 3,
+  c18b_call: 0,
   c18b_kuga: 0.9,
   c18b_rope: 0.5,
   c18b_shelf: 0.8,
