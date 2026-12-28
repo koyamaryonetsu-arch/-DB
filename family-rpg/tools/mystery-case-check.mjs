@@ -15,7 +15,7 @@ export function checkOne(star, n, seed) {
   const left = suspectsLeft(G, all);
   if (left.length !== 1 || left[0] !== G.c) bad.push('全部で 1人に ならない: ' + left);
   // 決め手の 2つを 使わなくても、消していけば 1人に なる
-  const no = suspectsLeft(G, [...all].filter((k) => k !== 'a' && k !== 'b'));
+  const no = suspectsLeft(G, [...all].filter((k) => k !== 'a' && clueOf(G, k)?.kind !== 'b'));
   if (no.length !== 1 || no[0] !== G.c) bad.push('消していく 道で 1人に ならない: ' + no);
   if (n > 1) for (const id of ids) {
     const K = withSays(G, Object.keys(G.own).filter((k) => G.own[k] === id));
@@ -27,6 +27,13 @@ export function checkOne(star, n, seed) {
     if (!G.clues.some((c) => breaks(G, c.id).includes(p.id))) bad.push(p.name + ' の うそが くずせない');
     if (G.role[p.id] !== 'double' && !clueOf(G, 'p:' + p.id)) bad.push(p.name + ' の「本当は」が 確かめられない');
   }
+  // 近道が ない: どの 手がかりも、1つだけ（と、それで 聞ける 話）では 決まらない
+  for (const c of G.clues) if (suspectsLeft(G, withSays(G, [c.id])).length < 2) bad.push(c.id + ' 1つだけで 決まる');
+  // 名前つきの 品は 3人分（1人は 犯人）。無実の 2人は、品を 使わずに 疑いが 晴れて、その 品は 現場の 決め手とも 合わない
+  const named = G.clues.filter((c) => c.kind === 'b');
+  if (named.length !== 3 || new Set(named.map((c) => c.who)).size !== 3 || named.filter((c) => c.who === G.c).length !== 1) bad.push('名前つきの 品が おかしい: ' + named.map((c) => c.who));
+  for (const c of named) if (c.who !== G.c && (no.includes(c.who) || fits(G, c.id, c.who) || fits(G, c.id, G.c))) bad.push(c.id + ' の おとりが 晴れない');
+  if (new Set(G.clues.map((c) => c.title)).size !== G.clues.length) bad.push('同じ 名前の 手がかり: ' + G.clues.map((c) => c.title));
   // 文の うめ忘れ・場所の まちがい
   const spots = Object.values(CASES[star].rooms).flatMap((r) => Object.keys(r.spots));
   for (const c of G.clues) {
@@ -51,13 +58,13 @@ function runAll(N) {
   }
   // 近道が ないか: 「見た目の しるし」で 犯人を 当てた 時の 当たる 割合（でたらめ なら 1/人数）
   for (const star of [1, 2, 3, 4, 5]) {
-    const H = { でたらめ: 0, 見せかけを信じる: 0, 本当はも全部うその人: 0, 記録がいちばん少ない人: 0, 記録がいちばん多い人: 0, はじめの人: 0 };
+    const H = { でたらめ: 0, 見せかけを信じる: 0, 本当はも全部うその人: 0, 記録がいちばん少ない人: 0, 記録がいちばん多い人: 0, はじめの人: 0, 名前つきの品だけ: 0, '名前つきの品と亡くなり方': 0 };
     const P = CASES[star].people;
     for (let s = 1; s <= N; s++) {
       const G = makeCase({ star, rng: makeRng(s * 104729 + star), ids: ['a', 'b', 'c'] }), rng = makeRng(s);
       const hit = (list) => (list.length && rng.pick(list) === G.c ? 1 : 0), S = (p) => (clueOf(G, 'o:' + p.id) || clueOf(G, 'w:' + p.id)).S.length;
       H.でたらめ += hit(P.map((p) => p.id));
-      const all = withSays(G, allClueIds(G).filter((k) => !['a', 'b', 'time', 'swap'].includes(k)));
+      const all = withSays(G, allClueIds(G).filter((k) => !['a', 'b', 'time', 'swap'].includes(clueOf(G, k).kind)));
       H.見せかけを信じる += hit(suspectsLeft(G, all, { belief: true }));
       const lie = P.filter((p) => { const c = clueOf(G, 'p:' + p.id); return c && !c.S.length; });
       H.本当はも全部うその人 += lie.length ? 1 : 0;
@@ -65,6 +72,9 @@ function runAll(N) {
       H.記録がいちばん少ない人 += hit(P.filter((p) => S(p) === mn).map((p) => p.id));
       H.記録がいちばん多い人 += hit(P.filter((p) => S(p) === mx).map((p) => p.id));
       H.はじめの人 += P[0].id === G.c ? 1 : 0;
+      const named = G.clues.filter((c) => c.kind === 'b'), w = personOf(G, G.c).ways[G.way].w;
+      H.名前つきの品だけ += hit(named.map((c) => c.who));
+      H.名前つきの品と亡くなり方 += hit(named.filter((c) => personOf(G, c.who).ways.some((x) => x.w === w && x.b.title === c.title)).map((c) => c.who));
     }
     console.log(`★${star} 近道の 当たる 割合: ` + Object.entries(H).map(([k, v]) => `${k} ${Math.round(v / N * 100)}%`).join(' ／ '));
   }

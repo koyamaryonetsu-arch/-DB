@@ -104,6 +104,7 @@ function slotText(G, o, S) {
 }
 const shortS = (G, who, place, S) => (S.length ? `${who}が${place}にいたのは、${S.map((i) => caseOf(G).slots[i]).join('と')}だけ` : `${who}は${place}に来ていない`);
 
+const NAMED = 2; // 無実の 人の 名前つきの 品の 数
 function writeClues(G, rng, n) {
   const C = caseOf(G), W = caseWords(G), T = C.traits.find((x) => x.id === G.trait), P = personOf(G, G.c), way = P.ways[G.way];
   const add = (c) => { G.clues.push(c); };
@@ -136,7 +137,13 @@ function writeClues(G, rng, n) {
     for (const p of C.people) if (G.role[p.id] === 'lone') place('cant:' + p.id, 'cant', T.cant[p.id], { who: p.id });
   }
   add({ id: 'a', kind: 'a', spot: way.a.spot, title: way.a.title, text: way.a.text, short: way.a.short, key: 1 });
-  place('b', 'b', way.b, { who: G.c, key: 1 });
+  place(`b:${G.c}`, 'b', way.b, { who: G.c, key: 1 });
+  // 名前の 書いて ある 品は、犯人の ほかに 2人分（現場の 決め手 a とは 合わない）。同じ しゅるいの 事件の 物を 先に。その人の 疑いは、ほかの 手がかりで 必ず 晴れる
+  const other = rng.shuffle(C.people.filter((p) => p.id !== G.c).flatMap((p) => p.ways.map((w) => [p, w]))).sort((x, y) => (y[1].w === way.w) - (x[1].w === way.w));
+  for (const [p, w] of other) {
+    if (G.clues.filter((c) => c.kind === 'b').length > NAMED) break;
+    if (!G.clues.some((c) => c.title === w.b.title || (c.kind === 'b' && c.who === p.id))) place(`b:${p.id}`, 'b', w.b, { who: p.id });
+  }
 }
 
 // ---- 推理の 計算 ----
@@ -146,7 +153,7 @@ export function suspectsLeft(G, know, { belief = false } = {}) {
   const C = caseOf(G), K = new Set(know), all = C.people.map((p) => p.id), N = C.slots.length;
   const time = C.swap || K.has('time') ? [G.t] : belief ? [G.f] : [...Array(N).keys()];
   const out = new Set();
-  if (K.has('a') && K.has('b')) return [G.c]; // 決め手の 2つが そろった
+  if (K.has('a') && K.has(`b:${G.c}`)) return [G.c]; // 決め手の 2つが そろった
   const been = {}; // 人 → いた 時こく
   const push = (id, S) => { (been[id] = been[id] || new Set()); for (const i of S) been[id].add(i); };
   for (const id of all) {
@@ -196,7 +203,7 @@ export function shareClues(G, ids, rng) {
   return false;
 }
 export function shareOk(G, own, ids) {
-  if (own.a === own.b) return false;
+  if (own.a === own[`b:${G.c}`]) return false;
   for (const p of caseOf(G).people) {
     const o = own['o:' + p.id] ?? own['w:' + p.id], q = own['p:' + p.id];
     if (q && o === q) return false; // 言い分を くずす 人と、その先を 確かめる 人は べつ
@@ -237,7 +244,8 @@ export function present(G, clueId, who, said = false) {
 export function fits(G, clueId, who) {
   const c = clueOf(G, clueId);
   if (!c) return false;
-  if (c.kind === 'a' || c.kind === 'b') return who === G.c;
+  if (c.kind === 'a') return who === G.c;
+  if (c.kind === 'b') return who === G.c && c.who === who; // 無実の 人の 品では 決め手に ならない
   if (c.kind === 'swap') return !!G.swap && (who === G.c || who === G.swap);
   if (c.kind === 'o' && G.swap && c.who === G.c) return who === G.c; // 仮面だけが そこに いた
   if (c.kind === 'o' || c.kind === 'p') return c.who === who && !c.S.includes(G.t);
