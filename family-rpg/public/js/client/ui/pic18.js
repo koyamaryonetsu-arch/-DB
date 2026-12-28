@@ -43,6 +43,6 @@ export function pic18(g, kind, o = {}) {
 // 遠くの 声: 1つずつ 下から うすく 浮かぶ。前の 声が のこって いる 間は、その 下に
 let n = 0;
 export function voice18(g, text, o = {}) {
-  if (o?.delay) { const t = setTimeout(() => { later.delete(t); voice18(g, text, { ...o, delay: 0, late: true }); }, o.delay); later.add(t); return null; } // 夜の 声: 台本を 止めずに、画面の 側で 間を 空ける
+  if (o?.delay) { const t = setTimeout(() => { later.delete(t); if (!g.busy && !g.battle) voice18(g, text, { ...o, delay: 0, late: true }); }, o.delay); later.add(t); return null; } // 夜の 声: 台本を 止めずに、画面の 側で 間を 空ける（場面・会話・戦いが 始まって いたら、のこりは 出さない）
   if (!o?.late) g.script?.closeDialog?.(); if (o?.note) { document.querySelectorAll('.voice18.note').forEach((q) => q.remove()); const v = el('div', { class: `voice18 note${o.note === 'low' ? ' low' : ''}`, text }); document.getElementById('fx').append(v); setTimeout(() => v.remove(), 5200); return null; } const v = el('div', { class: 'voice18' }, o?.name ? el('span', { class: 'v18-who', text: o.name }) : null, text), slot = n++ % 4; v.style.top = `${26 + slot * 7}%`; document.getElementById('fx').append(v); g.audio?.sfx?.('c18_voice'); setTimeout(() => v.remove(), 4200); return null;
 }
