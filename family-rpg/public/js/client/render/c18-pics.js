@@ -2,7 +2,7 @@
 //   cut_… 人の 係の 大写し（render/c18a-cut-art.js の CUTS18。cut_nade は 12秒の 手。{ sand: 1 } … かわいた 砂）/ wall 嵐の かべ（{ x かべの はし, dragon, bird, ship }）/ maw 船呑み（{ open, body, eye, puff }）
 //   cloth18 … 名前の 布（{ name }）・knots18 … 4つの 結び目（{ one, pull }。第3幕・物語の 係）
 //   cut_b_pier・cut_b_flag・cut_b_kite・cut_b_kited・cut_b_forty・cut_b_seto・cut_b_book … 第2幕の 大写し（render/c18b-cut-art.js の CUTS18B）
-//   cut_c_hari・c_massugu・c_hodoku・c_ana・c_mado0・c_mado・c_sanbashi・c_tegami（紙だけ。字の 所は TEGAMI18C）・c_nafuda・c_isu・c_oreta … 第3幕の 大写し（render/c18c-cut-art.js の CUTS18C）。{ from: 秒 } … その 秒から 始まる
+//   cut_c_hari・c_massugu・c_hodoku・c_ana・c_mado0・c_mado・c_sanbashi・c_tegami（紙だけ。字の 所は TEGAMI18C）・c_nafuda・c_isu・c_oreta・c_sora（9秒。空 → 町）・c_oka・c_osoi（4秒。2針目だけ おそい）… 第3幕の 大写し（render/c18c-cut-art.js の CUTS18C）。{ from: 秒 } … その 秒から 始まる
 //   door ドアの 向こう（{ n }。c18-doors.js）/ birds 頂の 鳥（土地の 係 render/c18-birds.js）/ title 題 / white・dark
 //   どの 絵も、かならず どこかが ゆっくり 動く（長い 間に、止まって 見えない ように）。make(W, H, o) → (g, 秒, o) => 1コマ
 import { makeCanvas } from './pixel.js';
