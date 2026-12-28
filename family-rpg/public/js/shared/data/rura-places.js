@@ -24,6 +24,9 @@ import { VILLAGE_POS13C } from '../maps/c13c-rows.js';
 import { C15C, C15C_MAP } from '../maps/c15c-flags.js';
 import { C16A, C16A_MAP, PART5_C16A_OPEN } from '../maps/c16a-flags.js';
 import { VAL_POS16A } from '../maps/c16a-rows.js';
+import { C18A, C18A_MAP, PART6_C18A_OPEN } from '../maps/c18a-flags.js';
+import { C18A_DRIFT_NAME } from '../maps/c18a-names.js';
+import { DRIFT_POS18A } from '../maps/c18a-rows.js';
 import { landName } from '../land-names.js';
 import { C15C_VILLAGE_NAME } from '../maps/c15c-names.js';
 import { VIL_POS15C } from '../maps/c15c-rows.js';
@@ -37,6 +40,8 @@ export const VILLAGES = {
   [C15C_MAP.village]: vil(C15C_MAP.village, C15C_VILLAGE_NAME, VIL_POS15C.arrive, C15C.start),
   // 谷の 野営地（お湯が わいて、ドコの 店が 来てから。2つの 山の あいだ）。名前は 家族が つけた 谷の 名前
   ...(PART5_C16A_OPEN ? { [C16A_MAP.valley]: { get name() { return landName('valley1') || '名もない谷'; }, map: C16A_MAP.valley, x: VAL_POS16A.sign.x + 1, y: VAL_POS16A.sign.y + 1, need: C16A.bath } } : {}),
+  // 吹きだまりの浜（嵐の かべを 飛び終えて、浜に 着いてから）。丘の フウラに 話して 入る 時と 同じ 所
+  ...(PART6_C18A_OPEN ? { [C18A_MAP.drift]: vil(C18A_MAP.drift, C18A_DRIFT_NAME, DRIFT_POS18A.stand, C18A.through) } : {}),
 };
 
 const inRect = (x, y, r) => x >= r[0] && y >= r[1] && x < r[0] + r[2] && y < r[1] + r[3];
