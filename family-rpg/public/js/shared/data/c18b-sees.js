@@ -7,7 +7,7 @@ import { questNow18b } from './story-c18b-side.js';
 const open = (o) => (PART6_C18B_OPEN ? o : {});
 export const CALLS18B = open({
   c18b_start_event: { place: '船の山の頂', hold: 0 },
-  c18b_tsuna_event: { place: '船団の一番下', at: [10, 20, 'up'] },
+  c18b_tsuna_event: { place: '船団の一番下', at: [10, 26, 'up'] },
   c18b_house_event: { place: '札の家', at: (s) => (s.map === W.r3 ? [17, 8, 'up'] : null) },
   c18b_call_event: { place: 'カモメ港の桟橋', hold: 0, need: true, all: true }, // この 幕の 顔
   c18b_kite_event: { place: 'カモメ港の桟橋', hold: 0 },

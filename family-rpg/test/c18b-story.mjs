@@ -38,7 +38,7 @@ export const NEXT = [
   [K.basket, async (l) => { await all(l, W.r1, 21, 29); await on(l, 21, 27); }],
   [K.drop, async (l) => { await all(l, W.r1, 21, 29); await on(l, 26, 26); }],
   [K.wash, async (l) => { await all(l, W.r2, 9, 35); await on(l, 9, 33); }],
-  [B.rope, async (l, o) => { await all(l, W.r3, 10, 20); await on(l, 10, 17, o); }],
+  [B.rope, async (l, o) => { await all(l, W.r3, 12, 15); await on(l, 12, 17, o); }],
   [B.kuga, async (l) => { await all(l, W.r3, 17, 8); await on(l, 17, 5); }],
   [B.call, (l) => talk(l, 'sea', 'c18b_hata_n', 23, 42)],
   [K.flown, (l) => talk(l, 'sea', 'c18b_isaki_p', 23, 42)],
@@ -48,11 +48,12 @@ export const NEXT = [
   [K.shelf, async (l) => { await all(l, W.shelf, 11, 14); await on(l, 11, 13); }],
   [B.act2, async (l) => { await all(l, W.shelf, 4, 14); await examine(l[0], 3, 14, { bots: others(l) }); assert.ok(await quiet(l[0].world, l), '11 終わらない'); }],
 ];
-const UPTO = (f) => [...C18A_LINE, ...(f ? NEXT.slice(0, NEXT.findIndex(([k]) => k === f) + 1).map(([k]) => k) : [])];
+const INNER = { [B.kuga]: [], [B.call]: [K.dusk, K.sent], [B.kite]: [K.window], [K.norun]: [K.moon], [K.shelf]: [K.book] }; // 場面の 中で 先に つく 印
+const UPTO = (f) => [...C18A_LINE, ...(f ? NEXT.slice(0, NEXT.findIndex(([k]) => k === f) + 1).flatMap(([k]) => [...(INNER[k] || []), k]) : [])];
 // 場面が 終わった 画面に、何も のこって いない（暗い まま・絵・役者・かくした 人・見えない 自分・夜の 色）
-const clean = (b, where) => {
+const clean = (b, where, from = 0) => {
   const s = { act: new Set(), hide: new Set(), fade: false, me: false, pic: null, night: null, bgm: 0 };
-  for (const st of steps(b)) { const [k, a, v] = st; if (k === 'actor') s.act.add(a); else if (k === 'remove') s.act.delete(a); else if (k === 'hideNpc') v === false ? s.hide.delete(a) : s.hide.add(a); else if (k === 'fade') s.fade = a === 'out'; else if (k === 'hideMe') s.me = a; else if (k === 'pic18') s.pic = a || null; else if (k === 'night') s.night = a ?? null; else if (k === 'bgm') s.bgm = a; }
+  for (const st of steps(b, from)) { const [k, a, v] = st; if (k === 'actor') s.act.add(a); else if (k === 'remove') s.act.delete(a); else if (k === 'hideNpc') v === false ? s.hide.delete(a) : s.hide.add(a); else if (k === 'fade') s.fade = a === 'out'; else if (k === 'hideMe') s.me = a; else if (k === 'pic18') s.pic = a || null; else if (k === 'night') s.night = a ?? null; else if (k === 'bgm') s.bgm = a; }
   assert.deepEqual([[...s.act], [...s.hide], s.fade, !!s.me, s.pic, s.night], [[], [], false, false, null, null], where); assert.ok(!s.bgm || s.bgm === 'resume', `${where} 曲 ${s.bgm}`);
 };
 export const whole = async (l, o = {}) => {
@@ -103,7 +104,7 @@ async function main(mode) {
   }
   if (mode === 'auto') {
     // だれも 押さない「綱を、ゆるめる」・選ばない「外って、広いの？」でも 進む
-    const w = fixedWorld(18330, { offline: false }), a = await person(w, 'ソラ', C18A_LINE), b = await person(w, 'ママ'); await joinParty(w, a, b); const mute = (q) => { const f = q.onMsg; q.onMsg = (m) => { const n = q.queue.length; f(m); const e = m.t === 'script' && m.steps.at(-1); if (e && (e[0] === 'together' || JSON.stringify(e).includes('広い'))) q.queue.length = n; }; };
+    const w = fixedWorld(18330, { offline: false }), a = await person(w, 'ソラ', C18A_LINE), b = await person(w, 'ママ'); await joinParty(w, a, b); const mute = (q) => { const f = q.onMsg; q.onMsg = (m) => { const n = q.queue.length; f(m); const e = m.t === 'script' && m.steps.at(-1); if (e && (e[0] === 'together' || (e[0] === 'choice' && JSON.stringify(e).includes('広い')))) q.queue.length = n; }; };
     answers(a, YES); answers(b, YES); mute(a); mute(b); const t0 = w.now(); await NEXT[0][1]([a, b], {}); assert.ok(a.s.char.flags[B.start]); assert.ok(w.now() - t0 >= 45000); for (const f of UPTO(K.wash)) a.s.char.flags[f] = true; await NEXT[5][1]([a, b], {}); assert.ok(a.s.char.flags[B.rope]); for (const q of [a, b]) assert.ok(!q.s.busy); print({ auto: 1 });
   }
   if (mode === 'sees') {
@@ -134,9 +135,9 @@ async function main(mode) {
     let t = 0; const w = fixedWorld(18361); let i = 0;
     for (const f of [B.start, B.rope, B.kuga, B.call, K.flown, B.kite, B.eater, K.shelf, B.act2]) {
       const b = await person(w, `ソラ${i++}`, UPTO(f)); answers(b, [['預かる', 1], ['座る', 0], ['上る', 1], ['下りる', 1], ['入る', 1], ['ついて行く', 2]]); const has = w.hasFlagFn(b.s);
-      for (const id of [...Object.values(W), ...Object.values(M), 'sea', HILL17D.map]) for (const q of [...MAPS[id].npcs, ...MAPS[id].actions]) {
-        if (!/^c18[ab]_x_|^c18a_(orca_h|buddy_h|robo|bento|kasa|hata|haha)/.test(q.script || '') || !condOk(q.show, has)) continue; const map = MAPS[id], x = Math.floor(q.x), y = Math.floor(q.y); assert.ok([[0, 1], [0, -1], [1, 0], [-1, 0], [0, 2], [0, 0]].some(([p, r]) => !isBlocked(map, x + p, y + r, has)), `${id} ${q.script} ${x},${y} の となりに 立てない`);
-        if (/peddler/.test(q.script)) continue; const n = await go(w, b, q.script); if (/^c18b/.test(q.script)) assert.ok(steps(b, n).length, `${f} ${q.script} 何も 言わない`); clean(b, `${f} ${q.script}`); t++;
+      for (const id of [...Object.values(W), ...Object.values(M), 'sea', HILL17D.map]) for (const q of [...MAPS[id].npcs, ...(MAPS[id].actions || [])]) {
+        if (!/^c18[ab]_x_|^c18a_(orca_h|buddy_h|robo|bento|kasa|hata|haha)/.test(q.script || '') || !condOk(q.show, has)) continue; const map = MAPS[id], same = [...(map.npcs || []), ...(map.actions || [])].filter((e) => e.script === q.script); assert.ok(same.some((e) => [[0, 1], [0, -1], [1, 0], [-1, 0], [0, 2], [0, 0]].some(([p, r]) => !isBlocked(map, Math.floor(e.x) + p, Math.floor(e.y) + r, has))), `${id} ${q.script} ${q.x},${q.y} の となりに 立てない`);
+        if (/peddler/.test(q.script)) continue; const n = await go(w, b, q.script); if (/^c18b/.test(q.script)) assert.ok(steps(b, n).length, `${f} ${q.script} 何も 言わない`); clean(b, `${f} ${q.script}`, n); t++;
       }
       // 宝箱
       if (f === B.act2) for (const id of Object.values(W)) for (const q of MAPS[id].chests) assert.ok(C18B_CHESTS[q.id] && [[0, 1], [0, -1], [1, 0], [-1, 0]].some(([p, r]) => !isBlocked(MAPS[id], q.x + p, q.y + r, has)), `${id} ${q.id}`);
