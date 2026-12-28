@@ -18,7 +18,7 @@ export const C18C_ABILITIES = {
   m18_ik_snap: own('糸切り歯', 'いときりば', 6, 'enemy', two({ type: 'phys', mult: 0.8, hits: 2 }, { type: 'debuff', stat: 'def', mult: 0.87, chance: 0.28 }), '{a}のあごが、{t}のそばで、ぷつん、ぷつんと鳴った！', 'slash_heavy', '小さなあごで、2回切る。1体を2回攻撃。守りを下げる事がある。'),
   m18_ik_ball: own('糸玉ころがし', 'いとだまころがし', 8, 'allies', two({ type: 'buff', stat: 'agi', mult: 1.18, dur: 28 }, { type: 'buff', stat: 'atk', mult: 1.14, dur: 28 }), '{a}が、食べ残しの糸玉を、みんなの方へ転がした。', 'heal_dance', '糸玉を分け合う。味方みんなの素早さと力を上げる。'),
   // ── 夜なべ針 ──
-  m18_yn_run: own('返しぬい', 'かえしぬい', 7, 'enemy', two({ type: 'phys', mult: 1.5 }, { type: 'debuff', stat: 'atk', mult: 0.87, chance: 0.28 }), '{a}は{t}の横を走りぬけ、一針だけ、もどって来た！', 'slash_heavy', '行きすぎて、少しもどる走り方。1体にダメージ。力を下げる事がある。'),
+  m18_yn_run: own('返しぬい', 'かえしぬい', 7, 'enemy', two({ type: 'phys', mult: 1.5 }, { type: 'debuff', stat: 'atk', mult: 0.87, chance: 0.28 }), '{a}は{t}の横を走り抜け、一針だけ、もどって来た！', 'slash_heavy', '行きすぎて、少しもどる走り方。1体にダメージ。力を下げる事がある。'),
   m18_yn_hem: own('まつりぬい', 'まつりぬい', 9, 'allies', two({ type: 'heal', base: [150, 180], thr: 99 }, { type: 'buff', stat: 'def', mult: 1.14, dur: 26 }), '{a}が、みんなの服のほつれを、目立たないようにぬった。', 'heal_dance', 'ほつれをぬって回る。味方みんなのHPを回復し、守りを上げる。'),
   // ── 逆さてるてる ──
   m18_te_pour: own('頼まれた雨', 'たのまれたあめ', 9, 'enemies', two({ type: 'magic', base: [132, 146], thr: 99, element: 'ice' }, { type: 'debuff', stat: 'agi', mult: 0.87, chance: 0.28 }), '{a}が、くるりと回った。頼まれた分だけ、雨が降る。', 'blizzard', '冷たい雨を降らせる。敵みんなに氷のダメージ。素早さを下げる事がある。'),

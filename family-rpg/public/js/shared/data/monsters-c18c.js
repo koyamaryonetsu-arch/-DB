@@ -7,7 +7,7 @@
 
 const BOSS_STATUS = { poison: 0.3, sleep: 0, paralyze: 0, confuse: 0, blind: 0.35, silence: 0 };
 
-export const C18C_MINIONS = ['c18c_tsugi', 'c18c_ito', 'c18c_yonabe', 'c18c_teru', 'c18c_nezumi', 'c18c_nukegara'];
+export const C18C_MINIONS = ['c18c_tsugi', 'c18c_itokiri', 'c18c_yonabe', 'c18c_sakasa', 'c18c_nezu', 'c18c_nuke'];
 export const C18C_HIKUI = 'c18c_hikui', C18C_HOKO = 'c18c_hokorobi';
 export const C18C_MEDAL = { [C18C_HIKUI]: 'boss_c18c_hikui', [C18C_HOKO]: 'boss_c18c_hokorobi' };
 
@@ -36,7 +36,7 @@ export const MONSTERS_C18C = {
     actions: act('m18_ts_patch', 'm18_ts_roll'),
     desc: '帆の切れ端が、寒い夜に寄り集まって、獣の形になった物。どこかが破れると、落ちている布を拾って来て、当てる。炎がよく効く。',
   },
-  c18c_ito: {
+  c18c_itokiri: {
     name: '糸切り虫', lv: 180, hp: 7360, mp: 260, str: 1140, def: 800, agi: 560, mag: 520, exp: 40300, gold: 7250,
     race: 'beast', size: 'm', hit: 'slash', region: 9,
     resist: el({ wind: 0.7, ice: 1.3 }), drops: { common: ['moonherb', 10], rare: ['seed_agi', 160] },
@@ -50,7 +50,7 @@ export const MONSTERS_C18C = {
     actions: act('m18_yn_run', 'm18_yn_hem'),
     desc: '針の足で、布の上を音も無く走る細い影。夜の間だけ働き、朝には、だれがぬったか分からないぬい目が残る。雷がよく効く。',
   },
-  c18c_teru: {
+  c18c_sakasa: {
     name: '逆さてるてる', lv: 180, hp: 7180, mp: 400, str: 850, def: 750, agi: 460, mag: 910, exp: 40500, gold: 7270,
     race: 'spirit', size: 'm', hit: 'magic', region: 9,
     resist: el({ bolt: 0.6, light: 1.3 }), drops: { common: ['magic_water', 12], rare: ['seed_mag', 160] },
@@ -58,14 +58,14 @@ export const MONSTERS_C18C = {
     desc: '帆のすそに、頭を下にしてぶら下がる布の坊主。雨を降らせてほしい、と一度だけ頼まれた。やめてよいとは、まだ言われていない。光がよく効く。',
   },
   // ── 町の 床下の 綱倉 ──
-  c18c_nezumi: {
+  c18c_nezu: {
     name: '綱ねずみ', lv: 180, hp: 7420, mp: 250, str: 1120, def: 810, agi: 580, mag: 520, exp: 40200, gold: 7240,
     race: 'beast', size: 'm', hit: 'smash', region: 9,
     resist: el({ dark: 0.7, fire: 1.3 }), drops: { common: ['jou_herb', 10], rare: ['seed_agi', 160] },
     actions: act('m18_nz_spin', 'm18_nz_knot'),
     desc: '太い綱のように長いしっぽを、自分でも時々ふむねずみ。綱倉の古い綱を、かじらずに、きれいに巻き直している。炎がよく効く。',
   },
-  c18c_nukegara: {
+  c18c_nuke: {
     name: '灯のぬけがら', lv: 180, hp: 7100, mp: 420, str: 840, def: 740, agi: 440, mag: 920, exp: 40300, gold: 7250,
     race: 'spirit', size: 'm', hit: 'magic', region: 9,
     resist: el({ fire: 0.6, ice: 1.3 }), drops: { common: ['moonherb', 10], rare: ['seed_heal', 160] },
@@ -93,6 +93,6 @@ export const MONSTERS_C18C = {
 
 // 素材の ドロップ（loot.js の MAT_DROPS に まぜる）。帆の 上は 白帆の糸・綱倉は 第1幕と 同じ 帆布と 鉄
 export const C18C_MAT_DROPS = {
-  c18c_tsugi: ['c18c_thread', 3], c18c_ito: ['c18c_thread', 2], c18c_yonabe: ['c18c_thread', 2], c18c_teru: ['c18c_thread', 4],
-  c18c_nezumi: ['c18a_cloth', 3], c18c_nukegara: ['c18a_iron', 2],
+  c18c_tsugi: ['c18c_thread', 3], c18c_itokiri: ['c18c_thread', 2], c18c_yonabe: ['c18c_thread', 2], c18c_sakasa: ['c18c_thread', 4],
+  c18c_nezu: ['c18a_cloth', 3], c18c_nuke: ['c18a_iron', 2],
 };

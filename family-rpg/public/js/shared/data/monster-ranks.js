@@ -426,9 +426,9 @@ export const MONSTER_RANKS = {
   c18b_yado: 'F', // 出0＋仲1
   c18b_tegami: 'C', // 出1＋仲3
   c18c_tsugi: 'E', // 出1＋仲1
-  c18c_ito: 'E', // 出1＋仲1
+  c18c_itokiri: 'E', // 出1＋仲1
   c18c_yonabe: 'C', // 出1＋仲3
-  c18c_teru: 'C', // 出1＋仲3
-  c18c_nezumi: 'F', // 出0＋仲1
-  c18c_nukegara: 'D', // 出0＋仲3
+  c18c_sakasa: 'C', // 出1＋仲3
+  c18c_nezu: 'F', // 出0＋仲1
+  c18c_nuke: 'D', // 出0＋仲3
 };

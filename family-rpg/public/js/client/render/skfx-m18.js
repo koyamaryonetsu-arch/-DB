@@ -136,9 +136,9 @@ export const M18 = {
 // 主役（どの 魔物の・何が 見えるか）。鍵は 魔物の id（sp）
 const HI = 'c18c_hikui', KO = 'c18c_hokorobi';
 export const M18_STAR = {
-  m18_ts_patch: ['c18c_tsugi', '全身（かぶさる）と当て布'], m18_ts_roll: ['c18c_tsugi', '全身（転がる）'], m18_ik_snap: ['c18c_ito', '全身と切れる糸'], m18_ik_ball: ['c18c_ito', '全身と糸玉'],
-  m18_yn_run: ['c18c_yonabe', '全身（走ってもどる）とぬい目'], m18_yn_hem: ['c18c_yonabe', '全身と針の通った跡'], m18_te_pour: ['c18c_teru', '全身（回る）と雨'], m18_te_drip: ['c18c_teru', '全身と重いしずく'],
-  m18_nz_spin: ['c18c_nezumi', '全身と長いしっぽ'], m18_nz_knot: ['c18c_nezumi', '全身と結んだ綱'], m18_nk_ember: ['c18c_nukegara', '全身と名残の明かり'], m18_nk_shade: ['c18c_nukegara', '全身と足元の輪'],
+  m18_ts_patch: ['c18c_tsugi', '全身（かぶさる）と当て布'], m18_ts_roll: ['c18c_tsugi', '全身（転がる）'], m18_ik_snap: ['c18c_itokiri', '全身と切れる糸'], m18_ik_ball: ['c18c_itokiri', '全身と糸玉'],
+  m18_yn_run: ['c18c_yonabe', '全身（走ってもどる）とぬい目'], m18_yn_hem: ['c18c_yonabe', '全身と針の通った跡'], m18_te_pour: ['c18c_sakasa', '全身（回る）と雨'], m18_te_drip: ['c18c_sakasa', '全身と重いしずく'],
+  m18_nz_spin: ['c18c_nezu', '全身と長いしっぽ'], m18_nz_knot: ['c18c_nezu', '全身と結んだ綱'], m18_nk_ember: ['c18c_nuke', '全身と名残の明かり'], m18_nk_shade: ['c18c_nuke', '全身と足元の輪'],
   m18h_edge: [HI, '片方の羽'], m18h_window: [HI, '羽と窓の灯'], m18h_draft: [HI, '羽と波打つ帆'], m18h_lost: [HI, '二つの灯の間の羽'], m18h_raise: [HI, 'かかげた灯'],
   m18r_draft: [KO, '裂け目と細い風'], m18r_flap: [KO, 'ひるがえる布'], m18r_gasp: [KO, '開く裂け目'], m18r_rip: [KO, '走る裂け目'], m18r_tear: [KO, 'ほどける糸と裂け目'], m18r_hold: [KO, 'つかんだふち'], m18r_letgo: [KO, 'はなれる布'],
 };

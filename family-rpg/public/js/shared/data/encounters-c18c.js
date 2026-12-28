@@ -8,21 +8,21 @@ export const ENCOUNTERS_C18C = {
   // 帆の 上
   [C18C_TABLE.sail]: [
     { w: 4, group: [['c18c_tsugi', 1, 2]] },
-    { w: 4, group: [['c18c_ito', 1, 2]] },
+    { w: 4, group: [['c18c_itokiri', 1, 2]] },
     { w: 3, group: [['c18c_yonabe', 1, 2]] },
-    { w: 3, group: [['c18c_teru', 1, 2]] },
+    { w: 3, group: [['c18c_sakasa', 1, 2]] },
     { w: 2, group: [['c18c_yonabe', 1, 1], ['c18c_tsugi', 1, 1]] },
-    { w: 2, group: [['c18c_ito', 1, 1], ['c18c_teru', 1, 1]] },
-    { w: 1, group: [['c18c_tsugi', 1, 1], ['c18c_ito', 1, 1], ['c18c_yonabe', 1, 1]] },
+    { w: 2, group: [['c18c_itokiri', 1, 1], ['c18c_sakasa', 1, 1]] },
+    { w: 1, group: [['c18c_tsugi', 1, 1], ['c18c_itokiri', 1, 1], ['c18c_yonabe', 1, 1]] },
   ],
   // 町の 床下の 綱倉
   [C18C_TABLE.hold]: [
-    { w: 4, group: [['c18c_nezumi', 1, 2]] },
-    { w: 4, group: [['c18c_nukegara', 1, 2]] },
-    { w: 3, group: [['c18c_nezumi', 1, 1], ['c18c_nukegara', 1, 1]] },
-    { w: 1, group: [['c18c_nezumi', 3, 3]] },
-    { w: 1, group: [['c18c_nezumi', 2, 2], ['c18c_nukegara', 1, 1]] },
-    { w: 1, group: [['c18c_nezumi', 1, 1], ['c18c_nukegara', 2, 2]] },
+    { w: 4, group: [['c18c_nezu', 1, 2]] },
+    { w: 4, group: [['c18c_nuke', 1, 2]] },
+    { w: 3, group: [['c18c_nezu', 1, 1], ['c18c_nuke', 1, 1]] },
+    { w: 1, group: [['c18c_nezu', 3, 3]] },
+    { w: 1, group: [['c18c_nezu', 2, 2], ['c18c_nuke', 1, 1]] },
+    { w: 1, group: [['c18c_nezu', 1, 1], ['c18c_nuke', 2, 2]] },
   ],
 };
 
