@@ -36,7 +36,7 @@ const boardPx = (X, Y) => { const r = Y >> 3, y = Y & 7, u = mod(X + H(r, 1, 184
 const seaPx = (X, Y, f = 0) => { const n = wide(X, Y, 8, 1851) * 0.6 + wide(X, Y, 16, 1853) * 0.4, g = mod(Y + X * 0.25 + Math.sin(X * TAU / 32) * 2 + f * 2, 8), k = wide(X + f * 2, Y, 8, 1855); return k > 0.6 && g < 1 ? '#d8e0e0' : k > 0.52 && g < 2 ? '#aab8bc' : n > 0.62 ? '#8c9da4' : n < 0.36 ? '#768890' : '#81939b'; };
 // ═════ 船の 山 ═════
 // 横倒しの 船の 腹: よこに 長い 板と、32ドットごとの 太い あばら（たて）。かわいた 灰色の 木に、くぎの さび
-const hullPx = (X, Y) => { const r = Y >> 3, y = Y & 7, u = X & 31, n = wide(X, r * 8 + 4, 16, 1901), g = H(X >> 3, Y, 1903), j = mod(X + H(r & 7, 1, 1905) * 64, 64); if (u < 7) { if (u === 0) return '#b8ab98'; if (u === 6) return '#41383a'; return y === 3 && u === 3 ? '#8c5c48' : g > 0.7 ? '#8a7d6e' : '#998c7c'; } if (u < 9) return '#554a46'; if (y === 7) return '#453c3a'; if (Math.floor(j) === 0) return '#4c4240'; if (y === 0) return '#968878'; return g > 0.8 ? '#6e6258' : n > 0.62 ? '#867969' : n < 0.36 ? '#6c6056' : '#7a6d60'; };
+const hullPx = (X, Y) => { const r = Y >> 3, y = Y & 7, u = X & 31, n = wide(X, r * 8 + 4, 16, 1901), g = H(X >> 3, Y, 1903), j = mod(X + H(r & 7, 1, 1905) * 64, 64); if (u < 7) { if (u === 0) return '#a98a68'; if (u === 6) return '#2c1f1a'; return y === 3 && u === 3 ? '#a8643c' : g > 0.7 ? '#785a42' : '#886a50'; } if (u < 9) return '#3c2b23'; if (y === 7) return '#2f211b'; if (Math.floor(j) === 0) return '#35261f'; if (y === 0) return '#80634b'; return g > 0.8 ? '#5a4232' : n > 0.62 ? '#6f533f' : n < 0.36 ? '#563f30' : '#634938'; };
 const portPx = (X, Y, x, y) => { const d = Math.hypot(x - 7.5, y - 7.5); return d > 7.4 ? hullPx(X, Y) : d > 6.4 ? '#4a3a30' : d > 5 ? (x + y < 13 ? '#d8bc8c' : x + y > 18 ? '#7c5c40' : '#ac8a60') : d > 4.4 ? '#5c6870' : Math.abs(x - 7.5) < 0.6 || Math.abs(y - 7.5) < 0.6 ? '#8c98a0' : x + y < 11 ? '#eef2f0' : y > 9 ? '#a8b8bc' : '#cfd8d8'; };
 const gapPx = (X, Y) => { const n = wide(X, Y, 8, 1911); return n > 0.68 ? '#22232c' : '#15161c'; };
 // 食堂の 天井: 白い 板の ます目（ふちどり つき）。角に 金の 花の かざり。ところどころ はげて いる
@@ -45,7 +45,10 @@ const cabinPx = (X, Y) => { const u = X & 15, r = Y >> 5, y = Y & 31, n = wide(X
 const deckPx = (X, Y) => { const x = X & 7, k = X >> 3, j = mod(Y + H(k, 2, 1941) * 64, 32), n = wide(k * 8 + 4, Y, 16, 1943), g = H(X, Y >> 3, 1945); if (x === 7) return '#5a5048'; if (x === 0) return '#c8bca8'; if (Math.floor(j) === 0) return '#6c6056'; if (Math.floor(j) === 2 && x === 3) return '#7c5848'; return g > 0.82 ? '#988b7a' : n > 0.62 ? '#b8ac98' : n < 0.36 ? '#a09382' : '#ac9f8c'; };
 const stepsPx = (X, Y) => { const y = Y & 3; return y === 3 ? '#4c4038' : y === 0 ? '#e0d4be' : wide(X, Y, 16, 1951) > 0.55 ? '#c0b29c' : '#b0a28c'; };
 const fogPx = (X, Y) => { const n = wide(X, Y, 4, 1961) * 0.6 + wide(X, Y, 8, 1963) * 0.4; return n > 0.66 ? '#dfe2e1' : n > 0.54 ? '#d6dada' : n < 0.34 ? '#c2c8ca' : '#cdd2d3'; };
-const wwface = (X, Y, y) => { const u = X & 15, n = wide(X, Y, 16, 1971), g = H(X, Y >> 2, 1973); if (y < 2) return y ? '#8c7c6a' : '#beae98'; if (y === 8) return '#3a3230'; if (y > 8 && y < 11) return y === 9 ? '#a08e7a' : '#7c6c5e'; if (y === 11) return '#3a3230'; if (u === 0) return '#40373a'; if (u === 1) return '#8c7c6c'; return g > 0.84 ? '#5c5048' : n > 0.6 ? '#786a5c' : n < 0.36 ? '#5c5049' : '#6a5d52'; };
+// 階ごとの かべ: 0・1 こげ茶（もとの 床板が たてに ならぶ）・2 あせた 赤と 金（食堂）・3 青緑の 壁紙（船長室）
+const wwface = (X, Y) => { const u = X & 15, n = wide(X, Y, 16, 1971), g = H(X, Y >> 2, 1973); if (u === 0 || u === 8) return '#2b1e19'; if (u === 1 || u === 9) return '#7e5f47'; if ((u === 3 || u === 13) && (Y & 15) === 4) return '#a8784c'; return g > 0.84 ? '#46332a' : n > 0.6 ? '#63493a' : n < 0.36 ? '#48352b' : '#553e31'; };
+const paper18 = (A, B, gold, dark, seed) => (X, Y) => { const u = X & 15, y = Y & 15, n = wide(X, Y, 16, seed), d = Math.abs(u - 8) + Math.abs(y - 8); if (u === 0) return gold; if (u === 1 || u === 15) return dark; if (d < 2) return dark; if (d === 3 || (d === 5 && (u === 8 || y === 8))) return gold; if (n > 0.74) return B[2]; return u > 3 && u < 13 ? (n < 0.34 ? A[1] : A[0]) : n < 0.34 ? B[1] : B[0]; };
+const redPaper = paper18(['#8c4c46', '#7e423e'], ['#7a3f3b', '#6d3634', '#a4746a'], '#c0a060', '#5a2a2a', 1974), tealPaper = paper18(['#4d7a76', '#446e6c'], ['#426a69', '#395d5e', '#7c9c94'], '#a89458', '#29484a', 1976);
 const wwtop = (X, Y) => { const n = wide(X, Y, 8, 1975), g = mod(Y, 8); return g === 0 ? '#282425' : n > 0.62 ? '#3e3836' : n < 0.34 ? '#2e2a2b' : '#35302f'; };
 // 下がった 帆: たての ひだ。上は 帆げたと 折りこんだ 布
 const swface = (X, Y, y) => { const a = Math.sin(X * TAU / 16) + Math.sin(X * TAU / 32 + 1.3) * 0.7, n = wide(X, Y, 8, 1981); if (y < 1) return '#6c5e50'; if (y > 13 && Math.sin(X * TAU / 32) > 0.2) return y > 14 ? '#5c544c' : '#a89d8a'; if (a > 1.1) return '#f2ebda'; if (a > 0.4) return n > 0.6 ? '#e6dcc6' : '#ddd2bc'; if (a < -1) return '#9a907e'; return a < -0.3 ? '#b8ac98' : '#cabfaa'; };
@@ -61,7 +64,7 @@ const bface = (X, Y, y) => {
 };
 const btop = (X, Y) => { const h = H(X >> 1, Y, 1865), n = n2(X, Y, 1867), g = mod(Y + X * 0.25 + Math.sin(X * TAU / 32) * 1.6, 8); return h > 0.965 ? '#8c7d69' : h > 0.955 ? '#74675a' : g < 1 && n > 0.45 ? '#a99b83' : g < 2 && n > 0.45 ? '#cfc2a9' : n > 0.6 ? '#c0b299' : n < 0.36 ? '#b0a28a' : '#b8aa92'; };
 const portT = (p, v) => { const X = (v & 3) * 16, Y = ((v >> 2) & 3) * 16; for (let y = 0; y < 16; y++) for (let x = 0; x < 16; x++) p.set(x, y, portPx(X + x, Y + y, x, y)); };
-const hull = all(hullPx), gap = over(gapPx, [hullPx, deckPx, ceilPx], ['#8a7d6e', 0.1, '#2c2826', 0.2], 0.5), ceil = all(ceilPx), cabin = all(cabinPx), deck = all(deckPx), steps = all(stepsPx), fog = all(fogPx), wwall = wallOf(wwface, wwtop, ['#beae98', '#6c5e52', '#181517']), sailw = wallOf(swface, swtop, ['#8a7a66', '#e8decb', '#5c544a']);
+const hull = all(hullPx), gap = over(gapPx, [hullPx, deckPx, ceilPx], ['#8a7d6e', 0.1, '#2c2826', 0.2], 0.5), ceil = all(ceilPx), cabin = all(cabinPx), deck = all(deckPx), steps = all(stepsPx), fog = all(fogPx), WF = [wwface, wwface, redPaper, tealPaper].map((f, i) => wallOf(f, wwtop, [i > 1 ? '#d0b878' : '#a98a68', '#5c4638', '#181517'])), wwall = (p, v, f, m) => WF[v >> 4 & 3](p, v & 15, f, m), sailw = wallOf(swface, swtop, ['#8a7a66', '#e8decb', '#5c544a']);
 const sailo = (p, v) => { deck(p, v); for (let y = 0; y < 16; y++) for (const x of [0, 1, 2, 13, 14, 15]) p.set(x, y, x === 0 || x === 15 ? '#8c8271' : x === 1 || x === 13 ? '#efe7d6' : '#cabfaa'); };
 const bank = wallOf(bface, btop, ['#ded2ba', '#bcae96', '#74685a']);
 
@@ -75,8 +78,9 @@ export const C18A_PAINTERS = Object.fromEntries([...Object.entries(S16B).map(([k
 const W = of('BANK', 'WWALL', 'SAILW'), DRY = of('SAND', 'WAVE', 'LETTER', 'BANK', 'FILL', ...Object.keys(S16)), IDS = new Set(Object.keys(G16).map(t));
 const IN = of(...Object.keys(S16B)); IN.add(t('STEPS')); // まわりの 床を 見て、足もとの 床を えらぶ
 function look(k, at, x, y) {
-  const p = ((y & 3) << 2) | (x & 3);
-  if (W.has(k)) { const o = (i, j) => { const q = at(i, j); return q !== -1 && !W.has(q) && !C16A_WALLS.has(q); }; return [p, 64 | (o(x, y - 1) ? 1 : 0) | (o(x + 1, y) ? 2 : 0) | (o(x, y + 1) ? 4 : 0) | (o(x - 1, y) ? 8 : 0)]; }
+  const p = ((y & 3) << 2) | (x & 3); let kind = 0;
+  if (k === t('WWALL')) { let c = 0, b = 0; for (let j = -3; j < 4; j++) for (let i = -3; i < 4; i++) { const q = at(x + i, y + j); if (q === t('CEIL')) c++; else if (q === t('CABIN')) b++; } kind = c ? 32 : b ? 48 : 0; }
+  if (W.has(k)) { const o = (i, j) => { const q = at(i, j); return q !== -1 && !W.has(q) && !C16A_WALLS.has(q); }; return [p | kind, 64 | (o(x, y - 1) ? 1 : 0) | (o(x + 1, y) ? 2 : 0) | (o(x, y + 1) ? 4 : 0) | (o(x - 1, y) ? 8 : 0)]; }
   if (k === t('SAND')) return [p, near(at, x, y, (q) => q === t('LETTER'))]; if (k === t('HARD') || k === t('BOARD')) return [p, near(at, x, y, (q) => DRY.has(q))]; if (IN.has(k)) { const n = [0, 0, 0, 0]; for (let j = -2; j < 3; j++) for (let i = -2; i < 3; i++) { const q = at(x + i, y + j); if (q === t('DECK')) n[0]++; if (q === t('HULL')) n[1]++; if (q === t('CEIL')) n[2]++; if (q === t('CABIN')) n[3]++; } return [p | (n.indexOf(Math.max(...n)) << 4), 0]; } if (k === t('GAP')) { let d = 0, c = 0; for (let j = -2; j < 3; j++) for (let i = -2; i < 3; i++) { const q = at(x + i, y + j); if (q === t('DECK')) d++; if (q === t('CEIL')) c++; } return [p | (c > d ? 32 : d ? 16 : 0), near(at, x, y, (q) => q !== -1 && q !== k)]; } if (k === t('SEA')) return [p, near(at, x, y, (q) => q !== -1 && q !== k)];
   return [p, 0];
 }
@@ -87,4 +91,4 @@ for (const k of [...Object.keys(S16), ...Object.keys(S16B), 'FILL']) C15A_STAND.
 void IDS;
 
 const HI = { [t('WWALL')]: 2.1, [t('SAILW')]: 1.9, [t('BANK')]: 0.75 };
-export function c18aBlockSpec(id, v) { const h = HI[id]; return h ? { h, top: ['t', id, v & 15, TOP], side: ['t', id, v & 3, SIDE], south: ['t', id, v & 3, SIDE] } : null; }
+export function c18aBlockSpec(id, v) { const h = HI[id]; return h ? { h, top: ['t', id, v & 15, TOP], side: ['t', id, v & 51, SIDE], south: ['t', id, v & 51, SIDE] } : null; }
