@@ -11,6 +11,8 @@ import { CUTS18B, paintCut18b } from './c18b-cut-art.js';
 import { paintMount } from './vehicle-fine.js';
 import { door } from './c18-doors.js';
 import { makeMaw } from './c18-maw.js';
+import { paintMoon18b } from './c18b-moon.js';
+import { paintTown18b } from './c18b-town.js';
 
 const TAU = Math.PI * 2, R = (i, s = 0) => hash2(i, s, 181), cl = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v)), mix = (a, b, t) => a + (b - a) * t, ez = (v) => { const u = cl(v); return u * u * (3 - 2 * u); };
 const line = (g, P, w, c) => { g.strokeStyle = c; g.lineWidth = w; g.lineCap = g.lineJoin = 'round'; g.beginPath(); P.forEach((p) => g.lineTo(...p)); g.stroke(); };
@@ -66,6 +68,15 @@ const maw = makeMaw({ boat, edge });
 // ───── 頂の 鳥: ゆっくり 横へ。光の すじと 雲の かげだけが 動く ─────
 const birds = (W, H) => { const P = paintBirds18(Math.round(W * 1.12), H); return (g, t) => { const p = ez(t / 15), dx = -W * 0.12 * p; g.save(); g.translate(dx, 0); g.drawImage(P.base, 0, 0); P.tick?.(g, t); g.restore(); for (let i = 0; i < 3; i++) { const x = ((t * 0.012 + i / 3) % 1) * W * 1.6 - W * 0.3, a = 0.05 + 0.035 * Math.sin(t * 0.5 + i * 2); g.save(); g.globalCompositeOperation = 'soft-light'; poly(g, [[x, 0], [x + W * 0.16, 0], [x - W * 0.02, H], [x - W * 0.3, H]], `rgba(255,250,230,${a * 3})`); g.restore(); } }; };
 
+// ───── 第2幕: 山に 月が さす（7-2）・帆の 下の 町の 遠景（11-3。5秒で ゆっくり 上へ）─────
+//   月: まず ふちから 月だけ（3秒）→ 足もとの 砂から 光が 広がって、頂まで 上がる（10秒）→ あとは きらめきだけ
+const moon = (W, H) => { const P = paintMoon18b(W, H), V = P.V; return (g, t) => {
+  g.drawImage(P.base, 0, 0); P.tick?.(g, t); const p = ez((t - 2) / 10); if (p >= 1) return;
+  const y = 1.12 - p * 1.5, at = (v) => cl(v), d = 0.95; g.fillStyle = lin(g, 0, 0, 0, H, [0, `rgba(8,10,20,${y - 0.3 > 0 ? d : d * cl((y + 0.12) / 0.42)})`], [at(y - 0.3), `rgba(8,10,20,${d * cl((y + 0.12) / 0.42)})`], [Math.max(at(y - 0.3), at(y)), 'rgba(8,10,20,0)'], [1, 'rgba(8,10,20,0)']); g.fillRect(0, 0, W, H);
+  const m = ez(t / 3); g.save(); g.globalAlpha = m; g.beginPath(); g.arc(V.x, V.y, V.r * 1.02, 0, TAU); g.clip(); g.drawImage(P.base, 0, 0); g.restore(); g.save(); g.globalCompositeOperation = 'lighter'; g.fillStyle = rad(g, V.x, V.y, V.r, V.r * 4, [0, `rgba(190,210,250,${0.3 * m * (1 - p)})`], [1, 'rgba(190,210,250,0)']); g.fillRect(0, 0, W, H); g.restore();
+}; };
+const sails = (W, H) => { const P = paintTown18b(W, Math.round(H * 1.1)); return (g, t) => { g.save(); g.translate(0, -H * 0.1 * (1 - ez(t / 5.6))); g.drawImage(P.base, 0, 0); P.tick?.(g, t); g.restore(); }; };
+
 // ───── 目だけの 顔（火の 明かり）─────
 const flat = (c) => () => (g, t, o, tk) => { g.fillStyle = c; g.fillRect(0, 0, g.canvas.width, g.canvas.height); };
 const white = (W, H) => (g, t) => { g.fillStyle = '#e8ecec'; g.fillRect(0, 0, W, H); for (let i = 0; i < 5; i++) { const y = H * (0.1 + i * 0.2) + Math.sin(t * 0.4 + i) * H * 0.03; g.fillStyle = lin(g, 0, y - H * 0.1, 0, y + H * 0.1, [0, 'rgba(214,220,222,0)'], [0.5, 'rgba(214,220,222,0.6)'], [1, 'rgba(214,220,222,0)']); g.fillRect(0, y - H * 0.1, W, H * 0.2); } };
@@ -76,4 +87,4 @@ const title = (W, H, o0) => { const u = Math.min(W, H), n = 7, first = o0?.lines
   const k = at + cl((t - 0.5) / 2.9) * n, st = (a, b, al) => { line(g, [[px(a), y + u * 0.0022], [px(b), y + u * 0.0022]], u * 0.0052, `rgba(0,0,0,${al})`); line(g, [[px(a), y], [px(b), y]], u * 0.0036, `rgba(214,204,182,${al})`); };
   for (let i = 0; i < Math.floor(k); i++) st(i + 0.16, i + 0.9, 0.78); const f = k - Math.floor(k), i = Math.floor(k); if (k < n * 3 && f > 0) { const e = ez(f); st(i + 0.16, i + 0.16 + 0.74 * e, 0.78); const x = px(i + 0.16 + 0.74 * e), a = Math.sin(f * Math.PI) * 0.5; line(g, [[x, y], [x - u * 0.03, y - u * 0.012 * a]], u * 0.003, `rgba(226,232,238,${0.75 * Math.sin(f * Math.PI)})`); } }; };
 
-export const PICS18 = { ...Object.fromEntries([...CUTS18, ...CUTS18B].map((id) => [`cut_${id}`, cut(id)])), wall, maw, birds, door, white, dark: flat('#08080c'), title };
+export const PICS18 = { ...Object.fromEntries([...CUTS18, ...CUTS18B].map((id) => [`cut_${id}`, cut(id)])), wall, maw, birds, moon18b: moon, sails18b: sails, door, white, dark: flat('#08080c'), title };

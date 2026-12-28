@@ -3,13 +3,11 @@
 //   ★ 前からの 人から この 幕の より道が 始まる 時は、sceneOf が 'c18b_side' を 返す（画面の 版が 古い 人には 知らせて、前からの 用事だけ）
 import { gift16 } from './story-c16b.js';
 import { C18A_GIFT } from '../maps/c18a-names.js';
-import { C18A_MAP } from '../maps/c18a-flags.js';
-import { DP } from '../maps/c18a-spots.js';
 import { C18B_GIFT as G, C18B_ITEM as I } from '../maps/c18b-names.js';
 import { KP18 as P, RP } from '../maps/c18b-spots.js';
 import { screenOld, tellScreenOld } from '../screen-maps.js';
 import { C18B_SHOP } from './items-c18b.js';
-import { S, N, SP, NO, CZ, OR, KP, SV, DK, GM, RB, KA, A, B, K, W, HN, KG, SE, ME, I0, IS, KO, HH, TG, FAR, mark, hush, sfx, next, list, voice, fadeOut, fadeIn, obj } from './story-c18b-kit.js';
+import { S, N, SP, NO, CZ, OR, KP, SV, DK, GM, RB, KA, B, K, W, HN, KG, SE, ME, I0, IS, KO, HH, TG, FAR, mark, hush, sfx, next, list, voice, fadeOut, fadeIn } from './story-c18b-kit.js';
 
 const CK = 'もと船のコックのシオじい', PO = '手紙を預かるゆうびん屋さん', UK = 'ウキ', CP = 'ツリバリ船長', RU = '絵かきのルイ', MI = 'バッターのミナミ', BA = 'ホシミばあちゃん', MA = '船長マリナ', PI = 'ピピ', LU = '包みを二つ持った人', KS = 'かさを持った人';
 const rustle = sfx('c15b_rustle'), tap = sfx('c15c_tap');
@@ -187,10 +185,10 @@ const wrap = (prev, id) => (x) => {
 // ただいま号（丘）: 「おかえりなさい」の 所だけ 入れかえて、前からの 用事（甲板へ 上がる・行き先）は そのまま
 const ship = (x) => stage(x, [[B.act2, () => S(SV, '呼んでほしい方のお名前が、\nありましたら、うかがいます。')], [B.eater, () => next(x, 'svb', [S(SV, 'ゆうべ、上の方から、声が、\nたくさん通って行きました。'), S(SV, 'お名前が分からず、\nおかえりなさい、とだけ。')])], [B.call, () => S(SV, '港の皆さんの声も、お預かりして、\n夜に、お届けしています。')]]);
 const shipWrap = (prev) => (x) => { const l = list(prev, x), say = ship(x); return !say || l.some((s) => s[0] === 'flag') ? l : [...say, ...l.filter((s) => !(s[0] === 'say' && s[1] === SV))]; };
-const KEEP = ['split', 'storyIf', 'sameMap', 'needOwner', 'was17', 'late', 'sees', 'held'];
+export const questNow18b = (id) => (x) => !!QUEST[id]?.(x) && !OLDSCREEN(x); // より道の 場面が 今 始まるか（data/c18b-sees.js）
 export function applySide18b(SCRIPTS) {
   OLD = SCRIPTS.c18a_x_haruka;
-  const over = (id, g, scene) => { const prev = SCRIPTS[id]; if (!prev) return; const f = g(prev); for (const k of KEEP) if (prev[k]) f[k] = prev[k]; if (scene || prev.sceneOf) f.sceneOf = (x) => (scene?.(x) && !OLDSCREEN(x) ? 'c18b_side' : prev.sceneOf?.(x) || null); SCRIPTS[id] = f; };
+  const over = (id, g, scene) => { const prev = SCRIPTS[id]; if (!prev) return; const f = Object.assign(g(prev), prev); if (scene || prev.sceneOf) f.sceneOf = (x) => (scene?.(x) && !OLDSCREEN(x) ? 'c18b_side' : prev.sceneOf?.(x) || null); SCRIPTS[id] = f; };
   for (const id of new Set([...Object.keys(QUEST), ...Object.keys(TALK18B)])) over(id, (p) => wrap(p, id), QUEST[id] && ((x) => !!QUEST[id](x)));
   over('c17d_ship', shipWrap);
 }

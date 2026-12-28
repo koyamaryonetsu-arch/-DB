@@ -8,6 +8,7 @@ import { C18B_OBJ as O } from './c18b-objective.js';
 import { MONSTERS } from './monsters.js';
 import { FIXED_ENCOUNTERS } from './encounters.js';
 import { S, N, SP, NO, B, K, W, HN, KG, SE, FAR, mark, hush, sfx, act, mv, gone, obj, toTime, NIGHT, NOW, pic, voice, names18, sp, no, hk, ku, se, hm, me, c, fadeOut, fadeIn, cut, ask, free, stage7 } from './story-c18b-kit.js';
+import { BOOK_STOPS } from './c18b-book.js';
 import { slopeScene18b } from './story-c18b-play.js';
 
 // ───── 7-1 根元・7-2 月 ─────
@@ -44,12 +45,14 @@ const topEvent = (x) => { const f = x.flag; return !f(B.kite) || f(B.eater) ? []
 const [AX, AY] = c(H.talk), [KX, KY] = c(H.kuga), [VX, VY] = c(H.haruka), [FX, FY] = c(H.forty), HID = ['c18b_kuga_s', 'c18b_haruka_s'];
 const room = (more, p = [AX, AY + 0.8]) => [fadeOut, ['guestHide', false], ['teleport', W.shelf, ...p, 'up'], ...HID.map((k) => ['hideNpc', k]), NIGHT, ...more, fadeIn];
 const LETTER = ['「着いた。」', '「着いた。船は、だめになった。」', '「着いた。\nみんなに、伝えてください。」', '「子が生まれた。会わせたい。」', '「返事が来ない。でも、また書く。」', '「まだ、待っている。」'];
-const book = (at, ms) => pic('book18b', { at, ...(ms ? { ms } : {}) }); // 帳面（字は 小さくて 読めない。行の 頭の 丸だけ）。at 0 … 丸の 多い ページ → 1 … 丸の ない 行を 1つずつ
+// 帳面の 大写し（render/c18b-book-art.js。字は 小さくて 読めない）。丸の ない 17行は data/c18b-book.js の BOOK_STOPS（はじめの 見ひらきに 5つ・つぎに 12）
+const page = (turn, o = {}) => pic('cut_b_book', { turn, k: 1, ...o });
+const stops = (n) => BOOK_STOPS.filter((q) => q.spread === n).flatMap((q, i) => [page(n, { k: 2.6, at: q.at, ms: i ? 700 : 1500 }), hush(i ? 1000 : 1700)]); // 1行に 1拍
 const shelfScene = () => [
   ['bgm', null], ...room([ku('_yunomi', KX, KY, 'down'), act('yu', 'c18x_yuge', KX + 1, KY - 0.4, 'down', { shadow: false }), hk('', AX + 1.8, AY + 1.6, 'up'), sp(AX - 1.8, AY + 1.8, 'up'), no(AX - 0.6, AY + 2.4, 'up'), ['look', KX + 1, KY - 1]]), hush(2200), ['bgm', C18B_TRACKS.shelf], ...S(KG, 'おそかったな。'), ...S(NO, '……どうやって来た。'), ...S(KG, '裏に、はしごがある。'), hush(2000), ...S(NO, '先に言え。'), ...S(KG, '年寄り用だ。'), hush(1100),
   // 9-2 着いた（だれも 読み上げない）
   ...LETTER.flatMap((t, i) => [['look', 18.5 - i * 2.8, 4.4], hush(700), voice(t, { note: true }), hush(2300)]), hush(2400), ['look', KX + 1.4, KY], ['face', 'hk', 'up'], ...S(HN, 'これ、', '……だれが、着いたの。'), ...S(KG, '出て行ったやつらだ。', '四十年前。まだ、出る風が、\nあったころに。'), ku('_chomen', KX, KY, 'down'), sfx('c15b_rustle'), hush(900), ...S(KG, '六十一人。出て行った順だ。', '『着いたら、かならず知らせる』。\nみんな、そう言って行った。', 'びんが来たやつに、丸を付けた。'),
-  book(0), hush(2600), ...S(SP, '四十四……。'), sfx('c15b_rustle'), book(0.42, 5200), hush(5400), ['bgm', null], book(1, 13600), hush(14000), sfx('c15b_rustle'), pic(), hush(900),
+  page(0), hush(2600), ...S(SP, '四十四……。'), hush(500), ['bgm', null], ...stops(0), page(0, { ms: 900 }), hush(900), page(1, { ms: 1600 }), hush(1700), ...stops(1), hush(900), sfx('c15b_rustle'), pic(), hush(900),
   // 9-3 十七の 家
   mv('hk', VX, VY, 1.4), ['face', 'hk', 'up'], ...S(HN, 'なんで、言わなかったの。'), ku('_sit', KX, KY, 'down'), sfx('c15c_tap'), hush(1100), ...S(KG, 'びんの話を、すればな。', '十七の家が、今夜から、\n数え始める。'), hush(3000), ...S(HN, '四十四の家は、', '四十年、数え終わってない。'), hush(4000), ku('_sit_tojiru', KX, KY, 'down'), hush(700), ku('_sit', KX, KY, 'down'), ...S(KG, '……ああ。', 'それも、知ってる。'), hush(700),
   mv('hk', H.shelves[1].x + 1, H.shelves[1].y + 1.9, 1.4), ['face', 'hk', 'up'], ['look', H.shelves[1].x + 0.5, H.shelves[1].y + 3], hush(3000), ...S(HN, 'この字の人。', '町に、夜でも、窓を少しだけ\n開けてる家があるんだよ。', '寒いのに。…ずっと、\n変な家だと思ってた。'), ...gone('yu'), ['look', KX + 1.4, KY], hush(2400), ['face', 'ku', 'right'], ...S(KG, 'おまえなら、話すか。'), free(['話す', '話さない', '分からない'], [[], [], []], 2), hush(2000), ...S(KG, '……そうか。'), hush(1500),

@@ -11,9 +11,10 @@ import { TP } from '../maps/c18a-spots.js';
 import { C18B_ACT_TITLE, C18B_BATTLE } from '../maps/c18b-flags.js';
 import { RP, KP18 as P } from '../maps/c18b-spots.js';
 import { C18B_OBJ as O } from './c18b-objective.js';
-import { S, N, SP, NO, KA, A, B, K, W, HN, KG, ME, I0, IS, mark, hush, sfx, act, mv, gone, obj, shout, DAY, NOW, sp, no, hk, ku, is, me, c, fadeOut, fadeIn, ask, free } from './story-c18b-kit.js';
+import { S, N, SP, NO, KA, A, B, K, W, HN, KG, ME, I0, IS, mark, hush, sfx, act, mv, gone, obj, DAY, NOW, sp, no, hk, ku, is, me, c, fadeOut, fadeIn, ask, free } from './story-c18b-kit.js';
 import { callScripts18b, CALL18B_STORY, CALL18B_TARGETS, CALL18B_TALK } from './story-c18b-call.js';
 import { binScripts18b, BIN18B_STORY, BIN18B_TARGETS, BIN18B_TALK } from './story-c18b-bin.js';
+import { playScripts18b, PLAY18B_STORY } from './story-c18b-play.js';
 import { sideScripts18b, SIDE18B_STORY, applySide18b, harukaOld } from './story-c18b-side.js';
 
 export const C18B_TITLE = { chapter: `第1章　${C18_CHAPTER_TITLE}`, act: `第2幕　${C18B_ACT_TITLE}` };
@@ -63,15 +64,15 @@ const cutterScene = () => [
 const scissorsScene = () => [
   ['bgm', null], ...deck([...gone('tk'), act('hs', 'c18x_hasami', UX, UY + 0.8, 'down', { lift: 1.2 }), ['look', TX, UY + 1.6]]), fadeIn, hush(700), mv('hs', UX, UY + 0.8, 5, { lift: 0, keepDir: true }), sfx('c18a_anchor'), hush(2200), hk('', TX + 2.4, TY + 0.2, 'left'), mv('hk', UX + 1.2, UY + 1.4, 1.8), hk('', UX + 1.2, UY + 1.4, 'left'), ...S(HN, '帆守りの、はさみだ。'), hk('_crouch', UX + 1.2, UY + 1.4, 'left'), sfx('c15b_rustle'), hush(1900), ...S(HN, '置いて行ったんだ。…使い道、\nなくなったから。'),
   hush(500), sfx('c15c_tap'), hush(1100), sfx('c18a_cloth'), hush(700), sfx('c15b_rustle'), hush(700), sfx('c15b_rustle'), hush(900), ...S(NO, '何してる。'), ...S(HN, '使ったら、閉じて、結ぶ。'), hk('', UX + 1.2, UY + 1.4, 'down'), ...S(HN, '……そういうのが、うるさい\nじいさんが、一人いるの。'), hush(700),
-  shout('綱を、ゆるめる'), ['look', TX, UY - 3], sfx('c18a_reel'), hush(1300), sfx('c18a_creak'), ['shake'], hush(1500), sfx('c18a_reel'), hush(1500), sfx('c18a_anchor'), hush(1600), ...N('船が、平らに下りて、止まった。\n小さな家の、窓の明かりが近い。'), ...mark(B.rope), ...gone('hs', 'hk', 'sp', 'no'), ['hideNpc', 'c18b_haruka_r3', false], ['look'], ['bgm', 'resume'], obj(),
+  ['together', { kind: 'shout', label: '綱を、ゆるめる', auto: 8000 }], ['look', TX, UY - 3], sfx('c18a_reel'), hush(1300), sfx('c18a_creak'), ['shake'], hush(1500), sfx('c18a_reel'), hush(1500), sfx('c18a_anchor'), hush(1600), ...N('船が、平らに下りて、止まった。\n小さな家の、窓の明かりが近い。'), ...mark(B.rope), ...gone('hs', 'hk', 'sp', 'no'), ['hideNpc', 'c18b_haruka_r3', false], ['look'], ['bgm', 'resume'], obj(),
 ];
 
 // ───── 2 札の 家 ─────
-const [FX, FY] = c(R3.front), [EX, EY] = c(P.hall), [DX, DY] = c(P.side), [QX, QY] = c(P.kuga), [LX, LY] = c(P.beds), KU = ['c18b_kuga_n', 'c18b_isaki_n', 'c18b_mebaru_n', 'c18b_bag', 'c18b_peddler'];
+const [FX, FY] = c(R3.front), [EX, EY] = c(P.hall), [DX, DY] = c(P.side), [QX, QY] = c(P.kuga), [LX, LY] = c(P.beds), KU = ['c18b_kuga_n', 'c18b_isaki_n', 'c18b_mebaru_n', 'c18b_peddler'];
 const inside = (p, dir, more) => [fadeOut, ['guestHide', false], ['teleport', W.kuga, ...p, dir], ...KU.map((k) => ['hideNpc', k]), ...more, fadeIn];
 const tagScene = (x) => [
-  ['bgm', null], fadeOut, ['guestHide', false], ['teleport', W.r3, FX, FY + 0.6, 'up'], ['hideNpc', 'c18b_haruka_r3'], hk('', FX + 1.6, FY, 'up'), sp(FX - 1.6, FY + 0.8, 'up'), no(FX - 0.4, FY + 1.8, 'up'), ['look', FX, FY - 1.6], fadeIn, hush(1200), ...N('「家。屋根あり。すきま風なし。\n持ち主、探し中」'), ...S(NO, '……家にも、札か。'), ...S(HN, 'この家も、流れて来たんだって。'), mv('hk', FX, FY - 0.8, 2), sfx('door'), ['hideNpc', 'c18b_haruka_r3', false],
-  ...inside([EX, EY + 0.6], 'up', [act('fk', 'c18x_fukuro', ...c(P.bag), 'down'), ku('', QX, QY, 'right'), hk('', EX - 1.8, EY, 'up'), sp(EX + 1.2, EY + 0.8, 'up'), no(EX - 0.8, EY + 1.6, 'up'), ['bgm', 'resume'], ['look', EX - 3, EY - 6]]), hush(3000), ['look', EX, EY], ...S(KG, '開けたら、閉めろ。'), sfx('door'), hush(700),
+  ['bgm', null], fadeOut, ['guestHide', false], ['teleport', W.r3, FX, FY + 0.6, 'up'], ['hideNpc', 'c18b_haruka_r3b'], hk('', FX + 1.6, FY, 'up'), sp(FX - 1.6, FY + 0.8, 'up'), no(FX - 0.4, FY + 1.8, 'up'), ['look', FX, FY - 1.6], fadeIn, hush(1200), ...N('「家。屋根あり。すきま風なし。\n持ち主、探し中」'), ...S(NO, '……家にも、札か。'), ...S(HN, 'この家も、流れて来たんだって。'), mv('hk', FX, FY - 0.8, 2), sfx('door'), ['hideNpc', 'c18b_haruka_r3b', false],
+  ...inside([EX, EY + 0.6], 'up', [ku('', QX, QY, 'right'), hk('', EX - 1.8, EY, 'up'), sp(EX + 1.2, EY + 0.8, 'up'), no(EX - 0.8, EY + 1.6, 'up'), ['bgm', 'resume'], ['look', EX - 3, EY - 6]]), hush(3000), ['look', EX, EY], ...S(KG, '開けたら、閉めろ。'), sfx('door'), hush(700),
   // 2-2
   mv('sp', EX + 1.4, EY + 0.2, 1.6), sfx('c18a_rin'), hush(700), ['look', EX + 5, EY - 1], ku('_te', QX, QY, 'left'), ...S(KG, 'それには、さわるな。'), ...S(SP, 'ごめんなさい。'), ...S(KG, '……ほかのは、さわっていい。'),
   ...inside([DX, DY + 0.8], 'right', [ku('_te', QX, QY, 'left'), hk('', DX, DY - 0.6, 'right'), no(DX - 0.8, DY + 0.2, 'right'), sp(DX - 1, DY + 1.8, 'right'), ['look', DX + 1.4, DY]]), hush(900), ...S(KG, '何針だ。'), ...S(HN, '今日は、落ちてない。'), ...S(KG, '昨日は。'), ...S(HN, '……二針。自分でぬった。'), ...S(KG, '見せろ。'), mv('hk', QX - 1.1, QY, 1.8), hush(1600), sfx('c15b_rustle'), hush(900), mv('hk', DX + 0.4, DY - 1.6, 2.4), hk('', DX + 0.4, DY - 1.6, 'down'),
@@ -85,7 +86,7 @@ const tagScene = (x) => [
   mv('ku', P.door7.x + 1.5, P.door7.y + 1.3, 1.6), ['face', 'ku', 'up'], sfx('key'), hush(900), ...S(KG, '帰りは、そっちが早い。'), ...mark(K.met), ...fatherScene(),
 ];
 // ───── 2-5・3 旗の 子の 父 ─────
-const [BDX, BDY] = [P.bed.x + 0.5, P.bed.y + 0.6];
+const [BDX, BDY] = [P.bed.x + 1, P.bed.y + 0.6];
 const fatherScene = () => [
   ...inside([LX, LY + 0.4], 'up', [ku('_te', BDX - 1.4, BDY + 0.6, 'right'), is('_ne', BDX, BDY), me('_sit', ...c(P.mate), 'left'), hk('', LX - 0.8, LY + 1.6, 'up'), sp(LX + 1.2, LY + 1.2, 'up'), no(LX - 1.2, LY + 0.2, 'right'), ['look', BDX, BDY + 1]]), hush(700), sfx('c15c_tap'), me('_odoroku', ...c(P.mate), 'left'), hush(400), ...S(ME, 'あっ、すみません、寝てません。'), ...S(KG, '寝ろと言ったんだ。'), is('_okiru', BDX, BDY), sfx('c18a_creak'), hush(500), ...S(KG, '起きるな。'), ...S(I0, '……もう、つながった気がする。'), ...S(KG, '気がするのは、痛み止めだ。'),
   ...S(NO, '青い帆の船の、人か。'), me('', ...c(P.mate), 'left'), hush(1000), ...S(ME, '船を、見たんですか。'), ...S(NO, '足跡が、四人分あった。'), ...S(ME, 'あとの二人は、町へ。\n船を直せる人を、連れて来るって。'), hush(1500), ...S(ME, '……六日、前です。'), sfx('c15b_rustle'), hush(1800),
@@ -95,7 +96,7 @@ const fatherScene = () => [
   ku('_te', BDX - 1.4, BDY + 0.6, 'right'), mv('ku', ...c(P.corner), 1.5), ku('_suri', ...c(P.corner), 'up'), ['look', P.corner.x - 1.5, P.corner.y - 0.5], ...[0, 1, 2].flatMap(() => [sfx('c18a_drag'), hush(900)]), ...S(SP, '帰れるよ。'), sfx('c18a_drag'), hush(900), sfx('c18a_drag'), hush(900), ...S(SP, '名前を呼んでもらえれば、\n嵐の中を、通れるの。'), sfx('c18a_drag'), hush(1500), ku('', ...c(P.corner), 'up'), hush(3000), ...S(KG, '……もう一度、言ってみろ。'), ['face', 'no', 'right'], hush(1100), ...S(SP, '外で、待ってる人が呼べば、\n通れるの。'), ...S(NO, '布で、ためした。\nおれたちも、毎晩、呼ばれてる。'), ...S(KG, '外から、か。'), ...S(NO, '外からだ。'),
   ku('_te', ...c(P.corner), 'left'), ['look', P.north.x + 0.5, P.north.y + 2.5], hush(4000), ['look', P.corner.x - 1.5, P.corner.y - 0.5], ku('_suri', ...c(P.corner), 'up'), sfx('c18a_drag'), hush(1900), sfx('c18a_drag'), hush(1500), ...S(KG, '……行くなら、早く行け。\nけが人を、待たせるな。'), ['look', BDX, BDY + 1], ...S(NO, '名前を、聞いておく。\n呼ぶのに、要る。'), is('_okiru', BDX, BDY), ...S(I0, 'イサキ。'), hush(700), ...S(IS, '……女房は、怒ると、\n『さん』を付ける。'), hush(1100),
   // 3-3 待って いる 人
-  ...inside([P.talk.x + 0.5, P.talk.y + 0.5], 'down', [...gone('is', 'me', 'ku', 'fk'), hk('', ...c(P.pillar), 'right'), sp(P.talk.x + 1.8, P.talk.y + 0.3, 'left'), no(P.talk.x + 0.4, P.talk.y + 1.9, 'left'), ['look', P.pillar.x + 1.6, P.pillar.y]]), ['bgm', 'resume'], hush(700), ...S(HN, 'わたしは、ここまで。'), ...S(SP, '一緒に来ないの？'), ...S(HN, '呼ぶ人が、いるんでしょ。外に。', 'わたし、外に知り合い、\n一人もいないもん。'), hush(900), ...S(HN, 'あんたたちは、だめ。\n今、こっちにいるから。'), hush(2000), ...S(HN, 'いいから、行って来な。'),
+  ...inside([P.talk.x + 0.5, P.talk.y + 0.5], 'down', [...gone('is', 'me', 'ku'), hk('', ...c(P.pillar), 'right'), sp(P.talk.x + 1.8, P.talk.y + 0.3, 'left'), no(P.talk.x + 0.4, P.talk.y + 1.9, 'left'), ['look', P.pillar.x + 1.6, P.pillar.y]]), ['bgm', 'resume'], hush(700), ...S(HN, 'わたしは、ここまで。'), ...S(SP, '一緒に来ないの？'), ...S(HN, '呼ぶ人が、いるんでしょ。外に。', 'わたし、外に知り合い、\n一人もいないもん。'), hush(900), ...S(HN, 'あんたたちは、だめ。\n今、こっちにいるから。'), hush(2000), ...S(HN, 'いいから、行って来な。'),
   act('hq', 'c18x_houki', P.pillar.x + 7, P.pillar.y - 1.6, 'down', { lift: 1.4, shadow: false }), mv('hq', P.pillar.x + 0.9, P.pillar.y + 0.5, 9, { lift: 0.5, keepDir: true }), sfx('c15c_tap'), hush(1100), ...S(HN, '……ひまじゃ、なくなった。'), hush(500), ...mark(B.kuga), ...gone('hk', 'hq', 'sp', 'no'), ...KU.map((k) => ['hideNpc', k, false]), ['look'], obj(), ...N('小さな木のドアから、浜へ出られます。\nルーラなら、カモメ港まで、すぐです。'),
 ];
 const houseEvent = (x) => { const f = x.flag; return !f(B.rope) || f(B.kuga) ? [] : f(K.met) ? fatherScene() : tagScene(x); };
@@ -105,10 +106,10 @@ export function c18bScripts(open) {
   return {
     c18b_start_event: Object.assign(on(askGuide), { late: guideScene }), c18b_r1_event: on((x) => (x.flag(B.start) && !x.flag(K.ship) ? hangScene() : [])), c18b_r2_event: on((x) => (x.flag(B.start) && !x.flag(K.wash) ? washScene() : [])),
     c18b_tsuna_event: Object.assign(on((x) => (!x.flag(B.start) || x.flag(B.rope) ? [] : x.flag(K.won1) ? scissorsScene() : cutterScene())), { late: () => [...cutterComes(), ...scissorsScene()] }), c18b_house_event: on(houseEvent), // late … 見ないで 終わった 時に、後で 見る 形（data/owner-sees.js）
-    ...callScripts18b(on), ...binScripts18b(on), ...sideScripts18b(on),
+    ...callScripts18b(on), ...binScripts18b(on), ...sideScripts18b(on), ...playScripts18b(open),
   };
 }
-export const CH18B_STORY_SCRIPTS = ['c18b_start_event', 'c18b_r1_event', 'c18b_r2_event', 'c18b_tsuna_event', 'c18b_house_event', ...CALL18B_STORY, ...BIN18B_STORY, ...SIDE18B_STORY];
+export const CH18B_STORY_SCRIPTS = ['c18b_start_event', 'c18b_r1_event', 'c18b_r2_event', 'c18b_tsuna_event', 'c18b_house_event', ...CALL18B_STORY, ...BIN18B_STORY, ...SIDE18B_STORY, ...PLAY18B_STORY];
 
 // ───── 目標の 行き先・道連れの 一言 ─────
 const at = (map, p) => ({ map, x: p.x, y: p.y });

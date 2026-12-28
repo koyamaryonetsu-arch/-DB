@@ -7,7 +7,7 @@ import { KP18 as P, PIER18 as Q } from '../maps/c18b-spots.js';
 import { C18B_OBJ as O } from './c18b-objective.js';
 import { S, SP, NO, SV, GM, B, K, W, HN, KG, ME, IS, KO, HH, mark, hush, sfx, act, mv, gone, call, obj, toTime, NIGHT, DAY, NOW, pic, sp, no, hk, ku, is, me, ko, ha, or, bd, c, fadeOut, fadeIn, cut } from './story-c18b-kit.js';
 
-const L = HILL17D.stand, X = L.x + 0.5, Y = L.y + 1.5, NP = ['c18b_hata_n', 'c18b_haha_n', 'c18b_isaki_p', 'harbor_master'];
+const L = HILL17D.stand, X = L.x + 0.5, Y = L.y + 1.5, NP = ['c18b_hata_n', 'c18b_hata_2', 'c18b_haha_n', 'c18b_isaki_p', 'harbor_master'];
 // 時こく: 物語の 持ち主が 自分で はじめた 時は、本当の 時計を 進める（空が 少しずつ 変わる）。手伝いの 人が はじめた 時は、近い 明るさで
 const light = (t, or) => [toTime(t), call((run) => [run.owner === run.init ? NOW : or])];
 const pier = (p, dir, more) => [fadeOut, ['guestHide', false], ['teleport', 'sea', ...p, dir], ...NP.map((k) => ['hideNpc', k]), ...more];
@@ -67,18 +67,18 @@ const kiteScene = () => [
 const kiteEvent = (x) => (x.flag(B.call) && !x.flag(K.flown) ? kiteScene() : []);
 
 // ───── 6 札を 付けない 物（札の 家）─────
-const [BDX, BDY] = [P.bed.x + 0.5, P.bed.y + 0.6], [HX, HY] = c(P.talk), [WX, WY] = [P.window.x + 0.5, P.window.y + 2], [SX, SY] = c(P.stand), INN = ['c18b_kuga_n', 'c18b_mebaru_n', 'c18b_haruka_k', 'c18b_peddler', 'c18b_cane'];
+const [BDX, BDY] = [P.bed.x + 1, P.bed.y + 0.6], [HX, HY] = c(P.talk), [WX, WY] = [P.window.x + 0.5, P.window.y + 2], [SX, SY] = c(P.stand), INN = ['c18b_kuga_n', 'c18b_mebaru_n', 'c18b_haruka_k', 'c18b_peddler'];
 const inside = (p, dir, more) => [fadeOut, ['guestHide', false], ['teleport', W.kuga, ...p, dir], ...INN.map((k) => ['hideNpc', k]), ...more, fadeIn];
 const windowScene = () => [
   ['bgm', null], ...inside([HX, HY + 1.6], 'up', [hk('', P.pillar.x + 0.5, P.pillar.y - 1.2, 'up'), act('hq', 'c18x_houki', P.pillar.x + 1.1, P.pillar.y - 1.1, 'down', { shadow: false }), sp(HX + 1.2, HY + 1.4, 'left'), no(HX - 0.4, HY + 2.6, 'up'), ['look', HX - 0.6, HY + 0.4]]), hush(1300), hk('', P.pillar.x + 0.5, P.pillar.y - 1.2, 'right'), ...S(HN, 'おかえ……。'), hush(900), sfx('c15b_rustle'), hush(900), ...S(HN, '……早かったじゃん。'),
-  ...inside([P.beds.x + 0.5, P.beds.y + 1], 'up', [...gone('hq'), me('', P.mate.x - 1, P.mate.y + 0.2, 'left'), act('mf', 'c18x_mofu', BDX, BDY + 0.1, 'down', { shadow: false }), act('tu', 'c18x_tsue', ...c(P.cane), 'down', { shadow: false }), hk('', P.beds.x - 0.4, P.beds.y + 1.8, 'right'), sp(P.beds.x + 1.6, P.beds.y + 1.8, 'up'), no(P.beds.x - 0.6, P.beds.y + 0.4, 'right'), ['look', BDX, BDY + 1.2]]), hush(700), ...S(ME, 'あの、夜中に、急にです。', '『呼ばれた』って、起き上がって。\nそのまま、戸を開けて。', 'つえも、持たないで。'), ['look', BDX, BDY + 0.6], hush(2000), ['look', BDX, BDY + 1.6], ...S(KG, '骨は、まだ、つながってねえ。'),
+  ...inside([P.beds.x + 0.5, P.beds.y + 1], 'up', [...gone('hq'), me('', P.mate.x - 1, P.mate.y + 0.2, 'left'), hk('', P.beds.x - 0.4, P.beds.y + 1.8, 'right'), sp(P.beds.x + 1.6, P.beds.y + 1.8, 'up'), no(P.beds.x - 0.6, P.beds.y + 0.4, 'right'), ['look', BDX, BDY + 1.2]]), hush(700), ...S(ME, 'あの、夜中に、急にです。', '『呼ばれた』って、起き上がって。\nそのまま、戸を開けて。', 'つえも、持たないで。'), ['look', BDX, BDY + 0.6], hush(2000), ['look', BDX, BDY + 1.6], ...S(KG, '骨は、まだ、つながってねえ。'),
   hush(900), sfx('c15c_tap'), ['look', WX - 1, WY], hush(1500), sfx('c15c_tap'), hush(900), me('', P.mate.x - 1, P.mate.y + 0.2, 'up'), mv('me', WX, WY + 0.6, 1.8), sfx('door'), hush(500), act('tk', 'c18x_aodako', WX, WY - 1.4, 'down', { lift: 1.4, shadow: false }), sfx('c18a_cloth'), mv('tk', WX - 1.6, WY + 1.4, 2.2, { lift: 0, keepDir: true }), hush(1500), me('', WX, WY + 0.6, 'down'), ...S(ME, '……。', 'へたな字だ。', 'あの家の、字だ。'), mv('me', WX - 1.5, WY + 0.9, 1.4), me('_yuka', WX - 1.5, WY + 0.9, 'up'), sfx('c18a_creak'), hush(1500),
   ku('_te', WX - 5.4, WY + 3, 'right'), mv('ku', WX - 3, WY + 1.8, 1.2), ku('_te', WX - 3, WY + 1.8, 'right'), hush(3000), ku('_nameru', WX - 3, WY + 1.8, 'right'), hush(1100), ku('_tome', WX - 3, WY + 1.8, 'right'), hush(4000), ku('_shimau', WX - 3, WY + 1.8, 'right'), sfx('c15b_rustle'), hush(1700), ...S(KG, '落とし物じゃ、ねえな。'), hush(700), ...mark(K.window), ...doorScene(),
 ];
 // 6-2 裏の 戸
 const NX = P.north.x + 0.5, NY = P.north.y + 1.5;
 const doorScene = () => [
-  ['bgm', null], ...inside([SX + 0.2, SY + 1.6], 'up', [...gone('me', 'tk', 'mf', 'tu', 'hq'), act('tn', 'c18x_tana', NX, NY - 0.2, 'down'), ku('_te', SX - 0.4, SY + 0.2, 'up'), hk('', SX + 1.8, SY + 0.6, 'up'), no(SX - 1.8, SY + 1.4, 'up'), sp(SX + 1.2, SY + 2.4, 'up'), ['look', NX, NY + 1.5]]), hush(1200), sfx('c18a_rin'), hush(1500), sfx('c18a_rin'), hush(2000), ku('_te', SX - 0.4, SY + 0.2, 'right'), ...S(KG, 'ハルカ。そのたな、持て。'), ...S(HN, 'どれ。'), ...S(KG, 'なべのふただ。'),
+  ['bgm', null], ...inside([SX + 0.2, SY + 1.6], 'up', [...gone('me', 'tk', 'hq'), act('tn', 'c18x_tana', NX, NY - 0.2, 'down'), ku('_te', SX - 0.4, SY + 0.2, 'up'), hk('', SX + 1.8, SY + 0.6, 'up'), no(SX - 1.8, SY + 1.4, 'up'), sp(SX + 1.2, SY + 2.4, 'up'), ['look', NX, NY + 1.5]]), hush(1200), sfx('c18a_rin'), hush(1500), sfx('c18a_rin'), hush(2000), ku('_te', SX - 0.4, SY + 0.2, 'right'), ...S(KG, 'ハルカ。そのたな、持て。'), ...S(HN, 'どれ。'), ...S(KG, 'なべのふただ。'),
   mv('ku', NX - 1.5, NY, 1.6), mv('hk', NX + 1.5, NY, 2), ['face', 'ku', 'right'], ['face', 'hk', 'left'], sfx('c18a_drag'), ['move', 'ku', [[NX - 4.1, NY]], { speed: 0.9, nowait: true, keepDir: true }], ['move', 'hk', [[NX - 1.1, NY]], { speed: 0.9, nowait: true, keepDir: true }], mv('tn', NX - 2.6, NY - 0.2, 0.9, { keepDir: true }), sfx('c18a_drag'), hush(1500), hk('', NX + 1.1, NY + 0.4, 'left'), ...S(HN, '……物置だって、言ってたじゃん。'), ku('_te', NX - 0.9, NY, 'up'), ...S(KG, '物は、置いてある。'),
   sfx('key'), hush(1500), ...S(KG, '見せる物がある。'), hush(3000), ...S(KG, '……見せたくは、ねえ。'), hush(700), sfx('key'), hush(500), sfx('door'), hush(1100), sfx('c18a_rin'), hush(900), sfx('c18a_rin'), hush(2000), ...mark(B.kite), fadeOut, ...gone('tn', 'ku', 'hk', 'no', 'sp'), ...INN.map((k) => ['hideNpc', k, false]), ['look'], ['bgm', 'resume'], fadeIn, obj(),
 ];
