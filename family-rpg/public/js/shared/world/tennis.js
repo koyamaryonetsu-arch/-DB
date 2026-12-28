@@ -1,4 +1,4 @@
-// 家族ダンジョンの 4つ目「テニス」の サーバー（表 data/tennis.js・計算 tennis-ball.js・画面 client/tennis.js）
+// 家族ダンジョンの 4つ目「テニス」の サーバー（試合の 中は tennis-play.js・hit・cpu・boss・util。表 data/tennis.js・計算 tennis-ball.js・画面 client/tennis.js）
 //   画面が 決める: 自分の 動き・打った 時こくと 場所（通信の おくれで 理不尽に ならない）。サーバーは、ありえる 打ち返しだけ 受ける（onHit）。同じ 球は 先に とどいた 人だけ
 //   サーバーが 決める: 進み（えらぶ → したく → 説明 → 試合 → 結果）・落ちたか・点・ボス・コンピューター・記録
 //   切れた 人・やめた 人の 分は、コンピューターの 動きが 続ける（だれも 待たせない）。えらぶ 人（host）が 切れたら、つぎの 人に かわる
@@ -7,31 +7,27 @@
 //   画面 → サーバー { t: 'tn', k?: 'ping', c, n: サーバーの 時こく（見つもり）, no: 何回目の 試合, p: [x, y, vx, vy], e: [...] }
 //     e: ['h', 球, 時こく, 'hit'|'high'|'skill', 横, 前, x, y] 打った ／ ['c', 番] 声援 ／ ['o', { mode, star }] ／ ['t', 番] 組を うつす ／ ['T'] くじ ／ ['go'] ／ ['back'] ／ ['k', 職業と 装備] ／ ['ok'] ／ ['L'] 絵の じゅんびが できた ／ ['M'] もう一度 ／ ['E'] 広間へ ／ ['in'] はじめから 送って ／ ['q'] 自分だけ やめる
 //   サーバー → 画面 { k: 'in', … 全部 } ／ { k: 's', n, no, p: 人の 列, e: 出来事 }（0.1秒ごと。球が 動いた 時は すぐ）／ { k: 'pong' }
-import { COURTS, TENNIS_MAPS, GOAL, LIMIT_MS, BOSS_Y, SPEED, FAST, TIMING, REACH, LONG, CPU, GAUGE, DMG, TENNIS_FORMS, BUFF_MS, STOP_MS, HP_N, HEARTS, ballsOf, ENV_MS, ENV_GAP, ENV_WARN, DIZZY_MS, DIZZY_AT, CHEERS } from '../data/tennis.js';
-import { cl, sgn, qualityOf, reachOf, shotOf, moveOf, bound, shapeAt } from '../tennis-ball.js';
-import { jobSign } from '../data/job-signs.js';
+import { COURTS, TENNIS_MAPS, CPU, GAUGE, HP_N, HEARTS, ballsOf, ENV_GAP, CHEERS } from '../data/tennis.js';
+import { bound } from '../tennis-ball.js';
 import { fdOf, openStar } from '../data/family-dungeon.js';
-import { tierFx } from '../data/job-tier.js';
 import { bestOf, markBest, markClear, clearedOf } from '../data/fd-record.js';
 import { FD_GAMES, fdRunOf, fdInside, endFd, leaveFd } from './family-dungeon.js';
 import { equipLook } from './world.js';
 import { worn } from '../worn.js';
 import { wearPick, kitKnows } from './fd-kit.js';
 import { notePick, NO_PICK } from '../fd-kit.js';
+import { DT, GONE, r2, num, rnd, auto, room, fill, onCourt, place } from './tennis-util.js';
+import { onHit } from './tennis-hit.js';
+import { step } from './tennis-play.js';
+import { grow } from './tennis-boss.js';
 
-export const READY_MS = 60000, LOAD_MS = 14000, READ_MS = 4500, LONG_MS = 9000, START_MS = 3200, SNAP = 100, GONE = 1500, LOST = 6000, GRACE = 450;
-const DT = 1 / 30, r2 = (v) => Math.round(v * 100) / 100, D = () => fdOf('tennis');
-const num = (v, a, b) => { const n = Number(v); return Number.isFinite(n) ? cl(n, a, b) : a; };
-const rnd = (world) => world.rng?.next?.() ?? Math.random();
-const pick = (world, l) => { let r = rnd(world) * l.reduce((n, q) => n + q[1], 0); for (const q of l) if ((r -= q[1]) < 0) return q[0]; return l[0][0]; };
-const gauss = (world) => (rnd(world) + rnd(world) + rnd(world) + rnd(world) - 2) * 1.73; // だいたい 正規分布（ばらつき 1）
+export const READY_MS = 60000, LOAD_MS = 14000, READ_MS = 4500, LONG_MS = 9000, START_MS = 3200, SNAP = 100, LOST = 6000;
+const D = () => fdOf('tennis');
 
 // ───── 入る ─────
 const newSt = () => ({ ph: 'menu', opt: { mode: 'vs', star: 1, teams: [[], []] }, host: 0, ps: new Map(), no: 0, seq: 0, out: [], acc: 0, sub: 0, G: null, until: 0, res: null, won: null });
 const humans = (st) => [...st.ps.values()].filter((p) => p.id);
 const here = (st, now) => humans(st).filter((p) => p.s && now - p.last < LOST);
-const tier = (p) => tierFx(p?.id ? p.job : ''); // 職業の 段の 追加の 効き目（コンピューターは 基本の まま）
-const auto = (p, now) => !p.id || !p.s || now - p.last > GONE; // コンピューターが 動かす 人
 function seat(world, run, s) {
   const st = run.st, now = world.now(); let p = [...st.ps.values()].find((q) => q.id === s.charId);
   if (!p) { const no = new Set(humans(st).map((q) => q.i)); let i = 0; while (no.has(i)) i++; p = { i, id: s.charId, ok: false, loaded: false, x: 0, y: -8, vx: 0, vy: 0, gauge: 0 }; st.ps.set(p.i, p); }
@@ -81,7 +77,6 @@ export function onTennis(world, s, m) {
   if (st.out.length && st.ph === 'race') flush(world, run, now);
 }
 // 居場所: ありえる 速さの 分だけ
-const room = (p, now) => SPEED * FAST * 1.2 * Math.min(1.5, Math.max(0, now - (p.at || now)) / 1000) + 1.2;
 function walk(st, p, x, y, vx, vy, now) { const d = Math.hypot(x - p.x, y - p.y), k = Math.min(1, room(p, now) / Math.max(0.01, d)); p.x += (x - p.x) * k; p.y += (y - p.y) * k; p.vx = vx; p.vy = vy; p.at = now; bound(p, p.team || 0); }
 function onEv(world, run, p, e, now, same) {
   const st = run.st, host = p.i === st.host, menu = host && st.ph === 'menu';
@@ -104,40 +99,6 @@ function onEv(world, run, p, e, now, same) {
   }
 }
 function pickHost(world, run, now) { const st = run.st, l = here(st, now), h = st.ps.get(st.host); if (l.length && !l.includes(h)) { st.host = l[0].i; all(world, run, true); } }
-const fill = (p, v) => { if (p) p.gauge = Math.min(1, p.gauge + v); };
-// 打ち返した: ありえる 物だけ（受ける 組・時こく・とどく 所・動ける 速さ・技は ゲージが 満タンの 時だけ）
-function onHit(world, st, p, e, now) {
-  const G = st.G, b = G.balls.find((q) => q.id === e[1]), no = () => { if (p.s) world.send(p.s, { t: 'tn', k: 's', n: now, no: st.no, p: [], e: [['n', e[1]]] }); };
-  const t = Number(e[2]), x = Number(e[6]), y = Number(e[7]), kind = ['hit', 'high', 'skill'].includes(e[3]) ? e[3] : 'hit';
-  if (!b || b.fly || b.side !== p.team || !G.on[p.team].includes(p.i) || (b.only && b.for !== p.i) || !(t > now - 1000 && t < now + 150) || !Number.isFinite(x + y) || t - (p.hitAt || 0) < 200) return no();
-  if (Math.hypot(x - p.x, y - p.y) > room(p, now) + 0.8 || (kind === 'skill' && (p.gauge < 0.99 || b.only))) return no();
-  const q = qualityOf(b, t, x, y, { long: p.long > now - 300 ? LONG : 0, combo: p.combo, skill: kind === 'skill' }); if (!q) return no();
-  p.x = x; p.y = y; bound(p, p.team); strike(world, st, p, b, { kind, ax: num(e[4], -1, 1), ay: num(e[5], -1, 1), t, q: guarded(st, p, q) });
-}
-// 伝説・幻の 職業: 対戦で 技を 使った 後、弱い 返しを 1回だけ ふつうの 球に
-function guarded(st, p, q) { if (q !== 'weak' || !p.ward) return q; p.ward = 0; st.out.push(['g', p.i]); return 'good'; }
-// 球を 打った（人も コンピューターも）
-function strike(world, st, p, b, h) {
-  const G = st.G, now = world.now(), sk = h.kind === 'skill', S = jobSign(p.job), id = ++G.ids, T = tier(p);
-  G.balls = G.balls.filter((q) => q !== b); p.hitAt = h.t; p.hits++; if (h.q === 'just') p.justs++; G.rally++; G.top = Math.max(G.top, G.rally);
-  if (sk) p.gauge = T.keep; else { fill(p, GAUGE[h.q] * (G.boss ? 1 : GAUGE.vs)); if (p.combo) p.combo--; }
-  let nb;
-  if (b.chain) { // 大技の 球: 順に 打ちつなぐ
-    const next = b.chain[0], q = st.ps.get(next), base = { id, by: p.i, t0: Math.round(h.t), from: [r2(p.x), r2(p.y), 1], curve: 0, pow: 2, kind: 'big', big: b.big, n: 0 };
-    nb = q ? { ...base, side: 0, t1: Math.round(h.t) + 1600, to: near(world, G, q, 1.6), h: 4.6, for: next, only: 1, chain: b.chain.slice(1) } : { ...base, side: 1, t1: Math.round(h.t) + 1000, to: [0, BOSS_Y], h: 1.2, fly: 1, chain: null };
-  } else nb = shotOf({ i: p.i, team: p.team, x: p.x, y: p.y, t: h.t, kind: h.kind, ax: h.ax, ay: h.ay, q: h.q, form: S.form, up: T.up }, { id, boss: !!G.boss, fast: COURTS[G.star - 1].vs.fast, n: G.boss ? 0 : G.rally, wind: shapeAt(G.env, h.t).wind });
-  if (b.free) nb.free = 1;
-  G.balls.push(nb); st.out.push(['b', nb, b.id, h.q]);
-  if (sk) skill(st, p, S.form, now);
-}
-function skill(st, p, f, now) {
-  const G = st.G, B = G.boss, mates = G.on[p.team].map((i) => st.ps.get(i)), T = tier(p), up = T.up > 1, long = BUFF_MS * T.up, own = f === 'heal' ? 1 : 0, back = B ? Math.min(B.hmax - B.hearts, own + (p.gave ? 0 : T.heart)) : 0;
-  if (back > own) p.gave = 1; // 段の おまけの ハートは 1人 1試合に 1回（毎回だと、伝説 3人で ★5が 97％ 勝てて しまった）
-  if (back > 0) { B.hearts += back; st.out.push(['H', B.hearts, back]); } if (!B && T.ward) p.ward = 1;
-  if (f === 'combo') p.combo = up ? 4 : 3; else if (f === 'guard') { G.wall[p.team] = up ? 2 : 1; st.out.push(['w', p.team, G.wall[p.team]]); } else if (f === 'cheer') for (const q of mates) { q.fast = now + long; if (q !== p) fill(q, 0.2); } else if (f === 'heal') for (const q of mates) q.long = now + long; else if (f === 'stop') { if (B) B.slow = now + long; else for (const i of G.on[1 - p.team]) st.ps.get(i).slow = now + STOP_MS * T.up; }
-}
-const near = (world, G, p, r) => { const half = shapeAt(G.env, world.now() + 1500).half, a = rnd(world) * 6.28, S = sgn(p.team || 0), d = r * Math.sqrt(rnd(world)); return [r2(cl(p.x + Math.cos(a) * d, -half + 0.4, half - 0.4)), r2(cl((p.y + Math.sin(a) * d) * S, -9.8, -3) * S)]; };
-
 // ───── 試合を 始める ─────
 const FRESH = { gauge: 0, hits: 0, justs: 0, combo: 0, fast: 0, long: 0, slow: 0, ward: 0, gave: 0, hitAt: 0, plan: null, vx: 0, vy: 0 };
 function load(world, run, now) {
@@ -151,10 +112,6 @@ function load(world, run, now) {
   const long = !run.prac && hs.some((p) => p.s.char && !clearedOf(p.s.char, D())) && !st.no; // はじめての 人が いる: 説明を 少し 長く
   Object.assign(st, { ph: 'load', no: st.no + 1, until: now + LOAD_MS, from: now + (long ? LONG_MS : READ_MS), out: [], res: null }); all(world, run);
 }
-const onCourt = (G) => { G.on = G.teams.map((l, k) => (G.mode === 'vs' && l.length > 2 ? l.filter((_, j) => j !== G.rest[k] % l.length) : l.slice())); };
-// 立つ 所（はじめと、交代で 入った 時）
-export const spot = (G, team, i) => { const l = G.on[team], k = l.indexOf(i), S = sgn(team); return k < 0 ? [6.1 * S, -9.5 * S] : [(l.length < 2 ? 0 : (k / (l.length - 1) - 0.5) * (l.length > 2 ? 7.6 : 5)) * S, (G.mode === 'boss' && k % 2 ? -6.2 : -8.4) * S]; };
-function place(st, p) { const [x, y] = spot(st.G, p.team, p.i); Object.assign(p, { x, y, vx: 0, vy: 0 }); }
 // とちゅうから 来た 人（説明の 間も、試合の 間も。hello から。席が ある 人は そのまま）: 対戦は コンピューターの 席か、少ない 方の 組（3人目は 1点ごとの 交代に 入る）。ボス戦は 人数を ふやす
 function comeIn(world, st, p) {
   const G = st.G; if (!G || (st.ph !== 'load' && st.ph !== 'race') || G.teams.flat().includes(p.i)) return false; const c = G.teams.flat().map((i) => st.ps.get(i)).find((q) => !q.id || !q.s);
@@ -164,7 +121,6 @@ function comeIn(world, st, p) {
   if (G.teams[k].length === 2 && G.teams[1 - k].length === 1 && !st.ps.has(10)) { const q = { ...CPU[0], i: 10, id: null, loaded: true, x: 0, y: 0, ...FRESH, at: world.now(), team: 1 - k }; st.ps.set(10, q); G.teams[1 - k].push(10); onCourt(G); place(st, q); } // 1対1に 3人目: 相手の 組に コンピューター
   if (G.on[k].length < 2) onCourt(G); place(st, p); return true;
 }
-function grow(G) { const n = cl(G.teams[0].length, 1, 5), b = G.boss, was = G.n; G.n = n; const max = Math.round(COURTS[G.star - 1].b.hp * HP_N[n - 1]), H = HEARTS[G.star - 1], add = Math.max(0, H[n - 1] - H[was - 1]); b.hp = (b.hp / b.max) * max; b.max = max; b.hmax += add; b.hearts = Math.max(1, b.hearts + add); for (let k = ballsOf(G.star, n) - ballsOf(G.star, was); k > 0; k--) b.q.push(0); }
 
 // ───── おわり ─────
 export const VS_LEAST = 30000; // 対戦は、これより 早く 終わると 宝箱なし（点を わざと あげる くり返しを ふせぐ だけ。1本も 返さない 7対0でも 36秒）
@@ -196,87 +152,6 @@ function tickRun(world, run, dt) {
   if (st.ph === 'ride' && on.length && (now > st.until || on.every((p) => p.ok))) { load(world, run, now); return; }
   if (st.ph === 'load' && (now > st.until || (now > st.from && on.length && on.every((p) => p.loaded)))) { const G = st.G; Object.assign(st, { ph: 'race', until: 0, sub: 0, acc: 0 }); G.t0 = now + START_MS; G.serveAt = G.t0; G.envAt = G.t0 + ENV_GAP + 4000; if (G.boss) { G.boss.bigAt = G.t0 + 30000; for (let k = 0; k < ballsOf(G.star, G.n); k++) G.boss.q.push(G.t0 + k * 1300); } all(world, run); return; }
   if (st.ph !== 'race') return;
-  st.sub += Math.min(400, dt); while (st.sub >= 1000 * DT) { st.sub -= 1000 * DT; step(world, run, now - st.sub); if (st.ph !== 'race') return; }
+  st.sub += Math.min(400, dt); while (st.sub >= 1000 * DT) { st.sub -= 1000 * DT; if (step(world, st, now - st.sub)) { end(world, run, now - st.sub); return; } }
   st.acc += dt; if (st.acc < SNAP && !st.out.length) return; st.acc = 0; flush(world, run, now);
-}
-function step(world, run, now) {
-  const st = run.st, G = st.G; if (now < G.t0) return;
-  if (G.over) { if (now > G.over) end(world, run, now); return; }
-  if (COURTS[G.star - 1][G.boss ? 'b' : 'vs'].env.length) envStep(world, st, now);
-  for (const k of [0, 1]) for (const i of G.on[k]) { const p = st.ps.get(i); if (p && auto(p, now)) brain(world, st, p, now); }
-  for (const b of [...G.balls]) { if (!G.balls.includes(b)) continue; if (b.fly) { if (now >= b.t1) land(world, st, b, now); } else if (now > b.t1 + TIMING.late + (G.on[b.side].some((i) => !auto(st.ps.get(i), now)) ? GRACE : 0)) lost(world, st, b, now); if (G.over) return; }
-  if (G.boss) bossStep(world, st, now); else if (G.serveAt && now >= G.serveAt) serve(world, st, now);
-}
-// しかけ（★4・5）: 前ぶれ → 出て いる → 間
-function envStep(world, st, now) {
-  const G = st.G, l = COURTS[G.star - 1][G.boss ? 'b' : 'vs'].env; if (now < G.envAt || (G.boss && (G.boss.big || G.boss.diz > now))) return; const k = l[G.envK++ % l.length], t1 = Math.round(now + ENV_WARN), S = () => (rnd(world) < 0.5 ? -1 : 1); let d = 0;
-  if (k === 'ice') { d = []; for (let j = 0; j < 40 && d.length < 3; j++) { const q = [r2((rnd(world) * 2 - 1) * 3.6), r2(-3.4 - rnd(world) * 6), r2(1.5 + rnd(world) * 0.6)]; if (d.every((o) => Math.hypot(o[0] - q[0], o[1] - q[1]) > 3.2)) d.push(q); } if (!G.boss) d.push(...d.map(([x, y, r]) => [-x, -y, r])); } else if (k === 'wind') d = [S() * (0.9 + rnd(world) * 0.5), G.boss ? S() * 0.4 : 0].map(r2);
-  G.env = { k, t1, t2: t1 + ENV_MS, d }; G.envAt = G.env.t2 + ENV_GAP; st.out.push(['E', G.env]);
-}
-function lost(world, st, b, now) { // 落とした
-  const G = st.G, k = b.side; G.balls = G.balls.filter((q) => q !== b);
-  if (b.free) { st.out.push(['x', b.id, 0]); return; }
-  if (G.wall[k] && !b.chain) { const q = G.wall[k] > 1 ? 'just' : 'good'; G.wall[k] = 0; const nb = shotOf({ i: 'W', team: k, x: b.to[0], y: b.to[1], t: now, kind: 'hit', ax: (rnd(world) * 2 - 1), ay: 0, q }, { id: ++G.ids, boss: !!G.boss, n: G.rally }); G.balls.push(nb); st.out.push(['w', k, 0], ['b', nb, b.id, 'wall']); return; }
-  if (!G.boss) { point(world, st, 1 - k, now, b); return; }
-  const B = G.boss, n = b.chain ? 2 : 1; B.hearts = Math.max(0, B.hearts - n); st.out.push(['x', b.id, 1, b.for ?? -1], ['H', B.hearts, -n]); if (b.chain) { B.big = null; B.bigAt = now + COURTS[G.star - 1].b.big; refill(G, now + 1200); } else B.q.push(now + 900);
-  if (!B.hearts) { G.endT = now; G.over = now + 2600; G.balls = []; st.out.push(['O', 0]); }
-}
-
-// ───── 対戦 ─────
-function serve(world, st, now) { const G = st.G, l = G.on[G.srv], p = st.ps.get(l[(G.score[0] + G.score[1] >> 1) % l.length]), S = sgn(G.srv); G.serveAt = 0; G.rally = 0; const t0 = Math.round(now + 700), b = { id: ++G.ids, by: p.i, side: 1 - G.srv, kind: 'serve', t0, t1: t0 + 1500, from: [r2(p.x), r2(p.y), 1.2], to: [r2((rnd(world) * 2 - 1) * 2.8), 7.8 * S], h: 1.4, curve: 0, pow: 1, n: 0 }; G.balls.push(b); st.out.push(['b', b, 0, 'serve']); }
-function point(world, st, k, now, b) {
-  const G = st.G; G.score[k]++; G.balls = []; G.srv ^= 1; const [a, c] = G.score, late = now - G.t0 > LIMIT_MS, win = Math.max(a, c) >= GOAL || (late && a !== c); // 5分を こえたら: 点の 多い 方。同じなら 次の 1点
-  for (const i of G.on[1 - k]) fill(st.ps.get(i), 0.06);
-  st.out.push(['x', b.id, 1, -1], ['p', k, [a, c], b.by, G.rally, late && a === c ? 1 : 0]);
-  if (win) { G.endT = now; G.over = now + 2800; st.out.push(['O', k]); return; }
-  G.serveAt = now + 1900; if (G.teams.some((l) => l.length > 2)) { for (const j of [0, 1]) if (G.teams[j].length > 2) { G.rest[j]++; } const was = G.on.flat(); onCourt(G); for (const i of G.teams.flat()) if (was.includes(i) !== G.on.flat().includes(i)) place(st, st.ps.get(i)); st.out.push(['r', G.on]); }
-}
-
-// ───── コンピューター（強さは 真ん中 くらい）─────
-const LV = { sd: 105, flub: 0.05, vs: [0.2, 0.18, 0.18, 0.16, 0.15], k: 0.9, react: 300 }; // vs … 対戦で、もっと 落とす 分（★ごと。家族の ふつうの 人が ★1で 6〜7わり、★5で 4わり 勝つ くらい）
-function brain(world, st, p, now) {
-  const G = st.G, team = p.team, S = sgn(team), mates = G.on[team].map((i) => st.ps.get(i)), sh = shapeAt(G.env, now), cost = (q, b) => Math.max(0, Math.hypot(b.to[0] - q.x, b.to[1] - q.y) - REACH) / SPEED - (q !== p && !auto(q, now) ? 0.15 : 0);
-  const mine = (b) => (b.only || (G.boss && b.for !== undefined) ? b.for === p.i || (!b.only && !auto(st.ps.get(b.for) || {}, now) && cost(st.ps.get(b.for), b) > (b.t1 + 200 - now) / 1000 && mates.every((q) => q === p || cost(q, b) >= cost(p, b))) : mates.every((q) => q === p || cost(p, b) < cost(q, b) || (cost(p, b) === cost(q, b) && p.i < q.i)));
-  const b = G.balls.filter((q) => !q.fly && q.side === team && now > q.t0 + LV.react && mine(q)).sort((a, c) => a.t1 - c.t1)[0]; let [gx, gy] = spot(G, team, p.i);
-  if (!G.boss && mates.length > 1 && !b) { const o = mates.find((q) => q !== p); gx = o.x * S > 0 ? -2.5 * S : 2.5 * S; }
-  if (b) { gx = b.to[0]; gy = b.to[1] - 0.2 * S; if (p.plan?.id !== b.id) { const bad = LV.flub + (G.boss ? 0 : LV.vs[G.star - 1]) + (b.pow > 1 ? 0.05 : 0) + (b.pow > 2 ? 0.14 : 0) + (b.t1 - b.t0 < 1000 ? 0.06 : 0) + Math.min(0.08, G.rally * 0.004); p.plan = { id: b.id, at: b.t1 + gauss(world) * LV.sd + 15, no: rnd(world) < bad, ax: cl((rnd(world) * 2 - 1) * 1.3, -1, 1), r: rnd(world), u: rnd(world) }; } }
-  const dx = gx - p.x, dy = gy - p.y, d = Math.hypot(dx, dy), v = Math.min(1, d / 0.5); moveOf(p, d > 0.15 ? { x: (dx / d) * v, y: (dy / d) * v } : { x: 0, y: 0 }, DT, { team, fast: p.fast > now, slow: p.slow > now, k: LV.k, wind: sh.wind, half: sh.half }); p.at = now;
-  const P = p.plan; if (!b || P?.id !== b.id || P.no || now < P.at) return;
-  const q = qualityOf(b, now, p.x, p.y, { long: p.long > now ? LONG : 0, combo: p.combo }); if (!q) { if (now > b.t1 + 300) P.no = true; return; }
-  const far = reachOf(b, p.x, p.y) !== 'ok', sk = p.gauge >= 1 && !b.only && P.u < 0.45, kind = sk ? 'skill' : far || P.r < 0.14 ? 'high' : 'hit';
-  strike(world, st, p, b, { kind, ax: Math.abs(P.ax) < 0.25 ? 0 : P.ax, ay: P.r > 0.92 ? -1 : 0, t: now, q: sk ? 'just' : guarded(st, p, q) });
-}
-
-// ───── ボス ─────
-const refill = (G, t) => { const B = G.boss; B.q = []; for (let k = 0; k < ballsOf(G.star, G.n); k++) B.q.push(t + k * 700); };
-function land(world, st, b, now) { // ボスに 当たった
-  const G = st.G, B = G.boss, was = B.hp / B.max; G.balls = G.balls.filter((q) => q !== b); const p = st.ps.get(b.by), open = Math.abs(b.to[0] - B.x) > 2.4 && !b.big && now > B.diz;
-  const d = b.big ? DMG.big * b.big : (b.form ? TENNIS_FORMS[b.form].dmg * tier(p).pow : [DMG.weak, DMG.good, DMG.just][b.pow] || 1) * (open ? DMG.open : 1) * (now < B.diz ? DMG.dizzy : 1);
-  B.hp = Math.max(0, B.hp - d); if (p) p.dmg = (p.dmg || 0) + d; if (!b.free) B.tx = cl(b.to[0], -3.4, 3.4); st.out.push(['d', r2(B.hp), r2(d), b.id, open ? 1 : 0, b.big ? 1 : 0]);
-  if (B.hp <= 0) { G.endT = now; G.over = now + 3400; G.balls = []; B.wind = null; st.out.push(['O', 1]); return; }
-  if (b.big) { B.big = null; B.bigAt = now + COURTS[G.star - 1].b.big; refill(G, now + 1200); }
-  const line = DIZZY_AT[B.dizN]; if (line && was > line && B.hp / B.max <= line && !B.big) { B.dizN++; B.diz = Math.round(now + DIZZY_MS); B.wind = null; B.q = []; G.balls = []; B.feed = new Map(); st.out.push(['D', B.diz]); return; } // 目を 回した: 全員で 打ちこむ
-  if (!b.free && !b.big) B.q.push(now + COURTS[G.star - 1].b.rest);
-}
-function bossStep(world, st, now) {
-  const G = st.G, B = G.boss, C = COURTS[G.star - 1].b, live = G.on[0].map((i) => st.ps.get(i)), slow = B.slow > now ? 1.5 : 1, mad = [1, 0.93, 0.86][B.dizN];
-  if (B.diz) {
-    if (now > B.diz) { B.diz = 0; G.balls = []; st.out.push(['D', 0]); refill(G, now + 1000); return; }
-    for (const p of live) if (!G.balls.some((b) => b.for === p.i) && now > (B.feed.get(p.i) || 0) && now < B.diz - 1300) { B.feed.set(p.i, now + 300); const t0 = Math.round(now + 120), b = { id: ++G.ids, by: 'B', side: 0, kind: 'high', free: 1, t0, t1: t0 + 1150, from: [r2(p.x * 0.5), 8, 5], to: near(world, G, p, 1), h: 1.6, curve: 0, pow: 0, for: p.i }; G.balls.push(b); st.out.push(['b', b, 0, 'feed']); }
-    return;
-  }
-  B.x += cl((B.wind ? B.wind.x : B.tx * 0.7) - B.x, -DT * 5, DT * 5);
-  if (B.wind) { if (now >= B.wind.t1) { const w = B.wind; B.wind = null; throwBall(world, st, w, now, live, mad); } return; }
-  if (C.big && now > B.bigAt && !B.big) { B.big = 1; B.q = []; } // 大技: ほかの 球が なくなってから
-  if (B.big === 1) { if (G.balls.length) return; B.big = 2; B.wind = { act: 'big', t0: Math.round(now), t1: Math.round(now + 1700), x: 0 }; st.out.push(['W', B.wind]); return; }
-  const k = B.q.findIndex((t) => t <= now); if (k < 0 || B.big) return; B.q.splice(k, 1);
-  const act = pick(world, C.acts), w = C.wind * mad * slow * (act === 'high' ? 1.15 : 1) * (1 - 0.13 * Math.max(0, ballsOf(G.star, G.n) - 2)); B.wind = { act, t0: Math.round(now), t1: Math.round(now + w), x: r2(cl(B.tx * 0.8 + (rnd(world) * 2 - 1) * 1.6, -3.6, 3.6)) }; st.out.push(['W', B.wind]);
-}
-function throwBall(world, st, w, now, live, mad) {
-  const G = st.G, B = G.boss, C = COURTS[G.star - 1].b, slow = B.slow > now ? 1.35 : 1, late = cl((now - G.t0 - 300000) / 600000, 0, 0.3), t0 = Math.round(now), from = [r2(B.x), BOSS_Y - 0.6, 4.2];
-  if (w.act === 'big') { const l = live.slice(); for (let k = l.length - 1; k > 0; k--) { const j = Math.floor(rnd(world) * (k + 1)); [l[k], l[j]] = [l[j], l[k]]; } const p = l[0], b = { id: ++G.ids, by: 'B', side: 0, kind: 'big', t0, t1: t0 + 1900, from, to: near(world, G, p, 1.6), h: 2.6, curve: 0, pow: 2, for: p.i, only: 1, chain: l.slice(1).map((q) => q.i), big: l.length }; G.balls.push(b); st.out.push(['b', b, 0, 'boss']); return; }
-  const load_ = (p) => G.balls.filter((b) => b.for === p.i && !b.fly).length * 1e9 + (B.last.get(p.i) || 0) + rnd(world) * 900, p = live.slice().sort((a, b) => load_(a) - load_(b))[0]; if (!p) return; B.last.set(p.i, now); // 全員に 順に
-  const to = near(world, G, p, C.run); if (w.act === 'drop') to[1] = r2(-3.4 - rnd(world) * 0.8); const side = rnd(world) < 0.5 ? -1 : 1, d = C.dur * mad * slow * (1 - late) + (w.act === 'high' ? 450 : w.act === 'drop' ? 150 : 0);
-  const b = { id: ++G.ids, by: 'B', side: 0, kind: w.act === 'split' ? 'hit' : w.act, t0, t1: Math.round(t0 + d), from, to, h: w.act === 'high' ? 5 : w.act === 'drop' ? 2.4 : 0.6, curve: w.act === 'curve' ? r2(side * (1.8 + rnd(world) * 1.4)) : 0, pow: 1, for: p.i, ...(w.act === 'split' ? { fakes: [side * 2.4, side * -2.4].slice(0, G.star > 4 ? 2 : 1 + (rnd(world) < 0.5 ? 1 : 0)) } : {}) };
-  G.balls.push(b); st.out.push(['b', b, 0, 'boss']);
 }
