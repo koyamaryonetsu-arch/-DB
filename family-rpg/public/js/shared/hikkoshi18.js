@@ -26,9 +26,9 @@ export function solved18(n, end) { // サーバーが たしかめる
   for (let i = 0; i < Q.s.length; i++) if (FIXED18.includes(Q.s[i]) !== FIXED18.includes(end[i]) || (FIXED18.includes(Q.s[i]) && Q.s[i] !== end[i])) return false;
   return Q.ok(end);
 }
-// いちばん 少ない 手（テストと 問い作りだけ）
+// いちばん 少ない 手 d と、その 並び end（テストと 問い作りだけ）
 export function solve18(s0, ok, cap = 400000) {
-  if (ok(s0)) return 0; const seen = new Set([s0]); let front = [s0], d = 0;
-  while (front.length && seen.size < cap) { d++; const next = []; for (const s of front) for (let i = 0; i < s.length; i++) if (s[i] !== '.' && !FIXED18.includes(s[i])) for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { const t = move18(s, i, dx, dy); if (!t || seen.has(t)) continue; if (ok(t)) return d; seen.add(t); next.push(t); } front = next; }
-  return -1;
+  if (ok(s0)) return { d: 0, end: s0 }; const seen = new Set([s0]); let front = [s0], d = 0;
+  while (front.length && seen.size < cap) { d++; const next = []; for (const s of front) for (let i = 0; i < s.length; i++) if (s[i] !== '.' && !FIXED18.includes(s[i])) for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { const t = move18(s, i, dx, dy); if (!t || seen.has(t)) continue; if (ok(t)) return { d, end: t }; seen.add(t); next.push(t); } front = next; }
+  return null;
 }
