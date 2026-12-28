@@ -11,7 +11,7 @@ import { SCALES0, scaleFlag18, loadOf, withLoad, scaleMoved18b } from '../c18b-s
 import { hurtWalkers } from './party-hurt.js';
 import { unstickAll } from './hazards.js';
 import { rollGroup } from './monsters.js';
-import { watching18 } from './c18b-watch.js';
+import { watching18, startYama, quitYama } from './c18b-watch.js';
 
 // ───────────── つり合いの かご ─────────────
 const store = (world) => (world.scales18 ||= new Map());
@@ -20,12 +20,12 @@ export const scalesOf18 = (world, s) => store(world).get(ownerOf(world, s)?.char
 // world.js の hasFlagFn（わからない しるしは undefined）。'@yama18' … 夜の 山番の 間
 export function play18Flag(world, s, f, has) { return f === '@yama18' ? !!watching18(world, s) : scaleFlag18(f, scalesOf18(world, s), has); }
 // 荷を かえる（同じ 荷なら 何も しない）。その 階に いる 家族 みんなへ 知らせる
-export function setScale18(world, s, pair, load) {
+export function setScale18(world, s, pair, load, quiet = false) { // quiet … 場面の 中（知らせの 文を 出さない）
   const owner = ownerOf(world, s), id = owner?.char?.id, was = scalesOf18(world, s); if (!id || !(load >= 0 && load <= 3) || loadOf(was, pair) === load) return false;
   const st = withLoad(was, pair, load), here = [...world.sessions.values()].filter((m) => m.inWorld && !m.flying && m.map === s.map && ownerOf(world, m) === owner), at = here.map((m) => [m, m.x, m.y]);
   store(world).set(id, st); unstickAll(world, owner);
   const text = scaleMoved18b(pair, was, st);
-  for (const [m, x, y] of at) world.send(m, { t: 'toast', text: m.x !== x || m.y !== y ? '板が外れた！\n近い船へ、飛び移った。' : text });
+  if (!quiet) for (const [m, x, y] of at) world.send(m, { t: 'toast', text: m.x !== x || m.y !== y ? '板が外れた！\n近い船へ、飛び移った。' : text });
   return true;
 }
 // 画面へ（snap の sc18）: つり合いの 階の かご・山番の 間の しるし
@@ -84,3 +84,5 @@ export function sleepTick18(world, ms, players, dt) {
   });
   ms.sl18On = true;
 }
+// 台本（data/story-c18b-play.js）から つかう 物（world.play18）
+export const PLAY18 = { scales: scalesOf18, setScale: setScale18, yamaOn: (world, s) => !!watching18(world, s), startYama, quitYama };

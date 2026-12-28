@@ -14,7 +14,7 @@ export const SHIPS_H18B = [
 export const PAIR_FLOOR18B = { 1: 0, 2: 1, 3: 1, 4: 2, 5: 2 };
 export const loadOf = (st, pair) => Number(String(st || SCALES0)[pair - 1]) || 0;
 export const withLoad = (st, pair, load) => { const l = [...String(st || SCALES0)]; l[pair - 1] = String(load); return l.join(''); };
-export function heightAt18b(floor, ship, st) { const [, pair, h, d] = SHIPS_H18B[floor][ship]; return h + (pair ? loadOf(st, pair) * d : 0); }
+export function heightAt18b(floor, ship, st) { const [, pair, h, d] = SHIPS_H18B[floor][ship]; return Math.max(1, h + (pair ? loadOf(st, pair) * d : 0)); } // いちばん 下は 1階（c18b-rows.js の lv と 同じ）
 // 渡る ことの ある 所 [船, 船]。板の マスは maps/c18b-rows.js の PLANKS18B
 export const LINKS18B = [[[0, 1], [0, 2]], [[0, 1], [0, 2], [2, 3]], [[0, 1], [0, 2], [1, 3]]];
 export const linked18b = (floor, [a, b], st) => heightAt18b(floor, a, st) === heightAt18b(floor, b, st);
@@ -32,6 +32,6 @@ export function scaleFlag18(f, st, has) { if (!f.startsWith('@sc')) return undef
 const F = ['', '一', '二', '三', '四', '五', '六'], shipsOf = (pair) => SHIPS_H18B[PAIR_FLOOR18B[pair]].map((s, i) => [s, i]).filter(([s]) => s[1] === pair);
 export const scaleNow18b = (pair, st) => { const fl = PAIR_FLOOR18B[pair]; return shipsOf(pair).map(([s, i]) => `${s[0]}は${F[heightAt18b(fl, i, st)]}階`).join('、'); };
 export function scaleMoved18b(pair, was, st) {
-  const fl = PAIR_FLOOR18B[pair], ships = shipsOf(pair), up = ships.map(([s, i]) => `${s[0]}が、${F[heightAt18b(fl, i, st)]}階へ${heightAt18b(fl, i, st) > heightAt18b(fl, i, was) ? '上がった' : '下がった'}。`);
+  const fl = PAIR_FLOOR18B[pair], ships = shipsOf(pair), up = ships.filter(([, i]) => heightAt18b(fl, i, st) !== heightAt18b(fl, i, was)).map(([s, i]) => `${s[0]}が、${F[heightAt18b(fl, i, st)]}階へ${heightAt18b(fl, i, st) > heightAt18b(fl, i, was) ? '上がった' : '下がった'}。`);
   const on = LINKS18B[fl].filter((l) => linked18b(fl, l, st) && !linked18b(fl, l, was)); return [...up, ...(on.length ? ['同じ高さの船に、板が渡った！'] : [])].join('\n');
 }
