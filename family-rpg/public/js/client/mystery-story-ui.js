@@ -81,7 +81,7 @@ export class StoryView {
   seeMore() { const w = this.w; if (!w) return; const b = w.body, a = b.getBoundingClientRect(), r = w.pan.getBoundingClientRect(); w.more.hidden = b.scrollHeight - b.scrollTop - b.clientHeight < 8; this.placeNews(); w.more.style.bottom = `${Math.round((r.height ? r.bottom : innerHeight) - a.bottom + 2)}px`; }
   size() { const w = this.w; if (!w) return; if (this.wasWide !== wide()) { this.paint(); return; } w.stage.children[0]?.fit?.(); for (const c of w.body.querySelectorAll('canvas')) c.fit?.(); if (this.stW !== w.stage.clientWidth || this.stH !== w.stage.clientHeight) this.layer(); this.seeMore(); }
   // 知らせは 絵の 上の はし（題や 文に かぶせない）
-  placeNews() { const w = this.w, b = w?.newsBox, g = w?.stage; if (!b) return; const on = g.clientHeight > 60, r = g.getBoundingClientRect(), a = w.root.getBoundingClientRect(); b.style.cssText = on ? `top:${Math.max(8, Math.round(r.top - a.top + 6))}px;left:${Math.max(6, Math.round(r.left - a.left + 4))}px;right:${Math.max(6, Math.round(a.right - r.right + 4))}px` : ''; }
+  placeNews() { const w = this.w, b = w?.newsBox, g = w?.stage; if (!b) return; const on = g.clientHeight > 60, r = g.getBoundingClientRect(), a = w.root.getBoundingClientRect(); b.style.cssText = on ? `top:${Math.max(8, Math.round(r.top - a.top + (w.root.classList.contains('room') ? 36 : 6)))}px;left:${Math.max(6, Math.round(r.left - a.left + 4))}px;right:${Math.max(6, Math.round(a.right - r.right + 4))}px` : ''; }
   paintNews() { this.placeNews(); this.w?.newsBox.replaceChildren(...this.news.map((n) => el('div', {}, n.from ? el('b', { text: `${n.from}　` }) : null, n.t))); }
 
   get top() { return this.pg[this.pg.length - 1]; }
