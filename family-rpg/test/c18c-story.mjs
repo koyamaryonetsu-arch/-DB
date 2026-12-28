@@ -4,6 +4,9 @@ import assert from 'node:assert/strict';
 import { person, YES as YES0 } from './c18a-play.mjs';
 import { place, stepOn, talkTo, examine, fixedWorld } from './c9a-play.js';
 import { step, quiet, joinParty, answers } from './qb-helpers.js';
+import { twins, crowd, seats, frame } from './c18b-story.mjs';
+import { spr18c } from '../public/js/shared/maps/c18c-looks.js';
+import * as NM18 from '../public/js/shared/maps/c18c-names.js';
 import { Bot } from './helpers.js';
 import { record, resume } from './c17-cuts.mjs';
 import { MAPS, isBlocked, condOk } from '../public/js/shared/maps/index.js';
@@ -76,15 +79,20 @@ export const cast = (b, where, from = 0) => {
     if (k === 'say' || k === 'wait') for (const [id, name] of Object.entries(NAME)) { if (!hid && !dark && on.has(id)) bad.add(`${name} が 2人`); if (k === 'say' && a === name && hid && !dark && !on.has(id)) bad.add(`${name} が いない: ${st[2]}`); } }
   if (hid) bad.add('ついて 来る 人が 消えた まま'); assert.deepEqual([...bad], [], where);
 };
+// 画面の 点検（c18b-story.mjs の 物を、この 幕の 人で）: 同じ 人が 2人・人の 上に 立つ・家族の 立つ 所・話す 人が 画面の 中
+const PEOPLE = { ...NM18.FOLK18C, ...NM18.SHIP18C, ...NM18.PORT18C, towa: NM18.TOWA18, hatome: NM18.HATOME18, mado: NM18.MADO18, narabi: NM18.NARABI18, hatsuse: NM18.HATSUSE18, namari: NM18.NAMARI18, mohei: NM18.MOHEI18, seto: 'セト', isaki: 'イサキ' }, WHO = { スピカ: 'sp', ノクト: 'no', ハルカ: 'hk', オルカじいさん: 'or', チズ: 'cz' }; for (const [k, v] of Object.entries(PEOPLE)) WHO[v] = k;
+const BASE = Object.keys(PEOPLE).map((k) => spr18c(k, '')).sort((a, b) => b.length - a.length), who18 = (sp) => { const q = String(sp); return /^c18a_haruka/.test(q) ? 'haruka' : BASE.find((k) => q === k || q.startsWith(`${k}_`)); };
+export const AFAR18C = [];
+const looks = (b, f, n, has) => { const bad = []; for (const g of [() => twins(b, f, n, has, who18), () => crowd(b, f, n, has), () => seats(b, f, n), () => frame(b, f, n, { find: (a, on) => on.get(WHO[a]) || null, afar: AFAR18C })]) try { g(); } catch (e) { if (!Array.isArray(e.actual)) throw e; bad.push(...e.actual.filter((q) => !/c18c_ato_/.test(q))); } return bad.map((q) => `${f}: ${q}`); };
 // 戦いに 入る 時、画面 いっぱいの 絵は しまって ある（戦いの 上に かぶさらない）
 export const bare = (b, where, from = 0) => { let pic = null, n = 0; for (const m of b.msgs.slice(from)) { if (m.t === 'script') for (const st of m.steps) if (st[0] === 'pic18') pic = st[1] || null; if (m.t === 'battleStart') { n++; assert.equal(pic, null, `${where}: 絵を 出した まま 戦い`); } } return n; };
 export const whole = async (l, o = {}) => {
-  const c = l[0].s.char, w = l[0].world, t0 = w.now(), fought = []; for (const b of l) answers(b, YES());
+  o.looks = []; const c = l[0].s.char, w = l[0].world, t0 = w.now(), fought = []; for (const b of l) answers(b, YES());
   for (const [f, go] of NEXT) {
-    if (c.flags[f]) continue; const n = l.map((b) => b.msgs.length); await go(l, { fought, ...o }); if (o.lose && !c.flags[f]) return { c, fought, stop: f }; assert.ok(c.flags[f], `${f} まで 行けない（${l[0].s.map}）`); obj(c); assert.ok(!w.runs.size, f);
-    for (const [i, b] of l.entries()) { assert.ok(!b.s.busy, `${f} ${b.name} 動けない`); assert.ok(stands(b), `${f} ${b.name} かべの 中 ${b.s.map} ${at(b)}`); if (!o.loose) { clean(b, `${f} ${b.name}`, n[i]); cast(b, `${f} ${b.name}`, n[i]); } bare(b, `${f} ${b.name}`, n[i]); }
+    if (c.flags[f]) continue; const n = l.map((b) => b.msgs.length), f0 = { ...c.flags }, night = isNightFor(w, l[0].s); await go(l, { fought, ...o }); if (o.lose && !c.flags[f]) return { c, fought, stop: f }; assert.ok(c.flags[f], `${f} まで 行けない（${l[0].s.map}）`); obj(c); assert.ok(!w.runs.size, f);
+    for (const [i, b] of l.entries()) { assert.ok(!b.s.busy, `${f} ${b.name} 動けない`); assert.ok(stands(b), `${f} ${b.name} かべの 中 ${b.s.map} ${at(b)}`); if (!o.loose) { clean(b, `${f} ${b.name}`, n[i]); cast(b, `${f} ${b.name}`, n[i]); (o.looks ||= []).push(...looks(b, f, n[i], [(q) => (q === '@night' ? night : !!f0[q]), (q) => (q === '@night' ? night : !!c.flags[q])])); } bare(b, `${f} ${b.name}`, n[i]); }
   }
-  return { c, fought, sec: Math.round((w.now() - t0) / 1000) };
+  return { c, fought, looks: o.looks, sec: Math.round((w.now() - t0) / 1000) };
 };
 const TEXT = ['出口は、ありません。', '四回目です', '……豆だ。', '……はい。ただいま。', '返した。こがしてない。', 'せーの。', '……三十八年、前だ。', '開けておいて。', 'あの窓、歩いてる。', '来るな！', '押さえていてください。', '一本、お借りします。', '……借り物だ。', '行って来ます。'];
 const PICS = ['cloth18', 'knots18', 'cut_c_isu', 'cut_c_nafuda', 'cut_c_sanbashi', 'cut_c_tegami', 'cut_c_mado0', 'cut_c_mado', 'cut_c_hari', 'cut_c_massugu', 'cut_c_hodoku', 'cut_c_ana', 'cut_c_sora', 'cut_c_osoi', 'cut_c_oka', 'title'];
@@ -105,7 +113,7 @@ async function main(mode) {
   }
   if (mode === 'one') {
     const w = fixedWorld(18501), b = await person(w, 'ソラ', BEFORE), r = await whole([b]); assert.deepEqual(r.fought, FIGHTS); for (const f of C18C_LINE) assert.ok(r.c.flags[f], f);
-    for (const t of TEXT) assert.ok(saw(b, t), t); for (const k of PICS) assert.ok(steps(b).some((q) => q[0] === 'pic18' && q[1] === k), k); assert.equal(r.c.objective, C18C_OBJ.act3); print({ one: r.sec, noFight, inWall: wallSpots(b) });
+    for (const t of TEXT) assert.ok(saw(b, t), t); for (const k of PICS) assert.ok(steps(b).some((q) => q[0] === 'pic18' && q[1] === k), k); assert.equal(r.c.objective, C18C_OBJ.act3); if (process.env.LOOKS) console.log(r.looks.join('\n')); assert.deepEqual(r.looks, []); print({ one: r.sec, noFight, inWall: wallSpots(b) });
   }
   if (mode === 'two') {
     const w = fixedWorld(18502), a = await person(w, 'ソラ', BEFORE), b = await person(w, 'ママ'); await joinParty(w, a, b); const r = await whole([a, b]);

@@ -1,6 +1,6 @@
 // 第6部 第1章 第3幕の 台本の 小さな 道具（物語の 係。story-c18c.js・-guest.js・-home.js・-window.js・-top.js・-side.js・-play.js）※ ネタバレ注意
 //   第1・2幕の 道具（S・N・mark・hush・act・mv・gone・pic・voice・obj …）は そのまま ここから 出る。C が 幕の 線・K が この 幕の 小さな 印・W が 地図
-export { S, N, SP, NO, CZ, OR, KP, SV, DK, GM, RB, A, KA, mark, hush, sfx, act, mv, gone, call, obj, toTime, NIGHT, DAY, NOW, pic, voice, names18, sp, no, hk, next, list, B, K as KB, W as WB, HN, KG, SE, ME, IS, KO, HH, TG, FAR, c, fadeOut, fadeIn, cut, free, ask } from './story-c18b-kit.js';
+export { S, N, SP, NO, CZ, OR, KP, SV, DK, GM, RB, A, KA, mark, hush, sfx, act, mv, gone, call, obj, toTime, NIGHT, DAY, NOW, pic, voice, names18, sp, no, hk, next, list, B, K as KB, W as WB, HN, KG, SE, ME, IS, KO, HH, TG, FAR, c, fadeOut, fadeIn, cut, free, ask, lookAll, folk } from './story-c18b-kit.js';
 import { act, call, hush, voice, fadeOut, fadeIn } from './story-c18b-kit.js';
 import { C18C, C18C_MAP, C18C_TRACKS, C18C_SHOP, C18C_SHOP_TSUGI } from '../maps/c18c-flags.js';
 import { C18C_MARK, SHIP18C, FOLK18C, PORT18C, TOWA18, HATOME18, MADO18, NARABI18, HATSUSE18, NAMARI18, MOHEI18 } from '../maps/c18c-names.js';

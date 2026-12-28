@@ -125,7 +125,7 @@ test('のこり: 家族を busy だけで はぶく 所が ふえて いない�
     'travel.js': /m\.follow && !m\.busy/, // 使う 所は みな 空の 上の 人だけ（空では 窓を 出さない）
     'qv-scenes-fd-rooms.js': /動ける 人/, 'qv-scenes-fd.js': /list = here\(g\)/, // 冒険の 中では 窓を 出さない
     'qv-scenes.js': /k\.parts = g\.people\.filter/, // すぐ 上で askLetGo
-    'c18b-play.js': /m\.sl18|m\.slp/, 'c18b-watch.js': /of herds\(W\)/, // ここの m は 魔物（眠って いる 魔物・山番の 群れ）
+    'c18b-play.js': /m\.sl18|m\.slp/, 'c18b-watch.js': /of herds\(W\)/, 'c18c-watch.js': /bugs\(W\)/, // ここの m は 魔物（眠って いる 魔物・山番の 群れ）
   }, bad = [];
   for (const f of fs.readdirSync(dir)) if (f.endsWith('.js')) for (const [i, l] of fs.readFileSync(new URL(f, dir), 'utf8').split('\n').entries()) {
     if (/^\s*\/\//.test(l)) continue;

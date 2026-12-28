@@ -7,7 +7,7 @@ import { C18C_BATTLE } from '../maps/c18c-flags.js';
 import { TN, SL, TT } from '../maps/c18c-spots.js';
 import { C18C_OBJ as OB } from './c18c-objective.js';
 import { mon18b, fight18b } from './story-c18b.js';
-import { S, N, SP, NO, HN, SE, TW, MD, TG, FK, C, K, W, M, mark, hush, sfx, act, mv, gone, call, obj, toTime, NIGHT, DAY, NOW, pic, sp, no, hk, man, set, tw, c, fadeOut, fadeIn, ask, hideN, needle, shopT, T4, at } from './story-c18c-kit.js';
+import { S, N, SP, NO, HN, SE, TW, MD, TG, FK, C, K, W, M, mark, hush, sfx, act, mv, gone, call, obj, toTime, NIGHT, DAY, NOW, pic, sp, no, hk, man, set, tw, c, fadeOut, fadeIn, ask, hideN, needle, shopT, T4, at, lookAll, folk } from './story-c18c-kit.js';
 
 
 const tap = sfx('c15c_tap'), rustle = sfx('c15b_rustle'), cloth = sfx('c18a_cloth'), gust = sfx('c18a_gust'), nui = sfx('c18c_nui');
@@ -16,7 +16,7 @@ const goo = (ms = 1500) => [gust, ['shake'], hush(ms)]; // ごう
 // ───── 9-1 はしご ─────
 const [LX, LY] = c(TN.setoUp), UPN = ['c18c_seto_up', 'c18c_seto_n'];
 const upScene = () => [
-  ['bgm', null], fadeOut, ['guestHide', true], toTime('night'), NIGHT, ['teleport', W.town, LX + 0.4, LY + 2.2, 'up'], ...hideN(UPN), set('_hi', LX - 0.4, LY + 0.3, 'down'), sp(LX - 1.2, LY + 2.4, 'up'), no(LX + 1.8, LY + 1.9, 'up'), ['look', TN.towa.x + 0.5, TN.towa.y - 1], fadeIn, ...goo(900), sfx('c18a_creak_all'), hush(1100), tap, hush(2000), ['look', LX, LY], hush(700), ...S(NO, 'ハルカは。'), ...S(SE, '……上で、ございます。'), ...S(NO, '通してくれ。'), ...S(SE, '上は、帆守りの場所です。'), ...goo(300), sfx('c18a_creak'), hush(5000),
+  ['bgm', null], fadeOut, ['guestHide', true], toTime('night'), NIGHT, ['teleport', W.town, LX + 0.4, LY + 2.2, 'up'], ...hideN(UPN), set('_hi', LX - 0.4, LY + 0.3, 'down'), sp(LX - 1.6, LY + 2.4, 'up'), no(LX + 2.4, LY + 2, 'up'), ['look', TN.towa.x + 0.5, TN.towa.y - 1], fadeIn, ...goo(900), sfx('c18a_creak_all'), hush(1100), tap, hush(2000), ['look', LX, LY], hush(700), ...S(NO, 'ハルカは。'), ...S(SE, '……上で、ございます。'), ...S(NO, '通してくれ。'), ...S(SE, '上は、帆守りの場所です。'), ...goo(300), sfx('c18a_creak'), hush(5000),
   mv('seto', LX - 1.6, LY + 0.5, 1, { keepDir: true }), hush(500), set('_reihi', LX - 1.6, LY + 0.5, 'right'), hush(3000), ...S(SE, '……お願いいたします。'), ...mark(K.up), hush(900),
   fadeOut, ...gone('seto', 'sp', 'no'), ...hideN(UPN, true), ['look'], NOW, ['bgm', 'resume'], fadeIn, obj(), ['if', (q, run) => run.everyone.includes(run.owner), [['choice', '', ['上る', '準備をしてから'], [climb(), []]]], []],
 ];
@@ -26,7 +26,7 @@ const climb = () => [sfx('c18a_creak'), fadeOut, ['teleport', W.s1, SL[0].arrive
 // ───── 9-2 白い 丘（字は、2人の 1行ずつだけ）・9-3 船の 名前 ─────
 const [HX, HY] = c(SL[0].arrive);
 const hillScene = () => [
-  ['guestHide', true], ['bgm', M.sail], sp(HX - 1.3, HY - 0.2, 'up'), no(HX + 1.3, HY, 'up'), ['look', HX, HY - 3], hush(900), ...[7, 12, 17].flatMap((d) => [['look', HX + (d - 7) * 0.4, HY - d], hush(1100)]), hush(2600), ['look', HX, HY - 2], hush(700), ...S(SP, '……お布団みたい。'), ...S(NO, '穴のあいた、な。'), ['look', HX + 6, HY - 8], sfx('c18a_flap'), hush(500), gust, hush(900), sfx('c18a_call'), hush(1500), ...mark(K.hill), ...gone('sp', 'no'), ['look'], ['bgm', 'resume'],
+  ['guestHide', true], ['bgm', M.sail], sp(HX - 2, HY - 0.2, 'up'), no(HX + 2, HY, 'up'), ['look', HX, HY - 3], hush(900), ...[7, 12, 17].flatMap((d) => [['look', HX + (d - 7) * 0.4, HY - d], hush(1100)]), hush(2600), ['look', HX, HY - 2], hush(700), ...S(SP, '……お布団みたい。'), ...S(NO, '穴のあいた、な。'), ['look', HX + 6, HY - 8], sfx('c18a_flap'), hush(500), gust, hush(900), sfx('c18a_call'), hush(1500), ...mark(K.hill), ...gone('sp', 'no'), ['look'], ['bgm', 'resume'],
 ];
 const nameLine = (k, l) => (x) => (x.flag(k) ? [] : [...l, ['flag', k]]);
 
@@ -37,24 +37,26 @@ const tsugi = (x) => (x.flag(K.tsugi) ? shopT() : [...S(TG, 'しっ。……あ�
 const [BX, BY] = c(SL[2].bossStart), [GX, GY] = c(SL[2].boss), tomo = (i, x, y, o) => act(`hi${i}`, 'c18x_glow', x, y, 'down', { shadow: false, live: 'light', ...o });
 const LAMP = [[-3.4, 0.6], [-2.2, 0.4], [2.2, 0.4], [3.4, 0.6], [-2.8, 2], [-1.8, 1.9], [1.8, 1.9], [2.8, 2]]; // 羽の 模様（2つずつ 並んだ 灯）
 const HID = LAMP.map((_, i) => `hi${i}`), moth = (x, y, v = '') => act('ga', mon18b(C18C_BATTLE.hikui, `${v}@124`, 'c18x_ga'), x, y, 'down', { shadow: false });
-const s3 = (more) => [fadeOut, ['guestHide', true], ['teleport', W.s3, BX, BY + 0.6, 'up'], sp(BX - 1.6, BY + 0.9, 'up'), no(BX + 1.4, BY + 1.1, 'up'), ...more, fadeIn];
+const seeMoth = (d = 1.6) => lookAll(GX, GY + d, [...folk([BX - 2, BY + 0.7], [BX + 2, BY + 0.8]), [GX - 3.4, GY - 0.4, 2.6], [GX + 3.4, GY]], 'talk'); // 道連れと 灯食いを いっしょに
+const s3 = (more) => [fadeOut, ['guestHide', true], ['teleport', W.s3, BX, BY + 0.6, 'up'], sp(BX - 2, BY + 0.7, 'up'), no(BX + 2, BY + 0.8, 'up'), ...more, fadeIn];
 const mothComes = () => [
-  ...s3([['bgm', null], ...LAMP.map(([a, b], i) => tomo(i, GX + a, GY + b)), ['look', GX, GY + 1.6]]), hush(2400), mv('hi3', GX + 3.9, GY - 0.1, 0.6), hush(900), ...S(SP, '……あの窓、歩いてる。'), ...LAMP.map(([a, b], i) => ['move', `hi${i}`, [[GX + a * 1.05, GY + b - 1.4]], { speed: 0.7, nowait: true, lift: 1 }]), sfx('c18a_flap'), hush(1600), moth(GX, GY - 0.4), sfx('c18a_flap'), hush(2600), ...gone(...HID), mv('ga', GX, GY + 0.3, 0.7, { keepDir: true }), sfx('c15b_rustle'), hush(1100), pic(), sfx('c18a_exhale'), hush(700), ...S(FK.ko, 'あれ。'), hush(700), ...S(NO, '灯を、食ってる。'), ['look', GX, GY + 2.4], hush(1500), ...S(NO, '……これが、いいらしい。'),
+  ...s3([['bgm', null], ...LAMP.map(([a, b], i) => tomo(i, GX + a, GY + b)), seeMoth()]), hush(2400), mv('hi3', GX + 3.9, GY - 0.1, 0.6), hush(900), ...S(SP, '……あの窓、歩いてる。'), ...LAMP.map(([a, b], i) => ['move', `hi${i}`, [[GX + a * 1.05, GY + b - 1.4]], { speed: 0.7, nowait: true, lift: 1 }]), sfx('c18a_flap'), hush(1600), moth(GX, GY - 0.4), sfx('c18a_flap'), hush(2600), ...gone(...HID), mv('ga', GX, GY + 0.3, 0.7, { keepDir: true }), sfx('c15b_rustle'), hush(1100), pic(), sfx('c18a_exhale'), hush(700), ...S(FK.ko, 'あれ。'), hush(700), ...S(NO, '灯を、食ってる。'), seeMoth(2.4), hush(1500), ...S(NO, '……これが、いいらしい。'),
 ];
 const mothScene = () => [
   ...mothComes(), ask([...fight18b(C18C_BATTLE.hikui), ['flag', K.won1], ['sync'], ...mothEnd()], [fadeOut, ...gone('ga', ...HID, 'sp', 'no'), ['look'], ['bgm', 'resume'], ['teleport', W.s3, SL[2].bossTrig.x + SL[2].bossTrig.w / 2, SL[2].bossTrig.y + 3.5, 'down'], fadeIn]),
 ];
 const mothEnd = () => [
-  ...s3([['bgm', null], moth(GX, GY), ...LAMP.map(([a, b], i) => tomo(i, GX + a, GY + b - 1)), ['look', GX, GY + 1.4]]), sfx('c18a_exhale'), hush(900), mv('ga', GX, GY + 1, 0.6, { keepDir: true }), cloth, hush(900), ...LAMP.flatMap(([a, b], i) => [['move', `hi${i}`, [[GX + a, GY + b + 1.8]], { speed: 1.6, nowait: true }], sfx('sparkle'), hush(420), ...gone(`hi${i}`)]), hush(900), ...S(FK.ko, 'あ、ついた。'), act('ga', 'c18x_shiroga', GX, GY + 1, 'down', { shadow: false }), hush(2200), ...gone('ga'), hush(1600), ...S(SP, 'おなか、すいてたのかな。'), ...S(NO, 'さあな。'), hush(700), ['look', GX, GY - 4], ...goo(700), sfx('rumble'), hush(1500), ...mark(C.moth), ...gone('sp', 'no', ...HID), ['look'], ['bgm', 'resume'], obj(),
+  ...s3([['bgm', null], moth(GX, GY), ...LAMP.map(([a, b], i) => tomo(i, GX + a, GY + b - 1)), seeMoth(1.4)]), sfx('c18a_exhale'), hush(900), mv('ga', GX, GY + 1, 0.6, { keepDir: true }), cloth, hush(900), ...LAMP.flatMap(([a, b], i) => [['move', `hi${i}`, [[GX + a, GY + b + 1.8]], { speed: 1.6, nowait: true }], sfx('sparkle'), hush(420), ...gone(`hi${i}`)]), hush(900), ...S(FK.ko, 'あ、ついた。'), act('ga', 'c18x_shiroga', GX, GY + 1, 'down', { shadow: false }), hush(2200), ...gone('ga'), hush(1600), ...S(SP, 'おなか、すいてたのかな。'), ...S(NO, 'さあな。'), hush(700), ['look', GX, GY - 4], ...goo(700), sfx('rumble'), hush(1500), ...mark(C.moth), ...gone('sp', 'no', ...HID), ['look'], ['bgm', 'resume'], obj(),
 ];
 const mothEvent = (x) => { const f = x.flag; return !f(K.up) || f(C.moth) ? [] : f(K.won1) ? mothEnd() : mothScene(); };
 
 // ───── 10 ほころび ─────
 const [AX, AY] = c(TT.haruka), [OX, OY] = c(TT.towa), [ZX, ZY] = c(TT.start), [QX, QY] = c(TT.tear), TOPN = ['c18c_haruka_p', 'c18c_towa_p'];
 const top = (more, dir = 'up') => [fadeOut, ['guestHide', true], ['teleport', W.top, ZX, ZY, dir], ...hideN(TOPN), sp(ZX - 1.8, ZY + 0.4, 'up'), no(ZX + 1.8, ZY + 0.5, 'up'), ...more, fadeIn];
+const seeHk = () => lookAll(AX, AY + 1, folk([AX, AY], [ZX - 1.8, ZY + 0.4], [ZX + 1.8, ZY + 0.5], [OX, OY]), 'talk');
 const maw = (o) => act('ho', mon18b(C18C_BATTLE.hokorobi, '@124', 'c18x_sakeme'), QX, QY - 0.6, 'down', { shadow: false, ...o });
 const handsScene = () => [
-  ...top([['bgm', null], hk('_crouch', AX, AY, 'up'), ['look', AX, AY + 1]]), sfx('c18a_flap'), hush(700), sfx('c18a_flap'), hush(2000), ...S(SP, 'ハルカ！'), ...S(HN, '来るな！'), gust, ['shake'], mv('hk', AX, AY - 0.3, 6, { keepDir: true, lift: 0.9 }), hush(500), mv('hk', AX, AY, 6, { keepDir: true, lift: 0 }), sfx('hit'), hush(900), ...S(HN, '……放したら、町に落ちる。'), ...S(NO, 'いつからだ。'), ...S(HN, '知らない。明るかった。'),
+  ...top([['bgm', null], hk('_crouch', AX, AY, 'up'), seeHk()]), sfx('c18a_flap'), hush(700), sfx('c18a_flap'), hush(2000), ...S(SP, 'ハルカ！'), ...S(HN, '来るな！'), gust, ['shake'], mv('hk', AX, AY - 0.3, 6, { keepDir: true, lift: 0.9 }), hush(500), mv('hk', AX, AY, 6, { keepDir: true, lift: 0 }), sfx('hit'), hush(900), ...S(HN, '……放したら、町に落ちる。'), ...S(NO, 'いつからだ。'), ...S(HN, '知らない。明るかった。'),
   // 遠くの 頂（影だけ）
   ['look', QX + 7, 3], act('fu', 'c18x_fuukage', QX + 7, 3, 'down', { shadow: false }), hush(3000), act('fu', 'c18x_fuukage2', QX + 7, 3, 'down', { shadow: false }), ['face', 'sp', 'right'], hush(1300), ['look', ZX, ZY + 1.6], ['face', 'sp', 'down'], ...gone('fu'),
   // トワが 上がって 来る
@@ -71,7 +73,7 @@ const endScene = () => [...top([['bgm', null], maw(), hk('_crouch', AX, AY, 'up'
 const light = () => [toTime('dawn'), call((run) => [run.owner === run.init ? NOW : DAY])];
 const [EX, EY] = [ZX, ZY + 6.4];
 const borrowScene = () => [
-  ...top([['bgm', null], ...light(), hk('_crouch', AX, AY, 'up'), tw('', OX, OY, 'right'), ['look', AX, AY + 1]]), hush(2300), ...S(TW, 'もう、いいですよ。'), hush(1500), mv('towa', AX - 1, AY + 0.3, 1), ['face', 'towa', 'right'], ...[0, 1, 2, 3, 4].flatMap(() => [rustle, hush(520)]), hk('_sit', AX, AY + 0.6, 'down'), hush(700), ...S(NO, '……閉じたな。'), ...S(TW, 'はい。閉じました。'), hush(1200), ['face', 'no', 'down'], hush(1500),
+  ...top([['bgm', null], ...light(), hk('_crouch', AX, AY, 'up'), tw('', OX, OY, 'right'), seeHk()]), hush(2300), ...S(TW, 'もう、いいですよ。'), hush(1500), mv('towa', AX - 1, AY + 0.3, 1), ['face', 'towa', 'right'], ...[0, 1, 2, 3, 4].flatMap(() => [rustle, hush(520)]), hk('_sit', AX, AY + 0.6, 'down'), hush(700), ...S(NO, '……閉じたな。'), ...S(TW, 'はい。閉じました。'), hush(1200), ['face', 'no', 'down'], hush(1500),
   pic('cut_c_hari'), hush(6000), ...S(TW, 'よく、手入れしてある。'), pic(), ['face', 'no', 'up'], ...S(NO, '……借り物だ。'), ...S(TW, 'そうですか。'), hush(2600), rustle, hush(1900), sfx('c15c_tap'), pic(), hush(500), ...S(TW, '一本、お借りします。'), hush(2000), ...S(TW, '……借りた物は、返さないと、\nいけませんから。'), ...S(SP, 'あのね、その針、'), ['face', 'towa', 'down'], hush(1900), ['face', 'sp', 'right'], hush(3000), ['face', 'sp', 'up'], ...S(SP, '……ううん。いい針だね。'), ...S(TW, 'ええ。'),
   // 11-2 手
   hush(500), ['face', 'towa', 'right'], cloth, hush(500), rustle, hush(900), ...S(TW, '痛いですか。'), ...S(HN, '見てない。'), ...S(TW, '見なくて、いいです。'), rustle, hush(900), rustle, hush(900), ...S(HN, '……わたしが、びんを、'), ...S(TW, 'ゆび。まげて。'), hush(1700), ...S(TW, '動きますね。'), hush(2000), ['bgm', M.towa, { phase: 3 }],
