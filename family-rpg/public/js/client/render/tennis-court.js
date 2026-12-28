@@ -129,7 +129,7 @@ export function drawNet(ctx, V, { star = 1, t = 0 } = {}) {
 //   u=1 が ちょうど よい 時こく（1.3 くらいまで 行く 事が ある）。外の 輪が ちぢんで、内の 輪に 重なる 時が ちょうど
 const ringArt = (name, c, c2, fill) => kept(`rg${name}`, 200, 200, (x) => { if (fill) { x.beginPath(); x.arc(100, 100, 74, 0, TAU); x.fillStyle = rad(x, 100, 100, 74, [0, 'rgba(0,0,0,0)'], [0.5, 'rgba(0,0,0,0)'], [1, c2]); x.fill(); } x.lineWidth = 24; x.strokeStyle = 'rgba(14,8,30,.8)'; x.beginPath(); x.arc(100, 100, 78, 0, TAU); x.stroke(); x.lineWidth = 14; x.strokeStyle = c; x.stroke(); x.lineWidth = 4; x.strokeStyle = '#ffffff'; x.beginPath(); x.arc(100, 100, 80, 0, TAU); x.stroke(); });
 export function drawMark(ctx, V, { x, y, u = 0, mine = false, just = false, t = 0 }) {
-  const [X, Y, k] = V.pt(x, y), r = 0.62 * k * (just ? 1.12 : 1), S = (img, q) => ctx.drawImage(img, X - q * 1.28, Y - q * 1.28 * V.tilt, q * 2.56, q * 2.56 * V.tilt), a0 = ctx.globalAlpha;
+  const [X, Y, k] = V.pt(x, y), r = 0.52 * k * (just ? 1.12 : 1), S = (img, q) => ctx.drawImage(img, X - q * 1.28, Y - q * 1.28 * V.tilt, q * 2.56, q * 2.56 * V.tilt), a0 = ctx.globalAlpha;
   const main = just ? ringArt('j', '#ffe33c', 'rgba(255,240,120,.95)', 1) : mine ? ringArt('m', '#ff6a2c', 'rgba(255,110,50,.6)', 1) : ringArt('o', '#dfe8ff', 'rgba(200,216,255,.35)', 1);
   if (just) glow(ctx, X, Y, r * 2.6, 'rgba(255,226,90,.8)'); if (!mine && !just) ctx.globalAlpha = a0 * 0.62; S(main, r); void t;
   if (u < 1) { const q = 1 + (1 - Math.max(0, u)) * 2.3; ctx.globalAlpha = a0 * (mine ? 1 : 0.5) * cl(u * 4 + 0.25); S(ringArt(mine ? 'M' : 'O', mine ? '#fff1a0' : '#c8d4f4', '', 0), r * q); } else if (!just) { ctx.globalAlpha = a0 * cl(1 - (u - 1) * 3); S(ringArt('L', '#c04a4a', '', 0), r * Math.max(0.3, 1 - (u - 1))); }

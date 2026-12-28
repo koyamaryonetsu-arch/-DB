@@ -1,6 +1,7 @@
 // テニスの サーバー: 試合の 1こま（しかけ・落とした・サーブ・点）
 import { COURTS, GOAL, LIMIT_MS, TIMING, ENV_MS, ENV_GAP, ENV_WARN } from '../data/tennis.js';
-import { sgn, shotOf } from '../tennis-ball.js';
+import { sgn } from '../tennis-ball.js';
+import { shotOf } from '../tennis-shot.js';
 import { r2, rnd, auto, fill, onCourt, place } from './tennis-util.js';
 import { brain } from './tennis-cpu.js';
 import { land, bossStep, refill } from './tennis-boss.js';

@@ -4,11 +4,11 @@ import assert from 'node:assert/strict';
 import { JOB_SIGNS, jobSign } from '../public/js/shared/data/job-signs.js';
 import { TIER_FX, tierOf, tierLines } from '../public/js/shared/data/job-tier.js';
 import { TENNIS_FORMS } from '../public/js/shared/data/tennis.js';
-import { shotOf } from '../public/js/shared/tennis-ball.js';
+import { shotOf } from '../public/js/shared/tennis-shot.js';
 import { playTennis } from './tennis-play.js';
 
 const pick = (form, t) => Object.keys(JOB_SIGNS).find((j) => jobSign(j).form === form && tierOf(j) === t);
-test('球: 基本職は 前と 同じ。上の 段は 少し 速い（0.8秒より 早くは ならない）。画面と サーバーで 同じ', () => {
+test('球: 基本職は 前と 同じ。上の 段は 少し 速い（0.6秒より 早くは ならない）。画面と サーバーで 同じ', () => {
   const h = { i: 0, team: 0, x: 1, y: -8, t: 1000, kind: 'skill', ax: 1, ay: 0, q: 'just' }, c = { id: 1, fast: 1, n: 3 };
   for (const form of Object.keys(TENNIS_FORMS)) { const a = shotOf({ ...h, form }, c), b = shotOf({ ...h, form, up: 1 }, c), d = shotOf({ ...h, form, up: 1.15 }, c); assert.deepEqual(a, b); assert.deepEqual(a.to, d.to); assert.ok(d.t1 <= a.t1 && d.t1 - d.t0 > 800, `${form} ${d.t1 - d.t0}`); assert.deepEqual(shotOf({ ...h, form, up: 1.15 }, { ...c, boss: true }), shotOf({ ...h, form }, { ...c, boss: true })); }
   const w = shotOf({ ...h, form: 'sweep', up: 1.15 }, c), v = shotOf({ ...h, form: 'sweep' }, c); assert.ok(Math.abs(w.curve) > Math.abs(v.curve));
