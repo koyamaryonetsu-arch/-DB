@@ -155,7 +155,7 @@ function mado(W, H, all) {
 }
 
 // ═════ 桟橋の 全員（5-7）═════  2幕の b_pier と おなじ 向き（町の ほうから 見る。海は 向こう。船は 一せきも ない）。全員が 海に 背を 向けて、こちらを 見る
-const PIERW = so(['#42424c', '#585860', '#727078', '#8e8a8a', '#aea6a0', '#d4ccc2'], '#262630'), CUP = so(['#8a8274', '#b0a894', '#cec6b0', '#e4dcc8', '#f4eedc', '#ffffff'], '#484038');
+const PIERW = so(['#42424c', '#585860', '#727078', '#8e8a8a', '#aea6a0', '#d4ccc2'], '#262630');
 // [人, 形, x, y, 大きさ, 気もち, 旗や つえは 2幕の 絵]
 const ALLW = [
   ['inada', '', -57, 4, 0.5], ['kasago', '', -45, 5, 0.5, 'nayamu'], ['bungo', '', -31, 4, 0.5, 'warau'], ['gamon', 'mochi', -15, 5, 0.5, 'warau'], ['yonaga', 'mochi', 13.6, 4.4, 0.5], ['kanna', '', 28, 5, 0.52], ['ude', '', 52, 4, 0.54],
@@ -176,8 +176,8 @@ function sanbashi(W, H) {
       // カンナの 大きな たな（2人の 間）
       { const [x, y, k] = wide ? [40.4, 5.4, 0.52] : [18.6, -16, 0.44], T = K.sub(x, y, 0, k); T.poly([[-9, -42], [9, -42], [9, 0], [-9, 0]], WOOD, { cast: true, bias: -0.24, n: 'flat' }, 0); for (const q of [-42, -28, -14, 0]) T.poly([[-10, q - 1.6], [10, q - 1.6], [10, q + 0.8], [-10, q + 0.8]], WOOD, { cast: true }, 0); for (const d of [-1, 1]) T.poly([[d * 8.4, -43], [d * 10.6, -43], [d * 10.6, 1], [d * 8.4, 1]], WOOD, { cast: true, bias: d * -0.06 }, 0); }
       for (const [who, act, x, y, k, mood = ''] of L) { const T = K.sub(x, y, 0, k), b = who[0] === '*'; if (who === 'shigure') umbrella(K, x - 6.6 * k / 0.66, y - 22 * k, -0.03, k * 1.22); if (b) drawC18b(T, who.slice(1), act, 'down', 0, { mood }); else drawFolk(T, who, act, 'down', 0, { mood }); }
-      // 木箱の 上の 茶わん。一つも 余って いない（2つは 手の 中）
-      { const [x, y, k] = wide ? [-10, 49, 0.8] : [-1, 78, 0.84], T = K.sub(x, y, 0, k); T.poly([[-15, -13], [15, -13], [15, 0], [-15, 0]], WOOD, { cast: true }, 0); for (const q of [-8.6, -4.3]) T.crease([[-14.6, q], [14.6, q]], 0.7, -0.34); for (const d of [-1, 1]) T.poly([[d * 12, -13], [d * 15, -13], [d * 15, 0], [d * 12, 0]], WOOD, { cast: false, bias: 0.12 }, 0); T.poly([[-15.6, -15.4], [15.6, -15.4], [16.4, -12.4], [-16.4, -12.4]], WOOD, { cast: true, bias: 0.16 }, 0); for (const [a, b] of [[-10.5, 0], [-5, 0.9], [0.6, 0], [6, 0.8], [11.2, 0]]) { T.poly([[a - 2.2, b - 19], [a + 2.2, b - 19], [a + 1.8, b - 14.6], [a - 1.8, b - 14.6]], CUP, { cast: true }, 2); T.ball(a, b - 19, 2.2, 0.7, CUP, { cast: false, bias: -0.3 }); } }
+      // 木箱。茶わんは 一つも 余って いない（丸い ぬれた あとだけ）
+      { const [x, y, k] = wide ? [-10, 49, 0.8] : [-1, 78, 0.84], T = K.sub(x, y, 0, k); T.poly([[-15, -13], [15, -13], [15, 0], [-15, 0]], WOOD, { cast: true }, 0); for (const q of [-8.6, -4.3]) T.crease([[-14.6, q], [14.6, q]], 0.7, -0.34); for (const d of [-1, 1]) T.poly([[d * 12, -13], [d * 15, -13], [d * 15, 0], [d * 12, 0]], WOOD, { cast: false, bias: 0.12 }, 0); T.poly([[-15.6, -15.4], [15.6, -15.4], [16.4, -12.4], [-16.4, -12.4]], WOOD, { cast: true, bias: 0.16 }, 0); for (const a of [-11, -5.4, 0.4, 6, 11.4]) T.ink([[a - 1.9, -14], [a, -14.7], [a + 1.9, -14], [a, -13.3], [a - 1.9, -14]], 2, '#5a3c2c', 0); }
     });
     const sea = (g, s) => { for (let i = 0; i < 80; i++) { const t = rnd(i, 1) ** 1.6, y = mix(HY + 0.8, f.y1, t), w = mix(1.6, 14, t) * (0.6 + rnd(i, 3)), x = mix(f.x0 - 8, f.x1 + 8, (rnd(i, 2) + s * 0.004 * (rnd(i, 4) - 0.3) + 1) % 1), a = (0.5 + 0.5 * sin(s * (0.7 + rnd(i, 5)) + i)) * (0.14 + 0.2 * (1 - t)); g.fillStyle = `rgba(${i % 3 ? '255,232,206' : '50,74,104'},${a})`; g.fillRect(x - w / 2, y, w, mix(0.25, 0.8, t)); } };
     return {
@@ -187,7 +187,7 @@ function sanbashi(W, H) {
       },
       tick(g, s) {
         sea(g, s); full(g, st); g.save(); g.globalCompositeOperation = 'multiply'; g.fillStyle = lin(g, 0, HY, 0, f.y1, [0, '#fff2e2'], [0.5, '#f2eae8'], [1, '#c8c6d8']); g.fillRect(f.x0, HY, f.w, f.y1 - HY); g.restore();
-        g.save(); g.globalCompositeOperation = 'screen'; glow(g, 0, HY - 1, wide ? 90 : 50, '255,216,164', 0.3 + 0.03 * sin(s * 0.5), 14); const [bx, by, k] = wide ? [-10, 33, 0.8] : [-1, 61, 0.84]; for (let i = 0; i < 5; i++) { const q = (s * 0.32 + i * 0.37) % 1; glow(g, bx + (i - 2) * 5.4 * k + sin(s + i) * 0.6, by - q * 9, 2 + q * 2.4, '255,248,236', 0.26 * sin(q * PI), 3 + q * 3); } g.restore(); vig(g, f, '30,34,62', 0.4);
+        g.save(); g.globalCompositeOperation = 'screen'; glow(g, 0, HY - 1, wide ? 90 : 50, '255,216,164', 0.3 + 0.03 * sin(s * 0.5), 14); g.restore(); vig(g, f, '30,34,62', 0.4);
       },
     };
   });
