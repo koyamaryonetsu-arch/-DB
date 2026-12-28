@@ -9,7 +9,7 @@ import { oneWay16, C16BC_GO } from '../public/js/shared/data/c16bc-objective.js'
 import { STORY_SCRIPTS } from '../public/js/shared/data/story.js';
 
 test('見せ場の 前に、まだ 来ていない 家族を 呼べる・渡し台は 家族を 先に 待つ', { timeout: 600000 }, () => {
-  const r = spawnSync(process.execPath, ['--import', './test/c17d-open-hook.mjs', 'test/family-call.mjs'], { cwd: fileURLToPath(new URL('..', import.meta.url)), encoding: 'utf8', timeout: 580000 });
+  const r = spawnSync(process.execPath, ['--import', './test/c17d-open-hook.mjs', '--import', './test/c18a-open-hook.mjs', 'test/family-call.mjs'], { cwd: fileURLToPath(new URL('..', import.meta.url)), encoding: 'utf8', timeout: 580000 });
   assert.equal(r.status, 0, r.stdout.slice(-2000) + r.stderr.slice(-3000)); assert.ok(STORY_SCRIPTS.size);
 });
 
