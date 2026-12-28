@@ -107,10 +107,11 @@ export const BOTTLE_POS18B = [
 ];
 // 巻いた 布（調べると 印が つき、急な がけに 布が おりる）: 上の 段の 所・布の マス
 export const CLOTHS18B = [
-  [{ flag: 'c18b_cloth1', x: 31, y: 26, strip: { x: 28, y: 28, w: 2, h: 8 } }, { flag: 'c18b_cloth2', x: 15, y: 12, strip: { x: 12, y: 14, w: 2, h: 9 } }],
+  [{ flag: 'c18b_cloth2', x: 15, y: 12, strip: { x: 12, y: 14, w: 2, h: 9 } }],
   [{ flag: 'c18b_cloth3', x: 19, y: 24, strip: { x: 21, y: 26, w: 2, h: 10 } }, { flag: 'c18b_cloth4', x: 24, y: 9, strip: { x: 21, y: 11, w: 2, h: 10 } }],
   [{ flag: 'c18b_cloth5', x: 35, y: 25, strip: { x: 37, y: 27, w: 2, h: 10 } }],
 ];
+export const LAID18B = [[{ x: 28, y: 28, w: 2, h: 8 }], [], []]; // クガが はじめから しいて ある 布（台本 7-3。印は いらない。1階の 入口から 見える 所）
 // びんの 坂（くずれた 時に 流される 先 back）
 export const SLIDES18B = [
   [{ x: 5, y: 28, w: 18, h: 8, back: { x: 13, y: 37 } }, { x: 21, y: 14, w: 19, h: 9, back: { x: 30, y: 24 } }, { x: 6, y: 4, w: 16, h: 5, back: { x: 13, y: 10 } }],
@@ -126,7 +127,7 @@ const GDECO = [ // [x, y, 絵, よこの マス]
 ];
 // びんの 山の 調べる 物（stormwall … 山の はしで、すぐ そばを 流れる 嵐の かべ・moongap … 夜だけ）
 export const BOTTLE_ITEMS18B = [
-  [['foot', 25, 38, 1, 'gone0'], ['broken', 19, 25, 1, 'gbroke'], ['clothstone', 27, 27, 1, 'gstone']],
+  [['foot', 20, 39, 1, 'gone0'], ['broken', 19, 25, 1, 'gbroke'], ['clothstone', 27, 27, 1, 'gstone']],
   [['small', 33, 25, 1, 'gflower'], ['fat', 11, 22, 1, 'gfat'], ['buried', 12, 9, 1, 'gburied']],
   [['carved', 26, 38, 1, 'gcarved'], ['stormwall', 38, 25, 1, ''], ['moongap', 22, 1, 1, 'ggap', { night: true }]],
 ].map((l) => l.map(item));
@@ -143,11 +144,12 @@ export const BOTTLE_ROWS18B = [0, 1, 2].map((n) => {
     for (let y = 27; y < 37; y++) for (let x = 7; x < 36; x++) if (g[y][x] === 'a') { const v = x + Math.sin(y * 0.7) * 1.6; g[y][x] = v < 16.5 ? 'a' : v < 26 ? 'b' : 'c'; } for (let y = 17; y < 23; y++) for (let x = 10; x < 35; x++) if (g[y][x] === 'b') { const v = x - Math.sin(y * 0.8) * 1.6; g[y][x] = v < 19 ? 'c' : v < 26 ? 'a' : 'b'; }
     for (const [x, y] of [[14, 32], [21, 30], [29, 33], [17, 20], [27, 19]]) { put(g, [[x, y], [x + 1, y]], 'W'); } } // 坂の 中の びんの 山（よけて 歩く）
   for (const q of CLOTHS18B[n]) { const s = q.strip; fill(g, s.x - 1, s.y, s.x + s.w, s.y + s.h - 1, 'W'); fill(g, s.x, s.y, s.x + s.w - 1, s.y + s.h - 1, 'S'); g[q.y][q.x] = 'o'; }
+  for (const s of LAID18B[n]) { fill(g, s.x - 1, s.y, s.x + s.w, s.y + s.h - 1, 'W'); fill(g, s.x, s.y, s.x + s.w - 1, s.y + s.h - 1, 't'); }
   if (n === 1) fill(g, 33, 3, 35, 6, 't'); // はじめから しいて ある 布（走れる 事が 分かる）
   const open = (x, y) => g[y]?.[x] && !'yW'.includes(g[y][x]); const rim = []; for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) if (g[y][x] === 'y') { let d = 9; for (let j = -3; j < 4; j++) for (let i = -3; i < 4; i++) if (open(x + i, y + j)) d = Math.min(d, Math.max(Math.abs(i), Math.abs(j))); if (d < 2 || (d < 4 && R(x, y, 2341 + n) > 0.12 * d)) rim.push([x, y]); } put(g, rim, 'W');
   for (const [x, y, , w] of GDECO[n]) for (let i = 0; i < w; i++) g[y][x - (w >> 1) + i] = 'o'; for (const q of [P.south, P.north, P.arrive, P.back]) g[q.y][q.x] = 'g'; return toRows(g);
 });
-export const BOTTLE_SCENERY18B = GDECO.map((l, n) => [...scene(BOTTLE_ITEMS18B[n].filter((q) => q.k)), ...l.map(([x, y, k]) => at(k, x, y)), ...(n === 0 ? [at('garch', 22, 36.9)] : []), ...CLOTHS18B[n].flatMap((q) => [at('groll', q.x, q.y, { not: q.flag }), at('gpeg', q.x, q.y, { flag: q.flag }), at('gpeg', q.strip.x - 0.6, q.strip.y - 0.7, { flag: q.flag }), at('gpeg', q.strip.x + q.strip.w - 0.4, q.strip.y - 0.7, { flag: q.flag })])]);
+export const BOTTLE_SCENERY18B = GDECO.map((l, n) => [...scene(BOTTLE_ITEMS18B[n].filter((q) => q.k)), ...l.map(([x, y, k]) => at(k, x, y)), ...(n === 0 ? [at('garch', 22, 36.9)] : []), ...LAID18B[n].flatMap((s) => [at('gpeg', s.x - 0.6, s.y - 0.7), at('gpeg', s.x + s.w - 0.4, s.y - 0.7), at('gpeg', s.x - 0.6, s.y + s.h - 0.1), at('gpeg', s.x + s.w - 0.4, s.y + s.h - 0.1)]), ...CLOTHS18B[n].flatMap((q) => [at('groll', q.x, q.y, { not: q.flag }), at('gpeg', q.x, q.y, { flag: q.flag }), at('gpeg', q.strip.x - 0.6, q.strip.y - 0.7, { flag: q.flag }), at('gpeg', q.strip.x + q.strip.w - 0.4, q.strip.y - 0.7, { flag: q.flag })])]);
 export const BOTTLE_PRINTS18B = LAND.map((l, n) => l.filter((q) => q[4] === 'g' && q[2] - q[0] > 8).flatMap(([x0, y0, x1, y1], i) => Array.from({ length: Math.floor((x1 - x0) / 6) }, (_, j) => ({ art: 'pool18', x: x0 + 2.5 + j * 6 + R(j, i, 2351 + n) * 2, y: y0 + 1.4 + R(j, i, 2353 + n) * (y1 - y0 - 2.4), w: 5, h: 3, c: Math.floor(R(j, i, 2355 + n) * 3), id: `c${Math.floor(R(j, i, 2355 + n) * 3)}` })))); // 足もとに 落ちる 色の 光
 
 // ───── 上の たな（24×18）─────  北の かべに 札の 付いた たな 3つ（四十四本）、まん中に 帳面、東の すみに 札の 無い 四十本

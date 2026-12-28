@@ -46,6 +46,7 @@ test('びんの 山・たな: 調べる 物へ 行ける', () => {
 test('びんの 山: 歩いて 上まで 行ける・布を おろすと、坂を 通らずに 段から 段へ', () => {
   BT.forEach((m, i) => {
     const P = R.BOTTLE_POS18B[i], S = flood(m, P.arrive); for (const k of ['north', 'south', 'back', 'talk']) assert.ok(can(S, P[k]), `${i + 1} ${k}`); for (const [x, y] of [...R.BOTTLE_CHESTS18B[i], ...R.SLEEPERS18B[i]]) assert.ok(can(S, { x, y }), `${i + 1} ${x},${y}`); if (P.boss) for (const k of ['boss', 'bossStart', 'view']) assert.ok(can(S, P[k]), k);
+    if (!i) { const s0 = solidAt(m, new Set()); assert.ok(by(flood(m, P.arrive, new Set(), (x, y) => s0(x, y) || GLASS_TILES18.has(m.tiles[y * m.w + x])), { x: 28, y: 27 }), 'はじめから しいて ある 布'); assert.ok(can(S, { x: 25, y: 39 }), '山番の 所'); }
     const on = new Set(R.CLOTHS18B[i].map((q) => q.flag)), s = solidAt(m, on), run = (x, y) => s(x, y) || GLASS_TILES18.has(tile(m, on, x, y)); for (const q of R.CLOTHS18B[i]) { assert.ok(by(S, q), q.flag); const F = flood(m, P.arrive, on, run); assert.ok(by(F, q), `${q.flag} 布の 道`); }
   });
 });
