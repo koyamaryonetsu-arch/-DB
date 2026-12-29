@@ -321,7 +321,7 @@ export class ScriptPlayer {
       case 'teleport': {
         g.field.lookAt = null;
         const mine = (a[4] || []).find((e) => e[0] === g.sid);
-        if (mine) { g.applyPos(a[0], mine[1], mine[2], a[3], mine[3]); if (g.field.hasFlag('c18a_start')) seatMates(g.field, a[0], a[4], a[3], g.sid); } // 第6部から（前の 部の 場面は、できた 時の 見え方の まま）
+        if (mine) { g.applyPos(a[0], mine[1], mine[2], a[3], mine[3]); if (g.field.game && g.field.hasFlag('c18a_start')) seatMates(g.field, a[0], a[4], a[3], g.sid); } // 第6部から（前の 部の 場面は、できた 時の 見え方の まま）
         return null;
       }
       case 'objective':
