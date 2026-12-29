@@ -6,7 +6,7 @@
 //   ・止まらない ための 決まり: どの 置き方からでも 入口へ 帰れる（test/c19a-base.test.js が 全部 たどる）。サーバーを 入れ直して ようすが 消えた 時は、立って いる 所から 帰れる
 //     置き方を stateFor19 で 作る（奥に 取りのこさない）
 export const SEED19 = { h: { name: '橋つる', art: 'hashi' }, l: { name: 'はしご木', art: 'hashigo' }, f: { name: 'ふうせん草', art: 'fuusen' } };
-export const BOAT19 = { speed: 4.2, lead: 0.35 }; // マス/びょう・分かれ道の これだけ 手前（びょう）までに えらぶ
+export const BOAT19 = { speed: 4.2, lead: 0.35, wait: 1.4 }; // 乗って から 流れ出す まで（びょう）＝ 左右を 見る 間・ マス/びょう・分かれ道の これだけ 手前（びょう）までに えらぶ
 
 // ───── 育つ道 ─────  st: { bag: 種の id か '', at: { 種の id: 土の id か ''（はじめの 所） } }
 export const seeds0 = (seeds) => ({ bag: '', at: Object.fromEntries(seeds.map((s) => [s.id, ''])) });
@@ -34,7 +34,7 @@ export function ride19(run, boards, picks = {}) {
   }
   return out;
 }
-// 乗って から t びょう後の 居場所と、つぎの 分かれ道（まだ えらべる 物）
+// 流れ出して から t びょう後の 居場所と、つぎの 分かれ道（まだ えらべる 物）
 export function boatAt19(ride, run, t) {
   const c = ride.cells, d = Math.max(0, Math.min(c.length - 1, t * BOAT19.speed)), i = Math.floor(d), [ax, ay] = c[i], [bx, by] = c[Math.min(c.length - 1, i + 1)], u = d - i;
   const next = run.joints.map((j) => [j, c.findIndex((p) => p[0] === j.at[0] && p[1] === j.at[1])]).filter(([, n]) => n >= 0 && n / BOAT19.speed - t > BOAT19.lead).sort((p, q) => p[1] - q[1])[0];
@@ -83,3 +83,33 @@ export function all19(book) {
 }
 // ようすが 消えた 後に (x, y) に いる 人の ための 置き方（入口から 一番 近い 手で そこに 立てる 物。なければ はじめの 形）
 export const stateFor19 = (book, x, y) => (all19(book).find((c) => c.R.has(key(x, y))) || { st: start19(book) }).st;
+
+// ───── しるし（地図の とびら・置き物が 見る。サーバーと 画面で 同じ 答え）─────  st … { seeds, boards, ends: { 種の id: 'a'|'b' 植えた はし（絵だけ） } }
+//   '@s19:<土>' 渡れる・'@g19:<土>:<h|l|f>' その 形が 育って いる（うしろに ':a'・':b' … 植えた はし）・'@h19:<種>' 袋が はじめの 所に ある・'@w19:<水路>' 干上がって いる・'@b19:<分かれ道>:<L|R>' 板の 向き。ほかは undefined
+export function flag19(book, st, f) {
+  const m = /^@([sghwb])19:(\w+)(?::(\w))?(?::(\w))?$/.exec(f); if (!m) return undefined; if (!book || !st) return false; const [, k, id, a, b] = m;
+  if (k === 's') { const s = book.soils?.find((q) => q.id === id); return !!s && passes19(st.seeds, book.seeds, s); }
+  if (k === 'g') { const g = grownAt(st.seeds, id); return !!g && kindOf(book.seeds, g) === a && (!b || (st.ends?.[g] || 'a') === b); }
+  if (k === 'h') return !!book.seeds?.some((q) => q.id === id) && st.seeds.at[id] === '' && st.seeds.bag !== id;
+  if (k === 'w') { const r = book.runs?.find((q) => q.arms[id]); return !!r && !wet19(r, st.boards, id); }
+  return st.boards[id] === a;
+}
+// その 置き方で 立って よい 所（そこから 入口へ 帰れる 所）。置き方 → マスの 集まり
+const tables = new WeakMap(), sigOf = (st) => JSON.stringify([st.seeds, st.boards]);
+export function safe19(book, st, x, y) {
+  let t = tables.get(book); if (!t) { t = new Map(); for (const c of all19(book)) { const k = sigOf(c.st), o = t.get(k); if (o) for (const v of c.R) o.add(v); else t.set(k, new Set(c.R)); } tables.set(book, t); }
+  return !!t.get(sigOf(st))?.has(key(x, y));
+}
+export const known19 = (book, x, y) => all19(book).some((c) => c.R.has(key(x, y))); // どれかの 置き方で 立てる 所か
+// 跳ぶ 草で 着く 所（土の 1つ 先。土の 上に 着くと、また 跳んで しまう）
+export const hopTo19 = (from, to) => ({ x: to[0] + Math.sign(to[0] - from[0]), y: to[1] + Math.sign(to[1] - from[1]) });
+// 分かれ道で、入れた 向き（dx, dy）に 近い 側
+export function sideOf19(run, joint, dx, dy) {
+  const j = run.joints.find((q) => q.id === joint); if (!j) return ''; let best = '', top = 0.5; const n = Math.hypot(dx, dy) || 1;
+  for (const a of Object.values(run.arms)) { if (a.joint !== joint) continue; const [x, y] = a.path[0], vx = x - j.at[0], vy = y - j.at[1], v = (vx * dx + vy * dy) / n / (Math.hypot(vx, vy) || 1); if (v > top) { top = v; best = a.side; } } return best;
+}
+
+// ───── 根の 海の 舟（家族は 全員 同じ 舟）─────
+export const SEA19 = { idle: 1300, back: 20 }; // こぐ 人が これだけ 止まって いれば、ほかの 人が こげる（ミリびょう）・もやから 出される 所（y）
+const SEATS = [[-0.42, 0], [0.42, 0], [0, -0.28], [0, 0.28], [0.02, 0]], VEC = { up: [0, -1], down: [0, 1], left: [-1, 0], right: [1, 0] };
+export const seat19 = (i, dir) => { const [f, s] = SEATS[i % SEATS.length], [x, y] = VEC[dir] || VEC.down; return { x: x * f - y * s, y: y * f + x * s }; }; // 席（舟の まん中から）

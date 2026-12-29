@@ -15,6 +15,7 @@ import { stepGust } from './wind18.js';
 import { stepLoad18, stepSlide18 } from './c18b-play.js';
 import { TEAR18C_MAPS, stepTear18c } from './c18c-play.js';
 import { PLAY18D_MAPS, stepPlay18d } from './c18d-play.js';
+import { PLAY19_MAPS, play19Step } from './c19a-play.js';
 
 // リーダーに「ついていく」で 歩いて いる（リーダーが 同じ 地図に いる 時だけ）
 function following(world, s) {
@@ -34,6 +35,7 @@ export function stepTrap(world, s) {
   if ((map?.loads18 || map?.slides18) && now >= (s.trapSafe || 0) && !(s.busy || s.away || s.flying || !(s.char?.hp > 0) || following(world, s) || sceneLive(world, s))) return map.loads18 ? stepLoad18(world, s, map) : stepSlide18(world, s, map); // 第2幕: 落ちる 荷・走ると くずれる 坂
   if (TEAR18C_MAPS.has(s.map) && now >= (s.trapSafe || 0) && !(s.busy || s.away || s.flying || !(s.char?.hp > 0) || following(world, s) || sceneLive(world, s))) return stepTear18c(world, s, map); // 第3幕: 帆の 破れ目
   if (PLAY18D_MAPS.has(s.map) && now >= (s.trapSafe || 0) && !(s.busy || s.away || s.flying || !(s.char?.hp > 0) || following(world, s) || sceneLive(world, s))) return stepPlay18d(world, s, map); // 第4幕: 落ちる 巣・葉の 船・根の 橋
+  if (map?.play19 && PLAY19_MAPS.has(s.map) && now >= (s.trapSafe || 0) && !(s.busy || s.away || s.flying || !(s.char?.hp > 0) || following(world, s) || sceneLive(world, s))) return play19Step(world, s, map); // 第2章 第1幕: 跳ぶ 草・段から 下りる
   if (!map || !trapGate(map, tx, ty) || s.trapSpot || now < (s.trapSafe || 0)) return false;
   if (s.busy || s.away || s.flying || !(s.char?.hp > 0) || following(world, s) || sceneLive(world, s)) return false;
   const ms = firePhaseMs(fracFor(world, s));
