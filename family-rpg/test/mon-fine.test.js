@@ -22,13 +22,18 @@ const C14A = { c14a_plate: [36, 32], c14a_mist: [36, 34], c14a_sack: [36, 34], c
   c15a_runner: [48, 30], c15a_shellback: [46, 28], c15a_gullsaur: [48, 34], c15a_dome: [38, 41], c15a_armor: [60, 28], c15a_bug: [50, 40], c15a_snail: [48, 33], c15a_jelly: [26, 44], c15a_twin: [92, 50], c15a_twin2: [92, 50], c15a_hermit: [104, 76], // 第5部 第1章 第1幕（第150回）
   c15b_ostrich: [40, 46], c15b_lizard: [46, 30], c15b_flower: [46, 38], c15b_mole: [44, 36], c15b_seed: [38, 38], c15b_kite: [50, 36], c15b_wing: [132, 100], c15b_dosun: [140, 98] }; // 第2幕（第151回）
 const waiting = (id) => !MONSTERS[id.replace(/~\w+$/, '')] && C14A[id.replace(/~\w+$/, '')];
+// 戦いの しかけの 小さい 絵（魔物では ない。client/battle-c18.js の fig が 立つ 絵の 1コマ目だけを 画面に おく）: 荷・びん・ひびき合いの 輪（姿ちがいも）。
+//   魔物の 表に 無い・まばたき など ほかの コマは 動かなくて よい。びんは すけた ガラスなので、見える 濃さ（100 いじょう）で かぞえる。わく・はし・大きさの たしかめは 魔物と おなじ
+const PROP = new Set(['c18b_load', 'c18b_vial', 'c18b_chord']);
+const isProp = (id) => PROP.has(id.replace(/~\w+$/, ''));
 const same = (a, b) => a.rgba.length === b.rgba.length && Buffer.from(a.rgba.buffer).equals(Buffer.from(b.rgba.buffer));
 
 test('どの 絵も 今の 絵と おなじ わく（大きさが かわって 見えない）で、攻撃の かたちが きまって いる', () => {
   assert.ok(ids.length >= 41, String(ids.length));
   for (const id of ids) {
     const A = MON_FINE[id];
-    assert.ok(/^fd_(mame|oni|yoru)/.test(id) /* 家族ダンジョンの にげる 小さい 魔物・追って くる 鬼（戦わない） */ || waiting(id) || MONSTERS[id.replace(/~\w+$|_mad$/, '')] || Object.values(MONSTERS).some((m) => m.art === id) || { gaia_head: MONSTERS.ss_gaia, zen_gear: MONSTERS.zen_gear_fire }[id]?.art === id, id); // ガイアの 頭・ゼンマイの 歯車は art の 名前だけ
+    if (isProp(id)) assert.ok(!MONSTERS[id.replace(/~\w+$/, '')], `${id} は 魔物の 表に ある（PROP から 外す）`);
+    else assert.ok(/^fd_(mame|oni|yoru)/.test(id) /* 家族ダンジョンの にげる 小さい 魔物・追って くる 鬼（戦わない） */ || waiting(id) || MONSTERS[id.replace(/~\w+$|_mad$/, '')] || Object.values(MONSTERS).some((m) => m.art === id) || { gaia_head: MONSTERS.ss_gaia, zen_gear: MONSTERS.zen_gear_fire }[id]?.art === id, id); // ガイアの 頭・ゼンマイの 歯車は art の 名前だけ
     assert.deepEqual(A.size, waiting(id) || MONSTER_ART[id]?.size || monsterSize(id), id); // 進化した 仲間は 親の 絵の 大きさ × artScale
     assert.ok(['dash', 'bite', 'swing', 'cast'].includes(A.kind), id);
     const B = monBox(id);
@@ -40,7 +45,7 @@ test('どの 絵も 今の 絵と おなじ わく（大きさが かわって �
 for (const part of [0, 1, 2, 3]) {
   test(`どの コマも 絵が あり、わくの はしで 切れない（${part + 1}/4）`, () => {
     for (const id of ids.filter((_, i) => i % 4 === part)) {
-      const B = monBox(id), seen = [], solid = MONSTER_ART[id]?.phantom ? 200 : 255; // まぼろしは 体も すこし すけて いる
+      const B = monBox(id), seen = [], solid = isProp(id) ? 100 : MONSTER_ART[id]?.phantom ? 200 : 255; // まぼろしは 体も すこし すけて いる
       for (let f = 0; f < FRAMES; f++) {
         const m = paintMon({ art: id, f });
         assert.equal(m.w, B.w); assert.equal(m.h, B.h);
@@ -50,8 +55,8 @@ for (const part of [0, 1, 2, 3]) {
         assert.equal(edge, 0, `${id} コマ ${f} が わくで 切れて いる`);
         seen.push(m);
       }
-      assert.ok(!same(seen[0], seen[2]), `${id} 立つ`);
-      for (const k of ['blink', 'wind', 'hit', 'hurt', 'down']) assert.ok(!same(seen[0], seen[F[k]]), `${id} ${k}`);
+      if (!isProp(id)) assert.ok(!same(seen[0], seen[2]), `${id} 立つ`);
+      if (!isProp(id)) for (const k of ['blink', 'wind', 'hit', 'hurt', 'down']) assert.ok(!same(seen[0], seen[F[k]]), `${id} ${k}`);
       assert.ok(same(seen[0], paintMon({ art: id, f: 0 })), `${id} いつも おなじ`);
     }
   });
