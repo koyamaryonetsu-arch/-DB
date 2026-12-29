@@ -1,6 +1,6 @@
 // 第6部 第1章「帰らずの嵐」の ボスの 土台（battle-c9a.js・battle-c9b.js から 短い よびだしで よぶ。ほかの たたかいは かわらない）
 // ※ ネタバレ注意。docs/plan-part6.md・docs/part6-c18a.md。1つの ボスに しかけは 1つ（中みは それぞれの ファイル）
-//   'ikari' 錨鳴らし・'nomi' 船呑み（battle-c18a.js）・'tsuna' 綱切り・'koe' 声集め（battle-c18b.js）・'hikui' 灯食い・'hokorobi' ほころび（battle-c18c.js）・'karisu' 借り巣・'ikizumari' 息づまり・'ooiki' 大息づまり（battle-c18d.js）・第2章 'nekosogi' ねこそぎ・'nagaame' ながあめ（battle-c19a.js）
+//   'ikari' 錨鳴らし・'nomi' 船呑み（battle-c18a.js）・'tsuna' 綱切り・'koe' 声集め（battle-c18b.js）・'hikui' 灯食い・'hokorobi' ほころび（battle-c18c.js）・'karisu' 借り巣・'ikizumari' 息づまり・'ooiki' 大息づまり（battle-c18d.js）・第2章 'nekosogi' ねこそぎ・'nagaame' ながあめ（battle-c19a.js）・第2幕 'nariyamazu' 鳴りやまず・'kusuburi' くすぶり（battle-c19b.js）
 // ここに ある 物（どの ボスも 同じ）:
 //   ・数は monsters-c18a.js の c18。人数で 合わせる きまり（few・bare・solo・monK）は 前の 部と 同じ
 //   ・たおさない: HP が 1 に なると 勝ち（KIT.down の 文。口の 中の 人などは KIT.clear で もどす）
@@ -16,9 +16,10 @@ import { TSUNA_KIT, KOE_KIT } from './battle-c18b.js';
 import { KITS18C, c18cHold, c18cNeedle } from './battle-c18c.js'; // 第3幕: 灯食い・ほころび
 import { KITS18D } from './battle-c18d.js'; // 第4幕: 借り巣・息づまり・大息づまり
 import { KITS19A } from './battle-c19a.js'; // 第2章 第1幕: ねこそぎ・ながあめ
+import { FX19B, KITS19B } from './battle-c19b.js'; // 第2幕: 鳴りやまず・くすぶり
 
 // 使う 時に 引く（ボスの ファイルと 読み合って いる ので、読む 順で 止まらない ように）
-const KITS = { get ikari() { return IKARI_KIT; }, get nomi() { return NOMI_KIT; }, get tsuna() { return TSUNA_KIT; }, get koe() { return KOE_KIT; }, get hikui() { return KITS18C.hikui; }, get hokorobi() { return KITS18C.hokorobi; }, get karisu() { return KITS18D.karisu; }, get ikizumari() { return KITS18D.ikizumari; }, get ooiki() { return KITS18D.ooiki; }, get nekosogi() { return KITS19A.nekosogi; }, get nagaame() { return KITS19A.nagaame; } };
+const KITS = { get ikari() { return IKARI_KIT; }, get nomi() { return NOMI_KIT; }, get tsuna() { return TSUNA_KIT; }, get koe() { return KOE_KIT; }, get hikui() { return KITS18C.hikui; }, get hokorobi() { return KITS18C.hokorobi; }, get karisu() { return KITS18D.karisu; }, get ikizumari() { return KITS18D.ikizumari; }, get ooiki() { return KITS18D.ooiki; }, get nekosogi() { return KITS19A.nekosogi; }, get nagaame() { return KITS19A.nagaame; }, get nariyamazu() { return KITS19B.nariyamazu; }, get kusuburi() { return KITS19B.kusuburi; } };
 let fx = null; const fxOf = () => (fx ||= Object.assign({}, ...Object.values(KITS).map((k) => k.fx)));
 export const c18State = (b) => b?.c18 || null;
 export const body18 = (b) => (b?.c18 ? b.get(b.c18.body) : null);
@@ -64,6 +65,7 @@ export function c18TurnStart(b, c, ev, stuck) {
 
 // ───────────── 技の こうか（battle-c9b.js の c9bEffect から）─────────────
 export function c18Effect(b, c, a, eff, ev) {
+  if (FX19B[eff.type]) { FX19B[eff.type](b, c, ev, null, null, { ...a, effect: eff }); return true; } // どの 戦いでも つかう 技
   const f = fxOf()[eff.type];
   if (!f) return false;
   f(b, c, ev, b.c18, conf(b), a);
@@ -86,6 +88,8 @@ export function c18Damage(b, c, t, dmg, info, ev) {
   if (c.id === st.body && t.side === 'ally') return Math.max(1, Math.round(dmg * (K.taken?.(b, st, conf(b), t, ev) ?? 1)));
   return dmg;
 }
+// 回復の 強さ（battle-c9a.js の c9aHealMul から。鳴りやまず: いやしの 音が 重なる）
+export const c18HealMul = (b, c) => (c?.side === 'ally' && live18(b) ? kitOf(b).heal?.(b, b.c18, conf(b), c) ?? 1 : 1);
 function down(b, body, ev) {
   const st = b.c18, K = kitOf(b);
   st.won = true;

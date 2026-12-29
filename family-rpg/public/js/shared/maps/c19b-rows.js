@@ -50,11 +50,13 @@ const room = (id, x, y, w, h, first, low, high = []) => ({ id, box: rect(x, y, w
 const court = (g, r) => { const b = r.box; fill(g, b.x - 1, b.y - 1, b.x + b.w, b.y + b.h, 'r'); fill(g, b.x, b.y, b.x + b.w - 1, b.y + b.h - 1, r.id); };
 export const K1_POS19 = { arrive: q(23, 42), south: row(22, 24, 45), north: row(23, 24, 0), back: q(23, 3), miru: rect(6, 38, 36), fuigo: rect(6, 30, 36), start: q(23, 40) };
 export const K1_ROOMS = [room('a', 17, 21, 4, 4, 1, [[18, 25], [19, 25], [18, 20], [19, 20]]), room('b', 27, 21, 4, 4, 1, [], [[26, 22], [26, 23], [31, 22], [31, 23]])];
+// ふいごの 台。横向きの 物は、上下を 低い 石積みに（手前の 高い かべで、ふいごが かくれる ため）
+const stand19 = (g, l) => { for (const f of l) if ('LR'.includes(f.dir)) put(g, [[f.at[0], f.at[1] - 1], [f.at[0], f.at[1] + 1], [f.at[0], f.at[1] + 2]].filter(([x, y]) => g[y][x] === 'W'), 'r'); put(g, l.map((f) => f.at), 'F'); };
 export const K1_FUIGO = [{ id: 'k1f', at: [15, 22], dir: 'R', stand: [14, 22], from: 'a', to: 'b' }];
 const K1 = (() => {
   const g = grid(48, 48, 'W'); fill(g, 0, 43, 47, 47, '~'); fill(g, 22, 43, 24, 45, 'k'); fill(g, 6, 28, 41, 42, '.'); fill(g, 23, 28, 24, 42, 'p'); fill(g, 11, 20, 14, 27, '.'); fill(g, 18, 26, 19, 29, 'p');
   fill(g, 17, 15, 24, 19, '.'); fill(g, 23, 20, 24, 20, 'H'); fill(g, 23, 21, 25, 24, 'u'); fill(g, 32, 14, 34, 24, 'u'); fill(g, 32, 13, 34, 13, 'H'); fill(g, 6, 5, 41, 12, '.'); fill(g, 23, 0, 24, 12, 'p');
-  for (const r of K1_ROOMS) court(g, r); put(g, K1_FUIGO.map((f) => f.at), 'F'); for (const [x, y, w, h] of [[9, 32, 2, 2], [33, 31, 2, 2], [30, 37, 2, 1], [14, 7, 2, 2], [28, 8, 2, 2]]) fill(g, x, y, x + w - 1, y + h - 1, 'W'); return toRows(g);
+  for (const r of K1_ROOMS) court(g, r); stand19(g, K1_FUIGO); for (const [x, y, w, h] of [[9, 32, 2, 2], [33, 31, 2, 2], [30, 37, 2, 1], [14, 7, 2, 2], [28, 8, 2, 2]]) fill(g, x, y, x + w - 1, y + h - 1, 'W'); return toRows(g);
 })();
 export const K1_DROPS = [{ ...rect(38, 12, 2), to: [38, 29] }, { ...rect(17, 16, 1, 2), to: [12, 21] }]; // 段から 下りる（いつでも）
 export const K1_CHESTS = [[8, 37], [9, 7]];
@@ -72,7 +74,7 @@ const K2 = (() => {
   fill(g, 30, 8, 42, 38, '.'); fill(g, 28, 35, 29, 36, 'p'); fill(g, 21, 30, 29, 31, '.'); fill(g, 21, 9, 29, 12, '.'); // 宿の 庭
   fill(g, 29, 25, 29, 26, 'H'); fill(g, 28, 25, 28, 26, 'u'); fill(g, 29, 16, 29, 17, 'H'); fill(g, 28, 16, 28, 17, 'u');
   fill(g, 5, 4, 19, 28, '.'); fill(g, 14, 13, 21, 20, 'W'); fill(g, 16, 15, 20, 18, 'u'); fill(g, 21, 16, 21, 17, 'u'); fill(g, 21, 25, 21, 26, 'u'); fill(g, 20, 25, 20, 26, 'H'); fill(g, 10, 0, 11, 27, 'p'); // 出口の 側・高い 所の 箱
-  for (const r of K2_ROOMS) court(g, r); put(g, K2_FUIGO.map((f) => f.at), 'F');
+  for (const r of K2_ROOMS) court(g, r); stand19(g, K2_FUIGO);
   fill(g, 32, 13, 41, 19, 'o'); fill(g, 36, 19, 37, 19, 'p'); fill(g, 30, 40, 45, 49, 'w'); fill(g, 31, 42, 44, 47, 'f'); fill(g, 37, 48, 38, 48, 'f'); // 宿（外・中）
   for (const [x, y, w, h] of [[7, 37, 2, 1], [15, 42, 2, 2], [32, 31, 2, 2], [40, 27, 2, 1], [7, 9, 2, 2], [16, 24, 2, 1]]) fill(g, x, y, x + w - 1, y + h - 1, 'W'); return toRows(g);
 })();
@@ -97,7 +99,7 @@ const K3 = (() => {
   for (const x of [9, 25]) { fill(g, x, 33, x + 1, 35, 'p'); fill(g, x, 25, x + 1, 26, 'p'); fill(g, x + 4, 33, x + 5, 34, 'u'); fill(g, x + 4, 35, x + 5, 35, 'H'); fill(g, x + 4, 26, x + 5, 26, 'u'); fill(g, x + 4, 25, x + 5, 25, 'H'); }
   fill(g, 16, 28, 18, 31, 'u'); fill(g, 34, 22, 35, 22, 'u'); fill(g, 34, 23, 35, 23, 'H'); fill(g, 34, 15, 35, 15, 'u'); fill(g, 34, 14, 35, 14, 'H'); // 高い 道
   fill(g, 26, 5, 38, 13, '.'); disc(g, 20, 8, 12, 5, 'C'); fill(g, 9, 10, 13, 13, '.', ['W']); fill(g, 0, 0, 45, 1, 'W'); // 灰の 広場
-  for (const r of K3_ROOMS) court(g, r); put(g, K3_FUIGO.map((f) => f.at), 'F'); for (const [x, y, w, h] of [[8, 40, 2, 2], [31, 39, 3, 1], [13, 19, 2, 2], [36, 7, 2, 2]]) fill(g, x, y, x + w - 1, y + h - 1, 'W'); return toRows(g);
+  for (const r of K3_ROOMS) court(g, r); stand19(g, K3_FUIGO); for (const [x, y, w, h] of [[8, 40, 2, 2], [31, 39, 3, 1], [13, 19, 2, 2], [36, 7, 2, 2]]) fill(g, x, y, x + w - 1, y + h - 1, 'W'); return toRows(g);
 })();
 export const K3_DROPS = [{ ...rect(10, 13, 2), to: [10, 18] }, { ...rect(16, 31, 2), to: [16, 37] }];
 export const K3_CHESTS = [[18, 29], [6, 21]]; // 1つ目は、けむりを a へ 寄せると 取れる

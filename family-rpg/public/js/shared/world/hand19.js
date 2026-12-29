@@ -41,7 +41,9 @@ const HAS = /\{(t[1-8]|nioi)\}/, ALL = /\{t([1-8])\}/g;
 const lines = (st) => (st[0] === 'say' ? [st[2]] : st[0] === 'choice' ? [st[1], ...(st[2] || [])] : []);
 export const hasHand19 = (steps) => steps.some((st) => lines(st).some((q) => typeof q === 'string' && HAS.test(q)));
 // その 人に 送る 段。文に 手が 出る 時は、手の 形の 番号も つける（画面が 絵を ならべる）: ['say', 名前, 文, { te: [1, 4] }]
-export function fillHand19(run, m, steps) {
+//   ['each19', 段, 段] … その 人の 画面だけの 段（3-2 の「いっしょに聞く」を 選んだ 人 run.in19 は 前・ほかの 人と 後から 来た 人は 後ろ。data/story-c19b-kit.js の eachChoice）
+export function fillHand19(run, m, steps0) {
+  const steps = steps0.some((st) => st[0] === 'each19') ? steps0.flatMap((st) => (st[0] === 'each19' ? st[run.in19?.has(m.id) ? 1 : 2] : [st])) : steps0;
   if (!hasHand19(steps)) return steps; const te = m.char?.te19, put = (q) => (typeof q === 'string' ? q.replace(ALL, (_, n) => handWord(te, +n)).replaceAll('{nioi}', () => nioiOf(run, m)) : q);
   return steps.map((st) => { const l = lines(st); if (!l.some((q) => typeof q === 'string' && HAS.test(q))) return st; if (st[0] === 'choice') return ['choice', put(st[1]), st[2]?.map(put), ...st.slice(3)]; const n = [...new Set([...String(st[2]).matchAll(ALL)].map((q) => +q[1]))]; return ['say', st[1], put(st[2]), ...(n.length ? [{ te: n }] : [])]; });
 }
