@@ -3,6 +3,7 @@
 //       mask … 文字の 行（'.' と ' ' は 帆で ない）。無ければ だ円。dents … [[x, y, rx, ry]] 座った 跡の へこみ（左上から マス）。old … 一番 古い ぬい目の 点の ならび [[x, y], …]
 //   nestring18 { w, h } … フウラの 巣の 丸い 空き地: 明るい こけ・ふみならした 輪・ふちに 寄った 羽
 //   ring18 { w, h, mask? } … 幹の 床: まん中から 広がる 年輪・ひび・ふみへった 道
+//   nebashi18 { w, h, seed } … 根の 橋（よこ）: 太い 根が 3本 より合って ふきぬけを わたる。両はしの 1マスは 足場を つかむ 細い 根
 import { makeCanvas } from './pixel.js';
 import { hash2 } from '../../shared/rng.js';
 import { shade, patches, outline, smooth, vn } from './c18c-cloth.js';
@@ -42,4 +43,19 @@ export function ring18(p) {
   for (let i = 0; i < 9; i++) { const a = i / 9 * TAU + R(i, 71) * 0.4, r0 = 10 + R(i, 72) * M * 0.4, r1 = r0 + M * (0.16 + R(i, 73) * 0.3), P = Array.from({ length: 9 }, (_, k) => { const e = r0 + (r1 - r0) * k / 8, t = a + (R(k, 74 + i) - 0.5) * 0.05; return [cx + cos(t) * e, cy + sin(t) * e * 0.86, (1 - Math.abs(k / 4 - 1)) * 3.4 + 0.6]; }); g.fillStyle = 'rgba(66,40,24,0.7)'; g.beginPath(); P.forEach(([x, y, k]) => g.lineTo(x - sin(a) * k, y + cos(a) * k)); [...P].reverse().forEach(([x, y, k]) => g.lineTo(x + sin(a) * k, y - cos(a) * k)); g.fill(); }
   for (let i = 0; i < w * h * 0.7; i++) { g.fillStyle = i % 2 ? 'rgba(255,240,206,0.36)' : 'rgba(110,72,42,0.26)'; g.fillRect(R(i, 81) * W, R(i, 82) * H, 2 + R(i, 83) * 7, 1.6); } const v = g.createRadialGradient(cx, cy, M * 0.4, cx, cy, M * 1.05); v.addColorStop(0, 'rgba(60,36,22,0)'); v.addColorStop(1, 'rgba(60,36,22,0.42)'); g.fillStyle = v; g.fillRect(0, 0, W, H); g.restore();
   if (!p.mask) { g.strokeStyle = 'rgba(82,52,32,0.85)'; g.lineWidth = 4; g.beginPath(); shape(g, p); g.stroke(); } c.pr = Z; return [c];
+}
+export function nebashi18(p) {
+  const { w, h, seed: s = 0 } = p, W = w * Z, H = h * Z, c = makeCanvas(W, H), g = c.getContext('2d'), N = 40; g.lineJoin = g.lineCap = 'round';
+  const root = (f, r, C, o = {}) => { // 太さの かわる 根。f(u) → y、r(u) → 半分の 太さ
+    const a = o.a ?? 0, b = o.b ?? 1, P = Array.from({ length: N + 1 }, (_, i) => { const u = a + (b - a) * i / N; return [u * W, f(u), r(u)]; }), band = (k0, k1, col) => { g.fillStyle = col; g.beginPath(); P.forEach(([x, y, q]) => g.lineTo(x, y + q * k0)); [...P].reverse().forEach(([x, y, q]) => g.lineTo(x, y + q * k1)); g.closePath(); g.fill(); };
+    g.strokeStyle = C[0]; g.lineWidth = 3.4; g.beginPath(); P.forEach(([x, y, q]) => g.lineTo(x, y - q)); [...P].reverse().forEach(([x, y, q]) => g.lineTo(x, y + q)); g.closePath(); g.stroke(); band(-1, 1, C[2]); band(0.34, 1, C[1]); band(0.72, 1, C[0] + '88'); band(-0.86, -0.42, C[3]); band(-0.76, -0.6, C[4]);
+    for (let i = 0; i < 5; i++) { const k = -0.3 + i * 0.27, d = R(i, 91 + s) * 6; g.strokeStyle = i % 2 ? 'rgba(52,32,22,0.5)' : 'rgba(240,206,156,0.3)'; g.lineWidth = 1.2; g.beginPath(); P.slice(2, -2).forEach(([x, y, q], j) => g.lineTo(x, y + q * (k + sin(j * 0.7 + d) * 0.07))); g.stroke(); }
+  }, C = ['#33211a', '#6b4a33', '#946b49', '#b98f64', '#dcb88a'], CD = ['#2a1b16', '#4f3728', '#6d4e38', '#87654a', '#a37f5c'], mid = H / 2;
+  // 影（ふきぬけの 底へ 落ちる）と、下に たれる 細い 根
+  g.fillStyle = 'rgba(8,5,6,0.42)'; g.beginPath(); g.ellipse(W / 2, mid + H * 0.34, W * 0.27, H * 0.14, 0, 0, TAU); g.fill();
+  for (let i = 0; i < 6; i++) { const x = W * (0.31 + i * 0.07 + R(i, 95 + s) * 0.03), l = 6 + R(i, 96 + s) * 8, y0 = mid + H * 0.3; g.strokeStyle = CD[0]; g.lineWidth = 4.2; g.beginPath(); g.moveTo(x, y0); g.quadraticCurveTo(x + 3, y0 + l * 0.6, x + (i % 2 ? 4 : -3), y0 + l); g.stroke(); g.strokeStyle = CD[2]; g.lineWidth = 1.8; g.stroke(); }
+  // 端から 端まで つづく 根。まん中で より合い、両はしは 細く 分かれて 足場の 上を つかむ
+  const ease = (e) => e * e * (3 - 2 * e); for (const [yl, yr, a, q, r, e0, C1] of [[-34, -24, -17, 0.6, 6.4, 0.04, CD], [27, 36, 20, 2.6, 6.6, 0.03, CD], [-19, -35, -12, 4.2, 8.6, 0.015, C], [36, 22, 13, 1.7, 9, 0.02, C], [6, -8, -1, 3.2, 9.6, 0, C], [-6, 10, 5, 5.6, 6.6, 0.05, CD]]) root((u) => { const k = u < 0.5 ? u : 1 - u, e = ease(cl((k - 0.08) / 0.26)), t = u < 0.5 ? yl : yr; return mid + t * (1 - e) + a * e + sin(u * TAU * 1.6 + q + s) * (3.4 * e + 1.2) + sin(u * 40 + q) * 1.5 * (1 - e); }, (u) => { const k = min(u, 1 - u); return 0.8 + r * cl((k - e0) / 0.3) ** 0.75 * (1 + sin(u * 26 + q) * 0.06); }, C1, { a: e0, b: 1 - e0 });
+  for (let i = 0; i < 9; i++) { const u = 0.3 + R(i, 97 + s) * 0.4, x = u * W, y = mid + (R(i, 98 + s) - 0.5) * 44; g.fillStyle = i % 2 ? 'rgba(126,150,92,0.85)' : 'rgba(98,122,74,0.85)'; g.beginPath(); g.ellipse(x, y, 3 + R(i, 99) * 3, 2, 0, 0, TAU); g.fill(); } // こけ
+  c.pr = Z; return [c];
 }

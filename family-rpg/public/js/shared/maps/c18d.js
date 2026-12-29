@@ -11,7 +11,7 @@ import { attachPeople18d } from './c18d-people.js';
 
 const D = (k) => T[`C18D_${k}`], SAFE = 'safe:c18d';
 const LEG_N = { W: D('WOODS'), D: D('DARK'), g: D('MOSS'), f: D('FEATH'), r: D('ROAD'), R: D('CRAG'), w: D('CRAG'), k: D('CRAG'), P: D('PERCH'), c: D('CREAK'), '~': D('POOL'), n: D('POOL'), C: D('CLEAR'), o: D('NPROP') };
-const LEG_T = { '#': D('RING'), h: D('HEART'), s: D('SHELF'), v: D('HOLLOW'), l: D('LADDER'), L: D('LEAF'), b: D('HEART'), K: D('CLAWS'), w: D('WORDS'), H: D('HANDR'), p: D('SAP'), t: D('STILL'), i: D('INSAIL'), o: D('TPROP') };
+const LEG_T = { '#': D('RING'), h: D('HEART'), s: D('SHELF'), v: D('HOLLOW'), l: D('LADDER'), L: D('LEAF'), b: D('NEHASHI'), K: D('CLAWS'), w: D('WORDS'), H: D('HANDR'), p: D('SAP'), t: D('STILL'), i: D('INSAIL'), o: D('TPROP') };
 const LEG_U = { B: D('BARK'), O: D('OUT'), n: D('TSAIL'), s: D('TSEAM'), d: D('OLD'), D: D('DENT'), S: D('STONE'), o: D('UPROP') };
 // c18 … 嵐の 内側（フウラ・竜の 乗る 風が ない。ルーラ・リレミトは いつも どおり）。flip18 … 印で 置き物・地面の 絵が かわる 地図（枝の 上がり 下がり）
 const look = { c15: false, c18: true, ruraHere: true, kind: 'dungeon', flip18: true, soft18: true };

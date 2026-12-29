@@ -1,6 +1,6 @@
 // 第6部 第1章 第4幕の じめん（2301〜2370）。render/tiles-c9a.js が まぜる。番号と 名前の 表は docs/part6-c18d-art.md ※ ネタバレ注意
 //   森: MOSS こけ・FEATH 羽の つもった 所・ROAD ふまれた 道・WOODS 銀の 木の かべ・DARK おく・BOUGH 上の 道（太い 枝）・AIR 枝の 外・WHITE 白い 皮・BLACK 黒い 皮・PERCH 止まり木・CREAK きしむ 枝の 影・POOL 水・CRAG 岩だな・CLEAR 丸い 空き地
-//   幹: RING 年輪の かべ・HEART 床・SHELF 足場・HOLLOW ふきぬけ・HANDR 手すり・LADDER はしご・LEAF 葉の 船・CLAWS つめの 跡・WORDS 字・SAP しずく・STILL 止まった 風・INSAIL 内がわから 見た 帆
+//   幹: RING 年輪の かべ・HEART 床・SHELF 足場・HOLLOW ふきぬけ・HANDR 手すり・LADDER はしご・LEAF 葉の 船・CLAWS つめの 跡・WORDS 字・SAP しずく・STILL 止まった 風・INSAIL 内がわから 見た 帆・NEHASHI 根の 橋（下は ふきぬけの 暗がり。根は 1まい絵 nebashi18）
 //   うろ: TSAIL 帆・TSEAM ぬい目・OLD 一番 古い ぬい目・STONE ふちの 石・BARK ふちの 木・OUT 外の 光・DENT へこみ。大きな 絵は 地面の 1まい絵（c18d-ground.js の uro18・nestring18・ring18）
 import { T } from '../../shared/tiles.js';
 import { C15A_EXT, C15A_STAND, wide, mod, H } from './tiles-c15a.js';
@@ -54,7 +54,7 @@ const outPx = (X, Y) => { const n = wide(X, Y, 16, 3211) * 0.7 + wide(X, Y, 8, 3
 const dentPx = (X, Y) => { const c = tsailPx(X, Y); return c === '#b4bac6' ? '#98a0b2' : c === '#f8f8f2' ? '#d0d5de' : wide(X, Y, 8, 3221) > 0.5 ? '#bcc4d0' : '#aeb6c6'; };
 
 const G = { MOSS: all(mossPx), FEATH: all(featPx), ROAD: all(roadPx), CLEAR: all(clearPx), WOODS: wallOf(woodsF, woodsT, ['#dfe6da', '#6f8a7b', '#1a2b25']), DARK: all(darkPx), BOUGH: all(boughPx), AIR: all(airPx), WHITE: all(whitePx), BLACK: all(blackPx), PERCH: all(perchPx), CREAK: all(creakPx), POOL: all(poolPx), CRAG: wallOf(cragF, cragT, ['#d8dcd0', '#a5aca2', '#3c413e']),
-  RING: wallOf(ringF, ringT, ['#e9cfa2', '#a67c50', '#33221a']), CLAWS: wallOf(clawsF, ringT, ['#e9cfa2', '#a67c50', '#33221a']), WORDS: wallOf(wordsF, ringT, ['#e9cfa2', '#a67c50', '#33221a']), INSAIL: wallOf(insailF, insailT, ['#ffffff', '#efe7d4', '#8c7f6a']), HEART: all(heartPx), SHELF: all(shelfPx), HOLLOW: all(hollowPx), HANDR: wallOf(handF, handT, ['#fff2d0', '#c99a66', '#6a4a34']), LADDER: all(laddPx), LEAF: all(leafPx), SAP: all(sapPx), STILL: all(stillPx),
+  RING: wallOf(ringF, ringT, ['#e9cfa2', '#a67c50', '#33221a']), CLAWS: wallOf(clawsF, ringT, ['#e9cfa2', '#a67c50', '#33221a']), WORDS: wallOf(wordsF, ringT, ['#e9cfa2', '#a67c50', '#33221a']), INSAIL: wallOf(insailF, insailT, ['#ffffff', '#efe7d4', '#8c7f6a']), HEART: all(heartPx), SHELF: all(shelfPx), HOLLOW: all(hollowPx), NEHASHI: all(hollowPx), HANDR: wallOf(handF, handT, ['#fff2d0', '#c99a66', '#6a4a34']), LADDER: all(laddPx), LEAF: all(leafPx), SAP: all(sapPx), STILL: all(stillPx),
   TSAIL: all(tsailPx), TSEAM: all(tseamPx), OLD: all(oldPx), STONE: wallOf(stoneF, stoneT, ['#eceee8', '#c6cac5', '#54595a']), BARK: wallOf(barkF, barkT, ['#d2bb9a', '#9d8469', '#2c211c']), OUT: all(outPx), DENT: all(dentPx) };
 const STAND = { NPROP: [mossPx, '#8a9a80'], TPROP: [heartPx, '#b08a5c'], UPROP: [tsailPx, '#a8aeb8'] };
 export const C18D_PAINTERS = Object.fromEntries([...Object.entries(G), ...Object.entries(STAND).map(([k, [px]]) => [k, all(px)])].map(([k, f]) => [t(k), f]));

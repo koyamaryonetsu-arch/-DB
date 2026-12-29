@@ -71,9 +71,10 @@ const nuno1 = () => [rustle, hush(1500), ...S(NU, '……しおっからい。')
 const hi0 = () => [...S(HI, 'この花がね。何て花か、\n分かれば、いいんだが。'), ['flag', K.tc0]];
 const chizu = () => [...S(CZ, 'この花は、ホシフル村の\n土手だけに、咲くんです。'), ['flag', K.tch]];
 const post = S(PO, '土手の家じゃな。', '手紙が来ると、わしが読む。\n……返事も、わしが書く。');
+const dt = (art, dir = 'right') => man('dote', 22.5, 112.5, dir, art); // 紙を 見る → かまどの 方へ → 真っ黒な 手で 渡す
 const dote = (x) => {
   if (x.flag(K.tc)) return S(DOTE18, '灯が、向こうにも、見える気が\nするんです。……星ですけど。'); if (x.flag(K.tte) || !x.flag(K.tc0)) return S(DOTE18, '……うちも、毎晩、同じ時に、\n灯を消すんです。わけは、聞いても。');
-  return crew(['sp'], [rustle, hush(3000), ...S(DOTE18, 'これ、……わたしです。', 'すすが落ちなくて、しかられた。\nそれだけ、覚えてる。'), ...S(SP, '灯の番を、してる人が、\n持ってたの。'), ...S(DOTE18, '灯の番。'), hush(1300), ...S(DOTE18, '……うちも、毎晩、同じ時に、\n灯を消すんです。わけは、聞いても。'), tap, hush(700), tap, hush(1500), rustle, hush(900), ['flag', K.tte]]);
+  return crew(['sp'], [rustle, ['hideNpc', 'c18d_dote'], ['hideNpc', 'c18d_dote_n'], dt('_kami'), hush(3000), ...S(DOTE18, 'これ、……わたしです。', 'すすが落ちなくて、しかられた。\nそれだけ、覚えてる。'), ...S(SP, '灯の番を、してる人が、\n持ってたの。'), ...S(DOTE18, '灯の番。'), hush(1300), ...S(DOTE18, '……うちも、毎晩、同じ時に、\n灯を消すんです。わけは、聞いても。'), dt('', 'up'), tap, hush(700), tap, hush(1500), dt('_sumi'), rustle, hush(900), ['flag', K.tte], hush(700), ...gone('dote'), ['hideNpc', 'c18d_dote', false], ['hideNpc', 'c18d_dote_n', false]]);
 };
 const hi1 = () => [rustle, hush(2300), ...S(HI, 'おい。……わしより、大きいぞ。'), hush(4000), ...crew(['no', 'sp'], [...S(NO, '行くか。呼んでもらえる。'), ...S(HI, 'いや。残るよ。', 'わしが行ったら、夜に、\n灯をへらす者が、いない。'), hush(2000), ...S(HI, '……毎晩、同じ時に、消すって\n言ったかい。'), ...S(SP, 'うん。'), ...S(HI, 'そうか。じゃあ、遅れられんな。'), rustle, hush(1700), ...mark(K.tc)])];
 const apron = () => [hand18(G.maekake, I.maekake, S(NU, '取りに来ない人が、いてね。\n四十二年、しまってある。', '来たての年に、作ったんだ。\n……小さくなったろうから、あげるよ。'), 'c18d_side'), ['flag', K.tdone]];

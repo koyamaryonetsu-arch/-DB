@@ -77,7 +77,7 @@ const machi = () => { // 1軒目は 近くで 見た 家（戸を たたかな�
 };
 const [NX, NY] = c(TN.narabi);
 const houseScene = () => [
-  fadeOut, ['guestHide', true], ['teleport', W3.town, NX + 5.2, NY + 2.2, 'left'], NIGHT, ['bgm', M.doors, { level: 1, phase: 0 }], man('narabi', NX, NY - 0.1, 'down'), lampAt('k0', NX - 1.4, NY + 0.1), tw('_kago', NX + 3.4, NY + 1.6, 'left'), set('_hi', NX + 6, NY + 1.8, 'left'), ['hideNpc', 'c18c_narabi_n'], ['look', NX + 1.6, NY + 0.6], fadeIn, mv('towa', NX + 0.1, NY + 1.5, 1), ['face', 'towa', 'up'], mv('seto', NX + 3, NY + 1.7, 1.2), hush(1100), ...S(TW, 'ありませんでした。'), tw('_kagorei', NX + 0.1, NY + 1.5, 'up'), hush(1100), man('narabi', NX, NY - 0.1, 'down', '_rei'), hush(7000), shut, hush(1200), ...machi(), pic('dark'), fadeOut, ...gone('narabi', 'towa', 'seto', 'k0'), ['hideNpc', 'c18c_narabi_n', false], pic(),
+  fadeOut, ['guestHide', true], ['teleport', W3.town, NX + 5.2, NY + 2.2, 'left'], NIGHT, ['bgm', M.doors, { level: 1, phase: 0 }], man('narabi', NX, NY - 0.1, 'down'), lampAt('k0', NX - 1.4, NY + 0.1), tw('_kago', NX + 3.4, NY + 1.6, 'left'), set('_hi', NX + 6, NY + 1.8, 'left'), ['hideNpc', 'c18c_narabi_n'], ['look', NX + 1.6, NY + 0.6], fadeIn, mv('towa', NX + 0.1, NY + 1.5, 1), ['face', 'towa', 'up'], mv('seto', NX + 3, NY + 1.7, 1.2), hush(1100), ...S(TW, 'ありませんでした。'), tw('_kagorei', NX + 0.1, NY + 1.5, 'up'), hush(1100), man('narabi', NX, NY - 0.1, 'down', '_fukai'), hush(7000), shut, hush(1200), ...machi(), pic('dark'), fadeOut, ...gone('narabi', 'towa', 'seto', 'k0'), ['hideNpc', 'c18c_narabi_n', false], pic(),
 ];
 // ───── 3-3 十七 ─────  道の 上。戸の 前では ない
 const [RX, RY] = c(TN.road17);
