@@ -137,6 +137,9 @@ const FORMS = [
   // 第6部 第1章 第4幕（借り巣・息づまり・大息づまり）
   ...[[{ at18: 'futoi' }, 'fukai'], [{ at18: 'hoso' }, 'asai'], [{ fell18: 1 }, 'ochi'], [{ down18: 1 }, 'saru']].map(([o, s]) => ['c18d_karisu', { c18Kind: 'karisu', ...o }, `c18d_karisu~${s}`]),
   ...['ikizumari', 'ooiki'].flatMap((k) => [[{ aim18: 0 }, 'muku'], [{ loose18: 2 }, 'yurumu'], [{ tome18: 1 }, 'tome'], [{ down18: 1 }, 'hodoke'], ...(k === 'ooiki' ? [[{ ibiki18: 1 }, 'ibiki']] : [])].map(([o, s]) => [`c18d_${k}`, { c18Kind: k, ...o }, `c18d_${k}~${s}`])),
+  // 第6部 第2章 第1幕（ねこそぎ: 食べた 数と 体力半分／ながあめ: 今の 空と 体力半分）
+  ...[[{ futo19: 1 }, 'futo'], [{ futo19: 2 }, 'futo2'], [{ fast18: 1 }, 'hige'], [{ fast18: 1, futo19: 1 }, 'higefuto'], [{ fast18: 1, futo19: 2 }, 'higefuto2'], [{ down18: 1 }, 'tome']].map(([o, s]) => ['c19a_nekosogi', { c18Kind: 'nekosogi', ...o }, `c19a_nekosogi~${s}`]),
+  ...[...['zaa', 'kami', 'hare'].flatMap((k) => [[{ sky19: [k, 'ko', 'ko'] }, k], [{ sky19: [k, 'ko', 'ko'], fast18: 1 }, `hiku${k}`]]), [{ sky19: ['ko', 'zaa', 'ko'], fast18: 1 }, 'hiku'], [{ down18: 1 }, 'tome']].map(([o, s]) => ['c19a_nagaame', { c18Kind: 'nagaame', ...o }, `c19a_nagaame~${s}`]),
 ];
 const PLAIN = { c15c_cage: { c15cKind15: 'cage' } }; // ふだんの しるし（おりは いつも 大きい）
 const SCENE = ['c17a_pikapikan~sleep', 'c15d_king~egg', 'c15c_barrel~back', 'c18c_hikui~kaji', 'c18c_hikui~kieru', 'c18c_hikui~shiro', 'c18c_hokorobi~half', 'c18b_koe~moon', 'c18b_tsuna~cut', // 場面の 絵（戦いの 姿では ない）

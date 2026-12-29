@@ -13,8 +13,14 @@ import { PART6_C18A_OPEN } from '../maps/c18a-flags.js';
 import { PART6_C18B_OPEN } from '../maps/c18b-flags.js';
 import { PART6_C18C_OPEN } from '../maps/c18c-flags.js';
 import { PART6_C18D_OPEN } from '../maps/c18d-flags.js';
+import { PART6_C19A_OPEN } from '../maps/c19a-flags.js';
 
 export const NEWS = [
+  // 第6部 第2章 第1幕
+  ...(PART6_C19A_OPEN ? [{
+      id: 'r194-c19a', date: '2026-12-29', title: '第6部の第2章が始まる',
+      text: '町の下から、舟で新しい海へ出られます。第1章を終えた人は、目標を見て進んでください。\nどちらからでも行ける二つの島、道を作る新しい遊び、新しい魔物とボス、着られる見た目の品が増えました。',
+    }] : []),
   // 横から見る 冒険: 通常攻撃の 見た目（client/render/famact-swing.js）
   ...(FAMILY_DUNGEON_OPEN && fdOf('side').ready ? [{
       id: 'r193-fd-swing', date: '2026-12-29', title: '攻撃の動きが変わった',

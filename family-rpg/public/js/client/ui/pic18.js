@@ -24,6 +24,7 @@ export function closePic18(fade = false) {
 const later = new Set(); // あとで 浮かぶ 声（{ delay }）
 export function clear18() { closePic18(); later.forEach(clearTimeout); later.clear(); document.querySelectorAll('#fx .pic18, #fx .voice18').forEach((q) => q.remove()); }
 export const pic18On = () => cur?.kind || null;
+export const pic18Now = () => (cur?.pics ? { kind: cur.kind, s: (now() - cur.t0) / 1000 } : null); // 出て いる 絵と、出てからの 秒（雨の 音を 絵に 合わせる。client/audio-scene.js）
 
 function size(c) { const k = Math.min(devicePixelRatio || 1, 1.5), W = Math.max(2, Math.round(innerWidth * k)), H = Math.max(2, Math.round(innerHeight * k)); c.cv.width = W; c.cv.height = H; c.W = innerWidth; c.H = innerHeight; try { c.draw = c.pics?.[c.kind]?.(W, H, c.to, c.env) || null; } catch (e) { console.warn('pic18', e); c.draw = null; } }
 function tick(c) {
@@ -37,7 +38,7 @@ export const paperSize = (L) => +Math.min(7, 64 / (Math.max(...L.map((t) => [...
 export function pic18(g, kind, o = {}) {
   if (!kind) { closePic18(true); return null; }
   g.script?.closeDialog?.();
-  const cutTo = kind.startsWith('cut_d_') && ['at', 'step', 'from'].some((k) => cur?.to[k] !== o[k]); // 第4幕: 場面（at・step・from）が ちがえば、新しい 絵として うつす
+  const cutTo = /^cut_[de]_/.test(kind) && ['at', 'step', 'from', 'n', 'cloth', 'bag', 'old', 'name', 'big'].some((k) => cur?.to[k] !== o[k]); // 第4幕・第2章: 場面（at・step・n など）が ちがえば、新しい 絵として うつす
   if (cur?.kind === kind && !cutTo && kind !== 'title' && kind !== 'cloth18') { cur.from = cur.o || cur.to; cur.to = o.keep ? { ...cur.to, ...o } : o; cur.at = now(); return null; }
   const old = cur, cv = makeCanvas(2, 2), c = { kind, cv, to: o, from: null, t0: now(), at: now(), env: { npcSprite: null, folk: folkOf(g) } };
   c.box = el('div', { class: `pic18 p18-${kind}` }, cv); if (o.lines) c.box.append(el('div', { class: 'p18-lines' }, ...o.lines.map((t, i) => el('div', { class: i ? 'big' : 'small', text: t }))));

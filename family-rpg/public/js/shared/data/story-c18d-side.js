@@ -117,11 +117,14 @@ export const sideScripts18d = (on) => ({
 // ───── つなぎ ─────
 const BUSY = (q) => !['say', 'sfx', 'wait'].includes(q[0]), run0 = (f, x) => (typeof f === 'function' ? f(x) || [] : f || []);
 const quiet = (f, x) => { QUIET18C.on = QUIET18.on = true; try { return run0(f, x); } finally { QUIET18C.on = QUIET18.on = false; } }; // 前の 幕の 一言は ぬいた、前の 用事だけ
+export const QUIET18D = { on: false }; // 第2章（story-c19a-side.js）: この 幕の 一言を 言わない（新しい 一言に かわる 時）
+export const quiet18d = (f, x) => { QUIET18D.on = true; try { return quiet(f, x); } finally { QUIET18D.on = false; } };
 const wrap = (prev, id, now0) => (x) => {
   if (!x.flag(C18C.act3)) return run0(prev, x);
   if (questNow18b(id)(x) || oldQuest18(id)(x)) return run0(prev, x);
   const old = quiet(prev, x); if (old.some((q) => q[0] === 'flag')) return old; // 前からの 場面・手がかり
   const q18 = QUEST18D[id]?.(x); if (q18) return OLDSCREEN(x) ? [TELL, ...old] : [...q18, ...old.filter(BUSY).filter((s) => s[0] !== 'call')];
+  if (QUIET18D.on) return old;
   const now = now0?.(x); if (!now) return run0(prev, x);
   if (id === 'c17d_ship') return [...now, ...old.filter((q) => !(q[0] === 'say' && q[1] === SV))];
   return !old.some(BUSY) ? now : [...now, ...(id !== 'c15a_chizu' && old.some((q) => q[0] === 'choice') ? old : old.filter(BUSY))];

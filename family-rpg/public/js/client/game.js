@@ -5,11 +5,12 @@ import { RaceGame } from './race.js';
 import { TennisGame } from './tennis.js';
 import { FuuraFly } from './fuura-fly.js';
 import { useLand } from '../shared/land-names.js'; // 第150回: 家族が つけた 名前
+import { on19 } from './c19a-play.js';
 import { onSail18 } from './c18c-play.js';
 import { closeNameLand, quitLand } from './ui/name-land.js';
 import { onTogether, closeTogether } from './ui/together.js'; // 第159回
 import { clearTitle17 } from './ui/title17.js';
-import { clear18 } from './ui/pic18.js'; // 第6部: 画面 いっぱいの 絵
+import { clear18, pic18Now } from './ui/pic18.js'; // 第6部: 画面 いっぱいの 絵
 import { setDishes } from './dish-field.js';
 import { updateTreasureAsk } from './ui/treasure.js';
 import { stuckNow, turnLost, recallTurns } from './battle-ready.js';
@@ -133,6 +134,7 @@ export class Game {
     addEventListener('pointerup', kick);
     addEventListener('keydown', kick);
     document.addEventListener('visibilitychange', () => {
+      this.sceneAudio.setHidden(document.hidden); // 第6部: 画面を 閉じて いる 間は 雨の 音を 止める
       if (document.hidden) return;
       this.audio.resumeIfNeeded();
       if (this.inWorld) this.keepAwake(true);
@@ -585,6 +587,7 @@ export class Game {
         this.tennis.onMsg(m);
         break;
       case 'sail18': onSail18(this, m); break; // 第6部 第3幕: 帆の 上で はずむ・下りる
+      case 'c19': on19(this, m); break; // 第6部 第2章: もや
       case 'ff': this.fly.onMsg(m); break;
       case 'setPos':
         this.applyPos(m.map, m.x, m.y, m.dir, m.seq, m.fly);
@@ -819,7 +822,7 @@ export class Game {
     const still = since('still', this.busy && this.script.running && !shown && !this.script.rolling);
     const push = since('push', !canMove && !open && !!(this.input.dir.x || this.input.dir.y));
     // 2びょう いじょう 待ったら、なぜ 動けないかを 小さく 知らせる
-    this.waitNote(since('note', (waiting || asked) && !open && !this.battleClosing) > 2000, waiting ? undefined : '次の場面を待っています…');
+    this.waitNote(since('note', (waiting || asked) && !open && !this.battleClosing) > 2000, !waiting ? '次の場面を待っています…' : this.visitingLeader() ? undefined : 'みんなを待っています…'); // 自分が リーダーの 時（家族 みんなで 答える 所で、先に 答えた あと）は「リーダーが…」と 出さない
     const wait30 = since('waiting', (waiting || asked) && !open && !this.battleClosing);
     if (still > 15000 || push > 4000 || wait30 > 30000) this.showRescue();
     // 動ける・文が また 出た（場面が 進んだ）なら 止まって いない。大事な 場面の 絵の 上に のこさない
@@ -1095,6 +1098,7 @@ export class Game {
   syncSceneAudio(force = false) {
     if (!this.field?.map || !this.field.me || this.sceneAudioBroken) return;
     try {
+      this.sceneAudio.pic = pic18Now();
       this.sceneAudio.syncField(this, performance.now(), force);
     } catch (e) {
       // こわれても 音楽は そのまま（1回だけ 記録）

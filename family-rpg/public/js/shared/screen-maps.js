@@ -10,6 +10,7 @@ import { PART6_C18A_OPEN, C18A } from './maps/c18a-flags.js';
 import { PART6_C18B_OPEN } from './maps/c18b-flags.js';
 import { PART6_C18C_OPEN } from './maps/c18c-flags.js';
 import { PART6_C18D_OPEN } from './maps/c18d-flags.js';
+import { C19A, PART6_C19A_OPEN } from './maps/c19a-flags.js';
 import { C15A } from './maps/c15a-flags.js';
 
 export const SCREEN_FROM = 15; // 第5部 第1章から
@@ -19,12 +20,12 @@ export const SCREEN_OLD_TEXT = '新しい冒険の前に、画面を開き直し
 export const chapterOfId = (id) => Number(/^c(\d+)/.exec(String(id || ''))?.[1] || 0);
 // まだ 閉じて いる 章（地図は 入って いるが、台本・魔物は かくして ある）。閉じた 版の 画面は、その 章を「知らない」と 答える
 //   ★ 章が ふえたら ここに 1行（開く 時は 旗だけ 変える）
-const CHAPTER_OPEN = { 16: PART5_C16A_OPEN, 17: PART5_C17A_OPEN, 18: PART6_C18A_OPEN };
+const CHAPTER_OPEN = { 16: PART5_C16A_OPEN, 17: PART5_C17A_OPEN, 18: PART6_C18A_OPEN, 19: PART6_C19A_OPEN };
 export const chapterShut = (id) => CHAPTER_OPEN[chapterOfId(id)] === false;
 export const knownChapter = (MAPS) => Object.keys(MAPS).reduce((n, id) => (chapterShut(id) ? n : Math.max(n, chapterOfId(id))), 0);
 // 章の はじまりの しるし。立つ までは、その 章の 店・場所の 名前（item-sources.js）と 配合の 子（data/companions.js）を 出さない
 //   ★ 章が ふえたら ここにも 1行
-export const CHAPTER_START = { 15: C15A.start, 16: C16A.start, 17: C17A.start, 18: C18A.start };
+export const CHAPTER_START = { 15: C15A.start, 16: C16A.start, 17: C17A.start, 18: C18A.start, 19: C19A.start };
 
 // 第6部は 幕ごとに 届ける（章の 番号は どの 幕も 18）→ 幕も 見分ける。画面は あいさつで、開いて いる 幕を 1つずつ 送る（c18b: 1 など。client/net.js）
 //   番号だけの 画面・旗を 閉じた 版の 画面（c18b: 0）は、前の 幕まで。id は かならず c18b_…・c18c_… で 始める（前からの 人から 始まる 場面は 台本の sceneOf が 返す）

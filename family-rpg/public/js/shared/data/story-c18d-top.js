@@ -20,8 +20,8 @@ const uroScene = () => [
 ];
 
 // ───── 11・12 の 形 ─────  いちばん 古い ぬい目の 所
-const [OX, OY] = [UR.old.x + 1, UR.old.y + 1.9], TP = [OX, OY], HK = [OX + 1.7, OY + 0.2], NK = [OX + 3.6, OY + 0.5], ME = [OX + 2.5, OY + 1.6], SK = [OX + 4.6, OY + 1.6], KU = [OX + 6, OY + 0.2];
-const seeO = (more = []) => lookAll(OX + 2.4, OY + 0.4, folk(TP, HK, NK, ME, SK, ...more), 'talk'), WHO = ['towa', 'hk', 'sp', 'no', 'fu', 'sr'];
+const [OX, OY] = [UR.old.x + 1, UR.old.y + 1.9], TP = [OX, OY], HK = [OX + 1.7, OY + 0.2], NK = [OX + 3.1, OY + 0.4], ME = [OX + 1.9, OY + 1.6], SK = [OX + 4, OY + 1.6], KU = [OX + 4.6, OY + 0.2]; // 横に 広げない（縦の 画面で 人が 小さく なる）
+const seeO = (more = []) => lookAll(OX + (more.length ? 2.2 : 1.8), OY + 0.4, folk(TP, HK, NK, ME, SK, ...more), 'talk'), WHO = ['towa', 'hk', 'sp', 'no', 'fu', 'sr'];
 const birds = (a = '_eda', b = '_sotosu') => [siro(a === '' ? '' : '', SHX, SHY, 'right'), fu(b, FUX, FUY, 'right')];
 const stage = (art, more = []) => [['bgm', null], fadeOut, ['guestHide', true], ['teleport', W.top, ...ME, 'left'], DAY, ...hideN(NPC), ...birds(), tw(art, ...TP, 'up'), hk('', ...HK, 'left'), no(...NK, 'left'), sp(...SK, 'left'), ...more, seeO()];
 const push = [['together', { kind: 'shout', label: '押さえる', auto: 8000 }], cloth, ['shake'], sfx('c18d_ho')];
@@ -40,7 +40,7 @@ const hariScene = () => [
 ];
 
 // ───── 12 根の先 ─────
-const kuC = [OX + 6.4, OY + 3.4], SIT = '_sit', NIGIRI = [['ng0', TP[0] + 0.7, TP[1] + 0.3], ['ng1', NK[0] - 0.6, NK[1] + 0.3], ['ng2', KU[0] - 0.6, KU[1] + 0.3]];
+const kuC = [OX + 5, OY + 3.4], SIT = '_sit', NIGIRI = [['ng0', TP[0] + 0.7, TP[1] + 0.3], ['ng1', NK[0] - 0.6, NK[1] + 0.3], ['ng2', KU[0] - 0.6, KU[1] + 0.3]];
 const shimaScene = (from) => [
   ...(from ? [...stage('_hizatsuki', [siro('_hikuku', SHX, SHY, 'right')]), fadeIn, hush(1300)] : []), ku('', ...kuC, 'up'), sfx('c15c_tap'), hush(700), ['face', 'no', 'right'], ['face', 'sp', 'right'], ['face', 'hk', 'right'], mv('kuga', ...KU, 1.4), ['face', 'kuga', 'left'], seeO([KU]), ...S(NO, '……はしごか。'), ...S(KG, 'ああ。'), ...S(NO, '先に、言え。'), ['face', 'kuga', 'up'], hush(2600), rustle, hush(1200), ...S(KG, 'おれの前の、そのまた前の\n船医が、描いた。'), ...shot('e', 5000), pic(), seeO([KU]), ...S(SP, 'ここからも、出てる。鳥。'), ['face', 'kuga', 'left'], ...S(KG, '根の先にも、息の穴がある。\n小せえ穴だ。', '小せえ息なら、そこから、吐ける。'), hush(1500), ...S(KG, '……かもしれねえ。'), ...S(NO, 'かもしれない、か。'), ...S(KG, '見て来たやつが、いねえんだ。\n四十年、帆が、かぶってる。'),
   tw('_hizatsuki', ...TP, 'right'), hush(900), ...[0, 1, 2, 3].flatMap(() => [rustle, hush(500)]), ...S(TW, 'では、四つ、ほどいて来ます。'), tw('_tatenai', ...TP, 'right'), rustle, hush(3000), tw('_hizatsuki', ...TP, 'right'), hush(900), tw('_tatenai', ...TP, 'right'), rustle, hush(1700), tw('_hizatsuki', ...TP, 'right'), hush(1900),

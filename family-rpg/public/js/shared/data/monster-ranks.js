@@ -437,4 +437,13 @@ export const MONSTER_RANKS = {
   c18d_kara: 'E', // 出1＋仲1
   c18d_nenrin: 'D', // 出0＋仲3
   c18d_hazure: 'D', // 出0＋仲3
+  // 第6部 第2章（F1 E3 D2 C2 B0 A0 S0）
+  c19a_jishi: 'E', // 出1＋仲1
+  c19a_hamaki: 'E', // 出1＋仲1
+  c19a_korogari: 'F', // 出0＋仲1
+  c19a_tamari: 'C', // 出1＋仲3
+  c19a_kasa: 'D', // 出0＋仲3
+  c19a_nagagutu: 'E', // 出1＋仲1
+  c19a_kagetori: 'C', // 出1＋仲3
+  c19a_sekitome: 'D', // 出2＋仲1
 };

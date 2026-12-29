@@ -16,7 +16,7 @@ import { C18D as C, C18D_LINE, C18D_MAP as W, C18D_MAP_IDS, PART6_C18D_OPEN } fr
 import { C18D_MARK as K } from '../public/js/shared/maps/c18d-names.js';
 import { objective18a } from '../public/js/shared/data/c18a-objective.js';
 import { C18C_OBJ } from '../public/js/shared/data/c18c-objective.js';
-import { C18D_OBJ, C18D_OBJ_ALL } from '../public/js/shared/data/c18d-objective.js';
+import { C18D_OBJ, C18D_OBJ_ALL, objective18d } from '../public/js/shared/data/c18d-objective.js';
 import { SCRIPTS } from '../public/js/shared/data/story.js';
 import { CH18D_OBJECTIVE_TARGETS } from '../public/js/shared/data/story-c18d.js';
 import { storyPlace } from '../public/js/shared/world/shiori.js';
@@ -27,7 +27,7 @@ import { screenOld } from '../public/js/shared/screen-maps.js';
 const back = async (b, conn = {}) => { b.world.disconnect(b.s, b.conn); const n = new Bot(b.world, b.name); await n.login(); Object.assign(n.conn, conn); n.send({ t: 'play', id: b.s.char.id }); n.s.repelUntil = 1e15; answers(n, YES()); return n; };
 const steps = (b, from = 0) => b.msgs.slice(from).filter((m) => m.t === 'script').flatMap((m) => m.steps), says = (b, from) => steps(b, from).filter((q) => q[0] === 'say').map((q) => `${q[1]}:${q[2]}`);
 const partyObj = (b) => b.msgs.filter((m) => m.t === 'party').at(-1).party?.objective, told = (b, from) => b.msgs.slice(from).some((m) => m.t === 'toast' && /開き直/.test(m.text));
-const DONE = BEFORE, OLD = { web: true, maps: 18, c18b: 1, c18c: 1, c18d: 0 }, MINE = [...C18D_LINE, ...Object.values(K)], ACT = '第6部 第1章 第4幕';
+const DONE = BEFORE, OLD = { web: true, maps: 18, c18b: 1, c18c: 1, c18d: 0 }, MINE = [...C18D_LINE, ...Object.values(K)], ACT = '第6部 第1章 第4幕', AFTER = objective18d((f) => f === C.act4); // 終わった 後の 目標（第2章が 開いて いれば、その はじめの 物）
 
 test('前の 版で 第3幕を 終えて 止まって いた 人: 入ると、目標・行き先・しおりが 第4幕へ 進み、町の セトに 話すと 始まる', async () => {
   assert.equal(PART6_C18D_OPEN, true); assert.match(C18C_OBJ.act3, /続きはアップデート/); assert.ok(DONE.includes(C18C.act3));
@@ -41,7 +41,7 @@ test('第3幕を 今 終えた 家族 4人: その 時から 第4幕の 目標�
   const w = fixedWorld(18701), last = C18C.act3, line = DONE.filter((f) => f !== last), l = []; assert.equal(NEXT_C.at(-1)[0], last);
   for (const n of ['ソラ', 'ママ', 'パパ', 'ハル']) l.push(await person(w, n, n === 'ハル' ? [] : line)); for (const b of l.slice(1)) await joinParty(w, l[0], b);
   await wholeC(l); await quiet(w, l); assert.ok(l[0].s.char.flags[last]); assert.equal(l[0].s.char.objective, C18D_OBJ.go); for (const b of l.slice(1)) assert.equal(partyObj(b), C18D_OBJ.go, b.name);
-  await whole(l); assert.ok(l[0].s.char.flags[C.act4]); assert.equal(l[0].s.char.objective, C18D_OBJ.act4); for (const b of l) assert.ok(!b.s.busy, b.name); for (const b of l.slice(1)) assert.equal(partyObj(b), C18D_OBJ.act4, b.name);
+  await whole(l); assert.ok(l[0].s.char.flags[C.act4]); assert.equal(l[0].s.char.objective, AFTER); for (const b of l) assert.ok(!b.s.busy, b.name); for (const b of l.slice(1)) assert.equal(partyObj(b), AFTER, b.name);
 });
 test('まだ 第1〜3幕の とちゅうの 人: 目標は その まま・第4幕の 人も 道も 出ない・場面は 始まらない（家族が もう 終えて いても）', async () => {
   const LINE = [...C18A_LINE, ...C18B_LINE, ...C18C_LINE].slice(0, -1), ev = Object.keys(SCRIPTS).filter((k) => /^c18d_.*event$/.test(k)); assert.ok(ev.length >= 15, `${ev.length}`);

@@ -12,6 +12,7 @@ import { TILE_INFO } from '../public/js/shared/tiles.js';
 const NOT_ON_FOOT = {
   mine1: '線路の すきまは トロッコで 渡る', mine2: '線路の すきまは トロッコで 渡る',
   c15c_jungle: '川と がけは、相棒に 乗って 走る 遊び（world/qv-scenes-c15c3.js）で 通る',
+  c19a_tane_1: '段は、植えた ふうせん草で 跳ぶ（どの 置き方からでも 行き来 できる 事は test/c19a-base.test.js が 全部 たどる）',
 };
 // 口が あるのに、よその 地図の 口からは 着かない 地図（台本・遊びで 入る。出る 時だけ 歩く）
 const BY_SCRIPT = [/^sd_gate$/, /^rival_room_/, /^jq_/, /^c16b_race$/];

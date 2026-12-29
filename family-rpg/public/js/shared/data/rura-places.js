@@ -33,6 +33,9 @@ import { TOWN_POS18C } from '../maps/c18c-rows.js';
 import { C18D, C18D_MAP, PART6_C18D_OPEN } from '../maps/c18d-flags.js';
 import { C18D_NAME } from '../maps/c18d-names.js';
 import { TOP_POS18D } from '../maps/c18d-rooms.js';
+import { C19A, C19A_MAP, PART6_C19A_OPEN } from '../maps/c19a-flags.js';
+import { C19A_NAME } from '../maps/c19a-names.js';
+import { T1_POS19, A1_POS19 } from '../maps/c19a-rows.js';
 import { landName } from '../land-names.js';
 import { C15C_VILLAGE_NAME } from '../maps/c15c-names.js';
 import { VIL_POS15C } from '../maps/c15c-rows.js';
@@ -52,6 +55,8 @@ export const VILLAGES = {
   ...(PART6_C18C_OPEN ? { [C18C_MAP.town]: vil(C18C_MAP.town, C18C_TOWN_NAME, TOWN_POS18C.arrive, C18C_MARK.came) } : {}),
   // うろ（第4幕が 終わってから。トワたちが いる 所。町から 歩くと 森と 幹で 170マス）。森・幹の 途中は 足さない（幕の 間は しおりで もどれる）
   ...(PART6_C18D_OPEN ? { [C18D_MAP.top]: vil(C18D_MAP.top, C18D_NAME.top, TOP_POS18D.arrive, C18D.act4) } : {}),
+  // 根の海の 二つの 島（島の 人が 名前を 付けて から。着くのは 舟着き）
+  ...(PART6_C19A_OPEN ? { [C19A_MAP.t1]: vil(C19A_MAP.t1, C19A_NAME.t2, T1_POS19.arrive, C19A.tane), [C19A_MAP.a1]: vil(C19A_MAP.a1, C19A_NAME.a2, A1_POS19.arrive, C19A.ame) } : {}),
 };
 
 const inRect = (x, y, r) => x >= r[0] && y >= r[1] && x < r[0] + r[2] && y < r[1] + r[3];

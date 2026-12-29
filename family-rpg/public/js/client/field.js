@@ -109,6 +109,8 @@ import { noteC14c, lights14c } from './c14c-view.js'; // 第147回 A役: 第4部
 import { updateTraps, trapSlowRate, noteTraps, drawTraps2D, drawTrapMarks } from './trap-view.js'; // 時間の わな: 合図・おそい・毒の しるし
 import { notePlay18, play18FieldFlag, updatePlay18 } from './c18b-play.js'; // 第6部 第1章 第2幕の しかけ
 import { notePlay18c, play18cFieldFlag, updatePlay18c, hop18, hopAt18, speed18c } from './c18c-play.js'; // 第3幕の しかけ
+import { temp19 } from './render/c19a-story-props.js';
+import { notePlay19, play19FieldFlag, updatePlay19, input19, quiet19, inBoat19, rides19, objs19_2D, objs19_3D } from './c19a-play.js'; // 第2章 第1幕の しかけ
 import { notePlay18d, play18dFieldFlag, updatePlay18d, fallObjs2D, fallObjs3D, fuuraArt18 } from './c18d-play.js'; // 第4幕の しかけ
 import { noteC11dSnap, noteC11dStage, drawC11d2D, drawC11d3D } from './c11d-view.js';
 import { dishSeat, dishSprite, dishSpriteOf } from './dish-field.js'; // 第147回: わが家の一品
@@ -341,6 +343,7 @@ export function npcSprite(kind, dir, frame) {
   const o = npcOpts(kind);
   if (o) return charSprite(`n:${kind}`, o, dir, frame);
   const c = specialSprite(kind, dir, frame);
+  if (!c && kind.startsWith('c19a_') && temp19(kind)) return npcSprite(temp19(kind), dir, frame); // 第6部 第2章: 絵が 入るまでの 仮の 人
   if (c && !c.sw && /^c15[cd]?_/.test(kind)) c.sw = 8 + (c.width / (c.res || 1)) * (kind.startsWith('c15_buddy') ? 0.42 : 0.3); // 第150回: まわりの すきまが 広い 絵は、影を 足もとの はばに
   return c;
 }
@@ -559,7 +562,7 @@ export class Field {
     if (f[0] === '@') { const r = c10cFieldFlag(this, f); if (r !== undefined) return r; }
     // 第103回 A班: '@cf<g>'・'@lb<g>' … パーティーの アルゴルと 家族の 台（はかりの 回ろう。client/c11c-view.js）
     if (f[0] === '@') { const r = c11cFieldFlag(this, f); if (r !== undefined) return r; }
-    if (f[0] === '@') { const r = play18FieldFlag(this, f) ?? play18cFieldFlag(this, f) ?? play18dFieldFlag(this, f); if (r !== undefined) return r; } // 第6部: つり合いの かご
+    if (f[0] === '@') { const r = play19FieldFlag(this, f) ?? play18FieldFlag(this, f) ?? play18cFieldFlag(this, f) ?? play18dFieldFlag(this, f); if (r !== undefined) return r; } // 第6部: つり合いの かご
     if (f === '@rain') return isWet(this.skyFx.w?.kind) && this.skyFx.w.k > 0.3; // 第143回: 今 いる 所が 雨
     if (f[0] === '@') return this.game.sky ? timeFlag(f, this.game.sky.frac()) : false;
     const world = this.game.worldFlagSet;
@@ -674,6 +677,7 @@ export class Field {
       const d = this.followStep(dt);
       if (d) { ix = d.x; iy = d.y; pace = run ? Math.min(1, d.pace) : d.pace / (d.far ? RUN : 1); run = run || d.far; this.followAuto = true; }
     } else { this.followStuck = 0; this.followSt = null; }
+    [ix, iy] = input19(this, ix, iy, canMove); if (inBoat19(this)) run = false; // 第6部 第2章: 舟に 乗って いる
     const mag = Math.min(1, Math.hypot(ix, iy));
     // 氷（すべる）: ついていく ときは リーダーの 足あとを そのまま 歩く（すべらない）
     const iceOn = !flying && !(this.game.follow && this.leaderPos());
@@ -744,7 +748,7 @@ export class Field {
     // サーバーへ いちを おくる
     this.moveTimer -= dt;
     const tileChanged = Math.floor(me.x) !== Math.floor(this.lastSent.x) || Math.floor(me.y) !== Math.floor(this.lastSent.y);
-    if ((this.moveTimer <= 0 && (Math.abs(me.x - this.lastSent.x) > 0.01 || Math.abs(me.y - this.lastSent.y) > 0.01 || this.lastSent.moving !== me.moving || this.lastSent.running !== !!me.running || !this.lastSent.follow !== !this.game.follow)) || tileChanged) { // follow … 止まった まま「ついていく」を かえた 時も 知らせる
+    if (!quiet19(this) && ((this.moveTimer <= 0 && (Math.abs(me.x - this.lastSent.x) > 0.01 || Math.abs(me.y - this.lastSent.y) > 0.01 || this.lastSent.moving !== me.moving || this.lastSent.running !== !!me.running || !this.lastSent.follow !== !this.game.follow)) || tileChanged)) { // follow … 止まった まま「ついていく」を かえた 時も 知らせる
       this.moveTimer = 100;
       this.lastSent = { x: me.x, y: me.y, moving: me.moving, running: !!me.running, follow: !!this.game.follow };
       // run … 走っている（ほかの 人に 乗り物の 絵を 見せる。第37回）
@@ -758,7 +762,7 @@ export class Field {
     this.reveal();
     if (this.shakeT > 0) this.shakeT -= dt;
     updateTraps(this, dt);
-    updatePlay18(this); updatePlay18c(this, canMove); updatePlay18d(this, dt);
+    updatePlay18(this); updatePlay18c(this, canMove); updatePlay18d(this, dt); updatePlay19(this, dt);
   }
 
   // かどを すりぬけやすくする（client/walk.js の nudgeStep。pref … 先に ためす ずれの 向き）
@@ -1153,7 +1157,7 @@ export class Field {
     noteBuddy(this, msg); // 第150回: 相棒
     noteTraps(this, msg.tr); // 時間の わな
     notePlay18(this, msg.sc18); // 第6部: つり合いの かご
-    notePlay18c(this, msg.sc18c); notePlay18d(this, msg.sc18d); // 第3幕・第4幕
+    notePlay18c(this, msg.sc18c); notePlay18d(this, msg.sc18d); notePlay19(this, msg.sc19); // 第3幕・第4幕
     if (msg.fc) this.fchests = msg.fc.map(([id, x, y]) => ({ id, x, y }));
     this.noteOthers(mates);
     const seenS = new Set();
@@ -1295,7 +1299,7 @@ export class Field {
     if (this.nightMap18) return 0.5; // 第6部: 物語の 夜（client/c18d-play.js）
     if (this.map.fdNight) return this.qs?.dk ? 0 : 0.42; // 夜の遊園地（家族ダンジョン）
     if (this.map.nightWhen && this.hasFlag(this.map.nightWhen)) return 0.5; // その しるしの 間は いつも 夜（50年前の 村の 夕方から。第146回 A班）
-    if (this.map.kind !== 'field' || this.map.ride15) return 0; // 朝の 草の 海（ride15）は いつも 朝。夜は 台本の 場面（nightOverride）だけ
+    if ((this.map.kind !== 'field' && !this.map.dayNight19) || this.map.ride15) return 0; // 朝の 草の 海（ride15）は いつも 朝。夜は 台本の 場面（nightOverride）だけ
     return (this.game.sky?.darkness() || 0) * 0.5;
   }
 
@@ -1459,7 +1463,7 @@ export class Field {
       objs.push({ y: o.y, who: 1, x: o.x, draw: () => this.drawPlayer(m.ride15 ? { ...o, y: o.y - hop15(this, o) } : o, camX, camY, o.look, o.job, false, o.eq) });
       o.fl.forEach((f, i) => {
         if (this.stageView || (this.hideGuests && f.guest)) return;
-        const tp = this.followPos(o, i);
+        const tp = rides19(this, o.sid) ? null : this.followPos(o, i);
         if (tp && !o.air && !this.otherVehicle(o) && !this.isOnWater(tp.x, tp.y) && !raftAt9c(this, tp.x, tp.y)) objs.push({ y: tp.y, who: 1, x: tp.x, draw: () => this.drawAt(this.followSprite(`pf:${o.sid}:${i}`, f, tp.dir, o.moving), tp.x, tp.y, camX, camY) });
       });
     }
@@ -1467,22 +1471,23 @@ export class Field {
     const fl = this.stageView || this.myVehicle() ? [] : this.myFollowers(); // 乗り物に 乗っている 間は みんなで 乗っている（第37回）
     fl.forEach((f, i) => {
       const tp = this.followPos(this.me, i);
-      if (tp && !this.riding && !this.game.sky?.hidesFollowers() && !this.isOnWater(tp.x, tp.y) && !raftAt9c(this, tp.x, tp.y)) objs.push({ y: tp.y, who: 1, x: tp.x, draw: () => this.drawAt(this.followSprite('mf:' + i, f, tp.dir, this.myStep), tp.x, tp.y, camX, camY) });
+      if (tp && !this.riding && !rides19(this, this.game.sid) && !this.game.sky?.hidesFollowers() && !this.isOnWater(tp.x, tp.y) && !raftAt9c(this, tp.x, tp.y)) objs.push({ y: tp.y, who: 1, x: tp.x, draw: () => this.drawAt(this.followSprite('mf:' + i, f, tp.dir, this.myStep), tp.x, tp.y, camX, camY) });
     });
     // 馬車（render/wagon.js）
     if (!this.stageView) for (const w of wagonDraws(this)) objs.push({ y: w.y, draw: () => this.drawAt(w.canvas, w.x, w.y, camX, camY) });
     for (const a of this.actors.values()) {
       if (a.sprite === 'c14dx_shade') { objs.push(this.longDraw(a, camX, camY)); continue; }
       if (a.sprite === SHADE_SPRITE) continue;
-      objs.push({ y: a.y, draw: () => this.game.sky?.drawActor2D(this, a, camX, camY) || this.drawAt(this.actorSprite(a), a.x, a.y - this.liveLift(a), camX, camY, a.shadow !== false && !a.lift) });
+      objs.push({ y: a.y + Math.min(0, a.front || 0), draw: () => this.game.sky?.drawActor2D(this, a, camX, camY) || this.drawAt(this.actorSprite(a), a.x, a.y - this.liveLift(a), camX, camY, a.shadow !== false && !a.lift) });
     }
     if (m.c15) buddyObjs2D(this, objs, camX, camY); // 第150回: 相棒
     if (m.falls18) fallObjs2D(this, objs, ctx, camX, camY); // 第4幕: 落ちる 巣
+    if (m.boat19 || m.play19) objs19_2D(this, objs, camX, camY, (k) => npcSprite(k, 'down', 0)); // 第2章: 舟
     drawQs2D(this, objs, camX, camY);
     const hideMe = this.hideMe || this.offStage(this.me.x, this.me.y, this.game.sid);
     const up = this.rideLift(); // 第153回: 花・つる
     if (up || this.riding?.by) objs.push({ y: this.me.y + 3.1, draw: () => this.drawAt(npcSprite(`c15cx_fly_${this.riding.by}`, 'down', this.walkFrame(true)), this.me.x, this.me.y - up, camX, camY, false) });
-    if (!hideMe) objs.push({ y: this.me.y + (up ? 3 : 0), x: this.me.x, who: 1, draw: () => this.drawPlayer(up ? { ...this.me, y: this.me.y - up } : this.hop18 ? { ...this.me, ...hopAt18(this, true) } : this.map.ride15 ? { ...this.me, y: this.me.y - hop15(this, this.me) } : this.me, camX, camY, this.game.me.look, this.game.me.job, true, shownEquip(this.game.me)) });
+    if (!hideMe) objs.push({ y: this.me.y + (up ? 3 : 0), x: this.me.x, who: 1, draw: () => this.drawPlayer(up ? { ...this.me, y: this.me.y - up } : this.hop18 ? { ...this.me, ...hopAt18(this, true) } : this.seat19 ? { ...this.me, ...this.seat19 } : this.map.ride15 ? { ...this.me, y: this.me.y - hop15(this, this.me) } : this.me, camX, camY, this.game.me.look, this.game.me.job, true, shownEquip(this.game.me)) });
     // 第93回 A班: ひびきの石の 前で 歌って いる スピカ
     const sing = c9dSingingSpica(this);
     if (sing) objs.push({ y: sing.y, draw: () => this.drawAt(npcSprite('c9a_spica', 'down', this.walkFrame(false)), sing.x, sing.y, camX, camY) });
@@ -1824,6 +1829,7 @@ export class Field {
       out.push({ key: 'b:' + i, canvas: boardCanvas(b.kind), x: b.x + 0.5, y: b.y + 1.04, lift: 0.5, anchor: 0, shadow: false });
     });
     if (m.falls18) fallObjs3D(this, out); // 第4幕: 落ちる 巣
+    if (m.boat19 || m.play19) objs19_3D(this, out, (k) => npcSprite(k, 'down', 0)); // 第2章: 舟
     for (const n of m.npcs) {
       if (!this.npcVisible(n) || n.sprite === 'none') continue;
       const s = this.npcState.get(n.id);
@@ -1864,7 +1870,7 @@ export class Field {
       // 大鳥に のっている 人（sky.js）
       if (this.game.sky?.entity3d(this, o, false, out, o.look, o.job, o.eq)) continue;
       const mate = o.partyId === this.game.party?.id;
-      const oShip = this.isOnWater(o.x, o.y);
+      const oShip = !this.map.boat19 && this.isOnWater(o.x, o.y);
       const oVeh = !oShip && this.otherVehicle(o), m15 = hop15(this, o);
       const oc = oShip ? this.shipCanvas(o.dir || 'down', undefined, 'p:' + o.sid, () => this.heroes.sprite('p:' + o.sid, o.look, o.job, o.dir || 'down', false, o.eq, this.time))
         : oVeh ? this.vehicleSprite(oVeh, o.look, o.job, o.eq, o.dir, 'p:' + o.sid, o.moving)
@@ -1874,7 +1880,7 @@ export class Field {
       o.fl.forEach((f, i) => {
         if (this.stageView || (this.hideGuests && f.guest)) return;
         if (oVeh) return;
-        const tp = this.followPos(o, i);
+        const tp = rides19(this, o.sid) ? null : this.followPos(o, i);
         if (tp && !this.isOnWater(tp.x, tp.y) && !raftAt9c(this, tp.x, tp.y)) out.push({ key: `pf:${o.sid}:${i}`, canvas: this.followSprite(`pf:${o.sid}:${i}`, f, tp.dir, o.moving), x: tp.x, y: tp.y, anchor: f.mon ? 2 : undefined });
       });
     }
@@ -1888,7 +1894,7 @@ export class Field {
     if (alg && !this.hideGuests) out.push({ key: 'c11c:algol', canvas: npcSprite('algol', 'down', this.walkFrame(false)), x: alg.x, y: alg.y });
     (myVeh || this.stageView ? [] : this.myFollowers()).forEach((f, i) => {
       const tp = this.followPos(this.me, i);
-      if (tp && !this.riding && !this.game.sky?.hidesFollowers() && !this.isOnWater(tp.x, tp.y) && !raftAt9c(this, tp.x, tp.y)) out.push({ key: 'mf:' + i, canvas: this.followSprite('mf:' + i, f, tp.dir, this.myStep), x: tp.x, y: tp.y, anchor: f.mon ? 2 : undefined });
+      if (tp && !this.riding && !rides19(this, this.game.sid) && !this.game.sky?.hidesFollowers() && !this.isOnWater(tp.x, tp.y) && !raftAt9c(this, tp.x, tp.y)) out.push({ key: 'mf:' + i, canvas: this.followSprite('mf:' + i, f, tp.dir, this.myStep), x: tp.x, y: tp.y, anchor: f.mon ? 2 : undefined });
     });
     if (!this.stageView) for (const w of wagonDraws(this)) out.push({ key: w.key, canvas: w.canvas, x: w.x, y: w.y, shadowScale: w.side ? 1.65 : 1.1 });
     for (const a of this.actors.values()) {
@@ -1901,14 +1907,14 @@ export class Field {
     const hideMe = this.hideMe || this.offStage(this.me.x, this.me.y, this.game.sid);
     if (!hideMe && this.game.me && this.game.sky?.entity3d(this, this.me, true, out, this.game.me.look, this.game.me.job, shownEquip(this.game.me))) return out;
     if (!hideMe && this.game.me) {
-      const ship = this.isOnWater(this.me.x, this.me.y);
+      const ship = !this.map.boat19 && this.isOnWater(this.me.x, this.me.y);
       const mc = ship ? this.shipCanvas(this.me.dir || 'down', undefined, 'me', () => this.heroes.sprite('me', this.game.me.look, this.game.me.job, this.me.dir || 'down', false, shownEquip(this.game.me), this.time))
         : myVeh ? this.vehicleSprite(myVeh, this.game.me.look, this.game.me.job, shownEquip(this.game.me), this.me.dir, 'me', this.myStep)
           : this.personSprite('me', this.game.me.look, this.game.me.job, this.me.dir || 'down', this.myStep, shownEquip(this.game.me));
       if (raftAt9c(this, this.me.x, this.me.y)) out.push(raftEntity9c(this, 'raft:me', this.me.x, this.me.y)); // 第92回 A班: いかだ
       const up = this.rideLift() || hop15(this, this.me) || hop18(this);
       if (this.riding?.by) out.push({ key: 'me:fly', canvas: npcSprite(`c15cx_fly_${this.riding.by}`, 'down', this.walkFrame(true)), x: this.me.x, y: this.me.y + 0.03, shadow: false, lift: up + 0.01 });
-      const hp = hopAt18(this) || this.me; out.push({ key: 'me', canvas: mc, x: hp.x, y: hp.y, ghost: '#9fd6ff', ...(up ? { lift: up } : {}), ...(ship ? SHIP3D : {}), ...(myVeh && !ship ? { shadowScale: vehicleShadow(myVeh) } : {}) });
+      const hp = hopAt18(this) || this.seat19 || this.me; out.push({ key: 'me', canvas: mc, x: hp.x, y: hp.y, ghost: '#9fd6ff', ...(up ? { lift: up } : {}), ...(ship ? SHIP3D : {}), ...(myVeh && !ship ? { shadowScale: vehicleShadow(myVeh) } : {}) });
       // トロッコに のっている（第3章）
       // 第100回 A班: 星座の 線の 上で うかぶ 時は トロッコに 乗らない（client/c11a-view.js が 光を かく）
       if (this.riding && !this.riding.by && !this.map?.c11aCons && this.map?.rideArt !== null) out.push({ key: 'me:cart', canvas: npcSprite(this.map.rideArt || 'minecart', this.me.dir, this.walkFrame(true)), x: this.me.x, y: this.me.y + 0.06, shadow: false });
@@ -2145,7 +2151,7 @@ export class Field {
   }
 
   drawPlayerOnFoot(o, camX, camY, look, job, mine = false, eq = undefined) {
-    const ship = this.isOnWater(o.x, o.y);
+    const ship = !this.map.boat19 && this.isOnWater(o.x, o.y);
     const veh = !ship && (mine ? this.myVehicle() : this.otherVehicle(o));
     const who = mine ? 'me' : 'p:' + o.sid;
     const c = ship ? this.shipCanvas(o.dir || 'down', undefined, who, () => this.heroes.sprite(who, look, job, o.dir || 'down', false, eq, this.time))
