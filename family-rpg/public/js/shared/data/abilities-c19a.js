@@ -38,17 +38,17 @@ export const C19A_ABILITIES = {
   m20_sk_away: own('どく', 'どく', 10, 'enemies', { type: 'phys', mult: 0.96 }, '{a}が、横にどいた！たまった水が、流れて来た！', 'whirlpool', '横にどいて、水を流す。敵みんなにダメージ。'),
 
   // ── ねこそぎ ──
-  m20n_swipe: { name: 'ひげ払い', kana: 'ひげばらい', ...M, target: 'enemy', effect: { type: 'phys', mult: 0.5 }, cast: '{a}の太いひげが、{t}を払った！', anim: 'whip', desc: '根のひげで払う。1体にダメージ。' },
-  m20n_soil: { name: '土ごと', kana: 'つちごと', ...M, target: 'enemies', effect: { type: 'phys', mult: 0.3 }, cast: '{a}が、土ごと、持ち上げた！', anim: 'quake', desc: '土ごと持ち上げて、落とす。全員にダメージ。' },
-  [PULL19]: { name: '根くらべ', kana: 'ねくらべ', ...M, target: 'enemy', effect: { type: 'phys', mult: 0.42 }, cast: '{a}のひげが、{t}を引いた！', anim: 'whip', desc: 'ひげで引き合う。1体にダメージ。引かれた人は、次の番がおそくなる。' },
+  m20n_swipe: { name: 'ひげ払い', kana: 'ひげばらい', ...M, target: 'enemy', effect: { type: 'phys', mult: 0.52 }, cast: '{a}の太いひげが、{t}を払った！', anim: 'whip', desc: '根のひげで払う。1体にダメージ。' },
+  m20n_soil: { name: '土ごと', kana: 'つちごと', ...M, target: 'enemies', effect: { type: 'phys', mult: 0.32 }, cast: '{a}が、土ごと、持ち上げた！', anim: 'quake', desc: '土ごと持ち上げて、落とす。全員にダメージ。' },
+  [PULL19]: { name: '根くらべ', kana: 'ねくらべ', ...M, target: 'enemy', effect: { type: 'phys', mult: 0.45 }, cast: '{a}のひげが、{t}を引いた！', anim: 'whip', desc: 'ひげで引き合う。1体にダメージ。引かれた人は、次の番がおそくなる。' },
   [EAT]: me('実を食べる', 'みをたべる', 'c19nEat', '育った実を、食べる。体が大きくなり、力が増す。先につまれた時は、食べられない。'),
   [PICK[0]]: pick('左', 'ひだり', 0),
   [PICK[1]]: pick('真ん中', 'まんなか', 1),
   [PICK[2]]: pick('右', 'みぎ', 2),
 
   // ── ながあめ ──
-  m20a_drop: { name: '重い一つぶ', kana: 'おもいひとつぶ', ...M, target: 'enemy', effect: { type: 'phys', mult: 0.5 }, cast: '重い一つぶが、{t}の上に、落ちた！', anim: 'water', desc: '重い雨つぶを、一つ落とす。1体にダメージ。' },
-  m20a_flow: { name: '流しこむ', kana: 'ながしこむ', ...M, target: 'enemies', effect: { type: 'magic', base: [208, 230], thr: 99, element: 'ice' }, cast: '{a}が、段の水を、流しこんだ！', anim: 'whirlpool', desc: '段の水を、まとめて流しこむ。全員に氷のダメージ。' },
+  m20a_drop: { name: '重い一つぶ', kana: 'おもいひとつぶ', ...M, target: 'enemy', effect: { type: 'phys', mult: 0.57 }, cast: '重い一つぶが、{t}の上に、落ちた！', anim: 'water', desc: '重い雨つぶを、一つ落とす。1体にダメージ。' },
+  m20a_flow: { name: '流しこむ', kana: 'ながしこむ', ...M, target: 'enemies', effect: { type: 'magic', base: [252, 278], thr: 99, element: 'ice' }, cast: '{a}が、段の水を、流しこんだ！', anim: 'whirlpool', desc: '段の水を、まとめて流しこむ。全員に氷のダメージ。' },
   [SKY]: me('空が移る', 'そらがうつる', 'c19aSky', '空が、次の空に移る。どしゃ降り・雷・晴れ間・小雨の四つがある。'),
   [KASA]: cmd('かさを開く', 'かさをひらく', { type: 'c19aKasa' }, '次と、その次の空の間、かさを開く。一番弱っている一人も入る。どしゃ降りの傷は四分の一。雷は、開いたかさに落ちる。'),
 };

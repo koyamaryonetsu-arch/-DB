@@ -5,7 +5,7 @@
 //   2. 命令「つむ」（所ごとに 1つ）… つんだ 所は 土に もどり、残りが 一段 育つ。芽 … 何も ない・つぼみ … みんなの 体力が 少し もどる・実 … つんだ 人の 次の 攻撃が big 倍（big。回復や 強化では 消えない）
 //   3. 実が のこって いると、ひげが のびる（reach。前ぶれ）→ 次の 番に 食べて 太る（grow 2回まで。力が fat 倍）。実の 力の 一撃を 受けると 1つ もどる。2回 太った 後は、もどるまで 食べに 来ない
 //   4. 体力が 半分から、土から 出る 芽の 一つが、はじめから つぼみ
-//   ・1人の 時: 芽は 二つ・食べに 来るまで 一回り 長い
+//   ・1人の 時: 芽は 二つ・食べに 来るまで 一回り 長い（2人の 時も）
 //   ・前の しかけとの ちがい: まゆを こわす・実を なげる では なく、「いつ・どれを・だれが つむか」。つむ 1回と、残りの 育ちと、次の 一撃を くらべる
 // ・ながあめ（kind 'nagaame'）… しかけ「空もよう」
 //   1. 今・次・その次の 空（sky。ko 小雨・zaa どしゃ降り・kami 雷・hare 晴れ間）が いつも 見える。空が 移る 番と ふつうの 攻撃を くり返す
@@ -35,6 +35,8 @@ const slipped = (st, c, ev) => { if (c && st.slip[c.id]) { beat(ev, st.slip[c.id
 export const SPOT19 = ['左', '真ん中', '右'];
 export const pickId = (i) => PICK[i], spotOf = (id) => PICK.indexOf(id);
 const SPOTS = [0, 1, 2];
+// 太ると、力が ます（dmgRate … 敵の 与える ダメージの 倍。人数で 合わせた 分と かけ合わせる）
+const fat = (g, st, cf) => { g.dmgRate = cf.atk * byN(cf.fat, cf.n)[st.grow]; };
 const claimed = (b) => (b.queue || []).filter((q) => PICK.includes(q.cmd?.id)).map((q) => ({ id: q.id, spot: spotOf(q.cmd.id) }));
 
 function pick(b, c, ev, st, cf, a) {
@@ -69,6 +71,7 @@ function eat(b, c, ev, st, cf) {
   st.reach = null;
   st.grow = Math.min(2, st.grow + 1);
   st.eats++;
+  fat(c, st, cf);
   ev.lines.push(`${c.name}が、実を食べた！`, '体が、一回り、大きくなった！');
   ev.c19nEat = { id: c.id, spot: i, grow: st.grow };
   beat(ev, cf.wait.eat);
@@ -91,15 +94,15 @@ function grow(b, ev, st) {
 // つむ 人（オート・しかけを 知って いる 人）
 //   all … 人の 番も えらぶ。オートの 仲間は、家族が つんだ 間は つまない。ひげが のびた 後だけは、だれかが かならず つむ
 function picker(b, c, st, all) {
-  if (st.won || st.big[c.id]) return null;
+  if (st.won) return null;
   const q = claimed(b), fruits = SPOTS.filter((i) => st.s[i] === 3 && !q.some((x) => x.spot === i));
   if (!fruits.length) return null;
-  const urgent = st.reach != null && fruits.includes(st.reach), l = people(b);
-  if (!all && !urgent && (st.mine || q.some((x) => human(b.get(x.id))))) return null;
-  const cand = l.filter((a) => (all || !human(a)) && !st.big[a.id] && !q.some((x) => x.id === a.id)).sort((p, r) => power(r) - power(p));
-  const n = all || !l.some(human) ? fruits.length : 1, at = cand.indexOf(c);
-  if (at < 0 || at >= n || (at > 0 && at >= Math.ceil(l.length / 2))) return null; // いやす 人の 手は、ふさがない
-  return { type: 'ability', id: PICK[urgent && at === 0 ? st.reach : fruits.filter((i) => i !== st.reach)[at - (urgent ? 1 : 0)] ?? fruits[at]] };
+  const l = people(b), can = l.filter((a) => all || !human(a)), strong = (x, y) => (st.big[x.id] || 0) - (st.big[y.id] || 0) || power(y) - power(x);
+  // ひげが のびた 所: 今 動ける 人の 中で いちばん 力の 強い 人（実の 力を まだ 持って いない 人が 先）
+  if (fruits.includes(st.reach)) return can.filter((a) => a === c || (a.atb >= 70 && !b.queue.some((x) => x.id === a.id))).sort(strong)[0] === c ? { type: 'ability', id: PICK[st.reach] } : null;
+  if (st.big[c.id] || (!all && (st.mine || q.some((x) => human(b.get(x.id))))) || l.some((a) => ratio(a) < 0.55)) return null; // 体力が 少ない 人が いる 間は、先に 立て直す
+  const at = can.filter((a) => !st.big[a.id] && !q.some((x) => x.id === a.id)).sort(strong).indexOf(c);
+  return at >= 0 && at < fruits.length && at < Math.max(1, Math.ceil(l.length / 2)) - q.length ? { type: 'ability', id: PICK[fruits[at]] } : null; // いやす 人の 手は、ふさがない
 }
 export const NEKO_KIT = {
   cmds: PICK,
@@ -111,7 +114,6 @@ export const NEKO_KIT = {
   chosen: (b, st, cmd) => PICK.includes(cmd?.id), // だれが どこを つむか、すぐ みんなの 画面へ
   fx: { c19nPick: pick, c19nEat: eat },
   hit: (b, st, cf, c) => { if (!st.big[c.id]) return 1; st.used = c.id; return cf.big; },
-  taken: (b, st, cf) => cf.fat[st.grow],
   after: (b, c, ev, st, cf, g) => {
     for (const a of b.allies) if (!a.alive || a.fled) delete st.big[a.id];
     slipped(st, c, ev);
@@ -120,7 +122,7 @@ export const NEKO_KIT = {
       st.used = null;
       st.bigs++;
       ev.c19nBig = { id: g.id };
-      if (st.grow) { st.grow--; post(ev).push(`${g.name}の体が、一回り、もどった！`); }
+      if (st.grow) { st.grow--; fat(g, st, cf); post(ev).push(`${g.name}の体が、一回り、もどった！`); }
       ev.upd?.push(g);
     }
     if (!st.fast && ratio(g) <= 0.5) { st.fast = 1; post(ev).push('根のひげが、増えた！', '実になるのが、早くなった！'); ev.c19nFast = { id: g.id }; ev.upd?.push(g); }
@@ -128,7 +130,7 @@ export const NEKO_KIT = {
     st.mine = 0;
     if (ev.ability === PULL19) for (const id of ev.fx?.targets || []) { const t = b.get(id); if (t?.alive && t.side === 'ally') { slip(st, t, cf.pull); post(ev).push(`${t.name}は、足を取られた！`); } }
     grow(b, ev, st);
-    const ripe = st.grow < 2 ? SPOTS.filter((i) => st.s[i] === 3 && st.age[i] >= (cf.n === 1 ? 2 : 1)) : [];
+    const ripe = st.grow < 2 ? SPOTS.filter((i) => st.s[i] === 3 && st.age[i] >= (cf.n < 3 ? 2 : 1)) : [];
     if (ripe.length) {
       st.reach = b.rng.pick(ripe);
       post(ev).push('根のひげが、実の方へ、のびている……。');

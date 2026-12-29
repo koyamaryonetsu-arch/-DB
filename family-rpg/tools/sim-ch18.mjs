@@ -17,7 +17,7 @@
 //     綱切り … 荷が 1回 落ちるまで「引く」を 知らない。声集め … 一度 開くまで 声の 事を 気に しない。知った あとも 4回に 1回は 気づかない
 //     借り巣 … 三回 移るまで「先に入る」を ためさない・ふさがない 方が よい 細い枝も、時々 ふさぐ。息づまり … 一度 むせるまで「息を吐く」を ためさない・知った あとも 4回に 1回は 気づかない・時々 重ねる
 //     灯食い … 3回 攻撃を 受けるまで「かかげる」を ためさない。続けて 同じ 人が かかげて 食われる 事も ある。ほころび … 一度 引き裂かれるまで「押さえる」を 知らない。知った あとも、早く 代わりすぎる 事が ある
-//     ねこそぎ … 一度 食べられるまで「つむ」を ためさない・知った あとも 4回に 1回は 気づかない・時々 芽や つぼみを つむ。ながあめ … どしゃ降りを 一度 受けるまで「かさを開く」を ためさない・その次の 雷に、2回に 1回 気づかない
+//     ねこそぎ … 一度 食べられるまで「つむ」を ためさない・知った あとも 4回に 1回は だれも 気づかない（1人ずつ 0.29）・時々 芽や つぼみを つむ。ながあめ … どしゃ降りを 一度 受けるまで「かさを開く」を ためさない・その次の 雷に、2回に 1回 気づかない
 import { spawnSync } from 'node:child_process';
 const ACT = (re, z) => re.test(`${process.argv[4] || ''} ${process.env.BOSS || ''}`) || (process.argv[2] === 'zako' && process.argv[4] === z);
 const ACT5 = ACT(/neko|ame/, 'e'), ACT4 = ACT(/karisu|ikizumari|ooiki/, 'd'), ACT3 = ACT(/hikui|hokorobi/, 'c'), ACT2 = ACT(/tsuna|koe/, 'b');
@@ -120,7 +120,7 @@ function firstAct(b, a, know = false) {
   }
   if (!know && st && !st.won && st.kind === 'nekosogi' && st.eats > 0) {
     const k = `${st.s}/${st.reach}/${st.eats}`;
-    if (a.sim18?.k !== k) a.sim18 = { k, see: b.rng.chance(0.3), urge: b.rng.chance(0.55), slip: b.rng.chance(0.06) };
+    if (a.sim18?.k !== k) a.sim18 = { k, see: b.rng.chance(0.15), urge: b.rng.chance(0.29), slip: b.rng.chance(0.06) };
     const full = st.s.indexOf(3), some = st.s.findIndex((v) => v === 1 || v === 2), taken = (i) => b.queue.some((q) => q.cmd?.id === PICK[i]);
     if (st.reach != null && a.sim18.urge && !taken(st.reach) && put(b, a, asCmd(PICK[st.reach]))) return true;
     if (full >= 0 && a.sim18.see && !st.big[a.id] && !taken(full) && put(b, a, asCmd(PICK[full]))) return true;
