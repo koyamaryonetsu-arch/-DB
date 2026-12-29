@@ -1,12 +1,13 @@
 // 謎解きの扉の 土台（部屋・自分だけへ 送る 窓・手帳・人の 出入り・ヒント・話の 場面・ボス戦）。遊びの 中みは MY_MODES（mystery-escape.js・mystery-case.js）
 //   ・秘密（だれが 何を 見つけたか・手帳・答え）は run.st の 中だけ。画面へは sendTo（その 人だけ）で しか 送らない。みんなに 送るのは qs（物・とおれない マス・上の 帯）と 話の 場面だけ
-//   ・人は charId で おぼえる（切れて もどっても 手帳は 残る）。保存 しない（サーバーを 入れ直したら、ほかの 扉と 同じく 広間から）
+//   ・人は charId で おぼえる（切れて もどっても 手帳は 残る）。進み具合は 自動で 記録（mystery-save.js）。サーバーを 入れ直しても、扉から 続き
 //   画面 → サーバー { t: 'my', k: 'in' 全部 送って | 'shut' 窓を 閉じた | 'act', id 窓, a, v | 'mark', id | 'book', v 手帳を 開いて いる | 'quit' }
 //   サーバー → 画面 { t: 'my', k: 'st', … 全部 } ／ { k: 'card', card | null } ／ { k: 'note', note } ／ { k: 'hint', hint, hints } ／ { k: 'end' }
 import { askLetGo } from './ask-free.js';
 import { addScenes, pick } from './qv-scenes.js';
 import { FD_GAMES } from '../data/story-fd.js';
-import { fdRunOf, fdInside, seatOf, endFd, healAll, leaveFd } from './family-dungeon.js';
+import { fdRunOf, fdInside, seatOf, endFd, healAll, leaveFd, KEPT } from './family-dungeon.js';
+import { FORM, recOf, bodyOf, keepNow, keepTick, forget, outOf, rowsOf, liveRun } from './mystery-save.js';
 import { startFixedBattle, readingResult, resultDone } from './battles.js';
 import { myMap, placeOf, STRONG } from '../data/mystery.js';
 import { MY_PLACES, MY_OFF, roomAt } from '../maps/mystery-maps.js';
@@ -69,7 +70,7 @@ function kit(world, run) {
     sfx: (n) => st.k?.sfx(n),
     say: (t, ms = 4000) => st.k?.say(t, ms),
     pop: (x, y, t, ms) => st.k?.pop(x + MY_OFF, y + MY_OFF, t, ms),
-    // みんなで 見る 話。読み終わったら then（とちゅうで 切れても、だれも 読んで いない 時間が 続けば 進む）
+    // みんなで 見る 話。読み終わったら then（THEN か、その 遊びの then の 名前。記録から 続きに できる ように、関数では なく 名前。とちゅうで 切れても、だれも 読んで いない 時間が 続けば 進む）
     scene(lines, then) { shutAll(M); Object.assign(st, { ph: 'scene', t: 0, quiet: 0, lines, then, told: false, read: false, done: new Set(), late: 0 }); },
     boss({ strong = false } = {}) { shutAll(M); Object.assign(st, { ph: 'ready', t: 0, strong, clear: world.now() - run.t0 }); M.sfx('encounter'); },
   };
@@ -85,7 +86,8 @@ function enter(world, run, s) {
   hello(myKit(world, run), s.charId);
 }
 const GAME = {
-  start(world, run, list) {
+  start(world, run, list, back = null) {
+    if (back) { goOn(world, run, list, back); return; }
     run.st = { key: placeOf(run.game, run.star), ph: 'play', t: 0, no: 0, G: null, who: new Map(), seats: '', k: null };
     const M = myKit(world, run);
     const past = (world.myPast ||= new Map()), ids = list.map((s) => s.charId), G = (run.st.G = modeOf(run).make({ star: run.star, ids, rng: M.rng, place: M.place, past: new Set(ids.flatMap((id) => past.get(run.game + id) || [])) }));
@@ -96,9 +98,59 @@ const GAME = {
   join(world, run, s) { if (run.st) enter(world, run, s); },
   owed: (world, run) => (run.st.ph === 'won' || run.st.outro ? { ms: world.now() - run.t0 } : null),
   stop(world, run) { if (run.st) for (const s of fdInside(world, run)) world.send(s, { t: 'my', k: 'end' }); },
+  // 途中からの 続き（mystery-save.js）
+  keep: (world, run, inn) => keepTick(world, run, inn, how(world, run)),
+  left: (world, run) => (keepNow(world, run, how(world, run)) && !world.myStore?.bad ? KEPT : ''),
+  can: (world, id) => !!openRec(world, id),
+  open: (world, id) => { const r = [...(world.fdRuns?.values() || [])].find((x) => x.rid === id); if (r) keepNow(world, r, how(world, r)); return openRec(world, id); }, // だれも いない まま のこって いる 冒険は、そこまでを 書いてから
+  live: liveRun,
+  fresh(world, { who, ids }) { for (const id of ids) outOf(world, id, who); },
   maps: (run) => [0, 1].map((slot) => myMap(placeOf(run.game, run.star), slot)), // family-dungeon.js の roomsOf
 };
-FD_GAMES.escape = GAME; FD_GAMES.case = GAME;
+for (const g of ['escape', 'case']) FD_GAMES[g] = { ...GAME, saved: (world, s, star, prac) => rowsOf(world, s.charId, g, star, prac) };
+// ───── 続きの 記録 ─────
+// 残す 物（窓・立って いる 所・待つ 時計・戦いは 残さない）。戦いの 途中は、その 戦いの 始めから
+function body(st) {
+  const boss = ['ready', 'fight', 'again'].includes(st.ph), hp = st.ph !== 'fight' && st.foe ? ratio(st.foe) : st.left;
+  return {
+    key: st.key, no: st.no, G: st.G, ph: boss ? 'ready' : st.ph, who: new Map([...st.who].map(([id, p]) => [id, { notes: p.notes, hints: p.hints, seen: p.seen, stall: p.stall, lv: p.lv }])),
+    ...(boss ? { strong: !!st.strong, hp, clear: st.clear } : {}), ...(st.ph === 'scene' ? { lines: st.lines, then: st.then } : {}),
+  };
+}
+const how = (world, run) => ({ body, where: (id) => (['ready', 'fight', 'again'].includes(run.st.ph) ? '最後の戦いの手前' : modeOf(run).where(myKit(world, run), id)) });
+export function keepAllMy(world) { for (const r of world.fdRuns?.values() || []) if (MY_MODES[r.game]) keepNow(world, r, how(world, r)); } // サーバーが 終わる 時
+// 中みから st へ。d … 書いた 時からの ずれ（時こくで 持って いる 物を 直す）
+function revive(world, run, b, d) {
+  run.st = {
+    key: b.key, ph: b.ph, t: 0, no: b.no, G: b.G, seats: '', k: null, who: new Map([...b.who].map(([id, p]) => [id, { ...p, calm: 0, idle: false, card: null, book: false, gone: 0 }])),
+    ...(b.ph === 'ready' ? { strong: b.strong, clear: b.clear, ...(b.hp === undefined ? {} : { left: b.hp }) } : {}), ...(b.ph === 'scene' ? { lines: b.lines, then: b.then, quiet: 0, told: false, read: false, done: new Set(), late: 0 } : {}),
+  };
+  modeOf(run).back?.(b.G, d); return myKit(world, run);
+}
+// 開けるか 確かめる: 今の 版の 場所・札と 合うか ＋ だれも いない 所で 1回 全部を 出して みる（落ちたら 開けない）
+function openRec(world, id) {
+  const r = recOf(world, id);
+  try {
+    if (!r || r.v !== FORM) return null;
+    const b = bodyOf(r), P = MY_PLACES[b.key], run = { id: 'try', game: r.game, star: r.star, prac: !!r.prac, slot: 0, ids: new Set(), t0: world.now(), st: null }, F = modeOf(run);
+    if (!P || b.key !== placeOf(r.game, r.star) || !['play', 'scene', 'ready'].includes(b.ph) || !(b.who instanceof Map) || !F.check(b.G, P)) return null;
+    const M = revive(world, run, bodyOf(r), 0), ids = [...r.who.map(([x]) => x), 'だれか'];
+    if (b.ph === 'scene' && (!thenOf(M, b.then) || !Array.isArray(b.lines))) return null;
+    for (const x of ids) {
+      hello(M, x); F.where(M, x); F.force?.(M, x); F.hud?.(M, x); F.objs?.(M, x); for (const lv of [1, 2, 3, 4]) F.hint?.(M, x, lv);
+      if (!F.flat) for (const o of [...P.spots, ...F.spots(M, x)]) if (!o.id.startsWith('lever:')) F.look(M, x, o);
+    }
+    F.block?.(M); F.seats?.(M, ids);
+    return { body: b, ms: Number(r.ms) || 0, at: r.at, id };
+  } catch (e) { world.log?.('mystery open', e.message); return null; }
+}
+function goOn(world, run, list, back) {
+  const now = world.now(), M = revive(world, run, back.body, now - back.at);
+  Object.assign(run, { rid: back.id, t0: now - back.ms });
+  for (const s of list) (world.myPast ||= new Map()).set(run.game + s.charId, run.st.G.memo || []);
+  for (const s of list) enter(world, run, s);
+  seats(M, true);
+}
 // 今 いる 人（切れて 8びょう いないなら 数えない）。かわったら、遊びへ 知らせる
 function seats(M, now = false) {
   const ids = M.sess().filter((s) => !s.away || me(M.st, s.charId).gone < AWAY).map((s) => s.charId), key = [...ids].sort().join(), on = ids.some((id) => !left(M.st, id)), F = modeOf(M);
@@ -136,12 +188,15 @@ const looking = (st, id) => { const p = st.who.get(id); return !!p && (!!p.card 
 // ───── 話の 場面・ボス戦（どちらの 遊びも 同じ）─────
 const strong = (b) => { for (const e of b.enemies) { e.maxHp = Math.round(e.maxHp * STRONG); e.hp = e.maxHp; for (const k of ['atk', 'mag']) e[k] = Math.round(e[k] * STRONG); } };
 // 負けても、主の 減った 体力は そのまま 続きから（おいかけっこの森と 同じ。力が 足りない 家族でも、いつかは 勝てる）
-function wound(st, b) { const all = (k) => st.foe.enemies.reduce((a, e) => a + Math.max(0, e[k]), 0); if (st.foe) { st.left = all('hp') / (all('maxHp') || 1); for (const e of b.enemies) e.hp = Math.max(1, Math.round(e.maxHp * st.left)); } st.foe = b; }
+const ratio = (b) => { const all = (k) => b.enemies.reduce((a, e) => a + Math.max(0, e[k]), 0); return all('hp') / (all('maxHp') || 1); };
+function wound(st, b) { if (st.foe) st.left = ratio(st.foe); if (st.left !== undefined) for (const e of b.enemies) e.hp = Math.max(1, Math.round(e.maxHp * st.left)); st.foe = b; }
+const THEN = { none() {}, won(M) { M.st.ph = 'won'; M.st.t = 0; } }; // 話の 後に する 事
+const thenOf = (M, name) => modeOf(M).then?.[name] || THEN[name];
 function fight(M, list) {
   const { world, run, st } = M, no = (st.fightNo = (st.fightNo || 0) + 1);
   st.ph = 'fight'; st.t = 0; st.gap = 0;
   startFixedBattle(world, list[0], list, `my_${st.key[0]}${run.star}`, { prac: !!run.prac, setup: (b) => { if (st.strong) strong(b); wound(st, b); } })
-    .then((res) => { if (st.ph !== 'fight' || st.fightNo !== no) return; st.t = 0; st.ph = res === 'win' ? 'won' : 'again'; });
+    .then((res) => { if (st.ph !== 'fight' || st.fightNo !== no) return; st.t = 0; st.ph = res === 'win' ? 'won' : 'again'; if (res === 'win') forget(world, run); });
 }
 const busy = (M) => M.sess().some((s) => !s.away && (s.battleId || s.busy || (s.reading && s.invuln > 0)));
 // だれか 1人が 放って おいても、みんなを 止めない
@@ -164,7 +219,7 @@ const PH = {
     const st = M.st;
     if (!st.told) { st.told = true; if (st.lines?.length) k.all([...st.lines.map(([n, t]) => ['say', n, t]), ['call', () => { st.read = true; }]]); else st.read = true; return; }
     st.quiet = busy(M) ? 0 : st.quiet + dt;
-    if ((st.read && !busy(M)) || st.quiet > 4500) { const f = st.then; st.then = null; st.ph = 'play'; f?.(); }
+    if ((st.read && !busy(M)) || st.quiet > 4500) { const f = thenOf(M, st.then); st.then = null; st.ph = 'play'; f?.(M); }
   },
   ready(M) {
     if (M.st.t < 1800) return;
@@ -179,9 +234,10 @@ const PH = {
     healAll(M.world, M.sess()); M.say('みんな元気になった！　相手は弱っているぞ。もう一度！', 3200); M.st.ph = 'ready'; M.st.t = -1500;
   },
   won(M) {
+    forget(M.world, M.run); // 勝った 後の 続きは のこさない
     const st = M.st; if (busy(M) && st.t < PASS + 5000) return; // 結果の 窓は 30びょうで 閉じる（closeResults）。閉じてから 宝箱の 部屋へ
     if (modeOf(M).last && !st.outro) { st.outro = 1; st.ph = 'play'; modeOf(M).last(M, () => { st.ph = 'won'; st.t = 0; }); return; }
-    if (modeOf(M).outro && !st.outro) { st.outro = 1; M.scene(modeOf(M).outro(M), () => { st.ph = 'won'; st.t = 0; }); return; } // 勝った あとの 短い 話
+    if (modeOf(M).outro && !st.outro) { st.outro = 1; M.scene(modeOf(M).outro(M), 'won'); return; } // 勝った あとの 短い 話
     endFd(M.world, M.run);
   },
 };

@@ -193,6 +193,7 @@ function safeFloor(map, x, y, tile, from) {
 export class GameWorld {
   constructor(opts = {}) {
     this.storage = opts.storage;
+    this.myStore = opts.myStore || null; // 謎解きの扉の 続きの 置き場所（world/mystery-save.js。無くても 動く）
     this.rng = opts.rng || makeRng();
     this.offline = !!opts.offline;
     // 第105回: 戦いの 会話は 読み終わるまで 待つ（server/main.js・client/offline.js が true。テストの 世界は 待たない）
