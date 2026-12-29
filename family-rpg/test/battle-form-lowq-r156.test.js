@@ -134,6 +134,9 @@ const FORMS = [
   // 第6部 第1章 第3幕（灯食い・ほころび。ほころびは ぬい目の 数）
   ...[[{ lamp18: 'a0' }, 'oriru'], [{ lost18: 1 }, 'mayou'], [{ down18: 1 }, 'tojiru']].map(([o, s]) => ['c18c_hikui', { c18Kind: 'hikui', ...o }, `c18c_hikui~${s}`]),
   ...[[{ gasp18: 1 }, 'suu'], [{ shut18: 1 }, 'shut'], ...[1, 2, 3, 4, 5, 6, 7, 8].map((n) => [{ seam18: n, need18: 8 }, `n${n}`])].map(([o, s]) => ['c18c_hokorobi', { c18Kind: 'hokorobi', ...o }, `c18c_hokorobi~${s}`]),
+  // 第6部 第1章 第4幕（借り巣・息づまり・大息づまり）
+  ...[[{ at18: 'futoi' }, 'fukai'], [{ at18: 'hoso' }, 'asai'], [{ fell18: 1 }, 'ochi'], [{ down18: 1 }, 'saru']].map(([o, s]) => ['c18d_karisu', { c18Kind: 'karisu', ...o }, `c18d_karisu~${s}`]),
+  ...['ikizumari', 'ooiki'].flatMap((k) => [[{ aim18: 0 }, 'muku'], [{ loose18: 2 }, 'yurumu'], [{ tome18: 1 }, 'tome'], [{ down18: 1 }, 'hodoke'], ...(k === 'ooiki' ? [[{ ibiki18: 1 }, 'ibiki']] : [])].map(([o, s]) => [`c18d_${k}`, { c18Kind: k, ...o }, `c18d_${k}~${s}`])),
 ];
 const PLAIN = { c15c_cage: { c15cKind15: 'cage' } }; // ふだんの しるし（おりは いつも 大きい）
 const SCENE = ['c17a_pikapikan~sleep', 'c15d_king~egg', 'c15c_barrel~back', 'c18c_hikui~kaji', 'c18c_hikui~kieru', 'c18c_hikui~shiro', 'c18c_hokorobi~half', 'c18b_koe~moon', 'c18b_tsuna~cut', // 場面の 絵（戦いの 姿では ない）
