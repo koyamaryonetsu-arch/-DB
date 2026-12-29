@@ -109,6 +109,7 @@ import { noteC14c, lights14c } from './c14c-view.js'; // 第147回 A役: 第4部
 import { updateTraps, trapSlowRate, noteTraps, drawTraps2D, drawTrapMarks } from './trap-view.js'; // 時間の わな: 合図・おそい・毒の しるし
 import { notePlay18, play18FieldFlag, updatePlay18 } from './c18b-play.js'; // 第6部 第1章 第2幕の しかけ
 import { notePlay18c, play18cFieldFlag, updatePlay18c, hop18, hopAt18, speed18c } from './c18c-play.js'; // 第3幕の しかけ
+import { notePlay18d, play18dFieldFlag, updatePlay18d, fallObjs2D, fallObjs3D, fuuraArt18 } from './c18d-play.js'; // 第4幕の しかけ
 import { noteC11dSnap, noteC11dStage, drawC11d2D, drawC11d3D } from './c11d-view.js';
 import { dishSeat, dishSprite, dishSpriteOf } from './dish-field.js'; // 第147回: わが家の一品
 // 第150回: 第5部の 相棒（恐竜の 子。client/c15-view.js）
@@ -558,7 +559,7 @@ export class Field {
     if (f[0] === '@') { const r = c10cFieldFlag(this, f); if (r !== undefined) return r; }
     // 第103回 A班: '@cf<g>'・'@lb<g>' … パーティーの アルゴルと 家族の 台（はかりの 回ろう。client/c11c-view.js）
     if (f[0] === '@') { const r = c11cFieldFlag(this, f); if (r !== undefined) return r; }
-    if (f[0] === '@') { const r = play18FieldFlag(this, f) ?? play18cFieldFlag(this, f); if (r !== undefined) return r; } // 第6部: つり合いの かご
+    if (f[0] === '@') { const r = play18FieldFlag(this, f) ?? play18cFieldFlag(this, f) ?? play18dFieldFlag(this, f); if (r !== undefined) return r; } // 第6部: つり合いの かご
     if (f === '@rain') return isWet(this.skyFx.w?.kind) && this.skyFx.w.k > 0.3; // 第143回: 今 いる 所が 雨
     if (f[0] === '@') return this.game.sky ? timeFlag(f, this.game.sky.frac()) : false;
     const world = this.game.worldFlagSet;
@@ -756,7 +757,7 @@ export class Field {
     this.reveal();
     if (this.shakeT > 0) this.shakeT -= dt;
     updateTraps(this, dt);
-    updatePlay18(this); updatePlay18c(this, canMove);
+    updatePlay18(this); updatePlay18c(this, canMove); updatePlay18d(this, dt);
   }
 
   // かどを すりぬけやすくする（client/walk.js の nudgeStep。pref … 先に ためす ずれの 向き）
@@ -1151,7 +1152,7 @@ export class Field {
     noteBuddy(this, msg); // 第150回: 相棒
     noteTraps(this, msg.tr); // 時間の わな
     notePlay18(this, msg.sc18); // 第6部: つり合いの かご
-    notePlay18c(this, msg.sc18c); // 第3幕
+    notePlay18c(this, msg.sc18c); notePlay18d(this, msg.sc18d); // 第3幕・第4幕
     if (msg.fc) this.fchests = msg.fc.map(([id, x, y]) => ({ id, x, y }));
     this.noteOthers(mates);
     const seenS = new Set();
@@ -1281,6 +1282,7 @@ export class Field {
 
   // 人の 気もち（n.moods = [[フラグ, 'sabishii'], …]。その フラグの 間は 絵の 名前に うしろを つける。第146回 A班）
   moodOf(n) {
+    if (n.fuura18) return fuuraArt18(this, n); // 第4幕: 前を 歩く フウラ
     const m = n.moods?.find(([f]) => this.hasFlag(f));
     return m ? `${n.sprite}_${m[1]}` : n.sprite;
   }
@@ -1289,6 +1291,7 @@ export class Field {
   // くらさ: サーバーの 時計（パーティーの 時間。shared/world/clock.js）。どうくつ・塔の 中は かわらない
   nightAlpha() {
     if (this.nightOverride !== null) return this.nightOverride ? 0.5 : 0;
+    if (this.nightMap18) return 0.5; // 第6部: 物語の 夜（client/c18d-play.js）
     if (this.map.fdNight) return this.qs?.dk ? 0 : 0.42; // 夜の遊園地（家族ダンジョン）
     if (this.map.nightWhen && this.hasFlag(this.map.nightWhen)) return 0.5; // その しるしの 間は いつも 夜（50年前の 村の 夕方から。第146回 A班）
     if (this.map.kind !== 'field' || this.map.ride15) return 0; // 朝の 草の 海（ride15）は いつも 朝。夜は 台本の 場面（nightOverride）だけ
@@ -1473,6 +1476,7 @@ export class Field {
       objs.push({ y: a.y, draw: () => this.game.sky?.drawActor2D(this, a, camX, camY) || this.drawAt(this.actorSprite(a), a.x, a.y - this.liveLift(a), camX, camY, a.shadow !== false && !a.lift) });
     }
     if (m.c15) buddyObjs2D(this, objs, camX, camY); // 第150回: 相棒
+    if (m.falls18) fallObjs2D(this, objs, ctx, camX, camY); // 第4幕: 落ちる 巣
     drawQs2D(this, objs, camX, camY);
     const hideMe = this.hideMe || this.offStage(this.me.x, this.me.y, this.game.sid);
     const up = this.rideLift(); // 第153回: 花・つる
@@ -1818,6 +1822,7 @@ export class Field {
       if (inside && b.x >= inside.x && b.x < inside.x + inside.w && b.y >= inside.y && b.y < inside.y + inside.h) return;
       out.push({ key: 'b:' + i, canvas: boardCanvas(b.kind), x: b.x + 0.5, y: b.y + 1.04, lift: 0.5, anchor: 0, shadow: false });
     });
+    if (m.falls18) fallObjs3D(this, out); // 第4幕: 落ちる 巣
     for (const n of m.npcs) {
       if (!this.npcVisible(n) || n.sprite === 'none') continue;
       const s = this.npcState.get(n.id);
@@ -1831,7 +1836,7 @@ export class Field {
         out.push({ key: 'n:' + n.id, canvas: bigC, x: s.x, y: s.y, scale: k, anchor: 6 / k, shadowScale: 3 });
         continue;
       }
-      const frame = n.wander ? this.walkFrame(s.moving) : Math.floor(this.time / 500) % 2;
+      const frame = n.wander || n.fuura18 ? this.walkFrame(s.moving) : Math.floor(this.time / 500) % 2;
       if (n.sprite === 'ship') {
         out.push({ key: 'n:' + n.id, canvas: this.shipCanvas(s.dir, 'ship'), x: s.x, y: s.y, ...SHIP3D });
         continue;
