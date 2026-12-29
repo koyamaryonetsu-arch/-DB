@@ -60,6 +60,7 @@ function thumbHand(K, o = {}) {
   const old = o.old, M = o.skin || (old ? OLD : YOUNG), N = o.nails || (old ? OLDN : YNAIL), k = old ? 1 : 0.86, G = o.glove ? GLOVE : M, pose = o.pose || 'pinch', all = !o.part, one = o.one, fin = one ? finger1 : finger; // one … 指と うでを つなげて かく（うでは 長い。そでは 後で 上から）
   if (all || o.part === 'back') {
     if (o.sleeve) o.sleeve(K);
+    if (one && pose === 'lay') finger1(K, [[45, 17], [50.6, 5], [50.4, -8], [47.6, -18]], [5.2, 4.9, 4.4, 3.8], M, N, old); // 小指（いちばん 外）
     if (pose === 'lay') { fin(K, [[45, 12], [45, -8], [40, -23], [36.4, -31]], [5.6, 5.3, 4.8, 4.2], M, N, old); fin(K, [[41, 6], [37, -15], [29, -31], [24.6, -38]], [6, 5.7, 5.2, 4.5], M, N, old); }
     if (one) { finger1(K, [[34, 7], [26, -15], [17, -27], [11.6, -33]], [6.4, 6.1, 5.4, 4.7], M, N, old); K.tube([[84, 88], [62, 62], [46, 43], [34, 27]], [14 * k, 12.4 * k, 11 * k, 10.4 * k], G); } else K.tube([[62, 62], [46, 43], [35, 29]], [12.6 * k, 11 * k, 9.4 * k], G); // うで・手首
     const p = K.poly([[14, 13], [16, 4], [23, -3], [33, -3], [42, 2], [47, 16], [44, 33], [34, 38], [24, 32], [17, 23]], G, { sph: one ? [24, 10, 27, 44] : [26, 12, 25, 27], cast: false, ...(one ? { ol: 'none' } : {}) }, 5);
