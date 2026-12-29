@@ -36,6 +36,7 @@ import { hideC17d } from '../maps/c17d-flags.js'; // 第3章 第4幕
 import { hideC18a } from '../maps/c18a-flags.js'; // 第6部
 import { hideC18b } from '../maps/c18b-flags.js'; // 第6部
 import { hideC18c } from '../maps/c18c-flags.js'; // 第6部
+import { hideC18d } from '../maps/c18d-flags.js'; // 第6部
 import { ADV_ABILITIES } from './abilities-adv.js';
 import { CH2_ABILITIES } from './abilities-ch2.js';
 import { JOB_ABILITIES } from './abilities-jobs.js';
@@ -122,6 +123,7 @@ import { C17D_ABILITIES } from './abilities-c17d.js'; // 第3章
 import { C18A_ABILITIES } from './abilities-c18a.js'; // 第6部
 import { C18B_ABILITIES } from './abilities-c18b.js'; // 第6部
 import { C18C_ABILITIES } from './abilities-c18c.js'; // 第6部
+import { C18D_ABILITIES } from './abilities-c18d.js'; // 第6部
 // 手配の 魔物の 上の 段（上級〜幻）が 足す 技（abilities-qv.js。H 係）
 import { QV_TIER_ABILITIES } from './abilities-qv.js';
 // 職業クエスト 2.0（J2）の ボスの 技（abilities-jq.js）
@@ -858,6 +860,7 @@ Object.assign(ABILITIES, C17D_ABILITIES); // 第3章
 Object.assign(ABILITIES, C18A_ABILITIES); // 第6部
 Object.assign(ABILITIES, C18B_ABILITIES); // 第6部
 Object.assign(ABILITIES, C18C_ABILITIES); // 第6部
+Object.assign(ABILITIES, C18D_ABILITIES); // 第6部
 // 手配の 魔物の 上の 段の 技（abilities-qv.js）
 Object.assign(ABILITIES, QV_TIER_ABILITIES);
 // 職業クエスト 2.0（J2）の ボスの 技（abilities-jq.js）
@@ -1021,3 +1024,4 @@ hideC17d(ABILITIES, C17D_ABILITIES);
 hideC18a(ABILITIES, C18A_ABILITIES);
 hideC18b(ABILITIES, C18B_ABILITIES);
 hideC18c(ABILITIES, C18C_ABILITIES);
+hideC18d(ABILITIES, C18D_ABILITIES);

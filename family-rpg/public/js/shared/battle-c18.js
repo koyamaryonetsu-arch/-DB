@@ -1,6 +1,6 @@
 // 第6部 第1章「帰らずの嵐」の ボスの 土台（battle-c9a.js・battle-c9b.js から 短い よびだしで よぶ。ほかの たたかいは かわらない）
 // ※ ネタバレ注意。docs/plan-part6.md・docs/part6-c18a.md。1つの ボスに しかけは 1つ（中みは それぞれの ファイル）
-//   'ikari' 錨鳴らし・'nomi' 船呑み（battle-c18a.js）・'tsuna' 綱切り・'koe' 声集め（battle-c18b.js）・'hikui' 灯食い・'hokorobi' ほころび（battle-c18c.js）
+//   'ikari' 錨鳴らし・'nomi' 船呑み（battle-c18a.js）・'tsuna' 綱切り・'koe' 声集め（battle-c18b.js）・'hikui' 灯食い・'hokorobi' ほころび（battle-c18c.js）・'karisu' 借り巣・'ikizumari' 息づまり・'ooiki' 大息づまり（battle-c18d.js）
 // ここに ある 物（どの ボスも 同じ）:
 //   ・数は monsters-c18a.js の c18。人数で 合わせる きまり（few・bare・solo・monK）は 前の 部と 同じ
 //   ・たおさない: HP が 1 に なると 勝ち（KIT.down の 文。口の 中の 人などは KIT.clear で もどす）
@@ -14,9 +14,10 @@ import { fighters, hide } from './battle-c17-kit.js';
 import { IKARI_KIT, NOMI_KIT } from './battle-c18a.js';
 import { TSUNA_KIT, KOE_KIT } from './battle-c18b.js';
 import { KITS18C, c18cHold, c18cNeedle } from './battle-c18c.js'; // 第3幕: 灯食い・ほころび
+import { KITS18D } from './battle-c18d.js'; // 第4幕: 借り巣・息づまり・大息づまり
 
 // 使う 時に 引く（ボスの ファイルと 読み合って いる ので、読む 順で 止まらない ように）
-const KITS = { get ikari() { return IKARI_KIT; }, get nomi() { return NOMI_KIT; }, get tsuna() { return TSUNA_KIT; }, get koe() { return KOE_KIT; }, get hikui() { return KITS18C.hikui; }, get hokorobi() { return KITS18C.hokorobi; } };
+const KITS = { get ikari() { return IKARI_KIT; }, get nomi() { return NOMI_KIT; }, get tsuna() { return TSUNA_KIT; }, get koe() { return KOE_KIT; }, get hikui() { return KITS18C.hikui; }, get hokorobi() { return KITS18C.hokorobi; }, get karisu() { return KITS18D.karisu; }, get ikizumari() { return KITS18D.ikizumari; }, get ooiki() { return KITS18D.ooiki; } };
 let fx = null; const fxOf = () => (fx ||= Object.assign({}, ...Object.values(KITS).map((k) => k.fx)));
 export const c18State = (b) => b?.c18 || null;
 export const body18 = (b) => (b?.c18 ? b.get(b.c18.body) : null);
@@ -117,6 +118,10 @@ export function c18Plan(b, c, decide) {
 export const needs18 = (b, c, decide = null) => (live18(b) ? kitOf(b).needs(b, c, b.c18, conf(b), decide) : null);
 // いまは 選べない 命令（battle.js の validate・battle-dual.js から）: わけの 文。選べる 時 null。cmd … 命令・c … えらぶ 人
 export const c18Block = (b, cmd, c) => (live18(b) ? kitOf(b).block?.(b, b.c18, cmd, c) || null : null);
+// だれかが しかけの 命令を えらんだ（battle.js の command の さいご から）: ボスの ようすを すぐ みんなの 画面へ（「今は、◯の番」）
+export function c18Chosen(b, cmd, pub) {
+  if (live18(b) && kitOf(b).chosen?.(b, b.c18, cmd)) b.emit({ t: 'msg', lines: [], talk: false, upd: [pub(body18(b))] });
+}
 // ほころびの 針の 場面（battle-c18c.js）: 戦いを 止める（tick の はじめ から）・家族の ボタン（command の はじめ から）
 export const c18Hold = (b, dt, pub) => !!b.c18 && c18cHold(b, dt, pub, conf(b));
 export const c18Needle = (b, c, controller) => c18cNeedle(b, c, controller);
