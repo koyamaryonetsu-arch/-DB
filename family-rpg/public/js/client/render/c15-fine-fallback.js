@@ -10,10 +10,11 @@ function pixels(id, f, W, H) { // 絵 → W×H の 色（すける 所は null�
   for (let y = 0; y < m.h; y++) { let run = null; for (let x = 0; x <= m.w; x++) { const i = (y * m.w + x) * 4, c = x < m.w && m.rgba[i + 3] >= 140 ? `#${((1 << 24) | (m.rgba[i] << 16) | (m.rgba[i + 1] << 8) | m.rgba[i + 2]).toString(16).slice(1)}` : null; if (run && run[3] === c) { run[2]++; continue; } if (run) out.push(run); run = c ? [x, y, 1, c] : null; } }
   const r = { w: m.w, h: m.h, out }; seen.set(k, r); if (seen.size > 40) seen.delete(seen.keys().next().value); return r;
 }
-function draw(id) {
+// fit … 立つ 姿が わく（size）から はみ出す 魔物: { 魔物: [ちぢめる 割合, よこの ずれ（わくの はばを 1）] }。この 絵は よはくを もたないので、ちぢめて 全部 入れる
+function draw(id, [q, dx] = [1, 0]) {
   return (g, f) => {
-    const [w, h] = MON_FINE[id].size, [px, pt] = MON_FINE[id].pad || [0, 0], K = Math.max(1, Math.round((g.w || w) / w * 2)), W = Math.round((w + 2 + px * 2) * K), H = Math.round((h + 2 + pt) * K), P = pixels(id, POSE[f % 2], W, H), x0 = (1 + px) * K, y0 = (1 + pt) * K;
+    const [w, h] = MON_FINE[id].size, [px, pt] = MON_FINE[id].pad || [0, 0], K = Math.max(1, Math.round((g.w || w) / w * 2)), W = Math.round((w + 2 + px * 2) * K), H = Math.round((h + 2 + pt) * K), P = pixels(id, POSE[f % 2], Math.round(W * q), Math.round(H * q)), x0 = Math.round((1 + px) * K * q - w * K * ((1 - q) / 2 + dx)), y0 = Math.round((1 + pt) * K * q - h * K * (1 - q));
     for (const [x, y, n, c] of P.out) g.rect((x - x0) / (w * K), (y - y0) / (h * K), (n + 0.2) / (w * K), 1.2 / (h * K), c);
   };
 }
-export function addFineArt(ART, ids, PAL) { for (const id of ids) ART[id] = { size: MON_FINE[id].size.slice(), pal: PAL, draw: draw(id) }; }
+export function addFineArt(ART, ids, PAL, fit = {}) { for (const id of ids) ART[id] = { size: MON_FINE[id].size.slice(), pal: PAL, draw: draw(id, fit[id.split('~')[0]]) }; }

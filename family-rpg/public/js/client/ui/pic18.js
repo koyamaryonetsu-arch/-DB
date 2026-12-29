@@ -32,6 +32,8 @@ function tick(c) {
   const o = c.from ? blend(c.from, c.to, ease((n - c.at) / (c.to.ms || MOVE))) : c.to, g = c.cv.getContext('2d'); c.o = o; g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; g.globalCompositeOperation = 'source-over';
   try { c.draw(g, (n - c.t0) / 1000, o, (n - c.at) / 1000); } catch (e) { console.warn('pic18', e); c.draw = null; }
 }
+// 紙の 字の 大きさ（vmin）: いちばん 長い 行が 紙の はば（76）に ゆとりを もって おさまる。短い 手紙は 7
+export const paperSize = (L) => +Math.min(7, 64 / (Math.max(...L.map((t) => [...t].length)) * 1.08)).toFixed(2);
 export function pic18(g, kind, o = {}) {
   if (!kind) { closePic18(true); return null; }
   g.script?.closeDialog?.();
@@ -39,7 +41,7 @@ export function pic18(g, kind, o = {}) {
   if (cur?.kind === kind && !cutTo && kind !== 'title' && kind !== 'cloth18') { cur.from = cur.o || cur.to; cur.to = o.keep ? { ...cur.to, ...o } : o; cur.at = now(); return null; }
   const old = cur, cv = makeCanvas(2, 2), c = { kind, cv, to: o, from: null, t0: now(), at: now(), env: { npcSprite: null, folk: folkOf(g) } };
   c.box = el('div', { class: `pic18 p18-${kind}` }, cv); if (o.lines) c.box.append(el('div', { class: 'p18-lines' }, ...o.lines.map((t, i) => el('div', { class: i ? 'big' : 'small', text: t }))));
-  if (o.paper) c.box.append(el('div', { class: 'p18-paper' }, ...o.paper.map((t) => el('div', { text: t })), o.day ? el('div', { class: 'day', text: o.day }) : null)); // 古い 紙の 上の 字（第3幕 7-2）。日付は 6秒 あとから
+  if (o.paper) c.box.append(el('div', { class: 'p18-paper', style: `--ps: ${paperSize(o.paper)}vmin` }, ...o.paper.map((t) => el('div', { text: t })), o.day ? el('div', { class: 'day', text: o.day }) : null)); // 古い 紙の 上の 字（第3幕 7-2）。日付は 6秒 あとから
   document.getElementById('fx').append(c.box); document.body.classList.add('pic18-on'); cur = c;
   const drop = () => { if (old) setTimeout(() => { cancelAnimationFrame(old.raf); old.box.remove(); }, FADE + 80); }; // 前の 絵は、新しい 絵が 全部 出てから しまう（先に しまうと、間に 場所の 絵が 見えた。第6部 第3幕の 最後）
   Promise.all([import('../render/c18-pics.js'), import('../field.js')]).then(([m, f]) => { c.pics = m.PICS18; c.env.npcSprite = f.npcSprite; size(c); if (o.paper && c.pics[kind]) c.box.classList.add('ink'); c.t0 = c.at = now(); c.box.classList.add('on'); drop(); }).catch((e) => { console.warn('pic18', e); c.box.classList.add('on'); drop(); });
