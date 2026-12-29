@@ -29,11 +29,30 @@ function bowl(K, cx, cy, A, B, z, gap) {
 }
 const shard = (K, P, edge, o = {}) => { const id = K.poly(P, o.in ? SHIN : SHELL, { cast: true, sph: o.sph, bias: o.bias || 0 }, 4); for (let i = 1; i < edge.length; i++) K.ink([edge[i - 1], edge[i]], 3, '#fffdf4', 0); for (const [x, y] of o.sp || []) K.glow(x, y, 0.9, 0.7, '#8a7c6c', 0.3); return id; };
 
-// ═════ こわれた 巣と、新しい 枝が 一本（7）═════  0〜7秒 巣だけ → 7〜13秒 フウラの 首が のびて、枝を くわえ、少し 回し、はなす
 const A0 = -0.3, BL = 62;
+// 枝の 向きを 直す 大写し（6秒）。巣の フウラと、うろの 白い 大鳥が、おなじ 動き・おなじ 速さ・おなじ 所で うごく
+//   o: { k 頭の 大きさ, tip くちばしの 先, neck(K), head(K, 口), beak(K) 手前の 上くちばし }。(g, u 秒, s ゆれの 秒)
+const FUU = { k: 2.5, tip: [-12.6, 3], neck: (K) => neck(K, [[52, 8], [38, 10], [24, 10], [12, 6], [4, 1]], 9.6, 4.6), head: (K, op) => headSide(K, { w: 0, back: 0.2, lid: 0.34, look: [-0.5, 0.6], open: op * 1.5 }), beak: (K) => K.poly([[-9.4, -2.3], [-12.4, -0.2], [-13.1, 3.8, 1], [-11.4, 1.9], [-9, 1.8]], FM.beak, { cast: false }, 4) };
+export function turner(f, o) {
+  const wide = f.wide, PIV = wide ? [-12, 5] : [-17, 7], HK = o.k, tip = o.tip, HA = wide ? -0.62 : -1.16, br = fine(BL + 14, 34, (K) => whiteBranch(K, BL, 2.5)), S = 100 * HK;
+  const Hd = (fn) => fine(S, S, (K) => fn(K.sub(0, 0, HA, HK))), tp = [(tip[0] * cos(HA) - tip[1] * sin(HA)) * HK, (tip[0] * sin(HA) + tip[1] * cos(HA)) * HK];
+  const heads = [0, 0.5, 1].map((op) => Hd((K) => { o.neck(K); o.head(K, op); })), beakUp = Hd((K) => o.beak(K)), cv = PIV, gr = BL / 2 - 7 - PIV[0] + 8, rest = [cv[0] + 0, cv[1]]; void rest;
+  return (g, u, s = u) => {
+    const m = turn18(u), a = A0 + TURN_A * m.turn, q = [cv[0] + cos(a) * gr, cv[1] + sin(a) * gr];
+    g.save(); g.globalCompositeOperation = 'multiply'; g.translate(cv[0], cv[1] + 3); g.rotate(a); g.scale(1, 0.13); { const R0 = BL * 0.56, q0 = g.createRadialGradient(0, 0, R0 * 0.3, 0, 0, R0); q0.addColorStop(0, `rgba(26,26,30,${o.sh ?? 0.6})`); q0.addColorStop(0.7, `rgba(26,26,30,${(o.sh ?? 0.6) * 0.6})`); q0.addColorStop(1, 'rgba(26,26,30,0)'); g.fillStyle = q0; g.fillRect(-R0, -R0, R0 * 2, R0 * 2); } g.restore();
+    const br1 = () => { g.save(); g.translate(...cv); g.rotate(a); g.drawImage(br, -br.width / 8 - PIV[0], -br.height / 8, br.width / 4, br.height / 4); g.restore(); };
+    g.save(); g.globalCompositeOperation = 'screen'; glow(g, cv[0] + 10, cv[1], 38, '240,248,220', 0.14 + 0.03 * sin(s * 0.7), 14); g.restore();
+    if (u <= 0 || m.away >= 1) return br1();
+    const far = (1 - m.reach) + m.away, dx = far * (wide ? 92 : 40) * (o.far || 1) + sin(u * 1.3) * 0.2, dy = -far * (wide ? 84 : 110) * (o.far || 1), r = (m.turn - 0.5) * 0.16 * (m.reach - m.away);
+    const dr = (c) => { g.save(); g.translate(q[0] + dx, q[1] + dy); g.rotate(r); g.drawImage(c, -c.width / 8 - tp[0], -c.height / 8 - tp[1], c.width / 4, c.height / 4); g.restore(); }, hd = heads[m.open > 0.7 ? 2 : m.open > 0.25 ? 1 : 0];
+    g.save(); g.globalCompositeOperation = 'multiply'; glow(g, q[0] + dx * 0.7 + 22, q[1] + dy * 0.5 + 12, 40, '40,48,52', 0.5 * (1 - far), 22); g.restore();
+    if (far > 0.3) { br1(); dr(hd); } else { dr(hd); br1(); dr(beakUp); }
+  };
+}
+// ═════ こわれた 巣と、新しい 枝が 一本（7）═════  0〜7秒 巣だけ → 7〜13秒 フウラの 首が のびて、枝を くわえ、少し 回し、はなす
 export function su(W, H) {
   return scene(W, H, (f) => {
-    const wide = f.wide, PIV = wide ? [-12, 5] : [-17, 7], cx = 0, cy = wide ? 8 : 6, A = wide ? 88 : 60, B = wide ? 47 : 72, z = wide ? 1 : 0.92, gap = [5.02, 6.0], old = A0 + TURN_A;
+    const wide = f.wide, cx = 0, cy = wide ? 8 : 6, A = wide ? 88 : 60, B = wide ? 47 : 72, z = wide ? 1 : 0.92, gap = [5.02, 6.0], old = A0 + TURN_A;
     const st = fine(f.w + 8, f.h + 8, (K) => {
       const N = bowl(K, cx, cy, A, B, z, gap);
       N.ring(1.2, 40, 10, [SILVT, BROT], 1.7, 34, -0.14); N.ring(1.1, 52, 20, [SILVT, SILVT, BROT], 1.8, 36, 0.02);
@@ -52,13 +71,8 @@ export function su(W, H) {
       const s3 = K.sub(-46 * z, 5 * z, 0.5, z); shard(s3, [[-4.6, 2, 1], [-3, -3.4], [1.4, -4], [5, -0.6, 1], [1.6, 0.6, 1], [0, 3.4, 1]], [[-4.6, 2], [0, 3.4], [1.6, 0.6], [5, -0.6]], { sph: [-1, -2, 6, 5], sp: [[-1, -1.6], [1.6, -2]] });
       // 古い 羽が 2まい、枝に 引っかかって いる
       for (const [x, y, a, k] of [[34, -8, -0.5, 0.9], [-8, 38, 0.24, 0.8]]) { const T = K.sub(x * z, y * z, a, k), v = T.poly([[-8, 1], [-3, -2.4], [4, -2.6], [9, 0, 1], [3, 1.8], [-4, 2]], DOWN, { cast: true, bias: -0.24 }, 4); T.tube([[-11, 1.6], [0, 0], [8, 0]], [0.5, 0.4, 0.2], DOWN, { cast: false, ol: 'soft' }); for (let i = 0; i < 6; i++) T.crease([[-5 + i * 2.2, 0], [-3.4 + i * 2.2, -1.8]], 0.4, -0.26, [v]); }
-    }), br = fine(BL + 14, 34, (K) => whiteBranch(K, BL, 2.5));
-    const HK = 2.5, tip = [-12.6, 3.0], HA = wide ? -0.62 : -1.16; // くちばしの 先
-    const Hd = (fn) => fine(250, 260, (K) => fn(K.sub(0, 0, HA, HK))), T0 = { w: 0, back: 0.2, lid: 0.34, look: [-0.5, 0.6] };
-    const tp = [(tip[0] * cos(HA) - tip[1] * sin(HA)) * HK, (tip[0] * sin(HA) + tip[1] * cos(HA)) * HK];
-    const heads = [0, 0.5, 1].map((op) => Hd((K) => { neck(K, [[52, 8], [38, 10], [24, 10], [12, 6], [4, 1]], 9.6, 4.6); headSide(K, { ...T0, open: op * 1.5 }); }));
-    const beakUp = Hd((K) => { K.poly([[-9.4, -2.3], [-12.4, -0.2], [-13.1, 3.8, 1], [-11.4, 1.9], [-9, 1.8]], FM.beak, { cast: false }, 4); });
-    const cv = [PIV[0], PIV[1]], gr = BL / 2 - 7 - PIV[0] + 8; // 枝の くわえる 所（まわる 中心から）
+    });
+    const T = turner(f, FUU);
     return {
       paint(g) {
         box(g, f, lin(g, f.x0, f.y0, f.x1 * 0.6, f.y1, [0, '#b4c8a8'], [0.4, '#93aa94'], [0.8, '#a8bfa0'], [1, '#5c7264']));
@@ -70,16 +84,7 @@ export function su(W, H) {
         g.save(); g.globalCompositeOperation = 'screen'; glow(g, wide ? 58 : 34, wide ? -44 : -62, wide ? 60 : 50, '232,244,204', 0.7); glow(g, -8, 6, 46, '214,228,190', 0.2, 30); g.restore();
       },
       tick(g, s) {
-        const u = s - 7, m = turn18(u), a = A0 + TURN_A * m.turn, q = [cv[0] + cos(a) * gr, cv[1] + sin(a) * gr];
-        g.save(); g.globalCompositeOperation = 'multiply'; g.translate(cv[0], cv[1] + 3); g.rotate(a); const sh = g.createLinearGradient(0, -5, 0, 5); sh.addColorStop(0, 'rgba(26,26,30,0)'); sh.addColorStop(0.5, 'rgba(26,26,30,0.55)'); sh.addColorStop(1, 'rgba(26,26,30,0)'); g.fillStyle = sh; g.fillRect(-BL / 2 + 7, -5, BL - 2, 10); g.restore();
-        const br1 = () => { g.save(); g.translate(...cv); g.rotate(a); g.drawImage(br, -br.width / 8 - PIV[0] - 4 + 4, -br.height / 8, br.width / 4, br.height / 4); g.restore(); };
-        g.save(); g.globalCompositeOperation = 'screen'; glow(g, cv[0] + 10, cv[1], 38, '240,248,220', 0.14 + 0.03 * sin(s * 0.7), 14); g.restore();
-        if (u > 0 && m.away < 1) {
-          const far = (1 - m.reach) + m.away, dx = far * (wide ? 92 : 40) + sin(u * 1.3) * 0.2, dy = -far * (wide ? 84 : 110), r = (m.turn - 0.5) * 0.16 * (m.reach - m.away);
-          const hd = heads[m.open > 0.7 ? 2 : m.open > 0.25 ? 1 : 0], dr = (c) => { g.save(); g.translate(q[0] + dx, q[1] + dy); g.rotate(r); g.drawImage(c, -c.width / 8 - tp[0], -c.height / 8 - tp[1], c.width / 4, c.height / 4); g.restore(); };
-          g.save(); g.globalCompositeOperation = 'multiply'; glow(g, q[0] + dx * 0.7 + 22, q[1] + dy * 0.5 + 12, 40, '40,48,52', 0.5 * (1 - far), 22); g.restore();
-          if (far > 0.3) { br1(); dr(hd); } else { dr(hd); br1(); dr(beakUp); }
-        } else br1();
+        T(g, s - 7, s);
         g.save(); g.globalCompositeOperation = 'multiply'; box(g, f, 'rgba(236,242,228,1)'); g.restore(); vig(g, f, '14,24,26', 0.5, 0.62);
       },
     };

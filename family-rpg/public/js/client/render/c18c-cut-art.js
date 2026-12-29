@@ -370,3 +370,4 @@ function osoi(W, H) {
 const CUTS = { c_hari: hari, ...Object.fromEntries(['massugu', 'hodoku', 'ana'].map((k) => [`c_${k}`, (w, h) => nuime(w, h, k)])), c_mado: (w, h) => mado(w, h, 1), c_mado0: (w, h) => mado(w, h, 0), c_sanbashi: sanbashi, c_tegami: tegami, c_nafuda: nafuda, c_isu: isu, c_oreta: oreta, c_sora: sora, c_oka: oka, c_osoi: osoi };
 export const CUTS18C = Object.keys(CUTS);
 export const paintCut18c = (id, W, H) => CUTS[id]?.(W, H) || null;
+export { TSK, TNL, sleeveT };

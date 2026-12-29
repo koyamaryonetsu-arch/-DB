@@ -22,8 +22,8 @@ export function shiroHead(K, S = {}) {
   // くちばし: かぎの 先が すりへって、丸い
   K.poly([[-5.6, -2.7], [-9.2, -2.4], [-11.6, -0.9], [-12.4, 1], [-11.8, 2.3], [-10.4, 2.2], [-8.2, 1.7], [-5.2, 2.3], [-4.6, 0]], B, { cast: false }, 4); K.ink([[-8, -0.7], [-6.8, -0.5]], 2, '#4a3e38', 0); K.crease([[-11.2, 0], [-8.6, -1.6], [-6, -1.7]], 0.4, 0.3); for (const q of [-10.6, -9.6]) K.crease([[q, -0.2], [q + 0.3, 1.4]], 0.35, -0.24);
   K.poly([[-5.4, -1.6], [-3, -3.4], [0.6, -2.4], [1.2, 0.4], [-1.6, 1.8], [-4.6, 1.2]], DOWN, { clip: h, ol: 'none', cast: false, bias: 0.04 }, 4); // 目の まわりは、羽が うすい
-  K.eye(-2.3, -0.7, 3.3, 2.4, { side: -1, iris: IRIS, lid: S.lid ?? 0.36, tilt: 0.1, pr: 0.5, ir: 0.72, shut: S.shut ? 1 : 0, look: S.look || [-0.3, 0], rim: '#3a3e48', bold: true });
-  K.tube([[-6, -1.6], [-3.2, -3.3], [1, -3], [5, -1.2], [8.6, 0.4]], [0.3, 0.7, 0.9, 0.7, 0.2], T, { ol: 'soft', cast: false });
+  K.eye(-2.3, -0.7, 3.3, 2.4, { side: -1, iris: IRIS, lid: S.lid ?? 0.36, tilt: -0.16, pr: 0.5, ir: 0.72, shut: S.shut ? 1 : 0, look: S.look || [-0.3, 0], rim: '#3a3e48', bold: true });
+  K.tube([[-5.6, -3], [-2.8, -4], [1.4, -3.6], [5.2, -1.6], [8.6, 0.2]], [0.3, 0.7, 0.9, 0.7, 0.2], T, { ol: 'soft', cast: false });
   K.crease([[-3.8, 1.7], [-2.2, 2.2], [-0.4, 1.9]], 0.5, -0.24, [h]); fur(K.cv, h, [[3.4, -2.4, 0.4], [5.4, 0.4, 0.6], [3, 2.4, 0.9], [0.6, 3.4, 1.2]].map(([x, y, a]) => [...K.F([x, y]), a + K.F.rot, 2 * K.s]), 0.22);
 }
 // くび: 年を とって、羽が ぱさつく。P … 根もと → 頭
@@ -52,18 +52,46 @@ export function shiroSpread(K, R0, a, len, d, o = {}) { const b = o.far ? -0.24 
 export const twig18 = (K, x, y, a, l = 34, m = null) => { const Q = K.sub(x, y, a), M = m || so(['#8a8c80', '#b2b5a6', '#d4d7c8', '#eceee2', '#fbfcf4', '#ffffff'], '#4a4a44'); Q.tube([[-l * 0.5, 0.8], [-l * 0.16, -0.5], [l * 0.2, 0.3], [l * 0.5, -0.3]], [0.5, 1, 1.15, 1.1], M, { cast: false }); Q.tube([[-l * 0.16, -0.5], [-l * 0.3, -2.6], [-l * 0.36, -4]], [0.6, 0.45, 0.2], M, { cast: false }); for (let i = 0; i < 5; i++) Q.crease([[(-0.34 + i * 0.17) * l, -0.8], [(-0.33 + i * 0.17) * l, 0.8]], 0.5, -0.4); Q.dot(l * 0.5, -0.3, 0.7, 0.9, '#d4e09c'); };
 const BODY = [[-36, -4], [-35, 6], [-27, 15], [-6, 19], [18, 18], [34, 10], [40, 0], [31, -9], [10, -16], [-12, -19], [-29, -14]];
 // pose: sit・okosu・hane・oku・low。S { w 息, shut, lid, look, eda, soto }
-const NECKS = {
+export const NECKS = {
   sit: [[[-22, -26], [-37, -31], [-42, -42], [-34, -51], [-30, -54]], [-33, -57, -0.16]], me: [[[-22, -26], [-37, -33], [-42, -46], [-37, -58], [-33, -64]], [-36, -67, -0.1]], soto: [[[-22, -26], [-36, -34], [-40, -49], [-36, -63], [-34, -71]], [-38, -75, 0.1]],
-  oku: [[[-22, -26], [-40, -32], [-55, -30], [-62, -22]], [-65, -18, -0.7]], low: [[[-22, -22], [-37, -25], [-44, -33], [-38, -42], [-34, -46]], [-37, -49, -0.1]], okosu: [[[-24, -40], [-38, -50], [-43, -66], [-38, -80], [-35, -87]], [-39, -91, 0.02]],
+  oku: [[[-22, -26], [-39, -33], [-52, -32.6], [-59.6, -27.6], [-62.4, -21]], [-65, -18, -0.7]], low: [[[-22, -22], [-37, -25], [-44, -33], [-38, -42], [-34, -46]], [-37, -49, -0.1]], okosu: [[[-24, -40], [-38, -50], [-43, -66], [-38, -80], [-35, -87]], [-39, -91, 0.02]],
 };
 export function shiroSit(K, S = {}) {
-  const p = S.pose || 'sit', up = p === 'okosu' || p === 'hane', b = (S.w || 0) * 0.4, lift = up ? -15 : p === 'low' ? 3 : 0, [N, H] = NECKS[p === 'hane' ? 'okosu' : p], Q = K.sub(2, -20 + lift + b * 0.4, up ? 0.2 : 0);
+  const p = S.pose || 'sit', up = p === 'okosu' || p === 'hane', b = (S.w || 0) * 0.4, lift = up ? -15 : p === 'low' ? 3 : 0, [N, H0] = NECKS[p === 'hane' ? 'okosu' : p], H = S.head || H0, Q = K.sub(2, -20 + lift + b * 0.4, up ? 0.2 : 0);
   if (!S.noTail) TAILS.forEach((l, i) => plume(K, l.map(([x, y], k) => [x, y + (k > 1 ? sin(i * 2 + b) * 0.4 : 0)]), [T, P, SK, WS][i], 1.9)); if (p === 'hane') shiroSpread(K, [-12, -48], -0.9, 72, 1, { far: 1 }); else shiroWing(Q.sub(-14, -8, -0.02, 1.02), { far: 1 });
   if (up) { leg(K, [6, -16], [9, 0], { side: 1, far: 1, tw: 6 }); leg(K, [-6, -16], [-7, 0], { side: 1, tw: 6 }); }
   const pts = shape(Q.F.all(BODY), 6), c = Q.F([-8, -4]), id = Q.cv.part({ ol: 'line' }); Q.cv.poly(tufted(pts, (x, y, nx, ny) => (ny > 0.2 ? 1.5 : 0.5), 3.4), W, { n: 'sphere', sph: [c[0], c[1], 40 * K.s, 23 * K.s] });
   thin(Q, id, -21, 7, 7, 4.6, 0.3); thin(Q, id, 22, 11, 6, 3.4, -0.2); fur(Q.cv, id, [[-30, 0, 1.3], [-26, 9, 0.9], [-14, 12, 0.6], [-4, 14, 0.3], [8, 14, 0.1], [-28, -8, 1.5], [-16, 0, 1.1], [-20, -10, 1.4], [30, 4, -0.3]].map(([x, y, a]) => [...Q.F([x, y]), a + Q.F.rot, 3 * K.s]), 0.26);
   if (S.neckOff) { shiroWing(Q.sub(-13, -6, 0.02, 1.08)); return; }
-  shiroNeck(K, N.map(([x, y], i) => [x, y + b * (i / 3)])); const Kh = K.sub(H[0], H[1] + b, H[2], 1.12); if (S.eda && p !== 'oku') twig18(K, H[0] - 11.4, H[1] + b + 3.6, 0.12); shiroHead(Kh, S);
+  shiroNeck(K, (S.neck || N).map(([x, y], i) => [x, y + b * (i / 3)])); const Kh = K.sub(H[0], H[1] + b, H[2], 1.12); if (!S.noHead) { if (S.eda && p !== 'oku') twig18(K, H[0] - 22, H[1] + b + 1.6, 0.16); shiroHead(Kh, S); }
   if (p === 'hane') shiroSpread(K, [-14, -46], -0.62, 78, 1); else shiroWing(Q.sub(-13, -6, 0.02, 1.08));
+}
+
+// ── 前・後ろ（すわる。原点は 底の まん中）
+const both = (P) => [...P, ...P.slice(1, -1).reverse().map(([x, ...q]) => [-x, ...q])];
+const HF = [[0, -6], [4.6, -4.8], [7.6, -0.4], [6.6, 4], [3, 6.2], [0, 6.8]];
+const crest = (K, w) => [[-2.2, 7.4], [-1.5, 10.4], [-0.9, 5]].forEach(([a, l]) => K.tube([[cos(a) * 2, -4.4], [cos(a) * l * 0.6, -4.4 + sin(a) * l * 0.6], [cos(a + w * 0.03) * l, -4.4 + sin(a) * l + 0.6]], [0.4, 1.1, 0.3], G, { cast: false }));
+export function shiroHeadFront(K, S = {}) {
+  crest(K, S.w || 0); K.poly(both(HF), W, { sph: [-0.6, -0.6, 8.6, 7.8] });
+  for (const d of [-1, 1]) { K.ball(d * 3.7, 0, 3.6, 2.8, DOWN, { ol: 'none', cast: false }); K.eye(d * 3.7, -0.3, 3, 2.5, { side: d, iris: IRIS, lid: S.lid ?? 0.3, tilt: -0.24, pr: 0.5, ir: 0.72, shut: S.shut ? 1 : 0, look: S.look || [-d * 0.2, 0], rim: '#3a3e48', bold: true }); K.tube([[d * 1.8, -4], [d * 4.6, -3.7], [d * 7.4, 0]], [0.3, 0.9, 0.2], T, { ol: 'soft', cast: false }); }
+  const b = K.poly([[-2.1, -0.6], [0, -1.7], [2.1, -0.6], [2.4, 2.4], [1.8, 5], [0, 6], [-1.8, 5], [-2.4, 2.4]], B, { cast: false }); K.crease([[0, -1], [0, 3.4]], 0.4, 0.3, [b]);
+}
+export function shiroHeadBack(K, S = {}) { K.poly(both(HF), W, { sph: [-0.6, -0.6, 8.6, 7.8] }); for (const d of [-1, 1]) K.tube([[d * 6.2, -1], [d * 4.4, 1.4], [d * 2, 5]], [0.3, 0.8, 0.2], T, { ol: 'soft', cast: false }); crest(K, S.w || 0); }
+const HILL = [[-39, -10], [-37, -26], [-27, -39], [-13, -46], [13, -46], [27, -39], [37, -26], [39, -10], [28, 1], [0, 3], [-28, 1]], wingF = (K, d, x, y, a, s) => kit(K.cv, at(...K.F([d * x, y]), a + K.F.rot, K.s * s, d));
+const mound = (K, m = W) => { const pts = shape(K.F.all(HILL), 6), c = K.F([-6, -26]), id = K.cv.part({ ol: 'line' }); K.cv.poly(tufted(pts, (x, y, nx, ny) => (ny > 0.1 ? 1.4 : 0.4), 3.4), m, { n: 'sphere', sph: [c[0], c[1], 42 * K.s, 32 * K.s] }); return id; };
+const HY = { sit: -72, me: -78, soto: -84, oku: -46, low: -62, okosu: -98 };
+export function shiroFront(K, S = {}) {
+  const p = S.pose || 'sit', up = p === 'okosu' || p === 'hane', w = (S.w || 0) * 0.3, G0 = K.sub(0, up ? -15 : p === 'low' ? 2 : 0), hy = (HY[p === 'hane' ? 'okosu' : p]) + w + (up ? 15 : 0);
+  if (up) for (const d of [-1, 1]) leg(K, [d * 9, -16], [d * 9.4, 0], { tw: 6 }); [[-1, 58, 0], [1, 58, 2], [-1, 44, 1], [1, 44, 3]].forEach(([d, x, i]) => plume(G0, [[d * 6, -12], [d * x * 0.5, -8], [d * x * 0.8, -3], [d * x, -1 + (up ? 13 : 0)]], [T, P, SK, WS][i], 1.9)); if (p === 'hane') for (const d of [-1, 1]) shiroSpread(G0, [d * 22, -36], -0.5, 76, d);
+  const id = mound(G0); if (p !== 'hane') for (const d of [-1, 1]) shiroWing(wingF(G0, d, 27, -32, 1.2, 0.62));
+  for (const [y, n, h] of [[-6, 6, 24], [-13, 6, 25], [-20, 5, 21]]) for (let i = 0; i < n; i++) { if ((i * 3 + y) % 7 === 0) continue; const x = mix(-h, h, i / (n - 1)) * 0.8; blade(G0, [x * 0.94, y - 9], [x, y + 3 + JIT[(i + n) % 8] * 0.3], 4, i % 3 ? W : WS, { cast: true }); } thin(G0, id, 9, -9, 7, 4, 0.1);
+  const L = p === 'oku'; shiroNeck(G0, L ? [[0, -36], [0, -40], [0, -44]] : [[0, -30], [w, -44], [w * 1.4, mix(-44, hy, 0.6)], [w, hy + 4]], 15, 4.6); shiroHeadFront(G0.sub(w, hy, 0, 1.12), S); if (S.eda && !L) twig18(G0, w, hy + 6.4, 0.06);
+}
+export function shiroBack(K, S = {}) {
+  const p = S.pose || 'sit', up = p === 'okosu' || p === 'hane', w = (S.w || 0) * 0.3, G0 = K.sub(0, up ? -15 : p === 'low' ? 2 : 0), hy = HY[p === 'hane' ? 'okosu' : p] + w + (up ? 15 : 0);
+  if (up) for (const d of [-1, 1]) leg(K, [d * 9, -16], [d * 9.4, 0], { tw: 6 }); if (p === 'hane') for (const d of [-1, 1]) shiroSpread(G0, [d * 20, -36], -0.5, 76, d);
+  if (p !== 'oku') { shiroNeck(G0, [[0, -30], [0, -46], [w, mix(-46, hy, 0.6)], [w, hy + 4]], 15, 4.6); if (p === 'soto' || S.out) { shiroHead(kit(G0.cv, at(...G0.F([w + 2, hy - 1]), G0.F.rot - 0.2, G0.s * 1.12, -1)), S); } else shiroHeadBack(G0.sub(w, hy, 0, 1.12), S); }
+  mound(G0); if (p !== 'hane') for (const d of [-1, 1]) shiroWing(wingF(G0, d, 24, -34, 1.36, 0.72)); for (const [y, n, h] of [[-17, 3, 8], [-23, 4, 13], [-29, 5, 17], [-35, 4, 13]]) for (let i = 0; i < n; i++) { const x = mix(-h, h, i / (n - 1)); blade(G0, [x * 0.9, y - 8], [x, y + 4 + JIT[(i + n) % 8] * 0.3], 3.8, i % 3 ? W : T, { cast: true }); }
+  [[-1, 40, 0], [1, 40, 2], [-1, 16, 1], [1, 18, 3]].forEach(([d, x, i]) => plume(G0, [[d * 4, -14], [d * x * 0.4, -7], [d * x * 0.72, 0], [d * x, 5 + (up ? 12 : 0)]], [T, P, SK, WS][i], 2));
 }
 export { at, kit };
