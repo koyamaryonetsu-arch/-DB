@@ -41,6 +41,7 @@ export function setupC18(b, lines) {
   const cf = conf18(body.species, b), K = KITS[cf.kind];
   if (cf.hp !== 1) body.maxHp = body.hp = Math.max(1, Math.round(body.maxHp * cf.hp));
   if (cf.atk !== 1) body.dmgRate = cf.atk;
+  if (cf.head > 0) body.head18 = cf.head; // 最初の 一手だけ おくらせる（一度も 命令を えらべない まま 倒れない ように。力・速さ・体力は かえない。battle.js の initAtb）
   hide(body, '_b18', b);
   b.c18 = { kind: cf.kind, won: false, body: body.id, acts: 0, rest: 0, ...K.init(b, cf) };
   K.setup?.(b, body, b.c18, cf);

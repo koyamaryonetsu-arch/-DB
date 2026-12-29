@@ -490,7 +490,7 @@ export class Battle {
     syncTempo(this, baseTempo);
     const start = new Map(startGauges(this, TEMPO.head + headOf(this.tempoMean || 1)));
     this.combatants.forEach((c, i) => {
-      c.atb = start.get(c) ?? TEMPO.head + headOf(agiFactor(effAgi(c))) + luck[i] * TEMPO.bossLuck;
+      c.atb = c.head18 ? -c.head18 : start.get(c) ?? TEMPO.head + headOf(agiFactor(effAgi(c))) + luck[i] * TEMPO.bossLuck; // head18 … 第6部の ボスの、最初の 一手だけの おくれ（battle-c18.js）
       if (this.preemptive === 'ally' && c.side === 'ally') c.atb = 100;
       if (this.preemptive === 'enemy' && c.side === 'enemy') c.atb = 100;
       if (c.atb >= 100) c.atb = 99.9;

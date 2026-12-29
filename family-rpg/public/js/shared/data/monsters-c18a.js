@@ -19,12 +19,13 @@ const PEOPLE = {
   solo: { hp: 0.65, atk: 1 },
   monK: { hp: 0.06, atk: 0.04 },
 };
+// head … 戦いの はじめ、最初の 一手だけの おくれ（家族が 一度も 命令を えらべない まま 倒れない ように。測り方は docs/part6-c18a.md）
 // 錨鳴らし: stand 立って いる 番の 数（はじめ・その あと）・hold 下ろして いる 番の 数・guard その 間に 通る ダメージ・open 引き上げる 時の ダメージ・wait 引き上げて から 次の 番までの のび
-const IKARI = { kind: 'ikari', stand: { first: 2, every: 3 }, hold: 2, guard: 0.22, open: 2.7, wait: 420, ...PEOPLE };
+const IKARI = { kind: 'ikari', head: 200, stand: { first: 2, every: 3 }, hold: 2, guard: 0.22, open: 2.7, wait: 420, ...PEOPLE };
 // 船呑み: breath … first・every 息までの 番・wait 吸いはじめて から 息までの のび・deep この HP から 2歩の 息が まじる
 //   give・take … 遠い・近い・口の前 の 与える 倍・受ける 倍／ eat … k 飲まれた 時の ダメージ（最大HP の わりあい）・wear 中で 1回 休む ごとの ダメージ・turns 休む 番・spit 吐き出させる ダメージ・feed 1人 飲む ごとに ふさがる 傷（どちらも ボスの 最大HP の わりあい）／ rest むせる 番・rested その 間の 倍
 const NOMI = {
-  kind: 'nomi', breath: { first: 1, every: 2, wait: 700, deep: 0.5 }, give: [0.8, 1.2, 1.7], take: [0.8, 1.05, 1.25], eat: { k: 0.85, wear: 0.35, turns: 3, spit: 0.05, feed: 0.12 }, rest: 1, rested: 1.25, ...PEOPLE,
+  kind: 'nomi', head: 380, breath: { first: 1, every: 2, wait: 700, deep: 0.5 }, give: [0.8, 1.2, 1.7], take: [0.8, 1.05, 1.25], eat: { k: 0.85, wear: 0.35, turns: 3, spit: 0.05, feed: 0.12 }, rest: 1, rested: 1.25, ...PEOPLE,
 };
 const RES = (o) => ({ ...BOSS_STATUS, fire: 1.0, ice: 1.0, wind: 1.0, blast: 1.0, bolt: 1.0, light: 1.0, dark: 1.0, ...o });
 const SPDK = { solo: 0.5, bare: [0.75, 0.9] };

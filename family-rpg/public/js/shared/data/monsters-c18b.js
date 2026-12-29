@@ -18,8 +18,8 @@ const PEOPLE = {
   solo: { hp: 0.65, atk: 1 },
   monK: { hp: 0.06, atk: 0.04 },
 };
-// 綱切り: hangs 1回りに つるす 荷（1〜5人）・wait 刃を 上げて から 落ちるまでの のび・fall … k 頭の 上に 落ちた 時（最大HPの わりあい）・guard 身を 守って いた 時・boss 綱切りに 落ちた 1つ分（ボスの 最大HP）／ rest ふらつく 番・heavy その 間の 倍（1つ・2つ…）
-const TSUNA = { kind: 'tsuna', hangs: [1, 1, 2, 3, 3], wait: 560, fall: { k: 1.0, guard: 0.4, boss: 0.015 }, rest: 1, heavy: [1.3, 1.7, 2.1, 2.3, 2.3], ...PEOPLE };
+// 綱切り: head 最初の 一手だけの おくれ（docs/part6-c18a.md）・hangs 1回りに つるす 荷（1〜5人）・wait 刃を 上げて から 落ちるまでの のび・fall … k 頭の 上に 落ちた 時（最大HPの わりあい）・guard 身を 守って いた 時・boss 綱切りに 落ちた 1つ分（ボスの 最大HP）／ rest ふらつく 番・heavy その 間の 倍（1つ・2つ…）
+const TSUNA = { kind: 'tsuna', head: 280, hangs: [1, 1, 2, 3, 3], wait: 560, fall: { k: 1.0, guard: 0.4, boss: 0.015 }, rest: 1, heavy: [1.3, 1.7, 2.1, 2.3, 2.3], ...PEOPLE };
 // 声集め: every 栓を 抜くまでの 番・wait 栓を 抜いて から 歌までの のび・open … atk 攻めの 声が 1・2・3本の 時の 全員への ダメージ・heal いやしの 声 1本で ふさがる 傷 ／ chord … k 響き合いで けずれる 分・rested 休みの 間の 倍 ／ rest 休む 番
 const KOE = { kind: 'koe', every: 1, wait: 520, open: { atk: [0.3, 0.6, 0.85], heal: 0.025 }, chord: { k: 0.04, rested: 1.5 }, rest: 2, ...PEOPLE };
 const RES = (o) => ({ ...BOSS_STATUS, fire: 1.0, ice: 1.0, wind: 1.0, blast: 1.0, bolt: 1.0, light: 1.0, dark: 1.0, ...o });
