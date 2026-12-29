@@ -7,7 +7,7 @@ import { PLAY19 } from '../maps/c19a-rows.js';
 import { P19 } from '../maps/c19a-looks.js';
 import { C19A_OBJ as OB } from './c19a-objective.js';
 import { mon18b, fight18b } from './story-c18b.js';
-import { S, N, SP, NO, HN, C, K, W, M, P, mark, hush, sfx, act, mv, gone, call, obj, sp, no, hk, pic, c, fadeOut, fadeIn, ask, free, T4, at, lookAll, folk, light, rustle, tap, cloth, saveNow, prop, shot19, snd, thing19, stage19, leave19, play19, second, hb, KS, HB, HK1, toTime, NOW } from './story-c19a-kit.js';
+import { offFamily, onFamily, S, N, SP, NO, HN, C, K, W, M, P, mark, hush, sfx, act, mv, gone, call, obj, sp, no, hk, pic, c, fadeOut, fadeIn, ask, free, T4, at, lookAll, folk, light, rustle, tap, cloth, saveNow, prop, shot19, snd, thing19, stage19, leave19, play19, second, hb, KS, HB, HK1, toTime, NOW } from './story-c19a-kit.js';
 
 const [T1, T2, T3] = [P[W.t1], P[W.t2], P[W.t3]], soil = (map, id) => PLAY19[map].soils.find((s) => s.id === id), wind = (l = 1) => ['bgm', M.tane, { level: l }];
 
@@ -17,8 +17,8 @@ const seeH = lookAll(IX + 1.6, IY + 0.2, folk([IX, IY], [HX, HY], [IX + 1.8, IY 
 const hamaScene = () => [
   ...stage19(W.t1, IX + 1.8, IY + 1.6, 'up', [hb('_kusa', HX, HY, 'right'), sp(IX - 0.4, IY + 1.8, 'up'), no(IX + 4.2, IY + 1.3, 'up'), hk('', IX + 5.4, IY + 1.9, 'up'), seeH], HAMA), hush(2200), ...S(SP, 'これ、うちの方の実だ。\nこっちは、砂漠の。'), mv('sp', IX - 1.4, IY + 1.2, 1.2), hush(300), ...S(KS, 'それ、ふまないで。'), ['face', 'no', 'down'], hush(700), ...S(NO, 'すまん。……どれだ。'), ...S(KS, 'それ。'), mv('no', IX + 3.8, IY + 1, 1), tap, hush(600), ...S(KS, 'そこも。'), mv('no', IX + 3, IY + 0.7, 1), tap, hush(900), ...S(KS, '……そこも。'), act('no', 'nocto', IX + 3, IY + 0.7, 'up', { lift: 0.12 }), hush(3000), ...S(NO, 'どこなら、いい。'), ...S(KS, '石の上。'), ['look', IX, IY], hush(1300),
   // みんなで 石の 上
-  ['hideMe', true], call((run) => run.everyone.slice(0, 6).flatMap(() => [snd('fumu'), hush(260)])), sp(IX - 0.35, IY + 0.05, 'up', { lift: 0.35 }), snd('fumu'), hush(420), no(IX + 0.1, IY - 0.1, 'up', { lift: 0.35 }), snd('fumu'), hush(420), hk('', IX + 0.5, IY + 0.05, 'up', { lift: 0.35 }), snd('fumu'), hush(2000), lookAll(IX + 1.4, IY - 0.4, folk([IX, IY], [HX, HY]), 'talk'), ...S(SP, 'せまいね。'), ...S(KS, '帰るなら、舟は、そっち。'), hush(500), ['move', 'hakobe', [[HX - 0.6, HY - 2.4], [HX - 1, HY - 4.6]], { speed: 0.8, keepDir: true, nowait: true }], rustle, hush(1100), rustle, hush(1100), rustle, hush(1600),
-  fadeOut, ...mark(K.t1), ['hideMe', false], ...leave19(['hakobe', 'sp', 'no', 'hk'], HAMA), fadeIn, obj(),
+  ...offFamily(IX, IY, 4), call((run) => run.everyone.slice(0, 6).flatMap(() => [snd('fumu'), hush(260)])), sp(IX - 0.35, IY + 0.05, 'up', { lift: 0.35 }), snd('fumu'), hush(420), no(IX + 0.1, IY - 0.1, 'up', { lift: 0.35 }), snd('fumu'), hush(420), hk('', IX + 0.5, IY + 0.05, 'up', { lift: 0.35 }), snd('fumu'), hush(2000), lookAll(IX + 1.4, IY - 0.4, folk([IX, IY], [HX, HY]), 'talk'), ...S(SP, 'せまいね。'), ...S(KS, '帰るなら、舟は、そっち。'), hush(500), ['move', 'hakobe', [[HX - 0.6, HY - 2.4], [HX - 1, HY - 4.6]], { speed: 0.8, keepDir: true, nowait: true }], rustle, hush(1100), rustle, hush(1100), rustle, hush(1600),
+  fadeOut, ...mark(K.t1), ...onFamily, ...leave19(['hakobe', 'sp', 'no', 'hk'], HAMA), fadeIn, obj(),
 ];
 
 // ───── 3-2 一つだけの 種・ふうせん草 ─────  場面の 中で 1本 植えて、渡って 見せる（種は 向こうに 植わった まま 残る）
@@ -29,8 +29,8 @@ const tsuchiScene = () => [
 ];
 const s2 = soil(W.t1, 't1b'), [FX, FY] = [s2.a[0] + 0.5, s2.a[1] + 0.7];
 const fuusenScene = () => [
-  ...stage19(W.t1, FX + 1.6, FY + 1.6, 'up', [act('fg', P19.grow('f'), FX, FY, 'down', { shadow: false }), sp(FX - 1.7, FY + 1.5, 'up'), no(FX - 0.4, FY + 1.6, 'up'), hk('', FX + 3.8, FY + 1.2, 'left'), lookAll(FX + 0.5, FY - 0.6, folk([FX, FY], [FX + 3.8, FY + 1.2], [FX - 1.7, FY + 1.5]), 'talk')], hide1), hush(1500), mv('no', FX, FY + 0.9, 1), hush(700), cloth, ['move', 'no', [[FX, FY + 0.1, 0.4]], { speed: 2 }], snd('pon'), ['move', 'no', [[FX, FY - 2.6, 5]], { speed: 9, keepDir: true }], ...gone('no'), ['guestHide', true], hush(1700), ['look', FX, FY - 7], no(FX, FY - 6, 'down', { lift: 5 }), ['move', 'no', [[FX, FY - 6.4, 0]], { speed: 2.6, keepDir: true }], tap, hush(2000), lookAll(FX + 0.5, FY - 0.6, folk([FX, FY], [FX - 1.7, FY + 1.5], [FX + 1.6, FY + 1.6]), 'talk'), hush(500), ...S(SP, 'ノクト、飛んだ。'), fadeOut, ['hideMe', true], ...gone('sp', 'hk'), ['guestHide', true], ['look', FX, FY - 6.8], fadeIn, hush(1200), ...S(NO, '……忘れろ。'),
-  fadeOut, ...mark(K.t3), ['hideMe', false], ...leave19(['fg', 'sp', 'no', 'hk'], hide1), fadeIn,
+  ...stage19(W.t1, FX + 1.6, FY + 1.6, 'up', [act('fg', P19.grow('f'), FX, FY, 'down', { shadow: false }), sp(FX - 1.7, FY + 1.5, 'up'), no(FX - 0.4, FY + 1.6, 'up'), hk('', FX + 3.8, FY + 1.2, 'left'), lookAll(FX + 0.5, FY - 0.6, folk([FX, FY], [FX + 3.8, FY + 1.2], [FX - 1.7, FY + 1.5]), 'talk')], hide1), hush(1500), mv('no', FX, FY + 0.9, 1), hush(700), cloth, ['move', 'no', [[FX, FY + 0.1, 0.4]], { speed: 2 }], snd('pon'), ['move', 'no', [[FX, FY - 2.6, 5]], { speed: 9, keepDir: true }], ...gone('no'), ['guestHide', true], hush(1700), ['look', FX, FY - 7], no(FX, FY - 6, 'down', { lift: 5 }), ['move', 'no', [[FX, FY - 6.4, 0]], { speed: 2.6, keepDir: true }], tap, hush(2000), lookAll(FX + 0.5, FY - 0.6, folk([FX, FY], [FX - 1.7, FY + 1.5], [FX + 1.6, FY + 1.6]), 'talk'), hush(500), ...S(SP, 'ノクト、飛んだ。'), fadeOut, ...offFamily(FX, FY, 5), ...gone('sp', 'hk'), ['guestHide', true], ['look', FX, FY - 6.8], fadeIn, hush(1200), ...S(NO, '……忘れろ。'),
+  fadeOut, ...mark(K.t3), ...onFamily, ...leave19(['fg', 'sp', 'no', 'hk'], hide1), fadeIn,
 ];
 
 // ───── 3-3 ちがう → 3-4 今日の 分 ─────

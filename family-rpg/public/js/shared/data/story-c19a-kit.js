@@ -22,3 +22,5 @@ export const trio = (x, y, dir = 'up') => [sp(x - 1.6, y + 0.3, dir), no(x + 1.6
 export const play19 = (f) => ['call', (run) => { const p = run.world.play19; if (p) f(p, run.world, run.init, run); }]; // しかけ（world/c19a-play.js）
 export const second = (x) => x.flag(C.tane) || x.flag(C.ame); // もう 1つの 島を 通した 後
 export const byFlag = (f, a, b = []) => call((run) => (run.owner.char.flags?.[f] ? a : b));
+// 家族 みんなを かくす・出す（hideMe は 自分だけ。box … 家族が 立って いる 所の まわり。役者は かくれない）
+export const offFamily = (x, y, r = 3) => [['hideMe', true], ['stage', x - r, y - r, x + r, y + r]], onFamily = [['stage'], ['hideMe', false]];
