@@ -31,7 +31,8 @@ const AGAIN = 'ほかにも何かお求めですか？';
 // ───────────── お店 ─────────────
 export async function shopUI(game, data) {
   const ct = new Counter(game, { title: data.name, keeper: data.keeper || '店の人', icon: boardIconURL(data.kind) });
-  let line = data.hello || 'いらっしゃいませ！\nどんなご用でしょう？';
+  if (data.box) ct.nobody = true; // 店の 人が いない（箱の 店）: 名前も あいさつも 出さない
+  let line = data.box ? '何をする？' : data.hello || 'いらっしゃいませ！\nどんなご用でしょう？';
   while (!ct.closed) {
     await ct.say(line);
     ct.info(null);
@@ -44,9 +45,10 @@ export async function shopUI(game, data) {
     if (!cmd || cmd.value === 'exit') break;
     if (cmd.value === 'buy') await buyLoop(game, ct, data);
     else await sellLoop(game, ct);
-    line = 'ほかにも何かご用はありますか？';
+    line = data.box ? '何をする？' : 'ほかにも何かご用はありますか？';
   }
   if (ct.closed) return;
+  if (data.box) return void ct.close();
   ct.list(null);
   ct.info(null);
   await ct.say('またのおこしをお待ちしております。');
@@ -73,7 +75,7 @@ async function buyLoop(game, ct, data) {
   let line = 'どれをお求めですか？';
   let idx = 0;
   while (!ct.closed) {
-    await ct.say(line);
+    await ct.say(data.box ? 'どれにする？' : line);
     const icon = rowIcons(data.items);
     const rows = data.items.filter((id) => ITEMS[id]).map((id) => buyRow(game, id, data, icon));
     const it = await ct.pick(rows, { start: idx, onMove: (x) => ct.info(x ? itemInfo(game, x.value) : null) });

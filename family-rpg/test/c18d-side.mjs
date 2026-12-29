@@ -64,6 +64,9 @@ if (mode === 'side') {
     } }
     if (f === K.oruka) { let k = 0; for (const id of Object.values(W)) for (const q of MAPS[id].chests || []) { assert.ok(C18D_CHESTS[q.id] && [[0, 1], [0, -1], [1, 0], [-1, 0]].some(([p, r]) => !isBlocked(MAPS[id], q.x + p, q.y + r, has)), `${id} ${q.id}`); k++; } assert.equal(k, 12); }
   }
+  { // 箱の 店は だれも いない 店（ツギの あいさつが 出ない）・ツギに 話した 時は 今までどおり
+    const b = await person(w, 'ソラ箱', UPTO(C.act4)); answers(b, YES()); const open = async (id) => steps(b, await go(w, b, id)).find((q) => q[0] === 'ui' && q[1] === 'shop')?.[2];
+    const p = await open('c18d_t_tsugihako'), q = await open('c18d_tsugi'); assert.ok(p?.box && p.items.length && !q?.box && /大きい声でも/.test(q?.hello), JSON.stringify([p?.box, q?.hello])); assert.deepEqual(p.items, q.items); }
   const all0 = new Set(LANDS.flatMap((id) => [...(MAPS[id]?.npcs || []), ...(MAPS[id]?.actions || [])].map((q) => q.script)).filter((q) => /^c18d_(x|t|eda)_/.test(q || '') && !pass.test(q))); assert.deepEqual([...all0].filter((q) => !seen.has(q)), [], 'どの 段でも 会えない');
   // 同じ 人が 2人 いない（同じ 名前の 人は、どの 印でも 地図 ぜんぶで 1人。トワは 森・幹で「先に 着いて いる」形なので、同じ 地図に 1人）
   for (const f of [null, ...NEXT.map(([k]) => k)]) for (const extra of [[], [K.oo], [K.t0, K.tport, K.tcall], [K.yoru]]) for (const night of [false, true]) {

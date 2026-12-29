@@ -85,7 +85,7 @@ export class Counter {
   // 店の人の ことば（すこしずつ 出る。タップで すぐ ぜんぶ）。narr: 店の人で なく ナレーション
   say(text, { narr = false } = {}) {
     clearInterval(this.typing);
-    this.speaker.hidden = narr;
+    this.speaker.hidden = narr || !!this.nobody; // nobody … 箱の 店（ui/shop.js）
     this.choiceBox.innerHTML = '';
     if (this.closed) return Promise.resolve();
     const chars = [...text];

@@ -111,7 +111,7 @@ const firstNight = (x) => (x.flag(C.act4) && !x.flag(K.yoru) ? [sfx('c18a_call')
 export const sideScripts18d = (on) => ({
   ...Object.fromEntries(Object.entries(LOOK).map(([k, f]) => [`c18d_x_${k}`, on(f)])), c18d_eda_w: on(edaW), c18d_eda_k: on(edaK),
   c18d_t_seto: on((x) => seto(x) || []), c18d_t_haruka: on(haruka), c18d_t_towa: on(towa), c18d_t_fuura: on(fuura), c18d_t_fuura_e: on(follow), c18d_tsugi: Object.assign(on(tsugi), { storyIf: (x) => x.flag(C.nest) && !x.flag(K.tsugi), late: tsugiScene }), c18d_t_tsugi_u: on(tsugi), c18d_t_homori_u: on(() => S(FK.homori, '押さえて、くれとったのか。\n……知らずに、上で寝とった。')), c18d_t_kuga_u: on(kugaU), c18d_x_night: on(night18), c18d_yoru_event: on(firstNight),
-  c18d_t_tsugihako: on(() => [...N('箱に、字がある。\n「切れ端。お代は、かごへ。ツギ」'), shop18d()]),
+  c18d_t_tsugihako: on(() => [...N('箱に、字がある。\n「切れ端。お代は、かごへ。ツギ」'), shop18d({ box: true })]),
 });
 
 // ───── つなぎ ─────

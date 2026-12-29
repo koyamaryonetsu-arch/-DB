@@ -43,7 +43,7 @@ const wordsScene = () => [
 ];
 
 // ───── 8-4 ツギの 店 ─────
-const [GX, GY] = c(T2.tsugi), TGN = TG, shop = () => call(() => (SHOPS[C18D_SHOP] ? [['shop', C18D_SHOP]] : [])), mame = (i) => prop(`mm${i}`, 'mame', GX - 0.5 + i * 0.5, GY + 1.2, { lift: 0.7 });
+const [GX, GY] = c(T2.tsugi), TGN = TG, shop = (o) => call(() => (SHOPS[C18D_SHOP] ? [['shop', C18D_SHOP, ...(o ? [o] : [])]] : [])), mame = (i) => prop(`mm${i}`, 'mame', GX - 0.5 + i * 0.5, GY + 1.2, { lift: 0.7 });
 const tsugiScene = () => [
   ...stage(W.t2, GX - 1.3, GY + 2.4, 'up', [man('tsugi', GX, GY, 'down'), no(GX + 1.4, GY + 2.3, 'up'), sp(GX - 3.2, GY + 1.6, 'up'), lookAll(GX + 0.4, GY + 1.6, folk([GX, GY], [GX + 1.4, GY + 2.3], [GX - 1.3, GY + 2.4], [GX + 2.6, GY + 2]), 'talk')], [...N2, 'c18d_tsugi_n']), hush(1100), ...S(TGN, 'いらっしゃい。', '今日は、大きい声でも、いいです。\n下まで、届かないので。'), ...S(NO, '……どうして、いる。'), ...S(TGN, 'おかみが来るなら、ぼくも来ます。'), tap, hush(500), tap, tw('', GX + 5.4, GY + 3.6, 'left'), mv('tsugi', GX, GY - 0.25, 2, { keepDir: true }), mv('towa', GX + 3, GY + 2.2, 1.1), hush(500), ...S(TGN, '……商売です。'),
   mv('no', GX + 2.7, GY + 2.8, 2), ['face', 'no', 'up'], mv('towa', GX + 1.2, GY + 2, 1), ['face', 'towa', 'up'], cloth, hush(2000), ...S(TW, 'いい所を、残しましたね。'), ...S(TGN, '……すみません。捨てるのが、'), ...S(TW, 'おいくらですか。'), hush(900), ...[0, 1, 2].flatMap((i) => [mame(i), tap, hush(420)]), hush(700), cloth, hush(900), mv('towa', GX + 4, GY + 1.4, 1), ['move', 'towa', [[GX + 9, GY + 0.6]], { speed: 1, nowait: true }], hush(3600), ['face', 'tsugi', 'down'], ...S(TGN, '……これは、売りません。'),

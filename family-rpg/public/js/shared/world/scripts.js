@@ -914,6 +914,7 @@ export class ScriptRun {
           if (r.aborted) return this.abort();
           const ui = openService(w, this.init, op, a[0]);
           if (!ui) break;
+          if (op === 'shop' && a[1]) Object.assign(ui, a[1]); // { box: true } … 店の 人が いない 箱の 店（client/ui/shop.js）
           this.batch.push(['ui', op, ui]);
           const r2 = await this.flush();
           if (r2.aborted) return this.abort();
