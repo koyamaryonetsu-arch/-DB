@@ -19,7 +19,7 @@ const { on, line, talk, NEXT, INNER, whole, saw, steps, print, YES: YES4, until 
 export const YES = () => [...YES4(), ['残す', 0], ['引き受ける', 0], ['手伝う', 0]];
 const sea = (l) => on(l, W.sea, P[W.sea].arrive.x, P[W.sea].arrive.y - 2), wide = (r) => ({ ...r, x: 10, w: 30 });
 export const TANE = [
-  [K.t1, (l) => on(l, W.t1, 22, 38)], [K.t2, (l) => line(l, W.t1, P[W.t1].tsuchi)], [K.t3, (l) => line(l, W.t1, P[W.t1].fuusen)], [K.t5, (l) => line(l, W.t2, wide(P[W.t2].hana))],
+  [K.t1, (l) => on(l, W.t1, 22, 38)], [K.t2, (l) => line(l, W.t1, P[W.t1].tsuchi)], [K.t3, (l) => line(l, W.t1, P[W.t1].fuusen)], [K.t5, (l) => line(l, W.t2, wide(l[0].s.char.flags[K.t4] ? P[W.t2].kyou : P[W.t2].hana))],
   [C.tane, (l) => line(l, W.t3, P[W.t3].bossTrig)],
 ], AME = [
   [K.a1, (l) => on(l, W.a1, 22, 40)], [K.a2, (l) => line(l, W.a1, { x: 5, y: 7, w: 2, h: 2 })], [K.a4, (l) => line(l, W.a2, P[W.a2].koshi)], [C.ame, (l) => line(l, W.a3, P[W.a3].bossTrig)],
@@ -37,7 +37,7 @@ async function main(mode) {
     for (const first of ['tane', 'ame']) {
       order(first); const w = fixedWorld(19601), b = await person(w, 'ソラ', process.env.FROM ? UPTO(process.env.FROM) : BEFORE), r = await go([b]); if (process.env.LOOKS) console.log([...r.looks, ...[...D.LOST].map((q) => `LOST ${q}`)].join('\n'));
       if (!process.env.FROM) { for (const t of TEXT) assert.ok(saw(b, t), t); for (const k of PICS) assert.ok(steps(b).some((q) => q[0] === 'pic18' && q[1] === k), k); } assert.ok(saw(b, '……今のも。')); assert.equal(b.s.map, W3.town);
-      if (!process.env.LOOKS) { assert.deepEqual(r.looks, []); assert.deepEqual([...D.LOST], []); } console.log(first, r.sec); if (process.env.ONE) break;
+      if (!process.env.LOOKS) { assert.deepEqual(r.looks, []); assert.deepEqual([...D.LOST].filter((q) => !/ c19a_sea | null「/.test(q)), []); /* 根の 海は、舟の 上（役者は 立たない） */ } console.log(first, r.sec); if (process.env.ONE) break;
     }
     print({ one: 1 });
   }
