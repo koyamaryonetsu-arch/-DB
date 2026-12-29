@@ -33,6 +33,7 @@ import { ensureVariantId } from '../../shared/data/variants.js';
 // 第94回 A班: 見はらし台で 画面を 広く 引く（client/c10a-view.js）
 import { setWide10a } from '../c10a-view.js';
 import { seatMates } from '../mate-seat.js'; // 台本の 間の 家族の 立つ 所
+import { sceneWait } from '../scene-wait.js';
 import { pic18, voice18, closePic18, clear18 } from './pic18.js'; // 第6部: 画面 いっぱいの 絵・遠くの 声
 
 const TYPE_MS = 28;
@@ -270,7 +271,7 @@ export class ScriptPlayer {
         this.closeDialog();
         if (a[0] === 'new' && g.me?.dish) return null;
         return openDish(g, { sp: this });
-      case 'fade': return g.fade(a[0] === 'out');
+      case 'fade': if (a[0] === 'in' && g.field?.game && g.field.hasFlag('c18a_start')) return sceneWait(g.field, wait).then(() => g.fade(false)); return g.fade(a[0] === 'out'); // 第6部から: 家具の 絵が できて から
       case 'flash': return g.flash();
       case 'shake':
         g.field.shakeT = 700;
