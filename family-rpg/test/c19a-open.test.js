@@ -1,4 +1,5 @@
 // 第6部 第2章 第1幕を 開けた 版（今の 旗の まま）: 第4幕を 終えて 止まって いた 人・今 終えた 家族・とちゅうの 人・古い 画面の 人・どの 地図からも 出られる ※ ネタバレ注意
+import { PART6_C19B_OPEN } from '../public/js/shared/maps/c19b-flags.js';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { UPTO, YES, order } from './c19a-story.mjs'; // いちばん 先に（NEXT を この 幕の 物に かえる）
@@ -55,7 +56,7 @@ test('まだ 第1章の とちゅうの 人: 目標は その まま・第2章�
   for (let i = 0; i <= LINE.length; i++) {
     const w = fixedWorld(19810 + i), a = await person(w, 'ソラ', LINE.slice(0, i)), b = await person(w, 'ママ', UPTO(C.act1)), want = objective18a((f) => !!a.s.char.flags[f]), at = LINE[i - 1] || 'はじめ'; assert.ok(!C19A_OBJ_ALL.includes(want), want);
     const n = await back(a); await joinParty(w, n, b); assert.equal(n.s.char.objective, want); const has = w.hasFlagFn(n.s); assert.notEqual(storyPlace(n.s.char)?.label, ACT);
-    for (const m of Object.values(MAPS)) if (!C19A_MAP_IDS.includes(m.id)) { for (const q of m.npcs || []) assert.ok(!/^c19a_/.test(q.id) || !condOk(q.show, has), `${at} ${m.id} ${q.id}`); for (const q of m.warps || []) assert.ok(!C19A_MAP_IDS.includes(q.to?.map) || !condOk(q.show, has), `${at} ${m.id} の 道`); }
+    for (const m of Object.values(MAPS)) if (!C19A_MAP_IDS.includes(m.id) && !/^c19b_/.test(m.id)) /* 第2幕の 島から 海へ もどる 道は、いつでも ある */ { for (const q of m.npcs || []) assert.ok(!/^c19a_/.test(q.id) || !condOk(q.show, has), `${at} ${m.id} ${q.id}`); for (const q of m.warps || []) assert.ok(!C19A_MAP_IDS.includes(q.to?.map) || !condOk(q.show, has), `${at} ${m.id} の 道`); }
     for (const id of ev) { const k = n.msgs.length; runScript(w, n.s, id); assert.ok(await quiet(w, [n, b]), id); assert.deepEqual(says(n, k), [], `${at} ${id}`); assert.ok(!n.s.busy); }
     assert.deepEqual(MINE.filter((f) => n.s.char.flags[f]), [], at);
   }
@@ -94,7 +95,7 @@ test('第6部の 物の 絵: どの 地図の 人・物も、絵の 名前が �
   let n = 0; for (const m of Object.values(MAPS)) for (const q of m.npcs || []) if (/^c18x_/.test(q.sprite)) { assert.ok(hasProp18(q.sprite), `${m.id} ${q.id} ${q.sprite}`); n++; } assert.ok(n > 100, `${n}`);
 });
 test('画面の 版: 第2章の 第2幕からも、幕ごとに 見分ける（今の 画面は c19b を 知らない）', () => {
-  const s = (c) => ({ conn: { web: true, ...c } }); for (const id of ['c19b_dock', 'c19c_x_event', 'c20b_x']) { assert.ok(screenOld(s({ ...NEW, maps: 20 }), id), id); assert.ok(!screenOld({ conn: {} }, id), 'ひとりモード'); }
+  const s = (c) => ({ conn: { web: true, ...c } }); for (const id of [...(PART6_C19B_OPEN ? [] : ['c19b_dock']), 'c19c_x_event', 'c20b_x']) { assert.ok(screenOld(s({ ...NEW, maps: 20 }), id), id); assert.ok(!screenOld({ conn: {} }, id), 'ひとりモード'); }
   assert.ok(!screenOld(s({ maps: 19, c19b: true }), 'c19b_dock')); for (const id of [...C19A_MAP_IDS, 'c19a_start0_event', 'c19a_side', 'c18d_top']) assert.ok(!screenOld(s(NEW), id), id); assert.ok(screenOld(s({ ...NEW, c18d: false }), 'c18d_top')); assert.ok(screenBehind(s({ ...NEW, c18d: false })) && screenBehind(s({ ...NEW, maps: 18 })) && !screenBehind(s(NEW)) && !screenBehind({ conn: {} }));
 });
 test('出口: 第2章の どの 地図からも・どの 段でも・入って きた きろくが なくても、ルーラ・羽・リレミト・導きの糸で 外へ 出られる', async () => {

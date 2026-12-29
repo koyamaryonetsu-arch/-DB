@@ -8,7 +8,7 @@ const NO = ['一', '二', '三', '四', '五', '六', '七', '八'];
 export function handPic(n, px = 40) { // 手の 絵（絵の 係の c18x_b19_te1〜8。まだ 無い 間は 仮の 絵）
   const s = npcSprite(`c18x_b19_te${n}`, 'down', 0), c = el('canvas', { class: 'te19-pic', 'aria-hidden': 'true' }); if (!s) return c; c.width = s.width; c.height = s.height; c.getContext('2d').drawImage(s, 0, 0); Object.assign(c.style, { width: `${px}px`, height: `${px}px`, verticalAlign: 'middle', marginRight: '0.4em', imageRendering: 'auto' }); return c;
 }
-export function handRow(list) { return el('div', { class: 'te19-row', style: { float: 'right', margin: '0 0 0.1em 0.6em' } }, ...list.map((n) => handPic(n, 44))); } // 会話の 窓の 右上
+export function handRow(list) { return el('div', { class: 'te19-row', style: { position: 'absolute', right: '10px', bottom: 'calc(100% - 8px)', display: 'flex', pointerEvents: 'none' } }, ...list.map((n) => handPic(n, 48))); } // 会話の 窓の 右上の ふち（窓の 中に おくと、たての 画面で 文の はばが せまく なる）
 export const te19Row = (c) => (cleanTe19(c?.te19) ? { html: '手の覚え書き<span class="tag gold">大事</span>', label: '手の覚え書き', value: 'te19', key: true, te19: true } : null);
 export const TE19_NOTE = '手の形と、当ててみた言葉。\nいつでも、選び直せる。';
 
