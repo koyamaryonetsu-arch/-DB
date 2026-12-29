@@ -15,7 +15,9 @@ import { RECIPES } from '../public/js/shared/data/forge.js';
 import { FX_BY_MAT } from '../public/js/shared/data/forge-fx.js';
 import { MONSTER_RANKS } from '../public/js/shared/data/monster-ranks.js';
 import { SHOP_RANK_K, SHOP_RANK_TOP } from '../public/js/shared/data/shop-rank.js';
-import { BOSS_HINTS, BOSS_HINT_WHO } from '../public/js/shared/data/boss-hints.js';
+import { BOSS_HINTS, BOSS_HINT_WHO, PARTY_NOTE } from '../public/js/shared/data/boss-hints.js';
+import { MAPS, canStand, isBlocked } from '../public/js/shared/maps/index.js';
+import { retrySpot, bossHintSteps, partyNote, HINT_VOICE } from '../public/js/shared/world/boss-hints.js';
 import { C18D_BATTLE, C18D_BG, C18D_LV, C18D_SHOP, C18D_TABLE } from '../public/js/shared/maps/c18d-flags.js';
 import { C18D_IKI, C18D_KARI, C18D_MEDAL, C18D_MINIONS, C18D_OOIKI } from '../public/js/shared/data/monsters-c18d.js';
 import { BLOW, C18D_ABILITIES, CLIMB, ENTER, HEAVY, ROAR, SHIFT, SNORE, STILL } from '../public/js/shared/data/abilities-c18d.js';
@@ -202,6 +204,9 @@ test('がめん: どの 番にも 一行が 出る（48字まで）・札と 知
 
 test('負けた 時の ヒント・技の 絵（主役・小物・景色が そろう）・文字', () => {
   for (const [k, id] of Object.entries(C18D_BATTLE)) assert.ok(BOSS_HINTS[id].length === 3 && BOSS_HINTS[id].every((t) => t.length <= 42) && BOSS_HINT_WHO[id] === (k === 'ooiki' ? 'ツギ' : 'ノクト'), id);
+  // 負けた 後、3つとも「もう一度いどむ」が 出る。大息づまりは ツギの 話し方で、根の すき間の 前から
+  for (const id of Object.values(C18D_BATTLE)) { const at = retrySpot(id, null, () => true), q = bossHintSteps({ id, n: 1, who: BOSS_HINT_WHO[id], choose: true }, at); assert.ok(at && canStand(MAPS[at.map], at.x, at.y, () => true) && q.at(-1)[0] === 'choice' && q.at(-1)[2][0] === 'もう一度いどむ', id); }
+  { const at = retrySpot(C18D_BATTLE.ooiki, null, () => true), root = MAPS[at.map].actions.filter((t) => t.script === 'c18d_ooiki'); assert.ok(root.length && root.some((t) => Math.hypot(t.x + 0.5 - at.x, t.y + 0.5 - at.y) < 5), '根の 前'); assert.ok(![1, 2].some((k) => isBlocked(MAPS[at.map], Math.floor(at.x), Math.floor(at.y) + k, () => true)), '南の かべの かげに 立たない'); assert.ok(Object.hasOwn(HINT_VOICE, 'ツギ')); const al = [{ kind: 'player', job: 'hero', lv: 160 }]; assert.equal(partyNote(C18D_BATTLE.ooiki, al, null, 1, 'ツギ'), HINT_VOICE.ツギ.notes.few); assert.equal(partyNote(C18D_BATTLE.karisu, al, null, 1, 'ノクト'), PARTY_NOTE.few); }
   for (const a of Object.keys(C18D_ABILITIES)) assert.ok(m19Def(a) && ([ENTER, BLOW].includes(a) || foeDef(a, false)), a);
   assert.equal(m19Ids().length, Object.keys(C18D_ABILITIES).length);
   for (const a of m19Ids()) { const d = m19Def(a), big = /^m19[kio]_/.test(a); assert.ok(MONSTERS[M19_STAR[a][0]] && BG[d.row.bg] && d.row.len <= (big ? 1700 : 1580) && d.row.h >= 300 && d.row.h <= (big ? 800 : 780), `${a} ${d.row.bg} ${d.row.len} ${d.row.h}`); }

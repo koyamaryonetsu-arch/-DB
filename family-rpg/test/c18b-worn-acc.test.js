@@ -23,6 +23,10 @@ test('装備の もじれつ: 体に 見える アクセサリーだけ 5つめ�
   assert.equal(shownEquipKey({ equip: { ...e, acc: other } }), ',c18bf_maekake,,');
   assert.equal(equipKey({ ...e, acc: other }, 'mage'), ',c18bf_maekake,,');
 });
+test('説明: アクセには 見た目の わくが ない → 着けると 今の アクセが 外れる 事を 書く', () => {
+  for (const [id, it] of Object.entries(ITEMS)) if (it.type === 'acc') assert.ok(!/強さは変わらない/.test(it.desc || ''), id);
+  for (const id of ACC) assert.match(ITEMS[id].desc, /今のアクセは袋にもどる/, id);
+});
 test('4方向・男女で 絵が かわる。後ろむきの めがねは 見えない', () => {
   for (const body of [0, 1]) for (const d of DIRS) for (const acc of ACC) {
     const look = { body, style: 'short' }, n = diff(paintHero(look, 'warrior', ',,,', d, 0, 8), paintHero(look, 'warrior', `,,,,${acc}`, d, 0, 8));
