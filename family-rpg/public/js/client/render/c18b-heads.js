@@ -14,18 +14,26 @@ export const CANV = so(['#6e695e', '#8d8778', '#ada692', '#c9c2ab', '#e2dcc6', '
 const LN = '#33201f', MW = '#4a1c22';
 
 // 大人の 目: 細め。まぶたの 線を 太く、白は 少し
+// S.kiki … 耳を すまして いる 顔（まゆの 力を ぬく・目は 半分 開いて、見て いない・口は 軽く 閉じる）
+function eyeKiki(K, x, y, d, o, S) {
+  const w = 1.5, lx = x + (S.look?.[0] ?? 0) * 0.62, ly = y + 0.5 + (S.look?.[1] ?? 0) * 0.5; K.dot(x, y + 0.3, w * 1.02, 0.98, '#efe6dc'); K.dot(lx, ly, 0.86, 0.92, o.iris || '#4a3426'); K.dot(lx, ly + 0.05, 0.42, 0.5, '#170f14'); K.dot(lx + 0.34, ly - 0.02, 0.18, 0.18, '#dfe6e6');
+  K.poly([[x - w * 1.2, y - 1.5], [x + w * 1.2, y - 1.5], [x + w * 1.24, y + (d > 0 ? 1 : 0.5)], [x + w * 0.6, y - 0.1], [x, y - 0.42], [x - w * 0.6, y - 0.1], [x - w * 1.24, y + (d > 0 ? 0.5 : 1)]], o.skin, { ol: 'none', cast: false, n: [-0.2, -0.24] }, 2); K.ink([[x - w * 1.2, y + (d > 0 ? 0.6 : 1.1)], [x - w * 0.62, y - 0.06], [x, y - 0.38], [x + w * 0.62, y - 0.06], [x + w * 1.2, y + (d > 0 ? 1.1 : 0.6)]], 3, '#5a3428');
+}
 function eye(K, x, y, d, o, S, side) {
+  if (S.kiki) eyeKiki(K, x, y, d, o, S); else {
   const w = (side ? 1.25 : 1.5) * (o.ew || 1), h = (o.eh || 1) * (S.mood === 'odoroku' ? 1.3 : S.mood === 'nayamu' ? 0.86 : 1), dn = S.down ? 0.45 : 0;
   if (S.mood === 'tojiru' || S.mood === 'warau') { const u = S.mood === 'warau' ? -1 : 1; K.ink([[x - w * 1.1, y + 0.2], [x, y + 0.2 + u * 0.75], [x + w * 1.1, y + 0.2]], 3, LN); } else {
     const lx = x + (S.look ? S.look[0] * 0.6 : side ? -0.3 : 0), ly = y + 0.42 + dn + (S.look ? S.look[1] * 0.4 : 0);
     K.dot(x, y + 0.2, w * 1.05, 1.1 * h, '#efe6dc'); K.dot(lx, ly, 1.02 * (o.ir || 1), 1.16 * h, o.iris || '#4a3426'); K.dot(lx, ly + 0.05, 0.52, 0.66 * h, '#170f14'); K.dot(lx - 0.35, ly - 0.45, 0.26, 0.26, '#f4f8f8');
     const t = o.tilt || 0; K.ink([[x - w * 1.25, y + (d < 0 ? -t : t) * 1 + 0.1 - (h - 1)], [x - w * 0.2, y - 1.05 * h + dn * 0.7], [x + w * 1.25, y + (d < 0 ? t : -t) + 0.1 - (h - 1)]], 4, LN);
   }
+  }
   if (o.age) { K.ink([[x - 1.4, y + 1.8], [x, y + 2.2], [x + 1.5, y + 1.7]], 2, '#8e5440'); K.ink([[x + d * 2.1, y + 0.3], [x + d * 3.2, y + 0.9]], 2, '#a4664a', 0); if (o.age > 1) K.ink([[x + d * 2.1, y - 0.3], [x + d * 3.3, y - 0.6]], 2, '#a4664a', 0); }
 }
-function brow(K, x, y, d, o, S) { const u = S.mood === 'odoroku' ? -0.9 : 0, q = S.mood === 'nayamu' ? -0.8 : o.bt || 0, r = o.br || 0.7; K.tube([[x - d * 2, y + q * 0.7 + u], [x + d * 0.2, y - 0.45 + u], [x + d * 2.3, y + 0.35 - q * 0.4 + u]], [r, r, r * 0.45], o.bm || o.hair, { ol: r > 1 ? 'soft' : 'none', cast: false }); }
+function brow(K, x, y, d, o, S) { if (S.kiki) { K.tube([[x - d * 1.7, y - 1.5], [x + d * 0.3, y - 0.9], [x + d * 2.4, y + 0.9]], [0.44, 0.46, 0.24], o.bm || o.hair, { ol: 'none', cast: false }); return; } const u = S.mood === 'odoroku' ? -0.9 : 0, q = S.mood === 'nayamu' ? -0.8 : o.bt || 0, r = o.br || 0.7; K.tube([[x - d * 2, y + q * 0.7 + u], [x + d * 0.2, y - 0.45 + u], [x + d * 2.3, y + 0.35 - q * 0.4 + u]], [r, r, r * 0.45], o.bm || o.hair, { ol: r > 1 ? 'soft' : 'none', cast: false }); }
 function mouth(K, x, y, S, side, o) {
   const m = S.mood; if (m === 'yobu' || m === 'kuchi' || m === 'odoroku') { const k = m === 'yobu' ? 1.35 : m === 'kuchi' ? 1 : 0.8; K.poly(side ? [[x - 0.5, y - 1 * k], [x + 1.5 * k, y - 0.6 * k], [x + 1.3 * k, y + 1.1 * k], [x, y + 1.4 * k]] : [[x - 1.6 * k, y - 0.9 * k], [x + 1.6 * k, y - 0.9 * k], [x + 1.1 * k, y + 1.3 * k], [x - 1.1 * k, y + 1.3 * k]], so(['#2c0c18', '#3c1420', '#4a1826', '#6a2834', '#8a3c44', '#a85858'], '#1c0810'), { cast: false, ol: 'soft', n: 'flat' }); return; }
+  if (S.kiki) { K.ink([[x - 1.4, y + 0.02], [x, y + 0.18], [x + 1.4, y]], 2, '#7a3a34'); return; }
   const e = m === 'warau' ? -0.7 : m === 'nayamu' ? 0.45 : o.mt || 0; K.ink(side ? [[x - 0.3, y], [x + 1, y + 0.1], [x + 2, y + e]] : [[x - 1.9, y + e], [x, y + 0.05], [x + 1.9, y + e]], 3, MW);
 }
 // 顔の もと。o … jw あごの はば・cl あごの 長さ・nose 鼻の 大きさ・iris・age・bm 眉の 色 …
