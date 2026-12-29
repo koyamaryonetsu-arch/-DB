@@ -27,7 +27,7 @@
 - 命令 `c19tsumu`（所ごとの技 `m20n_pick0`〜`2`）・`c19kasa`（技 `m20a_kasa`）
 
 ## 音の係へ
-- 曲は `C19A_TRACKS.boss`（`c19_boss`）。まだ `client/audio.js` に無い間は、地図の曲のまま。
+- 曲は `C19A_TRACKS.boss`（`c19_boss`）。`down18`・`open18`・`fast18` で形が、`me19`・`hige19`・`big19`・`sky19` で重ねの音と雨が変わる（表は `part6/music-c19a.md`）。
 - きっかけ `b.tell`: ねこそぎ `hige19`（ひげがのびた）・`futo19`（太っている）／ながあめ `zaa19`・`kami19`（ながあめに落ちた）・`hare19`
 
 ## 物語の係へ

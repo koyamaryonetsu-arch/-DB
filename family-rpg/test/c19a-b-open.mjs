@@ -32,6 +32,8 @@ import { BG } from '../public/js/client/render/skfx-k1-kit.js';
 import { C18_CMDS, c18CmdItems, c18Mark, c18Present, c18Urgent, refresh18 } from '../public/js/client/battle-c18.js';
 import { c8rCmdPick } from '../public/js/client/battle-c8r.js';
 import { monState } from '../public/js/client/battle-mon-state.js';
+import { lord18Phase, root19Tags } from '../public/js/client/audio-scene.js';
+import { battleRain19 } from '../public/js/client/music-rain19.js';
 import { paintGear } from '../public/js/client/render/gear-icon-paint.js';
 import { checkFile } from '../tools/kanji-check.mjs';
 const { ch9Party } = await import('../tools/sim-ch9.mjs');
@@ -200,4 +202,13 @@ test('番: ひげが のびてから 食べるまでに 2人 いじょう・空�
     for (let i = 0; i < 40000 && n < 4; i++) for (const e of w.tick(50)) { if (e.t !== 'act') continue; if (e.id === body18(w).id) { if (live && off(e)) { assert.ok(seen.size >= (sp === C19A_NEKO ? 2 : 3), `${sp} 番が 来ない 人 ${[...seen]}`); n++; live = false; } if (on(e)) { live = true; seen.clear(); } } else if (live) seen.add(e.id); for (const a of w.allies) { a.hp = a.maxHp; a.alive = true; } body18(w).hp = body18(w).maxHp; if (w.c18.grow > 1) w.c18.grow = 0; }
     assert.ok(n >= 1, `${sp} ${n}`);
   }
+});
+
+test('曲の 合図: 本物の 戦いの 印を、曲の 側が そのまま 読める（決着の 後は 重ねの 音が 残らない）', () => {
+  const foe = (b) => [{ side: 'enemy', ...pub(b) }], T = (b) => root19Tags(foe(b)), P = (b) => lord18Phase(foe(b), 'c19_boss');
+  const n = battle(C19A_NEKO); n.c18.s = [1, 3, 0]; n.c18.reach = 1; assert.deepEqual(T(n), ['me1', 'me2', 'mi2', 'hige']); assert.equal(P(n), 0);
+  n.c18.reach = null; n.c18.big[n.allies[0].id] = 1; n.c18.fast = 1; assert.deepEqual(T(n), ['me1', 'me2', 'mi2', 'big']); assert.equal(P(n), 2);
+  n.c18.won = true; assert.deepEqual(T(n), []); assert.equal(P(n), 3);
+  const a = battle(C19A_AME), wet = () => battleRain19(foe(a))[0]; a.c18.sky = ['ko', 'kami', 'zaa']; assert.deepEqual(T(a), ['kami']); const ko = wet(); a.c18.sky = ['zaa', 'ko', 'hare']; assert.deepEqual(T(a), ['zaa']); assert.ok(wet() > ko && P(a) === 0);
+  a.c18.sky = ['hare', 'ko', 'ko']; assert.ok(wet() === 0 && P(a) === 1); a.c18.sky = ['ko', 'ko', 'ko']; a.c18.down = 1; assert.equal(P(a), 1, '雷が ながあめに 落ちた'); a.c18.won = true; assert.deepEqual(T(a), []); assert.equal(P(a), 3);
 });
