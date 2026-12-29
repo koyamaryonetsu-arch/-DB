@@ -23,6 +23,7 @@ import { m17Def } from './skfx-m17.js'; // 第6部 第2幕
 import { m18Def } from './skfx-m18.js'; // 第6部 第3幕
 import { m19Def } from './skfx-m19.js'; // 第6部 第4幕
 import { m20Def } from './skfx-m20.js'; // 第6部 第2章 第1幕
+import { m21Def } from './skfx-m21.js'; // 第2幕
 import { m13Def } from './skfx-m13.js'; // 第2幕・第3幕: 火の山・氷の山の 魔物・ドロドン・モフ大王
 import { m11Def } from './skfx-m11.js'; // 第5部 第1章 第4幕: 骨の谷の 魔物・カゲバシリの長・大あごの王
 import { m6Def } from './skfx-m6.js'; // 第4部 第3章 第3幕 B班: 四つの 国の 魔物・ほしがり 4たい
@@ -84,6 +85,6 @@ for (const [ph, T] of [[false, K2_LEGEND], [true, K2_PHANTOM]]) for (const [id, 
 for (const id of ['hyk_y_kappa', 'hyk_y_inu', 'hyk_y_ishi']) SUB.set(`hyk_yobu|${ABILITIES[id]?.name}`, id);
 export const k2Def = (id, sub) => (typeof id === 'string' && DEF.get((sub && SUB.get(`${id}|${sub}`)) || id)) || null;
 export const k2Ids = () => [...DEF.keys()];
-export const skDef = (id, sub) => k2Def(id, sub) || k1Def(id) || m1Def(id) || m2Def(id) || m3Def(id) || m4Def(id) || m5Def(id) || m6Def(id) || m7Def(id) || m8Def(id) || m9Def(id) || m10Def(id) || m11Def(id) || m12Def(id) || m13Def(id) || m14Def(id) || m15Def(id) || m16Def(id) || m17Def(id) || m18Def(id) || m19Def(id) || m20Def(id);
+export const skDef = (id, sub) => k2Def(id, sub) || k1Def(id) || m1Def(id) || m2Def(id) || m3Def(id) || m4Def(id) || m5Def(id) || m6Def(id) || m7Def(id) || m8Def(id) || m9Def(id) || m10Def(id) || m11Def(id) || m12Def(id) || m13Def(id) || m14Def(id) || m15Def(id) || m16Def(id) || m17Def(id) || m18Def(id) || m19Def(id) || m20Def(id) || m21Def(id);
 // 敵が 使った 時に 出す 絵（幻の主・第4部 第3章から。nushi … 幻の主が 使った）
-export const foeDef = (id, nushi = true) => (nushi && m3Def(id)) || m4Def(id) || m5Def(id) || m6Def(id) || m7Def(id) || m8Def(id) || m9Def(id) || m10Def(id) || m11Def(id) || m12Def(id) || m13Def(id) || m14Def(id) || m15Def(id) || m16Def(id) || m17Def(id) || m18Def(id) || m19Def(id) || m20Def(id);
+export const foeDef = (id, nushi = true) => (nushi && m3Def(id)) || m4Def(id) || m5Def(id) || m6Def(id) || m7Def(id) || m8Def(id) || m9Def(id) || m10Def(id) || m11Def(id) || m12Def(id) || m13Def(id) || m14Def(id) || m15Def(id) || m16Def(id) || m17Def(id) || m18Def(id) || m19Def(id) || m20Def(id) || m21Def(id);

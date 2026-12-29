@@ -140,6 +140,9 @@ const FORMS = [
   // 第6部 第2章 第1幕（ねこそぎ: 食べた 数と 体力半分／ながあめ: 今の 空と 体力半分）
   ...[[{ futo19: 1 }, 'futo'], [{ futo19: 2 }, 'futo2'], [{ fast18: 1 }, 'hige'], [{ fast18: 1, futo19: 1 }, 'higefuto'], [{ fast18: 1, futo19: 2 }, 'higefuto2'], [{ down18: 1 }, 'tome']].map(([o, s]) => ['c19a_nekosogi', { c18Kind: 'nekosogi', ...o }, `c19a_nekosogi~${s}`]),
   ...[...['zaa', 'kami', 'hare'].flatMap((k) => [[{ sky19: [k, 'ko', 'ko'] }, k], [{ sky19: [k, 'ko', 'ko'], fast18: 1 }, `hiku${k}`]]), [{ sky19: ['ko', 'zaa', 'ko'], fast18: 1 }, 'hiku'], [{ down18: 1 }, 'tome']].map(([o, s]) => ['c19a_nagaame', { c18Kind: 'nagaame', ...o }, `c19a_nagaame~${s}`]),
+  // 第2幕（絵が 入ってから。絵の 係の mon-fine-c19b-boss.js・c19b-mon-art.js）
+  ...(MONSTER_ART['c19b_nariyamazu~mimi'] ? [[{ mimi19: 1 }, 'mimi'], [{ open18: 1 }, 'hibi'], [{ fast18: 1 }, 'ware'], [{ fast18: 1, mimi19: 1 }, 'waremimi'], [{ fast18: 1, open18: 1 }, 'warehibi'], [{ down18: 1 }, 'tome']].map(([o, s]) => ['c19b_nariyamazu', { c18Kind: 'nariyamazu', ...o }, `c19b_nariyamazu~${s}`]) : []),
+  ...(MONSTER_ART['c19b_kusuburi~aka'] ? [[{ iro19: 'aka' }, 'aka'], [{ iro19: 'shiro' }, 'shiro'], [{ open18: 1 }, 'seki'], [{ fast18: 1, iro19: 'ten' }, 'oki'], [{ fast18: 1, iro19: 'aka' }, 'okiaka'], [{ fast18: 1, iro19: 'shiro' }, 'okishiro'], [{ fast18: 1, open18: 1 }, 'okiseki'], [{ down18: 1 }, 'tome']].map(([o, s]) => ['c19b_kusuburi', { c18Kind: 'kusuburi', ...o }, `c19b_kusuburi~${s}`]) : []),
 ];
 const PLAIN = { c15c_cage: { c15cKind15: 'cage' } }; // ふだんの しるし（おりは いつも 大きい）
 const SCENE = ['c17a_pikapikan~sleep', 'c15d_king~egg', 'c15c_barrel~back', 'c18c_hikui~kaji', 'c18c_hikui~kieru', 'c18c_hikui~shiro', 'c18c_hokorobi~half', 'c18b_koe~moon', 'c18b_tsuna~cut', // 場面の 絵（戦いの 姿では ない）

@@ -22,11 +22,11 @@ export const C19B_ITEM = { shio: 'c19b_narushio', susu: 'c19b_yususu', hana: 'c1
 export const C19B_GIFT = { mimi: 'c19b_g_mimi', maekake: 'c19b_g_maekake', gaitou: 'c19b_g_gaitou' }; // より道の ほうび（1人ずつ 1回）
 // 宝箱（場所は c19b-rows.js の C19B_CHEST_SPOTS と 同じ じゅん。数は 戦いの 係が 直して よい）
 export const C19B_CHESTS = {
-  c19b_b1: { item: C19B_ITEM.shio, n: 3 }, c19b_b2: { item: 'star_sand', n: 30 }, // 音の 島1
-  c19b_b3: { gold: 84000 }, c19b_b4: { item: 'silver_shard', n: 30 }, // 音の 島2
-  c19b_b5: { item: C19B_ITEM.shio, n: 4 }, c19b_b6: { item: 'land_shard', n: 30 }, // 音の 島3
-  c19b_b7: { item: C19B_ITEM.susu, n: 3 }, c19b_b8: { item: 'silver_shard', n: 32 }, // 夕けむりの 島1
-  c19b_b9: { gold: 88000 }, c19b_b10: { item: 'star_shard', n: 30 }, // 夕けむりの 島2
-  c19b_b11: { item: C19B_ITEM.susu, n: 4 }, c19b_b12: { item: 'land_shard', n: 30 }, // 夕けむりの 島3
+  c19b_b1: { item: C19B_ITEM.shio, n: 3 }, c19b_b2: { item: 'star_sand', n: 32 }, // 音の 島1
+  c19b_b3: { gold: 84000 }, c19b_b4: { item: 'silver_shard', n: 32 }, // 音の 島2
+  c19b_b5: { item: C19B_ITEM.shio, n: 4 }, c19b_b6: { item: 'land_shard', n: 32 }, // 音の 島3
+  c19b_b7: { item: C19B_ITEM.susu, n: 3 }, c19b_b8: { item: 'silver_shard', n: 34 }, // 夕けむりの 島1
+  c19b_b9: { gold: 88000 }, c19b_b10: { item: 'star_shard', n: 32 }, // 夕けむりの 島2
+  c19b_b11: { item: C19B_ITEM.susu, n: 4 }, c19b_b12: { item: 'land_shard', n: 32 }, // 夕けむりの 島3
 };
 export const C19B_CHEST_IDS = Object.keys(C19B_CHESTS);

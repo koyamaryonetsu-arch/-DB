@@ -23,10 +23,12 @@ const state18b = { tsuna: (c) => (c.rest18 ? 'dizzy' : c.blade18 ? 'blade' : Obj
   // 借り巣: ochi 落ちた・asai 細い枝・fukai 太い枝（ふだんは 葉の 巣）／息づまり: ibiki いびきが とぎれた・yurumu 帆が ゆるんだ・muku こぶが 向いた・tome 息を 止めた
   karisu: (c) => (c.fell18 ? 'ochi' : { hoso: 'asai', futoi: 'fukai' }[c.at18] || ''), ikizumari: iki18, ooiki: iki18,
   // 第2章 ねこそぎ: hige 体力が 半分から・futo・futo2 太った 数／ながあめ: hiku 半分から・zaa どしゃ降り・kami 雷・hare 晴れ間（小雨は 付けない）
-  nekosogi: (c) => `${c.fast18 ? 'hige' : ''}${['', 'futo', 'futo2'][c.futo19 || 0]}`, nagaame: (c) => `${c.fast18 ? 'hiku' : ''}${{ zaa: 'zaa', kami: 'kami', hare: 'hare' }[c.sky19?.[0]] || ''}` };
+  nekosogi: (c) => `${c.fast18 ? 'hige' : ''}${['', 'futo', 'futo2'][c.futo19 || 0]}`, nagaame: (c) => `${c.fast18 ? 'hiku' : ''}${{ zaa: 'zaa', kami: 'kami', hare: 'hare' }[c.sky19?.[0]] || ''}`,
+  // 第2幕 鳴りやまず: ware 体力が 半分から・mimi 耳を すます・hibi 自分の 音が ひびいた／くすぶり: oki 半分から・aka 赤い・shiro 白い・seki せきこむ
+  nariyamazu: (c) => `${c.fast18 ? 'ware' : ''}${c.open18 ? 'hibi' : c.mimi19 ? 'mimi' : ''}`, kusuburi: (c) => `${c.fast18 ? 'oki' : ''}${c.open18 ? 'seki' : { aka: 'aka', shiro: 'shiro' }[c.iro19] || ''}` };
 // カゾエール: count 数えて いる・dizzy 目が 回る・calm おちついた
 // ツマミーア: hold つまんで いる・drop 荷物が 頭に 落ちた・calm つめを 開いた
-const DOWN18 = { hikui: 'tojiru', hokorobi: 'shut', karisu: 'saru', ikizumari: 'hodoke', ooiki: 'hodoke', nekosogi: 'tome', nagaame: 'tome' }; // 去る 前の 姿（ほかは down）
+const DOWN18 = { hikui: 'tojiru', hokorobi: 'shut', karisu: 'saru', ikizumari: 'hodoke', ooiki: 'hodoke', nekosogi: 'tome', nagaame: 'tome', nariyamazu: 'tome', kusuburi: 'tome' }; // 去る 前の 姿（ほかは down）
 const state18 = (c) => (c.down18 ? DOWN18[c.c18Kind] || 'down' : state18b[c.c18Kind] ? state18b[c.c18Kind](c) : c.c18Kind === 'ikari' ? { down: 'drop', lift: 'lift' }[c.mode18] || '' : c.rest18 ? 'spit' : c.eat18?.length ? 'hold' : c.air18 ? 'inhale' : '');
 const state17 = (c) => (c.c17Kind === 'zero' ? (c.down17 ? 'calm' : c.rest17 && !c.hush17 ? 'oh' : '') : c.c17Kind === 'claw' ? (c.down17 ? 'calm' : c.rest17 ? 'drop' : c.held17 ? 'hold' : '') : c.c17Kind === 'counter' ? (c.down17 ? 'calm' : c.rest17 ? 'dizzy' : c.count17 ? 'count' : '') : c.c17Kind === 'cleaner' ? (c.down17 ? 'clean' : c.rest17 ? 'shine' : c.foam17 ? 'foam' : '') : '');
 // いまの ようすの 絵の 名前と 大きさ。ふだんの 絵なら null。has … その 名前の 絵が あるか（ふつうは こまかい 絵。formOf は これまでの 絵）

@@ -81,7 +81,7 @@ import { c15dAfter } from './battle-c15d.js';
 import { c16bcAfter } from './battle-c16bc.js';
 import { pal16After } from './battle-pal16.js'; // 第158回: 相棒が いっしょに 戦う
 import { c17After, c17HealMul } from './battle-c17.js';
-import { c18After } from './battle-c18.js'; // 第6部
+import { c18After, c18HealMul } from './battle-c18.js'; // 第6部
 
 export { SHARE };
 export const AIM = 'm9t_aim';
@@ -711,6 +711,7 @@ export function c9aDamage(b, c, t, dmg, info, ev) {
 // 回復の 強さ（battle.js の heal）。ともしびが 消えた 人の 回復は 半分
 export function c9aHealMul(b, c) {
   if (b?.c17) return c17HealMul(b, c); // 第5部 第3章
+  if (b?.c18) return c18HealMul(b, c); // 第6部
   if (!b?.c9trial || c?.side !== 'ally' || c.c9torch) return 1;
   return trialConf(hoshimoriOf(b)).half;
 }
