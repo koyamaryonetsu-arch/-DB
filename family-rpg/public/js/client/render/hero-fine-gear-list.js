@@ -23,6 +23,7 @@ export const ARMOR = parse(`
 c15as_mail plate #8a7450 #4a3a24 #fff0c8 k=#d8c49a p2=#7a8a5a t=bronze g=#8af07a e=mount pad=spike hem=jag band=dia tex=stone
 c15cs_mail plate #8a6238 #4a3018 #f4e0b0 k=#c89a60 p2=#6a8c48 t=bronze g=#b8f06a e=leaf pad=dome hem=jag band=dia tex=moss
 c19as_mail plate #4a565c #242c32 #a8b8bc k=#66747a p2=#6c5440 t=silver g=#7cccd8 e=0 pad=dome hem=smooth tex=ido hip=1
+c19bs_mail plate #b4643c #6a3424 #f0b88c k=#c87c50 p2=#54525c t=iron g=#ffb45a e=0 pad=dome hem=smooth tex=renga hip=1
 c18as_mail plate #5c6c80 #2c3848 #c8d8e4 k=#8c9cac p2=#8c5c44 t=silver g=#a8d8e8 e=wave pad=dome hem=smooth band=wave hip=1
 c18dc_mail plate #7c9464 #46583c #f4f0d8 k=#e8e2cc p2=#a88c64 t=bronze g=#b8ec7c e=leaf pad=dome hem=scallop band=leaf tex=ami hip=1
 c18cs_mail plate #5c6c84 #2c384c #fff4d8 k=#e4dcc8 p2=#8c7450 t=bronze g=#ffb84a e=lamp pad=dome hem=smooth band=wave hip=1
@@ -126,6 +127,7 @@ c15as_robe robe #e8f8fc #3a94c0 #ffffff t=silver g=#8af0ff e=wave band=wave cape
 c15cs_robe robe #3c8a4c #1c4c34 #f4f8c8 t=gold g=#ffb0d8 e=leaf band=leaf cape=#5cac50 in=#d8f0a0 hem=jag p2=#8ac858
 c18ds_robe robe #8cae50 #4c6434 #f4ecc0 t=bronze g=#ffd860 e=leaf band=0 cape=#a8c058 in=#d8a048 hem=jag p2=#e09448 ha=1
 c19as_robe robe #a4b6c6 #4c5c74 #ffffff t=bronze g=#bfe4f0 e=0 band=0 cape=#8ea2b6 in=#d8c8b0 hem=scallop p2=#6c7f96
+c19bs_robe robe #e08444 #8c3c30 #ffe0b0 t=bronze g=#ffc46a e=0 band=0 cape=#c8583c in=#f0b070 hem=scallop p2=#b84c34
 c18cs_robe robe #f4eede #a89c84 #ffffff t=bronze g=#ffc868 e=0 band=wave cape=#dcd2b8 in=#a8bccc hem=wave p2=#c4d0d8
 c18cc_robe robe #2c3c60 #141c34 #ffe8b0 t=gold g=#ffb84a e=lamp band=moon cape=#3c5080 in=#ffd890 hem=scallop p2=#5c74a4
 c16as_robe robe #e8f2ff #5a8ccc #ffffff t=silver g=#8ae0ff e=flake band=wave cape=#7cb0ea in=#f4faff hem=scallop p2=#b4d8f8
@@ -220,6 +222,7 @@ c15af_kigu kigu #5ab878 #2a6a48 #fff4c8 t=gold g=#ffb03a
 fdf_suit kigu #5aa8ea #2c68b4 #ffffff t=gold g=#ff9a4a
 c15df_kigu kigu #2c2438 #14101c #fff8ea t=silver g=#ff9a5a bones=1
 c19ac_mantle trav #5c7488 #2c3c4c #e4f4f8 t=silver g=#8ce4f0 e=0 cape=#9cb8c8 in=#dceef4 hem=jag
+c19bc_mantle trav #b85a30 #5c2c28 #ffd8a0 t=bronze g=#ffb45a e=0 cape=#e8843c in=#7c3830 hem=smooth
 c18ac_mantle trav #46586c #243040 #e8e0cc t=bronze g=#a8d8e8 e=compass cape=#d8d0bc in=#8c9cac hem=wave
 c17df_moufu trav #b8a8e0 #7464a4 #ffffff t=gold g=#ffd860 cape=#d8ccf0 fur=#ffffff
 c18cf_gaitou trav #4c5870 #28304a #f4eede t=bronze g=#ffc868 e=0 cape=#f0ead8 in=#8ca0b4 hem=smooth
@@ -364,6 +367,8 @@ r88_hg_apron apron #f0f0f4 #6c5c54 #ffffff ap=#d8d8e4
 c14d_t_apron apron #fff4e4 #6c5040 #ffffff ap=#f0a03a g=#e8506a
 c18df_maekake apron #8ca0a8 #44525c #ffffff ap=#f4efe0 nui=1
 c19af_maekake apron #8a9a6c #4a4632 #ffffff ap=#c8b084 tane=1
+c19bf_maekake apron #6c7a94 #3a4258 #ffffff ap=#ece6d8 yado=1
+c19bf_gaitou gaitou #eceaf2 #6c6a8c #ffffff
 c18bf_maekake apron #7c8c94 #3c4854 #ffffff ap=#5c6c5c g=#c8503c fuda=1
 r88_hg_suit suit #f4f4f8 #b8bccc #ffffff t=silver tie=#6c3c84
 r88_fz_mantle trav #6c3c70 #2c2c54 #ffffff t=gold g=#ff9ac0 e=leaf cape=#a83878 in=#4c2c5c hem=scallop capelet=1
@@ -403,6 +408,7 @@ c18ds_helm kinomi a=#9c6c40 b=#d8b070 c=#7cae4c
 c18df_su subo a=#a8845c b=#ece6d8
 c19af_kanmuri kusawa a=#6f9a4a b=#a8b85c
 c19af_ooba ooba a=#5c9458 b=#3c6c44
+c19bf_entotsu entotsu a=#b86440 b=#4c4854
 c18as_helm helm k=#8c9cac p2=#465668 t=bronze g=#ffd890 e=eye top=ridge side=fin c=#a06c48
 c18bs_helm helm k=#8ca4a8 p2=#5c4c44 t=bronze g=#a8f0e0 e=eye top=ridge side=fin c=#4c94a8
 c17cs_helm helm k=#a48ae8 p2=#e87c8c t=gold g=#5ad8f0 e=leaf top=feather side=wing c=#ffb04c
@@ -511,6 +517,7 @@ r88_pk_gotsugotsu helm k=#b07c54 p2=#6c4830 t=bronze g=#ffd04a e=0 top=spikes si
 sand_king_helm helm k=#e2c07c p2=#2c6c9c t=gold g=#ff6a4a e=sand top=none side=drape c=#2c6c9c
 light_helm helm k=#f6ecc8 p2=#f0ce78 t=gold g=#fff8c0 e=sky top=blade side=wing c=#ffffff
 c19as_hat straw a=#d8b868 b=#6c8c4c big=1 fl=#f0e4b8
+c19bs_hat mimiate a=#8c6a50 b=#f4eee2
 c7s_island_hat straw a=#ecc86c b=#2c9ca0 big=1 fl=#ff7a5a
 c7_kingdom_hat flower a=#4c9c5c b=#2c6c3c p=#f8d0e0 p2=#ffffff leaf=#3c8c4c g=#ffe06a lotus=1 lily=1
 p6_kodai_hat leaf a=#6c9c44 b=#a8c868 t=bronze g=#ffb04a

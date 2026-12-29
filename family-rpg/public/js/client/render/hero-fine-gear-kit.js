@@ -48,6 +48,8 @@ export const SURF = {
   // 若枝を 巣の ように ななめに 編む
   // 井戸の 鉄の ふた: ます目の すべり止め（1つおきに たて・よこ）
   ido: () => (cv, x0, x1, y0, y1, id) => { const n = Math.max(3, Math.round((x1 - x0) / 1.9)), w = (x1 - x0) / n; for (let r = 0, y = y0 + 0.5; y < y1; y += 1.5, r++) for (let i = 0; i < n; i++) { const x = x0 + (i + 0.5) * w; if ((i + r) % 2) cv.crease([[x - w * 0.3, y + 0.5], [x + w * 0.3, y + 0.5]], 0.3, 0.42, { parts: [id] }); else cv.crease([[x, y], [x, y + 1.0]], 0.3, 0.42, { parts: [id] }); cv.crease([[x - w * 0.5, y - 0.25], [x + w * 0.5, y - 0.25]], 0.14, -0.5, { parts: [id] }); } },
+  // れんが: 一だんごとに 半分 ずらす。目地は 明るく、所どころ 焼きの 濃い 物
+  renga: () => (cv, x0, x1, y0, y1, id) => { const w = 2.3, h = 1.25; for (let r = 0, y = y0; y < y1; y += h, r++) { cv.crease([[x0, y], [x1, y]], 0.24, 0.62, { parts: [id] }); cv.crease([[x0, y - 0.24], [x1, y - 0.24]], 0.12, -0.4, { parts: [id] }); for (let i = 0, x = x0 + (r % 2 ? 0.5 : 1) * w - w; x < x1; x += w, i++) { cv.crease([[x, y], [x, y + h]], 0.22, 0.62, { parts: [id] }); if (rnd(r * 7 + i * 3) < 0.3) cv.crease([[x + 0.4, y + h * 0.5], [x + w - 0.4, y + h * 0.5]], 0.62, -0.42, { parts: [id] }); } } },
   ami: () => (cv, x0, x1, y0, y1, id) => { const h = y1 - y0, d = h * 0.8; for (const s of [-1, 1]) for (let x = x0 - d; x < x1 + d; x += 1.7) { const p = s > 0 ? [[x, y0], [x + d, y1]] : [[x + d, y0], [x, y1]]; cv.crease(p, 0.2, -0.58, { parts: [id] }); cv.crease(p.map(([a, b]) => [a + 0.42, b]), 0.15, 0.4, { parts: [id] }); } },
   // こけ
   moss: (m) => (cv, x0, x1, y0, y1, id, k) => {

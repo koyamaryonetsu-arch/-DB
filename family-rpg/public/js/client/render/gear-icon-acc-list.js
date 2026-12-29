@@ -581,6 +581,7 @@ c18af_mimi funatetsu form=mimi
 c18af_hane funatetsu form=hane
 c18df_erimaki edamori form=erimaki
 c19af_akari hobune form=mizu
+c19bf_mimi otokemuri form=mimi
 c18cf_akari hobune form=akari
 c18cf_eri hobune form=eri
 c18cf_mado hobune form=mado
