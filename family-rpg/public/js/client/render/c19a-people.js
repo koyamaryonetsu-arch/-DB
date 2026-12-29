@@ -130,4 +130,5 @@ export function paintC19aPeople(kind, dir, f) {
 }
 export const C19A_PEOPLE = Object.entries(ACT).flatMap(([p, o]) => Object.keys(o).map((a) => (a ? `${p}_${a}` : p)));
 export const draw19 = (K, who, act = '', dir = 'left', f = 0, S = {}) => ACT[`c19a_${who}`][act][0](K, dir, f, S); // 大写しで 大きく かく（S.notane … 髪の 種 なし）
+export { on as on19, suwaru as suwaru19, shagamu as shagamu19, tatsu as tatsu19, lapArms as lapArms19, wdOf as wdOf19, cloth as cloth19, hoki as hoki19 }; // 第2幕の 人（c19b-people.js）で つかう
 export { neru as neru19, C19 as WHO19, tubB as tubB19, tubF as tubF19, kasa as kasa19, weed as weed19, oke as oke19 }; // 大写し・置き物で つかう
