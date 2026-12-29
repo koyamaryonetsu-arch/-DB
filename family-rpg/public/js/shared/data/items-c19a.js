@@ -31,7 +31,7 @@ const SHOP = {
   c19as_staff: { ...W('staff', 10, 0, 2.12), name: '雨だれのつえ', price: 103600, bonus: { mag: 41, heal: 44 }, fx: fx('el_bolt'), desc: '先から、いつも一つ、しずくが落ちるつえ。落ちた所は、すぐかわく。魔力と回復の力が上がり、雷の技が少し強くなる。' },
   c19as_mail: { ...A('heavy', 10, 0, SK.lo), name: '井戸ぶたのよろい', price: 109800, bonus: { hp: 96, str: 9 }, resist: { ice: 0.9 }, desc: '古い井戸の、鉄のふたを打ち直したよろい。たたくと、深い所の音がする。HPと力が少し上がり、氷に少し強くなる。' },
   c19as_robe: { ...A('robe', 10, 0, SK.mid), name: '帆がさのローブ', price: 107200, bonus: { mag: 27, mp: 28 }, resist: { bolt: 0.9 }, desc: '古い帆のかさを、ほどいて仕立て直したローブ。雨が、すべって落ちる。魔力とMPが上がり、雷に少し強くなる。' },
-  c19as_shield: { ...S(10, 0, SK.mid), name: '水門のたて', price: 105400, bonus: { hp: 52, def: 8 }, resist: { ice: 0.94, bolt: 0.94 }, desc: '水を止めていた板に、持ち手を付けたたて。まん中に、水の高さの跡が残る。HPと守りが少し上がり、氷と雷に、ほんの少し強くなる。' },
+  c19as_shield: { ...S(10, 0, SK.mid), name: '水門のたて', price: 105400, bonus: { hp: 52, def: 8 }, resist: { ice: 0.94, bolt: 0.94 }, desc: '水を止めていた板に、持ち手を付けたたて。真ん中に、水の高さの跡が残る。HPと守りが少し上がり、氷と雷に、ほんの少し強くなる。' },
   c19as_hat: { ...H(false, 10, 0, SK.hi), name: '畑番の帽子', price: 106000, bonus: { mag: 17, agi: 15 }, resist: { wind: 0.9 }, desc: '一日中、日の下にいる人の、つばの広い帽子。裏に、種をしまう所がある。魔力と素早さが少し上がり、風に少し強くなる。' },
 };
 

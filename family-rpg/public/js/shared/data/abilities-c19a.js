@@ -47,7 +47,7 @@ export const C19A_ABILITIES = {
   [PICK[2]]: pick('右', 'みぎ', 2),
 
   // ── ながあめ ──
-  m20a_drop: { name: '重い一つぶ', kana: 'おもいひとつぶ', ...M, target: 'enemy', effect: { type: 'phys', mult: 0.57 }, cast: '重い一つぶが、{t}の上に、落ちた！', anim: 'water', desc: '重い雨つぶを、一つ落とす。1体にダメージ。' },
+  m20a_drop: { name: '重い一つぶ', kana: 'おもいひとつぶ', ...M, target: 'enemy', effect: { type: 'phys', mult: 0.57 }, cast: '重い一つぶが、{t}の上に、落ちた！', anim: 'water', desc: '重い雨粒を、一つ落とす。1体にダメージ。' },
   m20a_flow: { name: '流しこむ', kana: 'ながしこむ', ...M, target: 'enemies', effect: { type: 'magic', base: [252, 278], thr: 99, element: 'ice' }, cast: '{a}が、段の水を、流しこんだ！', anim: 'whirlpool', desc: '段の水を、まとめて流しこむ。全員に氷のダメージ。' },
   [SKY.ko]: me('小雨', 'こさめ', 'c19aSky', '空が、小雨に移る。全員に、小さなダメージ。'),
   [SKY.zaa]: me('どしゃ降り', 'どしゃぶり', 'c19aSky', '空が、どしゃ降りに移る。全員に、大きなダメージ。開いたかさの中は、四分の一。'),

@@ -87,6 +87,8 @@ import { ENCOUNTERS_C18A } from '../public/js/shared/data/encounters-c18a.js';
 import { ENCOUNTERS_C18B } from '../public/js/shared/data/encounters-c18b.js';
 import { ENCOUNTERS_C18C } from '../public/js/shared/data/encounters-c18c.js';
 import { ENCOUNTERS_C18D } from '../public/js/shared/data/encounters-c18d.js';
+import { ENCOUNTERS_C19A } from '../public/js/shared/data/encounters-c19a.js';
+import { PART6_C19A_OPEN } from '../public/js/shared/maps/c19a-flags.js';
 import { MONSTER_FRIENDS, JOIN_TIERS, joinTier, RANKS } from '../public/js/shared/data/companions.js';
 // 第120回 Z班: 第4部 第1章の 出現表（第4部 第1章 第1幕 B班が ENCOUNTERS_C12A を 足した）
 export const PART4_C1_TABLES = [ENCOUNTERS_C12A, ENCOUNTERS_C12B, ENCOUNTERS_C12C, ENCOUNTERS_C12D];
@@ -102,6 +104,9 @@ export const PART5_C2_TABLES = [ENCOUNTERS_C16A, ENCOUNTERS_C16B, ENCOUNTERS_C16
 export const PART5_C3_TABLES = [ENCOUNTERS_C17A, ENCOUNTERS_C17B, ENCOUNTERS_C17C, ENCOUNTERS_C17D];
 // 第6部 第1章の 出現表（帰らずの嵐。幕を 足す ときは ここに 足す）
 export const PART6_C1_TABLES = [ENCOUNTERS_C18A, ENCOUNTERS_C18B, ENCOUNTERS_C18C, ENCOUNTERS_C18D];
+// 第6部 第2章の 出現表（ぬい閉じた空。幕が 開いて いない 間は 空。幕を 足す ときは ここに 足す）
+//   開く 前に 表を 作り直す 時: node --import ./test/c19a-open-hook.mjs tools/gen-monster-ranks.mjs
+export const PART6_C2_TABLES = PART6_C19A_OPEN ? [ENCOUNTERS_C19A] : [];
 
 // 章の まとまり（どの 章の 出現表か。テストの「どの 章にも F〜C」にも 使う）
 const CHAPTER_SRC = [
@@ -130,6 +135,7 @@ const CHAPTER_SRC = [
   ['第5部 第2章', PART5_C2_TABLES],
   ['第5部 第3章', PART5_C3_TABLES],
   ['第6部 第1章', PART6_C1_TABLES],
+  ['第6部 第2章', PART6_C2_TABLES],
 ];
 // 章の まとまりの 名前（出現表が まだ ない 章は 出さない ＝ test/monsters-r43a.test.js の「どの 章にも F〜C」に まだ 入らない）
 export const BANDS = ['第1・2章', ...CHAPTER_SRC.filter(([, list]) => list.length).map(([band]) => band)];

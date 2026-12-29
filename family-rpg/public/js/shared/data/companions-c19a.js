@@ -20,7 +20,7 @@ export const FRIENDS_C19A = {
   },
   // 早い・力
   c19a_korogari: {
-    rate: 1 / 19, mix: ['spirit'], names: ['コロマル', 'カレハ', 'サバク', 'テンテン'],
+    rate: 1 / 17, mix: ['spirit'], names: ['コロマル', 'カレハ', 'サバク', 'テンテン'],
     growth: { hp: 1.05, mp: 0.75, str: 1.45, def: 0.9, agi: 1.55, mag: 0.45, heal: 0.4 },
     learn: [[1, 'm_tackle'], [8, 'm20_kg_roll'], [23, 'mikawashi'], [40, 'm20_kg_twig'], [62, 'issen'], [83, 'chikaratame']],
     gear: { weapons: ['boomerang', 'claw'], armor: ['cloth', 'gi'], shield: false, head: false },

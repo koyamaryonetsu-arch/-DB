@@ -15,7 +15,7 @@ export const ENCOUNTERS_C19A = {
   ],
   // 雨の 島
   [C19A_TABLE.ame]: [
-    { w: 4, group: [['c19a_kasa', 1, 2]] },
+    { w: 5, group: [['c19a_kasa', 1, 2]] },
     { w: 4, group: [['c19a_nagagutu', 1, 2]] },
     { w: 4, group: [['c19a_kagetori', 1, 2]] },
     { w: 3, group: [['c19a_sekitome', 1, 2]] },
