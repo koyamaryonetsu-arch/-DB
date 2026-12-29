@@ -20,7 +20,7 @@ export const kanmuri = () => hand18(G.kanmuri, I.kanmuri, S(HK, '抜いた物だ
 export const kanmuriLeft = (x) => (x.flag(K.fend) && ITEMS[I.kanmuri] && !mine(x, G.kanmuri) ? [kanmuri()] : null);
 const endFuda = () => crew(['no'], [...S(NO, '四つとも、当たりだ。'), ...S(HK, 'そう。'), hush(900), rustle, hush(900), ...N('札を四まい、出した。\n「ちがう」の下に、筆で、書き足す。'), rustle, hush(2600), ...S(HK, '残りは、三百と、少し。'), hush(1700), ...S(NO, '……今日は、帰る。'), kanmuri(), ...mark(K.fend)]);
 export const hakobeYori = (x) => (!x.flag(C.tane) || x.flag(K.fend) ? null : !x.flag(K.f0) ? startFuda() : F.every((k) => x.flag(k)) ? endFuda() : null); // ハコベに 話した 時
-// 四人: いつもの 話の 前に、包みを 出すか えらぶ（「出さない」で いつもの 話）
+// 四人: いつもの 話の 前に、包みを 出すか えらぶ（「今は、やめておく」で いつもの 話）
 const ND = '村長ナディム', PM = 'キノコ畑のおじさんポムル', MG = '畑のおじさんムギオ', RB = '庭師のロボ';
 const GET = [
   () => crew(['no'], [rustle, hush(900), ...S(ND, '夜番の花だ。', '水が無かった年に、みんな、\n食べてしまってな。'), ...S(NO, '……花をか。'), ...S(ND, '葉をな。まずかった。'), hush(2000), rustle, ...S(ND, '今度は、見るだけにしよう。')]),
@@ -31,7 +31,7 @@ const GET = [
 const WRONG = [S(ND, 'うちの砂では、二日も、もたん。'), S(PM, 'まぶしい花だねえ。\nここでは、咲かないよ。'), S(MG, '見た事ねえ葉だな。\nうちのじゃ、ない。'), S(RB, '登録に、ありません。\n……きれいです。')];
 const offer = (n) => (x, old) => {
   if (!x.flag(K.f0) || x.flag(F[n])) return null; const left = [0, 1, 2, 3].filter((i) => !x.flag(F[i]));
-  return [['choice', '種の包みを、出す？', [...left.map((i) => TSUTSUMI[i]), '出さない'], [...left.map((i) => (i === n ? [...GET[n](), ...mark(F[n]), call((run) => (F.every((k) => run.owner.char.flags[k]) ? N('四つとも、届いた。\nハコベに、知らせよう。') : []))] : WRONG[n])), old]]];
+  return [['choice', '種の包みを、出す？', [...left.map((i) => TSUTSUMI[i]), '今は、やめておく'], [...left.map((i) => (i === n ? [...GET[n](), ...mark(F[n]), call((run) => (F.every((k) => run.owner.char.flags[k]) ? N('四つとも、届いた。\nハコベに、知らせよう。') : []))] : WRONG[n])), old]]];
 };
 export const OFFER19 = { c4_nadim: offer(0), fq_kinoko_host: offer(1), fq_wfield_host: offer(2), c17d_x_robo: offer(3) };
 
@@ -50,13 +50,13 @@ const played = (l) => call((run) => {
   const f = run.owner.char.flags, n = TUNE.findIndex((t) => t.every((k, i) => k === l[i])), hit = n >= 0 && !f[GK[n]];
   return [hush(1100), ...round(l), hush(700), ...round(l), hush(900), ...(hit ? [...after[n](), ...mark(GK[n]), call((r) => (GK.every((k) => r.owner.char.flags[k]) ? N('三つの雨が、できた。\nツユに、話してみよう。') : []))] : n >= 0 ? N(['船の屋根の、本降りだ。', '市の天幕の、にわか雨だ。', '寝台の下の、雨もりだ。'][n]) : f[K.g3] ? N('どこかで、降っていそうな雨だ。') : [...N('どこかで、降っていそうな雨だ。'), ...S(NO, '……茶わんで受けてた。初めは。\n一番でかいのは、最後に来る。')])];
 });
-const put = (l) => (l.length === 4 ? [played(l)] : (() => { const i = l.length, left = [0, 1, 2, 3].filter((k) => !l.includes(k)), set = (k) => [thing19(`ut${i}`, P19.utsuwa[k], ...DROP[i]), tap, hush(500), ...beat(k, i).slice(0, 8), call(() => put([...l, k]))]; return i === 3 ? set(left[0]) : [['choice', SLOT[i], left.map((k) => NAME[k]), left.map(set)]]; })());
+const put = (l) => (l.length === 4 ? [played(l)] : (() => { const i = l.length, left = [0, 1, 2, 3].filter((k) => !l.includes(k)), set = (k) => [thing19(`ut${i}`, P19.utsuwa[k], ...DROP[i]), tap, hush(500), ...beat(k, i).slice(0, 8), call(() => put([...l, k]))]; return i === 3 ? set(left[0]) : [['choice', SLOT[i], [...left.map((k) => NAME[k]), '今は、やめておく'], [...left.map(set), []]]]; })());
 const narabe = () => crew(['no', 'sp'], [...hideN(UTSU), ...put([]), ...gone('ut0', 'ut1', 'ut2', 'ut3'), ...hideN(UTSU, true)]);
 const startUta = () => crew(['no'], [...S(TU, '音が、しないの。', 'いやじゃないよ。\n……ちょっと、広い。'), hush(1500), ...S(TU, '本降りの、最初の所が、\n思い出せない。'), ['choice', '', ['手伝う', '今は、やめておく'], [[...mark(K.g0), ...N('しずくの落ちる所が、四つ。\n器を、一つずつ、置いてみよう。')], []]]]);
 const utsuwa = (x) => (!x.flag(K.g0) ? startUta() : [['choice', '器が、四つある。', ['並べる', 'また今度'], [narabe(), []]]]);
 export const akari = () => hand18(G.akari, I.akari, S(TY, '夜は、暗いですから。外は。'), 'c19a_side');
 export const akariLeft = (x) => (x.flag(K.gend) && ITEMS[I.akari] && !mine(x, G.akari) ? [akari()] : null);
-const endUta = () => [...S(TU, '四つ目、できた。'), ...hideN(UTSU), rustle, hush(1500), snd('shizuku'), hush(1300), snd('shizuku'), hush(260), snd('shizuku'), hush(2400), snd('shizuku'), hush(4000), ...S(TU, '今の、好き。'), hush(900), akari(), ...mark(K.gend)];
+const endUta = () => [...S(TU, '四つ目、できた。'), ...hideN(UTSU), rustle, hush(1500), snd('shizuku'), hush(1300), snd('shizuku'), hush(260), snd('shizuku'), hush(2400), snd('shizuku'), hush(4000), ...S(TU, '今の、好き。'), hush(900), akari(), ...mark(K.gend), ...hideN(UTSU, true)];
 export const tsuyuYori = (x) => (!x.flag(C.ame) || x.flag(K.gend) ? null : !x.flag(K.g0) ? startUta() : GK.every((k) => x.flag(k)) ? endUta() : null);
 export const toyoHint = (x) => (x.flag(K.g0) && !x.flag(K.g1) ? S(TY, '初めに、どん、と来ます。\n細いのは、一番、最後。') : null), okumiHint = (x) => (x.flag(K.g0) && !x.flag(K.g2) ? S(OK, '高いのが、先に、ぴん。\nそれから、鍋を、たたいたみたい。') : null);
 

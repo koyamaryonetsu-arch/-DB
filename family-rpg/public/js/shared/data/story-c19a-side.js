@@ -49,7 +49,7 @@ const okumi = (x) => {
   const pre = okumiHint(x) || (f(C.act1) ? cyc(x, '19:ok2', OK, ['海が、ゆれたんです。昨日。\n……はい。落ちました。', '足、着きました。ここ。']) : cyc(x, '19:ok1', OK, ['手が、ふさがってるので。\n勝手に、見て下さい。', ...(f(C.ame) ? ['ツギに、自慢します。\n雨を、見たって。'] : [])])); return [...pre, shop];
 };
 const towa = (x) => cyc(x, '19:tw', TW, ['五はい目、だそうです。\n……数えられていました。', [...S(TW, '二つで、三十二。\n後の二つも、三十二なら、'), hush(1000), ...S(TW, '……いいえ。急がせると、\n目が、あらくなります。')], 'ねている間に、手が、\nきれいになっていました。']);
-const tsugi = (x) => erimakiLeft(x) || cyc(x, '19:tg', TG, ['セトさんの、ぬい目。\n……教わった人が、いるはずです。', 'おかみのとは、ちがいます。\nもっと、古い、ぬい方です。']);
+const tsugiSay = (x) => cyc(x, '19:tg', TG, ['セトさんの、ぬい目。\n……教わった人が、いるはずです。', 'おかみのとは、ちがいます。\nもっと、古い、ぬい方です。']), tsugi = (x) => erimakiLeft(x) || tsugiSay(x);
 
 // ───── 調べられる 物 ─────  o(…) … 1回に 1つずつ・after(旗, 前, 後)
 const o = (...l) => () => N(...l), turn = (id, ...l) => (x) => cyc(x, `19:x:${id}`, null, l.map((t) => N(t))), af = (k, a, b) => (x) => (x.flag(k) ? b : a)(x);
@@ -68,6 +68,7 @@ const LOOK = {
 const nadim = (x) => { const l = [...(x.flag(C.act1) ? ['七つぶ、降った。村中で、\n数えたから、まちがいない。'] : []), ...(x.flag(K.f1) ? ['芽が、出た。だれも、食べとらん。'] : [])]; return l.length ? cyc(x, `19:nadim${l.length}`, '村長ナディム', l) : null; };
 const got = (k, id, who, ...l) => (x) => (x.flag(k) ? cyc(x, `19:${id}`, who, l) : null);
 const OVER = {
+  c18d_ooiki: (x) => (x.flag(C.start) && !x.flag(K4.oo) ? tsugiSay(x) : null),
   c18c_t_kassha: say('kassha', FK.kassha, [['start', '根の海か。わしの若い時分は、\n風が、うるさいほどだった。'], ['mae', 'ぬえとるだろう。\n……見た目は、聞くな。']]), c18c_t_homori: say('homori', FK.homori, [['start', '四つの穴か。……ふさいだのは、\nあの年の、冬だ。'], ['mae', '当番の札を、作ったよ。\nわしの札だけ、三まいある。']]), c18c_t_arai: say('arai', FK.arai, [['mae', '押さえるのは、得意なんだ。\nぬうのは、ぬれてないと、だめだね。']]), c18c_t_hatome: say('hatome', HT, [['mae', 'ぼく、当番、二回目です。\n……口は、まだ、きいてません。']]),
   c18c_t_mohei: say('mohei', MH, [['start', '前かけは、もう、あきらめた。\nあれも、帆だ。']]), c18c_t_hi: say('hi', FK.hi, [['start', '舟の灯は、いらないよ。\nあそこは、夜でも、白いから。']]), c18c_t_ko: say('ko', FK.ko, [['start', '根の先って、何があるの。\n……教えてくれないと、見に行くよ。']]), c18c_t_mado: say('mado', MD, [['start', '三本分に、広げた窓ね。\nまだ、だれも、閉めてないの。']]), c18c_t_tokei: (x) => (x.flag(C.start) && !x.flag(K4.t0) ? S(FK.tokei, '島まで、こいで、二時間。\n……計算だ。行った事は、ない。') : null),
   c18d_t_seto: say('seto', SE, [['act1', 'おかみの、五はい目で\nございました。', '海が、鳴ったそうで。\n……わたくしは、灯を見ておりました。'], ['start', 'お昼は、多めに、ございます。\n舟の分も、数えております。', 'わたくしの番は、朝と、晩で\nございます。']]),
