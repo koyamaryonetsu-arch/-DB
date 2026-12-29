@@ -39,27 +39,9 @@ export function buildC18d() {
   go(W.t2, R[1].north, W.top, P.arrive, 'up', after(C18D.iki)); go(W.top, P.south, W.t2, R[1].back, 'down');
   return list;
 }
-// ───── 歩く 魔物 ─────  数は c16・c17 と 同じ くらい（歩ける マス 85に 1匹ほど）。魔物は 出る 所（zoneAt）から 外へ 出ない
-//   人・出入り口・小さな 場面の 立ち位置の まわりには 出さない。それに 足して: 静かな 場面・ボスの 前・休む 所（y の 外は 出さない）
-const ROAM18D = {
-  [C18D_MAP.n1]: { on: 'gfr', y: [4, 33], n: 4 }, // 一番 下の 部屋は、森へ 入った 時の 場面
-  [C18D_MAP.n2]: { on: 'gfr', y: [5, 43], n: 6 },
-  [C18D_MAP.n3]: { on: 'gfr', y: [33, 49], n: 4 }, // 借り巣の 前と、その 奥の 大きな 巣（静かな 所）には 出さない
-  [C18D_MAP.t1]: { on: 'sh', y: [12, 45], n: 5 }, // 一番 上の 棚は、字の 壁（静かな 所）
-  [C18D_MAP.t2]: { on: 's', y: [22, 35], n: 3 }, // 下の 部屋は ツギの 休み所・上の 2段は 小枝の 場面と 息づまりの 前
-}; // うろ（C18D_MAP.top）には わざと 出さない: 大鳥の いた 所。人が くらして いて、静かな 場面だけ
-const ROWS = { [C18D_MAP.n1]: NEST_ROWS18D[0], [C18D_MAP.n2]: NEST_ROWS18D[1], [C18D_MAP.n3]: NEST_ROWS18D[2], [C18D_MAP.t1]: TRUNK_ROWS18D[0], [C18D_MAP.t2]: TRUNK_ROWS18D[1] };
-const away = (q, x, y) => Math.hypot(Math.max(q.x - x, 0, x - (q.x + (q.w || 1) - 1)), Math.max(q.y - y, 0, y - (q.y + (q.h || 1) - 1)));
-function roam18d(m, { on, y: [y0, y1], n }) {
-  const table = m.zoneAt(0, 0), rows = ROWS[m.id], quiet = [...m.npcs.map((q) => [{ x: Math.floor(q.x), y: Math.floor(q.y) }, 4]), ...m.warps.map((q) => [q, 5]), ...m.triggers.filter((q) => q.w * q.h < m.w * m.h / 4).map((q) => [q, 3])];
-  if (table === SAFE) return; // 出現表が まだ 無い
-  const ok = new Set(); for (let y = y0; y <= y1; y++) for (let x = 0; x < m.w; x++) if (on.includes(rows[y]?.[x] || '?') && !quiet.some(([q, r]) => away(q, x, y) < r)) ok.add(y * m.w + x);
-  m.zoneAt = (x, y) => (ok.has(y * m.w + x) ? table : SAFE); m.spawnCounts = { [table]: n };
-}
 export function attachC18d(maps, open = PART6_C18D_OPEN) {
   const edge = maps[C18C_MAP.edge]; if (!open || !edge) return; // 第3幕が 無ければ 足さない
   add(maps, buildC18d());
   for (const p of EDGE_WAY18D.out) warp(edge, p, C18D_MAP.n1, N[0].arrive, 'up', after(C18D.told)); for (const p of N[0].south) warp(maps[C18D_MAP.n1], p, edge.id, EDGE_WAY18D.back, 'left');
-  attachPeople18d(maps); // 人・線・調べる 物・宝箱
-  for (const [id, o] of Object.entries(ROAM18D)) roam18d(maps[id], o); // 人と 場面の 所が 決まってから
+  attachPeople18d(maps); // 人・線・調べる 物・宝箱（歩く 魔物の 数と 出ない 所は c18-spawn.js）
 }
