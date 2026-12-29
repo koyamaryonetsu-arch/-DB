@@ -122,6 +122,18 @@ export function dungeonExit(world, s) {
   return fromOk ? { map: from.map, x: from.x, y: from.y, dir: from.dir || 'down' } : null;
 }
 
+// もどった 時の 字（糸・リレミト・いっしょの 家族への 知らせ）: 着くのが、その 場所の 出入り口の すぐ 外なら「◯◯の外」。
+// 外まで いくつも 通りぬける 所（第6部の 町や 家。着くのは 浜）は、着いた 所の 名前（もう 1つの 時代の 同じ ダンジョンは、同じ 所と 見る）。{ out: 外か, name: 場所の 名前 }
+const nameOf = (m) => m.name.split('　')[0];
+export function exitPlace(here, to) {
+  const name = nameOf(here), mine = [name, ...(MAPS[here.timePair] ? [nameOf(MAPS[here.timePair])] : [])], by = (q) => q?.to?.map === to.map && Math.hypot(q.to.x - to.x, q.to.y - to.y) < 1.5;
+  const { floors, exits } = chainOf(here.id, null, true), dest = MAPS[to.map];
+  const next = [...floors].some((id) => { const m = MAPS[id], e = SCRIPT_ENTRY[id]; return mine.includes(nameOf(m)) && ((m.warps || []).some((w) => by(w) || by(w.alt)) || (e && by({ to: e }))); });
+  if (next || !exits.some((e) => by({ to: e })) || !dest) return { out: true, name }; // 出口の 表に 無い 所（入る まえに いた 所）は、これまで どおり
+  return { out: false, name: (dest.areaName?.(Math.floor(to.x), Math.floor(to.y)) || dest.name).split('　')[0] };
+}
+export const exitText = (here, to) => { const p = exitPlace(here, to); return `${p.name}${p.out ? 'の外' : ''}へもどってきた！`; };
+
 // みちびきの糸・帰り道の羽が 使えない 場所（map.noEscape。ひみつのダンジョンの 羽・溶岩から にげて いる 間）の ことば
 // map.noEscapeHint … その 場所の ヒント
 export function noEscapeText(name, map = null) {
@@ -153,6 +165,6 @@ export function useEscapeItem(world, s, id, reply) {
   if (!to) return reply(false, `${it.name}を使った！\nしかし、糸がどこにもつながっていない…`);
   removeItem(c, id, 1);
   // 「ついていく」なかまも いっしょに（ルーラ・帰り道の羽と おなじ。travel.js）
-  warpParty(world, s, to, { exit: true, name: here.name.split('　')[0] });
-  return reply(true, `${c.name}は${it.name}を使った！\n糸をたどって、${here.name.split('　')[0]}の外へもどってきた！`);
+  warpParty(world, s, to, { exit: true, ...exitPlace(here, to) });
+  return reply(true, `${c.name}は${it.name}を使った！\n糸をたどって、${exitText(here, to)}`);
 }

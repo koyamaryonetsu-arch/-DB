@@ -220,7 +220,7 @@ async function main(mode) {
   }
   if (mode === 'after') {
     const { warpWorld, enterMap, useWarp } = await import('../tools/warp-table.mjs'), ctx = await warpWorld(), { c } = ctx, p = await person(fixedWorld(18590), 'ソラ', UPTO(C.act3)); Object.assign(c.flags, p.s.char.flags);
-    for (const id of Object.values(W)) { for (const how of ['ルーラ', '羽']) { enterMap(ctx, id); const r = useWarp(ctx, how); assert.ok(r.ok && r.to?.[3], `${id} ${how} ${r.text}`); } for (const rec of [true, false]) for (const how of ['リレミト', '糸']) { enterMap(ctx, id, rec); const r = useWarp(ctx, how); assert.ok(r.ok && r.to?.[3], `${id} ${how} ${r.text}`); } }
+    for (const id of Object.values(W)) { for (const how of ['ルーラ', '羽']) { enterMap(ctx, id); const r = useWarp(ctx, how); assert.ok(r.ok && r.to?.[3], `${id} ${how} ${r.text}`); } for (const rec of [true, false]) for (const how of ['リレミト', '糸']) { enterMap(ctx, id, rec); const r = useWarp(ctx, how); assert.ok(r.ok && r.to?.[3], `${id} ${how} ${r.text}`); assert.match(r.text, /吹きだまりの浜へもどってきた！/, `${id} ${how}`); } }
     for (const [id, x, y] of [[W.town, TN.road.x, TN.road.y], [W.edge, ED.watch.x, ED.watch.y], [W.intowa, OK.door.x, OK.door.y], [W.inwin, WN.seat.x, WN.seat.y], [W.s2, SL[1].arrive.x, SL[1].arrive.y], [W.top, TT.start.x, TT.start.y]]) { const w2 = fixedWorld(18591, { offline: false }), q = await person(w2, 'ソラ', UPTO(C.act3)); await place(q, id, x, y); await step(w2, [q], 200); w2.disconnect(q.s, q.conn); await step(w2, [], 6000); assert.ok(!w2.sessions.size); const n = await back(q); await quiet(w2, [n]); assert.equal(n.s.map, id); }
     print({ after: 1 });
   }

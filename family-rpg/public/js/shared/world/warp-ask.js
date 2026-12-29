@@ -80,7 +80,7 @@ export function sendWarpAsks(world, s, people, ask) {
     const old = all.get(m.id);
     if (old?.go && old.leader === s.id) continue; // もう「ついていく」と 答えて、待って いる 人
     const a = { id: `${s.id}:${(world.warpAskSeq = (world.warpAskSeq || 0) + 1)}`, leader: s.id, party: m.partyId, until: world.now() + ASK_MS, go: false,
-      text: ask.exit ? `${s.char.name}が${ask.name}の外へ出た。\n一緒に出る？` : `${s.char.name}が${ask.name}へ飛んだ。\n一緒に行く？` };
+      text: ask.exit ? `${s.char.name}が${ask.name}${ask.out === false ? 'へもどった' : 'の外へ出た'}。\n一緒に出る？` : `${s.char.name}が${ask.name}へ飛んだ。\n一緒に行く？` };
     all.set(m.id, a);
     show(world, m, a);
   }

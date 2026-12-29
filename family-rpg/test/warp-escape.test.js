@@ -7,6 +7,7 @@ import { warpWorld, enterMap, useWarp, prev } from '../tools/warp-table.mjs';
 import { isFdMap } from '../public/js/shared/data/family-dungeon.js';
 import { warpKind, ruraMapOk, escapeMapOk, groupPlaces, regionName, SCRIPT_ENTRY } from '../public/js/shared/data/warp-kinds.js';
 import { ruraPlaceTable, ruraShown, ruraCastOk, VILLAGES } from '../public/js/shared/data/rura-places.js';
+import { dungeonExit, exitText } from '../public/js/shared/world/escape.js';
 import { warpPlaces, placeName } from '../public/js/shared/world/travel.js';
 import { warpDest } from '../public/js/shared/world/services.js';
 import { addPlayer, fixedWorld, place, talkTo } from './c9a-play.js';
@@ -203,4 +204,18 @@ test('台本で 入る ダンジョンの 出口と、地図の 分け方の 表
   for (const [id, p] of Object.entries(SCRIPT_ENTRY)) assert.ok(MAPS[id] && MAPS[p.map] && canStand(MAPS[p.map], p.x, p.y, () => true), id);
   assert.deepEqual(Object.keys(MAPS).filter((id) => !prev.has(id) && !/^c1[67]/.test(id) && !isFdMap(id)), [], '全部の 地図に 入り方が ある'); // 第2・3章は、旗が 閉じて いる 間 道が ない
   for (const m of Object.values(MAPS)) assert.ok(['world', 'under', 'open', 'house', 'dungeon'].includes(warpKind(m)), `${m.id} ${title(m)}`);
+});
+
+test('糸・リレミトの 字: すぐ 外へ 出る 所は「◯◯の外」、いくつも 通りぬける 所は 着いた 所の 名前', () => {
+  const say = (id) => exitText(MAPS[id], dungeonExit(null, { map: id, char: {} }));
+  assert.equal(say('c7_temple_7f_now'), 'かれた水の神殿の外へもどってきた！'); // もう 1つの 時代から 出ても、同じ 神殿
+  assert.equal(say('c11d_throne'), '月の都へもどってきた！');
+  for (const m of Object.values(MAPS)) {
+    if (!escapeMapOk(m) || m.tm || m.sd?.floor || isFdMap(m.id)) continue;
+    const to = dungeonExit(null, { map: m.id, char: {} });
+    if (!to) continue;
+    const dest = MAPS[to.map], here = title(dest.areaName?.(Math.floor(to.x), Math.floor(to.y)) ? { name: dest.areaName(Math.floor(to.x), Math.floor(to.y)) } : dest), t = say(m.id);
+    assert.ok(t === `${title(m)}の外へもどってきた！` || t === `${here}へもどってきた！`, `${m.id} ${t}`);
+    if (/^c18[a-z]_/.test(m.id) && !(m.warps || []).some((w) => w.to?.map === to.map) && !Object.values(MAPS).some((q) => title(q) === title(m) && (q.warps || []).some((w) => w.to?.map === to.map)) && !SCRIPT_ENTRY[m.id]) assert.equal(t, `${here}へもどってきた！`, m.id); // 第6部の 町・家・部屋
+  }
 });
