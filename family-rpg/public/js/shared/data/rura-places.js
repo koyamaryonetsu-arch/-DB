@@ -35,6 +35,9 @@ import { C18D_NAME } from '../maps/c18d-names.js';
 import { TOP_POS18D } from '../maps/c18d-rooms.js';
 import { C19A, C19A_MAP, PART6_C19A_OPEN } from '../maps/c19a-flags.js';
 import { C19A_NAME } from '../maps/c19a-names.js';
+import { C19B, C19B_MAP, PART6_C19B_OPEN } from '../maps/c19b-flags.js';
+import { C19B_NAME } from '../maps/c19b-names.js';
+import { C19B_POS } from '../maps/c19b-rows.js';
 import { T1_POS19, A1_POS19 } from '../maps/c19a-rows.js';
 import { landName } from '../land-names.js';
 import { C15C_VILLAGE_NAME } from '../maps/c15c-names.js';
@@ -57,6 +60,8 @@ export const VILLAGES = {
   ...(PART6_C18D_OPEN ? { [C18D_MAP.top]: vil(C18D_MAP.top, C18D_NAME.top, TOP_POS18D.arrive, C18D.act4) } : {}),
   // 根の海の 二つの 島（島の 人が 名前を 付けて から。着くのは 舟着き）
   ...(PART6_C19A_OPEN ? { [C19A_MAP.t1]: vil(C19A_MAP.t1, C19A_NAME.t2, T1_POS19.arrive, C19A.tane), [C19A_MAP.a1]: vil(C19A_MAP.a1, C19A_NAME.a2, A1_POS19.arrive, C19A.ame) } : {}),
+  // 第2幕の 二つの 島（同じ。着くのは 舟着き）
+  ...(PART6_C19A_OPEN && PART6_C19B_OPEN ? { [C19B_MAP.o1]: vil(C19B_MAP.o1, C19B_NAME.o2, C19B_POS[C19B_MAP.o1].arrive, C19B.oto), [C19B_MAP.k1]: vil(C19B_MAP.k1, C19B_NAME.k2, C19B_POS[C19B_MAP.k1].arrive, C19B.kemuri) } : {}),
 };
 
 const inRect = (x, y, r) => x >= r[0] && y >= r[1] && x < r[0] + r[2] && y < r[1] + r[3];

@@ -48,7 +48,7 @@ export function updatePlay19(f, dt = 16) { // 毎コマ（ほかの 人の 場�
 }
 function skin(f, m) {
   const s = m.skin19; if (!s) return; const on = !!f.hasFlag(s.flag); if (!!m.skinOn19 === on) return; const to = on ? s.swap : new Map([...s.swap].map(([a, b]) => [b, a])), t = (v) => to.get(v) ?? v;
-  m.skinOn19 = on; m.tiles = m.tiles.map(t); for (const g of m.gates) { g.open = t(g.open); g.closed = t(g.closed); } m._render = null; f.sceneMem = null; if ('weather' in s) { s.was ??= m.weather; m.weather = on ? s.weather : s.was; } if (s.day) m.dayNight19 = on;
+  m.skinOn19 = on; m.tiles = m.tiles.map(t); for (const g of m.gates) { g.open = t(g.open); g.closed = t(g.closed); } m._render = null; f.sceneMem = null; if ('weather' in s) { s.was ??= m.weather; m.weather = on ? s.weather : s.was; } if (s.outside) { s.out0 ??= m.outside; m.outside = on ? s.outside : s.out0; } if (s.day) m.dayNight19 = on;
 }
 export const rides19 = (f, sid) => !!f.ride19 && f.ride19.map === f.mapId && f.ride19.m.includes(sid); // 舟の 上: 後ろに 続く 仲間は 描かない
 

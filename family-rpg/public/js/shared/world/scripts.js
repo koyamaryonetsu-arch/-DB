@@ -33,6 +33,7 @@ import { repairObjective, part5Stale } from '../data/progress.js';
 import { screenOld, tellScreenOld, tellTheirScreenOld } from '../screen-maps.js';
 import { ownerGone } from './owner-state.js';
 import { ownerGate, noteMissed } from './owner-sees.js'; // 物語の リーダーが 1行も 見ない まま 進まない ように
+import { fillHand19, giveTe19 } from './hand19.js'; // 第6部 第2章 第2幕: 手の 当て読み・匂い
 
 let runSeq = 1;
 
@@ -362,7 +363,7 @@ export class ScriptRun {
     // いまの 段の 中で べつの マップへ うつって いる: 前の マップの 役者は ならべない
     const moved = this.lastSteps.some((st) => st[0] === 'teleport' && st[1] !== this.stageMap);
     if (!again) this.sendStage(m, moved ? this.stage.filter((q) => STAGE_STAYS.has(q[0])) : this.stage);
-    this.world.send(m, { t: 'script', runId: this.id, n: this.n, steps: this.lastSteps.map((st) => this.landStep(st, m)), spectator: this.watching(m), who: this.init.char.name, by: this.init.id, ...(again ? { again } : {}) });
+    this.world.send(m, { t: 'script', runId: this.id, n: this.n, steps: fillHand19(this, m, this.lastSteps).map((st) => this.landStep(st, m)), spectator: this.watching(m), who: this.init.char.name, by: this.init.id, ...(again ? { again } : {}) });
   }
 
   // もう いちど 送る ['teleport']: いちの 番号を 今の 物に（古い 番号だと、そのあと 歩いても サーバーが うけつけない）
@@ -519,8 +520,8 @@ export class ScriptRun {
     this.lastSteps = steps;
     this.n += 1;
     if (!this.asking && this.everyone.includes(this.owner)) this.ownerSaw = true;
-    for (const m of this.everyone) {
-      this.world.send(m, { t: 'script', runId: this.id, n: this.n, steps, spectator: this.watching(m), who: this.init.char.name, by: this.init.id });
+    for (const m of this.everyone) { // 手の 当て読み・匂いは 人ごとの 字（world/hand19.js。印の 無い 文は そのまま）
+      this.world.send(m, { t: 'script', runId: this.id, n: this.n, steps: fillHand19(this, m, steps), spectator: this.watching(m), who: this.init.char.name, by: this.init.id });
     }
     if (!this.world.sessions.has(this.init.id)) return Promise.resolve({ aborted: true });
     return new Promise((resolve) => { this.waiting = { resolve }; });
@@ -926,6 +927,7 @@ export class ScriptRun {
           for (const m of this.everyone) m.dishAsk = true;
           this.batch.push(a[0] === 'new' ? ['dish', 'new'] : ['dish']);
           break;
+        case 'te19': giveTe19(this.world, this.everyone); this.batch.push(['te19']); break; // 第6部 第2章 第2幕: 手の 覚え書き（いっしょに いる 家族 ひとりずつの 画面）
         // 第150回: つけた 名前の 大きな 立て札（['landShown', かぎ, 名前, つけた 人]。client/ui/name-land.js）
         case 'landShown':
         case 'names17': // 第159回: 星の 間の 名前（client/render/c17d-names.js）

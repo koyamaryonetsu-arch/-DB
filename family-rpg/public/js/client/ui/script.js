@@ -6,6 +6,7 @@ import { landNow } from '../../shared/land-names.js';
 import { showNames17, hideNames17 } from '../render/c17d-names.js'; // 第159回: 星の 間の 名前
 import { ListMenu, askText } from './dom.js';
 import { openDish } from './family-dish.js'; // 第147回: わが家の一品
+import { handRow, openTe19 } from '../c19b-te.js'; // 第6部 第2章 第2幕: 手の 形
 import { platterCanvas, dishCanvas } from '../render/dish-art.js'; // 第148回: 大皿・スタッフロールの 一品
 import { togetherUI, closeTogether } from './together.js'; // 第159回: 家族 みんなで 答える（第5部 第3章 第4幕）
 import { skyName, title17, clearTitle17 } from './title17.js';
@@ -230,7 +231,7 @@ export class ScriptPlayer {
     const [op, ...a] = st;
     if (op !== 'nameLand' && op !== 'landShown') closeNameLand(); // 待って いる 間の 小さな 立て札は、次の 場面で 消える
     switch (op) {
-      case 'say': return this.say(a[0] ? this.fill(a[0], msg) : null, this.fill(a[1], msg), msg.spectator);
+      case 'say': return this.say(a[0] ? this.fill(a[0], msg) : null, this.fill(a[1], msg), msg.spectator, a[2]);
       case 'choice':
         // 第76回: お仕事いらい板の はり紙は 大きな まど（client/ui/paper-pop.js）
         if (a[3]?.kind === 'famdun') return fdPop(this, a[3], a[0], a[1], msg.spectator, msg.who); // 家族ダンジョンの 一覧
@@ -271,6 +272,7 @@ export class ScriptPlayer {
         this.closeDialog();
         if (a[0] === 'new' && g.me?.dish) return null;
         return openDish(g, { sp: this });
+      case 'te19': this.closeDialog(); return openTe19(g);
       case 'fade': if (a[0] === 'in' && g.field?.game && g.field.hasFlag('c18a_start')) return sceneWait(g.field, wait).then(() => g.fade(false)); return g.fade(a[0] === 'out'); // 第6部から: 家具の 絵が できて から
       case 'flash': return g.flash();
       case 'shake':
@@ -499,7 +501,7 @@ export class ScriptPlayer {
     document.body.classList.remove('talking');
   }
 
-  say(speaker, text, spectator) {
+  say(speaker, text, spectator, x) { // x.te … 文に 出て くる 手の 形（番号）
     const g = this.game;
     const d = this.ensureDialog();
     d.classList.toggle('spectator', !!spectator);
@@ -507,6 +509,7 @@ export class ScriptPlayer {
     this.dlgSpeaker.textContent = speaker || '';
     this.dlgText.textContent = '';
     this.dlgMore.hidden = true;
+    this.dlgTe?.remove(); this.dlgTe = null; if (x?.te?.length) d.prepend((this.dlgTe = handRow(x.te)));
     return new Promise((resolve) => {
       let i = 0;
       let done = false;

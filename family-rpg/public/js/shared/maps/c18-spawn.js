@@ -13,6 +13,8 @@ import { SAIL_POS18C } from './c18c-rows.js';
 import { C18D_MAP as D, C18D_TABLE } from './c18d-flags.js';
 import { C19A_MAP as S, C19A_TABLE } from './c19a-flags.js';
 import { C19A_POS, C19A_ROWS, PLAY19 } from './c19a-rows.js';
+import { C19B_MAP as U, C19B_TABLE } from './c19b-flags.js';
+import { C19B_POS, C19B_ROWS } from './c19b-rows.js';
 import { NEST_POS18D, NEST_ROWS18D, TRUNK_POS18D, TRUNK_ROWS18D } from './c18d-rows.js';
 
 // [地図, 出現表, 数, 点の 表]
@@ -22,6 +24,7 @@ export const SPAWN18 = [
   ...[C.s1, C.s2, C.s3].map((id, i) => [id, C18C_TABLE.sail, [6, 6, 6][i], SAIL_POS18C[i]]), [C.hold, C18C_TABLE.hold, 5, {}],
   ...[D.n1, D.n2, D.n3].map((id, i) => [id, C18D_TABLE.nest, [5, 6, 4][i], NEST_POS18D[i]]), ...[D.t1, D.t2].map((id, i) => [id, C18D_TABLE.trunk, [5, 3][i], TRUNK_POS18D[i]]),
   ...[S.t1, S.t2, S.t3].map((id, i) => [id, C19A_TABLE.tane, [4, 2, 5][i], C19A_POS[id]]), ...[S.a1, S.a2, S.a3].map((id, i) => [id, C19A_TABLE.ame, [4, 4, 4][i], C19A_POS[id]]), // 第2章 第1幕。根の 海と 船着き場は 出ない。種の 島2 は ほとんどが 花壇の 里なので 2
+  ...[U.o1, U.o2, U.o3].map((id, i) => [id, C19B_TABLE.oto, [5, 5, 4][i], C19B_POS[id]]), ...[U.k1, U.k2, U.k3].map((id, i) => [id, C19B_TABLE.kemuri, [4, 4, 4][i], C19B_POS[id]]), // 第2幕
   // うろ（c18d_top）には わざと 出さない: 大鳥の いた 所。人が くらして いて、静かな 場面だけ
 ];
 // びんの 山（c18b_bottle_1〜3）は 歩く 魔物が いない 設計: 眠って いる 魔物（sleepers18）だけで、走って 坂を くずすと 起きる（docs/part6/plan-c18b.md の 2章）。
@@ -40,6 +43,8 @@ const REST = {
   [D.t1]: [band(0, 9), ...cells(TRUNK_ROWS18D[0], 'lLbK')], // 字の 壁（静かな 所）
   // 第2章: 育つ道・跳ぶ 所・水路の 底（干上がった 道は 1つしか 無い）・ハコベの 花壇の 奥・船の 腹の 下
   ...Object.fromEntries([S.t1, S.t2, S.t3, S.a1, S.a2, S.a3].map((id) => [id, [...cells(C19A_ROWS[id], 'Sabcd+ko'), ...(PLAY19[id].soils || []).flatMap((s) => [s.a, s.b].filter(Boolean).map(([x, y]) => ({ x: x - 1, y: y - 1, w: 3, h: 3 }))), ...(id === S.a2 ? [{ x: 7, y: 34, w: 33, h: 13 }] : [])]])),
+  // 第2幕: 印の 石・板・戸・うすい 床と 下の 段・順に ふむ 石・橋の 上（残り足の じゃまを しない）・囲いの 中と 口・ふいごの まわり・高い 道・石段・宿の 中
+  ...Object.fromEntries(Object.values(U).map((id) => [id, [...cells(C19B_ROWS[id], 'tlgGabcHuf'), ...cells(C19B_ROWS[id], 'MPGsFr').map(({ x, y }) => ({ x: x - 1, y: y - 1, w: 3, h: 3 }))]])),
   [D.t2]: [band(0, 19), band(38, 49), ...cells(TRUNK_ROWS18D[1], 'lLbKt')], // 小枝の 場面と 息づまりの 前・ツギの 休み所
 };
 const points = (v) => (Array.isArray(v) ? v.flatMap(points) : v && typeof v === 'object' ? (typeof v.x === 'number' && typeof v.y === 'number' ? [v] : Object.values(v).flatMap(points)) : []);

@@ -110,6 +110,8 @@ import { updateTraps, trapSlowRate, noteTraps, drawTraps2D, drawTrapMarks } from
 import { notePlay18, play18FieldFlag, updatePlay18 } from './c18b-play.js'; // 第6部 第1章 第2幕の しかけ
 import { notePlay18c, play18cFieldFlag, updatePlay18c, hop18, hopAt18, speed18c } from './c18c-play.js'; // 第3幕の しかけ
 import { temp19 } from './render/c19a-story-props.js';
+import { temp19b } from './render/c19b-story-props.js';
+import { notePlay19b, play19bFieldFlag, updatePlay19b, ground19b2D, objs19b2D, objs19b3D } from './c19b-play.js'; // 第2幕の しかけ
 import { notePlay19, play19FieldFlag, updatePlay19, input19, quiet19, inBoat19, rides19, objs19_2D, objs19_3D } from './c19a-play.js'; // 第2章 第1幕の しかけ
 import { notePlay18d, play18dFieldFlag, updatePlay18d, fallObjs2D, fallObjs3D, fuuraArt18 } from './c18d-play.js'; // 第4幕の しかけ
 import { noteC11dSnap, noteC11dStage, drawC11d2D, drawC11d3D } from './c11d-view.js';
@@ -344,6 +346,7 @@ export function npcSprite(kind, dir, frame) {
   if (o) return charSprite(`n:${kind}`, o, dir, frame);
   const c = specialSprite(kind, dir, frame);
   if (!c && kind.startsWith('c19a_') && temp19(kind)) return npcSprite(temp19(kind), dir, frame); // 第6部 第2章: 絵が 入るまでの 仮の 人
+  if (!c && kind.startsWith('c19b_') && temp19b(kind)) return npcSprite(temp19b(kind), dir, frame);
   if (c && !c.sw && /^c15[cd]?_/.test(kind)) c.sw = 8 + (c.width / (c.res || 1)) * (kind.startsWith('c15_buddy') ? 0.42 : 0.3); // 第150回: まわりの すきまが 広い 絵は、影を 足もとの はばに
   return c;
 }
@@ -562,7 +565,7 @@ export class Field {
     if (f[0] === '@') { const r = c10cFieldFlag(this, f); if (r !== undefined) return r; }
     // 第103回 A班: '@cf<g>'・'@lb<g>' … パーティーの アルゴルと 家族の 台（はかりの 回ろう。client/c11c-view.js）
     if (f[0] === '@') { const r = c11cFieldFlag(this, f); if (r !== undefined) return r; }
-    if (f[0] === '@') { const r = play19FieldFlag(this, f) ?? play18FieldFlag(this, f) ?? play18cFieldFlag(this, f) ?? play18dFieldFlag(this, f); if (r !== undefined) return r; } // 第6部: つり合いの かご
+    if (f[0] === '@') { const r = play19FieldFlag(this, f) ?? play19bFieldFlag(this, f) ?? play18FieldFlag(this, f) ?? play18cFieldFlag(this, f) ?? play18dFieldFlag(this, f); if (r !== undefined) return r; } // 第6部: つり合いの かご
     if (f === '@rain') return isWet(this.skyFx.w?.kind) && this.skyFx.w.k > 0.3; // 第143回: 今 いる 所が 雨
     if (f[0] === '@') return this.game.sky ? timeFlag(f, this.game.sky.frac()) : false;
     const world = this.game.worldFlagSet;
@@ -762,7 +765,7 @@ export class Field {
     this.reveal();
     if (this.shakeT > 0) this.shakeT -= dt;
     updateTraps(this, dt);
-    updatePlay18(this); updatePlay18c(this, canMove); updatePlay18d(this, dt); updatePlay19(this, dt);
+    updatePlay18(this); updatePlay18c(this, canMove); updatePlay18d(this, dt); updatePlay19(this, dt); updatePlay19b(this, dt);
   }
 
   // かどを すりぬけやすくする（client/walk.js の nudgeStep。pref … 先に ためす ずれの 向き）
@@ -1157,7 +1160,7 @@ export class Field {
     noteBuddy(this, msg); // 第150回: 相棒
     noteTraps(this, msg.tr); // 時間の わな
     notePlay18(this, msg.sc18); // 第6部: つり合いの かご
-    notePlay18c(this, msg.sc18c); notePlay18d(this, msg.sc18d); notePlay19(this, msg.sc19); // 第3幕・第4幕
+    notePlay18c(this, msg.sc18c); notePlay18d(this, msg.sc18d); notePlay19(this, msg.sc19); notePlay19b(this, msg.sc19b); // 第3幕・第4幕・第2章
     if (msg.fc) this.fchests = msg.fc.map(([id, x, y]) => ({ id, x, y }));
     this.noteOthers(mates);
     const seenS = new Set();
@@ -1399,6 +1402,7 @@ export class Field {
     const cell = (x, y, pick) => { const c = tileAt(x, y, pick); if (c) ctx.drawImage(c, x * TS - camX, y * TS - camY); };
     if (m.c15) paleGround2D(this, ctx, camX, camY, x0, y0, x1, y1, cell, bg); // 第159回: 番号の 大地
     drawTraps2D(this, ctx, camX, camY, x0, y0, x1, y1, (x, y) => tileCanvas(effectiveTile(m, x, y, gate), r.variant[y * m.w + x], 0, r.mask[y * m.w + x], m.theme)); // 時間の わなの 合図
+    if (m.play19b) ground19b2D(this, ctx, camX, camY); // 第6部 第2章 第2幕: 板・うすい 床
     if (m.fogSea) drawFogSea2d(ctx, m, camX, camY, this.vw, this.vh, t, this.resCap, (f) => this.hasFlag(f)); // 第140回 A班: 谷の 霧の海
     if (m.prints) scenePrints2D(this, ctx, camX, camY, this.vw, this.vh); // 第150回: 大足あと
     if (this.stepMem16 || this.runs16?.length) drawSteps2D(this, ctx, camX, camY, this.vw, this.vh); // 第158回: 光る 足あと
@@ -1483,6 +1487,7 @@ export class Field {
     if (m.c15) buddyObjs2D(this, objs, camX, camY); // 第150回: 相棒
     if (m.falls18) fallObjs2D(this, objs, ctx, camX, camY); // 第4幕: 落ちる 巣
     if (m.boat19 || m.play19) objs19_2D(this, objs, camX, camY, (k) => npcSprite(k, 'down', 0)); // 第2章: 舟
+    if (m.play19b) objs19b2D(this, objs, camX, camY); // 残り足
     drawQs2D(this, objs, camX, camY);
     const hideMe = this.hideMe || this.offStage(this.me.x, this.me.y, this.game.sid);
     const up = this.rideLift(); // 第153回: 花・つる
@@ -1830,6 +1835,7 @@ export class Field {
     });
     if (m.falls18) fallObjs3D(this, out); // 第4幕: 落ちる 巣
     if (m.boat19 || m.play19) objs19_3D(this, out, (k) => npcSprite(k, 'down', 0)); // 第2章: 舟
+    if (m.play19b) objs19b3D(this, out); // 残り足
     for (const n of m.npcs) {
       if (!this.npcVisible(n) || n.sprite === 'none') continue;
       const s = this.npcState.get(n.id);
