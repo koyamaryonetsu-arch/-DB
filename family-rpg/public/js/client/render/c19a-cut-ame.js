@@ -121,3 +121,4 @@ export function hi(W, H, o = {}, env) {
   });
 }
 void zi; void WAT; void ROOT; void lf19; void drawC18b;
+export { sitBack as sitBack19 }; // 第2幕の 大写しで つかう
