@@ -31,7 +31,7 @@ export function shiroNeck(K, P0, r0 = 11, r1 = 4) {
   const C = curve(K.F.all(P0), 8), n = C.length - 1, id = K.cv.part({ ol: 'line', root: true }), R = (u) => r1 + (r0 - r1) * (1 - u) ** 1.6; K.cv.stroke(C, C.map((_, i) => K.s * R(i / n)), W);
   const q = (u, d) => { const i = Math.min(n - 1, Math.round(u * n)), a = Math.atan2(C[i + 1][1] - C[i][1], C[i + 1][0] - C[i][0]); return [[C[i][0] - sin(a) * d * R(u) * K.s, C[i][1] + cos(a) * d * R(u) * K.s], a + PI]; };
   for (let k = 0; k < 9; k++) { const u = 0.08 + k * 0.1; for (const d of [-0.62, -0.16, 0.34, 0.76]) { const [p, a] = q(u, d); fur(K.cv, id, [[p[0], p[1], a + d * 0.24 * (k % 2 ? 1 : -0.4), 2.8 * K.s * (1 - u * 0.4)]], 0.24); } }
-  for (const [u, d, l] of [[0.24, 0.98, 6], [0.46, 0.96, 5], [0.34, -0.98, 5], [0.62, -0.94, 4]]) { const [p, a] = q(u, d), e = a + d * 0.5; K.cv.part({ ol: 'line', cast: false }); K.cv.stroke([p, [p[0] + cos(e) * l * 0.6 * K.s, p[1] + sin(e) * l * 0.6 * K.s], [p[0] + cos(e + d * 0.3) * l * K.s, p[1] + sin(e + d * 0.3) * l * K.s]], [1.6 * K.s, 1.1 * K.s, 0.3 * K.s], W); } return id;
+  for (const [u, d, l] of [[0.2, 1, 6.4], [0.46, 1, 5], [0.3, -1, 6], [0.6, -1, 4.6]]) for (let k = 0; k < 4; k++) { const [p, a] = q(u + (k - 1.5) * 0.034, d * 0.84), L = l * [0.7, 1, 0.86, 0.6][k] * K.s, e = a - d * (0.3 + (k % 2) * 0.16), P = (t, o) => [p[0] + cos(e + d * o) * L * t, p[1] + sin(e + d * o) * L * t]; K.cv.part({ ol: 'soft', cast: false }); K.cv.stroke([p, P(0.55, 0), P(1, 0.16)], [1.15 * K.s, 0.8 * K.s, 0.14 * K.s], k % 2 ? WS : W); } // 毛羽立ち: みじかい 羽が 首に そって 下へ return id;
 }
 const TAILS = [[[30, -12], [50, -8], [70, -3], [92, -2]], [[30, -11], [46, -5], [62, -1.4], [80, -1]], [[30, -14], [54, -11], [74, -6], [96, -7]], [[30, -15], [52, -14], [70, -11], [86, -12]]];
 // たたんだ つばさ。羽は 長さが そろわず、2・3本 ぬけて いる
@@ -87,11 +87,17 @@ export function shiroFront(K, S = {}) {
   for (const [y, n, h] of [[-6, 6, 24], [-13, 6, 25], [-20, 5, 21]]) for (let i = 0; i < n; i++) { if ((i * 3 + y) % 7 === 0) continue; const x = mix(-h, h, i / (n - 1)) * 0.8; blade(G0, [x * 0.94, y - 9], [x, y + 3 + JIT[(i + n) % 8] * 0.3], 4, i % 3 ? W : WS, { cast: true }); } thin(G0, id, 9, -9, 7, 4, 0.1);
   const L = p === 'oku'; shiroNeck(G0, L ? [[0, -36], [0, -40], [0, -44]] : [[0, -30], [w, -44], [w * 1.4, mix(-44, hy, 0.6)], [w, hy + 4]], 15, 4.6); shiroHeadFront(G0.sub(w, hy, 0, 1.12), S); if (S.eda && !L) twig18(G0, w, hy + 6.4, 0.06);
 }
+// 後ろから 見た、たたんだ つばさ: 体の わきに そって 3段。先は 腰の 方へ 寄り、地面より 下へは 出ない
+const backWing = (K, d) => {
+  for (let i = 0; i < 5; i++) blade(K, [d * (32 - i * 3), -24], [d * (31 - i * 5), -1.6 - i * 0.5 + JIT[i] * 0.3], 3.7, i % 2 ? SK : WS, { cast: true, sag: 0.05 * d });
+  for (let i = 0; i < 5; i++) blade(K, [d * (31 - i * 3), -31], [d * (35 - i * 5), -11.5 + JIT[i + 2] * 0.4], 3.8, i % 3 === 1 ? T : i % 2 ? W : WS, { cast: true, sag: 0.04 * d });
+  for (let i = 0; i < 4; i++) blade(K, [d * (26 - i * 3.4), -39 - i], [d * (32.6 - i * 5), -22 - i * 0.6 + JIT[i + 4] * 0.4], 3.8, i % 2 ? WS : W, { cast: true });
+};
 export function shiroBack(K, S = {}) {
   const p = S.pose || 'sit', up = p === 'okosu' || p === 'hane', w = (S.w || 0) * 0.3, G0 = K.sub(0, up ? -15 : p === 'low' ? 2 : 0), hy = HY[p === 'hane' ? 'okosu' : p] + w + (up ? 15 : 0);
   if (up) for (const d of [-1, 1]) leg(K, [d * 9, -16], [d * 9.4, 0], { tw: 6 }); if (p === 'hane') for (const d of [-1, 1]) shiroSpread(G0, [d * 20, -36], -0.5, 76, d);
   if (p !== 'oku') { shiroNeck(G0, [[0, -30], [0, -46], [w, mix(-46, hy, 0.6)], [w, hy + 4]], 15, 4.6); if (p === 'soto' || S.out) { shiroHead(kit(G0.cv, at(...G0.F([w + 2, hy - 1]), G0.F.rot - 0.2, G0.s * 1.12, -1)), S); } else shiroHeadBack(G0.sub(w, hy, 0, 1.12), S); }
-  mound(G0); if (p !== 'hane') for (const d of [-1, 1]) shiroWing(wingF(G0, d, 24, -34, 1.36, 0.72)); for (const [y, n, h] of [[-17, 3, 8], [-23, 4, 13], [-29, 5, 17], [-35, 4, 13]]) for (let i = 0; i < n; i++) { const x = mix(-h, h, i / (n - 1)); blade(G0, [x * 0.9, y - 8], [x, y + 4 + JIT[(i + n) % 8] * 0.3], 3.8, i % 3 ? W : T, { cast: true }); }
+  mound(G0); if (p !== 'hane') for (const d of [-1, 1]) backWing(G0, d); for (const [y, n, h] of [[-17, 3, 8], [-23, 4, 13], [-29, 5, 17], [-35, 4, 13]]) for (let i = 0; i < n; i++) { const x = mix(-h, h, i / (n - 1)); blade(G0, [x * 0.9, y - 8], [x, y + 4 + JIT[(i + n) % 8] * 0.3], 3.8, i % 3 ? W : T, { cast: true }); }
   [[-1, 40, 0], [1, 40, 2], [-1, 16, 1], [1, 18, 3]].forEach(([d, x, i]) => plume(G0, [[d * 4, -14], [d * x * 0.4, -7], [d * x * 0.72, 0], [d * x, 5 + (up ? 12 : 0)]], [T, P, SK, WS][i], 2));
 }
 export { at, kit };
