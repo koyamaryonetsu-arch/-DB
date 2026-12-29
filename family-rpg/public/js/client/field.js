@@ -1482,7 +1482,7 @@ export class Field {
     }
     if (m.c15) buddyObjs2D(this, objs, camX, camY); // 第150回: 相棒
     if (m.falls18) fallObjs2D(this, objs, ctx, camX, camY); // 第4幕: 落ちる 巣
-    if (m.boat19 || this.ride19) objs19_2D(this, objs, camX, camY, (k) => npcSprite(k, 'down', 0)); // 第2章: 舟
+    if (m.boat19 || m.play19) objs19_2D(this, objs, camX, camY, (k) => npcSprite(k, 'down', 0)); // 第2章: 舟
     drawQs2D(this, objs, camX, camY);
     const hideMe = this.hideMe || this.offStage(this.me.x, this.me.y, this.game.sid);
     const up = this.rideLift(); // 第153回: 花・つる
@@ -1829,7 +1829,7 @@ export class Field {
       out.push({ key: 'b:' + i, canvas: boardCanvas(b.kind), x: b.x + 0.5, y: b.y + 1.04, lift: 0.5, anchor: 0, shadow: false });
     });
     if (m.falls18) fallObjs3D(this, out); // 第4幕: 落ちる 巣
-    if (m.boat19 || this.ride19) objs19_3D(this, out, (k) => npcSprite(k, 'down', 0)); // 第2章: 舟
+    if (m.boat19 || m.play19) objs19_3D(this, out, (k) => npcSprite(k, 'down', 0)); // 第2章: 舟
     for (const n of m.npcs) {
       if (!this.npcVisible(n) || n.sprite === 'none') continue;
       const s = this.npcState.get(n.id);

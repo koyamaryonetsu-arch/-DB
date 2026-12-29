@@ -56,6 +56,7 @@ export const rides19 = (f, sid) => !!f.ride19 && f.ride19.map === f.mapId && f.r
 const BACK = 1.2, VEC = { up: [0, -1], down: [0, 1], left: [-1, 0], right: [1, 0] };
 function things(f) {
   const l = (f.boats19 || []).flatMap((b, i) => { const o = { k: `c18x_c19${b.k}_${b.d}`, x: b.x, y: b.y + (b.d === 'left' || b.d === 'right' ? 0.42 : 0.62), up: 0 }; return [{ ...o, id: `boatb${i}`, k: `${o.k}_b`, back: true }, { ...o, id: `boat${i}` }]; }); // back … 中と 向こうの ふち（同じ 場所で、乗って いる 人の 後ろ）
+  for (const q of f.map?.play19?.runs || []) if (!(f.ride19?.map === f.mapId && f.ride19.run.id === q.id) && !f.actors?.has('hs')) { const [[x, y], [a, b]] = q.trunk, d = a > x ? 'right' : a < x ? 'left' : b < y ? 'up' : 'down'; l.push({ id: `moor${q.id}`, k: `c18x_c19happa_${d}_all`, x: x + 1, y: y + 1.5, up: 0 }); } // 乗り場で まって いる 葉の 舟（場面 4-2 の 間は 役者の 'hs'）
   const r = riding(f); if (r?.joint) {
     const j = r.run.joints.find((q) => q.id === r.joint), side = r.picks[j.id] || r.first[j.id], n = 1 + Math.sin(f.time / 170) * 0.12;
     for (const a of Object.values(r.run.arms)) { if (a.joint !== j.id) continue; const [x, y] = a.path[0], dx = Math.sign(x - j.at[0]), dy = Math.sign(y - j.at[1]), d = Object.keys(VEC).find((q) => VEC[q][0] === dx && VEC[q][1] === dy) || 'down'; l.push({ id: `ya${a.side}`, k: `c18x_c19ya_${d}${a.side === side ? 1 : 0}`, x: j.at[0] + 1 + dx * 2.1 * n, y: j.at[1] + 1.2 + dy * 2 * n, up: 0.2, top: true }); }
