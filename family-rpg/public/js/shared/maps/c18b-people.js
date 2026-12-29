@@ -5,7 +5,7 @@ import { npc, after, trig, act, chests, gate } from './c16-kit.js';
 import { T } from '../tiles.js';
 import { HILL17D } from './c17d-names.js';
 import { WXQ } from '../data/weather-quest.js';
-import { ruiNpc } from './weather-npcs.js';
+import { ruiNpc } from './weather-rui.js';
 import { C18A as A, C18A_MAP } from './c18a-flags.js';
 import { HARUKA18 } from './c18a-names.js';
 import { DP, TP } from './c18a-spots.js';

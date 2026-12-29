@@ -8,6 +8,9 @@ import { SCRIPTS } from '../public/js/shared/data/story.js';
 import * as SA from '../public/js/shared/maps/c18a-flags.js';
 import { C18B, C18B_LINE } from '../public/js/shared/maps/c18b-flags.js';
 import { C18B_MARK as K } from '../public/js/shared/maps/c18b-names.js';
+import { CH18B_OBJECTIVE_TARGETS } from '../public/js/shared/data/story-c18b.js';
+import { C18B_OBJ } from '../public/js/shared/data/c18b-objective.js';
+import { C18B_MAP } from '../public/js/shared/maps/c18b-flags.js';
 import { WXQ } from '../public/js/shared/data/weather-quest.js';
 
 const dir = new URL('../public/js/shared/', import.meta.url), list = (d, re) => readdirSync(new URL(d, dir)).filter((f) => re.test(f)).map((f) => [f, readFileSync(new URL(`${d}/${f}`, dir), 'utf8')]);
@@ -33,4 +36,8 @@ test('絵かきの ルイ: 雨の かさの 用事の 前・最中・後、ど�
   for (const [name, f, n] of [['第2幕の 前', [], 0], ['前', [...C18B_LINE, K.o1], 1], ['最中', [...C18B_LINE, K.o1, WXQ.on], 1], ['最中（かさを 渡した 後）', [...C18B_LINE, K.o1, WXQ.on, 'wxq_c'], 1], ['後', [...C18B_LINE, K.o1, WXQ.done], 1], ['第2幕の 前に 用事を 受けた', [WXQ.on], 1]]) {
     const l = town.npcs.filter((q) => q.script === 'wxq_rui' && condOk(q.show, (k) => f.includes(k))); assert.equal(l.length, n, name); for (const q of l) { assert.equal(q.name, '絵かきのルイ'); assert.ok([[0, 1], [1, 0], [-1, 0], [0, -1]].some(([a, b]) => !isBlocked(town, Math.floor(q.x) + a, Math.floor(q.y) + b, () => false)), `${name} 話しかけられる`); }
   }
+});
+test('上の たなから 帰る 印は、裏の はしご（調べると 札の 家の 前へ）', () => {
+  const l = CH18B_OBJECTIVE_TARGETS[C18B_OBJ.shelf], q = l.find((e) => e.map === C18B_MAP.shelf); assert.ok(q && l.some((e) => e.map === C18B_MAP.r3));
+  if (open('B')) assert.equal(MAPS[C18B_MAP.shelf].actions.find((e) => e.x === q.x && e.y === q.y)?.script, 'c18b_home_event', `${q.x},${q.y}`);
 });

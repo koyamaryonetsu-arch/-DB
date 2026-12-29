@@ -148,7 +148,7 @@ async function main(mode) {
       const at0 = `${who ? '家族' : 'リーダー'} ${txt}`, w = fixedWorld(18316, { offline: false }), a = await person(w, 'ソラ', UPTO(f)), b = await person(w, 'ママ'); await joinParty(w, a, b); const l = [a, b]; answers(a, YES); answers(b, YES); let hit = false; const x = l[who], om = x.onMsg;
       x.onMsg = (m) => { om(m); if (!hit && m.t === 'script' && JSON.stringify(m.steps).includes(txt)) { hit = true; cut(x); } };
       const nx = NEXT.findIndex(([k]) => !a.s.char.flags[k]); for (let k = nx; k < NEXT.length && !hit; k++) { if (a.s.char.flags[NEXT[k][0]]) continue; try { await NEXT[k][1](l, { max: 4000 }); } catch (e) { if (!hit) throw e; } } assert.ok(hit, txt);
-      const rest = l[1 - who]; await until(w, [rest], () => !rest.s.busy, 6000); assert.ok(!rest.s.busy, `${at0}: のこった 人は 自由に`); assert.ok(stands(rest), `${at0} ${rest.s.map} ${at(rest)}`); l[who] = await back(x); answers(l[who], YES); await quiet(w, l); for (const q of l) assert.ok(!q.s.busy, `${at0} もどった 後`);
+      const rest = l[1 - who], tx = rest.msgs.filter((m) => m.t === 'toast' && m.text.includes('通信がとぎれた')).map((m) => m.text); assert.deepEqual(tx, [`${x.name}の通信がとぎれた…\nもどってくるまで、少し待ってね`], at0); await until(w, [rest], () => !rest.s.busy, 6000); assert.ok(!rest.s.busy, `${at0}: のこった 人は 自由に`); assert.ok(stands(rest), `${at0} ${rest.s.map} ${at(rest)}`); l[who] = await back(x); answers(l[who], YES); await quiet(w, l); for (const q of l) assert.ok(!q.s.busy, `${at0} もどった 後`);
       const r = await whole(l, { loose: true }); assert.ok(r.c.flags[B.act2], `${at0}: つづき`); assert.ok(!w.runs.size, at0);
     }
     print({ cut: LIST.length * 2 });
