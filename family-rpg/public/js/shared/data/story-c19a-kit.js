@@ -1,7 +1,7 @@
 // 第6部 第2章 第1幕の 台本の 小さな 道具（物語の 係。story-c19a.js・-tane.js・-ame.js・-kaeri.js・-side.js・-yori.js）※ ネタバレ注意
 //   第1章の 道具（S・N・mark・hush・act・mv・gone・pic・voice・obj・quietly …）は そのまま ここから 出る。C が 幕の 線・K が この 幕の 小さな 印・W が 地図・P が 立つ 所、C4・K4・W4 が 第4幕の 物
 //   ★ 大写し shot19('te', 5000) … 絵の 名前は cut_e_<k>（絵の 係。まだ 無い 間は 暗い 幕だけ）・音の 新しい 名前は c19a_…（曲の 係。まだ 無い 間は 鳴らない）
-export { S, N, SP, NO, CZ, OR, KP, SV, DK, GM, A, KB, B, mark, hush, sfx, act, mv, gone, call, obj, toTime, NIGHT, DAY, NOW, pic, voice, names18, sp, no, hk, next, HN, KG, SE, KO, TW, HT, MH, FK, TG, SH, PT, c, fadeOut, fadeIn, free, ask, lookAll, folk, set, tw, far, ship, hideN, T4, at, man, ku, fu, siro, prop, rustle, tap, cloth, creak, steps, light, quietly, saveNow, rest, crew, C as C4, K as K4, W as W4, W3, M as M4 } from './story-c18d-kit.js';
+export { S, N, SP, NO, CZ, OR, KP, SV, DK, GM, A, KB, B, mark, hush, sfx, act, mv, gone, call, obj, toTime, NIGHT, DAY, NOW, pic, voice, names18, sp, no, hk, next, HN, KG, SE, KO, TW, HT, MD, MH, FK, TG, SH, PT, c, fadeOut, fadeIn, free, ask, lookAll, folk, set, tw, far, ship, hideN, T4, at, man, ku, fu, siro, prop, rustle, tap, cloth, creak, steps, light, quietly, saveNow, rest, crew, C as C4, K as K4, W as W4, W3, M as M4 } from './story-c18d-kit.js';
 import { act, pic, hush, sfx, call, gone, hideN, fadeOut, fadeIn, sp, no, hk } from './story-c18d-kit.js';
 import { C19A, C19A_MAP, C19A_TRACKS } from '../maps/c19a-flags.js';
 import { C19A_MARK, HAKOBE19, TOYO19, TSUYU19, OKUMI19, KUSA19, OBAA19, NEMU19 } from '../maps/c19a-names.js';
