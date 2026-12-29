@@ -12,6 +12,7 @@ import { chestLoot, caveInfo, TM_THEMES, TM_LV_MAX, equipRankOf } from '../publi
 import { sdBigReward, sdSmallReward } from '../public/js/shared/data/secret.js';
 import { C18B_FUN } from '../public/js/shared/data/items-c18b.js';
 import { C18C_FUN } from '../public/js/shared/data/items-c18c.js';
+import { C18D_FUN } from '../public/js/shared/data/items-c18d.js';
 import { SHOPS, STAR_TRADES, shopItems } from '../public/js/shared/data/shops.js';
 import { MONSTERS } from '../public/js/shared/data/monsters.js';
 import { monsterDrops, rollDrops } from '../public/js/shared/data/loot.js';
@@ -31,7 +32,7 @@ test('レア度: どの 装備にも 0〜5。店の 品は 0・★の 品は 2�
     if (it.price > 0) assert.equal(r, 0, `${id}: 店の 品は ★なし`);
     else assert.ok(r >= 1, `${id}: 店で 買えない 品は ★1から`);
     if (it.star && !it.src && !it.perk) assert.ok(r === 2 || r === 3, `${id}: ★の 品`);
-    if (C18B_FUN.includes(id) || C18C_FUN.includes(id)) assert.ok(it.unique && r === 2, `${id}: 1人 1つの 見た目の 品は、前の 章の 見た目の 品と 同じ ★`); // ボスの 品では ない
+    if (C18B_FUN.includes(id) || C18C_FUN.includes(id) || C18D_FUN.includes(id)) assert.ok(it.unique && r === 2, `${id}: 1人 1つの 見た目の 品は、前の 章の 見た目の 品と 同じ ★`); // ボスの 品では ない
     else if (it.unique) assert.equal(r, 3, `${id}: ボスの 品`);
   }
   assert.equal(rarityOf('iron_sword'), 0);
