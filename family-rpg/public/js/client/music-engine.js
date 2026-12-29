@@ -1012,7 +1012,12 @@ export class MusicEngine {
     o.frequency.value = f;
     let head = o;
     let filt = null;
-    if (P.filter) {
+    if (P.noise) { // 息・枝（第6部 第1章 第4幕）: ざあざあ → 細い フィルター → g。しんの 音は うすく まぜる
+      this.noise(t, stopAt - t, { type: 'bandpass', f: Math.min(12000, f * (P.noise.up || 1)), q: P.noise.q, loop: true }).connect(g);
+      head = ctx.createGain();
+      head.gain.value = P.noise.core;
+      o.connect(head);
+    } else if (P.filter) {
       filt = ctx.createBiquadFilter();
       filt.type = P.filter.type || 'lowpass';
       filt.Q.value = P.filter.q ?? 0.7;
@@ -1078,10 +1083,11 @@ export class MusicEngine {
   }
 
   // ── たいこ（新しい音）──
-  noise(t, dur, { type = 'highpass', f = 7000, q = 0.7 } = {}) {
+  noise(t, dur, { type = 'highpass', f = 7000, q = 0.7, loop = false } = {}) {
     const ctx = this.ctx;
     const s = ctx.createBufferSource();
     s.buffer = this.noiseBuf;
+    if (loop) s.loop = true;
     const fl = ctx.createBiquadFilter();
     fl.type = type;
     fl.frequency.value = f;

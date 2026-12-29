@@ -322,6 +322,13 @@ export const TRACK_NAMES = {
   c18c_window: 'お茶が冷めるまで',
   c18c_sail: '白い丘の上',
   c18c_boss: '風の来る所',
+  // 第6部 第1章 第4幕（audio-c18d.js）
+  c18d_doors: '夜道の灯',
+  c18d_nest: 'うす緑の光',
+  c18d_trunk: '八つ数えて',
+  c18d_boss: '息を合わせて',
+  c18d_top: '白い静けさ',
+  c18d_end: '草の上に、そっと',
 };
 
 // 曲の 名前（heard … 聞いた 曲の { id: 場所の 名前 }）
