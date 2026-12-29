@@ -17,6 +17,7 @@ const CSS = `
 .hk18 .hk-foot { display: flex; align-self: stretch; align-items: center; justify-content: flex-end; gap: 10px; } .hk18 .hk-tip { flex: 1; font-size: 0.82em; color: #4a2c12; line-height: 1.35; word-break: auto-phrase; } .hk18 .hk-foot button { min-height: 48px; min-width: 5.4em; font: inherit; } .hk18 .hk-foot button.cur { outline: 4px solid #ffd23a; outline-offset: 1px; } .hk18 .hk-foot button:disabled { opacity: 0.45; }
 .hk18.ok .hk-h.want { animation: hkok 0.5s 2; } @keyframes hkok { 50% { filter: brightness(1.35) drop-shadow(0 0 10px #ffe9a0); } }
 @media (orientation: landscape) and (max-height: 520px) { .hk18 { display: grid; grid-template-columns: auto minmax(9.5em, 1fr); grid-template-rows: 1fr auto; column-gap: 14px; } .hk18 .hk-board { --c: min(calc((100dvh - 34px) / 3), 13.5vw); grid-row: 1 / 3; grid-column: 1; align-self: center; } .hk18 .hk-want { grid-column: 2; grid-row: 1; align-self: start; text-align: left; } .hk18 .hk-want b { display: block; } .hk18 .hk-foot { grid-column: 2; grid-row: 2; flex-wrap: wrap; } .hk18 .hk-tip { flex: 1 0 100%; } }
+@media (orientation: portrait) { .hk18 .hk-foot { flex-wrap: wrap; } .hk18 .hk-tip { flex: 1 0 100%; text-align: center; } }
 @media (prefers-reduced-motion: reduce) { .hk18 .hk-h { transition: none; } }
 `;
 const SHORT = { t: '時計の人', n: '布屋', a: '洗濯の人', h: '灯の番', b: '鍋の人', k: '滑車番', M: '窓の家', x: '' }, WANT = ['tM', 'na', 'h', 'b', 'k'];

@@ -44,10 +44,16 @@ export function pic18(g, kind, o = {}) {
 // 遠くの 声: 1つずつ 浮かぶ。前の 声が のこって いる 間は、その 下に（上の 2だんだけ。人の 頭に かからない 高さ。カメラは render/look-fit.js の 'voice' が この 下を あける）
 //   読む 間（長い 文ほど 長く）は 濃いまま。後ろに うすい 影を しいて、明るい 砂・たき火・夜の どこでも 読める
 const LIVE = 2900, LONG = 3900, NOTE = 5200;
+// 新しい 声は、いつも 前の 声の 下（上から 順に 読める）。下の だんが うまって いたら、前の 声を 1だんずつ 上げる（一番 上は '2'）
+const UP = { 1: '0', 0: '2' }, DOWN = { 2: '0', 0: '1' };
+export function nextSlot(list) {
+  const l = [...list], last = l.at(-1)?.dataset.slot; if (last === undefined) return '0'; if (DOWN[last]) return DOWN[last];
+  for (const q of l) { const up = UP[q.dataset.slot]; if (up) q.dataset.slot = up; else q.remove(); } return '1';
+}
 export function voice18(g, text, o = {}) {
   if (o?.delay) { const t = setTimeout(() => { later.delete(t); if (!g.busy && !g.battle) voice18(g, text, { ...o, delay: 0, late: true }); }, o.delay); later.add(t); return null; } // 夜の 声: 台本を 止めずに、画面の 側で 間を 空ける（場面・会話・戦いが 始まって いたら、のこりは 出さない）
   if (!o?.late) g.script?.closeDialog?.(); const note = !!o?.note, fx = document.getElementById('fx'), ms = note ? NOTE : text.length > 8 ? LONG : LIVE;
   if (note) document.querySelectorAll('.voice18.note').forEach((q) => q.remove());
-  const used = new Set([...document.querySelectorAll('.voice18:not(.note)')].map((q) => q.dataset.slot)), slot = ['0', '1', '2'].find((k) => !used.has(k)) || '1', v = el('div', { class: note ? `voice18 note${o.note === 'low' ? ' low' : ''}` : 'voice18' }, !note && o?.name ? el('span', { class: 'v18-who', text: o.name }) : null, text);
+  const slot = note ? '0' : nextSlot(document.querySelectorAll('.voice18:not(.note)')), v = el('div', { class: note ? `voice18 note${o.note === 'low' ? ' low' : ''}` : 'voice18' }, !note && o?.name ? el('span', { class: 'v18-who', text: o.name }) : null, text);
   if (!note) v.dataset.slot = slot; v.style.animationDuration = `${ms}ms`; fx.append(v); if (!note) g.audio?.sfx?.('c18_voice'); setTimeout(() => v.remove(), ms - 40); return null;
 }

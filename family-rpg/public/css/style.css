@@ -2374,6 +2374,7 @@ body:has(.land-panel) .hud-obj, body:has(.land-panel) .hud-chat { visibility: hi
 body.pic18-on #hud, body.pic18-on #touch { opacity: 0; pointer-events: none; }
 body.pic18-on #hud > *, body.pic18-on #touch * { pointer-events: none; }
 .voice18 { --top: 29%; position: absolute; left: 50%; top: var(--top); z-index: 45; transform: translateX(-50%); padding: 0.42em 2.6em; font-size: calc(var(--fs) * 1.14); line-height: 1.5; letter-spacing: 0.14em; color: #fff0d2; text-shadow: 0 0 0.3em #14101a, 0 0 0.3em #14101a, 0 1px 2px #14101a; white-space: nowrap; pointer-events: none; background: radial-gradient(closest-side, rgba(18, 14, 26, 0.74), rgba(18, 14, 26, 0.56) 58%, rgba(18, 14, 26, 0)); animation: voice18 2.9s both; }
+.voice18[data-slot] { transition: top 0.3s; }
 .voice18[data-slot='1'] { top: calc(var(--top) + var(--fs) * 2.7); }
 .voice18[data-slot='2'] { top: calc(var(--top) - var(--fs) * 2.7); }
 .voice18.note { width: max-content; max-width: 96vw; padding: 0.5em 2em; font-size: var(--fs); white-space: pre-line; text-align: center; line-height: 1.7; letter-spacing: 0.08em; color: #fbf7ec; }
