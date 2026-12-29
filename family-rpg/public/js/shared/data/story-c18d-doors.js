@@ -95,5 +95,5 @@ export const DOORS18D_STORY = ['c18d_da_event', 'c18d_db_event', 'c18d_dc_event'
 export const DOORS18D_TARGETS = { [OB.start]: ['a', 'b', 'c'].map((k) => ({ map: W3.town, x: D[k].lamp.x, y: D[k].lamp.y, unless: K[`h${k}`] })), [OB.doors]: [{ map: W3.town, x: TN.square.x, y: TN.stage.y + 2 }] };
 export const DOORS18D_TALK = {
   [OB.start]: T4('三軒だけ、暗い家がある。', '分かれて行こうぜ。', '火は、手の灯から移せます。', 'トワさん、後ろにいるよ。'),
-  [OB.doors]: T4('町の一段目だ。', '……寝たか？　おれは寝てない。', 'もう、集まっているようです。', 'みんな、起きてるね。'),
+  [OB.doors]: T4('町の一段目、広場だ。', '……寝たか？　おれは寝てない。', 'もう、集まっているようです。', 'みんな、起きてるね。'),
 };

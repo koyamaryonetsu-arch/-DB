@@ -31,7 +31,7 @@ const DECO_TR = [
 ];
 export const TRUNK_ITEMS18D = [
   [it('ring', 16, 37), it('kids', 27, 38), it('tag', 16, 22), it('leaf', 13, 40, 1, { foot: 1 }), it('rakugaki', 9, 20), it('claw1', 33, 38), it('rail', 13, 3), it('words', 15, 3, 3), it('soot', 23, 3)],
-  [it('air', 18, 25, 1, { foot: 1 }), it('sap', 28, 25, 1, { foot: 1 }), it('claw2', 23, 12, 3), it('dan3', 16, 36, 1, { foot: 1 }), it('mame', 14, 44, 1, { flag: 'c18d_m_tsugi' }), it('suso', 31, 3, 1)],
+  [it('air', 18, 25, 1, { foot: 1 }), it('sap', 28, 25, 1, { foot: 1 }), it('claw2', 23, 12, 3), it('dan3', 16, 36, 1, { foot: 1 }), it('mame', 14, 44, 1, { flag: 'c18d_m_tsugi' }), it('suso', 31, 3, 1, { not: 'c18d_iki' })],
 ];
 // 足場 [x0, y0, x1, y1]・はしご [x, y0, y1]（よこ 2）・下の 床
 const TK = [

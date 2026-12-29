@@ -6,8 +6,9 @@ import { SCRIPTS, STORY_SCRIPTS } from '../public/js/shared/data/story.js';
 
 export function table() {
   const trig = new Map(), bad = []; for (const m of Object.values(MAPS)) for (const t of m.triggers || []) if (CALLS16[t.script]) { if (!trig.has(t.script)) trig.set(t.script, []); trig.get(t.script).push([m, t]); }
-  // 話して 始まる 場面（線は ない。c18b-story.mjs が 通す）
-  const talked = new Set(['c18b_start_event', 'c18b_call_event', 'c18b_kite_event']);
+  // 話して 始まる 場面（線は ない。c18b-story.mjs・c18d-story.mjs が 通す）: 話す 人が 地図に いて、その場で 待つ（at なし・hold 0）
+  const talked = new Set(['c18b_start_event', 'c18b_call_event', 'c18b_kite_event', 'c18d_hari_event', 'c18d_shima_event', 'c18d_robo_event', 'c18d_oruka_event']), npcs = new Set(Object.values(MAPS).flatMap((m) => (m.npcs || []).map((n) => n.script)));
+  for (const id of talked) if (CALLS16[id] && (!npcs.has(id) || CALLS16[id].at || CALLS16[id].hold !== 0 || trig.has(id))) bad.push(`${id} 話して 始まる 形`);
   for (const [id, o] of Object.entries(CALLS16)) {
     if (!SCRIPTS[id] || !STORY_SCRIPTS.has(id)) bad.push(`${id} 台本`);
     const l = trig.get(id) || []; if (!l.length && !Object.values(MAPS).some((m) => (m.actions || []).some((a) => a.script === id)) && !talked.has(id)) bad.push(`${id} 線が ない`);

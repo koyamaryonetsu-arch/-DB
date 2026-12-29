@@ -86,5 +86,5 @@ export const nestScripts18d = (on) => ({
 });
 export const NEST18D_STORY = ['c18d_mori_event', 'c18d_seat_event', 'c18d_kari_event', 'c18d_su_event'];
 export const NEST18D_TARGETS = { [OB.mori]: [{ ...at(W.n3, { x: F3.bossTrig.x + 22, y: F3.bossTrig.y }), unless: C.kari }, at(W.n3, { x: F3.nestStart.x, y: F3.trig.y })] };
-export const NEST18D_TALK = { [OB.mori]: T4('三階の、一番奥だ。', '頭の上に、気をつけろよ。', 'フウラさんが、急いでいます。', 'くつ、羽だらけ。') };
+export const NEST18D_TALK = { [OB.mori]: T4('三階の、一番奥だ。', '頭の上に、気をつけろよ。', 'フウラさんが、急いでいます。', 'くつの中、羽だらけ。') };
 void SP; void TWA;
