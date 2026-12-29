@@ -58,8 +58,10 @@ function drop(world, owner, st) { // 枝から 降りる（白い 枝は もど�
 const tracks = new Map();
 function trackOf(m, more) { const k = `${m.id}${more ? '+' : ''}`; let t = tracks.get(k); if (!t) tracks.set(k, (t = track18(more && m.lead18b ? [...m.lead18, ...m.lead18b] : m.lead18))); return t; }
 // 道の とちゅうの、まだ 上がって いる 枝の 手前
-function stopAt(world, s, m, t) {
-  let end = t.len; for (const b of m.branch18 || []) { if (branchDown(world, s, b.id)) continue; for (let p = 0; p <= t.len; p += 0.5) { const q = t.at(p); if (q.x >= b.x && q.x <= b.x + 2 && q.y >= b.y && q.y <= b.y + b.h) { end = Math.min(end, Math.max(0, p - 2)); break; } } } return end;
+//   家族の だれかが もう 上に いる 枝では 止まらない: くちばしと 足で 登って、また 前へ 出る（白い 枝は 降りると もどるので、前は 下に のこった まま だった）
+function stopAt(world, m, t, l) {
+  const s = l[0], up = l.filter((q) => !q.away).map((q) => ({ y: q.y, p: t.near(q.x, q.y).p }));
+  let end = t.len; for (const b of m.branch18 || []) { if (branchDown(world, s, b.id)) continue; for (let p = 0; p <= t.len; p += 0.5) { const q = t.at(p); if (q.x >= b.x && q.x <= b.x + 2 && q.y >= b.y && q.y <= b.y + b.h) { if (!up.some((u) => u.p >= p + b.h && u.y < b.y)) end = Math.min(end, Math.max(0, p - 2)); break; } } } return end;
 }
 function step(st, x, y, sp, dt) { // (x, y) へ 歩く。着いたら true
   const dx = x - st.x, dy = y - st.y, d = Math.hypot(dx, dy), n = sp * dt / 1000; if (d <= n || d < 0.05) { st.x = x; st.y = y; st.mv = false; return true; }
@@ -74,7 +76,7 @@ export function mapTick18d(world, ms, players, dt) {
     if (st && st.map !== id) { // ほかの 地図に いる: 呼ばれて とまって いる 間は そのまま。家族が 分かれて いる 時は、リーダーの いる 地図へ
       if (!lead || (WALKS.has(o.map) && o.inWorld && o.map !== id) || (st.seat && [...world.sessions.values()].some((p) => p.inWorld && p.map === st.map && keyOf(world, p) === key))) continue; st = null;
     }
-    if (!st) { if (!lead) continue; const fam = Math.max(...l.map((p) => t.near(p.x, p.y).p)), q = t.at(Math.min(stopAt(world, l[0], m, t), fam + AHEAD)); st = fresh(id, q.x, q.y); store(world).set(key, st); }
+    if (!st) { if (!lead) continue; const fam = Math.max(...l.map((p) => t.near(p.x, p.y).p)), q = t.at(Math.min(stopAt(world, m, t, l), fam + AHEAD)); st = fresh(id, q.x, q.y); store(world).set(key, st); }
     if (st.seat) seatStep(world, o, l, m, st, dt, lead); else if (lead) leadStep(world, l, m, t, st, dt); else { st.wait += dt; if (st.wait > 2600 && !l.some((p) => p.busy)) store(world).delete(key); }
   }
 }
@@ -88,9 +90,9 @@ function seatStep(world, o, l, m, st, dt, lead) {
   const past = l.every((p) => p.y < b.y - 2.5 || Math.hypot(p.x - x, p.y - y) > 15); if (past || (b.c === 'k' && world.now() - st.at > 2600)) { drop(world, o, st); st.wait = lead ? 0 : 1500; }
 }
 function leadStep(world, l, m, t, st, dt) {
-  const free = l.filter((p) => !p.away), fam = (free.length ? free : l).map((p) => t.near(p.x, p.y)), best = fam.reduce((a, q) => (q.p > a.p ? q : a), fam[0]), end = stopAt(world, l[0], m, t), me = t.near(st.x, st.y), goal = Math.min(end, best.p + AHEAD);
+  const free = l.filter((p) => !p.away), fam = (free.length ? free : l).map((p) => t.near(p.x, p.y)), best = fam.reduce((a, q) => (q.p > a.p ? q : a), fam[0]), end = stopAt(world, m, t, l), me = t.near(st.x, st.y), goal = Math.min(end, best.p + AHEAD);
   const close = Math.min(...l.map((p) => Math.hypot(p.x - st.x, p.y - st.y)));
-  if (me.d > 0.6) { const q = t.at(Math.max(Math.min(goal, end), Math.min(me.p, end))); st.pose = 'nobori'; st.wait = 0; step(st, q.x, q.y, HURRY, dt); return; } // 止まり木から 道へ
+  if (me.d > 0.6) { const q = t.at(Math.min(me.p, end)); st.pose = 'nobori'; st.wait = 0; step(st, q.x, q.y, HURRY, dt); return; } // 止まり木から、一番 近い 道へ（先へは、道を 歩いて）
   if (me.p < goal - 0.6 && (close < NEAR || st.wait > 400)) { const q = t.at(Math.min(goal, me.p + 0.9)); step(st, q.x, q.y, best.p > me.p ? HURRY : WALK, dt); st.pose = climbing(m, st) ? 'nobori' : 'aruku'; st.wait = 0; return; }
   if (me.p < goal - 0.6) st.wait += dt; else st.wait = 0;
   st.mv = false; const p = l.reduce((a, q) => (Math.hypot(q.x - st.x, q.y - st.y) < Math.hypot(a.x - st.x, a.y - st.y) ? q : a), l[0]); st.dir = dir18(p.x - st.x, p.y - st.y, st.dir); st.pose = me.p >= end - 0.7 && end < t.len ? '' : 'furi';
