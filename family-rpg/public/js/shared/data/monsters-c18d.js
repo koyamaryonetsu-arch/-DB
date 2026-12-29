@@ -20,10 +20,10 @@ const PEOPLE = {
   monK: { hp: 0.06, atk: 0.04 },
 };
 // 借り巣: hit 巣ごとの 効き（futoi 深い・ha 普通・hoso 浅い・ochi 落ちた 時）／ like 行きたがる 重み ／ drop 移った 時に 降る 羽 ／ poke つつき出す 傷（最大HPの わりあい。guard 身を 守って いた 時。1〜5人）／ wait ゆれた・移った・落ちた あとの のび
-const KARISU = { kind: 'karisu', hit: { futoi: 0.55, ha: 0.95, hoso: 1.35, ochi: 2.3 }, like: { futoi: 5, ha: 3, hoso: 2 }, drop: { futoi: [0.5, 0.46, 0.52, 0.54, 0.6], ha: [0.3, 0.24, 0.28, 0.3, 0.34], hoso: 0 }, poke: { k: [0.16, 0.22, 0.24, 0.24, 0.24], guard: [0.08, 0.1, 0.11, 0.11, 0.11] }, wait: { sway: 170, move: 60, fall: 330 }, ...PEOPLE, solo: { hp: 0.9, atk: 1 } };
-// 息づまり: cap むせる 数 ／ blow 吐き返す 傷（ボスの 最大HPの わりあい。1・2・3）／ shut 帆が 張って いる 時の 倍・loose ゆるんだ 時の 倍（吐いた 強さごと）／ clash ぶつかった 時の 傷 ／ choke むせた 人数ごとの 全員の 傷・chokeN 人数の 倍 ／ stillEvery 息を 止めるまで・aimEvery こぶが 向くまで ／ wait … beat 動いた あとの のび・cough むせた 人
-const IKI = { kind: 'ikizumari', cap: 4, blow: { k: [0.006, 0.018, 0.042] }, shut: 0.85, loose: [1, 1.3, 1.6], clash: 0.16, choke: [0.42, 0.58, 0.68, 0.76], chokeN: [0.9, 0.95, 0.97, 1, 1.05], stillEvery: 4, aimEvery: 2, wait: { beat: 235, cough: 60 }, ...PEOPLE, solo: { hp: 0.9, atk: 1 } };
-const OOIKI = { ...IKI, kind: 'ooiki', cap: 3, dim: 1, snoreEvery: 5, choke: [0.3, 0.44, 0.56, 0.66], roar: { k: [0.36, 0.44, 0.48, 0.48, 0.5], guard: [0.14, 0.16, 0.18, 0.18, 0.19] }, wait: { beat: 230, cough: 60, snore: 330 } };
+const KARISU = { kind: 'karisu', hit: { futoi: 0.55, ha: 0.95, hoso: 1.35, ochi: 2.3 }, like: { futoi: 5, ha: 3, hoso: 2 }, drop: { futoi: [0.5, 0.48, 0.47, 0.54, 0.54], ha: [0.3, 0.26, 0.26, 0.3, 0.3], hoso: 0 }, poke: { k: [0.16, 0.22, 0.24, 0.24, 0.24], guard: [0.08, 0.1, 0.11, 0.11, 0.11] }, wait: { sway: 170, move: 60, fall: 330 }, ...PEOPLE, solo: { hp: 0.9, atk: 1 } };
+// 息づまり: cap むせる 数 ／ blow 吐き返す 傷（ボスの 最大HPの わりあい。1・2・3）／ shut 帆が 張って いる 時の 倍・loose ゆるんだ 時の 倍（吐いた 強さごと）／ clash ぶつかった 時の 傷 ／ choke むせた 人数ごとの 全員の 傷・chokeN 人数の 倍 ／ stillEvery 息を 止めるまで・aimEvery こぶが 向くまで ／ wait … beat 動いた あとの のび・aim こぶが 向いた あと・snore いびきが とぎれた あと（全員に 番が 来るまで）・cough むせた 人
+const IKI = { kind: 'ikizumari', cap: 4, blow: { k: [0.006, 0.018, 0.042] }, shut: 0.85, loose: [1, 1.3, 1.6], clash: 0.16, choke: [0.42, 0.58, 0.68, 0.76], chokeN: [0.9, 0.95, 0.97, 1, 1.05], stillEvery: 4, aimEvery: 2, wait: { beat: 235, aim: 460, cough: 60 }, ...PEOPLE, solo: { hp: 0.9, atk: 1 } };
+const OOIKI = { ...IKI, kind: 'ooiki', cap: 3, dim: 1, snoreEvery: 5, choke: [0.3, 0.44, 0.56, 0.66], roar: { k: [0.36, 0.44, 0.48, 0.48, 0.5], guard: [0.14, 0.16, 0.18, 0.18, 0.19] }, wait: { beat: 230, aim: 460, cough: 60, snore: 460 } };
 const RES = (o) => ({ ...BOSS_STATUS, fire: 1.0, ice: 1.0, wind: 1.0, blast: 1.0, bolt: 1.0, light: 1.0, dark: 1.0, ...o });
 const SPDK = { solo: 0.5, bare: [0.75, 0.9] };
 const DMGK = { k: 1.6, few: [0.97, 0.9, 1, 1, 1], bare: [0.8, 0.82], solo: 0.45 };
@@ -79,23 +79,23 @@ export const MONSTERS_C18D = {
   // ── 中ボス「借り巣」（森 3階の 手前）──
   [C18D_KARI]: {
     name: '借り巣', lv: 180, hp: 66000, mp: 9999, str: 3520, def: 710, agi: 345, mag: 1840, exp: 262000, gold: 79000,
-    speed: 4.8, race: 'beast', size: 'xl', boss: true, turns: 1, hit: 'claw', region: 9, spdK: SPDK, dmgK: { ...DMGK, solo: 0.85 },
+    speed: 4.8, race: 'beast', size: 'xl', boss: true, turns: 1, hit: 'claw', region: 9, spdK: SPDK, dmgK: { ...DMGK, solo: 0.76 },
     drops: { bonus: ['c18d_kareeda', 'star_iron'], medal: C18D_MEDAL[C18D_KARI] }, resist: RES({}), c18: KARISU,
     actions: [{ w: 3, id: 'm19k_peck' }, { w: 2, id: 'm19k_rain', cond: 'notRecent:m19k_rain' }, { w: 1, id: 'm19k_twig', cond: 'notRecent:m19k_twig' }],
     desc: 'ほかの鳥の巣に入って、大きくなった影。よその巣の枝を、体にさしている。自分の巣の作り方は、だれにも習っていない。',
   },
   // ── ボス「息づまり」（うろの 手前）──
   [C18D_IKI]: {
-    name: '息づまり', lv: 180, hp: 66000, mp: 9999, str: 3500, def: 710, agi: 340, mag: 1900, exp: 318000, gold: 96000,
-    speed: 4.8, race: 'spirit', size: 'xl', boss: true, turns: 1, hit: 'smash', region: 9, spdK: SPDK, dmgK: { ...DMGK, solo: 0.95 },
+    name: '息づまり', lv: 180, hp: 68000, mp: 9999, str: 3500, def: 710, agi: 340, mag: 1900, exp: 318000, gold: 96000,
+    speed: 4.8, race: 'spirit', size: 'xl', boss: true, turns: 1, hit: 'smash', region: 9, spdK: SPDK, dmgK: { ...DMGK, solo: 0.84 },
     drops: { bonus: ['c18d_kobu', 'star_iron'], medal: C18D_MEDAL[C18D_IKI] }, resist: RES({}), c18: IKI,
     actions: [{ w: 3, id: 'm19i_knob' }, { w: 2, id: 'm19i_whirl', cond: 'notRecent:m19i_whirl' }],
-    desc: '長い間、行き先の無かった風が、木のこぶをまとった物。はき出し方を、忘れている。少しずつなら、思い出せる。',
+    desc: '長い間、行き先の無かった風が、木のこぶをまとった物。吐き出し方を、忘れている。少しずつなら、思い出せる。',
   },
   // ── 寄り道「大息づまり」（幹の 一番下。何度でも）──
   [C18D_OOIKI]: {
-    name: '大息づまり', lv: 180, hp: 80000, mp: 9999, str: 3440, def: 710, agi: 350, mag: 2300, exp: 340000, gold: 98000,
-    speed: 4.8, race: 'spirit', size: 'xl', boss: true, turns: 1, hit: 'smash', region: 9, spdK: SPDK, dmgK: { ...DMGK, solo: 0.95 },
+    name: '大息づまり', lv: 180, hp: 80000, mp: 9999, str: 3390, def: 710, agi: 350, mag: 2300, exp: 340000, gold: 98000,
+    speed: 4.8, race: 'spirit', size: 'xl', boss: true, turns: 1, hit: 'smash', region: 9, spdK: SPDK, dmgK: { ...DMGK, solo: 0.84 },
     drops: { bonus: ['c18d_kobu', 'star_iron'], medal: C18D_MEDAL[C18D_OOIKI] }, resist: RES({}), c18: OOIKI,
     actions: [{ w: 3, id: 'm19i_knob' }, { w: 2, id: 'm19o_roll', cond: 'notRecent:m19o_roll' }],
     desc: '根の底で眠っている、だれよりも古い風。いびき一つで、幹が鳴る。起こさなければ、何もしない。起こしたのは、こちら。',

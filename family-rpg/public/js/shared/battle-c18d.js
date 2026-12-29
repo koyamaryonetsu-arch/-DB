@@ -296,7 +296,7 @@ const ikiKit = (big) => ({
         if (t) { st.aim = t.id; st.sinceAim = 0; post(ev).push(`こぶが、${t.name}の方へ、向いた。`); ev.c18iAim = { id: t.id }; ev.warn = true; }
       }
     }
-    ev.atbAfter = Math.min(ev.atbAfter ?? 0, -cf.wait.beat);
+    ev.atbAfter = Math.min(ev.atbAfter ?? 0, -(ev.c18iAim ? cf.wait.aim : cf.wait.beat)); // こぶが 向いた あとは、全員に 番が 来るまで
     ev.upd?.push(g);
   },
   plan: (b, c, st, cf, decide) => {
