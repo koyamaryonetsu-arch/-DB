@@ -159,15 +159,15 @@ export function smoke19(scene, x, c, cx, py, w, h, base, H) {
   const t = scene.time ?? 0, f = FIRE19[c.iro19] || FIRE19.ten, n = onBoss(c), at = (scene.c19Kemu = scene.c19Kemu || {});
   const fx = cx + Math.min(104, w * 0.5 + 8), fy = Math.max(H.free(scene).top + 22, py + 26);
   // ボスに かかった けむり（一つ … 片方だけ・二つ … 両わき）
-  for (let i = 0; i < n; i++) P(x, 'm21kemu', cx + (i ? -1 : 1) * w * 0.27 + Math.sin(t / 900 + i) * 2, py + h * 0.52, Math.min(74, h * 0.6), { a: base * 0.72, sx: i ? -1 : 1 });
+  for (let i = 0; i < n; i++) P(x, 'm21kumo', cx + (i ? -1 : 1) * w * 0.42 + Math.sin(t / 900 + i) * 2, py + h * 0.56, Math.min(38, h * 0.32), { a: base * 0.85, sx: i ? -1 : 1 });
   let aim = null;
   H.row(scene, x, c, cx, py, h, base, H, {
-    over: (a, i, px, top) => {
+    over: (a, i, px, top, hh) => {
       if (!a.alive) return;
       const inn = inKemu(c, a.id), who = sentTo(c, a.id), nera = c.iro19 === 'aka' && same(c.nera19, a.id);
       if (at[a.id]?.on !== inn) at[a.id] = { on: inn, t0: at[a.id] ? t : -1e4 };
       const u = Math.min(1, (t - at[a.id].t0) / 420);
-      if (inn) P(x, 'm21kemu', px + Math.sin(t / 800 + i) * 1.2, top + 15, 46 * (0.6 + 0.4 * u), { a: base * 0.82 * u });
+      if (inn) P(x, 'm21moya', px + Math.sin(t / 800 + i) * 1.4, top + hh - 3, 44 * (0.6 + 0.4 * u), { a: base * 0.8 * u }); // 足もとだけ（ボスの 火を かくさない）
       if (nera) aim = { px, top, inn };
       if (who != null && !inn) P(x, 'm21uchiwa', px + 15, top + 4, 18, { a: base, r: 0.3 });
     },

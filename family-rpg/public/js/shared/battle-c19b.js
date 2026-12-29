@@ -153,7 +153,7 @@ function nariNeeds(b, c, st, cf, decide) {
 export const NARI_KIT = {
   cmds: [DAMARU],
   init: () => ({ oto: {}, mimi: 0, hibi: 0, acts: 0, fast: 0, dama: {}, damas: 0, hibis: 0, backs: [0, 0, 0] }),
-  hello: () => ['四十年の音が、いっぺんに、鳴り出した！', '（同じ事を続けると、強くなる。重なった分だけ、返って来る）'],
+  hello: () => ['四十年の音が、いっぺんに、鳴り出した！', '（同じ事を続けると、強くなる。重なった分だけ、返る）'],
   tell: (b, st) => (st.hibi ? 'hibi19b' : st.mimi ? 'mimi19b' : null),
   next: (b, st, cf, no) => {
     st.hibi = 0;
@@ -330,7 +330,7 @@ export const KUSU_KIT = {
       return { type: 'ability', id: a.id, ...(one && l.length ? { target: bb.rng.pick(l).id } : {}) };
     });
   },
-  hello: () => ['灰の中から、赤い物が、体を起こした！', 'けむりが、二つ、みんなの上に、かかった！', '（けむりは、二つだけ。消えない。包まれた人は、当たらないが、弱い）'],
+  hello: () => ['灰の中から、赤い物が、体を起こした！', 'けむりが、二つ、みんなの上に、かかった！', '（けむりは、二つだけ。中の人は、当たらないが、弱い）'],
   tell: (b, st) => (st.seki ? 'seki19b' : st.iro === 'aka' ? 'aka19b' : null),
   next: (b, st, cf, no) => {
     if (st.seki) return NERAU;
