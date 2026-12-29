@@ -7,7 +7,7 @@ import { askLetGo } from './ask-free.js';
 import { addScenes, pick } from './qv-scenes.js';
 import { FD_GAMES } from '../data/story-fd.js';
 import { fdRunOf, fdInside, seatOf, endFd, healAll, leaveFd, KEPT } from './family-dungeon.js';
-import { FORM, recOf, bodyOf, keepNow, keepTick, forget, outOf, rowsOf, liveRun } from './mystery-save.js';
+import { FORM, recOf, bodyOf, enc, keepNow, keepTick, wonNow, toHall, wonBy, paidUp, outOf, rowsOf, liveRun } from './mystery-save.js';
 import { startFixedBattle, readingResult, resultDone } from './battles.js';
 import { myMap, placeOf, STRONG } from '../data/mystery.js';
 import { MY_PLACES, MY_OFF, roomAt } from '../maps/mystery-maps.js';
@@ -100,10 +100,11 @@ const GAME = {
   stop(world, run) { if (run.st) for (const s of fdInside(world, run)) world.send(s, { t: 'my', k: 'end' }); },
   // 途中からの 続き（mystery-save.js）
   keep: (world, run, inn) => keepTick(world, run, inn, how(world, run)),
-  left: (world, run) => (keepNow(world, run, how(world, run)) && !world.myStore?.bad ? KEPT : ''),
+  left: (world, run) => (!(GAME.owed(world, run) && !run.prac) && keepNow(world, run, how(world, run)) && !world.myStore?.bad ? KEPT : ''),
   can: (world, id) => !!openRec(world, id),
   open: (world, id) => { const r = [...(world.fdRuns?.values() || [])].find((x) => x.rid === id); if (r) keepNow(world, r, how(world, r)); return openRec(world, id); }, // だれも いない まま のこって いる 冒険は、そこまでを 書いてから
   live: liveRun,
+  wonBy, paid: paidUp, // 勝った 後: ★と 宝箱の 中身を わたしたら、続きから 名前を 外す
   fresh(world, { who, ids }) { for (const id of ids) outOf(world, id, who); },
   maps: (run) => [0, 1].map((slot) => myMap(placeOf(run.game, run.star), slot)), // family-dungeon.js の roomsOf
 };
@@ -114,16 +115,17 @@ function body(st) {
   const boss = ['ready', 'fight', 'again'].includes(st.ph), hp = st.ph !== 'fight' && st.foe ? ratio(st.foe) : st.left;
   return {
     key: st.key, no: st.no, G: st.G, ph: boss ? 'ready' : st.ph, who: new Map([...st.who].map(([id, p]) => [id, { notes: p.notes, hints: p.hints, seen: p.seen, stall: p.stall, lv: p.lv }])),
-    ...(boss ? { strong: !!st.strong, hp, clear: st.clear } : {}), ...(st.ph === 'scene' ? { lines: st.lines, then: st.then } : {}),
+    ...(boss ? { strong: !!st.strong, hp, clear: st.clear } : st.ph === 'won' ? { clear: st.clear } : {}), ...(st.ph === 'scene' ? { lines: st.lines, then: st.then } : {}),
   };
 }
-const how = (world, run) => ({ body, where: (id) => (['ready', 'fight', 'again'].includes(run.st.ph) ? '最後の戦いの手前' : modeOf(run).where(myKit(world, run), id)) });
+const how = (world, run) => ({ body, where: (id) => (run.wonSt ? ((modeOf(run).last || modeOf(run).outro) && !run.wonSt.told ? '最後の話の手前' : '宝箱の部屋の手前') : ['ready', 'fight', 'again'].includes(run.st.ph) ? '最後の戦いの手前' : modeOf(run).where(myKit(world, run), id)) });
 export function keepAllMy(world) { for (const r of world.fdRuns?.values() || []) if (MY_MODES[r.game]) keepNow(world, r, how(world, r)); } // サーバーが 終わる 時
 // 中みから st へ。d … 書いた 時からの ずれ（時こくで 持って いる 物を 直す）
 function revive(world, run, b, d) {
   run.st = {
     key: b.key, ph: b.ph, t: 0, no: b.no, G: b.G, seats: '', k: null, who: new Map([...b.who].map(([id, p]) => [id, { ...p, calm: 0, idle: false, card: null, book: false, gone: 0 }])),
     ...(b.ph === 'ready' ? { strong: b.strong, clear: b.clear, ...(b.hp === undefined ? {} : { left: b.hp }) } : {}), ...(b.ph === 'scene' ? { lines: b.lines, then: b.then, quiet: 0, told: false, read: false, done: new Set(), late: 0 } : {}),
+    ...(b.ph === 'won' ? { clear: b.clear, ...(b.told ? { outro: 1 } : {}) } : {}), // もう 勝った: 終わりの 話の 始めから（見た 後なら、宝箱の 部屋へ）
   };
   modeOf(run).back?.(b.G, d); return myKit(world, run);
 }
@@ -133,7 +135,7 @@ function openRec(world, id) {
   try {
     if (!r || r.v !== FORM) return null;
     const b = bodyOf(r), P = MY_PLACES[b.key], run = { id: 'try', game: r.game, star: r.star, prac: !!r.prac, slot: 0, ids: new Set(), t0: world.now(), st: null }, F = modeOf(run);
-    if (!P || b.key !== placeOf(r.game, r.star) || !['play', 'scene', 'ready'].includes(b.ph) || !(b.who instanceof Map) || !F.check(b.G, P)) return null;
+    if (!P || b.key !== placeOf(r.game, r.star) || !['play', 'scene', 'ready', 'won'].includes(b.ph) || !(b.who instanceof Map) || !F.check(b.G, P)) return null;
     const M = revive(world, run, bodyOf(r), 0), ids = [...r.who.map(([x]) => x), 'だれか'];
     if (b.ph === 'scene' && (!thenOf(M, b.then) || !Array.isArray(b.lines))) return null;
     for (const x of ids) {
@@ -141,12 +143,12 @@ function openRec(world, id) {
       if (!F.flat) for (const o of [...P.spots, ...F.spots(M, x)]) if (!o.id.startsWith('lever:')) F.look(M, x, o);
     }
     F.block?.(M); F.seats?.(M, ids);
-    return { body: b, ms: Number(r.ms) || 0, at: r.at, id };
+    return { body: b, ms: Number(r.ms) || 0, at: r.at, id, from: r.from, paid: r.paid };
   } catch (e) { world.log?.('mystery open', e.message); return null; }
 }
 function goOn(world, run, list, back) {
   const now = world.now(), M = revive(world, run, back.body, now - back.at);
-  Object.assign(run, { rid: back.id, t0: now - back.ms });
+  Object.assign(run, { rid: back.id, t0: now - back.ms, ...(back.body.ph === 'won' ? { wonSt: enc(bodyOf(recOf(world, back.id))), from: back.from, paid: new Set(back.paid || []) } : {}) });
   for (const s of list) (world.myPast ||= new Map()).set(run.game + s.charId, run.st.G.memo || []);
   for (const s of list) enter(world, run, s);
   seats(M, true);
@@ -196,7 +198,7 @@ function fight(M, list) {
   const { world, run, st } = M, no = (st.fightNo = (st.fightNo || 0) + 1);
   st.ph = 'fight'; st.t = 0; st.gap = 0;
   startFixedBattle(world, list[0], list, `my_${st.key[0]}${run.star}`, { prac: !!run.prac, setup: (b) => { if (st.strong) strong(b); wound(st, b); } })
-    .then((res) => { if (st.ph !== 'fight' || st.fightNo !== no) return; st.t = 0; st.ph = res === 'win' ? 'won' : 'again'; if (res === 'win') forget(world, run); });
+    .then((res) => { if (st.ph !== 'fight' || st.fightNo !== no) return; st.t = 0; st.ph = res === 'win' ? 'won' : 'again'; if (res === 'win') wonNow(world, run, how(world, run)); });
 }
 const busy = (M) => M.sess().some((s) => !s.away && (s.battleId || s.busy || (s.reading && s.invuln > 0)));
 // だれか 1人が 放って おいても、みんなを 止めない
@@ -234,11 +236,12 @@ const PH = {
     healAll(M.world, M.sess()); M.say('みんな元気になった！　相手は弱っているぞ。もう一度！', 3200); M.st.ph = 'ready'; M.st.t = -1500;
   },
   won(M) {
-    forget(M.world, M.run); // 勝った 人の 続きは のこさない
-    const st = M.st; if (busy(M) && st.t < PASS + 5000) return; // 結果の 窓は 30びょうで 閉じる（closeResults）。閉じてから 宝箱の 部屋へ
+    const { world, run } = M, st = M.st; if (busy(M) && st.t < PASS + 5000) return; // 結果の 窓は 30びょうで 閉じる（closeResults）。閉じてから 宝箱の 部屋へ
     if (modeOf(M).last && !st.outro) { st.outro = 1; st.ph = 'play'; modeOf(M).last(M, () => { st.ph = 'won'; st.t = 0; }); return; }
     if (modeOf(M).outro && !st.outro) { st.outro = 1; M.scene(modeOf(M).outro(M), 'won'); return; } // 勝った あとの 短い 話
-    endFd(M.world, M.run);
+    toHall(world, run, how(world, run));
+    if (run.prac) for (const s of M.sess()) paidUp(world, run, s);
+    endFd(world, run); world.saveNow({ urgent: true }); // ★は すぐ 書く。続きの 名前は、宝箱の 中身を もらってから 外す（paidUp）
   },
 };
 

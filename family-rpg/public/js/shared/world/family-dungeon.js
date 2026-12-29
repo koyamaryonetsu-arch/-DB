@@ -4,7 +4,7 @@
 //     join(world, run, s) … とちゅうから 入る 1人 ／ stop(world, run) … 片づけ（なくて よい）
 //   勝ったら endFd(world, run, { ms })。負けは 中で「手前から もう一度」（ここは 呼ばない）
 //   練習（1人でも。world/fd-practice.js）: run.prac。終わりは endFd・takeAndLeave が pracOver へ（★・タイム・宝箱・ごほうびは なし。広間で「もう一度／広間へ」）
-//     謎解きの扉だけ（world/mystery-save.js）: keep 毎こま・left 出る 前（返す 物は 知らせの 文）・saved 続きの 一覧・can 開けるか・live 今 中に いるか・open 中み・fresh 最初から
+//     謎解きの扉だけ（world/mystery-save.js）: keep 毎こま・left 出る 前（返す 物は 知らせの 文）・saved 続きの 一覧・can 開けるか・live 今 中に いるか・open 中み・fresh 最初から・wonBy 勝った 人か・paid わたした 後
 //   run（保存 しない。謎解きの扉の 中みは べつの ファイルに 記録）: { id, game, star, slot, ids … 入った 人の charId, t0, st … その ダンジョンが 自由に, hall … 終わりの 部屋の ようす }
 //   ・仲間・魔物・ゲスト・馬車は 入口で 待つ（partyKeys・guests は 触らない。地図の famOnly を 見て、戦い〈battles.js〉と すがた〈world.js〉で 出さない だけ）
 //   ・切れて 長く たった 人・サーバーを 入れ直した 時は、町の 入口から（fdOnPlay）。家族が まだ 中に いれば、案内人から とちゅうで 入れる
@@ -203,9 +203,11 @@ function takeWon(world, run, s, { ms, best = true, star = run.star, part = run.p
 }
 // 1人分を わたして、本人に 知らせる（大きな 窓を 知らない 画面には 文で）。run.loot … この 回に もう 出た 物（家族どうしは なるべく ちがう 物に）
 export function prizeNow(world, run, s, star = run.star, part = run.part ?? 1, tail = false) {
-  run.rwStar = star;
+  run.rwStar = star; const d = fdOf(run.game), G = FD_GAMES[run.game];
+  if (clearedOf(s.char, d) < star && G?.wonBy?.(world, run, s)) for (const t of clearOne(d, star, s, run)) world.send(s, { t: 'toast', text: t, ms: 5000 });
   const r = fdPrize(world, s, star, part, run.game, (run.loot ||= new Set()));
   if (!noteReward(world, run, s, r, FD_HOOKS.look) && r.text) world.send(s, { t: 'toast', text: `${tail ? '' : run.hall?.vs || run.rwVs ? '対戦おつかれさま！' : 'クリア！'}${r.text}${r.look ? `\n見た目の装備「${r.look}」ももらった！` : ''}${tail && r.big ? '\n（今日の大きいごほうび！）' : ''}`, ms: 6000 });
+  G?.paid?.(world, run, s);
 }
 // 部屋から 出る どの 道でも（下の 扉・糸・リレミト・やめる・さそい・鐘・パーティーが 変わって 帰る。leaveFd と world.js の placeSession）: もう 勝って いて、まだ もらって いない 宝箱の 中身を わたす
 //   勝ったか は ダンジョンごとの owed（{ ms, best, star, part } か null）。終わりの 部屋で まだ 開けて いない 人も 同じ。1回の 冒険で 1つ（run.paid・hall.got）
@@ -313,7 +315,7 @@ FD_HOOKS.door = async (run, i) => {
     const k = await ask(run, `「${d.name}」\n${why}`, ['挑戦の続きから（1人でも）', '練習する（1人でも）', 'やめる']);
     if (k === 1 && own) return practice(run, d, near);
     if (k) return;
-    const l = kept.slice(0, 5), j = await pick(run, `${d.name}　続きから`, l.map((r) => ({ name: starMark(r.star), line: r.line, ...picOf(d, r.star) })));
+    const l = kept.slice(0, 5), j = await pick(run, `${d.name}　続きから`, l.map((r) => ({ name: starMark(r.star), line: r.line, cut: r.cut, ...picOf(d, r.star) })));
     if (l[j]) await goOn(run, d, l[j], false, near);
     return;
   }
@@ -326,7 +328,7 @@ FD_HOOKS.door = async (run, i) => {
     if (go) (w.fdGo ||= []).push({ list: near(), id: d.id, star: top, wait: 0 });
     return;
   }
-  const k = await pick(run, d.name, starRows(d, s, top));
+  const k = await pick(run, d.name, starRows(d, s, top, false, w));
   if (k >= 0 && k < top) await setOut(run, d, k + 1, false, near);
 };
 // ★を 選んだ 後。その 人の 続きが あれば「続きから／最初から」（謎解きの扉だけ）
@@ -334,7 +336,7 @@ export const KEPT = '謎解きは、ここまで記録した。\n次は、扉か
 const goNew = (run, d, star, prac, list, fresh = null) => { (run.world.fdGo ||= []).push({ list: list(), id: d.id, star, ...(prac ? { prac: true } : {}), wait: 0, ...(fresh ? { fresh } : {}) }); };
 async function setOut(run, d, star, prac, list) {
   const s = run.init, l = FD_GAMES[d.id].saved?.(run.world, s, star, prac) || []; if (!l.length) { goNew(run, d, star, prac, list); return; }
-  const top = l.slice(0, 3), k = await pick(run, `${d.name}${prac ? '（練習）' : ''}　${starMark(star)}`, [...top.map((r) => ({ name: '続きから', line: r.line, ...picOf(d, star) })), { name: '最初から', line: '前の続きは消える', ...picOf(d, star) }]);
+  const top = l.slice(0, 3), k = await pick(run, `${d.name}${prac ? '（練習）' : ''}　${starMark(star)}`, [...top.map((r) => ({ name: '続きから', line: r.line, cut: r.cut, ...picOf(d, star) })), { name: '最初から', line: '前の続きは消える', ...picOf(d, star) }]);
   if (top[k]) { await goOn(run, d, top[k], prac, list); return; }
   if (k === top.length && (await ask(run, '最初から遊ぶ？\n（前の続きは消える）', ['最初から遊ぶ', 'やめる'])) === 0) goNew(run, d, star, prac, list, { who: s.charId, ids: l.map((r) => r.id) }); // 消すのは、本当に 始まって から
 }
@@ -357,11 +359,11 @@ async function practice(run, d, near) {
   const k = many ? await ask(run, `「${d.name}」の練習\nだれとする？`, ['1人で', `${n}人で`, 'やめる']) : 0;
   if (k > 1) return;
   const who = () => (k ? near() : [s]), top = openStar(who().map((m) => m.char), d);
-  const at = d.pick === 'in' ? top - 1 : await pick(run, `${d.name}（練習）`, starRows(d, s, top));
+  const at = d.pick === 'in' ? top - 1 : await pick(run, `${d.name}（練習）`, starRows(d, s, top, true, w));
   if (at >= 0 && at < top) await setOut(run, d, at + 1, true, who);
 }
 const picOf = (d, star) => ({ art: d.art, ...(MY_KEYS[d.id] ? { mys: [d.id === 'case' ? 'case' : 'esc', star] } : {}) }); // 札の 絵（謎解きの扉は 場所の 絵。client/ui/fd-pop.js）
-const starRows = (d, s, top) => d.lv.map((lv, j) => (j < top ? { name: starMark(j + 1), ...picOf(d, j + 1), line: d.lines?.[j] || `めやす　レベル${lv}`, done: clearedOf(s.char, d) > j ? 1 : 0, ...(bestOf(s.char, d, j + 1) ? { best: timeText(bestOf(s.char, d, j + 1)) } : {}) } : { name: '？？？', line: needText(d, j + 1), off: 1 }));
+const starRows = (d, s, top, prac, w, old = new Set((FD_GAMES[d.id].saved?.(w, s, 0, prac) || []).map((r) => r.star))) => d.lv.map((lv, j) => (j < top ? { name: starMark(j + 1), ...picOf(d, j + 1), line: d.lines?.[j] || `めやす　レベル${lv}`, done: clearedOf(s.char, d) > j ? 1 : 0, ...(old.has(j + 1) ? { mid: 1 } : {}), ...(bestOf(s.char, d, j + 1) ? { best: timeText(bestOf(s.char, d, j + 1)) } : {}) } : { name: '？？？', line: needText(d, j + 1), off: 1 }));
 // 家族を 呼ぶ 鐘: ほかの 所に いる 家族へ「わいわいの門で 呼んで いるよ」。「行く」で パーティーに 入って、広間へ
 FD_HOOKS.bell = async (run) => {
   const w = run.world, s = run.init, L = w.sessions.get(partyOf(w, s)?.leader), p = partyOf(w, s), now = w.now();

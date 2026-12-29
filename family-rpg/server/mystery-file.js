@@ -8,15 +8,16 @@ import { patient, writeSafe } from './datadir.js';
 export const MYSTERY_FILE = 'mystery-save.json';
 export function fileMyStore(dir) {
   const file = path.join(dir, MYSTERY_FILE);
-  let next = null, busy = null, told = false; // next … まだ ディスクに ない 分
+  let next = null, busy = null, told = false, cut = 0; // next … まだ ディスクに ない 分・cut … flush の 回数
   const failed = (e) => { store.bad = true; if (!told) console.error('謎解きの続きの記録を書けませんでした（ゲームとセーブはそのまま続きます）:', e.message); told = true; };
   const run = async () => {
     while (next !== null) {
-      const text = next;
+      const text = next, no = cut;
       try {
         const h = await fs.promises.open(`${file}.tmp`, 'w');
         try { await h.writeFile(text); await h.sync(); } finally { await h.close(); }
-        fs.renameSync(`${file}.tmp`, file); // 入れかえは ここで（flush の 後から 古い 物に もどらない ように）
+        if (no !== cut) continue; // 書いて いる 間に flush が 新しい 物を 書いた: 古い 物に もどさない
+        fs.renameSync(`${file}.tmp`, file);
         store.bad = told = false; if (next === text) next = null;
       } catch (e) {
         failed(e); setTimeout(() => store.save(next), 5000).unref(); // 少し おいて もう一度
@@ -38,8 +39,8 @@ export function fileMyStore(dir) {
     bad: false,
     load: () => first,
     save(text) { if (text === null) return; next = text; if (!busy) busy = run().finally(() => { busy = null; }); },
-    // 終わる 時: まだの 分を 書いて しまう
-    flush() { if (next === null) return; try { writeSafe(`${file}.end`, next); fs.renameSync(`${file}.end`, file); next = null; } catch (e) { failed(e); } },
+    // まだの 分を すぐ 書いて しまう（終わる 時・ごほうびを わたした 時）
+    flush() { if (next === null) return; try { writeSafe(`${file}.end`, next); fs.renameSync(`${file}.end`, file); next = null; cut++; store.bad = told = false; } catch (e) { failed(e); } },
   };
   return store;
 }
