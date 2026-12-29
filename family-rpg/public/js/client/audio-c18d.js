@@ -9,6 +9,7 @@
 // ・c18d_top … うろ（レ 60）。75秒に 音が 6つだけ
 // ・c18d_end … 一羽（レ 60。ピアノ）。21秒めの さいごの 音が、元の 音の すぐ下（ド#）で 止まる
 import { C9A_TOOLS } from './audio-c9a.js';
+import { C18D_TRACKS, PART6_C18D_OPEN } from '../shared/maps/c18d-flags.js';
 
 const { FLAT, bassLine, arp, guide, pad, drums, rest, bars, oldView } = C9A_TOOLS;
 const F = { sp: FLAT };
@@ -20,9 +21,9 @@ const deg = (base, list, sign = 1) => list.map((b) => b.split(' ').map((x) => { 
   return n === 'r' ? x : `${FLAT[m % 12]}${Math.floor(m / 12) - 1}:${len}`;
 }).join(' ')).join(' ');
 
-// 名前の 約束と 旗。★ maps/c18d-flags.js が できたら、どちらも そこから 読む（いまは まだ 無いので ここで 閉じて おく）
-export const C18D_TRACKS = { doors: 'c18d_doors', nest: 'c18d_nest', trunk: 'c18d_trunk', boss: 'c18d_boss', top: 'c18d_top', end: 'c18d_end' };
-export const C18D_MUSIC_OPEN = false;
+// 名前の 約束と 旗は maps/c18d-flags.js
+export { C18D_TRACKS };
+export const C18D_MUSIC_OPEN = PART6_C18D_OPEN;
 export function hideC18dMusic(table, open = C18D_MUSIC_OPEN) {
   if (!open) for (const k of Object.values(C18D_TRACKS)) Object.defineProperty(table, k, { enumerable: false });
   return table;
@@ -33,7 +34,9 @@ export const DOORS6_PHASES = { walk: 0, clock: 1, cloth: 2, lamp: 3, forty: 4 };
 export const DOORS6_STRINGS = 5;
 // 場面3: k 軒目（1〜16）に 着いた 時の 強さ。3軒ごとに 弦が 1人 やめて、16軒目には だれも いない
 export const doorsLevel = (k) => Math.max(0, Math.min(DOORS6_STRINGS, Math.ceil((16 - Math.floor(Number(k) || 0)) / 3))) / DOORS6_STRINGS;
-// 場面3-2 の 一つの 絵（sec 秒。早送りは 15）の 中で、2〜16軒目の 戸を たたく 時こく（秒）と 強さ。1軒目は この 前に、近くで（at: null）
+// 場面3-2 の 一つの 絵（sec 秒。早送りは 15）の 中で、2〜16軒目の 戸を たたく 時こく（秒）と 強さ。
+//   1軒目（at: null）は 戸が もう 開いて いるので たたかない。二人の 礼の あと、戸が 静かに 閉まる 音を 近くで 1回 ＝ 音は 合わせて 十六
+export const HOUSE6_SFX = { first: 'c18d_shimaru', far: 'c18d_ton_far' };
 export const houses16 = (sec = 40) => Array.from({ length: 16 }, (_, i) => ({ house: i + 1, at: i === 0 ? null : Math.round((sec / 40) * (i < 3 ? 2 + (i - 1) * 8 : 17.5 + (i - 3) * 1.65) * 100) / 100, level: doorsLevel(i + 1) }));
 const DO = { A: ['Cm', 'Cm', 'Ab', 'Bb', 'Cm', 'Gm', 'Ab', 'Fm'], B: ['Cm', 'Bb', 'Ab', 'Eb', 'Fm', 'Cm', 'Ab', 'Gm'], door: ['Cm', 'Bb'], forty: ['Cm', 'Bb', 'Ab', 'Eb', 'Fm', 'Cm', 'Ab', 'Bb', 'Cm', 'Gm', 'Fm', 'Gm'] };
 const WALK_A = each(8, { 1: 'r:8 Eb4:4 D4:4', 2: 'C4:12 Eb4:4', 3: 'D4:16', 5: 'r:8 Bb3:4 D4:4', 6: 'Eb4:12 C4:4', 7: 'Ab3:16' });

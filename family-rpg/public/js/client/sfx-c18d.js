@@ -5,6 +5,10 @@
 //   フウラの 声は 第1幕の c18a_fuura を そのまま。c18d_kaesu … 上からの 返事（おなじ 高さ。細く、おわりが かすれて 切れる）
 //   c18d_iki … 木の 息が 上がって、止まる・c18d_iki_modoru … 力なく もどる
 //   c18d_putsu … 一針 ほどく・c18d_fue … 細い 風（笛の ような 音）・c18d_fue_futo … おなじ 風が 太く なる・c18d_kane … 町の 鐘 一つ・c18d_ho … 帆が 張って きしむ
+//   c18d_shimaru … 戸が 静かに 閉まる（十六軒の 1軒目。ここだけ たたかない）・c18d_tokei … 七つの 時計（おなじ 拍。3秒。つづける 時は 3秒ごとに）
+//   c18d_hikidashi … 引き出しを 三つ・c18d_tsutsumu … 工具を 布で 包む・c18d_tsutsumi … 握り飯の 包みを 開く
+//   c18d_tori … 白い 鳥の 息（一つ。6秒。とても 低い）・c18d_tama … 玉結び・c18d_ha … 糸を 歯で 切る（一針の c18d_putsu より 高く、小さく、かわいて いる）
+//   c18d_nabiku … 洗濯物が いっせいに なびく
 import { voice } from './sfx-c18a.js';
 
 const vary = (d) => 1 + (Math.random() * 2 - 1) * d; // 毎回 少しだけ ちがう
@@ -104,6 +108,63 @@ export const SFX_C18D = {
   c18d_kane: (a, T) => {
     for (const [r, v, d] of [[0.5, 0.4, 3.4], [1, 1, 3], [1.19, 0.4, 2], [1.5, 0.22, 1.6], [2, 0.34, 1.3], [2.74, 0.2, 0.7], [3.76, 0.1, 0.4]]) T(392 * r, d, { vol: 0.12 * v, type: 'sine', attack: 0.003 });
     a.noise(0.03, { vol: 0.06, type: 'bandpass', from: 2600, to: 1600, q: 1.2 });
+  },
+  // きい（とても 小さく）→ とん（板が わくに おさまる）→ かち
+  c18d_shimaru: (a, T) => {
+    const k = vary(0.08);
+    groan(a, { f: [[0, 74 * k], [0.3, 62 * k], [0.55, 54 * k]], env: [[0, 0], [0.1, 0.16], [0.3, 0.09], [0.45, 0.12], [0.55, 0]], body: 500 * k });
+    T(150, 0.16, { vol: 0.2, delay: 0.62, type: 'sine', slide: 95, attack: 0.004 });
+    a.noise(0.05, { vol: 0.12, delay: 0.62, type: 'lowpass', from: 800, to: 250 });
+    a.noise(0.016, { vol: 0.07, delay: 0.8, type: 'bandpass', from: 1900, to: 1300, q: 2 });
+  },
+  // 七つとも おなじ 拍・おなじ 音。ずれは 耳で 分からない くらい（6ミリ秒まで）
+  c18d_tokei: (a, T) => {
+    for (let b = 0; b < 6; b++) for (let i = 0; i < 7; i++) T((b % 2 ? 1850 : 2300) * (1 + (i - 3) * 0.012), 0.022, { vol: 0.045, delay: b * 0.5 + i * 0.001, type: 'triangle', attack: 0.001 });
+    for (let b = 0; b < 6; b++) a.noise(0.012, { vol: 0.11, delay: b * 0.5, type: 'bandpass', from: b % 2 ? 2600 : 3400, to: 2000, q: 2.5 });
+  },
+  // すう、こと（三つ。少しずつ 早く）
+  c18d_hikidashi: (a, T) => {
+    for (const [d, k] of [[0, 1], [0.95, 1.14], [1.8, 0.9]]) {
+      voice(a, { env: [[0, 0], [0.05, 0.16], [0.32, 0.12], [0.4, 0]], cut: [[0, 420 * k], [0.4, 760 * k]], filter: 'bandpass', q: 1.6, trem: [31, 0.05], delay: d });
+      T(210 * k, 0.09, { vol: 0.15, delay: d + 0.39, type: 'sine', slide: 130 * k, attack: 0.002 });
+      a.noise(0.03, { vol: 0.12, delay: d + 0.39, type: 'lowpass', from: 1500, to: 400 });
+    }
+  },
+  // 鉄が 布の 中で ふれる（こもった 小さな 音）＋ 布を 二回 たたむ
+  c18d_tsutsumu: (a, T) => {
+    for (const [d, f] of [[0.05, 890], [0.22, 1240], [0.5, 760], [0.86, 1050]]) { T(f, 0.07, { vol: 0.05, delay: d, type: 'triangle', attack: 0.002 }); T(f * 2.7, 0.03, { vol: 0.018, delay: d, type: 'sine', attack: 0.001 }); }
+    for (const [d, v] of [[0.3, 0.13], [0.95, 0.15]]) voice(a, { env: [[0, 0], [0.09, v], [0.3, v * 0.5], [0.5, 0]], cut: [[0, 800], [0.2, 1500], [0.5, 700]], filter: 'bandpass', q: 0.8, delay: d });
+    T(105, 0.12, { vol: 0.1, delay: 1.4, type: 'sine', slide: 75, attack: 0.006 });
+  },
+  // やわらかい 布の はしを、二つ、三つと 開く
+  c18d_tsutsumi: (a) => {
+    for (const [d, v, f] of [[0, 0.1, 1000], [0.34, 0.12, 1250], [0.7, 0.08, 900]]) voice(a, { env: [[0, 0], [0.06, v], [0.18, v * 0.55], [0.32, 0]], cut: [[0, f * vary(0.1)], [0.32, f * 1.6]], filter: 'bandpass', q: 0.8, delay: d });
+  },
+  // 大きな 体の、ゆっくりした 一息: 吸う（2.3秒）→ 間 → 吐く（3秒）
+  c18d_tori: (a) => {
+    voice(a, { env: [[0, 0], [1.4, 0.32], [2.1, 0.2], [2.4, 0]], cut: [[0, 90], [2.4, 210]], filter: 'bandpass', q: 1.1 });
+    voice(a, { env: [[0, 0], [0.7, 0.5], [1.6, 0.3], [3.1, 0]], cut: [[0, 230], [3.1, 80]], filter: 'bandpass', q: 1, delay: 2.8 });
+    voice(a, { env: [[0, 0], [0.8, 0.045], [1.8, 0.025], [3, 0]], cut: [[0, 520], [3, 300]], filter: 'bandpass', q: 1.2, delay: 2.8 }); // 小さな スピーカーでも 分かる うすい 息
+    voice(a, { type: 'triangle', f: [[0, 48], [3, 39]], env: [[0, 0], [0.8, 0.1], [3, 0]], delay: 2.8 });
+  },
+  // きゅ（糸が しまる）
+  c18d_tama: (a) => {
+    voice(a, { env: [[0, 0], [0.1, 0.05], [0.24, 0]], cut: [[0, 1500], [0.24, 2300]], filter: 'bandpass', q: 1.4 });
+    voice(a, { type: 'triangle', f: [[0, 620], [0.12, 880]], env: [[0, 0], [0.03, 0.03], [0.1, 0.04], [0.12, 0]], trem: [52, 0.02], delay: 0.26 });
+    voice(a, { env: [[0, 0], [0.04, 0.09], [0.13, 0]], cut: [[0, 1700], [0.13, 2700]], filter: 'bandpass', q: 2.4, delay: 0.25 });
+  },
+  c18d_ha: (a, T) => {
+    a.noise(0.009, { vol: 0.3, type: 'bandpass', from: 4600, to: 3200, q: 1.2 });
+    T(980, 0.022, { vol: 0.11, delay: 0.002, type: 'triangle', slide: 640, attack: 0.001 });
+    T(1500, 0.05, { vol: 0.012, delay: 0.012, type: 'sine', slide: 1350, attack: 0.002 }); // 張った 糸の のこり
+  },
+  // ふわ（いっせいに 持ち上がる）→ はた、はた → 張ったまま 流れる
+  c18d_nabiku: (a) => {
+    voice(a, { env: [[0, 0], [0.45, 0.24], [1.6, 0.16], [2.9, 0]], cut: [[0, 260], [0.5, 640], [2.9, 380]], filter: 'bandpass', q: 0.8 });
+    for (let i = 0; i < 8; i++) { // 布ごとに 少しずつ ちがう
+      const d = 0.32 + i * 0.24 + Math.random() * 0.07, v = 0.15 * (1 - i * 0.09) * vary(0.2), f = 620 * vary(0.25);
+      voice(a, { env: [[0, 0], [0.018, v], [0.07, v * 0.4], [0.17, 0]], cut: [[0, f * 1.8], [0.17, f]], filter: 'bandpass', q: 0.9, delay: d });
+    }
   },
   c18d_ho: (a) => {
     groan(a, { f: [[0, 26], [0.8, 44], [1.6, 38], [2.4, 55]], env: [[0, 0], [0.3, 0.5], [0.9, 0.25], [1.6, 0.5], [2.1, 0.3], [2.5, 0]], body: 340 });

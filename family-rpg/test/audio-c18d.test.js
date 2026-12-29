@@ -1,6 +1,9 @@
 // 第6部 第1章 第4幕の 曲（audio-c18d.js）※ ネタバレ注意
 //   幕が 開くまで 一覧に 出ない・長さ・ぶつかり・名前・しるしは 1か所ずつ・元の 音へ 帰らない・戸の 音は 16・弦が 1人ずつ やめる・表と 裏・胸の 風・ほとんど 無音・さいごの 1音
 import { test } from 'node:test';
+import { readFileSync } from 'node:fs';
+import { MusicEngine } from '../public/js/client/music-engine.js';
+import { recordVoices } from './audio-voices-record.mjs';
 import assert from 'node:assert/strict';
 import { _TRACKS, TRACK_IDS } from '../public/js/client/audio.js';
 import * as M from '../public/js/client/audio-c18d.js';
@@ -86,6 +89,7 @@ test('第6部 第1章 第4幕: 戸が 開くと 2小節だけ ちがう 楽器�
   assert.ok((c.bar * 60) / c.bpm / 4 < 1.7, '戸が 開いたら すぐ');
   const on = (k) => c.parts.filter((p, i) => i < M.DOORS6_STRINGS && (p.minI ?? 0) <= M.doorsLevel(k) + 1e-9).length, seq = Array.from({ length: 16 }, (_, i) => on(i + 1));
   assert.deepEqual(seq, [5, 5, 5, 4, 4, 4, 3, 3, 3, 2, 2, 2, 1, 1, 1, 0]);
+  assert.ok(Object.values(M.HOUSE6_SFX).every((id) => SFX_C18D[id]) && M.HOUSE6_SFX.first === 'c18d_shimaru', '1軒目は たたかない');
   for (const sec of [40, 15]) {
     const h = M.houses16(sec);
     assert.equal(h.length, 16); assert.deepEqual(h.map((x) => x.house), Array.from({ length: 16 }, (_, i) => i + 1));
@@ -115,20 +119,22 @@ test('第6部 第1章 第4幕: 幹の 表と 裏は 上下 さかさ・木の �
 });
 
 test('第6部 第1章 第4幕: ボスは 胸の 風の 数だけ 重なり、吐くと その 人の 音が はがれる・中ボスは c18_mid', () => {
-  const c = C.c18d_boss, E = { side: 'enemy', c18Kind: 'ikizumari' }, al = (...n) => n.map((mune18) => ({ side: 'ally', mune18 }));
+  const c = C.c18d_boss, E = { side: 'enemy', c18Kind: 'ikizumari' }, P = ['p1', 'p2', 'p3', 'p4', 'p5'], al = (n) => P.slice(0, n).map((id) => ({ side: 'ally', id })), mune = (...n) => Object.fromEntries(n.map((v, i) => [P[i], v]));
   assert.deepEqual(c.parts.map((p) => p.tag).filter(Boolean).sort(), [...M.IKI6_TAGS].sort());
-  const T = (...n) => chest18Tags([...al(...n), E]);
+  const T = (...n) => chest18Tags([...al(n.length), { ...E, cap18: 4, mune18: mune(...n) }]);
   assert.deepEqual(T(0, 0, 0, 0), []); assert.deepEqual(T(1, 0, 2, 0), ['m11', 'm31', 'm32']); assert.deepEqual(T(3, 0, 2, 0), ['m11', 'm12', 'm31', 'm32', 'full']);
   assert.deepEqual(T(0, 0, 2, 0), ['m31', 'm32'], '1人めが 吐いた'); assert.deepEqual(T(3, 3, 3, 3), M.IKI6_TAGS); assert.deepEqual(T(0, 0, 0, 0, 2), ['m11', 'm12']);
-  assert.deepEqual(chest18Tags([{ side: 'ally' }, { ...E, mune18: { a: 1, b: 2 } }]), ['m11', 'm21', 'm22'], 'ボスの pub に ある 形でも');
-  assert.deepEqual(chest18Tags([...al(3, 0), { side: 'enemy', c18Kind: 'ooiki' }]), chest18Tags([...al(0, 0), { side: 'enemy', c18Kind: 'ooiki' }]), '数を かくす 戦いでは 音でも 分からない');
-  assert.equal(chest18Tags(al(1, 2)), null);
+  assert.deepEqual(chest18Tags([{ side: 'ally', id: 'p2' }, { side: 'ally', id: 'p1' }, { ...E, mune18: mune(1, 2) }]), ['m11', 'm12', 'm21'], '人の じゅんは 味方の ならび');
+  assert.ok(!chest18Tags([...al(1), { ...E, cap18: 5, mune18: mune(3) }]).includes('full'), 'むせる 数の 1つ 前で full');
+  const big = (...n) => chest18Tags([...al(n.length), { side: 'enemy', c18Kind: 'ooiki', dim18: 1, cap18: 0, mune18: mune(...n) }]);
+  assert.deepEqual(big(3, 0), big(0, 0), '数を かくす 戦いでは 音でも 分からない');
+  assert.equal(chest18Tags(al(2)), null);
   assert.deepEqual(forms('c18d_boss', M.IKI6_PHASES), [['A', 'B'], ['loose'], ['hold'], ['A', 'B'], ['after']]);
-  assert.deepEqual([{}, { loose18: 1, half18: 1 }, { stop18: 1 }, { half18: 1 }, { loose18: 1, down18: 1 }].map((o) => lord18Phase([{ ...E, ...o }], 'c18d_boss')), [0, 1, 2, 3, 4]);
+  assert.deepEqual([{ loose18: 1 }, { loose18: 2, open18: 1, fast18: 1 }, { tome18: 1, fast18: 1 }, { fast18: 1 }, { fast18: 1, down18: 1 }].map((o) => lord18Phase([{ ...E, ...o }], 'c18d_boss')), [0, 1, 2, 3, 4]);
   assert.deepEqual([{}, { creak18: 1 }, { creak18: 1, open18: 1 }].map((o) => lord18Phase([{ side: 'enemy', c18Kind: 'karisu', ...o }], 'c18_mid')), [0, 1, 2]);
   const got = [], sa = new SceneAudio({ music: { id: 'c18d_boss' }, setPhase: (x) => got.push(x), setTags: (x) => got.push(x), setPinch() {}, setTimeOfDay() {}, playAmbience() {}, stopAmbience() {} }, { tracks: _TRACKS });
   sa.battleStart();
-  for (const mune18 of [0, 2, 0]) sa.battleTick({ combatants: [{ side: 'ally', alive: true, hp: 9, maxHp: 9, mune18 }, { alive: true, boss: true, species: 'x', ...E, hp: 900, maxHp: 1000 }], boss: true });
+  for (const mune18 of [0, 2, 0]) sa.battleTick({ combatants: [{ side: 'ally', id: 'p1', alive: true, hp: 9, maxHp: 9 }, { alive: true, boss: true, species: 'x', ...E, mune18: mune(mune18), hp: 900, maxHp: 1000 }], boss: true });
   assert.deepEqual(got, [0, [], ['m11', 'm12'], []]);
 });
 
@@ -150,5 +156,14 @@ test('第6部 第1章 第4幕: 場面の 音は 音の 出ない 所でも 落�
   assert.deepEqual(glass, [...glass].sort((a, b) => b - a)); assert.equal(new Set(glass).size, glass.length);
   assert.deepEqual([43, 30, 10, 7, 5, 4, 3, 2, 1, 0].map(binSfx).map((s) => Number(s.slice(9))), [43, 43, 10, 10, 5, 5, 3, 2, 1, 1]);
   assert.equal(count('c18d_ton'), 6, 'こん、こん（2回）');
+  const beats = new Set(); SFX_C18D.c18d_tokei({ ctx: null, noise() {} }, (f, d, o) => beats.add(Math.round(o.delay * 20) / 20));
+  assert.deepEqual([...beats], [0, 0.5, 1, 1.5, 2, 2.5], '七つの 時計は おなじ 拍');
   assert.deepEqual(FUURA_PITCH.map((x) => x[1]), [150, 164.8, 185, 246.9, 243]);
+});
+
+// 息・枝の 音（INSTRUMENTS の noise）の ために エンジンを 足した。前からの 楽器・たいこは、足す 前の エンジンで 記録した 物（audio-voices-before-c18d.json）と ノード 1つまで 同じ
+test('第6部 第1章 第4幕: 前からの 楽器と たいこの 鳴らし方は 1つも 変わって いない', () => {
+  const want = JSON.parse(readFileSync(new URL('./audio-voices-before-c18d.json', import.meta.url), 'utf8')), now = recordVoices(MusicEngine, Object.keys(want.voices), Object.keys(want.drums));
+  assert.ok(Object.keys(want.voices).length >= 25 && Object.keys(want.drums).length >= 10);
+  assert.deepEqual(now, want);
 });

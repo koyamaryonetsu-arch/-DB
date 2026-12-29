@@ -498,14 +498,14 @@ export function lord17Phase(enemies = [], track = '') {
 //   第3幕 中ボス（c18_mid を つかう。c18Kind 'hikui'）: dark18 だれも 灯を かかげて いない 1 ／ open18 攻めどき 2 ／ ほか 0
 //   第3幕 ボス（c18c_boss。c18Kind 'hokorobi'）: down18 3 ／ shut18 口が ふさがって いる 1 ／ broke18 針が 折れて いる 2 ／ ほか 0。ぬい目の 数は seam18Tags
 //   第4幕 中ボス（c18_mid を つかう。c18Kind 'karisu'）: creak18 細い 枝が 鳴って いる（もう 一度で 折れる）1 ／ open18 落ちた ＝ 攻めどき 2 ／ ほか 0
-//   第4幕 ボス（c18d_boss。c18Kind 'ikizumari'・寄り道の 'ooiki'）: down18 4 ／ loose18 帆が ゆるんで いる 1 ／ stop18 息を 止めて いる 2 ／ half18 半分より 後 3 ／ ほか 0。胸の 風は chest18Tags
+//   第4幕 ボス（c18d_boss。c18Kind 'ikizumari'・寄り道の 'ooiki'）: down18 4 ／ open18 帆が 大きく ゆるんだ（loose18 が 2 から）1 ／ tome18 息を 止めて いる 2 ／ fast18 半分より 後 3 ／ ほか 0。胸の 風は chest18Tags
 export function lord18Phase(enemies = [], track = '') {
   const e = (enemies || []).find((x) => x && x.side !== 'ally' && x.c18Kind);
   if (!e) return null;
   if (track === 'c18_mid' && e.c18Kind === 'tsuna') return swarmFlag(e.open18) ? 2 : swarmFlag(e.blade18) ? 1 : 0;
   if (track === 'c18_mid' && e.c18Kind === 'hikui') return swarmFlag(e.open18) ? 2 : swarmFlag(e.dark18) ? 1 : 0;
   if (track === 'c18_mid' && e.c18Kind === 'karisu') return swarmFlag(e.open18) ? 2 : swarmFlag(e.creak18) ? 1 : 0;
-  if (track === IKI6_TRACK) return swarmFlag(e.down18) ? 4 : swarmFlag(e.loose18) ? 1 : swarmFlag(e.stop18) ? 2 : swarmFlag(e.half18) ? 3 : 0;
+  if (track === IKI6_TRACK) return swarmFlag(e.down18) ? 4 : swarmFlag(e.open18) ? 1 : swarmFlag(e.tome18) ? 2 : swarmFlag(e.fast18) ? 3 : 0;
   if (track === TEAR6_TRACK) return swarmFlag(e.down18) ? 3 : swarmFlag(e.shut18) ? 1 : swarmFlag(e.broke18) ? 2 : 0;
   if (track === KOE6_TRACK) return swarmFlag(e.down18) ? 2 : swarmFlag(e.rest18) ? 1 : 0;
   if (track === 'c18_mid') return e.mode18 === 'lift' ? 2 : e.mode18 === 'down' ? 1 : 0;
@@ -531,17 +531,17 @@ export function seam18Tags(enemies = []) {
 // 帆の 上（c18c_sail）: 今 いる 面の 帆が 'tight' 張って いる → haru ／ 'loose' ゆるんで いる → yurumu ／ ほか → どちらも 鳴らない
 export const SAIL6_TRACK = 'c18c_sail';
 export const sail18Tags = (state) => (state === 'tight' ? ['haru'] : state === 'loose' ? ['yurumu'] : []);
-// 胸の 風（0〜3。味方の mune18。無ければ ボスの mune18 { 人の id: 数 }）→ 1 で 1枚、2 で もう1枚。吐いて 0 に なると、その人の 音が はがれる。だれかが 3 なら full
-//   5人め からは、はじめの 人に もどって 重ねる（多い 方）。寄り道の 大息づまり（ooiki）は 数を かくす 戦いなので、いつも おなじ 2枚。ボスが いなければ null
+// 胸の 風（ボスの mune18 { 人の id: 0〜3 }。人の じゅんは 味方の ならび）→ 1 で 1枚、2 で もう1枚。吐いて 0 に なると、その人の 音が はがれる。だれかが あと 1つで むせる（cap18 − 1）なら full
+//   5人め からは、はじめの 人に もどって 重ねる（多い 方）。寄り道の 大息づまり（dim18）は 数を かくす 戦いなので、いつも おなじ 2枚。ボスが いなければ null
 export const IKI6_TRACK = 'c18d_boss';
 export function chest18Tags(combatants = []) {
   const list = [...(combatants || [])].filter(Boolean), e = list.find((x) => x.side !== 'ally' && ['ikizumari', 'ooiki'].includes(x.c18Kind));
   if (!e) return null;
-  if (e.c18Kind === 'ooiki') return ['m11', 'm21'];
-  const own = list.filter((x) => x.side === 'ally' && Number.isFinite(x.mune18)).map((x) => x.mune18), all = own.length ? own : Object.values(e.mune18 || {});
+  if (e.c18Kind === 'ooiki' || swarmFlag(e.dim18)) return ['m11', 'm21'];
+  const m = e.mune18 || {}, ids = list.filter((x) => x.side === 'ally' && x.id in m).map((x) => x.id), all = (ids.length ? ids : Object.keys(m)).map((id) => m[id]), full = (Number(e.cap18) || 4) - 1;
   const n = [0, 0, 0, 0];
   all.forEach((v, i) => { n[i % 4] = Math.max(n[i % 4], Math.floor(Number(v)) || 0); });
-  return [...n.flatMap((v, i) => [v >= 1 && `m${i + 1}1`, v >= 2 && `m${i + 1}2`]), n.some((v) => v >= 3) && 'full'].filter(Boolean);
+  return [...n.flatMap((v, i) => [v >= 1 && `m${i + 1}1`, v >= 2 && `m${i + 1}2`]), n.some((v) => v >= full) && 'full'].filter(Boolean);
 }
 // 幹（c18d_trunk）: 木の 息が 'up' 上がって いる → omote ／ 'stop' 止まって いる・もどる → ura ／ ほか → null（両方 鳴る）
 export const TRUNK6_TRACK = 'c18d_trunk';
