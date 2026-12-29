@@ -1216,9 +1216,6 @@ export class GameWorld {
     if (c11cInteract(this, s, tx, ty)) return;
     if (play19Interact(this, s, tx, ty)) return; // 種・土・葉の 舟（world/c19a-play.js）
     const key = ty * map.w + tx;
-    // 知らない 章の 地図への 戸を しらべた（古い 画面では、ただの 床や かべに 見える）
-    const door = screenBehind(s) && map.warpAt?.get(key);
-    if (door && condOk(door.show, hasFlag) && screenOld(s, door.to?.map)) return tellScreenOld(this, s);
     // たからばこ（フィールドの 宝箱は 開けると きえる）
     const chest = map.chestAt.get(key);
     if (chest && condOk(chest.show, hasFlag) && !(chestVanishes(map) && s.char.chests[chest.id])) return this.openChest(s, chest);
@@ -1263,6 +1260,8 @@ export class GameWorld {
     if (tile === T.WELL) return runSteps(this, s, [['say', null, '井戸をのぞきこんだ。\n深くて底が見えない…']]);
     if (tile === T.FOUNTAIN) return runSteps(this, s, [['say', null, 'きれいなふんすいだ。\n水がきらきら光っている。']]);
     if (tile === T.STATUE) return runSteps(this, s, [['say', null, '勇者の像だ。\n「きずなは星のようにかがやく」と刻まれている。']]);
+    // 知らない 章の 地図への 戸の そば（古い 画面では、道も 戸も ただの 床や かべに 見えて、近づけない）
+    if (screenBehind(s) && map.warps.some((w) => Math.abs(w.x - tx) <= 1 && Math.abs(w.y - ty) <= 1 && condOk(w.show, hasFlag) && screenOld(s, w.to?.map))) tellScreenOld(this, s);
   }
 
   openChest(s, chest) {

@@ -75,7 +75,7 @@ test('古い 画面に まだ 見えて いる 前の 版の 人（うろの ハ
   assert.match((await press(w, [o], o, 'もう_ない_人'))[0].join('|'), OPEN, '新しい 版で けした 人');
   const m = await back(o, NEW); assert.ok(!screenBehind(m.s)); await place(m, W4.top, Math.floor(gone.x), Math.floor(gone.y) + 1); assert.deepEqual((await press(w, [m], m, 'c18d_haruka_u'))[0], [], '新しい 画面');
   // 船着き場への 戸: 古い 画面では 床に 見える
-  const e = await back(await person(w, 'ママ', UPTO(K.neta)), OLD), town = Object.values(MAPS).find((q) => q.warps?.some((x) => x.to?.map === W.dock) && !C19A_MAP_IDS.includes(q.id)), h = town.warps.find((x) => x.to?.map === W.dock); await place(e, town.id, h.x, h.y - 1); e.s.screenOldAt = -1e9; const n = e.msgs.length; e.send({ t: 'interact', kind: 'tile', x: h.x, y: h.y }); await quiet(w, [e]); assert.match(toasts(e, n).join('|'), OPEN); assert.equal(e.s.map, town.id);
+  const e = await back(await person(w, 'ママ', UPTO(K.neta)), OLD), town = Object.values(MAPS).find((q) => q.warps?.some((x) => x.to?.map === W.dock) && !C19A_MAP_IDS.includes(q.id)), h = town.warps.find((x) => x.to?.map === W.dock); await place(e, town.id, h.x, h.y - 2); e.s.screenOldAt = -1e9; const n = e.msgs.length; e.send({ t: 'interact', kind: 'tile', x: h.x, y: h.y - 1 }); /* 古い 地図では 戸の 手前も かべ */ await quiet(w, [e]); assert.match(toasts(e, n).join('|'), OPEN); assert.equal(e.s.map, town.id);
 });
 test('新しい 画面と 古い 画面が いっしょ: リーダーが 古い（そば・遠く・ほかの 地図・画面を 閉じた）→ 始まらない・開き直して ほしいのが だれか 分かる。家族が 古い → 始まって、その 人だけ のこる。だれも 止まらない', async () => {
   const h = MAPS[W4.top].npcById.c19a_haruka_u, x = Math.floor(h.x), y = Math.floor(h.y); let seed = 19893;
