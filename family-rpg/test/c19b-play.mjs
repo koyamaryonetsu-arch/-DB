@@ -1,0 +1,121 @@
+// 第6部 第2章 第2幕の しかけを 本物の サーバーで（node --import ./test/c19b-open-hook.mjs test/c19b-play.mjs。test/c19b-play.test.js から）※ ネタバレ注意
+//   残り足・ふいごを、1人・2人・4人・自動追跡・途中で 切れた 時・サーバーを 入れ直した 時・でたらめに 歩いた 時で。歩く はやさは 画面と 同じ（1びょう 4.6マス）
+import assert from 'node:assert/strict';
+import { person } from './c18a-play.mjs';
+import { fixedWorld } from './c9a-play.js';
+import { step, quiet, joinParty } from './qb-helpers.js';
+import { Bot } from './helpers.js';
+import { MAPS, isBlocked } from '../public/js/shared/maps/index.js';
+import { C19A, C19A_MAP } from '../public/js/shared/maps/c19a-flags.js';
+import { C19A_MARK } from '../public/js/shared/maps/c19a-names.js';
+import { C19B as C, C19B_MAP as M } from '../public/js/shared/maps/c19b-flags.js';
+import { C19B_CHEST_SPOTS, C19B_POS as P, PLAY19B, SEA_POS19B as SEA } from '../public/js/shared/maps/c19b-rows.js';
+import { levels19b, reach19b, safe19b, start19b, thinAt } from '../public/js/shared/c19b-rules.js';
+
+const F = [C19A.start, C.start, ...Object.values(C19A_MARK).filter((k) => /_m_|^c19a_mark/.test(k))], at = (b) => [Math.floor(b.s.x), Math.floor(b.s.y)], xy = (p) => (Array.isArray(p) ? p : [p.x, p.y]);
+const crowd = async (n, seed = 7, F2 = F) => { const w = fixedWorld(seed), l = []; for (let i = 0; i < n; i++) { const b = await person(w, `家族${i}`, F2); l.push(b); if (i) joinParty(w, l[0], b); } for (const b of l) b.s.repelUntil = 1e15; w.offline = false; w.awayMs = 1e7; return [w, l]; };
+const put = async (w, l, map, p) => { const [x, y] = xy(p); for (const b of l) { w.placeSession(b.s, map, x + 0.5, y + 0.5, 'up', true); b.s.trapMap = map; b.s.trapSafe = 0; b.s.busy = null; } await step(w, l, 2); };
+const room = (w, b) => w.play19b.room(w, b.s), V = 4.6 * 0.05, said = (b, t, from = 0) => b.msgs.slice(from).some((m) => m.t === 'toast' && m.text.includes(t)), has = (w, b, f) => w.hasFlagFn(b.s)(f);
+const move = (b, x, y, on = true) => b.send({ t: 'move', x, y, dir: Math.abs(x - b.s.x) > Math.abs(y - b.s.y) ? (x > b.s.x ? 'right' : 'left') : y > b.s.y ? 'down' : 'up', moving: on, seq: b.s.posSeq });
+// 今 通れる マスだけを 通って 歩く（1歩ごとに 道を さがし直す）。thin … うすい 床も ふむ。もどり値 … 着いたか
+function path(w, b, [gx, gy], thin) { const map = MAPS[b.s.map], h = w.hasFlagFn(b.s), k = (x, y) => y * map.w + x, [sx, sy] = at(b), q = [[sx, sy]], from = new Map([[k(sx, sy), null]]); for (const [x, y] of q) { if (x === gx && y === gy) { let c = [x, y], p; while ((p = from.get(k(...c))) && !(p[0] === sx && p[1] === sy)) c = p; return c; } for (const [a, d] of [[x, y - 1], [x + 1, y], [x, y + 1], [x - 1, y]]) if (!from.has(k(a, d)) && a >= 0 && d >= 0 && a < map.w && d < map.h && !isBlocked(map, a, d, h) && !(map.warpAt.has(k(a, d)) && !(a === gx && d === gy)) && (thin || room(w, b)?.thin.get(`${a},${d}`)?.k === 1 || !thinAt(PLAY19B[b.s.map], a, d))) { from.set(k(a, d), [x, y]); q.push([a, d]); } } return null; }
+const pace = (b, x, y, run = 1) => { const d = Math.hypot(x - b.s.x, y - b.s.y), v = V * run; move(b, ...(d <= v ? [x, y] : [b.s.x + ((x - b.s.x) / d) * v, b.s.y + ((y - b.s.y) / d) * v])); };
+const walk = async (w, l, b, p, { thin = false, max = 900, run = 1 } = {}) => { const g = xy(p), m0 = b.s.map; for (let i = 0; i < max; i++) { if (b.s.map !== m0) return true; if (at(b)[0] === g[0] && at(b)[1] === g[1] && Math.hypot(b.s.x - g[0] - 0.5, b.s.y - g[1] - 0.5) < 0.05) return true; const c = at(b)[0] === g[0] && at(b)[1] === g[1] ? g : path(w, b, g, thin); if (!c) return false; pace(b, c[0] + 0.5, c[1] + 0.5, run); await step(w, l); } return false; };
+const line = async (w, l, b, ps) => { for (const [x, y] of ps) for (let i = 0; i < 400 && Math.hypot(b.s.x - x - 0.5, b.s.y - y - 0.5) > 0.05; i++) { const { x: x0, y: y0, map } = b.s; pace(b, x + 0.5, y + 0.5); await step(w, l); if (b.s.map !== map || Math.hypot(b.s.x - x0, b.s.y - y0) > 1.5) return; } }; // まっすぐ（うすい 床の 上も）。落ちた・運ばれたら そこまで
+const wait = async (w, l, ok, ms) => { for (let i = 0; i < ms / 50; i++) { if (ok()) return true; await step(w, l); } return ok(); };
+const safe = (w, b, why) => { const [x, y] = at(b), bk = PLAY19B[b.s.map]; assert.ok(!isBlocked(MAPS[b.s.map], x, y, w.hasFlagFn(b.s)), `${why}: かべの 中 ${b.s.map} ${x},${y}`); if (bk?.rooms) assert.ok(safe19b(bk, room(w, b).lv, x, y), `${why}: 帰れない 所 ${b.s.map} ${x},${y}`); };
+const ghost = (w, b) => { const e = room(w, b).tr[b.s.id]; return e && !e.rec ? e : null; }, rec = (w, b) => !!room(w, b).tr[b.s.id]?.rec, snap = (b) => b.msgs.filter((m) => m.t === 'snap').at(-1).sc19b;
+const back = async (w, l, b) => { const n = new Bot(w, b.name); await n.login(); n.send({ t: 'play', id: b.s.char.id }); n.s.repelUntil = 1e15; await step(w, [...l, n], 3); return n; };
+const D = PLAY19B[M.o1].ashi.doors[0], M1 = PLAY19B[M.o1].ashi.marks[0].at, M2 = PLAY19B[M.o2].ashi.marks[0].at, S3 = PLAY19B[M.o3].ashi.spans[0], M3 = PLAY19B[M.o3].ashi.marks[0].at, only = process.argv[2], out = {};
+const part = async (name, f) => { if (only && !name.includes(only)) return; try { await f(); out[name] = 1; } catch (e) { console.error(`✗ ${name}\n`, e.message, (e.stack || '').split('\n').filter((q) => q.includes('c19b')).slice(0, 4).join('\n')); out[name] = 0; process.exitCode = 1; } };
+const door = async (w, l, a) => { // 1人で 戸を 通る: 石 → 板 → 戸の 前で 待つ → 残り足が 板に 立つ → 通る
+  assert.ok(await walk(w, l, a, M1)); assert.ok(rec(w, a), '石を ふむと 覚え始める'); assert.ok(await walk(w, l, a, D.out[0])); assert.ok(has(w, a, `@x19b:d:${D.id}`), '板の 上に いる 間は 開く'); assert.ok(await wait(w, l, () => ghost(w, a), 9000)); assert.ok(await walk(w, l, a, [22, 28])); };
+
+await part('戸-1人', async () => {
+  const [w, l] = await crowd(1), [a] = l; await put(w, l, M.o1, P[M.o1].arrive); assert.ok(!(await walk(w, l, a, [22, 22])), '戸は 閉じて いる');
+  assert.ok(await walk(w, l, a, D.out[0])); assert.ok(has(w, a, '@x19b:d:o1d')); assert.ok(!(await walk(w, l, a, [22, 22], { run: 1.35 })), '走っても 間に 合わない');
+  await door(w, l, a); assert.ok(await wait(w, l, () => has(w, a, '@x19b:d:o1d'), 9000), '残り足が 板に 立つ'); assert.ok(snap(a).f[a.s.id].at, '画面へ 送る'); assert.ok(await walk(w, l, a, [22, 22])); safe(w, a, '戸の 向こう');
+  assert.ok(await wait(w, l, () => !ghost(w, a), 25000)); assert.ok(!has(w, a, '@x19b:d:o1d')); assert.ok(await walk(w, l, a, [22, 23])); assert.ok(await walk(w, l, a, [22, 28]), '中の 板で 帰れる');
+  assert.ok(await walk(w, l, a, P[M.o1].arrive)); assert.equal(rec(w, a), false);
+});
+await part('戸-2人', async () => {
+  const [w, l] = await crowd(2), [a, b] = l; await put(w, l, M.o1, P[M.o1].arrive); assert.ok(await walk(w, l, a, D.out[0])); assert.ok(await walk(w, l, b, [22, 22]), '1人が 立てば、もう1人が 通れる'); assert.ok(await walk(w, l, b, [22, 23])); assert.ok(await walk(w, l, a, [22, 24]), '中の 板で 2人目も'); safe(w, a, '2人目');
+  // 戸の マスに 人が いる 間は 閉じない
+  await put(w, [a], M.o1, [22, 26]); await put(w, [b], M.o1, [22, 23]); await step(w, l, 2); await put(w, [a], M.o1, [22, 26]); await put(w, [b], M.o1, [22, 20]); await step(w, l, 200); assert.deepEqual(at(a), [22, 26]); assert.ok(has(w, a, '@x19b:d:o1d')); safe(w, a, '戸の 下'); assert.ok(await walk(w, l, a, [22, 28])); await step(w, l, 3); assert.ok(!has(w, a, '@x19b:d:o1d'));
+});
+await part('戸-切れる', async () => {
+  const [w, l] = await crowd(3), [a, b, c] = l; await put(w, l, M.o1, P[M.o1].arrive); assert.ok(await walk(w, l, a, M1)); w.disconnect(a.s, a.conn); await step(w, [b, c], 3); assert.equal(Object.keys(room(w, b).tr).length, 0, '覚えて いる 間に 切れた 人の 物は 消える'); const a2 = await back(w, [b, c], a), l2 = [a2, b, c]; safe(w, a2, 'もどった');
+  await put(w, [a2, b], M.o1, [22, 20]); await put(w, [c], M.o1, [22, 26]); await put(w, [b], M.o1, [22, 23]); await step(w, l2, 2); await put(w, [c], M.o1, [22, 26]); w.disconnect(c.s, c.conn); await put(w, [b], M.o1, [22, 18]); await step(w, [a2, b], 200); const c2 = await back(w, [a2, b], c); safe(w, c2, '戸の 下で 切れた 人'); assert.ok(await walk(w, [a2, b, c2], c2, P[M.o1].arrive));
+  // リーダーが 切れても、残った 人が 1人で 通れて、帰れる
+  w.disconnect(a2.s, a2.conn); await put(w, [b], M.o1, P[M.o1].arrive); await door(w, [b, c2], b); assert.ok(await wait(w, [b, c2], () => has(w, b, '@x19b:d:o1d'), 9000)); assert.ok(await walk(w, [b, c2], b, [22, 22]));
+});
+const thinOnce = async (w, l, a) => { assert.ok(await walk(w, l, a, M2)); assert.ok(rec(w, a)); await line(w, l, a, [[21, 34]]); await step(w, l, 1); const y0 = at(a); assert.ok(y0[0] >= 34, `落ちる ${y0}`); for (let i = 0; i < 60 && a.s.trapSafe > w.now(); i++) await step(w, l); await line(w, l, a, [[at(a)[0], 27]]); };
+await part('床-1人', async () => {
+  const [w, l] = await crowd(1), [a] = l, b = PLAY19B[M.o2]; await put(w, l, M.o2, P[M.o2].arrive); await thinOnce(w, l, a); assert.ok(at(a)[0] >= 34, '下の 段に いる'); safe(w, a, '下の 段');
+  assert.ok(await walk(w, l, a, [29, 42]), `下の 段から 歩いて もどれる ${at(a)}`); assert.ok(await wait(w, l, () => ghost(w, a) || a.s.x < 0, 9000)); const e = ghost(w, a); assert.ok(e); await wait(w, l, () => !ghost(w, a), 25000);
+  // 通しで: 下で 歩いた 形を、残り足が 上で 歩く。その 間に もどって、固い 所を 渡る
+  let ok = false; for (let k = 0; k < 3 && !ok; k++) { await put(w, l, M.o2, P[M.o2].arrive); await thinOnce(w, l, a); await walk(w, l, a, [21, 36]); assert.ok(await wait(w, l, () => room(w, a).thin.get('21,27')?.k === 1, 20000), '下で ふんだ マスと 同じ 上の マスが 固い'); ok = await walk(w, l, a, [21, 26]); }
+  assert.ok(ok, `渡れる ${at(a)}`); safe(w, a, '渡った'); assert.ok(at(a)[1] === 26); const n = [...room(w, a).thin.values()].filter((c) => c.k === 1).length; assert.ok(n >= 4, `固い 床 ${n}`); await wait(w, l, () => !room(w, a).thin.size, 30000);
+  // 帰り: うすい 床を ふんで 落ちても、入口へ 歩いて もどれる
+  await line(w, l, a, [[21, 28]]); await step(w, l, 2); assert.ok(at(a)[0] >= 34); assert.ok(await walk(w, l, a, P[M.o2].arrive)); void b;
+});
+await part('床-2人', async () => {
+  const [w, l] = await crowd(2), [a, b] = l; await put(w, [a], M.o2, P[M.o2].arrive); await put(w, [b], M.o2, [21, 35]); await thinOnce(w, l, a); assert.ok(await wait(w, l, () => room(w, a).thin.get('21,27')?.k === 1, 20000)); assert.ok(await walk(w, l, b, [21, 26]), 'もう1人が 渡る'); safe(w, b, '渡った'); assert.ok(await walk(w, l, a, P[M.o2].arrive)); safe(w, a, '下から');
+  // うすい 床の 上で 切れた 人・固い 床が 切れた 時に 上に いる 人は、下の 段へ
+  await put(w, [b], M.o2, [16, 29]); w.disconnect(b.s, b.conn); b.s.x = 22.5; b.s.y = 30.5; await step(w, [a], 3); assert.ok(b.s.x >= 34, `切れた 人も 下へ ${b.s.x}`); const n = await back(w, [a], b); safe(w, n, 'もどった 人'); assert.ok(await walk(w, [a, n], n, P[M.o2].arrive));
+});
+await part('床-追跡', async () => {
+  const [w, l] = await crowd(3), [a, b, c] = l; for (const q of [b, c]) q.s.follow = true; await put(w, l, M.o2, [21, 36]); await line(w, l, a, [[21, 34]]); await step(w, l, 3); assert.ok(at(a)[0] >= 34); await step(w, l, 80); for (const q of [b, c]) { assert.ok(Math.hypot(q.s.x - a.s.x, q.s.y - a.s.y) < 8, `${q.name} ${at(q)} / ${at(a)}`); safe(w, q, '追跡'); }
+  assert.ok(await walk(w, l, a, P[M.o2].arrive)); await step(w, l, 80); for (const q of [b, c]) safe(w, q, '追跡 帰り');
+});
+const stones = async (w, l, a) => { assert.ok(await walk(w, l, a, M3)); await line(w, l, a, S3.stones); };
+await part('橋-1人', async () => {
+  const [w, l] = await crowd(1), [a] = l, top = S3.cells.length; await put(w, l, M.o3, P[M.o3].arrive); await stones(w, l, a); assert.equal(room(w, a).span.o3b.rows, top, '順に ふむと のびる'); assert.ok(!(await walk(w, l, a, [22, 20], { run: 1.35 })), '走っても 引っこむ');
+  await wait(w, l, () => !ghost(w, a) && !rec(w, a), 25000); await stones(w, l, a); assert.ok(await wait(w, l, () => ghost(w, a), 9000)); assert.ok(await walk(w, l, a, [22, 30])); assert.ok(await wait(w, l, () => room(w, a).span.o3b.rows === top, 12000), '残り足が ふむ'); assert.ok(await walk(w, l, a, [22, 20])); safe(w, a, '渡った');
+  await wait(w, l, () => !ghost(w, a), 25000); await step(w, l, 40); assert.equal(room(w, a).span.o3b.rows, 0); assert.ok(await walk(w, l, a, [22, 21])); assert.ok(await walk(w, l, a, [22, 31], { run: 1 }), '向こうの 板で 帰れる'); assert.ok(await walk(w, l, a, P[M.o3].arrive));
+});
+await part('橋-2人・追跡', async () => {
+  const [w, l] = await crowd(3), [a, b, c] = l; await put(w, l, M.o3, P[M.o3].arrive); await put(w, [b, c], M.o3, [22, 30]); await stones(w, l, a); assert.ok(await walk(w, l, b, [22, 20]), '1人が ふんで、1人が 渡る'); assert.ok(await walk(w, l, b, [22, 21])); assert.ok(await walk(w, l, c, [23, 20])); assert.ok(await walk(w, l, a, [23, 19])); for (const q of l) safe(w, q, '渡った');
+  // 橋の 上で 切れた 人: 橋は 引っこまない（切れた 人の 分も）。もどれば 歩ける
+  await put(w, [b], M.o3, [22, 21]); await step(w, l, 2); await put(w, [c], M.o3, [22, 25]); w.disconnect(c.s, c.conn); await put(w, [b], M.o3, [22, 15]); await step(w, [a, b], 200); const c2 = await back(w, [a, b], c); safe(w, c2, '橋の 上で 切れた'); assert.ok(await walk(w, [a, b, c2], c2, [22, 21]));
+  // 追跡: リーダーが 渡り、ついて 来る 人が 岸に 残された → そばへ
+  c2.s.follow = true; await put(w, [a], M.o3, [22, 18]); await put(w, [c2], M.o3, [22, 33]); await step(w, [a, b, c2], 160); assert.ok(at(c2)[1] < 21, `そばへ ${at(c2)}`); safe(w, c2, '追跡');
+});
+const press = async (w, l, b, id) => { const f = PLAY19B[b.s.map].fuigo.find((q) => q.id === id); await put(w, [b], b.s.map, f.stand); b.send({ t: 'interact', kind: 'tile', x: f.at[0], y: f.at[1] }); await step(w, l, 18); };
+await part('ふいご-1人', async () => {
+  const [w, l] = await crowd(1), [a] = l; await put(w, l, M.k1, P[M.k1].arrive); assert.equal(await walk(w, l, a, P[M.k1].north[0]), false, 'はじめは 先へ 行けない'); await press(w, l, a, 'k1f'); assert.deepEqual(room(w, a).lv, { a: 0, b: 2 }); assert.ok(has(w, a, '@x19b:k:b:2')); await press(w, l, a, 'k1f'); assert.ok(said(a, 'けむりは、無い')); assert.deepEqual(room(w, a).lv, { a: 0, b: 2 });
+  assert.ok(await walk(w, l, a, P[M.k1].north[0]), '北へ'); await step(w, l, 3); assert.equal(a.s.map, M.k2); safe(w, a, '次の 地図');
+  assert.equal(await walk(w, l, a, P[M.k2].door[0]), false); const n = a.msgs.length; await press(w, l, a, 'k2h'); assert.ok(said(a, 'いっぱい', n) || JSON.stringify(room(w, a).lv) !== JSON.stringify(start19b(PLAY19B[M.k2]))); for (const d of PLAY19B[M.k2].drops) if (await walk(w, l, a, [d.x, d.y])) { await step(w, l, 14); break; } assert.ok(await walk(w, l, a, P[M.k2].arrive), 'いつでも 入口へ');
+});
+await part('ふいご-人が いる', async () => {
+  const [w, l] = await crowd(3), [a, b, c] = l, A = PLAY19B[M.k1].rooms.find((q) => q.id === 'a').box; await put(w, l, M.k1, P[M.k1].arrive); await press(w, l, a, 'k1f'); await put(w, [b], M.k1, [A.x + 1, A.y + 1]); assert.deepEqual(at(b), [A.x + 1, A.y + 1]); safe(w, b, '囲いの 中');
+  const B = PLAY19B[M.k1].rooms.find((q) => q.id === 'b').box; await put(w, [c], M.k1, [B.x + 1, B.y + 1]); room(w, a).lv = { a: 1, b: 1 }; await step(w, l, 2); for (const q of l) safe(w, q, '囲いが 変わった'); room(w, a).lv = { a: 0, b: 2 }; await put(w, [c], M.k1, [B.x + 1, B.y + 1]); assert.deepEqual(at(c), [B.x + 1, B.y + 1], '濃い けむりの 上'); // けむりが 濃い 囲いの 上に 人
+  // 中・上に 人が いる 間は 動かない（k3 の 逆向きの ふいごで）
+  const L = PLAY19B[M.k3], rm = (id) => L.rooms.find((q) => q.id === id).box, set = (lv) => { room(w, a).lv = lv; room(w, a).view = null; }; await put(w, l, M.k3, P[M.k3].arrive); const lv = levels19b(L).find((v) => v.a === 1 && v.b === 0) || levels19b(L).find((v) => v.a > 0 && v.b === 0); assert.ok(lv, 'なりうる'); set({ ...lv }); await put(w, [b], M.k3, [rm('b').x + 1, rm('b').y + 1]); const inB = at(b)[0] === rm('b').x + 1;
+  if (inB) { let k = a.msgs.length; await press(w, l, a, 'k3f'); assert.deepEqual(room(w, a).lv, lv, '動かない'); assert.ok(said(a, '中に、だれかいる', k)); w.disconnect(b.s, b.conn); await press(w, [a, c], a, 'k3f'); assert.notDeepEqual(room(w, a).lv, lv, '切れた 人は 待たない'); const b2 = await back(w, [a, c], b); safe(w, b2, '切れて いた 人'); assert.ok(await walk(w, [a, b2, c], b2, P[M.k3].arrive)); k = 0; } out.中に = inB;
+});
+await part('ふいご-上に 人', async () => {
+  const [w, l] = await crowd(2), [a, b] = l; let n = 0; for (const id of [M.k2, M.k3]) { const L = PLAY19B[id]; await put(w, l, id, P[id].arrive); for (const lv of levels19b(L)) for (const f of L.fuigo) for (const rid of [f.from, f.to]) { if (lv[rid] !== 2) continue; const q = L.rooms.find((z) => z.id === rid); if (!q.high.length || !lv[f.from] || lv[f.from] + lv[f.to] > 2) continue; room(w, a).lv = { ...lv }; room(w, a).view = null; await put(w, [b], id, [q.box.x + 1, q.box.y + 1]); if (at(b)[0] !== q.box.x + 1) continue; const k = a.msgs.length; await press(w, l, a, f.id); assert.deepEqual(room(w, a).lv, lv); assert.ok(said(a, '上に、だれかいる', k)); assert.deepEqual(at(b), [q.box.x + 1, q.box.y + 1]); n++; } } assert.ok(n >= 2, `${n}`); out.上に = n;
+});
+await part('ふいご-追跡', async () => {
+  const [w, l] = await crowd(3), [a, b, c] = l; for (const q of [b, c]) q.s.follow = true; const L = PLAY19B[M.k1]; await put(w, l, M.k1, P[M.k1].arrive); await press(w, l, a, 'k1f'); const d = L.drops[0]; await put(w, l, M.k1, [d.x, d.y - 1]); await line(w, l, a, [[d.x, d.y]]); await step(w, l, 80); assert.deepEqual(at(a), d.to); for (const q of [b, c]) { safe(w, q, '段から'); assert.ok(Math.hypot(q.s.x - a.s.x, q.s.y - a.s.y) < 8, `${at(q)}`); }
+  await put(w, [a], M.k1, [33, 14]); await put(w, [b, c], M.k1, P[M.k1].arrive); await step(w, l, 80); for (const q of [b, c]) safe(w, q, '追跡');
+});
+await part('入れ直し', async () => { // サーバーを 入れ直した 時: どの 立てる 所でも、帰れる
+  const [w, l] = await crowd(2), [a, b] = l; let n = 0; for (const [id, bk] of Object.entries(PLAY19B)) for (let y = 1; y < bk.rows.length; y += 2) for (let x = 1 + (y % 4 > 1 ? 1 : 0); x < bk.rows[0].length; x += 3) { const states = bk.rooms ? levels19b(bk) : [{}]; if (!states.some((s) => reach19b(bk, s, x, y, false).size) && !(bk.ashi && 'Gg'.includes(bk.rows[y][x]))) continue; if (MAPS[id].warpAt.has(y * MAPS[id].w + x)) continue; n++; w.play19bs = new Map(); a.s.map = id; a.s.x = x + 0.5; a.s.y = y + 0.5; a.s.busy = null; if (b.s.map !== C19A_MAP.dock) await put(w, [b], C19A_MAP.dock, [12, 10]); await step(w, [a], 3); safe(w, a, `入れ直し ${x},${y}`); } assert.ok(n > 500, `${n}`); out.入れ直した = n;
+});
+await part('でたらめ', async () => { // 3人が でたらめに 歩き・押し・切れても、いつも 帰れる
+  for (const id of Object.values(M)) { const [w, l] = await crowd(3, 11 + id.length + id.charCodeAt(id.length - 1)), bk = PLAY19B[id]; let seed = 5; const rnd = (n) => (seed = (seed * 48271) % 2147483647) % n; await put(w, l, id, P[id].arrive); l[2].s.follow = true; let L = l;
+    for (let t = 0; t < 60; t++) { for (const b of L) { if (b.s.map !== id) { await put(w, [b], id, P[id].arrive); continue; } const spots = []; for (let y = 1; y < bk.rows.length - 1; y++) for (let x = 1; x < bk.rows[0].length - 1; x++) if (!isBlocked(MAPS[id], x, y, w.hasFlagFn(b.s)) && !MAPS[id].warpAt.has(y * MAPS[id].w + x) && Math.hypot(x - b.s.x, y - b.s.y) < 14) spots.push([x, y]); const hot = [...(bk.ashi?.marks || []).map((m) => m.at), ...(bk.fuigo || []).map((f) => f.stand), ...(bk.ashi?.doors || []).flatMap((d) => [...d.out, ...d.in]), ...(bk.ashi?.spans || []).flatMap((s) => [...s.stones, ...s.in])], g = rnd(3) ? spots[rnd(spots.length)] : hot[rnd(hot.length)]; if (g) await walk(w, L, b, g, { thin: rnd(2) === 1, max: 40 + rnd(120) }); if (b.s.map !== id) continue; const f = bk.fuigo?.find((q) => q.stand[0] === at(b)[0] && q.stand[1] === at(b)[1]); if (f) b.send({ t: 'interact', kind: 'tile', x: f.at[0], y: f.at[1] }); await step(w, L, 2); }
+      if (t % 13 === 12) { const b = L[1]; w.disconnect(b.s, b.conn); await step(w, [L[0], L[2]], 40); L = [L[0], await back(w, [L[0], L[2]], b), L[2]]; }
+      for (const b of L) if (b.s.map === id && !b.s.flying) safe(w, b, `でたらめ ${t}`); }
+    // さいごに: 1人ずつ、ほかの 人は 切れた ことに して、自分だけで 入口へ
+    const a = L[0]; if (a.s.map === id) { for (const b of L.slice(1)) w.disconnect(b.s, b.conn); for (let k = 0; k < 8 && !(await walk(w, [a], a, P[id].arrive)); k++) { const A = bk.ashi; if (!A) { const d = (bk.drops || []).flatMap((q) => [[q.x, q.y]]); for (const p of d) if (await walk(w, [a], a, p)) { await step(w, [a], 14); break; } } else { for (const p of [...(A.doors || []), ...(A.spans || [])].flatMap((q) => q.in)) if (await walk(w, [a], a, p)) break; if (A.thin) await walk(w, [a], a, [21, 28], { thin: true }); await step(w, [a], 14); } } assert.ok(at(a).every((v, i) => v === xy(P[id].arrive)[i]), `1人で 帰れない ${id} ${at(a)}`); } }
+});
+await part('海', async () => { // 根の 海: 二つの 島の 舟着き・もやの 筋（1 の 場面の 前は 通れない）
+  for (const open of [true, false]) for (const [k, id] of [['oto', M.o1], ['kemuri', M.k1]]) { const [w, l] = await crowd(2, 7, open ? F : F.filter((f) => f !== C.start)), [a, b] = l, T = SEA[`${k}Back`]; await put(w, l, C19A_MAP.sea, [T.x, 21]); const row = async (n) => { for (let i = 0; i < n; i++) { move(a, a.s.x, a.s.y - 0.35); await step(w, l, 1); if (a.s.map !== C19A_MAP.sea) break; } }; await row(40); await step(w, l, 5);
+    if (!open) { for (const q of l) { assert.equal(q.s.map, C19A_MAP.sea, 'まだ 上がれない'); assert.ok(!MAPS[C19A_MAP.sea].moya19.has(at(q)[1] * MAPS[C19A_MAP.sea].w + at(q)[0]), `${at(q)}`); } assert.ok(said(a, 'もやの中で')); continue; } for (const q of l) { assert.equal(q.s.map, id, `${k} ${q.name} ${q.s.map} ${at(q)}`); safe(w, q, '上陸'); }
+    assert.ok(await walk(w, l, a, P[id].south[1])); await step(w, l, 5); assert.equal(a.s.map, C19A_MAP.sea); assert.deepEqual(at(a), [T.x, T.y]); await step(w, l, 20); assert.equal(a.s.map, C19A_MAP.sea, '着いて すぐ また 上がらない'); }
+});
+console.log(JSON.stringify({ ok: !process.exitCode, ...out })); process.exit();
+void quiet;

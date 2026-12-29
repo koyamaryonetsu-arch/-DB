@@ -54,7 +54,7 @@ function ashiTick(world, b, r, all) {
   for (const id of Object.keys(r.tr)) if (!live.some((p) => p.id === id)) delete r.tr[id]; // 切れた 人・出て 行った 人
   for (const s of live) {
     const [x, y] = xy(s), m = A.marks.find((q) => same(q.at, x, y)); if (m && s.mark19b !== m.id) begin(world, r, s, m); s.mark19b = m ? m.id : null; const e = r.tr[s.id]; if (!e?.rec) continue;
-    if (now - e.t0 < ASHI19.rec) { if (now - e.last >= SAMPLE) { e.last = now; note(b, e, s, now); } } else { note(b, e, s, now); e.rec = false; e.t0 = now; }
+    if (now - e.t0 < ASHI19.rec) { const c = `${x},${y}`; if (now - e.last >= SAMPLE || c !== e.cell) { e.last = now; e.cell = c; /* マスが 変わった 時も（折り返した 先の マスを ぬかさない） */ note(b, e, s, now); } } else { note(b, e, s, now); e.rec = false; e.t0 = now; }
   }
   const ghosts = [], G = []; for (const [id, e] of Object.entries(r.tr)) { if (e.rec) continue; e.at = placeOf(e, now); if (!e.at || now - e.t0 > ASHI19.rec + ASHI19.stand) { delete r.tr[id]; continue; } ghosts.push([Math.floor(e.at[0]), Math.floor(e.at[1])]); G.push(`g${id}`); }
   const men = all.map(xy), feet = [...live.map(xy), ...ghosts], who = [...live.map((p) => p.id), ...G], on = (l) => feet.some(([x, y]) => hit(l, x, y));
@@ -81,7 +81,7 @@ function ashiTick(world, b, r, all) {
 function breakUnder(world, b, r, s) {
   const [x, y] = xy(s), k = `${x},${y}`; if (!thinAt(b, x, y) || r.thin.get(k)?.k === 1 || s.flying || s.busy) return false; const [dx, dy] = b.ashi.thin.off, old = new Map(folk(world, s).map((p) => [p, [p.x, p.y]]));
   if (s.away) { put(world, s, x + dx, y + dy); return true; } if (!throwTo(world, s, 'drop', { x: x + dx, y: y + dy })) return false; r.thin.set(k, { k: 2, till: world.now() + ASHI19.out }); r.view = null;
-  for (const [p, [a, c]] of old) { const q = r.tr[p.id], far = Math.hypot(p.x - a, p.y - c) > 3; if (q?.rec && far) q.off = p === s ? [q.off[0] + a - p.x, q.off[1] + c - p.y] : [q.off[0] - dx, q.off[1] - dy]; } return true; // いっしょに 落ちた 人の 足どりも 続く
+  for (const [p, [a, c]] of old) { const q = r.tr[p.id], far = Math.hypot(p.x - a, p.y - c) > 3; if (q?.rec && far) q.off = [q.off[0] - dx, q.off[1] - dy]; } return true; // いっしょに 落ちた 人の 足どりも 続く。ずれは 段の 差 ちょうど（下で ふんだ マス ＝ 上で ふむ マス）
 }
 
 // ───────────── ふいご ─────────────
