@@ -220,3 +220,11 @@ test('強さ: 知って いる 4人・完全オート・1人だけ で 勝てる
     assert.ok(l.some((r) => r.outcome === 'win') && l.every((r) => r.seconds <= 660), `${boss} ${party} ${mode} ${l.map((r) => `${r.outcome} ${Math.round(r.seconds)}`)}`);
   }
 });
+
+test('第6部の ボスの 最初の 一手は おくれる（一度も 命令を えらべない まま 倒れない ように）。体力・速さ・力は かわらない', () => {
+  for (const [sp, head] of [['c18a_ikari', 200], ['c18a_funanomi', 380], ['c18b_tsuna', 280], ['c18c_hikui', 160]]) {
+    const c = MONSTERS[sp].c18, b = battle(sp), g = body18(b); assert.equal(c.head, head, sp); assert.equal(g.atb, -head, sp);
+    delete c.head; try { const p = battle(sp), q = body18(p); assert.ok(q.atb > 0, sp); for (const k of ['maxHp', 'atk', 'def', 'agi', 'dmgRate']) assert.equal(g[k], q[k], `${sp} ${k}`); assert.deepEqual(b.allies.map((a) => a.atb), p.allies.map((a) => a.atb), '家族の はじめは 同じ'); } finally { c.head = head; }
+  }
+  for (const sp of ['c18b_koe', 'c18c_hokorobi']) assert.ok(body18(battle(sp)).atb > 0, sp);
+});

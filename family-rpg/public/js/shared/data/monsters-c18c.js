@@ -18,8 +18,8 @@ const PEOPLE = {
   solo: { hp: 0.65, atk: 1 },
   monK: { hp: 0.06, atk: 0.04 },
 };
-// 灯食い: high 高い 所に いる 時の 倍・low 灯へ 下りた 時・lost 別の 人が 代わって 迷った 時・soft だれも 代われない 時の 弱い 迷い ／ bite … かじられる 傷（最大HPの わりあい。guard 身を 守って いた 時）・eat 灯を 食われて 使えない 回 ／ wait … 下りた・かじった・迷った あとの のび ／ fast 傷が 半分からの 早まり
-const HIKUI = { kind: 'hikui', high: 0.5, low: 1.25, lost: 2.2, soft: 1.6, bite: { k: [0.14, 0.2, 0.2, 0.2, 0.2], guard: [0.06, 0.09, 0.09, 0.09, 0.09] }, eat: 2, wait: { low: 60, bite: 200, lost: 260 }, fast: 18, ...PEOPLE };
+// 灯食い: head 最初の 一手だけの おくれ（docs/part6-c18a.md）・high 高い 所に いる 時の 倍・low 灯へ 下りた 時・lost 別の 人が 代わって 迷った 時・soft だれも 代われない 時の 弱い 迷い ／ bite … かじられる 傷（最大HPの わりあい。guard 身を 守って いた 時）・eat 灯を 食われて 使えない 回 ／ wait … 下りた・かじった・迷った あとの のび ／ fast 傷が 半分からの 早まり
+const HIKUI = { kind: 'hikui', head: 160, high: 0.5, low: 1.25, lost: 2.2, soft: 1.6, bite: { k: [0.14, 0.2, 0.2, 0.2, 0.2], guard: [0.06, 0.09, 0.09, 0.09, 0.09] }, eat: 2, wait: { low: 60, bite: 200, lost: 260 }, fast: 18, ...PEOPLE };
 // ほころび: seam ぬい目 1つで ふえる 倍・shut 口が ふさがった 時の 倍 ／ wind 押さえて いる 人への 風（1回目・2回目・3回目から）／ rip … every 引き裂くまでの 番・k 全員への 傷・guard 身を 守って いた 時・held だれかが 押さえて いた 時の 倍・loss ほどける ぬい目（1〜5人）／ wait … 息を すって から・ふさがって からの のび
 const HOKO = { kind: 'hokorobi', seam: 0.04, shut: 2.3, wind: [0.07, 0.13, 0.2], rip: { every: 3, k: [0.5, 0.7, 0.8, 0.8, 0.8], guard: [0.24, 0.33, 0.38, 0.38, 0.38], held: 0.35, loss: [1, 2, 3, 3, 3] }, wait: { gasp: 460, shut: 260 }, ...PEOPLE };
 const RES = (o) => ({ ...BOSS_STATUS, fire: 1.0, ice: 1.0, wind: 1.0, blast: 1.0, bolt: 1.0, light: 1.0, dark: 1.0, ...o });
