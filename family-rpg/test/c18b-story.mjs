@@ -100,15 +100,17 @@ const FACE = { ハルカ: 'c18a_haruka', クガ: 'c18b_kuga', イサキ: 'c18b_c
 // o … { find(名前, 役者の 表) → 役者, afar }（第3幕は c18c-story.mjs）
 export const frame = (b, where, from, o = {}) => {
   const find = o.find || ((a, on) => (ID[a] ? on.get(ID[a]) : FACE[a] ? [...on.values()].find((e) => e.s.startsWith(FACE[a])) : null)), afar = o.afar || AFAR;
-  const on = new Map(), bad = new Set(), l = steps(b, from); let dark = false, pic = null, look = null, at0 = null, map = l.some((st) => st[0] === 'teleport') ? null : b.s.map;
+  const on = new Map(), bad = new Set(), l = steps(b, from); let dark = false, pic = null, look = null, me = true, at0 = null, map = l.some((st) => st[0] === 'teleport') ? null : b.s.map;
   for (const st of l) { const [k, a, v] = st;
-    if (k === 'actor') on.set(a, { x: v.x, y: v.y, s: String(v.sprite), lift: v.lift || 0 }); else if (k === 'move') { const p = Array.isArray(v) && v.at(-1); if (p && on.has(a)) Object.assign(on.get(a), { x: p[0], y: p[1] }); } else if (k === 'remove') on.delete(a); else if (k === 'look') look = a == null ? null : [a, v, st[3]]; else if (k === 'fade') dark = a === 'out'; else if (k === 'teleport') { map = a; at0 = [st[2], st[3]]; look = null; } else if (k === 'pic18') pic = a || null;
+    if (k === 'actor') on.set(a, { x: v.x, y: v.y, s: String(v.sprite), lift: v.lift || 0 }); else if (k === 'move') { const p = Array.isArray(v) && v.at(-1); if (p && on.has(a)) Object.assign(on.get(a), { x: p[0], y: p[1] }); } else if (k === 'remove') on.delete(a); else if (k === 'look') look = a == null ? null : [a, v, st[3]]; else if (k === 'fade') dark = a === 'out'; else if (k === 'teleport') { map = a; at0 = [st[2], st[3]]; look = null; } else if (k === 'pic18') pic = a || null; else if (k === 'hideMe') me = !a; else if (k === 'stage') me = false;
     const M = MAPS[map], c = look || at0; if (k !== 'say' || dark || pic || !c || !M || afar.includes(st[2])) continue;
-    const q = find(a, on); if (!q) continue;
+    const q = find(a, on); if (!q) { o.lost?.add(`${where} ${map} ${a}「${st[2]}」`); continue; }
     for (const [W, H] of SIZES) {
       const f = look?.[2], g = f ? fitView({ x: c[0], y: c[1] }, f.pts || [], f.area, { w: W, h: H, mw: M.w, mh: M.h }) : { x: c[0], y: c[1], zoom: 1 }, T = { x: Math.max(3, Math.min(M.w - 3, g.x)), z: Math.max(2, Math.min(M.h - 1, g.y - 0.3)) }, D = viewHalf(W, H) / FT * g.zoom;
       const [hx, hy] = spotOn([q.x, q.y, 1.7, q.lift], T, D, W / H), [, fy] = spotOn([q.x, q.y, 0, q.lift], T, D, W / H), top = 1 - (Math.max(14, Math.min(22, Math.min(W, H) * 0.016 + 8)) * 6 + 8) / H; // top … 文の 窓の 上の はし
-      if (hx < 0.02 || hx > 0.98 || hy < 0 || (hy + fy) / 2 > top) bad.add(`${a}「${String(st[2]).slice(0, 12)}」 ${W}x${H} ${hx.toFixed(2)},${hy.toFixed(2)}`); } }
+      if (hx < 0.02 || hx > 0.98 || hy < 0 || (o.full ? fy > top + 0.004 : (hy + fy) / 2 > top)) bad.add(`${a}「${String(st[2]).slice(0, 12)}」 ${W}x${H} ${hx.toFixed(2)},${hy.toFixed(2)}${o.full ? `〜${fy.toFixed(2)}/${top.toFixed(2)}` : ''}`);
+      // まわりの 役者・家族（4人の 立つ 所）も、体の 半分より 多く 窓に 入らない
+      if (o.full) for (const [id, e] of [...[...on].filter(([, e]) => /^(c18|c9a_spica|nocto)/.test(e.s) && !/^(c18x_|c18a_mark)/.test(e.s)), ...(me && at0 ? SEATS.map(([ox, oy], i) => [`家族${i + 1}`, { x: at0[0] + ox, y: at0[1] + oy, lift: 0 }]) : [])]) { const [px, hy2] = spotOn([e.x, e.y, 1.7, e.lift], T, D, W / H), [, fy2] = spotOn([e.x, e.y, 0, e.lift], T, D, W / H); if (px > 0 && px < 1 && hy2 < 1 && (hy2 + fy2) / 2 > top) bad.add(`＋${id} が 窓の 下「${String(st[2]).slice(0, 12)}」 ${W}x${H} ${px.toFixed(2)},${hy2.toFixed(2)}〜${fy2.toFixed(2)}/${top.toFixed(2)}`); } } }
   assert.deepEqual([...bad], [], where);
 };
 // 戦いに 入る 時、画面 いっぱいの 絵は しまって ある（戦いの 上に かぶさらない）

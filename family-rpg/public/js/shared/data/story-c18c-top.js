@@ -60,7 +60,7 @@ const handsScene = () => [
   // 遠くの 頂（影だけ）
   ['look', QX + 7, 3], act('fu', 'c18x_fuukage', QX + 7, 3, 'down', { shadow: false }), hush(3000), act('fu', 'c18x_fuukage2', QX + 7, 3, 'down', { shadow: false }), ['face', 'sp', 'right'], hush(1300), ['look', ZX, ZY + 1.6], ['face', 'sp', 'down'], ...gone('fu'),
   // トワが 上がって 来る
-  tap, tw('', ZX, ZY + 6, 'up'), hush(300), ['look', ZX, ZY + 3], mv('towa', OX, ZY + 1.4, 2.6), ['look', AX, AY + 1.4], mv('towa', OX, OY + 0.4, 2.6), ['face', 'towa', 'right'], hush(1500), tw('_hiza', OX, OY, 'right'), rustle, hush(1700), ...S(TW, '押さえていてください。', 'ぬいます。'), tw('_ho', OX, OY, 'right'), nui, hush(520), nui, hush(900), sfx('c18a_inhale'), hush(900), maw(), ['look', QX, QY + 1], sfx('c18a_exhale'), ['shake'], hush(2600), ...mark(K.hand),
+  tap, tw('', ZX, ZY + 6, 'up'), hush(300), ['look', ZX, ZY + 3], mv('towa', OX, ZY + 1.4, 2.6), lookAll(AX, AY + 1.4, folk([AX, AY], [OX, OY], [ZX - 1.8, ZY + 0.4], [ZX + 1.8, ZY + 0.5], [ZX, ZY + 1]), 'talk'), mv('towa', OX, OY + 0.4, 2.6), ['face', 'towa', 'right'], hush(1500), tw('_hiza', OX, OY, 'right'), rustle, hush(1700), ...S(TW, '押さえていてください。', 'ぬいます。'), tw('_ho', OX, OY, 'right'), nui, hush(520), nui, hush(900), sfx('c18a_inhale'), hush(900), maw(), ['look', QX, QY + 1], sfx('c18a_exhale'), ['shake'], hush(2600), ...mark(K.hand),
 ];
 const waitScene = () => [...top([['bgm', null], maw(), hk('_crouch', AX, AY, 'up'), tw('_ho', OX, OY, 'right'), ['look', QX, QY + 2]]), ...needle(1), hush(500)]; // もどって 来た 時も、同じ 形で 待って いる
 const OUTT = ['ho', 'fu', 'hk', 'towa', 'sp', 'no'];
