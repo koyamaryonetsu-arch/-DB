@@ -49,7 +49,7 @@ const ho = () => [
 // ───── 9-5 二度 ─────
 const [GX, GY] = c(GATE19.seto, 0.5, 0.84), [LX, LY] = c(GATE19.hi, 0.5, 0.84), GATEN = ['c19b_seto_g', 'c19b_seto_h', 'c19b_hi', 'c19b_abura', 'c19b_ita', 'c18d_seto_t', 'c18c_seto_up'];
 const nido = () => [
-  fadeOut, ...gone('arai', 'nuno', 'ko', 'homori', 'sp', 'no', 'hk'), ...hideN(TOWNN, true), ['guestHide', true], ['teleport', W3.town, GX - 3, GY - 0.9, 'right'], ...light('dusk'), ['night', 'dusk'], ...hideN(GATEN), thing19('hi', PB.akari, LX, LY), thing19('ab', PB.abura, LX + 1, LY + 0.02), set('_kakou', GX, GY, 'right'), sp(GX - 5.2, GY - 0.1, 'right'), no(GX - 6.2, GY + 0.5, 'right'), hk('', GX - 1.3, GY - 1.2, 'right'),
+  fadeOut, ...gone('arai', 'nuno', 'ko', 'homori', 'sp', 'no', 'hk'), ...hideN(TOWNN, true), ['guestHide', true], ['teleport', W3.town, GX - 3, GY - 0.9, 'right'], ...light('dusk'), ['night', 'dusk'], ...hideN(GATEN), thing19('hi', PB.akari, LX, LY), thing19('ab', PB.abura, LX + 1, LY + 0.02), set('_kakou', GX, GY, 'right'), sp(GX - 5.2, GY - 0.1, 'right'), no(GX - 6.2, GY - 0.7, 'right'), hk('', GX - 1.3, GY - 1.2, 'right'),
   pic('cut_f_hikie'), hush(1200), sfx('c18c_kaze'), hush(800), sndB('kieru'), hush(4000), sndB('tsuku'), hush(2000), sndB('kieru'), hush(3000), sndB('tsuku'), hush(3000), pic(), lookAll(GX - 1.2, GY - 0.3, folk([GX, GY], [LX, LY], [GX - 3, GY - 0.9], [GX - 1.3, GY - 1.2], [GX - 5.2, GY - 0.1]), 'talk'), fadeIn, hush(1300), mv('hk', GX - 0.9, GY - 0.7, 1.3), ['face', 'hk', 'right'], tap, hush(500), tap, hush(1500), ...S(SE, '……お帰りなさいませ。'), hush(1700),
 ];
 // ───── 9-6 四十一 → 題 ─────

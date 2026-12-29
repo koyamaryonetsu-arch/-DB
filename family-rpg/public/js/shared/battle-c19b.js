@@ -20,7 +20,7 @@ import { ITEMS } from './data/items.js';
 import { DUAL_TECHS } from './data/dual.js';
 import { AOGU, AOGUB, DAMARU, HAZE, KAERU, MIMI, NERAU, SUU } from './data/abilities-c19b.js';
 import { early } from './battle-c18a.js';
-import { raw, waiting, wound } from './battle-c18b.js';
+import { raw, wound } from './battle-c18b.js';
 import { base } from './battle-c14c.js';
 import { byN, freeAllies, healing, hide, partsOf, people17 as people, post, selfFx } from './battle-c17-kit.js';
 import { effAtk, effMag } from './battle.js';
@@ -382,7 +382,6 @@ export const KUSU_KIT = {
     return { kemu19: on ? [...st.kemu] : [], iro19: on ? st.iro : 'ten', nera19: on ? st.nera : null, aogu19: on ? Object.fromEntries(sent(b).map((q) => [q.id, q.cmd.id === AOGUB ? st.body : q.cmd.target])) : {}, open18: on && st.seki ? 1 : 0, fast18: st.fast };
   },
 };
-void waiting;
 
 // おうむ石の「言い返す」: 1つ 前の 音（だれかの 命令）が 呪文なら 呪文、ほかなら 打つ 技で 返す（どの 戦いでも・仲間でも）
 function kaesu(b, c, ev, st, cf, a) {
