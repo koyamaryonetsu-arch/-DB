@@ -194,6 +194,11 @@ export const TRACK_TRIM = {
   c19_boss: -1,
   c19_sea: -1.5,
   c19_tane: -1.5,
+  // 第6部 第2章 第2幕（audio-c19b.js。音の 島は、わざと 小さい）
+  c19_boss2: -1.2,
+  c19_iki: -1.5,
+  c19_kemuri: -2,
+  c19_oto: 1.5,
   c7_temple: 0.6,
   c7i_castle: -0.7,
   c7i_snow: 1.3,

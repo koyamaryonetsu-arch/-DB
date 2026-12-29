@@ -335,6 +335,12 @@ export const TRACK_NAMES = {
   c19_ame: '銀色の段々',
   c19_boss: '動き出した物',
   c19_tooru: '白い時間',
+  // 第6部 第2章 第2幕（audio-c19b.js）
+  c19_oto: '白と金',
+  c19_kemuri: 'だいだい色の三拍子',
+  c19_boss2: '重なるほどに',
+  c19_hoshi: '一つ、また一つ',
+  c19_iki: '遠いあいさつ',
 };
 
 // 曲の 名前（heard … 聞いた 曲の { id: 場所の 名前 }）
