@@ -20,9 +20,9 @@ export const YES = () => [...YES4(), ['残す', 0], ['引き受ける', 0], ['�
 const sea = (l) => on(l, W.sea, P[W.sea].arrive.x, P[W.sea].arrive.y - 2), wide = (r) => ({ ...r, x: 10, w: 30 });
 export const TANE = [
   [K.t1, (l) => on(l, W.t1, 22, 38)], [K.t2, (l) => line(l, W.t1, P[W.t1].tsuchi)], [K.t3, (l) => line(l, W.t1, P[W.t1].fuusen)], [K.t5, (l) => line(l, W.t2, wide(l[0].s.char.flags[K.t4] ? P[W.t2].kyou : P[W.t2].hana))],
-  [C.tane, (l) => line(l, W.t3, P[W.t3].bossTrig)],
+  [C.tane, (l, o) => line(l, W.t3, P[W.t3].bossTrig, o)],
 ], AME = [
-  [K.a1, (l) => on(l, W.a1, 22, 40)], [K.a2, (l) => line(l, W.a1, { x: 5, y: 7, w: 2, h: 2 })], [K.a4, (l) => line(l, W.a2, P[W.a2].koshi)], [C.ame, (l) => line(l, W.a3, P[W.a3].bossTrig)],
+  [K.a1, (l) => on(l, W.a1, 22, 40)], [K.a2, (l) => line(l, W.a1, { x: 5, y: 7, w: 2, h: 2 })], [K.a4, (l) => line(l, W.a2, P[W.a2].koshi)], [C.ame, (l, o) => line(l, W.a3, P[W.a3].bossTrig, o)],
 ];
 const HEAD = [[K.neta, (l) => talk(l, W4.top, 'c19a_haruka_u')], [C.start, (l) => talk(l, W.dock, 'c19a_haruka_d')], [K.umi, sea]], TAIL = [[C.act1, sea]];
 export const order = (first = 'tane') => { NEXT.length = 0; NEXT.push(...HEAD, ...(first === 'tane' ? [...TANE, ...AME] : [...AME, ...TANE]), ...TAIL); for (const k of Object.keys(INNER)) delete INNER[k]; Object.assign(INNER, { [K.t5]: [K.t4], [C.tane]: [K.t6, C.taneBoss, K.tmai], [K.a4]: [K.a3], [C.ame]: [K.a5, C.ameBoss, K.amai], [C.act1]: [K.nami] }); };
