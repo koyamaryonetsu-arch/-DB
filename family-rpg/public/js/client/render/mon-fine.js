@@ -71,6 +71,8 @@ import { C18C } from './mon-fine-c18c.js'; // 第6部 第1章 第3幕
 import { C18C_BOSS } from './mon-fine-c18c-boss.js'; // 第6部 第1章 第3幕
 import { C18D } from './mon-fine-c18d.js'; // 第6部 第1章 第4幕
 import { C18D_BOSS } from './mon-fine-c18d-boss.js'; // 第6部 第1章 第4幕
+import { C19A } from './mon-fine-c19a.js'; // 第6部 第2章 第1幕
+import { C19A_BOSS } from './mon-fine-c19a-boss.js'; // 第6部 第2章 第1幕
 import { SIDE_FINE } from './mon-fine-side.js'; // 横から見る 冒険の ★4・★5の ボス（図鑑には 出ない ので、MON_FINE には 入れない）
 import { NUSHI1 } from './mon-fine-nushi.js';
 import { C15B } from './mon-fine-c15b.js';
@@ -114,6 +116,7 @@ export const MON_FINE = {
   ...C18B_BOSS, // 第6部 第1章 第2幕
   ...C18C, ...C18C_BOSS, // 第6部 第1章 第3幕
   ...C18D, ...C18D_BOSS, // 第6部 第1章 第4幕
+  ...C19A, ...C19A_BOSS, // 第6部 第2章 第1幕
   ...C15B, ...C15B_BOSS, // 第151回 第5部 第1章 第2幕
   ...C15C, ...C15C_BOSS, // 第153回 第5部 第1章 第3幕
   ...FD4_ART, ...FD5_ART, ...FD_ART, ...MYS_GUARD, ...MYS_TRUE, // 家族ダンジョンの 主・小さな 魔物
