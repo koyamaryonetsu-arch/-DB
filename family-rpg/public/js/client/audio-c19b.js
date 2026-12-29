@@ -35,7 +35,7 @@ const OTO = [
 ].join(' ');
 const late = (line, n) => { // おなじ ふしを n だけ おくらせる（さいごの 休みを けずる）
   const l = line.split(' '), last = l.pop(), left = parseFloat(last.split(':')[1]) - n;
-  if (!last.startsWith('r') || left < 0) throw new Error('c19_oto: さいごは 休み');
+  if (!last.startsWith('r') || left < 0) throw new Error('c19_oto: last must rest');
   return [`r:${n}`, ...l, left && `r:${left}`].filter(Boolean).join(' ');
 };
 const OTO_LOW = { 0: 5, 4: 2, 8: 10, 12: 7 };

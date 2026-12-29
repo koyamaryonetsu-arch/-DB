@@ -1299,7 +1299,7 @@ export class Field {
   // ───────────── よる ─────────────
   // くらさ: サーバーの 時計（パーティーの 時間。shared/world/clock.js）。どうくつ・塔の 中は かわらない
   nightAlpha() {
-    if (this.nightOverride !== null) return this.nightOverride ? 0.5 : 0;
+    if (this.nightOverride !== null) return this.nightOverride === 'dusk' ? 0 : this.nightOverride ? 0.5 : 0; // 'dusk' の 色は c15-light.js
     if (this.nightMap18) return 0.5; // 第6部: 物語の 夜（client/c18d-play.js）
     if (this.map.fdNight) return this.qs?.dk ? 0 : 0.42; // 夜の遊園地（家族ダンジョン）
     if (this.map.nightWhen && this.hasFlag(this.map.nightWhen)) return 0.5; // その しるしの 間は いつも 夜（50年前の 村の 夕方から。第146回 A班）

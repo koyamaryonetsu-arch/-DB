@@ -5,6 +5,7 @@
 
 import { RAIN19, YAMU19, battleRain19, fieldRain19 } from './music-rain19.js';
 import { C19A_TRACKS } from '../shared/maps/c19a-flags.js';
+import { C19B_TRACKS } from '../shared/maps/c19b-flags.js';
 import { C17C_CALLS, C17C_FLOAT } from '../shared/maps/c17c-flags.js';
 
 // ───────────── 戦いの 曲 ─────────────
@@ -831,6 +832,8 @@ export function wind18(mapId, hasFlag = () => false, music = null) {
 }
 // 第2章 第1幕: 種の 島は おくへ 行くほど 土地の ふしが ふえる。雨の 島の 船の 腹の 下（2）は ピアノだけ
 export const land19Intensity = (mapId) => ({ c19a_tane_1: 0.6, c19a_tane_2: 0.8, c19a_ame_2: 0.5 })[mapId] ?? 1;
+// 第2幕（docs/part6-c19b.md の 9）: 音の 島は、音が 帰った 後（c19b_m_shizuka）0.5（返る 音が ぬける）・夕けむりの 島は、宿の 中（2 の 右下の 部屋）だけ 0.4
+export const land19bIntensity = (mapId, x, y, has) => (/^c19b_oto_/.test(mapId) ? (has?.('c19b_m_shizuka') ? 0.5 : 1) : mapId === 'c19b_kemuri_2' && x >= 28 && y >= 39 ? 0.4 : 1);
 // 場面が 強さを きめて いる 間（['bgm', その 場所の 曲, { level }]）は、それを そのまま。'resume' で 場所の 強さに もどる
 export const level19 = (game, track, base) => (game?.scriptBgm === track && Number.isFinite(game.scriptLevel) ? game.scriptLevel : base);
 export const steamCaveIntensity = (mapId) => (mapId === 'c16a_cave_2' ? 1 : 0.6);
@@ -1097,7 +1100,7 @@ export class SceneAudio {
     const hasFlag = (fl) => f.hasFlag(fl);
     const areaTrack = f.areaBgm();
     const sky = game.sky;
-    const night = f.nightOverride !== null && f.nightOverride !== undefined ? !!f.nightOverride : !map.ride15 && !!sky?.isNight?.(); // ride15 … いつも 朝の 地図
+    const night = f.nightOverride !== null && f.nightOverride !== undefined ? f.nightOverride === true : !map.ride15 && !!sky?.isNight?.(); // ride15 … いつも 朝の 地図
     const blow = wind18(mapId, hasFlag, this.audio.music?.id);
     let hasNightTrack = false;
     if (map.bgmAt) {
@@ -1118,6 +1121,7 @@ export class SceneAudio {
     else if (areaTrack === WRECK6_TRACK) intensity = wreckIntensity(mapId);
     else if (areaTrack === BOTTLE6_TRACK) intensity = bottleIntensity(mapId);
     else if ([C19A_TRACKS.sea, C19A_TRACKS.tane, C19A_TRACKS.ame].includes(areaTrack)) intensity = level19(game, areaTrack, land19Intensity(mapId));
+    else if ([C19B_TRACKS.oto, C19B_TRACKS.kemuri].includes(areaTrack)) intensity = level19(game, areaTrack, land19bIntensity(mapId, x, y, hasFlag));
     else if (areaTrack === C9B_UNDER_TRACK) intensity = pillarIntensity(pillarStageOf(game, hasFlag));
     else if (areaTrack === C10R_RUN_TRACK) intensity = lavaIntensity(lavaStageOf(game));
     else if (areaTrack === C10B_WHITE_TRACK) intensity = alertIntensity(alertStageOf(game));
