@@ -37,7 +37,7 @@ for (const id of CH19A_STORY_SCRIPTS) assert.ok(STORY_SCRIPTS.has(id) && SCRIPTS
 for (const map of Object.values(MAPS)) for (const e of [...(map.npcs || []), ...(map.triggers || []), ...(map.actions || [])]) if (/^c19a_/.test(e.script)) assert.ok(SCRIPTS[e.script], e.script);
 const used = new Set(Object.values(MAPS).flatMap((m) => [...(m.npcs || []), ...(m.triggers || []), ...(m.actions || [])].map((e) => e.script))); assert.deepEqual(Object.keys(SCRIPTS).filter((id) => /^c19a_/.test(id) && !used.has(id) && !['c19a_moya_event'].includes(id)), [], 'よぶ 所が ない（もやは サーバーが よぶ）');
 for (const m of Object.values(C19A_MAP)) { const l = MAPS[m].npcs.map((n) => n.id); assert.equal(new Set(l).size, l.length, m); }
-for (const t of Object.values(C19A_OBJ)) { assert.ok(CH19A_OBJECTIVE_TALK[t], t); assert.equal(Object.keys(CH19A_OBJECTIVE_TALK[t]).length, 4, t); for (const q of Object.values(CH19A_OBJECTIVE_TALK[t])) text(t, q); assert.ok(CH19A_OBJECTIVE_TARGETS[t], t); }
+for (const t of Object.values(C19A_OBJ)) { assert.ok(CH19A_OBJECTIVE_TALK[t], t); assert.equal(Object.keys(CH19A_OBJECTIVE_TALK[t]).length, 4, t); for (const q of Object.values(CH19A_OBJECTIVE_TALK[t])) { text(t, q); assert.ok(q.length > 8, `${t}: ${q}（短すぎる。test/fieldmenu.test.js と おなじ）`); } assert.ok(CH19A_OBJECTIVE_TARGETS[t], t); }
 for (const q of Object.values(C19A_CHESTS)) assert.ok(q.gold || ITEMS[q.item] || WAIT.has(q.item), q.item);
 if (process.argv[2] === 'dump') for (const t of texts) console.log(t.replace('\n', '／'));
 assert.deepEqual([...backs], []);

@@ -45,5 +45,5 @@ const night = (x) => {
 export const kaeriScripts = (on) => ({ c19a_kaeri_event: Object.assign(on(kaeri), { late: () => [...soto(), ...kita(), ...shokudo()] }), c19a_moya_event: on(moya), c19a_x_night: on(night) });
 export const KAERI_STORY = ['c19a_kaeri_event'];
 export const KAERI_TARGETS = { [OB.both]: [at(W.sea, D.boat && P[W.sea].dock[0]), at(W3.town, { x: 26, y: 40 })], [OB.act1]: [] };
-export const KAERI_TALK = { [OB.both]: T4('船着き場へ、帰ろう。', '腹、へったな。', '起きて、いらっしゃるかも。', '三日目だよ、今日。'), [OB.act1]: T4('島は、あと二つだ。', '今日は、もう、食って寝る。', 'もやは、うすくなりました。', '五はい目、見に行く？') };
+export const KAERI_TALK = { [OB.both]: T4('船着き場へ、帰ろう。', '腹、へったな。飯だ、飯。', '起きて、いらっしゃるかも。', '三日目だよ、今日。'), [OB.act1]: T4('島は、あと二つだ。', '今日は、もう、食って寝る。', 'もやは、うすくなりました。', '五はい目、見に行く？') };
 void N; void mv; void call; void tu; void hb;

@@ -105,5 +105,5 @@ export const taneScripts = (on) => ({
 export const TANE_STORY = ['c19a_hama_event', 'c19a_tsuchi_event', 'c19a_fuusen_event', 'c19a_kadan_event', 'c19a_kyou_event', 'c19a_neko_event'];
 const n1 = at(W.t1, T1.north[0]);
 export const TANE_TARGETS = { [OB.tane1]: [{ map: W.t2, npc: 'c19a_kusa' }, { map: W.t2, npc: 'c19a_hakobe' }, n1], [OB.tane2]: [at(W.t3, { x: T3.boss.x, y: T3.bossTrig.y })] };
-export const TANE_TALK = { [OB.tane1]: T4('浜の、すぐ奥だ。', '石の上、せまかったな。', '種は、抜いて持てます。', '後ろの橋、抜いちゃう？'), [OB.tane2]: T4('三つ目の森の、奥だ。', '腰が、まだ、いてえ。', '種の数を、数えましょう。', 'あの葉っぱ、大きいね。') };
+export const TANE_TALK = { [OB.tane1]: T4('浜から、すぐ奥だ。', '石の上、せまかったな。', '種は、抜いて持てます。', '後ろの橋、抜いちゃう？'), [OB.tane2]: T4('三つ目の森の、奥だ。', '腰が、まだ、いてえ。', '種の数を、数えましょう。', 'あの葉っぱ、大きいね。') };
 void 0; void free; void HK1; void toTime; void second;

@@ -82,5 +82,5 @@ export const ameScripts = (on) => ({
 });
 export const AME_STORY = ['c19a_ame_event', 'c19a_ha_event', 'c19a_hara_event', 'c19a_hi_event', 'c19a_naga_event'];
 export const AME_TARGETS = { [OB.ame1]: [{ ...at(W.a1, { x: 22, y: 8 }), unless: K.a2 }, at(W.a2, { x: A2.arrive.x, y: A2.koshi.y - 2 })], [OB.ame2]: [at(W.a3, { x: A3.bossTrig.x + 2, y: A3.bossTrig.y })] };
-export const AME_TALK = { [OB.ame1]: T4('段の、真ん中だ。', '下りると、上がれるんだと。', 'かわいた方が、道です。', 'お茶、飲みたい。'), [OB.ame2]: T4('水のない方が、道になる。', 'かさは、おれが持つ。', '板は、何度でも直せます。', '空、暗くなって来たね。') };
+export const AME_TALK = { [OB.ame1]: T4('さかさの段の、真ん中だ。', '下りると、上がれるんだと。', 'かわいた方が、道です。', '温かいお茶、飲みたい。'), [OB.ame2]: T4('水のない方が、道になる。', 'かさは、おれが持つ。', '板は、何度でも直せます。', '空、暗くなって来たね。') };
 void call;

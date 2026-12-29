@@ -81,8 +81,8 @@ export const CH19A_OBJECTIVE_TARGETS = {
   [OB.go]: [{ map: W4.top, npc: 'c19a_haruka_u' }], [OB.neta]: [{ map: W.dock, npc: 'c19a_haruka_d' }, { map: W3.town, ...TOWN_WAY19.hatch }], [OB.start]: [{ map: W.sea, x: S1.arrive.x, y: S1.arrive.y - 4 }], [OB.umi]: [tane, ame], [OB.tane]: [tane], [OB.ame]: [ame], ...TANE_TARGETS, ...AME_TARGETS, ...KAERI_TARGETS,
 };
 export const CH19A_OBJECTIVE_TALK = {
-  [OB.go]: T4('うろへは、ルーラで行ける。', 'ずっと、起きてるらしいぞ。', '静かに、行きましょう。', 'トワさん、まだ、寝てる。'), [OB.neta]: T4('町の、一番下だ。', '舟、ひっくり返ってたって。', '根の間に、板があるそうです。', 'クガさん、先に行ったよ。'), [OB.start]: T4('根の間を、ぬけた先だ。', 'こぐのは、任せろ！', '波が、無いそうです。', '下、見て。根っこ。'), [OB.umi]: T4('どちらからでも、いい。', '色の方か、雨の方か、だな。', 'もやの方は、もどされます。', 'わたしは、どっちも！'),
-  [OB.tane]: T4('残りは、色の島だ。', '足の置き場に、気を付けろ。', '種を、一つずつですね。', 'ぴょんって、飛ぶ草ある？'), [OB.ame]: T4('残りは、雨の島だ。', '着がえは、あきらめた。', '左右を、選べる舟です。', 'かさ、持ってる？'), ...TANE_TALK, ...AME_TALK, ...KAERI_TALK,
+  [OB.go]: T4('うろへは、ルーラで行ける。', 'ずっと、起きてるらしいぞ。', '静かに、行きましょう。', 'トワさん、まだ、寝てる。'), [OB.neta]: T4('町の、一番下まで下りる。', '舟、ひっくり返ってたって。', '根の間に、板があるそうです。', 'クガさん、先に行ったよ。'), [OB.start]: T4('根の間を、ぬけた先だ。', 'こぐのは、任せろ！', '波が、無いそうです。', '下、見て。根っこ。'), [OB.umi]: T4('どちらからでも、いい。', '色の方か、雨の方か、だな。', 'もやの方は、もどされます。', 'わたしは、どっちも！'),
+  [OB.tane]: T4('残りは、色の島だ。', '足の置き場に、気を付けろ。', '種を、一つずつですね。', 'ぴょんって、飛ぶ草ある？'), [OB.ame]: T4('残りは、雨の島だ。', '着がえは、あきらめた。', '左右を、選べる舟です。', 'ねえ、かさ、持ってる？'), ...TANE_TALK, ...AME_TALK, ...KAERI_TALK,
 };
 export function applyCh19a(SCRIPTS, STORY_SCRIPTS, { open = false } = {}) {
   Object.assign(SCRIPTS, c19aScripts(open)); if (open) applySide19a(SCRIPTS);
