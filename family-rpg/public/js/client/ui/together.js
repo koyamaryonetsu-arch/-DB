@@ -1,7 +1,7 @@
 // 第5部 第3章 第4幕（第159回 物語の 係）: 家族 みんなで 答える 1歩（台本の ['together', { kind, … }]。サーバーは shared/world/together.js）
 //   shout … 大きな ボタン 1つ。だれかが おすたびに、その 人の 声が 画面に 出る（みんなの 画面で 重なる）
 //   land … みんなの 画面に 同時に 名前の 窓（name-land.js）/ pick … 案から 1つ。決めるのは はじめた 人、ほかの 人は「これがいい！」の 手を 上げる
-//   stand … 立つ 所を 1人ずつ 選ぶ（第6部。問いの 文も、だれが 何を 選んだかも 出さない）
+//   stand … 立つ 所を 1人ずつ 選ぶ（第6部。だれが 何を 選んだかは 出さない）
 //   先に 答えた 人・もう 締めきった 所には「待って いる」の 小さな 札だけ
 import { el, ListMenu } from './dom.js';
 import { nameLandUI, closeNameLand } from './name-land.js';
@@ -33,7 +33,7 @@ export function togetherUI(g, o, msg) {
     };
     if (msg.spectator) { note = waitNote(o.kind === 'stand' ? 'みんなを、待っている…' : o.kind === 'shout' ? 'みんなの声を、待っている…' : 'みんなの名前を、待っている…'); ui().append(note); open.watch = true; return; }
     if (o.kind === 'shout') { list('shout', [{ label: o.label, value: 1 }], answer, () => {}); return; }
-    if (o.kind === 'stand') { list('stand', o.opts.map((label, i) => ({ label, value: i })), answer, () => {}); return; }
+    if (o.kind === 'stand') { list('stand', o.opts.map((label, i) => ({ label, value: i })), answer, () => {}, 'どこに立つ？'); return; }
     if (o.kind === 'land') { nameLandUI(g, o.key, { who: g.me?.name, any: true }).then(answer); return; }
     // 案から 1つ
     const items = o.ideas.map((e, i) => ({ label: `「${e.n}」`, right: e.by.join('・'), value: i })), hands = el('div', { class: 'together-hands' });

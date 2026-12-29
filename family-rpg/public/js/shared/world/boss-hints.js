@@ -11,7 +11,7 @@
 //      （いっしょに 戦って、同じ 所で 目を 覚ました 家族も いっしょに）。行き先が 分からない 戦いは えらぶ 文を 出さない
 //   全滅の 決まり（お金が 半分・いのりの場所で 回復）は かえない
 import { askLetGo } from './ask-free.js';
-import { BOSS_HINTS, BOSS_RETRY, BOSS_HINT_WHO, HINT_SPEAKER, bossHintAt, PART3_BATTLE, BASIC_JOB_LV, PARTY_NOTE, PARTY_NOTE_MAX, BOSS_NOTE } from '../data/boss-hints.js';
+import { BOSS_HINTS, BOSS_RETRY, BOSS_HINT_WHO, BOSS_HINT_SAY, HINT_SPEAKER, bossHintAt, PART3_BATTLE, BASIC_JOB_LV, PARTY_NOTE, PARTY_NOTE_MAX, BOSS_NOTE } from '../data/boss-hints.js';
 import { c9Life } from '../battle-c9a.js';
 import { JOBS } from '../data/jobs.js';
 import { MAPS, canStand, isBlocked } from '../maps/index.js';
@@ -198,7 +198,7 @@ export function bossHintSteps(h, dest) {
   if (!hint) return [];
   const steps = [
     ['say', h.who, voiceOf(h.who).leads[Math.min(h.n, 3) - 1]],
-    ['say', h.who, hint],
+    ['say', BOSS_HINT_SAY[h.id]?.[Math.min(h.n, 3) - 1] || h.who, hint],
     // 第101回 R1班: パーティーの ひとこと（partyNote）
     ...(h.note ? [['say', h.who, h.note]] : []),
   ];

@@ -5,6 +5,7 @@ import { UR } from '../maps/c18d-spots.js';
 import { C18D_GIFT } from '../maps/c18d-names.js';
 import { C19A_BATTLE } from '../maps/c19a-flags.js';
 import { P19 } from '../maps/c19a-looks.js';
+import { TOYO19, TSUYU19 } from '../maps/c19a-names.js';
 import { TOWN_WAY19 } from '../maps/c19a.js';
 import { C19A_OBJ as OB } from './c19a-objective.js';
 import { hatGift } from './story-c18d-yori.js';
@@ -88,5 +89,5 @@ export function applyCh19a(SCRIPTS, STORY_SCRIPTS, { open = false } = {}) {
   for (const id of CH19A_STORY_SCRIPTS) { STORY_SCRIPTS.add(id); SCRIPTS[id].split = true; } // split … 家族が 分かれて 同時に 進めて よい
 }
 // 負けた 後の ヒント（はじめの 文は ここ。戦いの 係が 足して よい）
-mergeBossHints({ [C19A_BATTLE.nekosogi]: ['実を、食わせるな。\nあれで、太る。', 'いらない芽を、先につむの。\nそしたら、残りが、早く育つ。', '次に打つ人が、つむと、いいよ。\n力が、わいてたもん。'], [C19A_BATTLE.nagaame]: ['次と、その次だ。\n二つとも、見てから開け。', '雷の時は、ぬれた方が、\nいいんですよ。', 'だれもさしてないと、雷は、\n一番高いのに、落ちるよ。'] }, { retry: { [C19A_BATTLE.nekosogi]: 'c19a_neko_event', [C19A_BATTLE.nagaame]: 'c19a_naga_event' }, who: { [C19A_BATTLE.nekosogi]: NO, [C19A_BATTLE.nagaame]: NO } });
+mergeBossHints({ [C19A_BATTLE.nekosogi]: ['実を、食わせるな。\nあれで、太る。', 'いらない芽を、先につむの。\nそしたら、残りが、早く育つ。', '次に打つ人が、つむと、いいよ。\n力が、わいてたもん。'], [C19A_BATTLE.nagaame]: ['次と、その次だ。\n二つとも、見てから開け。', '雷の時は、ぬれた方が、\nいいんですよ。', 'だれもさしてないと、雷は、\n一番高いのに、落ちるよ。'] }, { retry: { [C19A_BATTLE.nekosogi]: 'c19a_neko_event', [C19A_BATTLE.nagaame]: 'c19a_naga_event' }, who: { [C19A_BATTLE.nekosogi]: NO, [C19A_BATTLE.nagaame]: NO }, say: { [C19A_BATTLE.nekosogi]: [NO, HN, SP], [C19A_BATTLE.nagaame]: [NO, TOYO19, TSUYU19] } });
 void N; void siro; void fu; void creak; void call;

@@ -130,6 +130,8 @@ export const BOSS_RETRY = {
 
 // ヒントを 言う 人（ない 戦いは ゲスト・いなければ トキネ）
 export const BOSS_HINT_WHO = { treant: '神父様' };
+// ヒントの 1文だけ、回ごとに べつの 人が 言う 時（はじめの ひとこと・あとにする・ボスの 前は BOSS_HINT_WHO の 人の まま）: [戦いの id] = [1回目, 2回目, 3回目]
+export const BOSS_HINT_SAY = {};
 
 export const HINT_SPEAKER = 'トキネ';
 
@@ -153,12 +155,13 @@ export const PARTY_NOTE_MAX = 2;
 export const BOSS_NOTE = {};
 
 // ほかの ファイルの 表を まぜる（同じ id は あとの 物）
-export function mergeBossHints(hints = {}, { retry = {}, who = {} } = {}) {
+export function mergeBossHints(hints = {}, { retry = {}, who = {}, say = {} } = {}) {
   for (const [id, list] of Object.entries(hints || {})) {
     if (Array.isArray(list) && list.length) BOSS_HINTS[id] = list.slice(0, 3).map(String);
   }
   Object.assign(BOSS_RETRY, retry || {});
   Object.assign(BOSS_HINT_WHO, who || {});
+  Object.assign(BOSS_HINT_SAY, say || {});
 }
 
 // n 回 負けた 時の ヒント（1から。3回より あとは 3つ目）

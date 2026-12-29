@@ -822,7 +822,7 @@ export class Game {
     const still = since('still', this.busy && this.script.running && !shown && !this.script.rolling);
     const push = since('push', !canMove && !open && !!(this.input.dir.x || this.input.dir.y));
     // 2びょう いじょう 待ったら、なぜ 動けないかを 小さく 知らせる
-    this.waitNote(since('note', (waiting || asked) && !open && !this.battleClosing) > 2000, waiting ? undefined : '次の場面を待っています…');
+    this.waitNote(since('note', (waiting || asked) && !open && !this.battleClosing) > 2000, !waiting ? '次の場面を待っています…' : this.visitingLeader() ? undefined : 'みんなを待っています…'); // 自分が リーダーの 時（家族 みんなで 答える 所で、先に 答えた あと）は「リーダーが…」と 出さない
     const wait30 = since('waiting', (waiting || asked) && !open && !this.battleClosing);
     if (still > 15000 || push > 4000 || wait30 > 30000) this.showRescue();
     // 動ける・文が また 出た（場面が 進んだ）なら 止まって いない。大事な 場面の 絵の 上に のこさない
