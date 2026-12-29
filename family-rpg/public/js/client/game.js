@@ -10,7 +10,7 @@ import { onSail18 } from './c18c-play.js';
 import { closeNameLand, quitLand } from './ui/name-land.js';
 import { onTogether, closeTogether } from './ui/together.js'; // 第159回
 import { clearTitle17 } from './ui/title17.js';
-import { clear18 } from './ui/pic18.js'; // 第6部: 画面 いっぱいの 絵
+import { clear18, pic18Now } from './ui/pic18.js'; // 第6部: 画面 いっぱいの 絵
 import { setDishes } from './dish-field.js';
 import { updateTreasureAsk } from './ui/treasure.js';
 import { stuckNow, turnLost, recallTurns } from './battle-ready.js';
@@ -134,6 +134,7 @@ export class Game {
     addEventListener('pointerup', kick);
     addEventListener('keydown', kick);
     document.addEventListener('visibilitychange', () => {
+      this.sceneAudio.setHidden(document.hidden); // 第6部: 画面を 閉じて いる 間は 雨の 音を 止める
       if (document.hidden) return;
       this.audio.resumeIfNeeded();
       if (this.inWorld) this.keepAwake(true);
@@ -1097,6 +1098,7 @@ export class Game {
   syncSceneAudio(force = false) {
     if (!this.field?.map || !this.field.me || this.sceneAudioBroken) return;
     try {
+      this.sceneAudio.pic = pic18Now();
       this.sceneAudio.syncField(this, performance.now(), force);
     } catch (e) {
       // こわれても 音楽は そのまま（1回だけ 記録）

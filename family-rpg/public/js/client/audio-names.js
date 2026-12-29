@@ -329,6 +329,12 @@ export const TRACK_NAMES = {
   c18d_boss: '息を合わせて',
   c18d_top: '白い静けさ',
   c18d_end: '草の上に、そっと',
+  // 第6部 第2章 第1幕（audio-c19a.js）
+  c19_sea: '平らな水の上',
+  c19_tane: '混ざった色',
+  c19_ame: '銀色の段々',
+  c19_boss: '動き出した物',
+  c19_tooru: '白い時間',
 };
 
 // 曲の 名前（heard … 聞いた 曲の { id: 場所の 名前 }）

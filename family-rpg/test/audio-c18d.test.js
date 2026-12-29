@@ -40,7 +40,7 @@ test('第6部 第1章 第4幕: 約束の 曲・幕が 開くまで 一覧に 出
     assert.ok(!/\bd[nk]:/.test(JSON.stringify(tr.sections)), id);
   }
   assert.ok(_TRACKS.c18d_end.parts.every((p) => p.i === 'piano'), 'ピアノだけ');
-  for (const [id, tr] of Object.entries(_TRACKS)) if (!IDS.includes(id)) assert.ok(!(tr.parts || []).some((p) => NEW.includes(p.i)), `${id}: 前の 曲は つかって いない`);
+  for (const [id, tr] of Object.entries(_TRACKS)) if (!IDS.includes(id) && !/^c19_/.test(id)) assert.ok(!(tr.parts || []).some((p) => NEW.includes(p.i)), `${id}: 前の 曲は つかって いない`);
   assert.equal(new Set(Object.values(TRACK_NAMES)).size, Object.keys(TRACK_NAMES).length);
   for (const f of ['audio-c18d.js', 'sfx-c18d.js']) assert.ok(gameFiles().some((x) => x.endsWith(`public/js/client/${f}`)));
 });

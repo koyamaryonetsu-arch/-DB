@@ -295,6 +295,7 @@ export class ScriptPlayer {
           if (Number.isFinite(a[1]?.phase)) g.audio.setPhase(a[1].phase);
         }
         g.scriptBgm = a[0];
+        g.scriptLevel = a[1]?.level ?? null; // 場面の 強さ（その 場所の 曲を 場面で 小さく する 時。audio-scene.js の level19）
         return null;
       case 'walk18': return walkMates(g.field, a[0], g.sid); // 第6部: 家族が 1人ずつ 選んだ 所へ（world/stand18.js）
       case 'sfx':

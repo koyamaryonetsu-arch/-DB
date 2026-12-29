@@ -165,7 +165,9 @@ test('第77回: 古い チャンネル（w だけ）を 役わりで 新しい �
     // 第3幕の c18c_home（返事と 桟橋）は 2拍ずつ（場面の 合図で、すぐ つぎの だんへ 進む ため）
     else if (id === 'c18c_home') assert.equal(c.bar, 8, id);
     // 第4幕の c18d_doors（戸が 開いたら すぐ）・c18d_trunk（木の 息）は 2拍ずつ、c18d_nest（枝の かすれ。場面の 前で しぜんに 消える）は 1拍ずつ
-    else if (id === 'c18d_doors' || id === 'c18d_trunk') assert.equal(c.bar, 8, id); else if (id === 'c18d_nest') assert.equal(c.bar, 4, id); else assert.ok(c.bar === 16 || c.bar === 12, id);
+    else if (id === 'c18d_doors' || id === 'c18d_trunk') assert.equal(c.bar, 8, id); else if (id === 'c18d_nest') assert.equal(c.bar, 4, id);
+    // 第2章 第1幕の c19_tooru は 1秒ずつ（種が 舞う 絵の 秒に 合わせる 1回だけの 曲）
+    else if (id === 'c19_tooru') assert.equal(c.bar, 4, id); else assert.ok(c.bar === 16 || c.bar === 12, id);
     assert.ok(c.tonic >= 0 && c.tonic < 12, id);
   }
   // 6/8 の 曲は 1小節 12

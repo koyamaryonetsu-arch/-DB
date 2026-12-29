@@ -189,6 +189,11 @@ export const TRACK_TRIM = {
   c18d_nest: 1,
   c18d_top: 3,
   c18d_trunk: -0.8,
+  // 第6部 第2章 第1幕（audio-c19a.js）
+  c19_ame: 1,
+  c19_boss: -1,
+  c19_sea: -1.5,
+  c19_tane: -1.5,
   c7_temple: 0.6,
   c7i_castle: -0.7,
   c7i_snow: 1.3,

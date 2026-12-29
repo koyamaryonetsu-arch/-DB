@@ -87,6 +87,7 @@ import { hideC18b } from '../shared/maps/c18b-flags.js';
 import { C18B_MUSIC } from './audio-c18b.js';
 import { C18C_MUSIC, hideC18cMusic } from './audio-c18c.js';
 import { C18D_MUSIC, hideC18dMusic } from './audio-c18d.js';
+import { C19A_MUSIC, hideC19aMusic } from './audio-c19a.js';
 
 // 第77回: 音を 作る ところは music-engine.js（新しい音・前の音）。ここは 曲の データと こうかおん
 import { MusicEngine, AdaptiveState, legacyParse, blipFreq } from './music-engine.js';
@@ -622,7 +623,7 @@ export class GameAudio {
       this.engine = new MusicEngine(this.ctx, this.musicGain, {
         mode: this.engineMode, quality: this.quality, adaptive: this.adaptive, trims: TRACK_TRIM, seed: 77,
       });
-      if (this.ambience && this.ambOn) this.engine.playAmbience(this.ambience);
+      if (this.ambience && this.ambOn) this.engine.playAmbience(this.ambience, this.ambLevels);
       setInterval(() => this.schedule(), 30);
       if (this.pending) this.play(this.pending);
     }
@@ -738,7 +739,7 @@ export class GameAudio {
     if (!this.engine) return;
     this.engine.mode = this.engineMode;
     if (this.engineMode === 'old') this.engine.stopAmbience(0.3);
-    else if (this.ambience && this.ambOn) this.engine.playAmbience(this.ambience);
+    else if (this.ambience && this.ambOn) this.engine.playAmbience(this.ambience, this.ambLevels);
     // 鳴っている 曲を 新しい 鳴らし方で はじめから
     const m = this.music;
     if (m) {
@@ -768,11 +769,13 @@ export class GameAudio {
   // 昼と 夜（'day' / 'night'。夜は 楽器が かわる）
   setTimeOfDay(tod) { this.adaptive.setTimeOfDay(tod); }
   // まわりの 音（waves・wind・market・fire・cave_drip・rain。null で 止める）
-  playAmbience(id) {
+  // lv … 重ねの 大きさ（rain19 だけ。music-rain19.js）
+  playAmbience(id, lv = null) {
     this.ambience = id || null;
+    this.ambLevels = id ? lv : null;
     if (!this.engine) return;
     if (!id || !this.ambOn) this.engine.stopAmbience();
-    else if (this.engineMode === 'new') this.engine.playAmbience(id);
+    else if (this.engineMode === 'new') this.engine.playAmbience(id, lv);
   }
 
   stopAmbience() { this.playAmbience(null); }
@@ -787,7 +790,7 @@ export class GameAudio {
   setAmbienceOn(on) {
     this.ambOn = !!on;
     this.savePref({ amb: this.ambOn });
-    this.playAmbience(this.ambience);
+    this.playAmbience(this.ambience, this.ambLevels);
   }
 
   // 会話の 文字の 音（話す 人の 名前で 高さが かわる）。前の音 では いつもの 'talk'
@@ -1074,6 +1077,9 @@ hideC18cMusic(TRACKS);
 // 第6部: 第1章 第4幕の 曲（audio-c18d.js。新しい id だけ）
 overlayTracks(TRACKS, C18D_MUSIC);
 hideC18dMusic(TRACKS);
+// 第6部: 第2章 第1幕の 曲（audio-c19a.js。新しい id だけ）
+overlayTracks(TRACKS, C19A_MUSIC);
+hideC19aMusic(TRACKS);
 export const TRACK_IDS = Object.keys(TRACKS);
 export const _TRACKS = TRACKS;
 export const _parse = parse;

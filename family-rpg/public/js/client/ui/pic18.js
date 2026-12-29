@@ -24,6 +24,7 @@ export function closePic18(fade = false) {
 const later = new Set(); // あとで 浮かぶ 声（{ delay }）
 export function clear18() { closePic18(); later.forEach(clearTimeout); later.clear(); document.querySelectorAll('#fx .pic18, #fx .voice18').forEach((q) => q.remove()); }
 export const pic18On = () => cur?.kind || null;
+export const pic18Now = () => (cur?.pics ? { kind: cur.kind, s: (now() - cur.t0) / 1000 } : null); // 出て いる 絵と、出てからの 秒（雨の 音を 絵に 合わせる。client/audio-scene.js）
 
 function size(c) { const k = Math.min(devicePixelRatio || 1, 1.5), W = Math.max(2, Math.round(innerWidth * k)), H = Math.max(2, Math.round(innerHeight * k)); c.cv.width = W; c.cv.height = H; c.W = innerWidth; c.H = innerHeight; try { c.draw = c.pics?.[c.kind]?.(W, H, c.to, c.env) || null; } catch (e) { console.warn('pic18', e); c.draw = null; } }
 function tick(c) {
