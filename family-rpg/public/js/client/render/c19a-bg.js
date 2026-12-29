@@ -63,7 +63,8 @@ function taneBack(x, hor, n) {
 function taneFloor(x, hor, n) {
   x.fillStyle = grad(x, hor, BH, ...(n ? ['#48644a', '#2c4030'] : ['#a0bc70', '#64844a'])); x.fillRect(0, hor, BW, BH - hor);
   for (let i = 0; i < 60; i++) { const k = rnd(i, 21), r = 5 + k * 14; x.globalAlpha = 0.16; oval(x, rnd(i, 22) * 270 - 8, near(hor, k), r, r * 0.24, i % 2 ? '#c8dc92' : '#4c6a3a'); } x.globalAlpha = 1;
-  smooth(x, [[70, hor + 3], [128, hor + 1], [186, hor + 3], [206, hor + 22], [192, BH + 4], [64, BH + 4], [50, hor + 22]], n ? 'rgba(110,100,76,0.4)' : 'rgba(196,176,126,0.5)'); // ふんだ 土
+  // ふまれて 土が 見える 所: 1まいの 形に しない。ぼけた むらを 重ねる
+  for (let i = 0; i < 26; i++) { const k = rnd(i, 27), y = hor + 4 + k * (BH - hor - 4), r = 16 + k * 24 + rnd(i, 28) * 14, c = n ? '110,100,76' : i % 4 ? '190,164,112' : '150,120,80'; x.save(); x.translate(128 + (rnd(i, 29) - 0.5) * (74 + k * 50), y); x.scale(1, 0.2 + rnd(i, 30) * 0.1); glow(x, 0, 0, r, c, i % 4 ? 0.34 : 0.2); x.restore(); }
   x.save(); x.translate(128, hor + 32); x.scale(1, 0.26); glow(x, 0, 0, 104, '255,252,220', n ? 0.12 : 0.4); x.restore();
   for (let i = 0; i < 90; i++) { const k = rnd(i, 23), a = rnd(i, 24) * BW, y = near(hor, k), mid = abs(a - 128) < 62; if (mid && i % 3) continue; tuft(x, a, y, 2 + k * 4.4, n ? ['#3c5a40', '#587a54'] : ['#5c8444', '#8cb45c', '#c0d880'], i, 3); }
   for (let i = 0; i < 46; i++) { const k = 0.06 + rnd(i, 25) * 0.94, a = rnd(i, 26) * BW, y = near(hor, k), c = FC[i % 5], r = 0.7 + k * 1.5; if (abs(a - 128) < 64) { oval(x, a, y, r * 0.7, r * 0.34, '#7a5c38'); continue; } for (let q = 0; q < 4; q++) oval(x, a + cos(q * 1.57 + i) * r * 0.7, y - r + sin(q * 1.57 + i) * r * 0.5, r * 0.55, r * 0.42, c[q % 2]); disc(x, a, y - r, r * 0.3, '#f0d070'); } // 小さい 花・こぼれた 種
