@@ -21,7 +21,7 @@ const hash = (im, y0 = 0) => { let h = 2166136261; for (let i = y0 * im.w * 4; i
 test('全部の よろいと かぶとが 表に ある。表の id は ほんとうに ある・形の 名前も あって いる', () => {
   assert.deepEqual(armors.filter((i) => !ARMOR.has(i) && i !== 'cloth'), []);
   assert.deepEqual(heads.filter((i) => !HEAD.has(i) && !FACE.has(i)), []);
-  for (const i of [...ARMOR.keys(), ...HEAD.keys()]) assert.ok(ITEMS[i], i);
+  for (const i of [...ARMOR.keys(), ...HEAD.keys()]) assert.ok(ITEMS[i] || (/^c19b/.test(i) && !ITEMS.c19bf_mimi), i); // 第2章 第2幕: 絵が 先に 入る
   for (const [i, r] of HEAD) assert.ok(HAT_TYPES.includes(readLook(r).type), i);
 });
 

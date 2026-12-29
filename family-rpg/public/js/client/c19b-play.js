@@ -6,6 +6,7 @@ import { T } from '../shared/tiles.js';
 import { ASHI19, flag19b } from '../shared/c19b-rules.js';
 import { playerSprite } from './field.js';
 import { shownEquip } from '../shared/look-equip.js';
+import { ground19b } from './render/c19b-ground.js';
 import { TS, frameOf, tileCanvas } from './render/tiles.js';
 
 const near = (f, [x, y], r = 9) => Math.hypot(x - f.me.x, y - f.me.y) < r, sfx = (f, id) => f.game.audio?.sfx(id), viewOf = (f) => (f.sc19b?.map === f.mapId ? f.sc19b.v : null);
@@ -39,18 +40,29 @@ function overs(f) { // 床に 重ねる タイル [[x, y, タイル], …]
 const tile = (f, t) => tileCanvas(t, 0, frameOf(t, f.time), 0); // TILE の 絵は 絵の 係（tiles-c19b.js）
 export function ground19b2D(f, ctx, camX, camY) { for (const [x, y, t] of overs(f)) if (f.inSight(x, y, 2)) ctx.drawImage(tile(f, t), x * TS - camX, y * TS - camY); }
 const gold = new WeakMap();
-function golden(c) { // 人の 絵を 金色に
-  let g = gold.get(c); if (g) return g; g = document.createElement('canvas'); g.width = c.width; g.height = c.height; const x = g.getContext('2d'); x.drawImage(c, 0, 0); x.globalCompositeOperation = 'source-atop'; x.globalAlpha = 0.72; x.fillStyle = '#ffd45a'; x.fillRect(0, 0, g.width, g.height);
+function golden(c) { // 人の 絵を 金色に。塩の 床の 上でも 見える ように、まわりに こい 金の ふち
+  let g = gold.get(c); if (g) return g; const cv = (f) => { const e = document.createElement('canvas'); e.width = c.width; e.height = c.height; f(e.getContext('2d'), e); return e; };
+  const dye = (col, a) => cv((x, e) => { x.drawImage(c, 0, 0); x.globalCompositeOperation = 'source-atop'; x.globalAlpha = a; x.fillStyle = col; x.fillRect(0, 0, e.width, e.height); }), rim = dye('#9a5a00', 1), body = dye('#ffc43a', 0.7), r = Math.max(1, Math.round((c.res || 1) * 0.6));
+  g = cv((x) => { for (let k = 0; k < 8; k++) x.drawImage(rim, Math.round(Math.cos(k * Math.PI / 4) * r), Math.round(Math.sin(k * Math.PI / 4) * r)); x.drawImage(body, 0, 0); });
   for (const k of ['res', 'sw']) if (c[k] !== undefined) g[k] = c[k]; gold.set(c, g); return g;
 }
-function things(f, art) {
+const rings = new Map(), ringArt = (n, w = 3, h = 2.4) => { const k = `${n}|${w}`; let c = rings.get(k); if (!c) { c = ground19b({ art: 'rin19b', w, h, n })[0]; c.res = c.pr / 16; rings.set(k, c); } return c; }, arcs = (ms) => Math.max(0, Math.min(8, Math.ceil((ms / ASHI19.rec) * 8))); // 金色の 輪（絵の 係）。1つの 弧が 1びょう
+function things(f) {
   const v = viewOf(f), l = [], A = f.map?.play19b?.ashi; if (!v || !A) return l;
-  for (const [sid, o] of f.foot19 || []) { const p = sid === f.game.sid ? f.game.me : f.others.get(sid); if (!p?.look) continue; const c = playerSprite(p.look, p.job, o.d || 'down', f.walkFrame(o.mv), sid === f.game.sid ? shownEquip(p) : p.eq); if (c) l.push({ id: `foot${sid}`, c: golden(c), x: o.x, y: o.y, a: Math.min(0.72, (f.time - o.born) / 500) }); }
-  for (const [sid, q] of Object.entries(v.f)) if (q.on && (sid === f.game.sid || f.others.has(sid))) { const m = A.marks.find((z) => v.m.includes(z.id)); if (m) { l.push({ id: `ring${sid}`, c: art(`c18x_b19_ring${Math.max(0, Math.min(8, Math.ceil((q.on / ASHI19.rec) * 8)))}`), x: m.at[0] + 0.5, y: m.at[1] + 0.9, a: 1, flat: true }); break; } }
+  for (const [sid, o] of f.foot19 || []) { const p = sid === f.game.sid ? f.game.me : f.others.get(sid); if (!p?.look) continue; const c = playerSprite(p.look, p.job, o.d || 'down', f.walkFrame(o.mv), sid === f.game.sid ? shownEquip(p) : p.eq); if (c) l.push({ id: `foot${sid}`, c: golden(c), x: o.x, y: o.y, a: Math.min(0.86, (f.time - o.born) / 400) }); }
+  const left = v.f[f.game.sid]?.on ?? Math.max(0, ...Object.values(v.f).map((q) => q.on || 0)); // 自分の 残り。自分が 覚えて いない 時は、いちばん 後から ふんだ 人の
+  for (const m of A.marks) l.push({ id: `ring${m.id}`, c: ringArt(v.m.includes(m.id) ? arcs(left) : 8), x: m.at[0] + 0.5, y: m.at[1] + 0.5, a: 1, w: 3, h: 2.4, flat: true });
+  for (const [sid, q] of Object.entries(v.f)) if (q.on) { const p = sid === f.game.sid ? f.me : f.others.get(sid); if (p) l.push({ id: `mine${sid}`, c: ringArt(arcs(q.on), 1.7, 1.3), x: p.x, y: p.y, a: 1, w: 1.7, h: 1.3, flat: true }); } // 覚えて いる 人の 足元にも（石から 遠くても、あと 何びょうか わかる）
   return l;
 }
-export function objs19b2D(f, objs, camX, camY, art) { for (const o of things(f, art)) if (o.c && f.inSight(o.x, o.y, 4)) objs.push({ y: o.flat ? -1 : o.y - 0.01, draw: () => { f.ctx.save(); f.ctx.globalAlpha = o.a; f.drawAt(o.c, o.x, o.y, camX, camY, false); f.ctx.restore(); } }); }
-export function objs19b3D(f, out, art) {
+export function objs19b2D(f, objs, camX, camY) { for (const o of things(f)) if (o.c && f.inSight(o.x, o.y, 4)) objs.push(o.flat ? { y: -1, draw: () => f.ctx.drawImage(o.c, (o.x - o.w / 2) * TS - camX, (o.y - o.h / 2) * TS - camY, o.w * TS, o.h * TS) } : { y: o.y - 0.01, draw: () => { f.ctx.save(); f.ctx.globalAlpha = o.a; f.drawAt(o.c, o.x, o.y, camX, camY, false); f.ctx.restore(); } }); }
+export function objs19b3D(f, out) {
   for (const [x, y, t] of overs(f)) if (f.inSight(x, y, 3)) out.push({ key: `c19bt:${x},${y}`, lay: 1, canvas: tile(f, t), x: x + 0.5, y: y + 0.5 });
-  for (const o of things(f, art)) if (o.c && f.inSight(o.x, o.y, 4)) out.push({ key: `c19b:${o.id}`, canvas: o.c, x: o.x, y: o.y, shadow: false, ...(o.flat ? { lay: 1, y: o.y - 0.4, lift: 0.02 } : { alpha: Math.max(0.05, o.a), faint: true }) });
+  for (const o of things(f)) if (o.c && f.inSight(o.x, o.y, 4)) out.push({ key: `c19b:${o.id}`, canvas: o.c, x: o.x, y: o.y, shadow: false, ...(o.flat ? { lay: 1, lift: 0.02 } : { alpha: Math.max(0.05, o.a), faint: true }) });
+}
+
+// 音の 島: 言葉の 終わりが、近くの 結晶の 上（マス x, y）に 2びょう うすく 浮いて、小さく 鳴る（台本の ['voice18', '……らだ', { at: [x, y] }]）。本文の 窓と 重ならない ように、はしで おさえる
+export function owari19(g, text, [x, y]) {
+  const f = g.field, box = document.getElementById('fx'); if (!f?.map || !box) return; const p = f.r3d ? f.r3d.project(x, y, 1.7) : { x: (x * TS - f.cam.x) * f.scale, y: ((y - 1.7) * TS - f.cam.y) * f.scale };
+  const v = document.createElement('div'); v.className = 'owari19'; v.textContent = text; box.append(v); const w = v.offsetWidth / 2 + 8, W = innerWidth, H = innerHeight; v.style.left = `${Math.max(w, Math.min(W - w, p.x))}px`; v.style.top = `${Math.max(H * 0.1, Math.min(H * 0.56, p.y))}px`; g.audio?.sfx?.('c19b_owari'); setTimeout(() => v.remove(), 2200);
 }

@@ -2,6 +2,7 @@
 //   ['pic18', 絵, { … }] … すぐ 次へ 進む（見せる 間は 台本の ['wait', ms, true]）。同じ 絵を 続けて 出すと、数の 物（かべの はし・竜の 所 など）が ゆっくり うつる。['pic18'] で しまう
 //   ['voice18', 文] … うすい 小さな 字が 浮かんで 消える（待たない）。{ name } … 上に 小さく 名前・{ delay } … その ms あとに。{ note: true } … 歩きながら 読む 場所の 字（音は なし。1つだけ）
 //   絵が かけない 端末でも 話は 止まらない（暗い 幕だけ）。文の 窓は この 絵の 上に 出る（#fx は #ui の 下）
+import { owari19 } from '../c19b-play.js';
 import { el } from './dom.js';
 import { makeCanvas } from '../render/pixel.js';
 import { shownEquip } from '../../shared/look-equip.js';
@@ -41,7 +42,7 @@ export const paperSize = (L) => +Math.min(7, 64 / (Math.max(...L.map((t) => [...
 export function pic18(g, kind, o = {}) {
   if (!kind) { closePic18(true); return null; }
   g.script?.closeDialog?.();
-  const cutTo = /^cut_[de]_/.test(kind) && ['at', 'step', 'from', 'n', 'cloth', 'bag', 'old', 'name', 'big'].some((k) => cur?.to[k] !== o[k]); // 第4幕・第2章: 場面（at・step・n など）が ちがえば、新しい 絵として うつす
+  const cutTo = /^cut_[def]_/.test(kind) && ['at', 'step', 'from', 'n', 'cloth', 'bag', 'old', 'name', 'big', 'who', 'far', 'susu', 'asa', 'mijika'].some((k) => cur?.to[k] !== o[k]); // 第4幕・第2章: 場面（at・step・n など）が ちがえば、新しい 絵として うつす
   if (cur?.kind === kind && !cutTo && kind !== 'title' && kind !== 'cloth18') { cur.from = cur.o || cur.to; cur.to = o.keep ? { ...cur.to, ...o } : o; cur.at = now(); return null; }
   const old = cur, cv = makeCanvas(2, 2), c = { kind, cv, to: o, from: null, t0: now(), at: now(), g, folk: folkOf(g), env: { npcSprite: null, get folk() { c.usesFolk = true; return c.folk; } } };
   c.box = el('div', { class: `pic18 p18-${kind}` }, cv); if (o.lines) c.box.append(el('div', { class: 'p18-lines' }, ...o.lines.map((t, i) => el('div', { class: i ? 'big' : 'small', text: t }))));
@@ -63,6 +64,7 @@ export function nextSlot(list) {
   for (const q of l) { const up = UP[q.dataset.slot]; if (up) q.dataset.slot = up; else q.remove(); } return '1';
 }
 export function voice18(g, text, o = {}) {
+  if (o?.at) { g.script?.closeDialog?.(); owari19(g, text, o.at); return null; } // 第2章 第2幕: 言葉の 終わりが、結晶の 上に
   if (o?.delay) { const t = setTimeout(() => { later.delete(t); if (!g.busy && !g.battle) voice18(g, text, { ...o, delay: 0, late: true }); }, o.delay); later.add(t); return null; } // 夜の 声: 台本を 止めずに、画面の 側で 間を 空ける（場面・会話・戦いが 始まって いたら、のこりは 出さない）
   if (!o?.late) g.script?.closeDialog?.(); const note = !!o?.note, fx = document.getElementById('fx'), ms = note ? NOTE : text.length > 8 ? LONG : LIVE;
   if (note) document.querySelectorAll('.voice18.note').forEach((q) => q.remove());

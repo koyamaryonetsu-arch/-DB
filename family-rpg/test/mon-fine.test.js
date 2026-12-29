@@ -22,7 +22,8 @@ const C14A = { c14a_plate: [36, 32], c14a_mist: [36, 34], c14a_sack: [36, 34], c
   c15a_runner: [48, 30], c15a_shellback: [46, 28], c15a_gullsaur: [48, 34], c15a_dome: [38, 41], c15a_armor: [60, 28], c15a_bug: [50, 40], c15a_snail: [48, 33], c15a_jelly: [26, 44], c15a_twin: [92, 50], c15a_twin2: [92, 50], c15a_hermit: [104, 76], // 第5部 第1章 第1幕（第150回）
   c15b_ostrich: [40, 46], c15b_lizard: [46, 30], c15b_flower: [46, 38], c15b_mole: [44, 36], c15b_seed: [38, 38], c15b_kite: [50, 36], c15b_wing: [132, 100], c15b_dosun: [140, 98], // 第2幕（第151回）
   c18c_tsugi: [112, 74], c18c_itokiri: [100, 44], c18c_yonabe: [100, 82], c18c_sakasa: [80, 92], c18c_nezu: [108, 66], c18c_nuke: [72, 92], c18c_hikui: [134, 116], c18c_hokorobi: [148, 124], // 第6部 第1章 第3幕
-  c19a_jishi: [118, 74], c19a_hamaki: [80, 88], c19a_korogari: [92, 72], c19a_tamari: [72, 98], c19a_kasa: [86, 86], c19a_nagagutu: [88, 58], c19a_kagetori: [118, 52], c19a_sekitome: [128, 44], c19a_nekosogi: [148, 118], c19a_nagaame: [136, 112] }; // 第6部 第2章 第1幕
+  c19a_jishi: [118, 74], c19a_hamaki: [80, 88], c19a_korogari: [92, 72], c19a_tamari: [72, 98], c19a_kasa: [86, 86], c19a_nagagutu: [88, 58], c19a_kagetori: [118, 52], c19a_sekitome: [128, 44], c19a_nekosogi: [148, 118], c19a_nagaame: [136, 112], // 第6部 第2章 第1幕
+  c19b_otogai: [92, 98], c19b_shiotsuno: [108, 104], c19b_oumu: [100, 66], c19b_warekane: [112, 100], c19b_susu: [104, 62], c19b_kemuneko: [112, 74], c19b_futa: [84, 86], c19b_gotoku: [116, 62], c19b_nariyamazu: [148, 112], c19b_kusuburi: [136, 100] }; // 第2幕
 const waiting = (id) => !MONSTERS[id.replace(/~\w+$/, '')] && C14A[id.replace(/~\w+$/, '')];
 // 戦いの しかけの 小さい 絵（魔物では ない。client/battle-c18.js の fig が 立つ 絵の 1コマ目だけを 画面に おく）: 荷・びん・ひびき合いの 輪（姿ちがいも）。
 //   魔物の 表に 無い・まばたき など ほかの コマは 動かなくて よい。びんは すけた ガラスなので、見える 濃さ（100 いじょう）で かぞえる。わく・はし・大きさの たしかめは 魔物と おなじ

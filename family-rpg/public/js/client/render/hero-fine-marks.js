@@ -15,6 +15,7 @@ import './gear-icon-goods.js'; // 道具の 形を 足す
 import './gear-icon-c18c.js'; // 第6部 第1章 第3幕の 品
 import './gear-icon-c18d.js'; // 第4幕の 品
 import './gear-icon-c19a.js'; // 第2章 第1幕の 品
+import './gear-icon-c19b.js'; // 第2幕の 品
 
 const COL = { red: '#d8302a', rose: '#e0486a', pink: '#f080b0', mag: '#c840b0', pur: '#7a40c8', vio: '#4a2a8a', nav: '#24357c', blu: '#2a66d8', sky: '#48b0f0', aqu: '#58d8e8', tea: '#1f9a90', grn: '#2f9a48', lim: '#8ac838', oli: '#6a7a2a', yel: '#f4cc30', gol: '#d8a028', org: '#f08028', brn: '#8a5428', san: '#c8a468', cop: '#b8622c', wht: '#f2f0fa', gry: '#8e90a0', blk: '#2c2836', cre: '#f0dca8' };
 const parse = (t) => new Map(t.trim().split('\n').filter((l) => l && l[0] !== '/').flatMap((l) => l.split(' | ')).map((l) => { const [id, ...r] = l.trim().split(/\s+/); return [id, r]; }));
@@ -24,6 +25,7 @@ c14ds_sword #f0a83c lamp b=0 | c14d_t_sword #ffcf5a heart b=#fff0c8
 c15as_sword o=kaigan form=fang c=#2a8a7a b=#ff8a3a ax=-5 ay=5 hold=0.62
 c18as_sword o=funatetsu form=ken ax=-5 ay=5 hold=0.62 | c18ac_sword o=funatetsu form=ken star=1 c=#a4b4d8 ax=-5 ay=5 hold=0.62
 c19as_sword o=nenoumi form=naginata ax=-5 ay=5 hold=0.64
+c19bs_sword o=otokemuri form=shiokiri ax=-5 ay=5 hold=0.6
 c18ds_sword o=edamori form=ken ax=-5 ay=5 hold=0.62
 c18cs_sword o=hobune form=ken ax=-5 ay=5 hold=0.62
 c18bs_sword o=bintsuna form=ken ax=-5 ay=5 hold=0.62
@@ -62,6 +64,7 @@ j5_hatarakikata yel clock b=0 | j5_magic_swordsman red skull b=0 | j5_sun_hokage
 // ── オノ ──
 c14ds_axe #f0a83c lamp b=0 | c14d_t_axe #ffcf5a heart b=#fff0c8
 c19as_axe o=nenoumi form=ono ax=-5 ay=6 hold=0.58
+c19bs_axe o=otokemuri form=maki ax=-5 ay=6 hold=0.58
 c18ds_axe o=edamori form=ono ax=-5 ay=5 hold=0.62
 c18as_axe o=funatetsu form=ono ax=-5 ay=5 hold=0.62
 c18bs_axe o=bintsuna form=ono ax=-5 ay=5 hold=0.62
@@ -99,6 +102,7 @@ c14ds_staff #f0a83c lamp | c14d_t_staff o=spoon c=#f0c040 e=heart
 c15as_staff o=kaigan form=spiral c=#f0a8b8 ax=-5 ay=5 hold=0.58
 c17bf_mobile o=fune form=mobile ax=-5 ay=5 hold=0.56
 c19as_staff o=nenoumi form=shizuku ax=-5 ay=5 hold=0.6
+c19bs_staff o=otokemuri form=naruishi ax=-5 ay=5 hold=0.58
 c18ds_staff o=edamori form=ichiyo ax=-5 ay=5 hold=0.6 | c18df_tsue o=edamori form=eda ax=-5 ay=5 hold=0.58
 c18as_staff o=funatetsu form=tsue ax=-5 ay=5 hold=0.6
 c18cs_staff o=hobune form=tsue ax=-5 ay=5 hold=0.6
@@ -133,6 +137,7 @@ r88_op_tact4 yel bolt | j5_kishou sky drop | r88_sm_pinkstick pink heart
 c14ds_spear #f0a83c lamp | c14d_t_spear o=ofork c=silver
 c15as_spear #d88a3a mount
 c19as_spear o=nenoumi form=yari ax=-5 ay=5 hold=0.62
+c19bs_spear o=otokemuri form=hibashi ax=-5 ay=5 hold=0.64
 c18cs_spear o=hobune form=yari ax=-5 ay=5 hold=0.6 | c18cc_spear o=hobune form=yari star=1 ax=-5 ay=5 hold=0.62
 c16as_spear o=kotatani form=yari ax=-5 ay=5 hold=0.6
 c15cs_spear o=mitsurin form=yari ax=-5 ay=5 hold=0.6
@@ -149,6 +154,7 @@ r88_op_murakumo sky cloud b=0 | j5_guardian gry tower | j5_hyper_rescue org cros
 // ── ツメ・こぶし ──
 c14d_t_claw o=glove c=#fff0d0 b=#f0a83c e=heart em=#e8506a
 c19as_claw o=nenoumi form=tsume hold=0.5 | c19ac_claw o=nenoumi form=nezume hold=0.5
+c19bc_claw o=otokemuri form=shiozume hold=0.5
 c18as_claw o=funatetsu form=tsume hold=0.5
 c18cs_claw o=hobune form=tsume hold=0.5
 c18bs_claw o=bintsuna form=tsume hold=0.5
@@ -189,6 +195,7 @@ r88_kodama lim leaf | r88_yh_rosewhip red flower | tmd_volcano_whip red flame | 
 c14ds_fan #f0a83c lamp | c14d_t_fan #ffcf5a heart
 c15as_fan #4a8ac8 feather
 c18dc_fan o=edamori form=ougi hold=0.48
+c19bs_fan o=otokemuri form=fuigo hold=0.5
 c18cs_fan o=hobune form=ougi hold=0.5
 c16as_fan o=kotatani form=ougi hold=0.46
 c15cs_fan o=mitsurin form=kasa hold=0.46
@@ -215,6 +222,7 @@ r88_shinai red - b=0 | r88_ks_shinai blu sword b=0 | r88_cn_shinai grn sun b=0 |
 c14ds_boomerang #f0a83c lamp | c14d_t_boomerang o=omote
 c15as_boomerang o=kaigan form=rib c=#e87a3a hold=0.46
 c19as_boomerang o=nenoumi form=mizukiri hold=0.48
+c19bs_boomerang o=otokemuri form=nabebuta hold=0.42
 c18cs_boomerang o=hobune form=kaeri hold=0.48
 c16as_boomerang o=kotatani form=hoshi hold=0.46
 c15ds_boomerang o=tani form=mika hold=0.46
@@ -241,6 +249,7 @@ r88_fz_nose o=carrot | j5_shachiku o=pin form=tiepin m=silver g=#d83a3a | r88_op
 c14ds_shield #f0a83c lamp
 c15as_shield o=kaigan form=scallop c=#ffd0c0 | c15af_board o=kaigan form=surf c=#e8543c b=#3aa8d8
 c19as_shield o=nenoumi form=suimon
+c19bs_shield o=otokemuri form=kessho
 c18ds_shield o=edamori form=tate
 c18as_shield o=funatetsu form=tate
 c18cs_shield o=hobune form=tate

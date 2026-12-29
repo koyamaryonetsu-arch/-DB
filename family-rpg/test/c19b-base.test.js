@@ -78,3 +78,10 @@ test('残り足: 8秒で 足りる（歩く はやさ 1びょう 4.6マス）・
 });
 test('段から 下りる 所・石・板に、宝箱や 着く 所が 重ならない', () => { for (const [id, b] of books) { const A = b.ashi || {}, on = new Set([...DROP(id), ...(A.marks || []).map((m) => m.at), ...(A.doors || []).flatMap((d) => [...d.cells, ...d.out, ...d.in]), ...(A.spans || []).flatMap((s) => [...s.stones, ...s.in]), ...(A.thin?.cells || []), ...(b.fuigo || []).flatMap((f) => [f.at, f.stand])].map(at)); for (const p of [...C19B_CHEST_SPOTS[id], P[id].arrive, P[id].back, P[id].hashira, P[id].okumi, P[id].sae, P[id].touji].filter(Boolean)) assert.ok(!on.has(at(p)), `${id} ${at(p)}`); } });
 test('案内の 文の 字', () => { for (const t of ['ごう。\n……けむりは、無い。', 'ごう。\n……向こうは、もう、いっぱい。', '上に、だれかいる。', '中に、だれかいる。']) assert.deepEqual(checkText(t), [], t); });
+test('ふいごは、手前の 高い かべに かくれない。絵の 係の 置き物・島の 外は、後の 形まで そろって いる・人の 立つ 石や 板の 上に 根もとが 無い', async () => {
+  for (const [id, b] of kemuri) for (const f of b.fuigo) for (const d of [1, 2]) { const c = b.rows[f.at[1] + d][f.at[0]]; if (d === 1 || 'LR'.includes(f.dir)) assert.notEqual(c, 'W', `${id} ${f.id} の 手前`); }
+  const { decor19b } = await import('../public/js/shared/maps/c19b-decor.js'), { C15A_OUTSIDE } = await import('../public/js/client/render/c15-scenery.js'), { buildC19b } = await import('../public/js/shared/maps/c19b.js');
+  const maps = Object.fromEntries(buildC19b().map((m) => [m.id, m])); decor19b(maps);
+  for (const [id, b] of books) { const m = maps[id], A = b.ashi || {}, on = [...(A.marks || []).map((q) => q.at), ...(A.doors || []).flatMap((d) => [...d.cells, ...d.out, ...d.in]), ...(A.spans || []).flatMap((s) => [...s.stones, ...s.in]), ...(b.fuigo || []).flatMap((f) => [f.at, f.stand])];
+    assert.ok(C15A_OUTSIDE[m.outside] && C15A_OUTSIDE[m.skin19.outside], id); assert.ok(m.scenery.length > 5, id); for (const q of m.scenery) for (const p of on) assert.ok(Math.floor(q.x) !== p[0] || Math.floor(q.y - 0.01) !== p[1], `${id} ${q.k} ${p}`); }
+});
