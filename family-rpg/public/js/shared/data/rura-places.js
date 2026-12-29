@@ -30,6 +30,9 @@ import { DRIFT_POS18A } from '../maps/c18a-rows.js';
 import { C18C_MAP, PART6_C18C_OPEN } from '../maps/c18c-flags.js';
 import { C18C_TOWN_NAME, C18C_MARK } from '../maps/c18c-names.js';
 import { TOWN_POS18C } from '../maps/c18c-rows.js';
+import { C18D, C18D_MAP, PART6_C18D_OPEN } from '../maps/c18d-flags.js';
+import { C18D_NAME } from '../maps/c18d-names.js';
+import { TOP_POS18D } from '../maps/c18d-rooms.js';
 import { landName } from '../land-names.js';
 import { C15C_VILLAGE_NAME } from '../maps/c15c-names.js';
 import { VIL_POS15C } from '../maps/c15c-rows.js';
@@ -47,6 +50,8 @@ export const VILLAGES = {
   ...(PART6_C18A_OPEN ? { [C18A_MAP.drift]: vil(C18A_MAP.drift, C18A_DRIFT_NAME, DRIFT_POS18A.stand, C18A.through) } : {}),
   // 帆の下の町（1度 入ってから）。しおり場から 入る 時と 同じ 所
   ...(PART6_C18C_OPEN ? { [C18C_MAP.town]: vil(C18C_MAP.town, C18C_TOWN_NAME, TOWN_POS18C.arrive, C18C_MARK.came) } : {}),
+  // うろ（第4幕が 終わってから。トワたちが いる 所。町から 歩くと 森と 幹で 170マス）。森・幹の 途中は 足さない（幕の 間は しおりで もどれる）
+  ...(PART6_C18D_OPEN ? { [C18D_MAP.top]: vil(C18D_MAP.top, C18D_NAME.top, TOP_POS18D.arrive, C18D.act4) } : {}),
 };
 
 const inRect = (x, y, r) => x >= r[0] && y >= r[1] && x < r[0] + r[2] && y < r[1] + r[3];

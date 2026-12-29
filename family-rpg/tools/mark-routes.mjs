@@ -10,11 +10,14 @@ import { C18B } from '../public/js/shared/maps/c18b-flags.js';
 import { C18B_MARK as KB } from '../public/js/shared/maps/c18b-names.js';
 import { C18C } from '../public/js/shared/maps/c18c-flags.js';
 import { C18C_MARK as KC } from '../public/js/shared/maps/c18c-names.js';
+import { C18D } from '../public/js/shared/maps/c18d-flags.js';
+import { C18D_MARK as KD } from '../public/js/shared/maps/c18d-names.js';
 import { objective18a } from '../public/js/shared/data/c18a-objective.js';
 
 const STEPS = [C18A.start, C18A.bird, KA.pier, C18A.port, C18A.wall, KA.cloth, C18A.off, C18A.through, KA.gust, C18A.wreck, C18A.eater, C18A.act1,
   C18B.start, C18B.rope, C18B.kuga, C18B.call, KB.flown, C18B.kite, C18B.eater, KB.shelf, C18B.act2,
-  KC.came, C18C.start, KC.room, KC.talk, C18C.guest, KC.went, C18C.home, KC.foot, C18C.window, KC.up, C18C.moth, C18C.tear, C18C.act3];
+  KC.came, C18C.start, KC.room, KC.talk, C18C.guest, KC.went, C18C.home, KC.foot, C18C.window, KC.up, C18C.moth, C18C.tear, C18C.act3,
+  ...(process.env.ACT4 ? [C18D.start, KD.ha, KD.hb, KD.hc, C18D.doors, C18D.told, KD.mori, KD.seat, KD.raft, C18D.kari, C18D.nest, KD.tsugi, C18D.iki, C18D.act4, KD.oruka] : [])]; // 第4幕も: ACT4=1 node --import ./test/c18d-open-hook.mjs tools/mark-routes.mjs
 const base = {}; for (const m of Object.values(MAPS)) if (!/^c18/.test(m.id)) for (const w of m.warps || []) for (const f of [].concat(w.show?.all || [])) if (typeof f === 'string' && !/^(c18|@)/.test(f)) base[f] = true;
 const cache = new Map();
 // 1つの 地図の 中の 長さ（from から 全マス）。しかけの 印（@）は 通れると みる

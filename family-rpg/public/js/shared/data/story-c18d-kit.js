@@ -22,6 +22,21 @@ export const light = (t) => [toTime(t), call((run) => [run.owner === run.init ? 
 export const nuno = (t) => call((run) => [['say', 'スピカ', t.replace('{n:nuno}', cloth18((k) => !!run.owner.char.flags?.[k]))]]); // 切れ端の 名前（ハギレ・四角・ノクト二号）
 void mv;
 export const only = (f, steps0) => call((run) => (run.owner.char.flags?.[f] ? [] : typeof steps0 === 'function' ? steps0() : steps0));
+// 静かな 場面: せりふの 間に、操作の ボタンと 目標を 出さない（css の body.hush17。第3幕と 同じ。見えない 役者なので、置く 所は 地図の すみ）
+//   quietly(段) … ほかの 人を かくして 場所を 作る 場面（guestHide → teleport）なら、その 間ぜんぶ。選ぶ・押す 所（choice・together・asks）の 間だけ ボタンを 出す。終わりの 幕が 上がる 前に はずす（c18dScripts が、この 幕の 台本 ぜんぶに かける）
+export const QUIET = 'hush17'; const hushOn = act(QUIET, 'c17bx_none', 0.5, 0.5, 'down', { shadow: false }), hushOff = ['remove', QUIET];
+const isAsk = (s) => ['choice', 'choiceFree', 'together'].includes(s[0]) || !!s.asks, more = (l) => l.some((s) => ['say', 'actor', 'teleport', 'move'].includes(s[0]));
+export function quietly(l) {
+  if (!Array.isArray(l)) return l; const branch = (s, f) => (['choice', 'choiceFree'].includes(s[0]) && Array.isArray(s[3]) ? Object.assign([...s], { 3: s[3].map((b) => (Array.isArray(b) ? f(b) : b)) }) : s);
+  const g = l.findIndex((s) => s[0] === 'guestHide' && s[1]), t = g < 0 ? -1 : l.findIndex((s, i) => i > g && s[0] === 'teleport'); if (t < 0) return l.map((s) => branch(s, quietly));
+  const ins = l.flatMap((s, i) => (i > t && s[0] === 'fade' && s[1] === 'in' ? [i] : [])), end = ins.length > 1 && !more(l.slice(ins.at(-1))) ? ins.at(-1) : -1, out = []; let on = false;
+  l.forEach((s, i) => {
+    if (i === end && on) { out.push(hushOff); on = false; }
+    if (on && isAsk(s)) { const go = more(l.slice(i + 1)); out.push(hushOff, branch(s, (b) => (go && b.length ? [hushOn, ...quietly(b)] : quietly(b)))); if (go) out.push(hushOn); else on = false; return; }
+    out.push(branch(s, quietly)); if (s[0] === 'teleport' && i >= t) { out.push(hushOn); on = true; }
+  });
+  if (on) out.push(hushOff); return out;
+}
 // 小さい 場面: 始めた 人の 所で、話す 人が となりへ 出て 来て、終わったら もどる（場所は かえない）。crew(['no', 'hk'], 段)。立つ 所が ない 人は 出さない
 const COME = { sp, no, hk: (x, y, d) => hk('', x, y, d) }, SEATS = [[-1.6, 0], [1.6, 0], [-1.7, 1.1], [1.7, 1.1], [-1.7, -1], [1.7, -1], [0, 1.5], [0.2, -1.4], [-2.8, 0.4], [2.8, 0.4]];
 const beside = (run, n) => {
@@ -34,8 +49,8 @@ export const crew = (who, steps0, { dir = 'up', look = true, before = [] } = {})
   let at = [], hid = [];
   return [call((run) => {
     at = beside(run, who.length); const s = run.init, l = who.slice(0, at.length); if (!l.length) return before;
-    if (l.includes('hk')) hid = HKS.filter((id) => MAPS[s.map].npcById?.[id]); return [['guestHide', true], ...hid.map((id) => ['hideNpc', id]), ...before, ...l.flatMap((k, i) => [COME[k](s.x, s.y - 0.05, dir), ['move', k, [at[i]], { speed: 2.8, nowait: true }]]), hush(700), ...l.map((k) => ['face', k, dir]), ...(look ? [lookAll(s.x, s.y - 0.6, folk([s.x, s.y], ...at), 'talk')] : [])];
-  }), ...steps0, call(() => (at.length ? [...gone(...who.slice(0, at.length)), ...hid.map((id) => ['hideNpc', id, false]), ['guestHide', false], ['look']] : [['look']]))];
+    if (l.includes('hk')) hid = HKS.filter((id) => MAPS[s.map].npcById?.[id]); return [['guestHide', true], hushOn, ...hid.map((id) => ['hideNpc', id]), ...before, ...l.flatMap((k, i) => [COME[k](s.x, s.y - 0.05, dir), ['move', k, [at[i]], { speed: 2.8, nowait: true }]]), hush(700), ...l.map((k) => ['face', k, dir]), ...(look ? [lookAll(s.x, s.y - 0.6, folk([s.x, s.y], ...at), 'talk')] : [])];
+  }), ...steps0, call(() => (at.length ? [hushOff, ...gone(...who.slice(0, at.length)), ...hid.map((id) => ['hideNpc', id, false]), ['guestHide', false], ['look']] : [['look']]))];
 };
 export const play18 = (f) => ['call', (run) => { const p = run.world.play18d; if (p) f(p, run.world, run.init, run); }]; // しかけ（world/c18d-play.js）
 export const saveNow = ['call', (run) => { run.world.markDirty?.(); run.world.saveNow?.({ urgent: true }); }]; // しおり
