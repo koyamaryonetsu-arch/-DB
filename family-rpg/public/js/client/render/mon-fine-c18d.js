@@ -72,7 +72,7 @@ function hane(cv, S) {
   for (let i = 0; i < 9; i++) { const a = -Math.PI / 2 + (i - 4) * 0.42 + 0.3 + w * 0.05 + S.hit * -0.3, l = 27 - abs(i - 4) * 1.6; plume(K, lean(1) + (i - 4) * 1.4, -H - 12 + abs(i - 4) * 1.6, a, l, M[(i * 2 + 1) % 7], { bias: 0.04 - (i - 4) * 0.03 }); }
   for (const [x, y, a] of [[-78, -2, 0.2], [-62, -1, 2.9], [70, -1, 2.7]]) plume(K, x, y, a, 17, PLM, { cast: false });
 }
-const haneFx = (g, S) => { if (!S.idle && !S.hit && !S.wind) return; const T = S.idle ? S.t : 0.4; for (const [x, p] of [[-86, 0], [74, 0.5], [-60, 0.75]]) { const q = (T + p) % 1, X = x + sin(q * TAU) * 8, Y = -150 + q * 140, a = sin(q * Math.PI) * 0.8; g.line([[X - 7, Y - 2], [X, Y], [X + 7, Y - 3]], '#f4f6f2', a, 5); } if (S.hit) for (const [x, y, l] of [[-116, -120, 30], [-124, -92, 40], [-114, -60, 28]]) g.line([[x, y], [x + l, y + 3]], '#e6eef0', 0.6, 4); };
+const haneFx = (g, S) => { if (!S.idle && !S.hit && !S.wind) return; const T = S.idle ? S.t : 0.4; for (const [x, p] of [[-86, 0], [74, 0.5], [-60, 0.75]]) { const q = (T + p) % 1, X = x + sin(q * TAU) * 8, Y = -150 + q * 140, a = sin(q * Math.PI) * 0.8; g.line([[X - 6, Y - 5], [X, Y - 1], [X + 5, Y + 5]], '#f4f6f2', a, 5); } if (S.hit) for (const [x, y, l] of [[-116, -120, 30], [-124, -92, 40], [-114, -60, 28]]) g.line([[x, y], [x + l, y + 3]], '#e6eef0', 0.6, 4); };
 // ═════ 殻かぶり ═════ 大きすぎる 殻。ひびの すき間は 暗いだけ。下から、やわらかい 足が 2本
 function kara(cv, S) {
   const dn = S.down, K = stand(cv, S, { go: 14, rot: 0.8, fall: 0.03 }).sub(0, -S.hurt * 1.4 - 2), w = S.sway, st = S.idle ? sin(S.t * TAU) : 0, y = dn * 20 - S.breath * 1.2 - S.wind * -5, a = st * 0.035 + S.hit * -0.26 + S.wind * 0.18 + dn * 0.14;
