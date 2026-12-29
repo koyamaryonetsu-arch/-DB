@@ -6,7 +6,7 @@ import { person } from './c18a-play.mjs';
 import { fixedWorld, place } from './c9a-play.js';
 import { step, joinParty, pathTo } from './qb-helpers.js';
 import { cut, back } from './c18d-story.mjs';
-import { MAPS } from '../public/js/shared/maps/index.js';
+import { MAPS, isBlocked } from '../public/js/shared/maps/index.js';
 import { track18 } from '../public/js/shared/c18d-rules.js';
 import { play18dSnap, PLAY18D } from '../public/js/shared/world/c18d-play.js';
 import { C18A_LINE } from '../public/js/shared/maps/c18a-flags.js';
@@ -20,6 +20,12 @@ const fu = (q) => play18dSnap(q.world, q.s)?.fu || null, opt = { skip: !PART6_C1
 const settle = (w, l, n = 90) => step(w, l, n); // 9秒: 着いて、振り向く まで
 const ahead = (q, t, what, slack = 1) => { const f = fu(q), me = t.near(q.s.x, q.s.y); assert.ok(f, `${what} いない`); const at = t.near(f[0], f[1]); assert.ok(at.d < 0.8, `${what} 道の 外 ${f}`); assert.ok(at.p >= Math.min(t.len - 0.6, me.p + slack), `${what} 家族 ${q.s.x},${q.s.y}（${me.p}） フウラ ${f}（${at.p}）`); assert.equal(f[4], 0, `${what} 止まって いる`); assert.ok(['furi', ''].includes(f[3]), `${what} 立って いる`); };
 const put = async (l, map, x, y) => { for (const q of l) { q.world.placeSession(q.s, map, x, y, 'up', true); q.s.repelUntil = 1e15; } await step(l[0].world, l); };
+
+test('フウラの 道は、歩ける 所と 枝の 上だけ（岩や 壁の 上に 立たない）・黒い 枝と 道の 枝を ちゃんと 通る', opt, () => {
+  for (const id of [W.n1, W.n2, W.n3, W.t1, W.t2]) { const m = MAPS[id], bs = m.branch18 || [], on = (b, x, y) => x >= b.x && x < b.x + b.w && y >= b.y && y < b.y + b.h, hit = new Set();
+    for (const l of [m.lead18, m.lead18b && [...m.lead18, ...m.lead18b]].filter(Boolean)) { const t = track18(l); for (let p = 0; p <= t.len; p += 0.25) { const q = t.at(p), x = Math.floor(q.x), y = Math.floor(q.y), b = bs.find((e) => on(e, x, y)); if (b) hit.add(b.id); assert.ok(b || !isBlocked(m, x, y, () => true), `${id} ${x},${y}`); } }
+    for (const b of bs) if (b.c === 'k') assert.ok(hit.has(b.id), `${id} 枝 ${b.id}`); }
+});
 
 for (const [name, map, flags] of [['1階', W.n1, TOLD], ['2階', W.n2, TOLD], ['3階', W.n3, TOLD], ['幹 1階', W.t1, NEST], ['幹 2階', W.t2, NEST]]) test(`${name}: 道を 進む 間、いつも 先で 待って いる`, opt, async () => {
   const w = fixedWorld(18471), a = await person(w, 'ソラ', flags), b = await person(w, 'ママ', flags); await joinParty(w, a, b); const l = [a, b], m = MAPS[map], t = track18(m.lead18), called = new Set();
