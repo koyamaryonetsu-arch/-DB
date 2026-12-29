@@ -238,7 +238,7 @@ async function main(mode) {
   if (mode === 'acts') {
     // 幕の 見分け（shared/screen-maps.js）: 第1幕の 時から 開いた ままの 画面は、章の 番号 18 だけを 答える → 第1幕まで
     const hello = (b, m) => { b.conn.web = true; b.send({ t: 'hello', pw: '', ...m }); }, told = (b, n) => b.msgs.slice(n).some((m) => m.t === 'toast' && /開き直/.test(m.text));
-    const ids = [...new Set([...Object.keys(MAPS), ...Object.keys(SCRIPTS)])].filter((id) => /^c18[b-z]_/.test(id)); assert.ok(ids.length > 100);
+    const ids = [...new Set([...Object.keys(MAPS), ...Object.keys(SCRIPTS)])].filter((id) => /^c(1[89]|[2-9]\d)[b-z]_/.test(id)); assert.ok(ids.length > 100);
     { const b = new Bot(fixedWorld(18381), 'ソラ'); for (const [m, old] of [[{ maps: 18 }, true], [{ maps: 18, c18b: 0 }, true], [{ maps: 18, ...knownActs() }, false], [{ maps: 17, c18b: 1 }, false], [{ maps: 18 }, true]]) { hello(b, m); for (const id of ids) assert.equal(screenOld(b.s, id), old || !knownActs()[id.slice(0, 4)], `${id} ${JSON.stringify(m)}`); assert.equal(screenOld(b.s, 'c18a_top'), m.maps < 18); } assert.equal(knownActs().c18b, 1); assert.ok(ids.every((id) => SCREEN_ACTS.includes(id.slice(0, 4))), '幕の 表（screen-maps.js の ACT_OPEN）に 1行'); }
     const S = [[null, 'c18b_start_event', M.top, TP.stand.x, TP.line.y + 2, []], [B.kuga, 'c18b_call_event', 'sea', 23, 42, []], [B.call, 'c18b_kite_event', 'sea', 23, 42, []], [K.shelf, 'fq_galley_v1', 'sea', 23, 42, [K.pack]], [K.shelf, 'c17d_x_uki', 'sea', 23, 42, [K.pack]], [K.shelf, 'elder', 'sea', 23, 42, [K.o3]], [B.act2, 'c18a_x_door7', 'sea', 23, 42, []]];
     const acts = (c) => JSON.stringify(Object.keys(c.flags).filter((k) => /c18(b_|_act2)/.test(k)).sort()), dirty = (b, n) => steps(b, n).some((q) => /c18b/.test(JSON.stringify(q)));

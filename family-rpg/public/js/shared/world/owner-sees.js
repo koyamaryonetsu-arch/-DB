@@ -8,7 +8,7 @@
 import { SCRIPTS } from '../data/story.js';
 import { LATER, LATER_AT } from '../data/owner-sees.js';
 import { MAPS, condOk } from '../maps/index.js';
-import { screenOld } from '../screen-maps.js';
+import { screenOld, tellScreenOld, tellTheirScreenOld } from '../screen-maps.js';
 import { partyOf } from './party.js';
 import { readingResult } from './battles.js';
 import { waitsOf, pendOwner, ownerGone, ownerState, goneFor } from './owner-state.js';
@@ -20,8 +20,9 @@ export const ASK_AGAIN = 60000; // 「待つ」と 答えた 後
 const NEAR = 16, FORGET = 60000;
 
 // 今 どうするか: 'go' 始めて よい / 'wait' 待つ / 'ask'「先に見る？」と 聞く
+const oldOwner = (world, s, id, fn, owner) => screenOld(owner, s.map) || screenOld(owner, fn.sceneOf?.(scriptCtx(s, owner, world)) || id); // 画面が 古くて、この 場面を 見られない
 function verdict(world, s, id, fn, owner) {
-  const old = screenOld(owner, s.map) || screenOld(owner, fn.sceneOf?.(scriptCtx(s, owner, world)) || id); // 画面が 古くて、この 場面を 見られない
+  const old = oldOwner(world, s, id, fn, owner);
   if (!fn.needOwner && (old || (owner.map !== s.map && fn.sees.skip?.(scriptCtx(s, owner, world))?.(owner)))) return 'go';
   const st = ownerState(world, s, owner);
   if (st === 'ok') return 'go';
@@ -35,6 +36,11 @@ function verdict(world, s, id, fn, owner) {
 export function ownerGate(world, s, id, fn, owner) {
   if (!(fn.raw || fn)(scriptCtx(s, owner, world))?.length) return true; // 今は 何も 起きない
   if (fn.sees.free?.(scriptCtx(s, owner, world))) return true; // 物語は まだ 進まない（船へ 登る だけ など）
+  if (fn.needOwner && oldOwner(world, s, id, fn, owner)) { // 待って いても 来られない: 開き直して ほしいのは だれか
+    tellTheirScreenOld(world, s, owner);
+    if (!owner.away && owner.inWorld) tellScreenOld(world, owner);
+    return false;
+  }
   const v = verdict(world, s, id, fn, owner);
   if (v === 'go') return true;
   if (v === 'wait') { pendOwner(world, s, id, owner, true); return false; }

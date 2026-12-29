@@ -30,7 +30,7 @@ import { together, takeTogether, tickTogether, watchTogether } from './together.
 import { fuuraFly } from './fuura-fly.js'; // 第6部
 import { fillLand } from '../land-names.js';
 import { repairObjective, part5Stale } from '../data/progress.js';
-import { screenOld, tellScreenOld } from '../screen-maps.js';
+import { screenOld, tellScreenOld, tellTheirScreenOld } from '../screen-maps.js';
 import { ownerGone } from './owner-state.js';
 import { ownerGate, noteMissed } from './owner-sees.js'; // 物語の リーダーが 1行も 見ない まま 進まない ように
 
@@ -1022,7 +1022,7 @@ export function runScript(world, s, scriptId, opts = {}) {
   const scene = fn.sceneOf?.(scriptCtx(init, owner, world)) || null, sceneId = scene || scriptId;
   if (screenOld(init, sceneId)) {
     tellScreenOld(world, init);
-    if (init !== s) tellScreenOld(world, s);
+    if (init !== s) (screenOld(s, sceneId) ? tellScreenOld(world, s) : tellTheirScreenOld(world, s, init)); // 自分の 画面は 新しい 人には、だれの 画面かを
     return false;
   }
   if (splitOwner && fn.sees && !ownerGate(world, s, scriptId, fn, splitOwner)) return false;

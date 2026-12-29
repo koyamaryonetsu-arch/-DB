@@ -24,7 +24,7 @@ import { SCRIPTS } from '../public/js/shared/data/story.js';
 import { storyPlace } from '../public/js/shared/world/shiori.js';
 import { runScript } from '../public/js/shared/world/scripts.js';
 import { ruraShown } from '../public/js/shared/data/rura-places.js';
-import { screenOld } from '../public/js/shared/screen-maps.js';
+import { screenOld, screenBehind, knownActs, knownChapter } from '../public/js/shared/screen-maps.js';
 
 const back = async (b, conn = {}) => { b.world.disconnect(b.s, b.conn); const n = new Bot(b.world, b.name); await n.login(); Object.assign(n.conn, conn); n.send({ t: 'play', id: b.s.char.id }); n.s.repelUntil = 1e15; answers(n, YES()); return n; };
 const says = (b, from = 0) => b.msgs.slice(from).filter((m) => m.t === 'script').flatMap((m) => m.steps).filter((q) => q[0] === 'say').map((q) => `${q[1]}:${q[2]}`);
@@ -66,6 +66,32 @@ test('古い 画面の 人: 始まらない・知らせが 出る・動ける・
   const e = await person(w, 'ママ', UPTO(K.neta)), o = await back(e, OLD), gates = Object.values(MAPS).flatMap((q) => (C19A_MAP_IDS.includes(q.id) ? [] : (q.warps || []).filter((x) => C19A_MAP_IDS.includes(x.to?.map)).map((x) => [q.id, x]))); assert.ok(gates.length);
   for (const [id, q] of gates) { await place(o, id, Math.floor(q.x), Math.floor(q.y)); await quiet(w, [o]); assert.ok(!C19A_MAP_IDS.includes(o.s.map), `${id} から 入らない`); assert.ok(!o.s.busy); }
   for (const id of C19A_MAP_IDS) { const w = fixedWorld(19891), f = await person(w, 'パパ', UPTO(C.ame)); await place(f, id, 20, 20); const g = await back(f, OLD); await quiet(w, [g]); assert.ok(!g.s.busy); assert.ok(told(g) || !C19A_MAP_IDS.includes(g.s.map), `${id} ${g.s.map}`); }
+});
+const NEW = { web: true, maps: knownChapter(MAPS), ...Object.fromEntries(Object.entries(knownActs()).map(([k, v]) => [k, v === 1])) }, toasts = (b, from) => b.msgs.slice(from).filter((m) => m.t === 'toast').map((m) => m.text), OPEN = /^新しい冒険の前に、\n画面を開き直してね$/, THEIRS = /^ソラの画面が、古いままだよ。\n開き直してもらおう$/;
+const press = async (w, l, b, id) => { const n = l.map((q) => q.msgs.length); w.clock?.(20000); for (const q of l) { q.s.screenOldAt = q.s.storyHintAt = -1e9; } b.send({ t: 'interact', kind: 'npc', id }); assert.ok(await quiet(w, l), id); return l.map((q, i) => toasts(q, n[i])); };
+test('古い 画面に まだ 見えて いる 前の 版の 人（うろの ハルカなど）に 話す・戸を しらべる: 開き直してと 知らせる。新しい 画面では 何も 出ない', async () => {
+  const w = fixedWorld(19892), a = await person(w, 'ソラ', DONE), o = await back(a, OLD), top = MAPS[W4.top], gone = top.npcById.c18d_haruka_u; assert.ok(screenBehind(o.s)); assert.ok(!condOk(gone.show, w.hasFlagFn(o.s)), '今は いない');
+  await place(o, W4.top, Math.floor(gone.x), Math.floor(gone.y) + 1); assert.match((await press(w, [o], o, 'c18d_haruka_u'))[0].join('|'), OPEN); assert.ok(!o.s.busy && !MINE.some((f) => o.s.char.flags[f]));
+  assert.match((await press(w, [o], o, 'もう_ない_人'))[0].join('|'), OPEN, '新しい 版で けした 人');
+  const m = await back(o, NEW); assert.ok(!screenBehind(m.s)); await place(m, W4.top, Math.floor(gone.x), Math.floor(gone.y) + 1); assert.deepEqual((await press(w, [m], m, 'c18d_haruka_u'))[0], [], '新しい 画面');
+  // 船着き場への 戸: 古い 画面では 床に 見える
+  const e = await back(await person(w, 'ママ', UPTO(K.neta)), OLD), town = Object.values(MAPS).find((q) => q.warps?.some((x) => x.to?.map === W.dock) && !C19A_MAP_IDS.includes(q.id)), h = town.warps.find((x) => x.to?.map === W.dock); await place(e, town.id, h.x, h.y - 1); e.s.screenOldAt = -1e9; const n = e.msgs.length; e.send({ t: 'interact', kind: 'tile', x: h.x, y: h.y }); await quiet(w, [e]); assert.match(toasts(e, n).join('|'), OPEN); assert.equal(e.s.map, town.id);
+});
+test('新しい 画面と 古い 画面が いっしょ: リーダーが 古い（そば・遠く・ほかの 地図・画面を 閉じた）→ 始まらない・開き直して ほしいのが だれか 分かる。家族が 古い → 始まって、その 人だけ のこる。だれも 止まらない', async () => {
+  const h = MAPS[W4.top].npcById.c19a_haruka_u, x = Math.floor(h.x), y = Math.floor(h.y); let seed = 19893;
+  for (const at of ['near', 'wide', 'map', 'gone']) {
+    const w = fixedWorld(seed++), a = await person(w, 'ソラ', DONE), b = await person(w, 'ママ'), l = [a, b]; await joinParty(w, a, b); Object.assign(a.s.conn, OLD); Object.assign(b.s.conn, NEW); answers(a, YES()); answers(b, YES()); await place(b, W4.top, x, y + 1);
+    if (at === 'map') await place(a, W4.town || 'c18c_town', 36, 43); else await place(a, W4.top, x, at === 'wide' ? 45 : y + 2, 'up', { bots: [b] }); if (at === 'gone') { a.s.hidden = true; a.s.hiddenAt = w.now(); }
+    const [ta, tb] = await press(w, l, b, 'c19a_haruka_u'); assert.match(tb.join('|'), THEIRS, `${at} ママ`); if (at !== 'gone') assert.match(ta.join('|'), OPEN, `${at} ソラ`); assert.ok(!a.s.busy && !b.s.busy && !MINE.some((f) => a.s.char.flags[f]), at); assert.deepEqual([says(a), says(b)].flat().filter((q) => /^ハルカ/.test(q)), [], at);
+    a.s.hidden = false; if (at === 'near') { const [, t2] = await press(w, l, a, 'c18d_haruka_u'); assert.deepEqual(t2, []); Object.assign(a.s.conn, NEW); await press(w, l, b, 'c19a_haruka_u'); assert.ok(a.s.char.flags[K.neta], '開き直したら 始まる'); }
+  }
+  const w = fixedWorld(seed), a = await person(w, 'ソラ', DONE), b = await person(w, 'ママ'); await joinParty(w, a, b); Object.assign(a.s.conn, NEW); Object.assign(b.s.conn, OLD); answers(a, YES()); answers(b, YES()); await place(a, W4.top, x, y + 1); await place(b, W4.top, x, y + 2, 'up', { bots: [a] });
+  assert.match((await press(w, [a, b], b, 'c18d_haruka_u'))[1].join('|'), OPEN); assert.ok(!a.s.char.flags[K.neta]);
+  const [, tb] = await press(w, [a, b], a, 'c19a_haruka_u'); assert.ok(a.s.char.flags[K.neta]); assert.match(tb.join('|'), OPEN); assert.ok(!a.s.busy && !b.s.busy); assert.equal(b.s.map, W4.top);
+});
+test('画面の 版: 第2章の 第2幕からも、幕ごとに 見分ける（今の 画面は c19b を 知らない）', () => {
+  const s = (c) => ({ conn: { web: true, ...c } }); for (const id of ['c19b_dock', 'c19c_x_event', 'c20b_x']) { assert.ok(screenOld(s({ ...NEW, maps: 20 }), id), id); assert.ok(!screenOld({ conn: {} }, id), 'ひとりモード'); }
+  assert.ok(!screenOld(s({ maps: 19, c19b: true }), 'c19b_dock')); for (const id of [...C19A_MAP_IDS, 'c19a_start0_event', 'c19a_side', 'c18d_top']) assert.ok(!screenOld(s(NEW), id), id); assert.ok(screenOld(s({ ...NEW, c18d: false }), 'c18d_top')); assert.ok(screenBehind(s({ ...NEW, c18d: false })) && screenBehind(s({ ...NEW, maps: 18 })) && !screenBehind(s(NEW)) && !screenBehind({ conn: {} }));
 });
 test('出口: 第2章の どの 地図からも・どの 段でも・入って きた きろくが なくても、ルーラ・羽・リレミト・導きの糸で 外へ 出られる', async () => {
   const ctx = await warpWorld(), { c } = ctx; let n = 0; for (const f of DONE) c.flags[f] = true; const to = new Set();

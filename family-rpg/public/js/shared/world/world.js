@@ -5,7 +5,7 @@
 import { dishMessage } from './dish.js'; // 第147回: わが家の一品
 // 第150回: 名前をつける（家族が つけた 場所の 名前・相棒の 名前。world/land.js）と、第5部の 相棒・首長の 足（world/c15a-steps.js）
 import { loadLand, landOf, landMsg, mergeLandInto } from './land.js';
-import { screenOld, tellScreenOld, SCREEN_OLD_TEXT, SCREEN_ACTS } from '../screen-maps.js';
+import { screenOld, screenBehind, tellScreenOld, SCREEN_OLD_TEXT, SCREEN_ACTS } from '../screen-maps.js';
 import { fillLand } from '../land-names.js';
 import { buddyAt, buddyNear, tickC15a } from './c15a-steps.js';
 import { vehicleSnap } from './vehicles.js';
@@ -1189,7 +1189,8 @@ export class GameWorld {
     const hasFlag = this.hasFlagFn(s);
     if (msg.kind === 'npc') {
       const n = map.npcById[msg.id];
-      if (!n || !condOk(n.show, hasFlag)) return;
+      // 今は いない 人に 話した: 画面が 古くて、前の 版の 人が まだ 見えて いる 時は 知らせる
+      if (!n || !condOk(n.show, hasFlag)) return screenBehind(s) ? tellScreenOld(this, s) : undefined;
       const reach = (n.wander || 0) + (n.big ? 3.5 : 2.6);
       const w18 = fuuraAt18(this, s, n); // 第4幕: 前を 歩く フウラ（いる 所が かわる）
       if (Math.hypot((w18 ? w18.x : n.x + 0.5) - s.x, (w18 ? w18.y : n.y + 0.5) - s.y) > reach + 1.5) return;
@@ -1215,6 +1216,9 @@ export class GameWorld {
     if (c11cInteract(this, s, tx, ty)) return;
     if (play19Interact(this, s, tx, ty)) return; // 種・土・葉の 舟（world/c19a-play.js）
     const key = ty * map.w + tx;
+    // 知らない 章の 地図への 戸を しらべた（古い 画面では、ただの 床や かべに 見える）
+    const door = screenBehind(s) && map.warpAt?.get(key);
+    if (door && condOk(door.show, hasFlag) && screenOld(s, door.to?.map)) return tellScreenOld(this, s);
     // たからばこ（フィールドの 宝箱は 開けると きえる）
     const chest = map.chestAt.get(key);
     if (chest && condOk(chest.show, hasFlag) && !(chestVanishes(map) && s.char.chests[chest.id])) return this.openChest(s, chest);

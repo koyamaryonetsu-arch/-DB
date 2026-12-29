@@ -27,13 +27,13 @@ export const knownChapter = (MAPS) => Object.keys(MAPS).reduce((n, id) => (chapt
 //   ★ 章が ふえたら ここにも 1行
 export const CHAPTER_START = { 15: C15A.start, 16: C16A.start, 17: C17A.start, 18: C18A.start, 19: C19A.start };
 
-// 第6部は 幕ごとに 届ける（章の 番号は どの 幕も 18）→ 幕も 見分ける。画面は あいさつで、開いて いる 幕を 1つずつ 送る（c18b: 1 など。client/net.js）
+// 第6部は 幕ごとに 届ける（章の 番号は 第1章の どの 幕も 18・第2章の どの 幕も 19）→ 2つ目からの 幕も 見分ける（1つ目の 幕は 章の 番号で 分かる）。画面は あいさつで、開いて いる 幕を 1つずつ 送る（c18b: 1 など。client/net.js）
 //   番号だけの 画面・旗を 閉じた 版の 画面（c18b: 0）は、前の 幕まで。id は かならず c18b_…・c18c_… で 始める（前からの 人から 始まる 場面は 台本の sceneOf が 返す）
-//   ★ 幕が ふえたら ここに 1行（書きわすれても、その 幕を「知らない」に なる だけ）
+//   ★ 幕が ふえたら ここに 1行。第2章の 第2幕なら c19b（書きわすれても、その 幕を「知らない」に なる だけ）
 const ACT_OPEN = { c18b: PART6_C18B_OPEN, c18c: PART6_C18C_OPEN, c18d: PART6_C18D_OPEN };
 export const SCREEN_ACTS = Object.keys(ACT_OPEN);
 export const knownActs = () => Object.fromEntries(SCREEN_ACTS.map((k) => [k, ACT_OPEN[k] ? 1 : 0]));
-const actOf = (id) => /^(c18[b-z])_/.exec(String(id || ''))?.[1];
+const actOf = (id) => /^(c(?:1[89]|[2-9]\d)[b-z])_/.exec(String(id || ''))?.[1];
 
 // その 人の 画面が、その 地図・台本を まだ 知らないか
 export function screenOld(s, id) {
@@ -48,6 +48,9 @@ export function screenOld(s, id) {
   const need = chapterOfId(id);
   return need >= SCREEN_FROM && !!s?.conn?.web && !((s.conn.maps || 0) >= need);
 }
+// その 人の 画面が、今 開いて いる 一番 新しい 所を 知らない 版か（どの 場面・地図か 決まらない 時に 使う: 古い 画面だけに 見えて いる 人に 話した など）
+const NEWEST = Math.max(SCREEN_FROM, ...Object.entries(CHAPTER_OPEN).filter(([, open]) => open).map(([n]) => Number(n)));
+export const screenBehind = (s) => !!s?.conn?.web && ((s.conn.maps || 0) < NEWEST || SCREEN_ACTS.some((k) => ACT_OPEN[k] && !s.conn[k]));
 // 知らせる（ふみなおす たびに 出さない ように 間を あける）
 export function tellScreenOld(world, s) {
   const now = world.now();
@@ -59,4 +62,11 @@ export function tellScreenOld(world, s) {
   world.send(s, { t: 'toast', text, ms: 3200 });
   const conn = s.conn, t = setTimeout(() => { if (s.conn === conn && world.sessions.has(s.id)) world.send(s, { t: 'toast', text, ms: 3200 }); }, 3200);
   t.unref?.();
+}
+// 新しい 画面の 人へ: 開き直して ほしいのは だれか（リーダーの 画面が 古くて、いっしょの 場面を 始められない 時）
+export function tellTheirScreenOld(world, s, who) {
+  const now = world.now(), name = who.char?.name;
+  if (s.storyHintAt > now - 8000 || !name) return;
+  s.storyHintAt = now;
+  world.send(s, { t: 'toast', text: `${name}の画面が、古いままだよ。\n開き直してもらおう`, ms: 6000 });
 }
