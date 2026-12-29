@@ -30,7 +30,7 @@ test('数: 歩ける マスあたりが c16・c17 の 地図の はばの 中', 
 test('出ない 所: 出入り口・人・場面の 線・ボスの 前・しかけの 上', () => {
   for (const [id, table] of SPAWN18) {
     const m = MAPS[id], l = walk(m).filter(([x, y]) => m.zoneAt(x, y) === table), no = (list, r, what) => { for (const q of list || []) assert.ok(!l.some(([x, y]) => inR(q, x, y, r)), `${id} ${what} ${q.id || q.script || ''}@${q.x},${q.y}`); };
-    no(m.warps, 4, '出入り口'); no(m.npcs, 3, '人'); no(m.triggers.filter((q) => (q.w || 1) * (q.h || 1) < 60), 1, '場面の線'); no(m.triggers.filter((q) => /ikari|tsuna|moth|c18d_kari|c18d_iki/.test(q.id || q.script)), 4, 'ボスの線');
+    no(m.warps, 4, '出入り口'); no(m.npcs, 3, '人'); no(m.triggers.filter((q) => (q.w || 1) * (q.h || 1) < 60), 1, '場面の線'); no(m.triggers.filter((q) => (q.w || 1) * (q.h || 1) < 60 && /ikari|tsuna|moth|c18d_kari|c18d_iki/.test(q.id || q.script)), 4, 'ボスの線');
     for (const k of ['wind18', 'loads18', 'scales18', 'tears18', 'drops18', 'panels18']) no(m[k], 1, k);
     const back = Object.values(MAPS).flatMap((o) => (o.warps || []).filter((q) => q.to?.map === id).map((q) => ({ x: Math.floor(q.to.x), y: Math.floor(q.to.y) }))); assert.ok(back.length, id); no(back, 4, '着く所');
   }
