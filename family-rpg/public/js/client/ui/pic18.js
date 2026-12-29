@@ -36,8 +36,8 @@ export function pic18(g, kind, o = {}) {
   c.box = el('div', { class: `pic18 p18-${kind}` }, cv); if (o.lines) c.box.append(el('div', { class: 'p18-lines' }, ...o.lines.map((t, i) => el('div', { class: i ? 'big' : 'small', text: t }))));
   if (o.paper) c.box.append(el('div', { class: 'p18-paper' }, ...o.paper.map((t) => el('div', { text: t })), o.day ? el('div', { class: 'day', text: o.day }) : null)); // 古い 紙の 上の 字（第3幕 7-2）。日付は 6秒 あとから
   document.getElementById('fx').append(c.box); document.body.classList.add('pic18-on'); cur = c;
-  if (old) setTimeout(() => { cancelAnimationFrame(old.raf); old.box.remove(); }, FADE);
-  Promise.all([import('../render/c18-pics.js'), import('../field.js')]).then(([m, f]) => { c.pics = m.PICS18; c.env.npcSprite = f.npcSprite; size(c); if (o.paper && c.pics[kind]) c.box.classList.add('ink'); c.t0 = c.at = now(); c.box.classList.add('on'); }).catch((e) => { console.warn('pic18', e); c.box.classList.add('on'); });
+  const drop = () => { if (old) setTimeout(() => { cancelAnimationFrame(old.raf); old.box.remove(); }, FADE + 80); }; // 前の 絵は、新しい 絵が 全部 出てから しまう（先に しまうと、間に 場所の 絵が 見えた。第6部 第3幕の 最後）
+  Promise.all([import('../render/c18-pics.js'), import('../field.js')]).then(([m, f]) => { c.pics = m.PICS18; c.env.npcSprite = f.npcSprite; size(c); if (o.paper && c.pics[kind]) c.box.classList.add('ink'); c.t0 = c.at = now(); c.box.classList.add('on'); drop(); }).catch((e) => { console.warn('pic18', e); c.box.classList.add('on'); drop(); });
   tick(c); return null;
 }
 

@@ -396,12 +396,19 @@ const IDLES = [0, 1, 2, 3, 4, 5];
 export const MONS = new MonCache();
 // 台本の 役者の 魔物（'monf:<id>@<大きさ〈ドット〉>'）: 物語の 大事な 所なので、おそい きかいでも いつも こまかい 絵で（1コマだけ その場で かく。第148回）
 const actorCv = new Map();
+// 横へ すけて 消える 所: 立体の 画面では、半分より うすい 点が まるごと 消えて、まっすぐ 切れて 見える。段ごとに 長さを かえて、ほつれた 布の はしに する（第6部 第3幕の ボスの 役者の 絵だけ）
+function fray(c) {
+  const g = c.getContext('2d'), w = c.width, h = c.height, im = g.getImageData(0, 0, w, h), d = im.data, wob = (y) => 0.46 + 0.2 * Math.sin(y * 0.21) + 0.14 * Math.sin(y * 0.57 + 1.3) + 0.1 * Math.sin(y * 1.31 + 0.4);
+  for (let y = 0, k = 3; y < h; y++) { const t = 255 * Math.max(0.1, Math.min(0.9, wob(y * 124 / h * 2))); for (let x = 0; x < w; x++, k += 4) if (x > w * 0.6 && d[k] && d[k] < 250) d[k] = d[k] > t ? 255 : 0; }
+  g.putImageData(im, 0, 0);
+}
 export function monActor(kind) {
   let c = actorCv.get(kind);
   if (c !== undefined) return c;
   const [sp, lim] = kind.slice(5).split('@'), o = fineOf(sp), d = o && MONS.dims(o, Number(lim) || 32, 0);
   c = o ? toCanvas(paintMon({ art: o.art, f: 0, tint: o.tint, W: d.W, H: d.H, res: d.res })) : null;
   if (c) c.sw = d.sw;
+  if (c && sp.startsWith('c18c_hokorobi')) fray(c);
   actorCv.set(kind, c);
   return c;
 }
