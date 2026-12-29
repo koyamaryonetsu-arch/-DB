@@ -4,6 +4,7 @@
 //   ★ コマンドで 動かす 時は、旗（PART6_C18A_OPEN）だけ true に した 物を 読んで はかる（店の ランク 26 の 品も 着る）。ファイルの 旗は かえない
 //     tsuna・koe（第2幕）と zako の b は、PART6_C18B_OPEN も 開けて 読む。綱切りは 行商に 会う 前なので ランク 26・声集めは ランク 27
 //     hikui・hokorobi（第3幕）と zako の c は、PART6_C18C_OPEN も。どちらも 町の 市の ランク 28
+//     karisu・ikizumari・ooiki（第4幕）と zako の d は、PART6_C18D_OPEN も。ツギの 店の ランク 29（借り巣は 店の 前なので 28）
 //   つかいかた:
 //     node tools/sim-ch18.mjs win [回数] [ikari,nomi,tsuna,koe,hikui,hokorobi] [やり方,…]   … 勝ちやすさの 表
 //       やり方 … p4:know 知っている 4人・p4:first 初めての 4人・p4:plain しくみの 命令を 一度も 使わない・p4:auto・k1fam／k1npc:know 1人と 自動の 仲間・k2npc・p2・p3・p5・solo
@@ -13,12 +14,13 @@
 //   めやす: 知って いる 4人 8わり5分・5〜6分／初めての 4人 5わり前後／1人と 自動の 仲間でも 最後まで
 // ・初めての 人（first）… 命令「ふんばる」を、だれかが 1回 飲まれるまで 知らない。知った あとも、4回に 1回は 気づかない。胸が 開く 時を 待たない・ふだんの えらび方は「しくみなし」の 人
 //     綱切り … 荷が 1回 落ちるまで「引く」を 知らない。声集め … 一度 開くまで 声の 事を 気に しない。知った あとも 4回に 1回は 気づかない
+//     借り巣 … 三回 移るまで「先に入る」を ためさない・ふさがない 方が よい 細い枝も、時々 ふさぐ。息づまり … 一度 むせるまで「息を吐く」を ためさない・知った あとも 4回に 1回は 気づかない・時々 重ねる
 //     灯食い … 3回 攻撃を 受けるまで「かかげる」を ためさない。続けて 同じ 人が かかげて 食われる 事も ある。ほころび … 一度 引き裂かれるまで「押さえる」を 知らない。知った あとも、早く 代わりすぎる 事が ある
 import { spawnSync } from 'node:child_process';
 const ACT = (re, z) => re.test(`${process.argv[4] || ''} ${process.env.BOSS || ''}`) || (process.argv[2] === 'zako' && process.argv[4] === z);
-const ACT3 = ACT(/hikui|hokorobi/, 'c'), ACT2 = ACT(/tsuna|koe/, 'b');
+const ACT4 = ACT(/karisu|ikizumari|ooiki/, 'd'), ACT3 = ACT(/hikui|hokorobi/, 'c'), ACT2 = ACT(/tsuna|koe/, 'b');
 if (process.argv[1]?.endsWith('sim-ch18.mjs') && !process.env.C18A_SIM) {
-  const r = spawnSync(process.execPath, ['--no-warnings', '--import', new URL(ACT3 ? '../test/c18c-open-hook.mjs' : ACT2 ? '../test/c18b-open-hook.mjs' : '../test/c18a-open-hook.mjs', import.meta.url).href, ...process.argv.slice(1)], { stdio: 'inherit', env: { ...process.env, C18A_SIM: '1' } });
+  const r = spawnSync(process.execPath, ['--no-warnings', '--import', new URL(ACT4 ? '../test/c18d-open-hook.mjs' : ACT3 ? '../test/c18c-open-hook.mjs' : ACT2 ? '../test/c18b-open-hook.mjs' : '../test/c18a-open-hook.mjs', import.meta.url).href, ...process.argv.slice(1)], { stdio: 'inherit', env: { ...process.env, C18A_SIM: '1' } });
   process.exit(r.status ?? 1);
 }
 const S15 = await import('./sim-ch15.mjs');
@@ -32,19 +34,21 @@ const { MONSTERS } = await import('../public/js/shared/data/monsters.js');
 const { C18A_BATTLE, C18A_LV } = await import('../public/js/shared/maps/c18a-flags.js');
 const { C18B_BATTLE, C18B_LV } = await import('../public/js/shared/maps/c18b-flags.js');
 const { C18C_BATTLE, C18C_LV } = await import('../public/js/shared/maps/c18c-flags.js');
+const { C18D_BATTLE, C18D_LV } = await import('../public/js/shared/maps/c18d-flags.js');
+const { ENTER, BLOW } = await import('../public/js/shared/data/abilities-c18d.js');
 const { RAISE, HOLD } = await import('../public/js/shared/data/abilities-c18c.js');
 const { BRACE } = await import('../public/js/shared/data/abilities-c18a.js');
 const { c18State, body18, needs18 } = await import('../public/js/shared/battle-c18.js');
 
 // 決まった 戦い … ikari 中ボス「錨鳴らし」・nomi ボス「船呑み」／第2幕 tsuna 中ボス「綱切り」・koe ボス「声集め」／第3幕 hikui 中ボス「灯食い」・hokorobi ボス「ほころび」（どれも Lv180 で）
-export const CH18_IDS = { ikari: C18A_BATTLE.ikari, nomi: C18A_BATTLE.funanomi, tsuna: C18B_BATTLE.tsuna, koe: C18B_BATTLE.koe, hikui: C18C_BATTLE.hikui, hokorobi: C18C_BATTLE.hokorobi };
-export const CH18_LV = { ikari: C18A_LV.ikari, nomi: C18A_LV.funanomi, tsuna: C18B_LV.tsuna, koe: C18B_LV.koe, hikui: C18C_LV.hikui, hokorobi: C18C_LV.hokorobi };
+export const CH18_IDS = { ikari: C18A_BATTLE.ikari, nomi: C18A_BATTLE.funanomi, tsuna: C18B_BATTLE.tsuna, koe: C18B_BATTLE.koe, hikui: C18C_BATTLE.hikui, hokorobi: C18C_BATTLE.hokorobi, karisu: C18D_BATTLE.karisu, ikizumari: C18D_BATTLE.ikizumari, ooiki: C18D_BATTLE.ooiki };
+export const CH18_LV = { ikari: C18A_LV.ikari, nomi: C18A_LV.funanomi, tsuna: C18B_LV.tsuna, koe: C18B_LV.koe, hikui: C18C_LV.hikui, hokorobi: C18C_LV.hokorobi, karisu: C18D_LV.karisu, ikizumari: C18D_LV.ikizumari, ooiki: C18D_LV.ooiki };
 export const CH18_FLAGS = [...S15.CH15_FLAGS, 'c15_act1', 'c15_act2', 'c15_act3', 'c15_clear', 'c17d_morning', 'c18a_start'];
 export function registerCh18() {
   for (const [boss, id] of Object.entries(CH18_IDS)) { CH9_IDS[boss] = id; LV9[boss] = CH18_LV[boss]; CH9_KIT[boss] = S15.CH15_KIT.zero; }
 }
 registerCh18();
-Object.assign(ACT9_AS, { ikari: '18a', nomi: '18a', tsuna: '18a', koe: '18b' }); // 行商（ランク 27）に 会うのは、綱切りの 後。あとの 幕の 旗を 開けて 読んだ 時も、その 時の 店の 品で
+Object.assign(ACT9_AS, { ikari: '18a', nomi: '18a', tsuna: '18a', koe: '18b', karisu: '18c' }); // 行商（ランク 27）に 会うのは、綱切りの 後。あとの 幕の 旗を 開けて 読んだ 時も、その 時の 店の 品で
 export function ch18Run(boss, lv, mode, seed, opts = {}) {
   registerCh18();
   return ch9Run(boss, lv ?? CH18_LV[boss], mode, seed, { flags: CH18_FLAGS, kit: process.env.KIT === 'star' ? true : 'shop', react: 2000, ...opts });
@@ -67,7 +71,7 @@ MODES9.know.act = (b, a, boss) => {
   if (saveUp) { if (b.aliveAllies().some((x) => x.hp / x.maxHp < 0.75) && put(b, a, healNow(b, a))) return true; if ((a.save18 = (a.save18 || 0) + 1) <= 3) return true; } // true で 何も しない ＝ もう 2秒 待つ（3回まで）
   a.save18 = 0;
   if (st.kind === 'hikui' && !st.rest && b.aliveAllies().some((x) => x.hp / x.maxHp < 0.6) && put(b, a, healNow(b, a))) return true; // 迷って いない 間に 立て直す
-  const dual = st.kind !== 'hikui' && (st.kind !== 'hokorobi' || !!st.shut); // 合体技は 相手を 待つ あいだ 二人とも しかけに 手が 回らない → 灯食いでは 使わない・ほころびでは 口が ふさがった 時だけ
+  const dual = st.kind !== 'hikui' && (st.kind !== 'karisu' || !!st.fell || st.at === 'futoi') && (!st.mune || st.loose > 1 || !st.mune[a.id]) && (st.kind !== 'hokorobi' || !!st.shut); // 合体技は 相手を 待つ あいだ 二人とも しかけに 手が 回らない → 灯食いでは 使わない・ほころびでは 口が ふさがった 時だけ
   return (dual && dualPlan(b, a, body18(b).species, null)) || firstAct(b, a, true);
 };
 // 初めての 人
@@ -96,6 +100,19 @@ function firstAct(b, a, know = false) {
     if (st.hold === a.id || (st.rips > 0 && a.sim18.see)) { const id = needs18(b, a, decideAlly); if (id && put(b, a, asCmd(id))) return true; }
     if (st.rips > 0 && a.sim18.slip && st.hold && st.hold !== a.id && b.get(st.hold).hp / b.get(st.hold).maxHp < 0.6 && put(b, a, asCmd(HOLD))) return true; // 早く 代わりすぎる
   }
+  if (!know && st && !st.won && st.kind === 'karisu' && st.n_futoi + st.n_ha + st.n_hoso >= 4) {
+    const k = `${st.n_futoi}/${st.n_ha}/${st.n_hoso}/${st.phase}`;
+    if (a.sim18?.k !== k) a.sim18 = { k, see: b.rng.chance(0.18), slip: b.rng.chance(0.06) };
+    const n = st.route[0];
+    if (n && !st.fell && !st.shut[n] && (st.at === 'hoso' || n !== 'hoso' ? a.sim18.see : a.sim18.slip) && !b.queue.some((q) => q.cmd?.id === ENTER) && a.hp / a.maxHp > 0.35 && put(b, a, asCmd(ENTER))) return true;
+  }
+  if (!know && st && !st.won && st.mune && st.chokes > 0) {
+    const n = st.mune[a.id] || 0, k = `${st.acts}/${st.chokes}/${n}`;
+    if (a.sim18?.k !== k) a.sim18 = { k, see: b.rng.chance(0.75), slip: b.rng.chance(0.08) };
+    if (n > 1 && a.sim18.slip && put(b, a, asCmd(BLOW))) return true; // 重ねる・早く 吐く
+    const id = a.sim18.see && needs18(b, a, decideAlly);
+    if (id && put(b, a, asCmd(id))) return true;
+  }
   const cmd = easyBase(b, a, { revive: true });
   if (b.command(a.id, cmd, a.controller)?.ok) return true;
   if (g && b.command(a.id, { type: 'attack', target: g.id }, a.controller)?.ok) return true;
@@ -111,6 +128,8 @@ STATS9_HOOKS.push((b) => {
   if (st.kind === 'tsuna') return { x18: 'tsuna', aFall: st.falls, aHit: st.hit, aBack: st.back, aHeap: st.heaped, aPull: st.pulled, aHp: hp };
   if (st.kind === 'koe') return { x18: 'koe', aChord: st.chords, aOpen: st.opens, aAtk: st.corks.atk, aHeal: st.corks.heal, aDef: st.corks.def, aHp: hp };
   if (st.kind === 'hikui') return { x18: 'hikui', aRaise: st.raises, aBite: st.bites, aLost: st.losts, aSoft: st.softs, aEat: st.eaten, aHp: hp };
+  if (st.kind === 'karisu') return { x18: 'karisu', aFutoi: st.n_futoi, aHa: st.n_ha, aHoso: st.n_hoso, aEnter: st.enters, aPoke: st.pokes, aFall: st.falls, aHp: hp };
+  if (st.mune) return { x18: 'iki', aB1: st.blows[0], aB2: st.blows[1], aB3: st.blows[2], aClash: st.clashes, aChoke: st.chokes, aHp: hp };
   if (st.kind === 'hokorobi') return { x18: 'hokorobi', aHold: st.holds, aSwap: st.swaps, aSewn: st.sewn, aShut: st.shuts, aRip: st.rips, aSaved: st.saved, aNeedle: st.needle ? 1 : 0, aHp: hp };
   const n = st.near.reduce((s, x) => s + x, 0) || 1;
   return { x18: 'nomi', aBreath: st.breaths, aEaten: st.eaten, aSpit: st.spits, aBrace: st.braces, aHold: st.holds, aFar: st.near[0] / n, aNear: st.near[1] / n, aMouth: st.near[2] / n, aHp: hp };
@@ -121,6 +140,8 @@ export function c18Text(res) {
   if (res[0]?.x18 === 'tsuna') return `  落ちた${f('aFall')}回 人の上${f('aHit')} 送った${f('aBack')} 重ねた${f('aHeap')} 引く${f('aPull')} ${die} のこりHP${p('aHp')}`;
   if (res[0]?.x18 === 'koe') return `  響き合い${f('aChord')} びんが開いた${f('aOpen')} 声 攻め${f('aAtk')} いやし${f('aHeal')} 守り${f('aDef')} ${die} のこりHP${p('aHp')}`;
   if (res[0]?.x18 === 'hikui') return `  かかげた${f('aRaise')} かじられた${f('aBite')} 迷った${f('aLost')} 少し${f('aSoft')} 食われた${f('aEat')} ${die} のこりHP${p('aHp')}`;
+  if (res[0]?.x18 === 'karisu') return `  太い枝${f('aFutoi')} 葉${f('aHa')} 細い枝${f('aHoso')} 入った${f('aEnter')} つつかれた${f('aPoke')} 落ちた${f('aFall')} ${die} のこりHP${p('aHp')}`;
+  if (res[0]?.x18 === 'iki') return `  吐いた 弱${f('aB1')} 強${f('aB2')} 胸いっぱい${f('aB3')} ぶつかった${f('aClash')} むせた${f('aChoke')} ${die} のこりHP${p('aHp')}`;
   if (res[0]?.x18 === 'hokorobi') return `  押さえた${f('aHold')} 代わった${f('aSwap')} ぬい目${f('aSewn')} ふさがった${f('aShut')} 引き裂く${f('aRip')} 防いだ${f('aSaved')} 針${f('aNeedle')} ${die} のこりHP${p('aHp')}`;
   return `  息${f('aBreath')} ふんばる${f('aBrace')} 飲まれた${f('aEaten')} はき出した${f('aSpit')} 打った所 遠${p('aFar')} 近${p('aNear')} 口前${p('aMouth')} ${die} のこりHP${p('aHp')}`;
 }
@@ -162,8 +183,8 @@ if (process.argv[1]?.endsWith('sim-ch18.mjs')) {
     const [party, mode] = process.argv[5].split(':'), r = runBatch18(bosses[0], mode, party, N);
     console.log(JSON.stringify({ boss: bosses[0], run: process.argv[5], rate: r.rate, sec: r.sec, text: c18Text(r.res) }));
   } else if (cmd === 'zako') {
-    const { C18A_TABLE } = await import('../public/js/shared/maps/c18a-flags.js'), { C18B_TABLE } = await import('../public/js/shared/maps/c18b-flags.js'), { C18C_TABLE } = await import('../public/js/shared/maps/c18c-flags.js');
-    for (const t of Object.values(ACT3 ? C18C_TABLE : ACT2 ? C18B_TABLE : C18A_TABLE)) { const r = await zako18(N, t, 180, process.env.PARTY || 'p4', Number(process.argv[5] || 1)); console.log(`${t}  勝ち${(r.win * 100).toFixed(0)}% ${r.sec.toFixed(0)}秒 のこりHP${(r.hp * 100).toFixed(0)}% 倒れた${r.die.toFixed(2)}人`); }
+    const { C18A_TABLE } = await import('../public/js/shared/maps/c18a-flags.js'), { C18B_TABLE } = await import('../public/js/shared/maps/c18b-flags.js'), { C18C_TABLE } = await import('../public/js/shared/maps/c18c-flags.js'), { C18D_TABLE } = await import('../public/js/shared/maps/c18d-flags.js');
+    for (const t of Object.values(ACT4 ? C18D_TABLE : ACT3 ? C18C_TABLE : ACT2 ? C18B_TABLE : C18A_TABLE)) { const r = await zako18(N, t, 180, process.env.PARTY || 'p4', Number(process.argv[5] || 1)); console.log(`${t}  勝ち${(r.win * 100).toFixed(0)}% ${r.sec.toFixed(0)}秒 のこりHP${(r.hp * 100).toFixed(0)}% 倒れた${r.die.toFixed(2)}人`); }
   } else if (cmd === 'dmg') {
     const { dmgBatch } = await import('./sim-r110.mjs');
     for (const boss of bosses) {

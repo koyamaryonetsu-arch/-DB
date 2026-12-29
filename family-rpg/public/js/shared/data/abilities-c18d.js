@@ -31,22 +31,22 @@ export const C18D_ABILITIES = {
   m19_hz_rustle: own('ざわめき', 'ざわめき', 9, 'enemies', two({ type: 'magic', base: [130, 144], thr: 99, element: 'dark' }, { type: 'debuff', stat: 'mag', mult: 0.87, chance: 0.28 }), '葉が、一斉に、ざわめいた！', 'void', '風も無いのに、鳴る。敵みんなに闇のダメージ。魔力を下げる事がある。'),
 
   // ── 借り巣 ──
-  m19k_peck: { name: 'つつき', kana: 'つつき', ...M, target: 'enemy', effect: { type: 'phys', mult: 0.5 }, cast: '{a}が、巣の中から、{t}をつついた！', anim: 'slash_heavy', desc: '巣の中から、するどくつつく。1体にダメージ。' },
-  m19k_rain: { name: '羽の雨', kana: 'はねのあめ', ...M, target: 'enemies', effect: { type: 'magic', base: [250, 274], thr: 99, element: 'wind' }, cast: 'よその巣の羽が、降って来た！', anim: 'wind_petal', desc: 'よその巣の羽を、まき散らす。全員に風のダメージ。' },
+  m19k_peck: { name: 'つつき', kana: 'つつき', ...M, target: 'enemy', effect: { type: 'phys', mult: 0.54 }, cast: '{a}が、巣の中から、{t}をつついた！', anim: 'slash_heavy', desc: '巣の中から、するどくつつく。1体にダメージ。' },
+  m19k_rain: { name: '羽の雨', kana: 'はねのあめ', ...M, target: 'enemies', effect: { type: 'magic', base: [350, 380], thr: 99, element: 'wind' }, cast: 'よその巣の羽が、降って来た！', anim: 'wind_petal', desc: 'よその巣の羽を、まき散らす。全員に風のダメージ。' },
   m19k_twig: { name: '折った枝', kana: 'おったえだ', ...M, target: 'self', effect: { type: 'buff', stat: 'atk', mult: 1.2, dur: 24 }, cast: '{a}は、枝を折って、体にさした！', anim: 'charge', desc: 'よその巣の枝を、体にさす。力が上がる。' },
   [SHIFT]: me('巣移り', 'すうつり', 'c18kShift', '枝のゆれた巣へ、移る。先に人が入っていれば、別の巣へ行く。'),
   [CLIMB]: me('登って来る', 'のぼってくる', 'c18kClimb', '折れた枝を伝って、葉の巣へもどる。'),
   [ENTER]: cmd('先に入る', 'さきにはいる', 'c18kEnter', '枝のゆれた巣へ、先に入る。借り巣は、その巣へ入れない。入った人は、つつき出される。'),
 
   // ── 息づまり ──
-  m19i_knob: { name: 'こぶで打つ', kana: 'こぶでうつ', ...M, target: 'enemy', effect: { type: 'phys', mult: 0.42 }, cast: '木のこぶが、{t}を打った！', anim: 'smash', desc: '重い木のこぶで打つ。1体にダメージ。' },
-  m19i_whirl: { name: '胸のうず', kana: 'むねのうず', ...M, target: 'enemies', effect: { type: 'magic', base: [216, 238], thr: 99, element: 'wind' }, cast: '{a}の胸で、葉と古い羽が、うずを巻いた！', anim: 'wind_petal', desc: '胸にたまった葉と羽が、うずを巻く。全員に風のダメージ。' },
-  [HEAVY]: me('強く送る', 'つよくおくる', 'c18iHeavy', '重い風を、こぶの向いた人の胸へ送る。身を守っていれば、入らない。'),
+  m19i_knob: { name: 'こぶで打つ', kana: 'こぶでうつ', ...M, target: 'enemy', effect: { type: 'phys', mult: 0.43 }, cast: '木のこぶが、{t}を打った！', anim: 'smash', desc: '重い木のこぶで打つ。1体にダメージ。' },
+  m19i_whirl: { name: '胸のうず', kana: 'むねのうず', ...M, target: 'enemies', effect: { type: 'magic', base: [186, 206], thr: 99, element: 'wind' }, cast: '{a}の胸で、葉と古い羽が、うずを巻いた！', anim: 'wind_petal', desc: '胸にたまった葉と羽が、うずを巻く。全員に風のダメージ。' },
+  [HEAVY]: me('息を送る', 'いきをおくる', 'c18iHeavy', '重い風を、こぶの向いた人の胸へ送る。身を守っていれば、入らない。'),
   [STILL]: me('止まる息', 'とまるいき', 'c18iStill', '息を止める。次に動くまで、風が入らない。'),
   [BLOW]: cmd('息を吐く', 'いきをはく', 'c18iBlow', '胸にたまった風を、吐き返す。たまるほど強い。同じ間に二人が吐くと、ぶつかってむせる。'),
 
   // ── 大息づまり ──
-  m19o_roll: { name: '寝返り', kana: 'ねがえり', ...M, target: 'enemies', effect: { type: 'phys', mult: 0.34 }, cast: '根が、うねった！　全員、足をすくわれた！', anim: 'quake', desc: '寝返りを打つ。全員にダメージ。' },
+  m19o_roll: { name: '寝返り', kana: 'ねがえり', ...M, target: 'enemies', effect: { type: 'phys', mult: 0.26 }, cast: '根が、うねった！　全員、足をすくわれた！', anim: 'quake', desc: '寝返りを打つ。全員にダメージ。' },
   [SNORE]: me('いびきのとぎれ', 'いびきのとぎれ', 'c18iSnore', 'いびきが、急に止まる。次の番に、大いびきが来る。身を守っていれば、風は入らない。'),
   [ROAR]: me('大いびき', 'おおいびき', 'c18iRoar', '根の底をゆらす、大いびき。守っていない人の胸に、風が二つ入る。'),
 };

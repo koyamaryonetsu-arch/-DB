@@ -117,4 +117,4 @@ function juunana(W, H) {
       } };
   });
 }
-export { kago, bin, tegata, machi, juunana };
+export { smallPrint, kago, bin, tegata, machi, juunana };

@@ -36,7 +36,7 @@ function onBranch(K, v, S, base) { K.tube(v === 's' ? [[-50, -33], [-14, -35], [
 
 export const FUURA18D = (mast) => ({
   aruku: [[92, 57], (K, v, S) => pose(K, v, S, { step: 1 })], furi: [[92, 57], (K, v, S) => { const h = S.w * 0.4; pose(K, v, S, { flip: 1, neck: [[-17, -50], [-29, -59], [-32, -72], [-24, -83], [-14 + h, -88]], head: [-11 + h, -90, 0.04], hx: v === 'b' ? 5 : h, out: v === 'b' }); }],
-  nobori: [[92, 78], (K, v, S) => climb(K.sub(0, -7), v, S)], eda: [[92, 78], (K, v, S) => onBranch(K, v, S, (Q, a, s) => mast(Q, a, s, 0))], kuwae: [[92, 57], (K, v, S) => pose(K, v, S, { eda: 1, head: [H0[0], H0[1] + S.w * 0.3, 0] })], kuwaru: [[92, 57], (K, v, S) => pose(K, v, S, { eda: 1, step: 1 })],
+  nobori: [[92, 82], (K, v, S) => climb(K.sub(0, -10), v, S)], eda: [[92, 78], (K, v, S) => onBranch(K, v, S, (Q, a, s) => mast(Q, a, s, 0))], kuwae: [[92, 57], (K, v, S) => pose(K, v, S, { eda: 1, head: [H0[0], H0[1] + S.w * 0.3, 0] })], kuwaru: [[92, 57], (K, v, S) => pose(K, v, S, { eda: 1, step: 1 })],
   oku: [[92, 57], (K, v, S) => { const d = S.w > 0; if (d && v === 's') twig18(K, -74, -2, 0.1, 30, WB18); pose(K, v, S, d && v === 's' ? { t: 1, S: { lid: 0.34 } } : { eda: 1, t: d ? 1 : 0.55 }); }], mawasu: [[92, 57], (K, v, S) => { const u = S.w > 0; twig18(K, v === 's' ? -70 : 0, -2, u ? 0.16 : -0.3, 30, WB18); pose(K, v, S, { t: 1, S: { lid: 0.34 } }); }],
   naku: [[92, 66], (K, v, S) => { const u = S.w > 0; pose(K, v, S, { open: u ? 1.6 : 0.5, neck: [[-17, -50], [-27, -62], [-29, -76], [-26, -88], [-25, -95]], head: [-28, -99, u ? 0.72 : 0.6], hy: -96, pend: [[-29, -59], [-26, -49], [-13, -56]] }); }],
   suwaru: [[92, 46], sit], sotosu: [[62, 46], (K, v, S) => fuuraBackSit(K, S)],

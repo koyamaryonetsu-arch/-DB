@@ -91,6 +91,11 @@ function shift(b, c, ev, st, cf) {
     st[`n_${to}`]++;
     ev.lines.push(stay ? `${c.name}は、動かない。` : `${c.name}は、${nestOf(to)}へ、移った！`);
     if (st.creak) ev.lines.push('細い枝が、みし、と鳴った。');
+    const k = !stay && cf.drop[to];
+    if (k) { // 深い 巣ほど、入った 時に 羽が あふれて 降る（細い枝では 降らない）
+      ev.lines.push('よその巣の羽が、降って来た！');
+      for (const a of freeAllies(b)) if (a !== t) { raw(b, c, a, byN(k, cf.n) * (a.defending ? 0.5 : 1), ev); ev.upd.push(a); }
+    }
     ev.c18kMove = { id: c.id, n: to, shut: t || bird ? 1 : 0 };
     ev.atbAfter = -cf.wait.move;
   }
@@ -291,7 +296,7 @@ const ikiKit = (big) => ({
         if (t) { st.aim = t.id; st.sinceAim = 0; post(ev).push(`こぶが、${t.name}の方へ、向いた。`); ev.c18iAim = { id: t.id }; ev.warn = true; }
       }
     }
-    ev.atbAfter = Math.min(ev.atbAfter ?? 0, -cf.wait.beat);
+    ev.atbAfter = Math.min(ev.atbAfter ?? 0, -(ev.c18iAim ? cf.wait.aim : cf.wait.beat)); // こぶが 向いた あとは、全員に 番が 来るまで
     ev.upd?.push(g);
   },
   plan: (b, c, st, cf, decide) => {
