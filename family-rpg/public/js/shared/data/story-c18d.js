@@ -59,7 +59,7 @@ const kagoScene = () => [
 const startScene = (x) => [...(x.flag(K.sew) ? [] : [...(x.flag(K.bowl) ? [] : bowlScene()), ...sewScene()]), ...kagoScene()];
 const startEvent = (x) => {
   const f = x.flag; if (!f(C3.act3) || f(C.start)) return []; if (f(K.bowl)) return startScene(x); // 切れた 所の 続きから
-  return [...S(SE, 'お支度は、お済みですか。'), ['choice', '', ['ご飯にする', '準備をしてから'], [startScene(x), []]]];
+  return [...S(SE, 'お支度は、お済みですか。'), ['choice', '', ['ご飯にする', '準備をしてから'], [startScene(x), S(SE, 'お代わりは、ございます。\n……たくさん、ございます。')]]];
 };
 
 export function c18dScripts(open) {

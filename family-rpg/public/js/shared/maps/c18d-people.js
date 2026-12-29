@@ -7,6 +7,7 @@ import { HARUKA18 } from './c18a-names.js';
 import { SETO18, KUGA18, TSUGI18 } from './c18b-names.js';
 import { HILL17D } from './c17d-names.js';
 import { TOWA18, FOLK18C as FK } from './c18c-names.js';
+import { C18B_MAP as WB } from './c18b-flags.js';
 import { C18C, C18C_MAP as WC } from './c18c-flags.js';
 import { C18D as C, C18D_MAP as W, C18D_TRACKS } from './c18d-flags.js';
 import { ZENJI18, TOMATTA18, DOTE18, C18D_MARK as K, C18D_CHESTS, C18D_CHEST_IDS } from './c18d-names.js';
@@ -67,6 +68,7 @@ export function attachPeople18d(maps) {
   at(okami, 'kakitsuke', [3, 3], after([C18C.act3, K.meshi], C.start)); at(town, 'yane', [23, 8], after(C18C.act3, C.start), 2); at(town, 'yane', [28, 8], after(C18C.act3, C.start)); at(town, 'madobe', [24, 21], D); at(town, 'tana', [18, 21], D); at(town, 'hiroba', [25, 40], after(C.told), 3); for (const p of [[33, 25], [10, 9]]) at(town, 'toji', p, after(C.doors, C.told), 2); at(town, 'tokeiya', [41, 21], after(K.tcall));
   thing(town, 'kago', 'かご', TN.kago, 'c18x_kago0', 'c18d_x_kago', D); thing(town, 'hachi', '空の植木鉢', { x: 13, y: 21 }, 'c18x_binsaka', 'c18d_x_hachi', D); thing(edge, 'kabanato', '四角い跡', { x: ED.chair(5).x + 1, y: ED.chair(5).y + 1 }, 'c18x_ato2', 'c18d_x_kabanato', after(K.tcall));
   for (const [x, y] of [[22, 43], [24, 45], [23, 42]]) act(t2, x, y, 'c18d_x_yasumi'); thing(t2, 'tsugihako', '切れ端の箱', TK[1].tsugi, 'c18x_kibako', 'c18d_t_tsugihako', after(C.act4));
+  { const m = maps[WB.shelf]; if (m) { const full = m.scenery.filter((s) => /^gshelf\d$/.test(s.k)); m.scenery = [...m.scenery.map((s) => (full.includes(s) ? { ...s, not: C.start } : s)), ...full.map((s) => ({ ...s, k: 'gshelfa', flag: C.start }))]; } } // クガの びんの たな: 配った 後は 空
   // ───── より道 ─────
   const deep = [n1, n2, n3]; for (const l of LOST18D) act(deep[l.map], l.x, l.y, `c18d_lost_${l.n}`, { all: [`@lo${l.n}`] }); for (const h of [...HOME18D, ...DECOY18D]) for (let i = 0; i < h.w; i++) act(deep[h.map], h.x - Math.floor((h.w - 1) / 2) + i, h.y, `c18d_home_${h.n}`, after(C.kari));
   for (const m of deep) trig(m, 'c18d_snext', all(m), after(K.sall, K.snext));

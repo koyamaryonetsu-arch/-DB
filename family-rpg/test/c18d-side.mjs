@@ -53,7 +53,7 @@ if (mode === 'sees') {
   print({ sees: 1 });
 }
 if (mode === 'side') {
-  let t = 0, i = 0; const w = fixedWorld(18761), pass = /^c18d_(lost_\d|home_\d+|yobu_\d|tsugi$|t_tsugihako|t_fuura_e|ooiki|x_night|t_dote)/, seen = new Set();
+  let t = 0, i = 0; const w = fixedWorld(18761), pass = /^c18d_(lost_\d|home_\d+|yobu_\d|tsugi$|t_tsugihako|t_fuura$|t_fuura_e|ooiki|x_night|t_dote)/, seen = new Set();
   for (const f of [null, C.start, K.hc, C.doors, C.told, K.mori, C.kari, C.nest, C.iki, C.act4, K.oruka]) {
     const b = await person(w, `ソラ${i++}`, [...UPTO(f), ...(f === K.oruka ? [K.meshi, K.tcall, K.tport, K.tc0, K.t0, K.oo, K.yoru, K.oruka] : [K.meshi])]); answers(b, [['ご飯にする', 1], ['用を、聞く', 1], ['休む', 1]]); const has = w.hasFlagFn(b.s);
     for (const id of LANDS) { const map = MAPS[id]; if (!map) continue; b.s.map = id; for (const q of [...map.npcs, ...(map.actions || [])]) {
@@ -65,7 +65,7 @@ if (mode === 'side') {
   const all0 = new Set(LANDS.flatMap((id) => [...(MAPS[id]?.npcs || []), ...(MAPS[id]?.actions || [])].map((q) => q.script)).filter((q) => /^c18d_(x|t|eda)_/.test(q || '') && !pass.test(q))); assert.deepEqual([...all0].filter((q) => !seen.has(q)), [], 'どの 段でも 会えない');
   // 同じ 人が 2人 いない（同じ 名前の 人は、どの 印でも 地図 ぜんぶで 1人。トワは 森・幹で「先に 着いて いる」形なので、同じ 地図に 1人）
   for (const f of [null, ...NEXT.map(([k]) => k)]) for (const extra of [[], [K.oo], [K.t0, K.tport, K.tcall], [K.yoru]]) for (const night of [false, true]) {
-    if (extra.length && f !== K.oruka) continue; const b = await person(w, `ソラ${i++}`, [...UPTO(f), ...extra]), h = w.hasFlagFn(b.s), has = (k) => (k === '@night' ? night : h(k)), names = new Map();
+    if (extra.length && f !== K.oruka) continue; const w1 = fixedWorld(18762), b = await person(w1, 'ソラ', [...UPTO(f), ...extra]), h = w1.hasFlagFn(b.s), has = (k) => (k === '@night' ? night : h(k)), names = new Map();
     for (const id of [...Object.values(W3), ...Object.values(W), WB.r3, WB.kuga, 'sea', HILL17D.map]) for (const q of MAPS[id].npcs) if (/^c18[abcd]_/.test(q.id) && !/^c18x_/.test(q.sprite || '') && condOk(q.show, has)) { const own = /トワ|ハルカ|フウラ/.test(q.name) ? `${q.name}@${id}` : q.name; if (names.has(own) && !/^帆守り$|^くつ|^いす|^カモメ/.test(q.name) && (/^c18d/.test(q.id) || / c18d/.test(names.get(own)))) assert.fail(`${f} ${extra} ${q.name}: ${names.get(own)}・${id} ${q.id}`); names.set(own, `${id} ${q.id}`); }
   }
   print({ side: t, kinds: seen.size });

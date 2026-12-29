@@ -9,7 +9,7 @@ import { C18D_OBJ as OB } from './c18d-objective.js';
 import { mon18b, fight18b } from './story-c18b.js';
 import { fallMs } from '../c18d-rules.js';
 import { FALL18D } from '../c18d-rules.js';
-import { S, SP, NO, HN, TW, C, K, W, M, mark, hush, sfx, mv, gone, call, obj, sp, no, hk, tw, fu, act, prop, shot, pic, c, fadeOut, fadeIn, free, ask, hideN, T4, at, lookAll, folk, rustle, tap, steps, crew, play18, saveNow } from './story-c18d-kit.js';
+import { S, N, SP, NO, HN, TW, C, K, W, M, mark, hush, sfx, mv, gone, call, obj, sp, no, hk, tw, fu, act, prop, shot, pic, c, fadeOut, fadeIn, free, ask, hideN, T4, at, lookAll, folk, rustle, tap, steps, crew, play18, saveNow } from './story-c18d-kit.js';
 
 const [F1, F2, F3] = FN, FUN = { [W.n1]: 'c18d_fuura_1', [W.n2]: 'c18d_fuura_2', [W.n3]: 'c18d_fuura_3' };
 const away = (map) => ['hideNpc', FUN[map]], back = (map, x, y, o = {}) => [play18((p, w, s) => p.set(w, s, map, x, y, o)), ['hideNpc', FUN[map], false]];
@@ -30,7 +30,7 @@ const waitDown = (id) => ['call', async (run) => { const p = run.world.play18d; 
 const weigh = () => crew(['sp', 'hk'], [...S(SP, '重いんだねえ。'), ...S(HN, 'そういう事、言わない。')]);
 const callIt = (id, first) => { const b = BRANCH18D[id - 1]; return [play18((p, w, s) => p.call(w, s, id)), ['look', b.x + 1, b.y + 2.4], hush(500), waitDown(id), hush(900), ['look'], ...(first ? weigh() : [])]; };
 const perchEvent = (x) => (x.flag(K.perch) || !x.flag(K.mori) ? [] : [...crew(['no'], [['look', 23.4, 30.4], hush(1900), ['look'], ...S(NO, '届かないな。')]), ['flag', K.perch], ['sync'], ...(x.flag(K.b1) ? [] : [free(['フウラを呼ぶ', 'ほかの道を探す'], [callIt(1, true), []], 1)])]);
-const yobu = (id) => (x) => (x.here?.world?.play18d?.down(x.here.world, x.here.s, id) ? [] : !x.flag(K.mori) ? [] : [['choice', '', ['フウラを呼ぶ', 'やめておく'], [callIt(id, id === 1), []]]]);
+const yobu = (id) => (x) => (x.here?.world?.play18d?.down(x.here.world, x.here.s, id) ? N('皮に、古いつめの跡。\n同じ所が、一番深い。') : !x.flag(K.mori) ? [] : [['choice', '', ['フウラを呼ぶ', 'やめておく'], [callIt(id, id === 1), []]]]);
 const twoEvent = (x) => (x.flag(K.two) || !x.flag(K.mori) ? [] : [['look', 14, 18], hush(1700), ['look', 31, 18], hush(1700), ...crew(['hk', 'no'], [...S(HN, '皮が白いのは、すぐ、もどる。\n黒いのは、もう、もどらない。'), ...S(NO, 'よく知ってるな。'), hush(900), ...S(HN, '……二回、落ちて、覚えた。')]), ['flag', K.two]]);
 
 // ───── 6-3 落ちる 巣 ─────  本物が きしみ始める 時に 合わせる
