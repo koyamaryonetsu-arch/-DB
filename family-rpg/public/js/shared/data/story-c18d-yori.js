@@ -51,10 +51,11 @@ const begin = (x) => {
 };
 // カモメ港
 const gamon = [...S(GM, '止まった時計を持った人なら、\n毎朝、来とるぞ。', '船の時刻を見て、帰って行く。\n三十年、な。')];
+const tm = (art) => man('tomatta', 23.5, 44.5, 'right', art); // 時計を にぎる → 笑って、ぼうしを 深く
 const tomatta = (x) => {
   if (x.flag(K.tcall)) return S(TOMATTA18, '動いてます。……直されるので、\n四分、遅らせてます。'); if (x.flag(K.tport)) return S(TOMATTA18, '……それしか、ないですね。');
   if (!x.flag(K.t0)) return S(TOMATTA18, '今、何時ですか。', '……いえ、いいんです。\nこれ、三時十分なので。');
-  return crew(['sp', 'no'], [...S(TOMATTA18, '今、何時ですか。'), ['face', 'sp', 'left'], hush(1300), ...S(TOMATTA18, '……いえ、いいんです。\nこれ、三時十分なので。'), rustle, hush(4000), ...S(TOMATTA18, 'この、磨き方。', '……まだ、怒ってますか。\nぬらした事。'), ...S(NO, '夜中に、工具を背負って、\n出て来た。'), hush(2000), ...S(TOMATTA18, '何と、呼べば、いいでしょう。\n三十年も、呼んでないのに。'), free(['いつもの、呼び方で', 'どなってやれ', '時計の話を'], [[], [], []], 0), ...S(TOMATTA18, '……それしか、ないですね。'), ...mark(K.tport)]);
+  return crew(['sp', 'no'], [...S(TOMATTA18, '今、何時ですか。'), ['face', 'sp', 'left'], hush(1300), ...S(TOMATTA18, '……いえ、いいんです。\nこれ、三時十分なので。'), rustle, hush(2600), ['hideNpc', 'c18d_tomatta'], ['hideNpc', 'c18d_tomatta_f'], tm('_nigiru'), hush(1400), ...S(TOMATTA18, 'この、磨き方。', '……まだ、怒ってますか。\nぬらした事。'), ...S(NO, '夜中に、工具を背負って、\n出て来た。'), hush(900), tm('_fukaku'), hush(1100), ...S(TOMATTA18, '何と、呼べば、いいでしょう。\n三十年も、呼んでないのに。'), free(['いつもの、呼び方で', 'どなってやれ', '時計の話を'], [[], [], []], 0), ...S(TOMATTA18, '……それしか、ないですね。'), ...mark(K.tport), ...gone('tomatta'), ['hideNpc', 'c18d_tomatta', false], ['hideNpc', 'c18d_tomatta_f', false]]);
 };
 // その 夜（しおり場）
 const [EX, EY] = c(ED.watch), seatX = (i) => ED.chairs.x + ED.chairs.dx * i + 0.5, SY = ED.chairs.y + 0.4;

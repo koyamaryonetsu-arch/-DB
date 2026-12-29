@@ -1,5 +1,6 @@
 // 第6部 第1章 第4幕を 幕を 開けた 形で 通す（node --import ./test/c18d-open-hook.mjs test/c18d-story.mjs spots|one|two|late|cuts|cut|stand。test/c18d-story.test.js から べつの node で）※ ネタバレ注意
 //   形と 画面の 点検は c18c-story.mjs と 同じ。STOP=印 … その 印まで
+import { putBackScripts } from './c18d-real.mjs'; // いちばん 先に
 import assert from 'node:assert/strict';
 import { person, YES as YES0 } from './c18a-play.mjs';
 import { place, stepOn, talkTo, fixedWorld } from './c9a-play.js';
@@ -26,6 +27,7 @@ import { C18D_OBJ } from '../public/js/shared/data/c18d-objective.js';
 import { isNightFor } from '../public/js/shared/world/clock.js';
 import { span18 } from '../public/js/shared/c18d-rules.js';
 import { FIXED_ENCOUNTERS } from '../public/js/shared/data/encounters.js';
+putBackScripts();
 
 export const FIGHTS = [C18D_BATTLE.karisu, C18D_BATTLE.ikizumari].filter((k) => FIXED_ENCOUNTERS[k]);
 export const print = (o) => console.log(JSON.stringify({ ok: true, ...o })), others = (l) => l.slice(1);

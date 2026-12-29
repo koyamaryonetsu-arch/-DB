@@ -2,7 +2,7 @@
 //   町の 人は 第3幕の 台本（c18c_t_*・c18c_x_*）を 包む: 前からの たのまれごと（印が つく 話・えらぶ 所・店・品）→ この 幕の より道（QUEST18D）→ 今の 一言
 //   ★ 前からの 手がかりを 新しい 一言で 消さない（test/c18d-story.mjs の old）。白い 鳥の わけは、だれの 言う 事も 正しいと 書かない
 import { ITEMS } from './items.js';
-import { gift16 } from './story-c16b.js';
+import { hand18 } from './gift18.js';
 import { screenOld, tellScreenOld } from '../screen-maps.js';
 import { QUIET18, questNow18b, oldQuest18 } from './story-c18b-side.js';
 import { QUIET18C } from './story-c18c-side.js';
@@ -79,7 +79,7 @@ const tsugi = (x) => {
   return [...S(TG, next(x, x.flag(C.act4) ? 'tg4' : 'tgs', l)), shop18d()];
 };
 const kugaU = (x) => next(x, 'kgu', [S(KG, '一日や二日、寝かせとけ。\n四十年、寝てねえんだ。'), S(KG, 'あの鳥か。……診た事は、ねえ。\n触らせて、くれるかね。'), S(KG, '待ってるんだか、守ってるんだか。\nおれには、分からねえよ。')]);
-const tsue = () => [...S(KG, 'うろまで登るのに、使った。\n……はしごは、内緒にしとけ。'), gift16(G.tsue, I.tsue, 'よくなじんだ、枝のつえだ。')];
+const tsue = () => [hand18(G.tsue, I.tsue, [...S(KG, 'うろまで登るのに、使った。\n……はしごは、内緒にしとけ。'), ...N('よくなじんだ、枝のつえだ。')], 'c18d_side')];
 
 // ───── 調べられる 物（c18d_x_<id>）─────
 const o = (...l) => (x) => next(x, l[0], l.map((t) => N(t))), LOOK = {
@@ -110,7 +110,7 @@ const firstNight = (x) => (x.flag(C.act4) && !x.flag(K.yoru) ? [sfx('c18a_call')
 
 export const sideScripts18d = (on) => ({
   ...Object.fromEntries(Object.entries(LOOK).map(([k, f]) => [`c18d_x_${k}`, on(f)])), c18d_eda_w: on(edaW), c18d_eda_k: on(edaK),
-  c18d_t_seto: on((x) => seto(x) || []), c18d_t_haruka: on(haruka), c18d_t_towa: on(towa), c18d_t_fuura: on(fuura), c18d_t_fuura_e: on(follow), c18d_tsugi: Object.assign(on(tsugi), { storyIf: (x) => x.flag(C.nest) && !x.flag(K.tsugi), late: tsugiScene }), c18d_t_tsugi_u: on(tsugi), c18d_t_homori_u: on(() => S(FK.homori, '押さえて、くれとったのか。\n……知らずに、上で寝とった。')), c18d_t_kuga_u: on(kugaU), c18d_x_night: on(night18), c18d_yoru_event: on(firstNight),
+  c18d_t_seto: on((x) => seto(x) || []), c18d_t_haruka: on(haruka), c18d_t_towa: on(towa), c18d_t_fuura: on(fuura), c18d_t_fuura_e: on(follow), c18d_tsugi: Object.assign(on(tsugi), { storyIf: (x) => x.flag(C.nest) && !x.flag(K.tsugi), late: tsugiScene }), c18d_t_tsugi_u: on(tsugi), c18d_t_kuga_u: on(kugaU), c18d_x_night: on(night18), c18d_yoru_event: on(firstNight),
   c18d_t_tsugihako: on(() => [...N('箱に、字がある。\n「切れ端。お代は、かごへ。ツギ」'), shop18d()]),
 });
 
@@ -127,11 +127,13 @@ const wrap = (prev, id, now0) => (x) => {
   return !old.some(BUSY) ? now : [...now, ...(id !== 'c15a_chizu' && old.some((q) => q[0] === 'choice') ? old : old.filter(BUSY))];
 };
 const kuga = (prev) => (x) => (x.flag(K.oruka) && ITEMS[I.tsue] && !mine(x, G.tsue) && !quiet(prev, x).some((q) => q[0] === 'flag') ? tsue() : wrap(prev, 'c18b_x_kuga', OUT.c18b_x_kuga)(x));
+const homoTold = new WeakSet();
 export function applySide18d(SCRIPTS) {
   const over = (id, g) => { const prev = SCRIPTS[id]; if (!prev) return; const f = Object.assign(g(prev), prev), scene = QUEST18D[id]; if (scene) f.sceneOf = (x) => (scene(x) && !OLDSCREEN(x) ? 'c18d_side' : prev.sceneOf?.(x) || null); SCRIPTS[id] = f; };
   for (const [k, f] of Object.entries(TOWN)) over(`c18c_t_${k}`, (p) => wrap(p, `c18c_t_${k}`, f)); for (const [id, f] of Object.entries(THING)) over(id, (p) => wrap(p, id, f));
   for (const [id, f] of Object.entries(OUT)) over(id, id === 'c18b_x_kuga' ? kuga : (p) => wrap(p, id, f)); over('c8rd_last_host', (p) => wrap(p, 'c8rd_last_host', null));
   over('c18c_t_hako', (prev) => (x) => { const l = run0(prev, x); return x.flag(C.nest) && l.length ? [l[0], ...N('一行、足されている。\n「しばらく、上です。ツギ」'), ...l.slice(1)] : l; });
+  over('c18c_homori', (prev) => (x) => [...(x.flag(K.yoru) && x.c && !homoTold.has(x.c) && homoTold.add(x.c) ? S(FK.homori, '押さえて、くれとったのか。\n……知らずに、上で寝とった。') : []), ...run0(prev, x)]); // 一日 後: 年寄りの 帆守りは 帆の 上の 見張りの 所に いる まま（うろに もう1人 出さない）
   QUIET18.night.unshift(nightTold);
 }
 void PO; void PT; void sp; void no; void hk; void gone; void mv; void saveNow; void call; void C18B_SHOP; void shopT; void ED; void SH;

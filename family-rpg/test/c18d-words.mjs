@@ -1,4 +1,5 @@
 // 第6部 第1章 第4幕: 字・線・ひとこと・選ぶ 所の 点検（幕を 開けた 形。test/c18d-story.test.js から）
+import { putBackScripts } from './c18d-real.mjs'; // いちばん 先に
 import assert from 'node:assert/strict';
 import { SCRIPTS, STORY_SCRIPTS } from '../public/js/shared/data/story.js';
 import { MAPS } from '../public/js/shared/maps/index.js';
@@ -13,6 +14,7 @@ import { C18D_ITEM, C18D_MARK as K, C18D_GIFT, C18D_CHESTS } from '../public/js/
 import { CH18D_STORY_SCRIPTS, CH18D_OBJECTIVE_TALK, CH18D_OBJECTIVE_TARGETS } from '../public/js/shared/data/story-c18d.js';
 import { C18D_OBJ } from '../public/js/shared/data/c18d-objective.js';
 import { NEXT, INNER } from './c18d-story.mjs';
+putBackScripts();
 
 const len = (l) => [...String(l).replace(/\{n:[^}]*\}/g, '□'.repeat(8)).replace(/\{buddy\}/g, '□'.repeat(4)).replace(/\{name\}/g, '□'.repeat(8))].length;
 const WAIT = new Set(Object.values(C18D_ITEM).filter((k) => !ITEMS[k])); // 品の 係が まだ 入れて いない 物（入ったら 空に なる）
