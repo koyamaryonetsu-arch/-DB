@@ -111,7 +111,7 @@ function seaMove(world, s, msg) { // 根の 海に いる 間は、ふつうの 
   const c = capOf(world, b), go = Math.hypot(x - b.x, y - b.y) > 0.005; if (c && c !== s) return; if (!go) { if (b.cap === s.id) { b.mv = false; carry(world, s, b); } return; }
   if (x < 0 || y < 0 || x >= map.w || y >= map.h || Math.hypot(x - b.x, y - b.y) > 6 || !moveAllowed(world, s, map, x, y)) { world.send(s, { t: 'setPos', map: s.map, x: b.x, y: b.y, dir: b.dir, seq: s.posSeq }); return; }
   const ox = Math.floor(b.x), oy = Math.floor(b.y), tx = Math.floor(x), ty = Math.floor(y); Object.assign(b, { x, y, dir: ['up', 'down', 'left', 'right'].includes(msg.dir) ? msg.dir : b.dir, mv: !!msg.moving, cap: s.id, at: world.now() }); carry(world, s, b);
-  if (tx === ox && ty === oy) return; if (map.moya19?.has(ty * map.w + tx)) return turnBack(world, s, map, b);
+  if (tx === ox && ty === oy) return; if (map.moya19?.has(ty * map.w + tx) && !(map.lane19?.at.has(ty * map.w + tx) && world.hasFlagFn(s)(map.lane19.flag))) return turnBack(world, s, map, b);
   const w = map.warpAt.get(ty * map.w + tx), l = w && condOk(w.show, world.hasFlagFn(s)) ? crew(world, s) : []; world.onEnterTile(s, tx, ty); if (s.map === W.sea || !l.length) return;
   // 着いた: 舟の 全員が いっしょに 上がる（話の 途中の 人は、終わってから）
   const to = { map: s.map, x: s.x, y: s.y, dir: s.dir }; l.filter((p) => p !== s && p.map === W.sea).forEach((p, i) => { p.land19 = { to, i, till: world.now() + 60000 }; }); landTick(world, l);

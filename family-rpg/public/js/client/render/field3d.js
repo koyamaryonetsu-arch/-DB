@@ -29,6 +29,7 @@ import { labBlockSpec } from './tiles-lab.js';
 import { towerBlockSpec, TOWER_FLOOR_H } from './tiles-tower.js';
 import { kumoiBlockSpec, KUMOI_FLOOR_H, KUMOI_LIQUIDS, CLOUD_OUTSIDE } from './tiles-kumoi.js';
 import { MEMORY_FLOOR_H, MEMORY_LIQUIDS } from './tiles-memory.js';
+import { stubSpec19b } from './c19b-story-props.js';
 import { EARTH_FLOOR_H, EARTH_LIQUIDS, earthBlockSpec } from './tiles-earth.js';
 import { CASTLE_FLOOR_H } from './tiles-castle.js';
 import { CH6_FLOOR_H, ch6BlockSpec } from './tiles-ch6.js';
@@ -179,7 +180,7 @@ function blockSpec(id, x, y) {
     case T.PYR_SLAB: return { h: 1.6, top: ['x', 'cave_top', v], side: ['t', T.PYR_SLAB, v, 1], south: ['t', T.PYR_SLAB, v, 1] };
     case T.PYR_CRACK: return { h: 1.6, top: ['x', 'cave_top', v], side: ['t', T.PYR_CRACK, v, 1], south: ['t', T.PYR_CRACK, v, 1] };
     // 第4章 Step 7: 大きな 鏡・かべ画（かべの 前の かお）・空気の ドームの かべ（あわの 向こうの 砂）・水が もどった ふん水
-    default: return templeBlockSpec(id, v) || labBlockSpec(id, v) || towerBlockSpec(id, v) || kumoiBlockSpec(id, v) || earthBlockSpec(id, v) || ch6BlockSpec(id, v);
+    default: return templeBlockSpec(id, v) || labBlockSpec(id, v) || towerBlockSpec(id, v) || kumoiBlockSpec(id, v) || earthBlockSpec(id, v) || ch6BlockSpec(id, v) || stubSpec19b(id);
   }
 }
 

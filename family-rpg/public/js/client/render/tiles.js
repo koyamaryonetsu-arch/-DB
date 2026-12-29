@@ -1,6 +1,7 @@
 // マップの タイル（16×16 ドット）を プログラムで かく
 import { c15aPrepare } from './tiles-c15a.js';
 import { TMAP_PAINTERS } from './tiles-tmap.js';
+import { STUB19B } from './c19b-story-props.js';
 import { T, TILE_INFO } from '../../shared/tiles.js';
 import { hash2 } from '../../shared/rng.js';
 import { Painter, shade, prand } from './pixel.js';
@@ -558,6 +559,7 @@ export function paintTile(id, variant = 0, frame = 0, mask = 0) {
   (painters[id] || painters[T.VOID])(p, variant, frame, mask);
   return p;
 }
+for (const [id, fn] of Object.entries(STUB19B)) painters[id] ||= fn; // 第6部 第2章 第2幕: 絵の 係の タイルが 入るまでの 仮の 地面
 export const hasTileArt = (id) => !!painters[id];
 
 const cache = new Map();
