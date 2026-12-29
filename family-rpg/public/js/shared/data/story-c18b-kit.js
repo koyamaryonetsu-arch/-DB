@@ -26,8 +26,9 @@ import { pic, hush } from './story-c18a-kit.js';
 
 // びんの 山の 入口に みんなを ならべる（7-1・7-2 の つづき 7-3 を、切れた 人が やり直す 時も）。more … 暗い 間に 足す 段
 const P7 = BOTTLE_POS18B[0].arrive;
+export const H7 = [P7.x - 0.9, P7.y - 1.4], U7 = [P7.x + 2, P7.y - 1.2]; // ハルカ・クガ … 入口の 門（柱と、足もとの びんの 束 ＝ x 19〜20・25〜26）の 間
 export const stage7 = (more = [], light = NOW) => [
   fadeOut, ['guestHide', true], ['teleport', C18B_MAP.b1, ...c(P7), 'up'], ['hideNpc', 'c18b_haruka_b1'], ['hideNpc', 'c18b_yama_kuga'], light,
-  hk('', P7.x - 1.9, P7.y - 1.7, 'up'), ku('_hi', P7.x + 3, P7.y - 1.4, 'up'), sp(P7.x - 1.2, P7.y + 1.3, 'up'), no(P7.x + 2, P7.y + 1.4, 'up'), ['look', P7.x + 0.5, P7.y - 2], ...more, fadeIn,
+  hk('', ...H7, 'up'), ku('_hi', ...U7, 'up'), sp(P7.x - 1.2, P7.y + 1.3, 'up'), no(P7.x + 2, P7.y + 1.4, 'up'), ['look', P7.x + 0.5, P7.y - 2], ...more, fadeIn,
 ];
 export const gone7 = () => [...gone('hk', 'ku', 'sp', 'no'), ['hideNpc', 'c18b_haruka_b1', false], ['hideNpc', 'c18b_yama_kuga', false], ['look'], NOW];

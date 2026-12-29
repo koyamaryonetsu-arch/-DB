@@ -93,7 +93,8 @@ export function startFdRun(world, list, id = 'chase', star = 1, prac = false, pi
 }
 function drop(world, run) { FD_GAMES[run.game]?.stop?.(world, run); world.fdRuns.delete(run.id); }
 // その 人の 画面が、この 冒険を 知らないか（★4から … ★3までしか 知らない 画面の 人も）
-const oldFor = (run, m) => screenOld(m, run.game === 'chase' && run.star > 3 ? (run.star > 4 ? FD_MAPS_STORM : FD_MAPS_NIGHT)[0] : fdOf(run.game).map) || (run.game === 'side' && run.star > 3 && !!m.conn?.web && (m.conn.sideLv || 3) < run.star);
+const oldFor = (run, m) => screenOld(m, run.game === 'chase' && run.star > 3 ? (run.star > 4 ? FD_MAPS_STORM : FD_MAPS_NIGHT)[0] : fdOf(run.game).map) || (run.game === 'side' && run.star > 3 && !!m.conn?.web && (m.conn.sideLv || 3) < run.star)
+  || (run.game === 'case' && run.star === 1 && !!m.conn?.web && !m.conn.fdStory); // 名探偵の ★1（物語の 画面）
 function ready(world, run, m, pick = null) {
   if (oldFor(run, m)) { tellScreenOld(world, m); return false; }
   if (run.prac && (m.battleId || m.busy === 'battle')) return false; // 本番の 戦いの とちゅうの 人に、練習の 印を つけない

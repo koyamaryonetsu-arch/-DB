@@ -5,6 +5,7 @@ import { npc, after, trig, act, chests, gate } from './c16-kit.js';
 import { T } from '../tiles.js';
 import { HILL17D } from './c17d-names.js';
 import { WXQ } from '../data/weather-quest.js';
+import { ruiNpc } from './weather-rui.js';
 import { C18A as A, C18A_MAP } from './c18a-flags.js';
 import { HARUKA18 } from './c18a-names.js';
 import { DP, TP } from './c18a-spots.js';
@@ -69,7 +70,7 @@ export function attachPeople18b(maps) {
   }
   // ───── 丘・ルミナの 町 ─────
   if (hill) hill.npcs.push(N('c18b_shavings', '草の上の木切れ', { x: HILL17D.stand.x + 2, y: HILL17D.stand.y + 2 }, 'c18x_kezuri', 'c18b_x_shavings', after(B.call), { solid: false }));
-  const rui = town?.npcs.find((q) => q.id === 'wxq_rui'); if (rui) town.npcs.push({ ...rui, id: 'c18b_rui', show: after(B.kuga, WXQ.on) }); // 絵かきの ルイ: 雨の かさの 用事を 受けて いない 人にも いる
+  town.npcs.push(ruiNpc('c18b_rui', after(B.kuga, WXQ.on))); // 絵かきの ルイ: 雨の かさの 用事を 受けて いない 人にも いる
   attachPlay18b(maps); // しかけの 線・かご・布・山番（しかけの 係）
   // ───── 夜の 声 ─────（内側の 土地。家の 中・頂の 部屋は なし。歩いて いる 時に、画面にだけ 浮かぶ。1歩に 始まる 線は 1つ なので、いつも さいごに 足す）
   for (const m of [drift, ...[C18A_MAP.w1, C18A_MAP.w2, C18A_MAP.w3, C18A_MAP.w4].map((k) => maps[k]), top, r1, r2, r3, b1, b2, b3]) trig(m, 'c18b_x_night', all(m), after([B.start, '@night'], ['@yama18']));

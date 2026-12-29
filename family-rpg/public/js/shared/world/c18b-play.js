@@ -5,7 +5,7 @@
 //   ・眠って いる 魔物: 坂が くずれた 音で 起きて、寄って 来る。歩いて 横を 通っても 起きない・ふれても 戦いに ならない。だれも 近くに いなく なると、また 眠る
 import { MAPS } from '../maps/index.js';
 import { MONSTERS } from '../data/monsters.js';
-import { TRAP_BACK, TRAP_REST, trapDamage } from '../data/traps.js';
+import { TRAP_REST, trapDamage } from '../data/traps.js';
 import { LOAD18, GLASS18, GLASS_TILES18, loadAt, underLoad, slideAt } from '../c18b-rules.js';
 import { SCALES0, scaleFlag18, loadOf, withLoad, scaleMoved18b } from '../c18b-scales.js';
 import { hurtWalkers } from './party-hurt.js';
@@ -43,6 +43,8 @@ export function stepLoad18(world, s, map) {
 
 // ───────────── 走ると くずれる 坂 ─────────────
 export const SLIDE_TEXT = 'びんが、くずれた！\n坂の下まで、流された。';
+// 流された 後、この 間だけ 数えない。歩けば 絶対に くずれないので、ほかの わな（TRAP_BACK 2秒）より 短い（長いと、すぐ 走り直した 2回目に、短い 坂を 走り切れた）
+export const SLIDE_BACK = 250;
 const SLIDE_MIN = 1.6; // 走り続けた きょり（マス）。通信が とぎれて「走って いる」の まま 止まって いる 人を、流さない
 export function stepSlide18(world, s, map) {
   const now = world.now(), on = s.running && GLASS_TILES18.has(map.tiles[Math.floor(s.y) * map.w + Math.floor(s.x)]);
@@ -53,7 +55,7 @@ export function stepSlide18(world, s, map) {
   const { x, y } = s, dmg = hurtWalkers(world, s, (max) => trapDamage(max, GLASS18.rate)), at = { map: s.map, x: q.back.x + 0.5, y: q.back.y + 0.5, dir: s.dir };
   world.send(s, { t: 'hurt', kind: 'trap', trap: 'glass18', text: SLIDE_TEXT, dmg });
   world.placeSession(s, at.map, at.x, at.y, at.dir, true); world.warpFollowers(s, map.id, x, y, at);
-  s.trapMap = s.map; s.trapSafe = now + TRAP_BACK; s.invuln = Math.max(s.invuln || 0, 1500); wake18(world, map.id, x, y); return true;
+  s.trapMap = s.map; s.trapSafe = now + SLIDE_BACK; s.invuln = Math.max(s.invuln || 0, 1500); wake18(world, map.id, x, y); return true;
 }
 
 // ───────────── 眠って いる 魔物 ─────────────

@@ -1,5 +1,6 @@
 // 第143回: 天気の 人（天気を 当てる 人 4人・雨の日の たのまれごとの 人）。せりふは data/weather-talk.js・data/weather-quest.js
 import { npc } from './npc.js';
+import { ruiNpc } from './weather-rui.js';
 import { C9A } from './c9a-flags.js';
 import { TELLERS } from '../data/weather-talk.js';
 import { WXQ, WXQ_FOLKS } from '../data/weather-quest.js';
@@ -13,7 +14,7 @@ export const WEATHER_NPCS = {
     npc('wxq_chiko2', WXQ.who, [52, 41], 'c7s_girl', 'wxq_chiko', { show: { all: [WXQ.on] } }),
     npc('wxq_yone', WXQ_FOLKS[0].name, [38, 40], 'oldman', 'wxq_yone', { show: { all: [WXQ.on] } }),
     npc('wxq_nana', WXQ_FOLKS[1].name, [70, 49], 'c7_girl', 'wxq_nana', { show: { all: [WXQ.on] } }),
-    npc('wxq_rui', WXQ_FOLKS[2].name, [50, 56], 'bard', 'wxq_rui', { show: { all: [WXQ.on] } }),
+    ruiNpc('wxq_rui', { all: [WXQ.on] }),
   ],
   c7_field: [npc('wx_teller2', TELLERS.wx_teller2, [45, 94], 'woman', 'wx_teller2')],
   c12c_capital: [npc('wx_teller4', TELLERS.wx_teller4, [12, 17], 'onsen_granny', 'wx_teller4')],

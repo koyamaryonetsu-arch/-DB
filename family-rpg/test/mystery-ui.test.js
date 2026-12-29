@@ -139,3 +139,55 @@ test('左手用・片手は 左右の 印が つく。言葉は「戻る」に �
   try { const t = begin(), w = t.card(LOOK); assert.ok(w.root.classList.contains('lh') && w.root.classList.contains('one')); globalThis.innerWidth = 900; t.v.hand(); assert.ok(!w.root.classList.contains('lh'), '横持ちは 今までの 並び'); } finally { delete globalThis.localStorage; globalThis.innerWidth = 390; }
   for (const f of ['mystery.js', 'mystery-case-ui.js']) { const s = fs.readFileSync(new URL(`../public/js/client/${f}`, import.meta.url), 'utf8').replace(/^\s*\/\/.*$/gm, ''); assert.doesNotMatch(s, /'(閉じる|もどる|[^']*にもどる)'/, f); }
 });
+// ───── 名探偵の ★1（物語の 画面。client/mystery-story-ui.js）─────
+const { stateOf } = await import('../public/js/shared/world/mystery-story.js'), { STORY1 } = await import('../public/js/shared/data/mystery-story1.js'), { StoryView } = await import('../public/js/client/mystery-story-ui.js');
+const VIC = STORY1.victim, MEN = Object.keys(STORY1.talk), cardOf = (id, o = {}) => ({ id, t: STORY1.cards[id].t, art: id, by: STORY1.cards[id].by || null, q: [].concat(STORY1.cards[id].q || []), pages: STORY1.cards[id].pages, chat: '', new: 0, shown: [], ...o });
+const storyState = (o = {}) => ({ star: 1, name: STORY1.name, ch: 1, chn: '何が起きた？', goal: '調べよう', room: 'study', victim: VIC, who: Object.fromEntries(Object.entries(STORY1.people).map(([k, p]) => [k, { name: p.name, job: p.job }])), rooms: [{ id: 'study', name: '書斎', left: 1, must: 1, who: [] }, { id: 'hall', name: '広間', left: 0, who: ['ママ'] }], spots: STORY1.rooms.study.spots.map((s) => ({ id: s.id, name: s.name, seen: 0, ...(s.parts ? { parts: s.parts.map((q) => ({ id: q.id, name: q.name, seen: 0 })) } : {}) })), people: [], scene: null, wait: null, ask: null, quiz: null, hint: null, glow: null, next: { t: '答え合わせへ', lack: 2 }, board: { qs: STORY1.qs.map((q) => ({ id: q.id, label: q.label, a: '', tmp: 0, on: 0 })), ties: MEN.map((who) => ({ who, t: '', tone: 'none', lie: 0 })), cols: STORY1.cols, rows: MEN.map((who) => ({ who, cells: STORY1.cols.map(() => ({ t: '', k: '' })) })) }, papers: {}, cards: [cardOf('bell'), cardOf('dinner')], flash: [], rep: [{ id: 'intro', name: '昨日の夜' }], ...o });
+function story(o) {
+  const t = begin(); t.v.story = new StoryView(t.v); const y = t.v.story, bar = () => y.w.bar.children.map((b) => b.textContent), press = (x) => { const b = y.w.root.querySelectorAll('button').find((q) => q.textContent.startsWith(x)); assert.ok(b, `${x} が ある`); b.click(); }, ev = (m) => t.v.onMsg({ k: 'ev', ...m }), s = (p = {}) => t.v.onMsg({ k: 'sy', s: storyState({ ...o, ...p }) });
+  s(); y.frame(true); t.wait(); return { ...t, y, bar, press, ev, s, sy: () => t.sent.filter((m) => m.k === 'sy') };
+}
+test('物語の 画面: 読みこむのは 始めた 時だけ・部屋では A で「答え合わせへ」を 押さない・そろうまで 控えめ', () => {
+  const js = fs.readFileSync(new URL('../public/js/client/mystery.js', import.meta.url), 'utf8'); assert.ok(!/^import .*mystery-story/m.test(js) && /import\('\.\/mystery-story-ui\.js'\)/.test(js)); assert.equal(typeof stateOf, 'function');
+  const t = story(); assert.deepEqual(t.bar(), ['手掛かり　2', '答え合わせへ', 'みんなに話す', '事件ボード']); assert.equal(t.y.w.go, null); const go = () => t.y.w.bar.children[1]; assert.ok(go().classList.contains('dim') && !go().classList.contains('gold')); t.s({ next: { t: '答え合わせへ', lack: 0 } });
+  // 残って いる 物が あれば「そろった！」と 言わず、進む 前に ひと言。止めは しない
+  assert.ok(!t.y.w.body.textContent.includes('そろった') && t.y.w.body.textContent.includes('まだ見ていない所')); t.wait(); t.press('答え合わせへ'); assert.equal(t.sy().length, 0); assert.ok(t.y.w.root.textContent.includes('このまま')); t.wait(); t.press('もう少し調べたい'); assert.equal(t.sy().length, 0); t.wait(); t.press('答え合わせへ'); t.wait(); t.y.w.root.querySelector('.sy-veil').querySelectorAll('button')[0].click(); assert.equal(t.sy().pop().a, 'next'); t.s({ next: { t: '答え合わせへ', lack: 0, talk: 1 } }); assert.ok(t.y.w.body.textContent.includes('まだ聞いていない話'));
+  const rooms = storyState().rooms.map((r) => ({ ...r, left: 0 })); t.s({ rooms, next: { t: '答え合わせへ', lack: 0, talk: 0 } }); assert.ok(t.y.w.body.textContent.includes('そろった')); t.s({ ch: 2, rooms, next: { t: '答え合わせへ', lack: 2, talk: 0 } }); assert.ok(t.y.w.body.textContent.includes('4人に見せて')); t.s({ rooms, next: { t: '答え合わせへ', lack: 0, talk: 0 } });
+  assert.ok(go().classList.contains('gold')); assert.equal(t.y.w.go, null);
+  t.wait(); t.press('答え合わせへ'); assert.equal(t.sy().at(-1).a, 'next');
+});
+test('物語の 画面: 手掛かり → 何が言える？ → 分かった。答えた 後に、同じ 問いへ もどらない', () => {
+  const t = story(), a = [].concat(STORY1.cards.wound.ask)[0], c = cardOf('wound', { need: { text: a.text, opts: a.opts.map((x) => x.t) } }), n = c.pages.length;
+  t.s({ cards: [c] }); t.ev({ e: 'card', card: c }); for (let i = 0; i < n - 1; i++) { t.wait(); t.y.w.go.click(); } t.wait(); t.press('何が言える？'); t.wait(); t.press(a.opts[0].t); t.wait(); t.press('これだ！'); assert.deepEqual([t.sy().at(-1).a, t.sy().at(-1).card, t.sy().at(-1).i], ['say', 'wound', 0]);
+  t.ev({ e: 'say', card: 'wound', ok: 0, tx: 'もう一度' }); assert.ok(t.y.w.body.textContent.includes('もう一度')); t.s({ cards: [cardOf('wound')] }); t.ev({ e: 'say', card: 'wound', ok: 1, tx: '分かった事' }); t.wait(); assert.ok(t.y.w.body.textContent.includes('分かった事')); t.press('調べを続ける'); assert.equal(t.y.ev, null);
+});
+test('物語の 画面: 見せ場は とどいた 順に 1つずつ。読んで いる 間に 答え合わせが 始まっても、何も 失わない', () => {
+  const t = story(), w = MEN[0]; t.ev({ e: 'break', who: w, card: cardOf('bell'), word: 'うそ', lines: ['1', '2'] }); t.ev({ e: 'talk', who: w, lines: ['3'] }); t.wait(); assert.ok(t.y.w.body.textContent.includes('うそ')); t.press('話の続きを聞く'); t.wait(); t.press('次へ'); t.wait(); t.press('分かった'); assert.ok(t.y.w.body.textContent.includes('3'));
+  t.s({ quiz: { show: 0, i: 0, n: 4, q: 'cause', text: '問い', opts: ['あ', 'い'], pick: null, names: [], tries: 0, back: [] }, next: null }); assert.ok(t.y.w.body.textContent.includes('3')); t.wait(); t.press('分かった'); t.wait(); t.press('い'); t.wait(); t.press('これだ！'); assert.deepEqual([t.sy().at(-1).a, t.sy().at(-1).v], ['ans', 1]);
+  t.v.onMsg({ k: 'sy', s: null }); assert.equal(t.y.w, null); assert.ok(!t.y.on);
+});
+test('物語の 画面: 秒は 画面で 数え、null に もどったら 消す', () => {
+  const t = story({ scene: { no: 1, id: 'intro', steps: [], done: 1 }, wait: { n: 1, of: 2, left: 20 }, next: null }), see = () => t.y.w.body.textContent; assert.ok(see().includes('1／2')); const at = t.y.w.body.querySelector('.sy-left'); assert.match(at.textContent, /あと\d+秒/); t.wait(5000); at.tick(); assert.ok(+at.textContent.match(/\d+/)[0] <= 15);
+  t.s({ scene: { no: 1, id: 'intro', steps: [], done: 1 }, wait: { n: 1, of: 2, left: null }, next: null }); assert.ok(!/秒/.test(see()));
+});
+test('物語の 画面: 推理ショーの 証拠は、見つけた 順に よらず 部屋の 順。「新」を 出さない。ほかの 所は 新しい 順', () => {
+  const ids = ['bell', 'bag', 'glass', 'pose', 'lock'], no = { pose: 0, lock: 3, glass: 9, bag: 12, bell: 20 }, cards = ids.map((id) => cardOf(id, { no: no[id], new: 1 })), t = story({ cards }), order = () => t.y.w.body.querySelectorAll('.sy-card').map((b) => b.dataset.k.slice(2)), quiz = { show: 1, i: 4, n: 5, text: '問い', pick: 'card', names: [], tries: 0, back: [] };
+  t.press('手掛かり'); assert.deepEqual(order(), [...ids].reverse()); assert.ok(t.y.w.body.querySelectorAll('.sy-new').length); t.s({ cards, quiz, next: null, glow: { card: 'bag' } }); assert.deepEqual(order(), ['pose', 'lock', 'glass', 'bag', 'bell']); assert.equal(t.y.w.body.querySelectorAll('.sy-new').length, 0); assert.equal(t.y.w.body.querySelectorAll('.lit').length, 0); t.v.onMsg({ k: 'sy', s: null }); // 風の 音も 止める
+});
+test('物語の 画面: ひらめきの 返事と ヒントは、送っても 動かない 帯に。ヒントは 外れの 文に かくれず、同じ 文でも 毎回 返す', () => {
+  const f = Object.entries(STORY1.flash)[0], cards = ['bell', 'wound', 'lock'].map((id) => cardOf(id)), flash = [{ id: f[0], q: f[1].q, ready: 1, done: 0, force: 1 }], t = story({ cards, flash, next: null }), y = t.y, fix = () => y.w.fix.textContent, hint = (lv) => ({ lv, text: `教える${lv}`, of: `flash:${f[0]}`, ask: 1 });
+  assert.equal(y.w.fix.parentNode, y.w.pan); assert.notEqual(y.w.fix.parentNode, y.w.body); const c = () => y.w.body.querySelectorAll('.sy-card'); c()[0].click(); c()[1].click(); t.wait(); t.press('つなぐ'); assert.deepEqual([t.sy().at(-1).a, t.sy().at(-1).id], ['flash', f[0]]);
+  t.ev({ e: 'flash', ok: 0, id: f[0], tx: 'ちがうよ', near: 0 }); assert.ok(fix().includes('ちがうよ')); t.press('ヒント'); assert.deepEqual([t.sy().at(-1).a, t.sy().at(-1).flash], ['hint', f[0]]); t.s({ hint: hint(1) }); t.ev({ e: 'hint', lv: 1, tx: '教える1' }); assert.ok(fix().includes('教える1') && !fix().includes('ちがうよ'));
+  t.ev({ e: 'flash', ok: 0, id: f[0], tx: '1枚は合う', near: 1 }); assert.ok(fix().includes('教える1') && fix().includes('1枚は合う')); // 後から 外れても、ヒントは 消えない
+  t.s({ hint: hint(3) }); for (let i = 0; i < 3; i++) { t.wait(1000); assert.equal(y.hit, ''); t.ev({ e: 'hint', lv: 3, tx: '教える3' }); assert.equal(y.hit, 'sy-jolt'); assert.ok(fix().includes('教える3')); } assert.equal(y.msg, null);
+});
+test('物語の 画面: 1人の 時は「みんなに話す」を 出さない・解けた 問いは 1まいの まとめ・先に 終わった 人は 手掛かりを 見返せる', () => {
+  const t = story({ solo: 1 }); assert.ok(!t.y.w.root.textContent.includes('みんなに話す')); t.ev({ e: 'sum', l: [{ q: '凶器', tx: 'ランプ' }, { q: '死因', tx: 'あざ' }] }); t.wait(); assert.ok(t.y.w.body.textContent.includes('ランプ') && t.y.w.body.textContent.includes('あざ')); t.press('次へ'); assert.equal(t.y.ev, null);
+  const u = story({ next: null, quiz: { show: 0, i: 3, n: 4, text: '問い', opts: [], done: 1, pre: 1, pick: null, names: [{ n: 'ママ', ok: 1 }, { n: 'ソラ', ok: 0, at: '凶器' }], tries: 0, back: [] }, wait: { n: 1, of: 2, left: null } }); assert.ok(u.y.w.body.textContent.includes('考え中「凶器」') && u.y.w.body.textContent.includes('みんなに話す')); u.press('手掛かり'); u.wait(); u.press('戻る'); assert.ok(u.y.w.body.textContent.includes('もう解けている'));
+});
+test('物語の 画面: みんなが 待って いる 時は 読んで いる 人にも 出る・飛んだ 話は その場で 読める・見せた 返事は 動かない 帯・「おわり」は 押すまで 待つ', () => {
+  const t = story({ hurry: { left: 50 } }), y = t.y; assert.ok(y.w.newsBox.textContent.includes('みんなが、待っている') && /あと\d+秒/.test(y.w.newsBox.textContent)); t.s({ hurry: null }); assert.ok(!y.w.newsBox.textContent.includes('待っている'));
+  t.s({ skip: [{ id: 'none', name: '第2章の終わり' }], scene: { no: 9, id: 'ready', steps: [['say', null, 'つぎの話']], done: 0 }, next: null }); t.wait(); t.press('「第2章の終わり」を読む'); assert.deepEqual([t.sy().at(-1).a, t.sy().at(-1).id], ['again', 'none']); t.wait(); t.press('読まずに進む'); assert.equal(t.sy().at(-1).a, 'skipok');
+  const u = story({ cards: [cardOf('bell')], people: [{ id: MEN[0], name: 'あ', topics: [], hello: ['や'], left: 0 }] }); u.y.open({ k: 'pick', who: MEN[0] }); u.ev({ e: 'line', name: '札', tx: '今は、見せない' }); assert.ok(u.y.w.fix.textContent.includes('今は、見せない')); assert.equal(u.y.hit, 'sy-jolt');
+  const v = story(); v.ev({ e: 'scene', id: 'end', steps: [['pic', 'fin'], ['hold', '帰る']] }); const c = v.y.scn2; v.y.step(c, () => v.y.shut()); assert.ok(v.bar().includes('帰る') && v.bar().includes('見るのをやめる')); assert.ok(v.y.ev); v.wait(); v.press('帰る'); assert.equal(v.y.ev, null);
+});

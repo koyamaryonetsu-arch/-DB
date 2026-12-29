@@ -99,13 +99,14 @@ export class MysteryView {
   get on() { return !!this.st && isMyMap(this.game.field?.map?.id); }
   sfx(x) { this.game.audio?.sfx(x); }
   send(m) { this.game.net.send({ t: 'my', ...m }); }
-  hand() { const l = sideCls().split(' '); for (const r of [this.w?.root, this.tell?.root]) for (const k of ['lh', 'one']) r?.classList.toggle(k, l.includes(k)); } // 向きが かわった
+  hand() { const l = sideCls().split(' '); for (const r of [this.w?.root, this.tell?.root, this.story?.w?.root]) for (const k of ['lh', 'one']) r?.classList.toggle(k, l.includes(k)); } // 向きが かわった
   // 閉じた すぐ後の B（同じ 所に 歩く 時の B が 出る。メニューを 開かない）と、A で 閉じた 続きの A（また 開かない）。ほかの 調べる・歩くは 止めない（game.js）
   hold(a) { const t = performance.now() - this.shutAt; return this.on && ((a === 'b' && t < MENU) || (a === 'a' && !!this.byA && t < GUARD)); }
 
   // ───── サーバーから ─────
   onMsg(m) {
     const st = this.st;
+    if (m.k === 'sy' || m.k === 'ev') { this.openStory(m); return; }
     if (m.k === 'st') { this.recall(m.run); if (!st || st.run !== m.run) { this.mem = {}; this.tab = 'all'; this.sel = null; this.fresh = false; this.draft = ''; this.spot = [0, 0]; } this.under = null; this.st = m; this.want = m.card || null; if (this.w && this.w.kind === 'card' && !m.card) this.close(true); else if (this.w?.kind === 'book') this.paintBook(); }
     else if (m.k === 'end') this.end();
     else if (!st) return;
@@ -114,20 +115,26 @@ export class MysteryView {
     else if (m.k === 'hint') { st.hints = m.hints; this.fresh = true; if (!this.notice('手帳に、ヒントが1つ入った')) toast('手帳に、ヒントが1つ入った', 4000); this.sfx('sparkle'); if (this.w?.kind === 'book') this.paintBook(); }
     this.frame();
   }
-  onChat(from, text) { this.log.push([from, text]); if (this.log.length > 20) this.log.shift(); try { if (this.st) sessionStorage.setItem('kizuna_mylog', JSON.stringify([this.st.run, this.log])); } catch { /* 残せない ブラウザ */ } this.paintLog(); }
+  onChat(from, text) { this.story?.chat(from, text); this.log.push([from, text]); if (this.log.length > 20) this.log.shift(); try { if (this.st) sessionStorage.setItem('kizuna_mylog', JSON.stringify([this.st.run, this.log])); } catch { /* 残せない ブラウザ */ } this.paintLog(); }
   // 画面を 読み直しても、この 冒険の チャットは 窓に 残す（この 画面の 中だけ）
   sweep() { for (const t of document.querySelectorAll('#toast > .t')) { this.onChat('', t.textContent); t.remove(); } } // 窓を 開く 前から 出て いた 知らせも
   recall(run) { if (this.run === run) return; this.run = run; if (this.log.length) return; try { const [r, l] = JSON.parse(sessionStorage.getItem('kizuna_mylog') || '[]'); if (r === run) this.log = l; } catch { /* こわれて いたら 使わない */ } }
   // 窓が 開いて いる 間の 短い 知らせ: 文に 重ねず、下の チャットの 行へ。返す: 出したか
-  notice(text) { if (!this.w) return false; this.onChat('', text); return true; }
-  end() { this.close(true); this.st = null; this.want = null; this.under = null; this.log = []; this.mem = {}; this.run = null; this.draft = ''; if (this.btn) this.btn.hidden = true; }
+  notice(text) { if (this.story?.w) { this.story.tellNews(text); return true; } if (!this.w) return false; this.onChat('', text); return true; }
+  // 名探偵の 物語の 事件（★1）: 画面は 始めた 時だけ 読みこむ。読みこむ 間に 来た 分は、とどいた 順に 後から（client/mystery-story-ui.js）
+  openStory(m) {
+    if (this.story) { if (m.k === 'sy') this.story.onState(m.s); else this.story.onEv(m); return; }
+    if (this.wait) { this.wait.push(m); return; } if (m.k === 'sy' && !m.s) return; this.wait = [m];
+    import('./mystery-story-ui.js').then(({ StoryView }) => { const l = this.wait; this.wait = null; this.story = new StoryView(this); for (const x of l) this.openStory(x); }).catch(() => { this.wait = null; toast('画面を開けなかった。もう一度つなぎます', 4000); setTimeout(() => { if (this.st) this.send({ k: 'in' }); }, 2500); });
+  }
+  end() { this.story?.end(); this.wait = null; this.close(true); this.st = null; this.want = null; this.under = null; this.log = []; this.mem = {}; this.run = null; this.draft = ''; if (this.btn) this.btn.hidden = true; }
   // 画面を 作り直した 時（つなぎ直し など）
-  reset() { this.readRun = null; this.w = null; this.tell = null; this.under = null; this.btn?.remove(); this.btn = null; if (this.st) this.send({ k: 'in' }); }
+  reset() { this.story?.end(); this.wait = null; this.readRun = null; this.w = null; this.tell = null; this.under = null; this.btn?.remove(); this.btn = null; if (this.st) this.send({ k: 'in' }); }
   // サーバーへ: 見て いる 話を 読み終わった（進める 人だけを ずっと 待たない ため）・画面に さわった（放って ある 画面と 見分ける。5びょうに 1回まで）
   report(g) {
     if (g.watchRun && !g.script.running && this.readRun !== g.watchRun) { this.readRun = g.watchRun; this.send({ k: 'read', run: g.watchRun }); }
-    if (!this.touch) { this.touch = () => { this.hot = true; }; for (const e of ['pointerdown', 'keydown']) addEventListener(e, this.touch, { capture: true, passive: true }); }
-    const pad = g.input.pad; if (pad?.dir?.x || pad?.dir?.y || Object.values(pad?.prev || {}).some(Boolean)) this.hot = true;
+    if (!this.touch) { this.touch = () => { this.hot = true; }; for (const e of ['pointerdown', 'keydown', 'wheel']) addEventListener(e, this.touch, { capture: true, passive: true }); }
+    const pad = g.input.pad; if (pad?.dir?.x || pad?.dir?.y || pad?.rs?.dir || Object.values(pad?.prev || {}).some(Boolean)) this.hot = true;
     const t = performance.now(); if (this.hot && !(t - this.hiAt < 5000)) { this.hot = false; this.hiAt = t; this.send({ k: 'hi' }); }
   }
   // まいフレーム（フィールドの 間だけ。game.js）
@@ -135,6 +142,7 @@ export class MysteryView {
     if (!this.st) return;
     const g = this.game, on = this.on && g.state === 'field';
     if (on) this.report(g);
+    const sy = this.story?.on ? this.story : null; if (sy) { sy.frame(on); if (this.btn) this.btn.hidden = true; if (on) return; }
     if (!on) { if (this.w || this.tell) this.close(true); if (this.btn) this.btn.hidden = true; return; }
     // 手帳: スマホは A・B の そば（自分で 並べた 時は、空いて いる 所を さがす。無ければ 右上の ボタンの 列へ、大きめに）
     if (g.menuOpen) this.laid = ''; // 並べ方を かえた かも しれない
@@ -168,7 +176,7 @@ export class MysteryView {
     w.at = performance.now(); w.guard = 0; root.addEventListener('click', eat, true); document.getElementById('ui').append(back, root);
     const nav = padNav(root, { onB: () => w.leave?.(), start, sound: (x) => this.sfx(x), preview }), on = nav.onNav; nav.yKey = true;
     nav.onNav = (a, rep) => { if ((a === 'a' || a === 'b') && (rep || fast())) return;
-      if (a === 'a' && !nav.current?.isConnected && w.c?.ui) { nav.focusEl(root.querySelector('.my-main button:not([disabled])') || w.x || w.go); return; } // 仕掛けは、はじめの A では 選ぶ 印を 出す だけ
+      if (a === 'a' && !nav.current?.isConnected && (w.c?.ui || w.first)) { nav.focusEl(w.first?.() || root.querySelector('.my-main button:not([disabled])') || w.x || w.go); return; } // 仕掛けは、はじめの A では 選ぶ 印を 出す だけ
       const k = w.keys?.[a]; this.viaA = a === 'a'; if (k) { if (!rep) k(); } else on(a, rep); this.viaA = false; };
     return { back, root, nav: this.game.input.push(nav) };
   }
@@ -256,6 +264,7 @@ export class MysteryView {
 
   // ───── 手帳 ─────
   book() {
+    if (this.story?.w) { this.story.board(); return; }
     const g = this.game; if (!this.on || this.w || g.busy || g.menuOpen || g.state !== 'field' || g.input.busy) return;
     this.under = null; this.openBook();
   }
@@ -284,7 +293,8 @@ export class MysteryView {
     const v = n?.view && MY_VIEWS[n.view.k] ? MY_VIEWS[n.view.k](n.view, { el, sfx: (x) => this.sfx(x), audio: this.game.audio, game: this.game, mem: {} }) : null;
     return el('div', { class: 'my-see' }, n?.lines?.length || v ? [el('b', { text: n.title || '' }), n.lines?.length ? el('div', { class: 'my-txt', text: n.lines.join('\n') }) : null, v] : []);
   }
-  async quit() { this.sfx('confirm'); if (await confirmBox(this.game.input, 'この冒険をやめて、広間へ帰る？\n（見つけた物は、消えてしまう）', '広間へ帰る', '続ける', (x) => this.sfx(x))) this.send({ k: 'quit' }); }
+  async quit() { this.sfx('confirm'); const more = this.story?.on && this.story.s.rooms.some((r) => r.who?.length); // 物語の 事件: 家族が 残って いれば、扉から 続きに もどれる
+    if (await confirmBox(this.game.input, `${this.story?.on ? 'この冒険をやめる？' : 'この冒険をやめて、広間へ帰る？'}\n（${more ? '家族がいる間は、扉からまた続きに入れる' : '見つけた物は、消えてしまう'}）`, this.story?.on ? 'やめる' : '広間へ帰る', '続ける', (x) => this.sfx(x))) this.send({ k: 'quit' }); }
 
   // ───── 伝える（チャットの 札）─────
   paintLog() {
@@ -297,9 +307,9 @@ export class MysteryView {
     const say = (x) => { this.game.net.send({ t: 'chat', text: x.slice(0, 80) }); this.sfx('confirm'); if (x === t.line) t.line = ''; this.shutTell(); };
     t.leave = () => { this.sfx('cancel'); this.shutTell(); }; // 作りかけの 文は 残す
     const line = el('button', { class: 'my-line', onclick: stop(async () => { const x = await askText(this.game.input, { title: 'みんなへ伝える', max: 80, initial: t.line, placeholder: '文字で打つ', onCancel: (v) => { t.line = v; if (this.tell === t) paint(); else this.draft = v; } }); if (x === null || this.tell !== t) return; t.line = ''; if (x) say(x); else paint(); }) }), paint = () => { line.textContent = t.line || '（ここを押すと、文字で打てる）'; line.classList.toggle('no', !t.line); ok.disabled = !t.line; };
-    const add = (x) => { this.sfx('click'); if ((t.line + x).length <= 80) t.line += x; paint(); }, ok = this.btnOf('go', '送る', () => say(t.line)), del = this.btnOf('', '1つ消す', () => { this.sfx('cancel'); t.line = t.line.replace(/(.{1,2}|　)$/u, ''); paint(); }), chip = (x, fn) => el('button', { text: x, onclick: stop(() => fn(x)) }), kana = (words || []).includes('@かな'), own = [...new Set(words || [])].filter((x) => x[0] !== '@'), rooms = this.st.rooms || [];
+    const add = (x) => { this.sfx('click'); if ((t.line + x).length <= 80) t.line += x; paint(); }, ok = this.btnOf('go', '送る', () => say(t.line)), del = this.btnOf('', '1つ消す', () => { this.sfx('cancel'); t.line = t.line.replace(/(.{1,2}|　)$/u, ''); paint(); }), chip = (x, fn) => el('button', { text: x, onclick: stop(() => fn(x)) }), kana = (words || []).includes('@かな'), own = [...new Set(words || [])].filter((x) => x[0] !== '@'), names = this.story?.on ? Object.values(this.story.s.who).map((p) => p.name) : [], rooms = this.story?.on ? this.story.s.rooms.map((r) => r.name) : this.st.rooms || [];
     root.append(el('div', { class: 'my-top' }, el('div', { class: 't' }, '伝える', el('small', { text: '家族みんなに届く' }))), this.see(src), (t.log = el('div', { class: 'my-log' })), line, el('div', { class: 'my-ws' },
-      own.length ? el('h3', { text: '言葉をつなぐ' }) : null, el('div', {}, [...own, ...NUM.filter((n) => !own.includes(n)), 'は', 'が', 'と', 'の', 'を', 'より', '、', '→'].map((x) => chip(x, add))),
+      own.length || names.length ? el('h3', { text: '言葉をつなぐ' }) : null, el('div', {}, [...own, ...(names.length ? names : NUM.filter((n) => !own.includes(n))), 'は', 'が', 'と', 'の', 'を', 'より', '、', '→'].map((x) => chip(x, add))),
       kana ? el('h3', { text: 'ひらがな' }) : null, kana ? el('div', { class: 'kn' }, [...'あいうえおかきくけこさしすせそたちつてとなにぬねのはひふへほまみむめもやゆよらりるれろわん'].map((x) => chip(x, add))) : null,
       el('h3', { text: '押すと、すぐに送る' }), el('div', { class: 'q' }, QUICK.map((x) => chip(x, say)), rooms.map((r) => chip(`${r}に来て`, say)))), this.bar(del, this.put('go', ok), this.btnOf('tell', '文字で打つ', () => line.click()), this.put('back', this.btnOf('', '戻る', () => t.leave()))));
     del.classList.add('note'); t.keys = { r: () => { if (!ok.disabled) { this.sfx('cursor'); t.nav.focusEl(ok); } } }; this.sweep();

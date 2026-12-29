@@ -26,6 +26,10 @@ test('出て いる 間に 場面が 始まったら しまって もう 一度�
   const r = rig(); r.at(1000, () => { r.game.busy = true; }); r.at(200000, () => { assert.ok(!r.boxes[0].open); assert.deepEqual(r.sent, []); r.game.busy = false; }); r.at(900000, () => { assert.ok(r.boxes[1].open); r.boxes[1].answer(true); }); await r.run();
   assert.equal(r.boxes.length, 2); assert.deepEqual(r.sent, ['accept s1']);
 });
+test('名探偵の 物語の 画面が 出たら しまって、終わってから もう 一度 出す', async () => {
+  const r = rig({ myst: { story: { on: false } } }); r.at(1000, () => { assert.ok(r.boxes[0].open); r.game.myst.story.on = true; }); r.at(900000, () => { assert.equal(r.boxes.length, 1); assert.ok(!r.boxes[0].open); assert.deepEqual(r.sent, []); r.game.myst.story.on = false; }); r.at(903000, () => r.boxes[1].answer(true)); await r.run();
+  assert.equal(r.boxes.length, 2); assert.deepEqual(r.sent, ['accept s1']);
+});
 test('同じ 人は 1つ・ちがう 人は じゅんばん・もう いっしょの 人は 出さない・キャラを かえたら わすれる', async () => {
   const r = rig({ busy: true }); const a = r.run(); r.run(); r.run({ from: 'ハナ', sid: 's2' }); r.run({ from: 'パパ', sid: 's3' });
   r.at(5000, () => { r.game.busy = false; }); r.at(8000, () => { r.game.party = { members: [{ sid: 's2' }] }; r.boxes[0].answer(false); }); r.at(12000, () => r.boxes[1].answer(true)); await a;

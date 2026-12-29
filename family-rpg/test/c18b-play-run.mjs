@@ -76,6 +76,10 @@ async function main(mode) {
     // 走ると くずれて 下へ・HPが へる・音で 起きて 寄って 来る
     await place(a, W.b1, 13, 34); a.s.trapSafe = 0; const c = a.s.char, hp = c.hp; await drag(a, l, [13.5, 34.5], [13.5, 29.5], true, 1.6, () => !hurts(a, 'glass18').length); assert.equal(hurts(a, 'glass18').length, 1); assert.ok(c.hp < hp && c.hp > 0); assert.deepEqual(at(a), [s0.back.x, s0.back.y]);
     const up = sl().filter((m) => !m.slp); assert.ok(up.length >= 1, '近くの 魔物が 起きる'); assert.ok(sl().some((m) => m.slp), '遠くは 眠った まま'); const m0 = up[0], d = () => Math.hypot(m0.x - a.s.x, m0.y - a.s.y), d0 = d(); await until(w, l, () => a.s.battleId || d() < d0 - 1, 400); assert.ok(a.s.battleId || d() < d0 - 1, '寄って 来る'); assert.ok(await until(w, l, () => !a.s.battleId && !a.s.busy, 3000));
+    // 流された 後、すぐ 走り直しても、また くずれる（どの 坂も。安全な 間に 走り切れない）
+    a.s.char.flags[K.blue] = a.s.char.flags[K.big] = true; // 坂の 途中の 小さな 話（1回だけ）は 見た 後
+    for (const [i, id] of [W.b1, W.b2, W.b3].entries()) for (const q of SLIDES18B[i]) { const X = q.back.x + 0.5, Y = q.back.y + 0.5, top = q.y + 0.3, n = hurts(a, 'glass18').length; for (const p of l) await place(p, id, q.back.x, q.back.y); for (const p of l) p.s.repelUntil = p.s.invuln = 1e15; await step(w, l, 60); await until(w, l, () => !a.s.battleId && !a.s.busy, 3000); await drag(a, l, [X, Y], [X, Y - 1], false, 0.6); await until(w, l, () => !a.s.busy, 3000); a.s.trapMap = id; a.s.trapSafe = 0; for (const t of [1, 2]) await drag(a, l, [X, Y], [X, top], true, (Y - top) / 6.2, () => hurts(a, 'glass18').length < n + t); assert.equal(hurts(a, 'glass18').length, n + 2, `${id} ${X},${Y}`); assert.deepEqual(at(a), [q.back.x, q.back.y]); }
+    for (const p of l) p.s.repelUntil = p.s.invuln = 0;
     // だれも いなく なると また 眠る・倒した 所にも しばらくして
     for (const p of l) await place(p, W.b1, 33, 25); await step(w, l, 2600); assert.equal(sl().length, SLEEPERS18B[0].length); assert.ok(sl().every((m) => m.slp || Math.hypot(m.x - a.s.x, m.y - a.s.y) < 12));
     // 通信が 止まって「走って いる」の ままでも 流されない

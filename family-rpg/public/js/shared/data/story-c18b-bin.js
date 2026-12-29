@@ -4,17 +4,18 @@
 import { C18A_TRACKS } from '../maps/c18a-flags.js';
 import { C18B_BATTLE, C18B_TRACKS } from '../maps/c18b-flags.js';
 import { RP, BP18, SP18 as H } from '../maps/c18b-spots.js';
+import { SHELF_ITEMS18B } from '../maps/c18b-rows.js';
 import { C18B_OBJ as O } from './c18b-objective.js';
 import { MONSTERS } from './monsters.js';
 import { FIXED_ENCOUNTERS } from './encounters.js';
-import { S, N, SP, NO, B, K, W, HN, KG, SE, FAR, mark, hush, sfx, act, mv, gone, obj, toTime, NIGHT, NOW, pic, voice, names18, sp, no, hk, ku, se, hm, me, c, fadeOut, fadeIn, cut, ask, free, stage7, lookAll, folk } from './story-c18b-kit.js';
+import { S, N, SP, NO, B, K, W, HN, KG, SE, FAR, mark, hush, sfx, act, mv, gone, obj, toTime, NIGHT, NOW, pic, voice, names18, sp, no, hk, ku, se, hm, me, c, fadeOut, fadeIn, cut, ask, free, stage7, U7, lookAll, folk } from './story-c18b-kit.js';
 import { BOOK_STOPS } from './c18b-book.js';
 import { slopeScene18b } from './story-c18b-play.js';
 
 // ───── 7-1 根元・7-2 月 ─────
 const M7 = BP18[0].arrive;
 const moonScene = () => [
-  ['bgm', null], ...stage7([ku('_hi', M7.x + 3, M7.y - 1.4, 'left')], NIGHT), hush(1500), sfx('c18a_rin'), ['face', 'sp', 'down'], hush(900), act('b1', 'c18x_bin', M7.x - 0.6, M7.y + 1.5, 'down', { shadow: false }), hush(700), ...N('びんの中に、丸めた紙が一枚。'), sfx('c18a_rin'), ['face', 'no', 'down'], hush(900), sfx('c18a_rin'), ['face', 'hk', 'down'], hush(1200), ['face', 'hk', 'up'], ['look', M7.x + 0.5, M7.y - 5], hush(1500), ...S(HN, 'なに、ここ。'), ['look', M7.x + 0.5, M7.y - 2], hush(300), ku('_kie', M7.x + 3, M7.y - 1.4, 'left'), sfx('c18a_cloth'), hush(500), ['face', 'hk', 'right'], ...S(HN, 'ちょっと。'), ...S(KG, '待ってろ。じきに、出る。'), ['face', 'hk', 'up'], ['face', 'sp', 'up'], ['face', 'no', 'up'], ku('_kie', M7.x + 3, M7.y - 1.4, 'up'),
+  ['bgm', null], ...stage7([ku('_hi', ...U7, 'left')], NIGHT), hush(1500), sfx('c18a_rin'), ['face', 'sp', 'down'], hush(900), act('b1', 'c18x_bin', M7.x - 0.6, M7.y + 1.5, 'down', { shadow: false }), hush(700), ...N('びんの中に、丸めた紙が一枚。'), sfx('c18a_rin'), ['face', 'no', 'down'], hush(900), sfx('c18a_rin'), ['face', 'hk', 'down'], hush(1200), ['face', 'hk', 'up'], ['look', M7.x + 0.5, M7.y - 5], hush(1500), ['look', M7.x + 0.5, M7.y - 2], hush(700), ...S(HN, 'なに、ここ。'), hush(300), ku('_kie', ...U7, 'left'), sfx('c18a_cloth'), hush(500), ['face', 'hk', 'right'], ...S(HN, 'ちょっと。'), ...S(KG, '待ってろ。じきに、出る。'), ['face', 'hk', 'up'], ['face', 'sp', 'up'], ['face', 'no', 'up'], ku('_kie', ...U7, 'up'),
   // 7-2（字は 出さない。絵は 光が 下りて、上へ 広がり、上がって、止まる）
   pic('dark'), sfx('c18a_rin'), hush(1500), sfx('c18a_rin'), hush(1500), pic('moon18b'), sfx('sparkle'), hush(5000), sfx('c18a_rin'), hush(5000), sfx('c18a_rin'), hush(4500), ['look', M7.x + 0.5, M7.y - 3], pic(), hush(3000), ['look', M7.x - 0.5, M7.y - 1], hush(2000), ...S(HN, '……これ、全部。'), ...S(KG, '手紙だ。'), hush(3000), ...S(KG, '四十年分ある。'), ...gone('b1'), ...mark(K.moon), ['bgm', C18B_TRACKS.bottle], ...slopeScene18b(true),
 ];
@@ -79,7 +80,7 @@ const four = (art, x, dir, o) => [2, 2.9, 3.8, 4.7].map((y, i) => hm(i + 1, art,
 const lampScene = () => [
   ['bgm', null], fadeOut, ['guestHide', true], ['teleport', W.r3, LX - 2.4, LY + 0.6, 'left'], ...OUT.map((k) => ['hideNpc', k]), toTime('night'), NIGHT, no(LX - 1.3, LY - 0.5, 'right'), sp(LX - 1.2, LY + 1.7, 'right'), hk('', LX, LY + 0.36, 'up'), ku('_te', LX - 5, LY + 0.8, 'left'), ['look', LX - 1.4, LY], fadeIn, hush(700), sfx('c18a_creak'), hush(900), sfx('c18a_rin'), hk('', LX, LY + 0.36, 'left'), hush(900), ...S(NO, 'それは。'), ...S(HN, '見てない。'), hush(1000), ...S(HN, '……窓の家の、やつ。'), ...S(KG, '何か、言ったか。'), ...S(HN, '言ってない。'), hush(500),
   // 11-2 五つの 灯
-  fadeOut, ['teleport', W.r3, DX + 3.6, Y, 'left'], me('', DX + 0.6, 2.7, 'left'), ku('_te', DX - 0.6, 3.2, 'left'), no(DX + 2.9, Y - 0.9, 'left'), sp(DX + 4.4, Y - 1, 'left'), hk('', DX + 5.2, Y + 0.8, 'left'), se('_hi', DX - 4, Y - 0.5, 'right'), ...four('_hi', DX - 5.6, 'right'), ['look', DX - 0.6, Y], fadeIn, hush(3000), ...S(KG, '病人の家だ。静かにしろ。'), ...S(SE, 'お騒がせいたします、先生。'), mv('se', DX + 1, Y + 0.1, 1.3), hush(700), se('_reihi', DX + 1, Y + 0.1, 'right'), ...cut('b_seto', 3200), pic(), se('_hi', DX + 1, Y + 0.1, 'right'), ...S(SE, '外の方。', 'おかみが、お会いになります。'), ...S(NO, 'おかみ？'), ...S(SE, '帆の下の、町のおかみです。'),
+  fadeOut, ['teleport', W.r3, DX + 3.6, Y, 'left'], me('', DX + 0.6, 2.7, 'left'), ku('_te', DX - 0.6, 3.2, 'left'), no(DX + 1.9, Y - 1, 'left'), sp(DX + 4.4, Y - 1, 'left'), hk('', DX + 5.2, Y + 0.8, 'left'), se('_hi', DX - 4, Y - 0.5, 'right'), ...four('_hi', DX - 5.6, 'right'), ['look', DX - 0.6, Y], fadeIn, hush(3000), ...S(KG, '病人の家だ。静かにしろ。'), ...S(SE, 'お騒がせいたします、先生。'), mv('se', DX + 1, Y + 0.1, 1.3), hush(700), se('_reihi', DX + 1, Y + 0.1, 'right'), ...cut('b_seto', 3200), pic(), se('_hi', DX + 1, Y + 0.1, 'right'), ...S(SE, '外の方。', 'おかみが、お会いになります。'), ...S(NO, 'おかみ？'), ...S(SE, '帆の下の、町のおかみです。'),
   mv('hk', DX + 5.8, Y + 0.8, 1, { keepDir: true }), hush(300), sfx('c18a_rin'), hush(4000), ['look', DX + 3, Y], hush(2400), se('_hidari', DX + 1, Y + 0.1, 'right'), sfx('c18a_cloth'), hush(1600), ...S(SE, '足元が、暗うございます。', 'お気を付けて。'), se('_hidari', DX + 1, Y + 0.1, 'left'), hush(2000), ['look', DX, Y - 0.6], ku('_shimau', DX - 0.6, 3.2, 'right'), sfx('c15b_rustle'), hush(2200),
   // 11-3 町の 明かり
   fadeOut, ...gone('ku', 'me', 'hk', 'sp', 'no'), ['hideMe', true], pic('sails18b'), fadeIn, hush(5600), ['teleport', W.r3, DX, Y, 'left'], ['stage', 0, 0, 60, 60], se('_hidari', DX + 5, Y - 0.2, 'left'), hm(1, '_hi', DX + 6.4, Y - 1, 'left'), hm(2, '_hi', DX + 8.4, Y + 0.4, 'left'), hm(3, '_hi', DX + 9.4, Y - 0.8, 'left'), hm(4, '_hi', DX + 10.2, Y + 0.3, 'left'), lookAll(DX, Y - 0.4, folk([DX - 0.6, Y - 0.1], [DX + 1, Y - 0.9], [DX + 2.4, Y]), 'voice'), pic(), ...[['se', -0.6], ['hm1', 1], ['hm2', 2.4], ['hm3', 3.6], ['hm4', 4.6]].map(([k, d]) => ['move', k, [[DX + d, Y - (k === 'hm1' || k === 'hm3' ? 0.9 : 0)]], { speed: 0.62, nowait: true }]), hush(900), sfx('c18a_call'), hush(2300),
@@ -94,7 +95,8 @@ export const binScripts18b = (on) => ({
 });
 export const BIN18B_STORY = ['c18b_moon_event', 'c18b_top_event', 'c18b_shelf_event', 'c18b_home_event'];
 const T4 = (self, bold, kind, kid) => ({ self, bold, kind, kid }), at = (map, p) => ({ map, x: p.x, y: p.y });
-export const BIN18B_TARGETS = { [O.kite]: [at(W.b3, { x: T.bossStart.x, y: T.line.y })], [O.eater]: [at(W.shelf, H.talk)], [O.shelf]: [at(W.r3, R3.front)], [O.act2]: [{ map: W.r3, npc: 'c18b_seto_n' }] };
+const LADDER = SHELF_ITEMS18B.find((q) => q.id === 'ladder'); // 上の たなに いる 間は、裏の はしごを 指す（普通の 道で もどった 人には、札の 家の 前）
+export const BIN18B_TARGETS = { [O.kite]: [at(W.b3, { x: T.bossStart.x, y: T.line.y })], [O.eater]: [at(W.shelf, H.talk)], [O.shelf]: [at(W.r3, R3.front), at(W.shelf, LADDER)], [O.act2]: [{ map: W.r3, npc: 'c18b_seto_n' }] };
 export const BIN18B_TALK = {
   [O.kite]: T4('走るな。布の上だけ、走れる。', '走りたくなる坂だな……。', '眠っている物は、起こさずに。', '上に行くほど、音がふえるよ。'),
   [O.eater]: T4('上の口の、その奥だ。', 'クガのじいさん、下にいたよな？', '……静かに、入りましょう。', 'さっきの声、みんな手紙だよね。'),
