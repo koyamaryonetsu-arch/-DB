@@ -8,7 +8,7 @@ import { TON18D, doors16 } from '../public/js/shared/data/story-c18d-doors.js';
 
 const root = new URL('..', import.meta.url).pathname, FILES = ['maps', 'data'].flatMap((d) => readdirSync(`${root}public/js/shared/${d}`).filter((f) => /^(story-)?c18d.*\.js$/.test(f)).map((f) => `public/js/shared/${d}/${f}`));
 const run = (args, env = {}) => { const r = spawnSync(process.execPath, ['--import', './test/c18d-open-hook.mjs', ...args], { cwd: root, encoding: 'utf8', timeout: 900000, env: { ...process.env, NODE_TEST_CONTEXT: '', ...env } }); assert.equal(r.status, 0, r.stderr.slice(-1800)); return r.stdout; };
-test('字の きまり', () => { assert.ok(FILES.length >= 15, `${FILES.length}`); for (const f of FILES) { assert.ok(gameFiles().some((q) => q.endsWith(f)), `kanji-check が 見る: ${f}`); assert.deepEqual(checkFile(new URL(`../${f}`, import.meta.url).pathname), [], f); } });
+test('字の きまり', () => { assert.ok(FILES.length >= 15, `${FILES.length}`); for (const f of FILES) { if (!/c18d-(looks|rooms)\.js$/.test(f)) /* 字の 無い 物 */ assert.ok(gameFiles().some((q) => q.endsWith(f)), `kanji-check が 見る: ${f}`); assert.deepEqual(checkFile(new URL(`../${f}`, import.meta.url).pathname), [], f); } });
 test('幕を 閉じて いる 間: 地図・人・台本・目標・しおり・一言に 1つも 出ない', () => { assert.match(run(['test/c18d-shut.mjs'], { C18D_SHUT: '1' }), /"ok":true/); });
 test('幕を 開けた 形: せりふの 長さ・ことば・ひとこと・選ぶ 所の「やめる 側」・線', () => { assert.match(run(['test/c18d-words.mjs']), /"ok":true/); });
 test('戸の 音は 十六。灯が 止まる 時こく・弦の 数は、絵と 曲と 同じ', async () => {
