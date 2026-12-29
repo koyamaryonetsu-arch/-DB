@@ -4,12 +4,13 @@
 //   akari 腰の灯 … 帯の 高さに 細い ひもを 回して、わきに 小さな ランプ（帯と おなじで どの 服にも 合う）
 //   eri ぬい針のえり止め … のどの 下に よこむきの 針。後ろむきは 見えない
 //   mado 丸窓の耳飾り … 耳たぶの 下。前は 両方、よこは 手前だけ
+//   erimaki 白い羽のえり巻き … 首に 羽を 二だん。後ろむきも 見える
 //   kanzashi ガラスのかんざし … 髪の 上・かぶり物の 下。かぶり物の 時は 耳の 所まで 下げる
 import { bez, curve, arc, fineMat } from './hero-fine-canvas.js';
 import { metalOf } from './hero-fine-regal-kit.js';
 import { crystal } from './hero-fine-arms.js';
 
-const FORM = { c18bf_obi: 'obi', c18bf_megane: 'megane', c18bf_kanzashi: 'kanzashi', c18cf_akari: 'akari', c18cf_eri: 'eri', c18cf_mado: 'mado' };
+const FORM = { c18bf_obi: 'obi', c18bf_megane: 'megane', c18bf_kanzashi: 'kanzashi', c18cf_akari: 'akari', c18cf_eri: 'eri', c18cf_mado: 'mado', c18df_erimaki: 'erimaki' };
 let R = 0;
 const rope = () => R || (R = fineMat({ r: ['#5c4630', '#84684a', '#ac9068', '#ccb488', '#e6d4ac', '#fbf0d2'], th: [-0.42, -0.08, 0.3, 0.68, 0.93], ln: '#3a2a20' }));
 
@@ -62,6 +63,14 @@ function eri(cv, P) { // よこむきの 針と、短い 白い 糸
   cv.part({ ol: 'line' }); const p = at(curve([[w * 0.55, 0.0], [w * 0.8, 1.3], [w * 0.5, 2.4], [w * 0.75, 3.5]], 5)); cv.stroke(p, 0.34, strapW(), { lw: 0.6 });
   cv.part({ ol: 'line' }); cv.stroke(at([[-w, 0.75], [w, -0.55]]), [0.46, 0.86], sv, { lw: 0.8 }); const [a, b] = at([[-w, 0.75]])[0]; cv.part({ ol: 'line' }); cv.ell(a, b, 0.8, 0.8, metalOf('bronze'));
 }
+let FW = 0;
+function erimaki(cv, P) { // 白い 羽の えり巻き: 下の だん → 上の だん → 首の わ
+  const X = P.side ? P.X : (u) => 16 + u, m = FW || (FW = fineMat({ r: ['#8c98ac', '#b0bccc', '#d4dce4', '#eef2f4', '#ffffff', '#ffffff'], th: [-0.46, -0.14, 0.22, 0.6, 0.9], ln: '#4c5468' })), w = P.side ? 4.0 : 5.6;
+  const f = (u, v, l, a, z = 1) => { const c = Math.cos(a), s = Math.sin(a), q = [[-0.4, 0], [-1.05 * z, l * 0.4], [-0.7 * z, l * 0.8], [0.1, l], [0.9 * z, l * 0.7], [1.05 * z, l * 0.35], [0.4, 0]].map(([x, y]) => [X(u + x * c - y * s), v + x * s + y * c]); cv.part({ ol: 'line' }); const id = cv.cur; cv.poly(q, m, { cx: 0.75, cy: 0.5 }); cv.crease([[X(u), v + 0.3], [X(u - l * 0.8 * s), v + l * 0.8 * c]], 0.14, -0.4, { parts: [id] }); };
+  const dip = P.back ? 0.2 : 1.0;
+  for (const [n, y, l] of [[P.side ? 4 : 6, 21.4, 3.7], [P.side ? 3 : 5, 20.8, 2.8]]) for (const s of [-1, 1]) for (let i = Math.ceil(n / 2) - 1; i >= 0; i--) { const t = n % 2 ? i / ((n - 1) / 2 || 1) : (i + 0.5) / (n / 2); if (!t && s > 0) continue; f(s * t * (w - 1.0), y + dip * (1 - t * t), l, -s * t * 0.75); }
+  cv.part({ ol: 'line' }); const id = cv.cur; cv.stroke(bez([X(-w * 0.8), 20.6], [X(0), 20.9 + dip * 1.5], [X(w * 0.8), 20.6], 10), 1.05, m, { lw: 0.9 }); for (let i = -3; i <= 3; i++) cv.crease([[X(i * w * 0.23 - 0.3), 20.0 + dip * (0.75 - i * i * 0.07)], [X(i * w * 0.23 + 0.3), 21.5 + dip * (0.75 - i * i * 0.07)]], 0.15, -0.4, { parts: [id] });
+}
 let SW = 0;
 const strapW = () => SW || (SW = fineMat({ r: ['#b8ac90', '#d0c6ac', '#e8e0cc', '#f4eee0', '#fffaf0', '#ffffff'], th: [-0.42, -0.08, 0.3, 0.68, 0.93], ln: '#5c4c3c' }));
 function madoAcc(cv, H, view) {
@@ -112,6 +121,7 @@ export function wornAcc(cv, { acc, O, B, hides, hatType, style }) {
   if (f === 'obi') return { body: (P, from, G) => obi(cv, P, Array.from({ length: cv.cur - from + 1 }, (_, i) => from + i), G) };
   if (f === 'akari') return { body: (P, from, G) => akari(cv, P, Array.from({ length: cv.cur - from + 1 }, (_, i) => from + i), G) };
   if (f === 'eri') return { body: (P, from, G) => { if (P.back) return; G('torso'); eri(cv, P); } };
+  if (f === 'erimaki') return { body: (P, from, G) => { G('torso'); erimaki(cv, P); } };
   if (f === 'mado') return hides === 'all' || B?.hana || DEEP.has(hatType) ? null : { hair: (H, view) => (view === 'back' && LONG.has(style) ? null : madoAcc(cv, H, view)) };
   if (f === 'megane') return B?.hana || B?.cardGlasses || B?.monocle33 || COVER.has(hatType) ? null : { face: (H) => megane(cv, H), own: !!O.glasses };
   if (f === 'kanzashi') return hides === 'all' || B?.hana || DEEP.has(hatType) ? null : { hair: (H, view) => kanzashi(cv, H, view, !!hides, style) };

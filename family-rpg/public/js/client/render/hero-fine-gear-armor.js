@@ -244,6 +244,12 @@ const TORSO = {
     if (C.S.fuda) {
       tags(cv, P.side ? FUDA_S : FUDA, X, C); G('torso'); return;
     }
+    if (C.S.nui) { // すその ぬい目が 細かい（第6部 第1章 第4幕）
+      const th = C.nui || (C.nui = cloth6('#6c7c8c')), h = P.side ? [[-0.5, 34.5], [4.1, 34.2]] : [[-5.4, 33.9], [-2.8, 34.6], [0, 34.3], [2.8, 34.6], [5.4, 33.9]], L = (a, b) => { cv.part({ ol: 'none', clip: id, cast: false }); cv.stroke([a, b], 0.13, th, { n: [0, 0] }); };
+      for (const dy of [0, -0.8]) for (let i = 1; i < h.length; i++) { const [a, b] = [h[i - 1], h[i]], n = P.side ? 7 : 5; for (let k = 0; k < n; k++) { const at = (t) => [X(a[0] + (b[0] - a[0]) * t), a[1] + (b[1] - a[1]) * t + dy]; L(at((k + 0.2) / n), at((k + 0.72) / n)); } }
+      if (!P.side) { cv.part({ ol: 'soft', clip: id }); cv.poly([[X(-2.2), 29.8], [X(2.2), 29.8], [X(2.0), 32.2], [X(-2.0), 32.2]], C.apron, { n: 'bevel', bw: 0.3, bs: 0.7 }); for (const u of [-1.4, -0.5, 0.5, 1.4]) L([X(u - 0.25), 30.4], [X(u + 0.25), 30.4]); }
+      G('torso'); return;
+    }
     if (!P.side) { cv.part({ ol: 'soft', clip: id }); cv.poly([[13.4, 30], [18.6, 30], [18.4, 32.6], [16, 33.2], [13.6, 32.6]], C.apron, { n: 'bevel', bw: 0.3, bs: 0.7 }); emblem(cv, 'star', 16, 25.6, 1.1, white6(), C.gem, { flat: true }); }
     G('torso');
   },
@@ -277,6 +283,15 @@ const TORSO = {
 const HAND_BARE = new Set(['gi', 'haori', 'hak', 'suit', 'tunic', 'school', 'sailor', 'sailorman', 'jersey', 'overall', 'apron', 'leopard', 'coat', 'trav', 'robe', 'gown']);
 
 // ───────────── 登録 ─────────────
+// 葉を 色の 順に 重ねる（葉重ねのローブ）。y0 〜 y1 に 4だん、下ほど 黄・だいだい
+const HA = ['#7cac48', '#a8c454', '#dcc050', '#e09448'];
+function leafRows(cv, P, C, y0, y1, w, n, clip = null) {
+  const M = C.haM || (C.haM = HA.map((c) => silk6(c))), X = P.side ? P.X : (u) => 16 + u, k = P.side ? 0.68 : 1;
+  for (let r = n - 1; r >= 0; r--) { const y = y0 + (y1 - y0) * r / n, W = (4.4 + (w - 4.4) * Math.min(1, (r + 1.2) / n)) * k, m = Math.round(W * 2 / 1.9), h = (y1 - y0) / n + 1.5;
+    for (let i = 0; i <= m; i++) { const u = -W + (i + (r % 2 ? 0.5 : 0)) * (W * 2 / m); if (u > W + 0.1) continue; if (!P.side && !P.back && C.panel && Math.abs(u) < 2.3 + r * 0.16) continue; const l = u * 0.07; cv.part({ ol: 'soft', ...(clip ? { clip } : {}) }); const id = cv.cur; cv.poly([[u - 0.5, y], [u - 1.2 + l * 0.5, y + h * 0.45], [u + l, y + h], [u + 1.2 + l * 0.5, y + h * 0.45], [u + 0.5, y]].map(([a, b]) => [X(a), b]), M[(r + (i % 3 === 2 ? 1 : 0)) % 4], { cx: 0.8, cy: 0.5 }); cv.crease([[X(u), y + 0.3], [X(u + l), y + h * 0.86]], 0.13, 0.42, { parts: [id] }); } }
+}
+// ひざの 当て皮（木登りの道着）
+function kneePad(cv, G, L, P, m) { G('leg'); cv.part({ ol: 'line' }); const id = cv.cur, [x, y] = L.knee; cv.ell(x + (P.side ? P.facing * 0.5 : 0), y, 1.55, 1.7, m, { bulge: 0.9 }); for (const [a, b] of [[-0.8, -0.8], [0.8, 0.8]]) cv.crease([[x + a, y + b], [x + a * 0.3, y + b * 0.3]], 0.16, -0.5, { parts: [id] }); G('torso'); }
 export function gearKit(cv, a, K, skin) {
   if (a.worn) return;
   const it = baseItem(a.eq?.armor);
@@ -306,12 +321,13 @@ export function gearKit(cv, a, K, skin) {
     const wide = !C.slim && !C.gown && !C.open;
     K.leg = (g, L, P) => robe.bootLeg(cv, g, L, P, C);
     K.arm = (A, P, u) => (mech && A.right ? robe.slimArm(cv, A, P, mech, u) : (wide ? robe.wideArm : robe.slimArm)(cv, A, P, C, u));
-    K.torso = (P) => bob(P, () => { (P.side ? robe.robeSide : robe.robeFront)(cv, P, C); if (S.mon && P.back) emblem(cv, S.mon, 16, 25.0, 2.6, C.trim, C.gem, { flat: true }); });
+    K.torso = (P) => bob(P, () => { (P.side ? robe.robeSide : robe.robeFront)(cv, P, C); if (S.mon && P.back) emblem(cv, S.mon, 16, 25.0, 2.6, C.trim, C.gem, { flat: true }); if (S.ha) leafRows(cv, P, C, 30.6, 38.2, 6.9 * (fem ? 0.95 : 1), 4); });
     K.mantle = (P) => bob(P, () => front(P));
     O.glove = null;
   } else {
-    K.leg = (g, L, P) => wb.leg(cv, g, L, P, C);
-    K.arm = (A, P, u) => wb.arm(cv, A, P, mech && A.right ? mech : C, u);
+    const ate = S.ate ? fab(S.ate) : null;
+    K.leg = (g, L, P) => { wb.leg(cv, g, L, P, C); if (ate && !P.back) kneePad(cv, g, L, P, ate); };
+    K.arm = (A, P, u) => { wb.arm(cv, A, P, mech && A.right ? mech : C, u); if (ate) { cv.part({ ol: 'line' }); cv.ell(A.el[0], A.el[1], 1.6, 1.5, ate, { bulge: 0.9 }); } };
     const body = TORSO[T] || wb.TORSO[T === 'school' || T === 'haori' ? 'gakuran' : T === 'hak' ? 'hakama' : T];
     K.torso = (P, g) => bob(P, () => {
       G = g; body(cv, P, C, g);

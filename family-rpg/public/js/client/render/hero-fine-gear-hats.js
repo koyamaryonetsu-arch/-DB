@@ -9,7 +9,7 @@ import { surfOf, crescent } from './hero-fine-gear-kit.js';
 import { HEADS } from './hero-fine-regal-head.js';
 import { scales } from './hero-fine-regal-armor.js';
 import { fab, white6, satin6, glow6, gold } from './hero-fine-wear-kit.js';
-import { cloth6 } from './hero-fine-canvas.js';
+import { cloth6, curve } from './hero-fine-canvas.js';
 import { mixC } from './hero-raster.js';
 
 const at = (H, l) => l.map(([u, v]) => [H.X(u), H.y + v]);
@@ -294,6 +294,27 @@ const HATS = {
     for (let i = -4; i <= 4; i++) for (const s of [-1, 1]) cv.crease(at(H, bez([q + i * 2.4 - s * 4, -1.8], [q + i * 2.0, -6.4], [q + i * 1.2 + s * 3.4, -10.6], 6)), 0.17, s > 0 ? -0.5 : 0.36, { parts: [id] });
     band(cv, H, view, C.es || (C.es = fab(S.b)), -3.6, -1.8, 9.3, { cx: 0.8, cy: 0.5 });
     cv.part({ ol: 'line' }); cv.stroke(at(H, bez([q, -9.8], [q + 0.4, -12.0], [q + 2.0, -13.4], 5)), [1.1, 0.9, 0.75, 0.7, 0.8], fab('#7a4e28'), { lw: 0.8 }); shineAt(cv, H, id, side ? 2.2 : -3.8, -7.6, 1.5, 0.8, 0.4);
+  },
+  // 木の実の かぶと（第6部 第1章 第4幕）: 半分に 割った 殻。まん中に つぎ目の すじ、しわ、ふちに 白い 切り口、横に 葉
+  kinomi(cv, H, view, C) {
+    const S = C.S, side = view === 'side', q = side ? -0.6 : 0, m = C.em || (C.em = fab(S.a)), w = C.es || (C.es = fab(S.b)), g = C.gm || (C.gm = silk6(S.c)); cv.part({ ol: 'line' }); const id = cv.cur;
+    cv.poly(at(H, [[q - 9.6, -2.0], [q - 9.0, -6.2], [q - 6.2, -9.6], [q - 2.2, -11.2], [q, -13.6], [q + 2.2, -11.2], [q + 6.2, -9.6], [q + 9.0, -6.2], [q + 9.6, -2.0], ...arc(q, -2.0, 9.6, 1.5, 0, 180, 14)]), m, { n: 'sphere', sph: [H.X(q - 1.4), H.y - 6.4, 11, 11.6], cx: 0.95 });
+    for (const [u, z] of side ? [[-6.0, 1], [-2.4, -1], [1.6, 1], [5.4, -1]] : [[-6.6, 1], [-3.6, -1], [3.6, 1], [6.6, -1]]) { const p = at(H, curve([[q + u * 0.34, -10.6], [q + u * 0.86 + z * 0.8, -8.0], [q + u * 1.02 - z * 0.7, -6.0], [q + u * 1.16, -2.6]], 4)); cv.crease(p, 0.26, -0.56, { parts: [id] }); cv.crease(p.map(([x, y]) => [x + 0.5, y]), 0.18, 0.36, { parts: [id] }); }
+    if (!side) { cv.part({ ol: 'soft', clip: id }); const r = cv.cur; cv.stroke(at(H, [[q, -13.0], [q, -8.0], [q, -1.0]]), [0.7, 1.0, 1.1], m, { lw: 1 }); cv.crease(at(H, [[q, -12.8], [q, -0.8]]), 0.2, -0.6, { parts: [r] }); }
+    cv.part({ ol: 'line' }); const b = cv.cur; cv.stroke(at(H, arc(q, -2.4, 9.5, 1.5, 180, 0, 18)), 0.95, w, { lw: 0.9 }); cv.crease(at(H, arc(q, -2.3, 9.3, 1.5, 175, 5, 16)), 0.16, -0.44, { parts: [b] });
+    for (const s of side ? [-1] : [1]) for (const [a, l] of [[0.2, 5.4], [-0.7, 4.4]]) { const u = q + s * (side ? 1.0 : 7.4), v = -5.6, d = s * Math.cos(a), e = Math.sin(a) - 0.5, N = [-e, d]; cv.part({ ol: 'line' }); const i = cv.cur; cv.poly(at(H, [[u, v], [u + d * l * 0.45 + N[0] * 1.2, v + e * l * 0.45 + N[1] * 1.2], [u + d * l, v + e * l], [u + d * l * 0.45 - N[0] * 1.2, v + e * l * 0.45 - N[1] * 1.2]]), g, { cx: 0.7 }); cv.crease(at(H, [[u, v], [u + d * l * 0.9, v + e * l * 0.9]]), 0.14, 0.4, { parts: [i] }); }
+    shineAt(cv, H, id, side ? 2.0 : -4.4, -9.4, 1.6, 1.0, 0.4);
+  },
+  // 巣の 帽子: 枝を 編んだ 巣を そのまま。白い 枝と 羽と 葉が 一つずつ はみ出す
+  subo(cv, H0, view, C) {
+    const H = { ...H0, X: H0.X, y: H0.y + 2.5 }; // 上の わくに 入る ように 深く かぶる
+    const S = C.S, side = view === 'side', q = side ? -0.6 : 0, m = C.em || (C.em = fab(S.a)), d = C.es || (C.es = fab(dk(S.a, 0.34))), w = C.gm || (C.gm = fab(S.b)), W = side ? 10.2 : 11.2, rn = (i) => { const v = Math.sin(i * 12.9898 + 4.1) * 43758.5453; return v - Math.floor(v); };
+    cv.part({ ol: 'line' }); cv.ell(H.X(q), H.y - 11.0, W * 0.94, 2.2, C.dn || (C.dn = fab(dk(S.a, 0.6))), { bulge: 0.2 });
+    for (let i = 0; i < 9; i++) { const u = -W * 0.9 + i * W * 0.225; cv.part({ ol: 'line', cast: false }); cv.stroke(at(H, [[q + u, -11.4], [q + u * 1.16 + (rn(i) - 0.5) * 1.4, -13.6 - rn(i + 9)]]), [0.42, 0.24], i % 3 ? d : w); }
+    cv.part({ ol: 'line' }); const id = cv.cur; cv.poly(at(H, [[q - W, -11.2], ...arc(q, -11.2, W, 1.9, 180, 0, 14).slice(1, -1), [q + W, -11.2], [q + W * 0.97, -8.6], [q + W * 0.84, -6.2], [q + W * 0.68, -4.8], ...arc(q, -4.8, W * 0.68, 1.3, 0, 180, 12), [q - W * 0.68, -4.8], [q - W * 0.84, -6.2], [q - W * 0.97, -8.6]]), m, { n: 'sphere', sph: [H.X(q - 1.4), H.y - 7.4, 12, 9], cx: 0.95 });
+    for (let i = 0; i < 30; i++) { const v = -10.4 + (i % 6) * 1.1 + rn(i) * 0.5, z = W * (1 - Math.max(0, v + 9.6) ** 1.5 * 0.022), u = (rn(i + 40) * 2 - 1) * z * 0.82, l = 2.6 + rn(i + 70) * 1.6, t = (rn(i + 90) - 0.5) * 2.0, y = (a) => v + 1.6 * Math.sqrt(Math.max(0, 1 - (a / z) ** 2)); const a = Math.max(-z * (1 + rn(i + 5) * 0.14), u - l), b = Math.min(z * (1 + rn(i + 6) * 0.14), u + l); cv.part({ ol: 'soft', cast: false }); cv.stroke(at(H, [[q + a, y(a) - t * 0.5], [q + (a + b) / 2, y((a + b) / 2)], [q + b, y(b) + t * 0.5]]), [0.3, 0.46, 0.26], i % 7 === 3 ? w : i % 3 ? m : d); }
+    const s = view === 'back' ? -1 : 1, u0 = q + s * (side ? -3.4 : 5.2); cv.part({ ol: 'line' }); const f = cv.cur; cv.poly(at(H, [[u0, -10.4], [u0 + s * 0.4, -13.4], [u0 + s * 2.8, -15.8], [u0 + s * 3.4, -13.0], [u0 + s * 1.6, -10.4]]), white6(), { cx: 0.8, cy: 0.5 }); cv.crease(at(H, [[u0 + s * 0.8, -10.6], [u0 + s * 2.5, -15.2]]), 0.15, -0.44, { parts: [f] });
+    const u1 = q - s * (side ? -4.6 : 6.0); cv.part({ ol: 'line' }); const g = cv.cur; cv.poly(at(H, [[u1, -10.0], [u1 - s * 1.9, -11.6], [u1 - s * 2.8, -14.4], [u1 - s * 0.2, -12.8]]), C.lf || (C.lf = silk6('#8cc054')), { cx: 0.8, cy: 0.5 }); cv.crease(at(H, [[u1, -10.2], [u1 - s * 2.4, -13.8]]), 0.14, 0.4, { parts: [g] });
   },
   // 名もない大地（第150回）: 卵の からの ぼうし（ぎざぎざの ふち・まだら）
   eggshell(cv, H, view, C) {
