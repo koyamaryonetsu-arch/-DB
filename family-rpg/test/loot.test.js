@@ -33,6 +33,7 @@ import { MONSTERS_C18A } from '../public/js/shared/data/monsters-c18a.js';
 import { MONSTERS_C18B } from '../public/js/shared/data/monsters-c18b.js';
 import { MONSTERS_C18C } from '../public/js/shared/data/monsters-c18c.js';
 import { C18B_FUN } from '../public/js/shared/data/items-c18b.js';
+import { C18C_FUN } from '../public/js/shared/data/items-c18c.js';
 import { MONSTERS_C17D } from '../public/js/shared/data/monsters-c17d.js';
 import { SHOPS, STAR_TRADES, shopItems } from '../public/js/shared/data/shops.js';
 import { monsterDrops, rollDrops, stealPick, DROP_N, RARE_DROP_DIV } from '../public/js/shared/data/loot.js';
@@ -47,7 +48,7 @@ import { Bot } from './helpers.js';
 const EQUIPS = Object.entries(ITEMS).filter(([, it]) => SLOTS.includes(it.type));
 const defOf = (it) => (it.def || 0) + (it.bonus?.def || 0);
 // 1人 1つの 見た目の 品（第6部。物語・寄り道・宝箱が わたす。ボスの 品では ない。強さは 無し）: 服も ある
-const LOOK = new Set([...C18B_FUN]);
+const LOOK = new Set([...C18B_FUN, ...C18C_FUN]);
 
 test('装備: 全て ランクが あり、★は 店で 買えない', () => {
   assert.equal(EQUIP_RANKS.length, RANK_MAX);

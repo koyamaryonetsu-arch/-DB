@@ -73,7 +73,7 @@ export function attachPeople18c(maps) {
   hide(kuga?.npcs.find((n) => n.id === 'c18b_peddler'), C.window); thing(kuga, 'hako', '切れ端の箱', KP18.peddler, 'c18x_kibako', 'c18c_t_hako', after(C.window));
   // ───── より道1の 後 ─────
   const night = after([K.yend, '@night']); N(edge, 'mohei_e', MOHEI18, ED.chair(4), spr18c('mohei', '_sit'), 'c18c_t_mohei_e', night, { solid: false }); N(edge, 'namari_e', NAMARI18, ED.chair(6), spr18c('namari', '_sit'), 'c18c_t_namari_e', night, { solid: false });
-  const post = world?.npcs.find((n) => n.id === 'c8rd_last_host'); if (post) { thing(world, 'hatsuse_h', HATSUSE18, { x: post.x + 1, y: post.y }, spr18c('hatsuse'), 'c18c_t_hatsuse_h', after(K.yend), { dir: 'left' }); [2, 3].forEach((d) => thing(world, `hisu_${d}`, 'いす', { x: post.x + d, y: post.y }, 'c18x_isu', null, after(K.yend))); }
+  const post = world?.npcs.find((n) => n.id === 'c8rd_last_host'); if (post) { thing(world, 'hatsuse_h', HATSUSE18, { x: post.x + 1, y: post.y }, spr18c('hatsuse'), 'c18c_t_hatsuse_h', after(K.yend), { dir: 'left' }); [2, 3].forEach((d) => thing(world, `hisu_${d}`, 'いす', { x: post.x + d, y: post.y }, 'c18x_isu', 'c18c_x_hisu', after(K.yend))); }
   // ───── 調べる 物・宝箱 ─────
   for (const [m, l] of [[town, TOWN_ITEMS18C], [edge, EDGE_ITEMS18C], [towa, TOWA_ITEMS18C], [guest, GUEST_ITEMS18C], [hall, HALL_ITEMS18C], [win, WIN_ITEMS18C], [top, TOP_ITEMS18C], ...[s1, s2, s3].map((q, i) => [q, SAIL_ITEMS18C[i]])]) items(m, l);
   let n = 0; for (const [m, l] of [[hold, HOLD_CHESTS18C], ...[s1, s2, s3].map((q, i) => [q, SAIL_CHESTS18C[i]])]) { chests(m, l, C18C_CHEST_IDS.slice(n, n + l.length), C18C_CHESTS); n += l.length; }
