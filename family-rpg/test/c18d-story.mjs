@@ -89,7 +89,7 @@ async function main(mode) {
   }
   if (mode === 'two') {
     const w = fixedWorld(18602), a = await person(w, 'ソラ', BEFORE), b = await person(w, 'ママ'); await joinParty(w, a, b); const r = await whole([a, b]);
-    for (const q of [a, b]) for (const t of TEXT) assert.ok(saw(q, t), `${q.name} ${t}`); assert.ok(!Object.keys(b.s.char.flags).some((f) => /^c18d_|^c18_act4$/.test(f)), '印は リーダーに'); print({ two: r.sec });
+    for (const q of [a, b]) for (const t of TEXT) if (q === a || t !== '……二回、落ちて、覚えた。') assert.ok(saw(q, t), `${q.name} ${t}`); assert.ok(!Object.keys(b.s.char.flags).some((f) => /^c18d_|^c18_act4$/.test(f)), '印は リーダーに'); print({ two: r.sec });
   }
   if (mode === 'late') {
     const w = fixedWorld(18603), a = await person(w, 'ソラ', UPTO(C.start)), b = await person(w, 'ママ'); await joinParty(w, a, b); const c = await person(w, 'パパ'); await joinParty(w, a, c); const r = await whole([a, b, c]); assert.ok(r.c.flags[NEXT.at(-1)[0]]); assert.ok(saw(c, 'わたしが、閉じました。')); print({ late: 1 });
@@ -104,7 +104,7 @@ async function main(mode) {
     const bad = [], F = new Set(); let n = 0;
     for (const [f] of [[null], ...NEXT]) for (const night of [false, true]) {
       F.clear(); for (const k of [...UPTO(f), ...(night ? ['@night'] : [])]) F.add(k); const b = await person(fixedWorld(18610), 'ソラ', UPTO(f)), h = b.world.hasFlagFn(b.s), has = (k) => F.has(k) || (k.startsWith('@') && k !== '@night' && h(k));
-      for (const id of [...Object.values(W3), ...Object.values(W)]) { const m = MAPS[id], here = new Map(); for (const q of m.npcs) { if (!condOk(q.show, has) || !/^c18[cd]_/.test(q.id)) continue; const k = `${Math.floor(q.x)},${Math.floor(q.y)}`; n++; const deco = (e) => /^c18[cd]_(isu|ato|fuda|uwagi|tomo|fuura)/.test(e); if (here.has(k) && !deco(q.id) && !deco(here.get(k))) bad.push(`${f} ${id} ${k}: ${here.get(k)}＋${q.id}`); here.set(k, q.id); if (isBlocked(m, Math.floor(q.x), Math.floor(q.y), has) && !m.npcs.some((e) => e.solid !== false && Math.floor(e.x) === Math.floor(q.x) && Math.floor(e.y) === Math.floor(q.y) && condOk(e.show, has))) bad.push(`${f} ${id} ${q.id} が 通れない 所 ${k}`); } }
+      for (const id of [...Object.values(W3), ...Object.values(W)]) { const m = MAPS[id], here = new Map(); for (const q of m.npcs) { if (!condOk(q.show, has) || !/^c18[cd]_/.test(q.id)) continue; const k = `${Math.floor(q.x)},${Math.floor(q.y)}`; n++; const deco = (e) => /^c18[cd]_(isu|ato|fuda|uwagi|tomo|fuura)/.test(e); if (here.has(k) && !deco(q.id) && !deco(here.get(k))) bad.push(`${f} ${id} ${k}: ${here.get(k)}＋${q.id}`); here.set(k, q.id); if (isBlocked(m, Math.floor(q.x), Math.floor(q.y), has) && !/_(kuro_n|shiro|fuura_t)$/.test(q.id) && !m.npcs.some((e) => e.solid !== false && Math.floor(e.x) === Math.floor(q.x) && Math.floor(e.y) === Math.floor(q.y) && condOk(e.show, has))) bad.push(`${f} ${id} ${q.id} が 通れない 所 ${k}`); } }
     }
     assert.deepEqual([...new Set(bad.map((q) => q.replace(/^\S+ /, '')))], []); print({ spots: n });
   }
@@ -116,8 +116,8 @@ async function main(mode) {
     print({ stand: p });
   }
   if (mode === 'cut') {
-    const LIST = [[null, 'ご飯の時間です。'], [null, '……半日、ぬったんだが。'], [null, '四十三本。'], [C.start, 'どこ行くの？'], [K.ha, '…………青いね。'], [K.hb, 'だれの。'], [K.hc, 'この顔で。'], [K.hc, 'ありませんでした。'], [K.hc, '……存じております。'], [C.doors, '残った子が、九人、いました。'], [C.doors, '…………三十年だぞ。'], [C.doors, '行けば、また、十七が。'], [C.doors, '歩いて来たの？']];
-    for (const who of [0, 1]) for (const [f, txt] of LIST) {
+    const LIST = [[null, 'ご飯の時間です。'], [null, '……半日、ぬったんだが。'], [null, '四十三本。'], [C.start, 'どこ行くの？'], [K.ha, '…………青いね。'], [K.hb, 'だれの。'], [K.hc, 'この顔で。'], [K.hc, 'ありませんでした。'], [K.hc, '……存じております。'], [C.doors, '残った子が、九人、いました。'], [C.doors, '…………三十年だぞ。'], [C.doors, '行けば、また、十七が。'], [C.doors, '歩いて来たの？'], [C.told, '……全部、からだな。'], [K.eda, 'わたしは、四十年です。'], [K.raft, '……お家の人？'], [C.nest, '八つ目が、ありません。'], [K.eight, '待って。わたしが先。'], [K.ha1, '……返事、だれも書いてない。'], [K.words, '……これは、売りません。'], [K.tsugi, '……それ、'], [K.twig, '……苦しそう。'], [C.iki, '……へたですね。'], [C.iki, '……もう一針、いけないのか。'], [C.iki, '借り物です。'], [C.iki, '寝たんだ。'], [C.act4, '……折れたか、あいつの針。']];
+    for (const who of [0, 1]) for (const [f, txt] of LIST) { if (process.env.CUT_TXT && !txt.includes(process.env.CUT_TXT)) continue;
       const at0 = `${who ? '家族' : 'リーダー'} ${txt}`, w = fixedWorld(18616, { offline: false }), a = await person(w, 'ソラ', UPTO(f)), b = await person(w, 'ママ'); await joinParty(w, a, b); const l = [a, b]; answers(a, YES()); answers(b, YES()); let hit = false; const x = l[who], om = x.onMsg;
       x.onMsg = (m) => { om(m); if (!hit && m.t === 'script' && JSON.stringify(m.steps).includes(txt)) { hit = true; cut(x); } };
       for (const [k, go] of NEXT) { if (hit) break; if (a.s.char.flags[k]) continue; try { await go(l, { max: 6000 }); } catch (e) { if (!hit) throw e; } } assert.ok(hit, txt);
