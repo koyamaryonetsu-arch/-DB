@@ -36,7 +36,16 @@ import { C11D_ABILITIES, HOLD, EIGHT, ROBE, STRIKE, RAIN, MEASURE, SHINE, NAMES,
 import { ENCOUNTERS_C11D, FIXED_C11D, ZONE_BG_C11D, C11D_ZONES } from '../public/js/shared/data/encounters-c11d.js';
 import { FRIENDS_C11D } from '../public/js/shared/data/companions-c11d.js';
 import { ITEMS_C11D, C11D_TREASURE, C11D_K, C11D_SHOP_K, C11D_GEAR_CHESTS, C11D_FRONT_ADD, C11D_DROPS, C11D_BEST, NOTE_EIGHT, c11dChest } from '../public/js/shared/data/items-c11d.js';
-import { C11C_K, C11C_SHOP_K } from '../public/js/shared/data/items-c11c.js';
+import { C11C_K, C11C_SHOP_K, ITEMS_C11C } from '../public/js/shared/data/items-c11c.js';
+import { ITEMS_C9B } from '../public/js/shared/data/items-c9b.js';
+import { ITEMS_C9C } from '../public/js/shared/data/items-c9c.js';
+import { ITEMS_C9D } from '../public/js/shared/data/items-c9d.js';
+import { ITEMS_C10A } from '../public/js/shared/data/items-c10a.js';
+import { ITEMS_C10B } from '../public/js/shared/data/items-c10b.js';
+import { ITEMS_C10C } from '../public/js/shared/data/items-c10c.js';
+import { ITEMS_C10D } from '../public/js/shared/data/items-c10d.js';
+import { ITEMS_C11A } from '../public/js/shared/data/items-c11a.js';
+import { ITEMS_C11B } from '../public/js/shared/data/items-c11b.js';
 import { C11D_BOSS_HINTS, C11D_HINT_WHO } from '../public/js/shared/data/boss-hints-c11d.js';
 import {
   c11dConf, c11dTell, c11dPub, c11dAllyPub, queenOf, duoOf, frontOf, ringOf, linked, looseAllies, c11dPlan, queenNeed, duoNeed, holdTarget, AUTO_EVERY, SWEPT, SPICA, ALGOL,
@@ -684,7 +693,10 @@ test('品: 宝箱 8こ（★5 は 4つ k 2.54〜2.58・最後の 1つは 第3部
   assert.equal(c11dChest('c11d_c8').item, C11D_BEST);
   // さいごの 1つは 第3部で いちばん 強い 品（第3部の 後半の 品の どの 防具より 守りが 高い）
   const best = ITEMS[C11D_BEST];
-  for (const id of PART3_LATE_ITEMS) {
+  //   くらべるのは 第3部の 品の 表だけ。PART3_LATE_ITEMS には 第4〜6部と 家族ダンジョンの 品も 入って いて、第6部の 店の 品は この 品に ならび、こえて いく
+  const part3 = [ITEMS_C9B, ITEMS_C9C, ITEMS_C9D, ITEMS_C10A, ITEMS_C10B, ITEMS_C10C, ITEMS_C10D, ITEMS_C11A, ITEMS_C11B, ITEMS_C11C, ITEMS_C11D].flatMap((t) => Object.keys(t));
+  assert.ok(part3.includes(C11D_BEST));
+  for (const id of part3) {
     if (id === C11D_BEST) continue;
     const it = ITEMS[id];
     if (it.type !== 'armor') continue;
