@@ -11,8 +11,14 @@ import { PART5_C16A_OPEN } from '../maps/c16a-flags.js';
 import { PART5_C17A_OPEN } from '../maps/c17a-flags.js';
 import { PART6_C18A_OPEN } from '../maps/c18a-flags.js';
 import { PART6_C18B_OPEN } from '../maps/c18b-flags.js';
+import { PART6_C18C_OPEN } from '../maps/c18c-flags.js';
 
 export const NEWS = [
+  // 第6部 第1章 第3幕
+  ...(PART6_C18C_OPEN ? [{
+      id: 'r190-c18c', date: '2026-12-29', title: '第6部の第3幕が始まる',
+      text: '布の屋根の下にある、新しい町へ行けます。第2幕を終えた人は、目標を見て進んでください。\n町の家を動かす遊び、屋根の上の冒険、新しい魔物とボス、町の人の用事、着られる見た目の品が増えました。',
+    }] : []),
   // 第6部 第1章 第2幕
   ...(PART6_C18B_OPEN ? [{
       id: 'r189-c18b', date: '2026-12-29', title: '第6部の第2幕が始まる',
