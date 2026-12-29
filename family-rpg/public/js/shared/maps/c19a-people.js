@@ -7,6 +7,7 @@ import { TOWA18 } from './c18c-names.js';
 import { C18B_MAP as WB } from './c18b-flags.js';
 import { C18C_MAP as WC } from './c18c-flags.js';
 import { C18D, C18D_MAP } from './c18d-flags.js';
+import { C18D_MARK } from './c18d-names.js';
 import { TN } from './c18d-spots.js';
 import { C19A as C, C19A_MAP as W } from './c19a-flags.js';
 import { C19A_MARK as K, HAKOBE19, TOYO19, TSUYU19, OKUMI19, KUSA19, OBAA19, NEMU19, C19A_CHESTS, C19A_CHEST_IDS } from './c19a-names.js';
@@ -37,7 +38,7 @@ export function attachPeople19a(maps) {
   if (top) { const o = top.npcs.find((n) => n.id === 'c18d_haruka_u'); hide(o, C18D.act4); if (o) N(top, 'haruka_u', HARUKA18, q(Math.floor(o.x), Math.floor(o.y)), o.sprite, 'c19a_start0_event', after(C18D.act4, K.neta), { dir: 'up', solid: false }); }
   hk(dock, 'haruka_d', DP.haruka, after(K.neta, C.start), 'down', 'c19a_start_event'); hk(t1, 'haruka_t1', q(T1.hakobe.x + 1, T1.hakobe.y + 3), after(K.t1, C.act1), 'left'); hk(t2, 'haruka_t2', q(T2.hakobe.x + 3, T2.hakobe.y - 1), after(K.t5, C.act1), 'left'); hk(t3, 'haruka_t3', q(T3.boss.x + 2, 19), after(K.t5, C.act1), 'up'); hk(a1, 'haruka_a1', q(A1.tsuyu.x + 3, A1.tsuyu.y + 1), after(K.a1, C.act1), 'left'); hk(a2, 'haruka_a2', q(A2.arrive.x + 3, A2.arrive.y - 1), after(K.a4, C.act1), 'up'); hk(a3, 'haruka_a3', q(36, 24), after(K.a4, C.act1), 'up');
   N(dock, 'kuga', KUGA18, DP.kuga, spr18d('kuga', '_sit'), 'c19a_t_kuga', after(K.neta), { dir: 'right' }); for (const n of maps[WB.kuga]?.npcs || []) if (/^c18b_kuga/.test(n.id)) hide(n, '@kug19'); if (top) hide(top.npcs.find((n) => n.id === 'c18d_kuga_u'), K.neta); // 家族の だれかが 船着き場に いる 間だけ、札の 家から いなく なる（前からの 用事は 札の 家で）
-  thing(dock, 'fune', '舟', q(DP.boat.x, DP.boat.y + 1), P19.boat('up'), 'c19a_x_fune', after(K.neta), { noShadow: true }); thing(dock, 'naga', '長ぐつ', { x: DP.kuga.x + 1, y: DP.kuga.y }, P19.naga, 'c19a_x_naga', after(C.start, C.act1)); thing(dock, 'nagah', '長ぐつ', { x: DP.kuga.x + 1, y: DP.kuga.y }, P19.nagahana, 'c19a_x_naga', after(C.act1));
+  thing(dock, 'fune', '舟', q(DP.boat.x, DP.boat.y + 1), P19.boat('up'), '', after(K.neta), { deco: true, noShadow: true }); items(dock, 'fune', [[12, 14, 2]], after(K.neta, C.start)); thing(dock, 'naga', '長ぐつ', { x: DP.kuga.x + 1, y: DP.kuga.y }, P19.naga, 'c19a_x_naga', after(C.start, C.act1)); thing(dock, 'nagah', '長ぐつ', { x: DP.kuga.x + 1, y: DP.kuga.y }, P19.nagahana, 'c19a_x_naga', after(C.act1));
   trig(dock, 'c19a_start_event', { x: 7, y: 12, w: 12, h: 1 }, after(K.neta, C.start)); items(dock, 'kui', [[8, 12]]); items(dock, 'ita', [[11, 13], [14, 13]]); items(dock, 'kabe', [[6, 10], [19, 10]]);
   // ───── 2・6 根の 海 ─────
   trig(sea, 'c19a_umi_event', all(sea), after(C.start, K.umi)); items(sea, 'kane', [[46, 39, 3], [46, 40, 3], [46, 41, 3]], after(K.umi)); items(sea, 'ne', [[36, 48, 5], [55, 46, 6], [52, 34, 2], [44, 27, 3], [36, 47, 5], [55, 45, 6]], after(K.umi)); items(sea, 'sen', [[46, 63, 4], [46, 62, 4]], after(K.umi, K.nami));
@@ -63,8 +64,8 @@ export function attachPeople19a(maps) {
   // ───── 6 の 後 ─────
   if (top) { hide(top.npcs.find((n) => n.id === 'c18d_towa_u'), C.act1); hide(top.npcs.find((n) => n.id === 'c18d_nigiri'), K.neta); const u = top.npcs.find((n) => n.id === 'c18d_towa_u'); if (u) thing(top, 'uwagi', '上着', q(Math.floor(u.x) - 1, Math.floor(u.y)), 'c18x_uwagi', 'c19a_x_uwagi', after(K.neta, C.act1)); items(top, 'suso', [[30, 27, 3]], after(C18D.act4)); }
   if (town) { N(town, 'towa_c', TOWA18, CAFE19.towa, spr18d('towa', '_sit'), 'c19a_t_towa', after(C.act1), { dir: 'left', solid: false }); hk(town, 'haruka_c', CAFE19.haruka, after(C.act1), 'right'); }
-  // 町の ツギ（幹の 用事が すんだ 後は 町に）・外に 着いた 種と 雨
-  if (top) hide(top.npcs.find((n) => n.id === 'c18d_tsugi_u'), C.start); if (town) N(town, 'tsugi_c', TSUGI18, q(TN.seto.x + 2, TN.seto.y + 1), spr18d('tsugi'), 'c19a_t_tsugi', after(C.start), { dir: 'left' });
+  // 町の ツギ（幹の 用事〈いびき〉が すんだ 後は 町に。それまでは 幹で 同じ 一言）・外に 着いた 種と 雨
+  if (top) hide(top.npcs.find((n) => n.id === 'c18d_tsugi_u'), C.start); if (town) N(town, 'tsugi_c', TSUGI18, q(TN.seto.x + 2, TN.seto.y + 1), spr18d('tsugi'), 'c19a_t_tsugi', after([C.start, C18D_MARK.oo]), { dir: 'left' });
   if (maps.south) thing(maps.south, 'hatake_h', '石で囲んだ土', q(20, 37), 'c18x_c19ten', 'c19a_x_hatake_h', after(C.act1), { noShadow: true }); if (maps.c12c_village) thing(maps.c12c_village, 'hatake_k', '芽', q(16, 15), 'c18x_c19me', 'c19a_x_hatake_k', after(C.act1), { noShadow: true });
   // ───── 夜の 声・宝箱 ─────
   for (const [m, f] of [[sea, C.start], [t1, C.tane], [t2, C.tane], [t3, C.tane], [a1, C.ame], [a2, C.ame], [a3, C.ame]]) trig(m, 'c19a_x_night', all(m), after([f, '@night']));

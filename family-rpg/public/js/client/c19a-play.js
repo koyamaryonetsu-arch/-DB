@@ -53,14 +53,14 @@ function skin(f, m) {
 export const rides19 = (f, sid) => !!f.ride19 && f.ride19.map === f.mapId && f.ride19.m.includes(sid); // 舟の 上: 後ろに 続く 仲間は 描かない
 
 // ───── 絵 ─────  舟（人の 手前に 重ねる。中に すわって 見える）・えらぶ 向きの 矢じるし
-const VEC = { up: [0, -1], down: [0, 1], left: [-1, 0], right: [1, 0] };
+const BACK = 1.2, VEC = { up: [0, -1], down: [0, 1], left: [-1, 0], right: [1, 0] };
 function things(f) {
-  const l = (f.boats19 || []).map((b, i) => ({ id: `boat${i}`, k: `c18x_c19${b.k}_${b.d}`, x: b.x, y: b.y + (b.d === 'left' || b.d === 'right' ? 0.42 : 0.62), up: 0 }));
+  const l = (f.boats19 || []).flatMap((b, i) => { const o = { k: `c18x_c19${b.k}_${b.d}`, x: b.x, y: b.y + (b.d === 'left' || b.d === 'right' ? 0.42 : 0.62), up: 0 }; return [{ ...o, id: `boatb${i}`, k: `${o.k}_b`, back: true }, { ...o, id: `boat${i}` }]; }); // back … 中と 向こうの ふち（同じ 場所で、乗って いる 人の 後ろ）
   const r = riding(f); if (r?.joint) {
     const j = r.run.joints.find((q) => q.id === r.joint), side = r.picks[j.id] || r.first[j.id], n = 1 + Math.sin(f.time / 170) * 0.12;
     for (const a of Object.values(r.run.arms)) { if (a.joint !== j.id) continue; const [x, y] = a.path[0], dx = Math.sign(x - j.at[0]), dy = Math.sign(y - j.at[1]), d = Object.keys(VEC).find((q) => VEC[q][0] === dx && VEC[q][1] === dy) || 'down'; l.push({ id: `ya${a.side}`, k: `c18x_c19ya_${d}${a.side === side ? 1 : 0}`, x: j.at[0] + 1 + dx * 2.1 * n, y: j.at[1] + 1.2 + dy * 2 * n, up: 0.2, top: true }); }
   } return l;
 }
-export function objs19_2D(f, objs, camX, camY, art) { for (const o of things(f)) if (f.inSight(o.x, o.y, 4)) objs.push({ y: o.top ? 1e6 : o.y, draw: () => f.drawAt(art(o.k), o.x, o.y - o.up, camX, camY, false) }); }
-export function objs19_3D(f, out, art) { for (const o of things(f)) if (f.inSight(o.x, o.y, 4)) out.push({ key: `c19:${o.id}`, canvas: art(o.k), x: o.x, y: o.y, lift: o.up - (o.top ? 0 : 0.12), shadow: false, ...(o.top ? { front: 1 } : {}) }); }
+export function objs19_2D(f, objs, camX, camY, art) { for (const o of things(f)) if (f.inSight(o.x, o.y, 4)) objs.push({ y: o.top ? 1e6 : o.y - (o.back ? BACK : 0), draw: () => f.drawAt(art(o.k), o.x, o.y - o.up, camX, camY, false) }); }
+export function objs19_3D(f, out, art) { for (const o of things(f)) if (f.inSight(o.x, o.y, 4)) out.push({ key: `c19:${o.id}`, canvas: art(o.k), x: o.x, y: o.y, lift: o.up - (o.top ? 0 : 0.12), shadow: false, ...(o.top ? { front: 1 } : o.back ? { front: -BACK } : {}) }); }
 export function on19(g, m) { if (m.k !== 'moya') return; const f = g.field; if (f) { f.steer19 = false; if (f.sc19) f.sc19.o = null; } g.audio?.sfx('c18c_kaze'); } // もやの 中で 向きが もどった

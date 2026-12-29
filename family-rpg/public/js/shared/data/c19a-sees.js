@@ -11,7 +11,7 @@ export const CALLS19A = open({
   c19a_kadan_event: { place: '花壇のある、森の中', at: [T2.south[0].x, T2.arrive.y, 'up'], need: true, all: true }, c19a_kyou_event: { place: '花壇のある、森の中', at: [T2.south[0].x, T2.arrive.y, 'up'], need: true, all: true },
   c19a_neko_event: { place: '森の一番奥', at: [T3.bossStart.x, T3.bossTrig.y + 3, 'up'], need: true, all: true },
   c19a_hara_event: { place: '雨の段の、大きな船', at: [A2.arrive.x, A2.arrive.y, 'up'], need: true, all: true }, c19a_hi_event: { place: '雨の段の、大きな船', at: [A2.arrive.x, A2.arrive.y, 'up'], need: true, all: true },
-  c19a_naga_event: { place: '一番上の段', at: [A3.bossTrig.x + 2, A3.bossTrig.y + 3, 'up'], need: true, all: true }, // 幕の まん中
+  c19a_naga_event: { place: '一番上の段', at: [A3.bossTrig.x + 3, A3.bossTrig.y + 1, 'up'], need: true, all: true }, // 幕の まん中
   c19a_kaeri_event: { place: '船着き場への帰り道', hold: 0, need: true, all: true }, // 幕の 最後
 });
 export const SEES19A = open(Object.fromEntries(['umi', 'hama', 'tsuchi', 'fuusen', 'ame', 'ha'].map((k) => [`c19a_${k}_event`, {}]))); // 小さい 場面: 同じ 地図に いる 時だけ 待つ

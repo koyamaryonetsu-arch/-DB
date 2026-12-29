@@ -15,7 +15,7 @@ import { ameScripts, AME_STORY, AME_TARGETS, AME_TALK } from './story-c19a-ame.j
 import { kaeriScripts, KAERI_STORY, KAERI_TARGETS, KAERI_TALK } from './story-c19a-kaeri.js';
 import { yoriScripts, YORI_STORY } from './story-c19a-yori.js';
 import { sideScripts, applySide19a } from './story-c19a-side.js';
-import { S, N, SP, NO, HN, KG, SE, TG, MH, FK, C, C4, K, K4, W, W4, W3, M4, P, mark, hush, sfx, mv, gone, call, obj, DAY, NOW, sp, no, hk, man, set, tw, ku, siro, fu, prop, pic, c, fadeOut, fadeIn, lookAll, folk, rustle, tap, cloth, creak, T4, quietly, saveNow, shot19, snd, thing19, leave19, hideN } from './story-c19a-kit.js';
+import { offFamily, onFamily, S, N, SP, NO, HN, KG, SE, TG, MH, FK, C, C4, K, K4, W, W4, W3, M4, P, mark, hush, sfx, mv, gone, call, obj, DAY, NOW, sp, no, hk, man, set, tw, ku, siro, fu, prop, pic, c, fadeOut, fadeIn, lookAll, folk, rustle, tap, cloth, creak, T4, quietly, saveNow, shot19, snd, thing19, leave19, hideN } from './story-c19a-kit.js';
 
 // ───── 0-1 当番 ─────  うろの 朝。帆の すその 方
 const [AX, AY] = [30.5, 29.2], NUI = [['kassha', AX - 2.4, AY - 1.8, 'down'], ['mohei', AX - 0.2, AY - 2.1, 'down'], ['tsugi', AX + 1.2, AY - 1.5, 'left']], TOPN = ['c18d_towa_u', 'c18d_haruka_u', 'c18d_tsugi_u', 'c18d_kuga_u', 'c18d_homori_u', 'c19a_haruka_u', 'c19a_uwagi', 'c18d_nigiri'];
@@ -40,7 +40,7 @@ const sita = (x) => { // 0 の 前: まだ もらって いない 品が あれ�
 
 // ───── 1 船出 ─────  船着き場
 const D = P[W.dock], [BX, BY] = [D.boat.x + 1, D.boat.y + 0.9], [KX, KY] = c(D.kuga, 0.5, 0.84), [ME0, ME1] = [13, 12.2], DH = ['haruka_d', 'kuga', 'fune'], SPD = [10.6, 12.6], NOD = [11.7, 13.5], HKD = [14.9, 12.5];
-const dockLook = lookAll(12.2, 12.4, folk([KX, KY], SPD, HKD, [ME0, ME1], [BX, BY + 0.4]), 'talk'), kumu = [snd('kumu'), hush(620)], boat19 = (y = BY, id = 'fune') => thing19(id, P19.boat('down'), BX, y);
+const dockLook = lookAll(12.2, 12.4, folk([KX, KY], SPD, HKD, [ME0, ME1], [BX, BY + 0.4]), 'talk'), kumu = [snd('kumu'), hush(620)], boat19 = (y = BY) => thing19('fune', P19.boat('down'), BX, y), ride2 = (y) => [thing19('funeb', P19.boat('down', '_b'), BX, y, { front: -1.2 }), thing19('fune', P19.boat('down', ''), BX, y)]; // ride2 … 人が 乗って いる 舟（後ろの ふちと 手前の ふち）
 const naga = (hana) => thing19('na', hana ? P19.nagahana : P19.naga, KX + 0.5, KY + 0.05, { lift: 0.45 });
 const dockStage = (more = []) => [['bgm', null], fadeOut, ['guestHide', true], ['teleport', W.dock, ME0, ME1, 'down'], ...hideN(DH.map((k) => `c19a_${k}`)), ku('_sit', KX, KY, 'right'), ...more];
 const deruScene = () => [
@@ -49,9 +49,9 @@ const deruScene = () => [
   // 1-2 動かない 船
   ['face', 'no', 'left'], ...S(NO, '乗らないのか。'), ...S(KG, '船医が、船に乗らねえで、\n四十年だ。'), ...S(NO, '乗ってただろう。\n船の上の、町に。'), ...S(KG, '動かねえ船は、床だ。'), hush(1900), ku('', KX, KY, 'right'), mv('kuga', KX + 1.6, KY + 1.4, 1.3), ['face', 'kuga', 'right'], tap, ['move', 'fune', [[BX, BY + 0.35]], { speed: 0.5, keepDir: true }], snd('kogu'), hush(1700), ...S(KG, 'けが人を、出すな。\n……出たら、持って来い。'), prop('ts', 'tsutsumi', NOD[0] - 0.5, NOD[1] - 0.2), rustle, hush(700), ...S(NO, '……多くないか。'), ...S(KG, 'ひまだったんだ。'),
   // 1-3 行く、だけ
-  fadeOut, ...gone('ts', 'na', 'sp', 'no', 'hk'), ['guestHide', true], ['teleport', W.dock, BX, BY + 0.2, 'down'], ['hideMe', true], ku('_sit', KX, KY, 'right'), naga(false), boat19(BY + 0.4), hk('', BX, BY + 1.2, 'down'), sp(BX - 0.5, BY + 0.1, 'down'), no(BX + 0.5, BY + 0.1, 'down'), lookAll(BX - 1, BY - 0.6, folk([KX, KY], [BX, BY + 1.2], [BX - 0.5, BY + 0.1]), 'talk'), fadeIn, hush(3000), ...S(SP, '行かないの？'), ...S(HN, '……行くよ。'), hush(3800), ...S(HN, '……行く、だけ言っとく。'), hush(2500), ...S(KG, '……ああ。', '行け。'),
-  ...['fune', 'hk', 'sp', 'no'].map((k, i) => ['move', k, [[BX + [0, 0, -0.5, 0.5][i], BY + [4.4, 5.2, 4.1, 4.1][i]]], { speed: 1, nowait: true, keepDir: true }]), snd('kogu'), hush(1900), snd('kogu'), hush(1700), ['look', KX + 1, KY + 1], hush(1200), snd('kogu'), hush(2900), pic('white'), hush(1500),
-  fadeOut, ...mark(C.start), ['hideMe', false], ...leave19(['fune', 'hk', 'sp', 'no', 'kuga', 'na'], DH), ['teleport', W.sea, P[W.sea].arrive.x + 0.5, P[W.sea].arrive.y + 0.5, 'up'], pic(), ['bgm', 'resume'], fadeIn, obj(),
+  fadeOut, ...gone('ts', 'na', 'sp', 'no', 'hk'), ['guestHide', true], ['teleport', W.dock, BX, BY + 0.2, 'down'], ...offFamily(BX, BY), ku('_sit', KX, KY, 'right'), naga(false), ...ride2(BY + 0.4), hk('', BX, BY + 0.3, 'down'), sp(BX - 0.45, BY - 0.1, 'down'), no(BX + 0.45, BY - 0.1, 'down'), lookAll(BX - 1, BY - 0.6, folk([KX, KY], [BX, BY + 0.3], [BX - 0.5, BY]), 'talk'), fadeIn, hush(3000), ...S(SP, '行かないの？'), ...S(HN, '……行くよ。'), hush(3800), ...S(HN, '……行く、だけ言っとく。'), hush(2500), ...S(KG, '……ああ。', '行け。'),
+  ...['fune', 'funeb', 'hk', 'sp', 'no'].map((k, i) => ['move', k, [[BX + [0, 0, 0, -0.45, 0.45][i], BY + [4.4, 4.4, 4.3, 3.9, 3.9][i]]], { speed: 1, nowait: true, keepDir: true }]), snd('kogu'), hush(1900), snd('kogu'), hush(1700), ['look', KX + 1, KY + 1], hush(1200), snd('kogu'), hush(2900), pic('white'), hush(1500),
+  fadeOut, ...mark(C.start), ...onFamily, ...leave19(['fune', 'funeb', 'hk', 'sp', 'no', 'kuga', 'na'], DH), ['teleport', W.sea, P[W.sea].arrive.x + 0.5, P[W.sea].arrive.y + 0.5, 'up'], pic(), ['bgm', 'resume'], fadeIn, obj(),
 ];
 const startEvent = (x) => (x.flag(K.neta) && !x.flag(C.start) ? deruScene() : []);
 
