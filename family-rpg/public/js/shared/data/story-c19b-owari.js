@@ -1,6 +1,7 @@
 // 第6部 第2章 第2幕の 台本 4（物語の 係）: 8 きざみの 柱・9 四つの 息 → 題・夜の 声 ※ ネタバレ注意（docs/part6/serifu-c19b.txt）
 //   二つの 島を 通すと、次の 一歩で 始まる: 根の 海（舟の 上）・船着き場・町（ルーラで もどった 人は 9-1 を 短く）。9-1（K.iki）→ 9-2 町 → 9-3 来たか → 9-4 帆 → 9-5 二度 → 9-6 四十一 → 題（C.act2）
 //   ★ 二人の 手の まめ・灯の 板の こげは、だれにも 言わせない。セトの 顔は 見せない（家族の 後ろから）
+import { quiet } from './story-c18c-kit.js';
 import { C18A_TRACKS } from '../maps/c18a-flags.js';
 import { P19 } from '../maps/c19a-looks.js';
 import { CAFE19 } from '../maps/c19a-people.js';
@@ -31,7 +32,7 @@ const hashira = (map, p, key, text) => (x) => {
 
 // ───── 9-1 会う ─────
 const au = (sea) => [
-  ['bgm', null], snd('gi'), hush(900), ...(sea ? shotB('yonhon', 18000) : shotB('yonhon', 10000)), snd('gi'), pic(), hush(sea ? 2000 : 700), pic('cut_f_yadorigi'), hush(900), sndB('ki'), hush(6100), pic(), ['bgm', M.iki], hush(4000), ...(sea ? [cloth, hush(1500)] : []), ...S(HN, '……こいで。'), ...mark(K.iki), saveNow,
+  ['bgm', null], quiet(), snd('gi'), hush(900), ...(sea ? shotB('yonhon', 18000) : shotB('yonhon', 10000)), snd('gi'), pic(), hush(sea ? 2000 : 700), pic('cut_f_yadorigi'), hush(900), sndB('ki'), hush(6100), pic(), ['bgm', M.iki], hush(4000), ...(sea ? [cloth, hush(1500)] : []), ...S(HN, '……こいで。'), ...mark(K.iki), saveNow,
 ];
 // ───── 9-2 町 ─────
 const machi = () => [...shotB('soto', 1500, { at: 'dote' }), sfx('c18d_nabiku'), hush(3500), ...shotB('soto', 1200, { at: 'minato' }), rustle, hush(300), rustle, hush(3500), ...shotB('soto', 5000, { at: 'hamil' })];
