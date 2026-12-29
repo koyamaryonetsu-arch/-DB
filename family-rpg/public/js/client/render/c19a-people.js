@@ -42,8 +42,8 @@ const nozoku = shagamu('tsuyu', { at: [[-6, -4.6], [-6, -4.4]], b: 0.6, look: [-
 // ───── ハコベ ─────
 const sugu = on('hakobe', (K, C, v, f, S, go) => { // 背中が まっすぐ。上を 見る。髪に 種が 1つ
   const wd = wdOf(C), s = { ...S, w: f ? 0.5 : -0.5, sugu: 1, look: [-0.1, -0.9], tane: 1 }, seed = (q) => { const x = v === 's' ? 1 : 2.4, y = -54.6; q.ink([[x, y + 3], [x + 0.2, y]], 2, '#8a6a44', 0); for (const a of [-0.9, -0.3, 0.3, 0.9]) q.ink([[x + 0.2, y], [x + sin(a) * 3.4 + f * 0.3, y - cos(a) * 3]], 2, '#ffffff', 0); };
-  if (v === 's') return go({ K, C: HK_UP, v, S: s, hip: [0, -20], lean: 0.05, hd: [0.6, -0.4, 0.34], arms: [[[-1.6, -25.6], [-2.6, -19]], [[2.6, -25.6], [2.4, -19]]], legs: LG.s, top: seed });
-  return go({ K, C: HK_UP, v, S: s, hip: [0, -20], hd: [0, v === 'b' ? 0.6 : -0.6, 0], arms: [[[-wd - 1.8, -26], [-wd - 1.4, -19.4]], [[wd + 1.8, -26], [wd + 1.4, -19.4]]], legs: LG.f, top: seed });
+  if (v === 's') return go({ K, C: HK_UP, v, S: s, hip: [0, -20], lean: 0.05, hd: [0.6, -0.4, 0.34], arms: [[[-1.6, -25.6], [-2.6, -19]], [[2.6, -25.6], [2.4, -19]]], legs: LG.s, top: S.notane ? undefined : seed });
+  return go({ K, C: HK_UP, v, S: s, hip: [0, -20], hd: [0, v === 'b' ? 0.6 : -0.6, 0], arms: [[[-wd - 1.8, -26], [-wd - 1.4, -19.4]], [[wd + 1.8, -26], [wd + 1.4, -19.4]]], legs: LG.f, top: S.notane ? undefined : seed });
 });
 const yubi = on('hakobe', (K, C, v, f, S, go) => { // 森の 奥を 指す
   const wd = wdOf(C), y = f ? 0.4 : 0, s = { ...S, w: 0 }; if (v === 's') return go({ K, v, S: s, hip: [0, -19.4 + y], arms: [[[-11.4, -26.6 + y], [-18.6, -26 + y], { a: -0.1 }], [[0.6, -23.6], [-0.4, -17.6]]], legs: LG.s });
@@ -129,4 +129,5 @@ export function paintC19aPeople(kind, dir, f) {
   const key = `${kind}|${dir}|${f % 2}`; if (memo.has(key)) return { done: memo.get(key) }; let q = renderNpc(a[1], 2, (cv, F) => a[0](kit(cv, F), dir === 'right' ? 'left' : dir, f % 2, { mood })); if (dir === 'right') q = q.flipX(); if (memo.size > 60) memo.clear(); memo.set(key, q); return { done: q };
 }
 export const C19A_PEOPLE = Object.entries(ACT).flatMap(([p, o]) => Object.keys(o).map((a) => (a ? `${p}_${a}` : p)));
+export const draw19 = (K, who, act = '', dir = 'left', f = 0, S = {}) => ACT[`c19a_${who}`][act][0](K, dir, f, S); // 大写しで 大きく かく（S.notane … 髪の 種 なし）
 export { neru as neru19, C19 as WHO19, tubB as tubB19, tubF as tubF19, kasa as kasa19, weed as weed19, oke as oke19 }; // 大写し・置き物で つかう
