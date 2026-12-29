@@ -31,6 +31,7 @@ import { SHOPS } from '../public/js/shared/data/shops.js';
 import { ruraPlaceIds, ruraCastOk } from '../public/js/shared/data/rura-places.js';
 import { FIXED_ENCOUNTERS } from '../public/js/shared/data/encounters.js';
 import { C9A_SPECIALS, C9A_NPC_LOOKS } from '../public/js/client/render/c9a-npc-art.js';
+import { hasProp18 } from '../public/js/client/render/c18-props.js';
 import { C12C_PAINTERS } from '../public/js/client/render/tiles-c12c.js';
 import { C12C_TRACKS as AUDIO_C12C } from '../public/js/client/audio-c12c.js';
 import { C12B_TRACKS as AUDIO_C12B } from '../public/js/client/audio-c12b.js';
@@ -327,7 +328,7 @@ test('人と 物の 絵が ある', () => {
   for (const s of ['c12c_capsule', 'c12c_mio', 'onsen_granny', 'palace_guard']) sprites.add(s);
   const generic = new Set(['onsen_granny', 'mayor', 'farmer', 'boy', 'woman', 'girl', 'palace_guard', 'merchant', 'maid', 'sailor', 'guard', 'oldman', 'sage', 'carpenter',
     'miner', 'smith', 'cook', 'priestess', 'peddler']);
-  for (const s of sprites) assert.ok(generic.has(s) || C9A_SPECIALS.includes(s) || C9A_NPC_LOOKS[s], `絵: ${s}`);
+  for (const s of sprites) assert.ok(generic.has(s) || C9A_SPECIALS.includes(s) || C9A_NPC_LOOKS[s] || hasProp18(s), `絵: ${s}`); // hasProp18 … 第6部で、前の 村に 増えた 物
   for (const id of Object.keys(MAPS)) for (const n of MAPS[id].npcs) if (n.id.startsWith('jq_') && n.sprite.startsWith('mon:')) assert.ok(MONSTER_ART_JQ(n.sprite.slice(4)), `絵: ${n.sprite}`);
 });
 

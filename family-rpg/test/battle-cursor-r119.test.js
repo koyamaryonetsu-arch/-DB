@@ -405,7 +405,7 @@ test('R7 カーソル: 画面の つなぎ（client/battle.js・battle-dual.js�
   assert.match(cmd, /const cmdAt = (?:items\[0\]\?\.value === C14D_CMD(?: \|\| (?:items\[0\]\?\.value === C\d+[A-D]_[A-Z]+|C\d+[A-D]*_CMDS\.has\(items\[0\]\?\.value\)|\(C18_CMDS\.has\(items\[0\]\?\.value\) && c18Urgent\(this, a\)\)))* \? 0 : )?cmdStart\(items, lastCmd\(a\)\);/); // 第148回:「わける」・第154回:「骨を立てる」・第156〜159回 の 時は そこから。第173回:「ふんばる」は 次の 番に 飲まれる 時だけ
   // はじめから そこに なるのは、その ボスだけの コマンド。いつもの コマンドは まざらない（まざると、前の コマンドを おぼえて いない）
   const [{ C15D_RAISE }, { C16A_OKE }, { C16BC_CMDS }, { C16D_CMDS }, { C17_CMDS }, { C18_CMDS }] = await Promise.all(['c15d', 'c16a', 'c16bc', 'c16d', 'c17', 'c18'].map((k) => import(`../public/js/client/battle-${k}.js`)));
-  for (const v of [C15D_RAISE, C16A_OKE, ...C16BC_CMDS, ...C16D_CMDS, ...C17_CMDS, ...C18_CMDS]) assert.match(v, /^c1[5-8]/, v);
+  for (const v of [C15D_RAISE, C16A_OKE, ...C16BC_CMDS, ...C16D_CMDS, ...C17_CMDS, ...C18_CMDS]) assert.match(v, /^c1[5-9]/, v);
   assert.match(cmd, /rememberCmd\(a, it\.value\);/);
   assert.match(cmd, /if \(cmdAt >= 0 && this\.menu\) \{\n      this\.menu\.idx = cmdAt;\n      this\.menu\.updateSel\(\);/);
   // 合体技・魔法剣 も 前の 技

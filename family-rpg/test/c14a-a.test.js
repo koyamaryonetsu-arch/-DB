@@ -346,7 +346,9 @@ test('話せる: 村の 人・おみやげの 人は、画面で 話す 相手�
   for (const id of C14A_MAP_IDS) for (const n of MAPS[id].npcs) if (!(n.deco && n.id.startsWith('c14d_'))) assert.ok(talks(MAPS[id], n.id), `${id} ${n.id}`);
   for (const r of GIFT_NPCS14A) assert.ok(talks(MAPS[r[0]], r[1]), r[1]);
   const live = new Set(Object.values(MAPS).flatMap((m) => [...m.npcs.filter((n) => !n.deco), ...(m.actions || []), ...(m.triggers || [])].map((e) => e.script)));
-  for (const m of Object.values(MAPS)) for (const n of m.npcs) assert.ok(!n.deco || live.has(n.script), `${m.id} ${n.id} は 話せない`);
+  // 第6部 第2章の しかけの 絵（種の 袋・育った 草）は 台本が 無い: その マスを しらべると、しかけ（world/c19a-play.js）が 受ける
+  const gim = (m, n) => !n.script && [...(m.play19?.seeds || []).map((q) => q.home), ...(m.play19?.soils || []).flatMap((q) => [q.a, q.b])].some(([x, y]) => x === n.x && y === n.y);
+  for (const m of Object.values(MAPS)) for (const n of m.npcs) assert.ok(!n.deco || live.has(n.script) || gim(m, n), `${m.id} ${n.id} は 話せない`);
   // オワンの ことば 4通り（昼・夜・中ボスの あと・ボスの あと）
   const say = (fl, night = false) => SCRIPTS.c14a_owan(ctx(flagsOf(...fl), { night })).map((q) => q[2]).join('');
   const four = [say([C14A.child]), say([C14A.child], true), say([C14A.child, C14A.rat]), say([C14A.child, C14A.rat, C14A.piper])];

@@ -24,6 +24,7 @@ import { SCRIPTS } from '../public/js/shared/data/story.js';
 import { storyPlace } from '../public/js/shared/world/shiori.js';
 import { runScript } from '../public/js/shared/world/scripts.js';
 import { ruraShown } from '../public/js/shared/data/rura-places.js';
+import { hasProp18 } from '../public/js/client/render/c18-props.js';
 import { screenOld, screenBehind, knownActs, knownChapter } from '../public/js/shared/screen-maps.js';
 
 const back = async (b, conn = {}) => { b.world.disconnect(b.s, b.conn); const n = new Bot(b.world, b.name); await n.login(); Object.assign(n.conn, conn); n.send({ t: 'play', id: b.s.char.id }); n.s.repelUntil = 1e15; answers(n, YES()); return n; };
@@ -88,6 +89,9 @@ test('新しい 画面と 古い 画面が いっしょ: リーダーが 古い�
   const w = fixedWorld(seed), a = await person(w, 'ソラ', DONE), b = await person(w, 'ママ'); await joinParty(w, a, b); Object.assign(a.s.conn, NEW); Object.assign(b.s.conn, OLD); answers(a, YES()); answers(b, YES()); await place(a, W4.top, x, y + 1); await place(b, W4.top, x, y + 2, 'up', { bots: [a] });
   assert.match((await press(w, [a, b], b, 'c18d_haruka_u'))[1].join('|'), OPEN); assert.ok(!a.s.char.flags[K.neta]);
   const [, tb] = await press(w, [a, b], a, 'c19a_haruka_u'); assert.ok(a.s.char.flags[K.neta]); assert.match(tb.join('|'), OPEN); assert.ok(!a.s.busy && !b.s.busy); assert.equal(b.s.map, W4.top);
+});
+test('第6部の 物の 絵: どの 地図の 人・物も、絵の 名前が ある（無い 名前は 切れ端の 絵に なって しまう）', () => {
+  let n = 0; for (const m of Object.values(MAPS)) for (const q of m.npcs || []) if (/^c18x_/.test(q.sprite)) { assert.ok(hasProp18(q.sprite), `${m.id} ${q.id} ${q.sprite}`); n++; } assert.ok(n > 100, `${n}`);
 });
 test('画面の 版: 第2章の 第2幕からも、幕ごとに 見分ける（今の 画面は c19b を 知らない）', () => {
   const s = (c) => ({ conn: { web: true, ...c } }); for (const id of ['c19b_dock', 'c19c_x_event', 'c20b_x']) { assert.ok(screenOld(s({ ...NEW, maps: 20 }), id), id); assert.ok(!screenOld({ conn: {} }, id), 'ひとりモード'); }

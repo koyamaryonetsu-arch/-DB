@@ -102,6 +102,7 @@ const FIRE = (x, f) => { shine(x, 8, 12, 8, 'rgba(255,180,90,0.45)', 'rgba(255,1
 const NEST = (x) => { fill(x, '#6e5230', [[1, 5], [8, 1.6, 15, 5], [13, 10.6, 8, 10.6], [3, 10.6, 1, 5]]); oval(x, '#4a3820', 8, 4.8, 6, 1.8); oval(x, '#8aa860', 8, 5, 4.8, 1.2); for (let k = 0; k < 9; k++) line(x, k % 2 ? '#a88450' : '#54401f', 0.5, [[1.4 + k * 1.4, 5.4 + (k % 3)], [4 + k * 1.2, 7.6 + (k % 2)]]); };
 
 const put = (k, make) => { let c = memo.get(k); if (!c) { if (memo.size > 260) memo.clear(); memo.set(k, (c = make())); } return c; };
+export const hasProp18 = (kind) => kind === 'c18x_fire' || (kind.startsWith('c18x_') && !!ART[kind.slice(5)]); // 絵が あるか（無い 名前は、切れ端 chip の 絵に なる）
 export function prop18(kind, frame = 0, person = () => null) {
   if (kind.startsWith('c18on:')) { const [, what, ...rest] = kind.split(':'), base = person(rest.join(':')), cvs = base?.getContext ? base : base?.canvas?.(); return cvs ? onHead(base, cvs, what) : base; }
   const n = kind.slice(5); if (n === 'fire') { const f = Math.floor(performance.now() / 160) % 4; return put(`fire${f}`, () => cv(16, 16, (x) => FIRE(x, f))); }
