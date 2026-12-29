@@ -54,7 +54,7 @@ const HOOK = `import { register } from 'node:module';
 register('data:text/javascript,' + encodeURIComponent(\`export async function load(url, ctx, next) {
   const r = await next(url, ctx);
   const m = /\\\\/maps\\\\/c1([567])([abcd])-flags\\\\.js/.exec(url); // 第1章の 第2〜4幕と 第2・3章は いつも 閉じた 形で（第1幕だけの 数を しらべる）
-  if (/\\\\/maps\\\\/c18[a-d]-flags\\\\.js/.test(url)) { const t = await (await import('node:fs/promises')).readFile(new URL(url), 'utf8'); if (!/PART6_C18[A-D]_OPEN = (true|false);/.test(t)) throw new Error('旗の 形が かわった'); return { ...r, format: 'module', source: t.replace(/(PART6_C18[A-D]_OPEN) = true;/, '$1 = false;'), shortCircuit: true }; } // 第6部も 閉じた 形で
+  if (/\\\\/maps\\\\/c1(?:8[a-d]|9a)-flags\\\\.js/.test(url)) { const t = await (await import('node:fs/promises')).readFile(new URL(url), 'utf8'); if (!/PART6_C1(?:8[A-D]|9A)_OPEN = (true|false);/.test(t)) throw new Error('旗の 形が かわった'); return { ...r, format: 'module', source: t.replace(/(PART6_C1(?:8[A-D]|9A)_OPEN) = true;/, '$1 = false;'), shortCircuit: true }; } // 第6部も 閉じた 形で
   if (!m) return r;
   const { readFile } = await import('node:fs/promises');
   const s = await readFile(new URL(url), 'utf8');

@@ -72,7 +72,7 @@ const out = {};
 }
 // 2つの 分かれ道・段から 下りる・上の 段
 {
-  const [w, l] = await crowd(1), [a] = l; await put(w, l, M.a2, 22, 8); await use(w, l, a, 22, 8); await step(w, l, 1); a.send({ t: 'c19', k: 'side', j: 'a2k', d: 'R' }); await step(w, l, 260); assert.deepEqual(at(a), PLAY19[M.a2].runs[0].arms.a2R.land); safe(w, a, 'a2'); await put(w, l, M.a2, 36, 28); walk(a, 36.5, 29.5); await step(w, l, 3); assert.deepEqual(at(a), [35, 37]); safe(w, a, '下りた');
+  const [w, l] = await crowd(1), [a] = l; await put(w, l, M.a2, 22, 8); await use(w, l, a, 22, 9); /* 画面は「向いて いる マス」を 送る: 乗り場に 立って、舟（水）を 向いて いても 乗れる */ await step(w, l, 1); assert.ok(a.s.ride19); a.send({ t: 'c19', k: 'side', j: 'a2k', d: 'R' }); await step(w, l, 260); assert.deepEqual(at(a), PLAY19[M.a2].runs[0].arms.a2R.land); safe(w, a, 'a2'); await put(w, l, M.a2, 36, 28); walk(a, 36.5, 29.5); await step(w, l, 3); assert.deepEqual(at(a), [35, 37]); safe(w, a, '下りた');
 }
 // ───── 根の 海の 舟: 同じ 舟 ─────
 {

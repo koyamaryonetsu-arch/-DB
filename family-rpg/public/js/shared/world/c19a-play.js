@@ -141,7 +141,7 @@ export function play19Msg(world, s, msg) { if (msg.k === 'side') pick19(world, s
 export function play19Move(world, s, msg) { if (s.ride19) { s.follow = !!msg.follow; return true; } if (s.map !== W.sea || s.flying) return false; seaMove(world, s, msg); return true; } // true … ふつうの 歩きは しない
 export function play19Interact(world, s, tx, ty) {
   const book = PLAY19[s.map]; if (!book) return false; if (s.ride19) return true; if (book.soils) return touchSeed(world, s, tx, ty);
-  const run = book.runs.find((r) => r.dock[0] === tx && r.dock[1] === ty); if (!run || (run.id === 'a1' && !ownerOf(world, s).char.flags[K.a2])) return false; // はじめの 1回は 場面 4-2 から
+  const [mx, my] = xy(s), run = book.runs.find((r) => (r.dock[0] === tx && r.dock[1] === ty) || (r.dock[0] === mx && r.dock[1] === my)); if (!run || (run.id === 'a1' && !ownerOf(world, s).char.flags[K.a2])) return false; // 乗り場の マスに 立って いれば、どちらを 向いて いても よい。はじめの 1回は 場面 4-2 から
   runSteps(world, s, pick('葉の舟。', '乗る', 'やめる', () => { s.board19 = run.id; })); return true;
 }
 export function play19Step(world, s, map) { // わなの 決まり（world/traps.js）: 跳ぶ 草・段から 下りる
