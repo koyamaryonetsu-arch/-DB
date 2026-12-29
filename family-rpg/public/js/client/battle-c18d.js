@@ -39,7 +39,7 @@ const iki = (big) => ({
   note: (c) => `${c.loose18}|${c.aim18}|${c.blow18}|${c.blew18}|${c.ibiki18}|${c.tome18}|${JSON.stringify(c.mune18 || {})}`,
   items: (c, me, scene) => {
     const n = muneOf(c, me), t = turn18(c), other = t != null && !same(t, me), up = full(c, n);
-    const it = [item('息を吐く', C18_BLOW, !n ? '風が無い' : other ? `今は、${nameOf(scene, t)}の番` : big ? (up ? '強い' : '弱い') : ['', '弱い', '強い', 'とても強い'][Math.min(3, n)], !n)];
+    const it = [item('息を吐く', C18_BLOW, !n ? '風が無い' : other ? '重なる' : big ? (up ? '強い' : '弱い') : ['', '弱い', '強い', 'とても強い'][Math.min(3, n)], !n)];
     const out = (info) => ({ items: it, info });
     if (c.ibiki18) return out('いびきが、とぎれた。……来る！身を守れば、風は入らない。');
     if (same(c.aim18, me)) return out('こぶが、あなたの方を向いている。次は、重い風が二つ分だ。');
@@ -115,21 +115,22 @@ export const LAMPS18D = {
 // ───────────── 床の 絵 ─────────────
 // 三つの 巣。H: battle-c18.js の 道具（faceOf・label・portrait・free）
 const NEST_ART = { futoi: 'm19sufutoi', ha: 'm19suha', hoso: 'm19suhoso' };
+const RIM = { futoi: -0.13, ha: -0.03, hoso: 0.12 }; // 巣の ふちの 高さ（わくの たてを 1 と して）
 export function nests18(scene, x, c, cx, py, w, h, base, H) {
   void w;
   if (c.down18) return;
   const t = scene.time ?? 0, up = H.portrait(), S = up ? 46 : 42, gap = up ? 62 : 70, l = c.next18 || [];
-  const y = Math.min(py + h - (up ? 22 : 13), H.free(scene).bottom - S * 0.5 - 8);
+  const y = Math.min(py + h - (up ? 22 : 13), H.free(scene).bottom - S * 0.62 - 7.5);
   Object.keys(NEST_ART).forEach((n, i) => {
     const px = cx + (i - 1) * gap, k = l.indexOf(n), here = c.at18 === n, who = inNest(c, n), r = k >= 0 && who == null ? Math.sin(t / 190) * 0.07 : 0;
     x.save(); x.globalAlpha = base * 0.3; x.fillStyle = '#081018'; x.beginPath(); x.ellipse(px, y + S * 0.44, S * 0.42, 3.6, 0, 0, 7); x.fill(); x.restore();
     if (k === 0 || here) { x.save(); x.globalAlpha = base; x.strokeStyle = here ? '#f4f0e0' : '#ffe9a0'; x.lineWidth = 2; if (!here) x.setLineDash([5, 4]); x.beginPath(); x.ellipse(px, y + S * 0.44, S * 0.56, 6, 0, 0, 7); x.stroke(); x.restore(); }
     // 先に 入った 人は 巣の 上に 顔（巣の ふちで 体の 下が かくれる）
-    if (who != null && who !== 'fuura') { const a = (scene.allies?.() || []).find((q) => same(q.id, who)); if (a) { const img = H.faceOf(a), HH = S * 0.62, W = (img.width / img.height) * HH; x.save(); x.globalAlpha = base; x.imageSmoothingEnabled = true; x.drawImage(img, px - W / 2, y - S * 0.62, W, HH); x.restore(); } }
+    if (who != null && who !== 'fuura') { const a = (scene.allies?.() || []).find((q) => same(q.id, who)); if (a) { const img = H.faceOf(a), HH = S * 0.62, W = (img.width / img.height) * HH; x.save(); x.globalAlpha = base; x.imageSmoothingEnabled = true; x.drawImage(img, px - W / 2, y + S * (RIM[n] + 0.08) - HH, W, HH); x.restore(); } }
     P(x, NEST_ART[n], px, y, S, { a: base * (here || k >= 0 || who != null ? 1 : 0.8), r });
-    if (who === 'fuura') P(x, 'm19tori', px, y - S * 0.36 + Math.sin(t / 600), 26, { a: base });
+    if (who === 'fuura') P(x, 'm19tori', px, y + S * RIM[n] - 10 + Math.sin(t / 600), 26, { a: base });
     const text = who === 'fuura' ? 'フウラ' : who != null ? '入った' : here ? '今ここ' : k === 0 ? '次' : k > 0 ? 'その次' : '';
-    if (text) H.label(x, text, px, y - S * (who != null ? 0.78 : 0.56), base, here ? '#ffffff' : who != null ? '#d8f4b0' : '#ffe9a0', k === 0 && who == null ? 13 : 10);
+    if (text) H.label(x, text, px, y - S * (who != null ? 0.66 - RIM[n] : 0.56), base, here ? '#ffffff' : who != null ? '#d8f4b0' : '#ffe9a0', k === 0 && who == null ? 13 : 10);
     H.label(x, NEST18[n], px, y + S * 0.62, base, '#e8e4d4', 10);
   });
 }

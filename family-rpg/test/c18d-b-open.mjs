@@ -186,7 +186,7 @@ test('がめん: どの 番にも 一行が 出る（48字まで）・札と 知
   for (const x of [...KS, ...IS]) { const r = see(x), m = c18Mark(x, sc); assert.ok(r.info && [...r.info].length <= 48 && !r.info.includes('\n'), `${r.info}`); assert.ok(m && [...m.text].length <= 16 && (!m.art || PROPS[m.art]), m?.text); }
   for (const x of KS) { const [i] = see(x).items; assert.ok(i.value === C18_ENTER && i.disabled === !x.next18.some((n) => x.shut18d[n] == null && !(n === 'futoi' && x.fuura18))); assert.equal(c18Urgent(sc, me), !!x.creak18 && x.next18.length > 0); }
   for (const x of IS) { const [i] = see(x).items; assert.ok(i.value === C18_BLOW && i.disabled === !x.mune18.a0); }
-  assert.match(c18Mark(IS[4], sc).text, /今は、さくらこひめの番/); assert.match(see(IS[4]).items[0].html, /今は、さくらこひめの番/); assert.match(see(IS[3]).info, /さくらこひめが、苦しそうだ/); assert.match(see(IS[13 + 3]).info, /顔が、赤い/);
+  assert.match(c18Mark(IS[4], sc).text, /今は、さくらこひめの番/); assert.ok(see(IS[4]).items[0].html.includes('重なる') && see(IS[4]).info.includes('さくらこひめが、吐く所だ')); assert.match(see(IS[3]).info, /さくらこひめが、苦しそうだ/); assert.match(see(IS[13 + 3]).info, /顔が、赤い/);
   for (const [x, v, m] of [[KS[1], C18_ENTER, { id: ENTER }], [IS[1], C18_BLOW, { id: BLOW, seen: null }], [IS[4], C18_BLOW, { id: BLOW, seen: 'a1' }], [IS[6], C18_BLOW, { id: BLOW, seen: 'a1' }]]) { see(x); c8rCmdPick(sc, me, v); assert.deepEqual(sent.at(-1), { type: 'ability', ...m }); }
   const js = readFileSync(new URL('../public/js/client/battle.js', import.meta.url), 'utf8'); for (const v of C18_CMDS) assert.ok(js.includes(`case '${v}':`), v);
   let open = 0; const info = [], s2 = () => ({ c: who, myActor: me, menu: {}, cmdEl: { querySelector: () => ({ textContent: 'ゆうたはどうする？' }) }, openCommand: () => open++, info: (t) => info.push(t) });
