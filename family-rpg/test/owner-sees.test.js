@@ -12,6 +12,8 @@ import { CALLS16 } from '../public/js/shared/data/family-call-c16.js';
 import { lateFlag, laterSteps, GONE_WAIT, BUSY_WAIT, ASK_AGAIN } from '../public/js/shared/world/owner-sees.js';
 import { SCENES, ASK, family, steps, said, says, toasts, bag, running, put, tread, free } from './split-play.js';
 
+// 景色を 見せる 場面は、せりふが 短い（ゲームの 決まりは 2つ以上。world/owner-sees.js の laterRun）
+const SHORT = { c18c_hill_event: 2 }, least = (id) => SHORT[id] || 5;
 const TOWN = ['overworld', [18, 94]], GONE = /もどるまで、待つ？/, LATE = /家族が先に見た場面/, PICK = [['もどるまで、待つ', 1], ['来ていない家族', 1], ['あくまで、待つ', 1]];
 const sec = (o, s) => tickN(o.world, Math.round(s * 10), 100);
 const talk = (o, q) => { new ScriptRun(o.world, q.s, [q.s], [['say', null, '別の話']], { owner: q.s }).start(); assert.equal(q.s.busy, 'script'); };
@@ -33,7 +35,7 @@ async function later(o, sc, how) {
   assert.ok(a.s.char.flags[lateFlag(sc.id)], `${how} 印`); a.flushQueue(); a.choice = 0; answers(a, [['家族が先に見た', 0]]);
   const from = a.msgs.length, was = [flagsOf(a), bag(a), a.s.char.gold, o.fights.size]; await put(o, a, sc.map, sc.before); const at = [a.s.map, a.s.x, a.s.y];
   for (let i = 0; i < 12 && !a.s.busy; i++) await tickN(world, 1); assert.ok(await quiet(world, o.bots), `${how} ${o.bots.map((q) => [q.s.busy, q.s.runId, q.queue.length, q.s.map])} ${[...world.runs.values()].map((r) => [r.meta.scriptId, !!r.waiting, JSON.stringify(r.lastSteps?.slice(-1))])} ${world.battles.size}`);
-  assert.ok(said(a, LATE, from), `${how} 聞く`); assert.ok(steps(a, from).filter((s) => s[0] === 'say').length >= 5, `${how} 話`);
+  assert.ok(said(a, LATE, from), `${how} 聞く`); assert.ok(steps(a, from).filter((s) => s[0] === 'say').length >= least(sc.id), `${how} 話`);
   assert.deepEqual([flagsOf(a), bag(a), a.s.char.gold, o.fights.size], was, `${how} しるし・品は 変わらない`); assert.deepEqual([a.s.map, a.s.x, a.s.y], at, `${how} もとの 所`); assert.ok(free(o));
   const n = a.msgs.length; await sec(o, 3); assert.ok(!said(a, LATE, n), `${how} 1回だけ`); assert.ok(!a.s.char.flags[lateFlag(sc.id)]);
 }
@@ -42,7 +44,7 @@ test('表: 台本が ある・後で 見る 場面は どれも 話が ある', 
   for (const id of [...Object.keys(OWNER_SEES), ...Object.keys(CALLS16)]) assert.ok(SCRIPTS[id]?.sees, id);
   for (const id of Object.keys(LATER)) assert.ok(SCRIPTS[id]?.sees || LATER_AT[id], id); // 第3章の 中みは c17-owner.test.js
   assert.ok(OLD.length >= 9, `${OLD.length}`);
-  for (const sc of ALL) if (LATER[sc.id]) { const o = await family(1, [...sc.flags, sc.flag], sc.off); assert.ok(laterSteps(o.world, o.a.s, sc.id).filter((s) => s[0] === 'say').length >= 5, sc.id); }
+  for (const sc of ALL) if (LATER[sc.id]) { const o = await family(1, [...sc.flags, sc.flag], sc.off); assert.ok(laterSteps(o.world, o.a.s, sc.id).filter((s) => s[0] === 'say').length >= least(sc.id), sc.id); }
 });
 
 test('リーダーが 同じ 地図で 別の 話の 中: 手が あくまで 始まらない。あいたら、2人とも はじめから 見る', { timeout: 600000 }, async () => {
