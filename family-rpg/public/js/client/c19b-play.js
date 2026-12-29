@@ -39,13 +39,15 @@ function overs(f) { // 床に 重ねる タイル [[x, y, タイル], …]
 const tile = (f, t) => tileCanvas(t, 0, frameOf(t, f.time), 0); // TILE の 絵は 絵の 係（tiles-c19b.js）
 export function ground19b2D(f, ctx, camX, camY) { for (const [x, y, t] of overs(f)) if (f.inSight(x, y, 2)) ctx.drawImage(tile(f, t), x * TS - camX, y * TS - camY); }
 const gold = new WeakMap();
-function golden(c) { // 人の 絵を 金色に
-  let g = gold.get(c); if (g) return g; g = document.createElement('canvas'); g.width = c.width; g.height = c.height; const x = g.getContext('2d'); x.drawImage(c, 0, 0); x.globalCompositeOperation = 'source-atop'; x.globalAlpha = 0.72; x.fillStyle = '#ffd45a'; x.fillRect(0, 0, g.width, g.height);
+function golden(c) { // 人の 絵を 金色に。塩の 床の 上でも 見える ように、まわりに こい 金の ふち
+  let g = gold.get(c); if (g) return g; const cv = (f) => { const e = document.createElement('canvas'); e.width = c.width; e.height = c.height; f(e.getContext('2d'), e); return e; };
+  const dye = (col, a) => cv((x, e) => { x.drawImage(c, 0, 0); x.globalCompositeOperation = 'source-atop'; x.globalAlpha = a; x.fillStyle = col; x.fillRect(0, 0, e.width, e.height); }), rim = dye('#9a5a00', 1), body = dye('#ffc43a', 0.7), r = Math.max(1, Math.round((c.res || 1) * 0.6));
+  g = cv((x) => { for (let k = 0; k < 8; k++) x.drawImage(rim, Math.round(Math.cos(k * Math.PI / 4) * r), Math.round(Math.sin(k * Math.PI / 4) * r)); x.drawImage(body, 0, 0); });
   for (const k of ['res', 'sw']) if (c[k] !== undefined) g[k] = c[k]; gold.set(c, g); return g;
 }
 function things(f, art) {
   const v = viewOf(f), l = [], A = f.map?.play19b?.ashi; if (!v || !A) return l;
-  for (const [sid, o] of f.foot19 || []) { const p = sid === f.game.sid ? f.game.me : f.others.get(sid); if (!p?.look) continue; const c = playerSprite(p.look, p.job, o.d || 'down', f.walkFrame(o.mv), sid === f.game.sid ? shownEquip(p) : p.eq); if (c) l.push({ id: `foot${sid}`, c: golden(c), x: o.x, y: o.y, a: Math.min(0.72, (f.time - o.born) / 500) }); }
+  for (const [sid, o] of f.foot19 || []) { const p = sid === f.game.sid ? f.game.me : f.others.get(sid); if (!p?.look) continue; const c = playerSprite(p.look, p.job, o.d || 'down', f.walkFrame(o.mv), sid === f.game.sid ? shownEquip(p) : p.eq); if (c) l.push({ id: `foot${sid}`, c: golden(c), x: o.x, y: o.y, a: Math.min(0.86, (f.time - o.born) / 400) }); }
   for (const [sid, q] of Object.entries(v.f)) if (q.on && (sid === f.game.sid || f.others.has(sid))) { const m = A.marks.find((z) => v.m.includes(z.id)); if (m) { l.push({ id: `ring${sid}`, c: art(`c18x_b19_ring${Math.max(0, Math.min(8, Math.ceil((q.on / ASHI19.rec) * 8)))}`), x: m.at[0] + 0.5, y: m.at[1] + 0.9, a: 1, flat: true }); break; } }
   return l;
 }
