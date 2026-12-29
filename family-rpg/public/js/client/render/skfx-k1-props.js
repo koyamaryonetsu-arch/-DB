@@ -219,11 +219,14 @@ export const PROPS = {
   flower2: (g, c = '#5a9aff') => { petals(g, 6, 'M0 -3.4Q9 -8 17 0Q9 8 0 3.4Z', c); shape(g, 'E0 0 4 4', '#ffffff', { ...T, lo: '#ffe08a' }); },
   flower3: (g) => { petals(g, 8, 'M2 -3Q10 -6 18 0Q10 6 2 3Z', (i) => (i % 2 ? '#ffffff' : '#e8f4ff')); shape(g, 'E0 0 5 5', '#ffd86a', T); },
 };
+// 絵の わくの 大きさ（ふつうは 50 ＝ まん中から 25 まで。それより 大きく 描いた 小物は、ここに 書くと はしが 切れない。大きさの 決め方は 同じ）
+export const BOX = {};
 // 小物の 絵（big … 大きく 出す）
 export function prop(name, c, big = false) {
   const fn = PROPS[name];
   if (!fn) throw new Error(`k1 prop ${name}`);
-  return spr(`k1|${name}|${c || ''}|${big ? 1 : 0}`, 50, 50, (g) => fn(g, c || undefined), big ? 6 : 2.6);
+  const w = BOX[name] || 50;
+  return spr(`k1|${name}|${c || ''}|${big ? 1 : 0}`, w, w, (g) => fn(g, c || undefined), big ? 6 : 2.6);
 }
 // 小物を はる。size … だいたいの 大きさ（たて よこ）。o は put と おなじ
 export function P(x, name, cx, cy, size, o = {}) {

@@ -4,7 +4,7 @@
 //     色を 消しても 形で 分かる。今・次・その次は 大きさで（m20 … の 形は おなじ）
 // ・m20kasa 開いた かさ（下に 2人 入る はば）・m20kasatoji すぼんだ かさ・m20kabu 手のひらの かぶ
 import { mixHex, hash, shape as shape0, fill, line } from './axfx-o12-kit.js';
-import { PROPS } from './skfx-k1-props.js';
+import { PROPS, BOX } from './skfx-k1-props.js';
 
 const shape = (g, d, c, o = {}) => shape0(g, d, c, { hi: mixHex(c, '#ffffff', 0.4), lo: mixHex(c, '#101828', 0.4), in: 0.16, ...o });
 const INK = '#1c1a1c', O = { lw: 0.9, e: 1.6, line: INK }, T = { lw: 0.7, e: 0.8, line: INK };
@@ -33,3 +33,4 @@ export const PROPS_M20 = {
   m20kabu: (g) => { for (const [r, s] of [[-2.2, 1], [-1.5, 1.06], [-0.86, 1]]) leaf(g, 0, 0, r, s); shape(g, 'M-17 8Q-18 -5 0 -5Q18 -5 17 8Q14 19 3 21.6Q1 27 4 31Q-3 28 -3 21.6Q-14 19 -17 8Z', '#e4dac6', { ...O, hi: '#fffaf0', lo: '#96887a', e: 2.4 }); fill(g, 'M-11 -3.4Q0 -7 11 -3.4Q5 0.4 0 -0.4Q-6 0.6 -11 -3.4Z', '#b88a8e', 0.7); line(g, 'M-12 9Q-4 12 3 10M2 16Q8 16 11 13', '#96887a', 1, 0.7); },
 };
 Object.assign(PROPS, PROPS_M20);
+for (const k of Object.keys(PROPS_M20)) BOX[k] = k === 'm20kasa' ? 88 : 72; // ±25 より 大きく 描いて ある

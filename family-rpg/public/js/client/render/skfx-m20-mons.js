@@ -2,8 +2,9 @@
 // ・三つの 芽・空の 印・かさは 絵の 係の skfx-m20-props.js。ここは 魔物の 体（こまかい 絵が 使えない 時）・根の ひげ・種・しずく・土・雨雲
 // ・景色（BG）: 種の 森（m20tane）・根の 穴（m20ana）・段の 水路（m20ame）
 import { mixHex, hash, shape as shape0, fill, line } from './axfx-o12-kit.js';
-import { PROPS } from './skfx-k1-props.js';
+import { PROPS, BOX } from './skfx-k1-props.js';
 import { BG } from './skfx-k1-kit.js';
+import { monsterCanvas } from './monsters.js';
 
 const shape = (g, d, c, o = {}) => shape0(g, d, c, { hi: mixHex(c, '#ffffff', 0.4), lo: mixHex(c, '#101828', 0.4), in: 0.16, ...o });
 const INK = '#1c1a1c', O = { lw: 0.9, e: 2, line: INK }, T = { lw: 0.7, e: 0.8, line: INK };
@@ -34,7 +35,20 @@ export const PROPS_M20M = {
   m20ha: (g) => { leaf(g, 0, 0, -0.5, '#8cb45c', 2.6); },
   m20kumo: (g) => { shape(g, 'M-34 8Q-42 -4 -31 -11Q-28 -25 -13 -21Q-4 -32 8 -24Q22 -28 27 -15Q40 -12 37 2Q32 12 20 9Q8 16 -4 10Q-20 17 -34 8Z', '#5c6c84', { ...O, hi: '#b8c8d8', lo: '#262f42', e: 3 }); line(g, 'M-18 -8Q-8 -18 4 -11Q12 -3 4 1', '#262f42', 1.8, 0.7); },
 };
+// 魔物の 体は、戦いの 画面と 同じ 絵を 右むきで（絵が 使えない 所 … テスト など では、上の 代わりの 絵）。[魔物, うらがえす, 大きさ]
+const REAL20 = { m20jishi: ['jishi', 1, 74], m20hamaki: ['hamaki', 0, 70], m20kusa: ['korogari', 0, 70], m20saya: ['tamari', 0, 74], m20wkasa: ['kasa', 0, 72], m20gutu: ['nagagutu', 0, 68], m20tori: ['kagetori', 0, 76], m20seki: ['sekitome', 1, 80] };
+for (const [k, [id, flip, size]] of Object.entries(REAL20)) {
+  const old = PROPS_M20M[k];
+  PROPS_M20M[k] = (g) => {
+    let c = null;
+    try { c = typeof document === 'undefined' ? null : monsterCanvas(`c19a_${id}`); } catch { /* 絵が まだ ない */ }
+    if (!c?.width) return old(g);
+    const s = size / Math.max(c.width, c.height);
+    g.save(); g.scale(flip ? -s : s, s); g.imageSmoothingEnabled = false; g.drawImage(c, -c.width / 2, -c.height / 2); g.restore();
+  };
+}
 Object.assign(PROPS, PROPS_M20M);
+for (const k of Object.keys(PROPS_M20M)) BOX[k] = 80;
 
 // ───────────── 景色（256×144。空の 高さ 84）─────────────
 const grad = (g, y0, y1, ...cs) => { const l = g.createLinearGradient(0, y0, 0, y1); cs.forEach((c, i) => l.addColorStop(i / (cs.length - 1), c)); return l; };

@@ -114,7 +114,7 @@ export const M20 = {
   }],
   m20n_eat: ['rooteat', 'orange', { bg: AN, h: 700, len: 1560 }, {
     ...plain(0.28),
-    f(x, t, c) { const f = fin(t, c), u = easeInOut(seg(t, 260, 760)), v = seg(t, 800, 1060); for (const s of [-1, 1]) P(x, 'm20hige', 128 + s * lerp(74, 30, u), lerp(96, 60, u), 70, { a: f, sx: s, r: s * lerp(0.4, -0.5, u) }); if (v < 1) P(x, 'm20mi', 128, lerp(92, 48, u), 66 * (1 - v * 0.7), { a: f * (1 - v) }); for (let i = 0; i < 3; i++) { const q = seg(t, 900 + i * 110, 1420 + i * 110); if (q > 0 && q < 1) line(x, `E128 56 ${30 + q * 74} ${22 + q * 48}`, '#ffd49c', 4 * (1 - q) + 1, 1 - q); } },
+    f(x, t, c) { const f = fin(t, c), u = easeInOut(seg(t, 260, 760)), v = seg(t, 800, 1060); for (const s of [-1, 1]) P(x, 'm20hige', 128 + s * lerp(84, 48, u), lerp(96, 60, u), 70, { a: f, sx: s, r: s * lerp(0.4, -0.5, u) }); if (v < 1) P(x, 'm20mi', 128, lerp(92, 48, u), 66 * (1 - v * 0.7), { a: f * (1 - v) }); for (let i = 0; i < 3; i++) { const q = seg(t, 900 + i * 110, 1420 + i * 110); if (q > 0 && q < 1) line(x, `E128 56 ${30 + q * 74} ${22 + q * 48}`, '#ffd49c', 4 * (1 - q) + 1, 1 - q); } },
   }],
   ...Object.fromEntries([0, 1, 2].map((i) => [`m20n_pick${i}`, ['pickfruit', 'green', { bg: AN, h: 560, len: 1300 }, {
     ...plain(0.12),
@@ -144,7 +144,7 @@ export const M20 = {
   }],
   m20a_hare: ['skyclear', 'gold', { bg: AM, h: 640, len: 1460 }, {
     ...plain(0.06),
-    f(x, t, c) { const f = fin(t, c), u = easeInOut(seg(t, 160, 900)); x.save(); for (const [s, w] of [[-1, 34], [0, 40], [1, 34]]) { x.globalAlpha = 0.34 * u * f; x.fillStyle = '#fff2bc'; x.beginPath(); x.moveTo(128 + s * 6 - 6, 4); x.lineTo(128 + s * 6 + 6, 4); x.lineTo(128 + s * 74 + w * 0.6, 150); x.lineTo(128 + s * 74 - w * 0.6, 150); x.fill(); } x.restore(); for (const s of [-1, 1]) P(x, 'm20kumo', 128 + s * lerp(26, 104, u), 14, 122 * pop(t, 0), { a: f * (1 - u * 0.4), sx: s }); },
+    f(x, t, c) { const f = fin(t, c), u = easeInOut(seg(t, 160, 900)); x.save(); for (const [s, w] of [[-1, 34], [0, 40], [1, 34]]) { x.globalAlpha = 0.34 * u * f; x.fillStyle = '#fff2bc'; x.beginPath(); x.moveTo(128 + s * 6 - 6, 4); x.lineTo(128 + s * 6 + 6, 4); x.lineTo(128 + s * 74 + w * 0.6, 150); x.lineTo(128 + s * 74 - w * 0.6, 150); x.fill(); } x.restore(); for (const s of [-1, 1]) P(x, 'm20kumo', 128 + s * lerp(30, 128, u), 14, 104 * pop(t, 0), { a: f * (1 - u * 0.4), sx: s }); },
   }],
   m20a_kasa: ['umbrellaopen', 'cyan', { bg: AM, h: 560, len: 1320 }, {
     ...plain(0.12),
