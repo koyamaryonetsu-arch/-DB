@@ -73,7 +73,7 @@ test('第6部 第1章 第1幕: 約束の 曲・幕が 開くまで 一覧に 出
     const v = tr.parts.filter((p) => ['strings', 'cello'].includes(p.i)).map((p) => p.v), lead = tr.parts.find((p) => p.role === 'lead');
     assert.ok(lead.v >= Math.max(...v), `${id}: ふしの 大きさ`);
   }
-  for (const [id, tr] of Object.entries(_TRACKS)) if (!IDS.includes(id) && !/^c18[bcd]_/.test(id)) assert.ok(!(tr.parts || []).some((p) => ['cello', 'piano', 'toll'].includes(p.i)), `${id}: 前の 曲は つかって いない`);
+  for (const [id, tr] of Object.entries(_TRACKS)) if (!IDS.includes(id) && !/^c18[bcd]_|^c19_/.test(id)) assert.ok(!(tr.parts || []).some((p) => ['cello', 'piano', 'toll'].includes(p.i)), `${id}: 前の 曲は つかって いない`);
   assert.ok(['cello', 'piano', 'toll'].every((k) => INSTRUMENTS[k]));
   assert.equal(new Set(Object.values(TRACK_NAMES)).size, Object.keys(TRACK_NAMES).length);
   for (const f of ['audio-c18a.js', 'sfx-c18a.js']) assert.ok(gameFiles().some((x) => x.endsWith(`public/js/client/${f}`)), f);

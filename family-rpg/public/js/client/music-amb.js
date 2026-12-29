@@ -6,7 +6,7 @@
 export const AMBIENCES = ['waves', 'wind', 'market', 'fire', 'cave_drip', 'rain'];
 
 // 長めの ざあざあ（1びょうの くりかえしが 聞こえない ように 4びょう）
-function longNoise(eng) {
+export function longNoise(eng) {
   if (eng.ambNoise) return eng.ambNoise;
   const ctx = eng.ctx;
   const len = ctx.sampleRate * 4;

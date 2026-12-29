@@ -3,6 +3,8 @@
 //   下の SceneAudio は ゲームから まいフレーム よばれ、かわった 時だけ game.audio（GameAudio）を よぶ。
 //   エンジンの 決まりは docs/plan-r77-audio.md の 5。きめた わりあては docs/plan-r77-audio-c.md
 
+import { RAIN19, YAMU19, battleRain19, fieldRain19 } from './music-rain19.js';
+import { C19A_TRACKS } from '../shared/maps/c19a-flags.js';
 import { C17C_CALLS, C17C_FLOAT } from '../shared/maps/c17c-flags.js';
 
 // ───────────── 戦いの 曲 ─────────────
@@ -505,12 +507,23 @@ export function lord18Phase(enemies = [], track = '') {
   if (track === 'c18_mid' && e.c18Kind === 'tsuna') return swarmFlag(e.open18) ? 2 : swarmFlag(e.blade18) ? 1 : 0;
   if (track === 'c18_mid' && e.c18Kind === 'hikui') return swarmFlag(e.open18) ? 2 : swarmFlag(e.dark18) ? 1 : 0;
   if (track === 'c18_mid' && e.c18Kind === 'karisu') return swarmFlag(e.open18) ? 2 : swarmFlag(e.creak18) ? 1 : 0;
+  if (track === ROOT19_TRACK) return swarmFlag(e.down18) ? 3 : swarmFlag(e.open18) ? 1 : swarmFlag(e.fast18) ? 2 : 0;
   if (track === IKI6_TRACK) return swarmFlag(e.down18) ? 4 : swarmFlag(e.open18) ? 1 : swarmFlag(e.tome18) ? 2 : swarmFlag(e.fast18) ? 3 : 0;
   if (track === TEAR6_TRACK) return swarmFlag(e.down18) ? 3 : swarmFlag(e.shut18) ? 1 : swarmFlag(e.broke18) ? 2 : 0;
   if (track === KOE6_TRACK) return swarmFlag(e.down18) ? 2 : swarmFlag(e.rest18) ? 1 : 0;
   if (track === 'c18_mid') return e.mode18 === 'lift' ? 2 : e.mode18 === 'down' ? 1 : 0;
   if (track === 'c18_boss') return swarmFlag(e.down18) ? 3 : Math.min(2, Math.max(0, ...Object.values(e.pos18 || {}).map((n) => Math.floor(Number(n)) || 0)));
   return null;
+}
+// 第2章 第1幕 ボス（c19_boss。c18Kind 'nekosogi'・'nagaame'）: down18 3 ／ open18 今だ 1 ／ fast18 半分より 後 2 ／ ほか 0
+export const ROOT19_TRACK = 'c19_boss';
+const root19 = (enemies) => (enemies || []).find((x) => x && x.side !== 'ally' && ['nekosogi', 'nagaame'].includes(x.c18Kind));
+// ねこそぎ: me19 の 所ごとに 芽から me1〜me3・実で mi1〜mi3、ひげが のびた hige、実の 力を もつ 人が いる big ／ ながあめ: 今の 空が どしゃ降り zaa、つぎが 雷 kami。ボスが いなければ null
+export function root19Tags(enemies = []) {
+  const e = root19(enemies);
+  if (!e) return null;
+  if (e.c18Kind === 'nagaame') return [e.sky19?.[0] === 'zaa' && 'zaa', e.sky19?.[1] === 'kami' && 'kami'].filter(Boolean);
+  return [...(e.me19 || []).slice(0, 3).flatMap((v, i) => [v >= 1 && `me${i + 1}`, v >= 3 && `mi${i + 1}`]), Number.isFinite(e.hige19) && 'hige', e.big19?.length > 0 && 'big'].filter(Boolean);
 }
 // びんに 入った 声（jars18）の ふしだけ 重ねる。響き合いと 終わった あとは 三つとも。ボスが いなければ null
 export const KOE6_TRACK = 'c18b_boss';
@@ -786,6 +799,10 @@ export function wind18(mapId, hasFlag = () => false, music = null) {
   if (music === 'c18_birds') return false;
   return /^c18a_wreck_\d/.test(id) || (id === 'c18a_top' && !hasFlag('c18a_eater'));
 }
+// 第2章 第1幕: 種の 島は おくへ 行くほど 土地の ふしが ふえる。雨の 島の 船の 腹の 下（2）は ピアノだけ
+export const land19Intensity = (mapId) => ({ c19a_tane_1: 0.6, c19a_tane_2: 0.8, c19a_ame_2: 0.5 })[mapId] ?? 1;
+// 場面が 強さを きめて いる 間（['bgm', その 場所の 曲, { level }]）は、それを そのまま。'resume' で 場所の 強さに もどる
+export const level19 = (game, track, base) => (game?.scriptBgm === track && Number.isFinite(game.scriptLevel) ? game.scriptLevel : base);
 export const steamCaveIntensity = (mapId) => (mapId === 'c16a_cave_2' ? 1 : 0.6);
 
 // 第4部 第3章 第4幕 F班: 谷の いちばん 下の 曲（c14d_deep）。1階（c14d_deep_1）0 暗い 形 ／ 2階 1 明るい 形。ほかの 所では 送らない（台本の ['bgm', id, { phase }] の まま）
@@ -896,12 +913,22 @@ export class SceneAudio {
     this.send('tags', list ? list.join(',') : '', (v) => this.audio.setTags?.(v ? v.split(',') : null));
   }
 
-  setAmbience(id) {
-    const v = id || null;
-    if (this.amb === v) return;
+  // lv … 重ねの 大きさ（雨の 島の 雨 rain19 だけ。music-rain19.js）
+  setAmbience(id, lv = null) {
+    const v = this.hidden && id === RAIN19 ? null : id || null, k = v && lv ? lv.join(',') : '';
+    if (this.amb === v && (this.ambLv || '') === k) return;
     this.amb = v;
-    if (v) this.audio.playAmbience(v);
+    this.ambLv = k;
+    if (v && lv) this.audio.playAmbience(v, lv);
+    else if (v) this.audio.playAmbience(v);
     else this.audio.stopAmbience();
+  }
+
+  // 画面が 閉じた・もどった: 雨は 止める（もどった 後は、つぎの syncField・battleTick が また 鳴らす）
+  setHidden(on) {
+    this.hidden = !!on;
+    if (this.hidden && this.amb === RAIN19) this.setAmbience(null);
+    this.nextField = 0;
   }
 
   // ── 戦い ──
@@ -915,7 +942,7 @@ export class SceneAudio {
     this.pinch = false;
     this.phase = 0;
     this.watchTrack();
-    this.setAmbience(look === 'rain' || look === 'thunder' ? 'rain' : null);
+    this.setAmbience((look === 'rain' && !this.wet19) || look === 'thunder' ? 'rain' : null); // 雨の 島の ふつうの 戦いは 雨の 音なし（曲だけ）
     this.send('tod', 'day', (v) => this.audio.setTimeOfDay(v));
   }
 
@@ -941,10 +968,14 @@ export class SceneAudio {
     // 第6部 第1章 第2幕: びんの 中の 声（0本でも [] を 送る。null だと ぜんぶ 鳴る）
     if (this.audio.music?.id === TEAR6_TRACK) { const v = seam18Tags(foes); if (v) this.send('tags', v.join(','), (x) => this.audio.setTags?.(x ? x.split(',') : [])); }
     if (this.audio.music?.id === IKI6_TRACK) { const v = chest18Tags(list); if (v) this.send('tags', v.join(','), (x) => this.audio.setTags?.(x ? x.split(',') : [])); }
+    if (this.audio.music?.id === ROOT19_TRACK) { const v = root19Tags(foes); if (v) this.send('tags', v.join(','), (x) => this.audio.setTags?.(x ? x.split(',') : [])); }
+    const wet = battleRain19(foes); // ながあめ: 今の 空の 雨
+    if (wet) this.setAmbience(wet.some(Boolean) ? RAIN19 : null, wet);
     if (this.audio.music?.id === KOE6_TRACK) { const v = koe18Tags(foes); if (v) this.send('tags', v.join(','), (x) => this.audio.setTags?.(x ? x.split(',') : [])); }
   }
 
   battleEnd() {
+    if (this.amb === RAIN19) this.setAmbience(null);
     this.pinch = false;
     this.send('pinch', false, (v) => this.audio.setPinch(v));
   }
@@ -1016,7 +1047,10 @@ export class SceneAudio {
     this.send('tod', st.tod, (v) => this.audio.setTimeOfDay(v));
     // まわりの音は その 場所の 曲が 鳴って いる 間だけ（イベントの 曲・ジングルの 間は 止める）
     // 第6部: 曲の ない 場面でも、風だけは 鳴らす（wind18 の 所）
-    this.setAmbience((id && id === st.areaTrack) || (!id && st.wind18) ? st.ambience : null);
+    // 雨の 島の 雨は、曲が 無い 場面でも 降って いる（曲とは べつの 線）
+    this.wet19 = !!st.rain19;
+    if (st.rain19) this.setAmbience(st.rain19.some(Boolean) ? RAIN19 : null, st.rain19);
+    else this.setAmbience((id && id === st.areaTrack) || (!id && st.wind18) ? st.ambience : null);
   }
 
   // game から 今の 場所の ようすを 読む（Field と SkyClient を つかう）
@@ -1048,6 +1082,7 @@ export class SceneAudio {
     else if (LAND17_TRACKS.includes(areaTrack)) intensity = land17Intensity(mapId, hasFlag)[areaTrack];
     else if (areaTrack === WRECK6_TRACK) intensity = wreckIntensity(mapId);
     else if (areaTrack === BOTTLE6_TRACK) intensity = bottleIntensity(mapId);
+    else if ([C19A_TRACKS.sea, C19A_TRACKS.tane, C19A_TRACKS.ame].includes(areaTrack)) intensity = level19(game, areaTrack, land19Intensity(mapId));
     else if (areaTrack === C9B_UNDER_TRACK) intensity = pillarIntensity(pillarStageOf(game, hasFlag));
     else if (areaTrack === C10R_RUN_TRACK) intensity = lavaIntensity(lavaStageOf(game));
     else if (areaTrack === C10B_WHITE_TRACK) intensity = alertIntensity(alertStageOf(game));
@@ -1137,11 +1172,16 @@ export class SceneAudio {
       tod: timeOfDayFor({ kind: map.kind, indoor, night, hasNightTrack }),
       ambience: ambienceFor({ mapId, map, area, weather }) ?? (blow ? 'wind' : null),
       wind18: blow,
+      rain19: fieldRain19({ mapId, map, x: f.me.x, y: f.me.y, hasFlag, pic: this.pic }),
     };
   }
 
   // まいフレーム（フィールドの 時）。now … ミリびょう。force … 曲を 鳴らした すぐ あと（つぎの 小節に まにあわせる）
   syncField(game, now = 0, force = false) {
+    // 雨が やむ 絵の さいごの 一しずく（水に 落ちる 時に 合わせる）
+    const yamu = this.pic?.kind === YAMU19.cut ? this.pic.s : -1;
+    if (yamu >= YAMU19.drop && this.dropWait) this.audio.sfx?.('c19a_shizuku');
+    this.dropWait = yamu >= 0 && yamu < YAMU19.drop;
     const changed = (this.audio.music || null) !== this.music;
     if (!force && !changed && now < this.nextField) return;
     this.nextField = now + 250;

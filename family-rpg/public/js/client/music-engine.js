@@ -10,6 +10,7 @@
 // このファイルは 画面（window）を さわらない。node の テストでも 読みこめる（AudioContext が なければ 何も 鳴らさない）。
 import { INSTRUMENTS, defaultInstrument, ROLE_PAN, HARMONY_PANS, ROLE_SEND, DEFAULT_NIGHT, WAVE_LEVEL } from './music-inst.js';
 import { startAmbience } from './music-amb.js';
+import { RAIN19, startRain19 } from './music-rain19.js';
 
 export const NOTE_BASE = { C: 0, 'C#': 1, Db: 1, D: 2, 'D#': 3, Eb: 3, E: 4, F: 5, 'F#': 6, Gb: 6, G: 7, 'G#': 8, Ab: 8, A: 9, 'A#': 10, Bb: 10, B: 11 };
 
@@ -970,12 +971,12 @@ export class MusicEngine {
   }
 
   // ── 環境音（波・風・市場・たき火・洞窟の しずく・雨）──
-  playAmbience(id) {
-    if (this.amb?.id === id) return;
+  playAmbience(id, lv = null) {
+    if (this.amb?.id === id) { this.amb.set?.(lv); return; }
     this.stopAmbience();
     if (!id || this.mode === 'old') return;
     const bus = this.ensureBus();
-    this.amb = startAmbience(this, bus.ambIn, id);
+    this.amb = id === RAIN19 ? startRain19(this, bus.ambIn, lv) : startAmbience(this, bus.ambIn, id);
   }
 
   stopAmbience(fade = 1.5) {
