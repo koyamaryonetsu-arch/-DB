@@ -1,0 +1,5 @@
+// 第6部 第2章 第1幕の 大写し（画面 いっぱいの 絵）の 一覧 ※ ネタバレ注意。名前と 長さの 表は docs/part6-c19a-art.md
+import * as T from './c19a-cut-te.js';
+const CUTS = { e_te: T.te, e_nuime: T.nuime, e_hodoku: T.hodoku, e_fude: T.fude, e_hana: T.hana, e_ippon: T.ippon, e_kusa_ne: T.kusaNe, e_kusa_hana: T.kusaHana, e_kusa_ha: T.kusaHa, e_kizami: T.kizami, e_shiwa: T.shiwa, e_chizu: T.chizu };
+export const CUTS19A = Object.keys(CUTS);
+export const paintCut19a = (id, W, H, o, env) => CUTS[id]?.(W, H, o, env) || null; // o … 台本の { step, cloth, n, name, big … }
