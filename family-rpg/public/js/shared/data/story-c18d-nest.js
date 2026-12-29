@@ -37,7 +37,7 @@ const twoEvent = (x) => (x.flag(K.two) || !x.flag(K.mori) ? [] : [['look', 14, 1
 const NEAR0 = { x: 25, y: 11 }, till = (t) => call((run) => { const cyc = FALL18D.calm + FALL18D.warn + FALL18D.fall, d = (t - fallMs(NEAR0, run.world.now()) % cyc + cyc) % cyc; return [hush(Math.min(5200, d))]; });
 const edaEvent = (x) => (x.flag(K.eda) || !x.flag(K.mori) ? [] : crew(['hk', 'no', 'sp'], [['look', NEAR0.x + 0.6, NEAR0.y + 2.6], till(FALL18D.calm), crea, hush(500), ...S(HN, '上！'), drop, ['shake'], hush(1500), ...S(HN, '古い枝は、先に鳴くから。\n聞いてれば、当たらない。'), ['flag', K.eda]], { dir: 'right', look: false }));
 const hitEvent = (x) => (x.flag(K.hit) ? [] : [...crew(['no', 'sp'], [hush(700), ...S(NO, '……何も、言うな。'), ...S(SP, '似合ってるよ。')], { dir: 'down' }), ['flag', K.hit]]);
-const raftEvent = (x) => (x.flag(K.raft) ? [] : [['look', RAFT18D.x + 1.5, RAFT18D.y + 1], crea, hush(1400), drop, hush(420), ['flag', K.raft], ['sync'], ['shake'], hush(1700), ['look']]);
+const raftEvent = (x) => (x.flag(K.raft) || !x.flag(K.mori) ? [] : [['look', RAFT18D.x + 1.5, RAFT18D.y + 1], crea, hush(1400), drop, hush(420), ['flag', K.raft], ['sync'], ['shake'], hush(1700), ['look']]);
 
 // ───── 6-4 2階（休み所。しおり）─────
 const [RX, RY] = [21.5, 38.7], HSIT = [18.5, 37.2], TWS = [21.6, 36.6];
