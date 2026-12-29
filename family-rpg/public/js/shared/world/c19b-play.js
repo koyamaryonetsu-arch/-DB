@@ -11,6 +11,7 @@ import { ASHI19, blow19b, flag19b, inRoom19, safe19b, spanRows, start19b, stateF
 import { askLetGo } from './ask-free.js';
 import { throwTo } from './c18c-play.js';
 import { withLead } from './follow-on.js';
+import { C19B_MARK as K } from '../maps/c19b-names.js';
 import { nearestFree } from './hazards.js';
 import { partyOf } from './party.js';
 
@@ -77,10 +78,14 @@ function ashiTick(world, b, r, all) {
   }
   r.view = null;
 }
+// 残り足を 覚えて いる 間に、初めて 落ちた 時だけ（冒険ごとに 1度。いっしょに いる みんなの 画面に）: 上の 床の 残り足に 気づける ように
+export const FALL19 = '落ちても、残り足は、\n同じ形で、上を歩く。';
+function tellFall(world, s) { const o = ownerOf(world, s); if (!o.char || o.char.flags[K.ochi]) return; o.char.flags[K.ochi] = true; world.markDirty?.(); for (const p of folk(world, s)) if (!p.away) world.send(p, { t: 'toast', text: FALL19, ms: 9000 }); }
 // うすい 床に 乗った 人を、下の 段へ（ついて 来る 人は、リーダーと いっしょの 段に いる 間は 落ちない）
 function breakUnder(world, b, r, s) {
   const [x, y] = xy(s), k = `${x},${y}`; if (!thinAt(b, x, y) || r.thin.get(k)?.k === 1 || s.flying || s.busy) return false; const [dx, dy] = b.ashi.thin.off, old = new Map(folk(world, s).map((p) => [p, [p.x, p.y]]));
   if (s.away) { put(world, s, x + dx, y + dy); return true; } if (!throwTo(world, s, 'drop', { x: x + dx, y: y + dy })) return false; r.thin.set(k, { k: 2, till: world.now() + ASHI19.out }); r.view = null;
+  if (r.tr[s.id]?.rec) tellFall(world, s);
   for (const [p, [a, c]] of old) { const q = r.tr[p.id], far = Math.hypot(p.x - a, p.y - c) > 3; if (q?.rec && far) q.off = [q.off[0] - dx, q.off[1] - dy]; } return true; // いっしょに 落ちた 人の 足どりも 続く。ずれは 段の 差 ちょうど（下で ふんだ マス ＝ 上で ふむ マス）
 }
 

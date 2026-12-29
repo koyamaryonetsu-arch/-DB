@@ -46,15 +46,16 @@ function golden(c) { // 人の 絵を 金色に。塩の 床の 上でも 見え
   g = cv((x) => { for (let k = 0; k < 8; k++) x.drawImage(rim, Math.round(Math.cos(k * Math.PI / 4) * r), Math.round(Math.sin(k * Math.PI / 4) * r)); x.drawImage(body, 0, 0); });
   for (const k of ['res', 'sw']) if (c[k] !== undefined) g[k] = c[k]; gold.set(c, g); return g;
 }
-const rings = new Map(), ringArt = (n) => { let c = rings.get(n); if (!c) { c = ground19b({ art: 'rin19b', w: 3, h: 2.4, n })[0]; c.res = c.pr / 16; rings.set(n, c); } return c; }; // 金色の 輪（絵の 係）。1つの 弧が 1びょう
+const rings = new Map(), ringArt = (n, w = 3, h = 2.4) => { const k = `${n}|${w}`; let c = rings.get(k); if (!c) { c = ground19b({ art: 'rin19b', w, h, n })[0]; c.res = c.pr / 16; rings.set(k, c); } return c; }, arcs = (ms) => Math.max(0, Math.min(8, Math.ceil((ms / ASHI19.rec) * 8))); // 金色の 輪（絵の 係）。1つの 弧が 1びょう
 function things(f) {
   const v = viewOf(f), l = [], A = f.map?.play19b?.ashi; if (!v || !A) return l;
   for (const [sid, o] of f.foot19 || []) { const p = sid === f.game.sid ? f.game.me : f.others.get(sid); if (!p?.look) continue; const c = playerSprite(p.look, p.job, o.d || 'down', f.walkFrame(o.mv), sid === f.game.sid ? shownEquip(p) : p.eq); if (c) l.push({ id: `foot${sid}`, c: golden(c), x: o.x, y: o.y, a: Math.min(0.86, (f.time - o.born) / 400) }); }
   const left = v.f[f.game.sid]?.on ?? Math.max(0, ...Object.values(v.f).map((q) => q.on || 0)); // 自分の 残り。自分が 覚えて いない 時は、いちばん 後から ふんだ 人の
-  for (const m of A.marks) l.push({ id: `ring${m.id}`, c: ringArt(v.m.includes(m.id) ? Math.max(0, Math.min(8, Math.ceil((left / ASHI19.rec) * 8))) : 8), x: m.at[0] + 0.5, y: m.at[1] + 0.5, a: 1, flat: true });
+  for (const m of A.marks) l.push({ id: `ring${m.id}`, c: ringArt(v.m.includes(m.id) ? arcs(left) : 8), x: m.at[0] + 0.5, y: m.at[1] + 0.5, a: 1, w: 3, h: 2.4, flat: true });
+  for (const [sid, q] of Object.entries(v.f)) if (q.on) { const p = sid === f.game.sid ? f.me : f.others.get(sid); if (p) l.push({ id: `mine${sid}`, c: ringArt(arcs(q.on), 1.7, 1.3), x: p.x, y: p.y, a: 1, w: 1.7, h: 1.3, flat: true }); } // 覚えて いる 人の 足元にも（石から 遠くても、あと 何びょうか わかる）
   return l;
 }
-export function objs19b2D(f, objs, camX, camY) { for (const o of things(f)) if (o.c && f.inSight(o.x, o.y, 4)) objs.push(o.flat ? { y: -1, draw: () => f.ctx.drawImage(o.c, (o.x - 1.5) * TS - camX, (o.y - 1.2) * TS - camY, 3 * TS, 2.4 * TS) } : { y: o.y - 0.01, draw: () => { f.ctx.save(); f.ctx.globalAlpha = o.a; f.drawAt(o.c, o.x, o.y, camX, camY, false); f.ctx.restore(); } }); }
+export function objs19b2D(f, objs, camX, camY) { for (const o of things(f)) if (o.c && f.inSight(o.x, o.y, 4)) objs.push(o.flat ? { y: -1, draw: () => f.ctx.drawImage(o.c, (o.x - o.w / 2) * TS - camX, (o.y - o.h / 2) * TS - camY, o.w * TS, o.h * TS) } : { y: o.y - 0.01, draw: () => { f.ctx.save(); f.ctx.globalAlpha = o.a; f.drawAt(o.c, o.x, o.y, camX, camY, false); f.ctx.restore(); } }); }
 export function objs19b3D(f, out) {
   for (const [x, y, t] of overs(f)) if (f.inSight(x, y, 3)) out.push({ key: `c19bt:${x},${y}`, lay: 1, canvas: tile(f, t), x: x + 0.5, y: y + 0.5 });
   for (const o of things(f)) if (o.c && f.inSight(o.x, o.y, 4)) out.push({ key: `c19b:${o.id}`, canvas: o.c, x: o.x, y: o.y, shadow: false, ...(o.flat ? { lay: 1, lift: 0.02 } : { alpha: Math.max(0.05, o.a), faint: true }) });

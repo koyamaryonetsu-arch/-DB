@@ -8,6 +8,7 @@ export const C19B_MARK = {
   asa: 'c19b_m_asa', moya: 'c19b_m_moya', // 0 波の、次の 朝・1 もやの 海を 抜けた
   o1: 'c19b_m_o1', o2: 'c19b_m_o2', o3: 'c19b_m_o3', o4: 'c19b_m_o4', o5: 'c19b_m_o5', // 音の 島: 舟着き・印の 石・家・毎晩の 石・ボスの 前
   k1: 'c19b_m_k1', k2: 'c19b_m_k2', k3: 'c19b_m_k3', k4: 'c19b_m_k4', k5: 'c19b_m_k5', // 夕けむりの 島: 舟着き・ふいご・宿・夕飯・ボスの 前
+  ochi: 'c19b_m_ochi', // うすい 床で 初めて 落ちた（案内は 1度だけ）
   shizuka: 'c19b_m_shizuka', hare: 'c19b_m_hare', // 音が 帰った（4-3 から）・けむりが 晴れた（7-3 から）
   iki: 'c19b_m_iki', // 9 四つの 息
   po: 'c19b_mark_oto', pk: 'c19b_mark_kemuri', // 8 きざみの 柱

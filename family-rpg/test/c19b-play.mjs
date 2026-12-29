@@ -19,6 +19,7 @@ import { learnedAbilities } from '../public/js/shared/stats.js';
 import { NIOI19, nioiKind, repairTe19 } from '../public/js/shared/world/hand19.js';
 import { SCRIPTS, STORY_SCRIPTS } from '../public/js/shared/data/story.js';
 import { runScript } from '../public/js/shared/world/scripts.js';
+import { FALL19 } from '../public/js/shared/world/c19b-play.js';
 import { WQ14 } from '../public/js/shared/maps/work-quests14.js';
 import { WQ15 } from '../public/js/shared/maps/work-quests15.js';
 
@@ -69,6 +70,22 @@ await part('床-1人', async () => {
   assert.ok(ok, `渡れる ${at(a)}`); safe(w, a, '渡った'); assert.ok(at(a)[1] === 26); const n = [...room(w, a).thin.values()].filter((c) => c.k === 1).length; assert.ok(n >= 4, `固い 床 ${n}`); await wait(w, l, () => !room(w, a).thin.size, 30000);
   // 帰り: うすい 床を ふんで 落ちても、入口へ 歩いて もどれる
   await line(w, l, a, [[21, 28]]); await step(w, l, 2); assert.ok(at(a)[0] >= 34); assert.ok(await walk(w, l, a, P[M.o2].arrive)); void b;
+});
+await part('床-案内', async () => { // 覚えて いる 間に 初めて 落ちた 時だけ・1度だけ・いっしょの 家族にも。覚えて いない 時に 落ちても 出さない
+  const [w, l] = await crowd(2), [a, b] = l, n = (q) => q.msgs.filter((m) => m.t === 'toast' && m.text === FALL19).length; await put(w, l, M.o2, P[M.o2].arrive); await put(w, [a], M.o2, [20, 36]); await line(w, l, a, [[20, 34]]); assert.ok(at(a)[0] >= 34); assert.equal(n(a), 0);
+  for (const k of [1, 1]) { await put(w, [a], M.o2, P[M.o2].arrive); await thinOnce(w, l, a); assert.equal(n(a), k); assert.equal(n(b), k); await wait(w, l, () => !rec(w, a) && !ghost(w, a), 30000); } assert.ok(FALL19.split('\n').every((q) => q.length <= 24));
+});
+await part('余裕', async () => { // スマホで 歩く 速さ（走らない）より さらに 2割 おそく ても、どの 道も 1回で 間に 合う。宝箱の 遠回りも
+  const SLOW = 0.8, goes = async (w, l, a, ps) => { for (const p of ps) { const [x, y] = p; for (let i = 0; i < 400 && Math.hypot(a.s.x - x - 0.5, a.s.y - y - 0.5) > 0.05; i++) { const x0 = a.s.x; if (a.s.trapSafe > w.now() + 100 && at(a)[0] >= 34) { await step(w, l); continue; } pace(a, x + 0.5, y + 0.5, SLOW); await step(w, l); if (Math.abs(a.s.x - x0) > 5) break; } } }, left = (w, a) => 8000 - (w.now() - room(w, a).tr[a.s.id].t0), ms = {};
+  { const [w, l] = await crowd(1), [a] = l; await put(w, l, M.o1, P[M.o1].arrive); await walk(w, l, a, M1, { run: SLOW }); await walk(w, l, a, D.out[0], { run: SLOW }); assert.ok(rec(w, a)); ms['板'] = left(w, a); await wait(w, l, () => !rec(w, a), 9000); /* 足元の 輪が 消えるまで 板の 上に */ await walk(w, l, a, [22, 28], { run: SLOW }); assert.ok(await wait(w, l, () => has(w, a, '@x19b:d:o1d'), 9000)); assert.ok(await walk(w, l, a, [22, 22], { run: SLOW }), '1回で 通れる'); }
+  // うすい 床: まっすぐ 向こうへ／宝箱へ／宝箱へ 寄って から 向こうへ（下の 段で、上と 同じ 形に）
+  const dx = PLAY19B[M.o2].ashi.thin.off[0], N0 = [21, 27], BOX = [17, 29], S0 = [21, 33];
+  for (const [k, ps, goal] of [['向こう', [N0], [21, 26]], ['宝箱', [[21, 29], BOX], BOX], ['宝箱から 向こう', [[21, 29], BOX, [21, 29], N0], [21, 26]]]) {
+    const [w, l] = await crowd(1), [a] = l; await put(w, l, M.o2, P[M.o2].arrive); await walk(w, l, a, M2, { run: SLOW }); await goes(w, l, a, [[21, 34]]); assert.ok(at(a)[0] >= 34, k); await goes(w, l, a, [S0, ...ps].map(([x, y]) => [x + dx, y])); assert.ok(rec(w, a), `${k}: 8秒の 内に`); ms[k] = left(w, a);
+    assert.ok(await walk(w, l, a, M2.map((v, i) => (i ? v - 1 : v)), { run: SLOW })); const last = ps.at(-1), box = k === '宝箱' ? '19,29' : last.join(','); assert.ok(await wait(w, l, () => room(w, a).thin.get(box)?.k === 1 || room(w, a).thin.get('20,29')?.k === 1, 20000), k); if (k === '向こう' || k === '宝箱から 向こう') await wait(w, l, () => room(w, a).thin.get(N0.join(','))?.k === 1, 20000); assert.ok(await walk(w, l, a, goal, { run: SLOW }), `${k}: 1回で 渡れる ${at(a)}`); if (k === '宝箱から 向こう') continue;
+  }
+  { const [w, l] = await crowd(1), [a] = l; await put(w, l, M.o3, P[M.o3].arrive); await walk(w, l, a, M3, { run: SLOW }); await goes(w, l, a, S3.stones); assert.ok(rec(w, a)); ms['石'] = left(w, a); assert.equal(room(w, a).span.o3b.n, S3.stones.length); await wait(w, l, () => !rec(w, a), 9000); assert.ok(await walk(w, l, a, [22, 30], { run: SLOW })); assert.ok(await wait(w, l, () => room(w, a).span.o3b.rows === S3.cells.length, 12000)); assert.ok(await walk(w, l, a, [22, 20], { run: SLOW }), '橋: 1回で'); }
+  out['残り 秒'] = Object.fromEntries(Object.entries(ms).map(([k, v]) => [k, v / 1000])); for (const [k, v] of Object.entries(ms)) assert.ok(v >= 1000, `${k} の 残り ${v}`);
 });
 await part('床-2人', async () => {
   const [w, l] = await crowd(2), [a, b] = l; await put(w, [a], M.o2, P[M.o2].arrive); await put(w, [b], M.o2, [21, 35]); await thinOnce(w, l, a); assert.ok(await wait(w, l, () => room(w, a).thin.get('21,27')?.k === 1, 20000)); assert.ok(await walk(w, l, b, [21, 26]), 'もう1人が 渡る'); safe(w, b, '渡った'); assert.ok(await walk(w, l, a, P[M.o2].arrive)); safe(w, a, '下から');
