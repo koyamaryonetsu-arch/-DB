@@ -22,6 +22,7 @@ import { hideC18a } from '../maps/c18a-flags.js'; // 第6部
 import { hideC18b } from '../maps/c18b-flags.js'; // 第6部
 import { hideC18c } from '../maps/c18c-flags.js'; // 第6部
 import { hideC18d } from '../maps/c18d-flags.js'; // 第6部
+import { hideC19a } from '../maps/c19a-flags.js'; // 第6部 第2章
 import { ENCOUNTERS_CH2, FIXED_CH2, ZONE_BG_CH2 } from './encounters-ch2.js';
 import { NIGHT_ENCOUNTERS, NIGHT_ZONE_BG, NIGHT_ZONES } from './night.js';
 import { ENCOUNTERS_CH3, FIXED_CH3, ZONE_BG_CH3 } from './encounters-ch3.js';
@@ -111,6 +112,7 @@ import { FIXED_C18C_WATCH } from './encounters-c18c-watch.js'; // 夜の 屋根�
 import { ENCOUNTERS_C18B, FIXED_C18B, ZONE_BG_C18B } from './encounters-c18b.js'; // 第6部
 import { ENCOUNTERS_C18C, FIXED_C18C, ZONE_BG_C18C } from './encounters-c18c.js'; // 第6部
 import { ENCOUNTERS_C18D, FIXED_C18D, ZONE_BG_C18D } from './encounters-c18d.js'; // 第6部
+import { ENCOUNTERS_C19A, FIXED_C19A, ZONE_BG_C19A } from './encounters-c19a.js'; // 第6部 第2章
 // 第37回 A: サファラ闘技場の ランク戦（3連戦）
 import { FIXED_ARENA } from './encounters-arena.js';
 // 第38回 B: 職業の試練（師しょうのまぼろし）
@@ -423,12 +425,13 @@ Object.assign(ENCOUNTER_TABLES, ENCOUNTERS_C18A); // 第6部
 Object.assign(ENCOUNTER_TABLES, ENCOUNTERS_C18B); // 第6部
 Object.assign(ENCOUNTER_TABLES, ENCOUNTERS_C18C); // 第6部
 Object.assign(ENCOUNTER_TABLES, ENCOUNTERS_C18D); // 第6部
+Object.assign(ENCOUNTER_TABLES, ENCOUNTERS_C19A); // 第6部 第2章
 Object.assign(FIXED_ENCOUNTERS, FIXED_C17A);
 Object.assign(FIXED_ENCOUNTERS, FIXED_C17B);
 Object.assign(FIXED_ENCOUNTERS, FIXED_C17C);
 Object.assign(FIXED_ENCOUNTERS, FIXED_C17D);
 Object.assign(FIXED_ENCOUNTERS, FIXED_C18A);
-Object.assign(FIXED_ENCOUNTERS, FIXED_C18B, FIXED_C18B_WATCH, FIXED_C18C, FIXED_C18C_WATCH, FIXED_C18D);
+Object.assign(FIXED_ENCOUNTERS, FIXED_C18B, FIXED_C18B_WATCH, FIXED_C18C, FIXED_C18C_WATCH, FIXED_C18D, FIXED_C19A);
 Object.assign(ZONE_BG, ZONE_BG_C17A);
 Object.assign(ZONE_BG, ZONE_BG_C17B);
 Object.assign(ZONE_BG, ZONE_BG_C17C);
@@ -437,6 +440,7 @@ Object.assign(ZONE_BG, ZONE_BG_C18A);
 Object.assign(ZONE_BG, ZONE_BG_C18B);
 Object.assign(ZONE_BG, ZONE_BG_C18C);
 Object.assign(ZONE_BG, ZONE_BG_C18D);
+Object.assign(ZONE_BG, ZONE_BG_C19A);
 hideC14a(ENCOUNTER_TABLES, ENCOUNTERS_C14A);
 hideC14b(ENCOUNTER_TABLES, ENCOUNTERS_C14B);
 hideC14c(ENCOUNTER_TABLES, ENCOUNTERS_C14C);
@@ -457,6 +461,7 @@ hideC18a(ENCOUNTER_TABLES, ENCOUNTERS_C18A);
 hideC18b(ENCOUNTER_TABLES, ENCOUNTERS_C18B);
 hideC18c(ENCOUNTER_TABLES, ENCOUNTERS_C18C);
 hideC18d(ENCOUNTER_TABLES, ENCOUNTERS_C18D);
+hideC19a(ENCOUNTER_TABLES, ENCOUNTERS_C19A);
 
 // 第67回 B: モンスター闘技場の 王者（色ちがい）を とうろく（画面でも 名前と 絵が 引けるように。data/monarena.js）
 import './monarena.js';

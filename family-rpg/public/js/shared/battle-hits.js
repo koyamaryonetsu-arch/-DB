@@ -47,8 +47,8 @@ export function takeHitLead(ev) {
   return Number.isInteger(v) && v <= ev.lines.length ? v : ev?.lines?.length ?? 0;
 }
 
-// 体の 無い 相手（第6部 第4幕の 風）: 身は かわさない
-const AIR = new Set(['c18d_ikizumari', 'c18d_ooiki']);
+// 体の 無い 相手（第6部 第4幕の 風・第2章の 雨雲）: 身は かわさない
+const AIR = new Set(['c18d_ikizumari', 'c18d_ooiki', 'c19a_nagaame']);
 export const missLine = (t) => (AIR.has(t.species) ? `${t.name}を、すり抜けた！` : `${t.name}は素早く身をかわした！`);
 
 // 合計の 1行

@@ -38,6 +38,7 @@ export const C19A_BATTLE = { nekosogi: 'c19a_nekosogi', nagaame: 'c19a_nagaame' 
 export const C19A_TABLE = { tane: 't19a_tane', ame: 't19a_ame' }; // 4ひきずつ。根の 海と 船着き場は 出ない
 export const C19A_LV = { tane: 180, ame: 180, nekosogi: 180, nagaame: 180 }; // ★ 強さは ここ 1つ
 export const C19A_SHOP_RANK = 30;
+export const C19A_SHOP_OPEN = 'c19a_m_t1'; // 店が 開く 印（C19A_MARK.t1。ここは 名前の ファイルを 読まない）
 export const C19A_SHOP = 'c19a_shop'; // 行商の オクミ（種の 島の 浜。c19a_m_t1 の 後）
 export const C19A_BG = { tane: 'c19a_tane', ana: 'c19a_ana', ame: 'c19a_ame', ue: 'c19a_ue' }; // 種の 森・根の 穴（ねこそぎ）・段の 水路・一番 上の 段（ながあめ）
 export const C19A_TRACKS = { sea: 'c19_sea', tane: 'c19_tane', ame: 'c19_ame', boss: 'c19_boss', tooru: 'c19_tooru' }; // 雨の 音は 曲と べつの 線（やんだ 後、雨だけを ぬく）
