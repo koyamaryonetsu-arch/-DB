@@ -20,7 +20,7 @@ export const leaf = (K, x, y, a, l, m, o = {}) => { const Q = K.sub(x, y, a), w 
 // ═════ 空き巣グモ ═════ 足の 長い、うすい 影の クモ。だれも いない 巣を またいで、帰り道に 糸を 張る
 function kumo(cv, S) {
   const dn = S.down, K = stand(cv, S, { go: 12, rot: 0.5, fall: 0.02 }), w = S.sway, y = dn * 46 - S.breath * 2 + S.wind * 9 + S.hit * 14, bx = -4 - S.hit * 12, by = -92 + y;
-  const fade = (id, k = 0.8) => thin(cv, id, k), P = []; // 足: [つけ根, ひざ, 先]。右が うしろ
+  const fade = (id, k = 0.8) => (k < 0.8 ? thin(cv, id, k) : id), P = []; // 足: [つけ根, ひざ, 先]。右が うしろ
   for (const [i, [k, f, far]] of [[[-46, -142], [-86, -24], 1], [[-22, -158], [-54, -10], 1], [[34, -160], [58, -8], 1], [[62, -138], [96, -20], 1], [[-66, -124], [-108, 0], 0], [[-34, -148], [-72, 4], 0], [[42, -146], [74, 4], 0], [[78, -120], [114, 0], 0]].entries()) { const lift = !far && i === 4 ? S.wind * 30 + S.hit * 14 : 0, d = dn * (k[0] < 0 ? -16 : 16), kn = [k[0] + d + sin((S.idle ? S.t : 0.2) * TAU + i) * 1.2, k[1] + y * 0.8 + dn * 20 - lift], e = [f[0] + d * 0.6 - (lift ? S.hit * 16 : 0), f[1] - lift * 1.8], hip = [bx + (k[0] < 0 ? -9 : 9) + (far ? 3 : 0), by + 2]; P.push({ kn, e, hip, far }); }
   const leg = ({ kn, e, hip, far }) => { const b = far ? -0.24 : 0.02, m2 = [mix(kn[0], e[0], 0.55) + (e[0] < 0 ? -3 : 3), mix(kn[1], e[1], 0.5)]; fade(K.tube([hip, [mix(hip[0], kn[0], 0.5), mix(hip[1], kn[1], 0.56) - 3], kn], [3.2, 2.5, 2], DUSK, { cast: false, bias: b }), far ? 0.6 : 0.86); fade(K.tube([kn, m2, e], [2.1, 1.7, 0.6], DUSK, { cast: false, bias: b + 0.05 }), far ? 0.55 : 0.8); fade(K.ball(kn[0], kn[1], 2.9, 2.6, DUSK, { cast: false, bias: b + 0.1 }), far ? 0.6 : 0.9); };
   P.filter((q) => q.far).forEach(leg);
@@ -110,7 +110,7 @@ function nenrin(cv, S) {
 const nenrinFx = (g, S) => { const T = S.idle ? S.t * TAU : S.hit ? 2.4 : 0.6; for (let i = 0; i < 5; i++) { const q = 0.2 + i * 0.19, r = 18 + q * 56, a = T * 2 + i * 1.8, P = []; for (let k = 0; k <= 8; k++) { const t = a + k * 0.16; P.push([cos(t) * r, mix(-10, -146 + S.down * 62, q) + sin(t) * r * 0.3]); } g.line(P, '#fff0c8', 0.4 + S.hit * 0.3, 3); } };
 // ═════ 葉ずれ ═════ うすい 葉が、人の 形に 重なって いるだけ。中は すけて、向こうが 見える。後ろに 立つ
 function hazure(cv, S) {
-  const dn = S.down, K = stand(cv, S, { go: 14, rot: 0.8, fall: 0.03 }).sub(0, -S.hurt * 1.4 - 2), w = S.sway, Y0 = dn * 40 - S.breath * 1.4, ln = S.hit * -16 + S.wind * 7, h = 1 - dn * 0.32, f = (i) => sin((S.idle ? S.t : 0.2) * TAU + i * 1.3) * 0.07, put = (x, y, a, l, i, o = {}) => { const id = leaf(K, x, y, a + f(i), l, LF[o.m ?? [0, 3, 0, 1, 0, 3, 2][i % 7]], { w: o.w || 1.1, bias: o.bias || 0, cast: o.cast }); thin(cv, id, o.a ?? 0.9); return id; };
+  const dn = S.down, K = stand(cv, S, { go: 14, rot: 0.8, fall: 0.03 }).sub(0, -S.hurt * 1.4 - 2), w = S.sway, Y0 = dn * 40 - S.breath * 1.4, ln = S.hit * -16 + S.wind * 7, h = 1 - dn * 0.32, f = (i) => sin((S.idle ? S.t : 0.2) * TAU + i * 1.3) * 0.07, put = (x, y, a, l, i, o = {}) => { const id = leaf(K, x, y, a + f(i), l, LF[o.m ?? [0, 3, 0, 1, 0, 3, 2][i % 7]], { w: o.w || 1.1, bias: o.bias || 0, cast: o.cast }); if ((o.a ?? 1) < 0.9) thin(cv, id, o.a); return id; };
   const line = (P, n, l, i0, o = {}) => { for (let i = 0; i < n; i++) { const u = i / max(1, n - 1) * (P.length - 1), k = min(P.length - 2, Math.floor(u)), v = u - k, x = mix(P[k][0], P[k + 1][0], v), y = mix(P[k][1], P[k + 1][1], v), a = atan2(P[k + 1][1] - P[k][1], P[k + 1][0] - P[k][0]); put(x + (i % 2 ? 3.4 : -3.4) * (o.s ?? 1), y, a + (i % 2 ? 0.4 : -0.4), l * (1 - (o.k || 0) * i / n), i0 + i, o); } };
   const sh = [ln, -122 * h + Y0 * 0.2], hip = [ln * 0.3 + 4, -72 * h + Y0 * 0.2];
   // おくの うで・足
@@ -120,9 +120,9 @@ function hazure(cv, S) {
   for (let i = 0; i < 8; i++) put(hip[0] + 2 + i * 2.2, hip[1] - 8 + i * 5, 0.9 - i * 0.07 + w * 0.05, 40 - i, i * 2 + 1, { a: 0.62, bias: -0.1 });
   line([[hip[0] - 8, hip[1]], [-15 - S.hit * 12, -36 * h], [-13 - S.hit * 18, -25]], 7, 26, 0, { a: 0.92 }); put(-7 - S.hit * 18, -3, Math.PI + 0.06, 26, 0, { a: 0.94 });
   // 胴: 上から 下へ かさなる 葉。まん中に すき間
-  for (let r = 0; r < 7; r++) { const q = r / 6, y = mix(hip[1] + 4, sh[1] - 2, q), cx = mix(hip[0], sh[0], q), W = 7 + q * 12; for (let i = 0; i < 5; i++) { const u = (i - 2) / 2, k = r * 7 + i; if ((r === 3 && i === 2) || (r === 1 && i === 3)) continue; put(cx + u * W, y - 4 - (rnd(k, 41) * 4), Math.PI / 2 - u * 0.5 + (rnd(k, 42) - 0.5) * 0.4, 28 + rnd(k, 43) * 8, k, { bias: -u * 0.14, a: 0.8 + rnd(k, 44) * 0.18 }); } }
+  for (let r = 0; r < 7; r++) { const q = r / 6, y = mix(hip[1] + 4, sh[1] - 2, q), cx = mix(hip[0], sh[0], q), W = 7 + q * 12; for (let i = 0; i < 5; i++) { const u = (i - 2) / 2, k = r * 7 + i; if ((r === 3 && i === 2) || (r === 1 && i === 3)) continue; put(cx + u * W, y - 4 - (rnd(k, 41) * 4), Math.PI / 2 - u * 0.5 + (rnd(k, 42) - 0.5) * 0.4, 28 + rnd(k, 43) * 8, k, { bias: -u * 0.14, a: rnd(k, 44) < 0.3 ? 0.82 : 1 }); } }
   // 頭: 葉が 髪と ほおの 所にだけ ある。顔の 所は すき間（向こうが 見える）
-  { const hx = sh[0] - 5, hy = sh[1] - 24, q = S.hit * -0.16 + S.wind * 0.1, H = K.sub(hx, hy, q), lf = (x, y, a, l, i, m, o = {}) => thin(cv, leaf(H, x, y, a + f(i) * 0.7, l, LF[m], { w: o.w || 1.2, bias: o.bias || 0 }), o.a ?? 0.95);
+  { const hx = sh[0] - 5, hy = sh[1] - 24, q = S.hit * -0.16 + S.wind * 0.1, H = K.sub(hx, hy, q), lf = (x, y, a, l, i, m, o = {}) => leaf(H, x, y, a + f(i) * 0.7, l, LF[m], { w: o.w || 1.2, bias: o.bias || 0 });
     lf(12, -8, 1.35, 31, 1, 3, { bias: -0.2 }); lf(9, -12, 1.0, 34, 2, 0, { bias: -0.16 }); thin(cv, H.poly([[-13, -10], [-15, 2], [-9, 15], [2, 18], [10, 8], [9, -10], [-2, -15]], VOID, { cast: false, ol: 'soft' }, 4), 0.42); lf(9, 15, -3.0, 21, 3, 0, { w: 1 }); lf(12, 8, 2.25, 17, 4, 3, { w: 1 }); // 後ろ髪・あご
     lf(8, -10, 1.62, 32, 5, 0); lf(5, -14, 2.0, 24, 6, 1, { w: 1 }); lf(11, -13, 2.98, 28, 7, 0); lf(10, -17, -2.86, 24, 8, 3); lf(6, -15, -1.1 + w * 0.06, 21, 9, 0); lf(8, -15, -0.35 + w * 0.06, 19, 10, 1);
     if (!(S.shut || S.hurt)) H.glow(-7, 0, 6, 2.2, S.wind || S.hit ? '#ffcf70' : '#f4f8d0', S.wind || S.hit ? 1 : 0.7); }
@@ -135,5 +135,5 @@ const hazureFx = (g, S) => { const q = S.idle ? S.t : 0.3; g.line([[42 + sin(q *
 const M = (size, pad, kind, paint, over) => ({ size, u: 2, pad, kind, paint, over });
 export const C18D = {
   c18d_kumo: M([116, 84], [12, 10], 'bite', kumo), c18d_eda: M([112, 74], [16, 8], 'swing', eda), c18d_hane: M([84, 88], [20, 8], 'cast', hane, haneFx),
-  c18d_kara: M([72, 84], [18, 8], 'dash', kara), c18d_nenrin: M([92, 84], [18, 10], 'cast', nenrin, nenrinFx), c18d_hazure: M([78, 84], [28, 16], 'swing', hazure, hazureFx),
+  c18d_kara: M([72, 84], [18, 8], 'dash', kara), c18d_nenrin: M([92, 84], [18, 10], 'cast', nenrin, nenrinFx), c18d_hazure: M([78, 84], [38, 16], 'swing', hazure, hazureFx),
 };
