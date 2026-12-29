@@ -95,3 +95,4 @@ export function kaeru(W, H, o = {}, env) {
   });
 }
 void OTO19B; void PI; void cos; void cl; void TAU; void abs;
+export { plain as plain19, FIELD as FIELD19 }; // 塩の 原（c19b-cut-mimi.js）
