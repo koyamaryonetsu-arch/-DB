@@ -58,7 +58,7 @@ const kariEnd = () => [
   ...kariStage([['bgm', null], ks('')]), hush(1500), ...FALLEN.flatMap(([a, b], i) => [prop(`ed${i}`, 'edakuzu', KX + a, KY + b), sfx('c18a_creak'), i < 4 ? ks('', [96, 70, 48, 30][i], KX, KY + 0.8) : prop('ks', 'kuroi', KX, KY + 1.6), hush(i < 4 ? 620 : 1400)]), mv('ks', KX + 1.6, KY + 2.6, 1.1), hush(500), mv('ks', KX + 3.4, KY + 2.9, 1.4), hush(400), mv('ks', 28.5, 25.5, 1), prop('ks', 'kuroi', 28.5, 25.2, { lift: 0.25 }), hush(2000), ...S(NO, '借りるなら、その大きさにしておけ。'), rustle, hush(900), rustle, hush(1700),
   fadeOut, ...mark(C.kari), ...gone('ks', 'fu', 'sp', 'no', 'hk', ...FALLEN.map((_, i) => `ed${i}`)), ...back(W.n3, F3.bossStart.x + 0.5, F3.bossStart.y - 2), ['look'], ['bgm', 'resume'], fadeIn, obj(),
 ];
-const kariEvent = (x) => { const f = x.flag; return !f(K.mori) || f(C.kari) ? [] : [...(f(K.try1) ? kariStage([['bgm', null], ks('')]) : kariComes()), ask([...fight18b(C18D_BATTLE.karisu), ...kariEnd()], leaveKari)]; };
+const kariEvent = (x) => { const f = x.flag; return !f(K.mori) || f(C.kari) ? [] : f(K.won1) ? kariEnd() : [...(f(K.try1) ? kariStage([['bgm', null], ks('')]) : kariComes()), ask([...fight18b(C18D_BATTLE.karisu), ['flag', K.won1], ['sync'], ...kariEnd()], leaveKari)]; };
 
 // ───── 7 フウラの 巣 ─────  字なし・曲なし
 const NX = F3.nest.x + 0.5, NY = F3.nest.y - 0.16, [SX, SY] = [NX, F3.nestStart.y + 0.4], LOOKN = lookAll(NX, NY + 3, [[NX - 3.4, NY, 3], [NX + 3.4, NY], [SX, SY, 1.9], [SX - 2.8, SY + 0.2], [SX + 2.8, SY + 1.5]], 'none'), SPN = [SX - 2.4, SY + 0.1], NON = [SX - 1.6, SY + 1.4], TWN = [SX + 2.3, SY + 0.4], HKN = [SX + 1.4, SY + 1.2];

@@ -14,9 +14,9 @@ export const C18D_MARK = {
   out: 'c18d_m_out', // 5-1 が 済んだ（町の 外れ 5-2 から）
   mori: 'c18d_m_mori', perch: 'c18d_m_perch', two: 'c18d_m_two', eda: 'c18d_m_eda', hit: 'c18d_m_hit', raft: 'c18d_m_raft', seat: 'c18d_m_seat', // 6 森の 顔・初めての 止まり木・二種類の 枝・きしむ 枝・当たった・水の 上の 巣・休み所
   b1: 'c18d_m_b1', b3: 'c18d_m_b3', b5: 'c18d_m_b5', b6: 'c18d_m_b6', // 下がった 黒い 枝（もう もどらない。番号は C18D の BRANCH18D）
-  try1: 'c18d_m_try1', // 6-5 借り巣に いどんだ
+  try1: 'c18d_m_try1', won1: 'c18d_m_won1', // 6-5 借り巣に いどんだ・勝った（戦いの すぐ 後。場面を 見終えた 印は C18D.kari）
   eight: 'c18d_m_eight', ha1: 'c18d_m_leaf', words: 'c18d_m_words', tsugi: 'c18d_m_tsugi', twig: 'c18d_m_twig', // 8 八つ・葉の 船・かべ・ツギの 店・落ちていた 枝
-  try2: 'c18d_m_try2', // 9 息づまりに いどんだ
+  try2: 'c18d_m_try2', won2: 'c18d_m_won2', // 9 息づまりに いどんだ・勝った（同じ。見終えた 印は C18D.iki）
   uro: 'c18d_m_uro', // 10 の 終わり（しおり）
   hari: 'c18d_m_hari', // 11 の 終わり（12 から）
   shima: 'c18d_m_shima', // 12 の 終わり（13 から）

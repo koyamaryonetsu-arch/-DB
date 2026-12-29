@@ -57,7 +57,7 @@ export const NEXT = [
   [C.act4, (l) => { const f = l[0].s.char.flags; return !f[K.uro] ? on(l, W.top, UR.stop.x, UR.stop.y) : talk(l, W.top, f[K.shima] ? 'c18d_haruka_s' : 'c18d_towa_s'); }], [K.oruka, (l) => talk(l, HILL17D.map, 'c18d_orca_o')],
 ];
 const STOP = process.env.STOP; if (STOP) NEXT.length = NEXT.findIndex(([k]) => k === STOP) + 1;
-export const INNER = { [C.start]: [K.bowl, K.sew], [K.ha]: [K.la], [K.hb]: [K.lb], [K.hc]: [K.lc], [C.doors]: [K.walk], [C.told]: [K.shut, K.out], [C.kari]: [K.try1], [C.iki]: [K.try2], [C.act4]: [K.uro, K.hari, K.shima] }; // 場面の 中で 先に つく 印
+export const INNER = { [C.start]: [K.bowl, K.sew], [K.ha]: [K.la], [K.hb]: [K.lb], [K.hc]: [K.lc], [C.doors]: [K.walk], [C.told]: [K.shut, K.out], [C.kari]: [K.try1, K.won1], [C.iki]: [K.try2, K.won2], [C.act4]: [K.uro, K.hari, K.shima] }; // 場面の 中で 先に つく 印
 export const BEFORE = [...C18A_LINE, ...C18B_LINE, KB.met, KB.shelf, ...C18C_LINE, K3.came, ...NEXTC.map(([k]) => k), K3.foot, K3.hand], UPTO = (f) => [...new Set([...BEFORE, ...(f ? NEXT.slice(0, NEXT.findIndex(([k]) => k === f) + 1).flatMap(([k]) => [...(INNER[k] || []), k]) : [])])];
 
 // 場面が 終わった 画面に、何も のこって いない

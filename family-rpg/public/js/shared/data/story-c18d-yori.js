@@ -91,7 +91,7 @@ export const QUEST18D = {
 const tried = new WeakMap();
 const fightO = () => [call((run) => { const ch = run.init.char; tried.set(ch, (tried.get(ch) || 0) + 1); return fight18b(C18D_BATTLE.ooiki); }), call((run) => { tried.delete(run.init.char); return run.owner.char.flags[K.oo] ? [] : firstWin(); })];
 const erimaki = () => hand18(G.erimaki, I.erimaki, S(TG, '幹に落ちてた羽で、ぬいました。\n……もどる針で、です。'), 'c18d_side');
-const firstWin = () => [sfx('c18a_exhale'), hush(8000), sfx('c18d_fue'), hush(900), ...crew(['no'], [...S(TG, '今、……吐きませんでした？'), ...S(NO, '寝言だろ。')]), ...mark(K.oo), erimaki(), ['call', (run) => run.say(`★ ${run.owner.char.name}は、称号「大息ぬき」を手に入れた！`)]];
+const firstWin = () => [...mark(K.oo), sfx('c18a_exhale'), hush(8000), sfx('c18d_fue'), hush(900), ...crew(['no'], [...S(TG, '今、……吐きませんでした？'), ...S(NO, '寝言だろ。')]), erimaki(), ['call', (run) => run.say(`★ ${run.owner.char.name}は、称号「大息ぬき」を手に入れた！`)]];
 const askO = (x) => ['choice', '', ['行く', '準備をしてから', 'やめておく'], [[fightO()].flat(), [], []]];
 const ooiki = (x) => { // 根の すき間・ツギ（1階）
   if (!x.flag(C.act4)) return N('根が、すき間なく、からんでいる。'); const n = tried.get(x.c) || 0; if (x.flag(K.oo)) return [...N('根の奥で、低い音がする。'), askO(x)];
