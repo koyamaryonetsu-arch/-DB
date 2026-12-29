@@ -111,7 +111,8 @@ test('水の 技: element は water（ほかの 属性で 代わりに して �
   // 水の 絵の ダメージの 技は、水（消毒スプレーは のぞく）
   for (const [id, a] of Object.entries(ABILITIES)) {
     if (!WATER_ANIMS.has(a.anim) || abilityRole(a) !== 'dmg' || WATER_ANIM_NOT_WATER.includes(id)) continue;
-    assert.equal(elemOf(a), 'water', `${id}（${a.name}）`);
+    // 「ダメージ＋下げる」の 技（multi）は、ダメージの 所を 見る
+    for (const p of a.effect.parts ? a.effect.parts.filter((q) => ['magic', 'phys'].includes(q.type)) : [a.effect]) assert.equal(p.element, 'water', `${id}（${a.name}）`);
   }
   // 1つの effect に element が 2つ ない（書きかえの まちがい）
   for (const f of ['abilities-jobs2.js', 'hirameki-r27.js', 'abilities-jobs6.js', 'abilities-temple.js', 'abilities-phantom.js']) {
@@ -216,6 +217,8 @@ const BOSS_CHANGED = {
   // 第4部 第1章 第4幕 B班: 水のみ竜 ガブリュウ（湖の 水を 飲む 竜。水の 技は 効きにくい）
   c12d_gabryu: 0.5,
   c14c_hw: 0.5,
+  // 第6部 第2章 第1幕: ねこそぎ（根の 魔物＝植物。少し 強い）
+  c19a_nekosogi: 0.75,
   // 第68回 C: 闘技場 ランク11（氷の 王者と おとも）
   ar_boreas: 0.75, ar_snowman: 0.75, ar_snow_kid: 0.75,
   // 第74回 C: 闘技場 ランク12（深海の 竜・カニ・クラゲ）

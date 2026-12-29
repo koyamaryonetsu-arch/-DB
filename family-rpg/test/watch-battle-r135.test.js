@@ -209,6 +209,7 @@ test('見て いる 人が リーダーを 長く 待っても、場面は お�
   const mk = () => {
     const field = { lookAt: { x: 3, y: 3 }, nightOverride: true, riding: null, hideMe: false };
     return Object.assign(Object.create(Game.prototype), {
+      sid: 's2', party: { leader: 's1', members: [{ sid: 's1', name: 'ソラ' }, { sid: 's2', name: 'ママ' }] }, // リーダーに ついて 行って いる 人
       waiters: [], state: 'field', busy: true, menuOpen: false, battleClosing: false, field, sky: { scriptEnd() {} }, sent: [], ended: 0, rescued: 0,
       input: { busy: false, dir: { x: 0, y: 0 }, stack: [] }, script: { running: false, rolling: false, enqueue() {} }, net: { send() {} }, showRescue() { this.rescued++; },
       endScript() { this.ended++; Game.prototype.endScript.call(this); },
@@ -227,6 +228,11 @@ test('見て いる 人が リーダーを 長く 待っても、場面は お�
     assert.ok(g.busy && g.field.lookAt && g.field.nightOverride === true, 'カメラと 夜の 色は そのまま');
     assert.equal(g.rescued, 0, 'まだ ボタンは 出さない');
     assert.ok(g.waitEl && /リーダーが読み終わるのを/.test(g.waitEl.textContent), 'なぜ 動けないかの 小さな 知らせ');
+    // 自分が リーダーの 時（家族 みんなで 答える 所で、先に 答えた あと）は、リーダーでは なく「みんなを」
+    const lead = mk(); lead.sid = 's1';
+    await lead.onMessage({ t: 'script', ...msg([['look', 1, 1]]) });
+    run(lead, 4000);
+    assert.ok(lead.waitEl && /みんなを待っています/.test(lead.waitEl.textContent), 'リーダーの 画面の 知らせ'); lead.waitNote(false);
     // 動こうと した 時は 4びょうで 助けの ボタン（今までと 同じ）
     g.input.dir = { x: 1, y: 0 };
     run(g, 5000);

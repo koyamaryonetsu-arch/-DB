@@ -129,7 +129,13 @@ test('しくみ: 3つの 新しい たのまれごと（まだ いらいの な�
   for (const id of WORK9_NPC_IDS) {
     const at = npcAnywhere(id);
     assert.equal(condOk(at.n.show, (f) => BEFORE.includes(f)), false, `${id} は c9_act2 の 前は 出ない`);
-    assert.ok(SCRIPTS[at.n.script] && SCRIPTS[at.n.script] === WORK9_SCRIPTS[at.n.script], `${id} の だいほん`);
+    // あとの 物語（第6部の 頼まれ事）が 上から つつんで いる 人も、そこへ 行くまでは 元の だいほんの まま
+    const now = SCRIPTS[at.n.script], own = WORK9_SCRIPTS[at.n.script];
+    assert.ok(now && own, `${id} の だいほん`);
+    if (now !== own) for (const at9 of [BEFORE, OPEN, [...OPEN, ...Object.values(WQ9)], ...WORK9_QUESTS.map((q) => [...OPEN, q.start])]) {
+      const x = () => ({ flag: (f) => at9.includes(f), has: () => false, count: () => 0, night: false, name: 'ソラ', c: { job: 'warrior', flags: {} } }), text = (f) => JSON.stringify(typeof f === 'function' ? f(x()) : f, (k, v) => (typeof v === 'function' ? String(v) : v));
+      assert.equal(text(now), text(own), `${id} の だいほん（${at9.at(-1)}）`);
+    }
   }
   for (const id of WORK9_NPC_IDS.filter((x) => x !== 'fq_well_flow')) assert.equal(condOk(npcAnywhere(id).n.show, (f) => OPEN.includes(f)), true, `${id} は c9_act2 の あとに 出る`);
   const pre = { flag: (f) => BEFORE.includes(f), has: () => false, count: () => 0, night: false, name: 'ソラ', c: { job: 'bakuryuha' } };

@@ -25,17 +25,17 @@ export const C19A_ABILITIES = {
   m20_tm_burst: own('はじけ種', 'はじけだね', 10, 'enemies', { type: 'phys', mult: 0.98 }, '{a}が、はじけた！種が、四方へ飛んだ！', 'blast2', 'さやがはじけて、種が飛ぶ。敵みんなにダメージ。'),
   m20_tm_hold: own('こらえる', 'こらえる', 4, 'self', two({ type: 'charge', mult: 1.8 }, { type: 'buff', stat: 'def', mult: 1.16, dur: 20 }), '{a}は、はじけるのを、こらえた！', 'charge', 'はじけるのを、こらえる。次の一撃の力が1.8倍になる（何回も当たる技や全体の技は、最初の1回だけ。呪文には効かない）。守りも上がる。'),
   // ── かさ忘れ ──
-  m20_ks_rain: own('さし雨', 'さしあめ', 9, 'enemies', two({ type: 'magic', base: [136, 150], thr: 99, element: 'ice' }, { type: 'debuff', stat: 'atk', mult: 0.87, chance: 0.28 }), '{a}の中の雨が、横から、降って来た！', 'water', 'かさの中の雨が、横に降る。敵みんなに氷のダメージ。力を下げる事がある。'),
+  m20_ks_rain: own('さし雨', 'さしあめ', 9, 'enemies', two({ type: 'magic', base: [136, 150], thr: 99, element: 'water' }, { type: 'debuff', stat: 'atk', mult: 0.87, chance: 0.28 }), '{a}の中の雨が、横から、降って来た！', 'water', 'かさの中の雨が、横に降る。敵みんなに水のダメージ。力を下げる事がある。'),
   m20_ks_shut: own('すぼむ', 'すぼむ', 6, 'enemy', { type: 'phys', mult: 1.62 }, '{a}は、すぼんで、とがった！', 'slash_heavy', 'すぼんで、とがった先で突く。1体に大きなダメージ。'),
   // ── 水長ぐつ ──
   m20_ng_step: own('ふみ水', 'ふみみず', 6, 'enemy', two({ type: 'phys', mult: 0.8, hits: 2 }, { type: 'debuff', stat: 'atk', mult: 0.87, chance: 0.28 }), '{a}が、思い切り、足を踏み鳴らした！', 'smash', '左右の足で、順にふむ。1体を2回攻撃。力を下げる事がある。'),
-  m20_ng_spill: own('あふれ水', 'あふれみず', 9, 'enemies', two({ type: 'magic', base: [134, 148], thr: 99, element: 'ice' }, { type: 'debuff', stat: 'agi', mult: 0.87, chance: 0.28 }), '{a}が、かたむいた！中の水が、あふれ出した！', 'water', '中の水が、あふれ出す。敵みんなに氷のダメージ。素早さを下げる事がある。'),
+  m20_ng_spill: own('あふれ水', 'あふれみず', 9, 'enemies', two({ type: 'magic', base: [134, 148], thr: 99, element: 'water' }, { type: 'debuff', stat: 'agi', mult: 0.87, chance: 0.28 }), '{a}が、かたむいた！中の水が、あふれ出した！', 'water', '中の水が、あふれ出す。敵みんなに水のダメージ。素早さを下げる事がある。'),
   // ── かげ水鳥 ──
   m20_kt_splash: own('水打ち', 'みずうち', 7, 'enemy', two({ type: 'magic', base: [238, 264], thr: 99, element: 'dark' }, { type: 'debuff', stat: 'def', mult: 0.87, chance: 0.28 }), '水の上に、羽の跡が走った！', 'dark_slash', '水面の影が、羽で打つ。1体に闇のダメージ。守りを下げる事がある。'),
   m20_kt_dive: own('もぐる影', 'もぐるかげ', 7, 'self', two({ type: 'buff', stat: 'def', mult: 1.6, dur: 12 }, { type: 'buff', stat: 'mag', mult: 1.2, dur: 24 }), '{a}の影が、水の底へ消えた！', 'dark1', '水の底へ、もぐる。少しの間、攻撃が効きにくくなり、魔力も上がる。'),
   // ── せきとめ ──
   m20_sk_store: own('水をためる', 'みずをためる', 6, 'self', two({ type: 'charge', mult: 1.8 }, { type: 'heal', base: [150, 180], thr: 99 }), '{a}の後ろに、水が、たまって行く！', 'water', '体で、水をせき止める。次の一撃の力が1.8倍になる（何回も当たる技や全体の技は、最初の1回だけ。呪文には効かない）。HPも少し回復する。'),
-  m20_sk_away: own('どく', 'どく', 10, 'enemies', { type: 'phys', mult: 0.96 }, '{a}が、横にどいた！たまった水が、流れて来た！', 'whirlpool', '横にどいて、水を流す。敵みんなにダメージ。'),
+  m20_sk_away: own('どく', 'どく', 10, 'enemies', { type: 'phys', mult: 0.96, element: 'water' }, '{a}が、横にどいた！たまった水が、流れて来た！', 'whirlpool', '横にどいて、水を流す。敵みんなに水のダメージ。'),
 
   // ── ねこそぎ ──
   m20n_swipe: { name: 'ひげ払い', kana: 'ひげばらい', ...M, target: 'enemy', effect: { type: 'phys', mult: 0.52 }, cast: '{a}の太いひげが、{t}を払った！', anim: 'whip', desc: '根のひげで払う。1体にダメージ。' },
@@ -47,8 +47,8 @@ export const C19A_ABILITIES = {
   [PICK[2]]: pick('右', 'みぎ', 2),
 
   // ── ながあめ ──
-  m20a_drop: { name: '重い一つぶ', kana: 'おもいひとつぶ', ...M, target: 'enemy', effect: { type: 'phys', mult: 0.57 }, cast: '重い一つぶが、{t}の上に、落ちた！', anim: 'water', desc: '重い雨粒を、一つ落とす。1体にダメージ。' },
-  m20a_flow: { name: '流しこむ', kana: 'ながしこむ', ...M, target: 'enemies', effect: { type: 'magic', base: [252, 278], thr: 99, element: 'ice' }, cast: '{a}が、段の水を、流しこんだ！', anim: 'whirlpool', desc: '段の水を、まとめて流しこむ。全員に氷のダメージ。' },
+  m20a_drop: { name: '重い一つぶ', kana: 'おもいひとつぶ', ...M, target: 'enemy', effect: { type: 'phys', mult: 0.57, element: 'water' }, cast: '重い一つぶが、{t}の上に、落ちた！', anim: 'water', desc: '重い雨粒を、一つ落とす。1体に水のダメージ。' },
+  m20a_flow: { name: '流しこむ', kana: 'ながしこむ', ...M, target: 'enemies', effect: { type: 'magic', base: [252, 278], thr: 99, element: 'water' }, cast: '{a}が、段の水を、流しこんだ！', anim: 'whirlpool', desc: '段の水を、まとめて流しこむ。全員に水のダメージ。' },
   [SKY.ko]: me('小雨', 'こさめ', 'c19aSky', '空が、小雨に移る。全員に、小さなダメージ。'),
   [SKY.zaa]: me('どしゃ降り', 'どしゃぶり', 'c19aSky', '空が、どしゃ降りに移る。全員に、大きなダメージ。開いたかさの中は、四分の一。'),
   [SKY.kami]: me('雷', 'かみなり', 'c19aSky', '空が、雷に移る。開いたかさに落ちる。だれも開いていなければ、一番高い、ながあめに落ちる。'),
