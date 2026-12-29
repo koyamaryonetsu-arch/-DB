@@ -37,14 +37,14 @@ const SHOP = {
 
 // 見た目だけ（強さは 無し）・売れない（sell 0）。より道の ほうびは 1人 1つ（unique … ゆずる・分解も できない）
 const F = { rank: 5, rarity: 2, src: 'c19af', sell: 0 }, GIFT = { ...F, unique: true, price: 0 };
-const LOOK = '見た目を楽しむ品で、強さは変わらない。';
+const LOOK = '見た目を楽しむ品で、強さは変わらない。', LOOK_ACC = '見た目を楽しむ品で、強さは上がらない。着けると、今のアクセは袋にもどる。'; // アクセには 見た目の わくが ない（items-c18d.js と 同じ）
 const SHOP_FUN = {
   [C19A_ITEM.ooba]: { type: 'head', ...F, price: 18000, def: 0, name: '雨よけの大葉', desc: `雨の島で育った、大きな葉。一まいずつ、選んだ物。${LOOK}` },
   [C19A_ITEM.maekake]: { type: 'armor', armorType: 'cloth', ...F, price: 24000, def: 0, name: '種まきの前かけ', desc: `ポケットが、九つ。一つだけ、底が抜けている。${LOOK}` },
 };
 const FUN = {
   [C19A_ITEM.kanmuri]: { type: 'head', ...GIFT, def: 0, name: '草かんむり', desc: `抜いた草で編んだかんむり。日がたっても、まだ青い。${LOOK}` },
-  [C19A_ITEM.akari]: { type: 'acc', ...GIFT, name: '水明かりのランタン', desc: `丸いびんの水の中で、灯が一つ、ゆれている。${LOOK}` },
+  [C19A_ITEM.akari]: { type: 'acc', ...GIFT, name: '水明かりのランタン', desc: `丸いびんの水の中で、灯が一つ、ゆれている。${LOOK_ACC}` },
   ...SHOP_FUN,
 };
 
