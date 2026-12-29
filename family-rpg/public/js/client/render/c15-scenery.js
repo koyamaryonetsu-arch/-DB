@@ -23,6 +23,7 @@ import { meltSheet } from './c16bc-ground.js';
 import { ringNow, glint, glintLean, goldLeaf, GLINT_VERT, GLINT_FRAG } from './c17a-ring.js'; // 第159回: 鉄の 葉
 import { ground18 } from './c18-ground.js'; // 第173回 第6部
 import { ground19 } from './c19a-ground.js';
+import { ground19b, GROUND19B } from './c19b-ground.js';
 import { groundArt } from './c15b-ground.js'; // 第151回: 岩の 上・うずまきの 草（prints の art）
 
 const TS = 16, t = (k) => T[`C15A_${k}`], c = (k) => T[`C15C_${k}`], d = (k) => T[`C15D_${k}`], e16 = (k) => T[`C16A_${k}`], b16 = (k) => T[`C16B_${k}`], c16 = (k) => T[`C16C_${k}`], g16 = (k) => T[`C16D_${k}`], a17 = (k) => T[`C17A_${k}`], b17 = (k) => T[`C17B_${k}`], a18 = (k) => T[`C18A_${k}`];
@@ -376,6 +377,7 @@ export function printCanvas(p) {
   if (prints.has(key)) return prints.get(key);
   if (/18$/.test(p.art || '')) { const c = ground18(p); prints.set(key, c); return c; } // 第173回 第6部
   if (/19$/.test(p.art || '')) { const c = ground19(p); prints.set(key, c); return c; } // 第6部 第2章
+  if (GROUND19B.includes(p.art)) { const k = `${p.art}|${p.w}|${p.h}|${p.n ?? ''}|${p.after ? 1 : 0}`; if (!prints.has(k)) prints.set(k, ground19b(p)); return prints.get(k); } // 第2幕
   if (p.art) { const c = groundArt(p); prints.set(key, c); return c; }
   const N = Math.ceil(p.s * 1.5) * PR, c = Math.cos(-(p.rot || 0)), n = Math.sin(-(p.rot || 0)), D = new Float32Array(N * N), u = p.s * PR;
   for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) { const X = (x - N / 2 + 0.5) / u, Y = (y - N / 2 + 0.5) / u; D[y * N + x] = printShape(X * c - Y * n, X * n + Y * c + 0.06) * p.s + (fbm(x / 9, y / 9, 12, 2) - 0.5) * 0.3; } // マスで はかった きょり
