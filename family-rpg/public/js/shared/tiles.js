@@ -270,6 +270,8 @@ export const T = {
   C18B_SHIP: 2091, C18B_PLANK: 2092, C18B_VFOG: 2093, C18B_CLIFF: 2094, C18B_LEDGE: 2095, C18B_RAIL: 2096, C18B_LOAD: 2097, C18B_LEVER: 2098, C18B_KFLOOR: 2099, C18B_KWALL: 2100, C18B_KFILL: 2101, C18B_KRUG: 2102, C18B_GSAND: 2103, C18B_GLA: 2104, C18B_GLB: 2105, C18B_GLC: 2106, C18B_CLOTH: 2107, C18B_GWALL: 2108, C18B_GSTEEP: 2109, C18B_GFILL: 2110, C18B_GSKY: 2111, C18B_SFLOOR: 2112, C18B_SWALL: 2113, C18B_SFILL: 2114,
   // 2201〜2270 … 第3幕の 土地（C18C_ 土地の 係）・2271〜2300 … 同じ 幕の 物語の 係（C18CX_）
   C18C_SKYW: 2201, C18C_HEM: 2202, C18C_SHAFT: 2203, C18C_FLOOR: 2204, C18C_MAT: 2205, C18C_RAIL: 2206, C18C_FRONT: 2207, C18C_STEP: 2208, C18C_FILL: 2209, C18C_DOOR: 2210, C18C_NSKY: 2211, C18C_HILL: 2212, C18C_SAIL: 2213, C18C_SEAM: 2214, C18C_TAUT: 2215, C18C_SLACK: 2216, C18C_TEAR: 2217, C18C_PROP: 2218, C18C_HIGH: 2219, C18C_HPROP: 2220, C18C_HATCH: 2221, C18C_IWALL: 2222, C18C_ECLOTH: 2223, C18C_EFOG: 2224, C18C_EPROP: 2225, C18C_LFLOOR: 2226, C18C_LWALL: 2227, C18C_LPROP: 2228, C18C_HOLE: 2229,
+  // 2301〜2370 … 第4幕の 土地（C18D_）・2371〜2400 … 同じ 幕の 物語の 係（C18DX_）。表は docs/part6-c18d-art.md
+  C18D_MOSS: 2301, C18D_FEATH: 2302, C18D_ROAD: 2303, C18D_WOODS: 2304, C18D_DARK: 2305, C18D_BOUGH: 2306, C18D_AIR: 2307, C18D_WHITE: 2308, C18D_BLACK: 2309, C18D_PERCH: 2310, C18D_CREAK: 2311, C18D_POOL: 2312, C18D_CRAG: 2313, C18D_CLEAR: 2314, C18D_NPROP: 2315, C18D_RING: 2321, C18D_HEART: 2322, C18D_SHELF: 2323, C18D_HOLLOW: 2324, C18D_HANDR: 2325, C18D_LADDER: 2326, C18D_LEAF: 2327, C18D_CLAWS: 2328, C18D_WORDS: 2329, C18D_SAP: 2330, C18D_STILL: 2331, C18D_TPROP: 2332, C18D_INSAIL: 2333, C18D_TSAIL: 2341, C18D_TSEAM: 2342, C18D_OLD: 2343, C18D_STONE: 2344, C18D_BARK: 2345, C18D_OUT: 2346, C18D_DENT: 2347, C18D_UPROP: 2348,
   // 謎解きの扉 1981〜2010（render/tiles-mystery.js。E … 脱出の 場所、C … 名探偵の 事件）
   MY_E1_FLOOR: 1981, MY_E1_RUG: 1982, MY_E1_WALL: 1983, MY_E2_FLOOR: 1984, MY_E2_RUG: 1985, MY_E2_WALL: 1986, MY_E3_FLOOR: 1987, MY_E3_RUG: 1988, MY_E3_WALL: 1989, MY_E4_FLOOR: 1990, MY_E4_RUG: 1991, MY_E4_WALL: 1992, MY_E5_FLOOR: 1993, MY_E5_RUG: 1994, MY_E5_WALL: 1995, MY_C1_FLOOR: 1996, MY_C1_RUG: 1997, MY_C1_WALL: 1998, MY_C2_FLOOR: 1999, MY_C2_RUG: 2000, MY_C2_WALL: 2001, MY_C3_FLOOR: 2002, MY_C3_RUG: 2003, MY_C3_WALL: 2004, MY_C4_FLOOR: 2005, MY_C4_RUG: 2006, MY_C4_WALL: 2007, MY_C5_FLOOR: 2008, MY_C5_RUG: 2009, MY_C5_WALL: 2010,
   // 第4部 第3章 第3幕の A役の 物（第147回 A役。1201〜1240。render/tiles-c14cx.js）
@@ -1722,6 +1724,42 @@ def(T.C18C_LFLOOR, 'c18c_lfloor', { mapColor: '#8a6440' }); // 綱倉の 床
 def(T.C18C_LWALL, 'c18c_lwall', { solid: true, mapColor: '#4a3020' }); // 綱倉の かべ
 def(T.C18C_LPROP, 'c18c_lprop', { solid: true, talkThrough: true, mapColor: '#c8a468' }); // 綱倉の 物
 def(T.C18C_HOLE, 'c18c_hole', { solid: true, mapColor: '#ff9a4c' }); // 一番 高い 所の 裂け目
+def(T.C18D_MOSS, 'c18d_moss', { mapColor: '#5f7a5c' }); // 森の 地面（こけ）
+def(T.C18D_FEATH, 'c18d_feath', { mapColor: '#c9d2c4' }); // 羽の つもった 地面
+def(T.C18D_ROAD, 'c18d_road', { mapColor: '#93a183' }); // こけの 間の 道
+def(T.C18D_WOODS, 'c18d_woods', { solid: true, mapColor: '#8b9a94' }); // 森の かべ（銀の 木）
+def(T.C18D_DARK, 'c18d_dark', { solid: true, mapColor: '#22352f' }); // 木の 間の おく
+def(T.C18D_BOUGH, 'c18d_bough', { mapColor: '#b9c2b6' }); // 上の 道（太い 枝）
+def(T.C18D_AIR, 'c18d_air', { solid: true, mapColor: '#3d5a4e' }); // 枝の 外
+def(T.C18D_WHITE, 'c18d_white', { mapColor: '#eef0e4' }); // 白い 皮の 枝（もどる）
+def(T.C18D_BLACK, 'c18d_black', { mapColor: '#3a3634' }); // 黒い 皮の 枝（もどらない）
+def(T.C18D_PERCH, 'c18d_perch', { mapColor: '#a08a6c' }); // 止まり木
+def(T.C18D_CREAK, 'c18d_creak', { mapColor: '#6c7f62' }); // きしむ 枝の 下
+def(T.C18D_POOL, 'c18d_pool', { solid: true, mapColor: '#7fa39a' }); // 水たまり
+def(T.C18D_CRAG, 'c18d_crag', { solid: true, mapColor: '#7c827c' }); // 岩だな
+def(T.C18D_CLEAR, 'c18d_clear', { mapColor: '#aebf9e' }); // 丸い 空き地
+def(T.C18D_NPROP, 'c18d_nprop', { solid: true, talkThrough: true, mapColor: '#8c7a5c' }); // 森の 物
+def(T.C18D_RING, 'c18d_ring', { solid: true, mapColor: '#5c4030' }); // 幹の かべ（年輪）
+def(T.C18D_HEART, 'c18d_heart', { mapColor: '#a47c56' }); // 幹の 床
+def(T.C18D_SHELF, 'c18d_shelf', { mapColor: '#8c6444' }); // 足場
+def(T.C18D_HOLLOW, 'c18d_hollow', { solid: true, mapColor: '#1e1614' }); // 幹の ふきぬけ
+def(T.C18D_HANDR, 'c18d_handr', { solid: true, mapColor: '#c9a06c' }); // 手すり
+def(T.C18D_LADDER, 'c18d_ladder', { mapColor: '#b08a58' }); // はしご
+def(T.C18D_LEAF, 'c18d_leaf', { mapColor: '#7f9c5c' }); // 葉の 船の 乗り場
+def(T.C18D_CLAWS, 'c18d_claws', { solid: true, mapColor: '#d8c8a8' }); // つめの 跡の かべ
+def(T.C18D_WORDS, 'c18d_words', { solid: true, mapColor: '#7a5a42' }); // 字の かべ
+def(T.C18D_SAP, 'c18d_sap', { mapColor: '#d8a24c' }); // 木の しずく
+def(T.C18D_STILL, 'c18d_still', { mapColor: '#a89c8c' }); // 止まった 風の 所
+def(T.C18D_TPROP, 'c18d_tprop', { solid: true, talkThrough: true, mapColor: '#9c7a50' }); // 幹の 物
+def(T.C18D_INSAIL, 'c18d_insail', { solid: true, mapColor: '#d8ccb0' }); // 内側から 見た 帆
+def(T.C18D_TSAIL, 'c18d_tsail', { mapColor: '#dcdcd4' }); // うろの 帆
+def(T.C18D_TSEAM, 'c18d_tseam', { mapColor: '#f4f0e0' }); // ぬい目
+def(T.C18D_OLD, 'c18d_old', { mapColor: '#a8a498' }); // 一番 古い ぬい目
+def(T.C18D_STONE, 'c18d_stone', { solid: true, mapColor: '#8c8e90' }); // ふちの 石
+def(T.C18D_BARK, 'c18d_bark', { solid: true, mapColor: '#6c5e52' }); // うろの ふちの 木
+def(T.C18D_OUT, 'c18d_out', { solid: true, mapColor: '#a9b2b6' }); // 外
+def(T.C18D_DENT, 'c18d_dent', { solid: true, mapColor: '#c4c6c0' }); // へこんだ 帆
+def(T.C18D_UPROP, 'c18d_uprop', { solid: true, talkThrough: true, mapColor: '#8a8074' }); // うろの 物
 // 謎解きの扉
 def(T.MY_E1_FLOOR, 'my_e1_floor', { mapColor: '#74492f' }); def(T.MY_E1_RUG, 'my_e1_rug', { mapColor: '#a03040' }); def(T.MY_E1_WALL, 'my_e1_wall', { solid: true, mapColor: '#3c2a20' }); // 古い洋館
 def(T.MY_E2_FLOOR, 'my_e2_floor', { mapColor: '#42606a' }); def(T.MY_E2_RUG, 'my_e2_rug', { mapColor: '#1a4450' }); def(T.MY_E2_WALL, 'my_e2_wall', { solid: true, mapColor: '#22363e' }); // 海の底の研究所

@@ -4,6 +4,7 @@
 //   うしろに 足せる もの: _nuno 足に 帆布の 切れはし・_ara 羽の 乱れ（例 c18a_fuura_rest_nuno_ara）
 import { renderNpc } from './c15-buddy-art.js';
 import { M6 } from './mon-fine-kit.js';
+import { FUURA18D } from './c18d-fuura-art.js';
 import { backStitch, SAILC } from './c18a-stitch.js';
 import { kit, FM, PLUMES, plume, tails, headSide, neck, pendant, leg, bodySide, folded, spread, standSide, standFront, standBack } from './fuura-art.js';
 
@@ -57,12 +58,12 @@ const ACT = {
   east: [[92, 57], (K, v, S) => { const h = S.w * 1.1; pick(K, v, S, { flip: 1, neck: [[-17, -50], [-29, -59], [-32, -72], [-24, -83], [-14 + h, -88]], head: [-11 + h, -90, 0.06] }, { hx: h }); }],
   neck: [[92, 66], (K, v, S) => { const h = S.w * 0.5; pick(K, v, { ...S, lid: 0.16 }, { neck: [[-17, -50], [-28, -63], [-32, -80], [-35, -101 + h]], head: [-38, -104 + h, 0.12], pend: [[-30, -60], [-27, -50], [-13, -56]] }, { hy: -102 + h }); }],
   mast: [[92, 78], (K, v, S) => mast(K, v, S, 1)], perch: [[92, 78], (K, v, S) => mast(K, v, S, 0)],
-  out: [[62, 57], (K, v, S) => pick(K, 'b', S, {}, { out: 1, hy: -85 + S.w * 0.3 })], mastout: [[76, 78], (K, v, S) => mast(K, 'b', S, 1, 1)],
+  out: [[62, 57], (K, v, S) => pick(K, 'b', S, {}, { out: 1, hy: -85 + S.w * 0.3 })], mastout: [[76, 78], (K, v, S) => mast(K, 'b', S, 1, 1)], ...FUURA18D(mast),
 };
 const memo = new Map();
 export function paintC18aFuura(kind, dir, f) {
   if (!kind.startsWith('c18a_fuura')) return null; const l = kind.slice(11).split('_').filter(Boolean), act = l.find((x) => ACT[x]) || '', S = { w: f % 2 ? 1 : -1, nuno: l.includes('nuno'), mess: l.includes('ara') };
   if (l.some((x) => x !== act && x !== 'nuno' && x !== 'ara')) return null; const key = `${kind}|${dir}|${f % 2}`; if (memo.has(key)) return { done: memo.get(key) };
-  const [size, fn] = ACT[act], d = dir === 'right' ? 'left' : dir, p = renderNpc(size, 2, (cv, F) => fn(kit(cv, F), V(d), S)), q = dir === 'right' && !/out/.test(act) ? p.flipX() : p; if (memo.size > 24) memo.clear(); memo.set(key, q); return { done: q };
+  const [size, fn] = ACT[act], d = dir === 'right' ? 'left' : dir, p = renderNpc(size, 2, (cv, F) => fn(kit(cv, F), V(d), S)), q = dir === 'right' && !/out|sotosu/.test(act) ? p.flipX() : p; if (memo.size > 24) memo.clear(); memo.set(key, q); return { done: q };
 }
 export const C18A_FUURA = Object.keys(ACT).flatMap((a) => ['', 'nuno', 'nuno_ara'].map((m) => ['c18a_fuura', a, m].filter(Boolean).join('_')));

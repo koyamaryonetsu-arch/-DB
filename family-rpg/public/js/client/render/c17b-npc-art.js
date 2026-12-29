@@ -19,6 +19,7 @@ const { VL, VB, BARK } = GARDEN_INK, TAU = Math.PI * 2;
 const STRAW = so(['#b08848', '#c8a05c', '#e0bc78', '#f4d898', '#fff0c4', '#ffffff'], '#5c4430'), PINK = so(['#c0709c', '#d88cb4', '#f0a8cc', '#ffc8e0', '#ffe4f0', '#ffffff'], '#5c3458'), WING = so(['#a8b8e0', '#c0d0f0', '#d8e4fc', '#ecf4ff', '#ffffff', '#ffffff'], '#6c7cac'), WATER = so(['#5c9cd0', '#78b8e8', '#a0d8f8', '#ccf0ff', '#f0fcff', '#ffffff'], '#345c88');
 const LEAFD = so(['#3c6c54', '#548868', '#74a880', '#9cc89c', '#c8e8bc', '#f4ffe0'], '#24443c'), RK = so(['#4c5468', '#667088', '#848ea6', '#a8b0c4', '#d0d6e2', '#ffffff'], '#2c3246'), STARY = so(['#e0a040', '#f4c050', '#ffdc70', '#fff0a4', '#fffce0', '#ffffff'], '#6c4c30'), SOIL = so(['#6c5444', '#846852', '#a08264', '#bc9e7c', '#d8bc98', '#f4e4c8'], '#40302c');
 const eye = (K, x, y, r = 1.2, up = 0) => { K.glow(x, y, r * 2.4, r * 2.4, '#ffb040', 0.4); K.dot(x, y, r, r * 1.2, '#ffb84c'); K.dot(x - r * 0.24, y - r * 0.4 - up, r * 0.42, r * 0.42, '#fffbe0'); };
+export const gardenBig = (K, f) => PIC.garden[2](K, f);
 const PIC = {
   // 庭師の ロボ: 麦わらの ぼうし・じょうろ。水を やりながら、花と いっしょに おじぎを する
   garden: [50, 32, (K0, f) => {
