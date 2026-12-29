@@ -100,6 +100,7 @@ import { play18Flag, play18Snap, sleepTick18, PLAY18 } from './c18b-play.js'; //
 import { tickYama18, yamaSyms, yamaTouch } from './c18b-watch.js';
 import { play18cFlag, play18cSnap, tick18c, mapTick18c, syms18c, touch18c, PLAY18C } from './c18c-play.js'; // 第3幕の しかけ
 import { play18dFlag, play18dSnap, tick18d, mapTick18d, fuuraAt18, PLAY18D } from './c18d-play.js'; // 第4幕の しかけ
+import { teMsg19 } from './hand19.js';
 import { play19bFlag, play19bSnap, play19bTick, play19bInteract, PLAY19B_API } from './c19b-play.js'; // 第2幕の しかけ
 import { play19Flag, play19Snap, play19Tick, play19Msg, play19Move, play19Interact, PLAY19_API } from './c19a-play.js'; // 第2章 第1幕の しかけ
 import { warpLanding, guardStair, stairGuarded } from './stairs.js';
@@ -481,7 +482,8 @@ export class GameWorld {
     if (!s.inWorld) return;
     switch (msg.t) {
       case 'move': return this.onMove(s, msg);
-      case 'c19': return play19Msg(this, s, msg); // 第6部 第2章: 葉の 舟の 左右
+      case 'c19': if (msg.k === 'te') return teMsg19(this, s, msg); // 手の 覚え書き
+        return play19Msg(this, s, msg); // 第6部 第2章: 葉の 舟の 左右
       case 'race16': return raceMsg16(this, s, msg);
       case 'fa': return onFa(this, s, msg);
       case 'rc': return onRace(this, s, msg);

@@ -16,7 +16,13 @@ import { C19B_NAME } from '../public/js/shared/maps/c19b-names.js';
 import { ruraPlaceTable } from '../public/js/shared/data/rura-places.js';
 import { learnedAbilities } from '../public/js/shared/stats.js';
 
-const outs = new Set();
+import { NIOI19, nioiKind, repairTe19 } from '../public/js/shared/world/hand19.js';
+import { SCRIPTS, STORY_SCRIPTS } from '../public/js/shared/data/story.js';
+import { runScript } from '../public/js/shared/world/scripts.js';
+import { WQ14 } from '../public/js/shared/maps/work-quests14.js';
+import { WQ15 } from '../public/js/shared/maps/work-quests15.js';
+
+const outs = new Set(), tick = async (w) => { w.tick(50); await new Promise((r) => setImmediate(r)); };
 const F = [C19A.start, C.start, ...Object.values(C19A_MARK).filter((k) => /_m_|^c19a_mark/.test(k))], at = (b) => [Math.floor(b.s.x), Math.floor(b.s.y)], xy = (p) => (Array.isArray(p) ? p : [p.x, p.y]);
 const crowd = async (n, seed = 7, F2 = F) => { const w = fixedWorld(seed), l = []; for (let i = 0; i < n; i++) { const b = await person(w, `家族${i}`, F2); l.push(b); if (i) joinParty(w, l[0], b); } for (const b of l) b.s.repelUntil = 1e15; w.offline = false; w.awayMs = 1e7; return [w, l]; };
 const put = async (w, l, map, p) => { const [x, y] = xy(p); for (const b of l) { w.placeSession(b.s, map, x + 0.5, y + 0.5, 'up', true); b.s.trapMap = map; b.s.trapSafe = 0; b.s.busy = null; } await step(w, l, 2); };
@@ -135,6 +141,21 @@ await part('戻る道具', async () => { // ルーラ・帰り道の羽・リレ
     }
   }
   out.戻る = n; out.出る先 = [...outs];
+});
+await part('手と匂い', async () => { // 同じ 場面でも、人ごとに 字が ちがう。後から 来た 人・つなぎ直した 人・セーブの 形
+  const [w, l] = await crowd(4), [a, b, c, d] = l; await put(w, l, M.o1, P[M.o1].arrive); await put(w, [d], C19A_MAP.dock, [12, 10]); for (const q of l) { q.s.char.job = 'warrior'; delete q.s.char.dish; delete q.s.char.te19; delete q.s.char.flags[WQ14.kfieldDone]; delete q.s.char.flags[WQ15.wfieldDone]; }
+  const te = (q, v) => q.send({ t: 'c19', k: 'te', v }), last = (q) => q.msgs.filter((m) => m.t === 'script').at(-1), txt = (q) => last(q).steps.filter((s) => s[0] === 'say').map((s) => s[2]);
+  te(a, '10000000'); assert.equal(a.s.char.te19, undefined, '手を 見せて もらう 前は 持たない'); let zz = [['te19'], ['say', '手', '今日は、{t1}が、ぬるいね。'], ['say', '手', '{t4}は、{t8}の 方が、\n白かった。'], ['say', null, '{nioi}'], ['choice', '返す形は？', ['{t1}', '{t3}'], [[], []]], ['say', '手', 'あの{t3}は、めくらない事。']]; SCRIPTS.c19b_zz = () => zz; STORY_SCRIPTS.add('c19b_zz');
+  a.choice = 1; const hold = (q) => { q.queue = []; }; runScript(w, a.s, 'c19b_zz'); await tick(w); assert.equal(a.s.char.te19, '00000000'); assert.equal(b.s.char.te19, '00000000', '一人ずつ 持つ'); te(a, '14000006'); te(b, '20000000'); te(b, '９'); te(b, '99999999'); te(b, null); assert.equal(b.s.char.te19, '20000000', '形の くずれた 物は 聞かない'); assert.equal(a.char.te19, '14000006', '画面へ');
+  for (const q of l) hold(q); a.s.busy = null; w.runs.clear(); for (const q of [a, b, c]) { q.s.busy = null; q.s.runId = null; } zz = zz.slice(1); runScript(w, a.s, 'c19b_zz'); await tick(w);
+  assert.equal(txt(a)[0], '今日は、《水》が、ぬるいね。'); assert.equal(txt(b)[0], '今日は、《石》が、ぬるいね。'); assert.equal(txt(c)[0], '今日は、〔一〕が、ぬるいね。'); assert.equal(txt(a)[1], '〔四〕は、《歌》の 方が、\n白かった。'); assert.deepEqual(last(c).steps[1][3], { te: [4, 8] });
+  assert.equal(txt(a)[2], NIOI19[0]); assert.equal(txt(b)[2], NIOI19[8], '同じ 文の 2人目'); assert.equal(txt(c)[2], NIOI19[10], '3人目'); assert.deepEqual(last(b).steps.at(-1)[2], ['《石》', '〔三〕']);
+  // 後から 来た 人・つなぎ直した 人にも、その 人の 字で。みんなの 分は 変わらない
+  await put(w, [d], M.o1, P[M.o1].arrive); d.s.char.dish = { k: 'x' }; const run = [...w.runs.values()][0]; assert.ok(run.join(d.s)); assert.equal(txt(d)[2], NIOI19[7]); assert.equal(txt(d)[0], '今日は、〔一〕が、ぬるいね。'); run.sendLast(b.s); assert.equal(txt(b)[0], '今日は、《石》が、ぬるいね。'); assert.equal(txt(b)[2], NIOI19[8]);
+  assert.ok(await quiet(w, l)); assert.equal(txt(c)[0], 'あの〔三〕は、めくらない事。'); assert.equal(a.msgs.some((m) => JSON.stringify(m).includes('{t')), false, '印の ままの 字は 送らない');
+  // 仕事ごと・セーブ
+  for (const [j, k] of [['monk', 2], ['mage', 3], ['priest', 4], ['tamer', 5], ['performer', 6], ['cook', 7], ['hero', 1], ['salaryman', 12], ['constant', 12]]) assert.equal(nioiKind({ job: j, flags: {} }), k, j); assert.equal(nioiKind({ job: 'mage', flags: { [WQ15.wfieldDone]: true } }), 10); assert.equal(NIOI19.length, 12);
+  for (const [v, k] of [['12345678', true], ['123', false], [12345678, false], ['1234567９', false], ['00000009', false]]) { const o = { te19: v }; repairTe19(o); assert.equal('te19' in o, k, String(v)); } const no = {}; repairTe19(no); assert.deepEqual(no, {}); delete SCRIPTS.c19b_zz; STORY_SCRIPTS.delete('c19b_zz');
 });
 console.log(JSON.stringify({ ok: !process.exitCode, ...out })); process.exit();
 void quiet;
