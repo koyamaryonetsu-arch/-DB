@@ -6,6 +6,7 @@ import { T } from '../shared/tiles.js';
 import { ASHI19, flag19b } from '../shared/c19b-rules.js';
 import { playerSprite } from './field.js';
 import { shownEquip } from '../shared/look-equip.js';
+import { ground19b } from './render/c19b-ground.js';
 import { TS, frameOf, tileCanvas } from './render/tiles.js';
 
 const near = (f, [x, y], r = 9) => Math.hypot(x - f.me.x, y - f.me.y) < r, sfx = (f, id) => f.game.audio?.sfx(id), viewOf = (f) => (f.sc19b?.map === f.mapId ? f.sc19b.v : null);
@@ -45,14 +46,16 @@ function golden(c) { // 人の 絵を 金色に。塩の 床の 上でも 見え
   g = cv((x) => { for (let k = 0; k < 8; k++) x.drawImage(rim, Math.round(Math.cos(k * Math.PI / 4) * r), Math.round(Math.sin(k * Math.PI / 4) * r)); x.drawImage(body, 0, 0); });
   for (const k of ['res', 'sw']) if (c[k] !== undefined) g[k] = c[k]; gold.set(c, g); return g;
 }
-function things(f, art) {
+const rings = new Map(), ringArt = (n) => { let c = rings.get(n); if (!c) { c = ground19b({ art: 'rin19b', w: 3, h: 2.4, n })[0]; c.res = c.pr / 16; rings.set(n, c); } return c; }; // 金色の 輪（絵の 係）。1つの 弧が 1びょう
+function things(f) {
   const v = viewOf(f), l = [], A = f.map?.play19b?.ashi; if (!v || !A) return l;
   for (const [sid, o] of f.foot19 || []) { const p = sid === f.game.sid ? f.game.me : f.others.get(sid); if (!p?.look) continue; const c = playerSprite(p.look, p.job, o.d || 'down', f.walkFrame(o.mv), sid === f.game.sid ? shownEquip(p) : p.eq); if (c) l.push({ id: `foot${sid}`, c: golden(c), x: o.x, y: o.y, a: Math.min(0.86, (f.time - o.born) / 400) }); }
-  for (const [sid, q] of Object.entries(v.f)) if (q.on && (sid === f.game.sid || f.others.has(sid))) { const m = A.marks.find((z) => v.m.includes(z.id)); if (m) { l.push({ id: `ring${sid}`, c: art(`c18x_b19_ring${Math.max(0, Math.min(8, Math.ceil((q.on / ASHI19.rec) * 8)))}`), x: m.at[0] + 0.5, y: m.at[1] + 0.9, a: 1, flat: true }); break; } }
+  const left = v.f[f.game.sid]?.on ?? Math.max(0, ...Object.values(v.f).map((q) => q.on || 0)); // 自分の 残り。自分が 覚えて いない 時は、いちばん 後から ふんだ 人の
+  for (const m of A.marks) l.push({ id: `ring${m.id}`, c: ringArt(v.m.includes(m.id) ? Math.max(0, Math.min(8, Math.ceil((left / ASHI19.rec) * 8))) : 8), x: m.at[0] + 0.5, y: m.at[1] + 0.5, a: 1, flat: true });
   return l;
 }
-export function objs19b2D(f, objs, camX, camY, art) { for (const o of things(f, art)) if (o.c && f.inSight(o.x, o.y, 4)) objs.push({ y: o.flat ? -1 : o.y - 0.01, draw: () => { f.ctx.save(); f.ctx.globalAlpha = o.a; f.drawAt(o.c, o.x, o.y, camX, camY, false); f.ctx.restore(); } }); }
-export function objs19b3D(f, out, art) {
+export function objs19b2D(f, objs, camX, camY) { for (const o of things(f)) if (o.c && f.inSight(o.x, o.y, 4)) objs.push(o.flat ? { y: -1, draw: () => f.ctx.drawImage(o.c, (o.x - 1.5) * TS - camX, (o.y - 1.2) * TS - camY, 3 * TS, 2.4 * TS) } : { y: o.y - 0.01, draw: () => { f.ctx.save(); f.ctx.globalAlpha = o.a; f.drawAt(o.c, o.x, o.y, camX, camY, false); f.ctx.restore(); } }); }
+export function objs19b3D(f, out) {
   for (const [x, y, t] of overs(f)) if (f.inSight(x, y, 3)) out.push({ key: `c19bt:${x},${y}`, lay: 1, canvas: tile(f, t), x: x + 0.5, y: y + 0.5 });
-  for (const o of things(f, art)) if (o.c && f.inSight(o.x, o.y, 4)) out.push({ key: `c19b:${o.id}`, canvas: o.c, x: o.x, y: o.y, shadow: false, ...(o.flat ? { lay: 1, y: o.y - 0.4, lift: 0.02 } : { alpha: Math.max(0.05, o.a), faint: true }) });
+  for (const o of things(f)) if (o.c && f.inSight(o.x, o.y, 4)) out.push({ key: `c19b:${o.id}`, canvas: o.c, x: o.x, y: o.y, shadow: false, ...(o.flat ? { lay: 1, lift: 0.02 } : { alpha: Math.max(0.05, o.a), faint: true }) });
 }

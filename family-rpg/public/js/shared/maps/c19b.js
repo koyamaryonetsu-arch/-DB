@@ -8,6 +8,7 @@ import { C19B, C19B_MAP as M, C19B_TABLE, C19B_TRACKS, PART6_C19B_OPEN } from '.
 import { C19B_NAME, C19B_MARK as K } from './c19b-names.js';
 import { C19B_ROWS, C19B_POS as P, PLAY19B, SEA_POS19B } from './c19b-rows.js';
 import { cellsOf19 } from '../c19b-rules.js';
+import { decor19b } from './c19b-decor.js';
 import { attachPeople19b } from './c19b-people.js';
 
 const t = (k) => T[`C19B_${k}`], SAFE = 'safe:c19b', q = (x, y) => ({ x, y }), leg = (s) => Object.fromEntries(s.split(' ').map((e) => [e[0], t(e.slice(1))]));
@@ -17,8 +18,8 @@ const LEG_K = leg('WKWALL .KSOIL pKPATH ~KSEA HKSTAIR uKUP kKDOCK CKASH oKPROP r
 const SWAP = (l) => new Map(l.map((k) => [t(k), t(`${k}2`)])), SWAP_O = SWAP(['OSALT', 'OPATH', 'OCRYS', 'OCLIFF', 'OBOWL']), SWAP_K = SWAP(['KSOIL', 'KPATH', 'KWALL', 'KSEA']);
 
 const look = { c15: false, c18: true, ruraHere: true, kind: 'dungeon', flip18: true, soft18: true, noFlyText: '笛の音は、水の上を、遠くへ行った。' };
-const OTO = { leg: LEG_O, table: C19B_TABLE.oto, bgm: C19B_TRACKS.oto, ground: t('OSALT'), outside: 'c18dout', bg2d: '#d8c48c', sky3d: { bg: '#f2ead2', fog: 0xf2ead2 }, air18: { c19boto: 1 }, skin19: { flag: K.shizuka, swap: SWAP_O } };
-const KEMURI = { leg: LEG_K, table: C19B_TABLE.kemuri, bgm: C19B_TRACKS.kemuri, ground: t('KSOIL'), outside: 'c18dout', bg2d: '#c07840', sky3d: { bg: '#e8a45c', fog: 0xe8a45c }, air18: { c19bkemuri: 1 }, skin19: { flag: K.hare, swap: SWAP_K, day: true } };
+const OTO = { leg: LEG_O, table: C19B_TABLE.oto, bgm: C19B_TRACKS.oto, ground: t('OSALT'), outside: 'c19boto', bg2d: '#d8c48c', sky3d: { bg: '#f2ead2', fog: 0xf2ead2 }, air18: { c19boto: 1 }, skin19: { flag: K.shizuka, swap: SWAP_O, outside: 'c19botob' } };
+const KEMURI = { leg: LEG_K, table: C19B_TABLE.kemuri, bgm: C19B_TRACKS.kemuri, ground: t('KSOIL'), outside: 'c19bkem', bg2d: '#c07840', sky3d: { bg: '#e8a45c', fog: 0xe8a45c }, air18: { c19bkemuri: 1 }, skin19: { flag: K.hare, swap: SWAP_K, outside: 'c19bkemb', day: true } };
 const build = (id, name, extra) => { const m = base(id, name, C19B_ROWS[id], extra.leg, SAFE, { ...look, ...extra }); delete m.leg; m.zoneAt = () => tableOr(extra.table, SAFE); delete m.table; return m; };
 
 export function buildC19b() {
@@ -44,7 +45,9 @@ export function buildC19b() {
 }
 export function attachC19b(maps, open = PART6_C19B_OPEN) {
   const sea = maps[C19A_MAP.sea]; if (!open || !sea) return; // 第1幕が 無ければ 足さない
-  add(maps, buildC19b());
+  add(maps, buildC19b()); decor19b(maps); // 置き物と 地面の 絵（絵の 係）
+  for (const id of [M.o1, M.o2, M.o3]) maps[id].prints = maps[id].prints.filter((p) => p.art !== 'rin19b'); // 印の 石の 輪は、残りの 数で 変わるので 画面が 毎回 描く（client/c19b-play.js の RIN）
+  maps[M.k2].air18 = { ...maps[M.k2].air18, c19byado: [[41, 41.4]] }; // 宿の 中の なべの 湯気
   // 根の 海: 北の 二つの 島の 舟着きと、もやを 抜けられる 筋（1 の 場面の 後）
   for (const [l, id] of [[SEA_POS19B.oto, M.o1], [SEA_POS19B.kemuri, M.k1]]) for (const p of l) { for (const y of [p.y - 1, p.y]) sea.tiles[y * sea.w + p.x] = T.C19A_TDOCK; warp(sea, p, id, P[id].arrive, 'up', after(C19B.start)); }
   sea.lane19 = { flag: C19B.start, at: new Set(SEA_POS19B.lanes.flatMap((r) => cellsOf19(r).map(([x, y]) => y * sea.w + x))) };
