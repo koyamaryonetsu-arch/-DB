@@ -19,7 +19,7 @@ import { itemCount } from '../public/js/shared/stats.js';
 import { MONSTER_ART } from '../public/js/client/render/monsters.js';
 import { npcOpts } from '../public/js/client/render/chars.js';
 import { checkFile, gameFiles, checkText } from '../tools/kanji-check.mjs';
-import { setup, npcAnywhere, talkTo, said, battled, CLEAR, jqOpenCount } from './fq-helpers.js';
+import { setup, npcAnywhere, talkTo, said, battled, CLEAR, jqOpenCount, sameScript } from './fq-helpers.js';
 
 // 第6章クリア・第7章・第8章 第3幕の さいごまで・第4幕の はじめ（c8_rift）
 const BEFORE = [...CLEAR, 'c6_past', 'c6_rion', 'c6_flow', 'c6_kanata', 'c6_clear', 'c7_start', 'c7_kingdom', 'c7_karim', 'c7_clear',
@@ -57,7 +57,7 @@ test('しくみ: 今の ホシフル村に 人を 足すだけ・c8_hall の あ
     assert.ok(at && at.map === 'overworld', `${id} は 今の ミドリナ地方`);
     assert.equal(m.areaName(Math.floor(at.n.x), Math.floor(at.n.y)), 'ホシフル村', `${id} は ホシフル村`);
     assert.equal(condOk(at.n.show, (f) => BEFORE.includes(f)), false, `${id} は c8_hall の 前は 出ない`);
-    assert.ok(SCRIPTS[at.n.script] && SCRIPTS[at.n.script] === C8RD_SCRIPTS[at.n.script], `${id} の だいほん`);
+    sameScript(at.n.script, C8RD_SCRIPTS[at.n.script]);
     const n = at.n;
     assert.ok(!isBlocked(m, Math.floor(n.x), Math.floor(n.y), () => true) || n.solid, `${id} の 場所`);
     if (n.sprite.startsWith('mon:')) assert.ok(MONSTER_ART[n.sprite.slice(4)], `${id} の 絵`);
