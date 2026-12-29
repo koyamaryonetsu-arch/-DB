@@ -14,7 +14,7 @@ import { C18C_MAP as W3 } from '../public/js/shared/maps/c18c-flags.js';
 import { C18D_MAP as W4 } from '../public/js/shared/maps/c18d-flags.js';
 import { C18D_MARK as K4 } from '../public/js/shared/maps/c18d-names.js';
 import { C19A as C, C19A_MAP as W, C19A_BATTLE } from '../public/js/shared/maps/c19a-flags.js';
-import { C19A_MARK as K, C19A_CHESTS } from '../public/js/shared/maps/c19a-names.js';
+import { C19A_MARK as K, C19A_ITEM, C19A_CHESTS } from '../public/js/shared/maps/c19a-names.js';
 import { C19A_POS as P } from '../public/js/shared/maps/c19a-rows.js';
 import { FIXED_ENCOUNTERS } from '../public/js/shared/data/encounters.js';
 import { SCRIPTS } from '../public/js/shared/data/story.js';
@@ -80,7 +80,17 @@ if (mode === 'fuda') {
   for (const q of l) answers(q, YES()); a.s.map = b.s.map = W.t2; await go(w, a, 'c19a_t_hakobe', l); assert.ok(c.flags[K.f0]); let n = await go(w, a, 'c19a_x_yosefuda', l); assert.ok(saw(a, '夜だけ、咲く。', n) && saw(a, '鉄の上の、こけに', n));
   const pick = (q, lab) => { answers(q, []); q.choice = undefined; const om = q.onMsg0 ||= q.onMsg; q.onMsg = (m) => { if (m.t === 'script') { const st = m.steps.find((s) => s[0] === 'choice'); if (st) { assert.ok(backIndex(st[2]) >= 0, st[2].join('／')); const i = st[2].indexOf(lab); q.choice = i >= 0 ? i : backIndex(st[2]); } } om(m); }; };
   for (const [i, [id, map]] of ID.entries()) { const q = l[i % 2]; q.s.map = map; pick(q, LB[(i + 1) % 4]); if (i < 3) { await go(w, q, id, l); assert.ok(!c.flags[K[`f${i + 1}`]], `${id} 違う 包み`); } pick(q, 'ない'); n = await go(w, q, id, l); assert.ok(steps(q, n).filter((s) => s[0] === 'say').length, `${id} いつもの 話`); assert.ok(!c.flags[K[`f${i + 1}`]]); pick(q, LB[i]); n = await go(w, q, id, l); assert.ok(c.flags[K[`f${i + 1}`]], id); clean(q, id, n); pick(q, 'ない'); await go(w, q, id, l); }
-  a.s.map = W.t2; n = await go(w, a, 'c19a_t_hakobe', l); assert.ok(c.flags[K.fend] && saw(a, '残りは、三百と、少し。', n)); clean(a, '終わり', n); print({ fuda: 4 });
+  a.s.map = W.t2; n = await go(w, a, 'c19a_t_hakobe', l); assert.ok(c.flags[K.fend] && saw(a, '残りは、三百と、少し。', n)); clean(a, '終わり', n);
+  // 庭師のロボは 2か所（ただいま号の 甲板・船の 庭）: どちらに 渡しても よい。もう 片方は もう 聞かない・印も ごほうびも 1つ
+  const RB = [['c17d_x_robo', 'c17d_ship'], ['c17b_x_robo', 'c17b_garden']]; for (const [id, map] of RB) assert.ok(MAPS[map].npcs.some((x) => x.script === id && x.name === '庭師のロボ'), id);
+  for (const [one, two] of [RB, [...RB].reverse()]) {
+    const w2 = fixedWorld(19766), p = await person(w2, 'ソラ', [...UPTO(C.act1), K.f0, K.f1, K.f2, K.f3]), r = await person(w2, 'ママ'); await joinParty(w2, p, r); const l2 = [p, r], fl = p.s.char.flags, asked = (q, m) => steps(q, m).some((s) => s[0] === 'choice' && s[1] === '種の包みを、出す？'), cap = (q) => q.s.char.items.filter((i) => i.id === C19A_ITEM.kanmuri).reduce((t, i) => t + (i.n || 1), 0);
+    p.s.map = r.s.map = two[1]; pick(r, 'ない'); let m = await go(w2, r, two[0], l2); assert.ok(asked(r, m), `${two[0]} 聞く`); assert.ok(!fl[K.f4], 'やめておく');
+    p.s.map = r.s.map = one[1]; pick(r, LB[3]); m = await go(w2, r, one[0], l2); assert.ok(fl[K.f4] && saw(r, '……自分の頭の、こけに', m), one[0]); clean(r, one[0], m);
+    for (const [id, map] of RB) for (const q of l2) { q.s.map = map; pick(q, LB[3]); m = await go(w2, q, id, l2); assert.ok(!asked(q, m) && saw(q, '水やりは、友達に、', m), `${id} 二度目`); clean(q, `${id} 二度目`, m); }
+    p.s.map = r.s.map = W.t2; for (const q of l2) answers(q, YES()); await go(w2, p, 'c19a_t_hakobe', l2); assert.ok(fl[K.fend]); assert.deepEqual(l2.map(cap), [1, 1]); await go(w2, p, 'c19a_t_hakobe', l2); await go(w2, r, 'c19a_t_hakobe', l2); assert.deepEqual(l2.map(cap), [1, 1], 'ごほうびは 1人 1つ');
+  }
+  print({ fuda: 4, robo: 2 });
 }
 if (mode === 'uta') {
   const w = fixedWorld(19765), a = await person(w, 'ソラ', UPTO(C.act1)), b = await person(w, 'ママ'); await joinParty(w, a, b); const l = [a, b], c = a.s.char; for (const q of l) answers(q, YES()); await place(a, W.a1, 28, 40); await place(b, W.a1, 27, 40, 'up', { bots: [a] }); await go(w, a, 'c19a_t_tsuyu', l); assert.ok(c.flags[K.g0]); assert.ok(condOk(MAPS[W.a1].npcById.c19a_okumi_an.show, w.hasFlagFn(a.s))); assert.ok(!condOk(MAPS[W.t1].npcById.c19a_okumi_n.show, w.hasFlagFn(a.s)));
@@ -92,7 +102,7 @@ if (mode === 'uta') {
 }
 if (mode === 'before') {
   // 前からの 用事が、この 幕の 一言で 消えない（c18d-side.mjs の before と 同じ 見方。より道の 包みを 持って いない 時）
-  const say = new Set(['say', 'sfx', 'wait']), text = (l) => JSON.stringify(l, (k, v) => (typeof v === 'function' ? 'ƒ' : v)), WRAP = ['c18b_x_kuga', 'c18a_orca_h', 'c15a_chizu', 'c16a_doko', 'c17d_keeper', 'c17d_ship', 'harbor_master', 'c18b_x_hata', 'c4_nadim', 'fq_kinoko_host', 'fq_wfield_host', 'fq_kfield_host', 'c17d_x_robo', 'c18a_x_tools', 'c18a_x_chart', 'c18c_x_hata', 'c18d_t_seto', ...['hatome', 'kassha', 'hi', 'arai', 'tokei', 'mohei', 'ko', 'mado', 'homori', 'yonaga_h'].map((k) => `c18c_t_${k}`)].filter((id) => { assert.ok(SCRIPTS[id], id); return true; }); let n = 0; const bad = [];
+  const say = new Set(['say', 'sfx', 'wait']), text = (l) => JSON.stringify(l, (k, v) => (typeof v === 'function' ? 'ƒ' : v)), WRAP = ['c18b_x_kuga', 'c18a_orca_h', 'c15a_chizu', 'c16a_doko', 'c17d_keeper', 'c17d_ship', 'harbor_master', 'c18b_x_hata', 'c4_nadim', 'fq_kinoko_host', 'fq_wfield_host', 'fq_kfield_host', 'c17d_x_robo', 'c17b_x_robo', 'c18a_x_tools', 'c18a_x_chart', 'c18c_x_hata', 'c18d_t_seto', ...['hatome', 'kassha', 'hi', 'arai', 'tokei', 'mohei', 'ko', 'mado', 'homori', 'yonaga_h'].map((k) => `c18c_t_${k}`)].filter((id) => { assert.ok(SCRIPTS[id], id); return true; }); let n = 0; const bad = [];
   const { WQ9 } = await import('../public/js/shared/data/sidequests-work9.js').catch(() => ({})), Q = ['c4_start', 'c4_hamil', 'c4_nadim', 'c4_well', 'c4_ami'], OLD = { c4_nadim: [[], Q.slice(0, 2), Q.slice(0, 3), Q.slice(0, 5)], fq_kinoko_host: [[], ...(WQ9 ? [[WQ9.kinokoStart], [WQ9.kinokoStart, WQ9.kinokoDone]] : [])] };
   for (const id of WRAP) for (const extra of OLD[id] || FLAGS_BEFORE[id] || [[]]) for (const f of [K.neta, C.start, C.tane, C.act1]) for (const base of [[], [K4.t0], [K4.t0, K4.tb0, K4.tc0], [K4.t0, K4.tb0, K4.tc0, K4.tao, K4.tch, K4.tport, K4.tcall, K4.tb, K4.tte, K4.tc, K4.tdone]]) {
     const run = (fl) => { const flags = Object.fromEntries([...fl].map((k) => [k, true])); return SCRIPTS[id]({ flag: (k) => !!flags[k], c: { flags, name: 'ソラ', items: [], quests: {}, keyItems: [] }, p: null, char: null, name: 'ソラ', night: false, here: null, has: () => false, count: () => 0, quest: () => null, partyChars: () => [{ name: 'ソラ', job: 'warrior' }] }) || []; };

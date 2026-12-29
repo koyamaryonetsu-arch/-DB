@@ -13,7 +13,10 @@ const tween = (a, b, k) => (typeof a === 'number' && typeof b === 'number' ? a +
 const blend = (a, b, k) => Object.fromEntries(Object.entries(b).map(([n, v]) => [n, n in a ? tween(a[n], v, k) : v]));
 
 // いっしょに いる 家族の 見た目（大写しの 後ろ姿。本人が 1人目）
-const folkOf = (g) => { const me = g?.me, id = g?.party?.id, L = me?.look ? [{ look: me.look, job: me.job, eq: shownEquip(me) }] : []; if (id) for (const o of g.field?.others?.values?.() || []) if (o.partyId === id && o.look) L.push({ look: o.look, job: o.job, eq: o.eq }); return L; };
+export const folkOf = (g) => { const me = g?.me, id = g?.party?.id, L = me?.look ? [{ look: me.look, job: me.job, eq: shownEquip(me) }] : []; if (id) for (const o of g.field?.others?.values?.() || []) if (o.partyId === id && o.look) L.push({ look: o.look, job: o.job, eq: o.eq }); return L; };
+// 地図を うつって すぐの 絵: まわりの 人の 知らせ（0.1秒ごと）が まだ 来て いなくて、自分 1人に なる（帰りの さざ波の 舟）。出てから 少しの 間は 数え直して、ふえたら かき直す
+const LATE = 3000;
+export function lateFolk(c, g, n) { if (!c.usesFolk || n - c.t0 > LATE) return false; const L = folkOf(g); if (L.length <= c.folk.length) return false; c.folk = L; return true; }
 
 export function closePic18(fade = false) {
   const c = cur; cur = null; if (!c) return; document.body.classList.remove('pic18-on');
@@ -29,7 +32,7 @@ export const pic18Now = () => (cur?.pics ? { kind: cur.kind, s: (now() - cur.t0)
 function size(c) { const k = Math.min(devicePixelRatio || 1, 1.5), W = Math.max(2, Math.round(innerWidth * k)), H = Math.max(2, Math.round(innerHeight * k)); c.cv.width = W; c.cv.height = H; c.W = innerWidth; c.H = innerHeight; try { c.draw = c.pics?.[c.kind]?.(W, H, c.to, c.env) || null; } catch (e) { console.warn('pic18', e); c.draw = null; } }
 function tick(c) {
   c.raf = requestAnimationFrame(() => tick(c)); const n = now(); if (n - (c.last || 0) < 30 || !c.pics) return; c.last = n;
-  if (c.W !== innerWidth || c.H !== innerHeight) size(c); if (!c.draw) return;
+  if (c.W !== innerWidth || c.H !== innerHeight || lateFolk(c, c.g, n)) size(c); if (!c.draw) return;
   const o = c.from ? blend(c.from, c.to, ease((n - c.at) / (c.to.ms || MOVE))) : c.to, g = c.cv.getContext('2d'); c.o = o; g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; g.globalCompositeOperation = 'source-over';
   try { c.draw(g, (n - c.t0) / 1000, o, (n - c.at) / 1000); } catch (e) { console.warn('pic18', e); c.draw = null; }
 }
@@ -40,7 +43,7 @@ export function pic18(g, kind, o = {}) {
   g.script?.closeDialog?.();
   const cutTo = /^cut_[de]_/.test(kind) && ['at', 'step', 'from', 'n', 'cloth', 'bag', 'old', 'name', 'big'].some((k) => cur?.to[k] !== o[k]); // 第4幕・第2章: 場面（at・step・n など）が ちがえば、新しい 絵として うつす
   if (cur?.kind === kind && !cutTo && kind !== 'title' && kind !== 'cloth18') { cur.from = cur.o || cur.to; cur.to = o.keep ? { ...cur.to, ...o } : o; cur.at = now(); return null; }
-  const old = cur, cv = makeCanvas(2, 2), c = { kind, cv, to: o, from: null, t0: now(), at: now(), env: { npcSprite: null, folk: folkOf(g) } };
+  const old = cur, cv = makeCanvas(2, 2), c = { kind, cv, to: o, from: null, t0: now(), at: now(), g, folk: folkOf(g), env: { npcSprite: null, get folk() { c.usesFolk = true; return c.folk; } } };
   c.box = el('div', { class: `pic18 p18-${kind}` }, cv); if (o.lines) c.box.append(el('div', { class: 'p18-lines' }, ...o.lines.map((t, i) => el('div', { class: i ? 'big' : 'small', text: t }))));
   if (o.paper) c.box.append(el('div', { class: 'p18-paper', style: `--ps: ${paperSize(o.paper)}vmin` }, ...o.paper.map((t) => el('div', { text: t })), o.day ? el('div', { class: 'day', text: o.day }) : null)); // 古い 紙の 上の 字（第3幕 7-2）。日付は 6秒 あとから
   document.getElementById('fx').append(c.box); document.body.classList.add('pic18-on'); cur = c;

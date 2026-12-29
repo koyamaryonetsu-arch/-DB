@@ -33,7 +33,7 @@ const offer = (n) => (x, old) => {
   if (!x.flag(K.f0) || x.flag(F[n])) return null; const left = [0, 1, 2, 3].filter((i) => !x.flag(F[i]));
   return [['choice', '種の包みを、出す？', [...left.map((i) => TSUTSUMI[i]), '今は、やめておく'], [...left.map((i) => (i === n ? [...GET[n](), ...mark(F[n]), call((run) => (F.every((k) => run.owner.char.flags[k]) ? N('四つとも、届いた。\nハコベに、知らせよう。') : []))] : WRONG[n])), old]]];
 };
-export const OFFER19 = { c4_nadim: offer(0), fq_kinoko_host: offer(1), fq_wfield_host: offer(2), c17d_x_robo: offer(3) };
+export const OFFER19 = { c4_nadim: offer(0), fq_kinoko_host: offer(1), fq_wfield_host: offer(2), c17d_x_robo: offer(3), c17b_x_robo: offer(3) }; // 庭師のロボは 2か所（甲板・船の 庭）。どちらに 話しても 渡せる（印は 同じ 1つ）
 
 // ───── より道2 雨の 楽器 ─────
 const NAME = ['たらい', '鉄の鍋', '茶わん', '細いびん'], TONE = ['tarai', 'nabe', 'wan', 'bin'], SLOT = ['一番先に、一つ、落ちる所。', '続けて、たくさん、落ちる所。', '間をあけて、二つずつ、落ちる所。', '最後に、ぽつんと、落ちる所。'];

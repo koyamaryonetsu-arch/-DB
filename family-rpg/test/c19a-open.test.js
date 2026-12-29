@@ -104,3 +104,11 @@ test('出口: 第2章の どの 地図からも・どの 段でも・入って �
     for (const id of C19A_MAP_IDS) for (const how of ['ルーラ', '羽', 'リレミト', '糸']) for (const rec of [true, false]) { enterMap(ctx, id, rec); assert.equal(ctx.s.map, id); const r = useWarp(ctx, how), at = `${id} ${how} ${st.at(-1) || 'はじめ'} ${rec}`; assert.ok(r.ok && r.to?.[3], `${at} ${r.text}`); assert.ok(!C19A_MAP_IDS.includes(r.to[0]), `${at} → ${r.to[0]}`); to.add(`${how} ${r.to[0]}`); n++; } }
   assert.equal(n, stages.length * C19A_MAP_IDS.length * 8); assert.ok(![...to].some((t) => /null|undefined/.test(t)), [...to].join());
 });
+test('大写しの 舟の 人: 地図を うつった すぐ後の 絵でも、まわりの 人の 知らせが 来たら 家族が ふえる（出てから 3秒まで・へらない・人を 描かない 絵は かき直さない）', async () => {
+  const { folkOf, lateFolk } = await import('../public/js/client/ui/pic18.js');
+  const o = (n, pid) => ({ look: { body: n }, job: 'hero', eq: {}, partyId: pid }), g = { me: { look: { body: 0 }, job: 'hero', equip: {} }, party: { id: 'p1' }, field: { others: new Map([['x', o(9, 'p2')]]) } };
+  const c = { t0: 1000, folk: folkOf(g), usesFolk: true }; assert.equal(c.folk.length, 1); assert.equal(lateFolk(c, g, 1100), false);
+  for (let i = 1; i <= 4; i++) { g.field.others.set(`s${i}`, o(i, 'p1')); assert.equal(lateFolk(c, g, 1100 + i * 100), true); assert.equal(c.folk.length, i + 1); assert.equal(lateFolk(c, g, 1101 + i * 100), false); }
+  assert.deepEqual(c.folk.map((q) => q.look.body), [0, 1, 2, 3, 4], '本人が はじめ・ほかの 冒険の 人は のらない'); g.field.others.clear(); assert.equal(lateFolk(c, g, 2000), false); assert.equal(c.folk.length, 5);
+  assert.equal(lateFolk({ t0: 1000, folk: [], usesFolk: true }, g, 4100), false); assert.equal(lateFolk({ t0: 1000, folk: [] }, g, 1100), false);
+});
