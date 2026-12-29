@@ -7,7 +7,7 @@ import { HARUKA18 } from './c18a-names.js';
 import { SETO18, KUGA18, TSUGI18 } from './c18b-names.js';
 import { TOWA18, FOLK18C as FK } from './c18c-names.js';
 import { C18C, C18C_MAP as WC } from './c18c-flags.js';
-import { C18D as C, C18D_MAP as W } from './c18d-flags.js';
+import { C18D as C, C18D_MAP as W, C18D_TRACKS } from './c18d-flags.js';
 import { C18D_MARK as K, C18D_CHESTS, C18D_CHEST_IDS } from './c18d-names.js';
 import { TN, ED, FN, TK, UR, DOORS18D, HI_HOUSE18 } from './c18d-spots.js';
 import { NEST_ITEMS18D, TRUNK_ITEMS18D, TOP_ITEMS18D, NEST_CHESTS18D, TRUNK_CHESTS18D } from './c18d-rows.js';
@@ -24,7 +24,7 @@ export function attachPeople18d(maps) {
   // ───── 灯の番の 人の 家（3段目）・物語の 夜 ─────
   const H = HI_HOUSE18; for (let x = H.x - 2; x < H.x - 2 + H.w; x++) for (const y of [H.y - 1, H.y]) town.tiles[y * town.w + x] = T.C18C_FILL;
   town.scenery = [...town.scenery, { k: H.k, x: H.x + 0.5, y: H.y + 0.84 }]; if (town.lines18) town.lines18 = [...town.lines18, ...[-1, 1].map((d) => [H.x + 0.5 + d * 25 / 16, H.y + 0.84])];
-  for (const m of [town, edge]) m.night18 = after('@yo18d');
+  for (const m of [town, edge]) { m.night18 = after('@yo18d'); const was = m.bgmAt; m.bgmAt = (x, y, n, has, ...r) => (has?.('@yo18d') ? C18D_TRACKS.doors : has?.('@asa18d') ? '' : was ? was(x, y, n, has, ...r) : m.bgm); } // '' … 朝の 広場まで、曲は 無い
   // ───── 0・1 二日 → かご ─────
   hide(old(town, 'seto_a'), C18C.act3); hide(old(town, 'haruka_a'), C18C.act3); N(town, 'seto_b', SETO18, TN.setoB, spr18d('seto'), 'c18d_start_event', after(C18C.act3, C.start)); hk(town, 'haruka_b', TN.harukaB, after(C18C.act3, C.start), 'down', '_sit');
   for (const m of [town, edge, okami]) if (m) { trig(m, 'c18d_start_event', all(m), after(K.sew, C.start)); trig(m, 'c18d_start_event', all(m), after(K.bowl, K.sew)); }

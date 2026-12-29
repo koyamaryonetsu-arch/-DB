@@ -122,7 +122,7 @@ import { seaShade2D, SHADE_SPRITE } from './render/c15ax-shade.js';
 // 第102回 M1班: 歩く 1フレーム・かどを すりぬける（Node の テストでも 回せる 形）
 import { walkStep, nudgeStep } from './walk.js';
 import { newPos, notePos, stepPos } from './mate-pos.js'; // 家族の いちを ならす
-import { matesNow, mateHidden } from './mate-seat.js'; // 台本の 間の 家族の 立つ 所
+import { matesNow, mateHidden, stepWalk18 } from './mate-seat.js'; // 台本の 間の 家族の 立つ 所
 import { followPace, faceKeep } from './follow-pace.js'; // 自動追跡の 歩く・走る
 // 第64回 ⑥a: 赤く した 魔物の え（もとの え → 赤い え）
 const huntTints = new WeakMap();
@@ -740,6 +740,7 @@ export class Field {
     updateQs(this, dt);
     stepTrail(this); updateDrum(this); updateFace(this, dt); updateFar(this, dt); // 第151回
     stepC15d(this, dt); // 第154回
+    stepWalk18(this, sec); // 第6部: 家族が 1人ずつ 選んだ 所へ 歩く
     // サーバーへ いちを おくる
     this.moveTimer -= dt;
     const tileChanged = Math.floor(me.x) !== Math.floor(this.lastSent.x) || Math.floor(me.y) !== Math.floor(this.lastSent.y);

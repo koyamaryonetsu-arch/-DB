@@ -5,7 +5,7 @@
 import { LAND, cleanLandName, landEntry } from '../land-names.js';
 import { landOf, putLandName } from './land.js';
 
-export const LIMIT = { shout: 6000, land: 180000, pick: 0 }; // はじめた 人が 答えた あと、ほかの 人を 待つ 長さ
+export const LIMIT = { shout: 6000, land: 180000, pick: 0, stand: 20000 }; // はじめた 人が 答えた あと、ほかの 人を 待つ 長さ
 const here = (run) => run.everyone.filter((m) => m.runId === run.id && m.inWorld);
 const tell = (run, msg) => { for (const m of here(run)) run.world.send(m, { t: 'together', runId: run.id, n: run.n, ...msg }); };
 

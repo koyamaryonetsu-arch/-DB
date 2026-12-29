@@ -32,7 +32,7 @@ import { eggCanvas } from './eggs.js';
 import { ensureVariantId } from '../../shared/data/variants.js';
 // 第94回 A班: 見はらし台で 画面を 広く 引く（client/c10a-view.js）
 import { setWide10a } from '../c10a-view.js';
-import { seatMates } from '../mate-seat.js'; // 台本の 間の 家族の 立つ 所
+import { seatMates, walkMates } from '../mate-seat.js'; // 台本の 間の 家族の 立つ 所
 import { sceneWait } from '../scene-wait.js';
 import { pic18, voice18, closePic18, clear18 } from './pic18.js'; // 第6部: 画面 いっぱいの 絵・遠くの 声
 
@@ -296,6 +296,7 @@ export class ScriptPlayer {
         }
         g.scriptBgm = a[0];
         return null;
+      case 'walk18': return walkMates(g.field, a[0], g.sid); // 第6部: 家族が 1人ずつ 選んだ 所へ（world/stand18.js）
       case 'sfx':
         g.audio.sfx(a[0]);
         return null;
