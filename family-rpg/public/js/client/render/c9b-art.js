@@ -59,6 +59,7 @@ import { addC17BossArt } from './c17-boss-art.js'; // 第159回 第5部 第3章�
 import { addC18aArt } from './c18a-mon-art.js'; // 第173回 第6部 第1章 第1幕の 魔物・ボス
 import { addC18bArt } from './c18b-mon-art.js'; // 第6部 第1章 第2幕の 魔物・ボス・しかけ
 import { addC18cArt } from './c18c-mon-art.js'; // 第6部 第1章 第3幕の 魔物・ボス
+import { addC18dArt } from './c18d-mon-art.js'; // 第6部 第1章 第4幕の 魔物・ボス
 import { addC17Art } from './c17-art.js'; // 第159回 第5部 第3章の ふつうの 魔物 9ひき
 import { addC15dArt } from './c15d-art.js'; // 第154回 第5部 第4幕（大あごの王）
 import { addC15bArt } from './c15b-art.js'; // 第151回 第5部 第2幕
@@ -412,7 +413,7 @@ export function addC9bArt(ART) {
   addC14dArt(ART);
   addC15aArt(ART);
   addC15cCrewArt(ART);
-  addC15dArt(ART); addC16aArt(ART); addC16bcArt(ART); addC16dArt(ART); addC17BossArt(ART); addC17Art(ART); addC18aArt(ART); addC18bArt(ART); addC18cArt(ART);
+  addC15dArt(ART); addC16aArt(ART); addC16bcArt(ART); addC16dArt(ART); addC17BossArt(ART); addC17Art(ART); addC18aArt(ART); addC18bArt(ART); addC18cArt(ART); addC18dArt(ART);
   addC15bArt(ART);
   addFdArt(ART);
   addC15cArt(ART);

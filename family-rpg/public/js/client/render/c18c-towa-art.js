@@ -51,7 +51,7 @@ function body(K, v, S) {
   }
   K.poly(s ? [[-3.6, -15], [-3.2, -17.8], [0, -17.4], [3.2, -17], [3.2, -14.4], [0, -13.8]] : [[-3.4, -17.4], [0, -16.2], [3.4, -17.4], [3.8, -14.4], [0, -12.8], [-3.8, -14.4]], M, { cast: true, bias: 0.12 }, 3); if (!s) K.crease([[0, -16], [0, -13.2]], 0.5, -0.4);
 }
-const C = { hk: 0.93, hs: 0.97, nk: 1.6, st: -0.03, hr: 1.95, ar: [2.4, 2.1, 1.75], slv: AI, roll: 1, skin: SK.pale, trou: SUMI, boot: SUMI, body };
+export const C = { hk: 0.93, hs: 0.97, nk: 1.6, st: -0.03, hr: 1.95, ar: [2.4, 2.1, 1.75], slv: AI, roll: 1, skin: SK.pale, trou: SUMI, boot: SUMI, body };
 
 // ───── 小物 ─────
 const thim = (K, h, a = 0) => { const T = K.sub(h[0], h[1], a); T.poly([[-0.62, -0.7], [0.62, -0.7], [0.66, 0.7], [-0.66, 0.7]], LEA, { cast: false, ol: 'soft' }, 2); }; // 指ぬき（革）

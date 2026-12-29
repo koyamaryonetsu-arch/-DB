@@ -4,12 +4,16 @@
 //   絵が かけない 端末でも 話は 止まらない（暗い 幕だけ）。文の 窓は この 絵の 上に 出る（#fx は #ui の 下）
 import { el } from './dom.js';
 import { makeCanvas } from '../render/pixel.js';
+import { shownEquip } from '../../shared/look-equip.js';
 
 let cur = null; // { kind, box, cv, draw, o 今・from・to, t0, tk, raf }
 const now = () => performance.now(), ease = (v) => { const u = Math.max(0, Math.min(1, v)); return u * u * (3 - 2 * u); };
 const FADE = 700, MOVE = 1700;
 const tween = (a, b, k) => (typeof a === 'number' && typeof b === 'number' ? a + (b - a) * k : Array.isArray(a) && Array.isArray(b) ? b.map((v, i) => tween(a[i] ?? v, v, k)) : b);
 const blend = (a, b, k) => Object.fromEntries(Object.entries(b).map(([n, v]) => [n, n in a ? tween(a[n], v, k) : v]));
+
+// いっしょに いる 家族の 見た目（大写しの 後ろ姿。本人が 1人目）
+const folkOf = (g) => { const me = g?.me, id = g?.party?.id, L = me?.look ? [{ look: me.look, job: me.job, eq: shownEquip(me) }] : []; if (id) for (const o of g.field?.others?.values?.() || []) if (o.partyId === id && o.look) L.push({ look: o.look, job: o.job, eq: o.eq }); return L; };
 
 export function closePic18(fade = false) {
   const c = cur; cur = null; if (!c) return; document.body.classList.remove('pic18-on');
@@ -31,8 +35,9 @@ function tick(c) {
 export function pic18(g, kind, o = {}) {
   if (!kind) { closePic18(true); return null; }
   g.script?.closeDialog?.();
-  if (cur?.kind === kind && kind !== 'title' && kind !== 'cloth18') { cur.from = cur.o || cur.to; cur.to = o.keep ? { ...cur.to, ...o } : o; cur.at = now(); return null; }
-  const old = cur, cv = makeCanvas(2, 2), c = { kind, cv, to: o, from: null, t0: now(), at: now(), env: { npcSprite: null } };
+  const cutTo = kind.startsWith('cut_d_') && ['at', 'step', 'from'].some((k) => cur?.to[k] !== o[k]); // 第4幕: 場面（at・step・from）が ちがえば、新しい 絵として うつす
+  if (cur?.kind === kind && !cutTo && kind !== 'title' && kind !== 'cloth18') { cur.from = cur.o || cur.to; cur.to = o.keep ? { ...cur.to, ...o } : o; cur.at = now(); return null; }
+  const old = cur, cv = makeCanvas(2, 2), c = { kind, cv, to: o, from: null, t0: now(), at: now(), env: { npcSprite: null, folk: folkOf(g) } };
   c.box = el('div', { class: `pic18 p18-${kind}` }, cv); if (o.lines) c.box.append(el('div', { class: 'p18-lines' }, ...o.lines.map((t, i) => el('div', { class: i ? 'big' : 'small', text: t }))));
   if (o.paper) c.box.append(el('div', { class: 'p18-paper' }, ...o.paper.map((t) => el('div', { text: t })), o.day ? el('div', { class: 'day', text: o.day }) : null)); // 古い 紙の 上の 字（第3幕 7-2）。日付は 6秒 あとから
   document.getElementById('fx').append(c.box); document.body.classList.add('pic18-on'); cur = c;

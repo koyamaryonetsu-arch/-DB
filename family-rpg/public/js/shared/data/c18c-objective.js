@@ -1,6 +1,8 @@
 // 第6部 第1章 第3幕「帆の下の町」の 目標の 文（物語の 係）※ ネタバレ注意。c18b-objective.js から つなぐ（第2幕の 題の あと）
 import { C18C } from '../maps/c18c-flags.js';
 import { C18C_MARK as K } from '../maps/c18c-names.js';
+import { PART6_C18D_OPEN } from '../maps/c18d-flags.js';
+import { objective18d } from './c18d-objective.js'; // 題の あとは 第4幕
 
 export const C18C_OBJ = {
   go: 'おかみに、会いに行こう',
@@ -18,4 +20,4 @@ export const C18C_OBJ = {
 };
 export const C18C_OBJ_ALL = Object.values(C18C_OBJ);
 const LINE = [['act3', C18C.act3], ['moth', C18C.moth], ['up', K.up], ['window', C18C.window], ['foot', K.foot], ['home', C18C.home], ['went', K.went], ['guest', C18C.guest], ['talk', K.talk], ['room', K.room], ['start', C18C.start]]; // 新しい 方から
-export const objective18c = (has) => C18C_OBJ[LINE.find(([, f]) => has(f))?.[0] || 'go'];
+export const objective18c = (has) => PART6_C18D_OPEN && has(C18C.act3) ? objective18d(has) : C18C_OBJ[LINE.find(([, f]) => has(f))?.[0] || 'go'];

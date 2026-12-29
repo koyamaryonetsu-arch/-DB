@@ -99,6 +99,7 @@ import { stepTrap, trapPoisonWalk, trapSnap, trapOnPlay } from './traps.js';
 import { play18Flag, play18Snap, sleepTick18, PLAY18 } from './c18b-play.js'; // 第6部 第1章 第2幕の しかけ
 import { tickYama18, yamaSyms, yamaTouch } from './c18b-watch.js';
 import { play18cFlag, play18cSnap, tick18c, mapTick18c, syms18c, touch18c, PLAY18C } from './c18c-play.js'; // 第3幕の しかけ
+import { play18dFlag, play18dSnap, tick18d, mapTick18d, fuuraAt18, PLAY18D } from './c18d-play.js'; // 第4幕の しかけ
 import { warpLanding, guardStair, stairGuarded } from './stairs.js';
 // 第117回 T班: 魔物の 卵（歩いて あたためる・主の 卵の 宝箱・メニュー。world/eggs.js）
 import { eggSteps, eggChestSteps, eggMenu } from './eggs.js';
@@ -217,7 +218,7 @@ export class GameWorld {
     this.c10b = C10B_API;
     // 第97回 A班: 台本（data/story-c10c.js）から つかう 音の 橋の しくみ（world/c10c-steps.js）
     this.c10c = C10C_API;
-    this.play18c = PLAY18C; // 第3幕（data/story-c18c-play.js から）
+    this.play18c = PLAY18C; this.play18d = { ...PLAY18D }; // 第3幕（data/story-c18c-play.js から）・第4幕（data/story-c18d-play.js から）
     this.play18 = PLAY18; // 第6部 第1章 第2幕（data/story-c18b-play.js から）
     // 第99回 A班: 台本（data/story-c10d.js）から つかう 星の いずみ・門の しくみ（world/c10d-steps.js）
     this.c10d = C10D_API;
@@ -899,7 +900,7 @@ export class GameWorld {
     // 第97回 A班: '@br<すき間>:<色>' … パーティーの 音の 橋（空の 小島。world/c10c-steps.js）
     // 第143回: '@rain' … 今 いる 所が 雨・雷雨（world/weather.js）
     // 第103回 A班: '@cf<g>'・'@lb<g>' … パーティーの アルゴルと 家族の 台（はかりの 回ろう。world/c11c-steps.js）
-    const has = (f) => (f === '@flip' ? !!s.char?.c9cFlip : f[0] === '@' ? (play18Flag(this, s, f, has) ?? play18cFlag(this, s, f, has) ?? c10bFlag(this, s, f, has) ?? c10cFlag(this, s, f) ?? c11cFlag(this, s, f) ?? (f === '@rain' ? rainingFor(this, s) : undefined) ?? timeFlag(f, fracFor(this, s))) : !!flags[f]);
+    const has = (f) => (f === '@flip' ? !!s.char?.c9cFlip : f[0] === '@' ? (play18Flag(this, s, f, has) ?? play18cFlag(this, s, f, has) ?? play18dFlag(this, s, f) ?? c10bFlag(this, s, f, has) ?? c10cFlag(this, s, f) ?? c11cFlag(this, s, f) ?? (f === '@rain' ? rainingFor(this, s) : undefined) ?? timeFlag(f, fracFor(this, s))) : !!flags[f]);
     return has;
   }
 
@@ -1185,7 +1186,8 @@ export class GameWorld {
       const n = map.npcById[msg.id];
       if (!n || !condOk(n.show, hasFlag)) return;
       const reach = (n.wander || 0) + (n.big ? 3.5 : 2.6);
-      if (Math.hypot(n.x + 0.5 - s.x, n.y + 0.5 - s.y) > reach + 1.5) return;
+      const w18 = fuuraAt18(this, s, n); // 第4幕: 前を 歩く フウラ（いる 所が かわる）
+      if (Math.hypot((w18 ? w18.x : n.x + 0.5) - s.x, (w18 ? w18.y : n.y + 0.5) - s.y) > reach + 1.5) return;
       runScript(this, s, n.script);
       return;
     }
@@ -1600,9 +1602,9 @@ export class GameWorld {
       // 第139回 M1: 夜の 地方に まれに 出る 幻の主（world/nushi.js）
       nushiTick(this, ms, players, dt);
       sleepTick18(this, ms, players, dt); // 第6部: 眠って いる 魔物
-      mapTick18c(this, ms, players, dt); // 第3幕
+      mapTick18c(this, ms, players, dt); mapTick18d(this, ms, players, dt); // 第3幕・第4幕
     }
-    tickYama18(this, dt); tick18c(this, dt);
+    tickYama18(this, dt); tick18c(this, dt); tick18d(this);
     // 第142回 Q: サブクエストの その場で 遊ぶ 場面（world/qv-scenes.js）
     tickC15b(this);
     tickC16(this);
@@ -1646,6 +1648,7 @@ export class GameWorld {
           const c10c = c10cSnap(this, p); // 第97回 A班: 音の 橋（パーティーの 橋）
           const sc18 = play18Snap(this, p); // 第6部: つり合いの かご
           const sc18c = play18cSnap(this, p); // 第3幕: 帆の 面・屋根番
+          const sc18d = play18dSnap(this, p); // 第4幕: 下がった 枝・前を 歩く フウラ
           const c11a = c11aSnap(this, p); // 第100回 A班: ひとふで書きの 星座（パーティーの 光った 線・助け）
           const c11b = c11bSnap(this, p); // 第102回 A班: おもてと うらの 助け（ホタルが 光らせる 所）
           const c11c = c11cSnap(this, p); // 第103回 A班: アルゴルの 台・家族の 台・見はりの カード・助け
@@ -1654,7 +1657,7 @@ export class GameWorld {
           const bd = buddyAt(this, p); // 第150回: 第5部の 相棒（大きさ）
           const tr = trapSnap(this, p); // 時間の わな: おそい のこり・毒
           const qs = sceneSnap(this, p); // 第142回 Q: サブクエストの その場で 遊ぶ 場面（物・上の 帯・音）
-          this.send(p, { t: 'snap', map: mapId, players: ps.filter((x) => x.sid !== p.id), syms: sceneLive(this, p) ? [] : syms18c(this, p, yamaSyms(this, p, nushiSyms(this, p, qvSyms(this, p, p.night ? syms.night : syms.day)))), ...(qs ? { qs } : {}), ...(fc ? { fc } : {}), ...(c9a ? { c9a } : {}), ...(c9d ? { c9d } : {}), ...(c10 ? { c10 } : {}), ...(c10b ? { c10b } : {}), ...(c10c ? { c10c } : {}), ...(sc18 ? { sc18 } : {}), ...(sc18c ? { sc18c } : {}), ...(c11a ? { c11a } : {}), ...(c11b ? { c11b } : {}), ...(c11c ? { c11c } : {}), ...(c11d ? { c11d } : {}), ...(c14 ? { c14 } : {}), ...(bd ? { bd } : {}), ...(tr ? { tr } : {}) });
+          this.send(p, { t: 'snap', map: mapId, players: ps.filter((x) => x.sid !== p.id), syms: sceneLive(this, p) ? [] : syms18c(this, p, yamaSyms(this, p, nushiSyms(this, p, qvSyms(this, p, p.night ? syms.night : syms.day)))), ...(qs ? { qs } : {}), ...(fc ? { fc } : {}), ...(c9a ? { c9a } : {}), ...(c9d ? { c9d } : {}), ...(c10 ? { c10 } : {}), ...(c10b ? { c10b } : {}), ...(c10c ? { c10c } : {}), ...(sc18 ? { sc18 } : {}), ...(sc18c ? { sc18c } : {}), ...(sc18d ? { sc18d } : {}), ...(c11a ? { c11a } : {}), ...(c11b ? { c11b } : {}), ...(c11c ? { c11c } : {}), ...(c11d ? { c11d } : {}), ...(c14 ? { c14 } : {}), ...(bd ? { bd } : {}), ...(tr ? { tr } : {}) });
         }
       }
     }

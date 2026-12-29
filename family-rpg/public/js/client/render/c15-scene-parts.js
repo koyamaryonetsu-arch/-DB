@@ -12,6 +12,7 @@ import { SCENE_PARTS_17A } from './c17a-scene-parts.js'; // 第159回 第3章 �
 import { SCENE_PARTS_18A } from './c18a-scene-parts.js'; // 第173回 第6部 第1章 第1幕
 import { SCENE_PARTS_18B } from './c18b-scene-parts.js'; // 第2幕
 import { SCENE_PARTS_18C } from './c18c-parts.js'; // 第3幕
+import { SCENE_PARTS_18D } from './c18d-parts.js'; // 第4幕
 import { SCENE_PARTS_17B } from './c17b-scene-parts.js'; // 第159回 第3章 第2幕
 import { SCENE_PARTS_17D } from './c17d-hill-part.js'; // 第159回 第3章 第4幕
 import { M6, at, curve, mix } from './mon-fine-kit.js';
@@ -151,5 +152,5 @@ export const SCENE_PARTS = {
   tentroll: S(46, 28, tentroll, { z: 0.9 }), stake: S(42, 30, stake), washing: S(60, 46, washing, { z: 0.86 }), coral: S(44, 40, coral), drum: S(58, 36, drum), horn: S(62, 46, horn, { z: 0.9 }), tower: S(200, 208, tower, { y: 196 }),
   ...SCENE_PARTS_D, // c: 1 … つかう 地図だけで 読む（c15-scenery.js の setFor）
   ...SCENE_PARTS_B,
-  ...SCENE_PARTS_C, ...SCENE_PARTS_D, ...SCENE_PARTS_16A, ...SCENE_PARTS_16BC, ...SCENE_PARTS_16D, ...SCENE_PARTS_17A, ...SCENE_PARTS_18A, ...SCENE_PARTS_18B, ...SCENE_PARTS_18C, ...SCENE_PARTS_17B, ...SCENE_PARTS_17D, // c: 1 … つかう 地図だけで 読む（c15-scenery.js の setFor）
+  ...SCENE_PARTS_C, ...SCENE_PARTS_D, ...SCENE_PARTS_16A, ...SCENE_PARTS_16BC, ...SCENE_PARTS_16D, ...SCENE_PARTS_17A, ...SCENE_PARTS_18A, ...SCENE_PARTS_18B, ...SCENE_PARTS_18C, ...SCENE_PARTS_18D, ...SCENE_PARTS_17B, ...SCENE_PARTS_17D, // c: 1 … つかう 地図だけで 読む（c15-scenery.js の setFor）
 };

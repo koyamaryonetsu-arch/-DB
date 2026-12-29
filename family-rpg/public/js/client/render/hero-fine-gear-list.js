@@ -23,6 +23,7 @@ export const ARMOR = parse(`
 c15as_mail plate #8a7450 #4a3a24 #fff0c8 k=#d8c49a p2=#7a8a5a t=bronze g=#8af07a e=mount pad=spike hem=jag band=dia tex=stone
 c15cs_mail plate #8a6238 #4a3018 #f4e0b0 k=#c89a60 p2=#6a8c48 t=bronze g=#b8f06a e=leaf pad=dome hem=jag band=dia tex=moss
 c18as_mail plate #5c6c80 #2c3848 #c8d8e4 k=#8c9cac p2=#8c5c44 t=silver g=#a8d8e8 e=wave pad=dome hem=smooth band=wave hip=1
+c18dc_mail plate #7c9464 #46583c #f4f0d8 k=#e8e2cc p2=#a88c64 t=bronze g=#b8ec7c e=leaf pad=dome hem=scallop band=leaf tex=ami hip=1
 c18cs_mail plate #5c6c84 #2c384c #fff4d8 k=#e4dcc8 p2=#8c7450 t=bronze g=#ffb84a e=lamp pad=dome hem=smooth band=wave hip=1
 c18bs_mail plate #8c7450 #4c3c2c #f0e4c4 k=#d0bc94 p2=#4c6478 t=bronze g=#7cc8c0 e=wave pad=dome hem=scallop band=wave hip=1
 c17cs_mail plate #e87c5c #8c3c50 #fff4d8 k=#ffc070 p2=#5cb8d8 t=gold g=#ffe04a e=leaf pad=dome hem=scallop band=leaf hip=1
@@ -122,6 +123,7 @@ r88_nb_yoroi plate #a03468 #48142c #ffd8e8 k=#c85c7c p2=#5a2c54 t=gold g=#ffd04a
 // ── ローブ ──
 c15as_robe robe #e8f8fc #3a94c0 #ffffff t=silver g=#8af0ff e=wave band=wave cape=#4ab0d8 in=#f4feff hem=scallop p2=#8ad4ec
 c15cs_robe robe #3c8a4c #1c4c34 #f4f8c8 t=gold g=#ffb0d8 e=leaf band=leaf cape=#5cac50 in=#d8f0a0 hem=jag p2=#8ac858
+c18ds_robe robe #8cae50 #4c6434 #f4ecc0 t=bronze g=#ffd860 e=leaf band=0 cape=#a8c058 in=#d8a048 hem=jag p2=#e09448 ha=1
 c18cs_robe robe #f4eede #a89c84 #ffffff t=bronze g=#ffc868 e=0 band=wave cape=#dcd2b8 in=#a8bccc hem=wave p2=#c4d0d8
 c18cc_robe robe #2c3c60 #141c34 #ffe8b0 t=gold g=#ffb84a e=lamp band=moon cape=#3c5080 in=#ffd890 hem=scallop p2=#5c74a4
 c16as_robe robe #e8f2ff #5a8ccc #ffffff t=silver g=#8ae0ff e=flake band=wave cape=#7cb0ea in=#f4faff hem=scallop p2=#b4d8f8
@@ -225,6 +227,7 @@ c16cf_kigurumi kigu #f0dcb4 #a8784c #ffffff t=silver g=#8ad4ff
 // ── 道着 ──
 c15as_gi gi #f8ecd4 #a8683a #ffffff t=bronze g=#ffb04a e=paw muf=#5aa868 trim=#5aa868 mon=paw
 c15cs_gi gi #f8e8d0 #b8402c #fff8e8 t=gold g=#ffc84a e=swirl muf=#e8a03a trim=#b8402c mon=swirl
+c18ds_gi gi #b8a078 #5c4a38 #f4ecd8 t=bronze g=#b8ec7c e=0 obi=#5c7c44 trim=#5c4a38 mon=leaf ate=#6c4c34
 c18as_gi gi #c8c0ac #5c6470 #ffffff t=silver g=#8cc8d8 e=wave muf=#3c5068 trim=#3c5068 mon=wave
 c18bs_gi gi #6c8494 #34485c #ffffff t=bronze g=#d8ecc0 e=wave muf=#d8d0bc trim=#d8d0bc mon=wave
 c17cs_gi gi #6cb8f0 #2c5c9c #ffffff t=silver g=#ffe04a e=leaf muf=#ffffff trim=#ffffff mon=leaf
@@ -356,6 +359,7 @@ r88_cn_apron apron #8c5c3c #40281a #ffffff ap=#3c7c5c
 r88_sm_fuku sailor #f8f8fe #2c4c9c #ffffff
 r88_hg_apron apron #f0f0f4 #6c5c54 #ffffff ap=#d8d8e4
 c14d_t_apron apron #fff4e4 #6c5040 #ffffff ap=#f0a03a g=#e8506a
+c18df_maekake apron #8ca0a8 #44525c #ffffff ap=#f4efe0 nui=1
 c18bf_maekake apron #7c8c94 #3c4854 #ffffff ap=#5c6c5c g=#c8503c fuda=1
 r88_hg_suit suit #f4f4f8 #b8bccc #ffffff t=silver tie=#6c3c84
 r88_fz_mantle trav #6c3c70 #2c2c54 #ffffff t=gold g=#ff9ac0 e=leaf cape=#a83878 in=#4c2c5c hem=scallop capelet=1
@@ -391,6 +395,8 @@ cloth tunic cloth #4a3020 #efe4cc t=gold
 export const HEAD = parse(`
 // ── かぶと ──
 c15as_helm helm k=#c8b48c p2=#7a6a48 t=bronze g=#ff8a4a e=mount top=blade side=horn c=#fff0d0
+c18ds_helm kinomi a=#9c6c40 b=#d8b070 c=#7cae4c
+c18df_su subo a=#a8845c b=#ece6d8
 c18as_helm helm k=#8c9cac p2=#465668 t=bronze g=#ffd890 e=eye top=ridge side=fin c=#a06c48
 c18bs_helm helm k=#8ca4a8 p2=#5c4c44 t=bronze g=#a8f0e0 e=eye top=ridge side=fin c=#4c94a8
 c17cs_helm helm k=#a48ae8 p2=#e87c8c t=gold g=#5ad8f0 e=leaf top=feather side=wing c=#ffb04c

@@ -13,6 +13,7 @@ import { fineShieldOf } from './hero-fine-shields.js';
 import { drawForm } from './gear-icon-acc.js';
 import './gear-icon-goods.js'; // 道具の 形を 足す
 import './gear-icon-c18c.js'; // 第6部 第1章 第3幕の 品
+import './gear-icon-c18d.js'; // 第4幕の 品
 
 const COL = { red: '#d8302a', rose: '#e0486a', pink: '#f080b0', mag: '#c840b0', pur: '#7a40c8', vio: '#4a2a8a', nav: '#24357c', blu: '#2a66d8', sky: '#48b0f0', aqu: '#58d8e8', tea: '#1f9a90', grn: '#2f9a48', lim: '#8ac838', oli: '#6a7a2a', yel: '#f4cc30', gol: '#d8a028', org: '#f08028', brn: '#8a5428', san: '#c8a468', cop: '#b8622c', wht: '#f2f0fa', gry: '#8e90a0', blk: '#2c2836', cre: '#f0dca8' };
 const parse = (t) => new Map(t.trim().split('\n').filter((l) => l && l[0] !== '/').flatMap((l) => l.split(' | ')).map((l) => { const [id, ...r] = l.trim().split(/\s+/); return [id, r]; }));
@@ -21,6 +22,7 @@ export const MARKS = parse(`
 c14ds_sword #f0a83c lamp b=0 | c14d_t_sword #ffcf5a heart b=#fff0c8
 c15as_sword o=kaigan form=fang c=#2a8a7a b=#ff8a3a ax=-5 ay=5 hold=0.62
 c18as_sword o=funatetsu form=ken ax=-5 ay=5 hold=0.62 | c18ac_sword o=funatetsu form=ken star=1 c=#a4b4d8 ax=-5 ay=5 hold=0.62
+c18ds_sword o=edamori form=ken ax=-5 ay=5 hold=0.62
 c18cs_sword o=hobune form=ken ax=-5 ay=5 hold=0.62
 c18bs_sword o=bintsuna form=ken ax=-5 ay=5 hold=0.62
 c17cs_sword o=tetsuha form=ken c=#ff9a5c b=#5cc8f0 g=#ffe04a ax=-5 ay=5 hold=0.62
@@ -57,6 +59,7 @@ r88_milina pink heart b=0 | pz_seven_sword red clover b=0 | r88_dq_dragonkiller 
 j5_hatarakikata yel clock b=0 | j5_magic_swordsman red skull b=0 | j5_sun_hokage red leaf b=0 | j5_super_hero yel bolt
 // ── オノ ──
 c14ds_axe #f0a83c lamp b=0 | c14d_t_axe #ffcf5a heart b=#fff0c8
+c18ds_axe o=edamori form=ono ax=-5 ay=5 hold=0.62
 c18as_axe o=funatetsu form=ono ax=-5 ay=5 hold=0.62
 c18bs_axe o=bintsuna form=ono ax=-5 ay=5 hold=0.62
 c17cs_axe o=tetsuha form=ono c=#f0804c b=#ffd05c ax=-5 ay=5 hold=0.6
@@ -74,6 +77,7 @@ tmd_red_dragon_axe red flame | r88_iy_banryu gry dragon | j5_chaos_creator mag t
 rock_axe org mount b=0 | magma_pan red flame b=#e85a2a | j5_setsubiya sky flake b=0 | lava_axe org flame | goldsilver_axe gol twin b=0 | magma_hammer red flame | r88_nr_kubikiri nav drop b=0 | r88_db_gyumao rose crown | j5_firefighter red drop b=0 | r88_fz_pick sky flake b=0
 // ── 短剣 ──
 c14d_t_dagger #ffcf5a heart b=#fff0c8
+c18ds_dagger o=edamori form=naifu ax=-5 ay=5 hold=0.5
 c18as_dagger o=funatetsu form=naifu ax=-5 ay=5 hold=0.5
 c18bs_dagger o=bintsuna form=naifu ax=-5 ay=5 hold=0.5
 c17cs_dagger o=tetsuha form=naifu b=#3ca4dc ax=-5 ay=5 hold=0.5
@@ -91,6 +95,7 @@ r88_kougon_kiwami red sword b=0 | j5_doramata vio swirl | traitor_dagger red sku
 c14ds_staff #f0a83c lamp | c14d_t_staff o=spoon c=#f0c040 e=heart
 c15as_staff o=kaigan form=spiral c=#f0a8b8 ax=-5 ay=5 hold=0.58
 c17bf_mobile o=fune form=mobile ax=-5 ay=5 hold=0.56
+c18ds_staff o=edamori form=ichiyo ax=-5 ay=5 hold=0.6 | c18df_tsue o=edamori form=eda ax=-5 ay=5 hold=0.58
 c18as_staff o=funatetsu form=tsue ax=-5 ay=5 hold=0.6
 c18cs_staff o=hobune form=tsue ax=-5 ay=5 hold=0.6
 c18bs_staff o=bintsuna form=tsue ax=-5 ay=5 hold=0.6 | c18bc_staff o=bintsuna form=tsue star=1 ax=-5 ay=5 hold=0.62
@@ -161,6 +166,7 @@ c9at_star_claw org star | r88_dr_kuuki o=tube c=#48b0e8 b=#ffffff
 // ── ムチ ──
 c14d_t_whip #ffcf5a heart
 c15as_whip o=kaigan form=tail c=#6aa870 b=#e8f0b8 ax=-5 ay=5 hold=0.56
+c18ds_whip o=edamori form=muchi ax=-5 ay=5 hold=0.56
 c18as_whip o=funatetsu form=muchi ax=-5 ay=5 hold=0.56
 c18bs_whip o=bintsuna form=muchi ax=-5 ay=5 hold=0.56
 c17cs_whip o=tetsuha form=muchi c=#ff8a7a b=#6cb8f0 g=#ffe04a ax=-5 ay=5 hold=0.56
@@ -176,6 +182,7 @@ r88_kodama lim leaf | r88_yh_rosewhip red flower | tmd_volcano_whip red flame | 
 // ── おうぎ ──
 c14ds_fan #f0a83c lamp | c14d_t_fan #ffcf5a heart
 c15as_fan #4a8ac8 feather
+c18dc_fan o=edamori form=ougi hold=0.48
 c18cs_fan o=hobune form=ougi hold=0.5
 c16as_fan o=kotatani form=ougi hold=0.46
 c15cs_fan o=mitsurin form=kasa hold=0.46
@@ -185,6 +192,7 @@ sphinx_fan san eye | wingbeat_fan sky feather | amanoha_fan wht star | sg_rainbo
 r88_or_taifu blu swirl | j5_storm_idol pur note | j5_tenkou_tsukai sky eye | vane_fan yel bird | r88_rm_fujinsen grn swirl | r88_ab_ougi gol leaf | royal_fan red crown
 mem_shadow_fan vio twin | r88_sm_harp o=harp c=#58b0f0 | j5_gold_cardman o=cards met=1 e=coin em=#8a4a10 | j5_oogosho red note | j5_shacho gol coin | baku_pillow pur moon | j5_hoshin_gunshi wht swirl | r88_nr_oougi yel moon | j5_kuni_saishou grn scale | j5_world_streamer blu orbit
 // ── バット ──
+c18ds_bat o=edamori form=konbo ax=-5 ay=5 hold=0.58
 c14d_t_bat o=menbo c=#d8a45e
 c16df_bachi o=hikamori form=bachi ax=-5 ay=5 hold=0.56
 c15as_bat o=kaigan form=club c=#b89a68 ax=-5 ay=5 hold=0.56 | c15af_bone o=kaigan form=bone ax=-5 ay=5 hold=0.54
@@ -225,6 +233,7 @@ r88_fz_nose o=carrot | j5_shachiku o=pin form=tiepin m=silver g=#d83a3a | r88_op
 // ── たて ──
 c14ds_shield #f0a83c lamp
 c15as_shield o=kaigan form=scallop c=#ffd0c0 | c15af_board o=kaigan form=surf c=#e8543c b=#3aa8d8
+c18ds_shield o=edamori form=tate
 c18as_shield o=funatetsu form=tate
 c18cs_shield o=hobune form=tate
 c18bs_shield o=bintsuna form=tate | c18bc_shield o=bintsuna form=tate star=1

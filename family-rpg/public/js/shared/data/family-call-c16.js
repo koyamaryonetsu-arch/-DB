@@ -12,6 +12,7 @@ import { C18A_MARK } from '../maps/c18a-names.js';
 import { WP, TP } from '../maps/c18a-spots.js';
 import { CALLS18B } from './c18b-sees.js';
 import { CALLS18C } from './c18c-sees.js';
+import { CALLS18D } from './c18d-sees.js';
 
 // 2つの 山は 分かれて 進めて よい: となりの 山を まだ 進めて いる 人は 待たない
 const inIce = (x) => (m) => m.map.startsWith('c16c_') && !x.flag(C16C.act3), inFire = (x) => (m) => m.map.startsWith('c16b_') && !x.flag(C16B.act2);
@@ -61,5 +62,6 @@ export const CALLS16 = {
   c18a_top_event: { place: '船の山の頂', at: [TP.stand.x, TP.line.y + 4, 'up'], need: true, all: true }, // 章の 大きな 見せ場
   ...CALLS18B, // 第2幕
   ...CALLS18C, // 第3幕
+  ...CALLS18D, // 第4幕
 };
 export function applyCalls16(SCRIPTS) { for (const [id, o] of Object.entries(CALLS16)) if (SCRIPTS[id]) SCRIPTS[id] = withCall(id, SCRIPTS[id], o); }

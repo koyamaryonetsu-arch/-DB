@@ -7,6 +7,7 @@
 //   fm      … { ratio, index, decay } osc2 を かわりに 変調に つかう（ベル。osc2 と いっしょには つかわない）
 //   a d s r … アタック・ディケイ（秒）・サステイン（0〜1）・リリース（秒）
 //   vib     … { delay, rate（Hz）, depth（セント）} ビブラート（delay 秒 たってから かかる）
+//   noise   … { q, core, up } ざあざあを 音の 高さ（× up 倍）で 細く しぼった 音。core は osc（しん）の 大きさ（0〜1）。filter・osc2・fm とは いっしょに 使わない
 //   filter  … { type, f（Hz）, q, env（f に たす Hz）, decay（秒）, key（音の 高さに ついていく 割合 0〜1）}
 //   gate    … 音の 長さの うち 鳴らす 割合（ふだん 0.92。スタッカートは 0.45 を かける）
 //   gain    … 音量の そろえ（チャンネルの v に かける）
@@ -165,6 +166,16 @@ export const INSTRUMENTS = {
     vib: { delay: 0.05, rate: 3, depth: 30 },
     filter: { type: 'bandpass', f: 620, q: 6, env: 260, decay: 0.4, key: 0 },
     gain: 5, alt: 'marimba',
+  },
+  // 木の 笛の 息だけ（ざあざあを 音の 高さで 細く しぼる。しんの 音は かすか）
+  breath: {
+    osc: 'sine', noise: { q: 14, core: 0.05 }, a: 0.35, d: 0.6, s: 0.75, r: 0.7,
+    gain: 9.5, alt: 'wood_flute',
+  },
+  // 枝が すれる（音の 高さは 枝の 太さ）
+  twig: {
+    osc: 'sine', noise: { q: 1.8, core: 0, up: 5 }, a: 0.05, d: 0.18, s: 0.35, r: 0.12,
+    gain: 4.5, alt: 'marimba',
   },
   // ── ファミコンふう ──
   chip_lead: {
