@@ -34,7 +34,7 @@ export const C19A_ABILITIES = {
   m20_kt_splash: own('水打ち', 'みずうち', 7, 'enemy', two({ type: 'magic', base: [238, 264], thr: 99, element: 'dark' }, { type: 'debuff', stat: 'def', mult: 0.87, chance: 0.28 }), '水の上に、羽の跡が走った！', 'dark_slash', '水面の影が、羽で打つ。1体に闇のダメージ。守りを下げる事がある。'),
   m20_kt_dive: own('もぐる影', 'もぐるかげ', 7, 'self', two({ type: 'buff', stat: 'def', mult: 1.6, dur: 12 }, { type: 'buff', stat: 'mag', mult: 1.2, dur: 24 }), '{a}の影が、水の底へ消えた！', 'dark1', '水の底へ、もぐる。少しの間、攻撃が効きにくくなり、魔力も上がる。'),
   // ── せきとめ ──
-  m20_sk_store: own('水をためる', 'みずをためる', 6, 'self', two({ type: 'charge', mult: 1.8 }, { type: 'heal', base: [150, 180], thr: 99 }), '{a}の後ろに、水が、たまって行く！', 'water', '体で、水をせき止める。次の攻撃が大きくなり、HPも少し回復する。'),
+  m20_sk_store: own('水をためる', 'みずをためる', 6, 'self', two({ type: 'charge', mult: 1.8 }, { type: 'heal', base: [150, 180], thr: 99 }), '{a}の後ろに、水が、たまって行く！', 'water', '体で、水をせき止める。次の一撃の力が1.8倍になる（何回も当たる技や全体の技は、最初の1回だけ。呪文には効かない）。HPも少し回復する。'),
   m20_sk_away: own('どく', 'どく', 10, 'enemies', { type: 'phys', mult: 0.96 }, '{a}が、横にどいた！たまった水が、流れて来た！', 'whirlpool', '横にどいて、水を流す。敵みんなにダメージ。'),
 
   // ── ねこそぎ ──
