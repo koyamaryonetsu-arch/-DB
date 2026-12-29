@@ -216,3 +216,10 @@ test('強さ: 知って いる 4人・完全オート・1人だけ で 勝てる
     assert.ok(l.some((r) => r.outcome === 'win') && l.every((r) => r.seconds <= 660), `${boss} ${party} ${mode} ${l.map((r) => `${r.outcome} ${Math.round(r.seconds)}`)}`);
   }
 });
+
+test('第4幕の ボスの 最初の 一手は おくれる。体力・速さ・力は かわらない', () => {
+  for (const sp of ['c18d_karisu', 'c18d_ikizumari', 'c18d_ooiki']) {
+    const c = MONSTERS[sp].c18, b = battle(sp), g = body18(b); assert.equal(c.head, 40, sp); assert.equal(g.atb, -40, sp);
+    delete c.head; try { const p = battle(sp), q = body18(p); assert.ok(q.atb > 0, sp); for (const k of ['maxHp', 'atk', 'def', 'agi', 'dmgRate']) assert.equal(g[k], q[k], `${sp} ${k}`); } finally { c.head = 40; }
+  }
+});
