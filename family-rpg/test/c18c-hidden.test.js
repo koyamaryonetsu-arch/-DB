@@ -1,4 +1,4 @@
-// まだ 開いて いない 幕（第6部 第1章 第3幕）の 魔物・品・曲が、一覧・配合・卵・ガチャ・宝箱に 出ない。開けたら 出る
+// 開く 前の 幕（第6部 第1章 第3幕）の 魔物・品・曲が、一覧・配合・卵・ガチャ・宝箱に 出ない。開けたら 出る
 //   開けた 時は、べつの node で 旗（PART6_C18A_OPEN・B・C）だけ true に した 物を 読んで しらべる（作りは c18a-hidden-r173.test.js と おなじ）
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
@@ -58,4 +58,4 @@ test('幕を 開けた 時: ぜんぶ 出る', async () => {
   assert.ok(o.items >= 19 && o.sources === 1, JSON.stringify(o));
 });
 
-test('今の 旗: 閉じて いる', () => assert.equal(PART6_C18C_OPEN, false));
+test('今の 旗: 開いて いる', () => assert.equal(PART6_C18C_OPEN, true));

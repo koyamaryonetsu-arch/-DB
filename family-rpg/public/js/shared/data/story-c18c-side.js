@@ -156,7 +156,7 @@ const wrap = (prev, id) => (x) => {
   const now = questNow18b(id)(x) || oldQuest18(id)(x) ? null : TALK[id](x); if (!now) return run0(prev, x);
   if (id === 'c18a_orca_h') return [...now, ...coat18(x)]; // 第1幕の コートを まだ もらって いない 人
   const l = base(prev, x); if (l.some((q) => q[0] === 'flag')) return l;
-  return id === 'c17d_ship' ? [...now, ...l.filter((q) => !(q[0] === 'say' && q[1] === SV))] : l.some(BUSY) ? [...now, ...l] : now;
+  return id === 'c17d_ship' ? [...now, ...l.filter((q) => !(q[0] === 'say' && q[1] === SV))] : l.some(BUSY) ? [...now, ...(id === 'c15a_chizu' ? l.filter((q) => q[0] !== 'say') : l)] : now; // チズ … 前の 幕の 一言は 重ねず、発見帳の 用事だけ
 };
 const kuga = (prev) => (x) => {
   if (!x.flag(C.start)) return run0(prev, x);

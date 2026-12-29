@@ -3,7 +3,7 @@
 //   ★ 開く 時は、第1・2幕の 旗（c18a-flags.js・c18b-flags.js）も かならず true（test/c18c-base.test.js が 見て いる）
 import { C18B } from './c18b-flags.js';
 
-export const PART6_C18C_OPEN = false;
+export const PART6_C18C_OPEN = true;
 export function hideC18c(table, add, open = PART6_C18C_OPEN) {
   if (open) return table;
   const ids = new Set(Object.keys(add));

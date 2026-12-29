@@ -192,7 +192,7 @@ const wrap = (prev, id) => (x) => {
   const q = QUEST[id]?.(x); if (q && !OLDSCREEN(x)) return q;
   const l = list(prev, x); if (q) return [TELL, ...l]; if (l.some((s) => s[0] === 'flag') && id !== 'c18a_x_door7') return l;
   const say = QUIET18.on || oldQuest18(id)(x) ? null : TALK18B[id]?.(x); if (!say) return l; if (id === 'c18a_x_door7') return OLDSCREEN(x) ? [TELL, ...l] : say;
-  return l.some(BUSY) ? [...say, ...l] : l.length > 1 ? [...say, ...l.filter((s) => s[0] === 'call')] : say; // call は まだ 渡して いない 品（第1幕の コート・ドコの 牛乳 など。story-c18a-side.js の wrap と 同じ）
+  return l.some(BUSY) ? [...say, ...(id === 'c15a_chizu' ? l.filter((s) => s[0] !== 'say') : l)] : l.length > 1 ? [...say, ...l.filter((s) => s[0] === 'call')] : say; // call は まだ 渡して いない 品（第1幕の コート・ドコの 牛乳 など。story-c18a-side.js の wrap と 同じ）
 };
 // ただいま号（丘）: 「おかえりなさい」の 所だけ 入れかえて、前からの 用事（甲板へ 上がる・行き先）は そのまま
 const ship = (x) => stage(x, [[B.act2, () => S(SV, '呼んでほしい方のお名前が、\nありましたら、うかがいます。')], [B.eater, () => next(x, 'svb', [S(SV, 'ゆうべ、上の方から、声が、\nたくさん通って行きました。'), S(SV, 'お名前が分からず、\nおかえりなさい、とだけ。')])], [B.call, () => S(SV, '港の皆さんの声も、お預かりして、\n夜に、お届けしています。')]]);
