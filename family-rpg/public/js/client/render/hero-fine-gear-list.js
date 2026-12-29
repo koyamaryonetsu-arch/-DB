@@ -360,6 +360,7 @@ r88_sm_fuku sailor #f8f8fe #2c4c9c #ffffff
 r88_hg_apron apron #f0f0f4 #6c5c54 #ffffff ap=#d8d8e4
 c14d_t_apron apron #fff4e4 #6c5040 #ffffff ap=#f0a03a g=#e8506a
 c18df_maekake apron #8ca0a8 #44525c #ffffff ap=#f4efe0 nui=1
+c19af_maekake apron #8a9a6c #4a4632 #ffffff ap=#c8b084 tane=1
 c18bf_maekake apron #7c8c94 #3c4854 #ffffff ap=#5c6c5c g=#c8503c fuda=1
 r88_hg_suit suit #f4f4f8 #b8bccc #ffffff t=silver tie=#6c3c84
 r88_fz_mantle trav #6c3c70 #2c2c54 #ffffff t=gold g=#ff9ac0 e=leaf cape=#a83878 in=#4c2c5c hem=scallop capelet=1
@@ -397,6 +398,8 @@ export const HEAD = parse(`
 c15as_helm helm k=#c8b48c p2=#7a6a48 t=bronze g=#ff8a4a e=mount top=blade side=horn c=#fff0d0
 c18ds_helm kinomi a=#9c6c40 b=#d8b070 c=#7cae4c
 c18df_su subo a=#a8845c b=#ece6d8
+c19af_kanmuri kusawa a=#6f9a4a b=#a8b85c
+c19af_ooba ooba a=#5c9458 b=#3c6c44
 c18as_helm helm k=#8c9cac p2=#465668 t=bronze g=#ffd890 e=eye top=ridge side=fin c=#a06c48
 c18bs_helm helm k=#8ca4a8 p2=#5c4c44 t=bronze g=#a8f0e0 e=eye top=ridge side=fin c=#4c94a8
 c17cs_helm helm k=#a48ae8 p2=#e87c8c t=gold g=#5ad8f0 e=leaf top=feather side=wing c=#ffb04c

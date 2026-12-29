@@ -10,7 +10,7 @@ import { bez, curve, arc, fineMat } from './hero-fine-canvas.js';
 import { metalOf } from './hero-fine-regal-kit.js';
 import { crystal } from './hero-fine-arms.js';
 
-const FORM = { c18bf_obi: 'obi', c18bf_megane: 'megane', c18bf_kanzashi: 'kanzashi', c18cf_akari: 'akari', c18cf_eri: 'eri', c18cf_mado: 'mado', c18df_erimaki: 'erimaki' };
+const FORM = { c18bf_obi: 'obi', c18bf_megane: 'megane', c18bf_kanzashi: 'kanzashi', c18cf_akari: 'akari', c18cf_eri: 'eri', c18cf_mado: 'mado', c18df_erimaki: 'erimaki', c19af_akari: 'mizu' };
 let R = 0;
 const rope = () => R || (R = fineMat({ r: ['#5c4630', '#84684a', '#ac9068', '#ccb488', '#e6d4ac', '#fbf0d2'], th: [-0.42, -0.08, 0.3, 0.68, 0.93], ln: '#3a2a20' }));
 
@@ -56,6 +56,19 @@ function akari(cv, P, body, G) {
   cv.glaze(X(k), y + 3.0, 0.62, 0.95, '#ff8c34', 0.95); cv.glaze(X(k), y + 3.3, 0.3, 0.5, '#fff8d0', 1);
   cv.part({ ol: 'line' }); cv.poly(at([[-0.7, 0.3], [0.7, 0.3], [1.75, 1.5], [-1.75, 1.5]]), m); cv.part({ ol: 'line' }); cv.poly(at([[-1.8, 4.0], [1.8, 4.0], [1.5, 5.0], [-1.5, 5.0]]), m);
 }
+// 水明かりのランタン（第6部 第2章 第1幕）: まるい びんに 水。中で 青い 灯が ゆれる。ひもで 腰に 下げる
+function mizu(cv, P, body, G) {
+  const X = P.side ? P.X : (u) => 16 + u, m = metalOf('silver'), d = P.back ? -0.4 : 0.6, k = P.side ? 1.6 : P.back ? -5.4 : 5.4, y = 29.0;
+  cv.part({ ol: 'line', clip: body }); cv.stroke(bez([X(-8), 27.6 - d * 0.6], [X(0), 27.6 + d], [X(8), 27.6 - d * 0.6], 10), 0.46, rope(), { lw: 0.8 });
+  G('skirt', null, { y0: 28, y1: 35 });
+  const at = (l) => l.map(([u, v]) => [X(k) + u, y + v]);
+  cv.glaze(X(k), y + 3.0, 3.6, 3.6, '#8ce4f0', 0.22);
+  for (const s of [-0.8, 0.8]) { cv.part({ ol: 'line' }); cv.stroke(at([[0, -1.6], [s, 0.6]]), 0.22, rope(), { lw: 0.6 }); }
+  cv.part({ ol: 'line' }); cv.ell(X(k), y + 3.0, 2.0, 2.05, WT || (WT = fineMat({ r: ['#2c7c94', '#46a0b4', '#6cc4d0', '#9ce0e4', '#ccf4f0', '#ffffff'], th: [-0.6, -0.3, 0.1, 0.6, 0.9], ln: '#1c4a5c' })), { bulge: 1 });
+  cv.glaze(X(k), y + 3.5, 0.8, 0.8, '#fff6c0', 0.95); cv.glaze(X(k) - 0.8, y + 2.2, 0.4, 0.4, '#ffffff', 0.9);
+  cv.part({ ol: 'line' }); cv.poly(at([[-1.0, 0.5], [1.0, 0.5], [1.2, 1.4], [-1.2, 1.4]]), m); cv.part({ ol: 'line' }); cv.poly(at([[-1.1, 4.7], [1.1, 4.7], [0.8, 5.3], [-0.8, 5.3]]), m);
+}
+let WT = 0;
 let ST = 0, GW = 0;
 const strap = () => ST || (ST = fineMat({ r: ['#1c2438', '#2c384c', '#3c4c68', '#54688a', '#7488a8', '#9cb0c8'], th: [-0.42, -0.08, 0.3, 0.68, 0.93], ln: '#141a28' })), glow = () => GW || (GW = fineMat({ r: ['#c87c2c', '#e89c3c', '#ffb84a', '#ffcc6c', '#ffe09c', '#fff4d0'], th: [-0.6, -0.3, 0.1, 0.6, 0.9], ln: '#6c3c1c' }));
 function eri(cv, P) { // よこむきの 針と、短い 白い 糸
@@ -119,6 +132,7 @@ function kanzashi(cv, H, view, low, style) {
 export function wornAcc(cv, { acc, O, B, hides, hatType, style }) {
   const f = FORM[acc];
   if (f === 'obi') return { body: (P, from, G) => obi(cv, P, Array.from({ length: cv.cur - from + 1 }, (_, i) => from + i), G) };
+  if (f === 'mizu') return { body: (P, from, G) => mizu(cv, P, Array.from({ length: cv.cur - from + 1 }, (_, i) => from + i), G) };
   if (f === 'akari') return { body: (P, from, G) => akari(cv, P, Array.from({ length: cv.cur - from + 1 }, (_, i) => from + i), G) };
   if (f === 'eri') return { body: (P, from, G) => { if (P.back) return; G('torso'); eri(cv, P); } };
   if (f === 'erimaki') return { body: (P, from, G) => { G('torso'); erimaki(cv, P); } };

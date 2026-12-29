@@ -18,7 +18,7 @@ import { worn } from './worn.js';
 export const LOOK_SLOTS = ['weapon', 'armor', 'shield', 'head'];
 export const LOOK_NONE = 'none';
 // 体に 着けて 見える アクセサリー（絵は client/render/hero-fine-acc.js）。ほかの アクセサリーは 今までどおり 絵に 出ない
-export const SHOWN_ACC = new Set(['c18bf_obi', 'c18bf_megane', 'c18bf_kanzashi', 'c18cf_akari', 'c18cf_eri', 'c18cf_mado', 'c18df_erimaki']);
+export const SHOWN_ACC = new Set(['c18bf_obi', 'c18bf_megane', 'c18bf_kanzashi', 'c18cf_akari', 'c18cf_eri', 'c18cf_mado', 'c18df_erimaki', 'c19af_akari']);
 export const accKey = (id) => (SHOWN_ACC.has(id) ? `,${id}` : ''); // 装備の もじれつの 5つめ（ある 時だけ）
 
 // その 部位の 見た目として 使える 品物か
