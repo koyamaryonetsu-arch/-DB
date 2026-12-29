@@ -5,6 +5,7 @@ import { RaceGame } from './race.js';
 import { TennisGame } from './tennis.js';
 import { FuuraFly } from './fuura-fly.js';
 import { useLand } from '../shared/land-names.js'; // 第150回: 家族が つけた 名前
+import { on19 } from './c19a-play.js';
 import { onSail18 } from './c18c-play.js';
 import { closeNameLand, quitLand } from './ui/name-land.js';
 import { onTogether, closeTogether } from './ui/together.js'; // 第159回
@@ -585,6 +586,7 @@ export class Game {
         this.tennis.onMsg(m);
         break;
       case 'sail18': onSail18(this, m); break; // 第6部 第3幕: 帆の 上で はずむ・下りる
+      case 'c19': on19(this, m); break; // 第6部 第2章: もや
       case 'ff': this.fly.onMsg(m); break;
       case 'setPos':
         this.applyPos(m.map, m.x, m.y, m.dir, m.seq, m.fly);
