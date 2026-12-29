@@ -20,7 +20,7 @@ const PEOPLE = {
 };
 // 鳴りやまず: up 重なった 数ごとの 強さ（1・2・3。与える ダメージと いやし）／ mamo 守りの 音の 受ける ダメージ ／ back 返る 大きさ（最大HPの わりあい）・backm 守りの 音 ／ every 耳を すますまでの ふつうの 番（ふだん・半分から）／ open 自分の 音が ひびいた あと ／ wait … beat 動いた あと・mimi 耳を すました あと（全員に 番が 来るまで）・kaeru 返した あと・rest 今だ
 // head … 最初の 一手だけの おくれ（家族が 一度も 命令を えらべない まま 倒れない ように）
-const NARI = { kind: 'nariyamazu', head: 200, up: [1, 1.22, 1.5], mamo: [1, 0.88, 0.76], back: [0.1, 0.46, 0.9], backm: [0.03, 0.05, 0.08], every: [3, 2], open: 1.9, wait: { beat: 150, mimi: 330, kaeru: 150, rest: 330 }, ...PEOPLE };
+const NARI = { kind: 'nariyamazu', head: 200, up: [1, 1.2, 1.45], mamo: [1, 0.88, 0.76], back: [0.17, 0.77, 0.98], backm: [0.04, 0.07, 0.1], every: [3, 3], open: 2.2, wait: { beat: 150, mimi: 330, kaeru: 95, rest: 330 }, ...PEOPLE };
 // くすぶり: weak 包まれた 人の 力 ／ veil 包まれた 人の 受ける ダメージ ／ fog ボスに かかった 時の 効きぐあい・dim その 時の ボスの 力 ／ open せきこんで いる 間 ／ haze はぜ火（最大HPの わりあい。身を 守ると 半分）・graze けむりの 中で かすった 時・miss はずれる わりあい ／ hot 白い 火の はね返り ／ every 赤く なるまでの ふつうの 番 ／ wait … beat・aka 赤く なった あと・haze はぜた あと・seki せきこんだ あと
 const KUSU = { kind: 'kusuburi', head: 200, weak: 0.55, veil: 0.3, fog: 0.6, dim: 0.75, open: 1.7, haze: 1.05, graze: 0.12, miss: 0.5, hot: 0.05, every: 2, wait: { beat: 150, aka: 330, haze: 170, seki: 330 }, ...PEOPLE };
 const RES = (o) => ({ ...BOSS_STATUS, fire: 1.0, ice: 1.0, wind: 1.0, blast: 1.0, bolt: 1.0, light: 1.0, dark: 1.0, water: 1.0, ...o });
@@ -91,8 +91,8 @@ export const MONSTERS_C19B = {
 
   // ── ボス「鳴りやまず」（音の 島の くぼ地）──
   [C19B_NARI]: {
-    name: '鳴りやまず', lv: 180, hp: 76000, mp: 9999, str: 3500, def: 710, agi: 340, mag: 1880, exp: 326000, gold: 99000,
-    speed: 4.8, race: 'material', size: 'xl', boss: true, turns: 1, hit: 'magic', region: 9, spdK: SPDK, dmgK: DMGK,
+    name: '鳴りやまず', lv: 180, hp: 70000, mp: 9999, str: 3500, def: 710, agi: 340, mag: 1880, exp: 326000, gold: 99000,
+    speed: 4.8, race: 'material', size: 'xl', boss: true, turns: 1, hit: 'magic', region: 9, spdK: SPDK, dmgK: { ...DMGK, few: [1.3, 1.4, 1.5, 1.55, 1.9], bare: [1.25, 1.35], solo: 0.8 },
     drops: { bonus: ['c19b_hana', 'star_iron'], medal: C19B_MEDAL[C19B_NARI] }, resist: RES({}), c18: NARI,
     actions: [{ w: 3, id: 'm21n_mane' }, { w: 2, id: 'm21n_hibiki', cond: 'notRecent:m21n_hibiki' }, { w: 1, id: 'm21n_kasa', cond: 'notRecent:m21n_kasa' }],
     desc: '四十年、しまわれたままの音が、重なって、体になった物。だまり方を、知らない。だれの声も、一度聞けば、覚えている。',

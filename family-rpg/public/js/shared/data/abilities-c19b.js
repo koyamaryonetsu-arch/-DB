@@ -38,9 +38,9 @@ export const C19B_ABILITIES = {
   m21_gk_hi: own('火をおこす', 'ひをおこす', 6, 'allies', { type: 'buff', stat: 'atk', mult: 1.24, dur: 26 }, '{a}の、せなかの火が、大きくなった！', 'fire1', 'せなかの火を、大きくする。味方みんなの力を上げる。'),
 
   // ── 鳴りやまず ──
-  m21n_mane: { name: 'まねするな', kana: 'まねするな', ...M, target: 'enemy', effect: { type: 'phys', mult: 0.55 }, cast: '「まねするな」……ノクトの声が、{t}にぶつかった！', anim: 'hit_all', desc: 'ノクトの声が、結晶から飛び出す。1体にダメージ。' },
-  m21n_hibiki: { name: '割れひびき', kana: 'われひびき', ...M, target: 'enemies', effect: { type: 'phys', mult: 0.33 }, cast: '{a}の、割れた音が、ひびき渡った！', anim: 'quake', desc: '割れた音で、全部をゆらす。全員にダメージ。' },
-  m21n_kasa: { name: '塩のかさ', kana: 'しおのかさ', ...M, target: 'enemy', effect: two({ type: 'phys', mult: 0.42 }, { type: 'buff', stat: 'def', mult: 1.18, dur: 16, target: 'self' }), cast: '{a}のかさから、塩が、降って来た！', anim: 'ice1', desc: '塩を降らせて、自分のかさを厚くする。1体にダメージ。少しの間、自分の守りが上がる。' },
+  m21n_mane: { name: 'まねするな', kana: 'まねするな', ...M, target: 'enemy', effect: { type: 'phys', mult: 0.46 }, cast: '「まねするな」……ノクトの声が、{t}にぶつかった！', anim: 'hit_all', desc: 'ノクトの声が、結晶から飛び出す。1体にダメージ。' },
+  m21n_hibiki: { name: '割れひびき', kana: 'われひびき', ...M, target: 'enemies', effect: { type: 'phys', mult: 0.38 }, cast: '{a}の、割れた音が、ひびき渡った！', anim: 'quake', desc: '割れた音で、全部をゆらす。全員にダメージ。' },
+  m21n_kasa: { name: '塩のかさ', kana: 'しおのかさ', ...M, target: 'enemy', effect: two({ type: 'phys', mult: 0.38 }, { type: 'buff', stat: 'def', mult: 1.18, dur: 16, target: 'self' }), cast: '{a}のかさから、塩が、降って来た！', anim: 'ice1', desc: '塩を降らせて、自分のかさを厚くする。1体にダメージ。少しの間、自分の守りが上がる。' },
   [MIMI]: me('耳をすます', 'みみをすます', 'c19nMimi', '結晶が、いっせいに、こちらを向く。次の番に、重なった音が返って来る。'),
   [KAERU]: me('音が返る', 'おとがかえる', 'c19nKaeru', '重なった数だけ、その人へ音が返る。守りの音は、小さい。みんなの音が消えていれば、自分の音がひびく。'),
   [DAMARU]: cmd('だまる', 'だまる', 'self', { type: 'c19nDama' }, '自分の音を消して、身を守る。みんなの音が消えていれば、返る物が無くなる。'),

@@ -17,6 +17,7 @@
 //   ・前の しかけとの ちがい: 色に 合う 手を 返す のでは なく、数の 決まった 物を「だれに 回すか」「いつ 全部 手放すか」
 import { ABILITIES } from './data/abilities.js';
 import { ITEMS } from './data/items.js';
+import { DUAL_TECHS } from './data/dual.js';
 import { AOGU, AOGUB, DAMARU, HAZE, KAERU, MIMI, NERAU, SUU } from './data/abilities-c19b.js';
 import { early } from './battle-c18a.js';
 import { raw, waiting, wound } from './battle-c18b.js';
@@ -36,10 +37,17 @@ export const OTO19 = ['utsu', 'toku', 'iya', 'mamo'];
 export const OTONAME19 = { utsu: '打つ', toku: '呪文', iya: 'いやし', mamo: '守り' };
 const CARE = /heal|revive|regen|cure/i, SOFT = /^(debuff|buff|poison|sleep|confuse|blind|paralyze|silence|dispel|provoke|status|charge)/;
 const FOE = new Set(['enemy', 'enemies', 'group', 'randomEnemy']);
+// 合体技は 二人とも 同じ 音
+function dualSound(id) {
+  const l = DUAL_TECHS[id]?.parts || [], hit = l.find((p) => p.type === 'power');
+  if (hit) return hit.kind === 'magic' ? 'toku' : 'utsu';
+  return l.some((p) => CARE.test(p.type || '')) ? 'iya' : l.length ? 'mamo' : 'utsu';
+}
 // その 命令は どの 音か。だまる・あおぐ・動けない 番は null
 export function soundOf(cmd) {
   if (!cmd) return null;
-  if (cmd.type === 'attack' || cmd.type === 'dual' || cmd.type === 'mahouken') return 'utsu';
+  if (cmd.type === 'attack' || cmd.type === 'mahouken') return 'utsu';
+  if (cmd.type === 'dual') return dualSound(cmd.id);
   if (cmd.type === 'item') { const e = ITEMS[cmd.id]?.effect; return e && partsOf(e).some((p) => CARE.test(p.type || '')) ? 'iya' : 'mamo'; }
   if (cmd.type !== 'ability') return ['incapacitated', 'flee'].includes(cmd.type) ? null : 'mamo';
   const a = ABILITIES[cmd.id], ps = partsOf(a?.effect);
@@ -92,7 +100,7 @@ function kaeru(b, c, ev, st, cf) {
   st.oto = st.fast ? Object.fromEntries(ts.filter((t) => t.alive).map((t) => [t.id, [st.oto[t.id][0], 1]])) : {};
   st.dama = {};
   ev.c19nKaeru = { id: c.id, n: top };
-  beat(ev, cf.wait.kaeru);
+  ev.atbAfter = cf.wait.kaeru; // 返した 後は、すぐ 次が 来る
   ev.upd.push(c, ...all);
 }
 function damaru(b, c, ev, st) {
@@ -128,7 +136,7 @@ function nariPlan(b, c, st, cf, decide) {
   const care = early(b, c, decide, 0.5), ok = care && level(st, c, soundOf(care)) <= 2;
   if (st.mimi) {
     if (ok && people(b).some((a) => ratio(a) < 0.3)) return care;
-    if (chose(b, st)) return DAMA;
+    if (chose(b, st) || (!people(b).some(human) && people(b).every((a) => ratio(a) >= 0.75))) return DAMA; // みんな オートの 時は、弱った 人が いない 時だけ そろって だまる
     if (st.dama[c.id] && !st.oto[c.id]) return DAMA; // もう 消した 人は、そのまま 待つ
   }
   if (ok) return care;

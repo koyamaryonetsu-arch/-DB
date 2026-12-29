@@ -41,6 +41,7 @@ const { C18C_BATTLE, C18C_LV } = await import('../public/js/shared/maps/c18c-fla
 const { C18D_BATTLE, C18D_LV } = await import('../public/js/shared/maps/c18d-flags.js');
 const { C19A_BATTLE, C19A_LV, C19A_TABLE } = await import('../public/js/shared/maps/c19a-flags.js');
 const { PICK, KASA } = await import('../public/js/shared/data/abilities-c19a.js');
+const { soundOf } = await import('../public/js/shared/battle-c19b.js');
 const { DAMARU } = await import('../public/js/shared/data/abilities-c19b.js');
 const { T19B } = await import('../public/js/shared/data/encounters-c19b.js');
 const { ENTER, BLOW } = await import('../public/js/shared/data/abilities-c18d.js');
@@ -137,7 +138,7 @@ function firstAct(b, a, know = false) {
   }
   if (!know && st && !st.won && st.kind === 'nariyamazu' && st.backs[0] + st.backs[1] + st.backs[2] > 0) {
     const k = `${st.mimi}/${st.backs}/${st.hibis}`;
-    if (a.sim18?.k !== k) a.sim18 = { k, see: b.rng.chance(0.6) };
+    if (a.sim18?.k !== k) a.sim18 = { k, see: b.rng.chance(0.45) };
     if (st.mimi && a.sim18.see && put(b, a, b.rng.chance(0.7) ? asCmd(DAMARU) : { type: 'defend' })) return true;
   }
   if (!know && st && !st.won && st.kind === 'kusuburi' && st.bangs > 0) {
@@ -146,7 +147,13 @@ function firstAct(b, a, know = false) {
     const id = (st.iro === 'aka' ? a.sim18.see : a.sim18.both) && needs18(b, a, decideAlly);
     if (id && put(b, a, asCmd(id))) return true;
   }
+  // 鳴りやまず: 「続けると、強くなる」を 見て、同じ 音を 続けたがる（だれでも。前の 番と 同じ 命令。弱った 人が いる 時・前ぶれの 後は ふだん通り）
+  if (st && !st.won && st.kind === 'nariyamazu' && !st.mimi) {
+    const last = a.keep18;
+    if (last && st.oto[a.id] && soundOf(last) === st.oto[a.id][0] && !['iya', 'mamo'].includes(st.oto[a.id][0]) && b.allies.every((x) => x.fled || (x.alive && x.hp / x.maxHp > 0.55)) && b.rng.chance(0.7) && put(b, a, last)) return true;
+  }
   const cmd = easyBase(b, a, { revive: true });
+  a.keep18 = cmd;
   if (b.command(a.id, cmd, a.controller)?.ok) return true;
   if (g && b.command(a.id, { type: 'attack', target: g.id }, a.controller)?.ok) return true;
   return !!b.command(a.id, { type: 'defend' }, a.controller)?.ok;
