@@ -50,7 +50,7 @@ const T2 = (() => {
 })();
 export const T2_SOIL = [{ id: 't2a', fit: 'l', a: [13, 12], b: [8, 12], over: rect(10, 12, 3, 2) }];
 export const T2_SEED = [{ id: 't2l', kind: 'l', home: [36, 36] }];
-export const T2_CHESTS = [[5, 10], [37, 44]];
+export const T2_CHESTS = [[5, 10], [37, 44], [14, 5]];
 
 // ═════════════ 種の 島 3（根の 穴。46×50）═════════════
 export const T3_POS19 = { arrive: q(22, 46), south: row(22, 23, 49), boss: q(24, 9), bossTrig: rect(12, 15, 27, 1), bossStart: q(24, 13), ana: q(24, 6), hakobe: q(20, 11), start: q(24, 13) };
@@ -78,7 +78,7 @@ export const A1_RUN = [{
 }];
 const runs = (g, l) => { for (const r of l) { for (const [x, y] of r.trunk) for (const d of [0, 1]) g[r.flat ? y + d : y][r.flat ? x : x + d] = 'T'; for (const a of Object.values(r.arms)) for (const c of a.cells) box(g, c, a.ch); for (const j of r.joints) box(g, j.box, '+'); g[r.dock[1]][r.dock[0]] = 'D'; } return g; };
 const A1 = (() => { const g = grid(44, 46, 'W'); fill(g, 5, 31, 38, 42, '='); fill(g, 21, 43, 23, 44, 'k'); fill(g, 5, 9, 6, 30, '='); fill(g, 5, 6, 26, 8, '='); fill(g, 9, 15, 13, 18, '='); fill(g, 31, 12, 37, 20, '='); fill(g, 33, 11, 34, 11, '='); return runs(g, A1_RUN); })();
-export const A1_CHESTS = [[9, 18]];
+export const A1_CHESTS = [[9, 18], [37, 41]];
 
 // ═════════════ 雨の 島 2（さかさの 船。46×48）═════════════
 export const A2_POS19 = { arrive: q(22, 44), south: row(22, 23, 47), north: row(24, 25, 18), back: q(26, 21), toyo: q(19, 40), nedoko: [q(26, 39), q(29, 39)], tsugi: q(22, 38), koshi: rect(8, 43, 31, 1), start: q(22, 41), nemuru: q(26, 40) };

@@ -86,6 +86,8 @@ export const stateFor19 = (book, x, y) => (all19(book).find((c) => c.R.has(key(x
 
 // ───── しるし（地図の とびら・置き物が 見る。サーバーと 画面で 同じ 答え）─────  st … { seeds, boards, ends: { 種の id: 'a'|'b' 植えた はし（絵だけ） } }
 //   '@s19:<土>' 渡れる・'@g19:<土>:<h|l|f>' その 形が 育って いる（うしろに ':a'・':b' … 植えた はし）・'@h19:<種>' 袋が はじめの 所に ある・'@w19:<水路>' 干上がって いる・'@b19:<分かれ道>:<L|R>' 板の 向き。ほかは undefined
+export const SPAN19 = { '@okum19': ['c19a_g_0', 'c19a_g_end'] }; // 印と 印の 間（オクミが 雨の 島に 来て いる）
+export const span19 = (k, has) => { const s = SPAN19[k]; return s ? !!has(s[0]) && !has(s[1]) : undefined; };
 export function flag19(book, st, f) {
   const m = /^@([sghwb])19:(\w+)(?::(\w))?(?::(\w))?$/.exec(f); if (!m) return undefined; if (!book || !st) return false; const [, k, id, a, b] = m;
   if (k === 's') { const s = book.soils?.find((q) => q.id === id); return !!s && passes19(st.seeds, book.seeds, s); }

@@ -3,11 +3,12 @@
 //   ・葉の 舟: 乗って いる 間は 歩けない。左右の ボタンは 舟の 向きを えらぶ（画面で 見えて いる 方へ）。着く 所は サーバーが 決める
 //   ・根の 海の 舟: 家族は みんな 同じ 舟。こいで いる 人の 画面が 動かし、ほかの 人の 画面は ついて 行く。こぐ 人が 止まって いれば、だれでも こげる
 //   ・種が 舞った 後・雨が やんだ 後の 地面（map.skin19）: タイルを まとめて 替える（通れる 所は 同じ）
-import { BOAT19, boatAt19, flag19, ride19, seat19, sideOf19 } from '../shared/c19a-rules.js';
+import { BOAT19, boatAt19, flag19, span19, ride19, seat19, sideOf19 } from '../shared/c19a-rules.js';
 import { TS } from './render/tiles.js';
 
 const near = (f, x, y) => Math.hypot(x - f.me.x, y - f.me.y) < 7, sfx = (f, id) => f.game.audio?.sfx(id);
 export function notePlay19(f, d) { // snap の sc19 が 来た
+  f.kug19 = !!d?.k; // クガは 船着き場に いる
   const was = f.sc19?.map === f.mapId ? f.sc19 : null, st = d?.s ? { seeds: d.s, boards: d.b, ends: d.e } : null; f.sc19 = d ? { map: f.mapId, st, o: d.o || null } : null;
   if (st && was?.st && f.me) { // 育った・抜けた・水が うつった
     for (const s of f.map.play19?.soils || []) { const on = (q) => flag19(f.map.play19, q, `@s19:${s.id}`) || ['h', 'l', 'f'].some((k) => flag19(f.map.play19, q, `@g19:${s.id}:${k}`)); if (on(st) !== on(was.st) && (near(f, ...s.a) || near(f, ...s.b))) sfx(f, on(st) ? 'c18d_eda' : 'c15b_rustle'); }
@@ -16,7 +17,7 @@ export function notePlay19(f, d) { // snap の sc19 が 来た
   const r = d?.r, run = r && f.map.play19?.runs?.find((q) => q.id === r.id); if (!run) { f.ride19 = null; return; }
   const t0 = f.time - r.t, old = f.ride19; f.ride19 = old?.run === run && old.map === f.mapId && Math.abs(old.t0 - t0) < 1500 ? { ...old, t0: old.t0 + (t0 - old.t0) * 0.15, first: r.b, picks: { ...r.p, ...(f.time - old.sent < 400 ? old.picks : {}) }, m: r.m } : { run, map: f.mapId, t0, first: r.b, picks: r.p, m: r.m, sent: -1e9 };
 }
-export const play19FieldFlag = (f, k) => (k.startsWith('19:', 2) ? (f.sc19?.map === f.mapId && f.sc19.st ? flag19(f.map.play19, f.sc19.st, k) : flag19(f.map?.play19, null, k)) : undefined);
+export const play19FieldFlag = (f, k) => (k === '@kug19' ? !!f.kug19 : k === '@okum19' ? span19(k, (q) => f.hasFlag(q)) : k.startsWith('19:', 2) ? (f.sc19?.map === f.mapId && f.sc19.st ? flag19(f.map.play19, f.sc19.st, k) : flag19(f.map?.play19, null, k)) : undefined);
 
 const riding = (f) => { const r = f.ride19; return r && r.map === f.mapId && r.m.includes(f.game.sid) ? r : null; }, boatNow = (f, r) => { const v = ride19(r.run, r.first, r.picks); return { v, b: boatAt19(v, r.run, Math.max(0, (f.time - r.t0) / 1000 - BOAT19.wait)) }; };
 const seaOf = (f) => (f.map?.boat19 && f.sc19?.map === f.mapId ? f.sc19.o : null);

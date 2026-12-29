@@ -19,3 +19,11 @@ export const C19A_MARK = {
 };
 export const C19A_ITEM = { hige: 'c19a_hige', ito: 'c19a_ito', kanmuri: 'c19af_kanmuri', ooba: 'c19af_ooba', akari: 'c19af_akari', maekake: 'c19af_maekake' }; // 根のひげ・雨の糸・草かんむり・雨よけの大葉・水明かりのランタン・種まきの前かけ
 export const C19A_GIFT = { kanmuri: 'c19a_g_kanmuri', akari: 'c19a_g_akari' }; // より道の ほうび（1人ずつ 1回）
+// 宝箱（場所は c19a-rows.js の C19A_CHEST_SPOTS と 同じ じゅん。数は 戦いの 係が 直して よい）
+export const C19A_CHESTS = {
+  c19a_b1: { item: C19A_ITEM.hige, n: 3 }, c19a_b2: { item: 'star_sand', n: 30 }, // 種の 島1
+  c19a_b3: { item: C19A_ITEM.hige, n: 3 }, c19a_b4: { gold: 76000 }, c19a_b5: { item: 'land_shard', n: 30 }, c19a_b6: { item: C19A_ITEM.hige, n: 4 }, // 種の 島2・3
+  c19a_b7: { item: C19A_ITEM.ito, n: 3 }, c19a_b8: { item: 'silver_shard', n: 32 }, // 雨の 島1
+  c19a_b9: { gold: 80000 }, c19a_b10: { item: 'star_shard', n: 30 }, c19a_b11: { item: C19A_ITEM.ito, n: 4 }, c19a_b12: { item: 'land_shard', n: 30 }, // 雨の 島2・3
+};
+export const C19A_CHEST_IDS = Object.keys(C19A_CHESTS);
