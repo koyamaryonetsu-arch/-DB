@@ -3,7 +3,7 @@
 // とくべつな こうか（shared/battle-c19a.js）: c19nPick 命令「つむ」（所ごとに 1つ。spot 0 左・1 真ん中・2 右）・c19nEat 実を 食べる ／ c19aKasa 命令「かさを開く」・c19aSky 空が 移る
 // 絵は ぜんぶ 主役の 見える skfx の 形（client/render/skfx-m20.js）
 export const PICK = ['m20n_pick0', 'm20n_pick1', 'm20n_pick2'], EAT = 'm20n_eat', PULL19 = 'm20n_pull';
-export const KASA = 'm20a_kasa', SKY = 'm20a_sky';
+export const KASA = 'm20a_kasa', SKY = { ko: 'm20a_ko', zaa: 'm20a_zaa', kami: 'm20a_kami', hare: 'm20a_hare' }; // 空が 移る（移った 先の 空ごとに 1つ。絵が ちがう だけ）
 const M = { kind: 'monster', mp: 0 };
 const me = (name, kana, type, desc) => ({ name, kana, ...M, target: 'self', effect: { type }, cast: '', anim: 'charge', desc });
 const cmd = (name, kana, effect, desc) => ({ name, kana, kind: 'skill', mp: 0, target: 'self', noAuto: true, cmdOnly: true, effect, cast: '', anim: 'charge', desc });
@@ -49,6 +49,9 @@ export const C19A_ABILITIES = {
   // ── ながあめ ──
   m20a_drop: { name: '重い一つぶ', kana: 'おもいひとつぶ', ...M, target: 'enemy', effect: { type: 'phys', mult: 0.57 }, cast: '重い一つぶが、{t}の上に、落ちた！', anim: 'water', desc: '重い雨つぶを、一つ落とす。1体にダメージ。' },
   m20a_flow: { name: '流しこむ', kana: 'ながしこむ', ...M, target: 'enemies', effect: { type: 'magic', base: [252, 278], thr: 99, element: 'ice' }, cast: '{a}が、段の水を、流しこんだ！', anim: 'whirlpool', desc: '段の水を、まとめて流しこむ。全員に氷のダメージ。' },
-  [SKY]: me('空が移る', 'そらがうつる', 'c19aSky', '空が、次の空に移る。どしゃ降り・雷・晴れ間・小雨の四つがある。'),
+  [SKY.ko]: me('小雨', 'こさめ', 'c19aSky', '空が、小雨に移る。全員に、小さなダメージ。'),
+  [SKY.zaa]: me('どしゃ降り', 'どしゃぶり', 'c19aSky', '空が、どしゃ降りに移る。全員に、大きなダメージ。開いたかさの中は、四分の一。'),
+  [SKY.kami]: me('雷', 'かみなり', 'c19aSky', '空が、雷に移る。開いたかさに落ちる。だれも開いていなければ、一番高い、ながあめに落ちる。'),
+  [SKY.hare]: me('晴れ間', 'はれま', 'c19aSky', '雲が、少しの間、切れる。次の空まで、攻撃がよく効く。'),
   [KASA]: cmd('かさを開く', 'かさをひらく', { type: 'c19aKasa' }, '次と、その次の空の間、かさを開く。一番弱っている一人も入る。どしゃ降りの傷は四分の一。雷は、開いたかさに落ちる。'),
 };

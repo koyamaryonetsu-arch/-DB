@@ -238,7 +238,7 @@ export const AME_KIT = {
   init: (b) => { const st = { sky: ['ko', 'zaa'], kasa: {}, down: 0, hits: 1, run: 0, fast: 0, zk: 0, dry: 0, slip: {}, opens: 0, shuts: 0, burns: 0, selfs: 0, n: { ko: 0, zaa: 0, kami: 0, hare: 0 } }; push(b, st, b.rng.chance(0.5) ? 'ko' : 'hare'); return st; },
   hello: () => ['四十年ぶんの雨雲が、', '体を、起こした！'],
   tell: (b, st) => (st.down ? 'kami19' : st.sky[0] === 'zaa' ? 'zaa19' : st.sky[0] === 'hare' ? 'hare19' : null),
-  next: (b, st, cf, stuck) => (stuck || st.hits > 0 ? null : SKY),
+  next: (b, st, cf, stuck) => (stuck || st.hits > 0 ? null : SKY[st.sky[1]]),
   block: (b, st, cmd, c) => (cmd.id === KASA && c && st.kasa[c.id] ? 'まだ、開いている' : null),
   chosen: (b, st, cmd) => cmd?.id === KASA,
   fx: { c19aKasa: openKasa, c19aSky: sky },
