@@ -19,14 +19,14 @@ const H = (helm, R, rarity, k) => ({ type: 'head', rank: R, rarity, ...(helm ? {
 const S = (R, rarity, k) => ({ type: 'shield', rank: R, rarity, def: Math.round(CLOTH[R] * k) });
 
 export const C18D_SHOP_K = { lo: 2.92, mid: 2.93, hi: 2.94 };
-const WK = 2.139, SK = C18D_SHOP_K;
+const WK = 2.139, SK = C18D_SHOP_K; // 斧・こん棒・短剣は、宝の地図の 主の 武器（j5）に 1つ とどかない 数を じかに 書く（店の 品より、集めて 手に 入れる 品が 強い: test/job5-r117.test.js）
 const fx = (k) => [{ k, v: 3 }];
 const SHOP = {
   c18ds_sword: { ...W('sword', 10, 0, WK), name: '年輪の剣', price: 104800, bonus: { str: 14, hp: 34 }, fx: fx('el_wind'), desc: '大きな木から落ちた枝を、丸ごとけずり出した剣。刃の横に、年輪が百ほど見える。力とHPが少し上がり、風の技が少し強くなる。' },
-  c18ds_axe: { ...W('axe', 10, 0, WK), name: '枝打ちのオノ', price: 104800, bonus: { hp: 58, str: 9 }, fx: fx('el_fire'), desc: '黒くなった枝だけを、落とすためのオノ。白い枝には、なぜか当たらない。HPと力が少し上がり、炎の技が少し強くなる。' },
-  c18ds_bat: { ...W('bat', 10, 0, WK), name: '根っこのこん棒', price: 103600, bonus: { str: 15, def: 7 }, fx: fx('el_bolt'), desc: '根の曲がりを、そのまま持ち手にしたこん棒。持つと、少し下へ引かれる。力と守りが少し上がり、雷の技が少し強くなる。' },
+  c18ds_axe: { ...W('axe', 10, 0, WK), atk: 234, name: '枝打ちのオノ', price: 104800, bonus: { hp: 58, str: 9 }, fx: fx('el_fire'), desc: '黒くなった枝だけを、落とすためのオノ。白い枝には、なぜか当たらない。HPと力が少し上がり、炎の技が少し強くなる。' },
+  c18ds_bat: { ...W('bat', 10, 0, WK), atk: 202, name: '根っこのこん棒', price: 103600, bonus: { str: 15, def: 7 }, fx: fx('el_bolt'), desc: '根の曲がりを、そのまま持ち手にしたこん棒。持つと、少し下へ引かれる。力と守りが少し上がり、雷の技が少し強くなる。' },
   c18ds_whip: { ...W('whip', 10, 0, WK), name: '若枝のムチ', price: 102800, bonus: { agi: 19, def: 8 }, fx: fx('el_light'), desc: '皮の白い、若い枝をよって作ったムチ。よくしなって、必ずもどる。素早さと守りが少し上がり、光の技が少し強くなる。' },
-  c18ds_dagger: { ...W('dagger', 10, 0, WK), name: '巣作りのナイフ', price: 102400, bonus: { agi: 26 }, crit: 0.03, fx: fx('el_ice'), desc: '枝のはしを、ななめに切るための小さな刃。長さは、いつも同じにそろう。素早さと会心が上がり、氷の技が少し強くなる。' },
+  c18ds_dagger: { ...W('dagger', 10, 0, WK), atk: 153, name: '巣作りのナイフ', price: 102400, bonus: { agi: 26 }, crit: 0.03, fx: fx('el_ice'), desc: '枝のはしを、ななめに切るための小さな刃。長さは、いつも同じにそろう。素早さと会心が上がり、氷の技が少し強くなる。' },
   c18ds_staff: { ...W('staff', 10, 0, 2.12), name: '一枚葉のつえ', price: 101400, bonus: { mag: 40, heal: 42 }, fx: fx('el_light'), desc: '葉を一枚だけ残した枝のつえ。どこにいても、足元に、丸い光が一つ落ちる。魔力と回復の力が上がり、光の技が少し強くなる。' },
   c18ds_robe: { ...A('robe', 10, 0, SK.mid), name: '葉重ねのローブ', price: 105000, bonus: { mag: 26, mp: 26 }, resist: { dark: 0.9 }, desc: '落ちた葉を、色の順に重ねてぬったローブ。歩くと、後ろから足音がする。魔力とMPが上がり、闇に少し強くなる。' },
   c18ds_gi: { ...A('gi', 10, 0, SK.lo), name: '木登りの道着', price: 104600, bonus: { agi: 26, str: 9 }, resist: { bolt: 0.9 }, desc: 'ひざとひじに、当て皮のある道着。一番上まで登った人は、まだいない。素早さと力が少し上がり、雷に少し強くなる。' },
