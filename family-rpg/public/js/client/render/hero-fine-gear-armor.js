@@ -244,6 +244,12 @@ const TORSO = {
     if (C.S.fuda) {
       tags(cv, P.side ? FUDA_S : FUDA, X, C); G('torso'); return;
     }
+    if (C.S.tane) { // 種まきの前かけ: ポケットが 九つ。右下の 一つだけ、底が 抜けている（第6部 第2章 第1幕）
+      const th = C.nui || (C.nui = cloth6('#6a5438')), sd = C.sd || (C.sd = ['#8c4c24', '#e0b058', '#5c7c3c'].map((c) => cloth6(c))), st = (a, b) => { cv.part({ ol: 'none', clip: id, cast: false }); cv.stroke([a, b], 0.12, th, { n: [0, 0] }); };
+      const pk = (u, v, w, h, n) => { cv.part({ ol: 'soft', clip: id }); cv.poly([[X(u - w), v], [X(u + w), v], [X(u + w * 0.94), v + h], [X(u - w * 0.94), v + h]], C.apron, { n: 'bevel', bw: 0.22, bs: 0.7 }); st([X(u - w * 0.94), v + 0.3], [X(u + w * 0.94), v + 0.3]); if (n % 3 === 1) for (const d of [-0.4, 0.1, 0.5]) { cv.part({ ol: 'line', clip: id, cast: false }); cv.ell(X(u + d * w), v - 0.1, 0.28, 0.24, sd[(n + 1) % 3], { bulge: 1 }); } if (n === 8) { cv.part({ ol: 'soft', clip: id, cast: false }); cv.poly([[X(u - w * 0.8), v + h - 0.3], [X(u + w * 0.8), v + h - 0.3], [X(u + w * 0.6), v + h + 0.3], [X(u - w * 0.6), v + h + 0.3]], th, {}); cv.part({ ol: 'line', cast: false }); cv.ell(X(u + 0.2), v + h + 1.0, 0.26, 0.24, sd[0], { bulge: 1 }); } };
+      if (P.side) { for (let i = 0; i < 3; i++) pk(1.5 + i * 0.2, 29.0 + i * 2.05, 1.5, 1.5, i === 2 ? 8 : i); } else { for (let i = 0; i < 9; i++) { const c = i % 3 - 1, r = (i / 3) | 0; pk(c * (3.0 + r * 0.22), 28.9 + r * 2.05 + Math.abs(c) * -0.1, 1.2, 1.5, i); } }
+      G('torso'); return;
+    }
     if (C.S.nui) { // すその ぬい目が 細かい（第6部 第1章 第4幕）
       const th = C.nui || (C.nui = cloth6('#6c7c8c')), h = P.side ? [[-0.5, 34.5], [4.1, 34.2]] : [[-5.4, 33.9], [-2.8, 34.6], [0, 34.3], [2.8, 34.6], [5.4, 33.9]], L = (a, b) => { cv.part({ ol: 'none', clip: id, cast: false }); cv.stroke([a, b], 0.13, th, { n: [0, 0] }); };
       for (const dy of [0, -0.8]) for (let i = 1; i < h.length; i++) { const [a, b] = [h[i - 1], h[i]], n = P.side ? 7 : 5; for (let k = 0; k < n; k++) { const at = (t) => [X(a[0] + (b[0] - a[0]) * t), a[1] + (b[1] - a[1]) * t + dy]; L(at((k + 0.2) / n), at((k + 0.72) / n)); } }

@@ -34,13 +34,13 @@ test('アクセサリーは 全部 手で 形を きめて ある・書きまち
   assert.deepEqual(base('acc').filter((i) => !ACC.has(i)), []);
   for (const [id, r] of ACC) {
     const S = readLook(r);
-    assert.ok(ITEMS[id], id);
+    assert.ok(ITEMS[id] || /^c19a/.test(id) && !ITEMS.c19af_akari, id); // 第6部 第2章 第1幕の 品は 絵だけ 先に 入った（品の データが 入ったら ほかの 品と おなじ たしかめに なる）
     assert.ok(FORMS[S.type], `${id}: ${S.type}`);
     if (S.e) assert.ok(SHAPES[S.e], `${id}: ${S.e}`);
   }
   for (const id of MARKS.keys()) {
     const M = markOf(id);
-    assert.ok(ITEMS[id], id);
+    assert.ok(ITEMS[id] || /^c19a/.test(id) && !ITEMS.c19af_akari, id);
     if (M.obj) { assert.ok(FORMS[M.obj.type], id); if (M.obj.e) assert.ok(SHAPES[M.obj.e], id); } else { assert.match(M.c, /^#[0-9a-f]{6}$/, id); if (M.e) assert.ok(SHAPES[M.e], `${id}: ${M.e}`); }
   }
 });

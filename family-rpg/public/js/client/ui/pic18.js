@@ -37,7 +37,7 @@ export const paperSize = (L) => +Math.min(7, 64 / (Math.max(...L.map((t) => [...
 export function pic18(g, kind, o = {}) {
   if (!kind) { closePic18(true); return null; }
   g.script?.closeDialog?.();
-  const cutTo = kind.startsWith('cut_d_') && ['at', 'step', 'from'].some((k) => cur?.to[k] !== o[k]); // 第4幕: 場面（at・step・from）が ちがえば、新しい 絵として うつす
+  const cutTo = /^cut_[de]_/.test(kind) && ['at', 'step', 'from', 'n', 'cloth', 'bag', 'old', 'name', 'big'].some((k) => cur?.to[k] !== o[k]); // 第4幕・第2章: 場面（at・step・n など）が ちがえば、新しい 絵として うつす
   if (cur?.kind === kind && !cutTo && kind !== 'title' && kind !== 'cloth18') { cur.from = cur.o || cur.to; cur.to = o.keep ? { ...cur.to, ...o } : o; cur.at = now(); return null; }
   const old = cur, cv = makeCanvas(2, 2), c = { kind, cv, to: o, from: null, t0: now(), at: now(), env: { npcSprite: null, folk: folkOf(g) } };
   c.box = el('div', { class: `pic18 p18-${kind}` }, cv); if (o.lines) c.box.append(el('div', { class: 'p18-lines' }, ...o.lines.map((t, i) => el('div', { class: i ? 'big' : 'small', text: t }))));

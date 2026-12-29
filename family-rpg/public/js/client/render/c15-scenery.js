@@ -22,6 +22,7 @@ import { hull17 } from './tiles-c17a.js';
 import { meltSheet } from './c16bc-ground.js';
 import { ringNow, glint, glintLean, goldLeaf, GLINT_VERT, GLINT_FRAG } from './c17a-ring.js'; // 第159回: 鉄の 葉
 import { ground18 } from './c18-ground.js'; // 第173回 第6部
+import { ground19 } from './c19a-ground.js';
 import { groundArt } from './c15b-ground.js'; // 第151回: 岩の 上・うずまきの 草（prints の art）
 
 const TS = 16, t = (k) => T[`C15A_${k}`], c = (k) => T[`C15C_${k}`], d = (k) => T[`C15D_${k}`], e16 = (k) => T[`C16A_${k}`], b16 = (k) => T[`C16B_${k}`], c16 = (k) => T[`C16C_${k}`], g16 = (k) => T[`C16D_${k}`], a17 = (k) => T[`C17A_${k}`], b17 = (k) => T[`C17B_${k}`], a18 = (k) => T[`C18A_${k}`];
@@ -70,9 +71,9 @@ const ANIM = { jtuft0: [2, 1100], glampon0: [2, 760], gdrumon0: [2, 420], hearta
 const SIZE = { vbloom0: 0.8, vbloom1: 0.8, vbloom2: 0.8, vbloom3: 0.8, vbloom4: 0.8, vbush0: 0.9, vbush1: 0.9, vbush2: 0.9, palm: 0.72, tree: 0.86, umbrella: 0.92, bigshell: 0.94 };
 const LOW = new Set(['nest', 'birdnest']); // 人が 上に のる
 // 第157回: かべの すぐ 前に 立つ 高い 物。2.5D では 上へ いくほど 手前に よせる（かべの 上の 面に 切られない ように）。OPEN … 人が 中に 立つ 口は、人の うしろに かく
-export const WALLY = /^(wclock|wspout|wpatch|wtables|wrope|jdoor|jmoon|jbump|igate|ilines|iback|gdoor|froot|iroot|idoor|iword|ifossil|kumb|klids|kclocks|kmedi|kstove)/, OPEN = /^((froot|iroot)on|igateon|gdooron|jdooron)/;
+export const WALLY = /^(wclock|wspout|wpatch|wtables|wrope|jdoor|jmoon|jbump|igate|ilines|iback|gdoor|froot|iroot|idoor|iword|ifossil|kumb|klids|kclocks|kmedi|kstove|qski|qskusa|qskata|qaki|qakoke|qsido)/, OPEN = /^((froot|iroot)on|igateon|gdooron|jdooron)/;
 // 第173回: かべに ぴったり 付いた 大きな 絵。地面と かべの すぐ 後・人の 前に かく（かべの 面に 切られず、人は いつも 手前）
-export const ONWALL = /^(whangt|wdeckw|wbunkw|wstairw|wports|wcap[lr]|kdoor7|kback|kwin|kpict|pposter|pkite|gswin)$/;
+export const ONWALL = /^(whangt|wdeckw|wbunkw|wstairw|wports|wcap[lr]|kdoor7|kback|kwin|kpict|pposter|pkite|gswin|qahara|qahashi|qafune|qsie)$/;
 const FLIPS = /^(whats|wdune|wroof|wflot|wumb|wlets|wboat|wboxes|irock|gshroom|gcaps|gfern|gbell|gstone|fgem|frock|fpillar|ftree|ispike|idrift|ipillar|vtree[02]|vpine|vbush[02]|vrock[02]|vbloom|ystal|redgem|icegem|yshard|jtree|broad|orchid|bones|dtree|redbush|drock|tusk|glowshroom|tall|thick|reed|fern|rock|tree|umbrella|bone|coral)/;
 let set = null, last = null; const sets = new Map();
 const FIRST = /^(jtuft|glampon|gdrumon|heart|flampon|ftableice|frooton|ilampon|iovenon|itableem|irooton|fire|pearl|fall|pot|lamp|blamp|ylamp)/, half = () => (globalThis.navigator?.deviceMemory || 8) <= 2; // コマの ある 絵は さいしょに（おなじ 段に ならべる）
@@ -374,6 +375,7 @@ export function printCanvas(p) {
   const key = p.art ? `${p.art}|${p.w}|${p.h}${p.id ? `|${p.id}|${p.gap || ''}` : ''}` : `${p.s}|${p.rot || 0}|${+!!p.dry}`;
   if (prints.has(key)) return prints.get(key);
   if (/18$/.test(p.art || '')) { const c = ground18(p); prints.set(key, c); return c; } // 第173回 第6部
+  if (/19$/.test(p.art || '')) { const c = ground19(p); prints.set(key, c); return c; } // 第6部 第2章
   if (p.art) { const c = groundArt(p); prints.set(key, c); return c; }
   const N = Math.ceil(p.s * 1.5) * PR, c = Math.cos(-(p.rot || 0)), n = Math.sin(-(p.rot || 0)), D = new Float32Array(N * N), u = p.s * PR;
   for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) { const X = (x - N / 2 + 0.5) / u, Y = (y - N / 2 + 0.5) / u; D[y * N + x] = printShape(X * c - Y * n, X * n + Y * c + 0.06) * p.s + (fbm(x / 9, y / 9, 12, 2) - 0.5) * 0.3; } // マスで はかった きょり

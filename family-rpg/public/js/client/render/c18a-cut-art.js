@@ -215,4 +215,4 @@ export const paintCut18 = (id, W, H) => CUTS[id]?.(W, H) || null;
 // 第2幕の 大写し（c18b-cut-art.js）でも おなじ どうぐを 使う
 export { scene, fine, put, glow, vig, tone, weave, folds, joint, nail, SU, so, mix, sm, cl, rnd, OLD, YOUNG, YNAIL, WOOD };
 export { thumbHand, holdHand, rr, THR, IRON, FELT, SAIL };
-export { lap, piece, SEAM, BIG, nadeX, night, fire, fray }; // 第4幕の 大写し（c18d-cut-te.js）で つかう
+export { bandage, lap, piece, SEAM, BIG, nadeX, night, fire, fray }; // 第4幕の 大写し（c18d-cut-te.js）で つかう
