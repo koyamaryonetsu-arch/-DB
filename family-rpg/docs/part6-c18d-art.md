@@ -82,6 +82,11 @@
 幹: `dknot` 木のこぶの足場・`dladder` はしご・`drail` 手すり・`dleaf0/1` 葉の船（休み・ふるえる）・`dtag` 落ちた荷札・`dtsugi` ツギの台・`droot` 一番下の根・`dfeather` 止まった羽・`dclaw` つめの跡・`dwords` 字のかべ・`dkids` 低い所の九つの線・`dbranch` 落ちていた白い枝・`dtarumi` すそのたるみ
 うろ: `dstone0/1` ふちの石・`dshade` 木のかげの寝床・`dtwigs` 二本の枝・`dbark0/1` ふちの木
 地面の一枚絵（`prints` の `art`）: `uro18` 帆の丘・`nestring18` 丸い空き地・`ring18` 幹の床の年輪
+- `uro18` … `{ x, y, w, h, id, mask?, dents?, old? }`。`mask` は文字の行（`.` と空白は帆でない。無ければだ円）、`dents` は座った跡のへこみ `[[x, y, 半分のはば, 半分の高さ]]`、`old` は一番古いぬい目の点のならび `[[x, y], …]`。どれも絵の左上からのマス。34×24で、白い鳥 `[17, 9, 3.6, 2.4]`・フウラ `[22.5, 9.6, 1.9, 1.4]` が目安
+- `nestring18` … `{ x, y, w, h, id }`。14×11で、まん中に `dfnest`（はば6マス）
+- `ring18` … `{ x, y, w, h, id, mask? }`。部屋の形なら `mask`、まるい床なら無し
+置き物の大きさ（マス。はば×高さ）: `dtree` 5×8・`dnest0` 1×0.6・`dnest1` 2.5×1.5・`dnest2` 5.5×3・`dnest3` 2.5×2.8・`dfnest` 7×3・`dwbr` `dbbr` 5×4（幹が左。`flip` で右）・`dhome4` 6×4・`dhome7` 6.5×2.5・`dlost7` 5.5×2.8・`dtsugi` 3.5×2.4・`droot` 5×4・`dleaf` 3.5×2.3・`dtarumi` 6×4・`dbark0` 3.2×3.4
+`dclaw`・`dwords`・`dkids` は、`RING` のかべの正面にはる絵（上と左右が、うすく消える）。原点は、かべの下のふち
 
 ## 4. 生き物（人の絵の名前と同じ所で使う。向きは4つ、コマは2つ）
 - フウラ `c18a_fuura` に足した形: `_aruku` 歩く・`_furi` 止まって振り返る・`_nobori` くちばしと足で登る・`_eda` 枝に止まる・`_kuwae` 枝をくわえて立つ・`_kuwaru` 枝をくわえて歩く・`_oku` 枝を置く・`_mawasu` 枝の向きを直す・`_naku` 上を向いて鳴く・`_suwaru` 座る（目は開いている）・`_sotosu` 座って外を向く

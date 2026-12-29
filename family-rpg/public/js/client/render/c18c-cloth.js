@@ -98,3 +98,4 @@ export function under18(p) { // 吹きぬけ: 下の 段の 屋根と 灯。明�
   g.fillStyle = 'rgba(240,206,156,0.4)'; g.fillRect(0, 0, W, H); for (let i = 0; i < 60; i++) glow(g, R(i, 65) * W, R(i, 66) * H, 40, '255,224,168', 0.3, 0.6);
   for (let y = 0; y < p.h; y++) for (let x = 0; x < p.w; x++) if (p.mask[y][x] === 'h' && p.mask[y - 1]?.[x] !== 'h') { const s = g.createLinearGradient(0, y * Q, 0, (y + 1.6) * Q); s.addColorStop(0, 'rgba(70,38,24,0.62)'); s.addColorStop(1, 'rgba(70,38,24,0)'); g.fillStyle = s; g.fillRect(x * Q, y * Q, Q, Q * 1.6); } c.pr = Q; return [c];
 }
+export { shade, patches, outline, smooth, seam, vn, HILL }; // 第4幕（c18d-ground.js）も つかう
