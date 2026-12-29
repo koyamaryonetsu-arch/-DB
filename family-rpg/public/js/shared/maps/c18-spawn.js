@@ -21,7 +21,7 @@ export const SPAWN18 = [
   ...[B.r1, B.r2, B.r3].map((id, i) => [id, C18B_TABLE.rope, [4, 4, 3][i], ROPE_POS18B[i]]),
   ...[C.s1, C.s2, C.s3].map((id, i) => [id, C18C_TABLE.sail, [6, 6, 6][i], SAIL_POS18C[i]]), [C.hold, C18C_TABLE.hold, 5, {}],
   ...[D.n1, D.n2, D.n3].map((id, i) => [id, C18D_TABLE.nest, [5, 6, 4][i], NEST_POS18D[i]]), ...[D.t1, D.t2].map((id, i) => [id, C18D_TABLE.trunk, [5, 3][i], TRUNK_POS18D[i]]),
-  ...[S.t1, S.t2, S.t3].map((id, i) => [id, C19A_TABLE.tane, [5, 6, 3][i], C19A_POS[id]]), ...[S.a1, S.a2, S.a3].map((id, i) => [id, C19A_TABLE.ame, [4, 4, 4][i], C19A_POS[id]]), // 第2章 第1幕。根の 海と 船着き場は 出ない
+  ...[S.t1, S.t2, S.t3].map((id, i) => [id, C19A_TABLE.tane, [4, 2, 5][i], C19A_POS[id]]), ...[S.a1, S.a2, S.a3].map((id, i) => [id, C19A_TABLE.ame, [4, 4, 4][i], C19A_POS[id]]), // 第2章 第1幕。根の 海と 船着き場は 出ない。種の 島2 は ほとんどが 花壇の 里なので 2
   // うろ（c18d_top）には わざと 出さない: 大鳥の いた 所。人が くらして いて、静かな 場面だけ
 ];
 // びんの 山（c18b_bottle_1〜3）は 歩く 魔物が いない 設計: 眠って いる 魔物（sleepers18）だけで、走って 坂を くずすと 起きる（docs/part6/plan-c18b.md の 2章）。

@@ -137,7 +137,7 @@ export const NEKO_KIT = {
       ev.c19nReach = { id: g.id, spot: st.reach };
       ev.warn = true;
     }
-    beat(ev, ripe.length ? cf.wait.reach : cf.wait.beat); // ひげが のびた あとは、全員に 番が 来るまで
+    beat(ev, ripe.length ? cf.wait.reach : cf.wait.beat); // ひげが のびた あとは、つむ 番が、少なくとも 2人に 来るまで
     ev.upd?.push(g);
   },
   plan: (b, c, st, cf, decide) => early(b, c, decide, 0.5) || picker(b, c, st, !people(b).some(human)),
