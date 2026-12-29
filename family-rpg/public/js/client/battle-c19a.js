@@ -140,7 +140,7 @@ const ART = ['m20tsuchi', 'm20me', 'm20tsubomi', 'm20mi'];
 export function sprouts19(scene, x, c, cx, py, w, h, base, H) {
   void w;
   if (c.down18) return;
-  const t = scene.time ?? 0, up = H.portrait(), S = up ? 46 : 42, gap = up ? 62 : 70, at = (scene.c19At = scene.c19At || {});
+  const t = scene.time ?? 0, up = H.portrait(), S = up ? 36 : 34, gap = up ? 66 : 74, at = (scene.c19At = scene.c19At || {});
   const y = Math.min(py + h - (up ? 22 : 13), H.free(scene).bottom - S * 0.62 - 7.5);
   (c.me19 || []).forEach((v, i) => {
     if (v < 0) return;
