@@ -3,6 +3,7 @@
 //   三軒の 戸（2-1〜2-3）は 手分けして 進む: 呼ばない・待たない。見なかった リーダーは 後で 見られる（LATER18D）
 import { C18D as C, PART6_C18D_OPEN } from '../maps/c18d-flags.js';
 import { C18D_MARK as K } from '../maps/c18d-names.js';
+import { C18C_MAP } from '../maps/c18c-flags.js';
 import { TN, ED, FN, TK, UR } from '../maps/c18d-spots.js';
 
 const open = (o) => (PART6_C18D_OPEN ? o : {}), up = (p, d = 'up') => [p.x, p.y, d];
@@ -26,3 +27,5 @@ export const LATER18D = open({
   c18d_da_event: K.ha, c18d_db_event: K.hb, c18d_dc_event: K.hc, c18d_walk_event: C.doors, c18d_deru_event: C.told, c18d_mori_event: K.mori, c18d_seat_event: K.seat, c18d_kari_event: C.kari,
   c18d_miki_event: K.eight, c18d_leaf_event: K.ha1, c18d_words_event: K.words, c18d_tsugi: K.tsugi, c18d_twig_event: K.twig, c18d_iki_event: C.iki,
 });
+// 手分けの 場面（待たない・呼ばない）を、後で 見られる 地図
+export const LATER_AT18D = open(Object.fromEntries(['a', 'b', 'c'].map((k) => [`c18d_d${k}_event`, C18C_MAP.town])));

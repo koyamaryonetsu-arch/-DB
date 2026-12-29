@@ -15,7 +15,7 @@ import { C17C } from '../maps/c17c-flags.js';
 import { C17D, C17D_MAP } from '../maps/c17d-flags.js';
 import { SEES18B, LATER18B } from './c18b-sees.js';
 import { SEES18C, LATER18C } from './c18c-sees.js';
-import { SEES18D, LATER18D } from './c18d-sees.js';
+import { SEES18D, LATER18D, LATER_AT18D } from './c18d-sees.js';
 import { PART6_C18A_OPEN, C18A } from '../maps/c18a-flags.js';
 import { C18A_MARK } from '../maps/c18a-names.js';
 import { HILL17D } from '../maps/c17d-names.js';
@@ -65,7 +65,7 @@ export const LATER = {
   ...(PART6_C18A_OPEN ? { c18a_start_event: C18A.start, c18a_bird_event: C18A.bird, c18a_altar_event: C18A.port, c18a_wall_event: C18A.wall, c18a_plan_event: C18A_MARK.cloth, c18a_call_event: C18A_MARK.voice, c18a_ikari_event: C18A.wreck } : {}),
 };
 // 線も 人も ない 場面（遊びの 終わりに 始まる）を、後で 見られる 地図
-export const LATER_AT = { c17a_tuck_event: C17A_MAP.room, ...(PART6_C18A_OPEN ? Object.fromEntries(['bird', 'altar', 'wall', 'plan'].map((k) => [`c18a_${k}_event`, HILL17D.map])) : {}) };
+export const LATER_AT = { c17a_tuck_event: C17A_MAP.room, ...(PART6_C18A_OPEN ? Object.fromEntries(['bird', 'altar', 'wall', 'plan'].map((k) => [`c18a_${k}_event`, HILL17D.map])) : {}), ...LATER_AT18D };
 // 第6部 第1章 第2幕（表は data/c18b-sees.js）
 Object.assign(OWNER_SEES, SEES18B); Object.assign(LATER, LATER18B);
 Object.assign(OWNER_SEES, SEES18C); Object.assign(LATER, LATER18C); // 第3幕（data/c18c-sees.js）

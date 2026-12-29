@@ -13,7 +13,8 @@ import { lateFlag, laterSteps, GONE_WAIT, BUSY_WAIT, ASK_AGAIN } from '../public
 import { SCENES, ASK, family, steps, said, says, toasts, bag, running, put, tread, free } from './split-play.js';
 
 // 景色を 見せる 場面は、せりふが 短い（ゲームの 決まりは 2つ以上。world/owner-sees.js の laterRun）
-const SHORT = { c18c_hill_event: 2 }, least = (id) => SHORT[id] || 5;
+//   第4幕: 無い家と 十七軒（歩く 姿だけ）・借り巣（戦いの 前と 後の 一言）・幹の 入り口（息を 数える）・白い 小枝（せりふ 1つ。動きの 長い 場面なので、laterRun が 見せる）
+const SHORT = { c18c_hill_event: 2, c18d_walk_event: 2, c18d_kari_event: 4, c18d_miki_event: 4, c18d_twig_event: 1 }, least = (id) => SHORT[id] || 5;
 const TOWN = ['overworld', [18, 94]], GONE = /もどるまで、待つ？/, LATE = /家族が先に見た場面/, PICK = [['もどるまで、待つ', 1], ['来ていない家族', 1], ['あくまで、待つ', 1]];
 const sec = (o, s) => tickN(o.world, Math.round(s * 10), 100);
 const talk = (o, q) => { new ScriptRun(o.world, q.s, [q.s], [['say', null, '別の話']], { owner: q.s }).start(); assert.equal(q.s.busy, 'script'); };
