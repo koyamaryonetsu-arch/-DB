@@ -5,6 +5,7 @@ import { makeCanvas } from './pixel.js';
 import { drawValley18b, drawGlass18b } from './c18b-air.js'; // 第2幕
 import { drawTown18c, drawSail18c } from './c18c-air.js'; // 第3幕
 import { drawNest18d, drawTrunk18d, drawUro18d } from './c18d-air.js'; // 第4幕
+import { drawAir19 } from './c19a-air.js'; // 第2章 第1幕
 import { drawSleep18 } from '../c18b-play.js';
 import { drawYane18 } from '../c18c-play.js'; // 第3幕: 夜の 屋根番の ぬい目
 import { windAt } from '../../shared/c18a-wind.js';
@@ -23,6 +24,7 @@ export function drawAir18(f, ctx, P) {
   if (o.valley) drawValley18b(f, ctx, P, t); if (o.glass) { drawGlass18b(f, ctx, P, t); drawSleep18(f, ctx, P, t); } if (o.town) drawTown18c(f, ctx, P, t); if (o.sail) drawSail18c(f, ctx, P, t);
   if (o.wind) { const now = f.game?.sky?.now?.() ?? Date.now(), has = (k) => f.hasFlag(k); for (const l of f.map.wind18 || []) lane18(f, ctx, P, l, windAt(l, now, has), t); }
   if (o.nest) drawNest18d(f, ctx, P, t); if (o.trunk) drawTrunk18d(f, ctx, P); if (o.uro) drawUro18d(f, ctx, P, t);
+  if (o.c19dock || o.c19sea || o.c19tane || o.c19ame) drawAir19(f, ctx, P, t, o);
   if (f.yane18) drawYane18(f, ctx, P, t);
   ctx.globalAlpha = op; ctx.imageSmoothingEnabled = was;
 }

@@ -10,6 +10,7 @@ import { C19A_NAME, C19A_MARK as K } from './c19a-names.js';
 import { C19A_ROWS, C19A_POS as P, PLAY19 } from './c19a-rows.js';
 import { cellsOf } from '../c19a-rules.js';
 import { attachPeople19a } from './c19a-people.js';
+import { decor19 } from './c19a-decor.js';
 
 // 絵の 係の タイル（C19A_…）が 入るまでは、前の 幕の 物で 歩ける 形に する
 const D = (k, alt) => T[`C19A_${k}`] ?? T[alt], SAFE = 'safe:c19a', q = (x, y) => ({ x, y });
@@ -53,5 +54,6 @@ export function attachC19a(maps, open = PART6_C19A_OPEN) {
   const town = maps[C18C_MAP.town]; if (!open || !town || !maps[C18D_MAP.top]) return; // 第1章が 無ければ 足さない
   add(maps, buildC19a()); const h = TOWN_WAY19.hatch;
   gate(town, h, town.tiles[h.y * town.w + h.x], T.C18C_HATCH, K.neta); town.gateAt = undefined; warp(town, h, M.dock, P[M.dock].arrive, 'down', after(K.neta));
+  decor19(maps); // 置き物・地面の 絵（絵の 係）
   attachPeople19a(maps); // 人・場面の 線・調べる 物・宝箱（物語の 係）
 }

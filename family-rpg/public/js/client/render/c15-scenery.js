@@ -71,9 +71,9 @@ const ANIM = { jtuft0: [2, 1100], glampon0: [2, 760], gdrumon0: [2, 420], hearta
 const SIZE = { vbloom0: 0.8, vbloom1: 0.8, vbloom2: 0.8, vbloom3: 0.8, vbloom4: 0.8, vbush0: 0.9, vbush1: 0.9, vbush2: 0.9, palm: 0.72, tree: 0.86, umbrella: 0.92, bigshell: 0.94 };
 const LOW = new Set(['nest', 'birdnest']); // 人が 上に のる
 // 第157回: かべの すぐ 前に 立つ 高い 物。2.5D では 上へ いくほど 手前に よせる（かべの 上の 面に 切られない ように）。OPEN … 人が 中に 立つ 口は、人の うしろに かく
-export const WALLY = /^(wclock|wspout|wpatch|wtables|wrope|jdoor|jmoon|jbump|igate|ilines|iback|gdoor|froot|iroot|idoor|iword|ifossil|kumb|klids|kclocks|kmedi|kstove)/, OPEN = /^((froot|iroot)on|igateon|gdooron|jdooron)/;
+export const WALLY = /^(wclock|wspout|wpatch|wtables|wrope|jdoor|jmoon|jbump|igate|ilines|iback|gdoor|froot|iroot|idoor|iword|ifossil|kumb|klids|kclocks|kmedi|kstove|qski|qskusa|qskata|qaki|qakoke|qsido)/, OPEN = /^((froot|iroot)on|igateon|gdooron|jdooron)/;
 // 第173回: かべに ぴったり 付いた 大きな 絵。地面と かべの すぐ 後・人の 前に かく（かべの 面に 切られず、人は いつも 手前）
-export const ONWALL = /^(whangt|wdeckw|wbunkw|wstairw|wports|wcap[lr]|kdoor7|kback|kwin|kpict|pposter|pkite|gswin)$/;
+export const ONWALL = /^(whangt|wdeckw|wbunkw|wstairw|wports|wcap[lr]|kdoor7|kback|kwin|kpict|pposter|pkite|gswin|qahara|qahashi|qafune|qsie)$/;
 const FLIPS = /^(whats|wdune|wroof|wflot|wumb|wlets|wboat|wboxes|irock|gshroom|gcaps|gfern|gbell|gstone|fgem|frock|fpillar|ftree|ispike|idrift|ipillar|vtree[02]|vpine|vbush[02]|vrock[02]|vbloom|ystal|redgem|icegem|yshard|jtree|broad|orchid|bones|dtree|redbush|drock|tusk|glowshroom|tall|thick|reed|fern|rock|tree|umbrella|bone|coral)/;
 let set = null, last = null; const sets = new Map();
 const FIRST = /^(jtuft|glampon|gdrumon|heart|flampon|ftableice|frooton|ilampon|iovenon|itableem|irooton|fire|pearl|fall|pot|lamp|blamp|ylamp)/, half = () => (globalThis.navigator?.deviceMemory || 8) <= 2; // コマの ある 絵は さいしょに（おなじ 段に ならべる）
