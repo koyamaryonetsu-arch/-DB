@@ -20,16 +20,9 @@ const hexOf = (c) => [1, 3, 5].map((i) => parseInt(c.slice(i, i + 2), 16)), mix 
 const PGS = [0, 1, 2, 3], paged = (f) => { const l = PGS.map(f); return (p, v, fr, m) => l[(v >> 4) & 3](p, v & 15, fr, m); };
 
 // ═════ 音の 島 ═════
-// 結晶の 草: 細い 結晶が 2〜4本ずつ、ばらばらの 向きに 立つ。先だけ 金色（on）
 const GOLD = ['#a8741c', '#dba236', '#ffd569', '#fff3bd'];
-const tufts = (n, s) => Array.from({ length: n }, (_, i) => [H(i, 1, s) * 64, H(i, 2, s) * 64, 2 + floor(H(i, 3, s) * 2.4), i]).sort((a, b) => a[1] - b[1]);
-const blades = (set, n, s, on) => { const C = on ? ['#ffffff', '#ddd8e4', '#a7a0b6'] : ['#ffffff', '#e2e8e7', '#b4bfc2']; for (const [x, y, k, i] of tufts(n, s)) {
-  for (let u = -4; u < 6; u++) for (let w = -1; w < 2; w++) if (abs(u - 1) + abs(w) * 2 < 5) set(x + u, y + w, on ? '#d3c7ac' : '#d3d9d8'); // 足もとの 影
-  const J = Array.from({ length: k }, (_, j) => j).sort((a, b) => abs(b - (k - 1) / 2) - abs(a - (k - 1) / 2) || a - b).reverse(); // まん中が 高く、うしろ
-  for (const j of J) { const d = j - (k - 1) / 2, l = round((on ? 7 : 4) + H(i, 10 + j, s) * (on ? 3 : 1.4) - abs(d) * 2), bx = x + d * 3 - 1, lean = d * 0.3;
-    for (let q = 0; q < l; q++) { const X = round(bx + lean * q), Y = y - q, top = l - 1 - q, tip = on && top < 3; if (top) { set(X, Y, tip ? GOLD[2] : C[0]); set(X + 1, Y, tip ? GOLD[1] : C[1]); set(X + 2, Y, tip ? GOLD[0] : C[2]); } else set(X + 1, Y, tip ? GOLD[2] : C[0]); } } } };
 const salt0 = tri('#f1ecdf', '#e6dfcd', '#fbf8ee', 3811), salt20 = (X, Y) => { const r = mod(Y + sin(X * TAU / 64) * 3 + sin(X * TAU / 32) * 1.2, 16), n = wide(X, Y, 8, 3813); return r < 1 && n > 0.42 ? '#d8dfdf' : r < 2 && n > 0.42 ? '#ffffff' : tri('#f3f4f1', '#e9ecea', '#fdfdfb', 3815)(X, Y); };
-const osalt = sheet(salt0, (set) => blades(set, 12, 3817, true)), osalt2 = sheet(salt20, (set) => blades(set, 9, 3817, false));
+const osalt = sheet(salt0), osalt2 = sheet(salt20); // 草は c19b-ground.js の kusa19b（むれを 地図の 方で おく）
 // ふみ固めた 道: 平らな 塩の 板が われて ならぶ
 const cells = (n, s) => Array.from({ length: n * n }, (_, i) => [((i % n) + 0.15 + H(i, 1, s) * 0.7) * 64 / n, (floor(i / n) + 0.15 + H(i, 2, s) * 0.7) * 64 / n, i]);
 const voro = (L, X, Y, ky = 1) => { let a = 1e9, b = 1e9, id = 0, dx = 0, dy = 0; for (const [x, y, i] of L) { const u = mod(X - x + 32, 64) - 32, w = (mod(Y - y + 32, 64) - 32) * ky, d = hypot(u, w); if (d < a) { b = a; a = d; id = i; dx = u; dy = w; } else if (d < b) b = d; } return [b - a, id, dx, dy, a]; };
@@ -46,6 +39,7 @@ const wallA = (face, top, L) => { const memo = []; return (p, v, f, m) => { cons
 const cliffF = (C) => (X, Y, y) => { const l = mod(Y + sin(X * TAU / 64) * 2 + sin(X * TAU / 32) * 0.8, 9), n = wide(X, Y, 8, 3841), j = mod(X + floor((Y & 63) / 9) * 11, 21); return y < 1 ? '#ffffff' : y < 2 ? C[4] : l < 1 || (j < 1 && n > 0.4) ? C[0] : l < 2.2 ? C[3] : n > 0.6 ? C[3] : n < 0.36 ? C[1] : C[2]; };
 const CL = ['#7d7280', '#9a8e98', '#b3a7ab', '#cabfbd', '#e8dfd6'], CL2 = ['#8a9296', '#a4abac', '#bac0bf', '#d0d4d1', '#eceeea'];
 const owater = (X, Y) => { const s = mod(Y + sin(X * TAU / 64) * 3 + sin(X * TAU / 32) * 1.4, 16), n = wide(X, Y, 8, 3843); return s < 1 && n > 0.46 ? '#eefaf6' : n > 0.62 ? '#a8d6d2' : n < 0.36 ? '#7bb4b8' : '#91c6c6'; };
+export { owater as owater19b };
 const plank = (C, s) => (X, Y) => { const x = mod(X, 8), i = floor(mod(X, 64) / 8), d = H(X & 63, (Y & 63) >> 2, s), e = mod(Y + i * 27, 64); return x < 1 ? C[0] : e < 1 ? C[0] : e < 2 || x < 2 ? C[4] : d > 0.86 ? C[1] : i & 1 ? C[2] : C[3]; };
 const odock = plank(['#7c705f', '#b3a68f', '#c9bda5', '#d5cab4', '#efe7d4'], 3845);
 // 家の 床: フェルト（羊の 毛を 固めた 布）を、はし縫いで つないで しいた 物。音を すう
@@ -111,10 +105,10 @@ const court0 = brickP(['#4a332b', '#654539', '#745042', '#7f5a4a', '#8c6653', '#
 const court = one((x, y, X, Y, f, m) => { const e = m & 15; if (e & 1 && y < 5) return y < 3 ? '#2f211d' : mix(court0(X, Y), '#2f211d', 0.5); if ((e & 8 && x < 2) || (e & 2 && x > 13)) return mix(court0(X, Y), '#2f211d', 0.55); return court0(X, Y); });
 // うすい けむり: 下の 道が すけて 見える、よこに たなびく 長い すじ（乗れない・先が 見えない）
 const STK = Array.from({ length: 17 }, (_, i) => [H(i, 1, 3971) * 64, (i + H(i, 2, 3971) * 0.8) * 64 / 17, 13 + H(i, 3, 3971) * 15, 1.5 + H(i, 4, 3971) * 1.5, H(i, 5, 3971) * TAU]), strk = (() => { const memo = []; return (X, Y, f) => { const B = memo[f] ||= (() => { const o = new Float32Array(4096), a = f / 8 * TAU; for (let j = 0; j < 64; j++) for (let i = 0; i < 64; i++) { let v = 0; for (const [x, y, l, h, q] of STK) { const u = (mod(i - x - cos(a + q) * 3 + 32, 64) - 32) / l; if (abs(u) > 1) continue; const w = (mod(j - y - sin(u * 2.6 + q + a) * 1.5 + 32, 64) - 32) / (h * (1 - u * u * 0.7)); v = max(v, (1 - w * w) * (1 - u ** 4)); } o[(j << 6) | i] = v; } return o; })(); return B[((Y & 63) << 6) | (X & 63)]; }; })();
-const kthin = one((x, y, X, Y, f, m) => { const b = mix(court0(X, Y), '#7f5a4a', 0.55), v = strk(X, Y, f), e = m & 15, u = e & 1 && y < 3 ? mix(b, '#2f211d', 0.6) : b; return v > 0.8 ? mix(u, '#ffe0b8', 0.88) : v > 0.55 ? mix(u, '#fbcd9c', 0.82) : v > 0.28 ? mix(u, '#f3bd8a', 0.76) : mix(u, '#e8ad7a', 0.7); });
+const kthin = one((x, y, X, Y, f, m) => { const b = mix(court0(X, Y), '#7f5a4a', 0.55), v = strk(X, Y, f), e = m & 15, u = e & 1 && y < 3 ? mix(b, '#2f211d', 0.6) : b; return v > 0.8 ? mix(u, '#ffcf9c', 0.7) : v > 0.55 ? mix(u, '#efab74', 0.6) : v > 0.28 ? mix(u, '#d88f5e', 0.5) : mix(u, '#c07a50', 0.34); });
 // 濃い けむり: 白くて 丸い もり上がりが、囲いの ふちまで つまる。きわに 影（床より 高い。乗れる）
-const thickP = smokeOf(puffs(44, 3973, 6, 9.5), ['#d9c0a6', '#eddac2', '#f8ecd9', '#fffaf0', '#ffffff']);
-const kthick = one((x, y, X, Y, f, m) => { const e = m & 15, b = (n) => 1.2 + abs(sin((n + 2) * PI / 9.14)) * -1.6 + 1.6, q = min(e & 1 ? y - b(X) : 9, e & 4 ? 15 - y - b(X + 3) : 9, e & 8 ? x - b(Y) : 9, e & 2 ? 15 - x - b(Y + 5) : 9); return q < -0.6 ? '#3b2a24' : q < 0.4 ? '#8f6f58' : q < 1.6 ? '#ceb294' : thickP(X, Y, f); });
+const thickP = smokeOf(puffs(30, 3973, 8, 12), ['#bdb2b4', '#ddd5d3', '#f3eeea', '#ffffff', '#ffffff']);
+const kthick = one((x, y, X, Y, f, m) => { const e = m & 15, b = (n) => 3.6 - abs(sin((n + 3) * PI / 10.667)) * 3.3, q = min(e & 1 ? y - b(X) : 9, e & 4 ? 15 - y - b(X + 3) : 9, e & 8 ? x - b(Y) : 9, e & 2 ? 15 - x - b(Y + 5) : 9); return q < -0.2 ? '#3b2a24' : q < 0.7 ? '#7d6a68' : q < 1.7 ? (e & 1 && y < 6 ? '#ffffff' : '#c4b9ba') : q < 2.8 ? '#ffffff' : thickP(X, Y, f); });
 const kfuigo = one((x, y, X, Y, f, m) => { const e = m & 15, q = min(e & 1 ? y : 9, e & 4 ? 15 - y : 9, e & 8 ? x : 9, e & 2 ? 15 - x : 9); return q < 1 ? '#5b4334' : q < 2 ? '#f0cda4' : kup(X, Y); });
 // ═════ 宿 ═════
 const yfloor = (X, Y) => { const y = mod(Y, 8), i = floor(mod(Y, 64) / 8), e = mod(X + i * 23, 64), d = H((X & 63) >> 3, Y & 63, 3981); return y < 1 ? '#5d3c28' : e < 1 ? '#6d4830' : y < 2 ? '#c69564' : d > 0.88 ? '#8f623f' : i % 3 ? '#a87650' : '#b28058'; };
