@@ -11,7 +11,7 @@ import { trunkScripts18d, TRUNK18D_STORY, TRUNK18D_TARGETS, TRUNK18D_TALK } from
 import { topScripts18d, TOP18D_STORY, TOP18D_TARGETS, TOP18D_TALK } from './story-c18d-top.js';
 import { yoriScripts18d, YORI18D_STORY } from './story-c18d-yori.js';
 import { sideScripts18d, applySide18d } from './story-c18d-side.js';
-import { S, SP, NO, HN, KG, SE, TW, MH, FK, C, C3, K, W3, M3, mark, hush, sfx, mv, gone, call, obj, DAY, sp, no, hk, man, set, tw, ku, prop, shot, pic, c, fadeOut, fadeIn, free, hideN, lookAll, folk, light, toTime, rustle, tap, cloth, rin, steps } from './story-c18d-kit.js';
+import { S, SP, NO, HN, KG, SE, TW, MH, FK, C, C3, K, W3, M3, mark, hush, sfx, mv, gone, call, obj, DAY, sp, no, hk, man, set, tw, ku, prop, shot, pic, c, fadeOut, fadeIn, free, hideN, lookAll, folk, light, toTime, rustle, tap, cloth, rin, steps, T4 } from './story-c18d-kit.js';
 import { doorScripts18d, DOORS18D_STORY, DOORS18D_TARGETS, DOORS18D_TALK } from './story-c18d-doors.js';
 import { outScripts18d, OUT18D_STORY, OUT18D_TARGETS, OUT18D_TALK } from './story-c18d-out.js';
 
@@ -70,7 +70,7 @@ export const CH18D_STORY_SCRIPTS = ['c18d_start_event', ...DOORS18D_STORY, ...OU
 
 // ───── 目標の 行き先・道連れの 一言 ─────
 export const CH18D_OBJECTIVE_TARGETS = { [OB.go]: [{ map: W3.town, npc: 'c18d_seto_b' }], ...DOORS18D_TARGETS, ...OUT18D_TARGETS, ...NEST18D_TARGETS, ...TRUNK18D_TARGETS, ...TOP18D_TARGETS };
-export const CH18D_OBJECTIVE_TALK = { ...DOORS18D_TALK, ...OUT18D_TALK, ...NEST18D_TALK, ...TRUNK18D_TALK, ...TOP18D_TALK };
+export const CH18D_OBJECTIVE_TALK = { [OB.go]: T4('おかみは、びんの山だ。', '飯は、出るらしいぞ。', 'お椀が、一つ多いですね。', 'あの一針、見てた？'), ...DOORS18D_TALK, ...OUT18D_TALK, ...NEST18D_TALK, ...TRUNK18D_TALK, ...TOP18D_TALK };
 export function applyCh18d(SCRIPTS, STORY_SCRIPTS, { open = false } = {}) {
   Object.assign(SCRIPTS, c18dScripts(open)); if (open) applySide18d(SCRIPTS);
   for (const id of CH18D_STORY_SCRIPTS) { STORY_SCRIPTS.add(id); SCRIPTS[id].split = true; } // split … 家族が 分かれて 同時に 進めて よい

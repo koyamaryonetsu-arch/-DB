@@ -20,9 +20,9 @@ export const CALLS18D = open({
   c18d_tabi_event: { place: 'しおり場', at: up(ED.watch, 'down'), need: true, all: true },
 });
 // 小さい 場面は、同じ 地図に いる 時だけ 待つ
-export const SEES18D = open(Object.fromEntries(['deru', 'mori', 'perch', 'eda', 'miki', 'leaf', 'words', 'tsugi', 'twig'].map((k) => [`c18d_${k}_event`, {}])));
+export const SEES18D = open({ ...Object.fromEntries(['deru', 'mori', 'seat', 'miki', 'leaf', 'words', 'twig'].map((k) => [`c18d_${k}_event`, {}])), c18d_tsugi: {} });
 // 見ないで 終わった 時に、後で 見られる 場面 → 終わりに 立つ しるし（need の 場面は 見のがさない ので 不要）
 export const LATER18D = open({
-  c18d_da_event: K.ha, c18d_db_event: K.hb, c18d_dc_event: K.hc, c18d_walk_event: C.doors, c18d_deru_event: C.told, c18d_mori_event: K.mori, c18d_eda_event: K.eda, c18d_kari_event: C.kari,
-  c18d_miki_event: K.eight, c18d_leaf_event: K.ha1, c18d_words_event: K.words, c18d_twig_event: K.twig, c18d_iki_event: C.iki,
+  c18d_da_event: K.ha, c18d_db_event: K.hb, c18d_dc_event: K.hc, c18d_walk_event: C.doors, c18d_deru_event: C.told, c18d_mori_event: K.mori, c18d_seat_event: K.seat, c18d_kari_event: C.kari,
+  c18d_miki_event: K.eight, c18d_leaf_event: K.ha1, c18d_words_event: K.words, c18d_tsugi: K.tsugi, c18d_twig_event: K.twig, c18d_iki_event: C.iki,
 });

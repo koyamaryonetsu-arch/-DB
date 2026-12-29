@@ -29,7 +29,7 @@ export function attachPeople18d(maps) {
   town.scenery = [...town.scenery, { k: H.k, x: H.x + 0.5, y: H.y + 0.84 }]; if (town.lines18) town.lines18 = [...town.lines18, ...[-1, 1].map((d) => [H.x + 0.5 + d * 25 / 16, H.y + 0.84])];
   for (const m of [town, edge]) { m.night18 = after('@yo18d'); const was = m.bgmAt; m.bgmAt = (x, y, n, has, ...r) => (has?.('@yo18d') ? C18D_TRACKS.doors : has?.('@asa18d') ? '' : was ? was(x, y, n, has, ...r) : m.bgm); } // '' … 朝の 広場まで、曲は 無い
   // ───── 0・1 二日 → かご ─────
-  hide(old(town, 'seto_a'), C18C.act3); hide(old(town, 'haruka_a'), C18C.act3); N(town, 'seto_b', SETO18, TN.setoB, spr18d('seto'), 'c18d_start_event', after(C18C.act3, C.start)); hk(town, 'haruka_b', TN.harukaB, after(C18C.act3, C.start), 'down', '_sit');
+  hide(old(town, 'seto_a'), C18C.act3); hide(old(town, 'haruka_a'), C18C.act3); N(town, 'seto_b', SETO18, TN.setoB, spr18d('seto'), 'c18d_start_event', after(C18C.act3, C.start)); N(town, 'haruka_b', HARUKA18, TN.harukaB, 'c18a_haruka_sit', 'c18c_t_haruka', after(C18C.act3, C.start), { solid: false }); // 一言は 第3幕の おわりの まま
   for (const m of [town, edge, okami]) if (m) { trig(m, 'c18d_start_event', all(m), after(K.sew, C.start)); trig(m, 'c18d_start_event', all(m), after(K.bowl, K.sew)); }
   // ───── 2・3 三軒の 戸 ─────
   for (const k of ['tokei_n', 'nuno_n']) hide(old(town, k), '@yo18d'); hide(old(town, 'hi_n'), '@hi18d');

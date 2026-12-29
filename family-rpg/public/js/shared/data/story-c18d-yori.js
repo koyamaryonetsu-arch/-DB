@@ -53,7 +53,7 @@ const begin = (x) => {
 const gamon = [...S(GM, '止まった時計を持った人なら、\n毎朝、来とるぞ。', '船の時刻を見て、帰って行く。\n三十年、な。')];
 const tomatta = (x) => {
   if (x.flag(K.tcall)) return S(TOMATTA18, '動いてます。……直されるので、\n四分、遅らせてます。'); if (x.flag(K.tport)) return S(TOMATTA18, '……それしか、ないですね。');
-  if (!x.flag(K.t0)) return [];
+  if (!x.flag(K.t0)) return S(TOMATTA18, '今、何時ですか。', '……いえ、いいんです。\nこれ、三時十分なので。');
   return crew(['sp', 'no'], [...S(TOMATTA18, '今、何時ですか。'), ['face', 'sp', 'left'], hush(1300), ...S(TOMATTA18, '……いえ、いいんです。\nこれ、三時十分なので。'), rustle, hush(4000), ...S(TOMATTA18, 'この、磨き方。', '……まだ、怒ってますか。\nぬらした事。'), ...S(NO, '夜中に、工具を背負って、\n出て来た。'), hush(2000), ...S(TOMATTA18, '何と、呼べば、いいでしょう。\n三十年も、呼んでないのに。'), free(['いつもの、呼び方で', 'どなってやれ', '時計の話を'], [[], [], []], 0), ...S(TOMATTA18, '……それしか、ないですね。'), ...mark(K.tport)]);
 };
 // その 夜（しおり場）
