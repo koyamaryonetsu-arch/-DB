@@ -27,6 +27,9 @@ import { VAL_POS16A } from '../maps/c16a-rows.js';
 import { C18A, C18A_MAP, PART6_C18A_OPEN } from '../maps/c18a-flags.js';
 import { C18A_DRIFT_NAME } from '../maps/c18a-names.js';
 import { DRIFT_POS18A } from '../maps/c18a-rows.js';
+import { C18C_MAP, PART6_C18C_OPEN } from '../maps/c18c-flags.js';
+import { C18C_TOWN_NAME, C18C_MARK } from '../maps/c18c-names.js';
+import { TOWN_POS18C } from '../maps/c18c-rows.js';
 import { landName } from '../land-names.js';
 import { C15C_VILLAGE_NAME } from '../maps/c15c-names.js';
 import { VIL_POS15C } from '../maps/c15c-rows.js';
@@ -42,6 +45,8 @@ export const VILLAGES = {
   ...(PART5_C16A_OPEN ? { [C16A_MAP.valley]: { get name() { return landName('valley1') || '名もない谷'; }, map: C16A_MAP.valley, x: VAL_POS16A.sign.x + 1, y: VAL_POS16A.sign.y + 1, need: C16A.bath } } : {}),
   // 吹きだまりの浜（嵐の かべを 飛び終えて、浜に 着いてから）。丘の フウラに 話して 入る 時と 同じ 所
   ...(PART6_C18A_OPEN ? { [C18A_MAP.drift]: vil(C18A_MAP.drift, C18A_DRIFT_NAME, DRIFT_POS18A.stand, C18A.through) } : {}),
+  // 帆の下の町（1度 入ってから）。しおり場から 入る 時と 同じ 所
+  ...(PART6_C18C_OPEN ? { [C18C_MAP.town]: vil(C18C_MAP.town, C18C_TOWN_NAME, TOWN_POS18C.arrive, C18C_MARK.came) } : {}),
 };
 
 const inRect = (x, y, r) => x >= r[0] && y >= r[1] && x < r[0] + r[2] && y < r[1] + r[3];

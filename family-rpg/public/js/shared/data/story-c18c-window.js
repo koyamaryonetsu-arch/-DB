@@ -11,6 +11,7 @@ const tap = sfx('c15c_tap'), rustle = sfx('c15b_rustle'), cloth = sfx('c18a_clot
 const [CX, CY] = c(G.corr);
 const faceScene = () => [
   ...place(W.inguest, CX, CY + 0.4, 'up', [['bgm', M.town, { level: 0.5 }], ['hideNpc', 'c18c_haruka_g2'], hk('', G.wall.x + 0.5, G.wall.y + 0.4, 'right'), sp(CX - 2, CY + 0.4, 'left'), no(CX + 2, CY + 0.6, 'left'), ['look', G.ring.x, G.ring.y - 2]]), hush(2300), ['look', G.wall.x + 1.6, G.wall.y], hush(900), ...S(HN, '……で。', 'どんな顔、してた。'),
+  lookAll(G.wall.x + 1.6, G.wall.y, folk([G.wall.x + 0.5, G.wall.y + 0.4], [CX - 2, CY + 0.4], [CX + 2, CY + 0.6], [CX, CY + 0.4]), 'ask'),
   free(['弁当の人', 'どなった人', 'かさの人', '最後の人'], [
     [...S(SP, '豆から、食べてた。全部。'), ...S(HN, 'きらいなのに？')], [...S(NO, 'どなってた。二人とも。'), ...S(HN, '……けんか？'), ...S(NO, '飯の、相談だ。')],
     [...S(SP, '晴れてるのに、二人で\nかさに入ってた。'), ...S(HN, 'なにそれ。')], [...S(NO, '茶わんを、両手で持ってた。'), ...S(SP, 'あと、お皿を洗うって。'), ...S(HN, '……ふいてから帰ったのに。')],

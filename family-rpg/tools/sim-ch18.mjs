@@ -45,6 +45,7 @@ export function registerCh18() {
 }
 registerCh18();
 Object.assign(ACT9_AS, { ikari: '18a', nomi: '18a', tsuna: '18a', koe: '18b' }); // 行商（ランク 27）に 会うのは、綱切りの 後。あとの 幕の 旗を 開けて 読んだ 時も、その 時の 店の 品で
+if (process.env.SHOPAS) for (const boss of Object.keys(CH18_IDS)) ACT9_AS[boss] = process.env.SHOPAS; // その 幕までの 店の 品で はかる（SHOPAS=18b … ランク 27）
 export function ch18Run(boss, lv, mode, seed, opts = {}) {
   registerCh18();
   return ch9Run(boss, lv ?? CH18_LV[boss], mode, seed, { flags: CH18_FLAGS, kit: process.env.KIT === 'star' ? true : 'shop', react: 2000, ...opts });
