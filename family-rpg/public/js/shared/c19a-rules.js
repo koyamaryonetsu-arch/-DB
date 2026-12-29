@@ -35,10 +35,11 @@ export function ride19(run, boards, picks = {}) {
   return out;
 }
 // 流れ出して から t びょう後の 居場所と、つぎの 分かれ道（まだ えらべる 物）
+// 水路は 2マスの はば・道の 印は 左上の マス ＝ 舟の まん中は +1
 export function boatAt19(ride, run, t) {
   const c = ride.cells, d = Math.max(0, Math.min(c.length - 1, t * BOAT19.speed)), i = Math.floor(d), [ax, ay] = c[i], [bx, by] = c[Math.min(c.length - 1, i + 1)], u = d - i;
   const next = run.joints.map((j) => [j, c.findIndex((p) => p[0] === j.at[0] && p[1] === j.at[1])]).filter(([, n]) => n >= 0 && n / BOAT19.speed - t > BOAT19.lead).sort((p, q) => p[1] - q[1])[0];
-  return { x: ax + (bx - ax) * u + 0.5, y: ay + (by - ay) * u + 0.5, end: d >= c.length - 1, joint: next?.[0].id || '' };
+  return { x: ax + (bx - ax) * u + 1, y: ay + (by - ay) * u + 1, end: d >= c.length - 1, joint: next?.[0].id || '' };
 }
 
 // ───── 歩ける 所 ─────  book（maps/c19a-rows.js の PLAY19 の 1まい）: { rows, solid, soils?, seeds?, runs?, drops? }
