@@ -49,7 +49,7 @@ const seatScene = () => [
 
 // ───── 6-5 借り巣 ─────
 const [KX, KY] = [F3.boss.x + 0.5, F3.boss.y + 0.4], [BX, BY] = [KX, KY + 5.2], SPK = [BX - 2.1, BY - 0.2], NOK = [BX + 2.1, BY + 0.3], HKK = [BX - 3.6, BY + 0.5], FUK = [BX + 4, BY - 1.2];
-const ks = (v = '', size = 124, x = KX, y = KY - 0.2) => act('ks', mon18b(C18D_BATTLE.karisu, `${v}@${size}`, 'c18x_kuroi'), x, y, 'down', { shadow: false }), ksLook = lookAll(KX, KY + 2.4, [...folk(SPK, NOK, HKK, [BX, BY]), [KX - 2, KY, 3.4], [KX + 2, KY]], 'talk');
+const ks = (v = '', size = 124, x = KX, y = KY - 0.2) => act('ks', mon18b(C18D_BATTLE.karisu, `${v}@${size}`, 'c18x_kuroi'), x, y, 'down', { shadow: false }), ksLook = lookAll(KX, KY + 2.4, [...folk(SPK, NOK, HKK, [BX, BY]), [KX - 2, KY, 6.4], [KX + 2, KY]], 'talk');
 const kariStage = (more) => [fadeOut, ['guestHide', true], ['teleport', W.n3, BX, BY, 'up'], away(W.n3), sp(...SPK, 'up'), no(...NOK, 'up'), hk('', ...HKK, 'up'), fu('', ...FUK, 'left'), ...more, ksLook, fadeIn];
 const kariComes = () => [...kariStage([['bgm', null]]), hush(1500), ['look', FUK[0] - 1, FUK[1]], hush(1900), ['look', KX, KY - 0.4], hush(1700), rustle, hush(700), ks('~fukai'), hush(2600), ksLook, ...S(SP, '……お家の人？'), ...S(HN, 'ちがう。いない間に、入ったやつ。'), ks(''), crea, hush(700), sfx('c18a_creak'), hush(1000), ...S(NO, '借りてる部屋の、使い方じゃないな。'), ...mark(K.try1)];
 const leaveKari = [fadeOut, ...gone('ks', 'fu', 'sp', 'no', 'hk'), ...back(W.n3, F3.bossStart.x + 0.5, F3.bossTrig.y + 2), ['look'], ['bgm', 'resume'], ['teleport', W.n3, 21.5, F3.bossTrig.y + 4.4, 'down'], fadeIn];
