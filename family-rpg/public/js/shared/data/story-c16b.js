@@ -12,6 +12,7 @@ import { ITEMS } from './items.js';
 import { C16B_OBJ, objective16b, objectiveAt } from './c16bc-objective.js';
 import { mergeBossHints } from './boss-hints.js';
 import { addItem } from '../stats.js';
+import { handMe } from './gift18.js';
 import { partyOf } from '../world/party.js';
 import { make16 } from '../world/pass16.js';
 
@@ -195,11 +196,7 @@ export function bothScene16(side) {
 const LAMPER = (x) => (x.flag(C16B.act2) ? N('竜は水晶を一つずつともしていく。\n林はもう暗くない。') : N('竜がふるえながら\n胸の火に手を入れた。'));
 let step = 0;
 // お礼の 見た目の 品（品は 戦いの 係の 物。まだ ない 間は 何も 起きない）。話しかけた 人だけ・家族は それぞれ 1回
-export const gift16 = (flag, item, text) => ['call', async (run) => {
-  const me = run.init.char, parts = run.parts; if (!ITEMS[item] || me.flags[flag]) return;
-  run.parts = [run.init]; run.solo = true;
-  try { await run.runSteps([...N(text), ['item', item, 1]]); if (!run.aborted) me.flags[flag] = true; } finally { run.parts = parts; run.solo = false; }
-}];
+export const gift16 = (flag, item, text) => (ITEMS[item] ? handMe(flag, [...N(text), ['item', item, 1]]) : ['call', () => {}]);
 export function c16bScripts(open) {
   const on = (f) => (x) => (open ? f(x) : []);
   return {

@@ -2,6 +2,7 @@
 //   しくみは 第1章（story-c15a-camp.js）と 同じ: 見つける → 見つけた 人が 名前を つける → チズに 見せると 3つ・6つ・10で ごほうび（1人 1回ずつ）
 //   名前は 世界の names の 'e_…'（今の 入れ物の まま）。第1章の 10 とは 数を まぜない
 import { S as S0, N } from './fq-common.js';
+import { handMe } from './gift18.js';
 import { LAND, FIND2_KEYS } from '../land-names.js';
 import { PART5_C16B_OPEN } from '../maps/c16b-flags.js';
 import { PART5_C16C_OPEN } from '../maps/c16c-flags.js';
@@ -36,11 +37,6 @@ const WORD = {
   6: ['六つ！　半分より、多いです。\n…この紙、ちょっと、こげてますけど。'],
   10: ['つづきも、ぜんぶ！\n熱い所も寒い所も、にぎやかですね。', '次のページの紙、\n多めに、ぬっておきます！'],
 };
-const forMe = (flag, steps) => ['call', async (run) => {
-  const me = run.init.char, parts = run.parts; if (me.flags[flag]) return;
-  run.solo = true; run.parts = [run.init];
-  try { await run.runSteps(steps); if (!run.aborted) me.flags[flag] = true; } finally { run.parts = parts; run.solo = false; } // とちゅうで 切れたら また もらえる
-}];
 export const book2Steps = () => withLand((land, run) => {
   const n = count(land), c = run.init.char, pages = [];
   const list = FIND2_KEYS.filter((k) => land.names[k]).map((k) => `${LAND[k].kind}「${land.names[k].n}」…${land.names[k].by || 'だれか'}`);
@@ -49,7 +45,7 @@ export const book2Steps = () => withLand((land, run) => {
     ...(n ? N(`発見帳のつづきだ。（${n}／10）`, ...pages) : N('発見帳のつづきだ。\n…まだ真っ白だ。')),
     ...(n === 9 && !PART5_C16D_OPEN && !land.names.e_mush1 ? S('あと一つは、山の下です。\n道が見つかるまで、おあずけですね。') // 第4幕が まだの 間は 9こまで（ない 物を 探しつづけない ように）
       : n < 10 ? S(n ? '谷にも、二つの山にも、まだいます。\n…山の下にも、いるかもしれません。' : '半分の谷と、赤い山と、青い山。\n名もない物を、探してみてください！') : []),
-    ...[3, 6, 10].filter((k) => n >= k && !c.flags[BOOK2[k]]).flatMap((k) => [...S(...WORD[k]), forMe(BOOK2[k], GIFT[k])]),
+    ...[3, 6, 10].filter((k) => n >= k && !c.flags[BOOK2[k]]).flatMap((k) => [...S(...WORD[k]), handMe(BOOK2[k], GIFT[k])]),
   ];
 });
 export const hasBook2 = (land, c) => (PART5_C16B_OPEN || PART5_C16C_OPEN) && (!!c?.flags?.c16_act1 || FIND2_KEYS.some((k) => land.names[k]));
