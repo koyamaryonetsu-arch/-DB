@@ -55,6 +55,7 @@ export function sunSide(frac) {
 //   '@night' … 夜 / '@noon' … 昼の 12時ごろ / '@am' … 朝の 日ざし / '@pm' … 午後の 日ざし
 export function timeFlag(f, frac) {
   if (f === '@night') return isNightFrac(frac);
+  if (f === '@tomosu') return frac >= DUSK_FROM && frac < 0.82; // 第6部 第4幕: 戸口の 灯が ついて いる 間（夕方〜夜ふけ。帆の下の町と 土手の 家で、同じ 時に 消える）
   if (f === '@noon' || f === '@am' || f === '@pm') return sunSide(frac) === f.slice(1);
   // 第5章 Step 8 の 影の城の 炎の 柱（maps/castle.js）: '@fireA' と '@fireB' が FIRE_HALF ミリびょう ごとに こうたい
   if (f === '@fireA' || f === '@fireB') return firePhase(frac) === (f === '@fireA' ? 0 : 1);

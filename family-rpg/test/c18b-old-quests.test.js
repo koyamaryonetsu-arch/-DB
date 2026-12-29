@@ -15,6 +15,8 @@ import { C18B, PART6_C18B_OPEN } from '../public/js/shared/maps/c18b-flags.js';
 import { C18B_MARK as K } from '../public/js/shared/maps/c18b-names.js';
 import { C18C, PART6_C18C_OPEN } from '../public/js/shared/maps/c18c-flags.js';
 import { C18C_MARK } from '../public/js/shared/maps/c18c-names.js';
+import { C18D, PART6_C18D_OPEN } from '../public/js/shared/maps/c18d-flags.js';
+import { C18D_MARK } from '../public/js/shared/maps/c18d-names.js';
 import { setup, talkTo, said, CLEAR } from './fq-helpers.js';
 import { joinParty } from './qb-helpers.js';
 import { Bot } from './helpers.js';
@@ -28,6 +30,7 @@ const FLAGS = { // その 人の 話が 見る しるし・受けて いる と�
 };
 const ACT2 = [...Object.values(C18B), ...Object.values(K)]; // この 幕を 全部 終えた 人
 const ACT3 = PART6_C18C_OPEN ? [C18C, C18C_MARK].flatMap((t) => Object.values(t)).filter((k) => typeof k === 'string') : []; // 第3幕も 全部 終えた 人（幕を 開けた 形で 流す 時）
+const ACT4 = PART6_C18D_OPEN ? [...ACT3, ...[C18D, C18D_MARK].flatMap((t) => Object.values(t)).filter((k) => typeof k === 'string')] : []; // 第4幕も
 const QUEST = { fq_galley_v1: [K.pack, K.l1], c8rd_last_host: [K.pack, K.l2], fq_ball_kid2: [K.o2, K.r2], wxq_rui: [K.o1, K.r1] }; // より道の 印（始まる・終わり）
 const ctx = (on) => ({ c: { flags: on, job: 'warrior' }, here: null, name: 'ソラ', night: false, flag: (k) => !!on[k], has: () => false, count: () => 0, quest: () => null, partyChars: () => [{ name: 'ソラ', job: 'warrior' }] });
 const text = (l) => JSON.stringify(l, (k, v) => (typeof v === 'function' ? String(v) : v));
@@ -39,7 +42,7 @@ test('前からの 4人の 話: 幕の 前は 1字も 同じ・受けて いる 
     for (let i = 0; i < 2 ** flags.length; i++) {
       const on = Object.fromEntries(flags.filter((_, j) => (i >> j) & 1).map((k) => [k, true])), f = (k) => !!on[k], was = scripts[id](ctx(on)), tag = `${id} ${Object.keys(on)}`;
       assert.equal(text(SCRIPTS[id](ctx(on))), text(was), `幕の 前 ${tag}`);
-      for (const done of [ACT2, [...ACT2, ...ACT3]]) {
+      for (const done of [ACT2, [...ACT2, ...ACT3], [...ACT2, ...ACT3, ...ACT4]]) {
         const all = { ...on, ...Object.fromEntries(done.map((k) => [k, true])) }, now = SCRIPTS[id](ctx(all));
         const jobs = (l) => ops(l).filter((s) => !['say', 'sfx', 'wait'].includes(s[0])).map((s) => text(s.slice(0, 2)));
         assert.deepEqual(jobs(now), jobs(was), `用事は 全部 のこる ${tag}`);
@@ -54,7 +57,7 @@ test('前からの 4人の 話: 幕の 前は 1字も 同じ・受けて いる 
   }
 });
 
-const late = [...CLEAR, C8RD_OPEN, ...ACT2, ...ACT3];
+const late = [...CLEAR, C8RD_OPEN, ...ACT2, ...(ACT4.length ? ACT4 : ACT3)];
 const mama = async (world, lead) => { const b = new Bot(world, 'ママ'); await b.login(); await b.createAndPlay('priest'); await b.settle(); b.s.repelUntil = 1e15; joinParty(world, lead, b); return b; };
 
 test('時を越える手紙・野球チーム: 第2幕を 終えた 人が 初めて 受けても、受ける → 進む → 渡す → 終わる。より道の 物を 持って いても、次に 話すと 続き。手伝いの 家族が 話しても リーダーの 物語が 進む', async () => {
