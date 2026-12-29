@@ -178,3 +178,4 @@ export function harukaSky(look, f = 0, u = 2) {
   figure(K, { v: 'b', hip: [0, -22], S: { w, wind: 0.8, look: [-0.7, 0.2] }, ...(look ? { hv: 's', flip: 1, head: [0.8, -45, -0.08] } : {}), wings: [[1, w], [1, w]], arms: [[[-9.4, -33.6], [-11, -39.6]], [[9.4, -33.6], [11, -39.6]]], legs: [[[-3.4, -13], [-2.4, -4]], [[2.6, -12.4], [3.4, -2.4]]], toe: [0, 0] });
   const m = cv.finish({ cast: 0.6 }); return { w: m.w, h: m.h, rgba: m.rgba };
 }
+export { figure as harukaFigure, HK as HARUKA_K, kiteTail }; // 第4幕の 動き（c18d-people.js）で つかう
