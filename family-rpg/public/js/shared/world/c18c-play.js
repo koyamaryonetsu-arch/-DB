@@ -9,6 +9,7 @@ import { TRAP_BACK, TRAP_REST, trapDamage } from '../data/traps.js';
 import { C18C_MAP } from '../maps/c18c-flags.js';
 import { TEAR18C, inRect18, tearAt, tightAt } from '../c18c-rules.js';
 import { hurtWalkers } from './party-hurt.js';
+import { withLead } from './follow-on.js';
 import { unstickAll } from './hazards.js';
 import { quitYane, startYane, tickYane18, touchYane, watchingYane, yaneSnap, yaneSyms } from './c18c-watch.js';
 
@@ -33,21 +34,22 @@ export function play18cSnap(world, s) { const m = MAPS[s.map]; return m?.panels1
 
 // ───────────── 帆の 上を 歩く（わな・はずむ・下りる）─────────────
 export const TEAR_TEXT = '帆の破れ目だ！\n風と一緒に、下へ落ちた。';
-export const TEAR18C_MAPS = new Set(SAILS); // traps.js が 先に 見る（守る 間・話の 間・「ついていく」の 家族は、そちらで はぶいて ある）
+export const TEAR18C_MAPS = new Set(SAILS); // traps.js が 先に 見る（守る 間・話の 間は、そちらで はぶいて ある）
 const HIT_AT = 160; // 風が 落ち始めてから 当たる まで（画面の 絵と そろえる）
 export function throwTo(world, s, k, to) { // k … hop はずむ・drop 下りる・hole 底の 口から・leaf 葉の 船・lift 体が うく（第4幕 c18d-play.js）
+  if (withLead(world, s)) return false; // 「ついていく」の 人は、リーダーと 同じ 段に いる 間は 1人で 跳ばない
   const now = world.now(), { x, y } = s, from = s.map, at = { map: to.map || from, x: to.x + 0.5, y: to.y + 0.5, dir: s.dir };
   world.send(s, { t: 'sail18', k, x, y, x1: at.x, y1: at.y, same: at.map === from }); world.placeSession(s, at.map, at.x, at.y, at.dir, true); world.warpFollowers(s, from, x, y, at);
   s.trapMap = s.map; s.trapSafe = now + (at.map === from ? 500 : TRAP_BACK); s.trapSpot = null; return true;
 }
-export function stepTear18c(world, s, map) {
+export function stepTear18c(world, s, map, tail = false) { // tail … 「ついていく」の 人（破れ目には 当てない）
   const now = world.now(), x = Math.floor(s.x), y = Math.floor(s.y), d = map.drops18?.find((q) => inRect18(q, x, y)); if (d) return throwTo(world, s, 'drop', d.to);
   const p = map.panels18?.find((q) => inRect18(q, x, y));
   if (p) {
     const tight = tightAt(p, turned(world, s).has(p.id)), h = tight ? p.hop?.find((q) => inRect18(q, x, y)) : null; if (h) return throwTo(world, s, 'hop', h.to);
     if (!tight && p.hole && inRect18(p.hole, x, y)) return throwTo(world, s, 'hole', p.hole.to);
   }
-  const t = map.tears18?.find((q) => inRect18(q, x, y)); if (!t || !(tearAt(t, now) === 2 && tearAt(t, now - HIT_AT) === 2) || !t.back) return false;
+  if (tail) return false; const t = map.tears18?.find((q) => inRect18(q, x, y)); if (!t || !(tearAt(t, now) === 2 && tearAt(t, now - HIT_AT) === 2) || !t.back) return false;
   const from = { x: s.x, y: s.y }, at = { map: t.back.map || s.map, x: t.back.x + 0.5, y: t.back.y + 0.5, dir: 'down' };
   world.send(s, { t: 'hurt', kind: 'trap', trap: 'tear18', text: TEAR_TEXT, dmg: hurtWalkers(world, s, (max) => trapDamage(max, TEAR18C.rate)) });
   world.placeSession(s, at.map, at.x, at.y, at.dir, true); world.warpFollowers(s, map.id, from.x, from.y, at);

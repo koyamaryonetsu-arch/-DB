@@ -2,7 +2,7 @@
 //   ・フウラの 重さ: フウラの いる 所は 冒険の 持ち主（リーダー）ごとに 1つ。セーブしない（サーバーを 入れ直すと、家族の 少し 先から）。黒い 枝だけは 印に のこる
 //       前を 歩く（止まって 振り返る）→ 呼ばれたら 止まり木へ → 枝が 下がる → ほかの 枝へ 呼ばれるか、みんなが 先へ 行くと 降りる（白い 枝は もどる）
 //       まだ 上がって いる 枝の 手前では 先へ 行かない。呼び直しは いつでも・だれでも。枝が もどる 時に 上に いた 人は 近くへ（unstickAll）
-//   ・落ちる 巣・葉の 船・根の 橋: わなの 決まり（world/traps.js の stepTrap から。話の 間・「ついていく」の 家族は そちらで はぶいて ある）
+//   ・落ちる 巣・葉の 船・根の 橋: わなの 決まり（world/traps.js の stepTrap から。話の 間は そちらで はぶいて ある）
 //   しるし（セーブしない）: '@fw<番号>' … 枝が 下がって いる・'@fuu18d' … フウラが この 地図に いる
 import { MAPS } from '../maps/index.js';
 import { TRAP_REST, trapDamage } from '../data/traps.js';
@@ -122,13 +122,13 @@ export const fuuraAt18 = (world, s, n) => { if (!n.fuura18) return null; const s
 // ───────────── 落ちる 巣・葉の 船・根の 橋・下りる ─────────────
 export const FALL_TEXT18 = '古い巣が、落ちて来た！\n羽だらけで、足がおそい。', PLAY18D_MAPS = WALKS;
 const HIT_AT = 420; // 落ち始めてから 当たる まで（画面の 絵と そろえる）
-export function stepPlay18d(world, s, map) {
+export function stepPlay18d(world, s, map, tail = false) { // tail … 「ついていく」の 人（落ちる 巣には 当てない）
   const now = world.now(), x = Math.floor(s.x), y = Math.floor(s.y), d = map.drops18?.find((q) => inRect18(q, x, y)); if (d) return throwTo(world, s, 'drop', d.to);
   if (map.leaves18) {
     const up = ikiAt(now).up; if (!up || !ikiAt(now - 300).up) return false; // 上がり始めの すぐは 待つ（絵と そろえる）
     const v = map.leaves18.find((q) => inRect18(q, x, y)); if (v) return throwTo(world, s, 'leaf', v.to); const r = map.roots18?.find((q) => inRect18(q, x, y)); return r ? throwTo(world, s, 'lift', r.to) : false;
   }
-  const t = map.falls18?.find((q) => inRect18(q, x, y)); if (!t || !(fallAt(t, now) === 2 && fallAt(t, now - HIT_AT) === 2) || (s.slowUntil || 0) > now) return false;
+  if (tail) return false; const t = map.falls18?.find((q) => inRect18(q, x, y)); if (!t || !(fallAt(t, now) === 2 && fallAt(t, now - HIT_AT) === 2) || (s.slowUntil || 0) > now) return false;
   s.slowUntil = now + FALL18D.slow; s.trapSafe = now + Math.max(TRAP_REST, FALL18D.slow);
   world.send(s, { t: 'hurt', kind: 'trap', trap: 'fall18', text: FALL_TEXT18, dmg: hurtWalkers(world, s, (max) => trapDamage(max, FALL18D.rate)), slow: FALL18D.slow });
   const c = ownerOf(world, s).char; if (!c.flags[K.hit]) s.feather18 = now; return true;
