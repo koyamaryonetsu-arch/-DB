@@ -20,9 +20,9 @@ const PEOPLE = {
 };
 // 鳴りやまず: up 重なった 数ごとの 強さ（1・2・3。与える ダメージと いやし）／ mamo 守りの 音の 受ける ダメージ ／ back 返る 大きさ（最大HPの わりあい）・backm 守りの 音 ／ every 耳を すますまでの ふつうの 番（ふだん・半分から）／ open 自分の 音が ひびいた あと ／ wait … beat 動いた あと・mimi 耳を すました あと（全員に 番が 来るまで）・kaeru 返した あと・rest 今だ
 // head … 最初の 一手だけの おくれ（家族が 一度も 命令を えらべない まま 倒れない ように）
-const NARI = { kind: 'nariyamazu', head: 200, up: [1, 1.2, 1.45], mamo: [1, 0.88, 0.76], back: [0.17, 0.77, 0.98], backm: [0.04, 0.07, 0.1], every: [3, 3], open: 2.2, wait: { beat: 150, mimi: 330, kaeru: 95, rest: 330 }, ...PEOPLE };
+const NARI = { kind: 'nariyamazu', head: 360, up: [1, 1.2, 1.45], mamo: [1, 0.88, 0.76], back: [0.17, 0.77, 0.98], backm: [0.04, 0.07, 0.1], every: [3, 3], open: 2.2, wait: { beat: 150, mimi: 330, kaeru: 95, rest: 330 }, ...PEOPLE };
 // くすぶり: weak 包まれた 人の 力 ／ veil 包まれた 人の 受ける ダメージ ／ fog ボスに かかった 時の 効きぐあい・dim その 時の ボスの 力 ／ open せきこんで いる 間 ／ haze はぜ火（最大HPの わりあい。身を 守ると 半分）・graze けむりの 中で かすった 時・miss はずれる わりあい ／ hot 白い 火の はね返り ／ every 赤く なるまでの ふつうの 番 ／ wait … beat・aka 赤く なった あと・haze はぜた あと・seki せきこんだ あと
-const KUSU = { kind: 'kusuburi', head: 200, weak: 0.55, veil: 0.6, fog: 0.6, dim: 0.75, open: 1.6, haze: 1.05, kona: 0.48, graze: 0.12, miss: 0.5, hot: 0.05, every: 3, wait: { beat: 80, aka: 330, haze: 80, seki: 300 }, ...PEOPLE };
+const KUSU = { kind: 'kusuburi', head: 360, weak: 0.55, veil: 0.6, fog: 0.6, dim: 0.75, open: 1.6, haze: 1.05, kona: 0.48, graze: 0.12, miss: 0.5, hot: 0.05, every: 3, wait: { beat: 80, aka: 330, haze: 80, seki: 300 }, ...PEOPLE };
 const RES = (o) => ({ ...BOSS_STATUS, fire: 1.0, ice: 1.0, wind: 1.0, blast: 1.0, bolt: 1.0, light: 1.0, dark: 1.0, water: 1.0, ...o });
 const SPDK = { solo: 0.5, bare: [0.75, 0.9] };
 const DMGK = { k: 1.6, few: [0.97, 0.95, 1, 1.05, 1.3], bare: [0.8, 0.82], solo: 0.6 };

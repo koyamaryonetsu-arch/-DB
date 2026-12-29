@@ -16,7 +16,7 @@ export const ENCOUNTERS_C19B = {
   ],
   // 夕けむりの 島
   [T19B.kemuri]: [
-    { w: 4, group: [['c19b_susu', 1, 2]] },
+    { w: 6, group: [['c19b_susu', 1, 3]] },
     { w: 4, group: [['c19b_kemuneko', 1, 2]] },
     { w: 4, group: [['c19b_futa', 1, 2]] },
     { w: 3, group: [['c19b_gotoku', 1, 2]] },

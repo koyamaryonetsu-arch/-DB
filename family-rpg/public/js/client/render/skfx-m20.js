@@ -167,3 +167,5 @@ const DEF = new Map();
 for (const [id, [move, col, row, M]] of Object.entries(M20)) DEF.set(id, { id, move: HEAVY[id] || move, kind: move, col, row: { len: 1340, ...row }, lg: true, legend: false, M: withStar(M, M20_STAR[id][0]) });
 export const m20Def = (id) => (typeof id === 'string' && DEF.get(id)) || null;
 export const m20Ids = () => [...DEF.keys()];
+// 第2幕（skfx-m21.js）でも つかう 小さな 道具
+export const KIT20 = { foeBody, allyBody, topBody, body, plain, lunge, burst };
