@@ -11,7 +11,8 @@ import { knownActs } from '../public/js/shared/screen-maps.js';
 assert.equal(PART6_C18D_OPEN, false);
 for (const id of Object.values(C18D_MAP)) assert.ok(!MAPS[id], id);
 const re = /c18d|gshelfa|@tomosu|@\w+18d/; for (const m of Object.values(MAPS)) for (const k of ['npcs', 'triggers', 'actions', 'scenery', 'chests', 'exits', 'warps', 'portals']) for (const e of Array.isArray(m[k]) ? m[k] : []) assert.ok(!re.test(JSON.stringify(e)), `${m.id} ${k} ${JSON.stringify(e).slice(0, 160)}`);
-assert.deepEqual(Object.keys(SCRIPTS).filter((k) => /^c18d_/.test(k)), []);
+const X = { flag: () => true, c: { flags: {}, name: 'ソラ', items: [], quests: {}, keyItems: [] }, name: 'ソラ', has: () => true, count: () => 1, quest: () => null, partyChars: () => [] };
+const mine = Object.keys(SCRIPTS).filter((k) => /^c18d_/.test(k)); assert.ok(mine.length > 50); assert.deepEqual(mine.filter((k) => (typeof SCRIPTS[k] === 'function' ? SCRIPTS[k](X) || [] : SCRIPTS[k]).length), [], '名前だけ あって、中身は 空'); // もし 呼ばれても 何も 起きない（前の 幕と 同じ 形）
 for (const o of [CALLS18D, LATER18D, SEES18D]) assert.deepEqual(Object.keys(o), []);
 const goal = objective18c((f) => f === C18C.act3), marks = [...Object.values(C18D), ...Object.values(K)].filter((k) => typeof k === 'string'); assert.equal(objective18c((f) => f === C18C.act3 || marks.includes(f)), goal, '目標は 第3幕の 終わりの まま'); assert.ok(!knownActs().c18d);
 const { shioriOf } = await import('../public/js/shared/world/shiori.js').then((m) => ({ shioriOf: JSON.stringify(Object.values(m).filter((v) => v && typeof v === 'object')) })); assert.ok(!shioriOf.includes(C18D_ACT_TITLE), 'しおり');
