@@ -7,6 +7,9 @@ import { C18A_GIFT } from '../maps/c18a-names.js';
 import { C18B_GIFT as G, C18B_ITEM as I } from '../maps/c18b-names.js';
 import { KP18 as P, RP } from '../maps/c18b-spots.js';
 import { screenOld, tellScreenOld } from '../screen-maps.js';
+import { LAST9 } from '../maps/c8rd-side.js';
+import { WQ } from '../maps/work-quests.js';
+import { WQ11 } from '../maps/work-quests11.js';
 import { C18B_SHOP } from './items-c18b.js';
 import { S, N, SP, NO, CZ, OR, KP, SV, DK, GM, RB, KA, B, K, W, HN, KG, SE, ME, I0, IS, KO, HH, TG, FAR, mark, hush, sfx, next, list, voice, fadeOut, fadeIn } from './story-c18b-kit.js';
 
@@ -178,12 +181,16 @@ export const sideScripts18b = (on) => ({
 });
 export const SIDE18B_STORY = []; // どれも、話した 人から 始まる 小さな 話（ほかの 家族を 止めない）
 
+// 前からの たのまれごとを 受けて いる とちゅう（この人の 話が 手がかり・つぎに する 事）: この 幕の 一言に かえず、前の 話の まま。第3幕の 一言も 同じ
+const GOING = { fq_galley_v1: (f) => f(WQ11.galleyStart) && !f(WQ11.galleyDone), c8rd_last_host: (f) => f(LAST9.start) && !f(LAST9.done), fq_ball_kid2: (f) => f(WQ.ballStart) && !f(WQ.ballDone) };
+export const oldQuest18 = (id) => (x) => !!GOING[id]?.(x.flag);
+
 // 前からの 人: より道 → 前の 場面（印が つく 物）→ 今の 一言 ＋ 前の 用事（選ぶ 所・店 など）→ 前の 話
 const BUSY = (st) => !['say', 'sfx', 'wait', 'call'].includes(st[0]), OLDSCREEN = (x) => screenOld(x.here?.s, 'c18b_side'), TELL = ['call', (run) => tellScreenOld(run.world, run.init)];
 const wrap = (prev, id) => (x) => {
   const q = QUEST[id]?.(x); if (q && !OLDSCREEN(x)) return q;
   const l = list(prev, x); if (q) return [TELL, ...l]; if (l.some((s) => s[0] === 'flag') && id !== 'c18a_x_door7') return l;
-  const say = TALK18B[id]?.(x); if (!say) return l; if (id === 'c18a_x_door7') return OLDSCREEN(x) ? [TELL, ...l] : say;
+  const say = oldQuest18(id)(x) ? null : TALK18B[id]?.(x); if (!say) return l; if (id === 'c18a_x_door7') return OLDSCREEN(x) ? [TELL, ...l] : say;
   return l.some(BUSY) ? [...say, ...l] : l.length > 1 ? [...say, ...l.filter((s) => s[0] === 'call')] : say; // call は まだ 渡して いない 品（第1幕の コート・ドコの 牛乳 など。story-c18a-side.js の wrap と 同じ）
 };
 // ただいま号（丘）: 「おかえりなさい」の 所だけ 入れかえて、前からの 用事（甲板へ 上がる・行き先）は そのまま

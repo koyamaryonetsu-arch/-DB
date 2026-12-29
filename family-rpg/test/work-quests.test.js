@@ -27,7 +27,7 @@ import { itemCount } from '../public/js/shared/stats.js';
 import { medalsFound } from '../public/js/shared/data/casino.js';
 import { makeChar, runBattle } from '../tools/sim.js';
 import { MONSTER_ART } from '../public/js/client/render/monsters.js';
-import { setupLegacy as setup, setup as setupNew, npcAnywhere, talkTo, said, battled } from './fq-helpers.js';
+import { setupLegacy as setup, setup as setupNew, npcAnywhere, talkTo, said, battled, sameScript } from './fq-helpers.js';
 
 const q = (c, name) => subQuests(c).find((x) => x.name === name);
 const NEED = /の人が、パーティーにいてくれたら/;
@@ -100,7 +100,7 @@ test('しくみ: 6つの 新しい たのまれごと・職業の系統（転職
     assert.ok(x.text && x.hint, x.name);
   }
   // だいほんは story.js に まざる。戦いは パーティーみんなで 見る
-  for (const id of Object.keys(WORK_SCRIPTS)) assert.equal(SCRIPTS[id], WORK_SCRIPTS[id], id);
+  for (const id of Object.keys(WORK_SCRIPTS)) sameScript(id, WORK_SCRIPTS[id]);
   for (const id of ['fq_bridge_broken', 'fq_inn_closet']) assert.ok(STORY_SCRIPTS.has(id), id);
 });
 
