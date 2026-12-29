@@ -7,7 +7,7 @@ import { MAPS, isBlocked } from '../public/js/shared/maps/index.js';
 import { startFdRun, joinFdRun, leaveFd, fdRunOf } from '../public/js/shared/world/family-dungeon.js';
 import { FD_IN } from '../public/js/shared/maps/family-dungeon.js';
 import { realData } from '../public/js/shared/world/level-cap.js';
-import { STALL, myKit } from '../public/js/shared/world/mystery.js';
+import { STALL, myKit, MY_MODES } from '../public/js/shared/world/mystery.js';
 import { FOG, stepPath } from '../public/js/shared/world/mystery-escape.js';
 import { TYPES, WINDOW_TYPES, SYM, COL, AZ, makePath } from '../public/js/shared/mystery-puzzles.js';
 import { MY_PLACES } from '../public/js/shared/maps/mystery-maps.js';
@@ -132,7 +132,7 @@ test('切れる → 8秒で 残った 人が 気づける・もどると 手帳�
   await solveAll(world, [A, C], run, P); assert.ok(await finish(world, [A, C], run));
 });
 test('話の とちゅうで みんな 切れても 進む。サーバーを 入れ直すと、持ち物は そのまま 広間から', async () => {
-  const { world, bots, run } = await begin(26, 2), home = bots.map((b) => b.s.char.soloPos), M = myKit(world, run); let ok = 0; M.scene([[null, 'あ'], [null, 'い']], () => { ok = 1; });
+  const { world, bots, run } = await begin(26, 2), home = bots.map((b) => b.s.char.soloPos), M = myKit(world, run); let ok = 0; MY_MODES.escape.then.tame = () => { ok = 1; }; M.scene([[null, 'あ'], [null, 'い']], 'tame');
   world.offline = false; world.awayMs = 1e7; for (const b of bots) world.disconnect(b.s, b.s.conn); await tick(world, [], 40);
   const back = []; for (const b of bots) { const q = new Bot(world, b.name); await q.login(); q.send({ t: 'play', id: b.s.charId }); await q.settle(); back.push(q); } world.offline = true; await tick(world, back, 200); assert.equal(ok, 1); assert.equal(run.st.ph, 'play');
   world.saveNow({ urgent: true }); const data = clone(world.data), w2 = fixedWorld(1, { data: clone(data) });
@@ -141,7 +141,7 @@ test('話の とちゅうで みんな 切れても 進む。サーバーを 入
 // 画面を 開いた まま 放って おく 人（つながって いるが、何も 返さない）
 const leave = (b) => { b.flushQueue = () => { b.queue.length = 0; }; };
 test('放って おく 人が いても 止まらない: 話は、ほかの 全員が 読み終わって 30秒で 先へ・その 人の 話の 窓も 閉じる・勝った 後も 宝箱まで', async () => {
-  const { world, bots, run } = await begin(28, 3), M = myKit(world, run), [A, B, C] = bots; let ok = 0; leave(A); M.scene([[null, 'あ'], [null, 'い']], () => { ok++; });
+  const { world, bots, run } = await begin(28, 3), M = myKit(world, run), [A, B, C] = bots; let ok = 0; leave(A); MY_MODES.escape.then.tame = () => { ok++; }; M.scene([[null, 'あ'], [null, 'い']], 'tame');
   for (let i = 0; i < 100 && !A.s.runId; i++) await tick(world, bots, 1); assert.ok(A.s.runId && [...world.runs.get(A.s.runId).watchers].length === 2, '進める 人は A'); const no = A.s.runId, read = (b) => b.send({ t: 'my', k: 'read', run: no });
   read(B); await tick(world, bots, 900); assert.equal(ok, 0, '読んで いる 人が いる 間は 待つ'); read(C); await tick(world, bots, 500); assert.equal(ok, 0, '30秒 たつまでは 待つ'); await tick(world, bots, 160); assert.equal(ok, 1);
   assert.ok(A.msgs.some((m) => m.t === 'scriptCut' && m.runId === no) && !B.msgs.some((m) => m.t === 'scriptCut')); assert.equal(run.st.ph, 'play'); assert.ok(bots.every((b) => !b.s.busy));

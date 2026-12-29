@@ -10,6 +10,7 @@ import { fileURLToPath } from 'node:url';
 import { acceptUpgrade } from './ws.js';
 import { FileStorage } from './storage.js';
 import { fileSyncStore } from './syncstore.js';
+import { fileMyStore } from './mystery-file.js';
 import { clientAddress, isFromInternet, strongEnough, LoginGuard } from './guard.js';
 import { createConnLog, maskIp, watchStalls, stallText } from './connlog.js';
 import {
@@ -25,6 +26,7 @@ import { requestPath, decodePath } from './reqpath.js';
 import { createStatic } from './static.js';
 import { sleepSetting, sleepWarning } from './power.js';
 import { GameWorld } from '../public/js/shared/world/world.js';
+import { keepAllMy } from '../public/js/shared/world/mystery.js';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const PUBLIC = path.join(ROOT, 'public');
@@ -98,8 +100,10 @@ const HOST = process.env.HOST || '0.0.0.0';
 
 // ───────────── せかい ─────────────
 const storage = new FileStorage(DATA_DIR);
+const myStore = fileMyStore(DATA_DIR);
 const world = new GameWorld({
   storage,
+  myStore, // 謎解きの扉の 続き（shared/world/mystery-save.js）
   // スマホと キャラを 合わせる ときの 版（kizuna-save/sync/）
   syncStore: fileSyncStore(path.join(DATA_DIR, 'sync')),
   offline: false,
@@ -114,6 +118,9 @@ const world = new GameWorld({
     else console.log(...a);
   },
 });
+
+// 終わる 時: 謎解きの 続きも 書く（ここで 何が あっても、セーブには ひびかない）
+function keepMystery() { try { keepAllMy(world); myStore.flush(); } catch (e) { console.error('謎解きの続きの記録に失敗しました', e.message); } }
 
 function safeEqual(a, b) {
   const ha = crypto.createHash('sha256').update(a).digest();
@@ -133,6 +140,7 @@ process.on('uncaughtException', (e) => {
   } catch (e2) {
     console.error('セーブに失敗しました', e2);
   }
+  keepMystery();
   process.exit(1);
 });
 // Promise の エラーは きろくだけして 動きつづける
@@ -541,6 +549,7 @@ function shutdown() {
   world.markDirty();
   world.saveNow();
   storage.flush();
+  keepMystery();
   process.exit(0);
 }
 process.on('SIGINT', shutdown);

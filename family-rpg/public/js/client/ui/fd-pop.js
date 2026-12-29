@@ -1,5 +1,5 @@
 // 家族ダンジョンの 一覧（絵の ある 大きな 札）。ダンジョンを 選ぶ・★を 選ぶ（world/family-dungeon.js の pick）
-//   p.rows: [{ name, line, art … 魔物の 絵, star … クリアした ★ / of, done, best … いちばん 速い タイム, off … まだ（？？？）}]・さいごの 行は やめる／もどる
+//   p.rows: [{ name, line, art … 魔物の 絵, star … クリアした ★ / of, done, best … いちばん 速い タイム, mid … 続きが ある, cut … line を 折る まとまり, off … まだ（？？？）}]・さいごの 行は やめる／もどる
 import { el, ListMenu } from './dom.js';
 import { LOW } from './land-css.js';
 import { pickMys } from '../render/mystery-pick.js';
@@ -25,7 +25,8 @@ const CSS = `
 .fd-pop .fd-t { min-width: 0; line-height: 1.4; }
 .fd-pop .fd-n { font-weight: bold; font-size: 1.12em; color: #fff; }
 .fd-pop .fd-s { color: #ffd23f; letter-spacing: 0.08em; margin-left: 0.4em; }
-.fd-pop .fd-l { font-size: 0.92em; }
+.fd-pop .fd-m { display: inline-block; margin-left: 0.6em; padding: 0 0.5em; border: 1px solid #9fe3ff; border-radius: 6px; color: #9fe3ff; font-size: 0.8em; font-weight: normal; }
+.fd-pop .fd-l { font-size: 0.92em; } .fd-pop .fd-l .cut { display: inline-block; margin-right: 1em; }
 .fd-pop .fd-b { font-size: 0.84em; color: #9fe3ff; }
 .fd-pop .fd-q { flex: none; text-align: center; margin-top: 0.4em; }
 @media (orientation: portrait) and (max-height: 720px) {
@@ -56,7 +57,7 @@ const copy = (c) => { const d = document.createElement('canvas'); d.width = c.wi
 function row(r) {
   const star = r.of ? '★'.repeat(r.star || 0) + '☆'.repeat(r.of - (r.star || 0)) : r.done ? 'クリア' : '';
   return el('span', { class: 'l', style: { padding: 0 } }, r.off ? el('span', { class: 'fd-ic q' }, el('span', { text: '？' })) : r.mys ? el('span', { class: 'fd-ic mys' }, copy(pickMys(r.mys[0], r.mys[1], 176, 132))) : r.art ? icon(r.art) : null,
-    el('span', { class: 'fd-t' }, el('div', { class: 'fd-n' }, r.name, star ? el('span', { class: 'fd-s', text: star }) : null), el('div', { class: 'fd-l' }, String(r.line || '').split(/(?=　めやす)/).map((t, i, l) => (i ? el('span', { style: { display: 'inline-block', whiteSpace: 'nowrap' }, text: t.slice(1) }) : l[1] ? `${t}　` : t))), r.best ? el('div', { class: 'fd-b', text: `ベストタイム ${r.best}` }) : null));
+    el('span', { class: 'fd-t' }, el('div', { class: 'fd-n' }, r.name, star ? el('span', { class: 'fd-s', text: star }) : null, r.mid ? el('span', { class: 'fd-m', text: '途中' }) : null), el('div', { class: 'fd-l' }, r.cut ? r.cut.map((t) => el('span', { class: 'cut', text: t })) : String(r.line || '').split(/(?=　めやす)/).map((t, i, l) => (i ? el('span', { style: { display: 'inline-block', whiteSpace: 'nowrap' }, text: t.slice(1) }) : l[1] ? `${t}　` : t))), r.best ? el('div', { class: 'fd-b', text: `ベストタイム ${r.best}` }) : null));
 }
 export function fdPop(sp, p, title, options, spectator, who) {
   const g = sp.game;

@@ -6,6 +6,7 @@ import { openCloud, adoptCloud } from './cloudsave.js';
 
 const KEY = 'kizuna_offline_save_v1';
 const SYNC_KEY = 'kizuna_sync_v1';
+const MY_KEY = 'kizuna_mystery_v1';
 
 // 家族サーバーと キャラを 合わせる ときに おぼえておく 版（sync.js）。この ブラウザに
 export function localSyncStore(backend, max = 5) {
@@ -181,8 +182,18 @@ export async function attachCloud(world, storage, status, claude) {
   }
 }
 
+// 謎解きの扉の 続き（shared/world/mystery-save.js）。この ブラウザに。セーブの 場所を ふさがない ように、数も 大きさも 小さく
+export function localMyStore(backend) {
+  const ls = () => backend || globalThis.localStorage;
+  return {
+    max: 8, bad: false,
+    load() { try { return ls().getItem(MY_KEY) || ''; } catch { return ''; } },
+    save(text) { try { if (text.length > 400000) throw new Error('大きすぎる'); ls().setItem(MY_KEY, text); this.bad = false; } catch { this.bad = true; } },
+  };
+}
+
 export function startOffline(deliver) {
-  const world = new GameWorld({ storage: offlineStorage, syncStore: localSyncStore(), offline: true, familyName: 'このブラウザ', talkWait: true, weather: true }); // 第105回: talkWait … 戦いの 会話を 読み終わるまで 待つ
+  const world = new GameWorld({ storage: offlineStorage, syncStore: localSyncStore(), myStore: localMyStore(), offline: true, familyName: 'このブラウザ', talkWait: true, weather: true }); // 第105回: talkWait … 戦いの 会話を 読み終わるまで 待つ
   offlineStorage.prime(world.data);
   const status = cloudStatus();
   // クラウドの セーブを 読みおわるまで、遊ぶ ための メッセージは まつ

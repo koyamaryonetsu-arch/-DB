@@ -77,13 +77,13 @@ function show(world, p, r, k = 'st') {
 }
 const showAll = (world, p) => { for (const r of p.list) show(world, p, r); };
 const shut = (world, p, text = '') => { world.fdPreps = world.fdPreps.filter((q) => q !== p); for (const r of p.list) { send(world, r, { k: 'close' }); if (text) world.send(r.s, { t: 'toast', text }); } };
-const few = (p) => !p.go.prac && !p.go.run && p.list.length < 2; // 挑戦は 2人から
+const few = (p) => !p.go.prac && !p.go.run && !p.go.save && p.list.length < 2; // 挑戦は 2人から（謎解きの扉の 続き save は、1人でも）
 // 準備を 始める（go … world.fdGo の 1つ）。返す: 準備に 入ったか（中の 画面で 選ぶ 扉・窓を 知る 人が いない 時・もう 決まって いる 時は false）
 export function startPrep(world, go, list) {
   if (go.kits || go.run?.hall || fdOf(go.run?.game || go.id)?.pick === 'in' || !list.some(kitKnows)) return false;
   const free = list.filter((s) => !inPrep(world, s));
   if (!free.length || free[0] !== list[0]) return true; // 先の 準備が もう 始まって いる: あとの 人の 分は なかった ことに
-  const run = go.run || null, p = { id: (world.fdPrepNo = (world.fdPrepNo || 0) + 1), left: PREP_MS, go: { id: run?.game || go.id, star: run?.star || go.star, prac: !!(go.prac || run?.prac), run }, list: free.map((s) => ({ s, conn: s.conn, pick: lastPick(s), ok: !kitKnows(s) })) };
+  const run = go.run || null, p = { id: (world.fdPrepNo = (world.fdPrepNo || 0) + 1), left: PREP_MS, go: { id: run?.game || go.id, star: run?.star || go.star, prac: !!(go.prac || run?.prac), run, ...(go.save ? { save: go.save } : {}), ...(go.fresh ? { fresh: go.fresh } : {}) }, list: free.map((s) => ({ s, conn: s.conn, pick: lastPick(s), ok: !kitKnows(s) })) };
   if (few(p)) return false;
   (world.fdPreps ||= []).push(p);
   for (const r of p.list) show(world, p, r, 'open');
@@ -121,7 +121,7 @@ export function tickPreps(world, dt) {
     if (many) p.left = Math.max(0, p.left - dt);
     if (many && wait.length && wait.length < p.list.length && !p.last) { p.last = true; if (p.left > LAST_MS) p.left = LAST_MS; }
     if (wait.length === p.list.length) p.last = false;
-    const up = p.list.filter((r) => !r.s.away).length, enough = up >= (p.go.prac || p.go.run ? 1 : 2); // 切れて いる 人だけの 間は、もどるのを 待つ
+    const up = p.list.filter((r) => !r.s.away).length, enough = up >= (p.go.prac || p.go.run || p.go.save ? 1 : 2); // 切れて いる 人だけの 間は、もどるのを 待つ
     if (enough && (!wait.length || (many && p.left <= 0))) { depart(world, p); continue; }
     if (many && p.left <= 0) { shut(world, p, 'いっしょに行く人がいなくなったので、\n出発は取りやめ'); continue; }
     if (p.n !== wait.length || Math.ceil(was / 5000) !== Math.ceil(p.left / 5000)) { p.n = wait.length; showAll(world, p); } // のこり時間を ときどき 合わせる

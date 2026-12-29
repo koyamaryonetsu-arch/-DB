@@ -293,8 +293,8 @@ export class MysteryView {
     const v = n?.view && MY_VIEWS[n.view.k] ? MY_VIEWS[n.view.k](n.view, { el, sfx: (x) => this.sfx(x), audio: this.game.audio, game: this.game, mem: {} }) : null;
     return el('div', { class: 'my-see' }, n?.lines?.length || v ? [el('b', { text: n.title || '' }), n.lines?.length ? el('div', { class: 'my-txt', text: n.lines.join('\n') }) : null, v] : []);
   }
-  async quit() { this.sfx('confirm'); const more = this.story?.on && this.story.s.rooms.some((r) => r.who?.length); // 物語の 事件: 家族が 残って いれば、扉から 続きに もどれる
-    if (await confirmBox(this.game.input, `${this.story?.on ? 'この冒険をやめる？' : 'この冒険をやめて、広間へ帰る？'}\n（${more ? '家族がいる間は、扉からまた続きに入れる' : '見つけた物は、消えてしまう'}）`, this.story?.on ? 'やめる' : '広間へ帰る', '続ける', (x) => this.sfx(x))) this.send({ k: 'quit' }); }
+  async quit() { this.sfx('confirm'); // ここまでは 自動で 記録される（world/mystery-save.js）
+    if (await confirmBox(this.game.input, 'ここでやめて、広間へ帰る？\nここまでは、記録する。\n次は、扉から続きを遊べる', 'やめる', '続ける', (x) => this.sfx(x))) this.send({ k: 'quit' }); }
 
   // ───── 伝える（チャットの 札）─────
   paintLog() {
