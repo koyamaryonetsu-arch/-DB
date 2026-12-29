@@ -6,6 +6,7 @@ import { C as TC, SUMI } from './c18c-towa-art.js';
 import { harukaFigure, HARUKA_K, kiteTail } from './c18a-npc-art.js';
 import { CANV, so } from './c18b-heads.js';
 import { backStitch } from './c18a-stitch.js';
+import { FOLK18D, FOLK18D_MOODS } from './c18d-folk-art.js';
 const RICE = so(['#a8a498', '#c8c4b6', '#e0ddd0', '#f2f0e6', '#fdfcf6', '#ffffff'], '#57524a'), KOGE = so(['#4a3222', '#64462e', '#845f3e', '#a47c54', '#c49c70', '#e4c498'], '#2c1c14');
 export const nigiri = (K, x, y, a = 0, k = 1) => { const T = K.sub(x, y, a, k); T.poly([[0, -3], [2.9, 1.2], [2.2, 2.6], [-2.2, 2.6], [-2.9, 1.2]], RICE, { cast: true }, 4); T.poly([[-2.6, 1.4], [2.6, 1.4], [2.2, 2.7], [-2.2, 2.7]], KOGE, { cast: false, ol: 'none' }, 2); };
 // すわった まま ねむる トワ（帆の 上。手に 握り飯）。よこ
@@ -96,9 +97,10 @@ const ACT = {
   c18b_kuga: { kago: [kagoWalk('kuga', KG), [50, 36]], suna: [suna, [58, 32]] },
   c18b_seto: { nabe: [nabe, [52, 34]], kesu: [kesu, [46, 34]], kie: [(K, d, f, S) => stand(K.sub(0, 0, 0, SE.hk), SE, 'seto', d, f, S, { hi: 'r', off: 1 }), [42, 34]] },
   c18a_haruka: { uku: [uku, [76, 46]], harisasu: [harisasu, [38, 32]] },
+  ...FOLK18D, // 新しい 人 c18d_tomatta・c18d_dote と、町の 人の 礼 c18c_<人>_rei・_fukai
 }, memo = new Map();
 export function paintC18dPeople(kind, dir, f) {
-  const p = Object.keys(ACT).find((k) => kind.startsWith(`${k}_`)); if (!p) return null; const l = kind.slice(p.length + 1).split('_'), a = Object.hasOwn(ACT[p], l[0]) && ACT[p][l[0]], mood = l[1] || ''; if (!a || l.length > 2 || !MOOD[p].includes(mood)) return null;
+  const p = Object.keys(ACT).find((k) => kind.startsWith(`${k}_`) || (kind === k && ACT[k][''])); if (!p) return null; const l = kind.slice(p.length + 1).split('_'); if (ACT[p][''] && !Object.hasOwn(ACT[p], l[0])) l.unshift(''); const a = Object.hasOwn(ACT[p], l[0]) && ACT[p][l[0]], mood = l[1] || ''; if (!a || l.length > 2 || !(MOOD[p] || FOLK18D_MOODS).includes(mood)) return null;
   const key = `${kind}|${dir}|${f % 2}`; if (memo.has(key)) return { done: memo.get(key) }; let q = renderNpc(a[1], 2, (cv, F) => a[0](kit(cv, F), dir === 'right' ? 'left' : dir, f % 2, { mood })); if (dir === 'right') q = q.flipX(); if (memo.size > 60) memo.clear(); memo.set(key, q); return { done: q };
 }
-export const C18D_PEOPLE = Object.entries(ACT).flatMap(([p, o]) => Object.keys(o).map((a) => `${p}_${a}`));
+export const C18D_PEOPLE = Object.entries(ACT).flatMap(([p, o]) => Object.keys(o).map((a) => (a ? `${p}_${a}` : p)));

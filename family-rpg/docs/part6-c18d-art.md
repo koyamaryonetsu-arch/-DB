@@ -67,6 +67,7 @@
 | 2331 | `STILL` | 止まった風の所 | ○ |
 | 2332 | `TPROP` | 幹の物 | × |
 | 2333 | `INSAIL` | 内側から見た帆のかべ | × |
+| 2334 | `NEHASHI` | 根の橋（下は暗がり。根は一枚絵 `nebashi18`） | ○ |
 | 2341 | `TSAIL` | うろの帆 | ○ |
 | 2342 | `TSEAM` | ぬい目 | ○ |
 | 2343 | `OLD` | 一番古いぬい目 | ○ |
@@ -81,10 +82,11 @@
 寄り道1: `dlost1〜7` 落ちた巣・`dhome1〜7` 元の枝（跡だけ）・`dback1〜7` もどした後・`dbackn1〜7` 次の日（枝が一本多い）
 幹: `dknot` 木のこぶの足場・`dladder` はしご・`drail` 手すり・`dleaf0/1` 葉の船（休み・ふるえる）・`dtag` 落ちた荷札・`dtsugi` ツギの台・`droot` 一番下の根・`dfeather` 止まった羽・`dclaw` つめの跡・`dwords` 字のかべ・`dkids` 低い所の九つの線・`dbranch` 落ちていた白い枝・`dtarumi` すそのたるみ
 うろ: `dstone0/1` ふちの石・`dshade` 木のかげの寝床・`dtwigs` 二本の枝・`dbark0/1` ふちの木
-地面の一枚絵（`prints` の `art`）: `uro18` 帆の丘・`nestring18` 丸い空き地・`ring18` 幹の床の年輪
+地面の一枚絵（`prints` の `art`）: `uro18` 帆の丘・`nestring18` 丸い空き地・`ring18` 幹の床の年輪・`nebashi18` 根の橋
 - `uro18` … `{ x, y, w, h, id, mask?, dents?, old? }`。`mask` は文字の行（`.` と空白は帆でない。無ければだ円）、`dents` は座った跡のへこみ `[[x, y, 半分のはば, 半分の高さ]]`、`old` は一番古いぬい目の点のならび `[[x, y], …]`。どれも絵の左上からのマス。34×24で、白い鳥 `[17, 9, 3.6, 2.4]`・フウラ `[22.5, 9.6, 1.9, 1.4]` が目安
 - `nestring18` … `{ x, y, w, h, id }`。14×11で、まん中に `dfnest`（はば6マス）
 - `ring18` … `{ x, y, w, h, id, mask? }`。部屋の形なら `mask`、まるい床なら無し
+- `nebashi18` … `{ x, y, w, h, id, seed }`。橋の3×2マスに、左右2マスずつ足した 7×3。`seed` は根のより方のちがい
 置き物の大きさ（マス。はば×高さ）: `dtree` 5×8・`dnest0` 1×0.6・`dnest1` 2.5×1.5・`dnest2` 5.5×3・`dnest3` 2.5×2.8・`dfnest` 7×3・`dwbr` `dbbr` 5×4（幹が左。`flip` で右）・`dhome4` 6×4・`dhome7` 6.5×2.5・`dlost7` 5.5×2.8・`dtsugi` 3.5×2.4・`droot` 5×4・`dleaf` 3.5×2.3・`dtarumi` 6×4・`dbark0` 3.2×3.4
 `dclaw`・`dwords`・`dkids` は、`RING` のかべの正面にはる絵（上と左右が、うすく消える）。原点は、かべの下のふち
 
@@ -98,7 +100,13 @@
 - トワ `c18c_towa`: `_kago` かごを背負う（歩ける）・`_rei` 戸口の礼・`_kagorei` かごを背負った礼・`_fukai` 深い礼・`_kabe` かべに手をつく・`_hizatsuki` ひざをつく・`_tatenai` 立ちかけて立てない・`_nemuru` 座ったままねむる
 - クガ `c18b_kuga`: `_kago` かごを背負う（歩ける）・`_suna` 砂を落とす
 - セト `c18b_seto`: `_nabe` なべの前・`_hi` 灯を持つ（前からある）・`_kesu` 灯を消す（コマ1で消える）・`_kie` 消えた灯を持つ
+- 止まった時計の人 `c18d_tomatta`: （なし）うでの時計を見る・`_nigiru` 時計をにぎる・`_fukaku` 帽子を深くかぶって笑う
+- 土手の家の人 `c18d_dote`: （なし）立つ・`_sentaku` 洗濯物をかかえる・`_kami` 手形の紙を見る・`_sumi` 真っ黒な手で新しい手形を渡す
+- 町の人だれでも `c18c_<人>`: `_rei` 礼（いつもの癖）・`_fukai` 長い礼。若い帆守り `c18b_homori_a_rei`・セト `c18b_seto_rei` は前からある
 - ハルカ `c18a_haruka`: `_uku` 羽が開いて浮く・`_harisasu` えりに針をさす
+
+### 戦いの背景（`render/c18d-bg.js`）
+`c18d_nest` 森・`c18d_trunk` 幹・`c18d_uro` 幹の終わる所（内側から見た帆）・`c18d_ne` 根の底。森・うろは夜の色もある。
 
 ## 6. 魔物・技・品
 id は戦いの係の `docs/part6-c18d.md` と同じ。

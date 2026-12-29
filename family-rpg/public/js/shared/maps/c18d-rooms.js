@@ -48,7 +48,7 @@ export const TRUNK_ROWS18D = TK.map((t, n) => {
   else { fill(g, 5, 0, 34, 2, 'i'); fill(g, 21, 11, 26, 12, 'K', ['v']); fill(g, 24, 10, 26, 10, 'K', ['v']); g[25][28] = 'p'; fill(g, 17, 24, 19, 25, 't', ['s']); }
   stand(g, DECO_TR[n].filter((d) => d[3] !== 0)); return toRows(g);
 });
-export const TRUNK_SCENERY18D = DECO_TR.map(art), TRUNK_PRINTS18D = TK.map((t, n) => [{ art: 'ring18', x: (t.floor[0] + t.floor[2]) / 2, y: (t.floor[1] + t.floor[3]) / 2, w: t.floor[2] - t.floor[0] + 1, h: t.floor[3] - t.floor[1] + 1, mask: Array(t.floor[3] - t.floor[1] + 1).fill('x'.repeat(t.floor[2] - t.floor[0] + 1)), id: `rg${n}` }]);
+export const TRUNK_SCENERY18D = DECO_TR.map(art), TRUNK_PRINTS18D = TK.map((t, n) => [{ art: 'ring18', x: (t.floor[0] + t.floor[2]) / 2, y: (t.floor[1] + t.floor[3]) / 2, w: t.floor[2] - t.floor[0] + 1, h: t.floor[3] - t.floor[1] + 1, mask: Array(t.floor[3] - t.floor[1] + 1).fill('x'.repeat(t.floor[2] - t.floor[0] + 1)), id: `rg${n}` }, ...ROOTS18D[n].map((r, i) => ({ art: 'nebashi18', x: r.x + (r.w - 1) / 2, y: r.y + (r.h - 1) / 2, w: r.w + 4, h: r.h + 1, id: `nb${n}${i}`, seed: n * 3 + i }))]); // 根の 橋: 両はしが 足場を つかむ
 export const LEAD_T18D = [
   [[19, 42], [15, 39], [10, 36], [10, 32], [18, 31], [19, 28], [19, 23], [17, 19], [17, 14], [22, 14], [22, 10], [20, 6]],
   [[19, 45], [17, 41], [16, 37], [17, 33], [19, 29], [20, 24], [22, 19], [22, 15]],
