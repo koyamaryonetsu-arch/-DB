@@ -152,7 +152,7 @@ export const M21_STAR = {
   m21_om_kaesu: ['c19b_oumu', '全身と飛ぶ音'], m21_om_zure: ['c19b_oumu', '全身とぎざぎざの音'], m21_wk_ware: ['c19b_warekane', '全身と二つの輪'], m21_wk_fuse: ['c19b_warekane', '全身（ふせる）'],
   m21_sd_koro: ['c19b_susu', '全身（ころがる）と黒い跡'], m21_sd_hata: ['c19b_susu', '全身と飛ぶすす'], m21_kn_tsume: ['c19b_kemuneko', '全身と爪あと'], m21_kn_usu: ['c19b_kemuneko', '全身（うすくなる）'],
   m21_fo_otosu: ['c19b_futa', '全身と飛ぶふた'], m21_fo_koboshi: ['c19b_futa', '全身と湯気'], m21_gk_hasami: ['c19b_gotoku', '全身とはさみ'], m21_gk_hi: ['c19b_gotoku', '全身と火'],
-  m21n_mane: [NA, '耳の結晶と声'], m21n_hibiki: [NA, '音の輪と結晶'], m21n_kasa: [NA, '落ちるかさ'], m21n_mimi: [NA, 'ふり向く耳'], m21n_kaeru: [NA, '返る音の印'], m21n_damaru: [NA, '消える音の印'],
+  m21n_mane: [NA, '耳の結晶と声'], m21n_hibiki: [NA, '音の輪と結晶'], m21n_kasa: [NA, '落ちるかさ'], m21n_mimi: [NA, 'こちらを向く耳'], m21n_kaeru: [NA, '返る音の印'], m21n_damaru: [NA, '消える音の印'],
   m21k_hai: [KS, '灰'], m21k_iki: [KS, '熱い息'], m21k_nerau: [KS, '赤い火と線'], m21k_haze: [KS, 'はぜる火'], m21k_suu: [KS, '集まるけむり'], m21k_aogu: [KS, 'あおぐ板とけむり'], m21k_aogub: [KS, 'あおぐ板とけむり'],
 };
 const HEAVY = { m21_st_furi: 'smash', m21_sd_koro: 'smash', m21_sd_hata: 'smash', m21_fo_otosu: 'smash', m21n_mane: 'smash', m21n_kasa: 'smash', m21k_haze: 'smash' };

@@ -21,7 +21,7 @@ export const FRIENDS_C19B = {
   // 魔法・守り
   c19b_oumu: {
     rate: 1 / 22, mix: ['beast'], names: ['カエシ', 'サンマイ', 'オウメ', 'ヒビキチ'],
-    growth: { hp: 1.05, mp: 1.3, str: 1.0, def: 1.45, agi: 0.7, mag: 1.45, heal: 0.6 },
+    growth: { hp: 1.05, mp: 1.25, str: 0.95, def: 1.45, agi: 0.7, mag: 1.4, heal: 0.5 },
     learn: [[1, 'gira'], [10, 'm21_om_kaesu'], [26, 'begirama'], [36, 'm21_om_zure'], [61, 'm_harden']],
     gear: { weapons: ['staff', 'bat'], armor: ['robe', 'heavy'], shield: true, head: false },
     note: 'おうむ石。仲間になると、「おやすみ」と言うと、「おやすみ」と返す。少し遅れて、もう一度。',
@@ -53,7 +53,7 @@ export const FRIENDS_C19B = {
   // 魔法・早い
   c19b_futa: {
     rate: 1 / 19, mix: ['spirit'], names: ['カタカタ', 'ゴマイ', 'ナベコ', 'フッツ'],
-    growth: { hp: 1.05, mp: 1.25, str: 1.1, def: 1.15, agi: 1.2, mag: 1.35, heal: 0.5 },
+    growth: { hp: 1.01, mp: 1.2, str: 1.06, def: 1.1, agi: 1.15, mag: 1.3, heal: 0.48 },
     learn: [[1, 'gira'], [9, 'm21_fo_otosu'], [28, 'begirama'], [40, 'm21_fo_koboshi'], [65, 'mikawashi']],
     gear: { weapons: ['boomerang', 'fan'], armor: ['cloth', 'robe'], shield: true, head: false },
     note: 'ふたおどり。仲間になると、火のそばで、静かにしている。だれかが見ていると、出番が無いからだ。',

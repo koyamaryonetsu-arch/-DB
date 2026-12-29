@@ -183,7 +183,7 @@ export const NARI_KIT = {
         ev.upd?.push(g);
       }
     }
-    if (half(st, g)) { st.fast = 1; post(ev).push('かさが、一まい、割れた！', '音が、消えきらなくなった！'); ev.c19nFast = { id: g.id }; ev.upd?.push(g); }
+    if (half(st, g)) { st.fast = 1; post(ev).push('かさが、一まい、割れた！', '音が、消えきらなくなった！'); ev.c19nWare = { id: g.id }; ev.upd?.push(g); }
     if (!ownAct(c, ev, st)) return;
     st.acts++;
     beat(ev, cf.wait.beat);
