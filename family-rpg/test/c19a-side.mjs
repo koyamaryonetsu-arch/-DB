@@ -32,6 +32,20 @@ if (mode === 'lose') {
   let n = 0; for (const [id, f, from] of [[C19A_BATTLE.nekosogi, C.tane, K.t5], [C19A_BATTLE.nagaame, C.ame, K.a4]]) { if (!FIXED_ENCOUNTERS[id]) continue; n++; const w = fixedWorld(19720), b = await person(w, 'ソラ', UPTO(from)); let i = 0; const r = await whole([b], { lose: (k) => k === id && i++ === 0 }); assert.equal(r.stop, f); assert.ok(!b.s.busy && !w.runs.size && stands(b)); const r2 = await whole([b], { loose: true }); assert.ok(r2.c.flags[C.act1]); }
   print({ lose: n });
 }
+if (mode === 'retry') {
+  // 負けた 後: 目を 覚ます 所・ヒントは 台本どおり 3人が 1つずつ・「もう一度いどむ」で ボスの 手前へ（家族も）・線へ 行くと 短く 始まる・勝った 印は 場面の 前（場面の 途中で 切れても、もう 戦わない）
+  const out = []; for (const [id, f, from, map, r, boss, TX] of [[C19A_BATTLE.nekosogi, C.tane, K.t5, W.t3, P[W.t3].bossTrig, C.taneBoss, [['ノクト', '実を、食わせるな。'], ['ハルカ', 'いらない芽を、'], ['スピカ', '次に打つ人が、']]], [C19A_BATTLE.nagaame, C.ame, K.a4, W.a3, P[W.a3].bossTrig, C.ameBoss, [['ノクト', '次と、その次だ。'], ['トヨ', '雷の時は、'], ['ツユ', 'だれもさしてないと、']]]]) {
+    const w = fixedWorld(19725), a = await person(w, 'ソラ', UPTO(from)), b = await person(w, 'ママ'); await joinParty(w, a, b); const l = [a, b], c = a.s.char, fought = []; for (const q of l) answers(q, [['もう一度いどむ', 0], ...YES()]);
+    for (let i = 0; i < 3; i++) { const n = a.msgs.length, one = fought.length; await line(l, map, r, { fought, lose: () => fought.length <= one + 1 }); await quiet(w, l, 12000); assert.ok(!c.flags[boss] && !c.flags[f], `${id} ${i} 負けたのに 印`);
+      const say = steps(a, n).filter((q) => q[0] === 'say'), [who, t] = TX[i]; assert.ok(say.some((q) => q[1] === who && q[2].startsWith(t)), `${id} ${i + 1}回目 ${who}: ${JSON.stringify(say.slice(-4))}`); assert.ok(steps(a, n).some((q) => q[0] === 'choice' && q[2].includes('もう一度いどむ')));
+      for (const q of l) { assert.equal(q.s.map, map, `${id} ${q.name} もどった 所`); assert.ok(stands(q) && !q.s.busy); } if (!i) out.push([id, map, Math.floor(a.s.x), Math.floor(a.s.y), say.length]); else assert.ok(say.length < 12, `${id} 2回目からは 短い ${say.length}`);
+    }
+    // 勝って、場面の 途中で 2人とも 切れる → 印は もう ある・もどると つづきから（戦いは もう 無い）
+    const om = a.onMsg; let hit = false; a.onMsg = (m) => { om(m); if (!hit && c.flags[boss] && m.t === 'script' && m.steps.some((q) => q[0] === 'say')) { hit = true; for (const q of l) { q.queue = []; w.disconnect(q.s, q.conn); } } }; const n0 = fought.length; try { await line(l, map, r, { fought }); } catch (e) { if (!hit) throw e; }
+    assert.ok(hit && c.flags[boss] && !c.flags[f], `${id} 印が 場面の 前`); const n = await back(a); answers(n, YES()); const nf = []; await quiet(w, [n], 12000); const r2 = await whole([n], { loose: true, fought: nf }); assert.ok(r2.c.flags[f] && r2.c.flags[C.act1]); assert.ok(!r2.fought?.includes?.(id) && !nf.includes(id), `${id} もう一度 戦った`); assert.equal(n0, 3, '負けた 回数');
+  }
+  print({ retry: out });
+}
 if (mode === 'sees') {
   for (const [f, to] of [[null, K.neta], [K.neta, C.start], [K.t3, K.t5], [K.t5, C.tane], [K.a2, K.a4], [K.a4, C.ame], [C.ame, C.act1]]) {
     const w = fixedWorld(19740), a = await person(w, 'ソラ', UPTO(f)), b = await person(w, 'ママ'); await joinParty(w, a, b); answers(a, [['行く', 1], ['そばへ', 1]]); answers(b, [['後にする', 1], ...YES()]); await place(a, 'overworld', 50, 58); const nx = NEXT.find(([k]) => k === to)[1], l = [Object.assign(Object.create(b), { s: b.s })];

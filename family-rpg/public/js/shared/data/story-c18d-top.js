@@ -20,7 +20,7 @@ const uroScene = () => [
 ];
 
 // ───── 11・12 の 形 ─────  いちばん 古い ぬい目の 所
-const [OX, OY] = [UR.old.x + 1, UR.old.y + 1.9], TP = [OX, OY], HK = [OX + 1.7, OY + 0.2], NK = [OX + 3.1, OY + 0.4], ME = [OX + 2.1, OY + 1.6], SK = [OX + 3.6, OY + 1.6], KU = [OX + 4.6, OY + 0.2]; // 横に 広げない（縦の 画面で 人が 小さく なる）
+const [OX, OY] = [UR.old.x + 1, UR.old.y + 1.9], TP = [OX, OY], HK = [OX + 1.7, OY + 0.2], NK = [OX + 3.1, OY + 0.4], ME = [OX + 1.9, OY + 1.6], SK = [OX + 4, OY + 1.6], KU = [OX + 4.6, OY + 0.2]; // 横に 広げない（縦の 画面で 人が 小さく なる）
 const seeO = (more = []) => lookAll(OX + (more.length ? 2.2 : 1.8), OY + 0.4, folk(TP, HK, NK, ME, SK, ...more), 'talk'), WHO = ['towa', 'hk', 'sp', 'no', 'fu', 'sr'];
 const birds = (a = '_eda', b = '_sotosu') => [siro(a === '' ? '' : '', SHX, SHY, 'right'), fu(b, FUX, FUY, 'right')];
 const stage = (art, more = []) => [['bgm', null], fadeOut, ['guestHide', true], ['teleport', W.top, ...ME, 'left'], DAY, ...hideN(NPC), ...birds(), tw(art, ...TP, 'up'), hk('', ...HK, 'left'), no(...NK, 'left'), sp(...SK, 'left'), ...more, seeO()];
