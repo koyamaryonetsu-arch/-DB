@@ -64,13 +64,13 @@ const hamakiFx = (g, S) => { if (S.hit) for (const [x, y, l] of [[-118, -26, 74]
 
 // ═════ ころがり草 ═════ かれた 草の 丸い かたまり。自分で はずみを つける
 function korogari(cv, S) {
-  const dn = S.down, K0 = stand(cv, S, { go: 30, rot: 0.3, fall: 0 }), t = S.idle ? S.t * TAU : 0, sq = 1 - S.wind * 0.16 - dn * 0.36 + (S.idle ? sin(t) * 0.02 : 0), up = S.hit * 16, R = 62, K = K0.sub(0, -R * sq * 0.94 - up, -S.wind * 0.3 + S.hit * -1.1 + sin(t) * 0.04), Y = (y) => y * sq;
+  const dn = S.down, K0 = stand(cv, S, { go: 30, rot: 0.3, fall: 0 }), t = S.idle ? S.t * TAU : 0, sq = 1 - S.wind * 0.16 - dn * 0.36 + (S.idle ? sin(t) * 0.02 : 0), up = S.hit * 16, R = 62, K = K0.sub(0, -R * sq * 0.94 - up, -S.wind * 0.3 + S.hit * -1.1 + sin(t) * 0.04 + (S.shut ? 0.05 : 0)), Y = (y) => y * sq;
   K0.glow(0, -1, 48 - up, 6, '#2c2412', 0.4); K.ball(0, 0, R * 0.9, Y(R * 0.88), DRYG, { cast: true, bias: -0.46 });
   const arc = (i, b, r, m) => { const a = rnd(i, 1) * TAU, k = 0.35 + rnd(i, 2) * 0.62, tw = (rnd(i, 3) - 0.5) * 1.6, P = []; for (let q = 0; q <= 8; q++) { const u = q / 8 * 2 - 1, X = u * R * Math.sqrt(1 - (k * 0.7) ** 2), z = k * R * Math.sqrt(max(0, 1 - u * u)) * (rnd(i, 4) < 0.5 ? 1 : -1) + sin(u * 5 + i) * 3, x = X * cos(a) - z * sin(a) * cos(tw), y = X * sin(a) + z * cos(a) * cos(tw); P.push([x, Y(y)]); } K.tube(P, [r * 0.5, r, r * 0.9, r * 0.4], m, { cast: false, bias: b - (P[4][1] / R) * 0.14 - (P[4][0] / R) * 0.08 }); };
   for (let i = 0; i < 40; i++) arc(i, -0.3, 1.9, i % 3 ? DRYG : BONE); for (let i = 40; i < 92; i++) arc(i, 0.02 + (i - 40) * 0.003, 1.5 + rnd(i, 6) * 0.8, i % 5 === 1 ? BONE : i % 7 === 2 ? GL : DRYG);
   for (let i = 0; i < 26; i++) { const a = i / 26 * TAU + rnd(i, 7), l = 9 + rnd(i, 8) * 15, x = cos(a) * R * 0.92, y = Y(sin(a) * R * 0.9); if (y > R * 0.7 * sq && !S.hit) continue; K.tube([[x, y], [x + cos(a + 0.5) * l * 0.5, y + sin(a + 0.5) * l * 0.5], [x + cos(a + 0.9) * l, y + sin(a + 0.9) * l]], [1.3, 1, 0.4], i % 4 ? DRYG : BONE, { cast: false }); if (i % 5 === 0) K.ball(x + cos(a + 0.9) * l, y + sin(a + 0.9) * l, 2.2, 2, SEED, { cast: false }); } // とび出た 先
   for (let i = 92; i < 112; i++) arc(i, 0.16, 1.7, i % 4 ? DRYG : BONE); for (const [x, y] of [[-22, -28], [-17, -25], [-20, -21], [26, 10], [31, 13], [-6, 30], [-1, 33], [-4, 35], [30, -32], [-40, 6]]) K.ball(x, Y(y), 2.7, 2.4, SEED, { cast: true }); // すき間の 種
-  leaf(K, -34, Y(-40), -2.4, 18, DRYG, { bias: 0.1 }); leaf(K, 40, Y(34), 0.6, 16, GL); for (const [x, h] of [[62, 11], [84, 8]]) sprout(K0, x, 0, h, 2, sin(t + x) * 0.6); // 通った 跡に 芽
+  leaf(K, -34, Y(-40), S.shut ? -2.0 : -2.4, 18, DRYG, { bias: 0.1 }); leaf(K, 40, Y(34), 0.6, 16, GL); for (const [x, h] of [[62, 11], [84, 8]]) sprout(K0, x, 0, h, 2, sin(t + x) * 0.6); // 通った 跡に 芽
 }
 const koroFx = (g, S) => { if (S.hit) for (const [x, y, l] of [[70, -30, 34], [76, -58, 42], [70, -84, 32]]) g.line([[x, y], [x + l, y + 3]], '#f0dca0', 0.75, 5); if (S.wind) for (let i = 0; i < 5; i++) g.line([[-50 + i * 26, 0], [-54 + i * 27, 4]], '#cfb466', 0.7, 6); };
 

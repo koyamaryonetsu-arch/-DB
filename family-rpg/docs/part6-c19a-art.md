@@ -163,3 +163,4 @@
 ## 11. 品の見た目（素材 `c19a_hige` `c19a_ito` は、今までと同じで絵は無い）
 - `c19af_kanmuri` 草かんむり（頭 `kusawa`）・`c19af_ooba` 雨よけの大葉（頭 `ooba`）・`c19af_maekake` 種まきの前かけ（よろい `apron tane=1`。ポケット九つ、右下の一つは底が抜けている）
 - `c19af_akari` 水明かりのランタン: 腰に見えるアクセサリー（`SHOWN_ACC`・`hero-fine-acc.js` の `mizu`）。品の種類は `type: 'acc'`
+- 店の品10と合わせの品2: 札と手に持つ絵は `render/gear-icon-c19a.js`（表は `hero-fine-marks.js` の `o=nenoumi`）。武器 `c19as_sword` `spear` `axe` `claw` `boomerang` `staff`・`c19ac_claw`、たて `c19as_shield`。着る物は `hero-fine-gear-list.js`: `c19as_mail`（鉄のふたのます目 `tex=ido`）・`c19as_robe`・`c19as_hat`・`c19ac_mantle`
