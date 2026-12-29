@@ -10,8 +10,9 @@ export const C18D_OBJ = {
   mori: '森の奥へ、進もう',
   nest: '幹を、登ろう',
   iki: 'うろの手前へ、急ごう',
+  uro: 'うろの様子を、見よう', // 息づまりの 後〜題まで（場面 10〜13。台本に 無い 文。コーディネーターの 決め）
   act4: '根の先の島へ（続きはアップデートで！）',
 };
 export const C18D_OBJ_ALL = Object.values(C18D_OBJ);
-const LINE = [['act4', C18D.act4], ['iki', K.twig], ['nest', C18D.nest], ['mori', K.mori], ['told', C18D.told], ['doors', C18D.doors], ['start', C18D.start]]; // 新しい 方から
+const LINE = [['act4', C18D.act4], ['uro', C18D.iki], ['iki', K.twig], ['nest', C18D.nest], ['mori', K.mori], ['told', C18D.told], ['doors', C18D.doors], ['start', C18D.start]]; // 新しい 方から
 export const objective18d = (has) => C18D_OBJ[LINE.find(([, f]) => has(f))?.[0] || 'go'];

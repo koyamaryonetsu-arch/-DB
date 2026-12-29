@@ -13,7 +13,7 @@ export const CALLS18D = open({
   c18d_kari_event: { place: '森の三階', at: up({ x: FN[2].bossStart.x, y: FN[2].bossTrig.y + 3 }) },
   c18d_su_event: { place: '森の奥の、丸い空き地', at: up({ x: FN[2].nestStart.x, y: FN[2].trig.y + 2 }), need: true, all: true },
   c18d_iki_event: { place: '幹の、一番上', at: up({ x: TK[1].bossStart.x, y: TK[1].bossTrig.y + 1 }) },
-  c18d_uro_event: { place: '幹の、一番上', at: up(TK[1].back), need: true, all: true }, // 幕の 最後
+  c18d_uro_event: { place: '幹の、一番上', at: up(UR.stop), need: true, all: true }, // 幕の 最後
   c18d_hari_event: { place: 'うろ', at: up(UR.stop), need: true, all: true },
   c18d_shima_event: { place: 'うろ', at: up(UR.stop), need: true, all: true }, c18d_robo_event: { place: 'うろ', at: up(UR.stop), need: true, all: true },
   c18d_oruka_event: { place: 'ただいま号の丘', hold: 0, need: true, all: true },

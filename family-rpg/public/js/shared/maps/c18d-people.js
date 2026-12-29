@@ -60,6 +60,7 @@ export function attachPeople18d(maps) {
   const towa = (m, id, p, show, dir = 'down', art = '') => N(m, id, TOWA18, p, spr18d('towa', art), 'c18d_t_towa', show, { dir, solid: false });
   towa(n1, 'towa_n1', FN[0].towa, after(K.mori, C.act4), 'right'); towa(n2, 'towa_n2', FN[1].towa, after(K.mori, C.act4), 'left'); towa(n3, 'towa_n3', FN[2].towa, after(C.kari, C.act4), 'up'); towa(t1, 'towa_t1', TK[0].towa, after(C.nest, C.act4), 'left'); towa(t2, 'towa_t2', TK[1].towa, after(C.nest, C.act4), 'left', '_sit');
   hk(n1, 'haruka_n1', FN[0].haruka, after(K.mori, C.act4), 'left'); hk(n3, 'haruka_n3', { x: FN[2].towa.x - 3, y: FN[2].towa.y + 1 }, after(C.kari, C.act4), 'up'); hk(t1, 'haruka_t1', { x: TK[0].towa.x + 2, y: TK[0].towa.y + 1 }, after(C.nest, C.act4), 'left'); hk(t2, 'haruka_t2', { x: TK[1].towa.x + 3, y: TK[1].towa.y + 1 }, after(C.nest, C.act4), 'left');
+  { const s2 = maps[WC.s2], q = old(s2, 'tsugi_n'); hide(q, C.nest); if (q) thing(s2, 'tsugihako_s', '切れ端の箱', q, 'c18x_kibako', 'c18d_t_tsugihako', after(C.nest)); } // ツギは 幹へ。帆の 上には 箱だけ
   N(t2, 'tsugi_n', TSUGI18, TK[1].tsugi, spr18d('tsugi'), 'c18d_tsugi', after(C.nest, C.act4));
   // ───── 調べる 物・宝箱 ─────
   [n1, n2, n3].forEach((m, i) => items(m, NEST_ITEMS18D[i])); [t1, t2].forEach((m, i) => items(m, TRUNK_ITEMS18D[i])); items(top, TOP_ITEMS18D);

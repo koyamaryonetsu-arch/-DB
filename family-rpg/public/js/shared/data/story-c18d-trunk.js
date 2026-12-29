@@ -79,5 +79,5 @@ export const trunkScripts18d = (on) => ({
 });
 export { tsugiScene, shop as shop18d };
 export const TRUNK18D_STORY = ['c18d_miki_event', 'c18d_leaf_event', 'c18d_words_event', 'c18d_twig_event', 'c18d_iki_event'];
-export const TRUNK18D_TARGETS = { [OB.nest]: [{ ...at(W.t2, T2.twig), unless: K.twig }, at(W.t2, { x: 14, y: T2.bossTrig.y })], [OB.iki]: [{ ...at(W.t2, { x: 14, y: T2.bossTrig.y }), unless: C.iki }, at(W.top, { x: 22, y: 34 })] };
+export const TRUNK18D_TARGETS = { [OB.nest]: [{ ...at(W.t2, T2.twig), unless: K.twig }, at(W.t2, { x: 14, y: T2.bossTrig.y })], [OB.iki]: [at(W.t2, { x: 14, y: T2.bossTrig.y })] };
 export const TRUNK18D_TALK = { [OB.nest]: T4('木の中に、入れる。', '行くぞ。置いてかれる。', 'あの木の、上の方でした。', '……上から、だったよね。'), [OB.iki]: T4('葉がふるえたら、風が来る。', 'ハルカ、また乗ってるぞ。', '止まっている間は、はしごを。', 'フウラ、枝くわえてた。') };

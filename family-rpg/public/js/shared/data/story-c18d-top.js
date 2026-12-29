@@ -75,6 +75,6 @@ export const topScripts18d = (on) => ({
   c18d_uro_event: Object.assign(on(lastEvent), { late: uroScene }), c18d_hari_event: on(lastEvent), c18d_shima_event: on(lastEvent), c18d_robo_event: on(lastEvent), c18d_oruka_event: Object.assign(on(orukaEvent), { late: orukaScene }),
 });
 export const TOP18D_STORY = ['c18d_uro_event', 'c18d_hari_event', 'c18d_shima_event', 'c18d_robo_event', 'c18d_oruka_event'];
-export const TOP18D_TARGETS = { [OB.act4]: [{ map: HILL17D.map, npc: 'c18d_orca_o', unless: K.oruka }] };
-export const TOP18D_TALK = { [OB.act4]: T4('島は、四つある。', 'まずは、寝ようぜ。おれたちも。', '絵の写しは、チズさんに。', '起こさないように、行こう。') };
+export const TOP18D_TARGETS = { [OB.uro]: [{ map: W.top, npc: 'c18d_towa_s', unless: K.shima }, { map: W.top, npc: 'c18d_haruka_s' }], [OB.act4]: [{ map: HILL17D.map, npc: 'c18d_orca_o', unless: K.oruka }] };
+export const TOP18D_TALK = { [OB.uro]: T4('一番上まで、来た。', '……小さい声で、行こうぜ。', '急がなくて、いいと思います。', '息、しやすくなったね。'), [OB.act4]: T4('島は、四つある。', 'まずは、寝ようぜ。おれたちも。', '絵の写しは、チズさんに。', '起こさないように、行こう。') };
 void call; void SIT;

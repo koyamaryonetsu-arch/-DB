@@ -79,7 +79,7 @@ if (mode === 'nest') {
     const q = l[i % 2]; assert.ok(w.hasFlagFn(a.s)(`@lo${e.n}`), `${e.n} が 地面に ある`); await goto(q, e); await go(w, q, `c18d_lost_${e.n}`, l); assert.equal(P.carry(w, q.s), e.n); assert.ok(!w.hasFlagFn(a.s)(`@lo${e.n}`));
     const d = DECOY18D[i]; await goto(q, d); let n = await go(w, q, `c18d_home_${d.n}`, l); assert.equal(P.carry(w, q.s), e.n, 'すべって もどる だけ'); assert.ok(steps(q, n).some((s) => s[0] === 'sfx' && s[1] === 'c18d_su'));
     if (i === 1) { await place(q, W3.edge, ED.watch.x, ED.watch.y); assert.equal(P.carry(w, q.s), 0); assert.ok(w.hasFlagFn(a.s)(`@lo${e.n}`), '森を 出ると 元の 所'); await goto(q, e); await go(w, q, `c18d_lost_${e.n}`, l); }
-    if (i === 3) { cut(q); await step(w, [l[0]], 500); l[1] = await back(q); answers(l[1], [['背負う', 0], ['ここに置く', 0], ...YES()]); if (!partyOf(w, l[1].s)?.members.includes(a.s.id)) await joinParty(w, a, l[1]); assert.ok(w.hasFlagFn(a.s)(`@lo${e.n}`)); await goto(l[1], e); await go(w, l[1], `c18d_lost_${e.n}`, l); }
+    if (i === 3) { cut(q); await step(w, [l[0]], 500); l[1] = await back(q); answers(l[1], [['背負う', 0], ['ここに置く', 0], ...YES()]); await quiet(w, l); if (!partyOf(w, l[1].s)?.members.includes(a.s.id)) { for (const z of l) z.send({ t: 'party', action: 'leave' }); await joinParty(w, a, l[1]); } assert.ok(w.hasFlagFn(a.s)(`@lo${e.n}`)); await goto(l[1], e); await go(w, l[1], `c18d_lost_${e.n}`, l); }
     const z = l[i % 2], hm = HOME18D[i]; await goto(z, hm); await go(w, z, `c18d_home_${e.n}`, l); assert.ok(c.flags[K[`s${e.n}`]], `${e.n} を もどした`); assert.equal(P.carry(w, z.s), 0); assert.ok(stands(z));
   }
   assert.ok(c.flags[K.sall]); if (ITEMS[I.su]) for (const q of l) assert.ok(have(q, I.su) <= 1); for (const q of l) { q.s.map = W.n2; await go(w, q, 'c18d_t_haruka', l); assert.equal(have(q, I.su), 1, `${q.name} 巣の 帽子`); await go(w, q, 'c18d_t_haruka', l); assert.equal(have(q, I.su), 1); }
@@ -93,7 +93,7 @@ if (mode === 'tabi') {
     for (const k of order) {
       if (k === 'a') { b.s.map = 'sea'; n = await go(w, b, 'harbor_master'); assert.ok(saw(b, '三十年、な。', n), '港長'); await talk([b], 'sea', 'c18d_tomatta'); assert.ok(c.flags[K.tport]); n = b.msgs.length; await on([b], W3.edge, ED.chairs.x + 1, ED.row, {}, [0, 1]); assert.ok(c.flags[K.tcall]); assert.ok(saw(b, '……早かったな。', n)); clean(b, '夜', n); assert.ok(!condOk(MAPS[W3.edge].npcById.c18d_zenji.show, w.hasFlagFn(b.s)) && condOk(MAPS.sea.npcById.c18d_zenji_h.show, w.hasFlagFn(b.s))); }
       if (k === 'b') { await go(w, b, 'c18c_t_nuno'); assert.ok(c.flags[K.tb0]); b.s.map = 'sea'; await go(w, b, 'c18b_x_isaki'); assert.ok(c.flags[K.tao]); n = await go(w, b, 'c18c_t_nuno'); assert.ok(c.flags[K.tb] && saw(b, '来年にするよ。', n)); }
-      if (k === 'c') { await go(w, b, 'c18c_t_hi'); assert.ok(c.flags[K.tc0]); await go(w, b, 'c15a_chizu'); assert.ok(c.flags[K.tch]); n = await go(w, b, 'c8rd_last_host'); assert.ok(saw(b, '土手の家じゃな。', n)); await talk([b], 'overworld', 'c18d_dote'); assert.ok(c.flags[K.tte]); n = await go(w, b, 'c18c_t_hi'); assert.ok(c.flags[K.tc] && saw(b, 'いや。残るよ。', n)); }
+      if (k === 'c') { await go(w, b, 'c18c_t_hi'); assert.ok(c.flags[K.tc0]); for (let i = 0; i < 4 && !c.flags[K.tch]; i++) await go(w, b, 'c15a_chizu'); /* 前からの 印の つく 話が あれば、そちらが 先 */ assert.ok(c.flags[K.tch]); n = await go(w, b, 'c8rd_last_host'); assert.ok(saw(b, '土手の家じゃな。', n)); await talk([b], 'overworld', 'c18d_dote'); assert.ok(c.flags[K.tte]); n = await go(w, b, 'c18c_t_hi'); assert.ok(c.flags[K.tc] && saw(b, 'いや。残るよ。', n)); }
     }
     b.s.map = W3.town; for (let i = 0; i < 3; i++) await go(w, b, 'c18c_t_nuno'); assert.ok(c.flags[K.tdone]); assert.equal(have(b, I.maekake), 1, `${order} 前かけ`);
   }
@@ -104,9 +104,9 @@ if (mode === 'tabi') {
 }
 if (mode === 'ooiki') {
   if (!FIXED_ENCOUNTERS[C18D_BATTLE.ooiki]) { print({ ooiki: 0 }); process.exit(0); } const w = fixedWorld(18767), b = await person(w, 'ソラ', UPTO(C.act4)), c = b.s.char; answers(b, [['行く', 0], ...YES()]); let k = 0, n = b.msgs.length;
-  const { winFight } = await import('./c9a-play.js'); await place(b, W.t1, TK[0].ooiki.x, TK[0].ooiki.y); const fight = async (lose) => { runScript(w, b.s, 'c18d_ooiki'); for (let i = 0; i < 9000 && (b.s.busy || w.runs.size); i++) { const t = w.battles.get(b.s.battleId); if (t && !t.over) { if (lose) for (const u of t.units.filter((q) => q.side === 'ally' || q.isPlayer)) u.hp = 0; else for (const u of t.units.filter((q) => q.side === 'enemy')) u.hp = Math.min(u.hp, 1); } await step(w, [b]); } assert.ok(!b.s.busy, 'おわる'); }; void winFight; void k;
-  await fight(false); assert.ok(c.flags[K.oo], '勝った'); assert.ok(saw(b, '寝言だろ。', n)); assert.equal(have(b, I.erimaki), 1); assert.ok(qvScreen(c).done.some((q) => q.title === '大息ぬき')); clean(b, '大息づまり', n); assert.ok(stands(b));
-  n = b.msgs.length; await fight(false); assert.ok(!saw(b, '寝言だろ。', n), '2回目は 戦うだけ'); assert.equal(have(b, I.erimaki), 1); print({ ooiki: 1 });
+  await place(b, W.t1, TK[0].ooiki.x, TK[0].ooiki.y); const fight = async () => { await go(w, b, 'c18d_ooiki'); }; void k;
+  await fight(); assert.ok(c.flags[K.oo], '勝った'); assert.ok(saw(b, '寝言だろ。', n)); assert.equal(have(b, I.erimaki), 1); assert.ok(qvScreen(c).done.some((q) => q.title === '大息ぬき')); clean(b, '大息づまり', n); assert.ok(stands(b));
+  n = b.msgs.length; await fight(); assert.ok(!saw(b, '寝言だろ。', n), '2回目は 戦うだけ'); assert.equal(have(b, I.erimaki), 1); print({ ooiki: 1 });
 }
 if (mode === 'gifts') {
   for (const id of [I.su, I.maekake, I.erimaki, I.tsue]) assert.ok(ITEMS[id], id);
