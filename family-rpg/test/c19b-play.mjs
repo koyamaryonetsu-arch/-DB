@@ -12,6 +12,11 @@ import { C19B as C, C19B_MAP as M } from '../public/js/shared/maps/c19b-flags.js
 import { C19B_CHEST_SPOTS, C19B_POS as P, PLAY19B, SEA_POS19B as SEA } from '../public/js/shared/maps/c19b-rows.js';
 import { levels19b, reach19b, safe19b, start19b, thinAt } from '../public/js/shared/c19b-rules.js';
 
+import { C19B_NAME } from '../public/js/shared/maps/c19b-names.js';
+import { ruraPlaceTable } from '../public/js/shared/data/rura-places.js';
+import { learnedAbilities } from '../public/js/shared/stats.js';
+
+const outs = new Set();
 const F = [C19A.start, C.start, ...Object.values(C19A_MARK).filter((k) => /_m_|^c19a_mark/.test(k))], at = (b) => [Math.floor(b.s.x), Math.floor(b.s.y)], xy = (p) => (Array.isArray(p) ? p : [p.x, p.y]);
 const crowd = async (n, seed = 7, F2 = F) => { const w = fixedWorld(seed), l = []; for (let i = 0; i < n; i++) { const b = await person(w, `家族${i}`, F2); l.push(b); if (i) joinParty(w, l[0], b); } for (const b of l) b.s.repelUntil = 1e15; w.offline = false; w.awayMs = 1e7; return [w, l]; };
 const put = async (w, l, map, p) => { const [x, y] = xy(p); for (const b of l) { w.placeSession(b.s, map, x + 0.5, y + 0.5, 'up', true); b.s.trapMap = map; b.s.trapSafe = 0; b.s.busy = null; } await step(w, l, 2); };
@@ -116,6 +121,20 @@ await part('海', async () => { // 根の 海: 二つの 島の 舟着き・も�
   for (const open of [true, false]) for (const [k, id] of [['oto', M.o1], ['kemuri', M.k1]]) { const [w, l] = await crowd(2, 7, open ? F : F.filter((f) => f !== C.start)), [a, b] = l, T = SEA[`${k}Back`]; await put(w, l, C19A_MAP.sea, [T.x, 21]); const row = async (n) => { for (let i = 0; i < n; i++) { move(a, a.s.x, a.s.y - 0.35); await step(w, l, 1); if (a.s.map !== C19A_MAP.sea) break; } }; await row(40); await step(w, l, 5);
     if (!open) { for (const q of l) { assert.equal(q.s.map, C19A_MAP.sea, 'まだ 上がれない'); assert.ok(!MAPS[C19A_MAP.sea].moya19.has(at(q)[1] * MAPS[C19A_MAP.sea].w + at(q)[0]), `${at(q)}`); } assert.ok(said(a, 'もやの中で')); continue; } for (const q of l) { assert.equal(q.s.map, id, `${k} ${q.name} ${q.s.map} ${at(q)}`); safe(w, q, '上陸'); }
     assert.ok(await walk(w, l, a, P[id].south[1])); await step(w, l, 5); assert.equal(a.s.map, C19A_MAP.sea); assert.deepEqual(at(a), [T.x, T.y]); await step(w, l, 20); assert.equal(a.s.map, C19A_MAP.sea, '着いて すぐ また 上がらない'); }
+});
+await part('戻る道具', async () => { // ルーラ・帰り道の羽・リレミト・みちびきの糸を、6枚の どの しかけの 所からも（リーダー・ついて 来る 家族。印の 後は 二つの 島へ ルーラで 行ける）
+  const [w, l] = await crowd(2, 7, [...F, C.oto, C.kemuri]), [a, b] = l, c = a.s.char; b.s.follow = true; c.jobs.mage = { lv: 20, b: 9999 }; (c.visited ||= {}).town = true; const L = learnedAbilities(c); assert.ok(L.includes('rura') && L.includes('riremito'), '呪文を 覚えて いる'); let n = 0;
+  const table = Object.entries(ruraPlaceTable()).filter(([, v]) => Object.values(M).includes(v.map)); assert.deepEqual(table.map(([, v]) => [v.map, v.name]), [[M.o1, C19B_NAME.o2], [M.k1, C19B_NAME.k2]]);
+  for (const [id, bk] of Object.entries(PLAY19B)) {
+    const A = bk.ashi || {}, spots = [P[id].arrive, P[id].back, P[id].inn, P[id].bossStart, ...(A.marks || []).map((m) => m.at), ...(A.doors || []).flatMap((d) => [d.out[0], d.in[0]]), ...(A.thin ? [[37, 29], [24, 26]] : []), ...(A.spans || []).flatMap((s) => [s.stones[1], s.in[0]]), ...(bk.fuigo || []).map((f) => f.stand)].filter(Boolean);
+    for (const p of spots) for (const act of [{ action: 'useItem', id: 'guide_thread' }, { action: 'cast', who: 'self', id: 'riremito' }, { action: 'useItem', id: 'return_wing', place: M.k1 }, { action: 'useItem', id: 'return_wing', place: 'town' }, { action: 'cast', who: 'self', id: 'rura', place: M.o1 }]) {
+      for (const k of ['guide_thread', 'return_wing']) { c.items = c.items.filter((i) => i.id !== k); c.items.push({ id: k, n: 3 }); } c.mp = c.maxMp = 999; await put(w, l, id, p); const why = `${id} ${xy(p)} ${act.id} ${act.place || ''}`, k = a.msgs.length; a.send({ t: 'menu', ...act }); await step(w, l, 6);
+      const say = a.msgs.slice(k).filter((m) => m.text).map((m) => m.text).join('|'), out = !act.place, want = act.place === 'town' ? 'overworld' : act.place; if (want) assert.equal(a.s.map, want, `${why} ${say}`); else assert.ok(!Object.values(M).includes(a.s.map), `${why} → ${a.s.map} ${say}`);
+      assert.equal(b.s.map, a.s.map, `${why} 家族も`); const t2 = MAPS[a.s.map]; assert.ok(!isBlocked(t2, ...at(a), w.hasFlagFn(a.s)), `${why} 着いた 所`); if (out) outs.add(`${id}→${a.s.map} ${at(a)}`); n++;
+      assert.ok(!Object.values(w.play19bs ? Object.fromEntries(w.play19bs) : {}).some((r) => r.tr[a.s.id] && r.map !== a.s.map), `${why} 残り足が のこらない`); if (a.s.map === C19A_MAP.sea) { await step(w, l, 4); assert.ok(!MAPS[C19A_MAP.sea].moya19.has(at(a)[1] * MAPS[C19A_MAP.sea].w + at(a)[0]) || MAPS[C19A_MAP.sea].lane19.at.has(at(a)[1] * MAPS[C19A_MAP.sea].w + at(a)[0]), why); }
+    }
+  }
+  out.戻る = n; out.出る先 = [...outs];
 });
 console.log(JSON.stringify({ ok: !process.exitCode, ...out })); process.exit();
 void quiet;
