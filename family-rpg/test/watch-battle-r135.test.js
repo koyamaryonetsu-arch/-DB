@@ -79,7 +79,7 @@ const OPS = {
   chestOpen: ['chestOpen'], showMon: ['showMon', 'jq_box'], monReady: ['monReady', 'pururin_tenshi', 1500], crest: ['crest'], dish: ['dish', 'new'], showEgg: ['showEgg', null], ui: ['ui', 'shop', {}], ride: ['ride', [[2, 2], [9, 9]]], hideMe: ['hideMe', true], stage: ['stage', 1, 1, 5, 5, 'jq_'], weather: ['weather', 'snow'],
   nameLand: ['nameLand', 'beach', { who: 'ユウ' }], landShown: ['landShown', 'beach', '始まりの海岸', 'ユウ'], // 第150回
   names17: ['names17'], together: ['together', { kind: 'shout', label: 'おかえり！' }], skyName: ['skyName', '始まりの大地', 'ユウ'], title17: ['title17', { part: '第5部', from: '名もない大地', to: '始まりの大地', by: 'ユウ', names: [] }], // 第159回
-  pic18: ['pic18', 'dark', {}], voice18: ['voice18', '遠くの声'], hikkoshi18: ['hikkoshi18', 0], // 第6部: 画面 いっぱいの 絵・遠くの 声
+  pic18: ['pic18', 'dark', {}], voice18: ['voice18', '遠くの声'], hikkoshi18: ['hikkoshi18', 0], walk18: ['walk18', [['s2', 4, 4, 'up']]], // 第6部: 画面 いっぱいの 絵・遠くの 声
   c10Wide: ['c10Wide', false], look: ['look', 7, 8], followSeats: ['followSeats', [[4, 4, 'up'], [5, 4, 'up']]],
 };
 const msg = (steps, o = {}) => ({ runId: 'r1', steps, spectator: true, who: 'ユウ', ...o });

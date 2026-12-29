@@ -74,7 +74,7 @@ function open(M, g, by) {
   q.open = true; M.solved(q.mark); M.step(); M.sfx('sparkle');
   for (const id of M.ids()) if (M.st.who.get(id)?.card?.id === devId(g.id)) M.card(id, null);
   if (g.to) { M.sfx('door'); M.say(`${doorName(g, P)}が開いた！`, 5000); return; }
-  M.scene([...P.out.map((t) => [null, t]), [MONSTERS[`my_g${M.star}`]?.name || '番人', P.boss_say]], () => M.boss());
+  M.scene([...P.out.map((t) => [null, t]), [MONSTERS[`my_g${M.star}`]?.name || '番人', P.boss_say]], 'boss');
 }
 
 // ───── 床の しかけ ─────
@@ -128,8 +128,25 @@ function hint(M, id, lv) {
   return { title: t, lines: [q.p.hints[lv - 2]] };
 }
 
+// ───── 続きの 記録（mystery-save.js）─────
+const isNums = (l) => Array.isArray(l) && l.every((x) => Number.isInteger(x));
+// 今の 版の 館と 合うか
+function check(G, P) {
+  const ids = P.gates.map((g) => g.id), has = (o, k) => Object.hasOwn(o, k);
+  return Object.keys(G.gates).length === ids.length && ids.every((id) => {
+    const q = has(G.gates, id) && G.gates[id]; if (!q || !has(TYPES, q.type) || !MARKS[q.mark] || !q.p?.ui || !q.p.clues.length || q.p.hints.length < 3) return false;
+    return (q.type !== 'path' || (P.path?.gate === id && isNums(q.p.ans) && q.p.ans.every((c) => c < P.path.w * P.path.h))) && (q.type !== 'plate' || (P.plates?.gate === id && q.p.ui.syms.length === P.plates.at.length));
+  }) && ids.every((id) => G.gates[id].p.clues.every((_, i) => G.clues.filter((c) => c.gate === id && c.i === i).length === 1)) && G.clues.every((c) => P.spots.some((s) => s.id === c.spot) && has(G.gates, c.gate) && Array.isArray(c.seen));
+}
+// もどす 時: 時こくで 持って いる 物を 直す・立って いた 所は 忘れる
+function back(G, d) {
+  for (const q of Object.values(G.gates)) if (q.till) q.till += d;
+  if (G.shut) G.shut += d; G.crack = null; G.walk = {}; G.plate = {}; G.bad = 0;
+}
+
 MY_MODES.escape = {
-  make: makeEscape,
+  make: makeEscape, check, back, then: { boss: (M) => M.boss() },
+  where: (M) => `開いた扉${M.place.gates.filter((g) => M.G.gates[g.id].open).length}／${M.place.gates.length}`,
   seats(M, ids) { const got = share(M.G, ids); if (M.G.told) for (const id of new Set(got.map((q) => q[0]))) M.gain(id, got.filter((q) => q[0] === id).map((q) => q[1])); M.G.told = 1; },
   // 画面を 放って ある 人の 分を、残った 人も 気づける ように（その 人の 分も そのまま）
   idle(M, who) { const l = M.G.clues.filter((c) => c.own === who && !c.any && !M.G.gates[c.gate].open); for (const c of l) c.any = 1; for (const id of M.ids()) if (id !== who) M.gain(id, l.filter((c) => !c.seen.includes(id)).map((c) => c.spot)); },
@@ -191,7 +208,7 @@ MY_MODES.escape = {
   },
   hint,
   tick(M, dt) {
-    if (!M.G.intro) { M.G.intro = 1; M.scene([...M.place.intro, '調べた事は、自分の手帳にだけ残る。\nほかの人が何を見つけたかは、分からない。', 'チャットで伝え合って、答えを出そう！'].map((t) => [null, t]), () => {}); return; }
+    if (!M.G.intro) { M.G.intro = 1; M.scene([...M.place.intro, '調べた事は、自分の手帳にだけ残る。\nほかの人が何を見つけたかは、分からない。', 'チャットで伝え合って、答えを出そう！'].map((t) => [null, t]), 'none'); return; }
     tickPath(M, dt); tickPlates(M, dt);
   },
 };

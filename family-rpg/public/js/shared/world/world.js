@@ -195,6 +195,7 @@ function safeFloor(map, x, y, tile, from) {
 export class GameWorld {
   constructor(opts = {}) {
     this.storage = opts.storage;
+    this.myStore = opts.myStore || null; // 謎解きの扉の 続きの 置き場所（world/mystery-save.js。無くても 動く）
     this.rng = opts.rng || makeRng();
     this.offline = !!opts.offline;
     // 第105回: 戦いの 会話は 読み終わるまで 待つ（server/main.js・client/offline.js が true。テストの 世界は 待たない）
@@ -1016,9 +1017,10 @@ export class GameWorld {
   }
   // to（リーダー s の 着いた 所）の そばの、m が 立てる 所（i … 何人目か）。なければ to と 同じ マス
   //   リーダーの マスから 数歩で 歩いて 行ける 所だけ（かべの 向こう・囲まれた マスに 置かない）。立てるかは、今の 物語の 印で、リーダーと 本人の 両方で 見る
-  besideSpot(to, i = 0, s = null, m = null) {
+  //   list … ならべる 順を 自分で 決める 時（[[dx, dy], …]。負けた あとの「もう一度いどむ」。world/boss-hints.js）
+  besideSpot(to, i = 0, s = null, m = null, list = null) {
     // 第57回: 出入り口（ワープ）の 上には 置かない（すごろく場で 上り階だんの 上に 置かれ、ふみ直せず 出られなかった）
-    const offs = [[0, 1], [-1, 1], [1, 1], [0, 2], [-1, 0], [1, 0], [-1, 2], [1, 2], [0, -1]];
+    const offs = list || [[0, 1], [-1, 1], [1, 1], [0, 2], [-1, 0], [1, 0], [-1, 2], [1, 2], [0, -1]];
     const map = MAPS[to.map], sx = Math.floor(to.x), sy = Math.floor(to.y);
     if (!map) return { x: to.x, y: to.y };
     // その 人が to の 地図に いる ことに して 聞く（印には、今 いる 地図で かわる 物が ある）

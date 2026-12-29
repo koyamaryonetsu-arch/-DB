@@ -1,6 +1,6 @@
 // 謎解きの扉の「名探偵」★1: くじでは なく、1本の 物語（文は data/mystery-story1.js・画面は client/mystery-story-ui.js・土台は mystery.js）
 //   地図は 歩かない。部屋の 絵を 押して 調べる → 話を 聞く → 答え合わせ（章1・章2）→ ひらめき → 推理ショー → 真相 → ボス → 終わりの 話
-//   G（ふつうの データだけ。保存 しない）=
+//   G（ふつうの データだけ。続きの 記録 mystery-save.js に そのまま のる。形を かえたら storyFits も 見る）=
 //     ph … 'scene' 話・'look' 調べる・'ask' 進んで よいか・'quiz' 答え合わせと 推理ショー・'bell' 全員で 解く ひらめき・'off' 画面を 閉じて いる（ボスから 後）
 //     ch … 章 1〜3・4 推理ショー ／ box … { 箱: 文字 } 全員に 開いた 答え ／ all … 全員に 配った 札 ／ tab … 夜の 表が うまった ／ rep … 見直せる 場面
 //     p … { 人: { room, seat, got 札, seen 調べた 所, box 自分の 答え, talk 聞いた 話題, shown 見せた 人 { 札: { 人: 章 } }, lies くずした うそ { 人: { 札: 章 } }, fl 解けた ひらめき, said, mood, stall, lv, glow, hint } }
@@ -415,10 +415,31 @@ function msg(M, id, m) {
   pushAll(M); say?.();
 }
 
+// ───── 続きの 記録（mystery-save.js）─────
+// 今の 版の 物語と 合うか（札・部屋・話・問いの 名前が 1つでも 無ければ 開かない）
+function storyFits(T, G) {
+  const all = (o, f) => Object.keys(o || {}).every(f), cards = (l) => Array.isArray(l) && l.every((c) => has(T.cards, c)), men = (x) => has(T.talk, x), sc = (x) => sceneOf(T, x).length > 0;
+  if (G.story !== T.id || !(G.ch >= 1 && G.ch <= 4) || !cards(G.all) || !G.rep.every((x) => REP[x] && sc(x))) return false;
+  if (!all(G.box, (q) => T.qs.some((x) => x.id === q)) || (G.bell && !has(T.flash, G.bell))) return false;
+  if (!Object.values(G.p).every((P) => has(T.rooms, P.room) && cards(P.got) && cards(P.fresh) && cards(Object.keys(P.done)) && P.skip.every(sc) && all(P.fl, (f) => has(T.flash, f)) && all(P.box, (q) => T.qs.some((x) => x.id === q))
+    && all(P.seen, (k) => has(T.ix.spot, k)) && all(P.talk, men) && all(P.shown, (c) => has(T.cards, c) && all(P.shown[c], men)) && all(P.lies, (who) => men(who) && all(P.lies[who], (c) => !!replyOf(T, who, c, P.lies[who][c])?.breaks)))) return false;
+  if (G.ph === 'scene') return !G.begun || (sc(G.scene.id) && G.scene.rest.every(sc) && has(AFTER, G.scene.then));
+  if (G.ph === 'bell') return has(T.flash, G.bell);
+  if (G.ph !== 'quiz') return ['look', 'ask', 'off'].includes(G.ph);
+  const Q = G.quiz, ok = (q, id, v) => !!q && !!G.p[id] && validAns(G, id, q, v);
+  if (Q.kind === 'show') return !!T.show[Q.i] && all(Q.ans, (id) => ok(T.show[Q.i], id, Q.ans[id].v));
+  return !!T.checks[G.ch] && Object.values(Q.todo).every((l) => l.every((i) => T.checks[G.ch][i])) && all(Q.ans, (id) => all(Q.ans[id], (i) => ok(T.checks[G.ch][i], id, Q.ans[id][i])));
+}
+// もどす 時: 話は 始めから・「進んで よいか」の 返事を 待って いた 時は、調べる 所から
+function storyBack(G) {
+  Object.assign(G, { late: 0, left: null, why: 0 }); for (const P of Object.values(G.p)) P.off = 0;
+  if (G.ph === 'scene') G.scene.done = {}; if (G.ph === 'ask') Object.assign(G, { ph: 'look', ask: null });
+}
+
 // ───── 土台へ わたす 形 ─────
 function modeFor(T) {
   return {
-    flat: true,
+    flat: true, check: (G) => storyFits(T, G), back: storyBack, where: (M) => (M.G.ch > 3 ? '推理ショー' : `第${M.G.ch}章「${chapterOf(T, M.G.ch).t}」`),
     make: () => ({ memo: [], story: T.id, ch: 1, ph: 'scene', begun: 0, p: {}, box: {}, all: arr(T.start).slice(), tab: 0, tmp: 0, rep: [], no: 0, scene: { no: 0, id: '', rest: [], then: '', done: {} }, ask: null, quiz: null, bell: '', strong: 0, solo: false, t: 0, late: 0, left: null, why: 0, clock: 0 }),
     seats(M, ids) { const G = M.G; for (const id of ids) { me(G, id); give(G, id, G.all); if (G.ph === 'quiz' && G.quiz.kind === 'check') todoFor(G, id); } if (G.begun) pushAll(M); },
     hello(M, id) { if (M.G?.begun) { me(M.G, id); push(M, id, true); } },

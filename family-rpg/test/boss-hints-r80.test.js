@@ -258,5 +258,6 @@ test('家族: 一緒に 負けると 2人とも 数える・2人とも ヒント
     assert.ok(sayTexts(yui, fy).some((s) => s[2] === BOSS_HINTS[id][0]), 'ユイの 画面にも');
     assert.equal(choices(yui, fy).length, 0, 'ユイは えらばない');
     assert.equal(yui.s.map, sp.map, 'ユイも いっしょに もどる');
+    assert.notDeepEqual([Math.floor(yui.s.x), Math.floor(yui.s.y)], [Math.floor(papa.s.x), Math.floor(papa.s.y)], '1つの マスに 重ならない');
   }
 });

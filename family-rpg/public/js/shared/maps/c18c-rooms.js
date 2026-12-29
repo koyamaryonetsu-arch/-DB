@@ -9,8 +9,8 @@ const HOME = 'c18c_home', TEAR = 'c18c_tear';
 
 // ───── しおり場（44×30）───── 帆の すそが、大きな 石で 押さえて ある。北が 町（すその 切れ目）・南が 船団からの 道。まわりは 灰色の 空
 export const EDGE_POS18C = { arrive: q(22, 25), south: q(22, 28), north: q(22, 1), back: q(22, 3), stand: q(22, 5), chairs: { x: 12, y: 14, n: 11, dx: 2 }, seto: q(22, 9), rest: q(33, 8) };
-export const EDGE_ITEMS18C = [it('stone', 7, 12, 3), it('broom', 19, 4), it('sand', 25, 4)];
-const DECO_E = [['estone0', 7, 12, 3], ['estone1', 6, 17, 2], ['estone0', 11, 21, 3], ['estone1', 16, 23, 2], ['estone0', 36, 13, 3], ['estone1', 36, 18, 2], ['estone0', 31, 21, 3], ['estone1', 27, 23, 2], ['tbroom', 19, 4], ['esand', 25, 4], ['tlamp0', 17, 6], ['tlamp1', 27, 6], ['troll', 9, 6, 3], ['tcoil', 36, 6], ['tbench', 34, 10, 2]];
+export const EDGE_ITEMS18C = [it('stone', 7, 12, 3), it('broom', 16, 4), it('sand', 25, 4)];
+const DECO_E = [['estone0', 7, 12, 3], ['estone1', 6, 17, 2], ['estone0', 11, 21, 3], ['estone1', 16, 23, 2], ['estone0', 36, 13, 3], ['estone1', 36, 18, 2], ['estone0', 31, 21, 3], ['estone1', 27, 23, 2], ['tbroom', 16, 4], ['esand', 25, 4], ['tlamp0', 17, 6], ['tlamp1', 27, 6], ['troll', 9, 6, 3], ['tcoil', 36, 6], ['tbench', 34, 10, 2]];
 export const EDGE_ROWS18C = (() => {
   const W = 44, H = 30, g = grid(W, H, 'y'); disc(g, 22, 12, 18.5, 11.5, 'e'); for (let y = 21; y < H; y++) { const w = 1.6 + nz(y, 2401) * 1.2 + Math.max(0, 25 - y) * 0.7; for (let x = 0; x < W; x++) if (Math.abs(x - 22) <= w) g[y][x] = 'e'; }
   fill(g, 0, 0, W - 1, 2, 'S'); for (const [x0, x1] of [[2, 20], [24, 41]]) for (let x = x0; x <= x1; x++) if (g[3][x] === 'y') g[3][x] = 'S';

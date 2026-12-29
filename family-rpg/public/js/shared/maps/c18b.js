@@ -48,5 +48,6 @@ export function attachC18b(maps, open = PART6_C18B_OPEN) {
   top.scenery.push({ k: 'gladder', x: TOP_GATE18B.x + 0.5, y: TOP_GATE18B.y + 1.1, s: 0.8, flag: C18A.act1 });
   warp(top, TOP_GATE18B, r1.id, ROPE_POS18B[0].arrive, 'up', after(C18B.start)); warp(r1, ROPE_POS18B[0].south, top.id, TOP_BACK18B, 'right');
   warp(kuga, KUGA_POS18B.door7, drift.id, { x: d7.x, y: d7.y + 1 }, 'down', after(C18B.kuga)); // 浜 → 札の 家は、ドアを 調べる 台本（story-c18a-side.js の 7つ目）の 方で
+  (drift.links = drift.links || []).push({ x: d7.x, y: d7.y, to: kuga.id, show: after(C18B.kuga) }); // しるしの 道にも（入れる 人だけ。無いと 船の 山を 登り直す 道を さす）
   attachPeople18b(maps); // 人・線・調べる 物・宝箱（物語の 係）。その 終わりで しかけ（c18b-play.js）
 }

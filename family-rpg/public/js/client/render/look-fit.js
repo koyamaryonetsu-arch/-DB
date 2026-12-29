@@ -1,6 +1,6 @@
 // 台本の ['look', x, y, { pts, me, area }] … カメラが、見せたい 物を 画面の 空いて いる 所に ぜんぶ 入れる（縦・横・小さい 画面・PCで 同じ 台本）。第6部 第1章から
 //   pts … [[x, y, 絵の 高さ, 足もとの 高さ（lift）], …]（マス）見せたい 物の はし。大事な じゅん。入りきらない 時は 後ろから あきらめる ／ me: true … 自分と、そばの 家族も（人が 先）
-//   area … 'talk' 下に 文の 窓が 出る・'voice' 上に 遠くの 声の 字が 出る（ui/pic18.js の 字の 高さと 同じ 所を あける）
+//   area … 'talk' 下に 文の 窓が 出る・'ask' 右下に 選ぶ 窓が 出る・'voice' 上に 遠くの 声の 字が 出る（ui/pic18.js の 字の 高さと 同じ 所を あける）
 //   2.5D は カメラを 引いて（MAX まで）入れる。2D は 動かすだけ。カメラの 形は render/field3d.js と 同じ
 import { PITCH, viewHalf } from './field-dot.js';
 
@@ -10,6 +10,7 @@ export function clearArea(area, w, h) {
   const wide = w > h;
   if (area === 'voice') return [0.04, wide ? 0.37 : 0.42, 0.96, 0.9];
   if (area === 'talk') return [0.05, wide ? 0.03 : 0.1, 0.95, wide ? 0.69 : 0.66];
+  if (area === 'ask') return wide ? [0.05, 0.03, 0.7, 0.69] : [0.05, 0.2, 0.95, 0.51];
   return [0.05, 0.1, 0.95, 0.9];
 }
 // 点が 画面の どこに 見えるか（0〜1）。T … カメラの まん中・D … カメラまでの 長さ

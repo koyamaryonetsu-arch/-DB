@@ -131,7 +131,7 @@ function reveal(M) {
   const lines = [[null, 'みんなの答えが出た。'], ...pages, [null, `みんなで名指しするのは…${v.who ? `${nm(v.who)}！` : 'だれもいない。'}`]];
   if (v.right) lines.push([null, `推理は、当たっていた！${good.length ? `\n決め手の証拠も合っていた人：${good.map((id) => M.name(id)).join('・')}` : ''}`]);
   else lines.push([null, `${v.who ? `${nm(v.who)}は、静かに首をふった。\n` : ''}…その時、後ろで、だれかが笑った。`], [c.name, C.wrong[c.id] || '…残念。見る目のない探偵さんたちだ。']);
-  M.scene([...lines, ...truthLines(G)], () => M.boss({ strong: !v.right }));
+  M.scene([...lines, ...truthLines(G)], 'boss');
 }
 
 // ───── ヒント ─────
@@ -149,7 +149,21 @@ function hint(M, id, lv) {
   return { title: t, lines: [lv < 4 ? '現場に残った決め手が、だれの物、だれの事か。2つをつなげてみよう。' : `疑いが残るのは、${two.map((p) => p.name).join('か')}だ。`] };
 }
 
+// 続きの 記録（mystery-save.js）: 今の 版の 事件と 合うか
+function caseFits(G, P) {
+  const C = caseOf(G), men = C.people.map((p) => p.id), N = C.slots.length, nums = (l) => Array.isArray(l) && l.every((i) => Number.isInteger(i) && i >= 0 && i < N), has = (o, k) => Object.hasOwn(o, k);
+  return men.includes(G.c) && !!personOf(G, G.c).ways[G.way] && nums([G.t, G.f]) && (!G.swap || men.includes(G.swap)) && (!G.trait || C.traits.some((x) => x.id === G.trait)) && ['look', 'ask', 'vote', 'end'].includes(G.ph)
+    && [G.role, G.at].every((o) => Object.keys(o).length === men.length && men.every((x) => has(o, x))) && men.every((x) => nums(G.at[x].S) && nums(G.at[x].H) && P.seats[personOf(G, x).at])
+    && G.clues.length > 0 && G.clues.every((c) => (c.by ? men.includes(c.by) : P.spots.some((s) => s.id === c.spot)) && (!c.who || men.includes(c.who)) && (!c.S || nums(c.S)) && has(G.own, c.id))
+    && Object.values(G.found).every((l) => l.every((x) => clueOf(G, x))) && Object.values(G.votes).every((v) => men.includes(v.who) && (!v.clue || clueOf(G, v.clue)));
+}
+
 MY_MODES.case = {
+  check: caseFits,
+  // 「始めよう」の 返事を 待って いた 時は、調べる 所から（答えを 選んで いる 途中は、そのまま）
+  back(G) { if (G.ph === 'ask') Object.assign(G, { ph: 'look', yes: {}, wait: 0 }); },
+  then: { boss: (M) => M.boss({ strong: !M.G.right }), notes(M) { for (const id of M.ids()) baseNotes(M, id); } },
+  where: (M, id) => (M.G.ph === 'vote' ? '推理の時間' : M.G.ph === 'end' ? '答えが出た所' : `見つけた手掛かり${found(M.G, id).length}`),
   make({ star, ids, rng, past = new Set() }) {
     const R = makeRng(Math.floor(rng() * 4294967296));
     let G; for (let i = 0; i < 8; i++) { G = makeCase({ star, rng: R, ids }); if (!past.has(G.c)) break; } // 同じ 犯人を 続けない
@@ -204,7 +218,7 @@ MY_MODES.case = {
   hint,
   tick(M, dt) {
     const G = M.G;
-    if (!G.begun) { G.begun = 1; M.scene([...openingLines(G).map((t) => [null, t]), [null, '自分が見つけた事は、自分の手帳にだけ残る。\nチャットで伝え合って、犯人をつきとめよう！']].slice(0, M.ids().length < 2 ? -1 : undefined), () => { for (const id of M.ids()) baseNotes(M, id); }); return; }
+    if (!G.begun) { G.begun = 1; M.scene([...openingLines(G).map((t) => [null, t]), [null, '自分が見つけた事は、自分の手帳にだけ残る。\nチャットで伝え合って、犯人をつきとめよう！']].slice(0, M.ids().length < 2 ? -1 : undefined), 'notes'); return; }
     if (!OK.includes(G.ph)) return;
     G.wait += dt;
     if (G.ph === 'ask' && G.wait > ASK_MS) toVote(M);

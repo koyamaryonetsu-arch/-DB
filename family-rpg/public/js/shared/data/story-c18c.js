@@ -50,6 +50,7 @@ const okamiScene = () => [
   hush(700), lookAll(WX + 1.6, WY + 2, folk([WX, WY], [WX + 3.6, OK.door.y + 0.4]), 'talk'), tw('_tomete', WX, WY, 'right'), ...S(TW, 'ハルカ。左。'), hk('_odoroku', WX + 3.6, OK.door.y + 0.4, 'left'), sfx('c18a_rin'), set('', WX + 4.6, OK.seto.y + 0.5, 'down'), hush(2500), ...S(TW, '羽の、左です。ぬい目が、あらい。'), hk('', WX + 3.6, OK.door.y + 0.4, 'left'), ...S(HN, '……急いでたから。'), sit(), ...S(TW, '落ちるのは、急いだ所からです。'), hush(1500), set('', WX + 4.6, OK.seto.y + 0.5, 'left'),
   // 1-3 三つの 問い
   ['look', WX - 0.6, WY + 1.6], ...needle(1), ...S(TW, '三つだけ、聞かせてください。', '寒くは、なかったですか。'), ...S(NO, '大丈夫だ。'), ...S(TW, 'よかった。'), ...needle(2), ...S(TW, 'どなたか、待っていますか。'), ...S(SP, 'うん。毎晩、呼んでくれるよ。'), hush(500), set('', WX + 4.6, OK.seto.y + 0.5, 'up'), ...needle(1), ...S(TW, 'それは、……長い夜ですね。'), set('', WX + 4.6, OK.seto.y + 0.5, 'left'), ...needle(2), hush(2000), ...S(TW, '外は、', '雨が、降りますか。'),
+  lookAll(WX, WY + 2, folk([WX + 4.6, OK.seto.y + 0.5], [WX + 3.6, OK.door.y + 0.4], [WX, WY], [SX - 1.8, SY - 0.2], [SX + 1.8, SY - 0.2]), 'ask'), // 選ぶ 窓を、ハルカと セトに 重ねない
   free(['降る', 'きのう、降った', '覚えていない'], [S(TW, 'そう。'), S(TW, 'きのう。……そう。'), S(TW, 'そう。', '覚えないくらい、\nよく降るんですね。')], 0),
   pic('cut_c_osoi'), hush(300), sfx('c18c_nui'), hush(1000), sfx('c18c_nui'), hush(2100), sfx('c18c_nui'), hush(900), pic(), hush(900), ...needle(2), ['face', 'sp', 'right'], hush(1300), ['face', 'no', 'down'], sfx('c18a_cloth'), hush(2000), ['face', 'sp', 'up'], ...S(SP, '……細かい、ぬい目だね。'), ...S(TW, 'ほどけては、困りますから。'),
   // 1-4 部屋の 案内
