@@ -10,11 +10,12 @@ import { piece2D, sceneOf } from './render/c15-scenery.js';
 
 const clock = (f) => f.game.sky?.now?.() ?? Date.now(), HEAR = 6.5, UP = 4.4, HIT = 420, LIE = 1700;
 export function notePlay18d(f, d) {
-  const was = f.fw18, fw = d?.fw ? d.fw.join() : null; f.fw18 = fw; f.fwSet18 = new Set(d?.fw || []); const o = d?.fu; f.fu18 = o ? { x: o[0], y: o[1], dir: o[2], pose: o[3], mv: !!o[4], map: f.mapId } : null;
+  const was = f.fw18, fw = d?.fw ? d.fw.join() : null; f.fw18 = fw; f.fwSet18 = new Set(d?.fw || []); const o = d?.fu; f.su18 = d?.su || []; f.fu18 = o ? { x: o[0], y: o[1], dir: o[2], pose: o[3], mv: !!o[4], map: f.mapId } : null;
   if (fw !== null && typeof was === 'string' && was !== fw && f.fwMap18 === f.mapId) { f.game.audio?.sfx('c18d_eda'); f.shakeT = Math.max(f.shakeT || 0, 220); } f.fwMap18 = f.mapId;
 }
 export function play18dFieldFlag(f, k) {
   if (k === '@fuu18d') return f.fu18?.map === f.mapId; if (k === '@ikiw18') return !!f.ikiw18; if (k === '@never18') return false;
+  const lo = /^@lo(\d)$/.exec(k); if (lo) return !!f.hasFlag('c18d_kari') && !f.hasFlag(`c18d_s_${lo[1]}`) && !(f.su18 || []).some((q) => q[1] === Number(lo[1]));
   const m = /^@fw(\d+)$/.exec(k); return m ? !!f.fwSet18?.has(Number(m[1])) : span18(k, (q) => f.hasFlag(q));
 }
 export const fuuraArt18 = (f, n) => { const p = f.fu18?.pose, s = f.npcState.get(n.id); return `c18a_fuura${p === 'aruku' && !s?.moving ? '' : p ? `_${p}` : ''}`; };
@@ -38,8 +39,10 @@ function falls(f) {
     return { id, k: 'dfall0', x, y, up: UP, a: Math.min(1, (m - LIE) / 600), dx: m > W ? Math.sin(m * 0.05) * 0.09 : 0 };
   });
 }
+// 背負って いる 巣（より道1）: 本人・家族の 頭の 上
+const loads = (f) => (f.su18 || []).flatMap(([sid, n]) => { const p = sid === f.game.sid ? f.me : f.others.get(sid); return p ? [{ id: `su${sid}`, k: `dlost${n}`, x: p.x, y: p.y + 0.02, up: n > 6 ? 1.5 : 1.25, a: 1, dx: 0 }] : []; });
 const art = (f, k) => { const A = sceneOf(f)?.set; if (!A?.has(k)) return null; const c = piece2D(A, k); c.res = A.k; return c; };
 export function fallObjs2D(f, objs, ctx, camX, camY) {
-  for (const o of falls(f)) { const c = art(f, o.k); if (!c || !f.inSight(o.x, o.y, 5)) continue; const w = c.width / c.res, h = c.height / c.res; objs.push({ y: o.up > 1 ? o.y + 0.9 : o.y - 0.4, draw: () => { ctx.save(); ctx.globalAlpha = o.a; ctx.drawImage(c, (o.x + o.dx) * TS - w / 2 - camX, (o.y - o.up) * TS - h + 4 - camY, w, h); ctx.restore(); } }); }
+  for (const o of [...falls(f), ...loads(f)]) { const c = art(f, o.k); if (!c || !f.inSight(o.x, o.y, 5)) continue; const w = c.width / c.res, h = c.height / c.res; objs.push({ y: o.up > 1 ? o.y + 0.9 : o.y - 0.4, draw: () => { ctx.save(); ctx.globalAlpha = o.a; ctx.drawImage(c, (o.x + o.dx) * TS - w / 2 - camX, (o.y - o.up) * TS - h + 4 - camY, w, h); ctx.restore(); } }); }
 }
-export function fallObjs3D(f, out) { for (const o of falls(f)) { const c = art(f, o.k); if (c && f.inSight(o.x, o.y, 5)) out.push({ key: `fall18:${o.id}`, canvas: c, x: o.x + o.dx, y: o.y, lift: o.up, alpha: o.a, shadow: true }); } }
+export function fallObjs3D(f, out) { for (const o of [...falls(f), ...loads(f)]) { const c = art(f, o.k); if (c && f.inSight(o.x, o.y, 5)) out.push({ key: `fall18:${o.id}`, canvas: c, x: o.x + o.dx, y: o.y, lift: o.up, alpha: o.a, shadow: true }); } }

@@ -30,6 +30,7 @@ import { C13D } from '../maps/c13d-flags.js';
 import { C14A } from '../maps/c14a-flags.js';
 import { C14B, PART4_C14B_OPEN } from '../maps/c14b-flags.js';
 import { PART4_C14C_OPEN } from '../maps/c14c-flags.js';
+import { C18D_MARK } from '../maps/c18d-names.js';
 import { C14D, C14D_ACT_TITLE, C14D_TITLE_NAME } from '../maps/c14d-flags.js';
 import { QV_MEET_C14C, A11, a11Count } from './quests-v2-c14c.js';
 import { C14B_ART } from '../maps/c14b-names.js';
@@ -405,6 +406,7 @@ export function qvScreen(c) {
     if (f(qvFlag.done(w.id))) done.push({ id: w.id, name: `手配書「${w.name}」${cl > 1 ? `（${tierName(cl - 1)}までクリア）` : ''}`, title: cl > QV_TIER_TOP ? w.title5 : tierBeaten(c, w, 0) ? w.reward.title : '' });
   }
   if (f(C14D.clear)) done.push({ id: 'c14d', name: C14D_ACT_TITLE, title: C14D_TITLE_NAME }); // 第148回: 第4部 クリアの 称号
+  if (f(C18D_MARK.oo)) done.push({ id: 'c18d_oo', name: '根の奥の、いびき', title: '大息ぬき' }); // 第6部 第4幕 より道3
   for (const [n, title] of Object.entries(FD_TITLES)) if (Number(c?.quests?.fdStar?.chase) >= Number(n)) done.push({ id: `fd${n}`, name: `おいかけっこの森 ${'★'.repeat(Number(n))}`, title }); // 家族ダンジョンの 称号（記録から）
   return { active, found, done };
 }

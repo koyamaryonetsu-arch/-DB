@@ -3,6 +3,7 @@
 //   段は 南が 低く、北が 高い。枝を 下げて 上へ、LEDGE（DROPS18D）で いつでも 下へ。文字の 表は c18d.js の LEG_N
 import { grid, toRows, fill, put, disc } from './c16b-rows.js';
 import { hash2 } from '../rng.js';
+import { decoNests18 } from './c18d-nests.js';
 export const q = (x, y) => ({ x, y }), it = (id, x, y, w = 1, o = {}) => ({ id, x, y, w, ...o }), at = (k, x, y, w = 1, o = {}) => ({ k, x: x + (w % 2 ? 0.5 : 1), y: y + 0.84, ...o });
 export const nz = (x, s) => { const i = Math.floor(x / 4), u = x / 4 - i, a = u * u * (3 - 2 * u); return hash2(i, 1, s) * (1 - a) + hash2(i + 1, 1, s) * a; };
 export const stand = (g, l, ch = 'o') => { for (const [, x, y, w = 1] of l) for (let i = 0; i < w; i++) g[y][x - Math.floor((w - 1) / 2) + i] = ch; }, art = (l) => l.map(([k, x, y, w = 1, o]) => at(k, x, y, w || 1, o));
@@ -28,8 +29,8 @@ export const FALLS18D = [
 ];
 export const RAFT18D = { ...rect(31, 37, 3, 2), step: rect(28, 36, 3, 4), chest: q(36, 37) }; // 2階: 水の 上へ 巣が 落ちて、道に なる
 export const NEST_POS18D = [
-  { arrive: q(23, 42), south: [22, 23, 24].map((x) => q(x, 45)), north: [29, 30, 31].map((x) => q(x, 0)), back: q(30, 3), start: q(23, 39), towa: q(19, 37), haruka: q(27, 38), two: rect(8, 21, 30, 1), eda: rect(22, 12, 2, 4), edaTo: q(23, 13) },
-  { arrive: q(23, 42), south: [22, 23, 24].map((x) => q(x, 45)), north: [22, 23, 24].map((x) => q(x, 0)), back: q(23, 3), rest: q(20, 38), towa: q(24, 36), seats: q(17, 36), side: q(33, 14), kuro: q(9, 34) },
+  { arrive: q(23, 42), south: [22, 23, 24].map((x) => q(x, 45)), north: [29, 30, 31].map((x) => q(x, 0)), back: q(30, 3), start: q(23, 39), towa: q(19, 37), haruka: q(27, 38), two: rect(8, 21, 30, 1), eda: rect(21, 12, 18, 1), perch: rect(21, 32, 9, 3), edaTo: q(23, 13) },
+  { arrive: q(23, 42), south: [22, 23, 24].map((x) => q(x, 45)), north: [22, 23, 24].map((x) => q(x, 0)), back: q(23, 3), rest: q(20, 38), towa: q(24, 36), seats: q(17, 36), side: q(33, 14), seatTrig: rect(8, 37, 23, 1), kuro: q(9, 34) },
   { arrive: q(20, 48), south: [19, 20, 21].map((x) => q(x, 51)), north: [33, 34].map((x) => q(x, 5)), back: q(31, 7), boss: q(23, 23), bossStart: q(23, 28), bossTrig: line(29), towa: q(28, 30), pass: line(17), nest: q(23, 5), nestStart: q(23, 13), trig: line(14) },
 ];
 export const NEST_CHESTS18D = [[[9, 38], [16, 12]], [[36, 37], [18, 24], [36, 11]], [[36, 31], [11, 27]]];
@@ -40,10 +41,10 @@ const DECO_N = [
   [...tr([[14, 36], [31, 36], [12, 24], [22, 22], [35, 23], [24, 7], [37, 12], [17, 40], [30, 40]]), ['dnest0', 20, 35, 1], ['dnest1', 29, 34, 1], ['dnestt', 34, 39, 1], ['dnestw', 11, 35, 1], ['dnest0', 25, 22, 1], ['dnest2', 18, 23, 3], ['dnest1', 32, 24, 1], ['dnest0', 11, 13, 1], ['dnest2', 27, 7, 3], ['dbare', 36, 10, 1], K(1), K(2), K(3)],
   [...tr([[14, 41], [30, 33], [26, 34], [12, 24], [20, 26], [24, 9], [14, 10], [35, 14], [27, 15], [32, 7]]), ['dseat', 16, 36, 1], ['dseat', 17, 36, 1], ['dseat', 18, 36, 1], ['dseat', 19, 36, 1], ['dnestk', 21, 34, 1], ['dcup', 13, 38, 1], ['dnestt', 28, 34, 1], ['dnests', 16, 13, 1], ['dnestr', 26, 10, 1], ['dold', 10, 10, 2], ['dbare', 18, 9, 1], ['dnest1', 10, 26, 1], ['dnest2', 33, 16, 3], ['dnesth', 29, 13, 1], K(4), K(5)],
   [...tr([[13, 46], [28, 46], [26, 41], [12, 30], [34, 26], [15, 24], [16, 10], [30, 10], [33, 31], [31, 33]]), ['dnest1', 24, 43, 1], ['dnest0', 11, 43, 1], ['dnest3', 23, 22, 5], ['dnest0', 28, 25, 1], ['dnestk', 14, 26, 1], ['dfnest', 23, 4, 5], ['dnest2', 33, 43, 3], K(6), K(7)],
-];
+].map((l, n) => [...l, ...decoNests18(n)]);
 export const NEST_ITEMS18D = [
-  [it('low', 20, 35), it('tea', 25, 22), it('tub', 29, 34), it('pot', 34, 39), it('two', 11, 35), it('trunk', 14, 36), it('ato', 36, 10)],
-  [it('seat', 16, 36, 1, {}), it('seat', 18, 36), it('mud', 21, 34), it('cup', 13, 38), it('thread', 28, 34), it('shine', 16, 13), it('red', 26, 10), it('none', 18, 9), it('old', 10, 10, 2), it('bone', 28, 38, 1, { foot: 1 })],
+  [it('low', 20, 35), it('tea', 25, 22), it('tub', 29, 34), it('pot', 34, 39), it('two', 11, 35), it('trunk', 14, 36), it('ato', 36, 10), it('hane', 28, 36, 1, { foot: 1 })],
+  [it('seat', 16, 36, 1, {}), it('seat', 18, 36), it('mud', 21, 34), it('cup', 13, 38), it('thread', 28, 34), it('shine', 16, 13), it('red', 26, 10), it('none', 18, 9), it('old', 10, 10, 2), it('bone', 28, 38, 1, { foot: 1 }), it('kisi', 23, 13, 1, { foot: 1 })],
   [it('three', 23, 22, 5, { flag: KARI }), it('kuro', 28, 25, 1, { flag: KARI }), it('orita', 25, 25, 1, { flag: KARI, foot: 1 }), it('fnest', 23, 4, 5, { flag: AFTER }), it('kara', 19, 7, 1, { flag: AFTER, foot: 1 }), it('clear', 27, 11, 1, { foot: 1 })],
 ];
 const W = 46, wob = (y, s, n = 2) => Math.round(nz(y, s) * n);

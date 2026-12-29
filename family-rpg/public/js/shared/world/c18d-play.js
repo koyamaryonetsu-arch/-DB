@@ -13,6 +13,7 @@ import { inRect18 } from '../c18c-rules.js';
 import { hurtWalkers } from './party-hurt.js';
 import { unstickAll } from './hazards.js';
 import { throwTo } from './c18c-play.js';
+import { runScript } from './scripts.js';
 
 const WALK = 4.4, HURRY = 6.4, AHEAD = 4.5, NEAR = 7, SETTLE = 700; // 速さ（マス／秒）・家族の どれだけ 先か・止まる 近さ・とまってから 枝が 下がる まで
 const store = (world) => (world.fuura18 ||= new Map()), ownerOf = (world, s) => world.hostOf?.(s) || s, keyOf = (world, s) => ownerOf(world, s)?.char?.id;
@@ -25,13 +26,19 @@ const leads = (f, map) => (map === W.n1 || map === W.n2 || map === W.n3 ? !!f[C.
 
 export function play18dFlag(world, s, f) {
   if (f === '@fuu18d') { const st = store(world).get(keyOf(world, s)); return !!st && st.map === s.map; }
+  const lo = /^@lo(\d)$/.exec(f); if (lo) return !!flagsOf(world, s)[C.kari] && !flagsOf(world, s)[K[`s${lo[1]}`]] && !carriersOf(world, s).some(([, n]) => n === Number(lo[1]));
   const m = /^@fw(\d+)$/.exec(f); return m ? branchDown(world, s, Number(m[1])) : span18(f, (k) => flagsOf(world, s)[k]);
 }
 export function play18dSnap(world, s) {
   if (!IDS.has(s.map)) return null; const st = store(world).get(keyOf(world, s)), here = st && st.map === s.map;
   const fw = (MAPS[s.map].branch18 || []).filter((b) => branchDown(world, s, b.id)).map((b) => b.id);
-  return { fw, ...(here ? { fu: [Math.round(st.x * 100) / 100, Math.round(st.y * 100) / 100, st.dir, st.pose, st.mv ? 1 : 0] } : {}) };
+  const su = WALKS.has(s.map) ? carriersOf(world, s) : []; return { fw, ...(su.length ? { su } : {}), ...(here ? { fu: [Math.round(st.x * 100) / 100, Math.round(st.y * 100) / 100, st.dir, st.pose, st.mv ? 1 : 0] } : {}) };
 }
+// より道1: 落ちた 巣を 背負って いる 人（1人 1つ。セーブしない。森を 出る・切れると、元の 所へ もどって いる）→ [[人の id, 番号], …] 家族の 分
+const NESTMAP = new Set([W.n1, W.n2, W.n3]);
+export const carry18 = (world, s) => { const n = s && world.su18?.get(s.id); if (!n) return 0; if (NESTMAP.has(s.map) && s.inWorld && !s.away && !flagsOf(world, s)[K[`s${n}`]]) return n; world.su18.delete(s.id); return 0; };
+export const setCarry18 = (world, s, n) => { (world.su18 ||= new Map()); if (n) world.su18.set(s.id, n); else world.su18.delete(s.id); };
+function carriersOf(world, s) { if (!world.su18?.size) return []; const o = ownerOf(world, s), out = []; for (const id of [...world.su18.keys()]) { const p = world.sessions.get(id); if (!p) { world.su18.delete(id); continue; } if (ownerOf(world, p) === o) { const n = carry18(world, p); if (n) out.push([p.id, n]); } } return out; }
 // 台本から: フウラを 止まり木へ 呼ぶ
 export function callFuura18(world, s, id) {
   const b = branchOf(id), owner = ownerOf(world, s), key = keyOf(world, s), map = mapOfBranch(id); if (!b || !key || s.map !== map) return false;
@@ -102,6 +109,6 @@ export function stepPlay18d(world, s, map) {
   const c = ownerOf(world, s).char; if (!c.flags[K.hit]) s.feather18 = now; return true;
 }
 export function tick18d(world) { // 初めて 当たった 後の ひとこと（1回だけ）
-  for (const s of world.sessions.values()) if (s.feather18 && !s.busy && s.inWorld && world.now() - s.feather18 > 700) { s.feather18 = 0; const c = ownerOf(world, s)?.char; if (c && !c.flags[K.hit] && MAPS[s.map]?.falls18) world.play18d.hit?.(world, s); }
+  for (const s of world.sessions.values()) if (s.feather18 && !s.busy && s.inWorld && world.now() - s.feather18 > 700) { s.feather18 = 0; const c = ownerOf(world, s)?.char; if (c && !c.flags[K.hit] && MAPS[s.map]?.falls18) runScript(world, s, 'c18d_hit'); }
 }
-export const PLAY18D = { call: callFuura18, down: branchDown, set: setFuura18, hit: null };
+export const PLAY18D = { call: callFuura18, down: branchDown, set: setFuura18, carry: carry18, setCarry: setCarry18 };

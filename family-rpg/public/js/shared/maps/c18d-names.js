@@ -25,6 +25,7 @@ export const C18D_MARK = {
   s0: 'c18d_s_0', // より道1 落ちた 巣（s1〜s7 は 番号。もどした 巣）
   s1: 'c18d_s_1', s2: 'c18d_s_2', s3: 'c18d_s_3', s4: 'c18d_s_4', s5: 'c18d_s_5', s6: 'c18d_s_6', s7: 'c18d_s_7', sall: 'c18d_s_all', snext: 'c18d_s_next',
   ta: 'c18d_t_a', tb: 'c18d_t_b', tc: 'c18d_t_c', tport: 'c18d_t_port', tcall: 'c18d_t_call', tdone: 'c18d_t_done', // より道2 旅じたく
+  t0: 'c18d_t_0', tb0: 'c18d_t_b0', tao: 'c18d_t_ao', tc0: 'c18d_t_c0', tch: 'c18d_t_ch', tte: 'c18d_t_te', // より道2 の とちゅう（用を 聞いた・布屋の 話・青い 布・灯の番の 話・花の 名前・土手の 家の 手形）
   oo: 'c18d_m_oo', // より道3 大息づまりに 初めて 勝った
 };
 export const C18D_GIFT = { su: 'c18d_g_su', maekake: 'c18d_g_maekake', erimaki: 'c18d_g_erimaki', tsue: 'c18d_g_tsue' }; // 見た目の 品（1人ずつ 1回。宝箱には 入れない）
