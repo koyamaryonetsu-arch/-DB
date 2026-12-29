@@ -27,7 +27,7 @@ export function raw(b, c, t, k, ev) {
   try { b.damage(c, t, Math.max(1, Math.round(t.maxHp * k)), ev, {}); } finally { [c.dmgRate, c.dmgK] = was; b.c18raw = false; }
 }
 // ボスが しかけで けずれる（HP 1 より 下には しない ＝ 終わりは いつも 人の 一撃）
-function wound(g, k, ev) {
+export function wound(g, k, ev) {
   const n = Math.min(g.hp - 1, Math.round(g.maxHp * k));
   if (n <= 0) return 0;
   g.hp -= n;

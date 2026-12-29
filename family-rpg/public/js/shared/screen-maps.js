@@ -9,6 +9,7 @@ import { PART5_C17A_OPEN, C17A } from './maps/c17a-flags.js';
 import { PART6_C18A_OPEN, C18A } from './maps/c18a-flags.js';
 import { PART6_C18B_OPEN } from './maps/c18b-flags.js';
 import { PART6_C18C_OPEN } from './maps/c18c-flags.js';
+import { PART6_C18D_OPEN } from './maps/c18d-flags.js';
 import { C15A } from './maps/c15a-flags.js';
 
 export const SCREEN_FROM = 15; // 第5部 第1章から
@@ -28,7 +29,7 @@ export const CHAPTER_START = { 15: C15A.start, 16: C16A.start, 17: C17A.start, 1
 // 第6部は 幕ごとに 届ける（章の 番号は どの 幕も 18）→ 幕も 見分ける。画面は あいさつで、開いて いる 幕を 1つずつ 送る（c18b: 1 など。client/net.js）
 //   番号だけの 画面・旗を 閉じた 版の 画面（c18b: 0）は、前の 幕まで。id は かならず c18b_…・c18c_… で 始める（前からの 人から 始まる 場面は 台本の sceneOf が 返す）
 //   ★ 幕が ふえたら ここに 1行（書きわすれても、その 幕を「知らない」に なる だけ）
-const ACT_OPEN = { c18b: PART6_C18B_OPEN, c18c: PART6_C18C_OPEN };
+const ACT_OPEN = { c18b: PART6_C18B_OPEN, c18c: PART6_C18C_OPEN, c18d: PART6_C18D_OPEN };
 export const SCREEN_ACTS = Object.keys(ACT_OPEN);
 export const knownActs = () => Object.fromEntries(SCREEN_ACTS.map((k) => [k, ACT_OPEN[k] ? 1 : 0]));
 const actOf = (id) => /^(c18[b-z])_/.exec(String(id || ''))?.[1];

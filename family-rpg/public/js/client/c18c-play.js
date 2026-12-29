@@ -33,8 +33,8 @@ export function updatePlay18c(f, canMove = false) { // 毎コマ
 export function hurt18c(g, m) { if (m.trap !== 'tear18') return; const f = g.field; if (f) f.shakeT = Math.max(f.shakeT || 0, 300); g.audio?.sfx('c18c_kaze'); }
 
 // ───── はずむ・下りる ─────（game.js の 'sail18'。すぐ あとに 場所の 'setPos' が 来る）
-const HOP = { hop: [620, 2.6], drop: [460, 0.9], hole: [0, 0] };
-export function onSail18(g, m) { const f = g.field, [ms, up] = HOP[m.k] || HOP.hole; g.audio?.sfx(m.k === 'hop' ? 'jump' : 'c18a_cloth'); if (f && m.same && ms) f.hop18 = { t: f.time, ms, up, x: m.x, y: m.y, x1: m.x1, y1: m.y1 }; }
+const HOP = { hop: [620, 2.6], drop: [460, 0.9], hole: [0, 0], leaf: [1500, 1.2], lift: [1300, 0.8] }; // leaf・lift … 第4幕（葉の 船・体が うく）
+export function onSail18(g, m) { const f = g.field, [ms, up] = HOP[m.k] || HOP.hole; g.audio?.sfx(m.k === 'hop' ? 'jump' : m.k === 'leaf' ? 'c18c_kaze' : 'c18a_cloth'); if (f && m.same && ms) f.hop18 = { t: f.time, ms, up, x: m.x, y: m.y, x1: m.x1, y1: m.y1 }; }
 const u18 = (f) => Math.min(1, Math.max(0, (f.time - f.hop18.t) / f.hop18.ms));
 export const hop18 = (f) => (f.hop18 ? Math.sin(u18(f) * Math.PI) * f.hop18.up : 0); // 高さ（マス）
 // 飛んで いる 間の 場所（着いた あとは null）。flat … 2D: 高さも y に 入れる

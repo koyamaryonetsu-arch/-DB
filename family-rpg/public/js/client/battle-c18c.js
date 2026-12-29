@@ -77,7 +77,7 @@ export const LAMPS18C = {
 
 // ───────────── 床の 絵 ─────────────
 // H: { faceOf, label, portrait }（battle-c18.js の 道具）
-function row(scene, x, c, cx, py, h, base, H, each) {
+export function row(scene, x, c, cx, py, h, base, H, each) {
   const list = (scene.allies?.() || []).filter((a) => a.kind !== 'guest'), up = H.portrait(), me = scene.myActor?.id ?? scene.myActor;
   const y = py + h + (up ? -3 : 8), gap = Math.min(up ? 44 : 50, 190 / Math.max(1, list.length - 1 || 1)), S = up ? 32 : 28;
   list.forEach((a, i) => {

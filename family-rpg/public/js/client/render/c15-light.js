@@ -23,6 +23,7 @@ export function lightColor(frac) {
 export function c15Light(f) {
   if (f.map?.under16) return f.qs?.lt === undefined || f.game.battle ? null : lightColor(f.qs.lt); // 第158回: 地面の 下（光る 森の 暗い 沢の 間だけ 暗い）
   if (f.map?.kind !== 'field' || (!f.map.back17 && !sceneOf(f)?.any)) return null;
+  if (f.nightMap18 && (f.nightOverride ?? null) === null) return NIGHT; // 第6部: 物語の 夜
   if (f.nightOverride !== null && f.nightOverride !== undefined) return f.nightOverride ? (f.map.past17 ? MOON17 : NIGHT) : null;
   if (f.map.ride15) return dawn15(f); // 第154回: 相棒の 背中で 走る 朝
   if (f.map.night15) return NIGHT; // 第153回: いつも 夜の 地図（船の 入江）
