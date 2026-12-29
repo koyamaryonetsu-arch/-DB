@@ -3,4 +3,4 @@
 import { spr19 } from './c19a-looks.js';
 const NEW = new Set(['sae', 'touji', 'shio', 'kago', 'hadashi', 'hori_a', 'hori_b', 'hori_c']);
 export const spr19b = (id, art = '') => (NEW.has(id) ? `c19b_${id}${art}` : spr19(id, art));
-export const P19B = { fui: (d) => `c18x_b19_fui_${d}`, ten: (n) => `c18x_b19_ten${n}`, te: (n) => `c18x_b19_te${n}`, ...Object.fromEntries('wan wanf yunomi nuno nunok isu mofu abura akari akarik ita shiwa daikon naru wata'.split(' ').map((k) => [k, `c18x_b19_${k}`])) }; // ふいご（押す 向き）・順に ふむ 石の 数の 粒・手の 形 1〜8
+export const P19B = { fui: (d) => `c18x_b19_fui_${d}`, ten: (n) => `c18x_b19_ten${n}`, te: (n) => `c18x_b19_te${n}`, ...Object.fromEntries('taku wan wanf yunomi nuno nunok isu mofu abura akari akarik ita shiwa daikon naru wata'.split(' ').map((k) => [k, `c18x_b19_${k}`])) }; // ふいご（押す 向き）・順に ふむ 石の 数の 粒・手の 形 1〜8

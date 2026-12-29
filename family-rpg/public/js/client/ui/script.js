@@ -280,8 +280,8 @@ export class ScriptPlayer {
         g.audio.sfx('rumble');
         return wait(500);
       case 'night':
-        // 'day' … 夜でも 明るく（舞台の 明かり など。第135回 F6）・true … 夜・false／なし … 本当の 時こくに もどす
-        g.field.nightOverride = a[0] === 'day' ? false : a[0] ? true : null;
+        // 'day' … 夜でも 明るく（舞台の 明かり など。第135回 F6）・true … 夜・'dusk' … 夕方（町の 中でも。c15-light.js の 色）・false／なし … 本当の 時こくに もどす
+        g.field.nightOverride = a[0] === 'day' ? false : a[0] === 'dusk' ? 'dusk' : a[0] ? true : null;
         return null;
       case 'clock':
         // 宿屋で ねている あいだに 時間が すすんだ（sky.js）
