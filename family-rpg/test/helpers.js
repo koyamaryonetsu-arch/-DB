@@ -68,7 +68,7 @@ export class Bot {
           }
           // 第159回: みんなで 答える（together）: 名前の 案は landText・1つに 決めるのは this.landPick（ない 時は 1つめ）
           if (last && last[0] === 'hikkoshi18') choice = this.hk?.(last[1]) ?? ''; // 第6部: 引っ越し屋の 盤（さいごの 並び。'' … やめた）
-          if (last && last[0] === 'together') { const t = this.landText; choice = last[1].kind === 'land' ? (typeof t === 'function' ? t(last[1].key, {}) : t) ?? '' : last[1].kind === 'pick' ? this.landPick || 0 : 1; }
+          if (last && last[0] === 'together') { const t = this.landText; choice = last[1].kind === 'land' ? (typeof t === 'function' ? t(last[1].key, {}) : t) ?? '' : last[1].kind === 'pick' ? this.landPick || 0 : last[1].kind === 'stand' ? this.standPick ?? 3 : 1; if (this.standPick === 'none' && last[1].kind === 'stand') break; }
           this.queue.push(() => this.world.handle(this.s, { t: 'ack', runId: m.runId, n: this.oldAck ? undefined : m.n, choice }, this.conn));
         }
         break;

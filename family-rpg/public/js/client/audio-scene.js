@@ -985,6 +985,7 @@ export class SceneAudio {
     else if (id === BOTTLE6_TRACK && Number.isFinite(st.bottleIntensity)) this.send('intensity', st.bottleIntensity, (v) => this.audio.setIntensity(v));
     if (id === SAIL6_TRACK && st.sail18) this.send('tags', st.sail18.join(','), (v) => this.audio.setTags?.(v ? v.split(',') : []));
     if (id === TRUNK6_TRACK) this.sendTags(st.iki18 || null);
+    if (id === 'c18d_doors' && id === st.areaTrack) this.send('phase', 0, (v) => this.audio.setPhase(v)); // 三軒の 戸を 回る 夜: 5人の 弦（場面の 中は 台本が だんを かえる）
     if (id === SHELF6_TRACK && Number.isFinite(st.shelfPhase)) this.send('phase', st.shelfPhase, (v) => this.audio.setPhase(v));
     if (id === CREW5_TRACK) this.send('phase', CREW5_FIELD, (v) => this.audio.setPhase(v));
     if (id === RUN5_TRACK && Number.isFinite(st.runPhase)) this.send('phase', st.runPhase, (v) => this.audio.setPhase(v));
