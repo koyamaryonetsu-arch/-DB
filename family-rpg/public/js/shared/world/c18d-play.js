@@ -9,6 +9,7 @@ import { TRAP_REST, trapDamage } from '../data/traps.js';
 import { C18D as C, C18D_MAP as W, C18D_MAP_IDS } from '../maps/c18d-flags.js';
 import { C18C_MAP } from '../maps/c18c-flags.js';
 import { C18D_MARK as K } from '../maps/c18d-names.js';
+import { T } from '../tiles.js';
 import { FALL18D, dir18, fallAt, ikiAt, span18, track18 } from '../c18d-rules.js';
 import { inRect18 } from '../c18c-rules.js';
 import { hurtWalkers } from './party-hurt.js';
@@ -63,6 +64,12 @@ function stopAt(world, m, t, l) {
   const s = l[0], up = l.filter((q) => !q.away).map((q) => ({ y: q.y, p: t.near(q.x, q.y).p }));
   let end = t.len; for (const b of m.branch18 || []) { if (branchDown(world, s, b.id)) continue; for (let p = 0; p <= t.len; p += 0.5) { const q = t.at(p); if (q.x >= b.x && q.x <= b.x + 2 && q.y >= b.y && q.y <= b.y + b.h) { if (!up.some((u) => u.p >= p + b.h && u.y < b.y)) end = Math.min(end, Math.max(0, p - 2)); break; } } } return end;
 }
+// 待つ 所: はしごと 枝の 橋の 上では 待たない（人の 通り道。絵も 重なる）。上まで 登りきる。家族と はなれて いれば 下で 待つ
+function restAt(m, t, goal, best, end) {
+  const narrow = (p) => { const q = t.at(p), x = Math.floor(q.x), y = Math.floor(q.y); return m.tiles[y * m.w + x] === T.C18D_LADDER || (m.branch18 || []).some((b) => x >= b.x && x < b.x + b.w && y >= b.y && y < b.y + b.h); };
+  if (!narrow(goal)) return goal; let lo = goal, hi = goal; while (lo > 0 && narrow(lo)) lo -= 0.25; while (hi < end && narrow(hi)) hi += 0.25;
+  lo -= 0.5; return (goal - lo < 1.6 && lo - best >= 2.5) || narrow(hi) ? Math.max(0, lo) : Math.min(end, hi + 0.8);
+}
 function step(st, x, y, sp, dt) { // (x, y) へ 歩く。着いたら true
   const dx = x - st.x, dy = y - st.y, d = Math.hypot(dx, dy), n = sp * dt / 1000; if (d <= n || d < 0.05) { st.x = x; st.y = y; st.mv = false; return true; }
   st.x += dx / d * n; st.y += dy / d * n; st.dir = dir18(dx, dy, st.dir); st.mv = true; return false;
@@ -76,7 +83,7 @@ export function mapTick18d(world, ms, players, dt) {
     if (st && st.map !== id) { // ほかの 地図に いる: 呼ばれて とまって いる 間は そのまま。家族が 分かれて いる 時は、リーダーの いる 地図へ
       if (!lead || (WALKS.has(o.map) && o.inWorld && o.map !== id) || (st.seat && [...world.sessions.values()].some((p) => p.inWorld && p.map === st.map && keyOf(world, p) === key))) continue; st = null;
     }
-    if (!st) { if (!lead) continue; const fam = Math.max(...l.map((p) => t.near(p.x, p.y).p)), q = t.at(Math.min(stopAt(world, m, t, l), fam + AHEAD)); st = fresh(id, q.x, q.y); store(world).set(key, st); }
+    if (!st) { if (!lead) continue; const fam = Math.max(...l.map((p) => t.near(p.x, p.y).p)), end = stopAt(world, m, t, l), q = t.at(restAt(m, t, Math.min(end, fam + AHEAD), fam, end)); st = fresh(id, q.x, q.y); store(world).set(key, st); }
     if (st.seat) seatStep(world, o, l, m, st, dt, lead); else if (lead) leadStep(world, l, m, t, st, dt); else { st.wait += dt; if (st.wait > 2600 && !l.some((p) => p.busy)) store(world).delete(key); }
   }
 }
@@ -90,7 +97,7 @@ function seatStep(world, o, l, m, st, dt, lead) {
   const past = l.every((p) => p.y < b.y - 2.5 || Math.hypot(p.x - x, p.y - y) > 15); if (past || (b.c === 'k' && world.now() - st.at > 2600)) { drop(world, o, st); st.wait = lead ? 0 : 1500; }
 }
 function leadStep(world, l, m, t, st, dt) {
-  const free = l.filter((p) => !p.away), fam = (free.length ? free : l).map((p) => t.near(p.x, p.y)), best = fam.reduce((a, q) => (q.p > a.p ? q : a), fam[0]), end = stopAt(world, m, t, l), me = t.near(st.x, st.y), goal = Math.min(end, best.p + AHEAD);
+  const free = l.filter((p) => !p.away), fam = (free.length ? free : l).map((p) => t.near(p.x, p.y)), best = fam.reduce((a, q) => (q.p > a.p ? q : a), fam[0]), end = stopAt(world, m, t, l), me = t.near(st.x, st.y), goal = restAt(m, t, Math.min(end, best.p + AHEAD), best.p, end);
   const close = Math.min(...l.map((p) => Math.hypot(p.x - st.x, p.y - st.y)));
   if (me.d > 0.6) { const q = t.at(Math.min(me.p, end)); st.pose = 'nobori'; st.wait = 0; step(st, q.x, q.y, HURRY, dt); return; } // 止まり木から、一番 近い 道へ（先へは、道を 歩いて）
   if (me.p < goal - 0.6 && (close < NEAR || st.wait > 400)) { const q = t.at(Math.min(goal, me.p + 0.9)); step(st, q.x, q.y, best.p > me.p ? HURRY : WALK, dt); st.pose = climbing(m, st) ? 'nobori' : 'aruku'; st.wait = 0; return; }

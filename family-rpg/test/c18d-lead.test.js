@@ -7,6 +7,7 @@ import { fixedWorld, place } from './c9a-play.js';
 import { step, joinParty, pathTo } from './qb-helpers.js';
 import { cut, back } from './c18d-story.mjs';
 import { MAPS, isBlocked } from '../public/js/shared/maps/index.js';
+import { T } from '../public/js/shared/tiles.js';
 import { track18 } from '../public/js/shared/c18d-rules.js';
 import { play18dSnap, PLAY18D } from '../public/js/shared/world/c18d-play.js';
 import { C18A_LINE } from '../public/js/shared/maps/c18a-flags.js';
@@ -19,6 +20,7 @@ const TOLD = [...C18A_LINE, ...C18B_LINE, ...C18C_LINE, C.start, K.ha, K.hb, K.h
 const fu = (q) => play18dSnap(q.world, q.s)?.fu || null, opt = { skip: !PART6_C18D_OPEN, timeout: 600000 };
 const settle = (w, l, n = 90) => step(w, l, n); // 9秒: 着いて、振り向く まで
 const ahead = (q, t, what, slack = 1) => { const f = fu(q), me = t.near(q.s.x, q.s.y); assert.ok(f, `${what} いない`); const at = t.near(f[0], f[1]); assert.ok(at.d < 0.8, `${what} 道の 外 ${f}`); assert.ok(at.p >= Math.min(t.len - 0.6, me.p + slack), `${what} 家族 ${q.s.x},${q.s.y}（${me.p}） フウラ ${f}（${at.p}）`); assert.equal(f[4], 0, `${what} 止まって いる`); assert.ok(['furi', ''].includes(f[3]), `${what} 立って いる`); };
+const clear = (q, what) => { const f = fu(q), m = MAPS[q.s.map], x = Math.floor(f[0]), y = Math.floor(f[1]); assert.ok(m.tiles[y * m.w + x] !== T.C18D_LADDER && !(m.branch18 || []).some((b) => x >= b.x && x < b.x + b.w && y >= b.y && y < b.y + b.h), `${what} はしご・枝の 上で 待たない ${f}`); };
 const put = async (l, map, x, y) => { for (const q of l) { q.world.placeSession(q.s, map, x, y, 'up', true); q.s.repelUntil = 1e15; } await step(l[0].world, l); };
 
 test('フウラの 道は、歩ける 所と 枝の 上だけ（岩や 壁の 上に 立たない）・黒い 枝と 道の 枝を ちゃんと 通る', opt, () => {
@@ -30,14 +32,14 @@ test('フウラの 道は、歩ける 所と 枝の 上だけ（岩や 壁の �
 for (const [name, map, flags] of [['1階', W.n1, TOLD], ['2階', W.n2, TOLD], ['3階', W.n3, TOLD], ['幹 1階', W.t1, NEST], ['幹 2階', W.t2, NEST]]) test(`${name}: 道を 進む 間、いつも 先で 待って いる`, opt, async () => {
   const w = fixedWorld(18471), a = await person(w, 'ソラ', flags), b = await person(w, 'ママ', flags); await joinParty(w, a, b); const l = [a, b], m = MAPS[map], t = track18(m.lead18), called = new Set();
   const all = m.branch18 || [], onTrack = (b0) => { for (let p = 0; p <= t.len; p += 0.5) { const q = t.at(p); if (q.x >= b0.x && q.x <= b0.x + 2 && q.y >= b0.y && q.y <= b0.y + b0.h) return p; } return null; };
-  for (let p = 0; p <= t.len; p += 2) {
+  for (let p = 0; p <= t.len; p += 1) {
     const up = all.find((q) => !called.has(q.id) && onTrack(q) !== null && onTrack(q) - 2 <= p); // 枝の 手前: 呼んで、下がるのを 待つ
     if (up) {
       const before = t.at(Math.max(0, onTrack(up) - 2)); await put(l, map, before.x, before.y); await settle(w, l); const f0 = fu(a); assert.ok(t.near(f0[0], f0[1]).p <= onTrack(up), `${name} 上がって いる 枝 ${up.id} の 手前で 待つ`);
       assert.ok(PLAY18D.call(w, a.s, up.id)); called.add(up.id); for (let i = 0; i < 120 && !PLAY18D.down(w, a.s, up.id); i++) await step(w, l); assert.ok(PLAY18D.down(w, a.s, up.id), `${name} 枝 ${up.id} が 下がる`); assert.equal(fu(a)[3], 'eda');
       p = onTrack(up) + up.h + 3; const q = t.at(p); await put(l, map, q.x, q.y); await settle(w, l, 130); ahead(a, t, `${name} 枝 ${up.id} の 上`); continue;
     }
-    const q = t.at(p); await put(l, map, q.x, q.y); await settle(w, l); if (all.some((b0) => !called.has(b0.id) && onTrack(b0) !== null && onTrack(b0) - 2 <= p + 4.5)) { assert.ok(fu(a)); continue; } ahead(a, t, `${name} ${p}`);
+    const q = t.at(p); await put(l, map, q.x, q.y); await settle(w, l); clear(a, `${name} ${p}`); if (all.some((b0) => !called.has(b0.id) && onTrack(b0) !== null && onTrack(b0) - 2 <= p + 4.5)) { assert.ok(fu(a)); continue; } ahead(a, t, `${name} ${p}`);
   }
   assert.deepEqual(fu(a), fu(b), '家族 2人に 同じ 所');
 });
