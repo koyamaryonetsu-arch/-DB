@@ -44,7 +44,7 @@ if (mode === 'sees') {
 if (mode === 'side') {
   let t = 0, i = 0; const pass = /^c19a_x_night$/, seen = new Set(), FAR = [[0, 1], [0, -1], [1, 0], [-1, 0], [0, 2], [0, 0], [2, 0], [-2, 0]];
   for (const f of [null, ...NEXT.map(([k]) => k), 'all']) {
-    const w = fixedWorld(19761 + i++), b = await person(w, 'ソラ', [...UPTO(f === 'all' ? C.act1 : f), ...(f === 'all' ? [K.f0, K.f1, K.f2, K.f3, K.f4, K.fend, K.g0, K.pt, K.pa, K.ht, K.ha, K.mise] : [])]); answers(b, [['行く', 1], ['引き受ける', 1], ['手伝う', 1], ['並べる', 1]]); const has = w.hasFlagFn(b.s);
+    const w = fixedWorld(19761 + i++), b = await person(w, 'ソラ', [...UPTO(f === 'all' ? C.act1 : f), ...(f === 'all' ? [K4.oo, K.f0, K.f1, K.f2, K.f3, K.f4, K.fend, K.g0, K.pt, K.pa, K.ht, K.ha, K.mise] : [])]); answers(b, [['行く', 1], ['引き受ける', 1], ['手伝う', 1], ['並べる', 1]]); const has = w.hasFlagFn(b.s);
     for (const id of LANDS) { const map = MAPS[id]; assert.ok(map, id); b.s.map = id; for (const q of [...map.npcs, ...(map.actions || [])]) {
       if (!/^c19a_(x|t|hashira)_/.test(q.script || '') || !condOk(q.show, has)) continue; const same = [...map.npcs, ...(map.actions || [])].filter((e) => e.script === q.script); assert.ok(same.some((e) => FAR.some(([p, r]) => !isBlocked(map, Math.floor(e.x) + p, Math.floor(e.y) + r, has))) || id === W.sea, `${id} ${q.script} に 近づけない`);
       if (pass.test(q.script)) continue; const n = await go(w, b, q.script); assert.ok(steps(b, n).length, `${f} ${id} ${q.script} 何も 言わない`); clean(b, `${f} ${q.script}`, n); seen.add(q.script); t++; b.s.map = id;
@@ -57,6 +57,7 @@ if (mode === 'side') {
     const w1 = fixedWorld(19762), b = await person(w1, 'ソラ', [...UPTO(f), ...extra]), h = w1.hasFlagFn(b.s), has = (k) => (k === '@night' ? night : h(k)), names = new Map();
     for (const id of LANDS) for (const q of MAPS[id].npcs) if (/^c1[89][abcd]_/.test(q.id) && !/^c18x_/.test(q.sprite || '') && condOk(q.show, has)) { const own = /ハルカ|フウラ/.test(q.name) ? `${q.name}@${id}` : q.name; if (names.has(own)) bad.add(`${names.get(own)}／${id} ${q.id}`); names.set(own, `${id} ${q.id}`); }
   } }
+  assert.deepEqual([...bad].filter((q) => /c19a_|c18d_/.test(q) && !/c19a_dock c19a_kuga／c18b_kuga/.test(q)), [], '同じ 人が 2人'); // クガ: 船の 自分の 部屋との 出し分けは サーバーの @kug19
   print({ side: t, kinds: seen.size, twice: [...bad] });
 }
 if (mode === 'fuda') {

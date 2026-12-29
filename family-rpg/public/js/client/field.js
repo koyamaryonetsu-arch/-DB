@@ -1478,7 +1478,7 @@ export class Field {
     for (const a of this.actors.values()) {
       if (a.sprite === 'c14dx_shade') { objs.push(this.longDraw(a, camX, camY)); continue; }
       if (a.sprite === SHADE_SPRITE) continue;
-      objs.push({ y: a.y, draw: () => this.game.sky?.drawActor2D(this, a, camX, camY) || this.drawAt(this.actorSprite(a), a.x, a.y - this.liveLift(a), camX, camY, a.shadow !== false && !a.lift) });
+      objs.push({ y: a.y + Math.min(0, a.front || 0), draw: () => this.game.sky?.drawActor2D(this, a, camX, camY) || this.drawAt(this.actorSprite(a), a.x, a.y - this.liveLift(a), camX, camY, a.shadow !== false && !a.lift) });
     }
     if (m.c15) buddyObjs2D(this, objs, camX, camY); // 第150回: 相棒
     if (m.falls18) fallObjs2D(this, objs, ctx, camX, camY); // 第4幕: 落ちる 巣
