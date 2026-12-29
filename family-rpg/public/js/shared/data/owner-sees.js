@@ -17,6 +17,7 @@ import { SEES18B, LATER18B } from './c18b-sees.js';
 import { SEES18C, LATER18C } from './c18c-sees.js';
 import { SEES18D, LATER18D, LATER_AT18D } from './c18d-sees.js';
 import { SEES19A, LATER19A } from './c19a-sees.js';
+import { SEES19B, LATER19B } from './c19b-sees.js';
 import { PART6_C18A_OPEN, C18A } from '../maps/c18a-flags.js';
 import { C18A_MARK } from '../maps/c18a-names.js';
 import { HILL17D } from '../maps/c17d-names.js';
@@ -70,4 +71,4 @@ export const LATER_AT = { c17a_tuck_event: C17A_MAP.room, ...(PART6_C18A_OPEN ? 
 // 第6部 第1章 第2幕（表は data/c18b-sees.js）
 Object.assign(OWNER_SEES, SEES18B); Object.assign(LATER, LATER18B);
 Object.assign(OWNER_SEES, SEES18C); Object.assign(LATER, LATER18C); // 第3幕（data/c18c-sees.js）
-Object.assign(OWNER_SEES, SEES18D, SEES19A); Object.assign(LATER, LATER18D, LATER19A); // 第4幕（data/c18d-sees.js）・第2章 第1幕（c19a-sees.js）
+Object.assign(OWNER_SEES, SEES18D, SEES19A, SEES19B); Object.assign(LATER, LATER18D, LATER19A, LATER19B); // 第4幕（data/c18d-sees.js）・第2章 第1幕（c19a-sees.js）

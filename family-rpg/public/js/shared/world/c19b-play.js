@@ -127,4 +127,6 @@ export function play19bStep(world, s, map) { // わなの 決まり（world/trap
   const b = PLAY19B[map.id], r = roomOf(world, s), [x, y] = xy(s); if (!r) return false; if (b.ashi?.thin) return breakUnder(world, b, r, s);
   for (const d of b.drops || []) if (x >= d.x && y >= d.y && x < d.x + d.w && y < d.y + d.h) return throwTo(world, s, 'drop', { x: d.to[0], y: d.to[1] }); return false;
 }
-export const PLAY19B_API = { room: roomOf, blow: blow19, folk }; // 台本・テストから（world.play19b）
+// 場面の 中だけ、一つ目の 戸を しばらく 開けて おく（2-3 で ノクトが やって 見せる 時）
+function demo19(world, s, ms) { const r = roomOf(world, s), d = PLAY19B[s.map]?.ashi?.doors?.[0]; if (!r || !d) return; (r.door[d.id] ||= {}).till = world.now() + ms; r.view = null; }
+export const PLAY19B_API = { room: roomOf, blow: blow19, folk, demo: demo19 }; // 台本・テストから（world.play19b）

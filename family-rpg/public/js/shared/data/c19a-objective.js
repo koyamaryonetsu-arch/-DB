@@ -2,6 +2,8 @@
 //   種の 島と 雨の 島は どちらが 先でも よい。両方に 手を 付けて いる 時は、進んで いる 方
 import { C19A } from '../maps/c19a-flags.js';
 import { C19A_MARK as K } from '../maps/c19a-names.js';
+import { PART6_C19B_OPEN } from '../maps/c19b-flags.js';
+import { objective19b } from './c19b-objective.js'; // 題の あとは 第2幕
 
 export const C19A_OBJ = {
   go: 'うろのハルカに、会おう',
@@ -15,7 +17,7 @@ export const C19A_OBJ = {
 };
 export const C19A_OBJ_ALL = Object.values(C19A_OBJ);
 export function objective19a(has) {
-  const O = C19A_OBJ; if (has(C19A.act1)) return O.act1;
+  const O = C19A_OBJ; if (has(C19A.act1)) return PART6_C19B_OPEN ? objective19b(has) : O.act1;
   if (!has(C19A.start)) return has(K.neta) ? O.neta : O.go;
   const td = has(C19A.tane), ad = has(C19A.ame); if (td && ad) return O.both;
   const t = has(K.t5) ? 2 : has(K.t1) ? 1 : 0, a = has(K.a3) ? 2 : has(K.a1) ? 1 : 0; // それぞれの 島で どこまで

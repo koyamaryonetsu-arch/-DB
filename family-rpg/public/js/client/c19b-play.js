@@ -40,7 +40,7 @@ function overs(f) { // 床に 重ねる タイル [[x, y, タイル], …]
 const tile = (f, t) => tileCanvas(t, 0, frameOf(t, f.time), 0); // TILE の 絵は 絵の 係（tiles-c19b.js）
 export function ground19b2D(f, ctx, camX, camY) { for (const [x, y, t] of overs(f)) if (f.inSight(x, y, 2)) ctx.drawImage(tile(f, t), x * TS - camX, y * TS - camY); }
 const gold = new WeakMap();
-function golden(c) { // 人の 絵を 金色に。塩の 床の 上でも 見える ように、まわりに こい 金の ふち
+export function golden(c) { // 人の 絵を 金色に。塩の 床の 上でも 見える ように、まわりに こい 金の ふち
   let g = gold.get(c); if (g) return g; const cv = (f) => { const e = document.createElement('canvas'); e.width = c.width; e.height = c.height; f(e.getContext('2d'), e); return e; };
   const dye = (col, a) => cv((x, e) => { x.drawImage(c, 0, 0); x.globalCompositeOperation = 'source-atop'; x.globalAlpha = a; x.fillStyle = col; x.fillRect(0, 0, e.width, e.height); }), rim = dye('#9a5a00', 1), body = dye('#ffc43a', 0.7), r = Math.max(1, Math.round((c.res || 1) * 0.6));
   g = cv((x) => { for (let k = 0; k < 8; k++) x.drawImage(rim, Math.round(Math.cos(k * Math.PI / 4) * r), Math.round(Math.sin(k * Math.PI / 4) * r)); x.drawImage(body, 0, 0); });

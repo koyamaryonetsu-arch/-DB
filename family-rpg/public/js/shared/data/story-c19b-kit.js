@@ -12,7 +12,7 @@ import { together } from '../world/together.js';
 export const C = C19B, K = C19B_MARK, W = C19B_MAP, M = C19B_TRACKS, P = C19B_POS;
 export const SA = SAE19, IS19 = ISHI19, TJ = `${YADO19}${TOUJI19}`, YD = YADO19, SI = SHIO19, KA = KAGO19, HD = HADASHI19, TE = '手';
 const who = (id, art0 = id) => (art, x, y, dir = 'down', o) => act(id, spr19b(art0, art), x, y, dir, o);
-export const sae = who('sae'), tj = who('touji'), shio = who('shio'), kago = who('kago'), hada = who('hadashi'), hori = (k, art, x, y, dir = 'down', o) => act(`h${k}`, spr19b(`hori_${k}`, art), x, y, dir, o);
+export const sae = who('sae'), tj = who('touji'), shio = who('shio'), kago = who('kago'), hada = who('hada', 'hadashi'), hori = (k, art, x, y, dir = 'down', o) => act(`h${k}`, spr19b(`hori_${k}`, art), x, y, dir, o);
 export const shotB = (k, ms, o) => [pic(`cut_f_${k}`, o), hush(ms)];
 export const sndB = (k) => sfx(`c19b_${k}`);
 // 場面の はじめと 終わり: 家族を 1か所へ・地図の 人を かくす。hideL … この 幕の 人の id（'sae' …）
