@@ -22,7 +22,7 @@ const PEOPLE = {
 // head … 最初の 一手だけの おくれ（家族が 一度も 命令を えらべない まま 倒れない ように）
 const NARI = { kind: 'nariyamazu', head: 360, up: [1, 1.2, 1.45], mamo: [1, 0.88, 0.76], back: [0.17, 0.77, 0.98], backm: [0.04, 0.07, 0.1], every: [3, 3], open: 2.2, wait: { beat: 150, mimi: 330, kaeru: 95, rest: 330 }, ...PEOPLE };
 // くすぶり: weak 包まれた 人の 力 ／ veil 包まれた 人の 受ける ダメージ ／ fog ボスに かかった 時の 効きぐあい・dim その 時の ボスの 力 ／ open せきこんで いる 間 ／ haze はぜ火（最大HPの わりあい。身を 守ると 半分）・graze けむりの 中で かすった 時・miss はずれる わりあい ／ hot 白い 火の はね返り ／ every 赤く なるまでの ふつうの 番 ／ wait … beat・aka 赤く なった あと・haze はぜた あと・seki せきこんだ あと
-const KUSU = { kind: 'kusuburi', head: 360, weak: 0.55, veil: 0.6, fog: 0.6, dim: 0.75, open: 1.6, haze: 0.98, kona: 0.5, graze: 0.12, miss: 0.5, hot: 0.05, every: 3, wait: { beat: 80, aka: 330, haze: 80, seki: 300 }, ...PEOPLE };
+const KUSU = { kind: 'kusuburi', head: 360, weak: 0.55, veil: 0.6, fog: 0.6, dim: 0.66, open: 2, haze: 0.98, kona: 0.54, graze: 0.12, miss: 0.5, hot: 0.05, every: 3, wait: { beat: 80, aka: 330, haze: 80, seki: 300 }, ...PEOPLE };
 const RES = (o) => ({ ...BOSS_STATUS, fire: 1.0, ice: 1.0, wind: 1.0, blast: 1.0, bolt: 1.0, light: 1.0, dark: 1.0, water: 1.0, ...o });
 const SPDK = { solo: 0.5, bare: [0.75, 0.9] };
 const DMGK = { k: 1.6, few: [0.97, 0.95, 1, 1.05, 1.3], bare: [0.8, 0.82], solo: 0.6 };
@@ -100,7 +100,7 @@ export const MONSTERS_C19B = {
   // ── ボス「くすぶり」（夕けむりの 島の 古い えんとつ）──
   [C19B_KUSU]: {
     name: 'くすぶり', lv: 180, hp: 54000, mp: 9999, str: 3500, def: 710, agi: 340, mag: 1880, exp: 326000, gold: 99000,
-    speed: 4.8, race: 'spirit', size: 'xl', boss: true, turns: 1, hit: 'magic', region: 9, spdK: SPDK, dmgK: { ...DMGK, few: [1.65, 1.8, 1.85, 1.95, 2.4], bare: [1.38, 1.45], solo: 0.76 },
+    speed: 4.8, race: 'spirit', size: 'xl', boss: true, turns: 1, hit: 'magic', region: 9, spdK: SPDK, dmgK: { ...DMGK, few: [1.65, 1.8, 1.85, 1.94, 2.4], bare: [1.52, 1.5], solo: 0.76 },
     drops: { bonus: ['c19b_renga', 'star_iron'], medal: C19B_MEDAL[C19B_KUSU] }, resist: RES({}), c18: KUSU,
     actions: [{ w: 3, id: 'm21k_iki' }, { w: 2, id: 'm21k_hai', cond: 'notRecent:m21k_hai' }],
     desc: '四十年、灰の中で、消えずにいた火。けむりが無いと、少し、さむがる。だれかの夕飯を、作っていた事だけは、覚えている。',
