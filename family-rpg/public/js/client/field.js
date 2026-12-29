@@ -1034,7 +1034,7 @@ export class Field {
   // ───────────── えんしゅつの ひとたち ─────────────
   //   lift … 地面からの 高さ（マス）・scale … 大きさ・shadow: false … かげなし（第135回 F3: 凧・とぶ ページ・地面の 糸 など）
   spawnActor(id, o) {
-    this.actors.set(id, { id, sprite: o.sprite, x: o.x, y: o.y, dir: o.dir || 'down', path: [], moving: false, lift: o.lift || 0, scale: o.scale || 1, shadow: o.shadow !== false, live: o.live || null });
+    this.actors.set(id, { id, sprite: o.sprite, x: o.x, y: o.y, dir: o.dir || 'down', path: [], moving: false, lift: o.lift || 0, scale: o.scale || 1, shadow: o.shadow !== false, live: o.live || null, ...(o.front ? { front: o.front } : {}) }); // front … 2.5D で 後ろの 壁より 手前に 出す（背の 高い ボス。大きさと 所は かわらない。render/field3d.js）
   }
   removeActor(id) { this.actors.delete(id); }
   faceActor(id, dir) {
@@ -1893,7 +1893,7 @@ export class Field {
     if (!this.stageView) for (const w of wagonDraws(this)) out.push({ key: w.key, canvas: w.canvas, x: w.x, y: w.y, shadowScale: w.side ? 1.65 : 1.1 });
     for (const a of this.actors.values()) {
       if (a.sprite === SHADE_SPRITE) continue; // 海の 面に 描く（render/c15ax-shade.js）
-      out.push(this.game.sky?.actor3d(a, this) || { key: 'a:' + a.id, canvas: this.actorSprite(a), x: a.x, y: a.y, ...(a.lift || a.live ? { lift: this.liveLift(a) } : {}), ...(a.scale > 1 ? { scale: a.scale } : {}), ...(a.shadow === false ? { shadow: false } : {}), ...(a.sprite === 'c14dx_shade' ? LONG_3D() : {}) });
+      out.push(this.game.sky?.actor3d(a, this) || { key: 'a:' + a.id, canvas: this.actorSprite(a), x: a.x, y: a.y, ...(a.lift || a.live ? { lift: this.liveLift(a) } : {}), ...(a.scale > 1 ? { scale: a.scale } : {}), ...(a.front ? { front: a.front } : {}), ...(a.shadow === false ? { shadow: false } : {}), ...(a.sprite === 'c14dx_shade' ? LONG_3D() : {}) });
     }
     if (this.map.c15) buddyObjs3D(this, out); // 第150回: 相棒
     addQs3D(this, out);

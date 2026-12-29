@@ -60,7 +60,7 @@ const twigScene = () => [
 
 // ───── 9 古い 息 ─────
 const [KX, KY] = [T2.boss.x + 0.5, T2.boss.y + 1], [IX, IY] = [KX, T2.bossStart.y + 1.2], SPI = [IX - 1.8, IY], NOI = [IX + 1.8, IY + 0.1], HKI = [IX - 3.3, IY + 0.3], TWI = [IX + 3.4, IY + 0.4], TARU = [31.5, 4.4];
-const bo = (v = '', o) => act('bo', mon18b(C18D_BATTLE.ikizumari, `${v}@132`, 'c18x_kuroi'), KX, KY, 'down', { shadow: false, ...o }), boLook = lookAll(KX, KY + 1.6, [...folk(SPI, NOI, HKI, TWI, [IX, IY]), [KX - 2, KY, 6.4], [KX + 2, KY]], 'talk'), WHOI = ['bo', 'sp', 'no', 'hk', 'towa', 'fu'];
+const bo = (v = '', o) => act('bo', mon18b(C18D_BATTLE.ikizumari, `${v}@132`, 'c18x_kuroi'), KX, KY, 'down', { shadow: false, front: 1.6, ...o }), boLook = lookAll(KX, KY + 1.6, [...folk(SPI, NOI, HKI, TWI, [IX, IY]), [KX - 2, KY, 6.4], [KX + 2, KY]], 'talk'), WHOI = ['bo', 'sp', 'no', 'hk', 'towa', 'fu'];
 const ikiStage = (more) => stage(W.t2, IX, IY, 'up', [sp(...SPI, 'up'), no(...NOI, 'up'), hk('', ...HKI, 'up'), tw('', ...TWI, 'up'), fu('_kuwae', 27, 6.6, 'left'), ...more, boLook], N2);
 const ikiComes = () => [
   ['bgm', null], ...ikiStage([]), hush(900), ...shot('ho', 6500), pic(), hush(700), sfx('c18d_ho'), bo('~tome'), hush(1500), bo(''), sfx('c18a_inhale'), hush(2300), bo('~tome'), hush(1700), ...S(HN, '……苦しそう。'), ...S(TW, 'ええ。'), mv('towa', IX + 2.9, IY - 1.2, 0.9), ['face', 'towa', 'up'], mv('no', IX + 1.9, IY - 1.2, 2.2), ['face', 'no', 'right'], hush(500), ...S(NO, 'あんたは、針だ。'), hush(1000), mv('towa', ...TWI, 0.9), ['face', 'towa', 'up'], mv('no', ...NOI, 1.6), ['face', 'no', 'up'], ...S(TW, '一度に、出さないでください。', '一人ずつ。少しずつ。'), ...mark(K.try2),
