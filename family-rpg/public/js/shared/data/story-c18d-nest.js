@@ -61,7 +61,7 @@ const kariEnd = () => [
 const kariEvent = (x) => { const f = x.flag; return !f(K.mori) || f(C.kari) ? [] : [...(f(K.try1) ? kariStage([['bgm', null], ks('')]) : kariComes()), ask([...fight18b(C18D_BATTLE.karisu), ...kariEnd()], leaveKari)]; };
 
 // ───── 7 フウラの 巣 ─────  字なし・曲なし
-const NX = F3.nest.x + 0.5, NY = F3.nest.y - 0.16, [SX, SY] = [NX, F3.nestStart.y + 0.4], LOOKN = lookAll(NX, NY + 3, [[NX - 3.4, NY, 3], [NX + 3.4, NY], [SX, SY, 1.9]], 'none'), SPN = [SX - 2.2, SY + 0.2], NON = [SX - 1.1, SY + 0.9], TWN = [SX + 2.3, SY + 0.4], HKN = [SX + 1.4, SY + 1.2];
+const NX = F3.nest.x + 0.5, NY = F3.nest.y - 0.16, [SX, SY] = [NX, F3.nestStart.y + 0.4], LOOKN = lookAll(NX, NY + 3, [[NX - 3.4, NY, 3], [NX + 3.4, NY], [SX, SY, 1.9], [SX - 2.7, SY + 0.2], [SX + 2.8, SY + 1.25]], 'none'), SPN = [SX - 2.2, SY + 0.2], NON = [SX - 1.1, SY + 0.9], TWN = [SX + 2.3, SY + 0.4], HKN = [SX + 1.4, SY + 1.2];
 const suScene = () => [
   ['bgm', M.nest, { phase: 2 }], hush(2000), ['bgm', null], fadeOut, ['guestHide', true], ['teleport', W.n3, SX, SY, 'up'], away(W.n3), ...hideN(['c18d_towa_n3', 'c18d_haruka_n3']), sp(...SPN, 'up'), no(...NON, 'up'), hk('', ...HKN, 'up'), tw('', ...TWN, 'up'), fu('', NX, NY + 5.4, 'up'), LOOKN, fadeIn, hush(5000),
   // 足を かける
