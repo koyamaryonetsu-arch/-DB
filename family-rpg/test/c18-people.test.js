@@ -28,7 +28,7 @@ test('さがした 結果 できる 人・変わる 人（第1幕〜第3幕）',
   if (open('C')) assert.equal(ids.get('c18c_hatsuse_h')?.length, 1);
 });
 test('話を 足した 人・この 章の 台本は、どれも 地図の 人か 物から 始まる', () => {
-  const by = new Set(['c18a_bird_event', 'c18a_altar_event', 'c18a_wall_event', 'c18a_plan_event', 'c18c_hikkoshi', 'c18d_hit', 'c18d_shima_event']); // ほかの 台本の 中から 始まる（ただいま号・祭壇・滑車番）
+  const by = new Set(['c18a_bird_event', 'c18a_altar_event', 'c18a_wall_event', 'c18a_plan_event', 'c18c_hikkoshi', 'c18d_hit']); // ほかの 台本の 中から 始まる（ただいま号・祭壇・滑車番）
   assert.deepEqual(Object.keys(SCRIPTS).filter((k) => /^c18[a-z]_/.test(k) && open(k[3].toUpperCase()) && !called.has(k) && !by.has(k)), []);
   const far = []; for (const [f, s] of list('data', /^story-c18[a-z]-side\.js$/)) if (open(f[9].toUpperCase())) for (const m of s.matchAll(/(?<=[\s{])([a-z][a-z0-9]*_[a-z0-9_]+|elder): \(x\)/g)) if (SCRIPTS[m[1]] && !called.has(m[1])) far.push(`${f} ${m[1]}`);
   assert.deepEqual(far, []);

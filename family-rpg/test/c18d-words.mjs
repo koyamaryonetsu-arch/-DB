@@ -35,7 +35,7 @@ for (const [id, f] of Object.entries(SCRIPTS)) if (/^c18d_/.test(id)) { let any 
 assert.deepEqual(none, [], '何も しない');
 for (const id of CH18D_STORY_SCRIPTS) assert.ok(STORY_SCRIPTS.has(id) && SCRIPTS[id].split, id);
 for (const map of Object.values(MAPS)) for (const e of [...(map.npcs || []), ...(map.triggers || []), ...(map.actions || [])]) if (/^c18d_/.test(e.script)) assert.ok(SCRIPTS[e.script], e.script);
-const used = new Set(Object.values(MAPS).flatMap((m) => [...(m.npcs || []), ...(m.triggers || []), ...(m.actions || [])].map((e) => e.script))); assert.deepEqual(Object.keys(SCRIPTS).filter((id) => /^c18d_/.test(id) && !used.has(id) && !['c18d_hit', 'c18d_shima_event'].includes(id)), [], 'よぶ 所が ない');
+const used = new Set(Object.values(MAPS).flatMap((m) => [...(m.npcs || []), ...(m.triggers || []), ...(m.actions || [])].map((e) => e.script))); assert.deepEqual(Object.keys(SCRIPTS).filter((id) => /^c18d_/.test(id) && !used.has(id) && !['c18d_hit'].includes(id)), [], 'よぶ 所が ない');
 for (const m of Object.values(C18D_MAP)) { const l = MAPS[m].npcs.map((n) => n.id); assert.equal(new Set(l).size, l.length, m); }
 for (const t of Object.values(C18D_OBJ)) { assert.ok(CH18D_OBJECTIVE_TALK[t], t); assert.equal(Object.keys(CH18D_OBJECTIVE_TALK[t]).length, 4, t); for (const q of Object.values(CH18D_OBJECTIVE_TALK[t])) text(t, q); assert.ok(CH18D_OBJECTIVE_TARGETS[t], t); }
 for (const q of Object.values(C18D_CHESTS)) assert.ok(q.gold || ITEMS[q.item] || WAIT.has(q.item), q.item); assert.equal(C18D_LINE.at(-1), B.act4);

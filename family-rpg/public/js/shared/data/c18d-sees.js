@@ -16,7 +16,7 @@ export const CALLS18D = open({
   c18d_iki_event: { place: '幹の、一番上', at: up({ x: TK[1].bossStart.x, y: TK[1].bossTrig.y + 1 }) },
   c18d_uro_event: { place: '幹の、一番上', at: up(UR.stop), need: true, all: true }, // 幕の 最後
   // 10 の 後で 止まった 時の つづき: トワ・ハルカに 話して 始まる（線は ない。その場で 待つ）
-  c18d_hari_event: { place: 'うろ', hold: 0, need: true, all: true }, c18d_shima_event: { place: 'うろ', hold: 0, need: true, all: true }, c18d_robo_event: { place: 'うろ', hold: 0, need: true, all: true },
+  c18d_hari_event: { place: 'うろ', hold: 0, need: true, all: true }, c18d_robo_event: { place: 'うろ', hold: 0, need: true, all: true },
   c18d_oruka_event: { place: 'ただいま号の丘', hold: 0, need: true, all: true },
   c18d_tabi_event: { place: 'しおり場', at: up(ED.watch, 'down'), need: true, all: true },
 });
