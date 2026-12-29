@@ -83,8 +83,8 @@ export const KIT19A = {
   nagaame: {
     mark: (c) => {
       const next = c.sky19?.[1];
-      if (c.ochi19) return { text: '雷が落ちた：今だ！', col: NOW, art: 'bigstar' };
-      if (c.sky19?.[0] === 'hare') return { text: '晴れ間：今だ！', col: NOW, art: 'bigstar' };
+      if (c.ochi19) return { text: '雷が落ちた：今だ！', col: NOW };
+      if (c.sky19?.[0] === 'hare') return { text: '晴れ間：今だ！', col: NOW };
       if (c.soon19) return { text: `次の番、${SKYNAME19[next]}だ`, col: next === 'zaa' || next === 'kami' ? BAD : RAIN };
       return { text: `次の空は、${SKYNAME19[next]}`, col: RAIN };
     },
@@ -167,22 +167,23 @@ export function sky19(scene, x, c, cx, py, w, h, base, H) {
   if (c.down18) return;
   const t = scene.time ?? 0, up = H.portrait(), l = c.sky19 || [], key = l.join(), had = (scene.c19Sky = scene.c19Sky || { key, t0: -1e4 });
   if (had.key !== key) Object.assign(had, { key, t0: t });
-  const u = 1 - (1 - Math.min(1, (t - had.t0) / 520)) ** 3, y = Math.max(20, H.free(scene).top + 19), x0 = cx - (up ? 104 : 106);
+  const u = 1 - (1 - Math.min(1, (t - had.t0) / 520)) ** 3, y = Math.max(34, H.free(scene).top + 33), x0 = cx - 102;
   // 右の 空が、一つ 左へ ずれて 来る
-  const X = [x0, x0 + 38, x0 + 68, x0 + 96], SZ = [36, 27, 22, 16];
+  const X = [x0, x0 + 40, x0 + 77, x0 + 108], SZ = [32, 24, 21, 16];
   l.slice(0, 3).forEach((s, i) => {
     const px = X[i + 1] + (X[i] - X[i + 1]) * u, S = SZ[i + 1] + (SZ[i] - SZ[i + 1]) * u, a = base * (i === 2 ? u : 1);
     x.save(); x.globalAlpha = a * (i ? 0.5 : 0.72); x.fillStyle = '#0c1420'; x.beginPath(); x.ellipse(px, y, S * 0.6, S * 0.56, 0, 0, 7); x.fill();
     x.globalAlpha = a; x.strokeStyle = i ? '#a8bccc' : '#ffe9a0'; x.lineWidth = i ? 1 : 1.8; x.stroke(); x.restore();
     P(x, SKYART[s], px, y, S * 0.92, { a });
     H.label(x, ['今', '次', 'その次'][i], px, y - S * 0.62 - 3, a, i ? '#d8e4ec' : '#ffe9a0', 8);
-    H.label(x, SKYNAME19[s], px, y + S * 0.62 + 5, a, '#ffffff', i ? 7.5 : 9);
+    H.label(x, SKYNAME19[s], px, y + S * 0.62 + 5, a, '#ffffff', i ? 7 : 8);
   });
   H.row(scene, x, c, cx, py, h, base, H, {
     over: (a, i, px, top) => {
       if (!a.alive) return;
       const mine = kasaOf(c, a.id), host = hostOf(c, a.id), soon = has(c.hiraku19, a.id);
-      if (mine) { P(x, 'm20kasa', px, top + 2 + Math.sin(t / 900 + i) * 0.8, 40, { a: base }); H.label(x, `あと${mine.left}`, px, top - 17, base, '#ffe9a0', 9); } else if (host != null) { P(x, 'm20kasa', px, top + 2, 30, { a: base * 0.8 }); H.label(x, '中', px, top - 13, base, '#d8e4ec', 9); } else if (soon) P(x, 'm20kasatoji', px + 13, top + 14, 24, { a: base });
+      const roof = (k, a) => { x.save(); x.beginPath(); x.rect(px - 40, top - 60, 80, 64); x.clip(); P(x, 'm20kasa', px, top + 3 + Math.sin(t / 900 + i) * 0.8, k, { a }); x.restore(); }; // 柄が 顔に かからない ように、上の 布だけ
+      if (mine) { roof(42, base); H.label(x, `あと${mine.left}`, px, top - 21, base, '#ffe9a0', 9); } else if (host != null) { roof(32, base * 0.8); H.label(x, '中', px, top - 16, base, '#d8e4ec', 9); } else if (soon) P(x, 'm20kasatoji', px + 13, top + 14, 24, { a: base });
     },
   });
 }
