@@ -12,8 +12,14 @@ import { PART5_C17A_OPEN } from '../maps/c17a-flags.js';
 import { PART6_C18A_OPEN } from '../maps/c18a-flags.js';
 import { PART6_C18B_OPEN } from '../maps/c18b-flags.js';
 import { PART6_C18C_OPEN } from '../maps/c18c-flags.js';
+import { PART6_C18D_OPEN } from '../maps/c18d-flags.js';
 
 export const NEWS = [
+  // 第6部 第1章 第4幕
+  ...(PART6_C18D_OPEN ? [{
+      id: 'r192-c18d', date: '2026-12-29', title: '第6部の第4幕が始まる',
+      text: '町の先に広がる、大きな森へ行けます。第3幕を終えた人は、目標を見て進んでください。\n森と、見上げるほど大きな幹の道。新しい魔物とボス、町の人の用事、着られる見た目の品が増えました。\n第1章は、この幕でひと区切りです。',
+    }] : []),
   // 第6部 第1章 第3幕
   ...(PART6_C18C_OPEN ? [{
       id: 'r191-c18c', date: '2026-12-29', title: '第6部の第3幕が始まる',
