@@ -19,8 +19,10 @@ import { C18A_LINE, PART6_C18A_OPEN } from '../public/js/shared/maps/c18a-flags.
 import { C18A_OBJ } from '../public/js/shared/data/c18a-objective.js';
 import { C18B_LINE, PART6_C18B_OPEN } from '../public/js/shared/maps/c18b-flags.js'; // 第2幕
 import { C18C_LINE, PART6_C18C_OPEN } from '../public/js/shared/maps/c18c-flags.js'; // 第3幕
+import { C18D_LINE, PART6_C18D_OPEN } from '../public/js/shared/maps/c18d-flags.js'; // 第4幕
 import { C18B_OBJ } from '../public/js/shared/data/c18b-objective.js';
 import { C18C_OBJ } from '../public/js/shared/data/c18c-objective.js';
+import { C18D_OBJ } from '../public/js/shared/data/c18d-objective.js';
 import { C15D_LINE } from '../public/js/shared/maps/c15d-flags.js';
 import { STORY_STEPS } from '../public/js/shared/data/story.js';
 import { shioriOf, shioriTracks, shioriRecs, storyPlace, storyNext, trackCount, trackRate, CHAPTERS, TRACK_IDS, REC_MAX } from '../public/js/shared/world/shiori.js';
@@ -242,13 +244,13 @@ test('ネタバレ: 幻の職業は 知って いる 物だけ 名前・ほか�
 
 // ───────────── 3. おすすめの きまり ─────────────
 test('おすすめ: 第5部 第3章の 朝の あとは「続きは アップデートを 待とう」（朝の 前の 段は どれも 続きが ある）。目標が つぎの 章の 文に かわれば また 出る（第6部が 開いて いれば 第6部への 案内。終わりは 開いて いる いちばん 新しい 幕の 題の あと）', { skip: !PART5_C17D_OPEN }, () => {
-  const five = [...C17A_LINE, ...C17B_LINE, ...C17C_LINE, ...C17D_LINE], line = [...five, ...(PART6_C18A_OPEN ? C18A_LINE : []), ...(PART6_C18B_OPEN ? C18B_LINE : []), ...(PART6_C18C_OPEN ? C18C_LINE : [])], base = [...STORY_STEPS, ...C15D_LINE, ...[C16A, C16B, C16C, C16D].flatMap((x) => Object.values(x))].filter((f) => !line.includes(f));
+  const five = [...C17A_LINE, ...C17B_LINE, ...C17C_LINE, ...C17D_LINE], line = [...five, ...(PART6_C18A_OPEN ? C18A_LINE : []), ...(PART6_C18B_OPEN ? C18B_LINE : []), ...(PART6_C18C_OPEN ? C18C_LINE : []), ...(PART6_C18D_OPEN ? C18D_LINE : [])], base = [...STORY_STEPS, ...C15D_LINE, ...[C16A, C16B, C16C, C16D].flatMap((x) => Object.values(x))].filter((f) => !line.includes(f));
   const at = (n) => { const c = adv(); c.flags = { ...c.flags, ...Object.fromEntries([...base, ...line.slice(0, n)].map((f) => [f, true])) }; c.objective = objectiveFromFlags(c); return c; };
   assert.equal(five.at(-1), C17D.morning);
   if (PART6_C18A_OPEN) { const c = at(five.length); assert.equal(c.objective, C18A_OBJ.go); assert.ok(storyNext(c).where && storyNext(c).hint); assert.equal(storyPlace(c).label, '第5部 第3章', '第6部の 名前は まだ 出ない'); }
   for (let n = 0; n < line.length; n++) { const c = at(n); assert.equal(storyNext(c).end, false, `${line[n - 1]} ${c.objective}`); assert.equal(shioriRecs(c)[0].kind, 'story', line[n - 1]); }
   const c = at(line.length), s = shioriOf(c);
-  assert.equal(c.objective, PART6_C18C_OPEN ? C18C_OBJ.act3 : PART6_C18B_OPEN ? C18B_OBJ.act2 : PART6_C18A_OPEN ? C18A_OBJ.act1 : C17D_OBJ.walk); assert.equal(s.story.end, true); assert.ok(s.story.hint); assert.ok(s.recs.length && s.recs.every((r) => r.kind === 'side'));
+  assert.equal(c.objective, PART6_C18D_OPEN ? C18D_OBJ.act4 : PART6_C18C_OPEN ? C18C_OBJ.act3 : PART6_C18B_OPEN ? C18B_OBJ.act2 : PART6_C18A_OPEN ? C18A_OBJ.act1 : C17D_OBJ.walk); assert.equal(s.story.end, true); assert.ok(s.story.hint); assert.ok(s.recs.length && s.recs.every((r) => r.kind === 'side'));
   c.objective = 'つぎの章へ行こう'; assert.equal(storyNext(c).end, false);
 });
 test('おすすめ: 物語が 先に 終わって いる ときは 寄り道だけ 3つまで・同じ しくみは 1つ', () => {
