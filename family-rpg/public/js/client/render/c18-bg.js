@@ -8,6 +8,7 @@ import { line, sky, smooth } from './c15d-bg-kit.js';
 import { C18B_BGS, drawC18bBg, drawC18bFloorBg } from './c18b-bg.js'; // 第2幕
 import { C18C_BGS, drawC18cBg, drawC18cFloorBg } from './c18c-bg.js'; // 第3幕
 import { C18D_BGS, drawC18dBg, drawC18dFloorBg } from './c18d-bg.js'; // 第4幕
+import { C19A_BGS, drawC19aBg, drawC19aFloorBg } from './c19a-bg.js'; // 第2章 第1幕
 const BW = 256, BH = 144, TAU = Math.PI * 2;
 export const C18_BG = {
   c18a_drift: { hi: 3, sky: ['#8f9aa2', '#a9b1b5', '#c4c8c7', '#dcdbd3'], far: '#a8a59e', near: '#8c857b', ground: ['#cbbda4', '#a2947e'], deco: 'c18a_drift', foot: ['70,58,44', 0.3] },
@@ -16,6 +17,7 @@ export const C18_BG = {
   ...C18B_BGS,
   ...C18C_BGS,
   ...C18D_BGS,
+  ...C19A_BGS,
 };
 export const C18_DECOS = new Set(Object.keys(C18_BG));
 const near = (hor, k) => hor + 1 + k ** 1.5 * (BH - hor);
@@ -88,5 +90,5 @@ function topFloor(x, hor) {
 }
 
 const BACK = { c18a_drift: driftBack, c18a_wreck: wreckBack, c18a_top: topBack }, FLOOR = { c18a_drift: driftFloor, c18a_wreck: wreckFloor, c18a_top: topFloor };
-export const drawC18Bg = (x, d, hor) => (BACK[d.deco] ? BACK[d.deco](x, hor, !!d.night) : C18C_BGS[d.deco] ? drawC18cBg(x, d, hor) : C18D_BGS[d.deco] ? drawC18dBg(x, d, hor) : drawC18bBg(x, d, hor));
-export const drawC18FloorBg = (x, d, hor) => (FLOOR[d.deco] ? FLOOR[d.deco](x, hor, !!d.night) : C18C_BGS[d.deco] ? drawC18cFloorBg(x, d, hor) : C18D_BGS[d.deco] ? drawC18dFloorBg(x, d, hor) : drawC18bFloorBg(x, d, hor));
+export const drawC18Bg = (x, d, hor) => (BACK[d.deco] ? BACK[d.deco](x, hor, !!d.night) : C18C_BGS[d.deco] ? drawC18cBg(x, d, hor) : C18D_BGS[d.deco] ? drawC18dBg(x, d, hor) : C19A_BGS[d.deco] ? drawC19aBg(x, d, hor) : drawC18bBg(x, d, hor));
+export const drawC18FloorBg = (x, d, hor) => (FLOOR[d.deco] ? FLOOR[d.deco](x, hor, !!d.night) : C18C_BGS[d.deco] ? drawC18cFloorBg(x, d, hor) : C18D_BGS[d.deco] ? drawC18dFloorBg(x, d, hor) : C19A_BGS[d.deco] ? drawC19aFloorBg(x, d, hor) : drawC18bFloorBg(x, d, hor));
