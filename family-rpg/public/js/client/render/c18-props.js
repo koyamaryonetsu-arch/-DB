@@ -5,6 +5,7 @@ import { makeCanvas } from './pixel.js';
 import { props18c } from './c18c-story-props.js'; // 第3幕の 小道具
 import { props18d } from './c18d-story-props.js'; // 第4幕の 小道具
 import { props19a } from './c19a-story-props.js'; // 第2章 第1幕の 小道具
+import { props19b } from './c19b-story-props.js'; // 第2幕の 小道具（仮の 絵）
 import { props19art } from './c19a-props-art.js'; // その 絵（同じ 名前を 置きかえる）
 
 const RES = 4, memo = new Map(), TAU = Math.PI * 2;
@@ -97,7 +98,7 @@ const ART = {
     for (const a of [X - 23, X + 20.6]) frame(a, Y - 39, 2.4, 40.4); frame(X - 24.4, Y - 40.6, 48.8, 2.6);
   }],
 };
-Object.assign(ART, props18c({ oval, line, fill, box, rope, stitch }), props18d({ oval, line, fill, box, rope, stitch, shine }), props19a({ oval, line, fill, box, rope, stitch }), props19art);
+Object.assign(ART, props18c({ oval, line, fill, box, rope, stitch }), props18d({ oval, line, fill, box, rope, stitch, shine }), props19a({ oval, line, fill, box, rope, stitch }), props19art, props19b({ oval, line, fill, box, rope, stitch }));
 const FIRE = (x, f) => { shine(x, 8, 12, 8, 'rgba(255,180,90,0.45)', 'rgba(255,160,70,0)'); line(x, '#5c4028', 1.6, [[4, 14.4], [12, 13]]); line(x, '#4a3220', 1.6, [[4.6, 13], [11.6, 14.6]]); const s = [0, 0.7, -0.6, 0.3][f % 4]; fill(x, '#e87030', [[5, 13], [4 + s, 9, 8 + s, 5], [12 + s, 9, 11, 13]]); fill(x, '#ffd070', [[6.6, 13], [6.4, 10.6, 8 - s * 0.6, 8.4], [10, 10.6, 9.4, 13]]); };
 const NEST = (x) => { fill(x, '#6e5230', [[1, 5], [8, 1.6, 15, 5], [13, 10.6, 8, 10.6], [3, 10.6, 1, 5]]); oval(x, '#4a3820', 8, 4.8, 6, 1.8); oval(x, '#8aa860', 8, 5, 4.8, 1.2); for (let k = 0; k < 9; k++) line(x, k % 2 ? '#a88450' : '#54401f', 0.5, [[1.4 + k * 1.4, 5.4 + (k % 3)], [4 + k * 1.2, 7.6 + (k % 2)]]); };
 

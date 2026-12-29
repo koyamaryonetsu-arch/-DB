@@ -121,6 +121,7 @@ import { canGift, giftFlow } from './gift.js';
 // 第50回 N3: 大事な物の すぐ使う ボタン（data/quick-item.js）
 import { quickItemOf, quickUseOf, quickList, quickLabel, QUICK_PADS, quickPadOf, quickPadName } from '../../shared/data/quick-item.js';
 import { openStampEditor } from './stamps.js';
+import { TE19_NOTE, openTe19, te19Row } from '../c19b-te.js'; // 第6部 第2章 第2幕: 手の 覚え書き
 // 第51回 B: 家族のけいじ板（ui/family-board.js）
 import { familyBoardView, hasBoardUnread } from './family-board.js';
 // 第51回 F: 幻の書（ui/phantom-book.js）
@@ -717,6 +718,7 @@ export class FieldMenu {
     const oldTop = mode === 'got' && gotOldPref(); // 第141回: 地図・卵も 入手順に（ほかの ならびの 時は 新しい 物が 上）
     items.push(...treasureRows(c, oldTop)); // 宝の地図
     items.push(...eggRows(c, oldTop)); // 第117回: 魔物の 卵
+    const te = te19Row(c); if (te) items.push(te); // 手の 覚え書き
     const medal = medalItemRow(c);
     if (medal) items.push(medal);
     if (!items.length) {
@@ -789,7 +791,7 @@ export class FieldMenu {
         if (gear) {
           const team = compareTeam(g, it.value).map((r) => ({ name: r.name, can: r.can }));
           detail.innerHTML = gearDetailHtml(it.value, { char: c, mons, who: c, can: team.length > 1 ? team : null, tail: [touch ? '▶もう一度タップで「装備する」など' : '', keyNote].filter(Boolean).join('\n') });
-        } else detail.textContent = it ? [it.tmap ? treasureDetail(g, it.tmap) : it.egg ? eggDetail(g, it.egg) : menuItemText(it.value, { touch: touch && !it.key, mons }), keyNote].filter(Boolean).join('\n') : '';
+        } else detail.textContent = it ? [it.tmap ? treasureDetail(g, it.tmap) : it.egg ? eggDetail(g, it.egg) : it.te19 ? TE19_NOTE : menuItemText(it.value, { touch: touch && !it.key, mons }), keyNote].filter(Boolean).join('\n') : '';
         detail.scrollTop = 0;
         moreMark(detail);
         // せつめいの 高さが かわると 一覧の まどが せまく なる。えらんだ 行が かくれないように
@@ -825,6 +827,7 @@ export class FieldMenu {
     const g = this.game;
     if (entry.tmap) return openTreasureMap(this, entry.tmap);
     if (entry.egg) return openEgg(this, entry.egg);
+    if (entry.te19) { this.sub.blur(); await openTe19(g); if (this.root) this.focusSub(this.itemsList(true, { id: 'te19', idx: 0 })); return; }
     const it = ITEMS[entry.value];
     // おわったら 道具の 一覧へ。カーソルは この 道具（なくなった ときは いちばん 近い 道具）
     const focus = { id: entry.value, idx: this.sub ? this.sub.idx : 0 };

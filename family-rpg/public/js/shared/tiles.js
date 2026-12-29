@@ -274,6 +274,8 @@ export const T = {
   C18D_MOSS: 2301, C18D_FEATH: 2302, C18D_ROAD: 2303, C18D_WOODS: 2304, C18D_DARK: 2305, C18D_BOUGH: 2306, C18D_AIR: 2307, C18D_WHITE: 2308, C18D_BLACK: 2309, C18D_PERCH: 2310, C18D_CREAK: 2311, C18D_POOL: 2312, C18D_CRAG: 2313, C18D_CLEAR: 2314, C18D_NPROP: 2315, C18D_RING: 2321, C18D_HEART: 2322, C18D_SHELF: 2323, C18D_HOLLOW: 2324, C18D_HANDR: 2325, C18D_LADDER: 2326, C18D_LEAF: 2327, C18D_CLAWS: 2328, C18D_WORDS: 2329, C18D_SAP: 2330, C18D_STILL: 2331, C18D_TPROP: 2332, C18D_INSAIL: 2333, C18D_NEHASHI: 2334, C18D_TSAIL: 2341, C18D_TSEAM: 2342, C18D_OLD: 2343, C18D_STONE: 2344, C18D_BARK: 2345, C18D_OUT: 2346, C18D_DENT: 2347, C18D_UPROP: 2348,
   // 2401〜2480 … 第6部 第2章 第1幕の 土地（C19A_）・2481〜2500 … 同じ 幕の 物語の 係（C19AX_）。表は docs/part6-c19a-art.md
   C19A_DWALL: 2401, C19A_DMUD: 2402, C19A_DPLANK: 2403, C19A_DWATER: 2404, C19A_DGLOW: 2405, C19A_DPROP: 2406, C19A_SEA: 2411, C19A_MOYA: 2412, C19A_ISLT: 2413, C19A_ISLA: 2414, C19A_ISLF: 2415, C19A_ISLG: 2416, C19A_ROOTUP: 2417, C19A_SPROP: 2418, C19A_TSAND: 2421, C19A_TMOSS: 2422, C19A_TMOSS2: 2423, C19A_TPATH: 2424, C19A_TWOODS: 2425, C19A_TWOODS2: 2426, C19A_TBED: 2427, C19A_TBED2: 2428, C19A_TSOIL: 2429, C19A_TWATER: 2430, C19A_TCLIFF: 2431, C19A_TROOT: 2432, C19A_TDOCK: 2433, C19A_TPROP: 2434, C19A_TVINE: 2435, C19A_TLADR: 2436, C19A_ASTONE: 2441, C19A_ASTONE2: 2442, C19A_ASTEP: 2443, C19A_ASTEP2: 2444, C19A_AWALL: 2445, C19A_AWALL2: 2446, C19A_AWATER: 2447, C19A_AWATER2: 2448, C19A_ACHAN: 2449, C19A_ACHAN2: 2450, C19A_ADRY: 2451, C19A_AFORK: 2452, C19A_AMOOR: 2453, C19A_AGRASS: 2454, C19A_AGRASS2: 2455, C19A_AFALL: 2456, C19A_AFALL2: 2457, C19A_ADOCK: 2458, C19A_APROP: 2459, C19A_AFORK2: 2460, C19A_HULLF: 2465, C19A_HULLW: 2466, C19A_HPROP: 2467,
+  // 2501〜2580 … 第6部 第2章 第2幕の 土地（C19B_）・2581〜2600 … 同じ 幕の 物語の 係（C19BX_）。表は docs/part6-c19b.md の 2
+  C19B_OSALT: 2501, C19B_OSALT2: 2502, C19B_OPATH: 2503, C19B_OPATH2: 2504, C19B_OCRYS: 2505, C19B_OCRYS2: 2506, C19B_OCLIFF: 2507, C19B_OCLIFF2: 2508, C19B_OWATER: 2509, C19B_ODOCK: 2510, C19B_OFLOOR: 2511, C19B_OWALL: 2512, C19B_OLOW: 2513, C19B_OBOWL: 2514, C19B_OBOWL2: 2515, C19B_OPROP: 2516, C19B_OMARK: 2521, C19B_OMARKON: 2522, C19B_OPLATE: 2523, C19B_OPLATEON: 2524, C19B_OGATE: 2525, C19B_OGATEON: 2526, C19B_OTHIN: 2527, C19B_OTHINON: 2528, C19B_OTHINOUT: 2529, C19B_OSTEP: 2530, C19B_OSTEPON: 2531, C19B_OGAP: 2532, C19B_OBRIDGE: 2533, C19B_KSOIL: 2541, C19B_KSOIL2: 2542, C19B_KPATH: 2543, C19B_KPATH2: 2544, C19B_KWALL: 2545, C19B_KWALL2: 2546, C19B_KSEA: 2547, C19B_KSEA2: 2548, C19B_KSTAIR: 2549, C19B_KUP: 2550, C19B_KDOCK: 2551, C19B_KASH: 2552, C19B_KPROP: 2553, C19B_KRING: 2561, C19B_KCOURT: 2562, C19B_KTHIN: 2563, C19B_KTHICK: 2564, C19B_KFUIGO: 2565, C19B_YFLOOR: 2571, C19B_YWALL: 2572, C19B_YPROP: 2573,
   // 謎解きの扉 1981〜2010（render/tiles-mystery.js。E … 脱出の 場所、C … 名探偵の 事件）
   MY_E1_FLOOR: 1981, MY_E1_RUG: 1982, MY_E1_WALL: 1983, MY_E2_FLOOR: 1984, MY_E2_RUG: 1985, MY_E2_WALL: 1986, MY_E3_FLOOR: 1987, MY_E3_RUG: 1988, MY_E3_WALL: 1989, MY_E4_FLOOR: 1990, MY_E4_RUG: 1991, MY_E4_WALL: 1992, MY_E5_FLOOR: 1993, MY_E5_RUG: 1994, MY_E5_WALL: 1995, MY_C1_FLOOR: 1996, MY_C1_RUG: 1997, MY_C1_WALL: 1998, MY_C2_FLOOR: 1999, MY_C2_RUG: 2000, MY_C2_WALL: 2001, MY_C3_FLOOR: 2002, MY_C3_RUG: 2003, MY_C3_WALL: 2004, MY_C4_FLOOR: 2005, MY_C4_RUG: 2006, MY_C4_WALL: 2007, MY_C5_FLOOR: 2008, MY_C5_RUG: 2009, MY_C5_WALL: 2010,
   // 第4部 第3章 第3幕の A役の 物（第147回 A役。1201〜1240。render/tiles-c14cx.js）
@@ -1816,6 +1818,56 @@ def(T.C19A_AFORK2, 'c19a_afork2', { solid: true, mapColor: '#d3e8f0' }); // 分�
 def(T.C19A_HULLF, 'c19a_hullf', { mapColor: '#dcc198' }); // 船の 腹の 下の 床
 def(T.C19A_HULLW, 'c19a_hullw', { solid: true, mapColor: '#957655' }); // 船の 腹の かべ
 def(T.C19A_HPROP, 'c19a_hprop', { solid: true, talkThrough: true, mapColor: '#b98f60' }); // 船の 腹の 下の 物
+def(T.C19B_OSALT, 'c19b_osalt', { mapColor: '#e9dcb4' }); // 塩の 原
+def(T.C19B_OSALT2, 'c19b_osalt2', { mapColor: '#eeedea' }); // 塩の 原（音が 帰った 後）
+def(T.C19B_OPATH, 'c19b_opath', { mapColor: '#d9c79c' }); // ふみ固めた 塩の 道
+def(T.C19B_OPATH2, 'c19b_opath2', { mapColor: '#dcdad5' }); // 塩の 道（後）
+def(T.C19B_OCRYS, 'c19b_ocrys', { solid: true, anim: true, mapColor: '#c79a45' }); // 結晶の かべ
+def(T.C19B_OCRYS2, 'c19b_ocrys2', { solid: true, mapColor: '#c9ccd0' }); // 白い 塩の かべ
+def(T.C19B_OCLIFF, 'c19b_ocliff', { solid: true, mapColor: '#a08a62' }); // 段・岩
+def(T.C19B_OCLIFF2, 'c19b_ocliff2', { solid: true, mapColor: '#a9a9a6' }); // 段・岩（後）
+def(T.C19B_OWATER, 'c19b_owater', { solid: true, mapColor: '#8dc3c4' }); // 音の 島の 水
+def(T.C19B_ODOCK, 'c19b_odock', { mapColor: '#b59c74' }); // 舟着きの 板
+def(T.C19B_OFLOOR, 'c19b_ofloor', { mapColor: '#a98e7c' }); // 家の 床（フェルト）
+def(T.C19B_OWALL, 'c19b_owall', { solid: true, mapColor: '#7d6a5c' }); // 家の かべ
+def(T.C19B_OLOW, 'c19b_olow', { mapColor: '#a99b78' }); // 落ちた 先の、下の 段
+def(T.C19B_OBOWL, 'c19b_obowl', { mapColor: '#d8bd78' }); // くぼ地の 床
+def(T.C19B_OBOWL2, 'c19b_obowl2', { mapColor: '#e2e0da' }); // くぼ地の 床（後）
+def(T.C19B_OPROP, 'c19b_oprop', { solid: true, talkThrough: true, mapColor: '#cdb98a' }); // 音の 島の 物
+def(T.C19B_OMARK, 'c19b_omark', { mapColor: '#e8b83c' }); // 印の 石
+def(T.C19B_OMARKON, 'c19b_omarkon', { anim: true, mapColor: '#ffe07a' }); // 印の 石（足どりを 覚えて いる 間）
+def(T.C19B_OPLATE, 'c19b_oplate', { mapColor: '#9a8f86' }); // 板（上がって いる）
+def(T.C19B_OPLATEON, 'c19b_oplateon', { mapColor: '#6f665f' }); // 板（ふまれて いる）
+def(T.C19B_OGATE, 'c19b_ogate', { solid: true, talkThrough: true, mapColor: '#7a5f3a' }); // 戸（閉じて いる）
+def(T.C19B_OGATEON, 'c19b_ogateon', { mapColor: '#cbb88c' }); // 戸（開いて いる）
+def(T.C19B_OTHIN, 'c19b_othin', { mapColor: '#f3e7c0' }); // うすい 床
+def(T.C19B_OTHINON, 'c19b_othinon', { anim: true, mapColor: '#ffd96a' }); // うすい 床（固く なった）
+def(T.C19B_OTHINOUT, 'c19b_othinout', { solid: true, mapColor: '#6a5a40' }); // うすい 床（割れた 所）
+def(T.C19B_OSTEP, 'c19b_ostep', { mapColor: '#bfae86' }); // 順に ふむ 石
+def(T.C19B_OSTEPON, 'c19b_ostepon', { mapColor: '#f0cf5e' }); // 順に ふむ 石（ふんだ）
+def(T.C19B_OGAP, 'c19b_ogap', { solid: true, mapColor: '#57606e' }); // 橋の かかって いない すき間
+def(T.C19B_OBRIDGE, 'c19b_obridge', { mapColor: '#f2d98a' }); // 結晶の 橋
+def(T.C19B_KSOIL, 'c19b_ksoil', { mapColor: '#b98a5a' }); // 夕けむりの 島の 土
+def(T.C19B_KSOIL2, 'c19b_ksoil2', { mapColor: '#a8a878' }); // 朝の 土と、生えはじめの 草
+def(T.C19B_KPATH, 'c19b_kpath', { mapColor: '#a8694a' }); // れんがの 道
+def(T.C19B_KPATH2, 'c19b_kpath2', { mapColor: '#b08068' }); // れんがの 道（後）
+def(T.C19B_KWALL, 'c19b_kwall', { solid: true, mapColor: '#6e4030' }); // れんがの かべ
+def(T.C19B_KWALL2, 'c19b_kwall2', { solid: true, mapColor: '#86604e' }); // れんがの かべ（後）
+def(T.C19B_KSEA, 'c19b_ksea', { solid: true, anim: true, mapColor: '#e0954e' }); // けむりの 海
+def(T.C19B_KSEA2, 'c19b_ksea2', { solid: true, mapColor: '#9a9a72' }); // 何も ない 原
+def(T.C19B_KSTAIR, 'c19b_kstair', { mapColor: '#8d6a50' }); // 高い 道への 石段
+def(T.C19B_KUP, 'c19b_kup', { mapColor: '#c39a74' }); // 高い 道
+def(T.C19B_KDOCK, 'c19b_kdock', { mapColor: '#9a7a58' }); // 舟着きの 板
+def(T.C19B_KASH, 'c19b_kash', { mapColor: '#857c76' }); // 灰の 広場
+def(T.C19B_KPROP, 'c19b_kprop', { solid: true, talkThrough: true, mapColor: '#9c7450' }); // 夕けむりの 島の 物
+def(T.C19B_KRING, 'c19b_kring', { solid: true, mapColor: '#5c4a42' }); // 囲いの 石の ふち
+def(T.C19B_KCOURT, 'c19b_kcourt', { mapColor: '#7c6454' }); // 囲いの 中（けむり 無し）
+def(T.C19B_KTHIN, 'c19b_kthin', { solid: true, anim: true, mapColor: '#d8b592' }); // 囲いの 中（うすい けむり）
+def(T.C19B_KTHICK, 'c19b_kthick', { anim: true, mapColor: '#f3e3cf' }); // 囲いの 中（濃い けむり。上を 歩ける）
+def(T.C19B_KFUIGO, 'c19b_kfuigo', { solid: true, talkThrough: true, mapColor: '#7a3c28' }); // ふいごの 台
+def(T.C19B_YFLOOR, 'c19b_yfloor', { mapColor: '#b58656' }); // 宿の 床
+def(T.C19B_YWALL, 'c19b_ywall', { solid: true, mapColor: '#5c3f2e' }); // 宿の かべ
+def(T.C19B_YPROP, 'c19b_yprop', { solid: true, talkThrough: true, mapColor: '#97704a' }); // 宿の 物
 // 謎解きの扉
 def(T.MY_E1_FLOOR, 'my_e1_floor', { mapColor: '#74492f' }); def(T.MY_E1_RUG, 'my_e1_rug', { mapColor: '#a03040' }); def(T.MY_E1_WALL, 'my_e1_wall', { solid: true, mapColor: '#3c2a20' }); // 古い洋館
 def(T.MY_E2_FLOOR, 'my_e2_floor', { mapColor: '#42606a' }); def(T.MY_E2_RUG, 'my_e2_rug', { mapColor: '#1a4450' }); def(T.MY_E2_WALL, 'my_e2_wall', { solid: true, mapColor: '#22363e' }); // 海の底の研究所
