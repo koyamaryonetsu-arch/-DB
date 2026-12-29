@@ -25,7 +25,7 @@ const NEKO = { kind: 'nekosogi', head: 360, big: 2.9, bud: 0.08, fat: [[1, 1.15,
 const AME = { kind: 'nagaame', head: 160, ko: 0.05, zaa: [0.5, 0.74, 0.78, 0.78, 0.78], inside: 0.25, kami: [0.6, 0.7, 0.75, 0.75, 0.75], by: 90, hit: { hare: 1.7, down: 1.5 }, self: 0.03, wait: { beat: 150, sky: 200, rest: 330 }, ...PEOPLE };
 const RES = (o) => ({ ...BOSS_STATUS, fire: 1.0, ice: 1.0, wind: 1.0, blast: 1.0, bolt: 1.0, light: 1.0, dark: 1.0, ...o });
 const SPDK = { solo: 0.5, bare: [0.75, 0.9] };
-const DMGK = { k: 1.6, few: [0.97, 0.95, 1, 0.98, 1.13], bare: [0.8, 0.82], solo: 0.8 };
+const DMGK = { k: 1.6, few: [0.97, 0.95, 1, 0.95, 1.15], bare: [0.89, 0.82], solo: 0.8 };
 const st = { poison: 0.5, sleep: 0.5, confuse: 0.5 }, el = (o) => ({ fire: 1.0, ice: 1.0, wind: 1.0, bolt: 1.0, light: 1.0, dark: 1.0, ...o, ...st });
 const act = (a, b, wb = 1, wa = 2) => [{ w: 3, id: a }, { w: wb, id: b, cond: `notRecent:${b}` }, { w: wa, id: 'attack' }];
 
@@ -92,7 +92,7 @@ export const MONSTERS_C19A = {
   // ── ボス「ねこそぎ」（種の 島の 穴）──
   [C19A_NEKO]: {
     name: 'ねこそぎ', lv: 180, hp: 72000, mp: 9999, str: 3500, def: 710, agi: 340, mag: 1880, exp: 322000, gold: 97000,
-    speed: 4.8, race: 'plant', size: 'xl', boss: true, turns: 1, hit: 'smash', region: 9, spdK: SPDK, dmgK: { ...DMGK, few: [0.97, 0.78, 1.11, 1.1, 1.55], bare: [0.74, 0.82], solo: 0.535 },
+    speed: 4.8, race: 'plant', size: 'xl', boss: true, turns: 1, hit: 'smash', region: 9, spdK: SPDK, dmgK: { ...DMGK, few: [0.97, 0.9, 1.05, 1.05, 1.62], bare: [0.66, 0.82], solo: 0.535 },
     drops: { bonus: ['c19a_futohige', 'star_iron'], medal: C19A_MEDAL[C19A_NEKO] }, resist: RES({}), c18: NEKO,
     actions: [{ w: 3, id: 'm20n_swipe' }, { w: 2, id: 'm20n_soil', cond: 'notRecent:m20n_soil' }, { w: 2, id: 'm20n_pull', cond: 'notRecent:m20n_pull' }],
     desc: '島の下で、四十年、太り続けた根。植えた物を、根ごと持って行く。植え方も、育て方も、実は、だれよりもよく知っている。',

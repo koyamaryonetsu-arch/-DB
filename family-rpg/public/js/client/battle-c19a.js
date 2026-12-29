@@ -53,7 +53,7 @@ export const KIT19A = {
   nekosogi: {
     mark: (c) => {
       if (c.hige19 != null) return { text: reachOpen(c) ? '次の番、実を食べる！' : '食べられる前に、つむ', col: BAD };
-      if (max(c) === 3) return { text: '実がなった：つもう', col: NOW, art: 'm20mi' };
+      if (max(c) === 3) return { text: '実がなった：つもう', col: NOW };
       if (c.futo19) return { text: c.futo19 > 1 ? '二回り、太っている' : '一回り、太っている', col: BAD };
       return { text: max(c) === 2 ? 'つぼみ：次は実になる' : '芽が、育っている', col: LEAF };
     },
@@ -149,17 +149,16 @@ export function sprouts19(scene, x, c, cx, py, w, h, base, H) {
     const u = Math.min(1, (t - at[i].t0) / 420), k = 1 + Math.sin(u * Math.PI) * 0.16; // 育った 時に 1回だけ ふくらむ
     x.save(); x.globalAlpha = base * 0.3; x.fillStyle = '#081018'; x.beginPath(); x.ellipse(px, y + S * 0.42, S * 0.42, 3.6, 0, 0, 7); x.fill(); x.restore();
     if (reach) { // ねこそぎから のびて 来る ひげ
-      const sway = Math.sin(t / 520) * 3, x0 = cx + (i - 1) * 14, y0 = py + h * 0.58;
+      const sway = Math.sin(t / 520) * 2, x0 = cx + (i - 1 || 0.7) * 16, y0 = py + h * 0.52, xm = px + (i === 1 ? 16 : 0);
       x.save(); x.lineCap = 'round';
-      for (const [lw, col] of [[7, '#1c1a1c'], [4.4, '#c4b498'], [1.4, '#f0e6d0']]) { x.globalAlpha = base; x.lineWidth = lw; x.strokeStyle = col; x.beginPath(); x.moveTo(x0, y0); x.quadraticCurveTo(px + sway * 2 + (i - 1) * 16, y0 - 2, px + sway, y - S * 0.5); x.stroke(); }
+      for (const [lw, col] of [[7, '#1c1a1c'], [4.4, '#c4b498'], [1.4, '#f0e6d0']]) { x.globalAlpha = base; x.lineWidth = lw; x.strokeStyle = col; x.beginPath(); x.moveTo(x0, y0); x.quadraticCurveTo(xm + sway * 2, y0 - 22, px + sway, y - S * 0.5); x.stroke(); }
       x.restore();
       x.save(); x.globalAlpha = base; x.strokeStyle = '#ffb49c'; x.lineWidth = 2; x.setLineDash([5, 4]); x.beginPath(); x.ellipse(px, y + S * 0.42, S * 0.56, 6, 0, 0, 7); x.stroke(); x.restore();
     }
-    P(x, ART[v], px, y, S * k, { a: base });
+    P(x, ART[v], px, v ? y : y - S * 0.3, S * k, { a: base }); // 土は 小さな 山（字に かくれない 高さ）
     if (who != null) { const a = (scene.allies?.() || []).find((q) => same(q.id, who)); if (a) { const img = H.faceOf(a), HH = S * 0.6, W = (img.width / img.height) * HH; x.save(); x.globalAlpha = base; x.imageSmoothingEnabled = true; x.drawImage(img, px + S * 0.42 - W / 2, y + S * 0.42 - HH, W, HH); x.restore(); } }
-    const text = who != null ? 'つむ所' : reach ? '食べられる！' : '';
-    if (text) H.label(x, text, px, y - S * 0.66, base, who != null ? '#d8f4b0' : '#ffb49c', 11);
-    H.label(x, `${SPOT19[i]} ${GROW19[v]}`, px, y + S * 0.62, base, v === 3 ? '#ffe9a0' : '#e8e4d4', v === 3 ? 11 : 10);
+    if (who != null) H.label(x, 'つむ所', px, y - S * 0.66, base, '#d8f4b0', 11);
+    H.label(x, `${reach && who == null ? '▼' : ''}${SPOT19[i]} ${GROW19[v]}`, px, y + S * 0.62, base, reach && who == null ? '#ffb49c' : v === 3 ? '#ffe9a0' : '#e8e4d4', v === 3 ? 11 : 10);
   });
 }
 const SKYART = { ko: 'm20ko', zaa: 'm20zaa', kami: 'm20kami', hare: 'm20hare' };

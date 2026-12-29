@@ -7,7 +7,7 @@ import { paintHero } from '../public/js/client/render/hero.js';
 import { paintGear } from '../public/js/client/render/gear-icon-paint.js';
 import { ITEMS } from '../public/js/shared/data/items.js';
 
-const DIRS = ['down', 'left', 'right', 'up'], ACC = [...SHOWN_ACC].filter((id) => ITEMS[id] || !/^c19a/.test(id)); // 第6部 第2章 第1幕の 品は 絵だけ 先に 入った（品の データが 入ったら ほかの 品と おなじ たしかめに なる）
+const DIRS = ['down', 'left', 'right', 'up'], ACC = [...SHOWN_ACC];
 const diff = (a, b) => { let n = 0; assert.equal(a.rgba.length, b.rgba.length); for (let i = 0; i < a.rgba.length; i += 4) if (a.rgba[i] !== b.rgba[i] || a.rgba[i + 1] !== b.rgba[i + 1] || a.rgba[i + 2] !== b.rgba[i + 2] || a.rgba[i + 3] !== b.rgba[i + 3]) n++; return n; };
 
 test('装備の もじれつ: 体に 見える アクセサリーだけ 5つめに 入る', () => {
