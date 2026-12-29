@@ -53,4 +53,4 @@ test('幕を 開けた 時: ぜんぶ 出る', async () => {
   assert.deepEqual([o.dex, o.monsters, o.friends, o.tables, o.pools, o.abilities, o.shops], [9, 9, 6, 2, 6, 26, 10]);
   assert.ok(o.items >= 19 && o.sources === 1, JSON.stringify(o));
 });
-test('今の 旗: 閉じて いる', () => assert.equal(PART6_C18D_OPEN, false));
+test('今の 旗: 開いて いる', () => assert.equal(PART6_C18D_OPEN, true));
