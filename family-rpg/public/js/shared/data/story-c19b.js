@@ -13,12 +13,13 @@ import { mergeBossHints } from './boss-hints.js';
 import { otoScripts, OTO_STORY, OTO_TARGETS, OTO_TALK } from './story-c19b-oto.js';
 import { kemScripts, KEM_STORY, KEM_TARGETS, KEM_TALK } from './story-c19b-kem.js';
 import { owariScripts, OWARI_STORY, OWARI_TARGETS, OWARI_TALK } from './story-c19b-owari.js';
+import { sideScripts, applySide19b } from './story-c19b-side.js';
 import { S, N, SP, NO, HN, KG, SE, TW, FK, C, K, W, W1, W3, M1, M4, P1, PB, mark, hush, sfx, mv, gone, obj, DAY, NOW, sp, no, hk, man, set, tw, ku, prop, pic, c, fadeOut, fadeIn, ask, lookAll, folk, rustle, tap, cloth, T4, quietly, saveNow, shotB, snd, thing19, hideN, offFamily, onFamily } from './story-c19b-kit.js';
 
 // ───── 0-1 しわ ─────  洗濯場
 const [AX, AY] = c(WASH19, 0.5, 0.84), TOWNN = ['c18c_arai_n', 'c18c_nuno_n', 'c18c_hatsuse_n'];
 const shiwaScene = () => [
-  fadeOut, ['guestHide', true], ['teleport', W3.town, AX + 3.4, AY + 1.3, 'left'], DAY, ['bgm', M4.top, { level: 0.35 }], ...hideN(TOWNN), man('arai', AX, AY, 'down'), man('nuno', AX + 1.7, AY + 0.1, 'down'), prop('hasami', 'hasami', AX + 2.1, AY + 0.2, { lift: 0.45 }), sp(AX + 3.3, AY - 0.1, 'left'), no(AX + 4.8, AY + 0.9, 'left'), lookAll(AX + 1.6, AY + 0.3, folk([AX, AY], [AX + 1.7, AY + 0.1], [AX + 3.4, AY + 1.3], [AX + 3.3, AY - 0.1]), 'talk'), ...shotB('shiwa', 4000), pic(), fadeIn, hush(1100), ...S(FK.arai, '見なよ。海の方を向いたまま、\nかわいてる。'), hush(500), ...S(FK.nuno, '……いっぺんに、かわいたねえ。'), ['face', 'arai', 'right'], ...S(FK.arai, 'いつもなら、三日だよ。\n三日の仕事が、無くなった！'),
+  fadeOut, ['guestHide', true], ['teleport', W3.town, AX + 5, AY + 0.8, 'left'], DAY, ['bgm', M4.top, { level: 0.35 }], ...hideN(TOWNN), man('arai', AX, AY, 'down'), man('nuno', AX + 1.7, AY + 0.1, 'down'), prop('hasami', 'hasami', AX + 2.1, AY + 0.2, { lift: 0.45 }), sp(AX + 3.3, AY - 0.1, 'left'), no(AX + 7.2, AY + 0.5, 'left'), lookAll(AX + 1.6, AY + 0.3, folk([AX, AY], [AX + 1.7, AY + 0.1], [AX + 5, AY + 0.8], [AX + 3.3, AY - 0.1]), 'talk'), ...shotB('shiwa', 4000), pic(), fadeIn, hush(1100), ...S(FK.arai, '見なよ。海の方を向いたまま、\nかわいてる。'), hush(500), ...S(FK.nuno, '……いっぺんに、かわいたねえ。'), ['face', 'arai', 'right'], ...S(FK.arai, 'いつもなら、三日だよ。\n三日の仕事が、無くなった！'),
   mv('arai', AX - 0.3, AY + 0.5, 1.4), ['face', 'arai', 'down'], ...[0, 1].flatMap(() => [rustle, hush(700), cloth, hush(650), cloth, hush(900)]), rustle, hush(2600), rustle, hush(900), ['face', 'nuno', 'left'], ...S(FK.nuno, 'それは。'), ['face', 'arai', 'right'], ...S(FK.arai, '見本だよ。'), hush(900),
 ];
 // ───── 0-2 残りは、固い ─────  食堂の 前の 卓
@@ -30,7 +31,7 @@ const katai = () => [
 // ───── 0-3 多めの油 ─────  町の 入口の 灯
 const [GX, GY] = c(GATE19.seto, 0.5, 0.84), [LX, LY] = c(GATE19.hi, 0.5, 0.84), GATEN = ['c19b_seto_g', 'c19b_seto_h', 'c19b_hi', 'c19b_abura', 'c18d_seto_t', 'c18c_seto_up'];
 const abura = () => [
-  fadeOut, ...gone('mohei', 'dn', 'towa', 'hk', 'sp', 'no'), ...hideN(CAFEN, true), ['guestHide', true], ['teleport', W3.town, GX - 2.6, GY + 0.7, 'right'], ...hideN(GATEN), thing19('hi', PB.akari, LX, LY), set('_tsugu', GX, GY, 'right'), sp(GX - 3.9, GY - 0.2, 'right'), no(GX - 4.2, GY + 1.1, 'right'), hk('', GX - 1.4, GY + 1.3, 'right'), lookAll(GX - 1.2, GY - 0.3, folk([GX, GY], [LX, LY], [GX - 2.6, GY + 0.7], [GX - 1.4, GY + 1.3], [GX - 3.9, GY - 0.2]), 'talk'), fadeIn, hush(1200), sfx('c18c_cha'), hush(1700), sfx('c18c_cha'), hush(1400), sfx('c18c_cha'), hush(1500), cloth, hush(800), set('', GX, GY, 'right'), thing19('ab', PB.abura, LX + 1, LY + 0.02), tap, hush(1500), ...S(SE, '本日は、灯が、\nゆれるやも、しれません。'), ...S(NO, 'ゆれた事、あるのか。'), ...S(SE, 'ございません。'), hush(2500),
+  fadeOut, ...gone('mohei', 'dn', 'towa', 'hk', 'sp', 'no'), ...hideN(CAFEN, true), ['guestHide', true], ['teleport', W3.town, GX - 3, GY - 0.9, 'right'], ...hideN(GATEN), thing19('hi', PB.akari, LX, LY), set('_tsugu', GX, GY, 'right'), sp(GX - 5.2, GY - 0.1, 'right'), no(GX - 4.6, GY - 1.9, 'right'), hk('', GX - 1.3, GY - 1.2, 'right'), lookAll(GX - 1.2, GY - 0.3, folk([GX, GY], [LX, LY], [GX - 3, GY - 0.9], [GX - 1.3, GY - 1.2], [GX - 5.2, GY - 0.1]), 'talk'), fadeIn, hush(1200), sfx('c18c_cha'), hush(1700), sfx('c18c_cha'), hush(1400), sfx('c18c_cha'), hush(1500), cloth, hush(800), set('', GX, GY, 'right'), thing19('ab', PB.abura, LX + 1, LY + 0.02), tap, hush(1500), ...S(SE, '本日は、灯が、\nゆれるやも、しれません。'), ...S(NO, 'ゆれた事、あるのか。'), ...S(SE, 'ございません。'), hush(2500),
 ];
 const end0 = (f) => [fadeOut, ...gone('hi', 'ab', 'seto', 'sp', 'no', 'hk'), ...hideN(GATEN, true), ['guestHide', false], ['look'], NOW, ['bgm', 'resume'], ...(f ? [...mark(K.asa), saveNow] : []), fadeIn, ...(f ? [obj()] : [])];
 const start0 = (x) => (x.flag('c19_act1') && !x.flag(K.asa) ? [...shiwaScene(), ...katai(), ...abura(), ask(end0(true), end0(false))] : []);
@@ -56,7 +57,7 @@ const moyaEvent = (x) => (x.flag(C.start) && !x.flag(K.moya) ? moyaScene() : [])
 
 export const C19B_ALL = (on) => ({
   c19b_start0_event: Object.assign(on(start0), { late: () => [...shiwaScene(), ...katai(), ...abura(), ...end0(false)] }), c19b_start_event: Object.assign(on(startEvent), { late: deruScene }), c19b_moya_event: Object.assign(on(moyaEvent), { late: moyaScene }),
-  ...otoScripts(on), ...kemScripts(on), ...owariScripts(on),
+  ...otoScripts(on), ...kemScripts(on), ...owariScripts(on), ...sideScripts(on),
 });
 export function c19bScripts(open) {
   const on = (f) => (x) => (open ? quietly(f(x)) : []), all = C19B_ALL(on);
@@ -77,7 +78,7 @@ export const CH19B_OBJECTIVE_TALK = {
   ...OTO_TALK, ...KEM_TALK, ...OWARI_TALK,
 };
 export function applyCh19b(SCRIPTS, STORY_SCRIPTS, { open = false } = {}) {
-  Object.assign(SCRIPTS, c19bScripts(open));
+  Object.assign(SCRIPTS, c19bScripts(open)); if (open) applySide19b(SCRIPTS);
   for (const id of CH19B_STORY_SCRIPTS) { STORY_SCRIPTS.add(id); SCRIPTS[id].split = true; } // split … 家族が 分かれて 同時に 進めて よい
 }
 // 負けた 後の「もう一度」の 行き先（文は 戦いの 係の boss-hints-c19b.js）

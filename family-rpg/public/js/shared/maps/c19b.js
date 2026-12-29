@@ -18,7 +18,7 @@ const LEG_K = leg('WKWALL .KSOIL pKPATH ~KSEA HKSTAIR uKUP kKDOCK CKASH oKPROP r
 const SWAP = (l) => new Map(l.map((k) => [t(k), t(`${k}2`)])), SWAP_O = SWAP(['OSALT', 'OPATH', 'OCRYS', 'OCLIFF', 'OBOWL']), SWAP_K = SWAP(['KSOIL', 'KPATH', 'KWALL', 'KSEA']);
 
 const look = { c15: false, c18: true, ruraHere: true, kind: 'dungeon', flip18: true, soft18: true, noFlyText: '笛の音は、水の上を、遠くへ行った。' };
-const OTO = { leg: LEG_O, table: C19B_TABLE.oto, bgm: C19B_TRACKS.oto, ground: t('OSALT'), outside: 'c19boto', bg2d: '#d8c48c', sky3d: { bg: '#f2ead2', fog: 0xf2ead2 }, air18: { c19boto: 1 }, skin19: { flag: K.shizuka, swap: SWAP_O, outside: 'c19botob' } };
+const OTO = { leg: LEG_O, table: C19B_TABLE.oto, bgm: C19B_TRACKS.oto, ground: t('OSALT'), outside: 'c19boto', bg2d: '#d8c48c', sky3d: { bg: '#f2ead2', fog: 0xf2ead2 }, air18: { c19boto: 1 }, dayNight19: true, skin19: { flag: K.shizuka, swap: SWAP_O, outside: 'c19botob' } };
 const KEMURI = { leg: LEG_K, table: C19B_TABLE.kemuri, bgm: C19B_TRACKS.kemuri, ground: t('KSOIL'), outside: 'c19bkem', bg2d: '#c07840', sky3d: { bg: '#e8a45c', fog: 0xe8a45c }, air18: { c19bkemuri: 1 }, skin19: { flag: K.hare, swap: SWAP_K, outside: 'c19bkemb', day: true } };
 const build = (id, name, extra) => { const m = base(id, name, C19B_ROWS[id], extra.leg, SAFE, { ...look, ...extra }); delete m.leg; m.zoneAt = () => tableOr(extra.table, SAFE); delete m.table; return m; };
 
