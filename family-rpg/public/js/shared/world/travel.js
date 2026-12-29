@@ -84,7 +84,7 @@ export function placeName(id) {
 }
 
 // 自分は すぐ 飛ぶ。家族には「一緒に行く？」と 聞く（world/warp-ask.js）。聞かない 人は、「ついていく」なら いっしょに 動く
-//   ask … { name: 行き先の 名前 } か { exit: true, name: 出た 洞窟の 名前 }
+//   ask … { name: 行き先の 名前 } か { exit: true, name: 出た 洞窟の 名前, out: false なら name は 着いた 所の 名前 }（world/escape.js の exitPlace）
 export function warpParty(world, s, to, ask = null) {
   const fromMap = s.map, fx = s.x, fy = s.y;
   const people = whoToAsk(world, s, to, ask);

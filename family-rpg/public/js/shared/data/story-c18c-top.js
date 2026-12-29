@@ -53,7 +53,7 @@ const mothEvent = (x) => { const f = x.flag; return !f(K.up) || f(C.moth) ? [] :
 
 // ───── 10 ほころび ─────
 const [AX, AY] = c(TT.haruka), [OX, OY] = c(TT.towa), [ZX, ZY] = c(TT.start), [QX, QY] = c(TT.tear), TOPN = ['c18c_haruka_p', 'c18c_towa_p'];
-const top = (more, dir = 'up') => [fadeOut, ['guestHide', true], ['teleport', W.top, ZX, ZY, dir], ...hideN(TOPN), sp(ZX - 1.8, ZY + 0.4, 'up'), no(ZX + 1.8, ZY + 0.5, 'up'), ...more, fadeIn];
+const top = (more, dir = 'up') => [fadeOut, ['guestHide', true], ['teleport', W.top, ZX, ZY, dir], quiet(), ...hideN(TOPN), sp(ZX - 1.8, ZY + 0.4, 'up'), no(ZX + 1.8, ZY + 0.5, 'up'), ...more, fadeIn];
 const seeHk = () => lookAll(AX, AY + 1, folk([AX, AY], [ZX - 1.8, ZY + 0.4], [ZX + 1.8, ZY + 0.5], [OX, OY]), 'talk');
 const maw = (o) => act('ho', mon18b(C18C_BATTLE.hokorobi, '@124', 'c18x_sakeme'), QX, QY - 0.6, 'down', { shadow: false, ...o });
 const handsScene = () => [
@@ -64,9 +64,9 @@ const handsScene = () => [
   tap, tw('', ZX, ZY + 6, 'up'), hush(300), ['look', ZX, ZY + 3], mv('towa', OX, ZY + 1.4, 2.6), lookAll(AX, AY + 1.4, folk([AX, AY], [OX, OY], [ZX - 1.8, ZY + 0.4], [ZX + 1.8, ZY + 0.5], [ZX, ZY + 1]), 'talk'), mv('towa', OX, OY + 0.4, 2.6), ['face', 'towa', 'right'], hush(1500), tw('_hiza', OX, OY, 'right'), rustle, hush(1700), ...S(TW, '押さえていてください。', 'ぬいます。'), tw('_ho', OX, OY, 'right'), nui, hush(520), nui, hush(900), sfx('c18a_inhale'), hush(900), maw(), ['look', QX, QY + 1], sfx('c18a_exhale'), ['shake'], hush(2600), ...mark(K.hand),
 ];
 const waitScene = () => [...top([['bgm', null], maw(), hk('_crouch', AX, AY, 'up'), tw('_ho', OX, OY, 'right'), ['look', QX, QY + 2]]), ...needle(1), hush(500)]; // もどって 来た 時も、同じ 形で 待って いる
-const OUTT = ['ho', 'fu', 'hk', 'towa', 'sp', 'no'];
-const fight = (tried) => ask([...(tried ? S(HN, '……まだ、放してない。') : []), ['flag', K.try2], ['sync'], ...fight18b(C18C_BATTLE.hokorobi), ...mark(C.tear), ...endScene()], [fadeOut, ...gone(...OUTT), ...hideN(TOPN, true), ['look'], ['bgm', 'resume'], ['teleport', W.top, ZX, TT.line.y + 4.5, 'down'], fadeIn]);
-const tearEvent = (x) => { const f = x.flag; return !f(C.moth) || f(C.act3) ? [] : f(C.tear) ? borrowScene() : [...(f(K.hand) ? waitScene() : handsScene()), fight(f(K.try2))]; };
+const OUTT = [QUIET, 'ho', 'fu', 'hk', 'towa', 'sp', 'no'];
+const fight = (tried) => [...gone(QUIET), ask([...(tried ? S(HN, '……まだ、放してない。') : []), ['flag', K.try2], ['sync'], ...fight18b(C18C_BATTLE.hokorobi), ...mark(C.tear), ...endScene()], [fadeOut, ...gone(...OUTT), ...hideN(TOPN, true), ['look'], ['bgm', 'resume'], ['teleport', W.top, ZX, TT.line.y + 4.5, 'down'], fadeIn])]; // 選ぶ 間は、ボタンを 出す
+const tearEvent = (x) => { const f = x.flag; return !f(C.moth) || f(C.act3) ? [] : f(C.tear) ? borrowScene() : [...(f(K.hand) ? waitScene() : handsScene()), ...fight(f(K.try2))]; };
 // 10-4
 const endScene = () => [...top([['bgm', null], maw(), hk('_crouch', AX, AY, 'up'), tw('_ho', OX, OY, 'right'), ['look', QX, QY + 1.6]]), ...needle(1), sfx('c18a_inhale'), hush(700), ...gone('ho'), rustle, hush(700), tap, hush(300), gust, hush(900), cloth, hush(4000), ...borrowScene()];
 
@@ -90,7 +90,7 @@ const lastScene = () => [
   pic('cut_c_massugu'), hush(500), ...Array.from({ length: 8 }, () => [nui, hush(1200)]).flat(), hush(400), pic(), sp(AX + 0.9, AY + 2, 'left'), SEE12, hush(2000), pic('cut_c_massugu', { from: 10 }), hush(4000), hush(3000), pic('cut_c_hodoku'), ...Array.from({ length: 5 }, () => [hush(1500), rustle]).flat(), hush(1500), pic(), hush(400),
   ...S(TW, 'おかしいですね。'), hush(3000), nui, hush(900), nui, hush(1700), tw('_tomete', AX - 1, AY + 1.4, 'right'), hush(1300), ...S(TW, '何人です。'), hush(2200), ['face', 'hk', 'left'], hush(1900), ['face', 'seto', 'left'], hush(1900), ...S(TW, '先生の所ですね。'), rustle, hush(1100), tw('_hiza', AX - 1, AY + 1.4, 'down'), hush(3000), tw('', AX - 1, AY + 1.4, 'down'), hush(700), ...S(TW, '行って来ます。'), mv('towa', AX - 2.4, AY + 0.9, 1.2), ['move', 'towa', [[AX - 3.4, AY + 1.6], [AX - 3.4, EY], [EX, EY + 1]], { speed: 1.2, nowait: true }], hush(2600), ['face', 'sp', 'down'], hush(2400), ...gone('towa'), pic('cut_c_ana'), hush(1500), cloth, hush(5000), pic('dark'), hush(2000),
   ['bgm', C18A_TRACKS.title], hush(900), pic('title', { lines: ['第1章', '帰らずの嵐'] }), hush(3400), pic('title', { lines: ['第3幕　帆の下の町', 'おわり'] }), hush(3400), ...mark(C.act3),
-  pic('dark'), fadeOut, toTime('noon'), ...gone('hk', 'mado', 'seto', 'sp', 'no', 'towa', 'ho'), ...hideN(TOPN, true), ['teleport', W.town, TN.ladderOut.x + 0.5, TN.ladderOut.y + 0.8, 'down'], NOW, ['look'], ['bgm', 'resume'], pic(), fadeIn, obj(),
+  pic('dark'), fadeOut, toTime('noon'), ...gone(QUIET, 'hk', 'mado', 'seto', 'sp', 'no', 'towa', 'ho'), ...hideN(TOPN, true), ['teleport', W.town, TN.ladderOut.x + 0.5, TN.ladderOut.y + 0.8, 'down'], NOW, ['look'], ['bgm', 'resume'], pic(), fadeIn, obj(),
 ];
 
 export const topScripts18c = (on) => ({
