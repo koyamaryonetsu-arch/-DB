@@ -1,7 +1,6 @@
 // 第6部 第1章 第2幕の 台本 4（物語の 係）: より道1 宛名の 読める 三本・より道2 落とし主・行商・調べられる 物・人の 一言・夜の 声 ※ ネタバレ注意（docs/part6/serifu-c18b.txt）
 //   印だけ（持ち物は ふえない。見た目の 品は 1人 1回）。前からの 人は、前の 場面・用事が ある 時は 前の 方を 先に（下の wrap）
 //   ★ 前からの 人から この 幕の より道が 始まる 時は、sceneOf が 'c18b_side' を 返す（画面の 版が 古い 人には 知らせて、前からの 用事だけ）
-import { gift16 } from './story-c16b.js';
 import { hand18 } from './gift18.js';
 import { C18A_GIFT } from '../maps/c18a-names.js';
 import { C18B_GIFT as G, C18B_ITEM as I } from '../maps/c18b-names.js';
@@ -27,7 +26,7 @@ const cook = () => [rustle, ...N('「コックさま。あの煮こみの塩は�
 const post = () => [...S(PO, '……わし宛てか？', '四十年、配っとるが、\nわし宛ては、初めてじゃ。'), hush(700), rustle, hush(3000), rustle, ...N('「郵便屋さま。まだ、あなたですか。」', '「毎朝、戸の前で待っていた者です。\nいつも、うちだけ、最後でした。」'), hush(900), ...S(PO, '最後にしとったのはな。', 'あの家で、茶が出たからじゃ。'), rustle, hush(900), ...N('「まだ、わしじゃ」'), ...mark(K.l2)];
 const brother = () => [rustle, ...N('「弟へ。流された先に、\n町がありました。」', '「ここは、風がないので、\nもう、流されません。　兄より」'), hush(700), ...S(UK, '兄ちゃんだー。', 'おれより先に、流された、\n兄ちゃんだー。'), ...S(CP, '……兄が、いたのか。'), ...S(UK, '言いましたー。三回、\n言いましたー。'), hush(1500), ...S(CP, '返事を、書け。', '今日は、見張りは、いらん。'), rustle, hush(900), sfx('c18a_creak'), hush(900), ...N('「兄ちゃんへ。\nぼくは、まだ、流されてます」'), ...mark(K.l3)];
 const lend = () => [rustle, hush(700), tap, hush(500), tap, hush(500), tap, hush(900), ...S(NO, '本人に、渡さないのか。'), ...S(KG, '渡す。'), hush(2000), ...S(KG, '……渡せる日が来たら、だ。'), tap, hush(1200), ...mark(K.lend), ...glasses()];
-const glasses = () => [...S(KG, '目を、悪くするぞ。ここの字は。'), gift16(G.megane, I.megane, 'びんの底をみがいた、めがねだ。')];
+const glasses = () => [...S(KG, '目を、悪くするぞ。ここの字は。'), hand18(G.megane, I.megane, N('びんの底をみがいた、めがねだ。'), 'c18b_side')];
 
 // ───── より道2 落とし主 ─────
 const THING = {
@@ -52,7 +51,7 @@ const tagLess = (x) => {
   return [...fold, rustle, ...N('「お返し」の所に、三、と書いた。'), ...S(KG, 'あと、四千二百八。'), ...S(HN, '数えたら、だめだって。'), hush(2000), ...S(KG, '……座るか。'), ['choice', '', ['座る', 'そのまま'], [[...sit()], []]], ...mark(K.t3), ...apron()];
 };
 const sit = () => [sfx('c18a_cloth'), hush(1500), ...N('きしまない。\nいい、いすだ。')];
-const apron = () => [...S(KG, '余りの札で、作った。\n名前の所は、空けてある。'), gift16(G.maekake, I.maekake, '札だらけの、前かけだ。')];
+const apron = () => [...S(KG, '余りの札で、作った。\n名前の所は、空けてある。'), hand18(G.maekake, I.maekake, N('札だらけの、前かけだ。'), 'c18b_side')];
 
 // ───── クガ（札の 家・上の たな）─────
 const kugaSay = (x) => stage(x, [
@@ -73,7 +72,7 @@ const KANJI = ['〇', '一', '二', '三'];
 // ───── ハルカ（道連れ）─────
 let OLD = null; // 頂の ハルカの、第1幕の 話（c18a_x_haruka）
 export const harukaOld = (x) => (OLD ? list(OLD, x) : []);
-const hane = (x) => (x.c?.flags[C18A_GIFT.hane] ? [] : [hush(500), ...S(HN, 'これ、余ったやつ。…飛べないよ。'), gift16(C18A_GIFT.hane, 'c18af_hane', '布の羽を、くれた。\n何度も、直した跡がある。')]);
+const hane = (x) => (x.c?.flags[C18A_GIFT.hane] ? [] : [hush(500), ...S(HN, 'これ、余ったやつ。…飛べないよ。'), hand18(C18A_GIFT.hane, 'c18af_hane', N('布の羽を、くれた。\n何度も、直した跡がある。'))]);
 const haruka = (x) => [...(stage(x, [
   [B.act2, () => S(HN, '何。……見てないでしょ。')], [B.eater, () => S(HN, '耳に、残ってる。\n……言葉じゃないのに。')], [B.kite, () => S(HN, '走ってない。早足。')],
   [B.call, () => [...S(HN, '……ねえ。どんな顔してた。\nその子。'), ...S(SP, '『おそいよ』って。'), hush(900), ...S(HN, '……ふうん。')]],

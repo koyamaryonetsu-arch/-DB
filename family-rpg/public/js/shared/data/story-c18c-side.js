@@ -2,7 +2,6 @@
 //   より道2 引っ越し屋・より道3 夜の 屋根番・巻き上げ機は しかけの 係（story-c18c-play.js）。印だけ（持ち物は ふえない。見た目の 品は 1人 1回）
 //   ★ 前からの 人（クガ）から より道が 始まる 時は、sceneOf が 'c18c_side' を 返す（画面の 版が 古い 人には 知らせて、前からの 用事だけ）
 import { ITEMS } from './items.js';
-import { gift16 } from './story-c16b.js';
 import { ED } from '../maps/c18c-spots.js';
 import { screenOld, tellScreenOld } from '../screen-maps.js';
 import { hand18 } from './gift18.js';
@@ -107,7 +106,7 @@ const night3 = () => [
   ...S(MH, 'コックさまは、呼びませんよ。', 'この時間は、なべの前です。'), ...S(NM, '弟も、今ごろは、海に向かって、\n返事をしてるんで。'), ...S(HZ, 'わたしは、最後で、けっこう。\n慣れていますから。'), sfx('c18a_call'), hush(900), names18(), hush(4000), cloth, hush(900), far('ハツセさん。'), hush(2600), far('……郵便です。'), hush(4000), man('hatsuse', seatX(5), SY + 0.4, 'down'), rustle, hush(700), cloth, hush(900), ...S(HZ, 'まあ、今日は、早いんですね。'), ['face', 'hatsuse', 'left'], hush(900), ['face', 'hatsuse', 'right'], hush(1100), ...S(HZ, 'お先に。'), ['face', 'hatsuse', 'down'], hush(700), ...S(HZ, '……はい。今、開けます。'), ...gone('hatsuse'), sfx('c18a_flap'), act('at', 'c18x_ato', seatX(5), SY + 1.2, 'down', { shadow: false }),
   ['face', 'mohei', 'right'], ['face', 'namari', 'left'], hush(3000), ...S(NM, '一番でしたね。'), ...S(MH, 'ああ。……一番だ。'), man('mohei', seatX(4), SY + 0.4, 'right'), sfx('c18a_drag'), hush(1100), ...S(MH, '明日は、煮こみを\n持って来よう。'), ...mark(K.yend), fadeOut, ...gone('mohei', 'namari', 'at', 'sp', 'no'), ['look'], NOW, ['bgm', 'resume'], fadeIn, obj(),
 ];
-const pin = () => [...S(KG, '四つ目の所は、まだ空けてある。', 'これは、ツギが拾った。\n……返した先が、決まってねえ。'), gift16(G.eri, I.eri, 'ぬい針の、えり止めだ。')];
+const pin = () => [...S(KG, '四つ目の所は、まだ空けてある。', 'これは、ツギが拾った。\n……返した先が、決まってねえ。'), hand18(G.eri, I.eri, N('ぬい針の、えり止めだ。'), 'c18c_side')];
 
 // ───── 前からの 人の 一言（台本の id → 今 言う 事。まだ 何も ない 時は null）─────
 const st = (x, ...l) => { const hit = l.find(([f]) => x.flag(f)); return hit ? hit[1]() : null; };

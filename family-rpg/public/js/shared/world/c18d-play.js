@@ -7,6 +7,7 @@
 import { MAPS } from '../maps/index.js';
 import { TRAP_REST, trapDamage } from '../data/traps.js';
 import { C18D as C, C18D_MAP as W, C18D_MAP_IDS } from '../maps/c18d-flags.js';
+import { C18C_MAP } from '../maps/c18c-flags.js';
 import { C18D_MARK as K } from '../maps/c18d-names.js';
 import { FALL18D, dir18, fallAt, ikiAt, span18, track18 } from '../c18d-rules.js';
 import { inRect18 } from '../c18c-rules.js';
@@ -26,10 +27,14 @@ const leads = (f, map) => (map === W.n1 || map === W.n2 || map === W.n3 ? !!f[C.
 
 export function play18dFlag(world, s, f) {
   if (f === '@fuu18d') { const st = store(world).get(keyOf(world, s)); return !!st && st.map === s.map; }
+  if (f === '@homo18d') return homoUp(world, s);
   const lo = /^@lo(\d)$/.exec(f); if (lo) return !!flagsOf(world, s)[C.kari] && !flagsOf(world, s)[K[`s${lo[1]}`]] && !carriersOf(world, s).some(([, n]) => n === Number(lo[1]));
   const m = /^@fw(\d+)$/.exec(f); return m ? branchDown(world, s, Number(m[1])) : span18(f, (k) => flagsOf(world, s)[k]);
 }
+// 年寄りの 帆守り: 初めての 夜の 後、家族の だれかが うろに いる 間は、うろに いる（帆の 上には いない）
+const homoUp = (world, s) => { if (!flagsOf(world, s)[K.yoru]) return false; const o = ownerOf(world, s); for (const p of world.sessions.values()) if (p.map === W.top && p.inWorld && ownerOf(world, p) === o) return true; return false; };
 export function play18dSnap(world, s) {
+  if (s.map === C18C_MAP.s1) return homoUp(world, s) ? { ho: 1 } : null;
   if (!IDS.has(s.map)) return null; const st = store(world).get(keyOf(world, s)), here = st && st.map === s.map;
   const fw = (MAPS[s.map].branch18 || []).filter((b) => branchDown(world, s, b.id)).map((b) => b.id);
   const su = WALKS.has(s.map) ? carriersOf(world, s) : []; return { fw, ...(su.length ? { su } : {}), ...(here ? { fu: [Math.round(st.x * 100) / 100, Math.round(st.y * 100) / 100, st.dir, st.pose, st.mv ? 1 : 0] } : {}) };

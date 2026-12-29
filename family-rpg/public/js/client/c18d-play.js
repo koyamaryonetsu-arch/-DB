@@ -10,11 +10,11 @@ import { piece2D, sceneOf } from './render/c15-scenery.js';
 
 const clock = (f) => f.game.sky?.now?.() ?? Date.now(), HEAR = 6.5, UP = 4.4, HIT = 420, LIE = 1700;
 export function notePlay18d(f, d) {
-  const was = f.fw18, fw = d?.fw ? d.fw.join() : null; f.fw18 = fw; f.fwSet18 = new Set(d?.fw || []); const o = d?.fu; f.su18 = d?.su || []; f.fu18 = o ? { x: o[0], y: o[1], dir: o[2], pose: o[3], mv: !!o[4], map: f.mapId } : null;
+  f.ho18 = !!d?.ho; const was = f.fw18, fw = d?.fw ? d.fw.join() : null; f.fw18 = fw; f.fwSet18 = new Set(d?.fw || []); const o = d?.fu; f.su18 = d?.su || []; f.fu18 = o ? { x: o[0], y: o[1], dir: o[2], pose: o[3], mv: !!o[4], map: f.mapId } : null;
   if (fw !== null && typeof was === 'string' && was !== fw && f.fwMap18 === f.mapId) { f.game.audio?.sfx('c18d_eda'); f.shakeT = Math.max(f.shakeT || 0, 220); } f.fwMap18 = f.mapId;
 }
 export function play18dFieldFlag(f, k) {
-  if (k === '@fuu18d') return f.fu18?.map === f.mapId; if (k === '@ikiw18') return !!f.ikiw18; if (k === '@never18') return false;
+  if (k === '@homo18d') return !!f.ho18; if (k === '@fuu18d') return f.fu18?.map === f.mapId; if (k === '@ikiw18') return !!f.ikiw18; if (k === '@never18') return false;
   const lo = /^@lo(\d)$/.exec(k); if (lo) return !!f.hasFlag('c18d_kari') && !f.hasFlag(`c18d_s_${lo[1]}`) && !(f.su18 || []).some((q) => q[1] === Number(lo[1]));
   const m = /^@fw(\d+)$/.exec(k); return m ? !!f.fwSet18?.has(Number(m[1])) : span18(k, (q) => f.hasFlag(q));
 }
