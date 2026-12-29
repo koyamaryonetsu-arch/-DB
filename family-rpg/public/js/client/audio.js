@@ -53,6 +53,7 @@ import { SFX_C15AX } from './sfx-c15ax.js';
 import { SFX_C18A } from './sfx-c18a.js';
 import { SFX_C18C } from './sfx-c18c.js';
 import { SFX_C18D } from './sfx-c18d.js';
+import { SFX_C19A } from './sfx-c19a.js';
 // 第4部 第3章 第3幕・第4幕（第147回 F班）
 import { hideC14c } from '../shared/maps/c14c-flags.js';
 import { hideC14d } from '../shared/maps/c14d-flags.js';
@@ -954,6 +955,7 @@ export class GameAudio {
         else if (SFX_C18A[id]) SFX_C18A[id](this, T);
         else if (SFX_C18C[id]) SFX_C18C[id](this, T);
         else if (SFX_C18D[id]) SFX_C18D[id](this, T);
+        else if (SFX_C19A[id]) SFX_C19A[id](this, T);
     }
   }
 }
