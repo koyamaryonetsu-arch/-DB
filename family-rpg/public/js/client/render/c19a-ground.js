@@ -2,6 +2,7 @@
 //   ne19 { w, h } … 根の 海の 底を 通る、島ほども ある 根。海の 地図 1まいに 1つ（x: 47.5, y: 35.5, w: 96, h: 72）。島・もや・船着き場の まわりは うすく 消える
 import { makeCanvas } from './pixel.js';
 import { hash2 } from '../../shared/rng.js';
+import { tsuru19, hasigo19 } from './c19a-parts.js';
 const R = (i, s) => hash2(i, s, 1901), { sin, cos, PI, hypot, max, min, floor } = Math, TAU = PI * 2, cl = (v, a = 0, b = 1) => max(a, min(b, v));
 // 点の ならび [x, y, 半分の 太さ] を なめらかに
 const smoothP = (P, k = 7) => { const o = [], n = P.length, g = (i) => P[max(0, min(n - 1, i))]; for (let i = 0; i < n - 1; i++) for (let j = 0; j < k; j++) { const t = j / k, [a, b, c, d] = [g(i - 1), g(i), g(i + 1), g(i + 2)]; o.push([0, 1, 2].map((q) => 0.5 * (2 * b[q] + (c[q] - a[q]) * t + (2 * a[q] - 5 * b[q] + 4 * c[q] - d[q]) * t * t + (3 * b[q] - a[q] - 3 * c[q] + d[q]) * t ** 3))); } o.push(P[n - 1]); return o; };
@@ -32,4 +33,19 @@ function ne19(p) {
   hole(74.5, 33.5, 13.2, 9.2); hole(22.5, 33.5, 13.2, 9.2); hole(48, 69.5, 10.4, 3.9, 1.2); const q = g.createLinearGradient(0, 17.4 * Z, 0, 22 * Z); q.addColorStop(0, '#000'); q.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = q; g.fillRect(0, 0, W, 22 * Z);
   g.globalCompositeOperation = 'source-over'; for (const [x, y, w, h] of UP) g.clearRect(x * Z, y * Z, w * Z, h * Z); c.pr = Z; return [c]; // 水の 上に 出た 所は、タイル（ROOTUP）を 見せる
 }
-export const ground19 = (p) => ({ ne19 })[p.art](p);
+// 育った 橋・はしご: 絵の はばは すき間 + まわり 1マスずつ
+const grown = (fn) => (p) => { const a = fn(p.w, p.h), u = a.width / (p.w * 16 + 2), c = makeCanvas(Math.round(p.w * 16 * u), Math.round(p.h * 16 * u)); c.getContext('2d').drawImage(a, -u, -u * 2); c.pr = 16 * u; return [c]; };
+const flatArt = (Z, fn) => (p) => { const c = makeCanvas(Math.round(p.w * Z), Math.round(p.h * Z)), g = c.getContext('2d'); g.scale(Z, Z); g.lineCap = g.lineJoin = 'round'; fn(g, p.w, p.h, p); c.pr = Z; return [c]; };
+const H2 = (i, s) => hash2(i, s, 1907);
+// 石を ならべた みぞ（帆柱の 先から 海まで。たて）
+const mizo19 = flatArt(32, (g, w, h) => { const x = (y) => w / 2 + Math.sin(y * 1.1) * 0.08; g.strokeStyle = 'rgba(120,88,56,0.55)'; g.lineWidth = 0.34; g.beginPath(); for (let y = 0.1; y <= h - 0.1; y += 0.2) g.lineTo(x(y), y); g.stroke(); g.strokeStyle = 'rgba(78,54,36,0.5)'; g.lineWidth = 0.14; g.stroke(); for (const d of [-1, 1]) for (let y = 0.2; y < h - 0.1; y += 0.36) { const r = 0.12 + H2(Math.round(y * 9), d + 3) * 0.06, X = x(y) + d * 0.31, c = ['#8b8f90', '#a3a49e', '#74797c'][Math.floor(H2(Math.round(y * 7), d + 5) * 3)]; g.fillStyle = '#4a3c30'; g.beginPath(); g.ellipse(X, y + 0.02, r + 0.035, r * 0.82 + 0.035, 0, 0, 7); g.fill(); g.fillStyle = c; g.beginPath(); g.ellipse(X, y, r, r * 0.8, 0, 0, 7); g.fill(); g.fillStyle = 'rgba(255,255,255,0.45)'; g.beginPath(); g.ellipse(X - r * 0.3, y - r * 0.3, r * 0.4, r * 0.22, 0, 0, 7); g.fill(); } });
+// 石の 床に すれた みぞ 2本（舟を 引いた 跡。よこ）
+const sure19 = flatArt(32, (g, w, h) => { for (const d of [-1, 1]) for (const [c, lw, o] of [['rgba(24,32,40,0.5)', 0.2, 0], ['rgba(16,22,28,0.6)', 0.09, 0.01], ['rgba(214,230,238,0.55)', 0.04, 0.1]]) { g.strokeStyle = c; g.lineWidth = lw; g.beginPath(); for (let i = 0; i <= 16; i++) g.lineTo(0.2 + (w - 0.4) * i / 16, h / 2 + d * h * 0.27 + o + Math.sin(i * 0.7) * 0.02); g.stroke(); } });
+// ふせてあった 舟の 形に、板の 色が うすい 所
+const ato19 = flatArt(24, (g, w, h) => { const P = () => { g.beginPath(); g.moveTo(w * 0.5, 0.06); g.quadraticCurveTo(w * 1.02, h * 0.3, w * 0.86, h * 0.82); g.quadraticCurveTo(w * 0.74, h * 0.97, w * 0.5, h * 0.97); g.quadraticCurveTo(w * 0.26, h * 0.97, w * 0.14, h * 0.82); g.quadraticCurveTo(-w * 0.02, h * 0.3, w * 0.5, 0.06); g.closePath(); }; P(); g.fillStyle = 'rgba(240,226,200,0.42)'; g.fill(); g.strokeStyle = 'rgba(38,28,24,0.4)'; g.lineWidth = 0.07; g.stroke(); });
+// 段の 水に うつる 虹（やんだ 後）。1段に 1つ
+const niji19 = flatArt(16, (g, w, h) => { const C = ['255,120,120', '255,176,104', '255,232,130', '150,226,150', '126,196,250', '168,150,240'], R0 = Math.min(w / 2 - 0.2, h - 0.2); g.save(); g.translate(w / 2, h - 0.1); g.scale((w / 2 - 0.2) / R0, 1); C.forEach((c, i) => { const r = R0 * (0.96 - i * 0.045), q = g.createLinearGradient(0, -R0, 0, 0); q.addColorStop(0, `rgba(${c},0.62)`); q.addColorStop(0.55, `rgba(${c},0.46)`); q.addColorStop(1, `rgba(${c},0)`); g.strokeStyle = q; g.lineWidth = R0 * 0.052; g.lineCap = 'butt'; g.beginPath(); g.arc(0, 0, r, Math.PI, 0); g.stroke(); }); g.restore(); });
+// 種が 舞った 後の 地面に のこる、うずの 形に ねた 草
+const uzu19 = flatArt(24, (g, w, h) => { g.translate(w / 2, h / 2); g.scale(1, h / w); for (let i = 0; i < 260; i++) { const u = Math.sqrt((i + 0.5) / 260), a = i * 2.39996, r = u * w * 0.47, x = Math.cos(a) * r, y = Math.sin(a) * r, t = a + Math.PI / 2 + 0.35, l = 0.3 + H2(i, 9) * 0.3; g.strokeStyle = `rgba(${i % 3 ? '62,116,78' : '206,232,168'},${0.5 * (1 - u * 0.55)})`; g.lineWidth = 0.05; g.beginPath(); g.moveTo(x, y); g.quadraticCurveTo(x + Math.cos(t) * l * 0.6, y + Math.sin(t) * l * 0.6, x + Math.cos(t + 0.4) * l, y + Math.sin(t + 0.4) * l); g.stroke(); } });
+const ART19 = { ne19, tsuru19: grown(tsuru19), hasigo19: grown(hasigo19), mizo19, sure19, ato19, niji19, uzu19 };
+export const ground19 = (p) => ART19[p.art](p);
