@@ -95,7 +95,7 @@ test('配合の みほん: breedOutcome は サーバーの breedPreview と お
   for (const [x, y] of [[a, b], [b, a], [a, k], [k, b]]) {
     const pv = breedPreview(c, x.key, y.key);
     assert.ok(pv.ok, pv.reason);
-    const o = breedOutcome(byKey(x.key), byKey(y.key), MONSTERS);
+    const o = breedOutcome(byKey(x.key), byKey(y.key), MONSTERS, c); // 画面（ui/services.js）と おなじく 本人も わたす（まだ 行って いない 国の 子は 出さない）
     assert.equal(o.child, pv.child, `${x.key}＋${y.key}`);
     assert.equal(o.plus, pv.plus);
     assert.equal(o.special, pv.special);

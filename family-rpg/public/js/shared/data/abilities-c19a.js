@@ -23,7 +23,7 @@ export const C19A_ABILITIES = {
   m20_kg_twig: own('かれ枝こぼし', 'かれえだこぼし', 9, 'enemies', { type: 'phys', mult: 0.9 }, '{a}から、かれ枝が、雨のように降って来た！', 'hit_all', 'かれ枝を、ばらばら落とす。敵みんなにダメージ。'),
   // ── たまりざや ──
   m20_tm_burst: own('はじけ種', 'はじけだね', 10, 'enemies', { type: 'phys', mult: 0.98 }, '{a}が、はじけた！種が、四方へ飛んだ！', 'blast2', 'さやがはじけて、種が飛ぶ。敵みんなにダメージ。'),
-  m20_tm_hold: own('こらえる', 'こらえる', 4, 'self', two({ type: 'charge', mult: 1.8 }, { type: 'buff', stat: 'def', mult: 1.16, dur: 20 }), '{a}は、はじけるのを、こらえた！', 'charge', 'はじけるのを、こらえる。次の攻撃が大きくなり、守りも上がる。'),
+  m20_tm_hold: own('こらえる', 'こらえる', 4, 'self', two({ type: 'charge', mult: 1.8 }, { type: 'buff', stat: 'def', mult: 1.16, dur: 20 }), '{a}は、はじけるのを、こらえた！', 'charge', 'はじけるのを、こらえる。次の一撃の力が1.8倍になる（何回も当たる技や全体の技は、最初の1回だけ。呪文には効かない）。守りも上がる。'),
   // ── かさ忘れ ──
   m20_ks_rain: own('さし雨', 'さしあめ', 9, 'enemies', two({ type: 'magic', base: [136, 150], thr: 99, element: 'ice' }, { type: 'debuff', stat: 'atk', mult: 0.87, chance: 0.28 }), '{a}の中の雨が、横から、降って来た！', 'water', 'かさの中の雨が、横に降る。敵みんなに氷のダメージ。力を下げる事がある。'),
   m20_ks_shut: own('すぼむ', 'すぼむ', 6, 'enemy', { type: 'phys', mult: 1.62 }, '{a}は、すぼんで、とがった！', 'slash_heavy', 'すぼんで、とがった先で突く。1体に大きなダメージ。'),

@@ -6,8 +6,8 @@ import { T, TILE_INFO } from '../public/js/shared/tiles.js';
 import { STORY_STEPS } from '../public/js/shared/data/story.js';
 
 const ORD = new Map(STORY_STEPS.map((f, i) => [f, i]));
-// わざと そこに ある 物: 船台の 船（台の 上）・影の城（道が できる）・いすの 上の エプロン・台の 上の 大なべ・雪の 上の 船・ふろに 入って いる 竜
-const OK = /^(c12a_ship|shadow_castle$|c14a_apronseat$|c14d_pot$|c17d_ship$|c16a_bather|c16_bath\d$)/;
+// わざと そこに ある 物: 船台の 船（台の 上）・影の城（道が できる）・いすの 上の エプロン・溝の 分かれ道の 板（水が 来ても 来なくても 立つ）・台の 上の 大なべ・雪の 上の 船・ふろに 入って いる 竜
+const OK = /^(c12a_ship|shadow_castle$|c14a_apronseat$|c14d_pot$|c17d_ship$|c16a_bather|c16_bath\d$|c19a_ita_a2k[LR]$)/;
 const bad = (t) => (TILE_INFO[t]?.solid ?? true) || t === T.WATER || t === T.DEEP;
 function can(yes, no) { // その 旗の 組が ありうるか（後の 幕の 旗が あれば、前の 幕の 旗も ある）
   if (yes.some((f) => no.includes(f))) return false;

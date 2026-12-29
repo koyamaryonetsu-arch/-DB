@@ -3,6 +3,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { MONSTER_ART, bigNpcScale, fadeAt } from '../public/js/client/render/monsters.js';
+import { hasProp18 } from '../public/js/client/render/c18-props.js';
 import { addCh4Art } from '../public/js/client/render/ch4-art.js';
 import { MONSTERS_CH4 } from '../public/js/shared/data/monsters-ch4.js';
 import { FIXED_CH4 } from '../public/js/shared/data/encounters-ch4.js';
@@ -170,7 +171,7 @@ test('北の古井戸: サソリ兵・砂ぷるりんは 小さい NPC の え�
       // 大きな NPC は ボスの すがた（地下水路の おくの よろい大サソリ など。monsters.js の bigNpcCanvas）
       if (n.big) assert.ok(n.sprite.startsWith('mon:') && MONSTERS_CH4[n.sprite.slice(4)]?.boss, `${n.id}: 大きな NPC は ボスの 姿`);
       if (n.sprite.startsWith('mon:')) assert.ok(MONSTER_ART[n.sprite.slice(4)], `${n.id}: ${n.sprite} の え`);
-      else assert.ok(npcOpts(n.sprite) || paintSpecial(n.sprite, 'down', 0), `${n.id}: ${n.sprite} の みため`);
+      else assert.ok(npcOpts(n.sprite) || hasProp18(n.sprite) || paintSpecial(n.sprite, 'down', 0), `${n.id}: ${n.sprite} の みため`);
     }
   }
   assert.ok(seen.has('mon:scorpion_soldier') && seen.has('mon:sand_slime'));
