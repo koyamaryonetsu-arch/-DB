@@ -161,7 +161,9 @@ test('第77回: 古い チャンネル（w だけ）を 役わりで 新しい �
     // 第6部 第1章 第1幕の c18_wreck（傾いた階段）だけは、わざと 4分の5拍子（5拍 × 4 = 20）。どの 区切りも 20ずつで 割り切れる（書きまちがいでは ない）
     if (id === 'c18_wreck') { assert.equal(c.bar, 20, id); for (const [nm, s] of Object.entries(c.segs)) assert.equal(s.steps % 20, 0, `${id} ${nm}`); }
     // 第2幕の c18b_shelf（小さな切れ端）は 1拍ずつ（合図が 来たら、つぎの 1拍で 止まる ため）
-    else if (id === 'c18b_shelf') assert.equal(c.bar, 4, id); else assert.ok(c.bar === 16 || c.bar === 12, id);
+    else if (id === 'c18b_shelf') assert.equal(c.bar, 4, id);
+    // 第3幕の c18c_home（返事と 桟橋）は 2拍ずつ（場面の 合図で、すぐ つぎの だんへ 進む ため）
+    else if (id === 'c18c_home') assert.equal(c.bar, 8, id); else assert.ok(c.bar === 16 || c.bar === 12, id);
     assert.ok(c.tonic >= 0 && c.tonic < 12, id);
   }
   // 6/8 の 曲は 1小節 12
