@@ -21,6 +21,8 @@ import { PART6_C18C_OPEN } from '../maps/c18c-flags.js';
 import { C18C_OBJ_ALL } from './c18c-objective.js';
 import { PART6_C18D_OPEN } from '../maps/c18d-flags.js';
 import { C18D_OBJ_ALL } from './c18d-objective.js';
+import { PART6_C19A_OPEN } from '../maps/c19a-flags.js';
+import { C19A_OBJ_ALL } from './c19a-objective.js';
 import { C16B_MARK } from '../maps/c16b-names.js';
 import { C16C_MARK } from '../maps/c16c-names.js';
 
@@ -70,7 +72,7 @@ export const oneWay16 = (marks, text, map, lead) => {
   const east = lead?.map?.startsWith('c16c_') || (lead?.map === map && lead.x >= 52), keep = main.reduce((a, m) => ((m.x > a.x) === east ? m : a));
   return marks.filter((m) => m.kind !== 'main' || m === keep);
 };
-export const CH16BC_TEXTS = [...new Set([C16BC_GO, ...C16B_OBJ_ALL, ...C16C_OBJ_ALL, ...(PART5_C16D_OPEN ? C16D_OBJ_ALL : []), ...(PART5_C17A_OPEN ? C17A_OBJ_ALL : []), ...(PART5_C17B_OPEN ? C17B_OBJ_ALL : []), ...(PART5_C17C_OPEN ? C17C_OBJ_ALL : []), ...(PART5_C17D_OPEN ? C17D_OBJ_ALL : []), ...(PART6_C18A_OPEN ? C18A_OBJ_ALL : []), ...(PART6_C18B_OPEN ? C18B_OBJ_ALL : []), ...(PART6_C18C_OPEN ? C18C_OBJ_ALL : []), ...(PART6_C18D_OPEN ? C18D_OBJ_ALL : [])])];
+export const CH16BC_TEXTS = [...new Set([C16BC_GO, ...C16B_OBJ_ALL, ...C16C_OBJ_ALL, ...(PART5_C16D_OPEN ? C16D_OBJ_ALL : []), ...(PART5_C17A_OPEN ? C17A_OBJ_ALL : []), ...(PART5_C17B_OPEN ? C17B_OBJ_ALL : []), ...(PART5_C17C_OPEN ? C17C_OBJ_ALL : []), ...(PART5_C17D_OPEN ? C17D_OBJ_ALL : []), ...(PART6_C18A_OPEN ? C18A_OBJ_ALL : []), ...(PART6_C18B_OPEN ? C18B_OBJ_ALL : []), ...(PART6_C18C_OPEN ? C18C_OBJ_ALL : []), ...(PART6_C18D_OPEN ? C18D_OBJ_ALL : []), ...(PART6_C19A_OPEN ? C19A_OBJ_ALL : [])])];
 // 場面の とちゅうで 切れて、しるしだけ 進んだ 人の 古い 目標（第2〜4幕）。2つの 山は 行ったり 来たり するので、どちらの 山の 今の 文でも よい
 export const c16StaleObjective = (c) => {
   if (!c?.flags?.[C16B_NEED] || !CH16BC_TEXTS.includes(c.objective)) return false;

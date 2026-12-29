@@ -2,7 +2,7 @@
 //   立つ 所は c19a-rows.js の C19A_POS、絵の 名前は c19a-looks.js、台本は data/story-c19a*.js
 import { npc, after, trig, act, chests } from './c16-kit.js';
 import { HARUKA18 } from './c18a-names.js';
-import { KUGA18 } from './c18b-names.js';
+import { KUGA18, TSUGI18 } from './c18b-names.js';
 import { TOWA18 } from './c18c-names.js';
 import { C18B_MAP as WB } from './c18b-flags.js';
 import { C18C_MAP as WC } from './c18c-flags.js';
@@ -63,6 +63,9 @@ export function attachPeople19a(maps) {
   // ───── 6 の 後 ─────
   if (top) { hide(top.npcs.find((n) => n.id === 'c18d_towa_u'), C.act1); hide(top.npcs.find((n) => n.id === 'c18d_nigiri'), K.neta); const u = top.npcs.find((n) => n.id === 'c18d_towa_u'); if (u) thing(top, 'uwagi', '上着', q(Math.floor(u.x) - 1, Math.floor(u.y)), 'c18x_uwagi', 'c19a_x_uwagi', after(K.neta, C.act1)); items(top, 'suso', [[30, 27, 3]], after(C18D.act4)); }
   if (town) { N(town, 'towa_c', TOWA18, CAFE19.towa, spr18d('towa', '_sit'), 'c19a_t_towa', after(C.act1), { dir: 'left', solid: false }); hk(town, 'haruka_c', CAFE19.haruka, after(C.act1), 'right'); }
+  // 町の ツギ（幹の 用事が すんだ 後は 町に）・外に 着いた 種と 雨
+  if (top) hide(top.npcs.find((n) => n.id === 'c18d_tsugi_u'), C.start); if (town) N(town, 'tsugi_c', TSUGI18, q(TN.seto.x + 2, TN.seto.y + 1), spr18d('tsugi'), 'c19a_t_tsugi', after(C.start), { dir: 'left' });
+  if (maps.south) thing(maps.south, 'hatake_h', '石で囲んだ土', q(20, 37), 'c18x_c19ten', 'c19a_x_hatake_h', after(C.act1), { noShadow: true }); if (maps.c12c_village) thing(maps.c12c_village, 'hatake_k', '芽', q(16, 15), 'c18x_c19me', 'c19a_x_hatake_k', after(C.act1), { noShadow: true });
   // ───── 夜の 声・宝箱 ─────
   for (const [m, f] of [[sea, C.start], [t1, C.tane], [t2, C.tane], [t3, C.tane], [a1, C.ame], [a2, C.ame], [a3, C.ame]]) trig(m, 'c19a_x_night', all(m), after([f, '@night']));
   let n = 0; for (const [id, l] of Object.entries(C19A_CHEST_SPOTS)) { chests(maps[id], l, C19A_CHEST_IDS.slice(n, n + l.length), C19A_CHESTS); n += l.length; }

@@ -70,6 +70,7 @@ import { C18A, C18A_ACT_TITLE, C18_CHAPTER_TITLE, PART6_C18A_OPEN } from '../map
 import { C18B, C18B_ACT_TITLE, PART6_C18B_OPEN } from '../maps/c18b-flags.js';
 import { C18C, C18C_ACT_TITLE, PART6_C18C_OPEN } from '../maps/c18c-flags.js';
 import { C18D, C18D_ACT_TITLE, PART6_C18D_OPEN } from '../maps/c18d-flags.js';
+import { C19A, C19A_ACT_TITLE, C19_CHAPTER_TITLE, PART6_C19A_OPEN } from '../maps/c19a-flags.js';
 import { C17D_OBJ } from '../data/c17d-objective.js';
 
 const flagFn = (c) => (k) => !!c?.flags?.[k];
@@ -228,6 +229,10 @@ export const CHAPTERS = [
       ...(PART6_C18C_OPEN ? [{ n: 3, start: C18C.start, title: C18C_ACT_TITLE, seen: C18C.act3, clear: C18C.act3 }] : []),
       ...(PART6_C18D_OPEN ? [{ n: 4, start: C18D.start, title: C18D_ACT_TITLE, seen: C18D.act4, clear: C18D.act4 }] : []),
     ],
+  }] : []),
+  ...(PART6_C19A_OPEN ? [{ // 第2章（中の 番号は 19）
+    n: 19, part: 6, start: C19A.start, clear: null, title: C19_CHAPTER_TITLE, titleSeen: C19A.act1,
+    acts: [{ n: 1, start: C19A.start, title: C19A_ACT_TITLE, seen: C19A.act1, clear: C19A.act1 }],
   }] : []),
 ];
 const PART_NAMES = { 1: '第1部', 2: '第2部', 3: '第3部', 4: '第4部', 5: '第5部', 6: '第6部' };
