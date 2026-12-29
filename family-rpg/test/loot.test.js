@@ -32,6 +32,7 @@ import { MONSTERS_C17C } from '../public/js/shared/data/monsters-c17c.js';
 import { MONSTERS_C18A } from '../public/js/shared/data/monsters-c18a.js';
 import { MONSTERS_C18B } from '../public/js/shared/data/monsters-c18b.js';
 import { MONSTERS_C18C } from '../public/js/shared/data/monsters-c18c.js';
+import { C18B_FUN } from '../public/js/shared/data/items-c18b.js';
 import { MONSTERS_C17D } from '../public/js/shared/data/monsters-c17d.js';
 import { SHOPS, STAR_TRADES, shopItems } from '../public/js/shared/data/shops.js';
 import { monsterDrops, rollDrops, stealPick, DROP_N, RARE_DROP_DIV } from '../public/js/shared/data/loot.js';
@@ -45,6 +46,8 @@ import { Bot } from './helpers.js';
 
 const EQUIPS = Object.entries(ITEMS).filter(([, it]) => SLOTS.includes(it.type));
 const defOf = (it) => (it.def || 0) + (it.bonus?.def || 0);
+// 1人 1つの 見た目の 品（第6部。物語・寄り道・宝箱が わたす。ボスの 品では ない。強さは 無し）: 服も ある
+const LOOK = new Set([...C18B_FUN]);
 
 test('装備: 全て ランクが あり、★は 店で 買えない', () => {
   assert.equal(EQUIP_RANKS.length, RANK_MAX);
@@ -52,7 +55,8 @@ test('装備: 全て ランクが あり、★は 店で 買えない', () => {
   for (const [id, it] of EQUIPS) {
     assert.ok(Number.isInteger(it.rank) && it.rank >= 1 && it.rank <= RANK_MAX, `${id} の ランク`);
     if (it.star || it.unique) assert.ok(!(it.price > 0), `${id} は 店の 品では ない`);
-    if (it.unique && it.src !== 'c14dw') assert.equal(it.type, 'acc', `${id}: ボスの 品は アクセサリー`); // c14dw … 第148回: わけあう日の 大事な 装備（物語で 1人 1つ。武器 10種と エプロン）
+    if (LOOK.has(it.base || id)) assert.ok(it.unique && (it.base || (!it.atk && !defOf(it) && !it.bonus)), `${id}: 見た目だけの 品`); // 服は 鍛えられる（＋1〜）
+    else if (it.unique && it.src !== 'c14dw') assert.equal(it.type, 'acc', `${id}: ボスの 品は アクセサリー`); // c14dw … 第148回: わけあう日の 大事な 装備（物語で 1人 1つ。武器 10種と エプロン）
     if (it.rank < RANK_MAX) assert.ok(!it.name.includes('伝説'), `${id}: 「伝説」は ランク10だけ`);
   }
 });

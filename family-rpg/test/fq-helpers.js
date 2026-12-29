@@ -7,6 +7,7 @@ import { DAY_MS } from '../public/js/shared/world/clock.js';
 import { MAPS, isBlocked } from '../public/js/shared/maps/index.js';
 import { gainExp, expForLevel, computeStats } from '../public/js/shared/stats.js';
 import { Bot, tickN } from './helpers.js';
+import { SCRIPTS } from '../public/js/shared/data/story.js';
 import { FAMILY_QUESTS, takeFlag, boardList, boardPage } from '../public/js/shared/data/sidequests-family.js';
 import { JOB_QUESTS } from '../public/js/shared/data/job-quests.js';
 
@@ -111,6 +112,17 @@ export async function talkTo(bot, id, choices = []) {
   bot.onMsg = orig;
   bot.choice = 0;
   return bot.msgs.slice(before);
+}
+// 台本が story.js に まざって いる。後の 章が 前からの 人を 包んだ 時（raw が ある。第6部の より道・一言）は、その 章の 前の 話が 1字も かわらない 事を 見る（章の 後は test/c18b-old-quests.test.js）
+export function sameScript(id, old) {
+  const f = SCRIPTS[id];
+  if (f === old) return;
+  assert.ok(f?.raw, `${id} の だいほん`);
+  const text = (l) => JSON.stringify(l, (k, v) => (typeof v === 'function' ? String(v) : v));
+  for (const on of [[], CLEAR, null]) { // 何も ない・第1部クリア・前の しるしが 全部（第6部は まだ）
+    const x = { c: { flags: {}, job: 'warrior' }, here: null, name: 'ソラ', night: false, flag: (k) => (on ? on.includes(k) : !/^c18/.test(k)), has: () => false, count: () => 0, quest: () => null, partyChars: () => [] };
+    assert.equal(text(f(x)), text(old(x)), `${id} の 話`);
+  }
 }
 // 話の 中の ことば
 export const said = (msgs, re) => msgs.some((m) => m.t === 'script' && m.steps.some((st) => (st[0] === 'say' || st[0] === 'choice') && re.test(String(st[0] === 'say' ? st[2] : st[1]))));

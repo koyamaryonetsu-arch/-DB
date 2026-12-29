@@ -23,7 +23,7 @@ export const FRIENDS_C18C = {
     rate: 1 / 20, mix: ['undead'], names: ['ハリオ', 'ヨナガミ', 'ヌイト', 'マチコ'],
     growth: { hp: 0.95, mp: 1.15, str: 1.15, def: 0.9, agi: 1.45, mag: 0.6, heal: 1.15 },
     learn: [[1, 'm_tackle'], [8, 'm18_yn_run'], [27, 'behoimi'], [38, 'm18_yn_hem'], [62, 'mikawashi'], [84, 'behomara']],
-    gear: { weapons: ['dagger', 'staff'], armor: ['cloth', 'robe'], shield: false, head: true },
+    gear: { weapons: ['dagger', 'staff'], armor: ['cloth', 'robe'], shield: false, head: 'hat' },
     note: '夜なべ針。仲間になると、朝、服のボタンが全部そろっている。ありがとうと言うと、部屋のすみに立てかかる。',
   },
   // 魔法・氷と 闇
@@ -47,7 +47,7 @@ export const FRIENDS_C18C = {
     rate: 1 / 22, mix: ['material'], names: ['ホヤ', 'ナゴリ', 'シンノスケ', 'アカルタ'],
     growth: { hp: 1.0, mp: 1.5, str: 0.45, def: 0.95, agi: 0.9, mag: 1.45, heal: 0.9 },
     learn: [[1, 'gira'], [9, 'm18_nk_ember'], [25, 'behoimi'], [39, 'm18_nk_shade'], [63, 'begirama'], [85, 'behomara']],
-    gear: { weapons: ['staff'], armor: ['robe'], shield: false, head: true },
+    gear: { weapons: ['staff'], armor: ['robe'], shield: false, head: 'hat' },
     note: '灯のぬけがら。仲間になると、夜のろう下に、だまって立っていてくれる。明るくはない。けれど、こわくなくなる。',
   },
 };

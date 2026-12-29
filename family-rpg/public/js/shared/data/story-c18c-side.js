@@ -7,7 +7,7 @@ import { ED } from '../maps/c18c-spots.js';
 import { screenOld, tellScreenOld } from '../screen-maps.js';
 import { hand18 } from './gift18.js';
 import { coat18 } from './story-c18a-side.js';
-import { QUIET18, questNow18b, obi18 } from './story-c18b-side.js';
+import { QUIET18, questNow18b, oldQuest18, obi18 } from './story-c18b-side.js';
 import { C18C_GIFT as G, C18C_ITEM as I } from '../maps/c18c-names.js';
 import { S, N, SP, NO, CZ, OR, KP, SV, DK, GM, RB, KB, HN, KG, SE, ME, IS, KO, HH, TW, HT, MD, NR, HZ, NM, MH, MA, SH, FK, PT, C, K, W, mark, hush, sfx, act, gone, call, obj, toTime, NIGHT, NOW, sp, no, man, c, fadeOut, fadeIn, names18, next, hideN, far, kan, SHIPN, BACKN, shopT, shopM } from './story-c18c-kit.js';
 import { SHIPS } from './story-c18c-guest.js';
@@ -147,12 +147,12 @@ export const sideScripts18c = (on) => ({
 });
 export const SIDE18C_STORY = ['c18c_answer_event'];
 
-// 前からの 人: 前の より道・場面（印が つく 物）→ 今の 一言 ＋ 前の 用事（選ぶ 所・店 など）→ 前の 話
+// 前からの 人: 前からの たのまれごとの とちゅう → 前の より道・場面（印が つく 物）→ 今の 一言 ＋ 前の 用事（選ぶ 所・店 など）→ 前の 話
 const BUSY = (q) => !['say', 'sfx', 'wait'].includes(q[0]), OLDSCREEN = (x) => screenOld(x.here?.s, 'c18c_side'), TELL = ['call', (run) => tellScreenOld(run.world, run.init)];
 const run0 = (f, x) => (typeof f === 'function' ? f(x) || [] : f || []);
 const base = (f, x) => { QUIET18.on = true; try { return run0(f, x); } finally { QUIET18.on = false; } }; // 第2幕の 一言は ぬいた、前の 用事だけ
 const wrap = (prev, id) => (x) => {
-  const now = questNow18b(id)(x) ? null : TALK[id](x); if (!now) return run0(prev, x);
+  const now = questNow18b(id)(x) || oldQuest18(id)(x) ? null : TALK[id](x); if (!now) return run0(prev, x);
   if (id === 'c18a_orca_h') return [...now, ...coat18(x)]; // 第1幕の コートを まだ もらって いない 人
   const l = base(prev, x); if (l.some((q) => q[0] === 'flag')) return l;
   return id === 'c17d_ship' ? [...now, ...l.filter((q) => !(q[0] === 'say' && q[1] === SV))] : l.some(BUSY) ? [...now, ...l] : now;
