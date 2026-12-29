@@ -120,6 +120,7 @@ import { seaShade2D, SHADE_SPRITE } from './render/c15ax-shade.js';
 // 第102回 M1班: 歩く 1フレーム・かどを すりぬける（Node の テストでも 回せる 形）
 import { walkStep, nudgeStep } from './walk.js';
 import { newPos, notePos, stepPos } from './mate-pos.js'; // 家族の いちを ならす
+import { matesNow, mateHidden } from './mate-seat.js'; // 台本の 間の 家族の 立つ 所
 import { followPace, faceKeep } from './follow-pace.js'; // 自動追跡の 歩く・走る
 // 第64回 ⑥a: 赤く した 魔物の え（もとの え → 赤い え）
 const huntTints = new WeakMap();
@@ -506,7 +507,7 @@ export class Field {
     this.me.y = y;
     this.me.dir = dir || this.me.dir;
     this.me.trail = [];
-    this.stageView = null;
+    this.stageView = null; this.mateSeat = null;
     this.leaderCrumbs = [];
     this.slide = null;
     this.flow = null;
@@ -1102,32 +1103,16 @@ export class Field {
   }
 
   // ───────────── サーバーからの じょうほう ─────────────
-  onSnap(msg) {
-    if (msg.map !== this.mapId) return;
-    noteC9aSnap(this, msg.c9a); // 第90回 A班: 光の輪（パーティーの 明かり）
-    noteC9dSnap(this, msg.c9d); // 第93回 A班: スピカと ふた手に
-    noteC10aSnap(this, msg.c10); // 第94回 A班: 溶岩に 追われる
-    noteC10bSnap(this, msg.c10b); // 第95回 A班: 水の 高さ・こっそり
-    noteC10cSnap(this, msg.c10c); // 第97回 A班: 音の 橋
-    noteC11aSnap(this, msg.c11a); // 第100回 A班: ひとふで書きの 星座
-    noteC11bSnap(this, msg.c11b); // 第102回 A班: ホタルの 助け
-    noteC11cSnap(this, msg.c11c); // 第103回 A班: アルゴルの 台・家族の 台・見はりの カード・助け
-    noteC11dSnap(this, msg.c11d); // 第104回 A班: 音の 間
-    noteQs(this, msg.qs);
-    noteC14c(this, msg.c14); // 第147回 A役: 四つの 国の 組の ようす
-    noteBuddy(this, msg); // 第150回: 相棒
-    noteTraps(this, msg.tr); // 時間の わな
-    notePlay18(this, msg.sc18); // 第6部: つり合いの かご
-    if (msg.fc) this.fchests = msg.fc.map(([id, x, y]) => ({ id, x, y }));
+  noteOthers(players) {
     const seen = new Set(), now = performance.now();
-    for (const p of msg.players) {
+    for (const p of players) {
       seen.add(p.sid);
       let o = this.others.get(p.sid);
       if (!o) {
         o = { sid: p.sid, x: p.x, y: p.y, trail: [], sm: newPos(p.x, p.y), dir: p.dir, moving: !!p.mv };
         this.others.set(p.sid, o);
       }
-      Object.assign(o, { name: p.name, look: p.look, job: p.job, eq: p.eq, tx: p.x, ty: p.y, battle: !!p.b, away: !!p.aw, partyId: p.pid, fl: p.fl || [], air: !!p.air, ride: !!p.ride, wg: !!p.wg });
+      Object.assign(o, { name: p.name, look: p.look, job: p.job, eq: p.eq, tx: p.x, ty: p.y, battle: !!p.b, away: !!p.aw, far: !!p.far, partyId: p.pid, fl: p.fl || [], air: !!p.air, ride: !!p.ride, wg: !!p.wg });
       notePos(o, p, now); // いち・向き・足・乗り物の 絵は そろえて 少し 前の ようすを 出す（mate-pos.js）
       o.mt = p.mt || null; // のりもの（'dragon' … 星の竜。sky.js）
       o.bd = p.bd || 0; // 第150回: 第5部の 相棒（大きさ）
@@ -1146,6 +1131,27 @@ export class Field {
       }
     }
     for (const sid of [...this.others.keys()]) if (!seen.has(sid)) this.others.delete(sid);
+  }
+
+  onSnap(msg) {
+    const mates = matesNow(this, this.lastSnap = msg);
+    if (msg.map !== this.mapId) { if (mates) this.noteOthers(mates); return; }
+    noteC9aSnap(this, msg.c9a); // 第90回 A班: 光の輪（パーティーの 明かり）
+    noteC9dSnap(this, msg.c9d); // 第93回 A班: スピカと ふた手に
+    noteC10aSnap(this, msg.c10); // 第94回 A班: 溶岩に 追われる
+    noteC10bSnap(this, msg.c10b); // 第95回 A班: 水の 高さ・こっそり
+    noteC10cSnap(this, msg.c10c); // 第97回 A班: 音の 橋
+    noteC11aSnap(this, msg.c11a); // 第100回 A班: ひとふで書きの 星座
+    noteC11bSnap(this, msg.c11b); // 第102回 A班: ホタルの 助け
+    noteC11cSnap(this, msg.c11c); // 第103回 A班: アルゴルの 台・家族の 台・見はりの カード・助け
+    noteC11dSnap(this, msg.c11d); // 第104回 A班: 音の 間
+    noteQs(this, msg.qs);
+    noteC14c(this, msg.c14); // 第147回 A役: 四つの 国の 組の ようす
+    noteBuddy(this, msg); // 第150回: 相棒
+    noteTraps(this, msg.tr); // 時間の わな
+    notePlay18(this, msg.sc18); // 第6部: つり合いの かご
+    if (msg.fc) this.fchests = msg.fc.map(([id, x, y]) => ({ id, x, y }));
+    this.noteOthers(mates);
     const seenS = new Set();
     for (const s of msg.syms) {
       seenS.add(s.id);
@@ -1443,7 +1449,7 @@ export class Field {
       objs.push({ y: s.y, draw: () => this.drawSym(s, camX, camY) });
     }
     for (const o of this.others.values()) {
-      if (this.offStage(o.x, o.y, o.sid)) continue;
+      if (this.offStage(o.x, o.y, o.sid) || mateHidden(this, o)) continue;
       objs.push({ y: o.y, who: 1, x: o.x, draw: () => this.drawPlayer(m.ride15 ? { ...o, y: o.y - hop15(this, o) } : o, camX, camY, o.look, o.job, false, o.eq) });
       o.fl.forEach((f, i) => {
         if (this.stageView || (this.hideGuests && f.guest)) return;
@@ -1846,7 +1852,7 @@ export class Field {
       out.push({ key: 's:' + s.id, canvas: c, x: s.x, y: s.y, flip: s.dir === 'right', anchor: 2, lift: fly ? 0.35 + Math.sin(this.time / 200) * 0.12 : 0 });
     }
     for (const o of this.others.values()) {
-      if (this.offStage(o.x, o.y, o.sid)) continue;
+      if (this.offStage(o.x, o.y, o.sid) || mateHidden(this, o)) continue;
       // 大鳥に のっている 人（sky.js）
       if (this.game.sky?.entity3d(this, o, false, out, o.look, o.job, o.eq)) continue;
       const mate = o.partyId === this.game.party?.id;
@@ -2390,7 +2396,7 @@ export class Field {
     };
     const myParty = this.game.party?.id;
     for (const o of this.others.values()) {
-      if (this.offStage(o.x, o.y, o.sid)) continue;
+      if (this.offStage(o.x, o.y, o.sid) || mateHidden(this, o)) continue;
       const mate = o.partyId === myParty;
       const text = o.away ? `${o.name}（通信待ち）` : o.battle && mate ? `${o.name}（戦い中！近づくと参加）` : o.name;
       put('p:' + o.sid, text, o.x, o.y, mate ? 'party' : '');

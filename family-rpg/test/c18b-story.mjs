@@ -23,6 +23,7 @@ import { lateFlag } from '../public/js/shared/world/owner-sees.js';
 import { isNightFor } from '../public/js/shared/world/clock.js';
 import { fitView, spotOn } from '../public/js/client/render/look-fit.js';
 import { viewHalf } from '../public/js/client/render/field-dot.js';
+import { WXQ } from '../public/js/shared/data/weather-quest.js';
 import { screenOld, knownActs, SCREEN_ACTS } from '../public/js/shared/screen-maps.js';
 
 const print = (o) => console.log(JSON.stringify({ ok: true, ...o })), others = (l) => l.slice(1), YES = [...YES0, ['ついて行く', 0], ['夕方まで待つ', 0], ['丘へ行く', 0], ['下りる', 0]];
@@ -181,6 +182,8 @@ async function main(mode) {
     // より道2: 物 3つ → 持ち主 → 札が へる → いす・前かけ
     for (const [id, f] of [['yellowumb', K.o1], ['whiteball', K.o2], ['starlamp', K.o3]]) { await go(w, b, `c18b_x_${id}`); assert.ok(c.flags[f], id); } for (const [id, f] of [['wxq_rui', K.r1], ['fq_ball_kid2', K.r2], ['elder', K.r3]]) { assert.ok(SCRIPTS[id], id); await go(w, b, id); assert.ok(c.flags[f], id); await go(w, b, id); }
     for (const f of [K.t1, K.t2, K.t3]) { await go(w, b, 'c18b_x_kuga'); assert.ok(c.flags[f], f); } assert.ok(c.flags[G.maekake]); assert.ok(saw(b, 'いい、いすだ')); let n = await go(w, b, 'c18b_x_desk'); assert.ok(saw(b, '三件', n) || saw(b, '三　', n) || saw(b, '「お返し　三件。」', n));
+    // 黄色い かさは、雨の 日の かさの 用事の 前・最中・後の どれでも、町に 立って いる ルイに 話して 返せる。用事も そのまま 進む
+    for (const [name, add] of [['前', []], ['最中', [WXQ.on]], ['後', [WXQ.done]]]) { const w2 = fixedWorld(18369), q = await person(w2, 'ソラ', [...UPTO(K.shelf), K.o1, ...add]), f = q.s.char.flags, l = MAPS.overworld.npcs.filter((e) => e.script === 'wxq_rui' && condOk(e.show, w2.hasFlagFn(q.s))); assert.equal(l.length, 1, name); await place(q, 'overworld', 50, 58); await talkTo(q, 'overworld', l[0].id); assert.ok(await quiet(w2, [q])); assert.ok(saw(q, '一本前のかさ'), name); assert.ok(f[K.r1], name); if (name === '最中') { answers(q, [['黄色い', '黄色']]); const m = q.msgs.length; await talkTo(q, 'overworld', l[0].id); assert.ok(await quiet(w2, [q])); assert.ok(steps(q, m).some((e) => e[0] === 'choice') || q.msgs.slice(m).some((e) => JSON.stringify(e).includes('どのかさを渡す')), '雨の日の 用事も できる'); } }
     // 後から 来た 家族も 1人 1つ
     const m = await person(w, 'ママ'); await joinParty(w, b, m); for (let i = 0; i < 2; i++) { runScript(w, m.s, 'c18b_x_kuga'); await quiet(w, [b, m]); } assert.ok(m.s.char.flags[G.megane] && m.s.char.flags[G.maekake]);
     n = await go(w, b, 'c18a_x_door7'); assert.equal(b.s.map, W.kuga); assert.ok(c.flags[K.door]); print({ errand: 1 });

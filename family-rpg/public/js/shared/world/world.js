@@ -274,12 +274,13 @@ export class GameWorld {
     s.moving = false;
     s.hidden = s.napping = false;
     // パーティーの さそいと 鐘は のこす（つなぎ直したら もう 一度 出す）
+    const scene = s.busy === 'script' && !!s.runId && !s.battleId; // 場面・話の 途中（戦いでは ない）
     battleLeave(this, s);
     resultDone(this, s); // 第61回: けっかを 読んでいる 時に 切れた リーダー → 仲間の まども とじる
     for (const run of [...this.runs.values()]) run.turnGone(s); // 名前を つけて いる とちゅうで 切れた → 台本を 始めた 人が かわりに
     const p = partyOf(this, s);
     if (p && p.members.length > 1) {
-      this.broadcastToParty(p, { t: 'toast', text: `${s.char.name}の通信がとぎれた…\nもどってくるまでオートで戦うよ` });
+      this.broadcastToParty(p, { t: 'toast', text: `${s.char.name}の通信がとぎれた…\n${scene ? 'もどってくるまで、少し待ってね' : 'もどってくるまでオートで戦うよ'}` });
       this.sendParty(p);
     }
     this.broadcastPlayers();
