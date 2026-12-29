@@ -23,7 +23,7 @@ const bowlScene = () => [
   ...mark(K.bowl), fadeOut, ...gone('seto', 'ke', 'sp', 'no'), ...bowlsGone(),
 ];
 // ───── 0-2 へたな、ぬい目 ─────  はしごの 下
-const [LX, LY] = [TN.ladderOut.x - 1.5, TN.ladderOut.y + 1.4], HB = [LX + 2.6, LY - 1.6], SEWERS = [['homori', LX - 3, LY - 1.4, 'right'], ['mohei', LX - 1.7, LY - 1.8, 'down'], ['nabe', LX - 4.2, LY - 0.6, 'right'], ['kassha', LX - 4.4, LY + 0.8, 'right']], TOWNN = ['c18d_seto_b', 'c18d_haruka_b'];
+const [LX, LY] = [TN.ladderOut.x - 1.5, TN.ladderOut.y + 1.4], HB = [LX + 2.6, LY - 1.6], SEWERS = [['homori', LX - 3, LY - 1.4, 'right'], ['mohei', LX - 1.7, LY - 1.8, 'down'], ['nabe', LX - 4.2, LY - 0.6, 'right'], ['kassha', LX - 4.4, LY + 0.8, 'right']], TOWNN = ['c18d_seto_b', 'c18d_haruka_b', ...['nabe', 'ko', 'haha', 'kassha', 'ichi', 'arai', 'mado', 'homori', 'hatome', 'narabi'].map((k) => `c18c_${k}_n`)];
 const sewScene = () => [
   fadeOut, ['guestHide', true], ['teleport', W3.town, LX, LY, 'up'], DAY, ['bgm', M3.town, { level: 0.3 }], ...hideN(TOWNN), ...SEWERS.flatMap(([k, x, y, d], i) => [man(k, x, y, d, '_sit'), prop(`nu${i}`, 'nuno', x + (d === 'right' ? 0.3 : 0), y + 0.35)]), hk('_sit', ...HB, 'down'), prop('nh', 'nuno', HB[0], HB[1] + 0.35), sp(LX + 1.6, LY + 0.5, 'left'), no(LX + 1.9, LY + 1.7, 'left'),
   lookAll(LX - 1, LY - 0.8, folk([LX - 1.7, LY - 1.8], [LX - 3, LY - 1.4], HB, [LX, LY], [LX + 1.9, LY + 1.7]), 'talk'), fadeIn, cloth, hush(1500), ...S(FK.homori, 'そこは、少し、もどるんだ。'), ...S(MH, 'もどってるよ。'), ...S(FK.homori, 'もどり過ぎだ。\nもう、初めの所にいる。'), hush(2600), ...S(MH, '……半日、ぬったんだが。'), ['look', HB[0] - 0.8, HB[1] + 0.8], hush(1900),
@@ -38,7 +38,7 @@ const sewScene = () => [
 ];
 // ───── 1 かご ─────  町の 入口。曲は 無い（ガラスの 音だけ）
 const [GX, GY] = c(TN.hem), LEFT = [['nabe', 0.2], ['arai', 1.3], ['ko', 2.4], ['haha', 3.5], ['mado', 4.6]], RIGHT = [['kassha', 0.2], ['ichi', 1.3], ['homori', 2.4], ['hatome', 3.5], ['narabi', 4.6]], CROWD = [...LEFT, ...RIGHT].map(([k]) => k);
-const stand = (l, x, d) => l.map(([k, y]) => man(k, x, GY - y, d)), KUGA = [GX + 1.3, GY + 1.2], bin43 = sfx('c18d_bin_43');
+const stand = (l, x, d) => l.map(([k, y]) => man(k, x, GY - 1.1 - y, d)), KUGA = [GX + 1.3, GY + 1.2], bin43 = sfx('c18d_bin_43');
 const kagoStage = () => [
   ['bgm', null], fadeOut, ['guestHide', true], ['teleport', W3.town, GX, GY - 5.6, 'down'], ...light('dusk'), ...hideN(TOWNN), ...stand(LEFT, GX - 2.8, 'right'), ...stand(RIGHT, GX + 2.8, 'left'), set('', GX + 1.5, GY - 3.2, 'down'), hk('', GX - 1.6, GY - 4.4, 'down'), sp(GX - 1.7, GY - 5.8, 'down'), no(GX + 1.7, GY - 5.8, 'down'),
 ];

@@ -11,6 +11,6 @@ export const DOORS18D = {
   b: { door: q(16, 21), lamp: q(14, 22), at: q(16, 22), towa: q(18, 23), area: { x: 13, y: 22, w: 7, h: 4 } }, // 布屋（2段目）
   c: { door: q(19, 9), lamp: q(17, 10), at: q(19, 10), towa: q(21, 10), area: { x: 16, y: 10, w: 5, h: 3 } }, // 灯の番の 人（3段目）
 };
-export const TN = { ...T3, setoB: q(28, 10), harukaB: q(24, 44), harukaD: q(29, 43), harukaT: q(35, 7), hem: q(26, 45), kago: q(30, 11), end: q(33, 11), kado: q(31, 9), row1: q(8, 22), road17: q(28, 25), square: q(26, 40), suna: q(26, 42), stage: { x: 18, y: 35, w: 17, h: 9 } }; // hem 町の 入口・end 3段目の 道の 終わり（3-1）・row1 十六軒の 1軒目（並んで いた 男の 家）・road17 十七（3-3）・stage 朝の 広場の 線
+export const TN = { ...T3, setoB: q(28, 10), harukaB: q(24, 44), harukaD: q(29, 43), harukaT: q(35, 7), hem: q(26, 45), kago: q(30, 11), end: q(33, 11), kado: q(31, 9), row1: q(8, 22), road17: q(28, 27), square: q(26, 40), suna: q(26, 42), stage: { x: 18, y: 35, w: 17, h: 9 } }; // hem 町の 入口・end 3段目の 道の 終わり（3-1）・row1 十六軒の 1軒目（並んで いた 男の 家）・road17 十七（3-3）・stage 朝の 広場の 線
 export const ED = { ...E3, fuura: q(36, 11), stop: q(33, 11), isu: q(34, 14), ato: [[22, 27], [22, 24], [23, 21], [25, 19], [27, 17], [29, 15], [31, 14], [33, 12]] }; // fuura 町の 外れ（5-2。宿り木の 方）・isu ふえた いす・ato 船団から つづく 大きな 足跡
 export const FN = NEST_POS18D, TK = TRUNK_POS18D, UR = TOP_POS18D;
