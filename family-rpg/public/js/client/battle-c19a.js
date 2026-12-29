@@ -183,7 +183,7 @@ export function sky19(scene, x, c, cx, py, w, h, base, H) {
       if (!a.alive) return;
       const mine = kasaOf(c, a.id), host = hostOf(c, a.id), soon = has(c.hiraku19, a.id);
       const roof = (k, a) => { x.save(); x.beginPath(); x.rect(px - 40, top - 60, 80, 64); x.clip(); P(x, 'm20kasa', px, top + 3 + Math.sin(t / 900 + i) * 0.8, k, { a }); x.restore(); }; // 柄が 顔に かからない ように、上の 布だけ
-      if (mine) { roof(42, base); H.label(x, `あと${mine.left}`, px, top - 21, base, '#ffe9a0', 9); } else if (host != null) { roof(32, base * 0.8); H.label(x, '中', px, top - 16, base, '#d8e4ec', 9); } else if (soon) P(x, 'm20kasatoji', px + 13, top + 14, 24, { a: base });
+      if (mine) { roof(42, base); H.label(x, `あと${mine.left}`, px, top - 4, base, '#ffe9a0', 9); } else if (host != null) { roof(32, base * 0.8); H.label(x, '中', px, top - 4, base, '#d8e4ec', 9); } else if (soon) P(x, 'm20kasatoji', px + 13, top + 14, 24, { a: base });
     },
   });
 }
