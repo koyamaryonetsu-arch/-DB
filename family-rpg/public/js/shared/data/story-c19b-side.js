@@ -65,7 +65,7 @@ const LOOK = {
 LOOK.hi = o('油が、ふちまで、入っている。'); // 灯そのもの（調べる 文は 台本に 無い ので 短く）
 // ───── 前からの 人・物 ─────
 const OVER = {
-  c18c_t_arai: say('arai', FK.arai, [['asa', '干せば、三日で、かわいた。\n一日じゃ、体が、困るよ。']]), c18c_t_nuno: say('nuno', FK.nuno, [['asa', 'しわのまま、買って行った人が\nいるよ。……ものずきだねえ。']]), c18c_t_homori: say('homori', FK.homori, [['asa', '一度だけなら、ゆれも、する。', '……二度は、ないよ。']]), c18c_t_kassha: say('kassha', FK.kassha, [['asa', '綱が、ぎし、と言うんだ。\n……鳴る綱を、忘れとった。']]), c18c_t_ko: say('ko', FK.ko, [['asa', 'しわ、さわらせてもらった。\n海の方、向いてた。']]),
+  c18c_t_arai: say('arai', FK.arai, [['asa', '干せば、三日で、かわいた。\n一日じゃ、体が、困るよ。']]), c18c_t_nuno: say('nuno', FK.nuno, [['asa', 'しわのまま、買って行った人が\nいるよ。……ものずきだねえ。']]), c18c_homori: say('homori', FK.homori, [['asa', '一度だけなら、ゆれも、する。', '……二度は、ないよ。']]), c18c_t_kassha: say('kassha', FK.kassha, [['asa', '綱が、ぎし、と言うんだ。\n……鳴る綱を、忘れとった。']]), c18c_t_ko: say('ko', FK.ko, [['asa', 'しわ、さわらせてもらった。\n海の方、向いてた。']]),
   c19a_t_tsugi: say('tsugi', TG, [['asa', 'わたし、結び目、練習してます。\n自分の指が、結べました。']]), c18c_t_mohei: say('mohei', MH, [['act2', '戸が、ひとりでに、開くんだ。\n客かと思って、六回、出た。'], ['asa', 'おかみは、もう、五はい食べない。\n足りてる、という顔だ。']]),
   c19a_t_towa: say('towa', TW, [['act2', '糸は、足ります。\n……手の方が、足りません。', [...S(TW, 'あの子の手は、よい手です。\n……大事に、していません。'), ...S(NO, 'だれに、似たんだ。'), hush(900), ...S(TW, 'さあ。')]], ['asa', '急いでいる顔は、玉に、\nうつります。', '足は、クガが、うるさいので。']]),
   c19a_t_kuga: (x) => { const f = x.flag; return f(C.act2) ? S(KG, '舟の綱を、三回、まき直した。\n風ってのは、面どうだな。') : half(f) ? cyc(x, '19b:kuga1', KG, ['つめは、短く切っとけ。\n……ハルカに、言っとけ。', '花が、二本になってる？\n……勝手に、ふえるんだ。']) : f(C.start) ? S(KG, 'しわは、真正面で受けろ。\n人の話と、同じだ。') : null; },
@@ -83,6 +83,6 @@ const wrap = (prev, id) => (x) => {
 export function applySide19b(SCRIPTS) { for (const id of Object.keys(OVER)) { const prev = SCRIPTS[id]; if (prev) SCRIPTS[id] = Object.assign(wrap(prev, id), typeof prev === 'function' ? prev : {}); } }
 export const sideScripts = (on) => ({
   ...Object.fromEntries(Object.entries(LOOK).map(([k, f]) => [`c19b_x_${k}`, on(f)])),
-  c19b_t_haruka: on(haruka), c19b_t_shio: on(shio), c19b_t_hori: on((x) => (x.flag(C.oto) ? [] : shizukani(x))), c19b_t_kago: on(kago), c19b_t_hadashi: on(hadashi), c19b_t_sae: on(sae), c19b_t_touji: on(touji), c19b_t_okumi: on(okumi), c19b_t_seto: on(seto),
+  c19b_t_haruka: on(haruka), c19b_t_shio: on(shio), c19b_t_hori: on(shio), c19b_t_kago: on(kago), c19b_t_hadashi: on(hadashi), c19b_t_sae: on(sae), c19b_t_touji: on(touji), c19b_t_okumi: on(okumi), c19b_t_seto: on(seto),
 });
 void E; void sndB;

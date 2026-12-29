@@ -3,9 +3,8 @@
 import { npc, after, trig, act, chests } from './c16-kit.js';
 import { HARUKA18 } from './c18a-names.js';
 import { SETO18 } from './c18b-names.js';
-import { FOLK18C, TOWA18 } from './c18c-names.js';
+import { TOWA18 } from './c18c-names.js';
 import { C18C_MAP as WC } from './c18c-flags.js';
-import { C18D_MAP } from './c18d-flags.js';
 import { C19A, C19A_MAP as WA } from './c19a-flags.js';
 import { OKUMI19 } from './c19a-names.js';
 import { C19A_POS } from './c19a-rows.js';
@@ -25,7 +24,7 @@ const thing = (m, id, name, p, look, script, show, o = {}) => N(m, id, name, p, 
 const items = (m, id, l, show) => { if (m) for (const [x, y, w = 1] of l) for (let i = 0; i < w; i++) act(m, x + i, y, `c19b_x_${id}`, show); };
 
 export function attachPeople19b(maps) {
-  const [o1, o2, o3, k1, k2, k3] = [W.o1, W.o2, W.o3, W.k1, W.k2, W.k3].map((id) => maps[id]), [O1, O2, O3, K1, K2, K3] = [W.o1, W.o2, W.o3, W.k1, W.k2, W.k3].map((id) => P[id]), sea = maps[WA.sea], dock = maps[WA.dock], town = maps[WC.town], edge = maps[WC.edge], top = maps[C18D_MAP.top];
+  const [o1, o2, o3, k1, k2, k3] = [W.o1, W.o2, W.o3, W.k1, W.k2, W.k3].map((id) => maps[id]), [O1, O2, O3, K1, K2, K3] = [W.o1, W.o2, W.o3, W.k1, W.k2, W.k3].map((id) => P[id]), sea = maps[WA.sea], dock = maps[WA.dock], town = maps[WC.town], edge = maps[WC.edge];
   // ───── しかけの 絵: ふいご・石の 粒（何番目か）─────  絵だけ（しらべると world/c19b-play.js が 受ける）
   for (const [id, b] of Object.entries(PLAY19B)) {
     const deco = (k, name, [x, y], look) => thing(maps[id], k, name, q(x, y), look, '', undefined, { deco: true, noShadow: true });
@@ -39,14 +38,14 @@ export function attachPeople19b(maps) {
     hide(towa, C19A.act1); hide(hkc, K.asa); const T = (id, art, script, show) => N(town, id, TOWA18, CAFE.towa, spr18d('towa', art), script, show, { dir: 'left', solid: false });
     T('towa_0', '_sit', 'c19b_start0_event', after(C19A.act1, K.asa)); T('towa_c', '_sit', 'c19a_t_towa', after(K.asa, C.act2)); T('towa_a', '_sit', 'c19a_t_towa', after(C.act2)); N(town, 'haruka_c', HARUKA18, CAFE.haruka, 'c18a_haruka', 'c19b_t_haruka', after(C.act2), { dir: 'right', solid: false });
     for (const id of ['c18d_seto_t', 'c18c_seto_up']) hide(oldOf(town, id), K.asa); N(town, 'seto_g', SETO18, GATE19.seto, spr18d('seto'), 'c19b_t_seto', after(K.asa, C.act2), { dir: 'right' }); N(town, 'seto_h', SETO18, GATE19.seto, spr18d('seto', '_kakou'), 'c19b_t_seto', after(C.act2), { dir: 'right' });
-    thing(town, 'hi', '灯', GATE19.hi, P19B.akari, 'c19b_x_hi', after(K.asa)); thing(town, 'abura', '油の缶', GATE19.abura, P19B.abura, 'c19b_x_abura', after(K.asa)); thing(town, 'ita', '板', GATE19.ita, P19B.ita, 'c19b_x_ita', after(C.act2)); N(town, 'homori', FOLK18C.homori, MADOB19, spr18d('homori'), 'c18c_t_homori', after(K.asa), { dir: 'down', solid: false }); hide(oldOf(top, 'c18d_homori_u'), K.asa);
+    thing(town, 'hi', '灯', GATE19.hi, P19B.akari, 'c19b_x_hi', after(K.asa)); thing(town, 'abura', '油の缶', GATE19.abura, P19B.abura, 'c19b_x_abura', after(K.asa)); thing(town, 'ita', '板', GATE19.ita, P19B.ita, 'c19b_x_ita', after(C.act2));
     items(town, 'arau', [[10, 26, 4]], after(K.asa, C.act2)); items(town, 'mihon', [[14, 26]], after(K.asa, C.act2)); items(town, 'tsuna', [[10, 26, 5]], after(C.act2)); items(town, 'aoi', [[50, 35], [50, 36], [50, 37], [50, 38]], after(C.act2)); items(town, 'madoie', [[16, 21, 2]], after(C.act2));
   }
-  if (maps.over) thing(maps.over, 'dote_t', '綱', q(24, 112), P19B.shiwa, 'c19b_x_dote', after(C.act2), { noShadow: true });
+  if (maps.overworld) thing(maps.overworld, 'dote_t', '綱', q(19, 112), P19B.shiwa, 'c19b_x_dote', after(C.act2), { noShadow: true });
   // ───── 1 船着き場・根の 海 ─────  ハルカは この 後 ずっと いっしょ（それぞれの 地図に いる）
   const hk = (m, id, p, show, dir = 'down', script = 'c19b_t_haruka') => N(m, id, HARUKA18, p, 'c18a_haruka', script, show, { dir, solid: false });
   if (dock) { const D = C19A_POS[WA.dock]; hk(dock, 'haruka_d', D.haruka, after(K.asa, C.start), 'down', 'c19b_start_event'); trig(dock, 'c19b_start_event', { x: 7, y: 12, w: 12, h: 1 }, after(K.asa, C.start)); items(dock, 'fune', [[12, 14, 2]], after(K.asa, C.start)); }
-  if (sea) trig(sea, 'c19b_moya_event', { x: 0, y: 18, w: sea.w, h: 4 }, after(C.start, K.moya)); for (const m of [sea, dock, town, edge]) if (m) trig(m, 'c19b_iki_event', all(m), after([C.oto, C.kemuri], C.act2));
+  if (sea) trig(sea, 'c19b_moya_event', { x: 0, y: 18, w: sea.w, h: 4 }, after(C.start, K.moya)); for (const m of [sea, dock, town, edge]) if (m) { trig(m, 'c19b_iki_event', all(m), after([C.oto, C.kemuri], C.act2)); m.triggers.sort((a, b) => /^c19b_\w+_event$/.test(b.script) - /^c19b_\w+_event$/.test(a.script)); } // 場面は、前からの 線（夜の 声など）より 先に
   // ───── 2〜4 音の 島 ─────
   const row = (m, y) => ({ x: 6, y, w: m.w - 12, h: 1 }), wide = (r, m) => ({ ...r, x: 6, w: m.w - 12 });
   trig(o1, 'c19b_oto_event', all(o1), after(C.start, K.o1)); trig(o1, 'c19b_te_event', row(o1, 36), after(K.o1, K.o2)); trig(o1, 'c19b_ashi_event', row(o1, 31), after(K.o2, K.o3)); trig(o1, 'c19b_ashi_event', { x: 15, y: 32, w: 5, h: 4 }, after(K.o2, K.o3)); trig(o2, 'c19b_ishi_event', { x: 33, y: 38, w: 9, h: 8 }, after(K.o1, K.o4)); trig(o2, 'c19b_ishi_event', O2.yuka, after(K.o1, K.o4)); trig(o2, 'c19b_yuka_event', O2.yuka, after(K.o4, K.yuka));
@@ -55,6 +54,7 @@ export function attachPeople19b(maps) {
   const H1 = q(27, 34), H2 = q(18, 37), man = (m, id, name, p, look, art, script, dir) => { N(m, id, name, p, spr19b(look, art), script, after(K.o1, C.oto), { dir }); N(m, `${id}_a`, name, p, spr19b(look, art), script, after(C.oto), { dir }); };
   man(o1, 'shio', SHIO19, O1.hori, 'shio', '_kuwa', 'c19b_t_shio', 'down'); man(o1, 'kago', KAGO19, O1.kago, 'kago', '', 'c19b_t_kago', 'right'); man(o1, 'ha', SHIO19, H1, 'hori_a', '', 'c19b_t_hori', 'down'); man(o1, 'hb', SHIO19, H2, 'hori_b', '', 'c19b_t_hori', 'right'); man(o2, 'hada', HADASHI19, O2.hadashi, 'hadashi', '', 'c19b_t_hadashi', 'down'); man(o2, 'hc', SHIO19, O2.hori, 'hori_c', '', 'c19b_t_hori', 'left');
   N(o2, 'sae', ISHI19, O2.sae, spr19b('sae', '_sit'), 'c19b_t_sae', after(K.o1, K.shizuka), { dir: 'right' }); N(o2, 'sae_a', SAE19, O2.sae, spr19b('sae', '_sit'), 'c19b_t_sae', after(C.oto), { dir: 'right' });
+  for (const id of [WA.t1, WA.a1]) for (const n of maps[id]?.npcs || []) if (/^c19a_okumi/.test(n.id)) hide(n, K.o1); // オクミは こちらの 島へ（品は 前の 店の 分も ならぶ）
   N(o1, 'okumi', OKUMI19, O1.okumi, spr19('okumi', '_nuno'), 'c19b_t_okumi', after(K.o1, C.oto), { dir: 'left' }); N(o1, 'okumi_a', OKUMI19, O1.okumi, spr19('okumi'), 'c19b_t_okumi', after(C.oto), { dir: 'left' }); act(o1, O1.hashira.x, O1.hashira.y, 'c19b_hashira_o', after(C.start)); act(o2, O2.koshi.x, O2.koshi.y, 'c19b_ishi_event', after(K.o1, K.o4));
   // 調べる 物。布の かかった 結晶・ふつうの 結晶は、置き物（絵の 係の c19b-decor.js）の 立って いる かべの マスに
   const foot = (s) => [Math.floor(s.x), Math.round(s.y - 1.26)], spots = (m, re, n) => { const l = [], see = new Set(); for (const s of m.scenery || []) if (re.test(s.k) && s.not) { const p = foot(s), k = p.join(); if (!see.has(k) && l.length < n) { see.add(k); l.push(p); } } return l; };

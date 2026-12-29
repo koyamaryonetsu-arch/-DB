@@ -56,9 +56,9 @@ async function main(mode) {
     print({ cuts: 1 });
   }
   if (mode === 'cut') {
-    const LIST = [[null, '残りは、固い。'], [K.asa, '行け。'], [C.start, '海だよ、ここ。'], [K.moya, '……何か、言え。'], [K.o1, '合図。'], [K.o3, '石に耳を'], [K.o4, '……もう、いい。'], [K.k1, '乗れる。'], [K.k2, 'いつもの分です。'], [K.k2, 'まだ、やった事が、ないんです。'], [K.k4, '燃えてるの？'], [K.k4, '少し、しょっぱい。'], [C.kemuri, '来たか。'], [C.kemuri, 'あれ、何。青いの。'], [C.kemuri, '……四十一。四つで。']];
-    for (const who of [0, 1]) for (const [f, txt] of LIST) { if (process.env.CUT_TXT && !txt.includes(process.env.CUT_TXT)) continue;
-      const at0 = `${who ? '家族' : 'リーダー'} ${txt}`, w = fixedWorld(19716, { offline: false }), a = await person(w, 'ソラ', UPTO(f)), b = await person(w, 'ママ'); await joinParty(w, a, b); const l = [a, b]; for (const q of l) answers(q, YES()); let hit = false; const x = l[who], om = x.onMsg;
+    const LIST = [[null, '残りは、固い。'], [K.asa, '行け。'], [C.start, '海だよ、ここ。'], [K.moya, 'まねするな。'], [K.o1, 'c19b_kago_kata'], [K.o3, 'cut_f_zurasu'], [K.o4, 'ノクトの声だ。'], [K.o4, '……なあに。'], [K.o4, 'ハルカ。'], [K.k1, '乗れる。'], [K.k2, 'いつもの分です。'], [K.k2, 'まだ、やった事が、ないんです。'], [K.k4, '燃えてるの？'], [K.k4, '少し、しょっぱい。'], [C.kemuri, '来たか。'], [C.kemuri, 'あれ、何。青いの。'], [C.kemuri, '……四十一。四つで。']];
+    for (const who of [0, 1]) for (const [f, txt] of LIST) { if (process.env.CUT_WHO && +process.env.CUT_WHO !== who) continue; if (process.env.CUT_TXT && !txt.includes(process.env.CUT_TXT)) continue;
+      if (process.env.V) console.log(who, txt); const at0 = `${who ? '家族' : 'リーダー'} ${txt}`, w = fixedWorld(19716, { offline: false }), a = await person(w, 'ソラ', UPTO(f)), b = await person(w, 'ママ'); await joinParty(w, a, b); const l = [a, b]; for (const q of l) answers(q, YES()); let hit = false; const x = l[who], om = x.onMsg;
       x.onMsg = (m) => { om(m); if (!hit && m.t === 'script' && JSON.stringify(m.steps).includes(txt)) { hit = true; D.cut(x); } };
       for (const [k, g] of NEXT) { if (hit) break; if (a.s.char.flags[k]) continue; try { await g(l, { max: 6000 }); } catch (e) { if (!hit) throw e; } } assert.ok(hit, txt);
       const rest = l[1 - who]; await until(w, [rest], () => !rest.s.busy, 12000); assert.ok(!rest.s.busy, `${at0}: のこった 人は 自由に`); assert.ok(D.stands(rest), `${at0} ${rest.s.map}`); const n = new Bot(w, x.name); await n.login(); n.send({ t: 'play', id: x.s.char.id }); n.s.repelUntil = 1e15; l[who] = n; answers(n, YES()); await quiet(w, l, 12000); for (const q of l) assert.ok(!q.s.busy, `${at0} もどった 後`);
