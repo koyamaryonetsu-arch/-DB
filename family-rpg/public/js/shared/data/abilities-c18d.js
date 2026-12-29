@@ -39,8 +39,8 @@ export const C18D_ABILITIES = {
   [ENTER]: cmd('先に入る', 'さきにはいる', 'c18kEnter', '枝のゆれた巣へ、先に入る。借り巣は、その巣へ入れない。入った人は、つつき出される。'),
 
   // ── 息づまり ──
-  m19i_knob: { name: 'こぶで打つ', kana: 'こぶでうつ', ...M, target: 'enemy', effect: { type: 'phys', mult: 0.43 }, cast: '木のこぶが、{t}を打った！', anim: 'smash', desc: '重い木のこぶで打つ。1体にダメージ。' },
-  m19i_whirl: { name: '胸のうず', kana: 'むねのうず', ...M, target: 'enemies', effect: { type: 'magic', base: [186, 206], thr: 99, element: 'wind' }, cast: '{a}の胸で、葉と古い羽が、うずを巻いた！', anim: 'wind_petal', desc: '胸にたまった葉と羽が、うずを巻く。全員に風のダメージ。' },
+  m19i_knob: { name: 'こぶで打つ', kana: 'こぶでうつ', ...M, target: 'enemy', effect: { type: 'phys', mult: 0.455 }, cast: '木のこぶが、{t}を打った！', anim: 'smash', desc: '重い木のこぶで打つ。1体にダメージ。' },
+  m19i_whirl: { name: '胸のうず', kana: 'むねのうず', ...M, target: 'enemies', effect: { type: 'magic', base: [208, 230], thr: 99, element: 'wind' }, cast: '{a}の胸で、葉と古い羽が、うずを巻いた！', anim: 'wind_petal', desc: '胸にたまった葉と羽が、うずを巻く。全員に風のダメージ。' },
   [HEAVY]: me('息を送る', 'いきをおくる', 'c18iHeavy', '重い風を、こぶの向いた人の胸へ送る。身を守っていれば、入らない。'),
   [STILL]: me('止まる息', 'とまるいき', 'c18iStill', '息を止める。次に動くまで、風が入らない。'),
   [BLOW]: cmd('息を吐く', 'いきをはく', 'c18iBlow', '胸にたまった風を、吐き返す。たまるほど強い。同じ間に二人が吐くと、ぶつかってむせる。'),
