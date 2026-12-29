@@ -17,7 +17,8 @@ function back(src, px) { // px … 光の ふちの 太さ（画素）
   const hi = sil('rgba(255,252,232,1)'); g.globalAlpha = 0.34; for (const [x, y] of [[-2, -1], [2, -1], [0, -2], [-1.4, -1.6], [1.4, -1.6]]) g.drawImage(hi, at + x * px, at + y * px); g.globalAlpha = 1; for (const [x, y] of [[-1, 0], [1, 0], [0, -1], [-0.7, -0.7], [0.7, -0.7]]) g.drawImage(hi, at + x * px, at + y * px);
   const b = makeCanvas(w, h), q = b.getContext('2d'); q.drawImage(src, 0, 0); q.globalCompositeOperation = 'source-atop'; const l = q.createLinearGradient(0, 0, 0, h); l.addColorStop(0, 'rgba(40,44,66,0.34)'); l.addColorStop(0.5, 'rgba(36,40,62,0.52)'); l.addColorStop(1, 'rgba(30,32,52,0.66)'); q.fillStyle = l; q.fillRect(0, 0, w, h); g.drawImage(b, at, at); return o;
 }
-function hero(m) { let f = null; try { f = paintFrame({ act: 'idle', look: m.look || SAMPLE[0].look, job: m.job || 'hero', ek: equipKey(m.eq || undefined, m.job || 'hero'), dir: 'up', i: 0, res: 8 }); } catch { const s = SAMPLE[0]; f = paintFrame({ act: 'idle', look: s.look, job: s.job, ek: equipKey(undefined, s.job), dir: 'up', i: 0, res: 8 }); } const p = 2; return { c: back(canvasOf(f.w, f.h, f.rgba), p), ax: f.ax * 8 + p * 2, ay: f.ay * 8 + p * 2, r: 8 }; }
+const shot = (m, dir) => { try { return paintFrame({ act: 'idle', look: m.look || SAMPLE[0].look, job: m.job || 'hero', ek: equipKey(m.eq || undefined, m.job || 'hero'), dir, i: 0, res: 8 }); } catch { const s = SAMPLE[0]; return paintFrame({ act: 'idle', look: s.look, job: s.job, ek: equipKey(undefined, s.job), dir, i: 0, res: 8 }); } };
+function hero(m) { const f = shot(m, 'up'), p = 2; return { c: back(canvasOf(f.w, f.h, f.rgba), p), ax: f.ax * 8 + p * 2, ay: f.ay * 8 + p * 2, r: 8 }; }
 // 1列に ならべる。x … まん中 0 の たんい・foot … 足もと。w0 … 使える はば。→ [{ c, x, y, k（1たんい = 何画素ぶんの 逆）}]
 export function folkRow(folk, { w0 = 180, z = 1, two = false, towa = 1 } = {}) {
   const F = (folk?.length ? folk : SAMPLE).slice(0, 12), n = F.length, L0 = F.map(hero), out = []; let T = null; if (towa) { const src = fine(44, 66, (K) => stand(K.sub(0, 26, 0, 0.98), TOWA, 'towa', 'up', 0, {})); T = { c: back(src, 2), ax: 92, ay: 240, r: 6.48, tw: 1 }; }
@@ -26,3 +27,6 @@ export function folkRow(folk, { w0 = 180, z = 1, two = false, towa = 1 } = {}) {
 }
 // 1人を かく。sag … かたが 下がる（0〜1）。1ドット = 1.62 × z たんい
 export function putFolk(g, q, x, y, sag = 0) { const { p, z } = q, k = (p.tw ? 1.5 : 1.86) / p.r * z, h = p.c.height * k; g.save(); g.translate(x, y); g.scale(1 + sag * 0.012, 1 - sag * 0.03); g.drawImage(p.c, -p.ax * k, -p.ay * k, p.c.width * k, h); g.restore(); }
+// 逆光に しない 1人（向きを えらべる）: { c, ax, ay } … 1ドット = 8画素。舟が 回る 大写し（c19b-cut-umi.js）
+export const folkOf = (folk) => (folk?.length ? folk : SAMPLE).slice(0, 12);
+export const folkDir = (m, dir) => { const f = shot(m, dir); return { c: canvasOf(f.w, f.h, f.rgba), ax: f.ax * 8, ay: f.ay * 8 }; };

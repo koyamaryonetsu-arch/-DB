@@ -68,3 +68,4 @@ export function namiTe(W, H) {
       full(g, rail); g.save(); g.globalCompositeOperation = 'soft-light'; glow(g, -30, -40, 110, '255,255,240', 0.6); g.restore(); vig(g, f, '24,60,72', 0.4); } }; });
 }
 void cos; void PI; void floor; void TAU; void STONE;
+export { deep as deep19, backBoat as backBoat19 }; // 第2幕の 大写し（c19b-cut-umi.js）で つかう
