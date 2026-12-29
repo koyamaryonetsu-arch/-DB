@@ -1,6 +1,6 @@
 // 主人公の なめらかな うごき（見本。ゲームからは まだ よばない）
 //   paintHero(look, job, equip, dir, 0, res, { act, t, blink }) で つかう
-//   act: 'idle'（立つ） | 'walk' | 'run' | 'swing'（右手の ぶきを ふる）  t: 0〜1  blink: 0 | 1（はんぶん） | 2（とじる）
+//   act: 'idle'（立つ） | 'walk' | 'run' | 'swing'（右手の ぶきを ふる） | 'atk'（pose: render/hero-poses.js の 決まった 構え）  t: 0〜1  blink: 0 | 1（はんぶん） | 2（とじる）
 //
 // ・ほねぐみ（gait）: あしの つく 所・けり出し・ひざ・うで・こしと あたまの 上下を t から つづけて 計算する
 // ・からだに おくれて つく もの（かみ・マント・スカート）は、職業ごとの 絵を さわらずに、
@@ -16,7 +16,8 @@ const mix2 = (a, b, t) => [mix(a[0], b[0], t), mix(a[1], b[1], t)];
 // えの まわりの よはく（マス）。ふつうの 32×42 より 広い（とびはねる・マントが なびく・剣を ふる）
 export const MARGIN = { l: 5, t: 6, b: 2 };
 export const MARGIN_SWING = { l: 14, t: 12, b: 4 };
-export const marginOf = (act) => (act === 'swing' ? MARGIN_SWING : MARGIN);
+export const MARGIN_ATK = { l: 24, t: 16, b: 8 }; // 腕を のばして 長い 武器を つき出す
+export const marginOf = (act) => (act === 'swing' ? MARGIN_SWING : act === 'atk' ? MARGIN_ATK : MARGIN);
 
 // ───────────── ずらしながら ぬる キャンバス ─────────────
 export class MotionCanvas extends HeroCanvas {
@@ -155,15 +156,17 @@ export function startMotion(M, dir, fem, res, base) {
   const act = M.act || 'idle';
   const t = (((M.t || 0) % 1) + 1) % 1;
   const side = dir === 'left' || dir === 'right';
-  const run = act === 'run', step = run || act === 'walk', swing = act === 'swing';
+  const PZ = act === 'atk' ? M.pose : null; // 決まった 構え（hero-poses.js）: 数を そのまま つかう
+  const run = act === 'run', step = run || act === 'walk', swing = act === 'swing' || !!PZ;
   const G = GAIT[act] || GAIT.walk;
   const P = base(dir, 0, fem);
   const P0 = base(dir, 0, fem);
   if (side) { P0.bob = 0; }
   const F = P.facing || 1;
   const back = P.back;
-  const S = side ? (F > 0 ? SW.near : SW.far) : back ? SW.back : SW.front;
-  const at = (list) => key(list, t);
+  const S = PZ ? { lean: 0, dip: 0, step: 0, twist: 0, ...PZ } : side ? (F > 0 ? SW.near : SW.far) : back ? SW.back : SW.front;
+  const at = PZ ? (v) => v : (list) => key(list, t);
+  let base0 = null; // 'atk': 武器の 絵の もともとの むき（ど）。hero.js が 入れる
 
   // からだ ぜんたいの うごき（マス。ひょうじの 大きさ）
   const breath = act === 'idle' ? (1 - Math.cos(TAU * t)) / 2 : 0;
@@ -190,7 +193,7 @@ export function startMotion(M, dir, fem, res, base) {
       // ふみこむ あし（ぶきと 反対がわ）が 前へ
       const lead = side ? near !== (F > 0) : (back ? s < 0 : s > 0);
       const lf = lead ? Math.sin(Math.PI * cl((t - 0.2) / 0.3)) * 0.9 : 0;
-      f = side ? { x: f.x + (lead ? 1.9 : -1.9) * mix(0.35, 1, st), up: lf, a: lead ? 0 : 0.35 * st, piv: 0, down: true } : { x: (lead ? 2.0 : -1.4) * st, up: lf, a: 0, piv: 0, down: true };
+      if (PZ?.feet) { const [x, up, a = 0] = lead ? PZ.feet[0] : PZ.feet[1]; f = side ? { x, up, a, piv: 0, down: !up } : { x: x * 0.5, up, a: 0, piv: 0, down: !up }; } else f = side ? { x: f.x + (lead ? 1.9 : -1.9) * mix(0.35, 1, st), up: lf, a: lead ? 0 : 0.35 * st, piv: 0, down: true } : { x: (lead ? 2.0 : -1.4) * st, up: lf, a: 0, piv: 0, down: true };
     }
     const hipY = 30.4 + bob;
     if (side) {
@@ -233,6 +236,10 @@ export function startMotion(M, dir, fem, res, base) {
         th = -0.25 - 0.5 * at(S.twist); fl = 0.9; // ふる とき: 反対の うで
       }
       const sh = [-0.25, 22.7];
+      if (PZ?.off) { // もう 片方の 手: 'grip' … 武器の 柄に そえる・[x, y] … かたから
+        const q = PZ.off === 'grip' ? [PZ.hand[0] - Math.cos((PZ.ang * Math.PI) / 180) * 2.4, PZ.hand[1] - Math.sin((PZ.ang * Math.PI) / 180) * 2.4] : PZ.off, w = [q[0] * 0.86, q[1] * 0.86], e = ik([0, 0], w, 3.7, 3.2, q[1] < 0 ? 1 : -1);
+        return { ...A, sh: [X(sh[0]), sh[1]], el: [X(sh[0] + e[0]), sh[1] + e[1]], wr: [X(sh[0] + w[0]), sh[1] + w[1]], hand: [X(sh[0] + q[0]), sh[1] + q[1]] };
+      }
       const el = [sh[0] + Math.sin(th) * 3.4, sh[1] + Math.cos(th) * 3.65];
       const wr = [el[0] + Math.sin(th + fl) * 2.4, el[1] + Math.cos(th + fl) * 2.7];
       const hd = [el[0] + Math.sin(th + fl) * 3.1, el[1] + Math.cos(th + fl) * 3.6];
@@ -293,7 +300,7 @@ export function startMotion(M, dir, fem, res, base) {
     a.el = [a.sh[0] + el[0] * m, a.sh[1] + el[1]];
     a.wr = [a.sh[0] + wrL[0] * m, a.sh[1] + wrL[1]];
     // 剣の むき: 絵の もともとの むき（hero-gear.js の もちかた。よこは 右むきで -52、まえは -110）との さ
-    const d = ((at(S.ang) - (side ? -52 : -110)) * Math.PI) / 180;
+    const d = ((at(S.ang) - (base0 ?? (side ? -52 : -110))) * Math.PI) / 180;
     weaponRot = side ? d * F : d;
   };
 
@@ -304,7 +311,7 @@ export function startMotion(M, dir, fem, res, base) {
       a.hand = [16 + a.s * h[0], h[1]];
       a.el = [a.sh[0] + a.s * (0.75 + up * 0.5), 26.0 - up * 3.4];
       a.wr = mix2(a.el, a.hand, 0.72);
-      weaponRot = ((at(S.ang) + 47) * Math.PI) / 180;
+      weaponRot = ((at(S.ang) - (base0 ?? -47)) * Math.PI) / 180;
       return;
     }
     const c = step ? Math.sin(2 * TAU * t) : act === 'idle' ? -Math.cos(TAU * t) * 0.5 : 0;
@@ -321,7 +328,7 @@ export function startMotion(M, dir, fem, res, base) {
   const dBob = bobAt(t - lag) - bobAt(t); // からだが 上がると、かみは おくれて 下に のこる
   const dSway = swayAt(t - lag) - swayAt(t);
   const w2 = Math.sin(2 * TAU * (t - 0.18));
-  const twL = swing ? key(S.twist, cl(t - 0.13)) - at(S.twist) : 0; // ふりに おくれる
+  const twL = PZ ? S.flow || 0 : swing ? key(S.twist, cl(t - 0.13)) - at(S.twist) : 0; // ふりに おくれる
   const hairBack = side ? (run ? 1.7 : act === 'walk' ? 0.55 : swing ? -twL * 1.1 : 0) : 0;
   const bodyOff = [side ? 0 : sway, bob];
   const headOff = side ? [F * lean * 1.05, bob - breath * 0.5] : [sway * 0.9, bob - breath * 0.5 + (run ? 0.35 : 0)];
@@ -394,6 +401,7 @@ export function startMotion(M, dir, fem, res, base) {
   return {
     P, P0, act, t, blink: M.blink || 0, side, run, step, swing, restArm, hold,
     bodyOff, headOff, breath, lean, bob, sway, get weaponRot() { return weaponRot; }, twL,
+    atk: !!PZ, aim(deg) { base0 = deg; },
     // 剣の さき（ひかりの あと を かく ため）: 手の いち と むき（ラジアン）
     grip: null,
     reach: null,
@@ -426,7 +434,7 @@ export function startMotion(M, dir, fem, res, base) {
         const o = f(mid(r)), n0 = f(mid(A)), w = torsoW(n0[0], n0[1]);
         const n = [n0[0] + w[0], n0[1] + w[1]];
         const a = g === 'weapon' ? inFrame(weaponRot, n[0] + bodyOff[0], this.reach, cv.mg.l) : 0, c = Math.cos(a), s = Math.sin(a);
-        if (g === 'weapon') this.grip = { x: n[0] + bodyOff[0], y: n[1] + bodyOff[1], a: a + (side ? (F > 0 ? -52 : 232) : back ? -47 : -110) * Math.PI / 180 };
+        if (g === 'weapon' && (!PZ || A.right)) this.grip = { x: n[0] + bodyOff[0], y: n[1] + bodyOff[1], a: a + (base0 ?? (side ? (F > 0 ? -52 : 232) : back ? -47 : -110)) * Math.PI / 180 };
         cv.warp = (X, Y) => { const dx = X - o[0], dy = Y - o[1]; return [n[0] + dx * c - dy * s - X, n[1] + dx * s + dy * c - Y]; };
         cv.spin = a;
         return;

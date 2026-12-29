@@ -15,6 +15,7 @@ export function paintFrame(j) {
   if (j.mon) return paintMon(j.mon); // 魔物（render/mon-fine.js）
   if (j.act === 'pose') return cropFrame(paintHero(j.look, j.job, j.ek, j.dir, j.i, j.res, null, MARGIN));
   const img = paintHero(j.look, j.job, j.ek, j.dir, 0, j.res, motionAt(j.act, j.i));
+  if (j.act === 'atk') { const f = cropFrame(img), g = img.grip; return g ? { ...f, grip: [(g.x - 16) / 2, (g.y - 36) / 2, g.a] } : f; } // にぎった 手（足もとから。せかいの ドット）と 武器の むき
   if (!j.px) return cropFrame(img);
   // 装備の 画面（ui/gear-stage.js）: せかいの 1ドットを 画面の px 画素に。ドットの ますめで 切るので、どの コマも ずれない
   const f = cropFrame(img, j.res), k = j.px / j.res;

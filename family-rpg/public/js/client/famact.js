@@ -11,8 +11,10 @@ import { tierFx } from '../shared/data/job-tier.js';
 import { newBody, stepBody, foePos, foeBox, bodyBox, armBox, hit, bossAt, liftY, vineP, solidAt, cellAt, blocked, bombsOf, bombHurt, moverAt, crumAt, rockAt, floorAt } from '../shared/famact-phys.js';
 import { F as MF, IDLE } from './render/mon-fine.js';
 import { paintLayers, paintChunk, paintDeep, paintSky, paintPit, darkness, CW, THEMES } from './render/famact-bg.js';
-import { save, SideArt, Sparks, putHero, putMon, stub, shadow, slash, shotDraw, heart, flagDraw, liftDraw, vineDraw, doorDraw, signDraw, orbDraw, words, bossMarks, edgeSign, bossShots, star } from './render/famact-art.js';
+import { save, SideArt, Sparks, putHero, putMon, stub, shadow, shotDraw, heart, flagDraw, liftDraw, vineDraw, doorDraw, signDraw, orbDraw, words, bossMarks, edgeSign, bossShots, star } from './render/famact-art.js';
 import { FD_LOBBY, fdOf, clearedOf, starsOf } from '../shared/data/family-dungeon.js';
+import { swingOf, swingU, swingBody, gripAt, drawSwing, drawShot, drawBack, hitFx, BACK_MS } from './render/famact-swing.js';
+import { worn } from '../shared/worn.js';
 import { moverDraw, crumDraw, springDraw, rockDraw, fireDraw, bombMark, bombDraw, dizzy, guardArc, poleDraw, youMark, PCOL } from './render/famact-props.js';
 import { skillTint, skillName, skillBack, skillFront, shieldDraw, shotAt, dropAt } from './render/famact-skill.js';
 import { wallOn, cheerOn } from './render/famact-skill2.js';
@@ -232,9 +234,12 @@ export class SideGame {
   }
   roster(list) {
     const s = this.st;
-    for (const w of list) { const o = s.ps.get(w.i) || { i: w.i, buf: [], lag: 200, x: s.b.x, y: s.b.y, vx: 0, face: 1, act: 0, hp: HEARTS, max: HEARTS, down: 0, dist: 0, gx: s.b.x, gy: s.b.y }; Object.assign(o, w, { key: null, rough: null, A: ARMS[w.arm] }); s.ps.set(w.i, o); this.art.warmHero(o); }
+    for (const w of list) { const o = s.ps.get(w.i) || { i: w.i, buf: [], lag: 200, x: s.b.x, y: s.b.y, vx: 0, face: 1, act: 0, hp: HEARTS, max: HEARTS, down: 0, dist: 0, gx: s.b.x, gy: s.b.y }; Object.assign(o, { wp: undefined }, w, { key: null, rough: null, sg: null, A: ARMS[w.arm] }); s.ps.set(w.i, o); }
     s.my = s.ps.get(s.me);
+    for (const o of [...list.map((w) => s.ps.get(w.i))].sort((a, b) => (b === s.my) - (a === s.my))) this.art.warmHero(o, o === s.my, this.swing(o)); // 自分の 分から 焼く
   }
+  // 何を ふって いるか（render/famact-swing.js）。本当の 武器の 名前は サーバーの wp。前の 版の サーバーには ないので、その 時は 自分の だけ 分かる
+  swing(o) { return swingOf(o, o.wp === undefined && o === this.st.my ? worn(this.game.me)?.equip?.weapon || null : o.wp); }
   // 1人の 行 [番, x, y, vx, vy, 向き, うごき, ハート, その 時こく - n, 乗って いる 物, たおれて 何ミリ秒]
   row(r, n) {
     const s = this.st, o = s.ps.get(r[0]), now = performance.now();
@@ -264,12 +269,12 @@ export class SideGame {
   event(e, now) {
     const s = this.st, o = s.ps.get(e['hkc'.includes(e[0]) ? 2 : 1]), mine = o && o === s.my;
     switch (e[0]) {
-      case 'a': if (o && !mine) { o.sw = { t: now, n: (o.sw?.n || 0) + 1, f: e[4], k: e[5] || 1 }; if (o.A.fly) s.shots.push({ t: now, x: e[2] + e[4] * 0.6, y: e[3] - 0.85, d: e[4], A: o.A, own: false, k: e[5] }); } break;
+      case 'a': if (o && !mine) { o.sw = { t: now, n: (o.sw?.n || 0) + 1, f: e[4], k: e[5] || 1 }; if (o.A.fly) s.shots.push({ t: now, x: e[2] + e[4] * 0.6, y: e[3] - 0.85, d: e[4], A: o.A, own: false, o, k: e[5] || 1 }); } break;
       case 'h': {
         const d = e[3];
-        if (e[1] === 'B') { const B = s.boss; if (!B) break; if (mine) B.pend = Math.max(0, B.pend - (e[5] || s.my.A.dmg)); B.hp = Math.max(0, e[4] - B.pend); if (!mine) { B.flash = now; const p = bossAt(B.seg, this.srv()); s.fx.hit(p.x - d * 0.9, p.y - 1 - Math.random() * 2, d, 0.8); this.snd('hit', 0.5); } break; }
+        if (e[1] === 'B') { const B = s.boss; if (!B) break; if (mine) B.pend = Math.max(0, B.pend - (e[5] || s.my.A.dmg)); B.hp = Math.max(0, e[4] - B.pend); if (!mine) { B.flash = now; const p = bossAt(B.seg, this.srv()); if (o?.sw) o.sw.hit ||= now; this.hitAt(o, o?.sw?.k, p.x - d * 0.9, p.y - 1 - Math.random() * 2, d, 0.8); this.snd('hit', 0.5); } break; }
         const f = s.foes.get(e[1]); if (!f || mine) break;
-        f.hp = Math.min(f.hp, e[4]); f.flash = now; const p = foePos(f.kind, f.seg, this.srv()); s.fx.hit(p.x, p.y - 0.6, d, 0.7); this.snd('hit', 0.5); break;
+        f.hp = Math.min(f.hp, e[4]); f.flash = now; const p = foePos(f.kind, f.seg, this.srv()); if (o?.sw) o.sw.hit ||= now; this.hitAt(o, o?.sw?.k, p.x, p.y - 0.6, d, 0.7); this.snd('hit', 0.5); break;
       }
       case 'k': { const f = s.foes.get(e[1]); if (f) { if (!f.dead) this.kill(f, e[3], !mine); f.gone = true; if (FOES[f.kind].elite) { s.gp = GAUGE.max; this.banner('強敵を倒した！', 2600, '全員の技のゲージが、満タンになった！'); this.snd('full'); } } break; }
       case 'o': if (o && !mine) { o.hurt = now; this.snd('ouch', 0.4); } break;
@@ -330,6 +335,20 @@ export class SideGame {
     else if (id === 'warn') T(880, 0.09, { vol: 0.07 });
     else if (id === 'boom') { N(0.55, { vol: 0.6, from: 1400, to: 50 }); T(80, 0.42, { type: 'triangle', vol: 0.3, slide: 32 }); } else if (id === 'fire') N(0.4, { vol: 0.3, from: 600, to: 2600 });
     else A.sfx?.(id);
+  }
+  // ふりの 音: 今までの 音（swing・shot・fin）を もとに、武器ごとに 少しだけ 変える
+  swingSnd(cat, p, big) {
+    const A = this.game.audio, N = (d, o) => A.noise?.(d, o), T = (f, d, o) => A.tone?.(f, d, o), v = big ? 1.25 : 1;
+    if (cat === 'axe') { N(0.2, { vol: 0.24, type: 'bandpass', from: 320 * p, to: 1500 * p, q: 1.4 }); T(120, 0.14, { type: 'triangle', vol: 0.09, slide: 70, delay: 0.04 }); }
+    else if (cat === 'bat') N(0.15, { vol: 0.24, type: 'bandpass', from: 420 * p, to: 1900 * p, q: 1.5 });
+    else if (cat === 'whip') { N(0.12, { vol: 0.13, type: 'bandpass', from: 700, to: 2400 * p, q: 2.4 }); const d = big ? 0.17 : 0.115; N(0.045, { vol: 0.3 * v, type: 'highpass', from: 7500, to: 2600, delay: d }); T(2300 * p, 0.03, { type: 'square', vol: 0.04, slide: 700, delay: d }); } // ヒュッ … ピシッ
+    else if (cat === 'spear') N(0.09, { vol: 0.2, type: 'bandpass', from: 1500 * p, to: 4600 * p, q: 2.6 });
+    else if (cat === 'dagger') N(0.07, { vol: 0.17, type: 'bandpass', from: 2400 * p, to: 6400 * p, q: 2.4 });
+    else if (cat === 'claw' || cat === 'fist') N(0.09, { vol: 0.2, type: 'bandpass', from: cat === 'fist' ? 500 : 1300 * p, to: cat === 'fist' ? 1800 : 4400 * p, q: 1.8 });
+    else if (cat === 'fan') N(0.2, { vol: 0.17, type: 'bandpass', from: 1100 * p, to: 3400 * p, q: 1.2 });
+    else if (cat === 'boomerang') for (let i = 0; i < 3; i++) N(0.07, { vol: 0.15 - i * 0.035, type: 'bandpass', from: 800 * p, to: 2300 * p, q: 2, delay: i * 0.085 });
+    else this.snd(cat === 'staff' ? 'shot' : 'swing', 1, p);
+    if (big) this.snd('fin', cat === 'dagger' || cat === 'claw' || cat === 'fan' ? 0.75 : 1);
   }
   music() { const s = this.st, id = s.ph === 'win' ? null : s.ph === 'boss' ? 'boss' : s.fires ? 'inn' : THEMES[s.L.stages[s.stage].theme].bgm; if (id && id !== s.bgm) { s.bgm = id; this.game.audio.play(id); } }
   banner(t, ms, sub = '') { this.st.ban = { t, sub, at: performance.now(), ms }; }
@@ -511,13 +530,15 @@ export class SideGame {
       s.cd = now + A.cd + (big ? COMBO5.rest : 0); s.no++;
       s.atk = { t: now, n: s.no, hit: new Set(), f: b.face, k: n };
       this.ev(['a', Math.round(b.x * 100) / 100, Math.round(b.y * 100) / 100, b.face, s.no, n, Math.round(now)]);
-      this.snd(A.fly ? 'shot' : 'swing', 1, 0.94 + n * 0.06); if (big) this.snd('fin');
-      if (A.fly) s.shots.push({ t: now, x: b.x + b.face * 0.6, y: b.y - 0.85, d: b.face, A, own: true, n: s.no, k: n, hit: new Set() });
+      this.swingSnd(this.swing(s.my).cat, 0.94 + n * 0.06, big);
+      if (A.fly) s.shots.push({ t: now, x: b.x + b.face * 0.6, y: b.y - 0.85, d: b.face, A, own: true, o: s.my, n: s.no, k: n, hit: new Set() });
     }
     const k = s.atk;
     if (k && !A.fly && now - k.t <= A.on) { k.f = b.face; this.reach(armBox(A, b), k, b.face, t, now); }
-    for (const q of s.shots) if (q.own && now - q.t < q.A.fly.life) { const x = q.x + (q.d * q.A.fly.v * (now - q.t)) / 1000, r = q.A.fly.r; if (this.reach({ x0: x - r, x1: x + r, y0: q.y - r - 0.15, y1: q.y + r + 0.15 }, q, q.d, t, now)) q.t = -1e9; }
+    for (const q of s.shots) if (q.own && now - q.t < q.A.fly.life) { const x = q.x + (q.d * q.A.fly.v * (now - q.t)) / 1000, r = q.A.fly.r; if (this.reach({ x0: x - r, x1: x + r, y0: q.y - r - 0.15, y1: q.y + r + 0.15 }, q, q.d, t, now)) { q.hx = x; q.t = -1e9; } }
   }
+  // 当たった 光: ふつうの 攻撃は 武器ごと（刃・打つ・突く・風…）
+  hitAt(o, k, X, Y, d, big) { if (o) hitFx(this.st.fx, this.swing(o), k || 1, X, Y, d, big); else this.st.fx.hit(X, Y, d, big); }
   reach(box, k, d, t, now) {
     const s = this.st, sk = k.sk || (k.K ? k : null), hot = !sk && t < s.cheer, one = k.k === COMBO5.n ? s.my.A.fin : s.my.A.dmg, dF = sk ? powerOf(sk.K, false, sk.T?.pow) : hot ? Math.round(one * (s.cup || CHEER.up)) : one, dB = sk ? powerOf(sk.K, true, sk.T?.pow) * (s.boss && softAt(s.boss.seg, t) ? NEB.soft : 1) : dF, d0 = d; let got = false;
     for (const f of s.foes.values()) {
@@ -532,7 +553,7 @@ export class SideGame {
       }
       f.hp -= dF; f.mine = now; f.flash = now;
       this.ev(sk ? ['H', f.id, d] : ['h', f.id, d, k.n]);
-      s.fx.hit(cl((box.x0 + box.x1) / 2, q.x0, q.x1), cl((box.y0 + box.y1) / 2, q.y0, q.y1), d);
+      this.hitAt(sk ? null : s.my, k.k, cl((box.x0 + box.x1) / 2, q.x0, q.x1), cl((box.y0 + box.y1) / 2, q.y0, q.y1), d);
       if (f.hp <= 0) this.kill(f, d); else if (FOES[f.kind].heavy && sk?.K.form !== 'stop') { this.snd('hit'); s.stop = 45; s.shake = Math.max(s.shake, 3); } else { f.seg = { ...f.seg, t, x: p.x + f.ox, d: FOES[f.kind].guard ? d : -d, k: d, p: undefined, ...(sk?.K.form === 'stop' ? { z: 2 } : null) }; f.ox = 0; this.snd('hit'); s.stop = 55; s.shake = Math.max(s.shake, 3); }
       if (!sk) this.fill(GAUGE.hit);
       if (k.own && !sk) break;
@@ -540,8 +561,9 @@ export class SideGame {
     const B = s.boss;
     if (B && s.ph === 'boss' && !k.hit.has('B') && !(got && k.own && !sk)) {
       const o = bossAt(B.seg, t);
-      if (hit(box, o.box) || (sk && o.sky && hit(box, o.sky))) { k.hit.add('B'); got = true; d = d0 || Math.sign(o.x - s.b.x) || 1; B.hp = Math.max(0, B.hp - dB); B.pend += dB; B.pendT = now; B.flash = now; B.push = d; this.ev(sk ? ['H', 'B', d] : ['h', 'B', d, k.n]); s.fx.hit(cl((box.x0 + box.x1) / 2, o.box.x0 + 0.4, o.box.x1 - 0.4), (box.y0 + box.y1) / 2, d, 1.15); this.snd('hit'); s.stop = 50; s.shake = Math.max(s.shake, 3.5); if (!sk) this.fill(GAUGE.hit); }
+      if (hit(box, o.box) || (sk && o.sky && hit(box, o.sky))) { k.hit.add('B'); got = true; d = d0 || Math.sign(o.x - s.b.x) || 1; B.hp = Math.max(0, B.hp - dB); B.pend += dB; B.pendT = now; B.flash = now; B.push = d; this.ev(sk ? ['H', 'B', d] : ['h', 'B', d, k.n]); this.hitAt(sk ? null : s.my, k.k, cl((box.x0 + box.x1) / 2, o.box.x0 + 0.4, o.box.x1 - 0.4), (box.y0 + box.y1) / 2, d, 1.15); this.snd('hit'); s.stop = 50; s.shake = Math.max(s.shake, 3.5); if (!sk) this.fill(GAUGE.hit); }
     }
+    if (got && !sk) k.at ||= now; // 当たった 時（絵を 合わせる。render/famact-swing.js の swingU）
     if (got && k.k === COMBO5.n) { s.stop = Math.max(s.stop, 85); s.shake = Math.max(s.shake, 6); this.snd('boom', 0.45); } // 締めが 当たった
     return got;
   }
@@ -738,11 +760,11 @@ export class SideGame {
     for (const f of s.foes.values()) this.drawFoe(x, f, t, now, cx, vw);
     for (const q of casts) if (near(q.o.x, 16)) skillBack(x, q, now - q.t, now, { x: q.own ? b.x : q.o.x, y: q.own ? b.y : q.o.y, floor: q.own ? b.y : q.o.y, cv: q.K.skin === 'shadow' ? this.art.hero(q.o, 'swing', 3) : null }, V);
     for (const o of s.ps.values()) if (o !== s.my && o.buf.length && !o.away) this.person(x, o, now, false);
-    if (s.my) this.person(x, Object.assign(s.my, { x: b.x, y: b.y, vx: b.vx, vy: b.vy, face: b.face, act: s.act, down: s.down, dist: s.dist, sw: s.atk && { t: s.atk.t, n: s.atk.n, f: s.atk.f, k: s.atk.k }, hurt: s.hurtT }), now, true);
+    if (s.my) this.person(x, Object.assign(s.my, { x: b.x, y: b.y, vx: b.vx, vy: b.vy, face: b.face, act: s.act, down: s.down, dist: s.dist, sw: s.atk && { t: s.atk.t, n: s.atk.n, f: s.atk.f, k: s.atk.k, hit: s.atk.at }, hurt: s.hurtT }), now, true);
     for (const o of bolts) boltDraw(x, o, cy - 1);
     for (const [f, o] of bombs) { const hold = o.st === 'mark', p = hold && foePos(f.kind, f.seg, t); bombDraw(x, o, hold ? p.x + p.d * 0.1 : o.x, hold ? p.y - 2.15 : o.y, now); }
     if (s.boss) { const o = this.bo; if (o && s.ph === 'boss') bossShots(x, o, now, s.boss.seg.y); }
-    s.shots = s.shots.filter((q) => now - q.t < q.A.fly.life); for (const q of s.shots) shotDraw(x, q.x + (q.d * q.A.fly.v * (now - q.t)) / 1000, q.y, q.d, now, q.k >= COMBO5.n ? 1.7 : 0.94 + (q.k || 1) * 0.06);
+    this.drawShots(x, now);
     for (const q of casts) if (near(q.x, 16)) skillFront(x, q, now - q.t, now, V);
     if (s.back) { const u = (now - s.back.t) / 330, o = this.bo; if (u >= 1 || !o) { if (o) { s.boss.flash = now; s.boss.push = Math.sign(o.x - s.back.x) || 1; this.snd('boom', 0.7); s.fx.pop(o.x, o.y - 2, ['#fff', '#6cc8ff', '#ffe45c'], 14); } s.back = null; } else if (s.star === 5) { const tx = o.x, ty = o.y - 2.6; spearBack(x, s.back.x + (tx - s.back.x) * u, s.back.y + (ty - s.back.y) * u, Math.atan2(ty - s.back.y, tx - s.back.x)); } else shotDraw(x, s.back.x + (o.x - s.back.x) * u, s.back.y + (o.y - 2.2 - s.back.y) * u, Math.sign(o.x - s.back.x) || 1, now); } // はじき返した 火の玉
     if (T.storm) { for (const w of L.winds) if (w.x1 > cx - 1 && w.x0 < cx + vw + 1) gustDraw(x, w, gustAt(w, t), cx, cy, vw, vh, now); const g = s.wind?.g; s.slant = (s.slant || 0) + ((g?.on ? s.wind.w.d : 0) - (s.slant || 0)) * Math.min(1, dt / 160); rain(x, cx, cy, vw, vh, now, s.slant); if (g && !s.down && !s.float && s.ph !== 'win') braceSign(x, cl(b.x, cx + 1.4, cx + vw - 1.4), Math.max(cy + 2.2, b.y - 3), g, !!s.gd, now); }
@@ -787,6 +809,13 @@ export class SideGame {
     x.font = `bold 20px ${words.font}`;
     for (const o of l) { const w = (o.nw ||= x.measureText(o.name).width / 20) * 0.42 + 0.34, Y = free(o.x, Math.max(cy + 0.4, o.y - 2.12), w); x.globalAlpha = nameAlpha(this.rows, (o.x - w / 2 - cx) * this.u, (Y - cy) * this.u); x.fillStyle = 'rgba(26,18,44,0.62)'; x.beginPath(); x.roundRect?.(o.x - w / 2, Y - 0.27, w, 0.54, 0.27); x.fill(); words(x, o.name, o.x, Y + 0.01, 0.42, PCOL[o.i % 5]); x.globalAlpha = 1; }
   }
+  // とぶ 物。ブーメランは、当たるか のびきった 所から 手に もどる（もどりは 見た目だけ）
+  drawShots(x, now) {
+    const s = this.st, back = (s.backs ||= new Map()), last = new Map(); for (const q of s.shots) last.set(q.o, q);
+    s.shots = s.shots.filter((q) => { const on = now - q.t < q.A.fly.life; if (!on && last.get(q.o) === q && this.swing(q.o).cat === 'boomerang') back.set(q.o, { k: q.k, t: now, x0: q.hx ?? q.x + (q.d * q.A.fly.v * q.A.fly.life) / 1000, y0: q.y }); return on; });
+    for (const q of s.shots) { const G = this.swing(q.o); q.last = last.get(q.o) === q; if (q.last) back.delete(q.o); drawShot(x, G, q, q.x + (q.d * q.A.fly.v * (now - q.t)) / 1000, q.y, now - q.t, G.cat === 'boomerang' ? this.art.boomerang(G.id) : null); }
+    for (const [o, q] of back) { const u = (now - q.t) / BACK_MS, G = this.swing(o); if (u >= 1 || o.down || o.away) { back.delete(o); continue; } drawBack(x, G, q, u, o.x + o.face * 0.4, o.y - 0.75, this.art.boomerang(G.id)); }
+  }
   person(x, o, now, me) {
     const s = this.st, X = o.x, Y = o.y;
     if (me ? s.float : o.act === 5 && !o.down) { const c = this.art.hero(o, 'idle', 0); orbDraw(x, X, Y, 0, now, c); return; }
@@ -797,21 +826,24 @@ export class SideGame {
       const u = (now - sk.t) / 420, c = this.art.hero(o, ride && u > 1 ? 'idle' : 'swing', ride ? (u > 1 ? 0 : 1) : sk.K.form === 'rush' ? 5 : sk.K.form === 'combo' ? Math.floor((now - sk.t) / 48) % 6 : u < 0.45 ? 1 : u < 0.6 ? 3 : 5), up = ride ? 1.68 * Math.min(1, u * 3) : sk.K.form === 'rush' ? 0 : Math.sin(Math.min(1, u * 1.2) * Math.PI) * 0.35;
       if (!ride) shadow(x, X, Y - 0.02, 0.5); putHero(x, c, X, Y - up, o.face, { rot: sk.K.form === 'rush' && u > 0.5 ? 0.14 * o.face : 0, sx: u < 0.12 ? 1.12 : 1, sy: u < 0.12 ? 0.88 : 1 }); return;
     }
-    // 続けて ふるほど 前のめりに・ふりが 大きく。5回目は とびこむ 締めの 一振り、その 後は 腰を 落として 息を つく（この 間は 攻撃が 出ない）
-    const no = o.sw?.k || 1, big = no >= COMBO5.n, ago = o.sw ? now - o.sw.t : 1e9, len = o.A.cd * (big ? 1.2 : 0.95), sw = ago < len ? ago / len : 1, tired = big && ago >= len && ago < o.A.cd + COMBO5.rest;
-    const act = sw < 1 ? 'swing' : o.act === 7 ? (Math.abs(o.vx) > 0.4 ? 'run' : 'idle') : o.act >= 1 ? 'run' : 'idle', i = sw < 1 ? Math.min(5, Math.floor(0.6 + sw * 6)) : act === 'run' ? (o.act === 4 ? Math.floor(now / 110) % 8 : o.act === 6 ? 2 : o.act === 1 || o.act === 7 ? Math.floor(o.dist * 2.7) % 8 : o.act === 2 ? 2 : 0) : Math.floor(now / 160 + o.i * 3) % 8, c = this.art.hero(o, act, i);
+    // 攻撃の 構え・体の 動き・光は 武器と 何回目かで ちがう（render/famact-swing.js）。5回目の 後は 腰を 落として 息を つく（この 間は 攻撃が 出ない）
+    const no = o.sw?.k || 1, big = no >= COMBO5.n, ago = o.sw ? now - o.sw.t : 1e9, len = o.A.cd * (big ? 1.2 : 0.95), sw0 = ago < len ? ago / len : 1, tired = big && ago >= len && ago < o.A.cd + COMBO5.rest;
+    const G = this.swing(o), sw = sw0 < 1 && o.sw.hit ? swingU(G.cat, no, sw0, (o.sw.hit - o.sw.t) / len, now - o.sw.hit) : sw0, S = sw < 1 ? swingBody(G.cat, no, sw) : null, gone = G.cat === 'boomerang' && !S && (s.backs?.has(o) || s.shots.some((q) => q.o === o)); // gone … ブーメランが とんで いる 間は 手に 無い
+    const act = o.act === 7 ? (Math.abs(o.vx) > 0.4 ? 'run' : 'idle') : o.act >= 1 ? 'run' : 'idle', i = act === 'run' ? (o.act === 4 ? Math.floor(now / 110) % 8 : o.act === 6 ? 2 : o.act === 1 || o.act === 7 ? Math.floor(o.dist * 2.7) % 8 : o.act === 2 ? 2 : 0) : Math.floor(now / 160 + o.i * 3) % 8, c = S ? this.art.atk(o, G.cat, no, S.pose) : this.art.hero(o, act, gone && act === 'idle' ? 0 : i, true, gone);
     let sx = 1, sy = 1, rot = 0; if (me) { const q = (now - s.land) / 150; if (q < 1) { const e = Math.sin(q * Math.PI) * 0.16; sx = s.pop === 'up' ? 1 - e : 1 + e; sy = s.pop === 'up' ? 1 + e : 1 - e; } }
     if (o.act === 2) rot = -0.1 * o.face; else if (o.act === 3) rot = 0.09 * o.face; else if (o.act === 4) rot = 0.2; else if (o.act === 6) rot = Math.sin(now / 150 + o.i) * 0.1;
-    let fx = 0, fy = 0; if (sw < 1) { const e = Math.sin(Math.min(1, sw * 1.25) * Math.PI); rot += o.face * e * (big ? 0.3 : 0.035 * no); fx = o.face * e * (big ? 0.34 : 0.035 * no); fy = big ? -0.26 * e : 0; } else if (tired) { sy *= 0.91 + Math.sin(now / 70) * 0.02; sx *= 1.06; rot += 0.13 * o.face; }
+    let fx = 0, fy = 0; if (S) { rot += o.face * S.rot; fx = o.face * S.dx; fy = S.dy; } else if (tired) { sy *= 0.91 + Math.sin(now / 70) * 0.02; sx *= 1.06; rot += 0.13 * o.face; }
     if (o.hurt && now - o.hurt < 260) rot = -0.4 * o.face; if (me && now - s.blown < 80) rot = s.wind ? s.wind.w.d * (0.35 + Math.sin(now / 60) * 0.12) : 0;
     const blink = me && now < s.inv && now > s.start + 1600 ? (Math.floor(now / 70) % 2 ? 0.35 : 1) : 1;
     if (o.act < 2 || o.act === 4 || o.act === 7) shadow(x, X, Y - 0.02, 0.5);
+    const hand = S && gripAt(c, { dx: S.dx, dy: S.dy, rot: rot * o.face });
+    if (S) drawSwing(x, G, no, sw, X, Y, o.face, hand, false);
     putHero(x, c, X + fx, Y + fy, o.face, { sx, sy, rot, a: blink });
     if (o.act === 7) { const j = me ? s.just : o.just, p = me ? s.bump : o.bump; shieldDraw(x, X - (now - (p || 0) < 120 ? o.face * 0.14 : 0), Y, o.face, me ? s.sh : 1, me && !s.sharp ? 999 : now - (me ? s.gd : (o.gdAt ||= now)), now, GUARD.just); if (now - (j || 0) < 320) { const u = (now - j) / 320; x.globalAlpha = 1 - u; x.strokeStyle = '#fff6b8'; x.lineWidth = 0.4 * (1 - u) + 0.05; x.beginPath(); x.arc(X + o.face * 0.8, Y - 0.95, 0.6 + u * 3.2, 0, 7); x.stroke(); star(x, X + o.face, Y - 0.95, 2.6 * (1 - u), u, '#fff', 4, 0.16); x.globalAlpha = 1; } } else o.gdAt = 0;
     if (me && now < s.broke) dizzy(x, X, Y - 1.75, now);
     if (T1 < s.wall) wallOn(x, X, Y, s.buffC?.guard || HUES.light, s.wall - T1, now);
     if (tired) for (let i = 0; i < 2; i++) { const u = (ago / 420 + i * 0.5) % 1; x.globalAlpha = (1 - u) * 0.75; x.fillStyle = '#fff'; x.beginPath(); x.arc(X + o.face * (0.5 + u * 0.45), Y - 1.02 - u * 0.25, 0.06 + u * 0.1, 0, 7); x.fill(); x.globalAlpha = 1; } // ふう（締めの 後の ひと息）
-    if (sw < 1 && !o.A.fly) slash(x, o.arm, X + fx, Y, o.face, 0.16 + sw * 1.1, big ? 0 : o.sw.n % 2, big ? 1.5 : 0.94 + no * 0.06);
+    if (S) drawSwing(x, G, no, sw, X, Y, o.face, hand, true);
   }
   drawFoe(x, f, t, now, cx, vw) {
     const K = foeLook(f.kind, this.st.star);

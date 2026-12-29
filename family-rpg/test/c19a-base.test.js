@@ -92,7 +92,7 @@ test('水路の 舟の 決まり: 水は 舟の 行った 方へ・もう 片方
 
 test('旗: 閉じて いる 間は 地図に 出ない・目標も 今まで どおり。前の 幕だけ 開ける 道具は この 幕を 閉じる', () => {
   const run = (hook, env = {}) => { const r = spawnSync(process.execPath, ['--no-warnings', '--import', `./test/${hook}.mjs`, '--input-type=module', '-e', "const { MAPS } = await import('./public/js/shared/maps/index.js'); const F = await import('./public/js/shared/maps/c19a-flags.js'), { objective18d } = await import('./public/js/shared/data/c18d-objective.js'), { chapterShut } = await import('./public/js/shared/screen-maps.js'); console.log('@@' + JSON.stringify([F.PART6_C19A_OPEN, Object.keys(MAPS).filter((k) => /^c19/.test(k)).length, objective18d((f) => f === 'c18_act4'), chapterShut('c19a_sea')])); process.exit(0);"], { cwd: root, encoding: 'utf8', timeout: 240000, env: { ...process.env, NODE_TEST_CONTEXT: '', ...env } }); assert.equal(r.status, 0, r.stderr.slice(-1200)); return JSON.parse(r.stdout.split('@@')[1]); };
-  const shut = [false, 0, '根の先の島へ（続きはアップデートで！）', true]; for (const h of ['c18b-open-hook', 'c18c-open-hook', 'c18d-open-hook']) { const v = run(h); assert.deepEqual([v[0], v[1], v[3]], [false, 0, true], h); if (h === 'c18d-open-hook') assert.deepEqual(v, shut); }
+  const shut = [false, 0, '根の先の島へ（続きはアップデートで！）', true]; for (const h of ['c18a-open-hook', 'c18b-open-hook', 'c18c-open-hook', 'c18d-open-hook']) { const v = run(h); assert.deepEqual([v[0], v[1], v[3]], [false, 0, true], h); if (h === 'c18d-open-hook') assert.deepEqual(v, shut); }
   assert.deepEqual(run('c19a-open-hook', { C19A_SHUT: '1' }), shut); const open = run('c19a-open-hook'); assert.deepEqual([open[0], open[2], open[3]], [true, C19A_OBJ.go, false]);
   if (!PART6_C19A_OPEN) assert.equal(C19A_OBJ.act1.includes('続きはアップデートで'), true);
 });

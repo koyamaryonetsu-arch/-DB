@@ -3,7 +3,7 @@
 //   ★ 開く 時は、第1章の 旗（c18a〜c18d-flags.js）も かならず true。勝った 印（*_boss）は 戦いの 直後・場面を 見終えた 印は べつ
 import { C18D } from './c18d-flags.js';
 
-export const PART6_C19A_OPEN = false;
+export const PART6_C19A_OPEN = true;
 export function hideC19a(table, add, open = PART6_C19A_OPEN) {
   if (open) return table;
   const ids = new Set(Object.keys(add));

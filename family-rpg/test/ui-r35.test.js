@@ -278,5 +278,6 @@ test('お知らせ: ファイルに 書いた 数だけ ある（くっついて
   const { PART6_C18B_OPEN } = await import('../public/js/shared/maps/c18b-flags.js'); // 第6部 第2幕
   const { PART6_C18C_OPEN } = await import('../public/js/shared/maps/c18c-flags.js'); // 第6部 第3幕
   const { PART6_C18D_OPEN } = await import('../public/js/shared/maps/c18d-flags.js'); // 第6部 第4幕
-  assert.equal(list.length, (src.match(/^ {4}id: '/gm) || []).length + (FAMILY_DUNGEON_OPEN ? 5 + (fdOf('side').ready ? 5 + Math.max(0, starsOf(fdOf('side')) - 3) : 0) + (fdOf('race').ready ? 2 : 0) + (fdOf('tennis').ready ? 4 : 0) + (fdOf('escape').ready ? 4 : 0) + Math.max(0, fdOf('chase').lv.length - 3) : 0) + (PART5_C16A_OPEN ? 1 : 0) + (PART5_C17A_OPEN ? 1 : 0) + (PART6_C18A_OPEN ? 1 : 0) + (PART6_C18B_OPEN ? 1 : 0) + (PART6_C18C_OPEN ? 1 : 0) + (PART6_C18D_OPEN ? 1 : 0));
+  const { PART6_C19A_OPEN } = await import('../public/js/shared/maps/c19a-flags.js'); // 第6部 第2章 第1幕
+  assert.equal(list.length, (src.match(/^ {4}id: '/gm) || []).length + (FAMILY_DUNGEON_OPEN ? 5 + (fdOf('side').ready ? 6 + Math.max(0, starsOf(fdOf('side')) - 3) : 0) + (fdOf('race').ready ? 2 : 0) + (fdOf('tennis').ready ? 4 : 0) + (fdOf('escape').ready ? 4 : 0) + Math.max(0, fdOf('chase').lv.length - 3) : 0) + (PART5_C16A_OPEN ? 1 : 0) + (PART5_C17A_OPEN ? 1 : 0) + (PART6_C18A_OPEN ? 1 : 0) + (PART6_C18B_OPEN ? 1 : 0) + (PART6_C18C_OPEN ? 1 : 0) + (PART6_C18D_OPEN ? 1 : 0) + (PART6_C19A_OPEN ? 1 : 0));
 });

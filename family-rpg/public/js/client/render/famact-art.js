@@ -3,6 +3,8 @@
 import { sideFine, monBox } from './mon-fine.js';
 import { heroCanvas, heroLookKey } from './hero.js';
 import { equipKey } from './chars.js';
+import { POSES } from './hero-poses.js';
+import { emptyHand, moveOf, posesOf } from './famact-swing.js';
 
 const TAU = Math.PI * 2;
 export const HERO_K = 1.34; // 人の 絵の 大きさ（フィールドの 何ばい）
@@ -25,18 +27,35 @@ export class SideArt {
   }
   // 人の 1コマ（右むき。左は うらがえす）
   heroKey(o) { return (o.key ||= `h|${heroLookKey(o.look)}|${o.job}|${equipKey(o.eq, o.job)}`); }
-  hero(o, act, i, first = true) {
-    const base = this.heroKey(o), key = `${base}|${act}|${i}`, c = this.m.get(key);
+  // bare … 武器を 手に 持たない（ふって いる 鞭・投げた ブーメラン）。act 'atk' … 攻撃の 構え（i は 構えの 名前。render/hero-poses.js）
+  hero(o, act, i, first = true, bare = false) {
+    const base = this.heroKey(o), key = `${base}|${bare ? '-' : ''}${act}|${i}`, c = this.m.get(key);
     if (c) return c;
-    this.put(key, { hero: { look: o.look, job: o.job, ek: equipKey(o.eq, o.job), dir: 'right', act, i, res: this.k * HERO_K > 72 ? 8 : 4 } }, first, (f) => {
+    const ek = equipKey(o.eq, o.job);
+    this.put(key, { hero: { look: o.look, job: o.job, ek: bare ? ek.slice(ek.indexOf(',')) : ek, dir: (act === 'atk' && POSES[i]?.dir) || 'right', act, i, res: this.k * HERO_K > 72 ? 8 : 4 } }, first, (f) => {
       const cv = document.createElement('canvas'); cv.width = f.w; cv.height = f.h; cv.getContext('2d').putImageData(new ImageData(f.rgba, f.w, f.h), 0, 0);
-      return { cv, w: f.w / f.res / 16, h: f.h / f.res / 16, ax: f.ax / 16, ay: f.ay / 16 };
+      return { cv, w: f.w / f.res / 16, h: f.h / f.res / 16, ax: f.ax / 16, ay: f.ay / 16, grip: f.grip };
     });
+    if (act === 'atk') return null; // まだ: 近い 構えで 代わりに する（atk）
     for (const [a, b] of [[act, 0], ['run', 2], ['idle', 0]]) { const q = this.m.get(`${base}|${a}|${b}`); if (q) return q; }
     if (!o.rough) { const cv = heroCanvas(o.look, o.job, equipKey(o.eq, o.job), 'right', 0, 4); o.rough = { cv, w: cv.width / 64, h: cv.height / 64, ax: cv.width / 128, ay: cv.height / 64 - 3 / 16 }; }
     return o.rough;
   }
-  warmHero(o) { for (const [a, n] of [['idle', 1], ['run', 8], ['swing', 6], ['idle', 8]]) for (let i = 0; i < n; i++) this.hero(o, a, i, a !== 'idle' || n === 1); }
+  // 攻撃の 1コマ（render/famact-swing.js の ふりつけ）。まだ 焼けて いない 時は、同じ ふりの ほかの 構え → 走る コマ
+  atk(o, cat, k, pose) {
+    const c = this.hero(o, 'atk', pose, true, emptyHand(cat, pose)); if (c) return c;
+    const f = moveOf(cat, k).f; for (let i = f.length; i--;) { const q = this.m.get(`${this.heroKey(o)}|${emptyHand(cat, f[i][0]) ? '-' : ''}atk|${f[i][0]}`); if (q) return q; }
+    return this.hero(o, 'run', 2);
+  }
+  // ブーメランの 絵（持って いる 品の 札の 絵。とぶ 時に 回す）
+  boomerang(id) { if (!id) return null; const key = `b|${id}`, c = this.m.get(key); if (!c) this.put(key, { hero: { gear: { id, size: 96 }, raw: 1 } }, true, (f) => { const cv = document.createElement('canvas'); cv.width = f.w; cv.height = f.h; cv.getContext('2d').putImageData(new ImageData(f.rgba, f.w, f.h), 0, 0); return { cv }; }); return c?.cv || null; }
+  // 先に 焼く: 立つ・走る → 攻撃の 構え（1回目の 分から。家族の 分は 手が あいたら）→ 技の 構え・立つ 動き
+  warmHero(o, me = false, { cat = null, id = null } = {}) {
+    for (const [a, n] of [['idle', 1], ['run', 8]]) for (let i = 0; i < n; i++) this.hero(o, a, i);
+    if (cat === 'boomerang') this.boomerang(id);
+    if (cat) for (const p of posesOf(cat)) this.hero(o, 'atk', p, me, emptyHand(cat, p));
+    for (const [a, n] of [['swing', 6], ['idle', 8]]) for (let i = 0; i < n; i++) this.hero(o, a, i, false);
+  }
   // 魔物の 1コマ。tall … 絵の 高さ（マス）
   mon(art, f, tall, first = true, tint = null) {
     const id = tint ? `${art}*${tint.hue ?? ''}${tint.hueTo ?? ''}` : art, key = `m|${id}|${f}`, c = this.m.get(key);
@@ -87,33 +106,7 @@ export const save = { q: 0 }; // 軽く する 段（0 … ぜんぶ 出す。cl
 export function shadow(x, X, Y, r) { if (save.q > 1) return; x.fillStyle = 'rgba(20,14,30,0.25)'; x.beginPath(); x.ellipse(X, Y, r, r * 0.22, 0, 0, TAU); x.fill(); }
 
 // ───── ふる・とばす ─────
-// 武器の 光の あと。u 0〜1、alt … 1ふりごとに 上から・下から
-export function slash(x, arm, X, Y, face, u, alt, k = 1) { // k … 大きさ（続けて ふるほど 少し・締めは 大きく）
-  if (u >= 1) return;
-  x.save(); x.translate(X, Y - 0.8); x.scale(face * k, k); x.globalAlpha = Math.min(1, (1 - u) * 1.7);
-  if (arm === 'sword') {
-    const a0 = alt ? 1.15 : -1.75, a1 = alt ? -1.75 : 1.15, e = 1 - (1 - Math.min(1, u * 1.9)) ** 2, head = a0 + (a1 - a0) * e, tail = a0 + (a1 - a0) * Math.max(0, u * 1.35 - 0.3);
-    crescent(x, 0.15, 0, 1.75, head, tail, k > 1.3 ? 1.05 : 0.75, '#fff8d8', k > 1.3 ? '#ffb03a' : '#7fe0ff');
-  } else if (arm === 'spear') {
-    const e = 1 - (1 - Math.min(1, u * 2.6)) ** 2, L = 0.6 + 2.3 * e;
-    x.fillStyle = '#ffe9a0'; x.beginPath(); x.moveTo(0.1, -0.05 - 0.14 * (1 - u)); x.lineTo(L, 0.05); x.lineTo(0.1, 0.15 + 0.14 * (1 - u)); x.fill();
-    x.fillStyle = '#fff'; x.beginPath(); x.moveTo(L - 0.9, -0.12); x.lineTo(L + 0.18, 0.05); x.lineTo(L - 0.9, 0.22); x.fill();
-    x.strokeStyle = 'rgba(255,255,255,0.8)'; x.lineWidth = 0.05; for (const o of [-0.35, 0.42]) { x.beginPath(); x.moveTo(L * 0.35, o); x.lineTo(L * 0.8, o * 0.7); x.stroke(); }
-  } else {
-    const e = Math.min(1, u * 2.4);
-    x.lineCap = 'round';
-    for (let i = -1; i <= 1; i++) { const s = alt ? -1 : 1, y0 = -0.62 * s + i * 0.05, y1 = 0.55 * s; for (const [w, c] of [[0.17, '#ff9d5c'], [0.08, '#fff6d6']]) { x.strokeStyle = c; x.lineWidth = w * (1 - u * 0.6); x.beginPath(); x.moveTo(0.55 + i * 0.27, y0); x.quadraticCurveTo(1.15 + i * 0.27, (y0 + y1) / 2 * e, 0.62 + i * 0.27 + 0.2 * e, y0 + (y1 - y0) * e); x.stroke(); } }
-  }
-  if (k > 1.3) { x.globalAlpha = Math.max(0, 1 - u * 1.6); star(x, 1.45, 0.1, 0.75 * (1 - u), u * 2, '#fff', 4, 0.16); } // 締めの 光
-  x.restore();
-}
-function crescent(x, cx, cy, R, head, tail, wide, c0, c1) {
-  for (const [r, w, c, a] of [[R, wide, c1, 0.55], [R - 0.05, wide * 0.55, c0, 1]]) {
-    x.globalAlpha *= a; x.fillStyle = c; x.beginPath(); x.arc(cx, cy, r, tail, head, head < tail);
-    for (let i = 0; i <= 10; i++) { const q = i / 10, an = head + (tail - head) * q, rr = r - w * Math.sin(Math.PI * Math.min(1, (1 - q) * 0.9 + 0.1)) * (0.35 + 0.65 * (1 - q)); x.lineTo(cx + Math.cos(an) * rr, cy + Math.sin(an) * rr); }
-    x.fill(); x.globalAlpha /= a;
-  }
-}
+// 武器ごとの 攻撃の 光・とぶ 物は render/famact-swing.js。下は はじき返した 火の玉
 export function shotDraw(x, X, Y, d, t, k = 1) {
   x.save(); x.translate(X, Y); x.scale(d * k, k);
   for (const [r, c, a] of [[0.55, '#7fd8ff', 0.25], [0.36, '#a9ecff', 0.6], [0.22, '#ffffff', 1]]) { x.globalAlpha = a; x.fillStyle = c; x.beginPath(); x.arc(0, 0, r, 0, TAU); x.fill(); }

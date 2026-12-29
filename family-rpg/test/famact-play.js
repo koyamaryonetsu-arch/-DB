@@ -23,7 +23,7 @@ export function canvas() {
   return new Proxy(c, { get: (o, k) => (k in o ? o[k] : k === 'save' ? () => { o.depth++; } : k === 'restore' ? () => { if (--o.depth < 0) bad(k, []); } : (...a) => { if (k === 'drawImage' && !a[0]) bad(k, a); check(k, a); }), set: (o, k, v) => { if (v === undefined || (typeof v === 'number' && !Number.isFinite(v))) bad(k, [v]); o[k] = v; return true; } });
 }
 const sheet = () => ({ width: 40, height: 40, getContext: () => canvas() }), pic = { cv: {}, w: 1, h: 2, ax: 0.5, ay: 2, foot: 2 };
-const art = { mon: noop, hero: noop, warmHero: noop, white: noop, size: noop, close: noop };
+const art = { mon: noop, hero: noop, atk: noop, boomerang: noop, warmHero: noop, white: noop, size: noop, close: noop };
 
 export class SideBot {
   constructor(world, bot, { up = 5, down = 5, jit = 0, skill = 0.7, rng = Math.random, plain = false, hold = false, saw = null, draw = false, folk = false, bond = true, Game = SideGame } = {}) { // folk … ふつうの 家族（ボス戦で、気づくのが おそい・連打が ゆっくり・ときどき 手が 止まる）・bond … 絆技の ボタンを 押す ／ plain … 防御と 技を 使わない・hold … 防御を 押しっぱなし・saw(名前, 値) … 出来事を 見る
@@ -32,7 +32,7 @@ export class SideBot {
     const game = { input: { dir: { x: 0 }, stack: [], hot: null }, net: { send: (m) => this.toServer(m) }, audio: { play: noop, sfx: noop, tone: noop, noise: noop }, field: { mapId: bot.s.map, heroes: { tick: noop, extra: [], later: [] }, resize: noop }, bgmTimer: 0 };
     const g = this.g = new Game(game);
     g.open = () => { g.el = { remove: noop }; g.art = art; g.keys = new Set(); g.btnJoin = { hidden: true }; g.ask = { hidden: true }; };
-    if (draw) { this.draw = true; game.input.touch = true; g.open = () => { g.el = { remove: noop }; g.art = { ...art, hero: () => pic, mon: () => pic, white: () => ({}), rim: () => pic }; g.keys = new Set(); g.btnJoin = { hidden: true }; g.ask = { hidden: true }; g.cv = { width: 800, height: 380 }; g.x = canvas(); Object.assign(g, { W: 800, H: 380, r: 1, u: 39, k: 39, layers: {}, chunks: new Map(), safeB: 0, safeT: 0 }); }; }
+    if (draw) { this.draw = true; game.input.touch = true; g.open = () => { g.el = { remove: noop }; g.art = { ...art, hero: () => pic, atk: () => pic, mon: () => pic, white: () => ({}), rim: () => pic }; g.keys = new Set(); g.btnJoin = { hidden: true }; g.ask = { hidden: true }; g.cv = { width: 800, height: 380 }; g.x = canvas(); Object.assign(g, { W: 800, H: 380, r: 1, u: 39, k: 39, layers: {}, chunks: new Map(), safeB: 0, safeT: 0 }); }; }
     g.close = () => { g.el = g.st = null; };
     g.read = () => { const i = this.think(); this.land(i); if (!plain) this.arts(i); if (this.holdG) i.guard = true; if (this.force) { i.skill = true; i.guard = false; this.force = false; } if (this.useBond && !plain) this.bond(i); return folk && g.st.ph === 'boss' ? this.slow(i) : i; };
     const conn = bot.s.conn, send = conn.send;
