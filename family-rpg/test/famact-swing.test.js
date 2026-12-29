@@ -7,6 +7,7 @@ import { CATS, MOVES, moveOf, posesOf, emptyHand, swingCat, swingOf, swingU, swi
 import { POSES } from '../public/js/client/render/hero-poses.js';
 import { paintFrame } from '../public/js/client/render/hero-frame.js';
 import { save, Sparks, SideArt } from '../public/js/client/render/famact-art.js';
+import { SideGame } from '../public/js/client/famact.js';
 import { canvas, playSide } from './famact-play.js';
 
 const ALL = [...CATS, 'fist'], one = (cat) => Object.keys(ITEMS).find((id) => ITEMS[id].cat === cat && !id.includes('+')) || null;
@@ -34,7 +35,7 @@ test('見えて いる 武器と 本当の 武器: 型が 同じなら 見えて
   const eq = (c) => `${one(c)},,,`;
   assert.equal(swingCat(eq('whip'), 'warrior', 'spear', one('spear')).cat, 'whip');
   assert.equal(swingCat(eq('sword'), 'warrior', 'spear', one('whip')).cat, 'whip');
-  assert.equal(swingCat(eq('sword'), 'warrior', 'shot').cat, 'staff', '家族の 本当の 武器は 分からない: 型の 代表');
+  assert.equal(swingCat(eq('sword'), 'warrior', 'shot').cat, 'staff', '本当の 武器が 分からない（前の 版の サーバー）: 型の 代表');
   assert.equal(swingCat(',,,', 'warrior', 'claw').cat, 'fist');
   assert.equal(swingCat(eq('sword'), 'warrior', 'claw', null).cat, 'fist', '自分が 素手');
   assert.equal(swingCat(eq('sword'), 'warrior', 'claw').cat, 'claw');
@@ -87,4 +88,42 @@ test('遊んで いる 画面で: どの 武器でも 5回 ふって かける�
     await playSide({ n: 2, seed: 4, again: false, maxMin: 0.4, draw: true, on: (k, p) => { const s = p.ps[0].g.st; if (!s?.my) return; for (const q of p.ps) q.g.read = () => ({ dx: 0, atk: Math.floor(k / 3) % 2 === 0 }); if (s.my.sg?.cat !== cat) Object.assign(s.my, who(cat), { sg: null, key: null, A: ARMS[armOf(cat)] }); if (s.atk) seen.add(s.atk.k); if (s.backs?.size) back++; } });
     assert.deepEqual([...seen].sort(), [1, 2, 3, 4, 5], cat); assert.equal(back > 0, cat === 'boomerang', cat);
   }
+});
+
+// 本当の 武器 real・見た目 look（null は 着せ替え なし）を つける
+const dress = (c, real, look) => { c.equip.weapon = real; c.lookEquip = { ...(c.lookEquip || {}) }; if (look) c.lookEquip.weapon = look; else delete c.lookEquip.weapon; };
+// 前の 版の サーバー（wp を 送らない）に つないだ 画面
+class OldServer extends SideGame { onMsg(m) { return super.onMsg(m.who ? { ...m, who: m.who.map(({ wp, ...r }) => r) } : m); } }
+const pick = (g, i) => { const G = g.swing(g.st.ps.get(i)); return { cat: G.cat, id: G.id }; };
+
+test('型の ちがう 着せ替えでも、本人の 画面と 家族の 画面で 同じ 武器の 攻撃（10種と 素手。装備を 変えて 入り直した 時も）', async () => {
+  const pairs = ALL.flatMap((r) => ['sword', 'spear', 'claw', 'staff', 'whip', 'boomerang'].filter((l) => armOf(l) !== armOf(r)).map((l) => [r, l])); let n = 0, keys = '';
+  await playSide({ n: 2, seed: 4, again: false, maxMin: 1, plain: true, on: (k, p) => {
+    const [a, b] = p.ps, c = p.bots[0].s.char; const on0 = b.g.onMsg; if (!p.hook) p.hook = b.g.onMsg = function (m) { if (m.who) keys = Object.keys(m.who[0]).join(); return on0.call(this, m); };
+    if (!a.g.st?.my || !b.g.st?.my) return; a.g.read = b.g.read = () => ({ dx: 0 });
+    const step = k % 30, at = pairs[n]; if (!at) return false;
+    if (step === 1) { dress(c, one(at[0]), one(at[1])); a.g.game.me = b.g.game.me = null; a.g.game.net.send({ t: 'fa', e: [['s']] }); p.sent = n; }
+    if (step === 29 && p.sent === n) {
+      const i = a.g.st.me, mine = pick(a.g, i), his = pick(b.g, i), real = at[0] === 'fist' ? null : one(at[0]);
+      assert.deepEqual(mine, his, at.join()); assert.deepEqual(mine, { cat: at[0], id: real }, at.join()); assert.equal(b.g.st.ps.get(i).A, ARMS[armOf(at[0])]);
+      n++;
+    }
+  } });
+  assert.equal(n, pairs.length); assert.equal(keys, 'i,sid,name,look,job,eq,arm,wp', '送る 物は wp だけ 足した');
+});
+
+test('前の 版の サーバーでも 止まらない: 本人は 自分の 装備から、家族は 型の 代表。サーバーが 新しく なったら 本当の 武器', async () => {
+  let ok = 0; const real = one('whip'), look = one('sword');
+  await playSide({ n: 2, seed: 4, again: false, maxMin: 0.4, draw: true, games: [OldServer, OldServer], on: (k, p) => {
+    const [a, b] = p.ps, c = p.bots[0].s.char; if (!a.g.st?.my || !b.g.st?.my) return; for (const q of p.ps) q.g.read = () => ({ dx: 0, atk: Math.floor(k / 3) % 2 === 0 });
+    if (!p.did) { p.did = k; dress(c, real, look); a.g.game.me = c; a.g.game.net.send({ t: 'fa', e: [['s']] }); } const i = a.g.st.me;
+    if (k === p.did + 60) { assert.deepEqual(pick(a.g, i), { cat: 'whip', id: real }); assert.deepEqual(pick(b.g, i), { cat: 'spear', id: null }); ok++; }
+    if (k === p.did + 400) {
+      const w = { i, name: 'a', look: {}, job: c.job, eq: `${look},,,`, arm: 'spear' }, g = b.g;
+      g.roster([{ ...w, wp: real }]); assert.deepEqual(pick(g, i), { cat: 'whip', id: real });
+      g.roster([w]); assert.deepEqual(pick(g, i), { cat: 'spear', id: null }, '前の 名前が のこらない');
+      g.roster([{ ...w, wp: 'まだ_知らない_品' }]); assert.equal(pick(g, i).cat, 'spear', '画面が 知らない 品'); ok++;
+    }
+  } });
+  assert.equal(ok, 2);
 });

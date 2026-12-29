@@ -21,7 +21,7 @@ export const CATS = ['sword', 'axe', 'bat', 'spear', 'whip', 'claw', 'dagger', '
 const PLAIN = new Set(['wood', 'bronze', 'iron', 'steel', 'silver', 'stone', 'leather', 'fist', 'beast', 'sea', 'bamboo', 'paper', 'platinum']);
 const GLOW = { sword: '#7fdcff', axe: '#ff9a4e', bat: '#ffc94a', spear: '#ffd070', claw: '#ff6d50', fist: '#ffb04a', dagger: '#9fe8ff', staff: '#8f8cff', boomerang: '#ffd98a', fan: '#7fe8c8', whip: '#ffe2a8' };
 const STAND = { sword: 'sword', spear: 'spear', claw: 'claw', shot: 'staff' }; // 型だけ 分かって いる 時
-// 見えて いる 武器（着せ替え）と 本当の 武器: 型（ARMS）が 同じなら 見えて いる 方、ちがうなら 本当の 方。real … 本当の 武器の id（自分だけ 分かる。null は 素手、undefined は 分からない）
+// 見えて いる 武器（着せ替え）と 本当の 武器: 型（ARMS）が 同じなら 見えて いる 方、ちがうなら 本当の 方。real … 本当の 武器の id（null は 素手、undefined は 分からない = 前の 版の サーバーの 時の 家族）
 export function swingCat(eq, job, arm, real) {
   const id = parseEquip(eq, job)?.weapon || null, cat = ITEMS[lookBaseId(id)]?.cat || null, rc = ITEMS[lookBaseId(real)]?.cat || null;
   if (armOf(cat) === arm) return { cat: cat || 'fist', id };

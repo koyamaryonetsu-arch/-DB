@@ -234,12 +234,12 @@ export class SideGame {
   }
   roster(list) {
     const s = this.st;
-    for (const w of list) { const o = s.ps.get(w.i) || { i: w.i, buf: [], lag: 200, x: s.b.x, y: s.b.y, vx: 0, face: 1, act: 0, hp: HEARTS, max: HEARTS, down: 0, dist: 0, gx: s.b.x, gy: s.b.y }; Object.assign(o, w, { key: null, rough: null, sg: null, A: ARMS[w.arm] }); s.ps.set(w.i, o); }
+    for (const w of list) { const o = s.ps.get(w.i) || { i: w.i, buf: [], lag: 200, x: s.b.x, y: s.b.y, vx: 0, face: 1, act: 0, hp: HEARTS, max: HEARTS, down: 0, dist: 0, gx: s.b.x, gy: s.b.y }; Object.assign(o, { wp: undefined }, w, { key: null, rough: null, sg: null, A: ARMS[w.arm] }); s.ps.set(w.i, o); }
     s.my = s.ps.get(s.me);
     for (const o of [...list.map((w) => s.ps.get(w.i))].sort((a, b) => (b === s.my) - (a === s.my))) this.art.warmHero(o, o === s.my, this.swing(o)); // 自分の 分から 焼く
   }
-  // 何を ふって いるか（render/famact-swing.js。本当の 武器の 名前は、自分の だけ 分かる）
-  swing(o) { return swingOf(o, o === this.st.my ? worn(this.game.me)?.equip?.weapon || null : undefined); }
+  // 何を ふって いるか（render/famact-swing.js）。本当の 武器の 名前は サーバーの wp。前の 版の サーバーには ないので、その 時は 自分の だけ 分かる
+  swing(o) { return swingOf(o, o.wp === undefined && o === this.st.my ? worn(this.game.me)?.equip?.weapon || null : o.wp); }
   // 1人の 行 [番, x, y, vx, vy, 向き, うごき, ハート, その 時こく - n, 乗って いる 物, たおれて 何ミリ秒]
   row(r, n) {
     const s = this.st, o = s.ps.get(r[0]), now = performance.now();

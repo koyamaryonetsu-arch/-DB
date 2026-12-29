@@ -68,11 +68,12 @@ function seat(world, run, s) {
     p.gx = p.x; p.gy = p.y;
     st.ps.set(s.charId, p);
   }
-  p.arm = armOf(ITEMS[worn(s.char).equip?.weapon]?.cat); // 出て、ちがう 装備で 入り直した 人も
+  p.wp = worn(s.char).equip?.weapon || null; p.arm = armOf(ITEMS[p.wp]?.cat); // 出て、ちがう 装備で 入り直した 人も
   p.s = s; p.last = now; p.stamp = now;
   return p;
 }
-const who = (st) => [...st.ps.values()].filter((p) => p.s?.char).map((p) => ({ i: p.i, sid: p.s.id, name: p.s.char.name, look: p.s.char.look, job: worn(p.s.char).job, eq: equipLook(p.s.char), arm: p.arm }));
+// wp … 本当の 武器の 名前（null は 素手）。着せ替えで 型の ちがう 武器を 見せて いても、家族の 画面で 同じ 攻撃に 見える ように
+const who = (st) => [...st.ps.values()].filter((p) => p.s?.char).map((p) => ({ i: p.i, sid: p.s.id, name: p.s.char.name, look: p.s.char.look, job: worn(p.s.char).job, eq: equipLook(p.s.char), arm: p.arm, wp: p.wp }));
 const pRow = (p, now) => [p.i, r2(p.x), r2(p.y), r2(p.vx), r2(p.vy), p.d, p.a, p.hp, p.stamp - now, p.on || 0, p.down ? now - p.down : 0, p.max];
 const fRow = (f) => [f.id, f.kind, f.hp, f.seg, f.sh];
 const rRow = (st, id) => { const q = st.rocks.get(id); return [id, q.t, r2(q.x), q.v]; };
