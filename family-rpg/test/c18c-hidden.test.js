@@ -44,7 +44,7 @@ process.exit(0);
 `;
 const HOOK = new URL('./c18c-open-hook.mjs', import.meta.url).href;
 async function probe(open) {
-  const { stdout } = await promisify(execFile)(process.execPath, ['--no-warnings', ...(open ? ['--import', HOOK] : []), '--input-type=module', '-e', PROBE], { env: { ...process.env, NODE_TEST_CONTEXT: '' }, maxBuffer: 1e7 });
+  const { stdout } = await promisify(execFile)(process.execPath, ['--no-warnings', '--import', HOOK, '--input-type=module', '-e', PROBE], { env: { ...process.env, NODE_TEST_CONTEXT: '', C18C_SHUT: open ? '' : '1' }, maxBuffer: 1e7 });
   return JSON.parse(stdout.split('@@')[1]);
 }
 
