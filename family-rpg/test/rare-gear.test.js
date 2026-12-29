@@ -14,6 +14,7 @@ import { C18B_FUN } from '../public/js/shared/data/items-c18b.js';
 import { C18C_FUN } from '../public/js/shared/data/items-c18c.js';
 import { C18D_FUN } from '../public/js/shared/data/items-c18d.js';
 import { C19A_FUN, C19A_SHOP_FUN } from '../public/js/shared/data/items-c19a.js';
+import { C19B_FUN, C19B_SHOP_FUN } from '../public/js/shared/data/items-c19b.js';
 import { SHOPS, STAR_TRADES, shopItems } from '../public/js/shared/data/shops.js';
 import { MONSTERS } from '../public/js/shared/data/monsters.js';
 import { monsterDrops, rollDrops } from '../public/js/shared/data/loot.js';
@@ -30,11 +31,11 @@ test('レア度: どの 装備にも 0〜5。店の 品は 0・★の 品は 2�
   for (const [id, it] of EQUIPS) {
     const r = rarityOf(id);
     assert.ok(Number.isInteger(r) && r >= 0 && r <= 5, id);
-    if (C19A_SHOP_FUN.includes(it.base || id)) { assert.equal(r, 2, `${id}: 店で 買える 見た目だけの 品`); continue; }
+    if ([...C19A_SHOP_FUN, ...C19B_SHOP_FUN].includes(it.base || id)) { assert.equal(r, 2, `${id}: 店で 買える 見た目だけの 品`); continue; }
     if (it.price > 0) assert.equal(r, 0, `${id}: 店の 品は ★なし`);
     else assert.ok(r >= 1, `${id}: 店で 買えない 品は ★1から`);
     if (it.star && !it.src && !it.perk) assert.ok(r === 2 || r === 3, `${id}: ★の 品`);
-    if (C18B_FUN.includes(id) || C18C_FUN.includes(id) || C18D_FUN.includes(id) || C19A_FUN.includes(id)) assert.ok(it.unique && r === 2, `${id}: 1人 1つの 見た目の 品は、前の 章の 見た目の 品と 同じ ★`); // ボスの 品では ない
+    if (C18B_FUN.includes(id) || C18C_FUN.includes(id) || C18D_FUN.includes(id) || C19A_FUN.includes(id) || C19B_FUN.includes(id)) assert.ok(it.unique && r === 2, `${id}: 1人 1つの 見た目の 品は、前の 章の 見た目の 品と 同じ ★`); // ボスの 品では ない
     else if (it.unique) assert.equal(r, 3, `${id}: ボスの 品`);
   }
   assert.equal(rarityOf('iron_sword'), 0);
@@ -148,7 +149,7 @@ test('レア度の 色: ★1 緑〜★5 金と にじ。くらい 窓の 上で 
 
 test('店: レア装備は 売らない（★なし だけ）', () => {
   for (const id of Object.keys(SHOPS)) {
-    for (const it of shopItems(SHOPS[id], () => true)) if (!C19A_SHOP_FUN.includes(it)) assert.equal(rarityOf(it), 0, `${id}: ${it}`); // 見た目だけの 品は べつ
+    for (const it of shopItems(SHOPS[id], () => true)) if (![...C19A_SHOP_FUN, ...C19B_SHOP_FUN].includes(it)) assert.equal(rarityOf(it), 0, `${id}: ${it}`); // 見た目だけの 品は べつ
   }
   for (const t of STAR_TRADES) assert.ok(!ITEMS[t.item]?.src, t.item);
 });

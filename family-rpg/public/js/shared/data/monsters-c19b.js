@@ -63,7 +63,7 @@ export const MONSTERS_C19B = {
   c19b_susu: {
     name: 'すすだるま', lv: 180, hp: 6240, mp: 260, str: 1150, def: 840, agi: 500, mag: 540, exp: 42000, gold: 7500,
     race: 'spirit', size: 'm', hit: 'smash', region: 9,
-    resist: el({ fire: 0.6, water: 1.45 }), drops: { common: ['jou_herb', 10], rare: ['seed_hp', 160] },
+    resist: el({ fire: 0.6, water: 1.5 }), drops: { common: ['jou_herb', 10], rare: ['seed_hp', 160] },
     actions: act('m21_sd_koro', 'm21_sd_hata', 2),
     desc: '大きくなると、えんとつに、つまる。つまると、そうじの人が来る。小さくなって、また始める。水がよく効く。',
   },
