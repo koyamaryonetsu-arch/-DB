@@ -13,6 +13,11 @@ import { PART6_C18A_OPEN } from '../maps/c18a-flags.js';
 import { PART6_C18B_OPEN } from '../maps/c18b-flags.js';
 
 export const NEWS = [
+  // 謎解きの扉: 途中からの続き（shared/world/mystery-save.js）
+  ...(FAMILY_DUNGEON_OPEN && fdOf('escape').ready ? [{
+      id: 'r190-mystery-save', date: '2026-12-29', title: '謎解きの続きを遊べる',
+      text: '謎解きの扉は、途中でやめても、続きから遊べるようになりました。脱出ゲームも名探偵も、進むたびに自動で記録します。\n扉で★を選ぶと、「続きから」と「最初から」が出ます。挑戦の続きは、1人でも遊べます。',
+    }] : []),
   // 第6部 第1章 第2幕
   ...(PART6_C18B_OPEN ? [{
       id: 'r189-c18b', date: '2026-12-29', title: '第6部の第2幕が始まる',
