@@ -1,0 +1,8 @@
+// 第6部 第2章 第2幕の 魔物 8ぴき・鳴りやまず・くすぶり: これまでの 絵（res 4）の 代わり（作り方は c19a-mon-art.js と おなじ）※ ネタバレ注意
+import { addFineArt } from './c15-fine-fallback.js';
+import { C19B } from './mon-fine-c19b.js';
+import { C19B_BOSS } from './mon-fine-c19b-boss.js';
+
+const PAL = ['#b0a8a0', '#8e8580', '#f2f1f8', '#d8d6e6', '#ffffff', '#d2cbc2', '#9b92b4', '#6c6462', '#ffdc7c', '#fff6cc', '#1b1330', '#efbe4c', '#665a5e', '#483e46', '#332b34', '#ecdccb', '#f2ede6', '#d6c0ae', '#dcd8cc', '#c8c2ba', '#b6b3cc', '#958684', '#231d26', '#9a9a9c', '#e0dbd4', '#bca896', '#ffb468', '#fbf3e6', '#f4e9da', '#d8c8b4', '#ffb440', '#e2d2c0', '#d87c52', '#868b92', '#f0a878', '#aaa49e', '#665d78', '#aec4a8', '#aea8b0', '#83a48e', '#7a5e4a', '#4b435c', '#4e4848', '#766d94', '#5e636c', '#bba292', '#fffbd8', '#c6b2a4', '#9c7e64', '#5a4234', '#c09460', '#dcb684', '#ba5a3a', '#7d7e86', '#9c867a', '#17131a', '#dc9468', '#5f8474', '#f2e8ca', '#8c8694', '#bcc0c2', '#cf9c94', '#cec8ca', '#e2d2ac', '#dce6c8', '#b17953', '#e2dfea', '#c0704c', '#fffbea', '#a07446', '#b8b6b2', '#373046', '#e6bcb0', '#f6d6ba', '#434750', '#fff8e0', '#f0b47a', '#ccb890', '#a26b47', '#f6dcd0', '#a03420', '#fff4ec', '#c0a284', '#f0e6d4', '#d88c50', '#94402c', '#918db0', '#282334', '#70675c', '#ffdcb4', '#fff1c6', '#a46443', '#a8ccd8', '#d29a30', '#97613e', '#e6f6f8', '#887c71', '#f4bc90', '#d1874f', '#9c654f', '#a0543a', '#885340', '#e4d08e', '#885944', '#e87a3c', '#ae7a78', '#995a3a', '#f5d6c2', '#c0b6a6', '#c8ac62', '#7a7065', '#f4dab0'];
+const FIT = { c19b_shiotsuno: [0.9, 0.01], c19b_warekane: [0.86, 0], c19b_susu: [0.92, 0], c19b_kemuneko: [0.92, 0], c19b_nariyamazu: [0.76, 0] }; // 立つ 姿が わくから 出る 物
+export const addC19bArt = (ART) => addFineArt(ART, [...Object.keys(C19B), ...Object.keys(C19B_BOSS)], PAL, FIT);

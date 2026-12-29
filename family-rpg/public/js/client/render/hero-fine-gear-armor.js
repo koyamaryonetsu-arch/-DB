@@ -105,7 +105,7 @@ export function buildGear(id, it, fem, clothC) {
     C.O.torso = { kind: 'suit' };
   } else if (T === 'school') {
     C.beltM = S.belt ? fab(S.belt) : null; C.O.belt = !!S.belt; C.trimM = null; if (S.jump) { C.yoke = fab(b); C.pants = C.m; C.legs = 'work'; C.shoe = 'boots'; C.shoeM = dark6('#22283c'); C.shoeH = 0.5; } else C.pants = fab(dk(a, 0.1));
-  } else if (T === 'tunic' || T === 'leather' || T === 'chain' || T === 'overall' || T === 'apron') {
+  } else if (T === 'tunic' || T === 'leather' || T === 'chain' || T === 'overall' || T === 'apron' || T === 'gaitou') {
     C.edge = cloth6(mixC(a, '#fff4d0', 0.42)); C.cuff = tone('leather'); C.cuffT = 0.35; C.cuffTrim = tone('tan'); C.shoe = 'boots'; C.shoeM = tone('leather'); C.shoeH = 0.62; C.shoeCuff = tone('tan'); C.legs = 'loose'; C.pants = fab(T === 'tunic' ? mixC(b, '#5a4a48', 0.5) : '#5a4c52');
     if (T === 'leather') { C.m = fab(clothC); C.hide = metalOf('#a06a3a'); C.hide2 = metalOf('#6e4424'); }
     if (T === 'chain') { C.mail = metalOf('iron'); C.tab = fab(clothC); C.sleeve = C.mail; C.armTex = MAIL; C.cuffT = 0.2; }
@@ -232,6 +232,16 @@ const TORSO = {
     for (const s of P.side ? [0] : [-1, 1]) { cv.part({ ol: 'line' }); cv.stroke(P.side ? [[X(1.8), 24.8], [X(0.4), 21]] : [[X(s * 2.5), 24.6], [X(s * 3.2), 20.9]], 0.66, C.bib, { lw: 0.7 }); if (!P.back) button(cv, P.side ? X(2.0) : X(s * 2.5), 24.8, gold(), 0.5); }
     if (!P.side && !P.back) { cv.part({ ol: 'soft', clip: b }); cv.poly([[14.4, 25.6], [17.6, 25.6], [17.4, 27.8], [16, 28.4], [14.6, 27.8]], C.bib, { n: 'bevel', bw: 0.3, bs: 0.7 }); }
   },
+  // 塩の外とう: 塩で 固く 織った 布を 肩から かぶる。すそは 真っ直ぐ、折り目が 四つ（たて 三つ・よこ 一つ。第6部 第2章 第2幕）
+  gaitou(cv, P, C, G) {
+    wb.base(cv, P, C, { hem: 31.0, flare: 0.3 }); const X = P.side ? P.X : (u) => 16 + u, m = C.gai || (C.gai = silk6('#eeecf4')), dm = C.gad || (C.gad = cloth6('#b4b2cc')), gl = C.gag || (C.gag = cloth6('#e8c468'));
+    G('skirt', null, { y0: 29, y1: 36 }); cv.part({ ol: 'line' }); const id = cv.cur, q = C.fem ? 0.93 : 1;
+    cv.poly((P.side ? [[1.6, 20.8], [-2.4, 20.8], [-4.0, 23.4], [-4.7, 29.6], [-5.2, 34.4], [4.9, 34.4], [4.2, 28.4], [3.4, 23.4]] : [[-3.0, 20.6], [-5.2, 21.6], [-6.6, 24.4], [-7.0, 29.6], [-7.6, 34.4], [7.6, 34.4], [7.0, 29.6], [6.6, 24.4], [5.2, 21.6], [3.0, 20.6]]).map(([u, v]) => [X(u * q), v]), m, { cx: 0.82, cy: 0.3 });
+    const V = P.side ? [-2.4, 0, 2.4] : [-3.7, 0, 3.7], line = (a, b) => { cv.crease([a, b], 0.3, -0.62, { parts: [id] }); cv.crease([[a[0] - 0.42, a[1] - (a[1] === b[1] ? 0.4 : 0)], [b[0] - 0.42, b[1] - (a[1] === b[1] ? 0.4 : 0)]], 0.22, 0.5, { parts: [id] }); };
+    for (const u of V) line([X(u * 0.8 * q), 22.0], [X(u * 1.12 * q), 34.4]); line([X(-7.4 * q), 28.4], [X(7.4 * q), 28.4]);
+    const hem = P.side ? [[X(-5.2), 33.9], [X(4.9), 33.9]] : [[X(-7.6 * q), 33.9], [X(7.6 * q), 33.9]]; edge(cv, hem, id, gl, 0.26);
+    G('torso'); cv.part({ ol: 'line' }); cv.stroke(P.side ? bez([X(-2.6), 21.0], [X(0), 22.2], [X(2.2), 21.2], 6) : bez([X(-3.4), 20.9], [X(0), P.back ? 21.6 : 23.0], [X(3.4), 20.9], 8), 0.8, dm, { lw: 0.9 }); if (!P.back) { cv.part({ ol: 'line' }); cv.poly([[-0.8, -1.0], [0.8, -1.0], [0.9, 0.8], [0, 1.5], [-0.9, 0.8]].map(([u, v]) => [X(P.side ? 1.9 : 0) + u, 22.6 + v]), C.gab || (C.gab = silk6('#ffffff')), { n: 'bevel', bw: 0.3 }); }
+  },
   apron(cv, P, C, G) {
     wb.base(cv, P, C, { hem: 31.4, flare: 0.3 });
     const X = P.side ? P.X : (u) => 16 + u;
@@ -249,6 +259,12 @@ const TORSO = {
       const pk = (u, v, w, h, n) => { cv.part({ ol: 'soft', clip: id }); cv.poly([[X(u - w), v], [X(u + w), v], [X(u + w * 0.94), v + h], [X(u - w * 0.94), v + h]], C.apron, { n: 'bevel', bw: 0.22, bs: 0.7 }); st([X(u - w * 0.94), v + 0.3], [X(u + w * 0.94), v + 0.3]); if (n % 3 === 1) for (const d of [-0.4, 0.1, 0.5]) { cv.part({ ol: 'line', clip: id, cast: false }); cv.ell(X(u + d * w), v - 0.1, 0.28, 0.24, sd[(n + 1) % 3], { bulge: 1 }); } if (n === 8) { cv.part({ ol: 'soft', clip: id, cast: false }); cv.poly([[X(u - w * 0.8), v + h - 0.3], [X(u + w * 0.8), v + h - 0.3], [X(u + w * 0.6), v + h + 0.3], [X(u - w * 0.6), v + h + 0.3]], th, {}); cv.part({ ol: 'line', cast: false }); cv.ell(X(u + 0.2), v + h + 1.0, 0.26, 0.24, sd[0], { bulge: 1 }); } };
       if (P.side) { for (let i = 0; i < 3; i++) pk(1.5 + i * 0.2, 29.0 + i * 2.05, 1.5, 1.5, i === 2 ? 8 : i); } else { for (let i = 0; i < 9; i++) { const c = i % 3 - 1, r = (i / 3) | 0; pk(c * (3.0 + r * 0.22), 28.9 + r * 2.05 + Math.abs(c) * -0.1, 1.2, 1.5, i); } }
       G('torso'); return;
+    }
+    if (C.S.yado) { // 宿の前かけ: 厚い 布に 紺の すじ 二本。前で むすんだ 長い ひもが 下がる（第6部 第2章 第2幕）
+      const nv = C.nui || (C.nui = cloth6('#4c5c84')); for (const v of [32.6, 33.6]) { cv.part({ ol: 'none', clip: id, cast: false }); cv.stroke(P.side ? [[X(-1.4), v + 0.3], [X(4.4), v]] : [[X(-6), v - 0.2], [X(0), v + 0.3], [X(6), v - 0.2]], v < 33 ? 0.34 : 0.17, nv); }
+      const k = P.side ? 2.6 : 0.4, y = 28.0; cv.part({ ol: 'line' }); cv.stroke(P.side ? [[X(-3.0), 28.2], [X(2.9), 28.0]] : bez([X(-4.8), 28.0], [X(0), 28.7], [X(4.8), 28.0], 8), 0.44, C.apron, { lw: 0.8 });
+      for (const l of P.side ? [[[k, y], [k + 1.0, y + 2.2], [k + 0.5, y + 4.6]]] : [[[k, y], [k - 1.3, y + 2.2], [k - 0.9, y + 4.9]], [[k, y], [k + 1.4, y + 1.8], [k + 1.1, y + 3.9]]]) { cv.part({ ol: 'line' }); cv.stroke(bez(...l.map(([u, v]) => [X(u), v]), 7), [0.34, 0.38, 0.4, 0.42, 0.42, 0.44, 0.46, 0.5], C.apron, { lw: 0.8 }); }
+      for (const s of P.side ? [1] : [-1, 1]) { cv.part({ ol: 'line' }); cv.ell(X(k + s * 0.95), y - 0.2, 0.85, 0.52, C.apron, { rot: s * 0.35 }); } cv.part({ ol: 'line' }); cv.ell(X(k), y, 0.5, 0.5, C.apron); G('torso'); return;
     }
     if (C.S.nui) { // すその ぬい目が 細かい（第6部 第1章 第4幕）
       const th = C.nui || (C.nui = cloth6('#6c7c8c')), h = P.side ? [[-0.5, 34.5], [4.1, 34.2]] : [[-5.4, 33.9], [-2.8, 34.6], [0, 34.3], [2.8, 34.6], [5.4, 33.9]], L = (a, b) => { cv.part({ ol: 'none', clip: id, cast: false }); cv.stroke([a, b], 0.13, th, { n: [0, 0] }); };
@@ -286,7 +302,7 @@ const TORSO = {
     edge(cv, P.side ? [[X(-4), 30.8], [X(4), 30.8]] : [[10, 30.8], [22, 30.8]], id, nv, 0.26);
   },
 };
-const HAND_BARE = new Set(['gi', 'haori', 'hak', 'suit', 'tunic', 'school', 'sailor', 'sailorman', 'jersey', 'overall', 'apron', 'leopard', 'coat', 'trav', 'robe', 'gown']);
+const HAND_BARE = new Set(['gi', 'haori', 'hak', 'suit', 'tunic', 'school', 'sailor', 'sailorman', 'jersey', 'overall', 'apron', 'gaitou', 'leopard', 'coat', 'trav', 'robe', 'gown']);
 
 // ───────────── 登録 ─────────────
 // 葉を 色の 順に 重ねる（葉重ねのローブ）。y0 〜 y1 に 4だん、下ほど 黄・だいだい

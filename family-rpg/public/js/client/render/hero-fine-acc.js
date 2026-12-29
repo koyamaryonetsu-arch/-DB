@@ -10,7 +10,7 @@ import { bez, curve, arc, fineMat } from './hero-fine-canvas.js';
 import { metalOf } from './hero-fine-regal-kit.js';
 import { crystal } from './hero-fine-arms.js';
 
-const FORM = { c18bf_obi: 'obi', c18bf_megane: 'megane', c18bf_kanzashi: 'kanzashi', c18cf_akari: 'akari', c18cf_eri: 'eri', c18cf_mado: 'mado', c18df_erimaki: 'erimaki', c19af_akari: 'mizu' };
+const FORM = { c18bf_obi: 'obi', c18bf_megane: 'megane', c18bf_kanzashi: 'kanzashi', c18cf_akari: 'akari', c18cf_eri: 'eri', c18cf_mado: 'mado', c18df_erimaki: 'erimaki', c19af_akari: 'mizu', c19bf_mimi: 'shiomimi' };
 let R = 0;
 const rope = () => R || (R = fineMat({ r: ['#5c4630', '#84684a', '#ac9068', '#ccb488', '#e6d4ac', '#fbf0d2'], th: [-0.42, -0.08, 0.3, 0.68, 0.93], ln: '#3a2a20' }));
 
@@ -94,6 +94,16 @@ function madoAcc(cv, H, view) {
   }
 }
 
+// 結晶の耳飾り（第6部 第2章 第2幕）: 耳たぶから、細い 塩の 結晶が 一つずつ
+let SM = 0;
+function shiomimi(cv, H, view) {
+  const sv = metalOf('silver'), side = view === 'side', m = SM || (SM = fineMat({ r: ['#8c8aa8', '#b4b2cc', '#d8d6e8', '#f2f0f8', '#ffffff', '#ffffff'], th: [-0.5, -0.2, 0.1, 0.5, 0.9], ln: '#4a4668' }));
+  for (const [u, v] of side ? [[-3.0, 3.4]] : [[-7.1, 3.6], [7.1, 3.6]]) {
+    const x = H.X(u), y = H.y + v; cv.part({ ol: 'none', cast: false }); cv.stroke([[x, y - 1.7], [x, y - 0.7]], 0.22, sv, { lw: 0.5 });
+    cv.part({ ol: 'line' }); const id = cv.cur; cv.poly([[x - 0.95, y - 0.6], [x + 0.95, y - 0.6], [x + 1.05, y + 1.6], [x + 0.1, y + 3.0], [x - 1.05, y + 1.7]], m, { n: 'bevel', bw: 0.4 }); cv.glaze(x - 0.45, y + 0.3, 0.32, 1.0, '#ffffff', 0.95, { parts: [id] }); cv.glaze(x + 0.7, y + 0.6, 0.3, 1.4, '#a4a2c4', 0.7, { parts: [id] }); cv.glaze(x + 0.1, y + 2.6, 1.0, 0.75, '#f0c050', 0.95, { parts: [id] });
+  }
+}
+
 function megane(cv, H) {
   const m = metalOf('#8a6038'), at = (l) => l.map(([u, v]) => [H.X(u), H.y + v]), v = 1.5;
   const L = H.side ? [[H.rx - 2.0, 1.75]] : [[-3.0, 2.25], [3.0, 2.25]];
@@ -136,6 +146,7 @@ export function wornAcc(cv, { acc, O, B, hides, hatType, style }) {
   if (f === 'akari') return { body: (P, from, G) => akari(cv, P, Array.from({ length: cv.cur - from + 1 }, (_, i) => from + i), G) };
   if (f === 'eri') return { body: (P, from, G) => { if (P.back) return; G('torso'); eri(cv, P); } };
   if (f === 'erimaki') return { body: (P, from, G) => { G('torso'); erimaki(cv, P); } };
+  if (f === 'shiomimi') return hides === 'all' || B?.hana || DEEP.has(hatType) ? null : { hair: (H, view) => (view === 'back' && LONG.has(style) ? null : shiomimi(cv, H, view)) };
   if (f === 'mado') return hides === 'all' || B?.hana || DEEP.has(hatType) ? null : { hair: (H, view) => (view === 'back' && LONG.has(style) ? null : madoAcc(cv, H, view)) };
   if (f === 'megane') return B?.hana || B?.cardGlasses || B?.monocle33 || COVER.has(hatType) ? null : { face: (H) => megane(cv, H), own: !!O.glasses };
   if (f === 'kanzashi') return hides === 'all' || B?.hana || DEEP.has(hatType) ? null : { hair: (H, view) => kanzashi(cv, H, view, !!hides, style) };
