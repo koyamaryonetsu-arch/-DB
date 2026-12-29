@@ -38,7 +38,7 @@ const SHOP = {
 const F = { rank: 5, rarity: 2, src: 'c18df', unique: true, price: 0, sell: 0 };
 const LOOK = '見た目を楽しむ品で、強さは変わらない。';
 const FUN = {
-  c18df_su: { type: 'head', ...F, def: 0, name: '巣の帽子', desc: `落ちていた、八つ目の巣。大きさが、頭だった。${LOOK}` },
+  c18df_su: { type: 'head', ...F, def: 0, name: '落ちた巣の帽子', desc: `落ちていた、八つ目の巣。大きさが、頭だった。${LOOK}` },
   c18df_maekake: { type: 'armor', armorType: 'cloth', ...F, def: 0, name: '若い帆ぬいの前かけ', desc: `四十二年、取りに来ない人の物。すそのぬい目が、細かい。${LOOK}` },
   c18df_erimaki: { type: 'acc', ...F, name: '白い羽のえり巻き', desc: `幹に落ちていた羽を、もどる針でぬった物。とても軽い。${LOOK}` },
   c18df_tsue: { type: 'weapon', cat: 'staff', ...F, atk: 0, name: '枝のつえ', desc: `年寄りが、うろまで登った枝。はしごの事は、内緒。${LOOK}` },

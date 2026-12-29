@@ -21,13 +21,13 @@ export const DROPS_T18D = [
   [{ ...rect(33, 33, 1, 1), to: q(31, 44) }, { ...rect(6, 24, 1, 1), to: q(12, 33) }, { ...rect(7, 17, 2, 1), to: q(16, 24) }],
 ];
 export const TRUNK_POS18D = [
-  { arrive: q(19, 44), south: [18, 19, 20].map((x) => q(x, 47)), north: [19, 20].map((x) => q(x, 2)), back: q(20, 5), start: q(19, 41), towa: q(23, 41), leaf: rect(6, 30, 17, 4), words: { x: 11, y: 6, w: 18, h: 1 }, wall: q(15, 5), towa2: q(24, 6), ooiki: q(9, 43), fuura: q(20, 7) },
-  { arrive: q(19, 46), south: [18, 19, 20].map((x) => q(x, 49)), north: [31].map((x) => q(x, 3)), back: q(30, 5), tsugi: q(13, 43), shop: q(13, 45), towa: q(24, 43), rest: q(22, 45), twig: q(23, 15), twigTrig: rect(19, 13, 8, 5), claws: q(22, 12), boss: q(20, 4), bossStart: q(20, 7), bossTrig: rect(4, 8, 32, 1), fuura: q(27, 42), fuura2: q(28, 6) },
+  { arrive: q(19, 44), south: [18, 19, 20].map((x) => q(x, 47)), north: [19, 20].map((x) => q(x, 2)), back: q(20, 5), start: q(19, 41), towa: q(23, 41), leaf: rect(6, 30, 17, 4), words: { x: 10, y: 6, w: 20, h: 1 }, wall: q(15, 5), towa2: q(24, 6), ooiki: q(9, 43), fuura: q(20, 7) },
+  { arrive: q(19, 46), south: [18, 19, 20].map((x) => q(x, 49)), north: [31].map((x) => q(x, 3)), back: q(30, 5), tsugi: q(13, 43), shop: q(13, 45), towa: q(24, 43), rest: q(22, 45), twig: q(23, 15), twigTrig: rect(6, 13, 22, 5), claws: q(22, 12), boss: q(20, 4), bossStart: q(20, 7), bossTrig: rect(4, 8, 32, 1), fuura: q(27, 42), fuura2: q(28, 6) },
 ];
 export const TRUNK_CHESTS18D = [[[30, 31], [8, 21]], [[31, 32], [8, 22], [28, 22]]];
 const DECO_TR = [
-  [['droot', 8, 42, 3], ['droot', 29, 42, 3], ['dknot', 25, 39, 1], ['dkids', 27, 38, 1], ['dtag', 16, 22, 1], ['dknot', 20, 13, 1], ['dfeather', 24, 5, 0], ['dleaf0', 13, 42, 0], ['dleaf0', 8, 32, 0], ['dleaf0', 31, 23, 0], ['dladder', 10, 37, 0], ['dladder', 19, 29, 0], ['dladder', 17, 20, 0], ['dladder', 22, 11, 0]],
-  [['dtsugi', 13, 44, 3], ['dseat', 22, 43, 1], ['dseat', 24, 45, 1], ['dseat', 23, 42, 1], ['dknot', 30, 40, 1], ['dfeather', 18, 25, 0], ['dbranch', 23, 15, 0, { not: 'c18d_m_twig' }], ['dtarumi', 31, 3, 1], ['dleaf0', 28, 43, 0], ['dleaf0', 8, 33, 0], ['dleaf0', 30, 24, 0], ['dladder', 17, 39, 0], ['dladder', 19, 30, 0], ['dladder', 22, 21, 0], ['dladder', 14, 12, 0]],
+  [['dwords', 17, 3, 0], ['drail', 12, 3, 0], ['dclaw', 33, 37, 0], ['droot', 8, 42, 3], ['droot', 29, 42, 3], ['dknot', 25, 39, 1], ['dkids', 27, 38, 1], ['dtag', 16, 22, 1], ['dknot', 20, 13, 1], ['dfeather', 24, 5, 0], ['dleaf0', 13, 42, 0], ['dleaf0', 8, 32, 0], ['dleaf0', 31, 23, 0], ['dladder', 10, 37, 0], ['dladder', 19, 29, 0], ['dladder', 17, 20, 0], ['dladder', 22, 11, 0]],
+  [['dclaw', 24, 12, 0], ['dtsugi', 13, 44, 3], ['dseat', 22, 43, 1], ['dseat', 24, 45, 1], ['dseat', 23, 42, 1], ['dknot', 30, 40, 1], ['dfeather', 18, 25, 0], ['dbranch', 23, 15, 0, { not: 'c18d_m_twig' }], ['dtarumi', 31, 3, 1], ['dleaf0', 28, 43, 0], ['dleaf0', 8, 33, 0], ['dleaf0', 30, 24, 0], ['dladder', 17, 39, 0], ['dladder', 19, 30, 0], ['dladder', 22, 21, 0], ['dladder', 14, 12, 0]],
 ];
 export const TRUNK_ITEMS18D = [
   [it('ring', 16, 37), it('kids', 27, 38), it('tag', 16, 22), it('leaf', 13, 40, 1, { foot: 1 }), it('rakugaki', 9, 20), it('claw1', 33, 38), it('rail', 13, 3), it('words', 15, 3, 3), it('soot', 23, 3)],
@@ -48,7 +48,7 @@ export const TRUNK_ROWS18D = TK.map((t, n) => {
   else { fill(g, 5, 0, 34, 2, 'i'); fill(g, 21, 11, 26, 12, 'K', ['v']); fill(g, 24, 10, 26, 10, 'K', ['v']); g[25][28] = 'p'; fill(g, 17, 24, 19, 25, 't', ['s']); }
   stand(g, DECO_TR[n].filter((d) => d[3] !== 0)); return toRows(g);
 });
-export const TRUNK_SCENERY18D = DECO_TR.map(art), TRUNK_PRINTS18D = TK.map((t, n) => [{ art: 'ring18', x: (t.floor[0] + t.floor[2]) / 2, y: (t.floor[1] + t.floor[3]) / 2, w: t.floor[2] - t.floor[0] + 1, h: t.floor[3] - t.floor[1] + 1, id: `rg${n}` }]);
+export const TRUNK_SCENERY18D = DECO_TR.map(art), TRUNK_PRINTS18D = TK.map((t, n) => [{ art: 'ring18', x: (t.floor[0] + t.floor[2]) / 2, y: (t.floor[1] + t.floor[3]) / 2, w: t.floor[2] - t.floor[0] + 1, h: t.floor[3] - t.floor[1] + 1, mask: Array(t.floor[3] - t.floor[1] + 1).fill('x'.repeat(t.floor[2] - t.floor[0] + 1)), id: `rg${n}` }]);
 export const LEAD_T18D = [
   [[19, 42], [15, 39], [10, 36], [10, 32], [18, 31], [19, 28], [19, 23], [17, 19], [17, 14], [22, 14], [22, 10], [20, 6]],
   [[19, 45], [17, 41], [16, 37], [17, 33], [19, 29], [20, 24], [22, 19], [22, 15]],
@@ -68,5 +68,5 @@ export const TOP_ROWS18D = (() => {
   for (const l of TOP_SEAMS18D) for (let i = 1; i < l.length; i++) { const [a, b] = l[i - 1], [c, d] = l[i], k = Math.max(Math.abs(c - a), Math.abs(d - b)) * 2; for (let j = 0; j <= k; j++) { const x = Math.round(a + (c - a) * j / k), y = Math.round(b + (d - b) * j / k); if (g[y]?.[x] === 'n') g[y][x] = 's'; } }
   fill(g, 7, 24, 11, 24, 'd', ['n', 's']); fill(g, 18, 11, 23, 14, 'D'); fill(g, 24, 12, 26, 13, 'D'); stand(g, DECO_U.filter((d) => d[0] !== 'dtwigs' && d[0] !== 'dstone0' && d[0] !== 'dstone1' && !/^dbark/.test(d[0]))); stand(g, DECO_U.filter((d) => /^dstone/.test(d[0])), 'S'); stand(g, DECO_U.filter((d) => d[0] === 'dtwigs')); return toRows(g);
 })();
-export const TOP_SCENERY18D = art(DECO_U.map((d) => (d[0] === 'dtwigs' ? [...d, { flag: 'c18_act4' }] : d)));
-export const TOP_PRINTS18D = [{ art: 'uro18', x: 21.5, y: 19.5, w: 44, h: 40, mask: TOP_ROWS18D, seams: TOP_SEAMS18D, id: 'uro' }];
+export const TOP_SCENERY18D = art(DECO_U.map((d) => (d[0] === 'dtwigs' ? [...d, { flag: 'c18d_m_uro' }] : d)));
+export const TOP_PRINTS18D = [{ art: 'uro18', x: 21.5, y: 19.5, w: 44, h: 40, mask: TOP_ROWS18D.map((r) => r.replace(/[BO]/g, '.')), dents: [[21.5, 14.4, 3.6, 2.4], [25.5, 13.4, 1.9, 1.4]], old: [[7.2, 24.6], [8.4, 24.3], [9.6, 24.75], [10.7, 24.35], [11.9, 24.6]], id: 'uro' }];

@@ -6,7 +6,12 @@ import { C18D_ACT_TITLE, C18D_BATTLE } from '../maps/c18d-flags.js';
 import { TN, OK } from '../maps/c18d-spots.js';
 import { C18D_OBJ as OB } from './c18d-objective.js';
 import { mergeBossHints } from './boss-hints.js';
-import { S, SP, NO, HN, KG, SE, TW, MH, FK, C, C3, K, W3, M3, mark, hush, sfx, mv, gone, call, obj, DAY, sp, no, hk, man, set, tw, ku, prop, shot, pic, c, fadeOut, fadeIn, free, hideN, lookAll, folk, light, toTime, rustle, tap, cloth, rin, steps } from './story-c18d-kit.js';
+import { nestScripts18d, NEST18D_STORY, NEST18D_TARGETS, NEST18D_TALK } from './story-c18d-nest.js';
+import { trunkScripts18d, TRUNK18D_STORY, TRUNK18D_TARGETS, TRUNK18D_TALK } from './story-c18d-trunk.js';
+import { topScripts18d, TOP18D_STORY, TOP18D_TARGETS, TOP18D_TALK } from './story-c18d-top.js';
+import { yoriScripts18d, YORI18D_STORY } from './story-c18d-yori.js';
+import { sideScripts18d, applySide18d } from './story-c18d-side.js';
+import { S, SP, NO, HN, KG, SE, TW, MH, FK, C, C3, K, W3, M3, mark, hush, sfx, mv, gone, call, obj, DAY, sp, no, hk, man, set, tw, ku, prop, shot, pic, c, fadeOut, fadeIn, free, hideN, lookAll, folk, light, toTime, rustle, tap, cloth, rin, steps, T4 } from './story-c18d-kit.js';
 import { doorScripts18d, DOORS18D_STORY, DOORS18D_TARGETS, DOORS18D_TALK } from './story-c18d-doors.js';
 import { outScripts18d, OUT18D_STORY, OUT18D_TARGETS, OUT18D_TALK } from './story-c18d-out.js';
 
@@ -54,20 +59,20 @@ const kagoScene = () => [
 const startScene = (x) => [...(x.flag(K.sew) ? [] : [...(x.flag(K.bowl) ? [] : bowlScene()), ...sewScene()]), ...kagoScene()];
 const startEvent = (x) => {
   const f = x.flag; if (!f(C3.act3) || f(C.start)) return []; if (f(K.bowl)) return startScene(x); // 切れた 所の 続きから
-  return [...S(SE, 'お支度は、お済みですか。'), ['choice', '', ['ご飯にする', '準備をしてから'], [startScene(x), []]]];
+  return [...S(SE, 'お支度は、お済みですか。'), ['choice', '', ['ご飯にする', '準備をしてから'], [startScene(x), S(SE, 'お代わりは、ございます。\n……たくさん、ございます。')]]];
 };
 
 export function c18dScripts(open) {
   const on = (f) => (x) => (open ? f(x) : []);
-  return { c18d_start_event: Object.assign(on(startEvent), { late: kagoScene }), ...doorScripts18d(on), ...outScripts18d(on) };
+  return { c18d_start_event: Object.assign(on(startEvent), { late: kagoScene }), ...doorScripts18d(on), ...outScripts18d(on), ...nestScripts18d(on), ...trunkScripts18d(on), ...topScripts18d(on), ...yoriScripts18d(on), ...sideScripts18d(on) };
 }
-export const CH18D_STORY_SCRIPTS = ['c18d_start_event', ...DOORS18D_STORY, ...OUT18D_STORY];
+export const CH18D_STORY_SCRIPTS = ['c18d_start_event', ...DOORS18D_STORY, ...OUT18D_STORY, ...NEST18D_STORY, ...TRUNK18D_STORY, ...TOP18D_STORY, ...YORI18D_STORY];
 
 // ───── 目標の 行き先・道連れの 一言 ─────
-export const CH18D_OBJECTIVE_TARGETS = { [OB.go]: [{ map: W3.town, npc: 'c18d_seto_b' }], ...DOORS18D_TARGETS, ...OUT18D_TARGETS };
-export const CH18D_OBJECTIVE_TALK = { ...DOORS18D_TALK, ...OUT18D_TALK };
+export const CH18D_OBJECTIVE_TARGETS = { [OB.go]: [{ map: W3.town, npc: 'c18d_seto_b' }], ...DOORS18D_TARGETS, ...OUT18D_TARGETS, ...NEST18D_TARGETS, ...TRUNK18D_TARGETS, ...TOP18D_TARGETS };
+export const CH18D_OBJECTIVE_TALK = { [OB.go]: T4('おかみは、びんの山だ。', '飯は、出るらしいぞ。', 'お椀が、一つ多いですね。', 'あの一針、見てた？'), ...DOORS18D_TALK, ...OUT18D_TALK, ...NEST18D_TALK, ...TRUNK18D_TALK, ...TOP18D_TALK };
 export function applyCh18d(SCRIPTS, STORY_SCRIPTS, { open = false } = {}) {
-  Object.assign(SCRIPTS, c18dScripts(open));
+  Object.assign(SCRIPTS, c18dScripts(open)); if (open) applySide18d(SCRIPTS);
   for (const id of CH18D_STORY_SCRIPTS) { STORY_SCRIPTS.add(id); SCRIPTS[id].split = true; } // split … 家族が 分かれて 同時に 進めて よい
 }
 mergeBossHints({}, { retry: { [C18D_BATTLE.karisu]: 'c18d_kari_event', [C18D_BATTLE.ikizumari]: 'c18d_iki_event' }, who: { [C18D_BATTLE.karisu]: NO, [C18D_BATTLE.ikizumari]: NO } }); // ヒントの 文は 戦いの 係

@@ -4,6 +4,7 @@ import { hash2 } from '../../shared/rng.js';
 import { makeCanvas } from './pixel.js';
 import { drawValley18b, drawGlass18b } from './c18b-air.js'; // 第2幕
 import { drawTown18c, drawSail18c } from './c18c-air.js'; // 第3幕
+import { drawNest18d, drawTrunk18d, drawUro18d } from './c18d-air.js'; // 第4幕
 import { drawSleep18 } from '../c18b-play.js';
 import { drawYane18 } from '../c18c-play.js'; // 第3幕: 夜の 屋根番の ぬい目
 import { windAt } from '../../shared/c18a-wind.js';
@@ -21,6 +22,7 @@ export function drawAir18(f, ctx, P) {
     const fl = Math.cos(t * 3.1 + i * 1.7); ctx.globalAlpha = Math.min(1, u * 8, (1 - u) * 8) * 0.95; ctx.fillStyle = 'rgba(70,72,80,0.24)'; ctx.fillRect(p.x - s, p.y, s * 2, s * 0.5); ctx.save(); ctx.translate(p.x, p.y - up); ctx.rotate(-0.24 + Math.sin(t * 1.9 + i) * 0.5); ctx.scale(1, 0.35 + 0.65 * Math.abs(fl)); ctx.fillStyle = fl > 0 ? '#fbf9f2' : '#cfcac0'; if (i % 4 === 3) { ctx.beginPath(); ctx.ellipse(0, 0, s * 1.7, s * 0.55, 0.2, 0, 7); ctx.fill(); } else ctx.fillRect(-s * 1.2, -s * 0.85, s * 2.4, s * 1.7); ctx.restore(); }
   if (o.valley) drawValley18b(f, ctx, P, t); if (o.glass) { drawGlass18b(f, ctx, P, t); drawSleep18(f, ctx, P, t); } if (o.town) drawTown18c(f, ctx, P, t); if (o.sail) drawSail18c(f, ctx, P, t);
   if (o.wind) { const now = f.game?.sky?.now?.() ?? Date.now(), has = (k) => f.hasFlag(k); for (const l of f.map.wind18 || []) lane18(f, ctx, P, l, windAt(l, now, has), t); }
+  if (o.nest) drawNest18d(f, ctx, P, t); if (o.trunk) drawTrunk18d(f, ctx, P); if (o.uro) drawUro18d(f, ctx, P, t);
   if (f.yane18) drawYane18(f, ctx, P, t);
   ctx.globalAlpha = op; ctx.imageSmoothingEnabled = was;
 }

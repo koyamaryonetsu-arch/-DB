@@ -152,7 +152,9 @@ export const SIDE18C_STORY = ['c18c_answer_event'];
 const BUSY = (q) => !['say', 'sfx', 'wait'].includes(q[0]), OLDSCREEN = (x) => screenOld(x.here?.s, 'c18c_side'), TELL = ['call', (run) => tellScreenOld(run.world, run.init)];
 const run0 = (f, x) => (typeof f === 'function' ? f(x) || [] : f || []);
 const base = (f, x) => { QUIET18.on = true; try { return run0(f, x); } finally { QUIET18.on = false; } }; // 第2幕の 一言は ぬいた、前の 用事だけ
+export const QUIET18C = { on: false }; // 第4幕（story-c18d-side.js）: この 幕の 一言を 言わない（新しい 一言に かわる 時）
 const wrap = (prev, id) => (x) => {
+  if (QUIET18C.on) { const q = QUIET18.on; try { return run0(prev, x); } finally { QUIET18.on = q; } }
   const now = questNow18b(id)(x) || oldQuest18(id)(x) ? null : TALK[id](x); if (!now) return run0(prev, x);
   if (id === 'c18a_orca_h') return [...now, ...coat18(x)]; // 第1幕の コートを まだ もらって いない 人
   const l = base(prev, x); if (l.some((q) => q[0] === 'flag')) return l;
@@ -162,7 +164,7 @@ const kuga = (prev) => (x) => {
   if (!x.flag(C.start)) return run0(prev, x);
   if (readyYa(x)) return OLDSCREEN(x) ? [TELL, ...run0(prev, x)] : start3();
   const l = run0(prev, x); if (l.some(BUSY)) return x.flag(C.act3) && !x.flag(KB.lend) && once(x, 'three') ? [...S(KG, 'たなの上に、三本、残ってる。\n先に、それだ。'), ...l] : l;
-  return x.flag(K.yend) && ITEMS[I.eri] && !mine(x, G.eri) && once(x, 'pin') ? pin() : TALK.c18b_x_kuga(x) || l;
+  return x.flag(K.yend) && ITEMS[I.eri] && !mine(x, G.eri) && once(x, 'pin') ? pin() : (QUIET18C.on ? null : TALK.c18b_x_kuga(x)) || l;
 };
 export function applySide18c(SCRIPTS) {
   const over = (id, g, scene) => { const prev = SCRIPTS[id]; if (!prev) return; const f = Object.assign(g(prev), prev); if (scene || prev.sceneOf) f.sceneOf = (x) => (scene?.(x) && !OLDSCREEN(x) ? 'c18c_side' : prev.sceneOf?.(x) || null); SCRIPTS[id] = f; };

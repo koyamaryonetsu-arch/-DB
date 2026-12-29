@@ -13,5 +13,5 @@ export const C18D_OBJ = {
   act4: '根の先の島へ（続きはアップデートで！）',
 };
 export const C18D_OBJ_ALL = Object.values(C18D_OBJ);
-const LINE = [['act4', C18D.act4], ['iki', C18D.iki], ['nest', C18D.nest], ['mori', K.mori], ['told', C18D.told], ['doors', C18D.doors], ['start', C18D.start]]; // 新しい 方から
+const LINE = [['act4', C18D.act4], ['iki', K.twig], ['nest', C18D.nest], ['mori', K.mori], ['told', C18D.told], ['doors', C18D.doors], ['start', C18D.start]]; // 新しい 方から
 export const objective18d = (has) => C18D_OBJ[LINE.find(([, f]) => has(f))?.[0] || 'go'];

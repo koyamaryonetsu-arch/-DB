@@ -20,5 +20,5 @@ export function track18(pts) {
 }
 export const dir18 = (dx, dy, old = 'down') => (Math.abs(dx) + Math.abs(dy) < 1e-3 ? old : Math.abs(dx) > Math.abs(dy) * 1.2 ? (dx > 0 ? 'right' : 'left') : dy > 0 ? 'down' : 'up');
 // 印と 印の 間だけ 立つ しるし（人・置き物の 出し入れ。画面と サーバーで おなじ）: '@…' → [この 印の 後, この 印の 前]
-export const SPAN18D = { '@yo18d': ['c18d_start', 'c18d_doors'], '@hi18d': ['c18d_m_lc', 'c18d_doors'], '@asa18d': ['c18d_doors', 'c18d_told'], '@ko18d': ['c18_act3', 'c18d_start'], '@miti18d': ['c18d_told', 'c18_act4'] };
+export const SPAN18D = { '@yo18d': ['c18d_start', 'c18d_doors'], '@hi18d': ['c18d_m_lc', 'c18d_doors'], '@asa18d': ['c18d_doors', 'c18d_told'], '@ko18d': ['c18_act3', 'c18d_start'], '@miti18d': ['c18d_told', 'c18_act4'], '@oru18d': ['c18_act4', 'c18d_m_oruka'] };
 export const span18 = (k, has) => { const s = SPAN18D[k]; return s ? !!has(s[0]) && !has(s[1]) : undefined; }; // yo … 灯を つけて 回る 夜・hi … 灯の番の 人が 戸口に いる・asa … 朝の 広場まで・ko … 帰りを 待つ 二日・miti … おかみが 町に いない
