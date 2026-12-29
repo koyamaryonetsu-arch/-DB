@@ -9,6 +9,7 @@ import { twins, crowd, seats, frame } from './c18b-story.mjs';
 import { NEXT as NEXTC, cast, bare } from './c18c-story.mjs';
 import { Bot } from './helpers.js';
 import { record, resume } from './c17-cuts.mjs';
+import { go18, walked18 } from './walk18.mjs';
 import { MAPS, isBlocked, condOk } from '../public/js/shared/maps/index.js';
 import { C18A_LINE } from '../public/js/shared/maps/c18a-flags.js';
 import { C18B_LINE } from '../public/js/shared/maps/c18b-flags.js';
@@ -37,7 +38,8 @@ const obj = (c) => assert.equal(c.objective, objective18a((f) => !!c.flags[f]));
 export const until = async (w, bots, ok, max = 9000) => { for (let k = 0; k < max; k++) { if (ok()) return true; await step(w, bots); } return false; };
 export const cut = (b) => { b.queue = []; b.world.disconnect(b.s, b.conn); }, back = async (b) => { const n = new Bot(b.world, b.name); await n.login(); n.send({ t: 'play', id: b.s.char.id }); n.s.repelUntil = 1e15; return n; };
 const at = (b) => [Math.floor(b.s.x), Math.floor(b.s.y)]; export const stands = (b) => !isBlocked(MAPS[b.s.map], ...at(b), b.world.hasFlagFn(b.s));
-export const all = async (l, map, x, y, o = {}) => { for (const [i, q] of l.entries()) if (i) await place(q, map, x, y, 'up', { bots: l.filter((e) => e !== q), ...o }); await place(l[0], map, x, y, 'up', { bots: others(l), ...o }); };
+export const WALK = { on: false }; // 通しの 時は、出口を ふんで 歩く（walk18.mjs）
+export const all = async (l, map, x, y, o = {}) => { if (WALK.on && await go18(l, map, x, y, o)) return; for (const [i, q] of l.entries()) if (i) await place(q, map, x, y, 'up', { bots: l.filter((e) => e !== q), ...o }); await place(l[0], map, x, y, 'up', { bots: others(l), ...o }); };
 const done = async (l, what) => assert.ok(await quiet(l[0].world, l, 12000), `${what} 終わらない（${l[0].s.map}）`);
 export const on = async (l, map, x, y, o = {}, from = [0, 2]) => { await all(l, map, x + from[0], y + from[1]); if (l[0].s.busy) { await done(l, `${map} ${x},${y}`); return; } await stepOn(l[0], x, y, { bots: others(l), ...o }); await done(l, `${map} ${x},${y}`); };
 export const talk = async (l, map, id, o = {}) => { const n = MAPS[map].npcById[id], has = l[0].world.hasFlagFn(l[0].s); assert.ok(n, id); assert.ok(condOk(n.show, has), `${id} が いない`); const side = [[0, 1], [1, 0], [-1, 0], [0, -1]].map(([p, r]) => [Math.floor(n.x) + p, Math.floor(n.y) + r]).find(([p, r]) => !isBlocked(MAPS[map], p, r, has)); assert.ok(side, `${id} の となり`); await all(l, map, ...side); if (l[0].s.busy) { await done(l, id); return; } await talkTo(l[0], map, id, 0, { bots: others(l), ...o }); await done(l, id); };
@@ -55,7 +57,7 @@ export const NEXT = [
   [C.act4, (l) => { const f = l[0].s.char.flags; return !f[K.uro] ? on(l, W.top, UR.stop.x, UR.stop.y) : talk(l, W.top, f[K.shima] ? 'c18d_haruka_s' : 'c18d_towa_s'); }], [K.oruka, (l) => talk(l, HILL17D.map, 'c18d_orca_o')],
 ];
 const STOP = process.env.STOP; if (STOP) NEXT.length = NEXT.findIndex(([k]) => k === STOP) + 1;
-export const INNER = { [C.start]: [K.bowl, K.sew], [K.ha]: [K.la], [K.hb]: [K.lb], [K.hc]: [K.lc], [C.doors]: [K.walk], [C.told]: [K.shut, K.out], [C.kari]: [K.try1], [C.iki]: [K.try2], [C.act4]: [K.uro, K.hari, K.shima] }; // 場面の 中で 先に つく 印
+export const INNER = { [C.start]: [K.bowl, K.sew], [K.ha]: [K.la], [K.hb]: [K.lb], [K.hc]: [K.lc], [C.doors]: [K.walk], [C.told]: [K.shut, K.out], [C.kari]: [K.try1, K.won1], [C.iki]: [K.try2, K.won2], [C.act4]: [K.uro, K.hari, K.shima] }; // 場面の 中で 先に つく 印
 export const BEFORE = [...C18A_LINE, ...C18B_LINE, KB.met, KB.shelf, ...C18C_LINE, K3.came, ...NEXTC.map(([k]) => k), K3.foot, K3.hand], UPTO = (f) => [...new Set([...BEFORE, ...(f ? NEXT.slice(0, NEXT.findIndex(([k]) => k === f) + 1).flatMap(([k]) => [...(INNER[k] || []), k]) : [])])];
 
 // 場面が 終わった 画面に、何も のこって いない
@@ -85,6 +87,7 @@ const TEXT = ['ご飯の時間です。', 'だめ。', '四十三本。', '戸�
 const PICS = ['kago', 'bin', 'tegata', 'machi', 'juunana', 'ashi', 'nade', 'mori', 'su', 'kabe', 'ho', 'uro', 'futari', 'hitohari', 'todoku', 'modosu', 'e', 'mittsu', 'robo', 'hansin'].map((k) => `cut_d_${k}`);
 
 async function main(mode) {
+  if (['one', 'two', 'late'].includes(mode)) WALK.on = !process.env.JUMP;
   if (mode === 'one') {
     const w = fixedWorld(18601), b = await person(w, 'ソラ', process.env.FROM ? UPTO(process.env.FROM) : BEFORE), r = await whole([b]); if (process.env.LOOKS) console.log([...r.looks, ...[...LOST].map((q) => `LOST ${q}`)].join('\n'));
     if (!process.env.FROM) for (const t of TEXT) assert.ok(saw(b, t), t); if (!process.env.FROM) for (const k of PICS) assert.ok(steps(b).some((q) => q[0] === 'pic18' && q[1] === k), k); assert.deepEqual(r.looks, []); assert.deepEqual([...LOST], []); print({ one: r.sec });
@@ -129,5 +132,8 @@ async function main(mode) {
     print({ cut: LIST.length * 2 });
   }
 }
-if (process.argv[1].endsWith('c18d-story.mjs')) { await main(process.argv[2] || 'one'); process.exit(0); }
+if (process.argv[1].endsWith('c18d-story.mjs')) {
+  await main(process.argv[2] || 'one');
+  if (WALK.on && !process.env.FROM && !STOP) walked18([`overworld → ${W3.town}`, `${W.top} → ${HILL17D.map}`], [W3.town, W3.edge, W.n1, W.n2, W.n3, W.t1, W.t2, W.top]); process.exit(0); // 始まる 前の 所から 町へ・題の 後に 丘へは ルーラ
+}
 void C3; void C18D_LINE; void C18D_OBJ; void ED; void OK;

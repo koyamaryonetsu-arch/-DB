@@ -70,7 +70,7 @@ const ikiEnd = () => [
   fadeOut, ...mark(C.iki), ...gone('sp', 'no', 'hk', 'towa'), ...hideN(N2, true), ['hideNpc', FUN[W.t2], false], ['look'], ['bgm', 'resume'], ['teleport', W.t2, T2.back.x + 0.5, T2.back.y + 1, 'up'], ['call', (run) => { run.world.markDirty?.(); run.world.saveNow?.({ urgent: true }); }], fadeIn, obj(),
 ];
 const leaveIki = [fadeOut, ...gone(...WHOI), ...hideN(N2, true), ['hideNpc', FUN[W.t2], false], ['look'], ['bgm', 'resume'], ['teleport', W.t2, 14.5, 14.6, 'down'], fadeIn];
-const ikiEvent = (x) => { const f = x.flag; return !f(C.nest) || f(C.iki) ? [] : [...(f(K.try2) ? [['bgm', null], ...ikiStage([bo('~tome')])] : ikiComes()), ask([...fight18b(C18D_BATTLE.ikizumari), ...ikiEnd()], leaveIki)]; };
+const ikiEvent = (x) => { const f = x.flag; return !f(C.nest) || f(C.iki) ? [] : f(K.won2) ? ikiEnd() : [...(f(K.try2) ? [['bgm', null], ...ikiStage([bo('~tome')])] : ikiComes()), ask([...fight18b(C18D_BATTLE.ikizumari), ['flag', K.won2], ['sync'], ...ikiEnd()], leaveIki)]; };
 
 const once = (need, k, scene) => (on) => Object.assign(on((x) => (x.flag(need) && !x.flag(k) ? scene() : [])), { late: scene });
 export const trunkScripts18d = (on) => ({

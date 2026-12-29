@@ -17,3 +17,16 @@ export const hand18 = (flag, item, talk, screen = item) => ['call', async (run) 
   for (const m of l) if (m !== me) { w.sendSelf(m); w.send(m, { t: 'toast', text: `${me.char.name}と一緒に、もらった！\n${it.name}を手に入れた` }); }
   w.markDirty?.();
 }];
+
+// 話しかけた 人 1人だけに わたす（家族は それぞれ 自分で 話して 1回）。第5部の お礼の 品（story-c16b.js の gift16）・発見帳の ごほうび（story-c15a-camp.js・story-c16-finds.js）
+//   steps … 話 → 品・お金（後ろに まとめる）。話が 終わって から、しるしと 品を 同じ 時に つける
+//   （前は 品の 後で しるしを つけて いて、もらい始めた その 時に 切れると、しるしだけ 無く、もう 1つ もらえた）
+//   しるしが 無くて 品を 持って いる 人には、ふつうに わたす: 家族から もらった 物かも しれず、止めると 自分の 分を もらえなく なる
+export const handMe = (flag, steps) => ['call', async (run) => {
+  const me = run.init.char, parts = run.parts, k = steps.findIndex(([op]) => op === 'item' || op === 'gold'); if (!me || me.flags[flag]) return;
+  run.parts = [run.init]; run.solo = true;
+  try {
+    await run.runSteps(steps.slice(0, k)); if (run.aborted || me.flags[flag] || !run.everyone.length) return; // とちゅうで 切れたら、また はじめから もらえる
+    me.flags[flag] = true; const got = run.runSteps(steps.slice(k)); run.world.markDirty?.(); await got; // 品・お金の 段は 待たない（world/scripts.js）ので、ここまで 一息
+  } finally { run.parts = parts; run.solo = false; }
+}];

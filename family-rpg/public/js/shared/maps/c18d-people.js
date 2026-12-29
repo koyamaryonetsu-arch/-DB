@@ -18,7 +18,8 @@ import { spr18d } from './c18d-looks.js';
 import { C18A_MAP } from './c18a-flags.js';
 
 const all = (m) => ({ x: 0, y: 0, w: m.w, h: m.h }), hide = (n, ...f) => { if (n) n.show = { ...(n.show || {}), not: [...(n.show?.not || []), ...f] }; }; // 前からの 人を、印の 後（間）に 出さない
-const N = (m, id, name, p, look, script, show, o = {}) => m?.npcs.push(npc(`c18d_${id}`, name, [p.x, p.y], look, script, { show, ...o }));
+// npc() は 決まった 名前の 設定だけを 写すので、ほかの 物は ここで 足す（deco … 話せない 飾り・lift … 高さ・noShadow … 影なし・fuura18 … 前を 歩く フウラ。見はり: test/c18-npc-opts.test.js）
+const N = (m, id, name, p, look, script, show, o = {}) => m?.npcs.push(Object.assign(npc(`c18d_${id}`, name, [p.x, p.y], look, script, { show, ...o }), o.deco ? { deco: true } : {}, o.lift ? { lift: o.lift } : {}, o.noShadow ? { noShadow: true } : {}, o.fuura18 ? { fuura18: true } : {}));
 const thing = (m, id, name, p, look, script, show, o = {}) => N(m, id, name, p, look, script, show, { solid: false, ...o });
 const items = (m, l) => { for (const q of l) for (let i = 0; i < q.w; i++) act(m, q.x - Math.floor((q.w - 1) / 2) + i, q.y, `c18d_x_${q.id}`, q.flag || q.not ? after(q.flag ? [q.flag] : [], q.not) : undefined); };
 
@@ -42,14 +43,14 @@ export function attachPeople18d(maps) {
   // ───── 4・5 朝の 広場 → 町の 外れ ─────
   trig(town, 'c18d_hiroba_event', TN.stage, after(C.doors, K.shut)); hk(town, 'haruka_d', TN.harukaD, after('@asa18d'), 'up'); hk(town, 'haruka_t', TN.harukaT, after(C.told, C.act4));
   N(town, 'seto_t', SETO18, TN.seto, spr18d('seto'), 'c18d_t_seto', after(C.told));
-  thing(edge, 'fuura_e', 'フウラ', ED.fuura, 'c18a_fuura', 'c18d_t_fuura_e', after(C.told, C.nest), { dir: 'right' }); ED.ato.forEach(([x, y], i) => thing(edge, `ato_${i}`, '大きな足跡', { x, y }, 'c18x_toriato', 'c18d_x_toriato', after(K.shut), { deco: true, dir: i > 3 ? 'right' : 'up' }));
+  thing(edge, 'fuura_e', 'フウラ', ED.fuura, 'c18a_fuura', 'c18d_t_fuura_e', after(C.told, C.nest), { dir: 'right' }); ED.ato.forEach(([x, y], i) => thing(edge, `ato_${i}`, '大きな足跡', { x, y }, 'c18x_toriato', 'c18d_x_toriato', after(K.shut), { noShadow: true, dir: i > 3 ? 'right' : 'up' }));
   thing(edge, 'isu', 'いす', ED.isu, 'c18x_isu', 'c18d_x_isu', after(C.told)); thing(edge, 'uwagi', '上着', { x: ED.isu.x, y: ED.isu.y + 0.1 }, 'c18x_uwagi', 'c18d_x_isu', after(C.told), { lift: 0.55, noShadow: true });
   // ───── 6〜9 森・幹（前を 歩く フウラは world/c18d-play.js）─────
   [n1, n2, n3, t1, t2].forEach((m, i) => thing(m, `fuura_${i + 1}`, 'フウラ', FN[0].start, 'c18a_fuura', 'c18d_t_fuura', after('@fuu18d'), { fuura18: true, noShadow: false }));
   [n1, n2, n3].forEach((m) => { for (const b of m.branch18) { for (const p of b.call) act(m, p.x, p.y, `c18d_yobu_${b.id}`); for (let i = 0; i < b.w; i++) act(m, b.x + i, b.y + b.h - 1, `c18d_eda_${b.c}`, { not: [`@fw${b.id}`] }); } });
   trig(n1, 'c18d_mori_event', all(n1), after(C.told, K.mori)); trig(n1, 'c18d_perch_event', FN[0].perch, after(K.mori, K.perch)); trig(n1, 'c18d_two_event', FN[0].two, after(K.mori, K.two)); trig(n1, 'c18d_eda_event', FN[0].eda, after(K.mori, K.eda));
-  trig(n2, 'c18d_seat_event', FN[1].seatTrig, after(K.mori, K.seat)); trig(n2, 'c18d_raft_event', RAFT18D.step, after(K.mori, K.raft)); trig(n3, 'c18d_kari_event', FN[2].bossTrig, after(K.mori, C.kari)); trig(n3, 'c18d_su_event', FN[2].trig, after(C.kari, C.nest));
-  trig(t1, 'c18d_miki_event', all(t1), after(C.nest, K.eight)); trig(t1, 'c18d_leaf_event', TK[0].leaf, after(K.eight, K.ha1)); trig(t1, 'c18d_words_event', TK[0].words, after(K.eight, K.words)); trig(t2, 'c18d_twig_event', TK[1].twigTrig, after(C.nest, K.twig)); trig(t2, 'c18d_iki_event', TK[1].bossTrig, after(C.nest, C.iki));
+  trig(n2, 'c18d_seat_event', FN[1].seatTrig, after(K.mori, K.seat)); trig(n2, 'c18d_raft_event', RAFT18D.step, after(K.mori, K.raft)); trig(n3, 'c18d_kari_event', FN[2].bossTrig, after(K.mori, C.kari)); trig(n3, 'c18d_su_event', FN[2].trig, after(C.kari, C.nest)); trig(n3, 'c18d_kari_event', all(n3), after(K.won1, C.kari)); // 勝った すぐ 後で 切れた 人: 入り直して 歩き出せば、どこからでも 続きの 場面
+  trig(t1, 'c18d_miki_event', all(t1), after(C.nest, K.eight)); trig(t1, 'c18d_leaf_event', TK[0].leaf, after(K.eight, K.ha1)); trig(t1, 'c18d_words_event', TK[0].words, after(K.eight, K.words)); trig(t2, 'c18d_twig_event', TK[1].twigTrig, after(C.nest, K.twig)); trig(t2, 'c18d_iki_event', TK[1].bossTrig, after(C.nest, C.iki)); trig(t2, 'c18d_iki_event', all(t2), after(K.won2, C.iki));
   thing(n3, 'kuro_n', '小さな黒いやつ', { x: 28, y: 25 }, 'c18x_kuroi', 'c18d_x_kuro', after(C.kari), { lift: 0.25, noShadow: true, deco: true });
   // ───── 10〜13 うろ・題の 後 ─────
   trig(top, 'c18d_uro_event', all(top), after(C.iki, K.uro)); N(top, 'towa_s', TOWA18, UR.towaStop, spr18d('towa'), 'c18d_hari_event', after(K.uro, K.shima), { dir: 'left' }); N(top, 'haruka_s', HARUKA18, UR.towaStop, 'c18a_haruka', 'c18d_robo_event', after(K.shima, C.act4), { dir: 'left' });

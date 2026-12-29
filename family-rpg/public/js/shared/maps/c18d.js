@@ -36,6 +36,7 @@ export function buildC18d() {
   const list = [...forest, ...trunk, top], by = Object.fromEntries(list.map((m) => [m.id, m])), go = (a, l, b, t, dir, show) => { for (const p of [l].flat()) warp(by[a], p, b, t, dir, show); };
   go(W.n1, N[0].north, W.n2, N[1].arrive, 'up', after(K.mori)); go(W.n2, N[1].south, W.n1, N[0].back, 'down'); go(W.n2, N[1].north, W.n3, N[2].arrive, 'up'); go(W.n3, N[2].south, W.n2, N[1].back, 'down');
   go(W.n3, N[2].north, W.t1, R[0].arrive, 'up', after(C18D.nest)); go(W.t1, R[0].south, W.n3, N[2].back, 'down'); go(W.t1, R[0].north, W.t2, R[1].arrive, 'up'); go(W.t2, R[1].south, W.t1, R[0].back, 'down');
+  for (const p of R[1].north) gate(by[W.t2], p, D('TPROP'), D('SHELF'), C18D.iki); // 垂れた 帆布: 息づまりに 勝つ までは ふさがって いる（前に 立って 読む）。勝った 後は くぐって うろへ
   go(W.t2, R[1].north, W.top, P.arrive, 'up', after(C18D.iki)); go(W.top, P.south, W.t2, R[1].back, 'down');
   return list;
 }

@@ -37,7 +37,7 @@ const twoEvent = (x) => (x.flag(K.two) || !x.flag(K.mori) ? [] : [['look', 14, 1
 const NEAR0 = { x: 25, y: 11 }, till = (t) => call((run) => { const cyc = FALL18D.calm + FALL18D.warn + FALL18D.fall, d = (t - fallMs(NEAR0, run.world.now()) % cyc + cyc) % cyc; return [hush(Math.min(5200, d))]; });
 const edaEvent = (x) => (x.flag(K.eda) || !x.flag(K.mori) ? [] : crew(['hk', 'no', 'sp'], [['look', NEAR0.x + 0.6, NEAR0.y + 2.6], till(FALL18D.calm), crea, hush(500), ...S(HN, '上！'), drop, ['shake'], hush(1500), ...S(HN, '古い枝は、先に鳴くから。\n聞いてれば、当たらない。'), ['flag', K.eda]], { dir: 'right', look: false }));
 const hitEvent = (x) => (x.flag(K.hit) ? [] : [...crew(['no', 'sp'], [hush(700), ...S(NO, '……何も、言うな。'), ...S(SP, '似合ってるよ。')], { dir: 'down' }), ['flag', K.hit]]);
-const raftEvent = (x) => (x.flag(K.raft) ? [] : [['look', RAFT18D.x + 1.5, RAFT18D.y + 1], crea, hush(1400), drop, hush(420), ['flag', K.raft], ['sync'], ['shake'], hush(1700), ['look']]);
+const raftEvent = (x) => (x.flag(K.raft) || !x.flag(K.mori) ? [] : [['look', RAFT18D.x + 1.5, RAFT18D.y + 1], crea, hush(1400), drop, hush(420), ['flag', K.raft], ['sync'], ['shake'], hush(1700), ['look']]);
 
 // ───── 6-4 2階（休み所。しおり）─────
 const [RX, RY] = [21.5, 38.7], HSIT = [18.5, 37.2], TWS = [21.6, 36.6];
@@ -58,10 +58,10 @@ const kariEnd = () => [
   ...kariStage([['bgm', null], ks('')]), hush(1500), ...FALLEN.flatMap(([a, b], i) => [prop(`ed${i}`, 'edakuzu', KX + a, KY + b), sfx('c18a_creak'), i < 4 ? ks('', [96, 70, 48, 30][i], KX, KY + 0.8) : prop('ks', 'kuroi', KX, KY + 1.6), hush(i < 4 ? 620 : 1400)]), mv('ks', KX + 1.6, KY + 2.6, 1.1), hush(500), mv('ks', KX + 3.4, KY + 2.9, 1.4), hush(400), mv('ks', 28.5, 25.5, 1), prop('ks', 'kuroi', 28.5, 25.2, { lift: 0.25 }), hush(2000), ...S(NO, '借りるなら、その大きさにしておけ。'), rustle, hush(900), rustle, hush(1700),
   fadeOut, ...mark(C.kari), ...gone('ks', 'fu', 'sp', 'no', 'hk', ...FALLEN.map((_, i) => `ed${i}`)), ...back(W.n3, F3.bossStart.x + 0.5, F3.bossStart.y - 2), ['look'], ['bgm', 'resume'], fadeIn, obj(),
 ];
-const kariEvent = (x) => { const f = x.flag; return !f(K.mori) || f(C.kari) ? [] : [...(f(K.try1) ? kariStage([['bgm', null], ks('')]) : kariComes()), ask([...fight18b(C18D_BATTLE.karisu), ...kariEnd()], leaveKari)]; };
+const kariEvent = (x) => { const f = x.flag; return !f(K.mori) || f(C.kari) ? [] : f(K.won1) ? kariEnd() : [...(f(K.try1) ? kariStage([['bgm', null], ks('')]) : kariComes()), ask([...fight18b(C18D_BATTLE.karisu), ['flag', K.won1], ['sync'], ...kariEnd()], leaveKari)]; };
 
 // ───── 7 フウラの 巣 ─────  字なし・曲なし
-const NX = F3.nest.x + 0.5, NY = F3.nest.y - 0.16, [SX, SY] = [NX, F3.nestStart.y + 0.4], LOOKN = lookAll(NX, NY + 3, [[NX - 3.4, NY, 3], [NX + 3.4, NY], [SX, SY, 1.9], [SX - 2.7, SY + 0.2], [SX + 2.8, SY + 1.25]], 'none'), SPN = [SX - 2.2, SY + 0.2], NON = [SX - 1.1, SY + 0.9], TWN = [SX + 2.3, SY + 0.4], HKN = [SX + 1.4, SY + 1.2];
+const NX = F3.nest.x + 0.5, NY = F3.nest.y - 0.16, [SX, SY] = [NX, F3.nestStart.y + 0.4], LOOKN = lookAll(NX, NY + 3, [[NX - 3.4, NY, 3], [NX + 3.4, NY], [SX, SY, 1.9], [SX - 2.8, SY + 0.2], [SX + 2.8, SY + 1.5]], 'none'), SPN = [SX - 2.4, SY + 0.1], NON = [SX - 1.6, SY + 1.4], TWN = [SX + 2.3, SY + 0.4], HKN = [SX + 1.4, SY + 1.2];
 const suScene = () => [
   ['bgm', M.nest, { phase: 2 }], hush(2000), ['bgm', null], fadeOut, ['guestHide', true], ['teleport', W.n3, SX, SY, 'up'], away(W.n3), ...hideN(['c18d_towa_n3', 'c18d_haruka_n3']), sp(...SPN, 'up'), no(...NON, 'up'), hk('', ...HKN, 'up'), tw('', ...TWN, 'up'), fu('', NX, NY + 5.4, 'up'), LOOKN, fadeIn, hush(5000),
   // 足を かける
@@ -86,5 +86,5 @@ export const nestScripts18d = (on) => ({
 });
 export const NEST18D_STORY = ['c18d_mori_event', 'c18d_seat_event', 'c18d_kari_event', 'c18d_su_event'];
 export const NEST18D_TARGETS = { [OB.mori]: [{ ...at(W.n3, { x: F3.bossTrig.x + 22, y: F3.bossTrig.y }), unless: C.kari }, at(W.n3, { x: F3.nestStart.x, y: F3.trig.y })] };
-export const NEST18D_TALK = { [OB.mori]: T4('三階の、一番奥だ。', '頭の上に、気をつけろよ。', 'フウラさんが、急いでいます。', 'くつ、羽だらけ。') };
+export const NEST18D_TALK = { [OB.mori]: T4('三階の、一番奥だ。', '頭の上に、気をつけろよ。', 'フウラさんが、急いでいます。', 'くつの中、羽だらけ。') };
 void SP; void TWA;

@@ -48,4 +48,4 @@ const deruEvent = (x) => (x.flag(K.shut) && !x.flag(C.told) ? [...(x.flag(K.out)
 export const outScripts18d = (on) => ({ c18d_hiroba_event: Object.assign(on(hirobaEvent), { late: closedScene }), c18d_deru_event: Object.assign(on(deruEvent), { late: () => [...setoScene(true), ...edgeScene()] }) });
 export const OUT18D_STORY = ['c18d_hiroba_event', 'c18d_deru_event'];
 export const OUT18D_TARGETS = { [OB.told]: [at(W3.edge, ED.fuura)] };
-export const OUT18D_TALK = { [OB.told]: T4('少し先で、待っている。', '歩くの、速いぞ、あいつ。', '止まり木で、呼べるそうです。', 'こっち、見てる。') };
+export const OUT18D_TALK = { [OB.told]: T4('少し先で、待っている。', '歩くの、速いぞ、あいつ。', '止まり木で、呼べるそうです。', 'ほら、こっち見てる。') };

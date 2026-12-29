@@ -19,6 +19,8 @@ import { C18C_MARK as K } from '../public/js/shared/maps/c18c-names.js';
 import { objective18a } from '../public/js/shared/data/c18a-objective.js';
 import { C18B_OBJ } from '../public/js/shared/data/c18b-objective.js';
 import { C18C_OBJ, C18C_OBJ_ALL } from '../public/js/shared/data/c18c-objective.js';
+import { C18D_OBJ, C18D_OBJ_ALL } from '../public/js/shared/data/c18d-objective.js';
+import { C18D_MAP_IDS } from '../public/js/shared/maps/c18d-flags.js';
 import { SCRIPTS } from '../public/js/shared/data/story.js';
 import { CH18C_OBJECTIVE_TARGETS } from '../public/js/shared/data/story-c18c.js';
 import { storyPlace } from '../public/js/shared/world/shiori.js';
@@ -44,14 +46,15 @@ test('前の 版で 第2幕を 終えた 人: 入ると、目標・行き先・�
 test('第2幕を 今 終えた 家族 4人: その 時から 第3幕の 目標。セトに 話すと 4人とも 町へ', async () => {
   const w = fixedWorld(18601), last = NEXT_B.at(-1)[0], line = DONE.filter((f) => f !== last), l = []; assert.equal(last, C18B.act2); for (const n of ['ソラ', 'ママ', 'パパ', 'ハル']) l.push(await person(w, n, n === 'ハル' ? [] : line)); for (const b of l.slice(1)) await joinParty(w, l[0], b);
   await wholeB(l); await quiet(w, l); assert.ok(l[0].s.char.flags[C18B.act2]); assert.equal(l[0].s.char.objective, C18C_OBJ.go); for (const b of l.slice(1)) assert.equal(partyObj(b), C18C_OBJ.go, b.name);
-  await whole(l, { loose: true }); assert.equal(l[0].s.char.objective, C18C_OBJ.act3); for (const b of l) assert.ok(!b.s.busy, b.name); for (const b of l.slice(1)) assert.equal(partyObj(b), C18C_OBJ.act3, b.name);
+  await whole(l, { loose: true }); assert.equal(l[0].s.char.objective, C18D_OBJ.go); assert.doesNotMatch(C18D_OBJ.go, /続きは/); for (const b of l) assert.ok(!b.s.busy, b.name); for (const b of l.slice(1)) assert.equal(partyObj(b), C18D_OBJ.go, b.name); // 題の 後は、その まま 第4幕の 目標
 });
 test('まだ 第1幕・第2幕の とちゅうの 人: 目標は その まま・第3幕の 人も 道も 出ない・場面は 始まらない', async () => {
   const LINE = [...C18A_LINE, ...C18B_LINE].slice(0, -1), ev = Object.keys(SCRIPTS).filter((k) => /^c18c_.*event$/.test(k)); assert.ok(ev.length >= 8);
   for (let i = 0; i <= LINE.length; i++) {
-    const w = fixedWorld(18610 + i), a = await person(w, 'ソラ', LINE.slice(0, i)), b = await person(w, 'ママ', [...DONE, ...C18C_LINE]), want = objective18a((f) => !!a.s.char.flags[f]); assert.ok(!C18C_OBJ_ALL.includes(want), want);
+    const w = fixedWorld(18610 + i), a = await person(w, 'ソラ', LINE.slice(0, i)), b = await person(w, 'ママ', [...DONE, ...C18C_LINE]), want = objective18a((f) => !!a.s.char.flags[f]); assert.ok(![...C18C_OBJ_ALL, ...C18D_OBJ_ALL].includes(want), want);
     const n = await back(a); await joinParty(w, n, b); assert.equal(n.s.char.objective, want); const has = w.hasFlagFn(n.s); // 家族（b）は もう 終えて いても、リーダー（n）の 所まで
-    for (const m of Object.values(MAPS)) if (!m.c18c && !C18C_MAP_IDS.includes(m.id)) { for (const q of m.npcs || []) assert.ok(!/^c18c_/.test(q.id) || !condOk(q.show, has), `${LINE[i - 1]} ${m.id} ${q.id}`); for (const q of m.warps || []) assert.ok(!C18C_MAP_IDS.includes(q.to?.map) || !condOk(q.show, has), `${LINE[i - 1]} ${m.id} の 道`); }
+    const LATER = [...C18C_MAP_IDS, ...C18D_MAP_IDS]; // 第4幕の 地図の 中（下りる 道は いつも ある）は 見ない。そこへ 入る 道が 出て いない 事を 見る
+    for (const m of Object.values(MAPS)) if (!m.c18c && !LATER.includes(m.id)) { for (const q of m.npcs || []) assert.ok(!/^c18[cd]_/.test(q.id) || !condOk(q.show, has), `${LINE[i - 1]} ${m.id} ${q.id}`); for (const q of m.warps || []) assert.ok(!LATER.includes(q.to?.map) || !condOk(q.show, has), `${LINE[i - 1]} ${m.id} の 道`); }
     for (const id of ev) { const k = n.msgs.length; runScript(w, n.s, id); assert.ok(await quiet(w, [n, b]), id); assert.deepEqual(says(n, k), [], `${LINE[i - 1]} ${id}`); assert.ok(!n.s.busy); }
     assert.ok(![...C18C_LINE, K.came].some((f) => n.s.char.flags[f]));
   }

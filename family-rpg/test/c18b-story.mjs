@@ -25,6 +25,7 @@ import { fitView, spotOn } from '../public/js/client/render/look-fit.js';
 import { viewHalf } from '../public/js/client/render/field-dot.js';
 import { WXQ } from '../public/js/shared/data/weather-quest.js';
 import { screenOld, knownActs, SCREEN_ACTS } from '../public/js/shared/screen-maps.js';
+import { go18, walked18 } from './walk18.mjs';
 
 const print = (o) => console.log(JSON.stringify({ ok: true, ...o })), others = (l) => l.slice(1), YES = [...YES0, ['ついて行く', 0], ['夕方まで待つ', 0], ['丘へ行く', 0], ['下りる', 0]];
 const steps = (b, from = 0) => b.msgs.slice(from).filter((m) => m.t === 'script').flatMap((m) => m.steps), saw = (b, txt, from) => steps(b, from).some((q) => ['say', 'voice18'].includes(q[0]) && (String(q[2]).includes(txt) || String(q[1]).includes(txt)));
@@ -32,7 +33,8 @@ const obj = (c) => assert.equal(c.objective, objective18a((f) => !!c.flags[f]));
 const until = async (w, bots, ok, max = 9000) => { for (let k = 0; k < max; k++) { if (ok()) return true; await step(w, bots); } return false; };
 const cut = (b) => { b.queue = []; b.world.disconnect(b.s, b.conn); }, back = async (b) => { const n = new Bot(b.world, b.name); await n.login(); n.send({ t: 'play', id: b.s.char.id }); n.s.repelUntil = 1e15; return n; };
 const at = (b) => [Math.floor(b.s.x), Math.floor(b.s.y)], stands = (b) => !isBlocked(MAPS[b.s.map], ...at(b), b.world.hasFlagFn(b.s));
-const all = async (l, map, x, y, o = {}) => { for (const [i, q] of l.entries()) if (i) await place(q, map, x, y, 'up', { bots: l.filter((e) => e !== q), ...o }); await place(l[0], map, x, y, 'up', { bots: others(l), ...o }); };
+const WALK = { on: false }; // 通しの 時は、出口を ふんで 歩く（walk18.mjs）
+const all = async (l, map, x, y, o = {}) => { if (WALK.on && await go18(l, map, x, y, o)) return; for (const [i, q] of l.entries()) if (i) await place(q, map, x, y, 'up', { bots: l.filter((e) => e !== q), ...o }); await place(l[0], map, x, y, 'up', { bots: others(l), ...o }); };
 const on = async (l, x, y, o = {}) => { await stepOn(l[0], x, y, { bots: others(l), ...o }); assert.ok(await quiet(l[0].world, l), `${l[0].s.map} ${x},${y} 終わらない`); };
 const talk = async (l, map, id, x, y, o = {}) => { await all(l, map, x, y); await talkTo(l[0], map, id, 0, { bots: others(l), ...o }); assert.ok(await quiet(l[0].world, l), `${id} 終わらない`); };
 // 今の 印の つぎの 1つを する（どこで 切れても、ここから つづけられる）
@@ -42,18 +44,18 @@ export const NEXT = [
   [K.basket, async (l) => { await all(l, W.r1, 21, 29); await on(l, 21, 27); }],
   [K.drop, async (l) => { await all(l, W.r1, 21, 29); await on(l, 26, 26); }],
   [K.wash, async (l) => { await all(l, W.r2, 9, 35); await on(l, 9, 33); }],
-  [B.rope, async (l, o) => { await all(l, W.r3, 12, 15); await on(l, 12, 17, o); }],
+  [B.rope, async (l, o) => { await all(l, W.r3, 12, 15, o); await on(l, 12, 17, o); }],
   [B.kuga, async (l) => { await all(l, W.r3, 17, 8); await on(l, 17, 5); }],
   [B.call, (l) => talk(l, 'sea', 'c18b_hata_n', 23, 42)],
   [K.flown, (l) => talk(l, 'sea', 'c18b_isaki_p', 23, 42)],
   [B.kite, async (l) => { await all(l, W.kuga, 14, 19); await on(l, 14, 18); }],
   [K.norun, async (l) => { await all(l, W.b1, 22, 40); await on(l, 22, 39); }],
-  [B.eater, async (l, o) => { await all(l, W.b3, 23, 19); await on(l, 23, 16, o); }],
+  [B.eater, async (l, o) => { await all(l, W.b3, 23, 19, o); await on(l, 23, 16, o); }],
   [K.shelf, async (l) => { await all(l, W.shelf, 11, 14); await on(l, 11, 13); }],
   [B.act2, async (l) => { await all(l, W.shelf, 4, 14); await examine(l[0], 3, 14, { bots: others(l) }); assert.ok(await quiet(l[0].world, l), '11 終わらない'); }],
 ];
 const INNER = { [B.kuga]: [], [B.call]: [K.dusk, K.sent], [B.kite]: [K.window], [K.norun]: [K.moon], [K.shelf]: [K.book] }; // 場面の 中で 先に つく 印
-const UPTO = (f) => [...C18A_LINE, ...(f ? NEXT.slice(0, NEXT.findIndex(([k]) => k === f) + 1).flatMap(([k]) => [...(INNER[k] || []), k]) : [])];
+export const UPTO = (f) => [...C18A_LINE, ...(f ? NEXT.slice(0, NEXT.findIndex(([k]) => k === f) + 1).flatMap(([k]) => [...(INNER[k] || []), k]) : [])];
 // 場面が 終わった 画面に、何も のこって いない（暗い まま・絵・役者・かくした 人・見えない 自分・夜の 色）
 const clean = (b, where, from = 0) => {
   const s = { act: new Set(), hide: new Set(), fade: false, me: false, pic: null, night: null, bgm: 0 };
@@ -127,6 +129,7 @@ const TEXT = ['ついて来るなら、足元見て', '船が、干してある�
 const PICS = ['cut_b_pier', 'cut_b_flag', 'cut_b_kite', 'moon18b', 'cut_b_book', 'cut_b_forty', 'cut_b_seto', 'sails18b', 'title'];
 
 async function main(mode) {
+  if (['one', 'two', 'late'].includes(mode)) WALK.on = !process.env.JUMP;
   if (mode === 'one') {
     const w = fixedWorld(18301), b = await person(w, 'ソラ', C18A_LINE), r = await whole([b]); assert.deepEqual(r.fought, [C18B_BATTLE.tsuna, C18B_BATTLE.koe]); for (const f of C18B_LINE) assert.ok(r.c.flags[f], f);
     for (const t of TEXT) assert.ok(saw(b, t), t); for (const k of PICS) assert.ok(steps(b).some((q) => q[0] === 'pic18' && q[1] === k), k); assert.equal(r.c.objective, C18B_OBJ.act2); assert.equal(b.s.map, W.r3); assert.ok(bare(b, '通し') >= 2); print({ one: r.sec });
@@ -268,4 +271,7 @@ async function main(mode) {
     const w = fixedWorld(18392), b = await person(w, 'ソラ', UPTO(B.kuga)); answers(b, [['入る', 0]]); const d = DP.doors[6]; await place(b, M.drift, d.x, d.y + 1); await examine(b, d.x, d.y); await quiet(w, [b]); assert.equal(b.s.map, W.kuga); await stepOn(b, 3, 2); await quiet(w, [b]); assert.equal(b.s.map, M.drift); print({ after: 1 });
   }
 }
-if (process.argv[1].endsWith('c18b-story.mjs')) { await main(process.argv[2] || 'one'); process.exit(0); }
+if (process.argv[1].endsWith('c18b-story.mjs')) {
+  await main(process.argv[2] || 'one');
+  if (WALK.on && process.argv[2] !== 'late') walked18(['overworld → c18a_top', 'c18b_kuga → sea', 'sea → c18b_kuga'], [M.top, W.r1, W.r2, W.r3, null, W.kuga, W.b1, W.b2, W.b3, W.shelf]); process.exit(0); // 港とは ルーラで 行き来・クガの 家へは 場面で 入る
+}

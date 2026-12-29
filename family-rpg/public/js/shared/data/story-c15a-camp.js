@@ -1,6 +1,7 @@
 // 第5部 第1章 第1幕「大きな足跡」（第150回 物語の 係）: 野営地の 人・相棒と 遊ぶ・立て札（名前を かえる）・発見帳・しらべる 物（data/story-c15a.js が まぜる）
 // ※ ネタバレ注意（docs/plan-part5.md）。守る ことは story-c15a.js の はじめと 同じ
 import { C15A, C15A_LINE } from '../maps/c15a-flags.js';
+import { handMe } from './gift18.js';
 import { C15A_MARK, C15A_CHIZU, C15A_ORCA, C15A_BOOK, C15A_BOOK_AT, C15A_ART } from '../maps/c15a-names.js';
 import { LAND, PLACE_KEYS, FIND_KEYS, landPlate } from '../land-names.js';
 import { hasBook2, book2Steps } from './story-c16-finds.js'; // 第158回: 発見帳のつづき（第2章）
@@ -19,12 +20,6 @@ const pick = (list) => ['call', async (run) => { await run.runSteps(list[Math.fl
 
 // 見た目の 品（data/items-c15a.js の C15A_FUN 8こ。べつべつの 場所で 1つずつ・1人 1回）
 //   ヒトデ … ひっくり返った 貝 / うきわ … 足跡の 池 / バット … コジ / 波乗り板 … オルカ / 手袋 … カニの おふろ / スリッパ・ずきん・きぐるみ … 発見帳 3・6・10
-const forMe = (flag, steps) => ['call', async (run) => {
-  const me = run.init.char, parts = run.parts;
-  if (me.flags[flag]) return;
-  run.solo = true; run.parts = [run.init]; // 話しかけた 人だけ（家族は それぞれ もらえる）
-  try { await run.runSteps(steps); if (!run.aborted) me.flags[flag] = true; } finally { run.parts = parts; run.solo = false; } // とちゅうで 切れたら また もらえる
-}];
 
 // ───── 相棒（むいて 調べると 遊べる）─────
 const face = (mood, steps) => [['showMon', `npc:${C15A_ART.buddy}_face${mood ? `_${mood}` : ''}`], ...steps, ['showMon', null]];
@@ -121,7 +116,7 @@ const bookSteps = () => withLand((land, run) => {
   return [
     ...(n ? N(`発見帳だ。（${n}／10）`, ...pages) : N('発見帳だ。\n…まだ真っ白だ。')),
     ...(n < 10 ? S(CZ, n ? '花も虫も魚も、まだいます。\n見つけた人が名前を付けてくださいね。' : '名もない花や虫や魚。\n見つけたら、名前を付けてください！', ...(n >= 6 ? ['夜だけ、たき火に来る虫もいるみたい。\nあと、一番高い所にも花が。'] : [])) : []),
-    ...due.flatMap((k) => [...S(CZ, ...BOOK_WORD[k]), forMe(C15A_BOOK[k], BOOK_GIFT[k])]),
+    ...due.flatMap((k) => [...S(CZ, ...BOOK_WORD[k]), handMe(C15A_BOOK[k], BOOK_GIFT[k])]),
   ];
 });
 
@@ -133,7 +128,7 @@ const chizuTalk = (x) => {
   return [['choice', 'チズは地図を描いている。', ['発見帳を見る', '話をする', 'やめる'], [[bookSteps(), withLand((land, run) => (hasBook2(land, run.init.char) ? [book2Steps()] : []))], S(CZ, ...talk), []]]];
 };
 const chizuGrass = () => S(CZ, 'あっ、いた！\nさっきから同じ草を三回見てます。', '…{buddy}ちゃんの後ろを、\nついて行っても、いいですか？');
-const orcaTalk = (x) => [...orcaSay(x), ...(x.flag(C15A.grass) ? [forMe('c15a_gf_board', [...S(OR, 'そうだ。沖にうかんでた板だ。\n立てば盾、乗れば波乗り。…おれは、三回落ちた。'), ['item', 'c15af_board', 1]])] : [])];
+const orcaTalk = (x) => [...orcaSay(x), ...(x.flag(C15A.grass) ? [handMe('c15a_gf_board', [...S(OR, 'そうだ。沖にうかんでた板だ。\n立てば盾、乗れば波乗り。…おれは、三回落ちた。'), ['item', 'c15af_board', 1]])] : [])];
 const orcaSay = (x) => {
   if (!x.flag(C15A.camp)) return S(OR, 'まきは砂はまに落ちてる流木がいい。\n水は南の川だ。', 'テントはここだ。\nつなは、せーので引けよ。');
   if (!x.flag(C15A.hatch)) return S(OR, '火のそばで待ってろ。\n卵ってのはな、夜にかえるんだ。', '…なぜ知ってるかって？\n勘だ。');
@@ -146,7 +141,7 @@ const musaTalk = (x) => [
   ...S(MU, x.flag(C15A.act1) ? '太鼓の人たち、お客さんかしら。\n…葉っぱで買い物できるのかしら。' : '勘ちがいしないでよね！\n心配で来たんじゃ、ないんだから！', ...(x.flag(C15A.act1) ? [] : ['お店を出しに来たの！\n世界で一番、東の店よ！'])),
   ['shop', 'c15a_stall'],
 ];
-const kojiTalk = (x) => [...S(KO, x.flag(C15A.act1) ? 'スープの皿が昨日から、\n一枚ずつ増えてるんだ。…葉っぱの皿が。' : '船の荷物にかくれて来たんだぜ。\nじいさんには出航前にばれてたけど。', x.flag(C15A.act1) ? '洗って、返してある。\nだれだろうな。いいやつだ。' : '「三人分、弁当が増えてるな」だってさ。'), forMe('c15a_gf_bone', [...S(KO, 'これ、やるよ。\n骨…に見えるだろ？　流木をけずったんだ。', '{buddy}が二回、埋めようとした。'), ['item', 'c15af_bone', 1]])];
+const kojiTalk = (x) => [...S(KO, x.flag(C15A.act1) ? 'スープの皿が昨日から、\n一枚ずつ増えてるんだ。…葉っぱの皿が。' : '船の荷物にかくれて来たんだぜ。\nじいさんには出航前にばれてたけど。', x.flag(C15A.act1) ? '洗って、返してある。\nだれだろうな。いいやつだ。' : '「三人分、弁当が増えてるな」だってさ。'), handMe('c15a_gf_bone', [...S(KO, 'これ、やるよ。\n骨…に見えるだろ？　流木をけずったんだ。', '{buddy}が二回、埋めようとした。'), ['item', 'c15af_bone', 1]])];
 const nyanjiTalk = (x) => S(NY, x.night ? 'この星の並び、知らないニャ。\n…魚の形に見えるニャ。' : '{buddy}がしっぽにかみつくニャ。\nこれはおもちゃじゃないニャ。', ...(x.night ? [] : ['…一回だけなら、いいニャ。']));
 
 // ───── しらべる 物 ─────
@@ -159,7 +154,7 @@ export const campObjects = {
 };
 const morning = (x) => N(stage(x) >= 8 ? '目が覚めたら、まくら元に木の実が一つ。\n葉っぱできれいに包んである。' : '目が覚めたら、{buddy}が\nふとんを全部取っていた。');
 const poolSteps = () => [
-  forMe('c15a_gf_float', [...N('足跡の池にしましまの輪がういている。\n…だれも「わたしのだ」と言わない。'), ['item', 'c15af_float', 1]]),
+  handMe('c15a_gf_float', [...N('足跡の池にしましまの輪がういている。\n…だれも「わたしのだ」と言わない。'), ['item', 'c15af_float', 1]]),
   pick([
     N('足跡の池だ。水は温かい。\n小さな魚が足の指をつついた。'),
     N('仰向けにういてみた。\n足跡の中から空が見える。'),
@@ -169,13 +164,13 @@ const poolSteps = () => [
 ];
 const THINGS = {
   bigshell: T1('大きな巻き貝だ。耳を当てると、\n…「ただいま」と聞こえた気がした。'),
-  shell2: () => [...N('ひっくり返った大きな貝だ。\n雨水がたまって、鳥のおふろになっている。'), forMe('c15a_gf_star', [...N('水の底に、ヒトデが一つ。\n…動かない。髪飾りだった。'), ['item', 'c15af_star', 1]])],
+  shell2: () => [...N('ひっくり返った大きな貝だ。\n雨水がたまって、鳥のおふろになっている。'), handMe('c15a_gf_star', [...N('水の底に、ヒトデが一つ。\n…動かない。髪飾りだった。'), ['item', 'c15af_star', 1]])],
   bud: T1('大きな花のつぼみだ。\n中でだれかが寝息を立てている。'),
   drift: T1('大きな流木だ。すりへって、すべすべ。\n…どこから流れてきたんだろう。'),
   bone: T1('大きな骨だ。とても古い。\n花が周りを囲んでさいている。'),
   log: T1('丸太のいすだ。\n一人分ずつ、おしりの形にへこんできた。'),
   crates: T1('荷物の箱だ。「割れ物」と書いてある。\n中身は干し魚だった。'),
-  bath: () => [...N('大きな貝のおふろだ。\nカニの兄弟がお湯の番をしている。', '「先にどうぞ」「いや、先にどうぞ」\n…湯が冷めそうだ。'), forMe('c15a_gf_claw', [...N('「客だ！　記念にこれを」「おれが渡す！」\n手袋が右と左から、一つずつ来た。'), ['item', 'c15af_claw', 1]])],
+  bath: () => [...N('大きな貝のおふろだ。\nカニの兄弟がお湯の番をしている。', '「先にどうぞ」「いや、先にどうぞ」\n…湯が冷めそうだ。'), handMe('c15a_gf_claw', [...N('「客だ！　記念にこれを」「おれが渡す！」\n手袋が右と左から、一つずつ来た。'), ['item', 'c15af_claw', 1]])],
   line: (x) => N(x.flag(C15A.mid) ? '洗った服がほしてある。\nその横に、小さな葉っぱの服が一枚。' : '洗った服がほしてある。\n一枚だけ、よだれのあとがある。'),
   pearl: T1('真珠がぼうっと光っている。\n手をかざすと、指がすけて見えた。'),
 };
