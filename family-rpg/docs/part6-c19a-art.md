@@ -74,3 +74,25 @@
 
 ## 2. 地面の一枚絵（`prints` の `art`。`render/c19a-ground.js`。`x` `y` は絵のまん中のマス）
 - `ne19` … 根の海の底を通る大きな根。海の地図に1つだけ置く: `{ art: 'ne19', x: 47.5, y: 35.5, w: 96, h: 72 }`。島・もや・船着き場のまわりは、絵の中でうすく消える。`ROOTUP` の所はあけてある（骨組みの `r` を動かしたら、`c19a-ground.js` の `UP` も直す）
+- `nehiro19` … 種の島の奥の広場の、穴から四方へのびる根（w 25 h 13.6）／`uzu19` … うずの形にねた草（種が舞った後）
+- `tsuru19`（橋つる。w・h ＝ すき間のマス+2）・`hasigo19`（はしご木の横の橋）・`mizo19`（石を並べたみぞ。たて）・`sure19`（すれたみぞ2本。よこ）・`ato19`（舟の形のうすい板）・`niji19`（段の水にうつる虹）・`kane19`（底の鐘と、うき）
+
+## 3. 置き物（`scenery` の `k`。`render/c19a-parts.js`・`c19a-parts2.js`）
+置く所は `shared/maps/c19a-decor.js` に、地図ごとにまとめてある（森と段のふちの木は、かべの形から決まる。通れる所は変えない）。
+- 船着き場・海: `qkui0` `qkui1` くい、`qne0` 太い根、`qnagagutu` 長ぐつ、`qnagahana` 花を植えた長ぐつ、`qshizumi` しずんだ舟、`qkane` 鐘、`qneW` 水の上の根
+- 種の島: `qski0`〜`5` 木、`qskusa0` `1` 草と花、`qskata` 穴へかたむいた木、`qsbagh` `l` `f` ふくろ、`qshne` つるの根もと、`qslki` はしご木、`qsfusen` ふうせん草、`qsmeh` `l` `f` 小さくしか育たない形、`qsmi0` `1` 実の山、`qsishi` 石、`qshashira` きざみの柱、`qsfuda0`〜`3` 札、`qschigau` 名前と合わない札、`qsie` 家、`qsido` 井戸、`qskusayama` 抜いた草、`qsoke` おけ、`qshouki` ほうき、`qsippon` 葉だけの一本、`qstsubomi` つぼみ、`qshana` 白い花、`qsana` 穴、`qskabu` かぶ、`qstarai` 行商のたらい舟
+- 雨の島: `qahashira` 石の柱、`qautuwa0`〜`3` 器、`qatarai` `qanabe` `qabin` たらい・なべ・びん、`qafuse` ふせた茶わん、`qane0` `1` 寝台、`qayu` 湯わかし、`qatokei` 雨の時計、`qakasa` 立てたかさ、`qakasah` 開いたかさ、`qatana` たな、`qaisu` `qatsukue`、`qaakari` 明かり、`qahappa` 葉、`qaitaL` `R` `U` `D` 分かれ道の板、`qaana` `qaana2` 穴（前・後）、`qaki0` `1` 木、`qakoke` こけの石、`qafune` さかさの船、`qahara` `qahashi` 船の腹のかべ、`qakumo` 雨雲
+
+## 4. 人（`render/c19a-people.js`。向き4つ・歩き。後ろに気もち `_warau` `_odoroku` `_tojiru` `_nayamu` `_kuchi`）
+- `c19a_hakobe`＋`_kusa` `_miru` `_ueru` `_sugu` `_yubi` `_fuku` `_oke` `_fuda` `_haku` `_sit`
+- `c19a_toyo`＋`_sit` `_hari` `_yunomi` `_sityunomi` `_fukin` `_kasa` `_furu`
+- `c19a_tsuyu`＋`_sit` `_shii` `_ne` `_yoko` `_ue` `_kashige` `_sode` `_nozoku`
+- `c19a_okumi`＋`_tarai` `_nure` `_tarainure`
+
+## 5. 小道具（`c18x_` を前に付ける。`render/c19a-props-art.js`。同じ名前の仮の絵を置きかえる）
+- 舟: `c19boat_向き`・`c19happa_向き` は手前のふち（人の前）、`…_b` は中と向こうのふち（人の後ろ）、`…_all` は人のいない舟。3つとも同じ大きさ・同じ場所
+- 育つ物: `c19bag_h` `l` `f`・`c19grow_…`・`c19ne_…`、板 `c19ita_L` `R` `U` `D`（矢じるしは、画面で見えている向き）
+- 柱 `c19hashira`（種の島）・`c19hashira_a`（雨の島）、穴 `c19ana`・`c19ana_a`（雨の島）、寝台 `c19nedoko` `c19nedoko2`、`c19chigau`、ほかは `c19fuda` `ha` `tsubomi` `hana` `kabu` `tane` `ishi` `kusa` `oke` `nabe` `tarai` `bin` `naga` `nagahana` `kasa` `tana` `yu` `kuda` `kumo` `tsugi` `fuse`
+
+## 6. 空気（地図の `air18`。`render/c19a-air.js`）
+`c19dock` 外の明かりの帯・`c19sea` 水の光と、舟の後ろの消えない2本の線・`c19tane` 綿毛（舞った後は多く、上へ）・`c19ame` 前は雨のけむり、後は湯気。点めつはしない
