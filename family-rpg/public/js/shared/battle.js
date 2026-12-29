@@ -120,7 +120,7 @@ import { r85aLocked, r85aMagic, r85aEffect, r85aTurnStart, r85aAfter, r85aDamage
 import { c9aAfter, c9aPub, c9aSnap, c9aHealMul } from './battle-c9a.js';
 // 第3部 第1章 第2幕: 暗い 所の 魔物の「見えにくい」（スピカの てらすで 消える。battle-c9b.js）
 import { c9bEva } from './battle-c9b.js';
-import { c18Block, c18Hold, c18Needle } from './battle-c18.js'; // 第6部
+import { c18Block, c18Chosen, c18Hold, c18Needle } from './battle-c18.js'; // 第6部
 // 第3部 第1章 第4幕: おかし（動けない・受ける ダメージが ふえる。魔人ムウの おかしビーム。battle-c9d.js）
 import { c9dTaken, c9dIncap } from './battle-c9d.js';
 // 第3部 第2章 第1幕: のぼせた・きのこ・炎で あつく なる・カビで 回復が へる（battle-c10a.js）
@@ -738,6 +738,7 @@ export class Battle {
     }
     this.enqueue(c, cmd);
     this.emit({ t: 'queued', id: c.id });
+    if (this.c18) c18Chosen(this, cmd, pub); // 第6部
     return { ok: true };
   }
 
