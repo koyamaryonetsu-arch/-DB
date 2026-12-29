@@ -60,3 +60,9 @@ export function objs19b3D(f, out) {
   for (const [x, y, t] of overs(f)) if (f.inSight(x, y, 3)) out.push({ key: `c19bt:${x},${y}`, lay: 1, canvas: tile(f, t), x: x + 0.5, y: y + 0.5 });
   for (const o of things(f)) if (o.c && f.inSight(o.x, o.y, 4)) out.push({ key: `c19b:${o.id}`, canvas: o.c, x: o.x, y: o.y, shadow: false, ...(o.flat ? { lay: 1, lift: 0.02 } : { alpha: Math.max(0.05, o.a), faint: true }) });
 }
+
+// 音の 島: 言葉の 終わりが、近くの 結晶の 上（マス x, y）に 2びょう うすく 浮いて、小さく 鳴る（台本の ['voice18', '……らだ', { at: [x, y] }]）。本文の 窓と 重ならない ように、はしで おさえる
+export function owari19(g, text, [x, y]) {
+  const f = g.field, box = document.getElementById('fx'); if (!f?.map || !box) return; const p = f.r3d ? f.r3d.project(x, y, 1.7) : { x: (x * TS - f.cam.x) * f.scale, y: ((y - 1.7) * TS - f.cam.y) * f.scale };
+  const v = document.createElement('div'); v.className = 'owari19'; v.textContent = text; box.append(v); const w = v.offsetWidth / 2 + 8, W = innerWidth, H = innerHeight; v.style.left = `${Math.max(w, Math.min(W - w, p.x))}px`; v.style.top = `${Math.max(H * 0.1, Math.min(H * 0.56, p.y))}px`; g.audio?.sfx?.('c19b_owari'); setTimeout(() => v.remove(), 2200);
+}
