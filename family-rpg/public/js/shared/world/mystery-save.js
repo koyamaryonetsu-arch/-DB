@@ -1,5 +1,5 @@
 // 謎解きの扉の「途中からの続き」の 記録（自動。脱出ゲームと 名探偵、どの ★も・練習も）。開く・続きに する 所は mystery.js
-//   ・書く 時 … 進んだ 時（EVERY に 1回まで）・やめた 時・みんな 切れた 時・サーバーが 終わる 時。勝ったら 消す（ごほうびは 1回だけ）
+//   ・書く 時 … 進んだ 時（EVERY に 1回まで）・やめた 時・みんな 切れた 時・サーバーが 終わる 時。勝ったら、中に いた 人の 名前を 外す（その 続きの ごほうびは 1人 1回。いなかった 人の 続きは のこる）
 //   ・置き場所 … world.myStore（server/mystery-file.js。家族の セーブとは べつの ファイル）。無い 時は、世界が 動いて いる 間だけ おぼえる
 //   ・犯人や 答えが 入って いる。画面へは rowsOf の 1行（いつ・どこまで・だれと）しか 送らない
 //   1つ = { v 形の 番号, id, game, star, prac, at 書いた 時こく, ms 遊んだ 時間, who [[charId, 名前]], wh { charId: どこまで }, st 中み（enc） }
@@ -60,7 +60,7 @@ export function dropRec(world, id) { if (id && shelf(world).delete(id)) write(wo
 // その 人だけ 名前を 外す（いっしょに 遊んだ 人の 続きは のこる）
 export function outOf(world, id, charId) {
   const r = recOf(world, id); if (!r) return;
-  const who = r.who.filter(([x]) => x !== charId); if (!who.length) { dropRec(world, id); return; }
+  const who = r.who.filter(([x]) => x !== charId); if (who.length === r.who.length) return; if (!who.length) { dropRec(world, id); return; }
   const wh = { ...r.wh }; delete wh[charId]; put(world, { ...r, text: undefined, who, wh, st: JSON.parse(r.text).st });
 }
 
@@ -89,7 +89,11 @@ export function keepTick(world, run, inn, how) {
   if (was && !on) keepNow(world, run, how); // みんな いなく なった
   else if (on && !(Math.abs(now - (run.keepLook ?? -EVERY)) < EVERY)) { run.keepLook = now; keepNow(world, run, how, Math.abs(now - (run.keepT || 0)) >= SLOW); }
 }
-export function forget(world, run) { if (run.rid) { dropRec(world, run.rid); run.rid = null; } }
+// 勝った: 中に いる 人（切れて いる 人も）の 名前を 外す。先に rid を はなす（この 冒険は もう 書かない）。後から 宝箱の 部屋へ 入った 人も 外す ように、wonId は おぼえて おく
+export function forget(world, run) {
+  if (run.rid) { run.wonId = run.rid; run.rid = null; }
+  if (run.wonId) for (const s of fdInside(world, run)) outOf(world, run.wonId, s.charId);
+}
 
 // ───── 扉の 前で 見せる 1行 ─────
 const two = (n) => String(n).padStart(2, '0');

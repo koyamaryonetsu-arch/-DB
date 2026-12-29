@@ -234,7 +234,7 @@ const PH = {
     healAll(M.world, M.sess()); M.say('みんな元気になった！　相手は弱っているぞ。もう一度！', 3200); M.st.ph = 'ready'; M.st.t = -1500;
   },
   won(M) {
-    forget(M.world, M.run); // 勝った 後の 続きは のこさない
+    forget(M.world, M.run); // 勝った 人の 続きは のこさない
     const st = M.st; if (busy(M) && st.t < PASS + 5000) return; // 結果の 窓は 30びょうで 閉じる（closeResults）。閉じてから 宝箱の 部屋へ
     if (modeOf(M).last && !st.outro) { st.outro = 1; st.ph = 'play'; modeOf(M).last(M, () => { st.ph = 'won'; st.t = 0; }); return; }
     if (modeOf(M).outro && !st.outro) { st.outro = 1; M.scene(modeOf(M).outro(M), 'won'); return; } // 勝った あとの 短い 話

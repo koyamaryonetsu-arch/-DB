@@ -10,7 +10,7 @@ import { fixedWorld } from './c9a-play.js';
 import { crew, tick, extra } from './famdun-play.js';
 import { put, look, findAll, solveGate, solveAll, finish } from './mystery-play.js';
 import { sy, act as sact, readAll, answerNow, goodAnswer, doIt } from './mystery-story-play.js';
-import { startFdRun, leaveFd, fdRunOf, fdInside, fdEscape, KEPT } from '../public/js/shared/world/family-dungeon.js';
+import { startFdRun, joinFdRun, leaveFd, fdRunOf, fdInside, fdEscape, KEPT } from '../public/js/shared/world/family-dungeon.js';
 import { keepAllMy } from '../public/js/shared/world/mystery.js';
 import { enc, dec, rowsOf, recOf, MAX_KEEP, FORM } from '../public/js/shared/world/mystery-save.js';
 import { fdOf, FD_LOBBY, FD_LIST, clearedOf, markClear, isFdRunMap } from '../public/js/shared/data/family-dungeon.js';
@@ -121,8 +121,8 @@ test('脱出: 2人とも やめる → 3分より 長く おく → 入れ直す
   const text = await door(o, B, go(o, 0, [['★1', 0]])); assert.match(text, /続きから/); assert.match(text, new RegExp(`開いた扉${o.P.flow[0].length}／${o.P.gates.length}`)); assert.match(text, /最初から/); assert.ok(!/"gates"|"clues"|"ans"/.test(text), '中みは 送らない');
   o.run = fdRunOf(o.world, B.s); assert.ok(o.run && !o.run.prac); assert.equal(o.run.ids.size, 3); assert.ok(Math.abs(o.world.now() - o.run.t0 - ms) < 3000); assert.deepEqual(o.run.st.G.clues.filter((c) => o.P.flow[0].includes(c.gate)).map((c) => c.seen.length > 0), seen.map((x) => x.length > 0).filter((_, i) => o.P.flow[0].includes(run.st.G.clues[i].gate)));
   await until(o.world, o.bots, () => o.run.st.ph === 'play', '続き'); for (const layer of o.P.flow.slice(1)) { findAll(o.world, o.bots, o.run, o.P, layer); for (const id of layer) await solveGate(o.world, o.bots, o.run, o.P, id); }
-  await win(o); assert.ok(await finish(o.world, o.bots, o.run)); assert.equal(recs(o.store).length, 0); for (const b of o.bots) assert.equal(clearedOf(b.s.char, fdOf('escape')), 1); assert.ok(o.run.hall);
-  for (const b of o.bots) leaveFd(o.world, b.s); await tick(o.world, o.bots, 60); keepAllMy(o.world); assert.equal(recs(o.store).length, 0, '終わった 後に 書かない'); for (const b of o.bots) assert.equal(said(b, KEPT), 0);
+  await win(o); assert.ok(await finish(o.world, o.bots, o.run)); const left = () => recs(o.store).flatMap((r) => r.who.map((w) => w[0])); assert.deepEqual(left(), [last.s.charId], '来なかった 人の 続きだけ のこる'); for (const b of o.bots) assert.equal(clearedOf(b.s.char, fdOf('escape')), 1); assert.ok(o.run.hall);
+  for (const b of o.bots) leaveFd(o.world, b.s); await tick(o.world, o.bots, 60); keepAllMy(o.world); assert.deepEqual(left(), [last.s.charId], '終わった 後に 書かない'); for (const b of o.bots) assert.equal(said(b, KEPT), 0);
   assert.ok(!/続きから/.test(await door(o, A, go(o, 1, [['★1', 9]]))));
 });
 test('1人だけで 挑戦の 続き: 職業と 装備の 窓を 通って 入れて、勝てば ★。練習の 続きは 練習の まま（ごほうび なし）', async () => {
@@ -181,6 +181,17 @@ test('書く 形: Map・Set・undefined・Infinity・「$」の 名前も その
   const v = { a: undefined, b: [1, undefined, null, Infinity, -Infinity], c: new Map([['x', new Set([1, { z: undefined }])], [3, { $: 'm', v: [] }]]), d: { $: 1 }, e: '', f: 0, g: false, h: [] }; v.h.length = 2;
   const w = dec(JSON.parse(JSON.stringify(enc({ ...v, h: [] })))); assert.deepEqual(w, { ...v, h: [] }); assert.ok('a' in w); assert.ok(Number.isNaN(dec(enc(NaN)))); assert.throws(() => enc({ f() {} })); assert.throws(() => enc(new Date())); assert.throws(() => dec({ $: 'q' }));
 });
-test('勝った すぐ 後に サーバーを 入れ直しても、続きは 出ない。途中で 1人 抜けても、のこった 人が 勝てば 消える', async () => {
-  let o = await begin(6380, 2, 'escape', 1); await half(o); leaveFd(o.world, o.bots[1].s); assert.equal(rowOf(o, o.bots[1]).length, 1); o.run.st.M.boss(); await win(o); for (let i = 0; i < 600 && o.run.st.ph === 'fight'; i++) await tick(o.world, o.bots, 1); assert.notEqual(o.run.st.ph, 'fight'); assert.equal(recs(o.store).length, 0); o = await restart(o); for (const b of o.bots) assert.deepEqual(rowOf(o, b), []);
+test('1人だけで 勝つ: 勝った 人の 続きだけ 消え、いなかった 人には のこる（入れ直しても）。開けて 勝てる・勝った 人を 連れて 行ける・ほうびは その 回に 1人 1回', async () => {
+  let o = await begin(6380, 2, 'escape', 1); await half(o); o.run.st.M.boss(); await tick(o.world, o.bots, 70); const id = o.run.rid, first = o.bots; leaveFd(o.world, first[1].s); assert.equal(rowOf(o, first[1]).length, 1);
+  await win(o); for (let i = 0; i < 600 && o.run.st.ph === 'fight'; i++) await tick(o.world, o.bots, 1); const only = () => { assert.deepEqual(recs(o.store).map((r) => [r.id, r.who.map((w) => w[0])]), [[id, [first[1].s.charId]]]); assert.deepEqual(rowOf(o, first[0]), []); assert.equal(rowOf(o, first[1]).length, 1); };
+  only(); keepAllMy(o.world); await tick(o.world, o.bots, 80); only(); await until(o.world, o.bots, () => o.run.hall, '宝箱の 部屋'); only();
+  const gold = (b) => b.s.char.gold, paid = () => o.bots.map(gold); let was = paid(); leaveFd(o.world, first[0].s); const got = gold(first[0]) - was[0]; assert.ok(got > 0); assert.equal(gold(first[1]), was[1]); was = paid(); await tick(o.world, o.bots, 80); keepAllMy(o.world); only(); assert.deepEqual(paid(), was);
+  // 入れ直して、いなかった 人が 先頭で、勝った 人を 連れて 行く
+  const e = await restart(o, [1, 0]); assert.deepEqual(rowOf(e, e.bots[1]), []); assert.match(rowOf(e)[0].line, /最後の戦いの手前/); const p = await resume(e); assert.ok(p.run.st.ph === 'ready' || p.run.st.ph === 'fight'); was = p.bots.map(gold);
+  await win(p); assert.ok(await finish(p.world, p.bots, p.run)); assert.equal(recs(p.store).length, 0, 'だれも いなく なったら 消える'); for (const b of p.bots) leaveFd(p.world, b.s); const now = p.bots.map(gold); assert.ok(now[0] > was[0]); await tick(p.world, p.bots, 80); for (const b of p.bots) leaveFd(p.world, b.s); keepAllMy(p.world); assert.deepEqual(p.bots.map(gold), now); assert.equal(recs(p.store).length, 0);
+  for (const b of p.bots) assert.equal(clearedOf(b.s.char, fdOf('escape')), 1);
+});
+test('勝った 時に 切れて いた 人は、中に いた 人として 外す。やめた 後で 宝箱の 部屋へ 入った 人も、受けとるので 外す', async () => {
+  let o = await begin(6381, 2, 'escape', 1); await half(o); o.run.st.M.boss(); await tick(o.world, o.bots, 70); o.bots[1].s.away = true; await win(o); for (let i = 0; i < 600 && o.run.st.ph === 'fight'; i++) await tick(o.world, o.bots, 1); assert.notEqual(o.run.st.ph, 'fight'); assert.equal(recs(o.store).length, 0); o = await restart(o); for (const b of o.bots) assert.deepEqual(rowOf(o, b), []);
+  o = await begin(6382, 2, 'escape', 1); await half(o); o.run.st.M.boss(); await tick(o.world, o.bots, 70); leaveFd(o.world, o.bots[1].s); await win(o); await until(o.world, o.bots, () => o.run.hall, '宝箱の 部屋'); assert.equal(rowOf(o, o.bots[1]).length, 1); joinFdRun(o.world, o.run, o.bots[1].s); await tick(o.world, o.bots, 3); assert.equal(recs(o.store).length, 0);
 });
