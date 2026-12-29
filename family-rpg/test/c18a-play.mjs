@@ -30,6 +30,7 @@ import { condOk } from '../public/js/shared/maps/index.js';
 import { DAY_MS, dayFrac } from '../public/js/shared/world/clock.js';
 import { LATER } from '../public/js/shared/data/owner-sees.js';
 import { laterSteps, lateFlag } from '../public/js/shared/world/owner-sees.js';
+import { go18, walked18 } from './walk18.mjs';
 
 export const BEFORE = ['c2_port_seen', 'c15_act3', 'c15_clear', ...[C15A, C16A, C16B, C16C, C16D, C17A, C17B, C17C, C17D].flatMap((o) => Object.values(o)).filter((f) => typeof f === 'string')];
 const print = (o) => console.log(JSON.stringify({ ok: true, ...o })), H = HILL17D.stand, S = MORN17D.stand;
@@ -41,7 +42,8 @@ const cut = (b) => { b.queue = []; b.world.disconnect(b.s, b.conn); }, back = as
 // [B の ない 選ぶ所, えらぶ 番号]
 export const YES = [['夜まで待つ', 0], ['東の海へ行く', 0], ['出発する', 0], ['嵐のかべへ飛ぶ', 0], ['嵐の内へ行く', 0], ['行く', 0]];
 const others = (l) => l.slice(1);
-const all = async (l, map, x, y, o = {}) => { for (const [i, q] of l.entries()) if (i) await place(q, map, x, y, 'up', { bots: l.filter((e) => e !== q), ...o }); await place(l[0], map, x, y, 'up', { bots: others(l), ...o }); };
+const WALK = { on: false }; // 通しの 時は、出口を ふんで 歩く（walk18.mjs）
+const all = async (l, map, x, y, o = {}) => { if (WALK.on && await go18(l, map, x, y, o)) return; for (const [i, q] of l.entries()) if (i) await place(q, map, x, y, 'up', { bots: l.filter((e) => e !== q), ...o }); await place(l[0], map, x, y, 'up', { bots: others(l), ...o }); };
 const on = async (l, x, y, o = {}) => { await stepOn(l[0], x, y, { bots: others(l), ...o }); assert.ok(await quiet(l[0].world, l), `${l[0].s.map} ${x},${y} 終わらない`); };
 // 今の 印の つぎの 1つを する（どこで 切れても、ここから つづけられる）
 export const NEXT = [
@@ -68,6 +70,7 @@ export const whole = async (l, o = {}) => {
   return { c, fought, sec: Math.round((w.now() - t0) / 1000) };
 };
 async function main(mode) {
+  if (['one', 'two', 'late'].includes(mode)) WALK.on = !process.env.JUMP;
   if (mode === 'one') {
     const w = fixedWorld(18101), b = await person(w, 'ソラ'), r = await whole([b]); assert.deepEqual(r.fought, [C18A_BATTLE.ikari, C18A_BATTLE.funanomi]); for (const f of C18A_LINE) assert.ok(r.c.flags[f], f);
     for (const t of ['お客様が', 'まだ、途中、ですか', '……いい布だ', '出る風が、ありません', '丁寧に、もどされた', '行って、らっしゃい', '使うやつが、いるかも', 'おかえりなさい、ハギレ', 'だれかのだ', '明かりは、ついています', '布が、先に動いたよ', '止めててくれたんだ', 'だれも、鳴かなかった', '帰れないよ', '……ソラ。', 'スピカ。……ノクト。']) assert.ok(saw(b, t), t);
@@ -210,4 +213,7 @@ async function main(mode) {
     print({ after: 1 });
   }
 }
-if (process.argv[1].endsWith('c18a-play.mjs')) { await main(process.argv[2] || 'one'); process.exit(0); }
+if (process.argv[1].endsWith('c18a-play.mjs')) {
+  await main(process.argv[2] || 'one');
+  if (WALK.on && process.argv[2] !== 'late') walked18(['overworld → c15a_beach', 'c15a_beach → c16a_valley', 'c15a_beach → sea', 'sea → c16a_valley'], [M.drift, M.w1, M.w2, M.w3, M.w4, M.top]); process.exit(0); // 嵐の 外は ルーラと フウラで 行く
+}

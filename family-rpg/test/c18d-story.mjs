@@ -9,7 +9,7 @@ import { twins, crowd, seats, frame } from './c18b-story.mjs';
 import { NEXT as NEXTC, cast, bare } from './c18c-story.mjs';
 import { Bot } from './helpers.js';
 import { record, resume } from './c17-cuts.mjs';
-import { go18, JUMPS, DOORS } from './walk18.mjs';
+import { go18, walked18 } from './walk18.mjs';
 import { MAPS, isBlocked, condOk } from '../public/js/shared/maps/index.js';
 import { C18A_LINE } from '../public/js/shared/maps/c18a-flags.js';
 import { C18B_LINE } from '../public/js/shared/maps/c18b-flags.js';
@@ -134,9 +134,6 @@ async function main(mode) {
 }
 if (process.argv[1].endsWith('c18d-story.mjs')) {
   await main(process.argv[2] || 'one');
-  if (WALK.on && !process.env.FROM && !STOP) { // 地図から 地図へは、出口を ふんで 歩いた。移したのは、始まる 前の 所から 町へ（ルーラ）と、題の 後に 丘へ（ルーラ）だけ
-    assert.deepEqual([...JUMPS].map((q) => q.split(' → ')[1]), [W3.town, HILL17D.map]); for (const [a, b] of [[W3.town, W3.edge], [W3.edge, W.n1], [W.n1, W.n2], [W.n2, W.n3], [W.n3, W.t1], [W.t1, W.t2], [W.t2, W.top]]) assert.ok(DOORS.has(`${a} → ${b}`), `${a} → ${b} を 歩いて いない`);
-  }
-  if (process.env.DOORS) console.log([...DOORS].join('\n'), '\nJUMPS', [...JUMPS].join('\n')); process.exit(0);
+  if (WALK.on && !process.env.FROM && !STOP) walked18([`overworld → ${W3.town}`, `${W.top} → ${HILL17D.map}`], [W3.town, W3.edge, W.n1, W.n2, W.n3, W.t1, W.t2, W.top]); process.exit(0); // 始まる 前の 所から 町へ・題の 後に 丘へは ルーラ
 }
 void C3; void C18D_LINE; void C18D_OBJ; void ED; void OK;

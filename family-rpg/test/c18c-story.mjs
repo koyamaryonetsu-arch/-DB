@@ -29,6 +29,7 @@ import { runScript } from '../public/js/shared/world/scripts.js';
 import { lateFlag } from '../public/js/shared/world/owner-sees.js';
 import { isNightFor } from '../public/js/shared/world/clock.js';
 import { screenOld, knownActs } from '../public/js/shared/screen-maps.js';
+import { go18, walked18 } from './walk18.mjs';
 
 const FIGHTS = Object.values(C18C_BATTLE).filter((k) => FIXED_ENCOUNTERS[k]), noFight = Object.values(C18C_BATTLE).filter((k) => !FIXED_ENCOUNTERS[k]); // 戦いの 係が まだ 入れて いない 間は、戦い なしで 進む
 const print = (o) => console.log(JSON.stringify({ ok: true, ...o })), others = (l) => l.slice(1);
@@ -39,7 +40,8 @@ const obj = (c) => assert.equal(c.objective, objective18a((f) => !!c.flags[f]));
 const until = async (w, bots, ok, max = 9000) => { for (let k = 0; k < max; k++) { if (ok()) return true; await step(w, bots); } return false; };
 const cut = (b) => { b.queue = []; b.world.disconnect(b.s, b.conn); }, back = async (b) => { const n = new Bot(b.world, b.name); await n.login(); n.send({ t: 'play', id: b.s.char.id }); n.s.repelUntil = 1e15; return n; };
 const at = (b) => [Math.floor(b.s.x), Math.floor(b.s.y)], stands = (b) => !isBlocked(MAPS[b.s.map], ...at(b), b.world.hasFlagFn(b.s));
-const all = async (l, map, x, y, o = {}) => { for (const [i, q] of l.entries()) if (i) await place(q, map, x, y, 'up', { bots: l.filter((e) => e !== q), ...o }); await place(l[0], map, x, y, 'up', { bots: others(l), ...o }); };
+const WALK = { on: false }; // 通しの 時は、出口を ふんで 歩く（walk18.mjs）
+const all = async (l, map, x, y, o = {}) => { if (WALK.on && await go18(l, map, x, y, o)) return; for (const [i, q] of l.entries()) if (i) await place(q, map, x, y, 'up', { bots: l.filter((e) => e !== q), ...o }); await place(l[0], map, x, y, 'up', { bots: others(l), ...o }); };
 const done = async (l, what) => assert.ok(await quiet(l[0].world, l, 9000), `${what} 終わらない（${l[0].s.map}）`);
 const on = async (l, map, x, y, o = {}, from = [0, 2]) => { await all(l, map, x + from[0], y + from[1]); await stepOn(l[0], x, y, { bots: others(l), ...o }); await done(l, `${map} ${x},${y}`); };
 const talk = async (l, map, id, o = {}) => { const n = MAPS[map].npcById[id]; assert.ok(n, id); assert.ok(condOk(n.show, l[0].world.hasFlagFn(l[0].s)), `${id} が いない`); const has = l[0].world.hasFlagFn(l[0].s), side = [[0, 1], [1, 0], [-1, 0], [0, -1]].map(([p, r]) => [Math.floor(n.x) + p, Math.floor(n.y) + r]).find(([p, r]) => !isBlocked(MAPS[map], p, r, has)); assert.ok(side, `${id} の となり`); await all(l, map, ...side); if (l[0].s.busy) { await done(l, id); return; } await talkTo(l[0], map, id, 0, { bots: others(l), ...o }); await done(l, id); };
@@ -116,6 +118,7 @@ async function main(mode) {
     }
     assert.deepEqual([...new Set(bad.map((q) => q.replace(/^\S+ /, '')))], []); print({ spots: n });
   }
+  if (['one', 'two', 'late'].includes(mode)) WALK.on = !process.env.JUMP;
   if (mode === 'one') {
     const w = fixedWorld(18501), b = await person(w, 'ソラ', BEFORE), r = await whole([b]); assert.deepEqual(r.fought, FIGHTS); for (const f of C18C_LINE) assert.ok(r.c.flags[f], f);
     for (const t of TEXT) assert.ok(saw(b, t), t); for (const k of PICS) assert.ok(steps(b).some((q) => q[0] === 'pic18' && q[1] === k), k); assert.equal(r.c.objective, C18C_OBJ.act3); if (process.env.LOOKS) console.log([...r.looks, ...[...LOST].map((q) => `LOST ${q}`)].join('\n')); assert.deepEqual(r.looks, []); print({ one: r.sec, noFight, inWall: wallSpots(b) });
@@ -225,5 +228,8 @@ async function main(mode) {
     print({ after: 1 });
   }
 }
-if (process.argv[1].endsWith('c18c-story.mjs')) { await main(process.argv[2] || 'one'); process.exit(0); }
+if (process.argv[1].endsWith('c18c-story.mjs')) {
+  await main(process.argv[2] || 'one');
+  if (WALK.on && process.argv[2] !== 'late') walked18(['overworld → c18b_rope_3', 'sea → c18c_in_guest'], [W.town, W.inguest, null, W.edge, W.town, W.s1, W.s2, W.s3, W.top]); process.exit(0); // 港からは ルーラで 帰る
+}
 void examine; void B;
