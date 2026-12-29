@@ -64,11 +64,21 @@ function stopAt(world, m, t, l) {
   const s = l[0], up = l.filter((q) => !q.away).map((q) => ({ y: q.y, p: t.near(q.x, q.y).p }));
   let end = t.len; for (const b of m.branch18 || []) { if (branchDown(world, s, b.id)) continue; for (let p = 0; p <= t.len; p += 0.5) { const q = t.at(p); if (q.x >= b.x && q.x <= b.x + 2 && q.y >= b.y && q.y <= b.y + b.h) { if (!up.some((u) => u.p >= p + b.h && u.y < b.y)) end = Math.min(end, Math.max(0, p - 2)); break; } } } return end;
 }
-// 待つ 所: はしごと 枝の 橋の 上では 待たない（人の 通り道。絵も 重なる）。上まで 登りきる。家族と はなれて いれば 下で 待つ
-function restAt(m, t, goal, best, end) {
-  const narrow = (p) => { const q = t.at(p), x = Math.floor(q.x), y = Math.floor(q.y); return m.tiles[y * m.w + x] === T.C18D_LADDER || (m.branch18 || []).some((b) => x >= b.x && x < b.x + b.w && y >= b.y && y < b.y + b.h); };
-  if (!narrow(goal)) return goal; let lo = goal, hi = goal; while (lo > 0 && narrow(lo)) lo -= 0.25; while (hi < end && narrow(hi)) hi += 0.25;
-  lo -= 0.5; return (goal - lo < 1.6 && lo - best >= 2.5) || narrow(hi) ? Math.max(0, lo) : Math.min(end, hi + 0.8);
+// 待つ 所: 枝の 橋の 上と、体（よこ 3マス・上へ 3マスの 絵）で はしご・出口・宝箱を かくす 所では 待たない。少し 手前か、上まで 登りきる
+const BODY = { w: 1.4, up: 3 }, spots = new WeakMap();
+export function spots18(m, t) { // 道の 0.25マスごとに: 待って よい 所か
+  let l = spots.get(t); if (l) return l; l = [];
+  for (let p = 0; p <= t.len; p += 0.25) {
+    const q = t.at(p), hit = (x, y, w = 1, h = 1) => x < q.x + BODY.w && x + w > q.x - BODY.w && y < q.y + 0.2 && y + h > q.y - BODY.up; let ok = !m.warps.some((e) => hit(e.x, e.y, 1, 3)) && !(m.chests || []).some((e) => hit(e.x, e.y)) && !(m.branch18 || []).some((b) => q.x >= b.x && q.x < b.x + b.w && q.y >= b.y && q.y < b.y + b.h);
+    for (let y = Math.floor(q.y - BODY.up); ok && y <= q.y + 0.2; y++) for (let x = Math.floor(q.x - BODY.w); x <= q.x + BODY.w; x++) if (m.tiles[y * m.w + x] === T.C18D_LADDER && hit(x, y)) ok = false;
+    l.push(ok);
+  }
+  spots.set(t, l); return l;
+}
+function restAt(m, t, goal, best, end) { // 0.6 手前で 止まる ことも ある ので、そこまで 空いて いる 所
+  const l = spots18(m, t), ok = (i) => l[i] && l[i - 1] !== false && l[i - 2] !== false && l[i - 3] !== false, g = Math.round(goal * 4), e = Math.floor(end * 4); if (ok(g)) return goal;
+  let lo = g, hi = g; while (lo >= 0 && !ok(lo)) lo--; while (hi <= e && !ok(hi)) hi++;
+  if (lo >= 0 && (lo / 4 - best >= 1.5 || (hi > e && end >= t.len))) return lo / 4; return hi > e ? goal : hi / 4;
 }
 function step(st, x, y, sp, dt) { // (x, y) へ 歩く。着いたら true
   const dx = x - st.x, dy = y - st.y, d = Math.hypot(dx, dy), n = sp * dt / 1000; if (d <= n || d < 0.05) { st.x = x; st.y = y; st.mv = false; return true; }
@@ -100,7 +110,8 @@ function leadStep(world, l, m, t, st, dt) {
   const free = l.filter((p) => !p.away), fam = (free.length ? free : l).map((p) => t.near(p.x, p.y)), best = fam.reduce((a, q) => (q.p > a.p ? q : a), fam[0]), end = stopAt(world, m, t, l), me = t.near(st.x, st.y), goal = restAt(m, t, Math.min(end, best.p + AHEAD), best.p, end);
   const close = Math.min(...l.map((p) => Math.hypot(p.x - st.x, p.y - st.y)));
   if (me.d > 0.6) { const q = t.at(Math.min(me.p, end)); st.pose = 'nobori'; st.wait = 0; step(st, q.x, q.y, HURRY, dt); return; } // 止まり木から、一番 近い 道へ（先へは、道を 歩いて）
-  if (me.p < goal - 0.6 && (close < NEAR || st.wait > 400)) { const q = t.at(Math.min(goal, me.p + 0.9)); step(st, q.x, q.y, best.p > me.p ? HURRY : WALK, dt); st.pose = climbing(m, st) ? 'nobori' : 'aruku'; st.wait = 0; return; }
+  if (me.p < goal - 0.6 && (close < NEAR || st.wait > 400 || spots18(m, t)[Math.round(me.p * 4)] === false)) { // 待てない 所（はしごの 前など）では、離れて いても 進みきる
+    const q = t.at(Math.min(goal, me.p + 0.9)); step(st, q.x, q.y, best.p > me.p ? HURRY : WALK, dt); st.pose = climbing(m, st) ? 'nobori' : 'aruku'; st.wait = 0; return; }
   if (me.p < goal - 0.6) st.wait += dt; else st.wait = 0;
   st.mv = false; const p = l.reduce((a, q) => (Math.hypot(q.x - st.x, q.y - st.y) < Math.hypot(a.x - st.x, a.y - st.y) ? q : a), l[0]); st.dir = dir18(p.x - st.x, p.y - st.y, st.dir); st.pose = me.p >= end - 0.7 && end < t.len ? '' : 'furi';
 }

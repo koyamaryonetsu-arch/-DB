@@ -9,7 +9,7 @@ import { cut, back } from './c18d-story.mjs';
 import { MAPS, isBlocked } from '../public/js/shared/maps/index.js';
 import { T } from '../public/js/shared/tiles.js';
 import { track18 } from '../public/js/shared/c18d-rules.js';
-import { play18dSnap, PLAY18D } from '../public/js/shared/world/c18d-play.js';
+import { play18dSnap, spots18, PLAY18D } from '../public/js/shared/world/c18d-play.js';
 import { C18A_LINE } from '../public/js/shared/maps/c18a-flags.js';
 import { C18B_LINE } from '../public/js/shared/maps/c18b-flags.js';
 import { C18C_LINE } from '../public/js/shared/maps/c18c-flags.js';
@@ -19,8 +19,11 @@ import { C18D_MARK as K } from '../public/js/shared/maps/c18d-names.js';
 const TOLD = [...C18A_LINE, ...C18B_LINE, ...C18C_LINE, C.start, K.ha, K.hb, K.hc, C.doors, K.shut, C.told, K.mori, K.perch, K.two, K.eda, K.seat, K.raft, K.hit], NEST = [...TOLD, C.kari, C.nest, K.b1, K.b3, K.b5, K.b6, K.eight, K.ha1, K.words, K.tsugi];
 const fu = (q) => play18dSnap(q.world, q.s)?.fu || null, opt = { skip: !PART6_C18D_OPEN, timeout: 600000 };
 const settle = (w, l, n = 90) => step(w, l, n); // 9秒: 着いて、振り向く まで
-const ahead = (q, t, what, slack = 1) => { const f = fu(q), me = t.near(q.s.x, q.s.y); assert.ok(f, `${what} いない`); const at = t.near(f[0], f[1]); assert.ok(at.d < 0.8, `${what} 道の 外 ${f}`); assert.ok(at.p >= Math.min(t.len - 0.6, me.p + slack), `${what} 家族 ${q.s.x},${q.s.y}（${me.p}） フウラ ${f}（${at.p}）`); assert.equal(f[4], 0, `${what} 止まって いる`); assert.ok(['furi', ''].includes(f[3]), `${what} 立って いる`); };
-const clear = (q, what) => { const f = fu(q), m = MAPS[q.s.map], x = Math.floor(f[0]), y = Math.floor(f[1]); assert.ok(m.tiles[y * m.w + x] !== T.C18D_LADDER && !(m.branch18 || []).some((b) => x >= b.x && x < b.x + b.w && y >= b.y && y < b.y + b.h), `${what} はしご・枝の 上で 待たない ${f}`); };
+const last = (q, t) => { const l = spots18(MAPS[q.s.map], t); return l.lastIndexOf(true) / 4; }; // 待って よい、いちばん 先
+const ahead = (q, t, what, slack = 1) => { const f = fu(q), me = t.near(q.s.x, q.s.y); assert.ok(f, `${what} いない`); const at = t.near(f[0], f[1]); assert.ok(at.d < 0.8, `${what} 道の 外 ${f}`); assert.ok(at.p >= Math.min(last(q, t) - 0.7, me.p + slack), `${what} 家族 ${q.s.x},${q.s.y}（${me.p}） フウラ ${f}（${at.p}）`); assert.equal(f[4], 0, `${what} 止まって いる`); assert.ok(['furi', ''].includes(f[3]), `${what} 立って いる`); };
+// 絵（よこ 3マス・上へ 3マス）が、はしご・出口・宝箱に かからない・枝の 上に いない
+const clear = (q, what) => { const f = fu(q), m = MAPS[q.s.map], over = (x, y, h = 1) => x < f[0] + 1.35 && x + 1 > f[0] - 1.35 && y < f[1] + 0.15 && y + h > f[1] - 2.95; const hit = [...m.warps.filter((e) => over(e.x, e.y, 2)), ...(m.chests || []).filter((e) => over(e.x, e.y)), ...(m.branch18 || []).filter((b) => f[0] >= b.x && f[0] < b.x + b.w && f[1] >= b.y && f[1] < b.y + b.h)]; for (let y = 0; y < m.h; y++) for (let x = 0; x < m.w; x++) if (m.tiles[y * m.w + x] === T.C18D_LADDER && over(x, y)) hit.push(['はしご', x, y]);
+  assert.deepEqual(hit.slice(0, 2).map((e) => e.to ? ['出口', e.x, e.y] : e.id ? [e.id, e.x, e.y] : e), [], `${what} かくさない 所で 待つ ${f}`); };
 const put = async (l, map, x, y) => { for (const q of l) { q.world.placeSession(q.s, map, x, y, 'up', true); q.s.repelUntil = 1e15; } await step(l[0].world, l); };
 
 test('フウラの 道は、歩ける 所と 枝の 上だけ（岩や 壁の 上に 立たない）・黒い 枝と 道の 枝を ちゃんと 通る', opt, () => {

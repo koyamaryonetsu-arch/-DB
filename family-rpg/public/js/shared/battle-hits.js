@@ -47,9 +47,14 @@ export function takeHitLead(ev) {
   return Number.isInteger(v) && v <= ev.lines.length ? v : ev?.lines?.length ?? 0;
 }
 
+// 体の 無い 相手（第6部 第4幕の 風）: 身は かわさない
+const AIR = new Set(['c18d_ikizumari', 'c18d_ooiki']);
+export const missLine = (t) => (AIR.has(t.species) ? `${t.name}を、すり抜けた！` : `${t.name}は素早く身をかわした！`);
+
 // 合計の 1行
-export function hitSummary({ name, side, n, hit, sum }) {
+export function hitSummary({ name, side, n, hit, sum, air = false }) {
   const ally = side === 'ally';
+  if (hit <= 0 && air) return `ミス！${n}回とも、${name}をすり抜けた！`;
   if (hit <= 0) return ally ? `${name}は${n}回ともひらりと身をかわした！` : `ミス！${name}は${n}回とも素早く身をかわした！`;
   const cnt = hit === n ? `${n}回` : `${n}回中${hit}回`;
   if (sum <= 0) return ally ? `${name}は${cnt}攻撃を受けたが、ダメージはない！` : `${name}に${cnt}当たったが、ダメージを与えられない！`;
@@ -72,7 +77,7 @@ function mergeTarget(ms, lines) {
   const head = ms[0];
   // ダメージを 受けない（メタル・効かない）回は「当たった」に 入れない。ぜんぶ 当たったが 0 の 時は「ダメージを 与えられない」
   const out = [...[...pre].map(([l, k]) => countLine(l, k))];
-  out.push(hit > 0 || tried === 0 ? hitSummary({ name: head.name, side: head.side, n, hit, sum }) : hitSummary({ name: head.name, side: head.side, n, hit: tried, sum: 0 }));
+  out.push(hit > 0 || tried === 0 ? hitSummary({ name: head.name, side: head.side, n, hit, sum, air: head.air }) : hitSummary({ name: head.name, side: head.side, n, hit: tried, sum: 0 }));
   out.push(...post);
   return out;
 }
@@ -239,7 +244,7 @@ export function maxHits(results) {
 }
 
 // はじめの 行（だれが 何を した・かけ声）の 数。のこり（ダメージ・回復 など）は 画面の 数と いっしょに 出す（client/battle.js の say）
-const RESULT_AT = /のダメージ|回復した|かわした|倒した|効かなかった|効いていない|上がった|下がった|^(れんけい|会心|つうこん|弱点|追撃|魔力が)/;
+const RESULT_AT = /のダメージ|回復した|かわした|すり抜けた|倒した|効かなかった|効いていない|上がった|下がった|^(れんけい|会心|つうこん|弱点|追撃|魔力が)/;
 export function leadLines(lines, name = '') {
   if (!lines?.length) return 0;
   const use = Math.max(0, name ? lines.findIndex((l) => l.includes(name)) : 0);

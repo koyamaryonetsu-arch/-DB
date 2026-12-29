@@ -26,7 +26,7 @@ export const TRUNK_POS18D = [
 ];
 export const TRUNK_CHESTS18D = [[[30, 31], [8, 21]], [[31, 32], [8, 22], [28, 22]]];
 const DECO_TR = [
-  [['dwords', 17, 3, 0], ['drail', 12, 3, 0], ['dclaw', 33, 37, 0], ['droot', 8, 42, 3], ['droot', 29, 42, 3], ['dknot', 25, 39, 1], ['dkids', 27, 38, 1], ['dtag', 16, 22, 1], ['dknot', 20, 13, 1], ['dfeather', 24, 5, 0], ['dleaf0', 13, 42, 0], ['dleaf0', 8, 32, 0], ['dleaf0', 31, 23, 0], ['dladder', 10, 37, 0], ['dladder', 19, 29, 0], ['dladder', 17, 20, 0], ['dladder', 22, 11, 0]],
+  [['dwords', 17, 3, 0], ['drail', 12, 3, 0], ['dclaw', 33, 37, 0], ['droot', 8, 42, 3], ['droot', 29, 42, 3], ['dknot', 25, 39, 1], ['dkids', 27, 38, 1], ['dtag', 16, 22, 1], ['dknot', 20, 13, 1], ['dfeather', 28, 6, 0], ['dleaf0', 13, 42, 0], ['dleaf0', 8, 32, 0], ['dleaf0', 31, 23, 0], ['dladder', 10, 37, 0], ['dladder', 19, 29, 0], ['dladder', 17, 20, 0], ['dladder', 22, 11, 0]],
   [['dclaw', 24, 12, 0], ['dtsugi', 13, 44, 3], ['dseat', 22, 43, 1], ['dseat', 24, 45, 1], ['dseat', 23, 42, 1], ['dknot', 30, 40, 1], ['dfeather', 18, 25, 0], ['dbranch', 23, 15, 0, { not: 'c18d_m_twig' }], ['dtarumi', 31, 3, 1], ['dleaf0', 28, 43, 0], ['dleaf0', 8, 33, 0], ['dleaf0', 30, 24, 0], ['dladder', 17, 39, 0], ['dladder', 19, 30, 0], ['dladder', 22, 21, 0], ['dladder', 14, 12, 0]],
 ];
 export const TRUNK_ITEMS18D = [

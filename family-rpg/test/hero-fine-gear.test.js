@@ -52,6 +52,10 @@ test('歩く・走る・止まった 絵で、帽子の つばも マントも �
   });
 });
 
+test('第6部 第4幕の 身に つける 品は、どの 向き・髪でも よこの はしで 切れない', () => {
+  for (const [q, id] of [...armors, ...heads].filter((i) => /^c18d/.test(i)).entries()) for (const d of DIRS) for (let k = 0; k < 6; k++) for (const m of [null, { act: 'run', t: 0.6 }]) assert.equal(cut(paintHero({ body: k & 1, style: HAIR_STYLES[(q + k * 3) % HAIR_STYLES.length].id }, 'warrior', { [ITEMS[id].type]: id }, d, 0, 8, m)), 0, `${id} ${d} ${k} ${m?.act}`);
+});
+
 test('長い 武器の 先は、よこむきで 走っても えの はしで 切れない', () => {
   const best = {};
   for (const i of of('weapon')) { const W = weaponOf(i), k = `${W.cat}:${W.shape}`; if (['staff', 'axe', 'spear', 'bat'].includes(W.cat) && !(ITEMS[best[k]]?.atk > (ITEMS[i].atk || 0))) best[k] = i; }

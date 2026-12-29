@@ -149,7 +149,7 @@ import { powScaleFor } from './pow-scale.js';
 // 第114回 A2班: 技の 個性（型・場面）と 弱点の しるし（skill-identity.js・data/master-r114.js）
 import { typeMult, sceneMult, capScene, skillMark, wkToken, ATK_KEY, LUCK_CHANCE } from './skill-identity.js';
 // 第134回 B1: 何回も 当たる 攻撃の 文を 1体ずつ まとめる
-import { hitMark, takeHitLead, mergeHits, shiftHits } from './battle-hits.js';
+import { hitMark, missLine, takeHitLead, mergeHits, shiftHits } from './battle-hits.js';
 // 第134回 B1: 次の 行動に 効く 状態（分身・力ため など）の 文と 札
 import { stateR134Pub, chargeLine, chargeUsedLine, calcPhysCharge, chantIsSpell, chantWord, isBunshinName } from './battle-state-r134.js';
 
@@ -1956,10 +1956,10 @@ export class Battle {
     if (res.miss) {
       // 第134回 B1: 分身の術で よけた
       const bs = t.buffs?.eva?.bunshin ? '分身だった！' : '';
-      ev.lines.push(t.side === 'enemy' ? `ミス！${bs}${t.name}は素早く身をかわした！` : `${bs}${t.name}はひらりと身をかわした！`);
+      ev.lines.push(t.side === 'enemy' ? `ミス！${bs}${missLine(t)}` : `${bs}${t.name}はひらりと身をかわした！`);
       ev.results = ev.results || [];
       ev.results.push({ id: t.id, miss: true });
-      hitMark(ev, { from: Math.min(from, ev.lines.length - 1), main: ev.lines.length - 1, to: ev.lines.length, id: t.id, name: t.name, side: t.side, miss: true });
+      hitMark(ev, { from: Math.min(from, ev.lines.length - 1), main: ev.lines.length - 1, to: ev.lines.length, id: t.id, name: t.name, side: t.side, miss: true, ...(missLine(t).includes('すり抜けた') ? { air: true } : {}) });
       return 0;
     }
     if (res.crit) ev.lines.push(c.side === 'ally' ? '会心の一撃！' : 'つうこんの一撃！');
@@ -2749,7 +2749,7 @@ export class Battle {
     const skEff = { ...sk.effect, element: sp.effect.element };
     const res = calcPhysCharge(this, c, t, skEff, ev, skPen, sp.effect.element);
     if (res.miss) {
-      ev.lines.push(`ミス！${t.name}は素早く身をかわした！`);
+      ev.lines.push(`ミス！${missLine(t)}`);
     } else {
       const magic = this.calcMagic(c, t, sp.effect, spPen);
       const total = Math.round(res.dmg + magic.dmg * 0.6);
