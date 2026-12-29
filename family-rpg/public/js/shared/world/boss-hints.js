@@ -214,6 +214,20 @@ export function bossHintSteps(h, dest) {
   return steps;
 }
 
+// 家族の 立つ 所: リーダーの 後ろ → 横（ボスの がわ・出入り口・帆の 上の あぶない 所には 置かない）。空きが ない 時は リーダーと 同じ 所
+const BEHIND = [[0, 1], [-1, 1], [1, 1], [-1, 0], [1, 0], [0, 2], [-1, 2], [1, 2], [-2, 0], [2, 0]]; // [横, 後ろ]
+const TURN = { up: (a, b) => [a, b], down: (a, b) => [a, -b], left: (a, b) => [b, a], right: (a, b) => [-b, a] };
+function behindSpot(w, s, m, dest, used) {
+  const map = MAPS[dest.map], sx = Math.floor(dest.x), sy = Math.floor(dest.y);
+  const on = (r, x, y) => x >= r.x && y >= r.y && x < r.x + (r.w || 1) && y < r.y + (r.h || 1);
+  const never = [...(map.warps || []), ...(map.tears18 || []), ...(map.drops18 || []), ...(map.panels18 || [])];
+  // 台本の マスは、ほかに 空きが ない 時だけ（リーダーも 中に いる 広い マス … 夜の 声 など … は 見ない）
+  const late = (map.triggers || []).filter((t) => !on(t, sx, sy)), hit = (list, [dx, dy]) => list.some((r) => on(r, sx + dx, sy + dy));
+  const free = BEHIND.map(([a, b]) => (TURN[dest.dir] || TURN.up)(a, b)).filter((d) => !used.has(`${sx + d[0]},${sy + d[1]}`) && !hit(never, d));
+  const list = [...free.filter((d) => !hit(late, d)), ...free.filter((d) => hit(late, d))];
+  return w.besideSpot(dest, 0, s, m, list);
+}
+
 // もう一度いどむ: 自分（台本）と、いっしょに 戦って 同じ 所に いる 家族を ボスの 手前へ
 async function retryNow(run, h) {
   const w = run.world;
@@ -223,9 +237,11 @@ async function retryNow(run, h) {
   const from = s.map;
   const others = (h.sids || []).map((sid) => w.sessions.get(sid)).filter((m) => m && m !== s && m.inWorld && !m.away && m.map === from && m.busy !== 'battle' && partyOf(w, m) === partyOf(w, s));
   await run.runSteps([['fade', 'out'], ['teleport', dest.map, dest.x, dest.y, dest.dir]]);
+  const used = new Set(); // 1つの マスに 重ならない ように
   for (const m of others) {
     askLetGo(w, m);
-    const at = canStand(MAPS[dest.map], dest.x, dest.y + (dest.dir === 'up' ? 1 : -1), w.hasFlagFn(s)) ? { x: dest.x, y: dest.y + (dest.dir === 'up' ? 1 : -1) } : { x: dest.x, y: dest.y };
+    const at = behindSpot(w, s, m, dest, used);
+    used.add(`${Math.floor(at.x)},${Math.floor(at.y)}`);
     w.placeSession(m, dest.map, at.x, at.y, dest.dir, true);
   }
   if (others.length) w.broadcastPlayers?.();

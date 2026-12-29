@@ -23,6 +23,8 @@ import { SCRIPTS } from '../public/js/shared/data/story.js';
 import { CH18C_OBJECTIVE_TARGETS } from '../public/js/shared/data/story-c18c.js';
 import { storyPlace } from '../public/js/shared/world/shiori.js';
 import { runScript } from '../public/js/shared/world/scripts.js';
+import { ruraShown } from '../public/js/shared/data/rura-places.js';
+import { questMarks } from '../public/js/shared/data/quest-targets.js';
 import { screenOld } from '../public/js/shared/screen-maps.js';
 
 const back = async (b, conn = {}) => { b.world.disconnect(b.s, b.conn); const n = new Bot(b.world, b.name); await n.login(); Object.assign(n.conn, conn); n.send({ t: 'play', id: b.s.char.id }); n.s.repelUntil = 1e15; return n; };
@@ -77,4 +79,12 @@ test('出口: 第3幕の どの 地図からも・どの 段でも・入って �
   for (const st of stages) { for (const f of all) delete c.flags[f]; for (const f of [K.came, ...st]) c.flags[f] = true;
     for (const id of C18C_MAP_IDS) for (const how of ['ルーラ', '羽', 'リレミト', '糸']) for (const rec of [true, false]) { enterMap(ctx, id, rec); assert.equal(ctx.s.map, id); const r = useWarp(ctx, how), at = `${id} ${how} ${st.at(-1) || 'はじめ'} ${rec}`; assert.ok(r.ok && r.to?.[3], `${at} ${r.text}`); assert.ok(!C18C_MAP_IDS.includes(r.to[0]), `${at} → ${r.to[0]}`); n++; } }
   assert.equal(n, stages.length * C18C_MAP_IDS.length * 8);
+});
+
+test('桟橋の 後の「帆の下の町へ、もどろう」: ルーラの 一覧に 町が ある・浜からの しるしは 七つ目の ドア（船の 山を 登り直さない）', () => {
+  const flags = Object.fromEntries([...DONE, C18B.act2, K.came, C.start, C.guest, K.went, C.home].map((f) => [f, true])), c = { flags, visited: {} }, drift = 'c18a_drift';
+  assert.ok(ruraShown(W.town, {}, flags)); assert.ok(!ruraShown(W.town, {}, { ...flags, [K.came]: false }), '町に 入る 前は 出ない');
+  const obj = objective18a((f) => !!flags[f]), m = questMarks(c, drift, obj, [], { x: 20, y: 20 }).find((q) => q.kind === 'main'), l = MAPS[drift].links.find((q) => q.to === C18B_MAP.kuga);
+  assert.ok(l && m); assert.deepEqual([m.x, m.y], [l.x, l.y]);
+  assert.notDeepEqual((({ x, y }) => [x, y])(questMarks({ flags: { ...flags, [C18B.kuga]: false } }, drift, obj, [], { x: 20, y: 20 }).find((q) => q.kind === 'main') || {}), [l.x, l.y], 'ドアを 通れない 人には ささない');
 });
