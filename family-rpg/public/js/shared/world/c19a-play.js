@@ -6,9 +6,10 @@
 //   ・根の 海: 家族は 全員 同じ 舟（場所は 1つ）。今 こいで いる 人が 動かし、その 人が 止まって いれば ほかの 人が こげる（切れた 人・画面を 見て いない 人が いても 止まらない）。着いたら 全員 いっしょに 上がる
 import { MAPS, isBlocked, condOk } from '../maps/index.js';
 import { C19A_MAP as W, C19A_MAP_IDS } from '../maps/c19a-flags.js';
+import { C18B_MAP } from '../maps/c18b-flags.js';
 import { C19A_MARK as K } from '../maps/c19a-names.js';
 import { PLAY19 } from '../maps/c19a-rows.js';
-import { BOAT19, SEA19, SEED19, backSeed, cellsOf, flag19, grownAt, hopTo19, known19, passes19, plantSeed, pullSeed, reach19, ride19, safe19, start19, stateFor19, takeSeed } from '../c19a-rules.js';
+import { BOAT19, SEA19, SEED19, backSeed, cellsOf, flag19, grownAt, hopTo19, known19, passes19, plantSeed, pullSeed, reach19, ride19, safe19, span19, start19, stateFor19, takeSeed } from '../c19a-rules.js';
 import { askLetGo } from './ask-free.js';
 import { nearestFree } from './hazards.js';
 import { moveAllowed } from './travel.js';
@@ -23,10 +24,12 @@ const family = (world, s, map = s.map) => { const k = keyOf(world, s); return [.
 const say = (t) => ['say', null, t], toast = (world, s, text) => world.send(s, { t: 'toast', text });
 export const PLAY19_MAPS = new Set(Object.keys(PLAY19));
 
-export const play19Flag = (world, s, f) => (f.startsWith('19:', 2) ? flag19(PLAY19[s.map], stateOf(world, s), f) : undefined); // わからない しるしは undefined
+// クガ: 家族の だれかが 船着き場に いる 間は、札の 家に いない（前からの 用事は 札の 家で できる まま）
+const kugaDown = (world, s) => { const o = ownerOf(world, s); if (!o?.char?.flags?.[K.neta]) return false; for (const p of world.sessions.values()) if (p.map === W.dock && p.inWorld && ownerOf(world, p) === o) return true; return false; };
+export const play19Flag = (world, s, f) => (f === '@kug19' ? kugaDown(world, s) : f === '@okum19' ? span19(f, (k) => ownerOf(world, s)?.char?.flags?.[k]) : f.startsWith('19:', 2) ? flag19(PLAY19[s.map], stateOf(world, s), f) : undefined); // わからない しるしは undefined
 // 画面へ（snap の sc19）
 export function play19Snap(world, s) {
-  if (!IDS.has(s.map)) return null; if (s.map === W.sea) return seaSnap(world, s);
+  if (s.map === C18B_MAP.kuga) return kugaDown(world, s) ? { k: 1 } : null; if (!IDS.has(s.map)) return null; if (s.map === W.sea) return seaSnap(world, s);
   const st = stateOf(world, s); if (!st) return null; const r = store(world).get(keyOf(world, s))?.ride;
   return { s: st.seeds, b: st.boards, e: st.ends, ...(r && r.map === s.map ? { r: { id: r.run.id, t: Math.round(world.now() - r.t0), p: r.picks, b: r.first, m: r.riders.map((p) => p.id) } } : {}) };
 }

@@ -109,6 +109,7 @@ import { noteC14c, lights14c } from './c14c-view.js'; // 第147回 A役: 第4部
 import { updateTraps, trapSlowRate, noteTraps, drawTraps2D, drawTrapMarks } from './trap-view.js'; // 時間の わな: 合図・おそい・毒の しるし
 import { notePlay18, play18FieldFlag, updatePlay18 } from './c18b-play.js'; // 第6部 第1章 第2幕の しかけ
 import { notePlay18c, play18cFieldFlag, updatePlay18c, hop18, hopAt18, speed18c } from './c18c-play.js'; // 第3幕の しかけ
+import { temp19 } from './render/c19a-story-props.js';
 import { notePlay19, play19FieldFlag, updatePlay19, input19, quiet19, inBoat19, rides19, objs19_2D, objs19_3D } from './c19a-play.js'; // 第2章 第1幕の しかけ
 import { notePlay18d, play18dFieldFlag, updatePlay18d, fallObjs2D, fallObjs3D, fuuraArt18 } from './c18d-play.js'; // 第4幕の しかけ
 import { noteC11dSnap, noteC11dStage, drawC11d2D, drawC11d3D } from './c11d-view.js';
@@ -342,6 +343,7 @@ export function npcSprite(kind, dir, frame) {
   const o = npcOpts(kind);
   if (o) return charSprite(`n:${kind}`, o, dir, frame);
   const c = specialSprite(kind, dir, frame);
+  if (!c && kind.startsWith('c19a_') && temp19(kind)) return npcSprite(temp19(kind), dir, frame); // 第6部 第2章: 絵が 入るまでの 仮の 人
   if (c && !c.sw && /^c15[cd]?_/.test(kind)) c.sw = 8 + (c.width / (c.res || 1)) * (kind.startsWith('c15_buddy') ? 0.42 : 0.3); // 第150回: まわりの すきまが 広い 絵は、影を 足もとの はばに
   return c;
 }
