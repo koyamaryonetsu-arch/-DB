@@ -46,8 +46,8 @@ export const C19B_ABILITIES = {
   [DAMARU]: cmd('だまる', 'だまる', 'self', { type: 'c19nDama' }, '自分の音を消して、身を守る。みんなの音が消えていれば、返る物が無くなる。'),
 
   // ── くすぶり ──
-  m21k_hai: { name: '灰かぶせ', kana: 'はいかぶせ', ...M, target: 'enemies', effect: { type: 'phys', mult: 0.27 }, cast: '{a}が、灰を、まき上げた！', anim: 'hit_all', desc: '灰を、みんなの頭の上へ。全員にダメージ。' },
-  m21k_iki: { name: '熱い息', kana: 'あついいき', ...M, target: 'enemy', effect: { type: 'phys', mult: 0.56, element: 'fire' }, cast: '{a}の熱い息が、{t}にかかった！', anim: 'fire1', desc: '見えている一人に、熱い息をはく。炎のダメージ。けむりの中の人は、ねらわない。' },
+  m21k_hai: { name: '灰かぶせ', kana: 'はいかぶせ', ...M, target: 'enemies', effect: { type: 'phys', mult: 0.31 }, cast: '{a}が、灰を、まき上げた！', anim: 'hit_all', desc: '灰を、みんなの頭の上へ。全員にダメージ。' },
+  m21k_iki: { name: '熱い息', kana: 'あついいき', ...M, target: 'enemy', effect: { type: 'phys', mult: 0.43, element: 'fire' }, cast: '{a}の熱い息が、{t}にかかった！', anim: 'fire1', desc: '見えている一人に、熱い息をはく。炎のダメージ。けむりの中の人は、ねらわない。' },
   [NERAU]: me('火が赤くなる', 'ひがあかくなる', 'c19kNerau', '火が、赤くなる。一人を、じっと見る。次の番に、はぜ火が来る。'),
   [HAZE]: me('はぜ火', 'はぜび', 'c19kHaze', '見ていた一人へ、火がはぜる。大きなダメージ。けむりの中なら、はずれるか、かするだけ。'),
   [SUU]: me('吸い込む', 'すいこむ', 'c19kSuu', 'けむりを一つ、自分の方へ吸い込む。攻撃が、当たりにくくなる。'),

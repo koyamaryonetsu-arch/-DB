@@ -262,7 +262,10 @@ function haze(b, c, ev, st, cf) {
     st.saves++;
     if (b.rng.chance(cf.miss)) ev.lines.push('火は、けむりを、つきぬけた。');
     else { ev.lines.push(`火が、${alive.name}を、かすった。`); raw(b, c, alive, cf.graze * (alive.defending ? 0.5 : 1), ev); }
-  } else if (alive) { hit = 1; st.bangs++; raw(b, c, alive, cf.haze * (alive.defending ? 0.5 : 1), ev); } else ev.lines.push('けれど、そこには、だれもいない。');
+  } else if (alive) { hit = 1; st.bangs++; raw(b, c, alive, cf.haze * (alive.defending ? 0.5 : 1), ev);
+    const l = seen(b, st).filter((x) => x !== alive && x.alive); // 火の粉: けむりの 外に いる ほかの 人へ
+    if (l.length) { ev.lines.push('火の粉が、けむりの外へ、飛び散った！'); ev.fx.targets = [alive, ...l].map((x) => x.id); for (const x of l) raw(b, c, x, cf.kona * (x.defending ? 0.5 : 1), ev); ev.upd.push(...l); }
+  } else ev.lines.push('けれど、そこには、だれもいない。');
   Object.assign(st, { iro: 'shiro', nera: null, acts: 0 });
   ev.c19kHaze = { id: c.id, to: alive?.id ?? null, hit };
   beat(ev, cf.wait.haze);

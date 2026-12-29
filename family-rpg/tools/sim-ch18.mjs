@@ -143,7 +143,7 @@ function firstAct(b, a, know = false) {
   }
   if (!know && st && !st.won && st.kind === 'kusuburi' && st.bangs > 0) {
     const k = `${st.iro}/${st.akas}/${st.sekis}/${st.kemu}`;
-    if (a.sim18?.k !== k) a.sim18 = { k, see: b.rng.chance(0.4), both: b.rng.chance(st.sekis ? 0.25 : 0.06) };
+    if (a.sim18?.k !== k) a.sim18 = { k, see: b.rng.chance(0.55), both: b.rng.chance(st.sekis ? 0.5 : 0.15) };
     const id = (st.iro === 'aka' ? a.sim18.see : a.sim18.both) && needs18(b, a, decideAlly);
     if (id && put(b, a, asCmd(id))) return true;
   }
