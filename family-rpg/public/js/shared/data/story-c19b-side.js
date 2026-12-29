@@ -8,7 +8,8 @@ import { DOTE18 } from '../maps/c18d-names.js';
 import { SHOPS } from './shops.js';
 import { oldQuest18, questNow18b } from './story-c18b-side.js';
 import { QUEST18D } from './story-c18d-yori.js';
-import { S, N, E, owari, SP, NO, CZ, OR, KP, SV, DK, GM, HN, KG, SE, KO, TW, MH, FK, TG, SH, C, K, W, SA, SI, KA, HD, TJ, YD, OK, PB, hush, sfx, call, next, mark, crew, tap, thing19, gone, sndB } from './story-c19b-kit.js';
+import { hadashiYori, shioYori, kagoYori, toujiYori, mimiLeft, maekakeLeft } from './story-c19b-yori.js';
+import { S, N, E, owari, SP, NO, CZ, OR, KP, SV, DK, GM, HN, KG, SE, KO, TW, MH, FK, TG, SH, C, K, W, SA, SI, KA, HD, TJ, YD, OK, PB, hush, sfx, call, next, mark, crew, tap, TE, thing19, gone, sndB } from './story-c19b-kit.js';
 
 const inMap = (x) => x.here?.s?.map, half = (f) => f(C.oto) || f(C.kemuri);
 const AT = { act2: (f) => f(C.act2), half: (f) => half(f), start: (f) => f(C.start), asa: (f) => f(K.asa) };
@@ -19,8 +20,8 @@ const teOnly = (x, n, ...more) => { const s = x.here?.s, X = (s?.x ?? 0), Y = (s
 const shizukani = (x) => teOnly(x, 5, tap, hush(500), tap, hush(700));
 
 // ───── 音の 島・夕けむりの 島の 人 ─────
-const shio = (x) => (x.flag(C.oto) ? cyc(x, '19b:shio', SI, ['おは……よう。\n合ってる？', '言うほどの事が、ないんだよ。\n……四十年ぶりなのに。']) : shizukani(x));
-const kago = (x) => (x.flag(C.oto) ? S(KA, '布が、余ってね。\n着る物に、するしかない。') : shizukani(x)), hadashi = (x) => (x.flag(C.oto) ? S(HD, 'わっ！　……わっ！\n……ほんとだ。返って来ない。') : shizukani(x));
+const TI = 'おはよう、', shio = (x) => shioYori(x) || shioSay(x), shioSay = (x) => (x.flag(C.oto) ? cyc(x, '19b:shio', SI, ['おは……よう。\n合ってる？', '言うほどの事が、ないんだよ。\n……四十年ぶりなのに。']) : shizukani(x));
+const kago = (x) => kagoYori(x) || (x.flag(C.oto) ? S(KA, '布が、余ってね。\n着る物に、するしかない。') : shizukani(x)), hadashi = (x) => hadashiYori(x) || (x.flag(K.tend) ? (x.flag(C.oto) ? cyc(x, '19b:hd', HD, [`${TI}石。`, 'わっ！　……わっ！\n……ほんとだ。返って来ない。']) : S(TE, `${TI}{t2}。`)) : x.flag(C.oto) ? S(HD, 'わっ！　……わっ！\n……ほんとだ。返って来ない。') : shizukani(x));
 const sae = (x) => {
   const f = x.flag; if (!f(C.oto)) return f(K.po) && !f(K.qo) ? [...[0, 1, 2, 3].flatMap(() => [tap, hush(520)]), sfx('c18a_cloth'), hush(1200), ...mark(K.qo)] : [hush(900), sfx('c18a_cloth'), hush(900)];
   if (f(K.po) && !f(K.qo)) return [...S(SA, '……五つ目だけ、音が、ちがった。'), hush(900), ...S(SA, '毎朝。……百、九十八。'), ...mark(K.qo)];
@@ -31,7 +32,7 @@ const touji = (x) => {
   const f = x.flag, k = f(C.kemuri), who = k ? TJ : YD, heal = [['heal']];
   if (f(K.pk) && !f(K.qk)) return [...heal, ...S(who, 'よく食べる人でした。'), hush(1500), sfx('c15b_rustle'), hush(900), ...S(who, '糸くずを、拾って行く人でした。'), hush(1500), ...mark(K.qk)];
   if (!k) return [...cyc(x, '19b:tj0', YD, ['そこの、すみは、すべります。', 'お代わりは。']), ...heal];
-  return [...cyc(x, `19b:tj${f(C.act2) ? 2 : 1}`, TJ, [...(f(C.act2) ? ['けむりが、海の方へ、\n行きました。昨日は、山へ。'] : []), '朝が、早いんです。\n……毎日、来るんですね。', 'うちのは、しょっぱかった。\n四十年も。', 'わんを、一つ、へらしました。\nいつもの分は、そのままで。']), ...heal];
+  const talk = [...cyc(x, `19b:tj${f(C.act2) ? 2 : 1}`, TJ, [...(f(C.act2) ? ['けむりが、海の方へ、\n行きました。昨日は、山へ。'] : []), '朝が、早いんです。\n……毎日、来るんですね。', 'うちのは、しょっぱかった。\n四十年も。', 'わんを、一つ、へらしました。\nいつもの分は、そのままで。']), ...heal]; return toujiYori(x, talk) || talk;
 };
 // ハルカ: いる 地図ごと（音の 島の 前は 何も 言わない）。ノクト・スピカ・相棒の 一言も ここで
 const haruka = (x) => {
@@ -83,6 +84,6 @@ const wrap = (prev, id) => (x) => {
 export function applySide19b(SCRIPTS) { for (const id of Object.keys(OVER)) { const prev = SCRIPTS[id]; if (prev) SCRIPTS[id] = Object.assign(wrap(prev, id), typeof prev === 'function' ? prev : {}); } }
 export const sideScripts = (on) => ({
   ...Object.fromEntries(Object.entries(LOOK).map(([k, f]) => [`c19b_x_${k}`, on(f)])),
-  c19b_t_haruka: on(haruka), c19b_t_shio: on(shio), c19b_t_hori: on(shio), c19b_t_kago: on(kago), c19b_t_hadashi: on(hadashi), c19b_t_sae: on(sae), c19b_t_touji: on(touji), c19b_t_okumi: on(okumi), c19b_t_seto: on(seto),
+  c19b_t_haruka: on(haruka), c19b_t_shio: on(shio), c19b_t_hori: on(shioSay), c19b_t_kago: on(kago), c19b_t_hadashi: on(hadashi), c19b_t_sae: on(sae), c19b_t_touji: on(touji), c19b_t_okumi: on(okumi), c19b_t_seto: on(seto),
 });
 void E; void sndB;

@@ -86,4 +86,5 @@ export const kemScripts = (on) => ({
 export const KEM_STORY = ['c19b_kem_event', 'c19b_fuigo_event', 'c19b_yado_event', 'c19b_kusu_event'];
 export const KEM_TARGETS = { [OB.kemuri1]: [{ ...at(W.k1, K1.north[0]), unless: K.k3 }, at(W.k2, K2.out)], [OB.kemuri2]: [at(W.k3, { x: K3.bossTrig.x, y: K3.start.y })] };
 export const KEM_TALK = { [OB.kemuri1]: T4('けむりを寄せて、上を行く。', '明かり、一つしかないぞ。', 'ふいごは、押すだけです。', 'お魚のにおい、こっち。'), [OB.kemuri2]: T4('宿の、うら手の奥だ。', '火は、もう消えてるのにな。', 'けむりが、低くなりました。', 'ごちそうさま、言えた？') };
+export const YADO19B = { TX, TY, JX, JY, seeT, wans, K2N, WHOI, UX, UY, DX, DY, YX, YY, seeH }; // より道2 も 同じ 所で
 void TJ; void c;

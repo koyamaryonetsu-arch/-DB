@@ -7,7 +7,7 @@
 //   ・ついて 来る 人が、リーダーの 所まで 歩いて 行けない まま に なったら、そばへ 連れて 行く
 import { MAPS, isBlocked } from '../maps/index.js';
 import { PLAY19B } from '../maps/c19b-rows.js';
-import { ASHI19, blow19b, flag19b, inRoom19, safe19b, spanRows, start19b, stateFor19b, stepStone, thinAt, why19b } from '../c19b-rules.js';
+import { ASHI19, blow19b, flag19b, guest19, inRoom19, safe19b, spanRows, start19b, stateFor19b, stepStone, thinAt, why19b } from '../c19b-rules.js';
 import { askLetGo } from './ask-free.js';
 import { throwTo } from './c18c-play.js';
 import { withLead } from './follow-on.js';
@@ -24,7 +24,7 @@ const folk = (world, s, map = s.map) => { const o = ownerOf(world, s); return [.
 const toast = (world, s, text) => world.send(s, { t: 'toast', text });
 function put(world, s, x, y, text) { world.placeSession(s, s.map, x + 0.5, y + 0.5, s.dir, true); s.trapMap = s.map; s.trapSafe = world.now() + 600; if (text) toast(world, s, text); }
 
-export const play19bFlag = (world, s, f) => (f.startsWith('@x19b:') ? flag19b(PLAY19B[s.map], PLAY19B_MAPS.has(s.map) ? viewOf(world, s) : null, f) : undefined); // わからない しるしは undefined
+export const play19bFlag = (world, s, f, has) => (f.startsWith('@yoru19:') ? guest19(f, has || world.hasFlagFn(s), world.now()) : f.startsWith('@x19b:') ? flag19b(PLAY19B[s.map], PLAY19B_MAPS.has(s.map) ? viewOf(world, s) : null, f) : undefined); // わからない しるしは undefined
 // ───────────── 画面へ（snap の sc19b）・しるしの 元 ─────────────
 function viewOf(world, s) { const r = roomOf(world, s); return r && (r.view ||= makeView(PLAY19B[r.map], r, world.now())); }
 function makeView(b, r, now) {

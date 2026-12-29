@@ -52,3 +52,7 @@ export function flag19b(book, v, f) {
   if (k === 'k') return (v?.k?.[id] ?? (book.rooms || []).find((r) => r.id === id)?.first) === +a; if (!v) return false;
   return k === 'd' ? !!v.d?.includes(id) : k === 'g' ? (v.g?.[id] || 0) > +a : false;
 }
+
+// ───── より道2 の 後: 夜だけ 宿に いる 人 '@yoru19:<人>'（その 間、元の 所の 絵は かくす）─────  日替わりで 1人か 2人。頼まれ事の 途中の 人は 行かない
+const GUEST19 = { mohei: ['c19b_y_1'], arai: ['c19b_y_2'], hakobe: ['c19b_y_3', 'c19a_f_0', 'c19a_f_end'], toyo: ['c19b_y_4', 'c19a_g_0', 'c19a_g_end'] }, TURN19 = [['mohei', 'hakobe'], ['arai'], ['toyo']];
+export function guest19(f, has, now) { const k = f.slice(8), [y, a, b] = GUEST19[k] || []; return !!y && has(y) && has('@night') && TURN19[Math.floor(now / 86400000) % 3].includes(k) && !(a && has(a) && !has(b)); }

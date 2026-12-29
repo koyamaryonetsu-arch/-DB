@@ -14,8 +14,14 @@ import { PART6_C18B_OPEN } from '../maps/c18b-flags.js';
 import { PART6_C18C_OPEN } from '../maps/c18c-flags.js';
 import { PART6_C18D_OPEN } from '../maps/c18d-flags.js';
 import { PART6_C19A_OPEN } from '../maps/c19a-flags.js';
+import { PART6_C19B_OPEN } from '../maps/c19b-flags.js';
 
 export const NEWS = [
+  // 第6部 第2章 第2幕
+  ...(PART6_C19B_OPEN ? [{
+      id: 'r195-c19b', date: '2026-12-29', title: '第6部第2章の第2幕が始まる',
+      text: '波の向こうに、新しい島が二つ見えます。第1幕を終えた人は、目標を見て進んでください。\nどちらの島からでも始められます。足音が残る原と、けむりの町。新しい遊び、新しい魔物とボス、着られる見た目の品が増えました。',
+    }] : []),
   // 第6部 第2章 第1幕
   ...(PART6_C19A_OPEN ? [{
       id: 'r194-c19a', date: '2026-12-29', title: '第6部の第2章が始まる',

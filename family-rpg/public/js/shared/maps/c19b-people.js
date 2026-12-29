@@ -3,10 +3,10 @@
 import { npc, after, trig, act, chests } from './c16-kit.js';
 import { HARUKA18 } from './c18a-names.js';
 import { SETO18 } from './c18b-names.js';
-import { TOWA18 } from './c18c-names.js';
+import { FOLK18C, MOHEI18, TOWA18 } from './c18c-names.js';
 import { C18C_MAP as WC } from './c18c-flags.js';
 import { C19A, C19A_MAP as WA } from './c19a-flags.js';
-import { OKUMI19 } from './c19a-names.js';
+import { HAKOBE19, OKUMI19, TOYO19 } from './c19a-names.js';
 import { C19A_POS } from './c19a-rows.js';
 import { spr18d } from './c18d-looks.js';
 import { spr19 } from './c19a-looks.js';
@@ -66,6 +66,11 @@ export function attachPeople19b(maps) {
   N(k2, 'touji', YADO19, K2.touji, spr19b('touji'), 'c19b_t_touji', after(K.k4, C.kemuri), { dir: 'down' }); N(k2, 'touji_a', `${YADO19}${TOUJI19}`, K2.touji, spr19b('touji'), 'c19b_t_touji', after(C.kemuri), { dir: 'down' }); act(k2, K2.hashira.x, K2.hashira.y, 'c19b_hashira_k', after(C.start)); act(k2, K2.hashira.x, K2.hashira.y - 1, 'c19b_hashira_k', after(C.start)); act(k2, 30, 42, 'c19b_hashira_k', after(C.start));
   for (const m of [k1, k2, k3]) { const l = spots(m, /^qhent\d$/, 30); items(m, 'ent', l.filter((_, i) => i % 2 === 0), after(C.kemuri)); items(m, 'nemoto', l.filter((_, i) => i % 2), after(C.kemuri)); } items(k1, 'kabe', [[16, 27, 2], [20, 27, 3], [11, 19, 4]], after(K.k1, K.hare)); items(k2, 'kabe', [[20, 33, 2], [20, 37, 2]], after(K.k1, K.hare)); items(k1, 'yuuhi', [[8, 43, 8], [30, 43, 8]], after(K.k1, K.hare));
   items(k2, 'kutsu', [[K2.kutsu.x, 20]], after(K.k1)); items(k2, 'maki', [[41, 20]], after(K.k1)); items(k2, 'koyomi', [[36, 41]], after(K.k1)); items(k2, 'itsumo', [[K2.taku.x, K2.taku.y, K2.taku.w], [K2.taku.x, K2.taku.y + 1, K2.taku.w]], after(K.k3, C.kemuri)); items(k2, 'isu', K2.isu.map((p) => [p.x, p.y]), after(C.kemuri)); items(k2, 'nabe', [[41, 41], [41, 42], [40, 41]], after(C.kemuri)); items(k3, 'ana_k', [[K3.ana.x, K3.ana.y], [K3.ana.x, K3.ana.y + 1]], after(C.kemuri));
+  // ───── より道2・3 ─────  四晩の 客は、夜だけ 日替わりで 宿に（その 間、元の 所には いない）・まだ 金色の 結晶
+  const [cafe, tane2, ame1] = [maps[WC.inhall], maps[WA.t2], maps[WA.a1]], yoru = (k, name, x, y, look, dir) => N(k2, `yoru_${k}`, name, q(x, y), look, `c19b_t_yoru_${k}`, after(`@yoru19:${k}`), { dir });
+  yoru('mohei', MOHEI18, 39, 44, spr18d('mohei'), 'up'); yoru('arai', FOLK18C.arai, 42, 45, spr18d('arai'), 'left'); yoru('hakobe', HAKOBE19, 32, 44, spr19('hakobe'), 'right'); yoru('toyo', TOYO19, 43, 43, spr19('toyo', '_onbu'), 'left');
+  hide(oldOf(cafe, 'c18c_mohei_n'), '@yoru19:mohei'); hide(oldOf(town, 'c18c_arai_n'), '@yoru19:arai'); hide(oldOf(tane2, 'c19a_hakobe_a'), '@yoru19:hakobe'); for (const id of ['c19a_toyo_a', 'c19a_tsuyu_a']) hide(oldOf(ame1, id), '@yoru19:toyo');
+  thing(o3, 'naru', '金色の結晶', O3.naru, P19B.naru, 'c19b_x_naru', after(C.oto)); act(o3, O3.naru.x, O3.naru.y, 'c19b_x_naru', after(K.shizuka, C.oto));
   // ───── 夜の 声・宝箱 ─────  夕けむりの 島は、晴れるまで 夜が 無い
   for (const [m, f] of [[o1, K.o1], [o2, K.o1], [o3, K.o1], [k1, C.kemuri], [k2, C.kemuri], [k3, C.kemuri]]) trig(m, 'c19b_x_night', all(m), after([f, '@night']));
   let n = 0; for (const [id, l] of Object.entries(C19B_CHEST_SPOTS)) { chests(maps[id], l, C19B_CHEST_IDS.slice(n, n + l.length), C19B_CHESTS); n += l.length; }

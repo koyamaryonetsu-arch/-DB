@@ -6,7 +6,7 @@ import { landNow } from '../../shared/land-names.js';
 import { showNames17, hideNames17 } from '../render/c17d-names.js'; // 第159回: 星の 間の 名前
 import { ListMenu, askText } from './dom.js';
 import { openDish } from './family-dish.js'; // 第147回: わが家の一品
-import { handRow, openTe19 } from '../c19b-te.js'; // 第6部 第2章 第2幕: 手の 形
+import { handPic, handRow, openTe19 } from '../c19b-te.js'; // 第6部 第2章 第2幕: 手の 形
 import { platterCanvas, dishCanvas } from '../render/dish-art.js'; // 第148回: 大皿・スタッフロールの 一品
 import { togetherUI, closeTogether } from './together.js'; // 第159回: 家族 みんなで 答える（第5部 第3章 第4幕）
 import { skyName, title17, clearTitle17 } from './title17.js';
@@ -574,7 +574,7 @@ export class ScriptPlayer {
       };
       // えらぶ 物は 文字か { label, right, off }（手配書の 強さの 段。off … まだ えらべない〈灰色〉。H 係）
       const menu = new ListMenu(g.input, {
-        items: options.map((o, i) => (hasInfo && !info[i] && typeof o === 'string' ? { label: o, value: i, cls: 'ch-nav' } : o && typeof o === 'object' ? { label: String(o.label ?? ''), right: o.right ? String(o.right) : undefined, disabled: !!o.off, value: i } : { label: o, value: i })),
+        items: options.map((o, i) => (hasInfo && !info[i] && typeof o === 'string' ? { label: o, value: i, cls: 'ch-nav' } : o && typeof o === 'object' ? { label: String(o.label ?? ''), right: o.right ? String(o.right) : undefined, disabled: !!o.off, value: i, ...(o.te ? { icon: () => handPic(o.te, 30) } : {}) } : { label: o, value: i })),
         sound: (s) => g.audio.sfx(s),
         back: null,
         onSelect: (it) => finish(it.value),

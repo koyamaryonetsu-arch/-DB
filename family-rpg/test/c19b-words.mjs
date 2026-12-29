@@ -16,9 +16,9 @@ import { UPTO, order } from './c19b-story.mjs';
 import { NEXT, INNER } from './c18d-story.mjs';
 
 order('oto');
-const len = (l) => [...String(l).replace(/\{n:[^}]*\}/g, '□'.repeat(8)).replace(/\{buddy\}/g, '□'.repeat(4)).replace(/\{name\}/g, '□'.repeat(8))].length;
+const len = (l) => [...String(l).replace(/\{n:[^}]*\}/g, '□'.repeat(8)).replace(/\{buddy\}/g, '□'.repeat(4)).replace(/\{name\}/g, '□'.repeat(8)).replace(/\{t8\}/g, '《きのう》').replace(/\{t\d\}/g, '〔一〕')].length;
 const WAIT = new Set(); // 品の 係が まだ 入れて いない 物
-const NG = /さようなら|さよなら|もう会えない|死|永遠|わるもの|悪者|カイ|本当は。/, FREE = new Set(['抜く', '一番先に、', '並べる', 'いつもの、呼び方で', '真ん中の道へ', '丸窓の道へ', 'ここにいる', 'フウラを呼ぶ', '屋根をぬう']); // 「やめる 側」が ない 問い
+const NG = /さようなら|さよなら|もう会えない|死|永遠|わるもの|悪者|カイ|本当は。/, FREE = new Set(['皿を、ふく', '前かけを、洗う', '豆を、選り分ける', '抜く', '一番先に、', '並べる', 'いつもの、呼び方で', '真ん中の道へ', '丸窓の道へ', 'ここにいる', 'フウラを呼ぶ', '屋根をぬう']); // 「やめる 側」が ない 問い
 let n = 0; const texts = new Set(), backs = new Set(), op = new Set();
 const text = (at, t, max = 24) => { const ls = String(t).split('\n'); assert.ok(ls.length <= 3, `${at} 3行より 多い: ${t}`); for (const l of ls) assert.ok(len(l) <= max, `${at} ${len(l)}字: ${l}`); assert.ok(!NG.test(t), `${at} ことば: ${t}`); n++; };
 const look = (steps, at) => { for (const st of steps || []) {

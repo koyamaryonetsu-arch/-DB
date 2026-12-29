@@ -10,6 +10,7 @@ export const C19B_MARK = {
   k1: 'c19b_m_k1', k2: 'c19b_m_k2', k3: 'c19b_m_k3', k4: 'c19b_m_k4', k5: 'c19b_m_k5', // 夕けむりの 島: 舟着き・ふいご・宿・夕飯・ボスの 前
   yuka: 'c19b_m_yuka', // うすい 床の 案内を 見た
   qo: 'c19b_m_qo', qk: 'c19b_m_qk', // 柱を 見た 後で、島の 人に 聞いた（1度だけ）
+  mise: 'c19b_m_mise', koe: 'c19b_m_koe', // オクミの 新しい 店・声が 出た 後（1度だけ）
   ochi: 'c19b_m_ochi', // うすい 床で 初めて 落ちた（案内は 1度だけ）
   shizuka: 'c19b_m_shizuka', hare: 'c19b_m_hare', // 音が 帰った（4-3 から）・けむりが 晴れた（7-3 から）
   iki: 'c19b_m_iki', // 9 四つの 息

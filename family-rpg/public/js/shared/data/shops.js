@@ -38,6 +38,8 @@ import { hideC18b } from '../maps/c18b-flags.js';
 import { C18C_SHOP, C18C_SHOP_TSUGI, hideC18c } from '../maps/c18c-flags.js';
 import { C18D_SHOP, hideC18d } from '../maps/c18d-flags.js';
 import { C19A_SHOP, hideC19a } from '../maps/c19a-flags.js';
+import { C19B, C19B_SHOP, hideC19b } from '../maps/c19b-flags.js';
+import { C19B_SHOP_ADD, C19B_SHOP_FUN } from './items-c19b.js';
 
 export const SHOPS = {
   village: {
@@ -135,6 +137,9 @@ hideC18d(SHOPS, { [C18D_SHOP]: 1 });
 // 第2章 第1幕: 種の 島の 浜の オクミ（台本からは ['shop', C19A_SHOP]。ランク 29 と 30・見た目の 品 2つ）
 SHOPS[C19A_SHOP] = { name: 'たらいの舟の店', kind: 'general', keeper: '行商のオクミ', hello: '手が、ふさがってるので。\n勝手に、見て下さい。', items: [...C18D_SHOP_ADD, ...C19A_SHOP_ADD, ...C19A_SHOP_FUN, ...C15A_SHOP_TOOLS] };
 hideC19a(SHOPS, { [C19A_SHOP]: 1 });
+// 第2幕: 音の 島の 舟着きの オクミ（台本からは ['shop', C19B_SHOP]。ランク 30 と 31・見た目の 品 3つ）。音が 帰る 前は、声を 出さない
+SHOPS[C19B_SHOP] = { name: 'たらいの舟の店', kind: 'general', keeper: '行商のオクミ', hello: '……。\n（指が、九本。親指も、一本）', items: [...C19A_SHOP_ADD, ...C19B_SHOP_ADD, ...C19A_SHOP_FUN, ...C19B_SHOP_FUN, ...C15A_SHOP_TOOLS], more: [{ show: { all: [C19B.oto] }, items: [], hello: 'いらっしゃいませっ。\n指より、口が、早いです。' }] };
+hideC19b(SHOPS, { [C19B_SHOP]: 1 });
 
 // 物語で ふえた 品ぞろえ（hasFlag: その人の 世界の フラグ）
 function moreOpen(shop, hasFlag) {

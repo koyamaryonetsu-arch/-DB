@@ -53,11 +53,11 @@ if (mode === 'sees') {
     try { await nx(l, {}); } catch (e) { if (!/終わらない|いない/.test(e.message)) throw e; } await quiet(w, [a, b]); assert.ok(!a.s.char.flags[to] && !b.s.char.flags[to], `${to} リーダーなしで 始まった`); assert.ok(!b.s.busy && !a.s.busy, to);
   }
   for (const [id, o] of Object.entries(CALLS19B)) { assert.ok(SCRIPTS[id], id); if (!o.at) continue; const l = Object.values(W).filter((k) => MAPS[k].triggers.some((t) => t.script === id)), m = l.find((k) => MAPS[k].triggers.some((t) => t.script === id && t.w < MAPS[k].w)) || l[0]; assert.ok(m, id); assert.ok(!isBlocked(MAPS[m], o.at[0], o.at[1], () => false), `${id} ${m} ${o.at}`); }
-  for (const id of [...Object.keys(LATER19B), ...Object.keys(SEES19B)]) { assert.ok(SCRIPTS[id], id); assert.ok(SCRIPTS[id].late, `${id} の 後で 見る 版`); }
+  for (const id of [...Object.keys(LATER19B), ...Object.keys(SEES19B).filter((k) => !/_t_/.test(k))]) { assert.ok(SCRIPTS[id], id); assert.ok(SCRIPTS[id].late, `${id} の 後で 見る 版`); }
   print({ sees: 1 });
 }
 if (mode === 'side') {
-  let t = 0, i = 0; const pass = /^c19b_x_night$/, seen = new Set(), FAR = [[0, 1], [0, -1], [1, 0], [-1, 0], [0, 2], [0, 0], [2, 0], [-2, 0]];
+  let t = 0, i = 0; const pass = /^c19b_(x_night|t_yoru_\w+)$/, seen = new Set(), FAR = [[0, 1], [0, -1], [1, 0], [-1, 0], [0, 2], [0, 0], [2, 0], [-2, 0]];
   for (const f of [null, ...NEXT.map(([k]) => k), 'all']) {
     const w = fixedWorld(19761 + i++), b = await person(w, 'ソラ', [...UPTO(f === 'all' ? C.act2 : f), ...(f === 'all' ? [K4.oo, K.po, K.pk, K.qo, K.qk, K.mise, K.koe] : [])]); answers(b, [['行く', 1], ['引き受ける', 1], ['手伝う', 1], ['並べる', 1]]); const has = w.hasFlagFn(b.s);
     for (const id of LANDS) { const map = MAPS[id]; assert.ok(map, id); b.s.map = id; for (const q of [...map.npcs, ...(map.actions || [])]) {

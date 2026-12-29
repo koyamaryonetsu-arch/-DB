@@ -3,14 +3,14 @@
 //   ・板・印の 石・うすい 床・順に ふむ 石は、床の 上に タイルを 1まい 重ねるだけ（通れる・通れないは 変わらない。立体の 地面を 作り直さない）
 //   ・残り足: その 人の 絵を、金色に うすく
 import { T } from '../shared/tiles.js';
-import { ASHI19, flag19b } from '../shared/c19b-rules.js';
+import { ASHI19, flag19b, guest19 } from '../shared/c19b-rules.js';
 import { playerSprite } from './field.js';
 import { shownEquip } from '../shared/look-equip.js';
 import { ground19b } from './render/c19b-ground.js';
 import { TS, frameOf, tileCanvas } from './render/tiles.js';
 
 const near = (f, [x, y], r = 9) => Math.hypot(x - f.me.x, y - f.me.y) < r, sfx = (f, id) => f.game.audio?.sfx(id), viewOf = (f) => (f.sc19b?.map === f.mapId ? f.sc19b.v : null);
-export const play19bFieldFlag = (f, k) => (k.startsWith('@x19b:') ? flag19b(f.map?.play19b, viewOf(f), k) : undefined);
+export const play19bFieldFlag = (f, k) => (k.startsWith('@yoru19:') ? guest19(k, (q) => f.hasFlag(q), Date.now()) : k.startsWith('@x19b:') ? flag19b(f.map?.play19b, viewOf(f), k) : undefined);
 export function notePlay19b(f, v) { // snap の sc19b が 来た
   if (!v) { f.sc19b = null; f.foot19 = null; return; } const was = viewOf(f), A = f.map?.play19b?.ashi; f.sc19b = { map: f.mapId, v }; if (!f.me || !f.map?.play19b) return;
   if (v.f) { const m = (f.foot19 ||= new Map()); for (const id of m.keys()) if (!v.f[id]?.at) m.delete(id); for (const [id, q] of Object.entries(v.f)) if (q.at) { const [x, y, d, mv] = q.at, o = m.get(id); if (o && Math.hypot(o.x - x, o.y - y) < 3) Object.assign(o, { tx: x, ty: y, d, mv }); else m.set(id, { x, y, tx: x, ty: y, d, mv, born: f.time, step: 0 }); } } else f.foot19 = null;

@@ -907,7 +907,7 @@ export class GameWorld {
     // 第97回 A班: '@br<すき間>:<色>' … パーティーの 音の 橋（空の 小島。world/c10c-steps.js）
     // 第143回: '@rain' … 今 いる 所が 雨・雷雨（world/weather.js）
     // 第103回 A班: '@cf<g>'・'@lb<g>' … パーティーの アルゴルと 家族の 台（はかりの 回ろう。world/c11c-steps.js）
-    const has = (f) => (f === '@flip' ? !!s.char?.c9cFlip : f[0] === '@' ? (play19Flag(this, s, f) ?? play19bFlag(this, s, f) ?? play18Flag(this, s, f, has) ?? play18cFlag(this, s, f, has) ?? play18dFlag(this, s, f) ?? c10bFlag(this, s, f, has) ?? c10cFlag(this, s, f) ?? c11cFlag(this, s, f) ?? (f === '@rain' ? rainingFor(this, s) : undefined) ?? timeFlag(f, fracFor(this, s))) : !!flags[f]);
+    const has = (f) => (f === '@flip' ? !!s.char?.c9cFlip : f[0] === '@' ? (play19Flag(this, s, f) ?? play19bFlag(this, s, f, has) ?? play18Flag(this, s, f, has) ?? play18cFlag(this, s, f, has) ?? play18dFlag(this, s, f) ?? c10bFlag(this, s, f, has) ?? c10cFlag(this, s, f) ?? c11cFlag(this, s, f) ?? (f === '@rain' ? rainingFor(this, s) : undefined) ?? timeFlag(f, fracFor(this, s))) : !!flags[f]);
     return has;
   }
 

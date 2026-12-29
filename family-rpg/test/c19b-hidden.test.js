@@ -51,7 +51,7 @@ test('幕が 閉じて いる 間: 図鑑・配合・品・技・出る 所・�
 test('幕を 開けた 時: ぜんぶ 出る', async () => {
   const o = await probe(true);
   assert.deepEqual([o.dex, o.monsters, o.friends, o.tables, o.pools, o.abilities], [10, 10, 8, 2, 8, 29]);
-  assert.ok([0, 12].includes(o.shops), `${o.shops}`); // 0 … 店（shops.js の c19b_shop）が まだ ない 間だけ
+  assert.equal(o.shops, 11); // 装備 10・見た目 1（えんとつ帽）
   assert.ok(o.items >= 19 && o.sources === 1, JSON.stringify(o));
 });
 test('今の 旗: 閉じて いる', () => assert.equal(PART6_C19B_OPEN, false));

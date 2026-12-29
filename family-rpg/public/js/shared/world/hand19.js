@@ -45,5 +45,5 @@ export const hasHand19 = (steps) => steps.some((st) => lines(st).some((q) => typ
 export function fillHand19(run, m, steps0) {
   const steps = steps0.some((st) => st[0] === 'each19') ? steps0.flatMap((st) => (st[0] === 'each19' ? st[run.in19?.has(m.id) ? 1 : 2] : [st])) : steps0;
   if (!hasHand19(steps)) return steps; const te = m.char?.te19, put = (q) => (typeof q === 'string' ? q.replace(ALL, (_, n) => handWord(te, +n)).replaceAll('{nioi}', () => nioiOf(run, m)) : q);
-  return steps.map((st) => { const l = lines(st); if (!l.some((q) => typeof q === 'string' && HAS.test(q))) return st; if (st[0] === 'choice') return ['choice', put(st[1]), st[2]?.map(put), ...st.slice(3)]; const n = [...new Set([...String(st[2]).matchAll(ALL)].map((q) => +q[1]))]; return ['say', st[1], put(st[2]), ...(n.length ? [{ te: n }] : [])]; });
+  return steps.map((st) => { const l = lines(st); if (!l.some((q) => typeof q === 'string' && HAS.test(q))) return st; if (st[0] === 'choice') return ['choice', put(st[1]), st[2]?.map((q) => { const n = /^\{t([1-8])\}$/.exec(q); return n ? { label: put(q), te: +n[1] } : put(q); }), ...st.slice(3)]; /* 手だけの 行には 絵も */ const n = [...new Set([...String(st[2]).matchAll(ALL)].map((q) => +q[1]))]; return ['say', st[1], put(st[2]), ...(n.length ? [{ te: n }] : [])]; });
 }

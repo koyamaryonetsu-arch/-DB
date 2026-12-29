@@ -13,6 +13,7 @@ import { mergeBossHints } from './boss-hints.js';
 import { otoScripts, OTO_STORY, OTO_TARGETS, OTO_TALK } from './story-c19b-oto.js';
 import { kemScripts, KEM_STORY, KEM_TARGETS, KEM_TALK } from './story-c19b-kem.js';
 import { owariScripts, OWARI_STORY, OWARI_TARGETS, OWARI_TALK } from './story-c19b-owari.js';
+import { yoriScripts, STORY19B } from './story-c19b-yori.js';
 import { sideScripts, applySide19b } from './story-c19b-side.js';
 import { S, N, SP, NO, HN, KG, SE, TW, FK, C, K, W, W1, W3, M1, M4, P1, PB, mark, hush, sfx, mv, gone, obj, DAY, NOW, sp, no, hk, man, set, tw, ku, prop, pic, c, fadeOut, fadeIn, ask, lookAll, folk, rustle, tap, cloth, T4, quietly, saveNow, shotB, snd, thing19, hideN, offFamily, onFamily } from './story-c19b-kit.js';
 
@@ -57,7 +58,7 @@ const moyaEvent = (x) => (x.flag(C.start) && !x.flag(K.moya) ? moyaScene() : [])
 
 export const C19B_ALL = (on) => ({
   c19b_start0_event: Object.assign(on(start0), { late: () => [...shiwaScene(), ...katai(), ...abura(), ...end0(false)] }), c19b_start_event: Object.assign(on(startEvent), { late: deruScene }), c19b_moya_event: Object.assign(on(moyaEvent), { late: moyaScene }),
-  ...otoScripts(on), ...kemScripts(on), ...owariScripts(on), ...sideScripts(on),
+  ...otoScripts(on), ...kemScripts(on), ...owariScripts(on), ...sideScripts(on), ...yoriScripts(on),
 });
 export function c19bScripts(open) {
   const on = (f) => (x) => (open ? quietly(f(x)) : []), all = C19B_ALL(on);
@@ -79,8 +80,9 @@ export const CH19B_OBJECTIVE_TALK = {
 };
 export function applyCh19b(SCRIPTS, STORY_SCRIPTS, { open = false } = {}) {
   Object.assign(SCRIPTS, c19bScripts(open)); if (open) applySide19b(SCRIPTS);
+  for (const [id, f] of Object.entries(STORY19B)) Object.assign(SCRIPTS[id], { split: true, storyIf: (x) => open && f(x) }); // より道の 間だけ、みんなで
   for (const id of CH19B_STORY_SCRIPTS) { STORY_SCRIPTS.add(id); SCRIPTS[id].split = true; } // split … 家族が 分かれて 同時に 進めて よい
 }
 // 負けた 後の「もう一度」の 行き先（文は 戦いの 係の boss-hints-c19b.js）
-mergeBossHints({}, { retry: { [C19B_BATTLE.nariyamazu]: 'c19b_nari_event', [C19B_BATTLE.kusuburi]: 'c19b_kusu_event' }, say: C19B_HINT_SAY });
+mergeBossHints({}, { retry: { [C19B_BATTLE.nariyamazu]: 'c19b_nari_event', [C19B_BATTLE.kusuburi]: 'c19b_kusu_event', [C19B_BATTLE.naru]: 'c19b_x_naru' }, say: C19B_HINT_SAY });
 void W; void M1;
