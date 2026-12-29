@@ -507,6 +507,7 @@ export function lord18Phase(enemies = [], track = '') {
   if (track === 'c18_mid' && e.c18Kind === 'tsuna') return swarmFlag(e.open18) ? 2 : swarmFlag(e.blade18) ? 1 : 0;
   if (track === 'c18_mid' && e.c18Kind === 'hikui') return swarmFlag(e.open18) ? 2 : swarmFlag(e.dark18) ? 1 : 0;
   if (track === 'c18_mid' && e.c18Kind === 'karisu') return swarmFlag(e.open18) ? 2 : swarmFlag(e.creak18) ? 1 : 0;
+  if (track === BACK19_TRACK) return swarmFlag(e.down18) ? 3 : swarmFlag(e.open18) ? 1 : swarmFlag(e.fast18) ? 2 : 0;
   if (track === ROOT19_TRACK) return swarmFlag(e.down18) ? 3 : swarmFlag(e.open18) ? 1 : swarmFlag(e.fast18) ? 2 : 0;
   if (track === IKI6_TRACK) return swarmFlag(e.down18) ? 4 : swarmFlag(e.open18) ? 1 : swarmFlag(e.tome18) ? 2 : swarmFlag(e.fast18) ? 3 : 0;
   if (track === TEAR6_TRACK) return swarmFlag(e.down18) ? 3 : swarmFlag(e.shut18) ? 1 : swarmFlag(e.broke18) ? 2 : 0;
@@ -524,6 +525,35 @@ export function root19Tags(enemies = []) {
   if (!e) return null;
   if (e.c18Kind === 'nagaame') return [e.sky19?.[0] === 'zaa' && 'zaa', e.sky19?.[1] === 'kami' && 'kami'].filter(Boolean);
   return [...(e.me19 || []).slice(0, 3).flatMap((v, i) => [v >= 1 && `me${i + 1}`, v >= 3 && `mi${i + 1}`]), Number.isFinite(e.hige19) && 'hige', e.big19?.length > 0 && 'big'].filter(Boolean);
+}
+// 第2章 第2幕 ボス（c19_boss2。c18Kind 'nariyamazu'・'kusuburi'）: だんは c19_boss と 同じ（down18 3 ／ open18 1 ／ fast18 2 ／ ほか 0）
+export const BACK19_TRACK = 'c19_boss2';
+const back19 = (enemies) => (enemies || []).find((x) => x && x.side !== 'ally' && ['nariyamazu', 'kusuburi'].includes(x.c18Kind));
+const bothOn = (e) => e.kemu19?.length > 1 && e.kemu19.every((id) => String(id) === String(e.id));
+// 鳴りやまず: いつも nari・三つ 重なった 人が いる oto3・耳を すまして いる mimi ／ くすぶり: いつも kusu・火が 赤い aka・けむりが 二つとも ボスに kemu。ボスが いなければ null
+export function back19Tags(enemies = []) {
+  const e = back19(enemies);
+  if (!e) return null;
+  if (e.c18Kind === 'nariyamazu') return ['nari', Object.values(e.oto19 || {}).some((x) => x?.[1] >= 3) && 'oto3', swarmFlag(e.mimi19) && 'mimi'].filter(Boolean);
+  return ['kusu', e.iro19 === 'aka' && 'aka', bothOn(e) && 'kemu'].filter(Boolean);
+}
+// 戦いの 音（sfx-c19b.js）: 前の 状態と くらべて、かわった 時に 1つだけ。was … 前の back19State
+export function back19State(enemies = []) {
+  const e = back19(enemies);
+  if (!e) return null;
+  return { k: e.c18Kind, down: swarmFlag(e.down18), open: swarmFlag(e.open18), mimi: swarmFlag(e.mimi19), oto: Object.fromEntries(Object.entries(e.oto19 || {}).map(([id, x]) => [id, `${x[0]}:${x[1]}`])), iro: e.iro19 || null, kemu: (e.kemu19 || []).map(String).sort().join() };
+}
+export function back19Sound(was, now) {
+  if (!was || !now || was.k !== now.k || now.down) return null;
+  if (now.k === 'kusuburi') {
+    if (now.open && !was.open) return 'c19b_seki';
+    if (was.iro === 'aka' && now.iro === 'shiro') return 'c19b_haze';
+    return now.kemu !== was.kemu && !was.open ? 'c19b_aogu' : null;
+  }
+  if (now.mimi && !was.mimi) return 'c19b_mimi';
+  if (was.mimi && !now.mimi) return now.open ? null : 'c19b_kaeru'; // 何も 返らなかった 時は 静かな まま
+  const n = Object.keys(now.oto).filter((id) => now.oto[id] !== was.oto[id]).map((id) => Number(now.oto[id].split(':')[1]) || 0);
+  return n.length && Math.max(...n) > 0 ? ['c19b_kasanaru', 'c19b_kasanaru2', 'c19b_kasanaru3'][Math.min(3, Math.max(...n)) - 1] : null;
 }
 // びんに 入った 声（jars18）の ふしだけ 重ねる。響き合いと 終わった あとは 三つとも。ボスが いなければ null
 export const KOE6_TRACK = 'c18b_boss';
@@ -941,6 +971,7 @@ export class SceneAudio {
   battleStart(look = null) {
     this.pinch = false;
     this.phase = 0;
+    this.b19 = null;
     this.watchTrack();
     this.setAmbience((look === 'rain' && !this.wet19) || look === 'thunder' ? 'rain' : null); // 雨の 島の ふつうの 戦いは 雨の 音なし（曲だけ）
     this.send('tod', 'day', (v) => this.audio.setTimeOfDay(v));
@@ -969,6 +1000,10 @@ export class SceneAudio {
     if (this.audio.music?.id === TEAR6_TRACK) { const v = seam18Tags(foes); if (v) this.send('tags', v.join(','), (x) => this.audio.setTags?.(x ? x.split(',') : [])); }
     if (this.audio.music?.id === IKI6_TRACK) { const v = chest18Tags(list); if (v) this.send('tags', v.join(','), (x) => this.audio.setTags?.(x ? x.split(',') : [])); }
     if (this.audio.music?.id === ROOT19_TRACK) { const v = root19Tags(foes); if (v) this.send('tags', v.join(','), (x) => this.audio.setTags?.(x ? x.split(',') : [])); }
+    if (this.audio.music?.id === BACK19_TRACK) { const v = back19Tags(foes); if (v) this.send('tags', v.join(','), (x) => this.audio.setTags?.(x ? x.split(',') : [])); }
+    const b19 = back19State(foes), hit19 = back19Sound(this.b19, b19);
+    this.b19 = b19;
+    if (hit19) this.audio.sfx?.(hit19);
     const wet = battleRain19(foes); // ながあめ: 今の 空の 雨
     if (wet) this.setAmbience(wet.some(Boolean) ? RAIN19 : null, wet);
     if (this.audio.music?.id === KOE6_TRACK) { const v = koe18Tags(foes); if (v) this.send('tags', v.join(','), (x) => this.audio.setTags?.(x ? x.split(',') : [])); }
