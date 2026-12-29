@@ -165,3 +165,4 @@ function reiCut(W, H) {
 const CUTS = { b_pier: pier, b_flag: flagCut, b_kite: (w, h) => kiteCut(w, h, 0), b_kited: (w, h) => kiteCut(w, h, 1), b_forty: shelf, b_seto: reiCut, b_book: book };
 export const CUTS18B = Object.keys(CUTS);
 export const paintCut18b = (id, W, H) => CUTS[id]?.(W, H) || null;
+export { oneBottle, SHELFW, GLASS, CORK, PAPER }; // 第4幕の 大写しで つかう

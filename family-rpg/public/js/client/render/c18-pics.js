@@ -3,6 +3,7 @@
 //   cloth18 … 名前の 布（{ name }）・knots18 … 4つの 結び目（{ one, pull }。第3幕・物語の 係）
 //   cut_b_pier・cut_b_flag・cut_b_kite・cut_b_kited・cut_b_forty・cut_b_seto・cut_b_book … 第2幕の 大写し（render/c18b-cut-art.js の CUTS18B）
 //   cut_c_hari・c_massugu・c_hodoku・c_ana・c_mado0・c_mado・c_sanbashi・c_tegami（紙だけ。字の 所は TEGAMI18C）・c_nafuda・c_isu・c_oreta・c_sora（9秒。空 → 町）・c_oka・c_osoi（4秒。2針目だけ おそい）… 第3幕の 大写し（render/c18c-cut-art.js の CUTS18C）。{ from: 秒 } … その 秒から 始まる
+//   cut_d_… … 第4幕の 大写し（render/c18d-cut-art.js の CUTS18D。名前と 長さは docs/part6-c18d-art.md。家族の 後ろ姿は env.folk）
 //   door ドアの 向こう（{ n }。c18-doors.js）/ birds 頂の 鳥（土地の 係 render/c18-birds.js）/ title 題 / white・dark
 //   どの 絵も、かならず どこかが ゆっくり 動く（長い 間に、止まって 見えない ように）。make(W, H, o) → (g, 秒, o) => 1コマ
 import { makeCanvas } from './pixel.js';
@@ -11,6 +12,7 @@ import { paintBirds18 } from './c18-birds.js';
 import { CUTS18, paintCut18 } from './c18a-cut-art.js';
 import { CUTS18B, paintCut18b } from './c18b-cut-art.js';
 import { CUTS18C, paintCut18c } from './c18c-cut-art.js';
+import { CUTS18D, paintCut18d } from './c18d-cut-art.js';
 import { paintMount } from './vehicle-fine.js';
 import { door } from './c18-doors.js';
 import { makeMaw } from './c18-maw.js';
@@ -27,8 +29,8 @@ const rad = (g, x, y, r0, r1, ...s) => { const q = g.createRadialGradient(x, y, 
 const edge = (g, W, H, a = 0.5) => { g.fillStyle = rad(g, W / 2, H / 2, Math.min(W, H) * 0.34, Math.hypot(W, H) * 0.56, [0, 'rgba(8,8,14,0)'], [1, `rgba(8,8,14,${a})`]); g.fillRect(0, 0, W, H); };
 
 // ───── 大写し ─────
-const cut = (id) => (W, H) => {
-  const P = paintCut18(id, W, H) || paintCut18b(id, W, H) || paintCut18c(id, W, H), u = Math.min(W, H);
+const cut = (id) => (W, H, o0, env) => {
+  const P = paintCut18(id, W, H) || paintCut18b(id, W, H) || paintCut18c(id, W, H) || paintCut18d(id, W, H, o0, env), u = Math.min(W, H);
   return (g, t, o) => {
     if (P.tick) P.tick(g, t + (o?.from || 0), o); else g.drawImage(P.base, 0, 0);
     if (o.sand) for (let i = 0; i < 70; i++) { const a = R(i, 110) * TAU, r = Math.sqrt(R(i, 111)) * u * 0.2, s = u * (0.004 + R(i, 112) * 0.004); oval(g, W * 0.5 + Math.cos(a) * r * 1.5, H * 0.5 + u * 0.16 + Math.sin(a) * r * 0.5, s, s * 0.8, i % 3 ? '#f2ead6' : '#d8c8a4'); } // かわいた 砂
@@ -108,4 +110,4 @@ const knots18 = (W, H) => { const u = Math.min(W, H), cord = (g, pts, k, X, Y, s
     if (o.one) { const p = o.pull ? ez(tk / 1.1) : 0; KNOTS[2].forEach((l) => cord(g, l, u * 0.055, W / 2 + u * 0.1 * p, H * 0.45, u * 0.42, p)); } else { const w = W > H, s = u * (w ? 0.17 : 0.19); KNOTS.forEach((K, i) => { const X = W * (w ? 0.42 : 0.5) + (i % 2 ? 1 : -1) * u * 0.25, Y = H * (w ? 0.4 : 0.34) + (i > 1 ? 1 : -1) * u * 0.18; K.forEach((l) => cord(g, l, u * 0.026, X, Y, s)); }); }
     edge(g, W, H, 0.3); }; };
 
-export const PICS18 = { ...Object.fromEntries([...CUTS18, ...CUTS18B, ...CUTS18C].map((id) => [`cut_${id}`, cut(id)])), wall, maw, birds, moon18b: moon, sails18b: sails, cloth18, knots18, door, white, dark: flat('#08080c'), title };
+export const PICS18 = { ...Object.fromEntries([...CUTS18, ...CUTS18B, ...CUTS18C, ...CUTS18D].map((id) => [`cut_${id}`, cut(id)])), wall, maw, birds, moon18b: moon, sails18b: sails, cloth18, knots18, door, white, dark: flat('#08080c'), title };
