@@ -44,7 +44,7 @@ const REST = {
   // 第2章: 育つ道・跳ぶ 所・水路の 底（干上がった 道は 1つしか 無い）・ハコベの 花壇の 奥・船の 腹の 下
   ...Object.fromEntries([S.t1, S.t2, S.t3, S.a1, S.a2, S.a3].map((id) => [id, [...cells(C19A_ROWS[id], 'Sabcd+ko'), ...(PLAY19[id].soils || []).flatMap((s) => [s.a, s.b].filter(Boolean).map(([x, y]) => ({ x: x - 1, y: y - 1, w: 3, h: 3 }))), ...(id === S.a2 ? [{ x: 7, y: 34, w: 33, h: 13 }] : [])]])),
   // 第2幕: 印の 石・板・戸・うすい 床と 下の 段・順に ふむ 石・橋の 上（残り足の じゃまを しない）・囲いの 中と 口・ふいごの まわり・高い 道・石段・宿の 中
-  ...Object.fromEntries(Object.values(U).map((id) => [id, [...cells(C19B_ROWS[id], 'tlgGabcHuf'), ...cells(C19B_ROWS[id], 'MPGsFr').map(({ x, y }) => ({ x: x - 1, y: y - 1, w: 3, h: 3 }))]])),
+  ...Object.fromEntries(Object.values(U).map((id) => [id, [...cells(C19B_ROWS[id], 'tlgGabcHuf'), ...cells(C19B_ROWS[id], 'MPGsFr').map(({ x, y }) => ({ x: x - 1, y: y - 1, w: 3, h: 3 })), ...(id === U.k2 ? [{ x: 29, y: 31, w: 15, h: 8 }] : [])]])), // 宿の 絵の すぐ 北（夕飯の 場面で、後ろを 歩かない）
   [D.t2]: [band(0, 19), band(38, 49), ...cells(TRUNK_ROWS18D[1], 'lLbKt')], // 小枝の 場面と 息づまりの 前・ツギの 休み所
 };
 const points = (v) => (Array.isArray(v) ? v.flatMap(points) : v && typeof v === 'object' ? (typeof v.x === 'number' && typeof v.y === 'number' ? [v] : Object.values(v).flatMap(points)) : []);
