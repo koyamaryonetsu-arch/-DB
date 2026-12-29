@@ -301,6 +301,9 @@ function holdAngle(P, cat) {
   } else if (P.back) a = 180 - a; // うしろむき: がめんの みぎの て
   return a * D;
 }
+// ふる 構え（hero-poses.js）の ために: 武器の 絵の もともとの むき（ど。右むき・前・後ろ）
+const TILT_SIDE = { axe: 13, spear: 9, staff: 4, bat: 6 }; // hero-fine-arsenal.js の TILT（よこ）
+export const restAngle = (W, view) => { const g = groupOf(W); return view === 'side' ? 180 - (HOLD.side[g] ?? HOLD.side.sword) + (W.cat === g ? TILT_SIDE[g] || 0 : 0) - 360 * (g !== 'claw' && g !== 'whip') : view === 'back' ? (HOLD_BACK[g] || HOLD_BACK.sword)[2] : HOLD.front[g] ?? HOLD.front.sword; };
 export const isLongSide = (W) => !!W && LONG.has(groupOf(W));
 // かたちで もちかたが きまる ぶき（種類が ちがっても おなじ もちかた）
 const SHAPE_GROUP = {

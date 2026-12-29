@@ -31,7 +31,7 @@ import { handMark83 } from './hero-r83b.js';
 import { koteMark85 } from './hero-r85b.js';
 // 第86回 A班: 竜神の剣士の 左右の こて（右 ＝ 赤い 炎・左 ＝ 青い 雷。hero-r86a.js）
 import { koteMark86 } from './hero-r86a.js';
-import { weaponOf, shieldOf, headOf, drawWeapon, drawShield, drawHeadgear, isLongSide, backHand } from './hero-gear.js';
+import { weaponOf, shieldOf, headOf, drawWeapon, drawShield, drawHeadgear, isLongSide, backHand, restAngle } from './hero-gear.js';
 // なめらかな うごき（見本。7つめの 引数 motion を わたした ときだけ）
 import { MotionCanvas, startMotion, marginOf, MARGIN } from './hero-motion.js';
 // こまかい 部品（res 8 の とき。登録された 部品だけ さしかえる。hero-fine.js）
@@ -557,7 +557,8 @@ export function paintHero(look, job, equip, dir, f, res = 4, motion = null, room
   const view = P.side ? 'side' : P.back ? 'back' : 'front';
   const weaponArm = P.arms.find((a) => a.right);
   const shieldArm = P.arms.find((a) => !a.right);
-  if (W && P.carry) P.carry(weaponArm, isLongSide(W));
+  if (mo?.atk && W) mo.aim(restAngle(W, view));
+  if ((W || mo?.atk) && P.carry) P.carry(weaponArm, isLongSide(W));
   // ぶき・盾は 止まった 手で かいて、手の うごきの ぶんだけ ずらす（P0・rest）。motion が ない ときは P・A の まま
   const P0 = mo ? mo.P0 : P;
   const rest = mo ? mo.restArm : (A) => A;
@@ -584,8 +585,9 @@ export function paintHero(look, job, equip, dir, f, res = 4, motion = null, room
     armIn(A, {});
     if (O.pauldron) pauldron(A);
     if (A === weaponArm && W) weapon(A, 'grip');
+    else if (A === weaponArm && mo?.atk) { G('weapon', A); G('torso'); } // 何も 持たない 手の いち（ムチは 画面の がわで かく）
     if (A === shieldArm && !SH) prop(A);
-    hands1(A, A === weaponArm && !!W);
+    hands1(A, A === weaponArm && (!!W || !!mo?.atk));
     if (A === weaponArm && W) weapon(A, 'over');
     if (A === shieldArm && SH) shield(A);
   };

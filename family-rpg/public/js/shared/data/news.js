@@ -15,6 +15,11 @@ import { PART6_C18C_OPEN } from '../maps/c18c-flags.js';
 import { PART6_C18D_OPEN } from '../maps/c18d-flags.js';
 
 export const NEWS = [
+  // 横から見る 冒険: 通常攻撃の 見た目（client/render/famact-swing.js）
+  ...(FAMILY_DUNGEON_OPEN && fdOf('side').ready ? [{
+      id: 'r193-fd-swing', date: '2026-12-29', title: '攻撃の動きが変わった',
+      text: '横から見る冒険の攻撃が、武器ごとに違う見た目になりました。ムチはしなり、ブーメランは飛んで手に戻ります。\n続けて攻撃すると、1回目から5回目まで、動きも光も全部変わります。5回目は大技です。\n強さや届く長さは、今までと同じです。',
+    }] : []),
   // 第6部 第1章 第4幕
   ...(PART6_C18D_OPEN ? [{
       id: 'r192-c18d', date: '2026-12-29', title: '第6部の第4幕が始まる',

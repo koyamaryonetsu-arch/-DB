@@ -6,6 +6,8 @@
 // ・足の すべり: 1びょうに 4.6マス 進むので、足の はばに 合わせると 1びょうに 11回も まわって せわしない。
 //   見て ちょうど よい 速さ（歩く 1びょうに 約2回・走る 約2.7回）に する
 // pose … 乗り物・竜に 乗る ときの これまでの 2つの 姿勢（うごかさない）
+// atk … 横から見る 冒険の 攻撃。コマの 番号の かわりに 構えの 名前（hero-poses.js）
+import { POSES } from './hero-poses.js';
 export const FRAMES = { walk: 8, run: 8, idle: 8, pose: 2, swing: 6 };
 export const CYCLE_MS = { walk: 500, run: 370, idle: 3400 };
 // 両足が そろう ところ（hero-motion.js の GAIT: 立ち足の まんなか）
@@ -78,6 +80,7 @@ export class HeroPace {
 
 // コマの 番号 → paintHero の motion
 export function motionAt(act, i) {
+  if (act === 'atk') return { act, t: 0, blink: 0, pose: POSES[i] || POSES.stand };
   if (act === 'idle' && i >= FRAMES.idle) return { act, t: 0, blink: i === BLINK_SHUT ? 2 : 1 };
   return { act, t: i / FRAMES[act], blink: 0 };
 }

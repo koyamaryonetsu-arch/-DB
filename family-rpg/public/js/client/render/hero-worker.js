@@ -29,7 +29,7 @@ if (globalThis.WorkerGlobalScope) {
     busyAt = performance.now();
     let r = workerJob(e.data);
     if (r.f && e.data.mon?.bmp && globalThis.createImageBitmap) r = await toBitmap(r);
-    if (r.f && e.data.gear && !r.f.none && globalThis.OffscreenCanvas) r = await toPng(r);
+    if (r.f && e.data.gear && !e.data.raw && !r.f.none && globalThis.OffscreenCanvas) r = await toPng(r);
     if (r.f?.blob) { self.postMessage(r); return; }
     if (r.f?.bmp) { self.postMessage(r, [r.f.bmp]); return; }
     self.postMessage(r, r.f ? r.f.bufs || [r.f.rgba.buffer] : []);
