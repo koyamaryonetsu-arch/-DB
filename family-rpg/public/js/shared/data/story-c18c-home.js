@@ -3,11 +3,10 @@
 //   ★ 4-6 と 5-7 は、字を 足さない・間を けずらない。曲は 4-6 の 後半から、初めの 音だけ（home の level 1）。帰った 人の 数は、人の 一覧（SHIP18C）の 長さから
 import { ED, PIERC as Q } from '../maps/c18c-spots.js';
 import { C18C_OBJ as OB } from './c18c-objective.js';
-import { S, SP, NO, HN, GM, IS, ME, KO, HH, SH, PT, MA, C, K, W, M, mark, hush, sfx, act, mv, gone, call, obj, toTime, NIGHT, DAY, NOW, pic, names18, sp, no, hk, man, set, c, fadeOut, fadeIn, hideN, far, ship, T4, at, lookAll, folk } from './story-c18c-kit.js';
+import { S, SP, NO, HN, GM, IS, ME, KO, HH, SH, PT, MA, C, K, W, M, mark, hush, sfx, act, mv, gone, call, obj, toTime, NIGHT, DAY, NOW, pic, names18, sp, no, hk, man, set, c, fadeOut, fadeIn, hideN, far, ship, T4, at, lookAll, folk, QUIET, quiet } from './story-c18c-kit.js';
 import { SEAT, EDGEALL, seatAll, chairs, chairGone, nightAsk, REPLY } from './story-c18c-guest.js';
 
 const tap = sfx('c15c_tap'), cloth = sfx('c18a_cloth'), rustle = sfx('c15b_rustle'), wind = sfx('wind');
-const QUIET = 'hush17', quiet = () => act(QUIET, 'c17bx_none', 0.5, 0.5, 'down', { shadow: false }); // 静かな 場面: せりふの 間に、操作の ボタンと 目標を 出さない（css の body.hush17。第3章 第2幕と 同じ。見えない 役者なので、置く 所は 地図の すみ）
 const V = (t, ms = 2100) => [far(t), hush(ms)]; // 遠くの 声が 1つ → 間
 const seat = (k) => { const [x, y] = c(ED.chair(SEAT.indexOf(k))); return [x, y - 0.1]; };
 const [WX, WY] = c(ED.watch), [ZX, ZY] = c(ED.seto), Y0 = seat('yohei')[1];

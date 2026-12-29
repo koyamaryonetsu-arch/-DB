@@ -7,7 +7,7 @@ import { C18C_BATTLE } from '../maps/c18c-flags.js';
 import { TN, SL, TT } from '../maps/c18c-spots.js';
 import { C18C_OBJ as OB } from './c18c-objective.js';
 import { mon18b, fight18b } from './story-c18b.js';
-import { S, N, SP, NO, HN, SE, TW, MD, TG, FK, C, K, W, M, mark, hush, sfx, act, mv, gone, call, obj, toTime, NIGHT, DAY, NOW, pic, sp, no, hk, man, set, tw, c, fadeOut, fadeIn, ask, hideN, needle, shopT, T4, at, lookAll, folk } from './story-c18c-kit.js';
+import { S, N, SP, NO, HN, SE, TW, MD, TG, FK, C, K, W, M, mark, hush, sfx, act, mv, gone, call, obj, toTime, NIGHT, DAY, NOW, pic, sp, no, hk, man, set, tw, c, fadeOut, fadeIn, ask, hideN, needle, shopT, T4, at, lookAll, folk, QUIET, quiet } from './story-c18c-kit.js';
 
 
 const tap = sfx('c15c_tap'), rustle = sfx('c15b_rustle'), cloth = sfx('c18a_cloth'), gust = sfx('c18a_gust'), nui = sfx('c18c_nui');
@@ -17,9 +17,9 @@ const goo = (ms = 1500) => [gust, ['shake'], hush(ms)]; // ごう
 const [LX, LY] = c(TN.setoUp), UPN = ['c18c_seto_up', 'c18c_seto_n'];
 const LIGHT = [fadeOut, NOW, fadeIn]; // 本当の 時こくの 明るさへ（幕の うらで）
 const upScene = () => [
-  ['bgm', null], fadeOut, ['guestHide', true], toTime('night'), NIGHT, ['teleport', W.town, LX + 0.4, LY + 2.2, 'up'], ...hideN(UPN), set('_hi', LX - 0.4, LY + 0.3, 'down'), sp(LX - 1.6, LY + 2.4, 'up'), no(LX + 2.4, LY + 2, 'up'), ['look', TN.towa.x + 0.5, TN.towa.y - 1], fadeIn, ...goo(900), sfx('c18a_creak_all'), hush(1100), tap, hush(2000), ['look', LX, LY], hush(700), ...S(NO, 'ハルカは。'), ...S(SE, '……上で、ございます。'), ...S(NO, '通してくれ。'), ...S(SE, '上は、帆守りの場所です。'), ...goo(300), sfx('c18a_creak'), hush(5000),
+  ['bgm', null], fadeOut, ['guestHide', true], toTime('night'), NIGHT, ['teleport', W.town, LX + 0.4, LY + 2.2, 'up'], quiet(), ...hideN(UPN), set('_hi', LX - 0.4, LY + 0.3, 'down'), sp(LX - 1.6, LY + 2.4, 'up'), no(LX + 2.4, LY + 2, 'up'), ['look', TN.towa.x + 0.5, TN.towa.y - 1], fadeIn, ...goo(900), sfx('c18a_creak_all'), hush(1100), tap, hush(2000), ['look', LX, LY], hush(700), ...S(NO, 'ハルカは。'), ...S(SE, '……上で、ございます。'), ...S(NO, '通してくれ。'), ...S(SE, '上は、帆守りの場所です。'), ...goo(300), sfx('c18a_creak'), hush(5000),
   mv('seto', LX - 1.6, LY + 0.5, 1, { keepDir: true }), hush(500), set('_reihi', LX - 1.6, LY + 0.5, 'right'), hush(3000), ...S(SE, '……お願いいたします。'), ...mark(K.up), hush(900),
-  fadeOut, ...gone('seto', 'sp', 'no'), ...hideN(UPN, true), ['look'], ['bgm', 'resume'], fadeIn, obj(), ['if', (q, run) => run.everyone.includes(run.owner), [['choice', '', ['上る', '準備をしてから'], [climb(), LIGHT]]], LIGHT], // 選ぶ 間も 夜の まま
+  fadeOut, ...gone(QUIET, 'seto', 'sp', 'no'), ...hideN(UPN, true), ['look'], ['bgm', 'resume'], fadeIn, obj(), ['if', (q, run) => run.everyone.includes(run.owner), [['choice', '', ['上る', '準備をしてから'], [climb(), LIGHT]]], LIGHT], // 選ぶ 間も 夜の まま
 ];
 const climb = () => [sfx('c18a_creak'), fadeOut, NOW, ['teleport', W.s1, SL[0].arrive.x + 0.5, SL[0].arrive.y + 0.5, 'up'], fadeIn];
 

@@ -1168,7 +1168,7 @@ export class GameWorld {
     if (!symbolVisible(sym, isNightFor(this, s))) return;
     if (Math.hypot(sym.x - s.x, sym.y - s.y) > 2.5) return;
     const zone = MAPS[s.map].zoneAt(Math.floor(s.x), Math.floor(s.y));
-    if (zone.startsWith('safe')) return;
+    if (zone.startsWith('safe') && !sym.yn) return; // yn … 夜の 屋根番の 虫（ぬい目は、ふだんの 魔物が 出ない 所にも ある。world/c18c-watch.js）
     // より道 2.0: 手配の 魔物（パーティーの みんなで 戦う。world/quests-v2.js）
     if (sym.nu) { nushiTouch(this, s, sym); return; } // 第139回 M1: 夜の 幻の主（world/nushi.js）
     if (sym.qv) { qvTouch(this, s, sym); return; }
