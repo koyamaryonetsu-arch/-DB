@@ -24,10 +24,10 @@ test('えらべる 髪型は ぜんぶ こまかい 絵が ある。男女・4�
   }
 });
 
-test('フィールドの 今の 絵（res 4）には こまかい 部品を つかわない', () => {
+test('粗い 絵（res 4）も こまかい 部品で かいて ちぢめる', () => {
   for (const job of ['hero', 'warrior', 'mage']) for (const d of DIRS) {
     const im = paintHero({}, job, 'iron_sword,,iron_shield,', d, 0, 4);
-    assert.equal(im.parts, undefined);
+    assert.deepEqual(im.parts, paintHero({}, job, 'iron_sword,,iron_shield,', d, 0, 8).parts);
     assert.deepEqual([...alphas(im)].sort((a, b) => a - b), [0, 255], 'すけた りんかくは res 8 だけ');
     assert.ok(alphas(paintHero({}, job, undefined, d, 0, 8)).has(185));
   }

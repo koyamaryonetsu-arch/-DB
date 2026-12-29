@@ -38,8 +38,8 @@ test('職業どうしの 後ろ姿は ぜんぶ ちがう', () => {
   assert.equal(seen.size, all.length);
 });
 
-test('フィールドの 今の 絵（res 4）には つかわない', () => {
-  for (const j of all) assert.equal(paintHero({}, j, {}, 'down', 0, 4).parts, undefined);
+test('粗い 絵（res 4）も 同じ 部品で かく', () => {
+  for (const j of all) assert.deepEqual(paintHero({}, j, {}, 'down', 0, 4).parts, paintHero({}, j, {}, 'down', 0, 8).parts, j);
 });
 
 test('歩く・走る とき、マントや つばさが えの よこの はしで 切れない', () => {

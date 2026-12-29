@@ -37,7 +37,7 @@ const cache = new Map();
 const personKey = (p) => `${p.mon || ''}|${JSON.stringify(p.look || null)}|${p.job || ''}|${p.eq || ''}`;
 function personCanvas(p) {
   if (p.mon) return monsterCanvas(p.mon, 0);
-  return heroCanvas(p.look || {}, p.job || 'warrior', equipKey(p.eq || undefined, p.job || 'warrior'), 'down', 0, 10);
+  return heroCanvas(p.look || {}, p.job || 'warrior', equipKey(p.eq || undefined, p.job || 'warrior'), 'down', 0, 8);
 }
 function ballCanvas(p, frame) {
   const key = `${personKey(p)}|${frame}`;

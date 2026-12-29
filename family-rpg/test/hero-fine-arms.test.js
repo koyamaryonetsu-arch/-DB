@@ -62,6 +62,6 @@ test('持って いる ときと いない ときで 絵が ちがう（うし�
   }
 });
 
-test('res 4 の 絵では こまかい 武器を 使わない', () => {
-  for (const id of ['r88_dq_roto_sword', 'c9b_owl_staff']) assert.equal(paintHero({}, 'hero', id, 'down', 0, 4).parts, undefined);
+test('粗い 絵（res 4）も こまかい 武器を 使う', () => {
+  for (const id of ['r88_dq_roto_sword', 'c9b_owl_staff']) assert.deepEqual(paintHero({}, 'hero', id, 'down', 0, 4).parts, paintHero({}, 'hero', id, 'down', 0, 8).parts);
 });

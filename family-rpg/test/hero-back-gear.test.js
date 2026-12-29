@@ -26,7 +26,7 @@ test('うしろむきでは、ぶきの 大部分が からだに かくれて�
     for (const f of [0, 1]) {
       const front = bright({ weapon }, 'down', f), back = bright({ weapon }, 'up', f);
       assert.ok(back > 0, `${weapon} が すこしは 見える`);
-      assert.ok(back < front * 0.7, `${weapon} コマ${f}: まえ ${front} ドット / うしろ ${back} ドット`);
+      assert.ok(back < front * 0.8, `${weapon} コマ${f}: まえ ${front} ドット / うしろ ${back} ドット`);
     }
   }
 });

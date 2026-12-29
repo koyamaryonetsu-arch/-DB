@@ -83,12 +83,12 @@ const NEXT_14B = { goose: ['c14b_goose~shake', 'c14b_egg', 'c14b_egg~crack', 'c1
 export const monNext = (list) => [...new Set(list.flatMap((c) => (/^(morgana|phantom_morgana)/.test(c.species) ? ['water_prison'] : /^c12b_n?y?ururi$/.test(c.species) ? [`${c.species}_mad`] : c.c14aKind === 'piper' ? ['march', 'lull', 'dance'].map((k) => `${c.species}~${k}`).filter((sp) => fineOf(sp)) : c.c14bKind ? NEXT_14B[c.c14bKind].filter((sp) => fineOf(sp)) : c.c15bKind ? (c.c15bKind === 'wing' ? ['dive', 'tired'] : ['ball', 'dizzy', 'sleep']).map((k) => `${c.species}~${k}`).filter((sp) => fineOf(sp)) : c.c16dKind ? ['red', 'blue', 'steam', 'calm'].map((k) => `${c.species}~${k}`).filter((sp) => fineOf(sp)) : c.c16bKind || c.c16cKind ? (c.c16bKind ? ['crack1', 'crack2', 'calm'] : ['quake', 'calm']).map((k) => `${c.species}~${k}`).filter((sp) => fineOf(sp)) : c.c16aKind ? ['hot', 'cold', 'calm'].map((k) => `${c.species}~${k}`).filter((sp) => fineOf(sp)) : c.c15dKind15 ? (c.c15dKind15 === 'pack' ? ['call', 'bow'] : ['open', 'bone', 'roar', 'kneel']).map((k) => `${c.species}~${k}`).filter((sp) => fineOf(sp)) : c.c15cKind15 ? (c.c15cKind15 === 'cage' ? ['open', 'full'] : ['barrel', 'tick', 'tangle', 'run']).map((k) => `${c.species}~${k}`).filter((sp) => fineOf(sp)) : c.phase14d ? ['grow1', 'grow2', 'calm', 'small'].map((k) => `${c.species}~${k}`).filter((sp) => fineOf(sp)) : c.c14cKind ? [`${c.species}~weak`].filter((sp) => fineOf(sp)) : c.c15aKind ? (c.c15aKind === 'twin' ? ['up', 'dizzy'] : ['mirror', 'naked', 'tight']).map((k) => `${c.species}~${k}`).filter((sp) => fineOf(sp)) : [])))];
 
 // 人（look・職業・見た目装備）の こまかい 絵（正面）。魔物の 仲間は こまかい 魔物の 絵。出せない 時は これまでの 絵
-const OLD_RES = 10, SHOW = 4;
+const SHOW = 3.2; // できた 絵の 大きさ（せかいの 1ドットが 何画素の つもりか。だいたい 40×52）
 export function personArt(p, frame = 0, fine = MONS.on()) {
   if (p.mon?.startsWith('side_')) return monActor(`monf:${p.mon}@72`); // 横から見る 冒険の 主（家族の 絵）
   if (p.mon) return (fine && MONS.battle(p.mon, frame ? 3 : 0)) || monsterCanvas(p.mon, frame);
-  const job = p.job || 'warrior', res = fine ? 8 : OLD_RES, c = heroCanvas(p.look || {}, job, equipKey(p.eq || undefined, job), 'down', 0, res);
-  c.res = (SHOW * res) / OLD_RES; // できた 絵の 大きさは おなじ（だいたい 40×52）
+  const job = p.job || 'warrior', c = heroCanvas(p.look || {}, job, equipKey(p.eq || undefined, job), 'down', 0, 8);
+  c.res = SHOW;
   return c;
 }
 // できた 絵か（魔物の 仲間の 絵が まだの 間は おぼえない）

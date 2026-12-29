@@ -23,9 +23,9 @@ export const NOCTO_SFX = {
   soul_kiss: 'dark', soul_chill: 'ice', soul_joy: 'dark', homun_claw: 'smash', homun_blades: 'blast', homun_stone: 'heal',
 };
 
-// まねた 人の 絵の こまかさ（hero.js の res。できた 絵は res 4 あつかい）
-const HERO_RES = 10;
-const SHOW_RES = 4;
+// まねた 人の 絵の こまかさ（hero.js の res。できた 絵は res 3.2 あつかい = 大きさは だいたい 40×52）
+const HERO_RES = 8;
+const SHOW_RES = 3.2;
 const cache = new Map();
 
 function personCanvas(p) {

@@ -630,6 +630,22 @@ export class HeroCanvas {
   }
 }
 
+// 絵を たて・よこ 半分に（人の 粗い 絵）。2×2 の 平均。半分より すけて いる 所は 消して、のこりは すけない（りんかくが にじまない）
+export function halve(img) {
+  const s = img.rgba, W = img.w, w = W >> 1, h = img.h >> 1, rgba = new Uint8ClampedArray(w * h * 4), from = new Uint32Array(s.buffer, s.byteOffset, W * img.h), to = new Uint32Array(rgba.buffer);
+  for (let y = 0, o = 0; y < h; y++) {
+    for (let x = 0, i = y * 2 * W; x < w; x++, i += 2, o++) {
+      const p = from[i];
+      if (p === from[i + 1] && p === from[i + W] && p === from[i + W + 1]) { if (p >>> 24 > 127) to[o] = (p | 0xff000000) >>> 0; continue; } // 4つとも 同じ
+      const A = i * 4, B = A + W * 4, a = s[A + 3], b = s[A + 7], c = s[B + 3], d = s[B + 7], n = a + b + c + d;
+      if (n < 510) continue;
+      for (let k = 0; k < 3; k++) rgba[o * 4 + k] = (s[A + k] * a + s[A + 4 + k] * b + s[B + k] * c + s[B + 4 + k] * d) / n;
+      rgba[o * 4 + 3] = 255;
+    }
+  }
+  return { w, h, res: img.res / 2, rgba };
+}
+
 // RGBA → キャンバス（ブラウザ だけ）
 export function rgbaCanvas(img) {
   const c = document.createElement('canvas');

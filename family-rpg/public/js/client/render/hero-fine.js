@@ -1,4 +1,4 @@
-// こまかい 部品の 登録（res 8 の とき、hero.js の paintHero が ここを みる）
+// こまかい 部品の 登録（hero.js の paintHero が ここを みる）
 //   fineKit(…) は、その 人の みため・そうびで つかえる こまかい 部品だけを かえす。ない ものは 今の 部品（hero-*.js）で かく
 //   部品を ふやす ときは: hero-fine-*.js に 絵を かいて、下の fineKit で「どんな ときに つかうか」を きめる
 import { FineCanvas, FINE_RES, skin6, skinRamp, hairMat } from './hero-fine-canvas.js';

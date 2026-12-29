@@ -131,7 +131,7 @@ test('第21回の 職業の からだ: 髪型・髪の色・目・オーラは �
   for (const job of ['warrior', 'neet', 'gamer', 'cook']) assert.equal(jobBody(job), null, job);
   // とくべつな かみがたは びよういんでは えらべない
   for (const id of ['ssj', 'ssj2', 'ssj3', 'nika']) assert.ok(!HAIR_STYLE_IDS.includes(id), id);
-  for (const job of ['super_saiyan', 'ss2', 'ss3', 'nika']) {
+  for (const job of ['super_saiyan', 'ss2', 'ss3']) { // nika は、この ゲームだけの 新しい 姿（hero-fine-regal.js の RENEW）: 髪は えらんだ とおり
     for (const eq of [undefined, ',iron_armor,,', ',battle_suit,,iron_helm']) {
       for (const dir of DIRS) {
         const a = paintHero({ body: 1, style: 'short', hcol: 'black' }, job, eq, dir, 0, 4);

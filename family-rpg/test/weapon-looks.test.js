@@ -154,6 +154,8 @@ test('★4・★5 の 品は かざり（宝石・光の すじ・きらめき�
     assert.equal(gearStars(id), stars);
     assert.equal(isOrnate(ITEMS[id]), stars >= 4);
     assert.equal((slot === 'weapon' ? weaponOf(id) : shieldOf(id)).stars, stars, id);
+    // 1つずつ かいた こまかい 絵が ある 品（hero-fine-weapons*.js・hero-fine-shields.js）は、かざりも その 絵の 中に ある
+    if (paint({ [slot]: id }, 'down').parts.includes(slot)) { if (stars >= 4) n4++; return; }
     // まえむき（戦いの 画面の 絵）は かならず、4方向の うち 2つ以上で 見える（うしろむきと、よこむきの おくの 手は からだに かくれる ことが ある）
     let seen = 0;
     for (const dir of DIRS) {

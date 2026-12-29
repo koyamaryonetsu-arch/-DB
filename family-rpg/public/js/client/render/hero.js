@@ -1,8 +1,8 @@
 // プレイヤー（人）の ドットえ（できあがりの こまかさで ちょくせつ かく）
 // みため（体・かみがた・かみの色・はだ・目もと）と、しょくぎょう・そうび（ぶき・よろい・たて・かぶと）から かく
 //   heroImage(look, job, equip, dir, frame, res) → { w, h, res, rgba }
-// res 4: 64×84（フィールド）  res 8: 128×168（大きな みほん）
-import { HeroCanvas, mat, ramp, TH, mixC, rgbaCanvas } from './hero-raster.js';
+// res 8: 128×168（こまかい 絵）  res 4: 64×84（粗い 絵。res 8 を 半分に ちぢめた 物）
+import { HeroCanvas, mat, ramp, TH, mixC, rgbaCanvas, halve } from './hero-raster.js';
 import { faceFront, faceSide, faceMarks, faceOver } from './hero-face.js';
 import { drawHair } from './hero-hair.js';
 import { outfitOf, jobBody, wearsJob, drawTorsoFront, drawTorsoBack, drawTorsoSide, drawSkirt, drawCape, drawPauldron, drawBelt, drawNeckwear, drawPack, drawApron, drawWings, drawTail, drawCollar } from './hero-outfit.js';
@@ -502,7 +502,10 @@ const NO_KIT = {};
 // motion: { act, t, blink }（hero-motion.js）。ない ときは これまでと まったく おなじ 絵
 // room: 止まった 絵（res 8）の まわりの よはく（hero-motion.js の MARGIN）。背の 高い 髪・ぼうしが 切れない
 // wear: { cv } … 着る物だけを かく（人・ぶき・ぼうしは かかない。よろいの 札の 絵 gear-icon-paint.js）
+// res 4（粗い 絵）も、こまかい 絵（res 8）を かいて から 半分に ちぢめる（hero-raster.js の halve）: 同じ 装備は、どちらでも 同じ 色・同じ 形
 export function paintHero(look, job, equip, dir, f, res = 4, motion = null, room = null, wear = null) {
+  const coarse = res * 2 === FINE_RES;
+  if (coarse) res = FINE_RES;
   const fine = res === FINE_RES;
   const cv = wear ? wear.cv : fine ? new FineCanvas(motion ? marginOf(motion.act) : room || undefined) : motion ? new MotionCanvas(res, marginOf(motion.act)) : new HeroCanvas(res);
   const JB0 = jobBody(job);
@@ -784,7 +787,8 @@ export function paintHero(look, job, equip, dir, f, res = 4, motion = null, room
   if (K.shine) { body(); K.shine(P); }
   cv.xf(null);
   if (mo) cv.warp = null;
-  const img = cv.finish({ outline: res >= 8 ? 2 : 1, cast: 0.8 });
+  let img = cv.finish({ outline: res >= 8 ? 2 : 1, cast: 0.8 });
+  if (coarse) img = halve(img);
   if (mo || (fine && room)) img.mg = cv.mg;
   // オーラ・いなずま・ホログラム（えの まわりの すきまに うすく。りんかくは つけない）
   if (B?.aura || B?.spark || B?.holo) drawAura(img, B, mo ? (mo.t < 0.5 ? 0 : 1) : f, dir);

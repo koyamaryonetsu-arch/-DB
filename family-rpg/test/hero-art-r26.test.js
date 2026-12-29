@@ -56,9 +56,10 @@ function checkImg(img, job, what) {
   const r = inspect(img);
   assert.ok(r.n > img.w * img.h * 0.12, `${what} が かけている`);
   assert.ok(!r.edge, `${what} が ふちに さわる`);
-  // パレット: いろは 120しょく まで（いまの 職業の いちばん おおい えは 111しょく。こまかい res 8 の 絵は だんかいが 多いので 240 まで）、そとの ふちは りんかくの いろ
-  assert.ok(r.colors <= (img.res === 8 ? 240 : 120), `${what} の いろが おおすぎる（${r.colors}）`);
-  assert.ok(r.rimOut >= 0.45, `${what} の りんかくが たりない（${r.rimOut.toFixed(2)}）`);
+  // パレット: いろは 240しょく まで、そとの ふちは りんかくの いろ
+  //   粗い res 4 の 絵は、res 8 を 半分に ちぢめた 物（色が まざる）なので 数えない
+  if (img.res === 8) assert.ok(r.colors <= 240, `${what} の いろが おおすぎる（${r.colors}）`);
+  if (img.res === 8) assert.ok(r.rimOut >= 0.45, `${what} の りんかくが たりない（${r.rimOut.toFixed(2)}）`);
   // すける ピクセルは オーラの ある 職業だけ
   if (!AURA.has(job)) assert.equal(r.semi, 0, `${what} に すける ピクセル`);
   return r;
@@ -387,8 +388,8 @@ test('はなかっぱ: 明るい 黄緑・大きな 黒い 目と ピンクの �
   const look = { body: 0, style: 'short', hcol: 'black' };
   const pink = (r, g, b) => r > 180 && g < 140 && b > 70 && b < 190 && r - g > 90;
   const lav = (r, g, b) => b > 150 && r > 140 && g < r - 15 && b > g + 30;
-  const eye = (r, g, b) => r === 0x1d && g === 0x18 && b === 0x26;
-  const cheek = (r, g, b) => r === 0xf7 && g === 0xa0 && b === 0xb4;
+  const like = (R, G, B, d) => (r, g, b) => Math.abs(r - R) <= d && Math.abs(g - G) <= d && Math.abs(b - B) <= d; // res 4 は ちぢめた 時に となりの 色が 少し まざる
+  const eye = like(0x1d, 0x18, 0x26, 0), cheek = like(0xf7, 0xa0, 0xb4, 0), eye4 = like(0x1d, 0x18, 0x26, 40), cheek4 = like(0xf7, 0xa0, 0xb4, 40);
   for (const job of ['hanakappa', 'kinniku_kappa']) {
     assert.ok(jobBody(job).hana && !jobBody(job).beak, job);
     for (const eq of [undefined, ',iron_armor,,']) {
@@ -401,8 +402,8 @@ test('はなかっぱ: 明るい 黄緑・大きな 黒い 目と ピンクの �
           else assert.ok(countPx(img, lav, 0, top) > res * 15, `${job} ${eq} ${dir} res${res} の ニンニクの 花`);
           // かお（うしろでは 見えない）
           if (dir !== 'up') {
-            assert.ok(countPx(img, eye) > res * 3, `${job} ${eq} ${dir} res${res} の 目`);
-            assert.ok(countPx(img, cheek) > res, `${job} ${eq} ${dir} res${res} の ほお`);
+            assert.ok(countPx(img, res === 8 ? eye : eye4) > res * 3, `${job} ${eq} ${dir} res${res} の 目`);
+            assert.ok(countPx(img, res === 8 ? cheek : cheek4) > res, `${job} ${eq} ${dir} res${res} の ほお`);
           }
         }
       }

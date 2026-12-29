@@ -460,8 +460,9 @@ function checkImg(img, what) {
   const r = inspect(img);
   assert.ok(r.n > img.w * img.h * 0.12, `${what} が かけている`);
   assert.ok(!r.edge, `${what} が ふちに さわる`);
-  assert.ok(r.colors <= (img.res === 8 ? 240 : 120), `${what} の いろ ${r.colors}`);
-  assert.ok(r.rimOut >= 0.45, `${what} の りんかく ${r.rimOut.toFixed(2)}`);
+  // 粗い res 4 は res 8 を ちぢめた 物（色が まざる）なので、色と りんかくは res 8 だけ 見る
+  if (img.res === 8) assert.ok(r.colors <= 240, `${what} の いろ ${r.colors}`);
+  if (img.res === 8) assert.ok(r.rimOut >= 0.45, `${what} の りんかく ${r.rimOut.toFixed(2)}`);
   assert.equal(r.semi, 0, `${what} に すける ピクセル`);
 }
 const DIRS = ['down', 'left', 'up', 'right'];
