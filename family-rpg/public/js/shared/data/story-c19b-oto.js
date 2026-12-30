@@ -56,7 +56,7 @@ const ishiScene = () => [
   // 3-2
   sae('_te', QX, QY, 'up'), ['look', 33, 34], hush(1700), ['look', 27, 26], hush(2600), seeS, hush(900), sae('', QX, QY, 'right'), hush(3000), sae('_osu', QX, QY, 'right'), sndB('zuru'), ...shotB('zurasu', 4000), pic(), hush(500), sae('_sit', QX + 0.25, QY - 0.55, 'down'), rustle, hush(1500),
   eachChoice(['いっしょに聞く', '外で待つ'],
-    [pic('cut_f_mimi'), sndB('ishi'), hush(1200), ['voice18', '鼻歌。鍋の、ふたの音。\nだれかが、笑いかけて、やめる。', { note: true, delay: 3200 }], hush(8800), pic()],
+    [pic('cut_f_mimi'), sndB('ishi'), hush(4400), ['voice18', '鼻歌。鍋の、ふたの音。\nだれかが、笑いかけて、やめる。', { note: true }], hush(5600), pic()],
     [pic('cut_f_mimi', { far: 1 }), hush(10000), pic()]),
   hush(900), sae('_nuno', QX, QY, 'down'), cloth, hush(1500), cloth, hush(1300), sae('', QX, QY, 'down'), rustle, hush(1700), lookAll(33.4, 42.6, folk([QX, QY], [FX, FY], BACKS[0], BACKS[3], BACKS[1]), 'talk'), hush(1200), sae('_te', QX, QY, 'left'), sndB('pan'), hush(500), owari('ぱん', SX - 1.4, SY - 1.8), hush(700), ...roku(BACKS, '', 'right'), hush(1300), rustle, tap, hush(1500),
   fadeOut, ...mark(K.o4), ...leaveB(WHOS, O2N), NOW, ['bgm', 'resume'], saveNow, fadeIn, obj(),

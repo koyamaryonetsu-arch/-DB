@@ -41,6 +41,7 @@ async function main(mode) {
     for (const first of ['oto', 'kemuri']) {
       order(first); const w = fixedWorld(19701), b = await person(w, 'ソラ', process.env.FROM ? UPTO(process.env.FROM) : BEFORE), r = await go([b]); if (process.env.LOOKS) console.log([...r.looks, ...[...D.LOST].map((q) => `LOST ${q}`)].join('\n'));
       const miss = [...TEXT.filter((t) => !saw(b, t)), ...PICS.filter((k) => !steps(b).some((q) => q[0] === 'pic18' && q[1] === k))]; if (process.env.LOOKS) console.log('無い:', miss); else if (!process.env.FROM) assert.deepEqual(miss, []); assert.equal(b.s.map, W3.town);
+      const deep = (l) => (Array.isArray(l) ? [...(l[0] === 'voice18' ? [l] : []), ...l.flatMap(deep)] : []), ji = deep(steps(b)).filter((q) => q[2]?.note); // 1人ずつ 選ぶ 所の 中も if (!process.env.FROM) assert.ok(ji.length >= 1, '石の 音の 字'); assert.deepEqual(ji.filter((q) => q[2].delay), [], '場面の 中の 字に delay は 使わない（client/ui/pic18.js は、台本の 間、遅れて 出る 字を 消す）');
       if (!process.env.LOOKS) { assert.deepEqual(r.looks, []); assert.deepEqual([...D.LOST].filter((q) => !/ c19a_sea | null「|鳴りやまず|「……なあに？?。」|手「/.test(q)), []); } console.log(first, r.sec); if (process.env.ONE) break;
     }
     print({ one: 1 });
