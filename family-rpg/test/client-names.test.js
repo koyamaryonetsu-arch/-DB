@@ -478,7 +478,7 @@ test('こわれた 版（import の 行を 1行 消した client/battle.js）を
   const lines = src.split('\n');
   for (const [importLine, name] of [
     [/^import \{[^}]*\bR85A_HIT\b[^}]*\} from/, 'R85A_HIT'],
-    [/^import \{[^}]*\br85aRow\b[^}]*\} from/, 'r85aRow'],
+    [/^import \{[^}]*\br85aPresent\b[^}]*\} from/, 'r85aPresent'],
   ]) {
     const idx = lines.findIndex((l) => importLine.test(l));
     assert.ok(idx >= 0, `${name} の import の 行が 今の battle.js に ない`);

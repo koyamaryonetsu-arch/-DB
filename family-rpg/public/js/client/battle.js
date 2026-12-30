@@ -101,7 +101,7 @@ import { reiTag, reiBlock } from './battle-r84a.js';
 // 第85回 B班: 烈火の炎の 系統の 技（render/battlefx-r85b.js。みかたに かける えんしゅつは PARTY_ANIMS に まぜて ある）・火竜をよぶ メニュー（battle-r85b.js）
 import { R85B_SFX, R85B_HIT } from './render/battlefx-r85b.js';
 import { ryuMenu, r85bPresent } from './battle-r85b.js';
-// 第85回 A班: スレイヤーズの 系統の 技（render/battlefx-r85a.js。みかたに かける えんしゅつは PARTY_ANIMS に まぜて ある）・大砲の 呪文の うすい 行・となえた 札（battle-r85a.js）
+// 第85回 A班: スレイヤーズの 系統の 技（render/battlefx-r85a.js。みかたに かける えんしゅつは PARTY_ANIMS に まぜて ある）・「次の 呪文が 強く なる」の 札（battle-r85a.js）
 // （第86回 B班: メインの 取りこみ〈febc506da〉で この 2行が きえて いたので もどした）
 import { R85A_SFX, R85A_HIT } from './render/battlefx-r85a.js';
 import { r85aPresent } from './battle-r85a.js';

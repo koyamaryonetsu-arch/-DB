@@ -22,7 +22,7 @@ const isParty = (d) => !!(PARTY[d.move] || PARTY2[d.move]) || !!d.row.stance;
 test('K2: 表の 技・動き・色・背景・小物が ぜんぶ ある。大技・K1 と かさならない', () => {
   const bad = [];
   assert.equal(k2Ids().length, Object.keys(K2_LEGEND).length + Object.keys(K2_PHANTOM).length);
-  assert.equal(k2Ids().length, 151);
+  assert.equal(k2Ids().length, 150);
   const sig = new Map();
   for (const id of k2Ids()) {
     const d = k2Def(id), r = d.row;
