@@ -38,7 +38,6 @@ if (process.env.USES) {
       if (ev.id === me.id) {
         uses[ev.name || '?'] = (uses[ev.name || '?'] || 0) + 1;
         if (ev.r86bGiga) { giga++; gigaMp += ev.r86bGiga.used; }
-        if (ev.r85aHaya) uses['（早口）'] = (uses['（早口）'] || 0) + 1;
         for (const r of ev.results || []) if (r.dmg > top && this.get(r.id)?.side === 'enemy') top = r.dmg;
       }
       if ((ev.r86bReiBack || []).includes(me.id)) back++;

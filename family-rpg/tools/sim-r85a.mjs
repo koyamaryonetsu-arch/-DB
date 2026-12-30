@@ -1,14 +1,14 @@
-// 第85回 A班: スレイヤーズの 系統（ためて うつ 大砲）の 強さの しらべ（docs/plan-r85-jobs-a.md。tools/sim-r84b.mjs と おなじ やり方）
+// 第85回 A班: スレイヤーズの 系統（大きな呪文）の 強さの しらべ（docs/plan-r85-jobs-a.md。tools/sim-r84b.mjs と おなじ やり方）
 // 第2部の ボス（tools/sim-ch7.mjs・sim-ch8.mjs）で、家族の 1人（勇者の ところ）を ドラまた・天才美少女魔道士リナと、
 // ほかの 魔法の 伝説（千年の大魔法使い・さいきくすお・第5のせいれい・魔王・ネオ・クイーン・セレニティ）・魔法の 超級職（大魔道士・ハリーポッター・大賢者）に 入れかえて くらべる。
 // （ハリーポッターの 系統・大魔道士の 上の 伝説は ない。2つを きわめた 先は 幻の 大魔導王 だけ）
-// 勝率と 長さが ほかの 伝説と ±10% くらいに おさまるか・完全オートで 勝てる ように なって いないか・大砲を 何回 うったかを 見る。
+// 勝率と 長さが ほかの 伝説と ±10% くらいに おさまるか・完全オートで 勝てる ように なって いないか・大きな呪文を 何回 うったかを 見る。
 // ★装備は 勇者の 物を そのまま（その 職業が 装備 できない 所は 店の いちばん よい 品）
 // つかいかた: node tools/sim-r85a.mjs [回数] [ボス,…] [職業,…]
 //   ボス: ch7 … gate temple reef light witch shadow / ch8 … pet jafar imps hades kamek bowser
 //   KNOW=0 … 完全オート（しかけを 知らない ふつうの オート）だけ / KNOW=1 … 知っている 人だけ（ない ときは 両方）
-//   R85A_AI=chant:0.6,meal:0.5 など … オートが 技を えらぶ わりあい（battle-r85a.js の R85A_AI）を かえて ためす
-//   R85A=boost:1.5,giga:2.4,cap:1600 … となえた あとの ふつうの 呪文の 倍・ギガ・スレイブの MP 1 あたり・上限を かえて ためす（データは かえない）
+//   R85A_AI=big:0.6,meal:0.5 など … オートが 技を えらぶ わりあい（battle-r85a.js の R85A_AI）を かえて ためす
+//   R85A=boost:1.5,giga:2.4,cap:1600 … 力を ためた あとの ふつうの 呪文の 倍・ギガ・スレイブの MP 1 あたり・上限を かえて ためす（データは かえない）
 //   USES=1 … 入れかえた 人が 使った 技の 回数も 出す（1戦の 平均）・ギガ・スレイブで 使った MP の 平均・いちばん 大きい 1発
 import { CH6_JOBS } from './sim-ch6.mjs';
 import { ch7Run, CH7_LV, CH7_KIT } from './sim-ch7.mjs';
@@ -22,7 +22,7 @@ for (const kv of (process.env.R85A_AI || '').split(',').filter(Boolean)) {
   const [k, v] = kv.split(':');
   R85A.R85A_AI[k] = Number(v);
 }
-// R85A_DUAL=1 … 合体技の 強さに 大砲を そのまま 数える（割り引き なしと くらべる）
+// R85A_DUAL=1 … 合体技の 強さに 大きな呪文を そのまま 数える（割り引き なしと くらべる）
 if (process.env.R85A_DUAL) R85A.R85A_DUAL.mult = Number(process.env.R85A_DUAL);
 if (process.env.R85A) console.log('（R85A は データを かえずに 見る ための もの。今は 表示だけ）', process.env.R85A);
 
@@ -42,7 +42,6 @@ if (process.env.USES) {
       uses[ev.name || '?'] = (uses[ev.name || '?'] || 0) + 1;
       if (ev.r85aGiga) { gigaN++; gigaMp += ev.r85aGiga.used; }
       for (const r of ev.results || []) if (r.dmg > top && this.get(r.id)?.side === 'enemy') top = r.dmg;
-      if (ev.r85aHaya) uses['（早口）'] = (uses['（早口）'] || 0) + 1;
     }
     return emit.call(this, ev);
   };

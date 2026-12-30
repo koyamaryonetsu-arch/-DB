@@ -120,11 +120,9 @@ function sceneSetup(id, b, a, e) {
     default: break;
   }
 }
-// ゲージ・となえる の 用意
+// ゲージの 用意
 function prep(id, b, a) {
-  if (id === 'lina_sig') a.r85aChant = { turns: 9 };
-  // 第117回 S班: となえる 呪文は となえた あと（ドラグ・スレイブと 同じ）
-  if (/^(dr_ragna|kon_ragna|kon_dragslave|tk_blade|touka_madoushi_sig|tk_flare)$/.test(id)) a.r85aChant = { turns: 9 };
+  // （第195回: 大きな呪文〈ドラグ・スレイブ など〉は そのまま うてる）
 }
 // 1回 使った ダメージ（かかし ぜんぶ）
 function useOnce(b, a, id, target) {
