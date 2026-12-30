@@ -250,12 +250,12 @@ export function r86bPlan(b, c, foes, mine, allies, fw) {
       const kind = bigs.length && b.boss && b.rng.chance(R86B_AI.mahou) ? 'mahou' : b.boss ? 'mamori' : 'seme';
       return { type: 'ability', id: plan.id, sakusen: kind };
     }
-    // 2) ボスや 強い 敵で、敵の ふつうの 強化が ある・とどめ・敵が 多くて MP が たっぷり → 太極・ギガ・スレイブ（ほかは ドラまたの オートに まかせる）
+    // 2) ボスや 強い 敵で、敵の ふつうの 強化が ある・とどめ・ボスの いない 戦いで 敵が 多くて MP が たっぷり → 太極・ギガ・スレイブ（ほかは ドラまたの オートに まかせる）
     if (hard && !tele && hasSig && sigOk(b, c)) {
       const pumped = foes.filter((f) => normalBuffs(f) > 0).length;
       const boss = foes.find((f) => f.boss);
       const est = boss ? estTai(b, c, boss) : 0;
-      if ((pumped >= 1 && c.mp >= c.maxMp * R86B_AI.taiMp) || (boss && est >= boss.hp) || (foes.length >= 2 && c.mp >= c.maxMp * 0.8)) {
+      if ((pumped >= 1 && c.mp >= c.maxMp * R86B_AI.taiMp) || (boss && est >= boss.hp) || (!boss && foes.length >= 2 && c.mp >= c.maxMp * 0.8)) {
         return { type: 'ability', id: 'chaos_gunshi_sig' };
       }
     }

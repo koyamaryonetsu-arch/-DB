@@ -604,6 +604,12 @@ test('第85回 A の オート: ボスには すぐ 大きな呪文・ざこに�
   // ギガ・スレイブ: ボスに とどめが させる 時
   const fin = pick('doramata', { boss: true }, (s) => { const e = s.b.enemies[0]; e.boss = true; e.hp = 300; s.me.mp = 400; });
   assert.ok(fin.out.filter((c) => c.id === 'doramata_sig').length >= 14, JSON.stringify(fin.out));
+  // ボス ＋ お供: はじめに ギガ・スレイブで MP を 0に しない（あとが 続かない）。大きな呪文は うつ
+  for (const [job, id] of [['doramata', 'doramata_sig'], ['chaos_gunshi', 'chaos_gunshi_sig']]) {
+    const start = pick(job, { boss: true, enemies: ['rockman', 'rockman'] }, (s) => { const e = s.b.enemies[0]; e.boss = true; e.hp = e.maxHp = 50000; s.me.mp = s.me.maxMp; });
+    assert.equal(start.out.filter((c) => c.id === id).length, 0, `${job} ${JSON.stringify(start.out)}`);
+    if (job === 'doramata') assert.ok(bigN(start.out) >= 14);
+  }
   // ざこ（こわくない 敵）には 普通の 呪文（MP を 大事に）
   for (const job of ['lina', 'doramata', 'chaos_gunshi', 'touka_madoushi']) {
     const weak = pick(job, { enemies: ['rockman', 'rockman', 'rockman'] }, (s) => { for (const e of s.b.enemies) { e.hp = e.maxHp = 30; e.atk = 1; } });

@@ -251,8 +251,8 @@ export function r85aPlan(b, c, foes, mine, allies, fw) {
   const single = ok.find((id) => ABILITIES[id].target === 'enemy');
   const wide = ok.find((id) => ABILITIES[id].target !== 'enemy' && !ABILITIES[id].effect.r85aGiga);
   const t = boss || foes.slice().sort((x, y) => y.hp - x.hp)[0];
-  // ギガ・スレイブ: ボスに とどめが させる 時・敵が 多くて MP が たっぷり ある 時（MP を 全部 使うので、ふだんは ドラグ・スレイブか ラグナ・ブレード）
-  if (giga && ((boss && gigaEst(b, c, t, giga) >= boss.hp) || (foes.length >= 2 && c.maxMp > 0 && c.mp >= c.maxMp * R85A_AI.gigaMp))) return { type: 'ability', id: giga };
+  // ギガ・スレイブ: ボスに とどめが させる 時・ボスの いない 戦いで 敵が 多くて MP が たっぷり ある 時（MP を 全部 使うので、ボスの はじめに うつと あとが 続かない。ふだんは ドラグ・スレイブか ラグナ・ブレード）
+  if (giga && ((boss && gigaEst(b, c, t, giga) >= boss.hp) || (!boss && foes.length >= 2 && c.maxMp > 0 && c.mp >= c.maxMp * R85A_AI.gigaMp))) return { type: 'ability', id: giga };
   if (single && (foes.length === 1 || !wide)) return { type: 'ability', id: single, target: t.id };
   if (wide) return { type: 'ability', id: wide, target: t.id };
   return null;
