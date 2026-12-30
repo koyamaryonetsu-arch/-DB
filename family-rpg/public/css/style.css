@@ -2379,7 +2379,7 @@ body.pic18-on #hud > *, body.pic18-on #touch * { pointer-events: none; }
 .voice18[data-slot='2'] { top: calc(var(--top) - var(--fs) * 2.7); }
 .voice18.note { width: max-content; max-width: 96vw; padding: 0.5em 2em; font-size: var(--fs); white-space: pre-line; text-align: center; line-height: 1.7; letter-spacing: 0.08em; color: #fbf7ec; }
 .voice18.note.low { --top: 25.6%; } /* 上の たなの 手紙。横は、たなの びんに 重ならない 床の 上 */
-@media (orientation: landscape) { .voice18 { --top: 15%; } .voice18.note.low { --top: 46%; } }
+@media (orientation: landscape) { .voice18 { --top: 15%; } .voice18.note.low { --top: 46%; } .voice18.note.side { left: 83%; } } /* side … 横の 画面だけ、右の 空いた 所へ（石に 耳を 当てる 人の 顔に かけない） */
 .voice18 .v18-who { display: block; font-size: 0.72em; line-height: 1.3; text-align: center; opacity: 0.85; }
 .owari19 { position: absolute; z-index: 40; transform: translate(-50%, -50%); padding: 0.1em 0.9em; font-size: calc(var(--fs) * 1.02); letter-spacing: 0.2em; color: #fff3c8; text-shadow: 0 0 0.25em #6a4a10, 0 0 0.25em #6a4a10, 0 0 0.6em #3a2808; animation: owari19 2.2s linear both; pointer-events: none; white-space: nowrap; } /* 第6部 第2章 第2幕: 結晶に のこった 言葉の 終わり */
 @keyframes owari19 { 0% { opacity: 0; margin-top: 0.6em; } 14%, 62% { opacity: 0.92; } 100% { opacity: 0; margin-top: -0.9em; } }

@@ -68,6 +68,6 @@ export function voice18(g, text, o = {}) {
   if (o?.delay) { const t = setTimeout(() => { later.delete(t); if (!g.busy && !g.battle) voice18(g, text, { ...o, delay: 0, late: true }); }, o.delay); later.add(t); return null; } // 夜の 声: 台本を 止めずに、画面の 側で 間を 空ける（場面・会話・戦いが 始まって いたら、のこりは 出さない）
   if (!o?.late) g.script?.closeDialog?.(); const note = !!o?.note, fx = document.getElementById('fx'), ms = note ? NOTE : text.length > 8 ? LONG : LIVE;
   if (note) document.querySelectorAll('.voice18.note').forEach((q) => q.remove());
-  const slot = note ? '0' : nextSlot(document.querySelectorAll('.voice18:not(.note)')), v = el('div', { class: note ? `voice18 note${o.note === 'low' ? ' low' : ''}` : 'voice18' }, !note && o?.name ? el('span', { class: 'v18-who', text: o.name }) : null, text);
+  const slot = note ? '0' : nextSlot(document.querySelectorAll('.voice18:not(.note)')), v = el('div', { class: note ? `voice18 note${typeof o.note === 'string' ? ` ${o.note}` : ''}` : 'voice18' }, !note && o?.name ? el('span', { class: 'v18-who', text: o.name }) : null, text);
   if (!note) v.dataset.slot = slot; v.style.animationDuration = `${ms}ms`; fx.append(v); if (!note) g.audio?.sfx?.('c18_voice'); setTimeout(() => v.remove(), ms - 40); return null;
 }
