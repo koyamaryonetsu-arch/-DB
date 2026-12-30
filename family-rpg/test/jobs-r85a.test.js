@@ -1,6 +1,6 @@
-// 第85回 A班: スレイヤーズの 系統（ためて うつ 大砲）のテスト
+// 第85回 A班: スレイヤーズの 系統（大きな呪文）のテスト
 // 大食いの旅の魔道士（上級職。魔法使い ＋ 料理人）→ 天才美少女魔道士リナ（超級職。男の子は 天才魔道士）→ ドラまた（伝説。リナ ＋ ほかの 超級職 1つ）
-// しくみ: となえる → 大砲の 呪文（ドラグ・スレイブ・ラグナ・ブレード・ギガ・スレイブ）・となえた あとの 呪文が 強く なる・早口・
+// しくみ: 大きな呪文（ドラグ・スレイブ・ラグナ・ブレード・ギガ・スレイブ）は いつでも うてる（第195回）・次の 呪文を 強く する 力・
 //         ギガ・スレイブ（のこりの MP 全部・上限）・ラグナ・ブレード（ききにくいを むし）・フレア・アロー・とう賊たいじ（お金）・定食（HP と MP）
 // （docs/plan-jobs-r79.md の 10-3・docs/plan-r85-jobs-a.md）
 import { test } from 'node:test';
@@ -17,7 +17,7 @@ import { JOB_SAY, JOB_SAY_MASC, jobDoneText } from '../public/js/shared/data/job
 import { TRIAL_WORDS, TRIAL_WORDS_MASC, trialJob, masterName } from '../public/js/shared/data/job-trials.js';
 import { VEHICLES } from '../public/js/shared/data/vehicles.js';
 import { PHANTOM_ADJ, phantomSkills } from '../public/js/shared/battle-trial.js';
-import { bigDualMult, CHANT_LEFT, CHANT_BOOST, HAYAKUCHI_ATB, GIGA_PER, GIGA_CAP, GIGA_BOSS, ENEMY_BIG, LOCK_REASON, R85A_AI, isBig, chanting, r85aLocked, gigaCap, r85aPub } from '../public/js/shared/battle-r85a.js';
+import { bigDualMult, CHANT_LEFT, CHANT_BOOST, BIG_BOOST, CHANT_LINE, GIGA_PER, GIGA_CAP, GIGA_BOSS, ENEMY_BIG, R85A_AI, isBig, chanting, gigaCap, r85aPub } from '../public/js/shared/battle-r85a.js';
 import { jobLabel, jobFor, jobHint } from '../public/js/shared/job-label.js';
 import { abilityFor } from '../public/js/shared/ability-label.js';
 import { newCharacter, changeJob, jobUnlocked, jobKnown, gainExp, expForLevel, fullHeal, learnedAbilities, hiraAllowed } from '../public/js/shared/stats.js';
@@ -32,13 +32,19 @@ import { VIEWS, paintVehicle, vehicleFrames, riderSpot } from '../public/js/clie
 import { Effects, BW, BH } from '../public/js/client/render/battlefx.js';
 import { PARTY_ANIMS } from '../public/js/client/render/battlefx-jobs2.js';
 import { R85A_ANIMS, R85A_SIGS, R85A_HIT, R85A_SFX, PARTY_ANIMS_R85A, playR85aFx } from '../public/js/client/render/battlefx-r85a.js';
-import { r85aMarks, r85aRow, chantReady } from '../public/js/client/battle-r85a.js';
+import { r85aMarks } from '../public/js/client/battle-r85a.js';
 import { r84bMarks } from '../public/js/client/battle-r84b.js';
 import { formOf } from '../public/js/shared/battle-r84b.js';
 import { reiLeft } from '../public/js/shared/battle-r84a.js';
 import { SFX_R26 } from '../public/js/client/sfx-r26.js';
 import { SFX_R33 } from '../public/js/client/sfx-r33.js';
 import { checkText, gameFiles } from '../tools/kanji-check.mjs';
+import { NEWS } from '../public/js/shared/data/news.js';
+import { setMasterR114, setSkillsR117 } from '../public/js/shared/data/master-r114.js';
+import { favClean, favApply } from '../public/js/shared/favorites.js';
+import { offList, toggleOffList } from '../public/js/shared/cmd-off.js';
+import { repairChar } from '../public/js/shared/world/save.js';
+import { exportCode, parseCode } from '../public/js/shared/world/transfer.js';
 
 const NEW = ['tabi_madoshi', 'lina', 'doramata'];
 // [名前, 段, なり方]
@@ -55,6 +61,10 @@ const GIRL = { body: 1 };
 const SCARY = /殺|死ね|ころす|ころし|血|いじめ/;
 const KANJI = /[一-鿿]/;
 const SCOPE = { enemy: /敵1体/, enemies: /敵全体/, group: /同じ種類の敵/, allies: /仲間全員/, ally: /仲間1人/, self: /自分/ };
+// なくした 技（第195回。家族の ねがい「唱えるは不要」）
+const GONE = ['ln_tonaeru', 'kon_tonaeru'];
+// 次の 呪文を 強く する 力（とうか交換・みんなで声を合わせる が 使う しくみ）を かける
+const charge = (b, me) => { const ev = { id: me.id, lines: [], upd: [] }; b.applyAbility(me, { name: 'ため', kind: 'skill', target: 'self', effect: { type: 'r85aChant' } }, {}, ev, 1); return ev; };
 const partsOf = (e) => (e.type === 'multi' ? e.parts : [e]);
 const textOk = (s, what) => assert.deepEqual(checkText(s), [], `${what}: ${s}`);
 const master = (c, ...jobs) => { for (const j of jobs) c.jobs[j] = { lv: JOB_MAX_LEVEL, b: 999 }; };
@@ -173,7 +183,7 @@ test('第85回 A の 職業: なれる 順番（魔法使いと 料理人 → �
   assert.ok(learnedAbilities(c).includes('dr_zelas'));
 });
 
-test('第85回 A の 職業: 能力の 合計（設計の 7.3・8.4・9.7）・段の はんい・魔力が 一番 高い・伝説の 上限を 越えない・お金と 早口', () => {
+test('第85回 A の 職業: 能力の 合計（設計の 7.3・8.4・9.7）・段の はんい・魔力が 一番 高い・伝説の 上限を 越えない・お金', () => {
   const sum = (j) => Object.values(JOBS[j].mods).reduce((a, b) => a + b, 0);
   NEW.forEach((j, i) => {
     const [lo, hi] = SUM_RANGE[JOBS[j].tier];
@@ -189,23 +199,22 @@ test('第85回 A の 職業: 能力の 合計（設計の 7.3・8.4・9.7）・�
   const legends = LEGEND_ORDER.filter((j) => j !== 'doramata');
   for (const k of ['mag', 'mp', 'agi']) assert.ok(JOBS.doramata.mods[k] <= Math.max(...legends.map((j) => JOBS[j].mods[k])), k);
   assert.ok(JOBS.doramata.mods.mag < JOBS.sennen_mage.mods.mag);
-  // 早口（伝説だけ）・お金が ふえる（今 ある 職業と おなじ くらい。足し算に ならない ＝ world/battles.js は いちばん 大きい 倍率）
-  assert.equal(JOBS.doramata.passive.hayakuchi, 0.25);
-  assert.equal(JOBS.doramata.passive.gold, 1.2);
+  // お金が ふえる（今 ある 職業と おなじ くらい。足し算に ならない ＝ world/battles.js は いちばん 大きい 倍率）
+  assert.deepEqual(JOBS.doramata.passive, { gold: 1.2 });
   assert.ok(!JOBS.lina.passive && !JOBS.tabi_madoshi.passive);
   const battles = readFileSync(new URL('../public/js/shared/world/battles.js', import.meta.url), 'utf8');
   assert.match(battles, /Math\.max\(1, \.\.\.Object\.values\(ctx\.actorMap\)\.map\(\(w\) => JOBS\[worn\(w\?\.char\)\?\.job\]\?\.passive\?\.gold/);
 });
 
 // ───────────── 技 ─────────────
-test('第85回 A の 技: 6こ（伝説は Lv1・3・5・7・8・10）・看板の 技・せつめい・文字・名前が かぶらない', () => {
+test('第85回 A の 技: 6こ（リナは 5こ・伝説は Lv1・3・5・7・8・10）・看板の 技・せつめい・文字・名前が かぶらない', () => {
   const names = new Map();
   for (const [id, a] of Object.entries(ABILITIES)) if (!a.hidden) names.set(a.name, [...(names.get(a.name) || []), id]);
   const mine = new Set();
   for (const j of NEW) {
     const job = JOBS[j];
-    assert.equal(job.learn.length, 6);
-    assert.deepEqual(job.learn.map(([l]) => l), JOBS[j].tier === 3 ? [1, 3, 5, 7, 8, 10] : [1, 2, 3, 5, 7, 10]);
+    // 第195回: リナは「唱える」が なくなって 5こ（後の 技を 前へ ずらした。後ろへは ずらさない）
+    assert.deepEqual(job.learn.map(([l]) => l), { tabi_madoshi: [1, 2, 3, 5, 7, 10], lina: [1, 2, 4, 7, 10], doramata: [1, 3, 5, 7, 8, 10] }[j]);
     const mps = job.learn.map(([, id]) => ABILITIES[id].mp);
     assert.ok(mps.slice(0, -1).every((m) => m < mps.at(-1)), `${j}: Lv10 の 技が 一番 MPを 使う`);
     const sig = `${j}_sig`;
@@ -233,9 +242,9 @@ test('第85回 A の 技: 6こ（伝説は Lv1・3・5・7・8・10）・看板�
   assert.deepEqual([...mine].sort(), Object.keys(R85A_ABILITIES).sort());
   // 設計の 技の 名前（10-3 の 表。かえた 名前は docs/plan-r85-jobs-a.md）
   assert.deepEqual(JOBS.tabi_madoshi.learn.map(([, id]) => ABILITIES[id].name), ['ファイアーボール', '大もり定食', 'ライティング', 'ディグ・ボルト', '盗賊たいじ', 'フレア・アロー']);
-  assert.deepEqual(JOBS.lina.learn.map(([, id]) => ABILITIES[id].name), ['エルメキア・ランス', '唱える', 'ブラム・ブレイザー', 'レイ・ウイング', 'リカバリィ', 'ドラグ・スレイブ']);
+  assert.deepEqual(JOBS.lina.learn.map(([, id]) => ABILITIES[id].name), ['エルメキア・ランス', 'ブラム・ブレイザー', 'レイ・ウイング', 'リカバリィ', 'ドラグ・スレイブ']);
   assert.deepEqual(JOBS.doramata.learn.map(([, id]) => ABILITIES[id].name), ['ゼラス・ブリッド', 'ぞうふくの石', 'ラグナ・ブレード', '特もり定食', 'ドラゴンもまたいで通る', 'ギガ・スレイブ']);
-  // 大砲の 呪文（となえて から）は 3つ。今の どの 呪文より 強い（ギガ・スレイブは MP しだい）
+  // 大きな呪文は 3つ。今の どの 呪文より 強い（ギガ・スレイブは MP しだい）
   assert.deepEqual(Object.keys(R85A_ABILITIES).filter((id) => isBig(ABILITIES[id])).sort(), [...BIGS].sort());
   const mid = (a) => (a.effect.base[0] + a.effect.base[1]) / 2;
   // （幻の職業〈tier 4〉の 呪文も ふくめて）
@@ -260,9 +269,8 @@ test('第85回 A の 技は 全部 戦いで 使えて、攻撃技は ダメー�
   for (const j of NEW) {
     for (const [, id] of JOBS[j].learn) {
       const { b, me } = setup(j, { seed: ++n, enemies: ['rockman', 'rockman'] });
-      if (isBig(ABILITIES[id])) use(b, me, { type: 'ability', id: 'ln_tonaeru' });
       const act = use(b, me, { type: 'ability', id, target: ABILITIES[id].target === 'ally' ? me.id : undefined });
-      assert.ok(act && !act.lines.some((l) => l.includes('MPが足りない') || l.includes('効果がなかった') || l.includes('形にならなかった')), `${id}: ${act?.lines}`);
+      assert.ok(act && !act.lines.some((l) => l.includes('MPが足りない') || l.includes('効果がなかった')), `${id}: ${act?.lines}`);
       for (const l of act.lines) textOk(l, id);
       if (abilityRole(ABILITIES[id]) === 'dmg') assert.ok(dmgOf(act) > 0, `${id} の ダメージ: ${act.lines}`);
     }
@@ -272,149 +280,212 @@ test('第85回 A の 技は 全部 戦いで 使えて、攻撃技は ダメー�
     for (let i = 0; i < 12; i++) {
       const cmd = decideAlly(s.b, s.me);
       assert.ok(cmd?.type, `${j}: ${JSON.stringify(cmd)}`);
-      assert.ok(!(cmd.type === 'ability' && isBig(ABILITIES[cmd.id])), `${j}: 唱えて いないのに 大砲を 選んだ`);
       if (cmd.type === 'ability') used++;
     }
     assert.ok(used > 0, `${j}: オートでも 技を 使う`);
   }
 });
 
-// ───────────── となえる ─────────────
-test('第85回 A の 唱える: 唱えて いないと 大砲は 選べない（理由・オート・画面で うすく）→ 唱えると うてて、うつと 消える', () => {
-  const { b, me } = setup('lina', { enemies: ['rockman', 'rockman'] });
+// ───────────── 大きな呪文は いつでも（第195回） ─────────────
+test('第195回: 大きな呪文は、先に 何も しなくても、いつでも うてる（1手目・続けて・ほかの 職業でも）・理由や うすい 表示は ない', () => {
+  for (const [job, id] of [['lina', 'lina_sig'], ['doramata', 'dr_ragna'], ['doramata', 'doramata_sig'], ['chaos_gunshi', 'kon_ragna'], ['chaos_gunshi', 'kon_dragslave'], ['chaos_gunshi', 'chaos_gunshi_sig'], ['touka_madoushi', 'tk_blade'], ['touka_madoushi', 'touka_madoushi_sig']]) {
+    assert.ok(isBig(ABILITIES[id]), id);
+    const { b, me } = setup(job, { enemies: ['rockman', 'rockman'] });
+    assert.equal(canUse(b, me, id), true, `${id}: オートも えらべる`);
+    // 1手目・すぐ 次の 番も
+    for (let k = 0; k < 2; k++) {
+      me.mp = 999;
+      const act = use(b, me, { type: 'ability', id });
+      assert.ok(dmgOf(act) > 0, `${id}: ${act.lines}`);
+      for (const l of act.lines) { textOk(l, id); assert.ok(!l.includes('唱え'), l); }
+    }
+  }
+  // 呪文ふうじの 間と MP が たりない 時は、ほかの 呪文と 同じで うてない
+  const { b, me } = setup('lina');
   assert.ok(readyUp(b, me));
-  const r = b.command(me.id, { type: 'ability', id: 'lina_sig' }, 's1');
-  assert.equal(r.ok, false);
-  assert.equal(r.reason, LOCK_REASON);
-  textOk(LOCK_REASON, 'reason');
-  assert.equal(canUse(b, me, 'lina_sig'), false, 'オートも えらばない');
-  assert.equal(r85aLocked(me, ABILITIES.lina_sig), true);
-  assert.deepEqual(r85aRow(ABILITIES.lina_sig, pub(me)), { off: true, tag: '<span class="tag muted">唱えてから</span>' });
-  assert.deepEqual(r85aRow(ABILITIES.ln_elmekia, pub(me)), { off: false, tag: '' }, '普通の 呪文は そのまま');
-  assert.equal(pub(me).r85aChant, 0);
-  // となえる → 札・うてる
-  const ch = use(b, me, { type: 'ability', id: 'ln_tonaeru' });
-  assert.equal(ch.r85aChant, me.id);
-  for (const l of ch.lines) textOk(l, 'chant');
-  assert.ok(chanting(me));
-  assert.equal(pub(me).r85aChant, CHANT_LEFT);
-  assert.deepEqual(r85aMarks(pub(me)).map((m) => m.text), [`唱え${CHANT_LEFT}`]);
-  assert.equal(chantReady(pub(me)), true);
-  assert.deepEqual(r85aRow(ABILITIES.lina_sig, pub(me)), { off: false, tag: '' });
-  assert.equal(canUse(b, me, 'lina_sig'), true);
-  const big = use(b, me, { type: 'ability', id: 'lina_sig' });
-  assert.ok(dmgOf(big) > 0 && big.results.filter((x) => x.dmg > 0).length === 2, '敵全体');
-  assert.equal(big.r85aChantEnd, me.id);
-  assert.ok(!me.r85aChant && !chanting(me), 'うつと 消える');
-  assert.equal(pub(me).r85aChant, 0);
-  assert.deepEqual(r85aMarks(pub(me)), []);
-  assert.equal(b.command(me.id, { type: 'ability', id: 'lina_sig' }, 's1').ok, false);
-  // 敵には 札は 出ない（r85aPub は 仲間だけ）
-  assert.deepEqual(r85aPub(b.enemies[0]), {});
+  me.mp = 1;
+  assert.equal(b.command(me.id, { type: 'ability', id: 'lina_sig' }, 's1').reason, 'MPが足りない');
+  me.mp = 999;
+  me.status.silence = { turns: 2 };
+  assert.equal(canUse(b, me, 'lina_sig'), false);
+  // 転職した あとも
+  const s = setup('archmage', { extra: ['tabi_madoshi', 'lina', 'mage', 'cook'] });
+  s.me.abilities = learnedAbilities(s.c);
+  assert.ok(dmgOf(use(s.b, s.me, { type: 'ability', id: 'lina_sig' })) > 0);
+  // 画面: うすく する きまりは ない
+  const battle = readFileSync(new URL('../public/js/client/battle.js', import.meta.url), 'utf8');
+  assert.ok(!/r85aRow|r85\.off|唱えてから/.test(battle));
 });
 
-test('第85回 A の 唱える: 普通の 呪文を うつと その 呪文が 強く なって 消える・呪文で ない 行動では 消えない・3回 動くと 消える', () => {
-  const plain = [], boosted = [];
-  for (let seed = 1; seed <= 16; seed++) {
-    const s = setup('lina', { seed });
-    plain.push(dmgOf(use(s.b, s.me, { type: 'ability', id: 'ln_elmekia' })));
-    const t = setup('lina', { seed });
-    use(t.b, t.me, { type: 'ability', id: 'ln_tonaeru' });
-    const act = use(t.b, t.me, { type: 'ability', id: 'ln_elmekia' });
-    assert.ok(act.lines.some((l) => l.includes('呪文が強くなった')));
-    assert.ok(!t.me.r85aChant, '普通の 呪文でも 消える');
-    boosted.push(dmgOf(act));
+test('第195回: 威力と MP は 前の まま・「唱える」と「混沌の唱え」は 技にも 覚える 一覧にも ない・「先に唱える」の 文が 残らない', () => {
+  const same = { lina_sig: [36, [284, 316]], dr_ragna: [32, [430, 490]], doramata_sig: [40, [1, 1]], kon_ragna: [34, [440, 500]], kon_dragslave: [38, [290, 322]], chaos_gunshi_sig: [46, [1, 1]], tk_blade: [18, [270, 310]], touka_madoushi_sig: [40, [330, 370]] };
+  setMasterR114(false); setSkillsR117(false);
+  try {
+    for (const [id, [mp, base]] of Object.entries(same)) {
+      assert.equal(ABILITIES[id].mp, mp, id);
+      assert.deepEqual(ABILITIES[id].effect.base, base, id);
+    }
+  } finally { setMasterR114(true); setSkillsR117(true); }
+  assert.equal(GIGA_PER, 4); assert.equal(GIGA_CAP, 4000); assert.equal(GIGA_BOSS, 0.3); assert.equal(ENEMY_BIG, 0.5);
+  for (const id of GONE) {
+    assert.equal(ABILITIES[id], undefined, id);
+    for (const j of Object.values(JOBS)) assert.ok(!(j.learn || []).some(([, x]) => x === id), j.id);
+    for (const h of Object.values(HIRAMEKI)) assert.ok(!(id in (h.from || {})));
   }
-  const ratio = avg(boosted) / avg(plain);
-  assert.ok(Math.abs(ratio - CHANT_BOOST) < 0.15, `唱えた あとの 呪文 ${ratio.toFixed(2)}倍`);
+  // この 系統の 技・職業・うわさ・試練の 文（男の子の 文も）
+  const jobs = ['tabi_madoshi', 'lina', 'doramata', 'chaos_gunshi', 'touka_madoushi'];
+  const texts = [CHANT_LINE];
+  for (const j of jobs) texts.push(JOBS[j].desc, JOBS[j].masc?.desc, JOBS[j].masc?.hint, JOB_HINTS[j], TRIAL_WORDS[j], TRIAL_WORDS_MASC[j], JOB_SAY[j]);
+  for (const a of Object.values(ABILITIES)) if (jobs.includes(a.job)) texts.push(a.name, a.desc, a.cast, a.masc?.desc, a.masc?.cast, ...partsOf(a.effect || {}).map((p) => p.msg));
+  for (const x of texts.filter(Boolean)) assert.ok(!/唱え|となえ|早口|2ターン|ためて撃つ/.test(x), x);
+  // お知らせ
+  const n = NEWS.find((x) => x.id === 'r195-no-chant');
+  assert.ok(n && n.title.length <= 14 && n.text.length <= 170 && !/\s/.test(n.title), n?.title);
+  textOk(n.title, 'news'); textOk(n.text, 'news');
+});
+
+test('第195回 の 古い セーブ: なくした 2つの 技の 番号が 使った 回数・お気に入り・使わない 技に 残って いても、読みこみ・戦い・引っこしコードが こわれない', () => {
+  const c = newCharacter({ id: 'p1', name: 'ヒナ', job: 'mage', look: GIRL });
+  gainExp(c, expForLevel(60));
+  masterChain(c, 'chaos_gunshi'); master(c, 'chaos_gunshi');
+  c.jobs.lina = { lv: 7, b: 40 };
+  c.job = 'lina';
+  c.skillUse = { ln_tonaeru: 120, kon_tonaeru: 30, lina_sig: 90 };
+  c.favorites = ['ln_tonaeru', 'lina_sig', 'kon_tonaeru', 'ln_elmekia'];
+  c.favSets = { chaos_gunshi: ['kon_tonaeru', 'kon_ragna'], doramata: ['ln_tonaeru', 'dr_ragna'] };
+  c.autoOff = ['ln_tonaeru', 'ln_blam']; c.cmdOff = ['kon_tonaeru'];
+  c.hirameki = ['ln_tonaeru'];
+  c.feats = { ...(c.feats || {}), use: { ...(c.feats?.use || {}), support: 210 } };
+  const jobs0 = JSON.stringify(c.jobs);
+  const check = (d, what) => {
+    assert.deepEqual(d.jobs.lina, { lv: 7, b: 40 }, `${what}: 職業レベル`);
+    assert.equal(d.jobs.doramata.lv, JOB_MAX_LEVEL, `${what}: 極めた 印`);
+    assert.equal(d.skillUse.ln_tonaeru, 120, `${what}: 使った 回数は 消さない`);
+    const ids = learnedAbilities(d);
+    for (const id of GONE) assert.ok(!ids.includes(id), id);
+    assert.ok(ids.includes('dr_ragna') && ids.includes('ln_raywing') && !ids.includes('lina_sig') && ids.every((id) => ABILITIES[id]));
+    for (const id of favClean(d.favorites)) assert.ok(ABILITIES[id], id);
+    const b = new Battle({ rng: makeRng(5), allies: [{ char: d, controller: 's1' }], enemies: ['rockman'], canFlee: true });
+    const me = b.allies[0];
+    b.enemies[0].actions = [{ w: 1, id: 'm_nothing' }]; b.enemies[0].hp = b.enemies[0].maxHp = 50000;
+    me.mp = me.maxMp = 999;
+    assert.ok(!me.abilities.some((id) => GONE.includes(id)) && me.autoOff.includes('ln_blam'));
+    // 前の 画面の まま「唱える」を 送って きても、ことわる だけ
+    assert.ok(readyUp(b, me));
+    assert.equal(b.command(me.id, { type: 'ability', id: 'ln_tonaeru' }, 's1').ok, false);
+    assert.ok(dmgOf(use(b, me, { type: 'ability', id: 'dr_ragna' })) > 0);
+    for (let i = 0; i < 30; i++) assert.ok(!GONE.includes(decideAlly(b, me)?.id));
+    JSON.stringify(pub(me));
+  };
+  const fixed = repairChar(JSON.parse(JSON.stringify(c)), 'p1');
+  assert.equal(JSON.stringify(fixed.jobs), jobs0);
+  check(fixed, '読みこみ');
+  // お気に入りの さわり方・使わない 技の 切りかえ
+  assert.ok(favApply(fixed.favorites, 'ln_elmekia', 'remove', new Set(learnedAbilities(fixed))).ok);
+  assert.ok(Array.isArray(toggleOffList(offList(fixed), learnedAbilities(fixed), 'off', 'dr_ragna')));
+  assert.ok(changeJob(fixed, 'chaos_gunshi').ok && changeJob(fixed, 'lina').ok);
+  // 引っこしコード
+  const back = parseCode(exportCode(JSON.parse(JSON.stringify(c))));
+  assert.ok(back.ok, JSON.stringify(back.reason));
+  check(repairChar(back.char, 'p1'), '引っこし');
+});
+
+// ───────────── 次の 呪文を 強く する 力（とうか交換・みんなで声を合わせる） ─────────────
+test('第85回 A の 次の 呪文を 強く する 力: 普通の 呪文は 1.5倍・大きな呪文は 1.2倍で 消える・呪文で ない 行動では 消えない・3回 動くと 消える', () => {
+  assert.equal(CHANT_BOOST, 1.5); assert.equal(BIG_BOOST, 1.2);
+  for (const [job, id, k] of [['lina', 'ln_elmekia', CHANT_BOOST], ['lina', 'lina_sig', BIG_BOOST], ['doramata', 'dr_ragna', BIG_BOOST]]) {
+    const plain = [], boosted = [];
+    for (let seed = 1; seed <= 16; seed++) {
+      const s = setup(job, { seed });
+      plain.push(dmgOf(use(s.b, s.me, { type: 'ability', id })));
+      const t = setup(job, { seed });
+      charge(t.b, t.me);
+      const act = use(t.b, t.me, { type: 'ability', id });
+      assert.ok(act.lines.some((l) => l.includes('呪文が強くなった')));
+      for (const l of act.lines) textOk(l, id);
+      assert.ok(!t.me.r85aChant && act.r85aChantEnd === t.me.id, 'うつと 消える');
+      boosted.push(dmgOf(act));
+    }
+    const ratio = avg(boosted) / avg(plain);
+    assert.ok(Math.abs(ratio - k) < 0.12, `${id} ${ratio.toFixed(2)}倍`);
+  }
   // 呪文で ない 行動（特技・身を 守る・回復）では 消えない。3回 動くと 消える
   const { b, me } = setup('lina');
-  use(b, me, { type: 'ability', id: 'ln_tonaeru' });
+  const ev = charge(b, me);
+  assert.equal(ev.r85aChant, me.id);
+  assert.deepEqual(ev.lines, [CHANT_LINE]);
+  textOk(CHANT_LINE, 'line');
+  assert.equal(pub(me).r85aChant, CHANT_LEFT);
+  assert.deepEqual(r85aMarks(pub(me)).map((m) => m.text), [`呪文↑${CHANT_LEFT}`]);
   use(b, me, { type: 'ability', id: 'ln_raywing' });
   assert.equal(me.r85aChant?.left, 2);
   defend(b, me);
   assert.equal(me.r85aChant?.left, 1, '身を 守るのも 1回の 行動');
   const third = use(b, me, { type: 'ability', id: 'ln_recovery', target: me.id });
   assert.ok(!me.r85aChant, '3回 動いたら 消える');
-  assert.ok(third.lines.some((l) => l.includes('唱えた力が、消えてしまった')));
-  assert.equal(b.command(me.id, { type: 'ability', id: 'lina_sig' }, 's1').ok, false);
-  // もう一度 となえると のこりが もどる
-  use(b, me, { type: 'ability', id: 'ln_tonaeru' });
+  assert.ok(third.lines.some((l) => l.includes('ためた力が、消えてしまった')));
+  assert.equal(pub(me).r85aChant, 0);
+  assert.deepEqual(r85aMarks(pub(me)), []);
+  // もう一度 かけると のこりが もどる
+  charge(b, me);
   use(b, me, { type: 'ability', id: 'ln_raywing' });
-  const again = use(b, me, { type: 'ability', id: 'ln_tonaeru' });
-  assert.ok(again.lines.some((l) => l.includes('唱えなおした')));
+  charge(b, me);
   assert.equal(me.r85aChant.left, CHANT_LEFT);
+  // 敵には 札は 出ない（r85aPub は 仲間だけ）
+  assert.deepEqual(r85aPub(b.enemies[0]), {});
 });
 
-test('第85回 A の 唱える: ねむり・マヒ・呪文ふうじ・倒れると 消える（その 間は 大砲も 選べない）', () => {
+test('第85回 A の 次の 呪文を 強く する 力: ねむり・マヒ・呪文ふうじ・倒れると 消える', () => {
   for (const st of ['sleep', 'paralyze', 'silence']) {
     const { b, me } = setup('lina');
-    use(b, me, { type: 'ability', id: 'ln_tonaeru' });
+    charge(b, me);
     me.status[st] = { turns: 2 };
-    assert.equal(chanting(me), false, `${st} の 間は うてない`);
-    assert.equal(canUse(b, me, 'lina_sig'), false);
-    assert.equal(chantReady(pub(me)), false);
+    assert.equal(chanting(me), false, st);
     const ev = runUntilAct(b, me.id) || (readyUp(b, me) && use(b, me, { type: 'attack' }));
     assert.ok(!me.r85aChant, `${st}: 自分の 番で 消える`);
-    assert.ok(ev.lines.some((l) => l.includes('唱えていた呪文が、消えてしまった')), `${st}: ${ev.lines}`);
+    assert.ok(ev.lines.some((l) => l.includes('ためていた力が、消えてしまった')), `${st}: ${ev.lines}`);
   }
   // たおれる
   const { b, me } = setup('lina', { act: 'attack' });
-  use(b, me, { type: 'ability', id: 'ln_tonaeru' });
+  charge(b, me);
   me.hp = 1;
-  const foe = b.enemies[0];
-  foe.atk = 9999;
+  b.enemies[0].atk = 9999;
   for (let i = 0; i < 400 && me.alive; i++) b.tick(50);
   assert.equal(me.alive, false);
   assert.ok(!me.r85aChant, '倒れると 消える');
 });
 
-test('第85回 A の 唱える: ほかの 職業に 転職した あとも、唱えると 大砲の 呪文を 覚えて いれば 使える', () => {
-  const { b, me, c } = setup('archmage', { extra: ['tabi_madoshi', 'lina', 'mage', 'cook'] });
-  me.abilities = learnedAbilities(c);
-  assert.ok(me.abilities.includes('ln_tonaeru') && me.abilities.includes('lina_sig'));
-  assert.ok(readyUp(b, me));
-  assert.equal(b.command(me.id, { type: 'ability', id: 'lina_sig' }, 's1').ok, false);
-  use(b, me, { type: 'ability', id: 'ln_tonaeru' });
-  const act = use(b, me, { type: 'ability', id: 'lina_sig' });
-  assert.ok(dmgOf(act) > 0);
-  assert.ok(!me.r85aChant);
-  // 敵の がわ（職業の試練の まぼろし・鏡の うつし身）は となえずに うつ（力は ENEMY_BIG 倍）
-  const s = setup('lina', { enemies: ['rockman'] });
-  const m = s.b.enemies[0];
-  m.abilities = ['lina_sig'];
-  assert.equal(r85aLocked(m, ABILITIES.lina_sig), false);
-  assert.ok(ENEMY_BIG > 0 && ENEMY_BIG < 1);
-  // まぼろしは となえるを 使わない（大砲は 半分の 力で うつ）
-  for (const j of ['lina', 'doramata']) for (const id of phantomSkills(j)) assert.notEqual(ABILITIES[id].effect.type, 'r85aChant', `${j}: ${id}`);
-});
-
-test('第85回 A の 早口: ドラまたは 時々（25%）唱えた ターンに すぐ 動ける・リナは ない', () => {
-  let haya = 0;
-  const N = 160;
-  for (let seed = 1; seed <= N; seed++) {
-    const { b, me } = setup('doramata', { seed });
-    const ev = use(b, me, { type: 'ability', id: 'ln_tonaeru' });
-    if (ev.r85aHaya) {
-      haya++;
-      assert.equal(me.atb, HAYAKUCHI_ATB, 'すぐに 次の 番');
-      assert.ok(ev.lines.some((l) => l.includes('早口')));
+test('第195回: 敵の がわ（職業の試練の まぼろし・うつし身）の 大きな呪文は 前と 同じ 半分の 力', () => {
+  const dmg = (side) => {
+    const xs = [];
+    for (let seed = 1; seed <= 12; seed++) {
+      const { b, me } = setup('lina', { seed });
+      const m = b.enemies[0];
+      m.mag = me.mag; m.mp = 999; m.resist = {}; me.resist = {}; me.hp = me.maxHp = 99999;
+      const [from, to] = side === 'enemy' ? [m, me] : [me, m];
+      const ev = { id: from.id, lines: [], upd: [], results: [] };
+      const seen = [];
+      const calc = b.calcMagic.bind(b);
+      b.calcMagic = (x, t, e, pow, ...rest) => { seen.push(pow); return calc(x, t, e, pow, ...rest); };
+      b.applyAbility(from, ABILITIES.lina_sig, { type: 'ability', id: 'lina_sig' }, ev, 1);
+      xs.push(seen[0]);
+      assert.ok(ev.results.some((r) => r.id === to.id && r.dmg > 0));
     }
-  }
-  assert.ok(haya / N > 0.15 && haya / N < 0.36, `早口 ${haya}/${N}`);
-  for (let seed = 1; seed <= 30; seed++) {
-    const { b, me } = setup('lina', { seed });
-    assert.ok(!use(b, me, { type: 'ability', id: 'ln_tonaeru' }).r85aHaya);
-  }
+    return avg(xs);
+  };
+  assert.equal(dmg('ally'), 1);
+  assert.equal(dmg('enemy'), ENEMY_BIG);
+  // まぼろしは 次の 呪文を 強く する 技を 使わない
+  for (const j of ['lina', 'doramata', 'chaos_gunshi', 'touka_madoushi']) for (const id of phantomSkills(j)) assert.ok(!partsOf(ABILITIES[id].effect).some((p) => ['r85aChant', 'r86bChantAll'].includes(p.type)), `${j}: ${id}`);
 });
 
-// ───────────── 大砲の 呪文 ─────────────
+// ───────────── 大きな呪文 ─────────────
 test('第85回 A の ギガ・スレイブ: 残りの MP を 全部 使う・MP が 多いほど 強い・上限（MP 999 でも ボスを 1発で 倒せない）・MP 0 → 定食で 回復', () => {
-  const shot = (mp, seed = 3) => {
+  const shot = (mp, seed = 3, ch = false) => {
     const { b, me } = setup('doramata', { seed, enemies: ['rockman', 'rockman'] });
     for (const e of b.enemies) { e.hp = e.maxHp = 999999; }
     me.mp = mp;
-    use(b, me, { type: 'ability', id: 'ln_tonaeru' });
+    if (ch) charge(b, me);
     const act = use(b, me, { type: 'ability', id: 'doramata_sig' });
     assert.equal(me.mp, 0, 'MP は 0');
     assert.ok(act.r85aGiga && act.r85aGiga.used >= mp - 10);
@@ -425,6 +496,9 @@ test('第85回 A の ギガ・スレイブ: 残りの MP を 全部 使う・MP 
   assert.equal(lo.act.results.filter((r) => r.dmg > 0).length, 2, '敵全体');
   const max = shot(999);
   assert.ok(max.d <= GIGA_CAP, `上限 ${max.d}`);
+  // 力を ためて うっても（1.2倍）上限は こえない
+  assert.ok(shot(80, 3, true).d > lo.d * 1.1);
+  assert.ok(shot(999, 3, true).d <= GIGA_CAP);
   assert.equal(gigaCap({ boss: false }), GIGA_CAP);
   // ボス: 最大HP の GIGA_BOSS まで（MP 999 でも 1発で たおせない）
   const { b, me } = setup('doramata', { boss: true, enemies: ['rockman'] });
@@ -432,7 +506,7 @@ test('第85回 A の ギガ・スレイブ: 残りの MP を 全部 使う・MP 
   boss.boss = true;
   boss.hp = boss.maxHp = 6000;
   me.mp = me.maxMp = 999;
-  use(b, me, { type: 'ability', id: 'ln_tonaeru' });
+  charge(b, me);
   const act = use(b, me, { type: 'ability', id: 'doramata_sig' });
   assert.ok(boss.alive && boss.hp >= boss.maxHp * (1 - GIGA_BOSS) - 1, `ボスは 残る ${boss.hp}`);
   assert.ok(dmgOf(act) <= boss.maxHp * GIGA_BOSS + 1);
@@ -442,12 +516,12 @@ test('第85回 A の ギガ・スレイブ: 残りの MP を 全部 使う・MP 
   const eat = use(b, me, { type: 'ability', id: 'tm_oomori' });
   assert.ok(me.mp >= 12 && me.mp <= 18, `大もり定食の MP ${me.mp}`);
   assert.ok(eat.results.some((r) => r.id === me.id && r.heal > 0));
-  // 特もり定食: 仲間全員の HP と MP を 少し（大砲を うち続けられる ほどは もどらない）
+  // 特もり定食: 仲間全員の HP と MP を 少し（大きな呪文を うち続けられる ほどは もどらない）
   const before = me.mp;
   use(b, me, { type: 'ability', id: 'dr_tokumori' });
   assert.ok(me.mp - before <= 10 - ABILITIES.dr_tokumori.mp + 1);
   const per = (id) => partsOf(ABILITIES[id].effect).find((p) => p.type === 'mpHeal').base[1];
-  assert.ok(per('tm_oomori') < ABILITIES.ln_tonaeru.mp + ABILITIES.lina_sig.mp, '1回で 大砲 1発ぶんは もどらない');
+  assert.ok(per('tm_oomori') < ABILITIES.lina_sig.mp, '1回で 大きな呪文 1発ぶんは もどらない');
   assert.ok(per('dr_tokumori') < ABILITIES.dr_ragna.mp);
 });
 
@@ -457,7 +531,6 @@ test('第85回 A の ラグナ・ブレード: 敵1体に 特大・ききにく�
     const t = b.enemies[0];
     t.resist = { ...t.resist, dark: resist };
     t.defending = defending;
-    use(b, me, { type: 'ability', id: 'ln_tonaeru' });
     return use(b, me, { type: 'ability', id: 'dr_ragna' });
   };
   const base = dmgOf(hit(1));
@@ -469,7 +542,6 @@ test('第85回 A の ラグナ・ブレード: 敵1体に 特大・ききにく�
   // ボスの しかけ（前ぶれ・形態）は こわさない（敵は 動かない ように 行動ゲージを ずっと 0 に）
   const { b, me } = setup('doramata', { seed: 6 });
   const t = b.enemies[0];
-  use(b, me, { type: 'ability', id: 'ln_tonaeru' });
   t.telegraph = { name: '大技', left: 2 };
   t.form = 'x';
   t.atb = -1e9;
@@ -504,7 +576,7 @@ test('第85回 A の フレア・アロー・盗賊たいじ・ドラゴンも�
 });
 
 // ───────────── オート ─────────────
-test('第85回 A の オート: ボスには 唱える → 大砲・ざこには 普通の 呪文・前触れの 時は 唱えない・MP が 少ないと 定食・ほかの 職業は 変わらない', () => {
+test('第85回 A の オート: ボスには すぐ 大きな呪文・ざこには 普通の 呪文・前触れの 時は まかせる・MP が 少ないと 定食・ほかの 職業は 変わらない', () => {
   const pick = (job, o = {}, fn = () => {}) => {
     const s = setup(job, { seed: 11, ...o });
     s.me.abilities = learnedAbilities(s.c);
@@ -513,29 +585,44 @@ test('第85回 A の オート: ボスには 唱える → 大砲・ざこには
     for (let i = 0; i < 20; i++) out.push(decideAlly(s.b, s.me));
     return { s, out };
   };
-  // ボス: となえる
+  const bigN = (out) => out.filter((c) => isBig(ABILITIES[c.id])).length;
+  // ボス: 1体 → ラグナ・ブレード・2体 → ドラグ・スレイブ（1手目から）
   const boss = pick('lina', { boss: true, enemies: ['rockman'] }, (s) => { s.b.enemies[0].boss = true; });
-  assert.ok(boss.out.some((c) => c.id === 'ln_tonaeru'), 'ボスには 唱える');
-  // となえて いれば 大砲（1体 → ラグナ・ブレード・2体 → ドラグ・スレイブ）
-  const one = pick('doramata', { boss: true }, (s) => { s.b.enemies[0].boss = true; s.me.r85aChant = { left: 3 }; s.me.mp = 300; });
-  assert.ok(one.out.every((c) => c.id === 'dr_ragna'), JSON.stringify(one.out[0]));
-  const two = pick('lina', { boss: true, enemies: ['rockman', 'rockman'] }, (s) => { s.me.r85aChant = { left: 3 }; });
-  assert.ok(two.out.every((c) => c.id === 'lina_sig'));
+  assert.ok(bigN(boss.out) >= 14 && boss.out.some((c) => c.id === 'lina_sig'), JSON.stringify(boss.out));
+  const one = pick('doramata', { boss: true }, (s) => { s.b.enemies[0].boss = true; s.me.mp = 300; });
+  assert.ok(one.out.filter((c) => c.id === 'dr_ragna').length >= 14, JSON.stringify(one.out[0]));
+  const two = pick('lina', { boss: true, enemies: ['rockman', 'rockman'] });
+  assert.ok(two.out.filter((c) => c.id === 'lina_sig').length >= 14);
+  // 力を ためて いる 時は かならず
+  const on = pick('lina', { boss: true, enemies: ['rockman', 'rockman'] }, (s) => { s.me.r85aChant = { left: 3 }; });
+  assert.ok(on.out.every((c) => c.id === 'lina_sig'));
+  // ガンガンいこうぜ でも 大きな呪文・「使わない技」に した 物は えらばない
+  const gan = pick('lina', { boss: true }, (s) => { s.b.enemies[0].boss = true; s.me.tactics = 'aggressive'; });
+  assert.ok(bigN(gan.out) >= 14);
+  const off = pick('lina', { boss: true }, (s) => { s.b.enemies[0].boss = true; s.me.autoOff = ['lina_sig']; });
+  assert.equal(bigN(off.out), 0);
   // ギガ・スレイブ: ボスに とどめが させる 時
-  const fin = pick('doramata', { boss: true }, (s) => { const e = s.b.enemies[0]; e.boss = true; e.hp = 300; s.me.r85aChant = { left: 3 }; s.me.mp = 400; });
-  assert.ok(fin.out.every((c) => c.id === 'doramata_sig'));
-  // ざこ（こわくない 敵）には となえない
-  const weak = pick('lina', { enemies: ['rockman', 'rockman', 'rockman'] }, (s) => { for (const e of s.b.enemies) e.hp = e.maxHp = 30; });
-  assert.ok(weak.out.every((c) => c.id !== 'ln_tonaeru'), 'ざこには 普通の 呪文');
-  // 前ぶれが 見えて いる 時は となえない（今の きまり: 身を 守る）
-  const tele = pick('lina', { boss: true }, (s) => { s.b.enemies[0].boss = true; s.b.enemies[0].telegraph = { name: '大技' }; });
-  assert.ok(tele.out.every((c) => c.id !== 'ln_tonaeru'));
+  const fin = pick('doramata', { boss: true }, (s) => { const e = s.b.enemies[0]; e.boss = true; e.hp = 300; s.me.mp = 400; });
+  assert.ok(fin.out.filter((c) => c.id === 'doramata_sig').length >= 14, JSON.stringify(fin.out));
+  // ざこ（こわくない 敵）には 普通の 呪文（MP を 大事に）
+  for (const job of ['lina', 'doramata', 'chaos_gunshi', 'touka_madoushi']) {
+    const weak = pick(job, { enemies: ['rockman', 'rockman', 'rockman'] }, (s) => { for (const e of s.b.enemies) { e.hp = e.maxHp = 30; e.atk = 1; } });
+    assert.equal(bigN(weak.out), 0, `${job}: ざこには 普通の 呪文 ${JSON.stringify(weak.out)}`);
+  }
   // MP が 少ない: 定食（オートの ふつうの 回復には 入れない）
   const hungry = pick('doramata', { boss: true }, (s) => { s.b.enemies[0].boss = true; s.me.mp = 10; });
   assert.ok(hungry.out.some((c) => c.id === 'tm_oomori' || c.id === 'dr_tokumori'), 'MP が 少ないと 定食');
   const full = pick('doramata', { boss: true }, (s) => { s.b.enemies[0].boss = true; s.me.hp = Math.round(s.me.maxHp * 0.6); });
   assert.ok(full.out.every((c) => c.id !== 'dr_tokumori' && c.id !== 'tm_oomori'), 'MP も HP も ある 時は 食べない');
-  assert.ok(R85A_AI.chant > 0 && R85A_AI.chant <= 1);
+  assert.ok(R85A_AI.big > 0 && R85A_AI.big <= 1);
+  // MP が 0 でも、何も できない 番は ない（定食・攻撃・身を 守る）
+  for (const job of ['lina', 'doramata', 'chaos_gunshi', 'touka_madoushi']) {
+    const zero = pick(job, { boss: true, enemies: ['rockman', 'rockman'] }, (s) => { s.b.enemies[0].boss = true; s.me.mp = 0; });
+    for (const c of zero.out) {
+      assert.ok(c?.type, job);
+      if (c.type === 'ability') assert.equal(zero.s.b.validate(zero.s.me, { target: zero.s.b.enemies[0].id, ...c }).ok, true, `${job}: ${JSON.stringify(c)}`);
+    }
+  }
   // ほかの 職業の オートは かわらない（この 系統の 技を 持たない 人は 運も 使わない）
   for (const job of ['archmage', 'sennen_mage', 'hiryu_master']) {
     const a = setup(job, { seed: 9, boss: true });
@@ -675,8 +762,9 @@ test('第85回 A の 絵: 3つの 職業（男女・4方向・はみ出さない
 });
 
 // ───────────── えんしゅつ・札 ─────────────
-test('第85回 A の えんしゅつ: 看板の 技・大事な 技（光の 輪・赤い 大爆発・黒い やいば）・音・こわれない・唱える 札', () => {
-  const used = new Set([...Object.keys(R85A_ABILITIES), ...Object.keys(HIRA_R85A_ABILITIES)].map((id) => ABILITIES[id].anim));
+test('第85回 A の えんしゅつ: 看板の 技・大事な 技（光の 輪・赤い 大爆発・黒い やいば）・音・こわれない・次の 呪文を 強く する 札', () => {
+  // （r85a_chant は 等価交換の大魔道士の とうか交換が 使う）
+  const used = new Set([...Object.keys(R85A_ABILITIES), ...Object.keys(HIRA_R85A_ABILITIES), 'tk_touka'].map((id) => ABILITIES[id].anim));
   for (const anim of R85A_ANIMS) assert.ok(used.has(anim), `${anim} は どれかの 技で 使う`);
   assert.deepEqual(R85A_SIGS, NEW.map((j) => `${j}_sig`));
   assert.deepEqual(Object.keys(R85A_SFX).sort(), [...R85A_ANIMS].sort());
@@ -687,7 +775,6 @@ test('第85回 A の えんしゅつ: 看板の 技・大事な 技（光の 輪
   const battle = readFileSync(new URL('../public/js/client/battle.js', import.meta.url), 'utf8');
   assert.match(battle, /Object\.assign\(ANIM_SFX, R85A_SFX\)/);
   assert.match(battle, /Object\.assign\(HIT_DELAY, R85A_HIT\)/);
-  assert.match(battle, /disabled: noMp \|\| sil \|\| [^\n]*r85\.off/);
   assert.match(battle, /r85aPresent\(this, ev\)/);
   const src = readFileSync(new URL('../public/js/client/render/battlefx.js', import.meta.url), 'utf8');
   assert.match(src, /playR85aFx\(this, anim/);
@@ -717,14 +804,14 @@ test('第85回 A の えんしゅつ: 看板の 技・大事な 技（光の 輪
   assert.match(cols('r85a_ragna'), /#140a1e/);
   assert.match(cols('r85a_chant'), /#ffd36a/);
   // 札（家族 みんなに 見える）
-  assert.deepEqual(r85aMarks({ alive: true, r85aChant: 2 }).map((m) => m.text), ['唱え2']);
+  assert.deepEqual(r85aMarks({ alive: true, r85aChant: 2 }).map((m) => m.text), ['呪文↑2']);
   assert.deepEqual(r85aMarks({ alive: true, r85aChant: 0 }), []);
   assert.deepEqual(r85aMarks({ alive: false, r85aChant: 3 }), []);
   textOk(r85aMarks({ alive: true, r85aChant: 3 })[0].text, 'mark');
 });
 
 // ───────────── 新しい 系統どうしが 同じ パーティー（第83回 A班 軍師・第84回 A班 幽☆遊☆白書・第84回 B班 らんま・第85回 A班） ─────────────
-test('第85回 A の まぜた パーティー: 軍師の 作戦・号令・霊丸・らんまの 姿と、唱える・大砲が おたがいを こわさない', () => {
+test('第85回 A の まぜた パーティー: 軍師の 作戦・号令・霊丸・らんまの 姿と、次の 呪文を 強く する 力・大きな呪文が おたがいを こわさない', () => {
   const mk = (id, job) => {
     const c = newCharacter({ id, name: id, job: 'mage' });
     gainExp(c, expForLevel(60));
@@ -746,33 +833,33 @@ test('第85回 A の まぜた パーティー: 軍師の 作戦・号令・霊�
   // 軍師の 攻めの 作戦（ずっと）
   use(b, gu, { type: 'ability', id: 'sd_sakusen', sakusen: 'seme' });
   assert.equal(b.r83aPlan?.kind, 'seme');
-  // となえる → 軍師の号令で すぐ 動ける（となえは のこる）→ 大砲（作戦も のる）
-  use(b, dr, { type: 'ability', id: 'ln_tonaeru' });
+  // 力を ためる → 軍師の号令で すぐ 動ける（力は のこる）→ 大きな呪文（作戦も のる）
+  charge(b, dr);
   assert.ok(dr.r85aChant);
   use(b, gu, { type: 'ability', id: 'hg_gorei', target: dr.id });
-  assert.ok(dr.r85aChant, '号令で 動いても 唱えは 消えない');
+  assert.ok(dr.r85aChant, '号令で 動いても 力は 消えない');
   const p = pub(dr);
   assert.ok(p.r83aPlan && p.r85aChant > 0);
-  assert.deepEqual(r85aMarks(p).map((m) => m.text), [`唱え${dr.r85aChant.left}`]);
+  assert.deepEqual(r85aMarks(p).map((m) => m.text), [`呪文↑${dr.r85aChant.left}`]);
   assert.deepEqual(r84bMarks(p), [], '姿の 札は 出ない');
   const big = use(b, dr, { type: 'ability', id: 'lina_sig' });
   assert.ok(dmgOf(big) > 0 && !dr.r85aChant);
-  assert.equal(b.r83aPlan?.kind, 'seme', '大砲を うっても 作戦は 残る');
-  // れい丸（第84回 A班）: となえて いる 間に 仲間が れい丸を うっても、となえは のこる・れい丸の 数と となえの 札は べつ
-  use(b, dr, { type: 'ability', id: 'ln_tonaeru' });
+  assert.equal(b.r83aPlan?.kind, 'seme', '大きな呪文を うっても 作戦は 残る');
+  // れい丸（第84回 A班）: 力を ためて いる 間に 仲間が れい丸を うっても、力は のこる・れい丸の 数と 力の 札は べつ
+  charge(b, dr);
   const rei0 = reiLeft(yu);
   const shotEv = use(b, yu, { type: 'ability', id: 'rt_reigan' });
   assert.ok(dmgOf(shotEv) > 0);
   assert.equal(reiLeft(yu), rei0 - 1);
-  assert.ok(dr.r85aChant, 'ほかの 人の 技では 唱えは 消えない');
+  assert.ok(dr.r85aChant, 'ほかの 人の 技では 力は 消えない');
   assert.equal(pub(yu).r85aChant, 0);
   assert.ok(pub(yu).r84aRei && !pub(dr).r84aRei, '霊丸の 数は 幽助だけ');
   assert.ok(dmgOf(use(b, dr, { type: 'ability', id: 'dr_ragna' })) > 0);
-  // らんまの すがたは かわらない・らんまは となえる 札を 持たない
+  // らんまの すがたは かわらない・らんまは 力の 札を 持たない
   use(b, ra, { type: 'ability', id: 'ms_mizu', form: 'mizu' });
   assert.equal(formOf(ra), 'mizu');
   assert.equal(pub(ra).r85aChant, 0);
-  // 合体技の 強さに 数える 大砲の 倍（battle-dual.js の memberPower。ボスの しらべで そのまま〈1〉に した。docs/plan-r85-jobs-a.md）
+  // 合体技の 強さに 数える 大きな呪文の 倍（battle-dual.js の memberPower。ボスの しらべで そのまま〈1〉に した。docs/plan-r85-jobs-a.md）
   assert.ok(bigDualMult(ABILITIES.lina_sig) > 0 && bigDualMult(ABILITIES.lina_sig) <= 1);
   assert.equal(bigDualMult(ABILITIES.ln_elmekia), 1);
   // オート: みんな こわれない

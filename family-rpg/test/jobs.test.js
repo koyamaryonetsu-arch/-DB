@@ -226,8 +226,6 @@ test('上級職・超級職・新しい 基本職の わざは 全部 戦いで 
       // 第82回 A: つめの 技は 剣を もつと 使えない（武器で 戦い方が かわる。test/jobs-r82a.test.js で しらべる）
       if (a.weapon === 'fist' && wcat === 'sword') continue;
       const target = ['ally', 'deadAlly'].includes(a.target) ? (a.target === 'deadAlly' ? b.allies[1].id : b.allies[0].id) : b.enemies[0].id;
-      // 第85回 A班: 大砲の 呪文（ドラグ・スレイブ）は 先に となえて おく（shared/battle-r85a.js。test/jobs-r85a.test.js で しらべる）
-      if (a.effect.r85aBig) b.allies[0].r85aChant = { left: 3 };
       const r = b.command(b.allies[0].id, a.effect.type === 'mahouken' ? { type: 'mahouken', spell: 'mera', skill: 'daichi', target } : { type: 'ability', id: aid, target }, 's1');
       // フィールドだけの 呪文（ルーラ）は たたかいでは つかえない（コマンドにも 出ない）
       if (a.fieldOnly) {

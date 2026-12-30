@@ -23,7 +23,7 @@ import { newCharacter, gainExp, expForLevel, fullHeal, computeStats, jobUnlocked
 import { Battle } from '../public/js/shared/battle.js';
 import { reiMax, reiLeft, reiLowMult } from '../public/js/shared/battle-r84a.js';
 import { formPct, formOf, r84bTurnStart } from '../public/js/shared/battle-r84b.js';
-import { chanting, r85aLocked } from '../public/js/shared/battle-r85a.js';
+import { chanting, BIG_BOOST } from '../public/js/shared/battle-r85a.js';
 import { kizunaPlan } from '../public/js/shared/battle-kizuna.js';
 import { decideAlly } from '../public/js/shared/ai.js';
 import { makeRng } from '../public/js/shared/rng.js';
@@ -300,21 +300,28 @@ test('第98回 K4: おてんき格闘流の師範（雨を よぶと 自分で �
   assert.equal(b.weather?.kind, 'rain');
 });
 
-test('第98回 K4: 等価交換の大魔道士（HP を はらって 唱え、すぐ もう 1回 動ける・大砲は 唱えて いる 時だけ・定食で HP が もどる）', () => {
+test('第98回 K4: 等価交換の大魔道士（HP を はらって 次の 呪文を 強く し、すぐ もう 1回 動ける・大きな呪文は いつでも・定食で HP が もどる）', () => {
   const { b, u, e } = solo('touka_madoushi', 3);
-  assert.equal(r85aLocked(u, ABILITIES.touka_madoushi_sig), true, 'となえて いないと うてない');
-  const hp0 = u.hp;
+  // 第195回: 先に とうか交換を しなくても うてる
+  const pows = [];
+  const calc = b.calcMagic.bind(b);
+  b.calcMagic = (x, t, eff, pow, ...rest) => { pows.push(pow); return calc(x, t, eff, pow, ...rest); };
   let ev = newEv();
+  b.applyAbility(u, ABILITIES.touka_madoushi_sig, { type: 'ability', id: 'touka_madoushi_sig' }, ev, 1);
+  assert.ok(ev.results.some((r) => r.id === e.id && r.dmg > 0));
+  const p0 = pows.pop();
+  const hp0 = u.hp;
+  ev = newEv();
   b.applyAbility(u, ABILITIES.tk_touka, { type: 'ability', id: 'tk_touka' }, ev, 1);
   assert.ok(u.hp < hp0, 'HP を はらう');
   assert.equal(hp0 - u.hp, Math.round(u.maxHp * 0.15));
   assert.ok(chanting(u));
   assert.equal(ev.atbAfter, 100, 'すぐ もう 1回 動ける');
-  assert.equal(r85aLocked(u, ABILITIES.touka_madoushi_sig), false);
   ev = newEv();
   b.applyAbility(u, ABILITIES.touka_madoushi_sig, { type: 'ability', id: 'touka_madoushi_sig' }, ev, 1);
   assert.ok(ev.results.some((r) => r.id === e.id && r.dmg > 0));
   assert.ok(!chanting(u), 'うつと 消える');
+  assert.ok(Math.abs(pows.pop() / p0 - BIG_BOOST) < 1e-9, 'とうか交換の あとは 1.2倍');
   // 大ぐい定食で HP が もどる
   const hp1 = u.hp;
   ev = newEv();
@@ -353,18 +360,19 @@ test('第98回 K4: オート（その 職業の 技を 持つ 人だけ・ボス
   assert.ok((o.otenki_shihan_sig || 0) >= 5 && (o.ot_inazuma || 0) > 20, JSON.stringify(o));
   const or = count('otenki_shihan', 'balanced', (b, u) => { u.mp = 999; b.weather = { kind: 'rain', side: 'ally', left: 9 }; });
   assert.ok((or.ot_amatsubu || 0) > 30 && !or.otenki_shihan_sig, JSON.stringify(or));
-  // 等価交かんの大魔道士: となえて いない 時に とうか交かん・ガンガンでは 補助なので えらばない（第96回の きまり）
+  // 等価交かんの大魔道士: 力を ためて いない 時に ときどき とうか交かん（ほかは すぐ 大きな呪文）・ガンガンでは 補助なので えらばない（第96回の きまり）
   // 第111回 A班: 1回の 番で 35% なので 回数を ふやして はかる（60回で 20回 より 多く は 運しだい だった。バッチリの 補助の
   //   えらび方が かわって 乱数の ならびが かわり 15回に なった）。200回で 25% いじょう
   const t = count('touka_madoushi', 'balanced', (b, u) => { u.mp = 999; u.hp = u.maxHp; delete u.r85aChant; }, 200);
   assert.ok((t.tk_touka || 0) >= 50, JSON.stringify(t));
   const ta = count('touka_madoushi', 'aggressive', (b, u) => { u.mp = 999; u.hp = u.maxHp; delete u.r85aChant; });
   assert.equal(ta.tk_touka || 0, 0, JSON.stringify(ta));
-  // となえて いれば 大砲（ドラまたと おなじ r85aPlan）
+  const bigOf = (x) => Object.entries(x).filter(([id]) => ABILITIES[id]?.effect?.r85aBig).reduce((q, [, v]) => q + v, 0);
+  assert.ok(bigOf(t) >= 80 && bigOf(ta) >= 45, `先に 何も しなくても 大きな呪文 ${JSON.stringify([t, ta])}`);
+  // 力を ためて いれば かならず 大きな呪文
   const tc = count('touka_madoushi', 'balanced', (b, u) => { u.mp = 999; u.r85aChant = { left: 3 }; });
-  //   （親の 技も 覚えて いるので、ラグナ・ブレードなど ドラまたの 大砲も えらぶ）
-  const bigs = Object.entries(tc).filter(([id]) => ABILITIES[id]?.effect?.r85aBig).reduce((s, [, v]) => s + v, 0);
-  assert.ok(bigs > 30, JSON.stringify(tc));
+  //   （親の 技も 覚えて いるので、ラグナ・ブレードなど ドラまたの 大きな呪文も えらぶ）
+  assert.ok(bigOf(tc) > 30, JSON.stringify(tc));
 });
 
 // ───────────── ほかの しくみ ─────────────
