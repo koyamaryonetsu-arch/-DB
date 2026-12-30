@@ -8,6 +8,7 @@ import { playerSprite } from './field.js';
 import { shownEquip } from '../shared/look-equip.js';
 import { ground19b } from './render/c19b-ground.js';
 import { TS, frameOf, tileCanvas } from './render/tiles.js';
+import { C19B_MARK as K } from '../shared/maps/c19b-names.js';
 
 const near = (f, [x, y], r = 9) => Math.hypot(x - f.me.x, y - f.me.y) < r, sfx = (f, id) => f.game.audio?.sfx(id), viewOf = (f) => (f.sc19b?.map === f.mapId ? f.sc19b.v : null);
 export const play19bFieldFlag = (f, k) => (k.startsWith('@yoru19:') ? guest19(k, (q) => f.hasFlag(q), Date.now()) : k.startsWith('@x19b:') ? flag19b(f.map?.play19b, viewOf(f), k) : undefined);
@@ -46,12 +47,13 @@ export function golden(c) { // 人の 絵を 金色に。塩の 床の 上でも
   g = cv((x) => { for (let k = 0; k < 8; k++) x.drawImage(rim, Math.round(Math.cos(k * Math.PI / 4) * r), Math.round(Math.sin(k * Math.PI / 4) * r)); x.drawImage(body, 0, 0); });
   for (const k of ['res', 'sw']) if (c[k] !== undefined) g[k] = c[k]; gold.set(c, g); return g;
 }
-const rings = new Map(), ringArt = (n, w = 3, h = 2.4) => { const k = `${n}|${w}`; let c = rings.get(k); if (!c) { c = ground19b({ art: 'rin19b', w, h, n })[0]; c.res = c.pr / 16; rings.set(k, c); } return c; }, arcs = (ms) => Math.max(0, Math.min(8, Math.ceil((ms / ASHI19.rec) * 8))); // 金色の 輪（絵の 係）。1つの 弧が 1びょう
+const rings = new Map(), ringArt = (n, w = 3, h = 2.4, after = false) => { const k = `${n}|${w}|${+after}`; let c = rings.get(k); if (!c) { c = ground19b({ art: 'rin19b', w, h, n, after })[0]; c.res = c.pr / 16; rings.set(k, c); } return c; }, arcs = (ms) => Math.max(0, Math.min(8, Math.ceil((ms / ASHI19.rec) * 8))); // 金色の 輪（絵の 係）。1つの 弧が 1びょう
 function things(f) {
   const v = viewOf(f), l = [], A = f.map?.play19b?.ashi; if (!v || !A) return l;
   for (const [sid, o] of f.foot19 || []) { const p = sid === f.game.sid ? f.game.me : f.others.get(sid); if (!p?.look) continue; const c = playerSprite(p.look, p.job, o.d || 'down', f.walkFrame(o.mv), sid === f.game.sid ? shownEquip(p) : p.eq); if (c) l.push({ id: `foot${sid}`, c: golden(c), x: o.x, y: o.y, a: Math.min(0.86, (f.time - o.born) / 400) }); }
+  const white = !!f.hasFlag(K.shizuka); // 音が 帰った 後は、輪も 白く。今 覚えて いる 石だけ 金色（残りの 数が、白い 地面でも 読める）
   const left = v.f[f.game.sid]?.on ?? Math.max(0, ...Object.values(v.f).map((q) => q.on || 0)); // 自分の 残り。自分が 覚えて いない 時は、いちばん 後から ふんだ 人の
-  for (const m of A.marks) l.push({ id: `ring${m.id}`, c: ringArt(v.m.includes(m.id) ? arcs(left) : 8), x: m.at[0] + 0.5, y: m.at[1] + 0.5, a: 1, w: 3, h: 2.4, flat: true });
+  for (const m of A.marks) l.push({ id: `ring${m.id}`, c: v.m.includes(m.id) ? ringArt(arcs(left)) : ringArt(8, 3, 2.4, white), x: m.at[0] + 0.5, y: m.at[1] + 0.5, a: 1, w: 3, h: 2.4, flat: true });
   for (const [sid, q] of Object.entries(v.f)) if (q.on) { const p = sid === f.game.sid ? f.me : f.others.get(sid); if (p) l.push({ id: `mine${sid}`, c: ringArt(arcs(q.on), 1.7, 1.3), x: p.x, y: p.y, a: 1, w: 1.7, h: 1.3, flat: true }); } // 覚えて いる 人の 足元にも（石から 遠くても、あと 何びょうか わかる）
   return l;
 }

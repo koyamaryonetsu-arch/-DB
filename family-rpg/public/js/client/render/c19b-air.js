@@ -1,6 +1,6 @@
 // 第6部 第2章 第2幕の 空気（地図の air18）。c18-air.js から よぶ ※ ネタバレ注意
 //   c19boto 音の 島: 前 … 細かい 金の つぶが、落ちずに うかぶ／後（c19b_m_shizuka）… 白い つぶが、風で 横へ
-//   c19bkemuri 夕けむりの 島: 前 … だいだい色の、低い けむりが ゆっくり 流れる／後（c19b_m_hare）… 無し
+//   c19bkemuri 夕けむりの 島: 前 … だいだい色の、低い けむりが ゆっくり 流れる（宿の 中は 無し）／後（c19b_m_hare）… 無し
 //   c19byado 宿: 湯気。[[x, y]…] なべの 口の マス。火を 落とした 後（c19b_m_k4）から 晴れるまでは 出ない
 //   1コマに 小さな 絵 十数まいまで。点めつ しない（どれも 3秒 いじょうで ゆっくり）
 import { hash2 } from '../../shared/rng.js';
@@ -18,6 +18,6 @@ const field = (f, ctx, P, n, L, fn) => { const op = ctx.globalAlpha, bx = floor(
 export function drawAir19b(f, ctx, P, t, o) {
   if (o.c19boto) { const on = !!f.hasFlag(K.shizuka); if (!on) field(f, ctx, P, 9, 6, (x, y, h) => ({ x: x + sin(t * 0.22 + h * 6) * 0.7, y: y + cos(t * 0.17 + h * 9) * 0.4, w: 4.4, h: 4.4, up: 1.6, a: 0.5 + 0.3 * sin(t * 0.5 + h * 6.28), img: grains('255,206,110', '#fff2c0') }));
     else field(f, ctx, P, 9, 7, (x, y, h) => { const u = (t * (0.13 + h * 0.05) + h) % 1; return { x: x + (u - 0.5) * 9, y: y + sin(u * 6.28 + h * 6) * 0.5, w: 4.6, h: 3.4, up: 1.2, a: 0.8 * min(1, u * 5, (1 - u) * 5), img: grains('255,255,255', '#ffffff') }; }); }
-  if (o.c19bkemuri && !f.hasFlag(K.hare)) field(f, ctx, P, 8, 9, (x, y, h) => { const u = (t * (0.018 + h * 0.01) + h) % 1; return { x: x + (u - 0.5) * 8, y, w: 12 + h * 5, h: 3.8 + h * 1.4, a: 0.85 * min(1, u * 4, (1 - u) * 4), img: band() }; });
+  if (o.c19bkemuri && !f.map.roomOn19 && !f.hasFlag(K.hare)) field(f, ctx, P, 8, 9, (x, y, h) => { const u = (t * (0.018 + h * 0.01) + h) % 1; return { x: x + (u - 0.5) * 8, y, w: 12 + h * 5, h: 3.8 + h * 1.4, a: 0.85 * min(1, u * 4, (1 - u) * 4), img: band() }; });
   if (o.c19byado && Array.isArray(o.c19byado) && (!f.hasFlag(K.k4) || f.hasFlag(K.hare))) { const op = ctx.globalAlpha; o.c19byado.slice(0, 3).forEach(([x, y], j) => { for (let i = 0; i < 4; i++) { const u = (t / 5.2 + i / 4 + j * 0.13) % 1, p = P(x + sin(u * 5 + i) * 0.16, y), s = (0.7 + u * 1.7) * p.k; if (!seen(f, p, s, s * 4)) continue; ctx.globalAlpha = op * 0.75 * min(1, u * 5) * (1 - u); ctx.drawImage(soft('255,252,244'), p.x - s / 2, p.y - (0.6 + u * 2.4) * p.k - s / 2, s, s); } }); ctx.globalAlpha = op; }
 }

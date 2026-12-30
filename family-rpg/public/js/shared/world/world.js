@@ -1167,7 +1167,7 @@ export class GameWorld {
 
   // ───────────── モンスターに ふれた ─────────────
   onTouch(s, msg) {
-    if (s.busy || s.invuln > 0 || s.flying) return;
+    if (s.busy || s.invuln > 0 || s.flying || s.calm19 > this.now()) return; // calm19 … 残り足の しかけの 間（第6部。c19b-play.js）
     const ms = this.mapStates.get(s.map);
     const sym = ms?.symbols.get(msg.id);
     if (!sym || sym.busy || sym.stun > 0) return;

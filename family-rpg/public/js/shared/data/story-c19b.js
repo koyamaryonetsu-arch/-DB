@@ -15,7 +15,8 @@ import { kemScripts, KEM_STORY, KEM_TARGETS, KEM_TALK } from './story-c19b-kem.j
 import { owariScripts, OWARI_STORY, OWARI_TARGETS, OWARI_TALK } from './story-c19b-owari.js';
 import { yoriScripts, STORY19B } from './story-c19b-yori.js';
 import { sideScripts, applySide19b } from './story-c19b-side.js';
-import { S, N, SP, NO, HN, KG, SE, TW, FK, C, K, W, W1, W3, M1, M4, P1, PB, mark, hush, sfx, mv, gone, obj, DAY, NOW, sp, no, hk, man, set, tw, ku, prop, pic, c, fadeOut, fadeIn, ask, lookAll, folk, rustle, tap, cloth, T4, quietly, saveNow, shotB, snd, thing19, hideN, offFamily, onFamily } from './story-c19b-kit.js';
+import { quiet, QUIET } from './story-c18c-kit.js';
+import { S, N, SP, NO, HN, KG, SE, TW, FK, C, K, W, W1, W3, M1, M4, P1, PB, mark, hush, sfx, mv, gone, obj, DAY, NOW, sp, no, hk, man, set, tw, ku, prop, pic, c, fadeOut, fadeIn, ask, lookAll, folk, rustle, tap, cloth, T4, quietly, alone, saveNow, shotB, snd, thing19, hideN, offFamily, onFamily } from './story-c19b-kit.js';
 
 // ───── 0-1 しわ ─────  洗濯場
 const [AX, AY] = c(WASH19, 0.5, 0.84), TOWNN = ['c18c_arai_n', 'c18c_nuno_n', 'c18c_hatsuse_n'];
@@ -51,8 +52,8 @@ const startEvent = (x) => (x.flag(K.asa) && !x.flag(C.start) ? deruScene() : [])
 // ───── 1-2 しわ → 1-3 二本 ─────  舟の 上。せりふの 間は 舟は 止まって いる
 const kururi = ['up', 'right', 'down'].flatMap((d) => [['call', (run) => { for (const m of run.everyone) m.dir = d; }], hush(260)]);
 const moyaScene = () => [
-  ...shotB('nihon', 8000), pic(), hush(700), snd('gi'), ['shake'], hush(500), ...kururi, hush(900), ...S(NO, '……今のは、見物だ。'), ...S(HN, 'こっちから、行くの。しわに。'), ...N('しわへ、まっすぐ、舟を向ける。\n横に受けると、もどされる。'),
-  pic('white'), snd('kogu'), hush(1500), snd('gi'), hush(1600), snd('kogu'), hush(1200), pic(), hush(500), snd('gi'), hush(900), ...S(SP, '鐘。……笛。だれか、笑った。'), ...S(NO, '船の板が、か。'), hush(700), sfx('c19b_onaka'), hush(1900), ...S(NO, '……どこかの家が、魚を焼いてる。'), ...S(HN, '海だよ、ここ。'), ...mark(K.moya), ['look'], obj(),
+  quiet(),  ...shotB('nihon', 8000), pic(), hush(700), snd('gi'), ['shake'], hush(500), ...kururi, hush(900), ...S(NO, '……今のは、見物だ。'), ...S(HN, 'こっちから、行くの。しわに。'), ...N('しわへ、まっすぐ、舟を向ける。\n横に受けると、もどされる。'),
+  pic('white'), snd('kogu'), hush(1500), snd('gi'), hush(1600), snd('kogu'), hush(1200), pic(), hush(500), snd('gi'), hush(900), ...S(SP, '鐘。……笛。だれか、笑った。'), ...S(NO, '船の板が、か。'), hush(700), sfx('c19b_onaka'), hush(1900), ...S(NO, '……どこかの家が、魚を焼いてる。'), ...S(HN, '海だよ、ここ。'), ...mark(K.moya), ['look'], ['remove', QUIET], obj(),
 ];
 const moyaEvent = (x) => (x.flag(C.start) && !x.flag(K.moya) ? moyaScene() : []);
 
@@ -61,8 +62,8 @@ export const C19B_ALL = (on) => ({
   ...otoScripts(on), ...kemScripts(on), ...owariScripts(on), ...sideScripts(on), ...yoriScripts(on),
 });
 export function c19bScripts(open) {
-  const on = (f) => (x) => (open ? quietly(f(x)) : []), all = C19B_ALL(on);
-  for (const f of Object.values(all)) if (f.late) { const l = f.late; f.late = (...a) => quietly(l(...a)); }
+  const on = (f) => (x) => (open ? alone(quietly(f(x))) : []), all = C19B_ALL(on);
+  for (const f of Object.values(all)) if (f.late) { const l = f.late; f.late = (...a) => alone(quietly(l(...a))); }
   return all;
 }
 export const CH19B_STORY_SCRIPTS = ['c19b_start0_event', 'c19b_start_event', 'c19b_moya_event', ...OTO_STORY, ...KEM_STORY, ...OWARI_STORY];

@@ -47,8 +47,19 @@ export function updatePlay19(f, dt = 16) { // 毎コマ（ほかの 人の 場�
   }
 }
 function skin(f, m) {
-  const s = m.skin19; if (!s) return; const on = !!f.hasFlag(s.flag); if (!!m.skinOn19 === on) return; const to = on ? s.swap : new Map([...s.swap].map(([a, b]) => [b, a])), t = (v) => to.get(v) ?? v;
-  m.skinOn19 = on; m.tiles = m.tiles.map(t); for (const g of m.gates) { g.open = t(g.open); g.closed = t(g.closed); } m._render = null; f.sceneMem = null; if ('weather' in s) { s.was ??= m.weather; m.weather = on ? s.weather : s.was; } if (s.outside) { s.out0 ??= m.outside; m.outside = on ? s.outside : s.out0; } if (s.day) m.dayNight19 = on;
+  const s = m.skin19, on = !!s && !!f.hasFlag(s.flag), dirty = !!s && !!m.skinOn19 !== on, r = m.room19, into = !!r && f.me.x >= r.x && f.me.y >= r.y && f.me.x < r.x + r.w && f.me.y < r.y + r.h;
+  if (!dirty && !!m.roomOn19 === into) return; if (m.roomOn19) { Object.assign(m, m.roomOn19); m.roomOn19 = null; }
+  if (dirty) {
+    const to = on ? s.swap : new Map([...s.swap].map(([a, b]) => [b, a])), t = (v) => to.get(v) ?? v;
+    m.skinOn19 = on; m.tiles = m.tiles.map(t); for (const g of m.gates) { g.open = t(g.open); g.closed = t(g.closed); } if ('weather' in s) { s.was ??= m.weather; m.weather = on ? s.weather : s.was; } if (s.outside) { s.out0 ??= m.outside; m.outside = on ? s.outside : s.out0; } if (s.day) m.dayNight19 = on;
+  }
+  if (into) roomSkin(m, r); m.gateAt = undefined; m._render = null; f.sceneMem = null;
+}
+// 同じ 地図の 中の 部屋（map.room19 … { x, y, w, h, tile, look }。夕けむりの 島の 宿）: 中に いる 間は、部屋の 外の 地面・物・空を 出さない（家の 中だけの 地図と 同じ 見え方に）。通れる・通れないは、部屋の 中では 変わらない
+export const outRoom19 = (m, x, y) => !!m?.roomOn19 && !(x >= m.room19.x && y >= m.room19.y && x < m.room19.x + m.room19.w && y < m.room19.y + m.room19.h); // 中に いる 間、外の 人・魔物も 出さない（field.js の inSight・offStage）
+function roomSkin(m, r) {
+  const inn = (x, y) => x >= r.x && y >= r.y && x < r.x + r.w && y < r.y + r.h, keep = {}; for (const k of ['tiles', 'gates', 'scenery', 'prints', ...Object.keys(r.look)]) keep[k] = m[k];
+  Object.assign(m, r.look, { tiles: m.tiles.map((v, i) => (inn(i % m.w, Math.floor(i / m.w)) ? v : r.tile)), gates: m.gates.filter((g) => inn(g.x, g.y)), scenery: (m.scenery || []).filter((q) => inn(q.x, q.y)), prints: (m.prints || []).filter((q) => inn(q.x, q.y)) }); m.roomOn19 = keep;
 }
 export const rides19 = (f, sid) => !!f.ride19 && f.ride19.map === f.mapId && f.ride19.m.includes(sid); // 舟の 上: 後ろに 続く 仲間は 描かない
 

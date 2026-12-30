@@ -48,6 +48,7 @@ export function attachC19b(maps, open = PART6_C19B_OPEN) {
   add(maps, buildC19b()); decor19b(maps); // 置き物と 地面の 絵（絵の 係）
   for (const id of [M.o1, M.o2, M.o3]) maps[id].prints = maps[id].prints.filter((p) => p.art !== 'rin19b'); // 印の 石の 輪は、残りの 数で 変わるので 画面が 毎回 描く（client/c19b-play.js の RIN）
   maps[M.k2].air18 = { ...maps[M.k2].air18, c19byado: [[41, 41.4]] }; // 宿の 中の なべの 湯気
+  maps[M.k2].room19 = { x: 30, y: 40, w: 16, h: 10, tile: T.VOID, look: { outside: 'c19byado', bg2d: '#1a130d', sky3d: { bg: '#1a130d', fog: 0x1a130d } } }; // 宿の 中に いる 間は、外の えんとつと けむりを 出さない（client/c19a-play.js の roomSkin）
   // 根の 海: 北の 二つの 島の 舟着きと、もやを 抜けられる 筋（1 の 場面の 後）
   for (const [l, id] of [[SEA_POS19B.oto, M.o1], [SEA_POS19B.kemuri, M.k1]]) for (const p of l) { for (const y of [p.y - 1, p.y]) sea.tiles[y * sea.w + p.x] = T.C19A_TDOCK; warp(sea, p, id, P[id].arrive, 'up', after(C19B.start)); }
   sea.lane19 = { flag: C19B.start, at: new Set(SEA_POS19B.lanes.flatMap((r) => cellsOf19(r).map(([x, y]) => y * sea.w + x))) };

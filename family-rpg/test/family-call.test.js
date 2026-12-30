@@ -13,6 +13,11 @@ test('見せ場の 前に、まだ 来ていない 家族を 呼べる・渡し�
   assert.equal(r.status, 0, r.stdout.slice(-2000) + r.stderr.slice(-3000)); assert.ok(STORY_SCRIPTS.size);
 });
 
+test('第6部 第2章まで 開けた 形でも、表の 場面に 台本と 線が ある', () => {
+  const r = spawnSync(process.execPath, ['--import', './test/c17d-open-hook.mjs', '--import', './test/c19b-open-hook.mjs', 'test/family-call.mjs'], { cwd: fileURLToPath(new URL('..', import.meta.url)), encoding: 'utf8', timeout: 180000, env: { ...process.env, ONLY: 'table' } });
+  assert.equal(r.status, 0, r.stdout.slice(-2000) + r.stderr.slice(-3000)); assert.match(r.stdout, /ok table/);
+});
+
 const STEPS = [['say', 'ドコ', 'あ'], ['sfx', 'x'], ['actor', 'k', {}], ['say', null, 'い'], ['say', null, 'う'], ['choice', 'どうする', ['はい']]];
 test('つなぎ直した 時: 同じ 段なら 読んだ 所の つぎから。ちがう 段・ちがう 人・飛ばす 時は 頭から', () => {
   const msg = { runId: 'r5', n: 2, steps: STEPS }, mark = { runId: 'r5', n: 2, sig: scriptSig(STEPS), who: 'c1', i: 4 };

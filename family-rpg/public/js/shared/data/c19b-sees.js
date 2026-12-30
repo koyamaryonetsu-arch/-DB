@@ -12,8 +12,9 @@ export const CALLS19B = open({
   c19b_nari_event: { place: '塩の原の、一番低い所', at: [O3.bossStart.x, O3.bossTrig.y + 3, 'up'], ...big },
   c19b_yado_event: { place: '明かりのついた宿', at: [K2.out.x, K2.out.y + 2, 'up'], ...big },
   c19b_kusu_event: { place: '一番古いえんとつの下', at: [K3.bossTrig.x + 3, K3.start.y, 'left'], ...big },
-  c19b_t_touji: { place: '明かりのついた宿', hold: 0, ...big, off: (x) => !x.flag(C.kemuri) || x.flag(K.yend) }, // より道2 の 間だけ（四晩を リーダーが 見のがさない）
   c19b_iki_event: { place: '船着き場への帰り道', hold: 0, ...big }, // 幕の 最後
 });
-export const SEES19B = open(Object.fromEntries(['moya', 'oto', 'te', 'ashi', 'kem', 'fuigo'].map((k) => [`c19b_${k}_event`, {}]).concat(['hadashi', 'shio', 'kago'].map((k) => [`c19b_t_${k}`, {}])))); // 小さい 場面: 同じ 地図に いる 時だけ 待つ
+export const SEES19B = open({
+  c19b_t_touji: { place: '明かりのついた宿', hold: 0, talk: true, ownerOnly: false, ...big }, // 話して 始まる より道2 の 間だけ（storyIf。四晩を リーダーが 見のがさない）
+  ...Object.fromEntries(['moya', 'oto', 'te', 'ashi', 'kem', 'fuigo'].map((k) => [`c19b_${k}_event`, {}]).concat(['hadashi', 'shio', 'kago'].map((k) => [`c19b_t_${k}`, {}]))) }); // 小さい 場面: 同じ 地図に いる 時だけ 待つ
 export const LATER19B = open({ c19b_moya_event: K.moya, c19b_oto_event: K.o1, c19b_te_event: K.o2, c19b_ashi_event: K.o3, c19b_kem_event: K.k1, c19b_fuigo_event: K.k2 });

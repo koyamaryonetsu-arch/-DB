@@ -22,7 +22,11 @@ export const playB = (f) => ['call', (run) => { const p = run.world.play19b; if 
 export const second = (x) => x.flag(C.oto) || x.flag(C.kemuri); // もう 1つの 島を 通した 後
 // 音の 島の、言葉の 終わり: 話した 文の 後、近くの 結晶の 上（x, y）に うすく 浮いて 鳴る（通した 後は 使わない）
 export const E = (who0, text, echo, x, y) => [...S(who0, text), owari(echo, x, y), hush(900)];
-export const owari = (echo, x, y) => ['voice18', `……${echo}`, { at: [x, y] }];
+export const owari = (echo, x, y) => ['voice18', echo.startsWith('…') ? echo : `……${echo}`, { at: [x, y] }]; // 台本の ……つきの 書き方の ままでも、点は 1度だけ
+// 場面の 間は、ついて 来る 仲間（酒場の 仲間・仲間の 魔物）も かくす: 同じ 所に 重なって、話す 人や 主人公が 見えなく なる。ほかの 人を かくす 段（guestHide）と いっしょに 席を からに して、いっしょに もどす
+export const alone = (l) => (!Array.isArray(l) ? l : l.flatMap((s) => (s[0] === 'guestHide' ? [s, s[1] ? ['followSeats', []] : ['followSeats']] : [['choice', 'choiceFree'].includes(s[0]) && Array.isArray(s[3]) ? Object.assign([...s], { 3: s[3].map((b) => (Array.isArray(b) ? alone(b) : b)) }) : s])));
+// 音の ない 人にも わかる ように、大事な 音の 所に 出す 短い 字（3-2 の 石の 音と 同じ 出し方。待たない）
+export const oto = (t) => ['voice18', t, { note: 'side' }];
 // 家族が 1人ずつ、自分の 画面で 選ぶ（3-2）。20秒 選ばない 人・切れた 人・後から 来た 人は out の 方。だれが どちらかは、どこにも 出さない・のこさない
 export const eachChoice = (opts, inSteps, outSteps, ms = 20000) => ['call', async (run) => {
   const got = await together(run, { kind: 'stand', opts, auto: ms }); if (!got) return;

@@ -231,8 +231,9 @@ export function moveSymbols(world, ms, dt, players) {
     // いちばん ちかい プレイヤー（のろわれた 人は 遠くからでも 見つかる。world/pyramid.js）
     let target = null, best = 6, near = 6;
     for (const p of players) {
+      // calm19 … 残り足の しかけの 間（第6部。world/c19b-play.js）
       // 空の 上の 人・その まものが 見えない（昼と 夜が ちがう）人は おいかけない
-      if (p.invuln > 0 || p.busy || p.flying || !symbolVisible(s, p.night) || (s.only && !s.only(p))) continue; // only … その 人にだけ 見える 群れ（夜の 山番）
+      if (p.invuln > 0 || p.calm19 > world.now() || p.busy || p.flying || !symbolVisible(s, p.night) || (s.only && !s.only(p))) continue; // only … その 人にだけ 見える 群れ（夜の 山番）
       const d = Math.hypot(p.x - s.x, p.y - s.y);
       const reach = cursedPlayer(map, p) ? CURSE_CHASE + 1.5 : lured(world, p) ? LURE.reach : s.reach18 || 6;
       if (d < reach && d - reach < best - near) {

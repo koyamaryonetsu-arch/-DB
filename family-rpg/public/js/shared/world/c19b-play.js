@@ -3,6 +3,7 @@
 //   ・残り足（音の 島）: 印の 石を ふむと、そこから 8秒の 足どりを 覚え、同じ 道を もう一度 歩いて、最後の 所に しばらく 立つ。1人 1つ。切れた 人・地図を 出た 人の 物は 消える
 //       うすい 床で 下の 段へ 落ちても、足どり（どう 歩いたか）は 続く。下の 段は 上と 同じ 形なので、残り足は 上の 床を その 形で 歩く
 //       戸・橋は、上に 人が いる 間は 閉じない。戸の 向こう・橋の 向こうの 板を ふめば、いつでも 帰れる。床が 切れたら 下の 段へ（そこから 入口へ 歩いて もどれる）
+//       覚えて いる 間と 残り足が いる 間は、歩く 魔物は しかけて 来ない
 //   ・ふいご（夕けむりの 島）: 囲いの 中に 人が いる 間は、その けむりは 動かない。切れて いる 人は、近くの 帰れる 所へ
 //   ・ついて 来る 人が、リーダーの 所まで 歩いて 行けない まま に なったら、そばへ 連れて 行く
 import { MAPS, isBlocked } from '../maps/index.js';
@@ -76,6 +77,8 @@ function ashiTick(world, b, r, all) {
     });
     q.n = Math.max(0, ...Object.values(q.w).map((e) => e.n)); q.i = on(p.in); if (q.i) q.far = now + ASHI19.hold; const want = now < (q.far || 0) ? p.cells.length : spanRows(p, q.n); q.rows = men.some(([x, y]) => p.cells.some((l) => hit(l, x, y))) ? Math.max(want, q.rows) : want;
   }
+  // 足どりを 覚えて いる 間と、残り足が いる 間（板から 戸へ 行く 間も）: この 地図の、いっしょの 冒険の 人には、歩く 魔物が しかけない（world/monsters.js・world.js の onTouch）。戦いに なると 足どりが 切れる
+  if (Object.keys(r.tr).length) for (const s of all) s.calm19 = now + ASHI19.calm;
   r.view = null;
 }
 // 残り足を 覚えて いる 間に、初めて 落ちた 時だけ（冒険ごとに 1度。いっしょに いる みんなの 画面に）: 上の 床の 残り足に 気づける ように

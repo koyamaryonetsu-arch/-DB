@@ -21,9 +21,10 @@ const WAIT = new Set(); // 品の 係が まだ 入れて いない 物
 const NG = /さようなら|さよなら|もう会えない|死|永遠|わるもの|悪者|カイ|本当は。/, FREE = new Set(['皿を、ふく', '前かけを、洗う', '豆を、選り分ける', '抜く', '一番先に、', '並べる', 'いつもの、呼び方で', '真ん中の道へ', '丸窓の道へ', 'ここにいる', 'フウラを呼ぶ', '屋根をぬう']); // 「やめる 側」が ない 問い
 let n = 0; const texts = new Set(), backs = new Set(), op = new Set();
 const text = (at, t, max = 24) => { const ls = String(t).split('\n'); assert.ok(ls.length <= 3, `${at} 3行より 多い: ${t}`); for (const l of ls) assert.ok(len(l) <= max, `${at} ${len(l)}字: ${l}`); assert.ok(!NG.test(t), `${at} ことば: ${t}`); n++; };
-const look = (steps, at) => { for (const st of steps || []) {
+const look = (steps, at) => { for (const [i, st] of (steps || []).entries()) {
+  if (st[0] === 'guestHide') assert.deepEqual(steps[i + 1], st[1] ? ['followSeats', []] : ['followSeats'], `${at} 場面の 間は、ついて 来る 仲間も かくす`);
   op.add(st[0]); if (st[0] === 'say') { texts.add(`${at}|${st[1] || '―'}|${st[2]}`); text(at, st[2]); }
-  if (st[0] === 'voice18') { texts.add(`${at}|声|${st[1]}`); text(at, st[1]); }
+  if (st[0] === 'voice18') { texts.add(`${at}|声|${st[1]}`); text(at, st[1]); assert.ok(!st[2]?.at || /^……[^…]/.test(st[1]), `${at} 言葉の 終わりの 点: ${st[1]}`); }
   if (st[0] === 'choice' || st[0] === 'choiceFree') { if (st[1]) text(at, st[1]); for (const o of st[2]) assert.ok(len(o) <= 16, o); assert.equal(st[3].length, st[2].length, `${at} ${st[2]}`); if (st[2].length > 1 && !FREE.has(st[2][0]) && st[2][1] !== 'もう少し、いる' && backIndex(st[2]) < 0) backs.add(`${at}: ${st[2].join('／')}`); for (const s of st[3]) look(s, at); }
   if (st[0] === 'if') { look(st[2], at); look(st[3], at); } if (st[0] === 'item') assert.ok(ITEMS[st[1]], st[1]);
 } };

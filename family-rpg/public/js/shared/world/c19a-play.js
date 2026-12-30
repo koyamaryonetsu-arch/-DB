@@ -120,7 +120,7 @@ function landTick(world, l) { for (const p of l) { const q = p.land19; if (!q) c
 function turnBack(world, s, map, b) { // もや: 入ると、いつの間にか 後ろを 向いて いる
   const x = Math.floor(b.x), has = world.hasFlagFn(s); let y = Math.floor(b.y); while (y < map.h - 2 && (map.moya19.has(y * map.w + x) || y < SEA19.back || isBlocked(map, x, y, has))) y++;
   Object.assign(b, { x: x + 0.5, y: y + 0.5, dir: 'down', mv: false, cap: null }); const o = ownerOf(world, s);
-  for (const p of crew(world, s)) { world.send(p, { t: 'c19', k: 'moya' }); world.placeSession(p, W.sea, b.x, b.y, 'down', true); toast(world, p, 'もやの中で、舟が、いつの間にか、\n後ろを向いていた。'); }
+  for (const p of crew(world, s)) { world.send(p, { t: 'c19', k: 'moya' }); world.placeSession(p, W.sea, b.x, b.y, 'down', true); if (world.now() < (p.moyaT19 || 0)) continue; p.moyaT19 = world.now() + 3400; toast(world, p, 'もやの中で、舟が、いつの間にか、\n後ろを向いていた。'); } // 前の 1まいが 出て いる 間は、重ねない
   if (o.char.flags[K.umi] && !o.char.flags[K.moya]) runScript(world, s, 'c19a_moya_event');
 }
 function seaTick(world, rec, l) { // l … 舟の 家族

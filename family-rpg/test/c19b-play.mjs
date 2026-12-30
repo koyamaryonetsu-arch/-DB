@@ -20,6 +20,7 @@ import { NIOI19, nioiKind, repairTe19 } from '../public/js/shared/world/hand19.j
 import { SCRIPTS, STORY_SCRIPTS } from '../public/js/shared/data/story.js';
 import { runScript } from '../public/js/shared/world/scripts.js';
 import { FALL19 } from '../public/js/shared/world/c19b-play.js';
+import { MONSTERS } from '../public/js/shared/data/monsters.js';
 import { WQ14 } from '../public/js/shared/maps/work-quests14.js';
 import { WQ15 } from '../public/js/shared/maps/work-quests15.js';
 
@@ -49,6 +50,12 @@ await part('戸-1人', async () => {
   await door(w, l, a); assert.ok(await wait(w, l, () => has(w, a, '@x19b:d:o1d'), 9000), '残り足が 板に 立つ'); assert.ok(snap(a).f[a.s.id].at, '画面へ 送る'); assert.ok(await walk(w, l, a, [22, 22])); safe(w, a, '戸の 向こう');
   assert.ok(await wait(w, l, () => !ghost(w, a), 25000)); assert.ok(!has(w, a, '@x19b:d:o1d')); assert.ok(await walk(w, l, a, [22, 23])); assert.ok(await walk(w, l, a, [22, 28]), '中の 板で 帰れる');
   assert.ok(await walk(w, l, a, P[M.o1].arrive)); assert.equal(rec(w, a), false);
+});
+await part('残り足-魔物', async () => { // 覚えて いる 間・残り足が いる 間は、歩く 魔物が しかけない（いっしょの 冒険の 人みんな）。消えたら、いつもどおり
+  const [w, l] = await crowd(2), [a, b] = l; for (const q of l) q.s.repelUntil = 0; await put(w, l, M.o2, M2); await step(w, l, 2); const ms = w.mapStates.get(M.o2), hit = async (q) => { const id = 'test19'; ms.symbols.set(id, { id, sp, x: q.s.x, y: q.s.y, hx: q.s.x, hy: q.s.y, vx: 0, vy: 0, t: 9e9, dir: 'down', state: 'wander', zone: MAPS[M.o2].zoneAt(...at(q)), speed: 0, level: 180, aggro: true, group: [sp] }); q.s.invuln = 0; q.send({ t: 'touch', id }); const r = !!q.s.battleId; await step(w, l, 2); ms.symbols.delete(id); return r; };
+  const sp = Object.keys(MONSTERS).find((k) => /^c19b_/.test(k)); await step(w, l, 2); assert.ok(rec(w, a)); let far = 99, out0 = null; const m = MAPS[M.o2]; for (let y = 1; y < m.h - 1; y++) for (let x = 1; x < m.w - 1; x++) { const d = Math.hypot(x - M2[0], y - M2[1]); if (d < far && !m.zoneAt(x, y).startsWith('safe') && !isBlocked(m, x, y, w.hasFlagFn(a.s))) { far = d; out0 = [x, y]; } } await put(w, l, M.o2, out0); // しかけの まわりは 始めから 魔物が 出ない ので、外の 所で
+  for (const q of l) assert.ok(!(await hit(q)), '覚えて いる 間');
+  assert.ok(await wait(w, l, () => ghost(w, a), 9000)); for (const q of l) assert.ok(!(await hit(q)), '残り足が いる 間'); assert.ok(await wait(w, l, () => !ghost(w, a), 25000)); await step(w, l, 40); assert.ok(!(a.s.calm19 > w.now()), '消えたら 止まる'); a.s.invuln = 0; assert.ok(await hit(a), `消えたら、いつもどおり ${MAPS[M.o2].zoneAt(...at(a))} ${at(a)} ${sp} ${a.s.flying}`);
 });
 await part('戸-2人', async () => {
   const [w, l] = await crowd(2), [a, b] = l; await put(w, l, M.o1, P[M.o1].arrive); assert.ok(await walk(w, l, a, D.out[0])); assert.ok(await walk(w, l, b, [22, 22]), '1人が 立てば、もう1人が 通れる'); assert.ok(await walk(w, l, b, [22, 23])); assert.ok(await walk(w, l, a, [22, 24]), '中の 板で 2人目も'); safe(w, a, '2人目');

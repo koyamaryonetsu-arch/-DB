@@ -7,7 +7,7 @@ import { SCRIPTS, STORY_SCRIPTS } from '../public/js/shared/data/story.js';
 export function table() {
   const trig = new Map(), bad = []; for (const m of Object.values(MAPS)) for (const t of m.triggers || []) if (CALLS16[t.script]) { if (!trig.has(t.script)) trig.set(t.script, []); trig.get(t.script).push([m, t]); }
   // 話して 始まる 場面（線は ない。c18b-story.mjs・c18d-story.mjs が 通す）: 話す 人が 地図に いて、その場で 待つ（at なし・hold 0）
-  const talked = new Set(['c18b_start_event', 'c18b_call_event', 'c18b_kite_event', 'c18d_hari_event', 'c18d_robo_event', 'c18d_oruka_event']), npcs = new Set(Object.values(MAPS).flatMap((m) => (m.npcs || []).map((n) => n.script)));
+  const talked = new Set(['c18b_start_event', 'c18b_call_event', 'c18b_kite_event', 'c18d_hari_event', 'c18d_robo_event', 'c18d_oruka_event', 'c19a_start0_event', 'c19b_start0_event']), npcs = new Set(Object.values(MAPS).flatMap((m) => (m.npcs || []).map((n) => n.script)));
   for (const id of talked) if (CALLS16[id] && (!npcs.has(id) || CALLS16[id].at || CALLS16[id].hold !== 0 || trig.has(id))) bad.push(`${id} 話して 始まる 形`);
   for (const [id, o] of Object.entries(CALLS16)) {
     if (!SCRIPTS[id] || !STORY_SCRIPTS.has(id)) bad.push(`${id} 台本`);
@@ -18,14 +18,14 @@ export function table() {
       for (const q of [at, ...(o.to ? [o.to] : [])]) { if (!open(q[0], q[1])) bad.push(`${id} ${m.id} ${q} 歩けない`); if (inT(q[0], q[1])) bad.push(`${id} ${q} 線の 中`); }
       // 待つ 所から 歩いて、また 線を ふめる
       const seen = new Set([`${at[0]},${at[1]}`]), q = [[at[0], at[1]]]; let ok = false;
-      while (q.length && !ok) { const [x, y] = q.shift(); if (inT(x, y)) ok = true; for (const [a, b] of [[x + 1, y], [x - 1, y], [x, y + 1], [x, y - 1]]) if (a >= 0 && b >= 0 && a < m.w && b < m.h && !seen.has(`${a},${b}`) && open(a, b)) { seen.add(`${a},${b}`); q.push([a, b]); } }
+      while (q.length && !ok) { const [x, y] = q.shift(); if (inT(x, y)) ok = true; const w = m.warpAt?.get(y * m.w + x), to = w?.to || w; for (const [a, b] of [[x + 1, y], [x - 1, y], [x, y + 1], [x, y - 1], ...(to?.map === m.id ? [[Math.floor(to.x), Math.floor(to.y)]] : [])]) /* 同じ 地図の 中の 戸（宿）も 通る */ if (a >= 0 && b >= 0 && a < m.w && b < m.h && !seen.has(`${a},${b}`) && open(a, b)) { seen.add(`${a},${b}`); q.push([a, b]); } }
       if (!ok) bad.push(`${id} ${m.id} ${at} から 線へ 行けない`);
     }
     if ([...(typeof o.place === 'function' ? o.place({ map: 'c17b_cradle' }) : o.place)].length > 12) bad.push(`${id} 言葉が 長い`);
   }
   assert.deepEqual(bad, []);
 }
-table(); console.log('ok table');
+table(); console.log('ok table'); if (process.env.ONLY === 'table') process.exit(0);
 
 // ───── 本当に 2人で ─────
 import { player15 } from './c15a-play.js';

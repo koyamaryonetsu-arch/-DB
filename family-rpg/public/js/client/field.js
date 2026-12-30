@@ -112,7 +112,7 @@ import { notePlay18c, play18cFieldFlag, updatePlay18c, hop18, hopAt18, speed18c 
 import { temp19 } from './render/c19a-story-props.js';
 import { temp19b } from './render/c19b-story-props.js';
 import { golden as gold19, notePlay19b, play19bFieldFlag, updatePlay19b, ground19b2D, objs19b2D, objs19b3D } from './c19b-play.js'; // 第2幕の しかけ
-import { notePlay19, play19FieldFlag, updatePlay19, input19, quiet19, inBoat19, rides19, objs19_2D, objs19_3D } from './c19a-play.js'; // 第2章 第1幕の しかけ
+import { notePlay19, play19FieldFlag, updatePlay19, input19, quiet19, inBoat19, rides19, outRoom19, objs19_2D, objs19_3D } from './c19a-play.js'; // 第2章 第1幕の しかけ
 import { notePlay18d, play18dFieldFlag, updatePlay18d, fallObjs2D, fallObjs3D, fuuraArt18 } from './c18d-play.js'; // 第4幕の しかけ
 import { noteC11dSnap, noteC11dStage, drawC11d2D, drawC11d3D } from './c11d-view.js';
 import { dishSeat, dishSprite, dishSpriteOf } from './dish-field.js'; // 第147回: わが家の一品
@@ -582,6 +582,7 @@ export class Field {
   // 芸の 舞台: 客席（box）の 中に いる 物は かくす。人（sid）は、芸を する 人の ほかは どこに いても かくす。
   //   絵だけ（あたり判定・話しかける 相手は かわらない。芸の 間は だれも 動けない）
   offStage(x, y, sid = null) {
+    if (outRoom19(this.map, x, y)) return true;
     const v = this.stageView;
     if (!v) return false;
     if (sid !== null && v.by && sid !== v.by) return true;
@@ -1454,7 +1455,7 @@ export class Field {
     for (const n of m.npcs) {
       if (!this.npcVisible(n) || n.sprite === 'none') continue;
       const s = this.npcState.get(n.id);
-      if (this.offStage(s.x, s.y) && !(this.stageView.keep && n.id.startsWith(this.stageView.keep))) continue;
+      if (this.offStage(s.x, s.y) && !(this.stageView?.keep && n.id.startsWith(this.stageView.keep))) continue;
       if ((n.big || n.sprite.startsWith('mon')) && !this.inSight(s.x, s.y, n.big ? 9 : 0)) continue; // 画面の 外の 魔物・ボスの 絵は たのまない
       if (n.sprite === 'c14dx_shade') { objs.push(this.longDraw(s, camX, camY)); continue; }
       objs.push({ y: s.y, who: 1, x: s.x, draw: () => this.drawNpc(n, s, camX, camY) });
@@ -1808,6 +1809,7 @@ export class Field {
   // 画面の 中か、その すこし 外側（up … 下へは みだす 大きい 絵の 分も）。外の 魔物は かかない・絵も たのまない（第139回 V10）
   //   歩いて 見えて くる 前に 絵が できる ように、まわり 5マス分は 先に
   inSight(x, y, tall = 0) {
+    if (outRoom19(this.map, x, y)) return false;
     if (Math.abs(x - this.me.x) + Math.abs(y - this.me.y) < 8) return true; // 地図に 入った すぐ（カメラが まだ 前の 場所）でも、そばの 物は 出す
     if (this.r3d) {
       const p = this.r3d.project(x, y), W = this.r3d.W, H = this.r3d.H, px = Math.max(W, H) / 14, q = px * 3;
@@ -1840,7 +1842,7 @@ export class Field {
     for (const n of m.npcs) {
       if (!this.npcVisible(n) || n.sprite === 'none') continue;
       const s = this.npcState.get(n.id);
-      if (this.offStage(s.x, s.y) && !(this.stageView.keep && n.id.startsWith(this.stageView.keep))) continue;
+      if (this.offStage(s.x, s.y) && !(this.stageView?.keep && n.id.startsWith(this.stageView.keep))) continue;
       if ((n.big || n.sprite.startsWith('mon')) && !this.inSight(s.x, s.y, n.big ? 9 : 0)) continue; // 画面の 外の 魔物・ボスの 絵は たのまない
       // 大きな とくべつな え（第6章の 星の木・テント・番兵・星くいのよる鳥 など）は bigNpcCanvas に ないので、ふつうの え の 大きさで
       const bigC = n.big ? bigNpcCanvas(n.sprite, Math.floor(this.time / 600) % 2) : null;
