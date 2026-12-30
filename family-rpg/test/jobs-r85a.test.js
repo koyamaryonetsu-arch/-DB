@@ -480,6 +480,30 @@ test('第195回: 敵の がわ（職業の試練の まぼろし・うつし身�
 });
 
 // ───────────── 大きな呪文 ─────────────
+test('第195回 の オート: ボスの いない 戦いでは、ギガ・スレイブも 太極・ギガ・スレイブも 100戦で 0回（強い 敵が 多くても・MPせつやく でも・敵が 強く なって いても）', () => {
+  for (const [job, id] of [['doramata', 'doramata_sig'], ['chaos_gunshi', 'chaos_gunshi_sig']]) {
+    let giga = 0, big = 0, acts = 0;
+    for (let n = 0; n < 100; n++) {
+      const s = setup(job, { seed: 500 + n, enemies: ['rockman', 'rockman', 'rockman'].slice(0, 2 + (n % 2)), act: 'attack' });
+      const c = s.c;
+      const b = new Battle({ rng: makeRng(500 + n), allies: [{ char: c, auto: true, kind: 'support', tactics: n % 2 ? 'savemp' : 'balanced' }], enemies: s.b.enemies.map((e) => e.species), canFlee: true });
+      const me = b.allies[0];
+      me.abilities = learnedAbilities(c);
+      me.hp = me.maxHp = 30000;
+      for (const e of b.enemies) { e.hp = e.maxHp = 6000; e.atk = me.dfn + 8000; e.actions = [{ w: 1, id: 'attack' }]; if (n % 4 < 2) e.buffs = { ...e.buffs, atk: { mult: 1.5, left: 99 } }; }
+      for (let i = 0; i < 1500 && !b.over; i++) for (const e of b.tick(50)) {
+        if (e.t !== 'act' || e.id !== me.id) continue;
+        acts++;
+        if (e.ability === id || e.r85aGiga || e.r86bGiga) giga++;
+        else if (isBig(ABILITIES[e.ability])) big++;
+      }
+    }
+    assert.ok(acts > 300, `${job} ${acts}`);
+    assert.equal(giga, 0, `${job}: ${id} ${giga}回`);
+    assert.ok(big > 50, `${job}: 強い 敵には ほかの 大きな呪文 ${big}`);
+  }
+});
+
 test('第85回 A の ギガ・スレイブ: 残りの MP を 全部 使う・MP が 多いほど 強い・上限（MP 999 でも ボスを 1発で 倒せない）・MP 0 → 定食で 回復', () => {
   const shot = (mp, seed = 3, ch = false) => {
     const { b, me } = setup('doramata', { seed, enemies: ['rockman', 'rockman'] });

@@ -196,9 +196,9 @@ export function r85aPub(c) {
 // ───────────── オート（ai.js の decideAlly。この 系統の 技だけを 見る） ─────────────
 // オートが その 技を えらぶ わりあい（tools/sim-r85a.mjs で 合わせた。R85A_AI=big:0.6 などで ためせる）
 //   big … ボスや 強い 敵に 大きな呪文を うつ ／ threat … ボスで ない 時に「強い 敵」と みる こわさ（ai.js の fightWeight の threat。HP が 多い だけの 敵〈かかし など〉は ちがう）
-//   gigaMp … ギガ・スレイブを うつ MP の わりあい（ボスの いない、敵が 多い 強い 戦い） ／ lowMp・lowHp … 定食を 食べる MP・HP の わりあい
+//   lowMp・lowHp … 定食を 食べる MP・HP の わりあい
 //   mealCap … 1回の 戦いで オートが 食べる 回数の 上限
-export const R85A_AI = { big: 0.85, meal: 0.6, gigaMp: 0.8, threat: 0.13, lowMp: 0.3, lowHp: 0.3, mealCap: 30 };
+export const R85A_AI = { big: 0.85, meal: 0.6, threat: 0.13, lowMp: 0.3, lowHp: 0.3, mealCap: 30 };
 const partsOf = (e) => (e?.type === 'multi' ? e.parts || [] : [e || {}]);
 const isMeal = (a) => {
   const ps = partsOf(a?.effect);
@@ -208,8 +208,8 @@ const isMeal = (a) => {
 export function bigFight(b, foes, fw) {
   return !!(b?.boss || foes.some((f) => f.boss) || (fw?.hard && (fw.threat ?? 0) >= R85A_AI.threat));
 }
-// ai.js の chooseAttack: ざこには 大きな呪文を えらばない（MP を 大事に する）
-export const bigIdle = (b, a, foes, fw) => isBig(a) && !bigFight(b, foes, fw);
+// ai.js の chooseAttack: ざこには 大きな呪文を えらばない（MP を 大事に する）。MP を 全部 使う ギガ・スレイブ・太極・ギガ・スレイブは、r85aPlan・r86bPlan（ボス戦だけ）に まかせる
+export const bigIdle = (b, a, foes, fw) => isBig(a) && (!!a.effect.r85aGiga || !bigFight(b, foes, fw));
 // ギガ・スレイブの みつもり（t … いちばん 大きい 敵）
 function gigaEst(b, c, t, id) {
   const used = c.mp;
@@ -251,8 +251,8 @@ export function r85aPlan(b, c, foes, mine, allies, fw) {
   const single = ok.find((id) => ABILITIES[id].target === 'enemy');
   const wide = ok.find((id) => ABILITIES[id].target !== 'enemy' && !ABILITIES[id].effect.r85aGiga);
   const t = boss || foes.slice().sort((x, y) => y.hp - x.hp)[0];
-  // ギガ・スレイブ: ボスに とどめが させる 時・ボスの いない 戦いで 敵が 多くて MP が たっぷり ある 時（MP を 全部 使うので、ボスの はじめに うつと あとが 続かない。ふだんは ドラグ・スレイブか ラグナ・ブレード）
-  if (giga && ((boss && gigaEst(b, c, t, giga) >= boss.hp) || (!boss && foes.length >= 2 && c.maxMp > 0 && c.mp >= c.maxMp * R85A_AI.gigaMp))) return { type: 'ability', id: giga };
+  // ギガ・スレイブ: ボスに とどめが させる 時だけ（MP を 全部 使うので、あとが 続かない。ふだんは ドラグ・スレイブか ラグナ・ブレード）
+  if (giga && boss && gigaEst(b, c, t, giga) >= boss.hp) return { type: 'ability', id: giga };
   if (single && (foes.length === 1 || !wide)) return { type: 'ability', id: single, target: t.id };
   if (wide) return { type: 'ability', id: wide, target: t.id };
   return null;
