@@ -1,7 +1,7 @@
 // 家族と 一緒の 時の レベルの 上限（shared/level-cap.js）: 手伝う 人が まだ 強すぎないかを はかる
-//   つかいかた: node tools/sim-level-cap.mjs [回数]
-//   手伝う 人 … Lv155・手に 入る いちばん よい 装備（鍛えられる だけ 鍛えた 物）・全部の 職業を マスター（今の 職業は 突破3）
-//   前 … 上限 なし（Lv155）／後 … リーダーと 同じ レベル／ふつう … リーダーと 同じ レベルの 人（その ころの 店の 装備・その 職業の 系統だけ）
+//   つかいかた: node tools/sim-level-cap.mjs [回数] [リーダーの レベル,…]
+//   手伝う 人 … Lv155（上限が 155 より 上なら 上限の レベル）・手に 入る いちばん よい 装備（鍛えられる だけ 鍛えた 物）・全部の 職業を マスター（今の 職業は 突破3）
+//   なし … 上限 なし／同じ … リーダーと 同じ レベル（前の きまり）／上限 … リーダーの 1.2倍（今の きまり。capFor）／ふつう … リーダーと 同じ レベルの 人（その ころの 店の 装備・その 職業の 系統だけ）
 //   数 … その 敵 1体を 倒すまでの 回数（ふつうの 攻撃・その 人の いちばん 強い 技）と、敵の ふつうの 攻撃 1回で へる HP の わりあい
 import { Battle } from '../public/js/shared/battle.js';
 import { makeRng } from '../public/js/shared/rng.js';
@@ -18,11 +18,11 @@ import { bestOf, starIdsAt, shopIdsAt, kitChar, assertRealEquip } from './gear-k
 import { eraParty } from './sim-r110-era.mjs';
 import { jobChar } from './sim-jobs.mjs';
 
-const N = Number(process.argv[2] || 12), HELP_LV = 155;
+const N = Number(process.argv[2] || 12), LEADS = (process.argv[3] || '10,30,60,100').split(',').map(Number), BASE_LV = 155;
 const NO_ERASE = (id) => !/^(はかい|気まぐれ|マダンテ)$/.test(ABILITIES[id]?.name || ''); // かくりつで 消し去る・運だけ・MP を ぜんぶ 使う 技は 数えない
 const PAIRS = [['物理', 'god_hand', 3], ['呪文', 'daikenja', 2]]; // 名前・手伝う 人の 職業・eraParty の 何番目
 
-function helper(job) {
+function helper(job, HELP_LV) {
   const c = jobChar(job, HELP_LV, 10, '手伝い');
   c.equip = bestOf(job, [...starIdsAt(HELP_LV), ...shopIdsAt(HELP_LV)]);
   for (const [s, id] of Object.entries(c.equip)) if (id && !isShopForge(id)) { const up = upgradeId(id, maxPlus(id, {})); if (ITEMS[up]) c.equip[s] = up; }
@@ -32,7 +32,7 @@ function helper(job) {
   fullHeal(c);
   return c;
 }
-const capped = (c, L) => { const x = { ...c, [CAP]: capFor(L) }; fullHeal(x); return x; };
+const capped = (c, cap) => { const x = { ...c, [CAP]: cap }; fullHeal(x); return x; };
 const normal = (i, job, L) => (L <= 50 ? eraParty(L)[i] : kitChar(jobChar, job, L, 'shop', 'ふつう'));
 
 function perform(char, sp, cmd, seed) {
@@ -57,13 +57,13 @@ const near = (list, L) => list.sort((x, y) => Math.abs(MONSTERS[x].lv - L) - Mat
 const ordinary = [...new Set(Object.values(ENCOUNTER_TABLES).flatMap((t) => t.flatMap((e) => e.group.map(([sp]) => sp))))].filter((sp) => MONSTERS[sp] && !MONSTERS[sp].boss && !MONSTERS[sp].metal && !MONSTERS[sp].flying);
 const bosses = [...new Set(Object.entries(FIXED_ENCOUNTERS).filter(([id]) => !/^(rival|trial|jq|qv|fd|sg|phantom|pm|tm|nushi|arena)/.test(id)).map(([, e]) => e).filter((e) => e.boss && !e.partyLv && !e.roadLv && !e.arena && !e.solo && e.group).flatMap((e) => e.group.map(([sp]) => sp)))].filter((sp) => MONSTERS[sp]?.boss && MONSTERS[sp].hp > 200 && !/まぼろし/.test(MONSTERS[sp].name));
 const times = (d) => (d > 0 ? (d >= 1 ? '1' : (1 / d) < 10 ? (1 / d).toFixed(1) : String(Math.round(1 / d))) : '—');
-for (const L of [10, 30, 60, 100]) {
+for (const L of LEADS) {
   const foes = [['ふつうの敵', near([...ordinary], L)], ['ボス', near([...bosses], L)]];
   for (const [kind, sp] of foes) {
     console.log(`\n■ リーダー Lv${L}・${kind} ${MONSTERS[sp].name}（Lv${MONSTERS[sp].lv}）　手伝いの 上限 Lv${capFor(L)}`);
     for (const [label, job, i] of PAIRS) {
-      const h = helper(job);
-      for (const [who, c] of [['前  ', h], ['後  ', capped(h, L)], ['ふつう', normal(i, job, L)]]) {
+      const h = helper(job, Math.max(BASE_LV, capFor(L)));
+      for (const [who, c] of [['なし  ', h], ['同じ  ', capped(h, L)], ['上限  ', capped(h, capFor(L))], ['ふつう', normal(i, job, L)]]) {
         const [id, d] = best(c, sp), st = computeStats(c);
         console.log(`  ${label} ${who}（${JOBS[c.job].name}） 攻撃 ${times(mean((s) => perform(c, sp, { type: 'attack' }, s))).padStart(5)}回　技 ${times(d).padStart(5)}回〔${ABILITIES[id]?.name || id}〕　受ける ${(mean((s) => perform(c, sp, 'hit', s)) * 100).toFixed(1)}%　HP${st.maxHp} 攻${st.atk} 魔${st.mag} 守${st.dfn}`);
       }

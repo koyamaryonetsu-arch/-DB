@@ -16,6 +16,11 @@ import { PART6_C18D_OPEN } from '../maps/c18d-flags.js';
 import { PART6_C19A_OPEN } from '../maps/c19a-flags.js';
 
 export const NEWS = [
+  // 家族と 一緒の 時の レベルの 上限: リーダーと 同じ → 1.2倍まで（shared/level-cap.js の capFor）
+  {
+    id: 'r197-level12', date: '2026-12-30', title: '家族のレベルは1.2倍まで',
+    text: '家族と一緒に冒険する時、リーダーよりレベルが高い人は、リーダーの1.2倍のレベルまで力を出せるようになりました。\nリーダーがレベル50なら、60までです。連れている仲間も同じです。\n装備、技、職業のボーナスは、今までどおりそのままです。',
+  },
   // テニスの 家族で対戦: 5人は 2対3（shared/tennis-serve.js の svSpot・world/tennis-util.js の serve）
   ...(FAMILY_DUNGEON_OPEN && fdOf('tennis').ready ? [{
       id: 'r196-tennis5', date: '2026-12-30', title: 'テニスは5人で2対3',
