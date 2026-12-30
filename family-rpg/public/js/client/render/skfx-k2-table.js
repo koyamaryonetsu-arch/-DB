@@ -138,7 +138,6 @@ export const K2_PHANTOM = {
   tkk_touki: ['aura', 'gold', { bg: 'arena', p: 'belt', q: 'orb', qc: '#8af0ff', i: 'orb', ic: '#5ae0ff' }],
   // 混沌の大軍師
   kon_sakusen: ['circle', 'purple', { bg: 'night', kind: 'magic', p: 'scroll', q: 'flag', i: 'yinyang' }],
-  kon_tonaeru: ['circle', 'white', { bg: 'dark', kind: 'magic', p: 'yinyang', i: 'star' }],
   kon_ragna: ['slash', 'dark', { bg: 'meian', hb: 'yinyang', hs: 60, blade: 'sword', bcol: '#2a1450', cols: ['white', 'dark'], L: 210, fat: 2.4, ang: [-0.8], x: 1, r: 48, bits: 'shard' }],
   kon_teishoku: ['serve', 'orange', { bg: 'warm', p: 'teishoku', i: 'onigiri' }],
   kon_minna: ['orbit', 'purple', { bg: 'space', p: 'yinyang', q: ['orb', 'orb'], qc: ['#ffffff', '#8a4ae8'], i: 'star', ic: '#d0a0ff' }],

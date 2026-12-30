@@ -1,9 +1,9 @@
 // 第86回 B班: 幻の職業「天下一の格闘王」「混とんの大軍師」の 戦いの しかけ（data/jobs-r86b.js・data/abilities-r86b.js。docs/plan-r86-phantom-b.md）
 // どれも 戦いの 中だけ（戦いの 人〈combatant〉に つける。キャラ・セーブ・引っこしコードには 何も 足さない）
 //
-// もとの 4つの 伝説の しくみは そのまま 使う（データで つなぐ。jobs-r86b.js の reiMax・formPct・passive.rise・sakusenSet・sakusenPct・passive.hayakuchi）
+// もとの 4つの 伝説の しくみは そのまま 使う（データで つなぐ。jobs-r86b.js の reiMax・formPct・passive.rise・sakusenSet・sakusenPct）
 //   れい丸の 数（battle-r84a.js）・水と お湯の すがた（battle-r84b.js）・1回だけ 立ち上がる（battle-r84a.js）・
-//   作戦（battle-r83a.js。4つ目「大魔法の時間」mahou も battle-r83a.js の r83aDamage）・となえる／大砲の 呪文・早口（battle-r85a.js）
+//   作戦（battle-r83a.js。4つ目「大魔法の時間」mahou も battle-r83a.js の r83aDamage）・大きな呪文（battle-r85a.js）
 //
 // ■ 天下一の格闘王
 //   ・カウンターが 決まるたびに れい丸が 1発 もどる（上限まで。reiMax の ある 職業だけ ＝ 格闘王）。
@@ -14,9 +14,9 @@
 //     竜巻を 敵全体へ（1体ごとの 倍 ＝（mult ＋ reiAdd × うった 数）×（1 ＋ vsBuff × 敵の 強化の 数）× 水の すがたなら water）。
 //     れい丸が たりない 時は rei86 を はずして、ふつうの 飛竜しょう天は（r84bResolve）に まかせる
 // ■ 混とんの大軍師
-//   ・みんなでとなえる（type 'r86bChantAll'）: 仲間全員を「となえている」（battle-r85a.js の c.r85aChant）に する。自分は 早口も ある
+//   ・みんなで声を合わせる（type 'r86bChantAll'）: 仲間全員の 次の 呪文を 強く する（battle-r85a.js の c.r85aChant）
 //   ・太極・ギガ・スレイブ（magic の しるし r86bTaiGiga。battle.js の 'magic' で battle-r85a.js より 先に うけとる）:
-//     となえて いる 時だけ（r85aLocked）。敵全体の ふつうの 強化を 消す（battle-r83a.js の r83aDispel。ボスの しかけは 消さない）→
+//     敵全体の ふつうの 強化を 消す（battle-r83a.js の r83aDispel。ボスの しかけは 消さない）→
 //     のこりの MP を 全部 使う（はらった MP ＋ のこり）。1体ごとの ダメージ ＝ 使った MP × GIGA_PER × 魔力の 倍、
 //     上限は ギガ・スレイブと おなじ（1体 GIGA_CAP・ボスは 最大HP の GIGA_BOSS）。作戦や 天気で 上がっても こえない（damage の info.r86bCap）
 //     敵の がわ（職業の試練の まぼろし）は 力 ENEMY_BIG・使う MP は ENEMY_GIGA_MP まで
@@ -29,7 +29,7 @@ import { mpCost, weaponOk } from './stats.js';
 import { reiLeft, reiMax } from './battle-r84a.js';
 import { boostCount, hiryuMult, HIRYU_MP_BACK } from './battle-r84b.js';
 import { activePlan, r83aDispel, normalBuffs } from './battle-r83a.js';
-import { chanting, CHANT_LEFT, HAYAKUCHI_ATB, GIGA_PER, GIGA_BOSS, GIGA_CAP, ENEMY_BIG } from './battle-r85a.js';
+import { CHANT_LEFT, CHANT_LINE, BIG_BOOST, GIGA_PER, GIGA_BOSS, GIGA_CAP, ENEMY_BIG } from './battle-r85a.js';
 
 export const R86B_JOBS = ['tenkaichi_king', 'chaos_gunshi'];
 // カウンターが 決まった 時に もどる れい丸の 数
@@ -83,15 +83,8 @@ export function r86bEffect(b, c, a, eff, ev, targets, cmd, powMult = 1) {
         ev.upd.push(t);
       }
       ev.r86bChantAll = ids;
-      ev.lines.push(ids.length ? '仲間全員が、声を合わせて呪文を唱え始めた！' : 'しかし、だれもとなえられなかった…');
-      if (ids.length) ev.lines.push('（唱えている：一番強い呪文がうてる。普通の呪文なら強くなる）');
-      // 早口（自分が となえて いれば）
-      const hk = JOBS[c.job]?.passive?.hayakuchi;
-      if (hk && ids.includes(c.id) && b.rng.chance(hk)) {
-        ev.atbAfter = HAYAKUCHI_ATB;
-        ev.r85aHaya = c.id;
-        ev.lines.push('早口で、あっという間に唱え終わった！すぐに動ける！');
-      }
+      ev.lines.push(ids.length ? '仲間全員が、声を合わせて、呪文の力をためた！' : 'しかし、だれも力をためられなかった…');
+      if (ids.length) ev.lines.push(CHANT_LINE);
       return true;
     }
     default: return false;
@@ -103,13 +96,11 @@ export function r86bMagic(b, c, a, cmd, ev, powMult, targets) {
   const eff = a.effect || {};
   if (!eff.r86bTaiGiga) return false;
   let pow = powMult;
-  if (c.side !== 'enemy') {
-    if (!c.r85aChant) {
-      ev.lines.push('しかし、唱えていないので、呪文が形にならなかった…');
-      return true;
-    }
-  } else pow *= ENEMY_BIG;
+  if (c.side === 'enemy') pow *= ENEMY_BIG;
+  // ためた 力（みんなで声を合わせる）が のる（1体の 上限・ボスの 上限は こえない ＝ taiGigaCap）
   if (c.r85aChant) {
+    pow *= BIG_BOOST;
+    ev.lines.push('ためておいた力がのって、呪文が強くなった！');
     delete c.r85aChant;
     ev.r85aChantEnd = c.id;
     ev.upd.push(c);
@@ -220,7 +211,7 @@ export function r86bPub(c) {
 // ───────────── オート（ai.js の decideAlly。この 2つの 職業の 技だけを 見る） ─────────────
 // オートが その 技を えらぶ わりあい（tools/sim-r86b.mjs で 合わせた。R86B_AI=tele:0.4 などで ためせる）
 //   tele … 前ぶれに れい丸・しょう天は ／ mad … 自分が おこらせた 敵が いる ／ buffed … 敵の 強化が 2つ いじょう ／ kake … ボスに かけひき ／ mikiri … ボスに 見切りのかまえ
-//   mahou … ボスで 作戦を 立てる 時に 大魔法の時間に する ／ minna … みんなでとなえる ／ taiMp … 敵の 強化を 消す 時に 太極・ギガ・スレイブを うつ MP の わりあい
+//   mahou … ボスで 作戦を 立てる 時に 大魔法の時間に する ／ minna … みんなで声を合わせる ／ taiMp … 敵の 強化を 消す 時に 太極・ギガ・スレイブを うつ MP の わりあい
 export const R86B_AI = { tele: 0.35, mad: 0.6, buffed: 0.5, kake: 0.05, mikiri: 0.08, mahou: 1, minna: 0.2, taiMp: 0.5 };
 const mineOf = (mine, job) => mine.filter(({ a }) => a.job === job);
 const typeIn = (list, type) => list.find(({ a }) => partsOf(a.effect).some((p) => p.type === type));
@@ -252,16 +243,15 @@ export function r86bPlan(b, c, foes, mine, allies, fw) {
   if (cg.length || hasSig) {
     const plan = typeIn(cg, 'r83aSakusen');
     const minna = typeIn(cg, 'r86bChantAll');
-    const chantA = typeIn(cg, 'r85aChant') || mine.find(({ a }) => a.effect?.type === 'r85aChant');
     const cur = activePlan(b, c.side);
     const bigs = (c.abilities || []).filter((id) => ABILITIES[id]?.effect?.r85aBig);
-    // 1) 作戦が ない: 大魔法の時間（となえて うつ 呪文が ある 時。ボス）・守り（ボス）・攻め（ふつう）
+    // 1) 作戦が ない: 大魔法の時間（大きな呪文が ある 時。ボス）・守り（ボス）・攻め（ふつう）
     if (plan && !cur && (hard || (fw?.rounds ?? 0) >= 4)) {
-      const kind = chantA && bigs.length && b.boss && b.rng.chance(R86B_AI.mahou) ? 'mahou' : b.boss ? 'mamori' : 'seme';
+      const kind = bigs.length && b.boss && b.rng.chance(R86B_AI.mahou) ? 'mahou' : b.boss ? 'mamori' : 'seme';
       return { type: 'ability', id: plan.id, sakusen: kind };
     }
-    // 2) となえて いる: 敵の ふつうの 強化が ある・とどめ・敵が 多くて MP が たっぷり → 太極・ギガ・スレイブ（ほかは ドラまたの オートに まかせる）
-    if (chanting(c) && hasSig && sigOk(b, c)) {
+    // 2) ボスや 強い 敵で、敵の ふつうの 強化が ある・とどめ・敵が 多くて MP が たっぷり → 太極・ギガ・スレイブ（ほかは ドラまたの オートに まかせる）
+    if (hard && !tele && hasSig && sigOk(b, c)) {
       const pumped = foes.filter((f) => normalBuffs(f) > 0).length;
       const boss = foes.find((f) => f.boss);
       const est = boss ? estTai(b, c, boss) : 0;
@@ -269,12 +259,12 @@ export function r86bPlan(b, c, foes, mine, allies, fw) {
         return { type: 'ability', id: 'chaos_gunshi_sig' };
       }
     }
-    // 3) 大魔法の時間の ボス戦: ときどき みんなでとなえる（となえて いない 仲間が 2人 いじょう）
+    // 3) 大魔法の時間の ボス戦: ときどき みんなで声を合わせる（力を ためて いない 仲間が 2人 いじょう）
     if (minna && b.boss && cur?.kind === 'mahou' && !tele && allies.filter((x) => !x.r85aChant).length >= 2 && b.rng.chance(R86B_AI.minna)) return { type: 'ability', id: minna.id };
   }
   return null;
 }
-// 太極・ギガ・スレイブが うてるか（となえて いるか どうかは 見ない）
+// 太極・ギガ・スレイブが うてるか
 function sigOk(b, c) {
   const id = 'chaos_gunshi_sig';
   const a = ABILITIES[id];

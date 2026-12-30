@@ -365,8 +365,8 @@ export const SKILLS_R117 = {
   ot_taifuu: { g: 'K', type: 'spd', ref: 1.2809, scene: 'swarm' },
   otenki_shihan_sig: { g: 'K', k: 1.38, type: 'power', word: 'dispel' },
   // 等価交換の大魔道士
-  tk_flare: { g: 'K', type: 'mag', word: 'charge' },
+  tk_flare: { g: 'K', type: 'mag' },
   tk_yari: { g: 'K', type: 'mag', scene: 'swarm' },
   tk_blade: { g: 'K', type: 'mag', word: 'pierce' },
-  touka_madoushi_sig: { g: 'K', type: 'grit', word: 'charge' },
+  touka_madoushi_sig: { g: 'K', type: 'grit' },
 };

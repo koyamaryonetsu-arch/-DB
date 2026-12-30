@@ -3,16 +3,16 @@
 // きまりは 今の 幻の職業（abilities-phantom-a〜c.js）と おなじ
 //  ・1つの 職業に 8こ（Lv1・2・3・5・6・7・8・10。Lv10 が 看板の 技 <職業の id>_sig で いちばん MPを 使う）
 //  ・伝説の 技より 1わり強 強い（1体の 物理 3.5倍 いじょう・全体の 物理 2.4倍 いじょう・全体の 呪文 125 いじょう）
-//  ・攻撃の 呪文は kind: 'spell'（呪文ふうじで うてない）。食べる 技・となえる・補助は kind: 'skill'
+//  ・攻撃の 呪文は kind: 'spell'（呪文ふうじで うてない）。食べる 技・補助は kind: 'skill'
 // もとの 伝説の しくみを そのまま 使う 技（こうかの type は もとの まま。shared/battle-r84a.js・r84b.js・r83a.js・r85a.js）
 //  ・rei（れい丸を 使う phys）・r84aCharge（れい丸が もどる）… 格闘王は 8発（jobs-r86b.js の reiMax）
 //  ・r84bForm（水と お湯の すがた）・r84bKakehiki（かけひき）・effect.r84b 'te'（水の すがたで 手数が ふえる）
 //  ・stance 'counter'（今 ある 反撃の 構え）
-//  ・r83aSakusen（作戦を立てる。大軍師は 4つ目「大魔法の時間」も えらべる）・r85aChant（となえる）・r85aBig／r85aPierce（大砲の 呪文）
+//  ・r83aSakusen（作戦を立てる。大軍師は 4つ目「大魔法の時間」も えらべる）・r85aBig／r85aPierce（大きな呪文）
 // この 職業だけの しくみ（shared/battle-r86b.js。どれも 戦いの 中だけ）
 //  ・type 'r86bReiHiryu' … れい丸・しょう天は（カウンターの かまえ。攻撃を 受けると、竜巻に れい丸を のせて 敵全体へ。
 //      れい丸を rei 発 使い、1発ごとに reiAdd 倍 強く なる。たりなければ ふつうの 飛竜しょう天は。攻撃が 来なければ 弱い 風の 一ふり ＋ MP 半分）
-//  ・type 'r86bChantAll' … みんなでとなえる（仲間全員を「となえている」に する）
+//  ・type 'r86bChantAll' … みんなで声を合わせる（仲間全員の 次の 呪文を 強く する）
 //  ・magic の しるし r86bTaiGiga … 太極・ギガ・スレイブ（敵全体の ふつうの 強化を 消して から、のこりの MP を 全部 使う 最大の 呪文。
 //      上限は ギガ・スレイブと おなじ: 1体 4000・ボスは 最大HP の 3わり）。r85aGiga も つけて おく（ドラまたの オートが ギガ・スレイブと おなじ
 //      きまり〈とどめ・敵が 多くて MP が たっぷり〉で うつ。battle.js の 'magic' では battle-r86b.js が 先に うけとる）
@@ -65,12 +65,7 @@ export const R86B_ABILITIES = {
   kon_sakusen: {
     name: '混沌の作戦', kana: 'こんとんのさくせん', kind: 'skill', job: 'chaos_gunshi', mp: 6, target: 'self', role: 'sup',
     effect: { type: 'r83aSakusen' },
-    desc: '「攻め」「守り」「速攻」、または4つ目の「大魔法の時間」の作戦を立てる。大魔法の時間は、唱えている仲間の受けるダメージが下がり、唱えてうつ呪文が強くなる。作戦は、自分が倒れるか、作戦を変えるまで、ずっと効く。', cast: '{a}「よし、ここは大魔法でいこう！」', anim: 'r86b_plan',
-  },
-  kon_tonaeru: {
-    name: '混沌の唱え', kana: 'こんとんのとなえ', kind: 'skill', spellLike: true, job: 'chaos_gunshi', mp: 4, target: 'self', role: 'sup',
-    effect: { type: 'r85aChant' },
-    desc: 'じっくり呪文を唱える。自分は「唱えている」になり、一番強い呪文がうてる。普通の呪文をうつと、その呪文が強くなる。半分の確率で早口になり、すぐに動ける。3回動くと消える。', cast: '{a}は、白と黒の光の中で、呪文を唱え始めた…', anim: 'r86b_chant',
+    desc: '「攻め」「守り」「速攻」、または4つ目の「大魔法の時間」の作戦を立てる。大魔法の時間は、ドラグ・スレイブなどの大きな呪文が強くなり、力をためた仲間の受けるダメージが下がる。作戦は、自分が倒れるか、作戦を変えるまで、ずっと効く。', cast: '{a}「よし、ここは大魔法でいこう！」', anim: 'r86b_plan',
   },
   kon_dashin: {
     name: '打神べん・爆風', kana: 'だしんべんばくふう', kind: 'spell', job: 'chaos_gunshi', mp: 18, target: 'enemies',
@@ -80,7 +75,7 @@ export const R86B_ABILITIES = {
   kon_ragna: {
     name: '混沌のやいば', kana: 'こんとんのやいば', kind: 'spell', job: 'chaos_gunshi', mp: 34, target: 'enemy',
     effect: { type: 'magic', element: 'dark', base: [440, 500], thr: 92, r85aBig: true, r85aPierce: true },
-    desc: '先に「唱える」と使える、白と黒の光のやいば。敵1体に、闇の特大のダメージ。敵の守りをむしする。うつと、唱えた力は消える。', cast: '{a}「白と黒の間に生まれしやいばよ…！」', anim: 'r86b_blade',
+    desc: '白と黒の光のやいばを作り出す呪文。敵1体に、闇の特大のダメージ。敵の守りをむしする。', cast: '{a}「白と黒の間に生まれしやいばよ…！」', anim: 'r86b_blade',
   },
   kon_teishoku: {
     name: '軍師のまんぷく定食', kana: 'ぐんしのまんぷくていしょく', kind: 'skill', job: 'chaos_gunshi', mp: 0, target: 'self', role: 'heal', noAuto: true,
@@ -90,16 +85,16 @@ export const R86B_ABILITIES = {
   kon_dragslave: {
     name: 'ドラグ・スレイブ・大風', kana: 'どらぐすれいぶたいふう', kind: 'spell', job: 'chaos_gunshi', mp: 38, target: 'enemies',
     effect: { type: 'magic', element: 'blast', base: [290, 322], thr: 88, r85aBig: true },
-    desc: '先に「唱える」と使える、大風を巻き込んだ大爆発。敵全体に特大のダメージ。うつと、唱えた力は消える。', cast: '{a}「たそがれよりも暗きもの、大風と共に…ドラグ・スレイブ！」', anim: 'r86b_dragslave',
+    desc: '大風を巻き込んだ大爆発。敵全体に特大のダメージ。', cast: '{a}「たそがれよりも暗きもの、大風と共に…ドラグ・スレイブ！」', anim: 'r86b_dragslave',
   },
   kon_minna: {
-    name: 'みんなで唱える', kana: 'みんなでとなえる', kind: 'skill', spellLike: true, job: 'chaos_gunshi', mp: 26, target: 'allies', role: 'sup',
+    name: 'みんなで声を合わせる', kana: 'みんなでこえをあわせる', kind: 'skill', spellLike: true, job: 'chaos_gunshi', mp: 26, target: 'allies', role: 'sup',
     effect: { type: 'r86bChantAll' },
-    desc: '軍師の号令で、仲間全員が一緒に呪文を唱える。仲間全員が「唱えている」になる。一番強い呪文がうてたり、普通の呪文が強くなったりする。大魔法の時間なら、受けるダメージも下がる。', cast: '{a}「みんな、声を合わせて！」', anim: 'r86b_minna',
+    desc: '軍師の号令で、仲間全員が呪文の力をためる。次にうつ呪文が強くなる（普通の呪文は1.5倍、大きな呪文は1.2倍）。大魔法の時間なら、受けるダメージも下がる。3回動くと消える。', cast: '{a}「みんな、声を合わせて！」', anim: 'r86b_minna',
   },
   chaos_gunshi_sig: {
     name: '太極・ギガ・スレイブ', kana: 'たいきょくぎがすれいぶ', kind: 'spell', job: 'chaos_gunshi', mp: 46, target: 'enemies',
     effect: { type: 'magic', base: [1, 1], thr: 95, r85aBig: true, r85aGiga: true, r86bTaiGiga: true },
-    desc: '先に「唱える」と使える、最後の呪文。白と黒の光で敵全体の強くなった力を消してから、残りのMPを全部使って、敵全体に特大のダメージ。MPが多いほど強い。うつと、MPは0になる。', cast: '{a}「白と黒を一つに…太極・ギガ・スレイブ！」', anim: 'chaos_gunshi_sig',
+    desc: '最後の切り札の呪文。白と黒の光で敵全体の強くなった力を消してから、残りのMPを全部使って、敵全体に特大のダメージ。MPが多いほど強い。うつと、MPは0になる。', cast: '{a}「白と黒を一つに…太極・ギガ・スレイブ！」', anim: 'chaos_gunshi_sig',
   },
 };

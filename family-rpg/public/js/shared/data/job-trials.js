@@ -261,13 +261,13 @@ Object.assign(TRIAL_WORDS, {
 });
 // 第85回 A班（超級職・伝説。jobs-r85a.js。男の子は TRIAL_WORDS_MASC）
 Object.assign(TRIAL_WORDS, {
-  lina: '唱える時は、あせらずに。大きな力ほど、待つ心がいる。',
+  lina: '大きな力ほど、あせらずに。落ち着いた心で使うのだ。',
   doramata: '強い呪文より、よく食べよく休むこと。それが天才よ。',
 });
 // 第86回 B班（幻の職業。jobs-r86b.js）
 Object.assign(TRIAL_WORDS, {
   tenkaichi_king: 'うつ力も返す力も、あせらぬ心から生まれる。',
-  chaos_gunshi: '大きな呪文ほど、仲間を信じて待つのだ。',
+  chaos_gunshi: '大きな呪文ほど、仲間と心を合わせるのだ。',
 });
 
 

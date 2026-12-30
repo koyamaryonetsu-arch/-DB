@@ -16,6 +16,11 @@ import { PART6_C18D_OPEN } from '../maps/c18d-flags.js';
 import { PART6_C19A_OPEN } from '../maps/c19a-flags.js';
 
 export const NEWS = [
+  // 魔道士リナの 系統: 大きな呪文を すぐ うてる（shared/battle-r85a.js）
+  {
+    id: 'r195-no-chant', date: '2026-12-30', title: '大きな呪文がすぐうてる',
+    text: 'リナ（天才魔道士）やドラまたなどの大きな呪文が、先に「唱える」を使わなくても、すぐにうてるようになりました。威力と使うMPは、今までと同じです。\nこれに合わせて、技「唱える」と「混沌の唱え」は無くなりました。',
+  },
   // 第6部 第2章 第1幕
   ...(PART6_C19A_OPEN ? [{
       id: 'r194-c19a', date: '2026-12-29', title: '第6部の第2章が始まる',

@@ -104,7 +104,7 @@ import { ryuMenu, r85bPresent } from './battle-r85b.js';
 // 第85回 A班: スレイヤーズの 系統の 技（render/battlefx-r85a.js。みかたに かける えんしゅつは PARTY_ANIMS に まぜて ある）・大砲の 呪文の うすい 行・となえた 札（battle-r85a.js）
 // （第86回 B班: メインの 取りこみ〈febc506da〉で この 2行が きえて いたので もどした）
 import { R85A_SFX, R85A_HIT } from './render/battlefx-r85a.js';
-import { r85aRow, r85aPresent } from './battle-r85a.js';
+import { r85aPresent } from './battle-r85a.js';
 // 第86回 B班: 幻の職業 天下一の格闘王・混とんの大軍師の 技（render/battlefx-r86b.js。みかたに かける えんしゅつは PARTY_ANIMS に まぜて ある）・れい丸が もどる・太極・ギガ・スレイブ（battle-r86b.js）
 import { R86B_SFX, R86B_HIT } from './render/battlefx-r86b.js';
 import { r86bPresent } from './battle-r86b.js';
@@ -1107,18 +1107,16 @@ export class BattleScene {
       const el = ab.effect?.element;
       // 相手の しるし（グループ・全体・全員）
       const tt = targetTag(ab);
-      // 第85回 A班: 大砲の 呪文は となえて いないと うすく・「となえてから」（battle-r85a.js）
-      const r85 = r85aRow(ab, a);
       // 第111回 A班: オートで 使わない 技の 印（L2・R2・O キー・せつめいの ボタンで 切りかえ。toggleAutoOff）
       // 第118回 R2（M4）: 使わない 技（オートでも 命令でも 出ない）。一覧に 出るのは この 一覧を 開いた 後に 切りかえた 技 だけ
       const aoff = autoOff.has(id);
       return {
-        html: `${!fav && favSet.has(id) ? '<span class="favmk" title="お気に入り">★</span>' : ''}${ELEMENT_NAMES[el] ? `<span class="elem e-${el}">${ELEMENT_NAMES[el]}</span>` : ''}${soon.has(id) ? `<span class="hsoon">${ab.name}</span>` : ab.name}${tt ? `<span class="tag tgt t-${ab.effect?.random ? 'random' : ab.target}">${tt}</span>` : ''}${weak(ab) ? '<span class="tag weak">弱点</span>' : ''}${ab.hirameki || ab.kind === 'combo' ? '<span class="tag hira">閃</span>' : ''}${reiTag(ab)}${r85.tag}${aoff ? `<span class="tag aoff" title="${AUTO_OFF_TITLE}">${AUTO_OFF_TAG}</span>` : ''}`,
+        html: `${!fav && favSet.has(id) ? '<span class="favmk" title="お気に入り">★</span>' : ''}${ELEMENT_NAMES[el] ? `<span class="elem e-${el}">${ELEMENT_NAMES[el]}</span>` : ''}${soon.has(id) ? `<span class="hsoon">${ab.name}</span>` : ab.name}${tt ? `<span class="tag tgt t-${ab.effect?.random ? 'random' : ab.target}">${tt}</span>` : ''}${weak(ab) ? '<span class="tag weak">弱点</span>' : ''}${ab.hirameki || ab.kind === 'combo' ? '<span class="tag hira">閃</span>' : ''}${reiTag(ab)}${aoff ? `<span class="tag aoff" title="${AUTO_OFF_TITLE}">${AUTO_OFF_TAG}</span>` : ''}`,
         right: isMk ? '▶' : `${cost}`,
         value: id,
         cls: `k-${abilityRole(ab)}${fav ? ' fav' : ''}${aoff ? ' aoff' : ''}${soon.has(id) ? ' hsoon-row' : ''}`,
         fav: !!fav,
-        disabled: noMp || sil || noRei || r85.off,
+        disabled: noMp || sil || noRei,
       };
     };
     // 第120回 R10: ★お気に入りは 呪文・技の 2つの まとまり（見出し つき。両方の コマンドで 同じ。battle-fav.js）
@@ -1887,9 +1885,9 @@ export class BattleScene {
     r84bPresent(this, ev, hitDelay);
     // 第85回 B班: 二ひき同時の 2ひきめ・けっかいと かげろうが かかった 人の まどが 光る（battle-r85b.js）
     r85bPresent(this, ev, hitDelay);
-    // 第85回 A班: となえた・早口・ギガ・スレイブ（battle-r85a.js）
+    // 第85回 A班: 次の 呪文を 強く する 力・ギガ・スレイブ（battle-r85a.js）
     r85aPresent(this, ev);
-    // 第86回 B班: れい丸が もどった・れい丸・しょう天は・みんなでとなえる・太極・ギガ・スレイブ（battle-r86b.js）
+    // 第86回 B班: れい丸が もどった・れい丸・しょう天は・みんなで声を合わせる・太極・ギガ・スレイブ（battle-r86b.js）
     r86bPresent(this, ev, hitDelay);
     // 第86回 A班: ためた力の 大きな 風・力を ためた・かけ橋が かばった・竜神の剣士の 2つの 属性の 剣（battle-r86a.js）
     r86aPresent(this, ev, hitDelay);

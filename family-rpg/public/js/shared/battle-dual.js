@@ -23,7 +23,7 @@ import { MONSTERS } from './data/monsters.js';
 import { dualFor } from './ability-label.js';
 // 第84回 A班: れい丸の 技は 合体技の 強さに 使う 数の √ で わって 数える（合体技は れい丸を 使わない ため。battle-r84a.js）
 import { reiNeed, reiDualMult } from './battle-r84a.js';
-// 第85回 A班: となえて から うつ 大砲（ドラグ・スレイブ など）は 2ターンで 1発 なので 割り引いて 数える（battle-r85a.js の bigDualMult）
+// 第85回 A班: 大きな呪文（ドラグ・スレイブ など）の 数え方（battle-r85a.js の bigDualMult）
 import { bigDualMult } from './battle-r85a.js';
 // 第87回 A班・E班: 合体技は 魔力の「頭打ちの あとの のび」の 外（pow-scale.js の powScaleDual。見つもりも 回復も）
 import { powScaleDual } from './pow-scale.js';
@@ -363,7 +363,7 @@ export function memberPower(b, m, list, tg, ignoreDef = 0) {
     if (!set.has(id) || !weaponOk(ABILITIES[id], m.weaponCat)) continue;
     // 第84回 A班: れい丸の 技は 使う 数の √ で わって 数える（合体技は れい丸を 使わない。battle-r84a.js）
     if (reiNeed(ABILITIES[id])) { best = Math.max(best, skillEstimate(b, m, id, tg, ignoreDef) * reiDualMult(m, ABILITIES[id])); continue; }
-    // 第85回 A班: 大砲の 呪文は 2ターンで 1発 なので 割り引く（合体技は となえなくても 出る。battle-r85a.js）
+    // 第85回 A班: 大きな呪文を 割り引く 時（今は 倍 1 ＝ そのまま。battle-r85a.js）
     if (bigDualMult(ABILITIES[id]) < 1) { best = Math.max(best, skillEstimate(b, m, id, tg, ignoreDef) * bigDualMult(ABILITIES[id])); continue; }
     best = Math.max(best, skillEstimate(b, m, id, tg, ignoreDef));
   }

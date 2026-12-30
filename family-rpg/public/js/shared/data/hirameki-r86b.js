@@ -16,7 +16,7 @@ export const HIRA_R86B_ABILITIES = {
   hi_kon_taikyoku: {
     name: '太極の爆発', kana: 'たいきょくのばくはつ', kind: 'spell', job: 'chaos_gunshi', hirameki: true, mp: 26, target: 'enemies',
     effect: { type: 'magic', element: 'light', base: [170, 196], thr: 92 },
-    desc: '白と黒の光の玉を、敵の真ん中ではじけさせる。敵全体に光のダメージ。唱えなくてもうてる。', cast: '{a}「太極の爆発！」', anim: 'r86b_burst',
+    desc: '白と黒の光の玉を、敵の真ん中ではじけさせる。敵全体に光のダメージ。', cast: '{a}「太極の爆発！」', anim: 'r86b_burst',
   },
 };
 

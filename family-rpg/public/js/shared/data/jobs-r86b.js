@@ -9,7 +9,6 @@
 //   formPct   … 水と お湯の すがたの 効き目（battle-r84b.js の formPct が 見る）。伝説と おなじ 25%（幻だからと 上げない）
 //   passive.rise … 1回だけ 立ち上がる（battle-r84a.js。魔界の王の子と おなじ。2つ 重ならない）
 //   sakusenSet・sakusenPct … 立てられる 作戦と 効き目（battle-r83a.js が 見る）。大軍師は 攻め・守り・速攻 ＋ 4つ目「大魔法の時間」（mahou）。効き目は 伝説と おなじ 25%
-//   passive.hayakuchi … 早口（battle-r85a.js。となえた ターンに この わりあいで すぐ もう 1回 動ける）。大軍師は 半分
 // ・技は abilities-r86b.js・ひらめき技は hirameki-r86b.js。えんしゅつは client/render/battlefx-r86b.js
 // ・名前の 字: 「混沌」の 沌 は 習わない 字なので「混とん」（設計の まま）。「霊」「昇」は れい・しょう（もとの 系統と おなじ）
 // jobs.js が JOBS に まぜて、PHANTOM_ORDER に 2つ 足す（R86B_JOBS）
@@ -30,14 +29,13 @@ export const JOBS_R86B = {
   // 混とんの大軍師: 作戦で 仲間を そろえて、いちばん 強い 呪文を うつ
   chaos_gunshi: {
     id: 'chaos_gunshi', name: '混沌の大軍師', kana: 'こんとんのだいぐんし', short: '混沌軍師', tier: 4, req: ['doramata', 'hoshin_gunshi'], family: 'magic', color: '#5a2a9a',
-    desc: '作戦と大魔法を、一つの頭で組み立てる大軍師。ドラまたと封神の大軍師を極め、攻撃の呪文と作戦の技をたくさん使い、呪文で大きなダメージを与えた者だけがなれる。4つ目の作戦「大魔法の時間」では、唱えている仲間を守り、唱えた呪文を強くする。半分の確率で早口になり、唱えたらすぐに動ける。',
+    desc: '作戦と大魔法を、一つの頭で組み立てる大軍師。ドラまたと封神の大軍師を極め、攻撃の呪文と作戦の技をたくさん使い、呪文で大きなダメージを与えた者だけがなれる。4つ目の作戦「大魔法の時間」では、大きな呪文を強くし、力をためた仲間を守る。',
     mods: { hp: 1.5, mp: 1.9, str: 1.35, def: 1.3, agi: 1.55, mag: 1.8, heal: 1.45 },
     weapons: ['staff', 'whip', 'fan', 'dagger', 'none'], shield: false, armor: ['cloth', 'robe'], helm: true,
     perLv: { mag: 1.5, mp: 1, agi: 0.5 },
-    passive: { hayakuchi: 0.5 },
     sakusenSet: ['seme', 'mamori', 'sokkou', 'mahou'],
     sakusenPct: 0.25,
-    learn: [[1, 'kon_sakusen'], [2, 'kon_tonaeru'], [3, 'kon_dashin'], [5, 'kon_ragna'], [6, 'kon_teishoku'], [7, 'kon_dragslave'], [8, 'kon_minna'], [10, 'chaos_gunshi_sig']],
+    learn: [[1, 'kon_sakusen'], [2, 'kon_dashin'], [4, 'kon_ragna'], [6, 'kon_teishoku'], [7, 'kon_dragslave'], [8, 'kon_minna'], [10, 'chaos_gunshi_sig']],
   },
 };
 

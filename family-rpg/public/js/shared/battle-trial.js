@@ -80,7 +80,7 @@ Object.assign(PHANTOM_ADJ, { yusuke: [1.25, 0.95, 1.31], makai_prince: [1.12, 0.
 // 第85回 B班: 炎術士・八竜の炎術士・烈火（tools/sim-trial-tune.mjs 10 0.75 HI=4 を SEED 500・900 で さがした 平均。tools/sim-trial.mjs 20 で 6〜9割に 合わせた）
 Object.assign(PHANTOM_ADJ, { enjutsushi: [1.08, 0.9, 1.05], rekka: [1.41, 1.17, 1.7] });
 // 第85回 A班: 天才美少女魔道士リナ・ドラまた（tools/sim-trial-tune.mjs 10 0.75 HI=4 を SEED 500・900 で さがした 平均。
-//   まぼろしは となえずに 大砲を 半分の 力で うつ〈battle-r85a.js の ENEMY_BIG〉・となえるは 使わない〈NO_USE〉）
+//   まぼろしは 大きな呪文を 半分の 力で うつ〈battle-r85a.js の ENEMY_BIG〉）
 Object.assign(PHANTOM_ADJ, { lina: [1.6, 1.57, 1.51], doramata: [2.59, 2.41, 3.34] });
 // 第86回 B班: 天下一の格闘王・混とんの大軍師（幻の職業。tools/sim-trial-tune.mjs 10 0.75 HI=4 を SEED 500・900 で さがした 平均）
 Object.assign(PHANTOM_ADJ, { tenkaichi_king: [0.99, 0.84, 0.91], chaos_gunshi: [1.89, 1.67, 1.86] });
@@ -126,9 +126,9 @@ for (const t of ['r83aSakusen', 'r83aGorei', 'r83aSaki', 'r83aHata', 'r83aKeikak
 for (const t of ['r84bForm', 'r84bHiryu', 'r84bKakehiki', 'r84bToubou', 'r84bKokoro']) NO_USE.add(t);
 // 第85回 B班: 火竜をよぶ（メニューで えらぶ・れっしん は 生き返らせる）・姫を守る忍びは 仲間の しくみ（まぼろしは 使わない。battle-r85b.js）
 for (const t of ['r85bRyu', 'r85bHime']) NO_USE.add(t);
-// 第85回 A班: となえるは 仲間の しくみ（まぼろしは 使わない。大砲の 呪文は となえずに 半分の 力で うつ。battle-r85a.js の ENEMY_BIG）
+// 第85回 A班: 次の 呪文を 強く する 技は 仲間の しくみ（まぼろしは 使わない。大きな呪文は 半分の 力で うつ。battle-r85a.js の ENEMY_BIG）
 for (const t of ['r85aChant']) NO_USE.add(t);
-// 第86回 B班: れい丸・しょう天はの かまえ・みんなでとなえるは 仲間の しくみ（まぼろしは 使わない。battle-r86b.js）
+// 第86回 B班: れい丸・しょう天はの かまえ・みんなで声を合わせるは 仲間の しくみ（まぼろしは 使わない。battle-r86b.js）
 for (const t of ['r86bReiHiryu', 'r86bChantAll']) NO_USE.add(t);
 // 第86回 A班: きずなの守り・きずなの力・人とようかいのきずな（2だん）は 仲間の しくみ（まぼろしは 使わない。battle-r86a.js）
 for (const t of ['r86aKabau', 'r86aKizuna', 'r86aSig']) NO_USE.add(t);

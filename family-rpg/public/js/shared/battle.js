@@ -114,8 +114,8 @@ import { r84bTurnStart, r84bPhys, r84bEffect, r84bPhysMult, r84bEva, r84bSpeed, 
 import { r84aPhys, r84aPhysMult, r84aEffect, r84aTurnStart, r84aRise, r84aPub, reiOk, reiReason } from './battle-r84a.js';
 // 第85回 B班: 烈火の炎の 系統（火竜をよぶ・まどかの けっかい・るいの まぼろし・晴れで 炎が 強い・姫を守る忍び。battle-r85b.js）
 import { r85bTurnStart, r85bEffect, r85bEva, r85bDamage, r85bCut, r85bFloor, r85bPub } from './battle-r85b.js';
-// 第85回 A班: スレイヤーズの 系統（となえる・大砲の 呪文・ギガ・スレイブ・ラグナ・ブレード・とう賊たいじ・早口。battle-r85a.js）
-import { r85aLocked, r85aMagic, r85aEffect, r85aTurnStart, r85aAfter, r85aDamage, r85aPub, LOCK_REASON as R85A_LOCK } from './battle-r85a.js';
+// 第85回 A班: スレイヤーズの 系統（大きな呪文・ギガ・スレイブ・ラグナ・ブレード・とう賊たいじ・次の 呪文を 強く する。battle-r85a.js）
+import { r85aMagic, r85aEffect, r85aTurnStart, r85aAfter, r85aDamage, r85aPub } from './battle-r85a.js';
 // 第3部 第1章 第1幕: 星の子の ほのかな光（味方が みんな 動いた あと）・ともしび・がめんへ（battle-c9a.js）
 import { c9aAfter, c9aPub, c9aSnap, c9aHealMul } from './battle-c9a.js';
 // 第3部 第1章 第2幕: 暗い 所の 魔物の「見えにくい」（スピカの てらすで 消える。battle-c9b.js）
@@ -128,7 +128,7 @@ import { c10Stuck, c10aIncap, c10aTaken, c10aHealTo } from './battle-c10a.js';
 // 第92回 第3便: 前ぶれの 間は、えらぶ 人を 待つ（battle-tell.js）
 import { tellHold } from './battle-tell.js';
 import { isTalkEvent, talkBegin, talkAfter, talkHold, talkRead, talkJoin } from './battle-talk.js';
-// 第86回 B班: 幻の職業 天下一の格闘王（れい丸・しょう天は・カウンターで れい丸が もどる）・混とんの大軍師（みんなでとなえる・太極・ギガ・スレイブ。battle-r86b.js）
+// 第86回 B班: 幻の職業 天下一の格闘王（れい丸・しょう天は・カウンターで れい丸が もどる）・混とんの大軍師（みんなで声を合わせる・太極・ギガ・スレイブ。battle-r86b.js）
 import { r86bEffect, r86bMagic, r86bResolve, r86bPub } from './battle-r86b.js';
 // 第86回 A班: 幻の職業 2つ（人とようかいのかけ橋〈ためた力・自動で かばう・きずなの力・人とようかいのきずな〉・竜神の剣士〈2つの 属性の 剣〉。battle-r86a.js）
 import { r86aTurnStart, r86aCover, r86aEffect, r86aPhys, r86aElement, r86aPhysMult, r86aDamage, r86aMark, r86aCut, r86aStore, r86aResolve, r86aPub } from './battle-r86a.js';
@@ -719,7 +719,7 @@ export class Battle {
       r84aTurnStart(this, c, ev);
       // 第85回 B班: 身を 守るのも 1回の 行動（まどかの けっかい・るいの まぼろしの のこり。battle-r85b.js）
       r85bTurnStart(this, c, ev);
-      // 第85回 A班: 身を 守るのも 1回の 行動（となえた 力の のこり。battle-r85a.js）
+      // 第85回 A班: 身を 守るのも 1回の 行動（ためた 力の のこり。battle-r85a.js）
       r85aTurnStart(this, c, ev);
       // 第86回 A班: 身を 守るのも 1回の 行動（人とようかいのきずなの 2だん目・きずなの力の のこり。battle-r86a.js）
       r86aTurnStart(this, c, ev);
@@ -779,8 +779,6 @@ export class Battle {
         // フィールドだけの 呪文・かくれた 技（コマンドに 出す 技と おなじ きまり。stats.js の battleAbilityOk）
         if (!battleAbilityOk(c.penChar, cmd.id, c.weaponCat)) return { ok: false, reason: '戦いでは使えない' };
         if (this.noSpells && spellSealed(a)) return { ok: false, reason: SEALED_REASON };
-        // 第85回 A班: 大砲の 呪文は 先に となえる（battle-r85a.js）
-        if (r85aLocked(c, a)) return { ok: false, reason: R85A_LOCK };
         if (mpCost(c.penChar, cmd.id) > c.mp) return { ok: false, reason: 'MPが足りない' };
         // 第84回 A班: れい丸が 足りない（battle-r84a.js）
         if (!reiOk(c, a)) return { ok: false, reason: reiReason(c, a) };
@@ -879,7 +877,7 @@ export class Battle {
     r83aTurnStart(this, c, ev);
     // 第84回 A班: 仲間のために・立ち上がった あとの 力の のこり（battle-r84a.js）
     r84aTurnStart(this, c, ev);
-    // 第85回 A班: となえた 力の のこり・ねむり・マヒ・呪文ふうじで 消える（battle-r85a.js）
+    // 第85回 A班: ためた 力の のこり・ねむり・マヒ・呪文ふうじで 消える（battle-r85a.js）
     r85aTurnStart(this, c, ev);
     if (cmd.type === 'incapacitated') {
       this.doIncapacitated(c, ev);
@@ -930,7 +928,7 @@ export class Battle {
       this.tickStatus(c, 'blind', ev);
       this.tickStatus(c, 'silence', ev);
     }
-    // 第85回 A班: 3回 動いたら となえた 力が 消える（battle-r85a.js）
+    // 第85回 A班: 3回 動いたら ためた 力が 消える（battle-r85a.js）
     r85aAfter(this, c, ev);
     this.lastCmd = cmd; // 第3部 第2章 第1幕: あつさ（battle-c10a.js）
     c9aAfter(this, c, ev); // 第3部 第1章 第1幕: 星の子の ほのかな光（battle-c9a.js）
@@ -1417,7 +1415,7 @@ export class Battle {
         if (eff.r83aHoshin) { r83aEffect(this, c, a, { ...eff, type: 'r83aHoshin' }, ev, targets, cmd, powMult); break; }
         // 第86回 B班: 太極・ギガ・スレイブ（敵の 強化を 消して から のこりの MP を 全部。r85aMagic より 先。battle-r86b.js）
         if (r86bMagic(this, c, a, cmd, ev, powMult, targets)) break;
-        // 第85回 A班: 大砲の 呪文・となえた あとの 呪文・ギガ・スレイブ・ラグナ・ブレード・フレア・アロー・とう賊たいじ（battle-r85a.js）
+        // 第85回 A班: 大きな呪文・力を ためた あとの 呪文・ギガ・スレイブ・ラグナ・ブレード・フレア・アロー・とう賊たいじ（battle-r85a.js）
         if (r85aMagic(this, c, a, cmd, ev, powMult, targets)) break;
         for (const t of targets) {
           this.magicHit(c, t, eff, ev, powMult);
@@ -1906,9 +1904,9 @@ export class Battle {
       case 'r84aCharge': case 'r84aNakama': r84aEffect(this, c, a, eff, ev); break;
       // 火竜をよぶ・姫を守る忍び・まどかの けっかい・るいの まぼろし（第85回 B。battle-r85b.js）
       case 'r85bRyu': case 'r85bHime': case 'r85bMadoka': case 'r85bRui': r85bEffect(this, c, a, eff, ev, targets, cmd, powMult); break;
-      // となえる（第85回 A。battle-r85a.js）
+      // 次の 呪文を 強く する（第85回 A。battle-r85a.js）
       case 'r85aChant': r85aEffect(this, c, a, eff, ev); break;
-      // れい丸・しょう天は・みんなでとなえる（第86回 B。battle-r86b.js）
+      // れい丸・しょう天は・みんなで声を合わせる（第86回 B。battle-r86b.js）
       case 'r86bReiHiryu': case 'r86bChantAll': r86bEffect(this, c, a, eff, ev, targets, cmd, powMult); break;
       // きずなの守り・きずなの力・人とようかいのきずな（第86回 A。battle-r86a.js）
       case 'r86aKabau': case 'r86aKizuna': case 'r86aSig': r86aEffect(this, c, a, eff, ev, targets, powMult); break;
@@ -2204,7 +2202,7 @@ export class Battle {
     dmg = r88mCut(t, dmg, info, ev);
     // 第84回 B班: お湯の 守り・おこった 敵・属性で すがたが かわる・飛竜しょう天はの かまえ（battle-r84b.js）
     dmg = r84bDamage(this, c, t, dmg, info, ev);
-    // 第85回 A班: たおれると となえた 力が 消える（battle-r85a.js）
+    // 第85回 A班: たおれると ためた 力が 消える（battle-r85a.js）
     dmg = r85aDamage(this, c, t, dmg, info, ev);
     // 第82回 A: おすわり！で 半分・ばくりゅうはで 受けとめる（battle-r82a.js）
     dmg = r82aDamage(this, c, t, dmg, info, ev);
@@ -3139,7 +3137,7 @@ export function pub(c) {
     ...r84aPub(c),
     // まどかの けっかい・るいの まぼろしの のこり（第85回 B。battle-r85b.js）
     ...r85bPub(c),
-    // となえて いる（第85回 A。battle-r85a.js）
+    // 次の 呪文を 強く する 力（第85回 A。battle-r85a.js）
     ...r85aPub(c),
     // れい丸・しょう天はの かまえ（第86回 B。battle-r86b.js）
     ...r86bPub(c),

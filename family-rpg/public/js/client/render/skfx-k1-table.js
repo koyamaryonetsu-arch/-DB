@@ -263,7 +263,6 @@ export const K1_SUPER = {
   // 天才美少女魔道士リナ
   hi_burst_flare: ['beam', 'blueflame', { bg: 'fire', w: 36, r: 38 }],
   ln_elmekia: ['toss', 'gold', { bg: 'holy', p: 'lance', dir: 1, arc: 6, s: 56, r: 34 }],
-  ln_tonaeru: ['circle', 'red', { bg: 'dark', kind: 'magic', p: 'orb', pc: '#ff6a4a' }],
   ln_raywing: ['dome', 'wind', { bg: 'wind', p: 'feather', i: 'feather' }],
   ln_recovery: ['circle', 'green', { bg: 'green', kind: 'magic', p: 'heart', pc: '#6ae88a', i: 'heart', ic: '#6ae88a' }],
   // 三ツ星シェフ（本日の〜）

@@ -13,7 +13,7 @@
 //  r86b_kick 天下一の竜巻げり（回しげりの 風）・r86b_whip 打神べん・爆風（風の むち ＋ ばくはつ）・r86b_burst 太極のばくはつ（白と 黒の 光の 玉）
 // みかたに つかう えんしゅつ（PARTY_ANIMS_R86B。がめんの 下の まん中に 出す。battlefx-jobs2.js の PARTY_ANIMS に まぜる）
 //  tenkaichi_king_sig（上）・r86b_mikiri 見切りのかまえ（しずかな 白い 輪）・r86b_charge 天下一のとう気（青い 気が 集まる）・
-//  r86b_plan 混とんの作戦（白と 黒の 旗）・r86b_chant 混とんのとなえ（白と 黒の 光の 輪）・r86b_food まんぷく定食（湯気）・r86b_minna みんなでとなえる（金の 輪が みんなに）
+//  r86b_plan 混とんの作戦（白と 黒の 旗）・r86b_food まんぷく定食（湯気）・r86b_minna みんなで声を合わせる（金の 輪が みんなに）
 // ・どれも 2.4びょう いないで おわる。あたる じかんは R86B_HIT（battle.js の HIT_DELAY に まぜる）
 import { PARTY_ANIMS } from './battlefx-jobs2.js';
 
@@ -22,7 +22,7 @@ const rnd = (a, b) => a + Math.random() * (b - a);
 export const R86B_SIG_JOBS = ['tenkaichi_king', 'chaos_gunshi'];
 export const R86B_SIGS = R86B_SIG_JOBS.map((j) => `${j}_sig`);
 export const R86B_MOVES = ['r86b_reitornado', 'r86b_reigan', 'r86b_rush', 'r86b_shotgun', 'r86b_kick', 'r86b_whip', 'r86b_blade', 'r86b_dragslave', 'r86b_burst'];
-export const PARTY_ANIMS_R86B = new Set(['tenkaichi_king_sig', 'r86b_mikiri', 'r86b_charge', 'r86b_plan', 'r86b_chant', 'r86b_food', 'r86b_minna']);
+export const PARTY_ANIMS_R86B = new Set(['tenkaichi_king_sig', 'r86b_mikiri', 'r86b_charge', 'r86b_plan', 'r86b_food', 'r86b_minna']);
 export const R86B_ANIMS = new Set([...R86B_SIGS, ...R86B_MOVES, ...PARTY_ANIMS_R86B]);
 // battle.js・テストが 見る みかたの えんしゅつの 一覧に まぜる（長い 行を かえない ため。第84回 B班と おなじ）
 for (const a of PARTY_ANIMS_R86B) PARTY_ANIMS.add(a);
@@ -30,12 +30,12 @@ for (const a of PARTY_ANIMS_R86B) PARTY_ANIMS.add(a);
 export const R86B_HIT = {
   tenkaichi_king_sig: 300, chaos_gunshi_sig: 1200,
   r86b_reitornado: 520, r86b_reigan: 420, r86b_rush: 300, r86b_shotgun: 520, r86b_kick: 360, r86b_whip: 380, r86b_blade: 520, r86b_dragslave: 900, r86b_burst: 560,
-  r86b_mikiri: 260, r86b_charge: 300, r86b_plan: 300, r86b_chant: 300, r86b_food: 260, r86b_minna: 320,
+  r86b_mikiri: 260, r86b_charge: 300, r86b_plan: 300, r86b_food: 260, r86b_minna: 320,
 };
 export const R86B_SFX = {
   tenkaichi_king_sig: 'wind', chaos_gunshi_sig: 'blast',
   r86b_reitornado: 'wind', r86b_reigan: 'sparkle', r86b_rush: 'hit', r86b_shotgun: 'sparkle', r86b_kick: 'wind', r86b_whip: 'wind', r86b_blade: 'hit', r86b_dragslave: 'blast', r86b_burst: 'blast',
-  r86b_mikiri: 'buff', r86b_charge: 'buff', r86b_plan: 'buff', r86b_chant: 'buff', r86b_food: 'heal', r86b_minna: 'buff',
+  r86b_mikiri: 'buff', r86b_charge: 'buff', r86b_plan: 'buff', r86b_food: 'heal', r86b_minna: 'buff',
 };
 export const R86B_FINE = {};
 
@@ -216,12 +216,6 @@ export function playR86bFx(fx, anim, targets, element, opts = {}, W = 256, H = 1
     case 'r86b_plan': {
       taikyoku(fx, me.x, me.y - 16, 0, 16);
       fx.arrows(me.x, me.y, '#c08aff', true, 3, 200);
-      return true;
-    }
-    case 'r86b_chant': {
-      fx.rune(me.x, me.y + 8, { color: '#ffffff', r: 22, delay: 0, life: 900 });
-      fx.rune(me.x, me.y + 8, { color: '#3a3a48', r: 14, delay: 160, life: 760 });
-      fx.converge(me.x, me.y - 6, { colors: GOLD, n: 14, r: 34, delay: 60, life: 420, size: 1 });
       return true;
     }
     case 'r86b_food': {

@@ -25,9 +25,9 @@
 // サーバーでも ブラウザでも 使う（canvas・DOM なし）
 import { JOBS } from './data/jobs.js';
 import { BUFF_ACTS } from './buff-acts.js';
-// 第86回 B班: 4つ目の 作戦「大魔法の時間」（となえて いる 仲間〈battle-r85a.js〉を 守り、となえて うつ 呪文を 強く する）
+// 第86回 B班: 4つ目の 作戦「大魔法の時間」（大きな呪文を 強く し、力を ためた 仲間〈battle-r85a.js〉を 守る）
 import { ABILITIES } from './data/abilities.js';
-import { chanting } from './battle-r85a.js';
+import { chanting, isBig } from './battle-r85a.js';
 
 export const R83A_LINE = ['fishing_doshi', 'sennin_doshi', 'taikobo', 'hoshin_gunshi'];
 // 作戦の 表（ならびは 作戦を立てる メニューの じゅん）
@@ -36,7 +36,7 @@ export const SAKUSEN = {
   mamori: { name: '守りの作戦', mark: '守り', sign: '-', desc: '仲間全員の受けるダメージが下がる', color: '#6ab8ff' },
   sokkou: { name: '速攻の作戦', mark: '速攻', sign: '+', desc: '仲間全員の番が早く来る', color: '#8ae8a0' },
   // 第86回 B班: 混とんの大軍師だけの 4つ目（jobs-r86b.js の sakusenSet。SAKUSEN_ORDER には 入れない）
-  mahou: { name: '大魔法の時間', mark: '大魔法', sign: '', desc: '唱えている仲間の受けるダメージが下がり、唱えてうつ呪文が強くなる', color: '#c08aff' },
+  mahou: { name: '大魔法の時間', mark: '大魔法', sign: '', desc: '大きな呪文が強くなる。力をためた仲間は、受けるダメージが下がる', color: '#c08aff' },
 };
 export const SAKUSEN_ORDER = ['seme', 'mamori', 'sokkou'];
 // 段ごとの 効き目（[基本職, 上級職, 超級職, 伝説]）・ほかの 職業に 転職した あと
@@ -315,7 +315,7 @@ export function r83aDamage(b, c, t, dmg, info, ev) {
   let up = 1, cut = 1;
   if (p?.kind === 'seme' && c.side === p.side) up += planPct(p);
   if (p?.kind === 'mamori' && t.side === p.side) cut *= 1 - planPct(p);
-  // 第86回 B班: 大魔法の時間（となえて いる 仲間は 受ける ダメージ −・となえた 力で うつ 呪文は ＋）
+  // 第86回 B班: 大魔法の時間（大きな呪文は いつも ＋・力を ためて うつ ふつうの 呪文も ＋・力を ためて いる 仲間は 受ける ダメージ −）
   if (p?.kind === 'mahou' && c.side === p.side && mahouPowered(c, ev)) up += planPct(p);
   if (p?.kind === 'mahou' && t.side === p.side && chanting(t)) cut *= 1 - planPct(p);
   if (ev?.big && c.side !== t.side && (b.combatants || []).some((x) => x.side === t.side && x.alive && x.r83aSaki)) {
@@ -340,12 +340,13 @@ export function r83aDamage(b, c, t, dmg, info, ev) {
   return Math.max(1, Math.round(dmg * up * cut));
 }
 
-// 第86回 B班: 大魔法の時間で 強く なる 呪文か（その 行動で、となえた 力を 使って うった 呪文。大砲も ふつうの 呪文も。
-//   battle-r85a.js の r85aMagic・battle-r86b.js の 太極・ギガ・スレイブが ev.r85aChantEnd に 自分を 入れる）
+// 第86回 B班: 大魔法の時間で 強く なる 呪文か（その 行動で うった 物）。大きな呪文（ドラグ・スレイブ など）は いつも。
+//   ふつうの 呪文は、ためた 力（とうか交換・みんなで声を合わせる）を のせた 時だけ（battle-r85a.js の r85aMagic が ev.r85aChantEnd に 自分を 入れる）
 export function mahouPowered(c, ev) {
-  if (!c || !ev || ev.id !== c.id || ev.r85aChantEnd !== c.id || !ev.ability) return false;
+  if (!c || !ev || ev.id !== c.id || !ev.ability) return false;
   const a = ABILITIES[ev.ability];
-  return !!a && (a.kind === 'spell' || !!a.spellLike);
+  if (!a || (a.kind !== 'spell' && !a.spellLike)) return false;
+  return isBig(a) || ev.r85aChantEnd === c.id;
 }
 
 // クライアントに 見せる（pub）

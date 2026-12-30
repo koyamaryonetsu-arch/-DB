@@ -40,8 +40,8 @@ import { r84bPlan } from './battle-r84b.js';
 import { r84aPlan, r84aAdjust, reiOk } from './battle-r84a.js';
 // 第85回 B班: 烈火の炎の 系統の 火竜をよぶ（たおれた 仲間 ＝ れっしん・前ぶれ ＝ まどか・ボス ＝ こくう／さいは・敵が 多い ＝ なだれ・強い 敵 1体 ＝ ほむら）・姫を守る忍び（battle-r85b.js）
 import { r85bPlan } from './battle-r85b.js';
-// 第85回 A班: スレイヤーズの 系統の となえる・大砲の 呪文・定食（battle-r85a.js）
-import { r85aPlan, r85aLocked } from './battle-r85a.js';
+// 第85回 A班: スレイヤーズの 系統の 大きな呪文・定食（battle-r85a.js）
+import { r85aPlan, bigIdle } from './battle-r85a.js';
 // 第86回 B班: 幻の職業 天下一の格闘王（れい丸・しょう天は・かけひき・見切りのかまえ）・混とんの大軍師（大魔法の時間・太極・ギガ・スレイブ・みんなでとなえる。battle-r86b.js）
 import { r86bPlan } from './battle-r86b.js';
 // 第86回 A班: 幻の職業 2つの オート（この 2つの 職業の 技だけを 見る。battle-r86a.js）
@@ -398,7 +398,7 @@ function decideAllyCore(b, c) {
   // 4.96) 第85回 B班: 火竜を えらんで よぶ・弱った 仲間を かばう（この 系統の 技だけを 見る。battle-r85b.js）
   const r85b = only(r85bPlan(b, c, foes, mine, allies, fightWeight(b)));
   if (r85b) return r85b;
-  // 4.97) 第85回 A班: となえて いれば 大砲・MP が 少なければ 定食・ボスや 強い 敵には となえる（前ぶれの 時は 下の 5 に まかせる。battle-r85a.js）
+  // 4.97) 第85回 A班: MP が 少なければ 定食・ボスや 強い 敵には 大きな呪文（前ぶれの 時は 下の 5 に まかせる。battle-r85a.js）
   const r85a = only(r85aPlan(b, c, foes, mine, allies, fightWeight(b)));
   if (r85a) return r85a;
 
@@ -491,8 +491,6 @@ export function canUse(b, c, id) {
   if (!reiOk(c, a)) return false;
   // 第119回 R8: 玉がえは YAIBA の 職業の 時 だけ（battle-r82b.js）
   if (tamaBlock(c, a)) return false;
-  // 第85回 A班: 大砲の 呪文は となえて いないと えらばない（battle-r85a.js）
-  if (r85aLocked(c, a)) return false;
   return mpCost(c.penChar, id) <= c.mp;
 }
 
@@ -840,6 +838,8 @@ function chooseAttack(b, c, tac, foes) {
     if (!a || !autoOk(c, id) || !canUse(b, c, id)) continue;
     // 第96回 T班: MPせつやく … とって おく MP を 切る 技は 使わない
     if (save && !saveOk(b, c, id)) continue;
+    // 第195回: 大きな呪文（ドラグ・スレイブ など）は、ボスや 強い 敵だけ（ざこには ふつうの 呪文。battle-r85a.js）
+    if (bigIdle(b, a, foes, fightWeight(b))) continue;
     const eff = prim(a);
     if (eff.type !== 'phys' && eff.type !== 'magic' && eff.type !== 'drainHp' && eff.type !== 'destroy' && eff.type !== 'deduce' && !(eff.type === 'random' && a.autoRandom)) continue;
     if (eff.recoil && c.hp / c.maxHp < 0.5) continue; // もろばぎりは HPが すくない ときは つかわない
