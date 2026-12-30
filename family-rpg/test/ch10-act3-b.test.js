@@ -171,7 +171,7 @@ test('普通の 戦いの 長さ: 勇者 ＋ ゲームと おなじ 作りの �
 
 // ───────────── スピカの ごほうび ─────────────
 test('スピカの ごほうび: 紫の 音（c10_note_si）で 照らすの 明るい 間が 3回 → 4回・前の 4つの ごほうびと 合わせて きく（この 幕の ボスの 時は まだ ない）', () => withOld(OLD10, () => {
-  const plain = battle({ enemies: ['c10c_sheep'] });
+  const plain = battle({ enemies: ['c10c_muscari'] });
   const t0 = act(plain, plain.allies[0], { type: 'defend' });
   void t0;
   teruOf(plain).charge = teruOf(plain).max;
@@ -181,7 +181,7 @@ test('スピカの ごほうび: 紫の 音（c10_note_si）で 照らすの 明
   assert.equal(TERU_LIT, 3);
   assert.equal(REWARD_LIT, 4);
   // 5つの 音 ぜんぶ（ほのかな光 9%・てらす 3回で たまる・星のうた 4回・はじめから たまって いる・明るい 間 4回）
-  const all = battle({ enemies: ['c10c_sheep'], flags: { ...ALL4, [C10C.noteSi]: true } });
+  const all = battle({ enemies: ['c10c_muscari'], flags: { ...ALL4, [C10C.noteSi]: true } });
   assert.deepEqual(all.c10rew, { heal: REWARD_HEAL, teruMax: REWARD_TERU, songMax: REWARD_SONG, teruFull: true, teruLit: REWARD_LIT });
   assert.equal(teruOf(all).charge, REWARD_TERU, 'はじめから たまって いる');
   assert.equal(all.c9sp.song.max, REWARD_SONG);
@@ -189,7 +189,7 @@ test('スピカの ごほうび: 紫の 音（c10_note_si）で 照らすの 明
   assert.ok(e.c9bTeru, e.lines.join('/'));
   assert.equal(teruOf(all).lit, 4, '明るい 間が 4回');
   // 紫の 音 だけでも
-  const si = battle({ enemies: ['c10c_sheep'], flags: { ...BASE_FLAGS, [C10C.noteSi]: true } });
+  const si = battle({ enemies: ['c10c_muscari'], flags: { ...BASE_FLAGS, [C10C.noteSi]: true } });
   assert.deepEqual(si.c10rew, { teruLit: REWARD_LIT });
   // ボスの 戦い（4つの 音・紫は まだ）では 3回の まま
   const col = battle({ flags: ALL4 });
@@ -197,7 +197,7 @@ test('スピカの ごほうび: 紫の 音（c10_note_si）で 照らすの 明
   assert.deepEqual(ORDER_FLAGS.act3.colonel, [C10A.noteRe, C10A.noteFa, C10B.noteSo, C10B.noteLa]);
   assert.deepEqual(ORDER_FLAGS.act3.algol, [C10A.noteRe, C10A.noteFa, C10B.noteSo, C10B.noteLa]);
   // 新しい コマンド「うつる」は たいさの 戦いだけ
-  assert.ok(!plain.allies[0].abilities.includes(UTSURU));
+  assert.ok(!battle({ enemies: ['c10c_sheep'] }).allies[0].abilities.includes(UTSURU));
   assert.ok(col.allies.every((a) => a.abilities.includes(UTSURU)));
   assert.ok(!battle({ boss: 'algol' }).allies[0].abilities.includes(UTSURU));
 }));

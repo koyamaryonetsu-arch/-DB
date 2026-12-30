@@ -1,6 +1,6 @@
 // 第3部 第1章 第4幕「星のはかば」の スピカの 星のうた・あそびたい魔人 ムウ・ふつうの 魔物の がめん
 // （client/battle-c9b.js から よぶ。サーバーがわは shared/battle-c9d.js）
-// ・星のうたの たまりぐあい（スピカの まどの「てらす」の 横）: 「うた ♪♪♪○○」→ たまると「うた OK」（snapshot の spica.teru.song・ev.c9Spica）
+// ・星のうたの たまりぐあい（スピカの まどの「てらす」の 横）: 「うた ♪♪♪○○」→ たまると「うた OK」（snapshot の spica.song・ev.c9Spica.song）
 //   スマホの たては スピカの まどが 下に 出る。字を 小さく して 1行に おさめる
 // ・コマンド: たまって いれば いちばん 上に「スピカ：星のうた」（c9dCmdItems・c9dCmdPick）
 // ・ムウ: 画面の 上の まどに 2体の HPの 線（同じくらいに けずる ため）と 今 どう すると よいか。分かれる 前は 出さない
@@ -69,7 +69,7 @@ function addCss() {
 const esc = (t) => String(t).replace(/[&<>"]/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[ch]));
 
 // ───────────── 星のうたの たまりぐあい（client/battle-c9b.js の c9bHud の さいご）─────────────
-const songOf = (scene) => scene.c9spica?.song || scene.c9spica?.teru?.song || null;
+const songOf = (scene) => scene.c9spica?.song || null;
 export function c9dHud(scene) {
   const s = songOf(scene);
   const h = scene.c9hud;
@@ -217,7 +217,7 @@ export function c9dPresent(scene, ev) {
   const nm = (id) => scene.c?.get?.(id)?.name || '';
   // 第93回 A班: スマホの たてでは バナーの 文を 短く（左右に はみ出して 切れない ように）
   const pt = (long, short) => (portrait() ? short : long);
-  const sg = ev.c9Spica?.song || ev.c9Spica?.teru?.song;
+  const sg = ev.c9Spica?.song;
   if (sg && scene.c9spica) {
     scene.c9spica.song = { ...sg };
     c9dHud(scene);

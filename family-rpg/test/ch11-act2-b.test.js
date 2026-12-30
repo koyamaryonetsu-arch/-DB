@@ -161,7 +161,7 @@ test('ランプの番人: 明るい 間は 物理が 3わり・暗い 間は 呪
   assert.equal(MONSTERS[C11B_KEEPER].lv, 121);
   const b = battle({ id: C11B_BATTLE.keeper });
   assert.ok(b.tellAll && b.mechBoss && mechBoss(b), 'しくみの ある ボス・人が 選ぶ 間は 待つ');
-  assert.ok(b.c9sp?.teru && b.c9sp?.song, 'スピカ（照らす・星の歌）');
+  assert.ok(b.c9sp?.song && !b.c9sp.teru, 'スピカ（星の歌。照らすは 役に 立たない ので ない）');
   big(b);
   const k = keeperOf(b);
   quiet(k);

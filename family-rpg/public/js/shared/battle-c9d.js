@@ -1,7 +1,7 @@
 // 第3部 第1章 第4幕「星のはかば」の 戦いの しかけ（battle-c9b.js・battle.js から 短い よびだしで よぶ。ほかの たたかいは かわらない）
 // docs/plan-part3-c9d.md の 12-3
 //
-// ・スピカの「星のうた」（SONG）… リーダーが c9_song1 を 持って いる 戦い（と 魔人の 戦い）で 出る
+// ・スピカの「星のうた」（SONG）… リーダーが c9_song1 を 持って いる ボスの 戦い（songNeeded）だけで 出る
 //   だれでも えらべる（その 人の 番を 使う）。スピカの ほのかな光（みんなが 1回ずつ 動いた ＝ 1つの 番）ごとに 1つ たまり、SONG_MAX（5）で 使える
 //   （「てらす」とは べつに たまる）。味方 全員の 悪い 状態（どく・ねむり・こんらん・マヒ・まぼろし・ふうじ・おかし）を なおし、最大HPの SONG_HEAL 回復
 //   オートでは 使わない（noAuto）。知って いる 人（シミュレーター）は おかし・ねむりの 仲間が いる 時に 使う
@@ -91,10 +91,12 @@ export function setupC9d(b, lines) {
   }
   return on;
 }
-// スピカが 入った あと（星のうたの たまりぐあい。何回 よんでも おなじ。シミュレーター・テストからも よぶ）
+// 星のうたが いる 戦いか（ボスの 戦いだけ。ふつうの 魔物は、おかし・わすれ などを して こない）
+export const songNeeded = (b) => b.boss || b.enemies.some((e) => e.boss);
+// スピカが 入った あと（星のうたの たまりぐあい。ボスの 戦いだけ。何回 よんでも おなじ。シミュレーター・テストからも よぶ）
 export function addSong(b) {
   const s = b.c9sp;
-  if (!s || s.song) return s?.song || null;
+  if (!s || s.song || !songNeeded(b)) return s?.song || null;
   // 第3部 第2章 第2幕: 青の 音の ごほうび … 4回で たまる（battle-c10b.js の setupC10b が b.c10rew.songMax）
   s.song = { charge: 0, max: b.c10rew?.songMax || SONG_MAX, uses: 0 };
   for (const a of b.allies) if (!a.abilities.includes(SONG)) a.abilities = [SONG, ...a.abilities];
@@ -151,6 +153,7 @@ export function c9dGlow(b, out, lines) {
     lines.push('スピカ「歌えるよ！星の歌！」');
     out.songReady = true;
   }
+  out.song = songPub(b);
 }
 
 // ───────────── 行動の はじめ（battle-c9b.js の c9bTurnStart から。敵の 番だけ）─────────────

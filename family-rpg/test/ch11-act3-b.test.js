@@ -156,7 +156,7 @@ test('バラバラン3号: 3つの 体（頭・腕・あし）・人が 選ぶ �
   for (const sp of C11C_PARTS) assert.equal(MONSTERS[sp].lv, 123);
   const b = battle({ id: C11C_BATTLE.mecha });
   assert.ok(b.tellAll && b.mechBoss && mechBoss(b), 'しくみの ある ボス・人が 選ぶ 間は 待つ');
-  assert.ok(b.c9sp?.teru && b.c9sp?.song, 'スピカ（照らす・星の歌）');
+  assert.ok(b.c9sp?.song && !b.c9sp.teru, 'スピカ（星の歌。照らすは 役に 立たない ので ない）');
   assert.equal(partsOf(b).length, 3);
   assert.equal(c11cTell(b), 'mecha');
   big(b);

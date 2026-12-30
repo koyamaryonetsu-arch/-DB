@@ -383,8 +383,8 @@ test('力の 水（リーダーの フラグ c10d_power か 戦いの hooks.c10d
 
 test('スピカの ごほうび: 金の 音（c10_note_do）で「ほのかな光」が 戦いの 初めにも 1回・前の 5つの ごほうびと 合わせて きく', () => {
   const ALL6 = { ...ALL5, [C10D.noteDo]: true };
-  const plain = battle({ enemies: ['c10c_sheep'], flags: ALL5 });
-  const gold = battle({ enemies: ['c10c_sheep'], flags: ALL6 });
+  const plain = battle({ enemies: ['c10c_muscari'], flags: ALL5 });
+  const gold = battle({ enemies: ['c10c_muscari'], flags: ALL6 });
   assert.equal(plain.c9sp.glows, 0);
   assert.equal(gold.c9sp.glows, 1, '初めの ほのかな光');
   assert.deepEqual(gold.c10rew, { heal: REWARD_HEAL, teruMax: REWARD_TERU, songMax: REWARD_SONG, teruFull: true, teruLit: REWARD_LIT, glowStart: true });
@@ -394,7 +394,7 @@ test('スピカの ごほうび: 金の 音（c10_note_do）で「ほのかな�
   const four = ch9Party('mirror', 118);
   four[1].hp = Math.round(four[1].hp * 0.5);
   const allies = four.map((c) => ({ char: c, kind: 'player', controller: 'sim', auto: true, tactics: 'balanced' }));
-  const hb = new Battle({ rng: makeRng(1), allies, enemies: ['c10c_sheep'], hooks: { leaderFlag: (f) => !!ALL6[f] } });
+  const hb = new Battle({ rng: makeRng(1), allies, enemies: ['c10c_muscari'], hooks: { leaderFlag: (f) => !!ALL6[f] } });
   assert.ok(hb.c9sp.heals > 0, '初めの ほのかな光で 回復');
   // ボスの 戦い（金の 音は まだ ない）では ない
   assert.ok(!battle({ id: C10D_BATTLE.mirror }).c10rew?.glowStart);

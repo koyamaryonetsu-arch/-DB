@@ -1,7 +1,7 @@
 // 第3部 第1章 第2幕「鉱山の底の先」の 戦いの しかけ（battle-c9a.js から 短い よびだしで よぶ。ほかの たたかいは かわらない）
 // docs/plan-part3.md の 10-3
 //
-// ・スピカの「てらす」（TERU）… リーダーが c9_act1 を 持って いる 戦い（と 大王の 戦い）で 出る
+// ・スピカの「てらす」（TERU）… リーダーが c9_act1 を 持って いて、てらすが 役に 立つ 戦い（teruNeeded）だけで 出る
 //   だれでも えらべる（その 人の 番を 使う）。スピカの ほのかな光（みんなが 1回ずつ 動いた ＝ 1つの 番）ごとに 1つ たまり、max（4）で 使える
 //   使うと lit（3）回の 番の 間 明るい: 大王の まっ暗でも 見て いる 皿が 見える・暗い 所の 魔物の「見えにくい」（c9b.hide）が 消える
 //   オートでは 使わない（noAuto）。知って いる 人（シミュレーター）は まっ暗の 時に 使う
@@ -24,15 +24,15 @@ import { pickPeople } from './battle-c9a.js';
 // 第3部 第1章 第3幕: ナゾカケ・ヒックリカエール2号（battle-c9c.js）
 import { setupC9c, c9cTurnStart, c9cEffect, c9cDamage, c9cKill, c9cPlan, c9cPub, c9cBusy, c9cTell } from './battle-c9c.js';
 // 第3部 第1章 第4幕: あそびたい魔人 ムウ・スピカの 星のうた（battle-c9d.js）
-import { c9dTele, setupC9d, addSong, songPub, c9dGlow, c9dTurnStart, c9dEffect, c9dDamage, c9dKill, c9dPlan, c9dPub, c9dBusy } from './battle-c9d.js';
+import { c9dTele, setupC9d, addSong, c9dGlow, c9dTurnStart, c9dEffect, c9dDamage, c9dKill, c9dPlan, c9dPub, c9dBusy } from './battle-c9d.js';
 // 第3部 第2章 第1幕: スピカの ごほうび・ドクター・タマゴン・カビだんしゃく モルド（battle-c10a.js）
-import { setupC10a, c10TeruMax, c10aTurnStart, c10aEffect, c10aDamage, c10aPlan, c10aPub, c10aBusy, c10aTell, someoneChooses } from './battle-c10a.js';
+import { setupC10a, c10Conf, c10TeruMax, c10aTurnStart, c10aEffect, c10aDamage, c10aPlan, c10aPub, c10aBusy, c10aTell, someoneChooses } from './battle-c10a.js';
 // 第3部 第2章 第2幕: スピカの ごほうび・サー・ゲッコー・かいとう シロフクロウ（battle-c10b.js）
-import { setupC10b, c10TeruFull, c10bTurnStart, c10bEffect, c10bDamage, c10bKill, c10bPlan, c10bPub, c10bBusy, c10bTell } from './battle-c10b.js';
+import { setupC10b, c10bConf, c10TeruFull, c10bTurnStart, c10bEffect, c10bDamage, c10bKill, c10bPlan, c10bPub, c10bBusy, c10bTell } from './battle-c10b.js';
 // 第3部 第2章 第3幕: スピカの ごほうび・たいさムスカリ・アルゴル（battle-c10c.js）
-import { setupC10c, c10TeruLit, c10cTurnStart, c10cEffect, c10cDamage, c10cPlan, c10cPub, c10cBusy, c10cTell } from './battle-c10c.js';
+import { setupC10c, c10cConf, c10TeruLit, c10cTurnStart, c10cEffect, c10cDamage, c10cPlan, c10cPub, c10cBusy, c10cTell } from './battle-c10c.js';
 // 第3部 第2章 第4幕: スピカの ごほうび・ちからの 水・音を鳴らす・門の 番人・ミラーレ（battle-c10d.js）
-import { setupC10d, c10dTurnStart, c10dEffect, c10dDamage, c10dPlan, c10dPub, c10dBusy, c10dTell } from './battle-c10d.js';
+import { setupC10d, c10dConf, c10dTurnStart, c10dEffect, c10dDamage, c10dPlan, c10dPub, c10dBusy, c10dTell } from './battle-c10d.js';
 // 第3部 第3章 第1幕: スピカの ごほうび（ながれ星）・星座のけもの・いかり船長・時計を投げる（battle-c11a.js）
 import { setupC11a, setStarDamage, c11aTurnStart, c11aEffect, c11aDamage, c11aPlan, c11aPub, c11aBusy, c11aTell } from './battle-c11a.js';
 // 第3部 第3章 第2幕: スピカの ごほうび（名前をよぶ声）・ランプの番人・月のむかえ オボロ・よびかける（battle-c11b.js）
@@ -218,12 +218,24 @@ export function setupC9b(b, lines) {
   b.c9teruOn = teru;
   return teru;
 }
-// スピカが 入った あと（てらすの たまりぐあい。何回 よんでも おなじ。シミュレーター・テストからも よぶ）
+// この 敵に てらすが 効くか（見えにくい 魔物・てらすで かわる しくみ。表の 数で 外して ある しくみ … 第110回 M班 … は 数えない）
+function teruFor(b, e) {
+  const m = MONSTERS[e.species] || {};
+  if (m.c9b?.hide || m.c14d) return true;
+  if (m.c9b?.kind === 'king') return kingConf(e, b).dark;
+  if (m.c10?.kind === 'mold') { const cf = c10Conf(e.species, b); return cf.wall < 1 || cf.mist.on; }
+  if (m.c10b?.kind === 'owl') return !c10bConf(e.species, b).seeAll;
+  if (m.c10c?.kind === 'algol') return c10cConf(e.species, b).veil.k < 1;
+  if (m.c10d?.kind === 'mirror') return c10dConf(e.species, b).copy.at > 0;
+  return m.c10c?.kind === 'colonel' || m.c11c?.kind === 'ace' || m.c11d?.kind === 'queen' || m.c14c?.kind === 'dark';
+}
+export const teruNeeded = (b) => b.enemies.some((e) => teruFor(b, e));
+// スピカが 入った あと（てらすの たまりぐあい。役に 立つ 戦いだけ。何回 よんでも おなじ。シミュレーター・テストからも よぶ）
 export function addTeru(b) {
   const s = b.c9sp;
   // 第3部 第1章 第4幕: 星のうた（battle-c9d.js）
   if (s && b.c9songOn) addSong(b);
-  if (!s || s.teru) return s?.teru || null;
+  if (!s || s.teru || !teruNeeded(b)) return s?.teru || null;
   // 第3部 第2章 第1幕: 緑の 音の ごほうび … 3回で たまる（battle-c10a.js）
   // 第3部 第2章 第2幕: 白の 音の ごほうび … はじめから たまって いる（battle-c10b.js）
   const max = c10TeruMax(b, TERU_MAX);
@@ -233,8 +245,7 @@ export function addTeru(b) {
 }
 export function teruPub(b) {
   const t = teruOf(b);
-  const song = songPub(b);
-  return t ? { charge: t.charge, max: t.max, lit: t.lit, ...(song ? { song } : {}) } : null;
+  return t ? { charge: t.charge, max: t.max, lit: t.lit } : null;
 }
 
 function setupKing(b, m, lines) {
@@ -275,24 +286,25 @@ function setupKing(b, m, lines) {
 // ───────────── スピカの ほのかな光の あと（battle-c9a.js の glow から。1つの 番）─────────────
 export function c9bGlow(b, out, lines) {
   const t = teruOf(b);
-  if (!t) return;
-  if (t.lit > 0) {
-    t.lit--;
-    if (!t.lit) {
-      lines.push('スピカの光が、すうっと小さくなった…。');
-      out.dim = true;
+  if (t) {
+    if (t.lit > 0) {
+      t.lit--;
+      if (!t.lit) {
+        lines.push('スピカの光が、すうっと小さくなった…。');
+        out.dim = true;
+      }
     }
-  }
-  if (t.charge < t.max) {
-    t.charge++;
-    if (t.charge >= t.max) {
-      lines.push('スピカ「光が、たまったよ！照らせるよ！」');
-      out.teruReady = true;
+    if (t.charge < t.max) {
+      t.charge++;
+      if (t.charge >= t.max) {
+        lines.push('スピカ「光が、たまったよ！照らせるよ！」');
+        out.teruReady = true;
+      }
     }
+    out.teru = teruPub(b);
   }
   // 第3部 第1章 第4幕: 星のうたが たまる（battle-c9d.js）
   c9dGlow(b, out, lines);
-  out.teru = teruPub(b);
 }
 
 // ───────────── 行動の はじめ（battle-c9a.js の c9aTurnStart から。敵の 番だけ）─────────────

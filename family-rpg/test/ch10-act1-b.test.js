@@ -152,10 +152,10 @@ test('普通の 戦いの 長さ: 勇者 ＋ ゲームと おなじ 作りの �
 
 // ───────────── スピカの ごほうび ─────────────
 test('スピカの ごほうび: 赤の 音（c10_note_re）で ほのかな光 6% → 9%・緑の 音（c10_note_fa）で 照らすが 4回 → 3回・新しい コマンドは ない', () => {
-  const plain = battle({ enemies: ['c10r_lizard'] });
+  const plain = battle({ enemies: ['c9b_mimizu'] }); // 見えにくい 魔物（てらすの ある 戦い）
   assert.equal(teruOf(plain).max, TERU_MAX);
-  const re = battle({ enemies: ['c10r_lizard'], flags: { c9_child: true, c9_act1: true, c9_song1: true, c10_note_re: true } });
-  const fa = battle({ enemies: ['c10r_lizard'], flags: { c9_child: true, c9_act1: true, c9_song1: true, c10_note_fa: true } });
+  const re = battle({ enemies: ['c9b_mimizu'], flags: { c9_child: true, c9_act1: true, c9_song1: true, c10_note_re: true } });
+  const fa = battle({ enemies: ['c9b_mimizu'], flags: { c9_child: true, c9_act1: true, c9_song1: true, c10_note_fa: true } });
   assert.equal(TERU_MAX, 4);
   assert.equal(REWARD_TERU, 3);
   assert.equal(teruOf(fa).max, 3, '緑の 音: 3回で たまる');
@@ -175,9 +175,9 @@ test('スピカの ごほうび: 赤の 音（c10_note_re）で ほのかな光 
   // コマンドは ふえない（てらす・星のうた だけ）
   const abil = (b) => b.allies[0].abilities.filter((id) => ABILITIES[id]?.noAuto && ABILITIES[id]?.kind === 'skill');
   assert.deepEqual(abil(re).sort(), abil(plain).sort());
-  // 中ボスの 戦いは かならず スピカ・てらす・星のうた
+  // 中ボスの 戦いは かならず スピカ・星のうた（タマゴンは てらすが 役に 立たない ので ない）
   const t = battle({ flags: {} });
-  assert.ok(t.c9sp?.teru && t.c9sp?.song, '中ボスの 戦いは スピカが 出る');
+  assert.ok(t.c9sp?.song && !t.c9sp.teru, '中ボスの 戦いは スピカが 出る');
 });
 
 // ───────────── タマゴン ─────────────

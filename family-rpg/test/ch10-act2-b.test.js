@@ -164,19 +164,20 @@ test('普通の 戦いの 長さ: 勇者 ＋ ゲームと おなじ 作りの �
 
 // ───────────── スピカの ごほうび ─────────────
 test('スピカの ごほうび: 青の 音（c10_note_so）で 星の歌 5回 → 4回・白の 音（c10_note_la）で 初めから 照らすが たまって いる・第1幕の ごほうびと 合わせて きく', () => withOld(OLD10, () => {
-  const plain = battle({ enemies: ['c10b_crab'] });
+  // たいさの 戦い（照らすと 星の歌の どちらも ある）で 見る
+  const plain = battle({ enemies: ['c10c_muscari'] });
   assert.equal(plain.c9sp.song.max, SONG_MAX);
   assert.equal(SONG_MAX, 5);
   assert.equal(REWARD_SONG, 4);
   assert.equal(teruOf(plain).charge, 0);
-  const so = battle({ enemies: ['c10b_crab'], flags: { ...BASE_FLAGS, c10_note_so: true } });
+  const so = battle({ enemies: ['c10c_muscari'], flags: { ...BASE_FLAGS, c10_note_so: true } });
   assert.equal(so.c9sp.song.max, 4, '青の 音: 4回で たまる');
   assert.equal(teruOf(so).charge, 0);
-  const la = battle({ enemies: ['c10b_crab'], flags: { ...BASE_FLAGS, c10_note_la: true } });
+  const la = battle({ enemies: ['c10c_muscari'], flags: { ...BASE_FLAGS, c10_note_la: true } });
   assert.equal(teruOf(la).charge, TERU_MAX, '白の 音: 初めから たまって いる');
   assert.equal(la.c9sp.song.max, SONG_MAX);
   // 4つの 音 ぜんぶ（第1幕の ごほうび … ほのかな光 9%・てらす 3回 と いっしょ）
-  const all = battle({ enemies: ['c10b_crab'], flags: { ...BASE_FLAGS, [C10A.noteRe]: true, [C10A.noteFa]: true, [C10B.noteSo]: true, [C10B.noteLa]: true } });
+  const all = battle({ enemies: ['c10c_muscari'], flags: { ...BASE_FLAGS, [C10A.noteRe]: true, [C10A.noteFa]: true, [C10B.noteSo]: true, [C10B.noteLa]: true } });
   assert.equal(teruOf(all).max, REWARD_TERU);
   assert.equal(teruOf(all).charge, REWARD_TERU, '照らすは 3回で たまり、初めから たまって いる');
   assert.equal(all.c9sp.song.max, 4);

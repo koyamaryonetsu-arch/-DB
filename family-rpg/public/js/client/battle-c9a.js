@@ -1,6 +1,6 @@
 // 第3部 第1章 第1幕「星ふるえの夜」の 星の子・3人組と スイトール1号・ホシモリの ともしびの ためし・ふつうの 魔物の がめん
 // （client/battle-c8r.js と client/battle.js から よぶ。サーバーがわは shared/battle-c9a.js）
-// ・星の子の光（がめんの 左上）: 小さな 星の子の 絵と「星の子の光 ★★★」（snapshot の spica・ev.c9Spica で かわる）。ほのかな光で 仲間の まどが 光る
+// ・スピカの まど（がめんの 左上）: 小さな 星の子の 絵と、この 戦いで いる 物だけ（「星の子の光 ★★★」・てらす・歌。snapshot の spica・ev.c9Spica で かわる）。ほのかな光で 仲間の まどが 光る
 // ・スイトール1号: すいこみ口を 向けるまでの しるし（●●○）・向けた（赤い わと「星の子をねらっている！防御で守れ！」）・こわれた（なおるまでの しるし）
 //   すいこみ口: 向けて いる 間は 風が すいこまれる
 // ・ホシモリ: HPの 線の かわりに「夜明け」の めもり（16）・やみの いぶきまでの しるし・ねらわれた 人の 名前。勝つと たおれずに うなずく（え の コマ 2・3。c9aSprite）
@@ -106,11 +106,14 @@ export function c9aStart(scene, snap) {
   hud.className = 'c9a-hud';
   const pic = spicaCanvas();
   if (pic) hud.append(pic);
-  const t = document.createElement('span');
-  t.textContent = '星の子の光';
-  const st = document.createElement('span');
-  st.className = 'st';
-  hud.append(t, st);
+  let st = null;
+  if (scene.c9spica.max) {
+    const t = document.createElement('span');
+    t.textContent = '星の子の光';
+    st = document.createElement('span');
+    st.className = 'st';
+    hud.append(t, st);
+  }
   scene.stage.append(hud);
   scene.stage.classList?.add('c9a-has');
   scene.c9hud = { el: hud, st };
@@ -120,7 +123,7 @@ export function c9aHud(scene, flash = null) {
   const s = scene.c9spica;
   const h = scene.c9hud;
   if (!s || !h) return;
-  h.st.textContent = spicaStars(s.light, s.max);
+  if (h.st) h.st.textContent = spicaStars(s.light, s.max);
   if (flash) {
     h.el.classList.remove('lost', 'glow');
     void h.el.offsetWidth;

@@ -4,7 +4,7 @@
 // ・星の子（スピカ）… 戦いの わくを 使わない 味方（第8章 第4幕の「かけつけ」と おなじ 考え。何人で 遊んでも おなじ）
 //   出る 条件: パーティーの リーダーが c9_child を 持って いる（hooks.leaderFlag）。3人組・ためしの 戦いは かならず 出る
 //   味方が 全員 1回ずつ 動いた あとに「ほのかな光」… HPが いちばん 少ない（わりあい）仲間を 最大HPの heal（6%）回復。攻撃は しない
-//   画面の 上に「星の子の光 ★★★」（snapshot の spica・ev.c9Spica）
+//   画面の 上の まど（snapshot の spica・ev.c9Spica）は、この 戦いで いる 物だけ: 星の子の光 ★★★（3人組）・てらす・星のうた。どれも なければ 出ない
 // ・中ボス「3人組と スイトール1号」（monsters-c9a.js の c9a.kind 'trio'）… 星の子の 光を 守る
 //   メカは aim 回 動く ごとに すいこみ口を 星の子に 向ける（m9t_aim。前ぶれの 文）→ 次の メカの 番で すいこむ（m9t_suck）
 //   その 間に だれかが「防御」を えらぶ（か「かばう」を して いる）と、前に 立って 代わりに 受ける（中くらいの ダメージ）
@@ -30,6 +30,7 @@ import { pub, atbRate } from './battle.js';
 import { canUse } from './ai.js';
 // 第3部 第1章 第2幕: スピカの てらす・デデドン大王（battle-c9b.js）
 import { setupC9b, addTeru, teruPub, c9bGlow, c9bTurnStart, c9bEffect, c9bDamage, c9bKill, c9bPlan, c9bPub, c9bTell } from './battle-c9b.js';
+import { songPub } from './battle-c9d.js';
 // 第3部 第2章 第1幕: あつさ・カビ・スピカの ごほうび（battle-c10a.js）
 import { c10aAfter, c10GlowHeal, c10aAllyPub, someoneChooses } from './battle-c10a.js';
 // 第3部 第2章 第2幕: 水の めもり・本物が 動いた・てらす（battle-c10b.js）
@@ -217,7 +218,8 @@ export function addSpica(b, light = null) {
 }
 export function spicaPub(b) {
   const s = b.c9sp;
-  return s ? { light: s.light, max: s.max, glows: s.glows, ...(s.teru ? { teru: teruPub(b) } : {}) } : null;
+  if (!s || !(mechaOf(b) || s.teru || s.song)) return null;
+  return { ...(mechaOf(b) ? { light: s.light, max: s.max } : {}), ...(s.teru ? { teru: teruPub(b) } : {}), ...(s.song ? { song: songPub(b) } : {}) };
 }
 
 function setupTrio(b, m, lines) {
@@ -363,7 +365,7 @@ function glow(b, ev) {
       lines.push(`${SPICA_SAY}のほのかな光！${t.name}のHPが${real}回復した！`);
       out.to = t.id;
       out.heal = real;
-    } else lines.push(`${SPICA_SAY}のほのかな光が、みんなを照らした。`);
+    }
     ev.upd.push(t);
   }
   // ともしびの ためし: spicaEvery 回に 1回、消えた ともしびを 1つ つける
