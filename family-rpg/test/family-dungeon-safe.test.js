@@ -53,10 +53,11 @@ test('通信が 切れて もどる: 少しなら 続きから・長く たっ�
   } });
   assert.equal(step, 4); assert.ok(r.ok, JSON.stringify(r.log)); assert.equal(r.run.hall.people.length, 3);
 });
+// maxMin … ★2に 34で 行くと、上限（40）の 人が なかなか 倒れず、1回の 戦いが 長い（進みは する）
 test('レベル差が 大きい 家族（34と150）・よその パーティーの 人・馬車と 仲間を 連れた 人・夜: 終わりまで できて、仲間の 並びは そのまま', async () => {
   for (const star of [1, 2]) {
     let keep = null, night = 0, fights = 0;
-    const r = await playRun(51 + star, 3, { star, lv: 34, on: async (p, k) => {
+    const r = await playRun(51 + star, 3, { star, lv: 34, maxMin: 75, on: async (p, k) => {
       if (k === 0) { dress(p.bots[1].s.char, 1, 150); const c = p.bots[0].s.char, F = JSON.parse(fs.readFileSync(new URL('./fixtures/typical-ch4-seed41.json', import.meta.url), 'utf8'));
         c.companions = F.companions; c.partyKeys = F.companions.slice(0, 3).map((x) => x.key); c.wagonKeys = F.companions.slice(3, 5).map((x) => x.key); syncParty(p.world, partyOf(p.world, p.bots[0].s)); keep = p.bots.map((b) => JSON.stringify([b.s.char.partyKeys, b.s.char.wagonKeys, b.s.char.guests, b.s.char.companions])); const t = p.world.now; p.world.now = () => t.call(p.world) + 11 * 3600000; night = 1; }
       for (const b of p.world.battles.values()) { assert.ok(b.battle.allies.every((a) => a.kind === 'player'), '仲間は 戦いに いない'); fights++; }
