@@ -68,7 +68,7 @@ export function attachPeople19b(maps) {
   items(k2, 'kutsu', [[K2.kutsu.x, 20]], after(K.k1)); items(k2, 'maki', [[41, 20]], after(K.k1)); items(k2, 'koyomi', [[36, 41]], after(K.k1)); items(k2, 'itsumo', [[K2.taku.x, K2.taku.y, K2.taku.w], [K2.taku.x, K2.taku.y + 1, K2.taku.w]], after(K.k3, C.kemuri)); items(k2, 'isu', K2.isu.map((p) => [p.x, p.y]), after(C.kemuri)); items(k2, 'nabe', [[41, 41], [41, 42], [40, 41]], after(C.kemuri)); items(k3, 'ana_k', [[K3.ana.x, K3.ana.y], [K3.ana.x, K3.ana.y + 1]], after(C.kemuri));
   // ───── より道2・3 ─────  四晩の 客は、夜だけ 日替わりで 宿に（その 間、元の 所には いない）・まだ 金色の 結晶
   const [cafe, tane2, ame1] = [maps[WC.inhall], maps[WA.t2], maps[WA.a1]], yoru = (k, name, x, y, look, dir) => N(k2, `yoru_${k}`, name, q(x, y), look, `c19b_t_yoru_${k}`, after(`@yoru19:${k}`), { dir });
-  yoru('mohei', MOHEI18, 39, 44, spr18d('mohei'), 'up'); yoru('arai', FOLK18C.arai, 42, 45, spr18d('arai'), 'left'); yoru('hakobe', HAKOBE19, 32, 44, spr19('hakobe'), 'right'); yoru('toyo', TOYO19, 43, 43, spr19('toyo', '_onbu'), 'left');
+  yoru('mohei', MOHEI18, 39, 44, spr18d('mohei'), 'up'); yoru('arai', FOLK18C.arai, 42, 45, spr18d('arai'), 'left'); yoru('hakobe', HAKOBE19, 34, 46, spr19('hakobe'), 'right'); yoru('toyo', TOYO19, 41, 22, spr19('toyo', '_onbu'), 'left');
   hide(oldOf(cafe, 'c18c_mohei_n'), '@yoru19:mohei'); hide(oldOf(town, 'c18c_arai_n'), '@yoru19:arai'); hide(oldOf(tane2, 'c19a_hakobe_a'), '@yoru19:hakobe'); for (const id of ['c19a_toyo_a', 'c19a_tsuyu_a']) hide(oldOf(ame1, id), '@yoru19:toyo');
   thing(o3, 'naru', '金色の結晶', O3.naru, P19B.naru, 'c19b_x_naru', after(C.oto)); act(o3, O3.naru.x, O3.naru.y, 'c19b_x_naru', after(K.shizuka, C.oto));
   // ───── 夜の 声・宝箱 ─────  夕けむりの 島は、晴れるまで 夜が 無い
