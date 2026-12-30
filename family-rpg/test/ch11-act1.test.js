@@ -457,7 +457,7 @@ test('島の じゅん（6とおり）: どの じゅんでも 3つめの 島で
     }
     gear([c, ...bot.fam], 'beast', 119);
     const n3 = ord[2];
-    const res = await bossUntilWin(bot, 'beast', async (o) => isleDo(bot, n3, o), async (o) => beastAgain(bot, n3, o), { fought, sent });
+    const res = await bossUntilWin(bot, 'beast', async (o) => isleDo(bot, n3, o), async (o) => beastAgain(bot, n3, o), { fought, sent, max: 12 });
     assert.equal(res.at(-1), 'win', `${ord}: ${res}`);
     assert.ok(c.flags[C11A.beast] && C11A_LIGHTS.every((f) => c.flags[f]));
     assert.equal(c.objective, C11A_OBJ.gate);

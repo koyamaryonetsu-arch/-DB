@@ -176,8 +176,7 @@ test('大王: 3回 動くと 皿を じっと 見る（前触れに 皿の 名�
   const b = battle();
   const k = kingOf(b);
   assert.equal(dishesOf(b).length, 3);
-  assert.ok(b.c9sp && b.c9sp.teru, '大王の 戦いは スピカと 照らすが 必ず 出る');
-  assert.ok(b.snapshot().spica.teru);
+  assert.ok(b.c9sp && !b.c9sp.teru, '大王の 戦いは スピカが 必ず 出る・まっ暗に ならない 今の 形では 照らすは ない');
   // watch 回目で 見る（第101回 R1班: 4人は 3 → 2。人 1人ずつ べつの 手の 物さしで 合わせ直した。monsters-c9b.js の few.watch[3]）
   assert.equal(kingConf(k, b).watch, 2);
   assert.equal(kingAct(b).tg, undefined);

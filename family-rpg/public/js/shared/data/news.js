@@ -16,6 +16,11 @@ import { PART6_C18D_OPEN } from '../maps/c18d-flags.js';
 import { PART6_C19A_OPEN } from '../maps/c19a-flags.js';
 
 export const NEWS = [
+  // スピカの てらす・星のうた・星の子の光: いる 戦いだけに 出す（shared/battle-c9b.js の teruNeeded・battle-c9d.js の songNeeded）
+  {
+    id: 'r197-spica', date: '2026-12-30', title: 'スピカの技は必要な時だけ',
+    text: 'スピカの「照らす」と「星の歌」は、必要な戦いだけに出るようになりました。\n照らすは、暗がりにかくれる魔物や、光が効く相手の時。星の歌は、ボスとの戦いの時です。\nスピカが自動で回復してくれるのは、今までと同じです。',
+  },
   // 家族と 一緒の 時の レベルの 上限: リーダーと 同じ → 1.2倍まで（shared/level-cap.js の capFor）
   {
     id: 'r197-level12', date: '2026-12-30', title: '家族のレベルは1.2倍まで',

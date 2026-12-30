@@ -111,15 +111,16 @@ function addCss() {
 export function c9bHud(scene) {
   const t = scene.c9spica?.teru;
   const h = scene.c9hud;
-  if (!t || !h || typeof document === 'undefined') return;
-  addCss();
-  if (!h.teru) {
-    h.teru = document.createElement('span');
-    h.teru.className = 'c9b-teru';
-    h.el.append(h.teru);
+  if (t && h && typeof document !== 'undefined') {
+    addCss();
+    if (!h.teru) {
+      h.teru = document.createElement('span');
+      h.teru.className = 'c9b-teru';
+      h.el.append(h.teru);
+    }
+    h.teru.textContent = teruText(t);
+    h.teru.classList.toggle('ok', t.charge >= t.max);
   }
-  h.teru.textContent = teruText(t);
-  h.teru.classList.toggle('ok', t.charge >= t.max);
   // 第3部 第1章 第4幕: 星のうたの たまりぐあい（battle-c9d.js）
   c9dHud(scene);
 }

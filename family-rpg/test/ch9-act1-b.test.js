@@ -166,7 +166,7 @@ test('星の子: リーダーが c9_child を 持つと 出る・わくを 使�
     assert.ok(b.c9sp, `${n}人: 出る`);
     assert.equal(b.allies.length, n, `${n}人: わくを 使わない`);
     assert.ok(!b.combatants.some((x) => x.name === 'スピカ'), '戦う 人には 入らない');
-    assert.deepEqual(b.snapshot().spica, { light: 3, max: 3, glows: 0 });
+    assert.equal(b.snapshot().spica, null, '普通の 戦いでは スピカの まどは 出ない');
     // HPを へらして、全員が 1回ずつ 動くと ほのかな光
     const [a0] = b.allies;
     a0.hp = Math.round(a0.maxHp * 0.3);
@@ -207,7 +207,7 @@ test('星の子: 世界で 作る 戦い（world/battles.js の makeBattle）は
   assert.equal(start(false).battle.c9sp, undefined, 'フラグなし');
   const ctx = start(true);
   assert.ok(ctx.battle.c9sp, 'c9_child で 星の子');
-  assert.deepEqual(ctx.battle.snapshot().spica.max, 3);
+  assert.equal(ctx.battle.snapshot().spica, null);
   await tickN(world, 1);
 });
 

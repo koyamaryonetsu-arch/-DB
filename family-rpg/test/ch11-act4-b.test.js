@@ -178,7 +178,7 @@ test('塔の 魔物 7しゅ: Lv124〜126・仲間に なる・今の 素材・�
 test('鏡と月の使い: 前に 出て いる 方の しくみだけ・ミラーレの 色の まくは 同じ 色の「音を鳴らす」（今 ある コマンド）で われる・後ろの 方は 小さな 攻撃だけ・かたい', () => withOld(OLD11D, () => {
   const b = battle({ id: C11D_BATTLE.duo });
   assert.ok(b.tellAll && b.mechBoss && mechBoss(b), 'しくみの ある ボス・人が 選ぶ 間は 待つ');
-  assert.ok(b.c9sp?.teru && b.c9sp?.song, 'スピカ（照らす・星の歌）');
+  assert.ok(b.c9sp?.song && !b.c9sp.teru, 'スピカ（星の歌。照らすは 役に 立たない ので ない）');
   assert.ok(!b.c10d && !b.c11b, 'もとの 戦いの しくみは 動かない');
   for (const a of b.allies) assert.ok(a.abilities.includes(NARASU) && a.abilities.includes(YOBIKAKE), '今 ある コマンド 2つ');
   assert.equal(b.c11d.front, 'mirror');

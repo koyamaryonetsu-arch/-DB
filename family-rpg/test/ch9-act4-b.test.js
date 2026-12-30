@@ -49,10 +49,10 @@ import { withOld, OLD9 } from './r110-old.js';
 const ev0 = () => ({ lines: [], upd: [], results: [] });
 const groupOf = (id) => FIXED_ENCOUNTERS[id].group.flatMap(([sp, n]) => Array(n).fill(sp));
 // kinds … 味方の 種類（'player' 家族の キャラ・'support' 酒場の 人・'monster' 魔物の 仲間）
-function battle({ kinds = ['player', 'player', 'player', 'player'], seed = 3, flags = { c9_child: true, c9_act1: true, c9_song1: true }, enemies = null } = {}) {
+function battle({ kinds = ['player', 'player', 'player', 'player'], seed = 3, flags = { c9_child: true, c9_act1: true, c9_song1: true }, enemies = null, boss = !enemies } = {}) {
   const four = ch9Party('mu', LV9.mu);
   const allies = kinds.map((k, i) => ({ char: structuredClone(four[i % 4]), kind: k, controller: k === 'player' ? 'sim' : null, auto: true, tactics: 'balanced' }));
-  return new Battle({ rng: makeRng(seed), boss: !enemies, canFlee: !!enemies, allies, enemies: enemies || groupOf(C9D_BATTLE.mu), hooks: { leaderFlag: (f) => !!flags[f] } });
+  return new Battle({ rng: makeRng(seed), boss, canFlee: !!enemies, allies, enemies: enemies || groupOf(C9D_BATTLE.mu), hooks: { leaderFlag: (f) => !!flags[f] } });
 }
 const act = (b, a, cmd) => {
   b.queue.push({ id: a.id, cmd, last: true });
@@ -163,9 +163,11 @@ test('普通の 戦いの 長さ: 勇者 Lv102 ＋ ゲームと おなじ 作り
 // ───────────── スピカの 星のうた ─────────────
 test('スピカの 星の歌: リーダーが c9_song1・5回の 番で たまる（照らすとは べつ）・悪い 状態を なおし 最大HPの 1わり 回復・オートは 使わない', () => {
   // c9_song1 が なければ 出ない（てらすは 出る）
-  const no = battle({ enemies: ['c9d_moth'], flags: { c9_child: true, c9_act1: true } });
+  const no = battle({ enemies: [C9D_KAGE], boss: true, flags: { c9_child: true, c9_act1: true } });
   assert.ok(no.c9sp?.teru && !songOf(no));
-  const b = battle({ enemies: ['c9d_moth', 'c9d_moth'] });
+  // ふつうの 戦いでは 出ない（ボスの 戦いだけ）
+  assert.ok(!songOf(battle({ enemies: ['c9d_moth', 'c9d_moth'] })));
+  const b = battle({ enemies: [C9D_KAGE], boss: true });
   const s = songOf(b);
   assert.ok(s && s.max === SONG_MAX && s.charge === 0);
   for (const a of b.allies) assert.ok(a.abilities.includes(SONG) && a.abilities.includes(TERU), 'みんな えらべる');
@@ -550,14 +552,14 @@ test('がめん: スピカの 窓の 星の歌・コマンド「スピカ：星�
   assert.equal(c9dSprite({ species: C9D_MU, alive: true }, 0), null);
   // コマンド
   const me = { id: 'a0', abilities: [SONG] };
-  const sc = { c9spica: { light: 3, max: 3, teru: { charge: 0, max: 4, lit: 0, song: { charge: 5, max: 5 } } }, enemies: () => [], allies: () => [{ name: 'タロウ', alive: true, status: ['okashi'] }], sent: [], send(x) { this.sent.push(x); } };
+  const sc = { c9spica: { light: 3, max: 3, teru: { charge: 0, max: 4, lit: 0 }, song: { charge: 5, max: 5 } }, enemies: () => [], allies: () => [{ name: 'タロウ', alive: true, status: ['okashi'] }], sent: [], send(x) { this.sent.push(x); } };
   const items = c9aCmdItems(sc, me);
   assert.deepEqual(items.items.map((i) => i.value), ['c9dsong']);
   assert.ok(items.info.includes('タロウ'));
   assert.equal(c9dCmdPick(sc, me, 'c9dsong'), true);
   assert.deepEqual(sc.sent.pop(), { type: 'ability', id: SONG });
   assert.equal(c9dCmdPick(sc, me, 'other'), false);
-  sc.c9spica.teru.song.charge = 3;
+  sc.c9spica.song.charge = 3;
   assert.deepEqual(c9dCmdItems(sc, me).items, [], 'たまって いない ときは 出さない');
   // しるしが こわれない
   const x = new Proxy({}, { get: () => () => {}, set: () => true });
