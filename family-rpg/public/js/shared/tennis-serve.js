@@ -1,14 +1,16 @@
 // テニスの サーブの 位置（画面と サーバーで 同じ 計算）
+//   3人の 組は、番の 人から 数えて つぎの 人が 前・その つぎの 人が 後ろ（番が まわるので、立つ 所も まわる）
 //   sv … { i 打つ 人, team その 組, s 自分から 見て 右なら 1・左なら -1, r 受ける 人, at トスを 上げられる 時こく, auto 待ちすぎたら トスが 上がる 時こく }
 import { cl, sgn } from './tennis-ball.js';
 
 export const TOSS_MS = 800, WALK_MS = 800; // トスから ちょうど よい 高さまで・位置に つくまで
 // その 人の 位置 [x, y, 横に 動ける 分, 前後に 動ける 分]（世界の 向き）。null … 自由
 export function svSpot(G, i) {
-  const v = G.sv; if (!v) return null; const team = G.on[0].includes(i) ? 0 : G.on[1].includes(i) ? 1 : -1, S = sgn(team); if (team < 0) return null; const at = (x, y, w, h) => [x * S, y * S, w, h];
+  const v = G.sv; if (!v) return null; const team = G.teams[0].includes(i) ? 0 : G.teams[1].includes(i) ? 1 : -1, S = sgn(team); if (team < 0) return null; const at = (x, y, w, h) => [x * S, y * S, w, h];
   if (i === v.i) return at(v.s * 1.7, -11.7, 1.1, 0.25); if (G.boss) return null; // 右か 左の、線の 後ろ
-  if (team === v.team) return at(-v.s * 2.4, -3, 1.2, 0.8); // 味方は 前
-  return i === v.r ? at(v.s * 2.6, -9.3, 1.4, 1.2) : at(-v.s * 2.4, -4.6, 1.2, 0.8); // 受ける 人は ななめ 向かい・味方は 前より
+  const l = G.teams[team], no = (l.indexOf(i) - l.indexOf(team === v.team ? v.i : v.r) + l.length) % l.length, x = l.length > 2 ? 1.2 : 2.4; if (no > 1) return at(-v.s * 3.6, -9, 1, 0.8); // 3人目は、あいて いる 横の 後ろ（前の 人は まん中へ よる: 絵と 名前が 重ならない）
+  if (team === v.team) return at(-v.s * x, -3, 1.2, 0.8); // 味方は 前
+  return i === v.r ? at(v.s * 2.6, -9.3, 1.4, 1.2) : at(-v.s * x, -4.6, 1.2, 0.8); // 受ける 人は ななめ 向かい・味方は 前より
 }
 // 位置へ 歩く（着くまで）・着いたら はみ出さない
 export function svMove(p, q, t, at, dt) {

@@ -21,10 +21,10 @@ test('ボス 3人: おくれが あっても 勝てる。勝つと ★と タイ
   let win = null, lose = null; for (let seed = 1; seed < 16 && !(win && lose); seed++) { const p = await playTennis({ n: 3, mode: 'boss', star: 2, up: 120, down: 120, jit: 60, seed, skill: seed % 2 ? 1 : 0, stay: false, on: (k, q) => { const B = q.run.st?.G?.boss; if (B && !(seed % 2)) B.hearts = Math.min(B.hearts, 2); } }); if (p.res[0].win) win ||= p; else lose ||= p; }
   assert.ok(win && lose); for (const b of win.bots) { assert.equal(clearedOf(b.s.char, D), 2); assert.ok(bestOf(b.s.char, D, 2) > 15); assert.ok(b.s.map.startsWith('famdun_hall')); } for (const b of lose.bots) { assert.equal(clearedOf(b.s.char, D), 1); assert.equal(b.s.map, FD_LOBBY); } assert.equal(win.run.part, 0.8); assert.equal(win.res[0].l.length, 3);
 });
-test('対戦の 人数: 1人・3人は コンピューターが 入る。5人は 2対2で、1点ごとに 3人の 組が 順に 1人 交代', async () => {
-  for (const n of [1, 3, 4, 5]) {
-    const seen = new Set(), pairs = []; let score = '', cpu = 0; const p = await playTennis({ n, mode: 'vs', seed: 10 + n, skill: 0.6, stay: true, on: (k, q) => { const G = q.run.st?.G; if (q.run.st?.ph !== 'race') return; cpu = [...q.run.st.ps.values()].filter((o) => !o.id).length; assert.ok(G.on.every((l) => l.length === (n < 2 ? 1 : 2)), `${n}人 ${JSON.stringify(G.on)}`); for (const i of G.on.flat()) seen.add(i); if (G.score.join() !== score && G.serveAt) { score = G.score.join(); pairs.push(JSON.stringify(G.on)); } } });
-    assert.equal(p.res.length, 1, `${n}人`); assert.equal(cpu, n % 2 && n < 5 ? 1 : 0); assert.equal(seen.size, n + cpu, '全員 出る'); if (n === 5) for (let i = 1; i < pairs.length; i++) assert.notEqual(pairs[i], pairs[i - 1], '交代'); assert.ok(p.res[0].l.every((q) => q[0] === undefined || q[1] >= 0));
+test('対戦の 人数: 1人・3人は コンピューターが 入る。4人は 2対2（5人は tennis-five.test.js）', async () => {
+  for (const n of [1, 3, 4]) {
+    let cpu = 0; const p = await playTennis({ n, mode: 'vs', seed: 10 + n, skill: 0.6, stay: true, on: (k, q) => { const G = q.run.st?.G; if (q.run.st?.ph !== 'race') return; cpu = [...q.run.st.ps.values()].filter((o) => !o.id).length; assert.ok(G.teams.every((l) => l.length === (n < 2 ? 1 : 2)), `${n}人 ${JSON.stringify(G.teams)}`); } });
+    assert.equal(p.res.length, 1, `${n}人`); assert.equal(cpu, n % 2 ? 1 : 0); assert.equal(p.res[0].l.length, n + cpu, '全員 出る');
   }
 });
 test('切れた 人: コンピューターが かわりに 打ち、もどると 続き。だれも 待たない。短い とぎれ（1.2秒）でも 止まらない', () => withClock(async () => {
@@ -51,7 +51,7 @@ test('えらぶ 人が 切れても、つぎの 人が 進める（えらぶ・�
 }));
 test('ありえない 打ち返しは 受けない: 早すぎ・遠すぎ・ほかの 組の 球・先の 時こく・満タンで ない 技・とんで 来た 場所・こわれた 数', () => withClock(async () => {
   let n = 0; await playTennis({ n: 2, mode: 'vs', seed: 6, stay: true, on: (k, q) => {
-    const st = q.run.st, G = st?.G; if (st?.ph !== 'race') return; const b = G.balls.find((o) => o.kind === 'serve'); if (!b) return; const w = q.world, now = w.now(), me = st.ps.get(G.on[b.side][0]), he = st.ps.get(G.on[1 - b.side][0]), say = (p, ...e) => { const l = G.balls.slice(); onTennis(w, p.s, { t: 'tn', no: st.no, n: now, e: [['h', ...e]] }); return G.balls.length !== l.length || G.balls.some((o, i) => o !== l[i]); };
+    const st = q.run.st, G = st?.G; if (st?.ph !== 'race') return; const b = G.balls.find((o) => o.kind === 'serve'); if (!b) return; const w = q.world, now = w.now(), me = st.ps.get(G.teams[b.side][0]), he = st.ps.get(G.teams[1 - b.side][0]), say = (p, ...e) => { const l = G.balls.slice(); onTennis(w, p.s, { t: 'tn', no: st.no, n: now, e: [['h', ...e]] }); return G.balls.length !== l.length || G.balls.some((o, i) => o !== l[i]); };
     if (now < b.t0 + 100) return; if (!n) { n = 1; me.x = b.to[0]; me.y = b.to[1]; me.at = now; assert.ok(!say(me, b.id, now, 'hit', 0, 0, me.x, me.y), '早すぎ'); assert.ok(!say(me, b.id, b.t1, 'hit', 0, 0, me.x, me.y), '先の 時こく'); q.ps.forEach((x) => { x.off = true; }); return; }
     me.last = he.last = now; if (now < b.t1 - 20) { me.x = b.to[0]; me.y = b.to[1]; me.at = now; me.plan = he.plan = { id: b.id, no: true }; return; }
     assert.ok(!say(he, b.id, now, 'hit', 0, 0, me.x, me.y), 'ほかの 組'); assert.ok(!say(me, b.id, now, 'hit', 0, 0, me.x + 5, me.y), '遠い'); assert.ok(!say(me, b.id, now, 'skill', 0, 0, me.x, me.y), 'ゲージ'); assert.ok(!say(me, 9999, now, 'hit', 0, 0, me.x, me.y)); for (const v of [NaN, null, 'x', {}, 1e99, undefined]) { assert.ok(!say(me, b.id, v, 'hit', 0, 0, me.x, me.y)); assert.ok(!say(me, b.id, now, 'hit', 0, 0, v === null ? 'z' : v, me.y)); } for (const e of [[null], [['h']], ['x'], [['o', null]], [['t', 'a']], [['c', 99]], [['k', 5]]]) onTennis(w, me.s, { t: 'tn', no: st.no, e, p: ['a', {}, null] });
@@ -83,10 +83,10 @@ test('サーブの 番: 打ったら どの 画面でも 消える・番の 間�
 test('サーブの 位置: ネットぎわから 打つと 言われても、線の 後ろから 打つ事に なる（取り消しは しない）。ふつうの 人は おくれても 動かされない', () => withClock(async () => {
   for (const mode of ['vs', 'boss']) { // 作りかえた 画面: サーブの 人だけ ネットの 前に いると 言いつづける
     let step = 0, id = 0; const p = await playTennis({ n: 2, mode, seed: 8, stay: true, on: (k, q) => {
-      const st = q.run.st, G = st?.G; if (st?.ph !== 'race' || step > 2) return step > 2 ? false : undefined; const w = q.world, now = w.now(), me = st.ps.get(G.on[0][0]), say = (...e) => onTennis(w, me.s, { t: 'tn', no: st.no, n: now, p: [0.5, -0.6, 0, 0], e: [e] });
+      const st = q.run.st, G = st?.G; if (st?.ph !== 'race' || step > 2) return step > 2 ? false : undefined; const w = q.world, now = w.now(), me = st.ps.get(G.teams[0][0]), say = (...e) => onTennis(w, me.s, { t: 'tn', no: st.no, n: now, p: [0.5, -0.6, 0, 0], e: [e] });
       if (step < 2 && (!G.sv || G.sv.i !== me.i)) return; q.ps.find((x) => x.bot.s === me.s).off = true; me.last = now; const v = G.sv;
-      if (step === 0) { say('c', 0); if (now < v.at + 100) return; me.x = 0.5; me.y = -0.6; say('V', Math.round(now)); const b = G.balls.find((o) => o.kind === 'toss'); assert.ok(b, 'トスは 上がる'); assert.ok(b.from[1] < -11.2 && b.from[0] * v.s > 0.4, `トス ${b.from}`); step = 1; id = b.id; return; }
-      if (step === 1) { const b = G.balls.find((o) => o.id === id); if (now < b.t1) { say('c', 1); return; } say('h', id, Math.round(now), 'hit', 0.3, 0, 0.5, -0.6); const n = G.balls.find((o) => o.by === me.i); assert.ok(n && !G.sv, '打てる'); assert.ok(n.from[1] < -11.2 && n.from[0] * v.s > 0.4, `サーブ ${n.from}`); assert.ok(me.y < -11.2); step = 3; return false; }
+      if (step === 0) { say('L'); if (now < v.at + 100) return; me.x = 0.5; me.y = -0.6; say('V', Math.round(now)); const b = G.balls.find((o) => o.kind === 'toss'); assert.ok(b, 'トスは 上がる'); assert.ok(b.from[1] < -11.2 && b.from[0] * v.s > 0.4, `トス ${b.from}`); step = 1; id = b.id; return; }
+      if (step === 1) { const b = G.balls.find((o) => o.id === id); if (now < b.t1) { say('L'); return; } say('h', id, Math.round(now), 'hit', 0.3, 0, 0.5, -0.6); const n = G.balls.find((o) => o.by === me.i); assert.ok(n && !G.sv, '打てる'); assert.ok(n.from[1] < -11.2 && n.from[0] * v.s > 0.4, `サーブ ${n.from}`); assert.ok(me.y < -11.2); step = 3; return false; }
     } }); assert.equal(step, 3, `${mode} ${p.run.st?.ph}`);
   }
   for (const [mode, n, lag, seed] of [['vs', 2, 60, 1], ['vs', 4, 210, 2], ['boss', 3, 150, 3], ['vs', 2, 330, 4]]) { // ふつうの 画面: 走り回って いても、おくれても

@@ -40,7 +40,7 @@ test('ネットの 近く: はずむ 前の 球を とれる（ボレー）。�
 });
 test('サーブ: 線の 後ろの 右か 左から、ななめ 向かいの 四角へ。ちょうどの 時が 速い。受ける 人は ななめ 向かい', () => {
   for (const team of [0, 1]) for (const s of [1, -1]) {
-    const S = team ? -1 : 1, G = { sv: { i: 0, team, s, r: 1 }, on: team ? [[1, 3], [0, 2]] : [[0, 2], [1, 3]] }, [x, y] = svSpot(G, 0), r = svSpot(G, 1); assert.ok(y * S < -11 && x * S * s > 0 && Math.abs(x) < 5); assert.ok(r[0] * S * s < 0 && r[1] * S > 6); assert.ok(Math.abs(svSpot(G, 2)[1]) < 4 && Math.abs(svSpot(G, 3)[1]) < 6); assert.equal(svSpot({ ...G, sv: null }, 0), null);
+    const S = team ? -1 : 1, G = { sv: { i: 0, team, s, r: 1 }, teams: team ? [[1, 3], [0, 2]] : [[0, 2], [1, 3]] }, [x, y] = svSpot(G, 0), r = svSpot(G, 1); assert.ok(y * S < -11 && x * S * s > 0 && Math.abs(x) < 5); assert.ok(r[0] * S * s < 0 && r[1] * S > 6); assert.ok(Math.abs(svSpot(G, 2)[1]) < 4 && Math.abs(svSpot(G, 3)[1]) < 6); assert.equal(svSpot({ ...G, sv: null }, 0), null);
     let last = 0; for (const q of ['just', 'good', 'weak']) { for (const ax of [-1, 0, 1]) { const b = shotOf({ i: 0, team, x, y, z: 2.5, t: 1000, kind: 'hit', how: 'serve', q, ax, ay: 0 }, { id: 1, fast: 1, n: 0 }), p = ballAt(b, bounceAt(b)); assert.ok(p.x * S * s <= 0.05 && Math.abs(p.x) <= 5 && p.y * S > 0 && p.y * S <= 6, `四角 ${q} ${ax} ${p.x},${p.y}`); if (!ax) { assert.ok(b.t1 - b.t0 > last); last = b.t1 - b.t0; } } }
     const t = tossBall(5, { i: 0, team, x, y }, 1000); assert.equal(touchOf(t, 1100, x, y), null); assert.equal(touchOf(t, t.t1, x, y).q, 'just'); assert.equal(touchOf(t, 1300, x, y).q, 'weak'); assert.ok(ballAt(t, 1450).z > 3 && ballAt(t, 2300).z === 0);
   }

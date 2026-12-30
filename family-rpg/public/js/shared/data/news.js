@@ -16,6 +16,11 @@ import { PART6_C18D_OPEN } from '../maps/c18d-flags.js';
 import { PART6_C19A_OPEN } from '../maps/c19a-flags.js';
 
 export const NEWS = [
+  // テニスの 家族で対戦: 5人は 2対3（shared/tennis-serve.js の svSpot・world/tennis-util.js の serve）
+  ...(FAMILY_DUNGEON_OPEN && fdOf('tennis').ready ? [{
+      id: 'r196-tennis5', date: '2026-12-30', title: 'テニスは5人で2対3',
+      text: '家族ダンジョンのテニス「家族で対戦」で、5人全員がいっしょにコートに立てるようになりました。\n5人の時は、2対3に分かれて試合をします。1点ごとの交代と休みは無くなりました。',
+    }] : []),
   // 魔道士リナの 系統: 大きな呪文を すぐ うてる（shared/battle-r85a.js）
   {
     id: 'r195-no-chant', date: '2026-12-30', title: '大きな呪文がすぐうてる',

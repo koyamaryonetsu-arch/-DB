@@ -45,14 +45,12 @@ export const TENNIS_FORMS = {
   cheer: { line: '8秒間、味方の足が速くなる。ゲージもたまる', dmg: 2.5 },
 };
 export const BUFF_MS = 8000, STOP_MS = 4500;
-// ゲージの たまり方（1回 打つ ごと）・休みの 人の 応援（1回 おす ごと。1秒に 4回まで）
+// ゲージの たまり方（1回 打つ ごと）
 export const FIRE_AT = { vs: 8, boss: 10 }; // この 回数 続くと 球が 燃える（対戦 … 打ち合い・ボス戦 … 落とさず 返した 数）
 export const GOLD = { vs: 0.1, boss: 0.08, gauge: 0.4, all: 0.25, gap: 14000 }; // 金の 球: 出る わりあい・取った 人の ゲージ・全員の ゲージ（ボス戦で ハートが 満タンの 時）・ボス戦の 間
 export const BEHIND = 1.3; // 対戦で 2点より 多く 負けて いる 組の ゲージの たまり方
 export const KMH = 6; // 球の 速さ 1秒に 1マス → 画面の 時速
-export const GAUGE = { just: 0.19, good: 0.13, weak: 0.08, cheer: 0.03, vs: 1.8 }; // vs … 対戦の 時の 倍（打つ 数が 少ない ので）
-// 休みの 人が 送れる 声援
-export const CHEERS = ['がんばれ！', 'ナイス！', 'いける！', 'ドンマイ！'];
+export const GAUGE = { just: 0.19, good: 0.13, weak: 0.08, vs: 1.8 }; // vs … 対戦の 時の 倍（打つ 数が 少ない ので）
 // 足りない 所に 入る コンピューター（強さは 真ん中 くらい）
 export const CPU = [
   { name: 'コンピューター', job: 'ballplayer', look: { body: 0, style: 'spiky', hcol: 'brown', tone: 'tan', face: 'brave', color: 4 } },

@@ -46,7 +46,7 @@ export function missed(st, b, now) {
 const say = (B, now) => ({ k: B.sc.k, no: B.sc.no, t: Math.round(now) });
 function turnWeak(world, st, now) { const B = st.G.boss, l = [-1, 0, 1].filter((k) => k !== B.weak?.k); B.weak = { k: l[Math.floor(rnd(world) * l.length)], t: Math.round(now), was: B.weak?.k ?? null }; st.out.push(['K', B.weak]); }
 export function bossStep(world, st, now) {
-  const G = st.G, B = G.boss, C = FIGHTS[G.star - 1], live = G.on[0].map((i) => st.ps.get(i)), slow = B.slow > now ? 1.4 : 1, mad = MAD[B.step], W = B.wind;
+  const G = st.G, B = G.boss, C = FIGHTS[G.star - 1], live = G.teams[0].map((i) => st.ps.get(i)), slow = B.slow > now ? 1.4 : 1, mad = MAD[B.step], W = B.wind;
   if (B.diz) {
     if (now > B.diz) { B.diz = 0; G.balls = G.balls.filter((b) => b.fly); st.out.push(['D', 0]); serve(st, 0, ++B.no, now); return; }
     for (const p of live) if (!G.balls.some((b) => b.for === p.i) && now > (B.feed.get(p.i) || 0) && now < B.diz - 1100) { B.feed.set(p.i, now + 250); const t0 = Math.round(now + 100), y = Math.min(-2.2, p.y); throwAt(st, { kind: 'high', free: 1, t0, t1: t0 + 1100, from: [r2(p.x * 0.5), 8, 4], to: near(world, G, { ...p, y }, 0.9), h: 2.4, pow: 0, for: p.i }, 'feed'); }
@@ -92,5 +92,5 @@ function fire(world, st, w, now, live, m) {
 // 大玉に 当てた: たまったら ボスへ・足りなければ 少し おし返されて、もう 1回 打てる
 export function pushBig(world, st, p, b, h, id) {
   const G = st.G, n = b.push + (h.kind === 'skill' || h.how === 'smash' ? PUSH.just : PUSH[h.q]), t0 = Math.round(h.t), from = [r2(p.x), r2(p.y), 1.2]; if (n >= PUSH.need) return { id, by: p.i, side: 1, kind: 'big', t0, t1: t0 + 900, from, to: [G.boss.x, BOSS_Y].map(r2), h: 1.4, curve: 0, pow: h.q === 'just' ? 3 : 2, fly: 1, n: 0 };
-  const to = [r2(cl(p.x + (rnd(world) * 2 - 1) * 1.1, -4.4, 4.4)), r2(cl(p.y - 0.7, -10, -2.5))], q = G.on[0].map((i) => st.ps.get(i)).sort((a, c) => Math.hypot(a.x - to[0], a.y - to[1]) + (a === p ? 1.5 : 0) - Math.hypot(c.x - to[0], c.y - to[1]) - (c === p ? 1.5 : 0))[0]; return { id, by: p.i, side: 0, kind: 'big', big: 1, push: r2(n), t0, t1: t0 + 1150, from, to, h: 2.8, curve: 0, pow: 1, for: q.i, n: 0 };
+  const to = [r2(cl(p.x + (rnd(world) * 2 - 1) * 1.1, -4.4, 4.4)), r2(cl(p.y - 0.7, -10, -2.5))], q = G.teams[0].map((i) => st.ps.get(i)).sort((a, c) => Math.hypot(a.x - to[0], a.y - to[1]) + (a === p ? 1.5 : 0) - Math.hypot(c.x - to[0], c.y - to[1]) - (c === p ? 1.5 : 0))[0]; return { id, by: p.i, side: 0, kind: 'big', big: 1, push: r2(n), t0, t1: t0 + 1150, from, to, h: 2.8, curve: 0, pow: 1, for: q.i, n: 0 };
 }

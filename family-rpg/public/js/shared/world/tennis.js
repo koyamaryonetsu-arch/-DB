@@ -5,9 +5,9 @@
 //   場面の 名前（ph）は レースと 同じ: menu … えらぶ・ride … したく・load … 説明・race … 試合・result … 結果
 //
 //   画面 → サーバー { t: 'tn', k?: 'ping', c, n: サーバーの 時こく（見つもり）, no: 何回目の 試合, p: [x, y, vx, vy], e: [...] }
-//     e: ['h', 球, 時こく, 'hit'|'high'|'skill', 横, 前, x, y] 打った ／ ['V', 時こく] サーブの トス ／ ['c', 番] 声援 ／ ['o', { mode, star }] ／ ['t', 番] 組を うつす ／ ['T'] くじ ／ ['go'] ／ ['back'] ／ ['k', 職業と 装備] ／ ['ok'] ／ ['L'] 絵の じゅんびが できた ／ ['M'] もう一度 ／ ['E'] 広間へ ／ ['in'] はじめから 送って ／ ['q'] 自分だけ やめる
+//     e: ['h', 球, 時こく, 'hit'|'high'|'skill', 横, 前, x, y] 打った ／ ['V', 時こく] サーブの トス ／ ['o', { mode, star }] ／ ['t', 番] 組を うつす ／ ['T'] くじ ／ ['go'] ／ ['back'] ／ ['k', 職業と 装備] ／ ['ok'] ／ ['L'] 絵の じゅんびが できた ／ ['M'] もう一度 ／ ['E'] 広間へ ／ ['in'] はじめから 送って ／ ['q'] 自分だけ やめる
 //   サーバー → 画面 { k: 'in', … 全部 } ／ { k: 's', n, no, p: 人の 列, e: 出来事 }（0.1秒ごと。球が 動いた 時は すぐ）／ { k: 'pong' }
-import { COURTS, TENNIS_MAPS, CPU, GAUGE, ENV_GAP, CHEERS } from '../data/tennis.js';
+import { COURTS, TENNIS_MAPS, CPU, ENV_GAP } from '../data/tennis.js';
 import { bound } from '../tennis-ball.js';
 import { WALK_MS } from '../tennis-serve.js';
 import { fdOf, openStar } from '../data/family-dungeon.js';
@@ -17,7 +17,7 @@ import { equipLook } from './world.js';
 import { worn } from '../worn.js';
 import { wearPick, kitKnows } from './fd-kit.js';
 import { notePick, NO_PICK } from '../fd-kit.js';
-import { DT, GONE, r2, num, rnd, auto, room, fill, onCourt, place, serve } from './tennis-util.js';
+import { DT, GONE, r2, num, rnd, auto, room, place, serve } from './tennis-util.js';
 import { onHit, onToss } from './tennis-hit.js';
 import { step } from './tennis-play.js';
 import { grow, newBoss } from './tennis-boss.js';
@@ -38,7 +38,7 @@ function seat(world, run, s) {
 }
 const who = (p) => ({ i: p.i, sid: p.s?.id || 0, name: p.name, look: p.look, job: p.job, eq: p.eq || null, ok: p.ok ? 1 : 0, cpu: p.id ? 0 : 1, away: p.id && !p.s ? 1 : 0 });
 const row = (st, p, now) => [p.i, r2(p.x), r2(p.y), r2(p.vx), r2(p.vy), (p.fast > now ? 1 : 0) | (p.long > now ? 2 : 0) | (p.slow > now ? 4 : 0) | (p.id && auto(p, now) ? 8 : 0) | (p.ward ? 16 : 0) | (p.down > now ? 32 : 0), r2(p.gauge), p.combo || 0];
-const wire = (G) => ({ mode: G.mode, star: G.star, t0: G.t0, teams: G.teams, on: G.on, score: G.score, balls: G.balls, sv: G.sv, env: G.env, wall: G.wall, boss: G.boss && { hp: r2(G.boss.hp), max: G.boss.max, hearts: G.boss.hearts, hmax: G.boss.hmax, x: r2(G.boss.x), diz: G.boss.diz, wind: G.boss.wind, weak: G.boss.weak, step: G.boss.step, back: G.boss.back, trip: G.boss.trip, sc: G.boss.sc && { k: G.boss.sc.k, no: G.boss.sc.no, t: G.boss.sc.t0 } } });
+const wire = (G) => ({ mode: G.mode, star: G.star, t0: G.t0, teams: G.teams, on: G.teams /* 前の 版の 画面が 読む */, score: G.score, balls: G.balls, sv: G.sv, env: G.env, wall: G.wall, boss: G.boss && { hp: r2(G.boss.hp), max: G.boss.max, hearts: G.boss.hearts, hmax: G.boss.hmax, x: r2(G.boss.x), diz: G.boss.diz, wind: G.boss.wind, weak: G.boss.weak, step: G.boss.step, back: G.boss.back, trip: G.boss.trip, sc: G.boss.sc && { k: G.boss.sc.k, no: G.boss.sc.no, t: G.boss.sc.t0 } } });
 function hello(world, run, s, take = 1) { // take … 居場所を サーバーの 物に そろえる（0 … 画面の 自分は そのまま）
   const st = run.st, now = world.now(), p = seat(world, run, s), cs = here(st, now).map((q) => q.s.char);
   if (comeIn(world, st, p)) { all(world, run, true); take = 1; } // 試合の 席が まだ ない 人（とちゅうから 来た・切れて いた 間に 始まって いた）は、ここで かならず 席に つく
@@ -94,7 +94,6 @@ function onEv(world, run, p, e, now, same) {
     case 'L': p.loaded = same; break;
     case 'h': if (same && st.ph === 'race') onHit(world, st, p, e, now); break;
     case 'V': if (same && st.ph === 'race') onToss(world, st, p, e, now); break;
-    case 'c': if (same && st.ph === 'race' && st.G.on[p.team] && now - (p.cheerAt || 0) > 240 && !st.G.on.flat().includes(p.i)) { p.cheerAt = now; for (const i of st.G.on[p.team]) fill(st.ps.get(i), GAUGE.cheer); st.out.push(['c', p.i, num(e[1], 0, CHEERS.length - 1) | 0]); } break;
     case 'M': if (host && st.ph === 'result' && now > st.shown + 600) { st.ph = 'menu'; st.until = 0; st.res = null; st.G = null; for (const [i, q] of st.ps) if (!q.id || !q.s) st.ps.delete(i); teamsOf(world, st); all(world, run); } break;
     case 'E': if (host && st.ph === 'result' && now > st.shown + 600) finish(world, run); break;
     default:
@@ -107,21 +106,21 @@ function load(world, run, now) {
   const st = run.st, { mode, star } = st.opt; for (const [i, q] of st.ps) if (!q.id || !q.s) st.ps.delete(i);
   teamsOf(world, st); const hs = humans(st), teams = mode === 'boss' ? [hs.map((p) => p.i), []] : st.opt.teams.map((l) => l.slice());
   if (mode === 'vs' && teams[0].length !== teams[1].length && hs.length < 5) { const c = { ...CPU[0], i: 10, id: null }; st.ps.set(10, c); teams[teams[0].length < teams[1].length ? 0 : 1].push(10); }
-  const G = st.G = { mode, star, t0: 0, teams, on: [[], []], rest: [0, 0], score: [0, 0], balls: [], ids: 0, env: null, envK: Math.floor(rnd(world) * 3), envAt: 0, wall: [0, 0], rally: 0, top: 0, srv: rnd(world) < 0.5 ? 0 : 1, serveAt: 0, sv: null, over: 0, boss: null };
+  const G = st.G = { mode, star, t0: 0, teams, score: [0, 0], balls: [], ids: 0, env: null, envK: Math.floor(rnd(world) * 3), envAt: 0, wall: [0, 0], rally: 0, top: 0, srv: rnd(world) < 0.5 ? 0 : 1, serveAt: 0, sv: null, over: 0, boss: null };
   for (const p of st.ps.values()) Object.assign(p, { loaded: !p.id, ...FRESH, team: teams[1].includes(p.i) ? 1 : 0, vx: 0, vy: 0, at: now });
-  onCourt(G); for (const k of [0, 1]) G.teams[k].forEach((i) => place(st, st.ps.get(i)));
+  for (const k of [0, 1]) G.teams[k].forEach((i) => place(st, st.ps.get(i)));
   if (mode === 'boss') { const n = hs.length; G.n = n; G.boss = newBoss(star, n); }
   const long = !run.prac && hs.some((p) => p.s.char && !clearedOf(p.s.char, D())) && !st.no; // はじめての 人が いる: 説明を 少し 長く
   Object.assign(st, { ph: 'load', no: st.no + 1, until: now + LOAD_MS, from: now + (long ? LONG_MS : READ_MS), out: [], res: null }); all(world, run);
 }
-// とちゅうから 来た 人（説明の 間も、試合の 間も。hello から。席が ある 人は そのまま）: 対戦は コンピューターの 席か、少ない 方の 組（3人目は 1点ごとの 交代に 入る）。ボス戦は 人数を ふやす
+// とちゅうから 来た 人（説明の 間も、試合の 間も。hello から。席が ある 人は そのまま）: 対戦は コンピューターの 席か、少ない 方の 組（5人目が 来ると 2対3）。ボス戦は 人数を ふやす
 function comeIn(world, st, p) {
   const G = st.G; if (!G || (st.ph !== 'load' && st.ph !== 'race') || G.teams.flat().includes(p.i)) return false; const c = G.teams.flat().map((i) => st.ps.get(i)).find((q) => !q.id || !q.s);
   Object.assign(p, { ...FRESH, at: world.now(), team: 0, ...(c ? { team: c.team, x: c.x, y: c.y } : {}) });
-  if (c) { for (const l of [...G.teams, ...G.on]) { const k = l.indexOf(c.i); if (k >= 0) l[k] = p.i; } if (G.sv) for (const k of ['i', 'r']) if (G.sv[k] === c.i) G.sv[k] = p.i; for (const b of G.balls) { if (b.for === c.i) b.for = p.i; if (b.kind === 'toss' && b.by === c.i) b.by = p.i; } st.ps.delete(c.i); return true; }
-  const k = G.mode === 'boss' || G.teams[0].length <= G.teams[1].length ? 0 : 1; p.team = k; G.teams[k].push(p.i); if (G.boss) { onCourt(G); grow(G); place(st, p); return true; }
-  if (G.teams[k].length === 2 && G.teams[1 - k].length === 1 && !st.ps.has(10)) { const q = { ...CPU[0], i: 10, id: null, loaded: true, x: 0, y: 0, ...FRESH, at: world.now(), team: 1 - k }; st.ps.set(10, q); G.teams[1 - k].push(10); onCourt(G); place(st, q); } // 1対1に 3人目: 相手の 組に コンピューター
-  if (G.on[k].length < 2) onCourt(G); place(st, p); return true;
+  if (c) { for (const l of G.teams) { const k = l.indexOf(c.i); if (k >= 0) l[k] = p.i; } if (G.sv) for (const k of ['i', 'r']) if (G.sv[k] === c.i) G.sv[k] = p.i; for (const b of G.balls) { if (b.for === c.i) b.for = p.i; if (b.kind === 'toss' && b.by === c.i) b.by = p.i; } st.ps.delete(c.i); return true; }
+  const k = G.mode === 'boss' || G.teams[0].length <= G.teams[1].length ? 0 : 1; p.team = k; G.teams[k].push(p.i); place(st, p); if (G.boss) { grow(G); return true; }
+  if (G.teams[k].length === 2 && G.teams[1 - k].length === 1 && !st.ps.has(10)) { const q = { ...CPU[0], i: 10, id: null, loaded: true, x: 0, y: 0, ...FRESH, at: world.now(), team: 1 - k }; st.ps.set(10, q); G.teams[1 - k].push(10); place(st, q); } // 1対1に 3人目: 相手の 組に コンピューター
+  return true;
 }
 
 // ───── おわり ─────

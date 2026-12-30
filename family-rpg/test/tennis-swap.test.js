@@ -11,7 +11,7 @@ import { clock, withClock } from './race-play.js';
 const noop = () => {}, mini = (id, x, t0, d) => ({ id, by: 'B', side: 0, kind: 'mini', t0, t1: t0 + d, from: [0, 11, 4], to: [x, -7], h: 1, pow: 1, for: 0, curve: 0 });
 function rig(boss = true) { // 絵の ない 1人の 画面
   const g = new TennisGame({ net: { send: noop }, input: { dir: { x: 0, y: 0 }, stack: [] } }), form = { form: 'shot', hue: 'gold', name: '' }, man = (i, team, x, y) => ({ i, team, x, y, vx: 0, vy: 0, f: 0, g: 0, form, T: TIER_FX[0] }), my = man(0, 0, 0, -7); g.off = g.want = 0; g.fx = g.snd = g.skillFx = noop; g.said = []; g.hud = { judge: (t, q) => g.said.push(q), say: noop };
-  g.st = { me: 0, my, f: 1, ps: new Map([[0, my], [1, man(1, 0, 2, -7)], [2, man(2, 1, -2, 8)]]), evs: [], fx: [], sentAt: 0, pingAt: 1e12, ph: 'race', no: 1, G: { star: 1, on: boss ? [[0, 1], []] : [[0, 1], [2]], balls: [], boss: boss ? { x: 0 } : null, score: [0, 0], t0: 0 } }; g.ev = (e) => g.st.evs.push(e); g.send = noop; return g;
+  g.st = { me: 0, my, f: 1, ps: new Map([[0, my], [1, man(1, 0, 2, -7)], [2, man(2, 1, -2, 8)]]), evs: [], fx: [], sentAt: 0, pingAt: 1e12, ph: 'race', no: 1, G: { star: 1, teams: boss ? [[0, 1], []] : [[0, 1], [2]], balls: [], boss: boss ? { x: 0 } : null, score: [0, 0], t0: 0 } }; g.ev = (e) => g.st.evs.push(e); g.send = noop; return g;
 }
 test('ため中に もう 1回 おすと、先に 来る 球から 順に 両方 ふる。1つだけの 時の 連打は、1回だけ', () => withClock(() => {
   for (const [gap, first] of [[300, 1], [-300, 2], [230, 1], [120, 1]]) { const g = rig(), t0 = clock.now; g.st.G.balls = [mini(1, 0.4, t0 - 600, 1000), mini(2, -0.5, t0 - 600, 1000 + gap)]; const now = () => clock.now, d = { x: 0, y: 0 }; let n = 0;

@@ -1,5 +1,5 @@
 // テニスの でたらめの 試し: 入る・やめる・回線が 切れる・もどる・全員 いなく なるを、えらぶ〜結果の どの 間にも おこす
-//   いつでも 正しい こと: 試合（説明の 間も）の 部屋に いる 人は、みんな どちらかの 組に いる（終わりまで「休み中」の 人が いない）・例外が 出ない
+//   いつでも 正しい こと: 試合（説明の 間も）の 部屋に いる 人は、みんな どちらかの 組に いる（コートの 外で 待つ 人が いない）・例外が 出ない
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { markClear, fdOf, FD_LOBBY } from '../public/js/shared/data/family-dungeon.js';
@@ -21,15 +21,15 @@ const open = async (seed, n) => { const { world, bots } = await crew(seed, n), o
 function check(o, why) {
   const st = o.run.st, G = st?.G; if (o.run.hall || !G || (st.ph !== 'race' && st.ph !== 'load')) return;
   for (const b of inn(o)) { const p = [...st.ps.values()].find((q) => q.id === b.s.charId); assert.ok(p && p.s === b.s, `${why}: 席`); assert.ok(G.teams.flat().includes(p.i), `${why}: ${st.ph}の 間、試合に 入って いない`); }
-  const l = G.teams.flat(); assert.equal(new Set(l).size, l.length, `${why}: 2重`); for (const i of [...l, ...G.on.flat()]) assert.ok(st.ps.has(i), `${why}: いない 人 ${i}`);
-  for (const k of [0, 1]) for (const i of G.teams[k]) assert.equal(st.ps.get(i).team, k, `${why}: 組`); if (G.mode === 'vs') assert.ok(G.on.every((q) => q.length && q.length < 3), `${why}: ${JSON.stringify(G.on)}`); else assert.equal(G.n, G.teams[0].length);
+  const l = G.teams.flat(); assert.equal(new Set(l).size, l.length, `${why}: 2重`); for (const i of [...l, ...G.teams.flat()]) assert.ok(st.ps.has(i), `${why}: いない 人 ${i}`);
+  for (const k of [0, 1]) for (const i of G.teams[k]) assert.equal(st.ps.get(i).team, k, `${why}: 組`); if (G.mode === 'vs') assert.ok(G.teams.every((q) => q.length && q.length < 4) && Math.abs(G.teams[0].length - G.teams[1].length) < 2, `${why}: ${JSON.stringify(G.teams)}`); else assert.equal(G.n, G.teams[0].length);
 }
-test('説明の 間に 扉から 来た 人・組分けの 間に 切れて 試合の 後に もどった 人も、すぐ 席に つく。声援も 例外に ならない', () => withClock(async () => {
+test('説明の 間に 扉から 来た 人・組分けの 間に 切れて 試合の 後に もどった 人も、すぐ 席に つく', () => withClock(async () => {
   for (const mode of ['vs', 'boss']) {
-    const o = await open(3, 3), [A, B, C] = o.bots, st = o.run.st; leaveFd(o.world, C.s); step(o); ev(o, A, 'o', { mode, star: 1 }); ev(o, A, 'go'); for (const b of [A, B]) ev(o, b, 'ok'); step(o); assert.equal(st.ph, 'load'); come(o, C); assert.ok(inn(o).includes(C)); check(o, `${mode} 説明`); ev(o, C, 'c', 0);
+    const o = await open(3, 3), [A, B, C] = o.bots, st = o.run.st; leaveFd(o.world, C.s); step(o); ev(o, A, 'o', { mode, star: 1 }); ev(o, A, 'go'); for (const b of [A, B]) ev(o, b, 'ok'); step(o); assert.equal(st.ph, 'load'); come(o, C); assert.ok(inn(o).includes(C)); check(o, `${mode} 説明`);
     for (let i = 0; i < 300 && st.ph !== 'race'; i++) step(o); for (let i = 0; i < 60; i++) { step(o); check(o, mode); } assert.equal(st.G.teams.flat().length, mode === 'vs' ? 4 : 3);
     const q = await open(4, 3), s2 = q.run.st; step(q); ev(q, q.bots[0], 'o', { mode, star: 1 }); ev(q, q.bots[0], 'go'); cut(q, 2); step(q); for (const b of q.bots.slice(0, 2)) ev(q, b, 'ok'); for (let i = 0; i < 300 && s2.ph !== 'race'; i++) step(q); assert.equal(s2.ph, 'race');
-    const b = await back(q, 2); if (!TENNIS_MAPS.includes(b.s.map)) come(q, b); ev(q, b, 'in'); ev(q, b, 'c', 1); check(q, `${mode} もどった`); for (let i = 0; i < 60; i++) { step(q); check(q, mode); } assert.ok(s2.G.teams.flat().includes([...s2.ps.values()].find((p) => p.id === b.s.charId).i));
+    const b = await back(q, 2); if (!TENNIS_MAPS.includes(b.s.map)) come(q, b); ev(q, b, 'in'); check(q, `${mode} もどった`); for (let i = 0; i < 60; i++) { step(q); check(q, mode); } assert.ok(s2.G.teams.flat().includes([...s2.ps.values()].find((p) => p.id === b.s.charId).i));
   }
 }));
 test('組分けの 間に 全員 いなくなっても、だれも いない 試合は 始まらない。もどれば 続き・もどらなければ 片づく', () => withClock(async () => {
@@ -44,7 +44,7 @@ test('でたらめ: 入る・やめる・切れる・もどる・全員 やめ�
     const r = mul(seed * 7919), n = 2 + (seed % 4), o = await open(seed, n), { world, bots } = o, log = []; const pick = (l) => l[Math.floor(r() * l.length)];
     for (let k = 0; k < 900; k++) {
       const st = o.run.st, why = () => `種 ${seed}・${k}・${log.slice(-6).join(' ')}`, here = inn(o); if (o.run.hall || !world.fdRuns?.has(o.run.id)) break;
-      if (here.length) { const b = pick(here), u = r(); if (u < 0.1) ev(o, b, 'c', 0); else if (u < 0.3) ev(o, b, 'ok'); else if (u < 0.5) ev(o, b, 'L'); else if (u < 0.6) { ev(o, b, 'o', { mode: r() < 0.5 ? 'vs' : 'boss', star: 1 }); ev(o, b, 'go'); } else if (u < 0.63) ev(o, b, 'M'); else if (u < 0.65) ev(o, b, 't', Math.floor(r() * 5)); else if (u < 0.66) ev(o, b, 'back'); }
+      if (here.length) { const b = pick(here), u = r(); if (u < 0.1) ev(o, b, 'in'); else if (u < 0.3) ev(o, b, 'ok'); else if (u < 0.5) ev(o, b, 'L'); else if (u < 0.6) { ev(o, b, 'o', { mode: r() < 0.5 ? 'vs' : 'boss', star: 1 }); ev(o, b, 'go'); } else if (u < 0.63) ev(o, b, 'M'); else if (u < 0.65) ev(o, b, 't', Math.floor(r() * 5)); else if (u < 0.66) ev(o, b, 'back'); }
       if (r() < 0.06) { const i = Math.floor(r() * n), b = bots[i], u = r(); let w = ''; if (b.gone) { await back(o, i); w = 'もどる'; } else if (here.includes(b)) { if (u < 0.5) { cut(o, i); w = '切れる'; } else { ev(o, b, 'q'); w = 'やめる'; } } else { come(o, b); w = '入る'; } log.push(`${w}${i}@${st.ph}`); seen.add(`${w}@${st.ph}`); }
       if (r() < 0.004) { for (const b of inn(o)) ev(o, b, 'q'); log.push(`全員@${st.ph}`); seen.add(`全員@${st.ph}`); }
       if (st.ph === 'race' && r() < 0.01) { if (st.G.boss) st.G.boss.hearts = 1; else st.G.score = [6, 6]; }
