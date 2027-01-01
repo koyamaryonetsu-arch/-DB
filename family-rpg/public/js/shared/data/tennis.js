@@ -2,7 +2,7 @@
 //   コート … 横 x は -5〜5、たて y は -11〜11、ネットは y = 0。組 0 は y がマイナスの 側、組 1（と ボス）は プラスの 側。長さの 単位は マス・時間は ミリ秒
 export const TENNIS_OPEN = 5; // ★いくつまで 開くか（1〜5。へらす 時は ここだけ）
 export const TENNIS_MAPS = ['famdun_tennis', 'famdun_tennis2'], TENNIS_NAME = 'テニス';
-export const HALF = 5, DEEP = 11, BOSS_Y = 12;
+export const HALF = 5, DEEP = 11;
 export const GOAL = 7, LIMIT_MS = 5 * 60000; // 対戦: 先に 7点（6対6 は 次の 1点）・5分を こえたら 今の 点で（同点なら 次の 1点）
 
 // 打つ 時こく（ちょうどよい 時との 差）: just … ちょうどよい・ahead … 先に おして ふつうの 球に なる 分・good … おそくても ふつう・early/late … 弱い 返し（ここより 早い … 空振り・おそい … 落とす）
@@ -47,7 +47,7 @@ export const TENNIS_FORMS = {
 export const BUFF_MS = 8000, STOP_MS = 4500;
 // ゲージの たまり方（1回 打つ ごと）
 export const FIRE_AT = { vs: 8, boss: 10 }; // この 回数 続くと 球が 燃える（対戦 … 打ち合い・ボス戦 … 落とさず 返した 数）
-export const GOLD = { vs: 0.1, boss: 0.08, gauge: 0.4, all: 0.25, gap: 14000 }; // 金の 球: 出る わりあい・取った 人の ゲージ・全員の ゲージ（ボス戦で ハートが 満タンの 時）・ボス戦の 間
+export const GOLD = { vs: 0.1, boss: 0.08, gauge: 0.4, all: 0.25, gap: 30000 }; // 金の 球: 出る わりあい・取った 人の ゲージ・全員の ゲージ（ボス戦で ハートが 満タンの 時）・ボス戦の 間
 export const BEHIND = 1.3; // 対戦で 2点より 多く 負けて いる 組の ゲージの たまり方
 export const KMH = 6; // 球の 速さ 1秒に 1マス → 画面の 時速
 export const GAUGE = { just: 0.19, good: 0.13, weak: 0.08, vs: 1.8 }; // vs … 対戦の 時の 倍（打つ 数が 少ない ので）

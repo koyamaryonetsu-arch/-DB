@@ -1,6 +1,7 @@
 // テニスの ボス 5体の 絵。体を 部品（頭・うで・ラケット・つばさ など）に 分けて 1回だけ かき、動きは 部品を 回して 作る（走って いる 間は うつすだけ）
 //   pose … 'idle' 待つ・'move' 動く（face の 方へ）・'hurt' 当たった・'dizzy' 目を 回す・'down' 倒れる・'win' 勝った
-//     打つ 前（u 0→1 で ためて、1で 打つ 所）: 'wind' ふつう・'high' 高い 球・'curve' 曲がる 球・'split' 分身の 球・'big' 大技
+//     打つ 前（u 0→1 で ためて、1で 打つ 所）: 'wind' ふつう・'fast' 速い 球（ラケットを 後ろの 高い 所へ）・'high' 高い 球（ひくく ためる）・'drop' 手前に 落とす 球（ラケットを 前に 出して 面を 上へ）・'curve' 曲がる 球（体を ひねる）・'split' 分身の 球・'big' 重い 球・'call' しかけを よぶ（両手を 広げる）
+//     'stretch' いっぱいに のばして とどいた・'miss' とどかず つんのめる（face の 方へ。u 0→1 で、のばす → もどる）
 //     'hit' … ふりぬき（u 0→1。from: 'high' などを わたすと、その ためから つながる）
 //   部品の かき方は tennis-boss-a.js（★1〜3）・tennis-boss-b.js（★4・5）。部品の ざひょうは、足もとの まん中が (0, 0)・上が マイナス
 import { TAU, INK, sin, cos, cl, mix, ease, out, mk, dprOf, ell, hexA, starPath, store, rad } from './tennis-kit.js';
@@ -11,8 +12,8 @@ import { TUSK, LION } from './tennis-boss-b.js';
 export const BOSSES = [null, { id: 'horn', name: '岩角のドルガン' }, { id: 'crab', name: '鬼甲羅のガザン' }, { id: 'mask', name: '夢幻のネムラ' }, { id: 'tusk', name: '氷牙のグラモス' }, { id: 'lion', name: '天輪のソルヴァン' }];
 export const BOSS_TALL = 8; // 高さ（マス）の めやす
 const RIG = [null, HORN, CRAB, MASK, TUSK, LION], TALL = 560; // 部品の 絵の 高さ（ドット）
-// 次の 球の 色（ラケットの 光。見分けの 合図）
-export const TELL = { wind: '#ff9a3c', high: '#5cc8ff', curve: '#6dff8a', split: '#c07aff', big: '#ffd84a' };
+// 次の 球の 色（ラケットの 光。かまえと いっしょに 見分ける）
+export const TELL = { wind: '#ff9a3c', fast: '#ff4a4a', drop: '#f4f8ff', call: '#9ff0ff', high: '#5cc8ff', curve: '#6dff8a', split: '#c07aff', big: '#ffd84a' };
 
 // ───── ポーズ ─────
 // R … ラケットの 手 [外へ, 下へ, ラケットの 向き（度。0 外・-90 上・90 下）]・L … もう 一方の 手（かたからの いち。1 ＝ うでの 長さ）
@@ -21,9 +22,14 @@ const K = {
   idle: { R: [0.58, 0.5, -64], L: [0.5, 0.62, -50], lean: 0, sq: 1, hx: 0, hy: 0, hr: 0, rise: 0 },
   wind: { R: [0.92, -0.3, -28], L: [-0.15, 0.42, -80], lean: 0.1, sq: 0.97, hx: 6, hy: 2, hr: 0.06, rise: 0 },
   high: { R: [0.62, 0.86, 62], L: [0.66, 0.3, -30], lean: 0.05, sq: 0.86, hx: 0, hy: -10, hr: -0.05, rise: 0 },
+  fast: { R: [0.5, -0.86, -128], L: [0.95, -0.1, -20], lean: 0.2, sq: 1.06, hx: 12, hy: -8, hr: 0.14, rise: 6 },
+  drop: { R: [-0.1, 0.34, -12], L: [0.3, 0.52, -60], lean: -0.13, sq: 0.88, hx: -12, hy: 12, hr: -0.08, rise: 0 },
+  call: { R: [1, -0.5, -40], L: [1, -0.5, -40], lean: 0, sq: 1.08, hx: 0, hy: -14, hr: 0, rise: 14 },
   curve: { R: [0.9, 0.12, -70], L: [0.75, -0.25, -60], lean: -0.09, sq: 0.98, hx: -8, hy: 0, hr: -0.12, rise: 0 },
   split: { R: [0.8, -0.52, -58], L: [0.8, -0.52, -58], lean: 0, sq: 1.02, hx: 0, hy: -4, hr: 0, rise: 6 },
   big: { R: [0.16, -0.92, -92], L: [0.16, -0.9, -92], lean: 0, sq: 1.07, hx: 0, hy: 4, hr: 0, rise: 22 },
+  stretch: { R: [1, 0.22, 4], L: [0.9, -0.3, -30], lean: 0.3, sq: 0.9, hx: 20, hy: 6, hr: 0.16, rise: 0 },
+  miss: { R: [0.98, 0.62, 24], L: [0.8, 0.5, 20], lean: 0.44, sq: 0.76, hx: 26, hy: 30, hr: 0.34, rise: -8 },
   hurt: { R: [0.85, 0.2, -10], L: [0.85, -0.05, -40], lean: -0.13, sq: 0.94, hx: -14, hy: -8, hr: -0.2, rise: 0 },
   dizzy: { R: [0.45, 0.88, 40], L: [0.42, 0.88, 60], lean: 0, sq: 0.92, hx: 0, hy: 16, hr: 0, rise: 0 },
   down: { R: [0.7, 0.92, 14], L: [0.62, 0.92, 40], lean: 0.12, sq: 0.8, hx: 12, hy: 44, hr: 0.3, rise: -14 },
@@ -33,6 +39,8 @@ const K = {
 const SWING = {
   wind: [{ R: [0.42, -0.12, -100], lean: -0.03, sq: 1.02 }, { R: [-0.35, 0.36, -178], lean: -0.13, sq: 0.95 }],
   high: [{ R: [0.86, 0.05, -4], lean: 0.02, sq: 1.05 }, { R: [0.36, -0.86, -92], lean: -0.05, sq: 1.1, rise: 16 }],
+  fast: [{ R: [0.7, -0.2, -60], lean: 0, sq: 1.04 }, { R: [-0.2, 0.6, -210], lean: -0.2, sq: 0.9 }],
+  drop: [{ R: [0.1, 0.3, -30], lean: -0.1, sq: 0.92 }, { R: [0.3, 0.1, -60], lean: -0.05, sq: 1 }],
   curve: [{ R: [0.6, -0.2, -120], lean: 0.04, sq: 1 }, { R: [-0.3, 0.1, -205], lean: 0.13, sq: 0.97 }],
   split: [{ R: [0.4, -0.1, -100], L: [0.4, -0.1, -100], lean: 0, sq: 1.05 }, { R: [-0.1, 0.4, -170], L: [-0.1, 0.4, -170], lean: 0, sq: 0.93 }],
   big: [{ R: [0.3, -0.2, -70], L: [0.3, -0.2, -70], lean: 0, sq: 1.02, rise: 10 }, { R: [0.22, 0.66, 50], L: [0.24, 0.66, 50], lean: 0, sq: 0.8, hy: 20 }],
@@ -46,6 +54,7 @@ export function poseOf(pose, u, t, face, from) {
   if (pose === 'move') { const m = sin(t / 110); q.lean = -0.09 * face; q.rise = Math.abs(m) * 12; q.sq = 1 + Math.abs(m) * 0.03 - 0.015; a.step = t / 110; q.R[2] += m * 8; q.hr = -0.04 * face; }
   if (TELL[pose]) { q = blend(q, K[pose], back(u * 1.25)); tell = TELL[pose]; amt = ease(u); eye = pose === 'big' ? 'roar' : u > 0.3 ? 'glare' : 'n'; const j = ease(u * 2 - 1) * 2.2; q.hx += sin(t / 17) * j; q.R[2] += sin(t / 21) * j; if (pose === 'curve') q.R[2] -= u * u * 40; }
   if (pose === 'hit') { const f = SWING[from] ? from : 'wind', k0 = K[f], [k1, k2] = SWING[f], A = blend(k0, k1, 1), B = blend(A, k2, 1); q = u < 0.18 ? blend(k0, A, u / 0.18) : u < 0.42 ? blend(A, B, out((u - 0.18) / 0.24)) : blend(B, q, ease((u - 0.5) / 0.5)); tell = TELL[f]; amt = cl(1 - u * 1.8); eye = u < 0.55 ? 'roar' : 'n'; swing = u < 0.6 ? { f, u } : null; }
+  if (pose === 'stretch' || pose === 'miss') { const k = K[pose], e = ease(u / 0.22) * (1 - ease((u - 0.62) / 0.38)); q = blend(q, K.stretch, ease(u / 0.16) * (1 - ease((u - 0.62) / 0.38))); if (k !== K.stretch) q = blend(q, k, e * ease((u - 0.1) / 0.16)); eye = pose === 'miss' ? 'hurt' : u < 0.5 ? 'glare' : 'n'; if (pose === 'miss' && u < 0.6) q.hx += sin(t / 16) * 4; }
   if (pose === 'hurt') { const e = 1 - ease(u); q = blend(q, K.hurt, u < 0.15 ? u / 0.15 : e); eye = u < 0.8 ? 'hurt' : 'n'; a.flash = cl(1 - u * 3.2); q.hx += sin(t / 14) * 7 * e; }
   if (pose === 'dizzy') { q = blend(q, K.dizzy, 1); const c = t / 520; q.lean = sin(c) * 0.08; q.hx = sin(c) * 16; q.hr = cos(c) * 0.14; q.hy += sin(c * 2) * 4; eye = 'dizzy'; a.stars = 1; }
   if (pose === 'down') { const e = u < 0.5 ? ease(u * 2) : 1; q = blend(q, K.down, e); q.hy += u > 0.5 ? sin((u - 0.5) * 12) * 5 * (1 - u) : 0; eye = u < 0.35 ? 'hurt' : 'shut'; a.dim = ease(u * 1.6 - 0.6); }
@@ -93,14 +102,13 @@ export function drawBoss(ctx, V, { star = 1, x = 0, y = 12, t = 0, pose = 'idle'
   star = cl(Math.round(star), 1, 5); const B = RIG[star], [X, Y, k] = V.pt(x, y), z = zoomOf(V, B, Y, k, big), need = z * dprOf(ctx), q = poseOf(pose, u, t, Math.sign(face), from); q.hp = hp; let s = level(need); const r0 = ready.get(star); if (r0 && r0 !== s && !warmBoss(star, need, 3)) s = r0;
   // かげ
   ctx.save(); ctx.fillStyle = 'rgba(12,6,30,.38)'; ell(ctx, X, Y, (B.wide || 190) * z, (B.wide || 190) * z * Math.max(0.16, V.tilt * 0.3), 'rgba(12,6,30,.38)');
-  ctx.translate(X, Y); ctx.scale(z, z); const flip = TELL[pose] || pose === 'hit' ? (face < 0 ? 1 : -1) : -1; // ラケットの 手: ふだんは 画面の 左
+  ctx.translate(X, Y); ctx.scale(z, z); const flip = TELL[pose] || ['hit', 'stretch', 'miss'].includes(pose) ? (face < 0 ? 1 : -1) : -1; // ラケットの 手: ふだんは 画面の 左
   const one = (dx, al) => { ctx.save(); if (al < 1) ctx.globalAlpha *= al; ctx.translate(dx, -q.rise); ctx.scale(1 / Math.sqrt(q.sq), q.sq); const d = new Hand(ctx, B, s, q, t); if (flip > 0) ctx.scale(-1, 1); B.rig(d, q, t); ctx.restore(); };
   if (q.tell === TELL.split && pose !== 'hit') for (const e of [-1, 1]) one(e * 150 * ease(u) + sin(t / 90 + e) * 4, 0.34 * ease(u)); // 分身
   one(0, 1);
   if (q.flash > 0.02) { ctx.globalCompositeOperation = 'lighter'; const r = 260; ctx.globalAlpha = q.flash * 0.8; ctx.drawImage(lamp('#ffd0a0'), -r, -r * 1.55, r * 2, r * 2); ctx.globalCompositeOperation = 'source-over'; ctx.globalAlpha = 1; }
   if (q.tell === TELL.big && pose === 'big') orb(ctx, u, t, B);
   if (q.swing) arc(ctx, q.swing, q.tell, B, flip, t);
-  if (q.tell && TELL[pose] && q.amt > 0.05) { const a = (q.R[2] * Math.PI) / 180, [gx, gy] = B.grip(q.R); sign(ctx, (gx + cos(a) * 170) * (flip < 0 ? -1 : 1), gy + sin(a) * 170 - q.rise, q.tell, q.amt, t); }
   if (q.stars) for (let i = 0; i < 5; i++) { const a = t / 380 + (i * TAU) / 5, sx = cos(a) * 110, sy = (B.topY || -520) + 10 + sin(a) * 26, r = 24 + sin(a) * 6; starPath(ctx, sx, sy, r, 0.46); ctx.fillStyle = i % 2 ? '#fff0a0' : '#ffcf3d'; ctx.strokeStyle = INK; ctx.lineWidth = 6; ctx.lineJoin = 'round'; ctx.stroke(); ctx.fill(); }
   ctx.restore();
 }
@@ -118,13 +126,5 @@ function orb(x, u, t, B) {
 function arc(x, { f, u }, c, B, flip, t) {
   const L = [], M = [], n = 9, a = cl((0.62 - u) / 0.3); if (a <= 0) return; for (let i = 0; i <= n; i++) { const w = u - 0.2 * (1 - i / n); if (w < 0) continue; const q = poseOf('hit', w, t, 0, f), g = (q.R[2] * Math.PI) / 180, [X, Y] = B.grip(q.R); L.push([X + cos(g) * 262, Y + sin(g) * 262]); M.push([X + cos(g) * mix(250, 120, i / n), Y + sin(g) * mix(250, 120, i / n)]); } if (L.length < 3) return;
   x.save(); if (flip < 0) x.scale(-1, 1); x.globalAlpha = a; for (const [k, col] of [[1, hexA(c, 0.5)], [0.6, hexA(c, 0.85)], [0.26, '#ffffff']]) { x.beginPath(); for (const p of L) x.lineTo(p[0], p[1]); for (let i = L.length - 1; i >= 0; i--) x.lineTo(mix(L[i][0], M[i][0], k), mix(L[i][1], M[i][1], k)); x.closePath(); x.fillStyle = col; x.fill(); } x.restore();
-}
-// 次の 球の 印（色だけで なく 形でも 分かる）: ラケットの まわりに 出る
-function sign(x, X, Y, tell, u, t) {
-  x.save(); x.translate(X, Y); x.lineCap = x.lineJoin = 'round'; const S = (w, c) => { x.lineWidth = w; x.strokeStyle = c; x.stroke(); }, two = (c) => { S(26, 'rgba(12,6,30,.75)'); S(14, c); }; x.globalAlpha *= u;
-  if (tell === TELL.high) for (let i = 0; i < 3; i++) { const q = (t / 700 + i / 3) % 1; x.save(); x.globalAlpha *= sin(q * Math.PI); x.translate(0, 60 - q * 260); x.beginPath(); x.moveTo(-46, 24); x.lineTo(0, -20); x.lineTo(46, 24); two('#d8f4ff'); x.restore(); }
-  if (tell === TELL.curve) for (let i = 0; i < 2; i++) { x.save(); x.rotate(t / 160 + i * Math.PI); x.beginPath(); x.arc(0, 0, 138, 0, 1.9); two('#c8ffd4'); x.beginPath(); x.moveTo(138 - 30, 26); x.lineTo(138, -14); x.lineTo(138 + 30, 26); two('#c8ffd4'); x.restore(); }
-  if (tell === TELL.split) for (let i = 0; i < 2; i++) { const a = t / 260 + i * Math.PI; ell(x, cos(a) * 140, sin(a) * 60, 40, 40, 'rgba(12,6,30,.75)'); ell(x, cos(a) * 140, sin(a) * 60, 31, 31, i ? '#e2c4ff' : '#fff8c0'); }
-  x.restore();
 }
 useBoss(drawBoss);

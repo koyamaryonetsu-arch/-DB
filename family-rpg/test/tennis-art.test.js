@@ -47,7 +47,7 @@ test('コート 5つ・ネット・印', () => {
 test('ボス 5体の 全部の ポーズ', () => {
   for (let star = 1; star <= 5; star++) {
     assert.ok(BOSSES[star].name); for (let i = 0; i < 60 && !warmBoss(star); i++);
-    for (const V of views) for (const pose of ['idle', 'move', 'wind', 'hit', 'high', 'curve', 'split', 'big', 'hurt', 'dizzy', 'down', 'win']) for (const u of [0, 0.35, 0.7, 1]) for (const face of [-1, 0, 1]) drawBoss(pen(), V, { star, x: face * 2, y: 12, t: 4321 + u * 900, pose, u, face, hp: 1 - u, from: face > 0 ? 'big' : face < 0 ? 'high' : undefined });
+    for (const V of views) for (const pose of ['idle', 'move', 'wind', 'hit', 'high', 'curve', 'split', 'big', 'fast', 'drop', 'call', 'stretch', 'miss', 'hurt', 'dizzy', 'down', 'win']) for (const u of [0, 0.35, 0.7, 1]) for (const face of [-1, 0, 1]) drawBoss(pen(), V, { star, x: face * 2, y: 12, t: 4321 + u * 900, pose, u, face, hp: 1 - u, from: face > 0 ? 'big' : face < 0 ? 'high' : undefined });
   }
 });
 test('ボスの 1枚（終わりの 部屋・家族の 絵）: 5体。おなじ 絵は 作り直さない', () => {

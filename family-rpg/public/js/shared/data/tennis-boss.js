@@ -1,38 +1,29 @@
-// テニスの ボス戦の 表（world/tennis-boss.js が 進める。画面は 名前と 説明だけ つかう）
-//   戦いは「場面」の つづき（1つ 7〜12秒）。同じ 場面は つづけて 出ない。ボスごとに 得意な 場面が ちがう
-//   場面 { name 大きく 出す 名前, line 説明（はじめて 出た 時だけ）, ms 長さ, env しかけ }
-export const SCENES = {
-  rally: { name: '打ち合い', line: '光っている弱点をねらう', ms: 8500 },
-  one: { name: '一球勝負', line: '返すほど威力がたまる', ms: 15000 },
-  many: { name: '乱れ打ち', line: '小さい球が次々に来る', ms: 6500 },
-  big: { name: '大玉', line: '強く打つか、続けて打って返す', ms: 9000 },
-  shake: { name: 'ゆさぶり', line: '左右と前後に走らされる', ms: 8500 },
-  lob: { name: '高い球', line: '前に出てスマッシュ', ms: 8000 },
-  ghost: { name: '幻の球', line: '影のある球が本物', ms: 8500 },
-  curve: { name: '曲がる球', line: '曲がった先に印が出る', ms: 8500 },
-  wind: { name: '強い風', line: '風で体が流される', ms: 10500, env: 'wind' },
-  ice: { name: '氷の床', line: '青い所はすべる', ms: 10500, env: 'ice' },
-  half: { name: 'せまいコート', line: '外側に出られない', ms: 10500, env: 'half' },
-};
-// ★ごと: hp 体力（2人の 時）, dur ボスの 球が 着くまで, run 動く 人から ねらう 所までの 遠さ, wind 打つ 前の 動き, rest 打ち返す までの 間, more 球の 数を 足す, drop 大玉を 落とした 時の ハート
-//   base はじめから 出る 場面 [名前, 重み]・half 体力が 半分から ふえる・last 4分の1から ふえる（さいしょの 1つは base の 先頭）
+// テニスの ボス戦の 表（world/tennis-boss.js が 進める。ボスへの 球・ボスの 足と 手の 計算は tennis-boss-ball.js）
+//   きまり: ボスが 返せなかった 球だけが 効く。とどけば 強く 返す・いっぱいに のばして とどけば 浮いた 球に なる・とどかなければ 当たり
+//   ★ごと: hp 体力（ふつうに 決めた 球 何本分か。2人の 時）, dur ボスの 球が 着くまで, run 動く 人から ねらう 所までの 遠さ, drop 重い 球を 落とした 時の ハート
+//     side・fore・rear … 横・前・後ろへ 走る 速さ（1秒に 何マス）・back 待つ 所へ もどる 速さ, react 球を 見てから 走りだすまで, rest 打った 後 動けない 時間（big … 大きな 打ち方の 後・weak … のばして 返した 後）, turn 逆を つかれた 時に 止まる 時間
+//     reach しっかり 打てる きょり, long のばして とどく 分, shell 強い 球は、のばしても しっかり 返す, home 待つ 所（ネットから）, rush 強く 打った 後に 前へ 出る わりあい, front 前に 出て 待つ 所, read 続けた ドロップの 分だけ 前で 待つ
+//     hits 打ち方 [名前, 重み]（よゆうの ある 球の 時だけ）・half 体力が 半分から ふえる 分・env しかけ（はじめの 球の 時。体力が 半分からは 出やすい）
+//   ボスごとの くせ: 1 横が おそく 前は 速い ／ 2 甲羅で 強い 球を 止める。前が おそい ／ 3 いちばん 速いが、大きく 打った 後に すきが できる ／ 4 すべって 急に 止まれない（逆を つく）／ 5 打つと 前へ 出て くる（頭の 上が あく）
 export const FIGHTS = [
-  { hp: 78, dur: 1000, run: 3.9, wind: 720, rest: 260, more: 0, drop: 2, base: [['rally', 3], ['one', 3], ['lob', 2]], half: [['big', 4], ['many', 2]], last: [['shake', 3]] },
-  { hp: 86, dur: 910, run: 4.2, wind: 680, rest: 230, more: 0, drop: 2, base: [['curve', 3], ['shake', 3], ['many', 3], ['rally', 1]], half: [['big', 4], ['one', 2]], last: [['lob', 2]] },
-  { hp: 108, dur: 750, run: 4.8, wind: 640, rest: 240, more: 1, drop: 2, base: [['ghost', 3], ['lob', 2], ['one', 2]], half: [['big', 3], ['many', 3]], last: [['shake', 4]] },
-  { hp: 124, dur: 750, run: 4.6, wind: 570, rest: 180, more: 1, drop: 3, base: [['ice', 3], ['wind', 3], ['shake', 2], ['one', 2]], half: [['big', 4], ['half', 3]], last: [['many', 4]] },
-  { hp: 136, dur: 745, run: 4.7, wind: 580, rest: 220, more: 1, drop: 3, base: [['shake', 2], ['ghost', 3], ['wind', 2], ['one', 2], ['many', 2]], half: [['big', 5], ['half', 2], ['ice', 2]], last: [['lob', 3], ['curve', 3]] },
+  { hp: 10, dur: 1120, run: 3.5, drop: 2, side: 3.1, fore: 8, rear: 2.6, back: 1.5, react: 280, rest: 260, big: 480, weak: 600, turn: 0, reach: 2.2, long: 0.7, shell: 0, home: 8.6, rush: 0, front: 4.4, read: 1.2, hits: [['high', 2], ['curve', 2], ['big', 1]], half: [['drop', 3]], env: [] },
+  { hp: 10, dur: 1100, run: 3.7, drop: 2, side: 4.6, fore: 3.2, rear: 3.8, back: 2, react: 290, rest: 250, big: 480, weak: 600, turn: 0, reach: 2.1, long: 0.55, shell: 1, home: 9.4, rush: 0, front: 4.4, read: 1.9, hits: [['curve', 4], ['fast', 2], ['big', 1]], half: [['high', 2]], env: [] },
+  { hp: 11, dur: 1070, run: 3.8, drop: 2, side: 3.9, fore: 8, rear: 5, back: 2.2, react: 260, rest: 200, big: 1200, weak: 560, turn: 0, reach: 2, long: 0.5, shell: 0, home: 8.4, rush: 0, front: 4.4, read: 1.4, hits: [['split', 6], ['curve', 2], ['fast', 1]], half: [['big', 2], ['drop', 2]], env: [] },
+  { hp: 12, dur: 960, run: 3.9, drop: 2, side: 4, fore: 7.4, rear: 4, back: 2.2, react: 260, rest: 210, big: 420, weak: 560, turn: 650, reach: 2, long: 0.45, shell: 0, home: 8.8, rush: 0, front: 4.4, read: 1.4, hits: [['fast', 3], ['big', 2], ['high', 1]], half: [['drop', 2], ['curve', 2]], env: ['ice', 'wind'] },
+  { hp: 13, dur: 980, run: 4, drop: 2, side: 4.1, fore: 8, rear: 2.4, back: 3.4, react: 250, rest: 190, big: 400, weak: 520, turn: 0, reach: 2, long: 0.5, shell: 0, home: 8.6, rush: 0.8, front: 4.2, read: 1.2, hits: [['fast', 3], ['split', 2], ['curve', 2], ['big', 1]], half: [['drop', 2], ['high', 1]], env: ['wind', 'half', 'ice'] },
 ];
-// 人数ごと（1〜5人）: 球の 数・ボスの 体力（2人を 1と して）
-export const BALLS = [1, 2, 3, 3, 4], HP_N = [0.5, 1, 1.35, 1.65, 1.95];
-export const HEARTS = [[5, 5, 5, 6, 6], [5, 4, 5, 6, 6], [5, 7, 9, 11, 11], [5, 5, 6, 6, 6], [5, 5, 7, 8, 9]]; // ★ごと・人数ごと（自動で 遊ぶ 人で はかった 数: test/tennis-play.js）
-export const ballsOf = (star, n) => Math.min(4, BALLS[n - 1] + (n > 1 ? FIGHTS[star - 1].more : 0));
-export const DIZZY_MS = 7500, DIZZY_AT = 0.5, LAST_AT = 0.25; // ボスが 目を 回す 所（体力の わりあい）・本気に なる 所
-export const MAD = [1, 0.94, 0.88]; // 体力が へると 速く なる（はじめ・半分・4分の1）
-// ボスに 当てた 分: 球の 強さ ×（弱点 … weak・ボスの いない 方 … open・目を 回して いる 時 … dizzy・燃えた 球 … fire）。big 大玉を 返した・one 一球勝負を 決めた・mini 小さい 球
-export const DMG = { q: [0.5, 1, 1.5, 2.6], weak: 2.2, open: 1.7, dizzy: 0.5, fire: 1.25, big: 7, one: 6, mini: 0.6, serve: 1.6 };
-// ドロップで くずす: 強い 球で ボスが 後ろへ 下がる（p わりあい・win その 時間・gap 次まで）。その 間に ドロップを 落とすと 前のめりに くずれ、次の 1球が よく 効く（ms の 間・dmg ばい）。下がって いない 時に 続けて（read 回）使うと 読まれて、速い 球が 来る
-export const TRIP = { p: 0.4, win: 4600, gap: 8000, ms: 5000, dmg: 2.1, read: 2 };
-export const PUSH = { need: 3, weak: 1, good: 1.6, just: 3 }; // 大玉: need まで たまると 返る（ふつうに 2回・ちょうど なら 1回）
-export const POWER = [0.5, 1, 1.6, 2.4], POWER_AT = 3.6; // 一球勝負: たまる 分・決まる 所
-export const WEAK_MS = 5200, WEAK_X = 1.9; // 弱点が かわる 間・右手と 左手の、体の まん中からの きょり
+// 人数ごと（1〜5人）: 球の 数・ボスの 体力（2人を 1と して）・ボスの 足の 速さ・打った 後の すき（球が 2つの 時は 両方 返せる ように）・人を 走らせる 分
+export const BALLS = [1, 1, 1, 2, 2], HP_N = [0.9, 1, 1.15, 2.2, 2.4], LEG_N = [1, 1, 1, 1.3, 1.3], REST_N = [1, 1, 1, 0.5, 0.5], RUN_N = [0.88, 1, 1, 1, 1];
+export const HEARTS = [[6, 7, 6, 9, 9], [5, 6, 6, 8, 9], [6, 7, 7, 8, 9], [5, 5, 6, 7, 7], [5, 5, 5, 8, 9]]; // ★ごと・人数ごと（自動で 遊ぶ 人で はかった 数: tools/sim-tennis-boss.mjs）
+export const TEMPO = { ball: [0.012, 1.3], boss: [0.045, 3], long: 10, more: 0.07 }; // 打ち合いが 1回 続く ごとに 速く なる 分・いちばん 速い 所（ball こちらの 球・boss ボスの 球。long 回を こえると、ボスの 球は さらに more ずつ）
+export const GAP = 560, FEED = 640, HOLD = 430; // 決まってから 次の 球を かまえるまで・その かまえ・大きな 打ち方に いる よゆう
+export const ENV = { ms: 9000, gap: 15000, p: 0.4 }; // しかけ: 長さ・間・出る わりあい
+export const DIZZY_MS = 4600, DIZZY_AT = 0.5; // ボスが 目を 回す 間・所（体力の わりあい）
+export const LEAD = 150; // ボスが 打つ 少し 前に、つぎの 球を 知らせる（どの 画面でも、ラケットに 当たった 時に かわる）
+// 決まった 球の 分: 球の 強さ pow 0〜3 ごと・smash・big 押し返した 重い 球・fire 燃えた 球（ばい）・form 看板技の 表の dmg 1つ ごと・dizzy 目を 回して いる 間（ばい）
+export const DMG = { q: [1, 1, 1.1, 1.15], smash: 1.15, big: 1.4, fire: 1.1, form: 0.08, dizzy: 0.15 };
+export const PUSH = { need: 3, weak: 1, good: 1.6, just: 3 }; // 重い 球: need まで たまると 返る（ふつうに 2回・ちょうど なら 1回）
+// ボスへの 球: 速さ（1秒に 何マス）・いちばん 短い 時間・high 高い 球・drop ドロップ（by はずむ 所）・form 看板技の 球が 着くまで
+export const TO_BOSS = { good: 18.5, just: 21, volley: 21, smash: 29, serve: 20, least: { smash: 450, volley: 560, ground: 690 }, high: { h: 5.4, bk: 0.92, just: 1100, good: 1180 }, drop: { by: { just: 1.7, good: 2.2, weak: 3.6 }, h: { just: 2.4, good: 2.7, weak: 3.8 }, d: [640, 26] }, form: { rush: 760, sweep: 800, shot: 600, storm: 860, drop: 1500 } };
+export const STOP_BOSS = 4500; // 止める 技で、ボスの 足が おそく なる 間
+export const SKILL = { heavy: 450, fooled: 450, lost: 0.7, slow: 0.8, fake: 0.6 }; // 看板技: 重い 球を 受けた 後の すき・分かれた 球に まよう 時間（fake … まよう わりあい）・空へ 消えた 球を 見つける 所（時間の わりあい）・おそく なった 時の 足

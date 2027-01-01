@@ -1,10 +1,11 @@
 // テニスの サーバー: 打ち返した（人の 画面から とどいた 物を たしかめる・球を 作る・看板技の 効き目）
-import { FIRE_AT, GOLD, BEHIND, KMH, LONG, DIVE_MS, fastOf, GAUGE, BUFF_MS, STOP_MS } from '../data/tennis.js';
+import { GOLD, BEHIND, KMH, LONG, DIVE_MS, fastOf, GAUGE, BUFF_MS, STOP_MS } from '../data/tennis.js';
 import { touchOf, bound, shapeAt } from '../tennis-ball.js';
 import { shotOf } from '../tennis-shot.js';
 import { tossBall, svKeep } from '../tennis-serve.js';
 import { jobSign } from '../data/job-signs.js';
-import { pushBig } from './tennis-boss.js';
+import { pushBig, incoming } from './tennis-boss.js';
+import { STOP_BOSS } from '../data/tennis-boss.js';
 import { num, rnd, room, fill, tier } from './tennis-util.js';
 
 // サーブの トスを 上げた
@@ -24,8 +25,6 @@ export function onHit(world, st, p, e, now) {
 function gold(st, p) { const G = st.G, B = G.boss; if (B && B.hearts < B.hmax) { B.hearts++; st.out.push(['H', B.hearts, 1]); } else if (B) for (const i of G.teams[0]) fill(st.ps.get(i), GOLD.all); else fill(p, GOLD.gauge); st.out.push(['$', p.i, B ? 1 : 0]); }
 // 結果の 画面に 出す 記録: いちばん 速い 球・スマッシュ・ファインプレー（飛びついて 返した）・いちばん 続いた 打ち合い
 function note(G, p, b, h) { if (b.kind !== 'big') p.top = Math.max(p.top, Math.round((Math.hypot(b.to[0] - b.from[0], b.to[1] - b.from[1]) / (b.t1 - b.t0)) * 1000 * KMH)); if (b.kind === 'smash') p.smash++; if (h.far) p.fine++; p.long_ = Math.max(p.long_, G.boss ? G.boss.run : G.rally); }
-// 弱点: 打った 時こくに 光って いた 所（かわった すぐ後は、前の 所も みとめる）
-const weakAt = (B, t) => (B.weak && t >= B.weak.t - 60 ? B.weak.k : B.weak?.was ?? null);
 // 伝説・幻の 職業: 対戦で 技を 使った 後、弱い 返しを 1回だけ ふつうの 球に
 export function guarded(st, p, q) { if (q !== 'weak' || !p.ward) return q; p.ward = 0; st.out.push(['g', p.i]); return 'good'; }
 // 球を 打った（人も コンピューターも）
@@ -35,17 +34,17 @@ export function strike(world, st, p, b, h) {
   if (sk) p.gauge = T.keep; else if (!sv) { fill(p, GAUGE[h.q] * (G.boss ? 1 : GAUGE.vs * (G.score[1 - p.team] - G.score[p.team] > 1 ? BEHIND : 1))); if (p.combo) p.combo--; }
   const B = G.boss; if (B && !sv) B.run++; let nb;
   if (b.big) nb = pushBig(world, st, p, b, h, id); // 大玉
-  else nb = shotOf({ i: p.i, team: p.team, x: h.at?.[0] ?? p.x, y: h.at?.[1] ?? p.y, z: h.z, how: h.how, t: h.t, kind: h.kind, back: h.back, ax: h.ax, ay: h.ay, q: h.q, form: S.form, up: T.up }, { id, boss: !!B, ...(B ? { bx: B.x, wk: weakAt(B, h.t), fire: B.run >= FIRE_AT.boss } : { fast: fastOf(G) }), n: B ? 0 : G.rally, wind: shapeAt(G.env, h.t).wind });
-  if (B && ['mini', 'duel'].includes(b.kind)) nb.was = b.kind;
+  else nb = shotOf({ i: p.i, team: p.team, x: h.at?.[0] ?? p.x, y: h.at?.[1] ?? p.y, z: h.z, how: h.how, t: h.t, kind: h.kind, back: h.back, ax: h.ax, ay: h.ay, q: h.q, form: S.form, up: T.up }, { id, boss: !!B, ...(B ? { run: B.run } : { fast: fastOf(G) }), n: B ? (sv ? 0 : (b.n || 0) + 1) : G.rally, wind: shapeAt(G.env, h.t).wind });
   if (!sv) { const l = (G.soft ||= [0, 0]); l[p.team] = nb.kind === 'soft' ? Math.min(4, l[p.team] + 1) : Math.max(0, l[p.team] - 0.6); } // 続けて 使った ドロップ（点を またいで 数える。コンピューターが 読む: tennis-cpu.js）
   if (b.gold) gold(st, p); if (!B && !sv && G.rally > 1 && !b.gold && rnd(world) < GOLD.vs) nb.gold = 1; note(G, p, nb, h);
   if (b.free) nb.free = 1;
   G.balls.push(nb); st.out.push(['b', nb, b.id, h.q, h.how || '', h.far ? 1 : 0, h.back ? 1 : 0]);
-  if (sk) skill(st, p, S.form, now);
+  if (sk) skill(st, p, S.form, now); if (B && nb.side) incoming(world, st, nb, now);
 }
 function skill(st, p, f, now) {
-  const G = st.G, B = G.boss, mates = G.teams[p.team].map((i) => st.ps.get(i)), T = tier(p), up = T.up > 1, long = BUFF_MS * T.up, own = f === 'heal' ? 1 : 0, back = B ? Math.min(B.hmax - B.hearts, own + (p.gave ? 0 : T.heart)) : 0;
-  if (back > own) p.gave = 1; // 段の おまけの ハートは 1人 1試合に 1回（毎回だと、伝説 3人で ★5が 97％ 勝てて しまった）
+  const G = st.G, B = G.boss, mates = G.teams[p.team].map((i) => st.ps.get(i)), T = tier(p), up = T.up > 1, long = BUFF_MS * T.up, own = f === 'heal' && (!B || (p.cure = (p.cure || 0) + 1) < 3) ? 1 : 0, back = B ? Math.min(B.hmax - B.hearts, own + (B.gave ? 0 : T.heart)) : 0;
+  // 回復の 技の ハートは 1人 1試合に 2回まで（毎回だと、回復の 職業が いるだけで ★の 強さが かわって しまう）
+  if (back > own) B.gave = 1; // 段の おまけの ハートは 1試合に 1回（1人 1回だと、伝説 2人で 25％も 勝ちやすく なって しまった）
   if (back > 0) { B.hearts += back; st.out.push(['H', B.hearts, back]); } if (!B && T.ward) p.ward = 1;
-  if (f === 'combo') p.combo = up ? 4 : 3; else if (f === 'guard') { G.wall[p.team] = up ? 2 : 1; st.out.push(['w', p.team, G.wall[p.team]]); } else if (f === 'cheer') for (const q of mates) { q.fast = now + long; if (q !== p) fill(q, 0.2); } else if (f === 'heal') for (const q of mates) q.long = now + long; else if (f === 'stop') { if (B) B.slow = now + long; else for (const i of G.teams[1 - p.team]) st.ps.get(i).slow = now + STOP_MS * T.up; }
+  if (f === 'combo') p.combo = up ? 4 : 3; else if (f === 'guard') { G.wall[p.team] = up ? 2 : 1; st.out.push(['w', p.team, G.wall[p.team]]); } else if (f === 'cheer') for (const q of mates) { q.fast = now + long; if (q !== p) fill(q, 0.2); } else if (f === 'heal') for (const q of mates) q.long = now + long; else if (f === 'stop') { if (B) B.slow = now + STOP_BOSS * T.up; else for (const i of G.teams[1 - p.team]) st.ps.get(i).slow = now + STOP_MS * T.up; }
 }

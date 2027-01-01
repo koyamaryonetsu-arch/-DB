@@ -2,8 +2,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { FD_LOBBY, clearedOf, bestOf, fdOf } from '../public/js/shared/data/family-dungeon.js';
-import { HEARTS, DIZZY_AT, LAST_AT } from '../public/js/shared/data/tennis-boss.js';
+import { HEARTS, DIZZY_AT, DIZZY_MS } from '../public/js/shared/data/tennis-boss.js';
 import { ballAt } from '../public/js/shared/tennis-ball.js';
+import { bossAt } from '../public/js/shared/tennis-boss-ball.js';
 import { TENNIS_GAME, onTennis } from '../public/js/shared/world/tennis.js';
 import { playTennis, cutLine, comeBack } from './tennis-play.js';
 import { withClock } from './race-play.js';
@@ -58,18 +59,21 @@ test('ありえない 打ち返しは 受けない: 早すぎ・遠すぎ・ほ�
     me.x = b.to[0]; me.y = b.to[1]; me.at = now; assert.ok(say(me, b.id, now, 'hit', 1, 0, me.x, me.y), 'ふつうの 打ち返しは 受ける'); assert.ok(!say(me, b.id, now, 'hit', 1, 0, me.x, me.y), '同じ 球は 1回'); n = 2; return false;
   } }); assert.equal(n, 2);
 }));
-test('球の 数・全員に 番が 来る・大技・目を 回す 所まで（★5・5人）', async () => {
-  const got = new Set(), turns = new Set(); let max = 0; const p = await playTennis({ n: 5, mode: 'boss', star: 5, seed: 5, skill: 1, stay: true, on: (k, q) => { const G = q.run.st?.G; if (!G?.boss) return; if (G.boss.diz) got.add('dizzy'); if (G.env) got.add(G.env.k); for (const b of G.balls) { if (b.kind === 'big') got.add('big'); if (b.fakes) got.add('split'); if (b.for !== undefined) turns.add(b.for); } if (!G.boss.diz) max = Math.max(max, G.balls.length); } });
-  assert.equal(p.res.length, 1); for (const k of ['dizzy', 'big', 'split']) assert.ok(got.has(k), `${k} ${[...got]}`); assert.equal(turns.size, 5); assert.ok(max >= 3 && max <= 12, `${max}`);
+test('球の 数・全員に 番が 来る・大技・しかけ・目を 回す 所まで（★5・5人）', async () => {
+  const got = new Set(), turns = new Set(); let max = 0; for (let seed = 5; seed < 9 && !['dizzy', 'big', 'split'].every((k) => got.has(k)); seed++) { const p = await playTennis({ n: 5, mode: 'boss', star: 5, seed, skill: 'play', stay: true, on: (k, q) => { const G = q.run.st?.G; if (!G?.boss) return; if (G.boss.diz) got.add('dizzy'); if (G.env) got.add(G.env.k); for (const b of G.balls) { if (b.kind === 'big') got.add('big'); if (b.fakes) got.add('split'); if (b.for !== undefined) turns.add(b.for); } if (!G.boss.diz) max = Math.max(max, G.balls.length); } }); assert.equal(p.res.length, 1); }
+  for (const k of ['dizzy', 'big', 'split']) assert.ok(got.has(k), `${k} ${[...got]}`); assert.equal(turns.size, 5); assert.ok(max >= 2 && max <= 3, `${max}`);
 });
-test('目を 回す 所: どの 場面の 間に 半分を 切っても、つぎに 当てた 時に かならず 出る。1つの 球で 4分の1まで 切っても、目を 回した 後は 本気に なる', async () => {
-  for (const [scene, at] of [['one', DIZZY_AT - 0.02], ['big', LAST_AT - 0.02]]) {
-    let cut = 0, diz = 0, mad = 0, told = 0; await playTennis({ n: 2, mode: 'boss', star: 5, seed: 5, skill: 1, maxMin: 5, stay: true, on: (k, q) => {
-      const st = q.run.st, G = st?.G, B = G?.boss, now = q.world.now(); if (!B || st.ph !== 'race' || now < G.t0) return; B.hearts = B.hmax; if (!cut) { B.hp = B.max; if (B.sc?.k === 'shake') B.sc.k = scene; if (B.sc?.k === scene && now > B.sc.t0 + 600) { cut = now; B.hp = B.max * at; } return; }
-      B.hp = Math.max(B.hp, B.max * 0.1); if (B.diz) diz ||= now; if (diz && B.step === 2 && !B.diz) mad = 1; for (const x of q.ps) if (x.g.st?.G?.boss?.step === 2) told = 1; if (at > LAST_AT && diz) return false; if (mad && told && B.sc) return false;
-    } }); assert.ok(cut && diz > cut && diz - cut < 12000, `${scene} ${diz - cut}`); if (at < LAST_AT) assert.ok(mad && told, scene);
-  }
+test('目を 回す 所: 半分を 切った 当たりで 1回だけ。みんなで 打ちこみ、終わると すぐ 打ち合いに もどる', async () => {
+  let on = 0, off = 0, hits = 0, again = 0, more = 0; const free = new Set(); await playTennis({ n: 2, mode: 'boss', star: 5, seed: 5, skill: 'play', maxMin: 6, stay: true, on: (k, q) => {
+    const st = q.run.st, G = st?.G, B = G?.boss, now = q.world.now(); if (!B || st.ph !== 'race' || now < G.t0 || G.over) return; B.hearts = B.hmax; if (!on && B.hp / B.max > DIZZY_AT + 0.1) B.hp = B.max * (DIZZY_AT + 0.1); if (B.diz && !on) { on = now; hits = B.hp; assert.ok(B.hp / B.max <= DIZZY_AT); } if (B.diz) for (const b of G.balls) if (b.free && b.for !== undefined) free.add(b.for); if (on && !B.diz && !off) { off = now; hits -= B.hp; assert.ok(B.hp > 0); } if (off && B.diz) again = 1; if (off && now < off + 2500 && G.balls.some((b) => b.by === 'B' && !b.free))  more++;
+  } }).then((p) => assert.equal(p.res.length, 1)); assert.ok(on && off - on > DIZZY_MS - 400 && off - on < DIZZY_MS + 400, `${off - on}`); assert.equal(free.size, 2); assert.ok(hits > 0 && hits < 3, `${hits}`); assert.equal(again, 0); assert.ok(more > 20, `${more}`);
 });
+test('切れて もどった 人の 画面でも、ボスは サーバーと 同じ 所に いる。体力・ハートも 同じ', () => withClock(async () => {
+  let cut = 0, back = 0, n = 0, off = 0; await playTennis({ n: 2, mode: 'boss', star: 3, seed: 5, skill: 'play', up: 60, down: 60, stay: true, on: async (k, q) => {
+    const st = q.run.st, G = st.G; if (st.ph !== 'race' || G.over) return; G.boss.hearts = Math.max(G.boss.hearts, 2); const t = q.world.now() - G.t0; if (!cut && t > 9000) { cut = k; cutLine(q, 1); } else if (cut && !back && k === cut + 60 * 8) { back = k; await comeBack(q, 1, { up: 60, down: 60 }); } else if (back && k > back + 60 && k < back + 900 && !G.boss.diz) { const g = q.ps[1].g, B = g.st?.G?.boss; if (!B) return; const u = g.srv() - 100, a = bossAt(B.mv, u), b = bossAt(G.boss.mv, u); off = Math.max(off, Math.hypot(a.x - b.x, a.y - b.y)); n++; assert.ok(Math.abs(B.hp - G.boss.hp) < 1.6 && B.max === G.boss.max); }
+    if (back && k > back + 900) return false;
+  } }); assert.ok(n > 200 && off < 1, `${n} ${off}`);
+}));
 test('サーブの 番: 打ったら どの 画面でも 消える・番の 間に ボスは 打って こない・だれも 打たなくても 自動で 進む', async () => {
   for (const [mode, n, lazy] of [['boss', 4, false], ['boss', 3, true], ['vs', 4, false], ['vs', 2, true], ['vs', 5, false]]) {
     let on = 0, long = 0, serves = 0, was = false; const late = new Map(); const p = await playTennis({ n, mode, star: 2, seed: 40 + n, skill: 0.6, up: 120, down: 120, jit: 60, stay: true, on: (k, q) => {
@@ -77,7 +81,7 @@ test('サーブの 番: 打ったら どの 画面でも 消える・番の 間�
       if (lazy) for (const x of q.ps) if (!x.lazy) { x.lazy = 1; const f = x.g.read; x.g.read = () => (x.g.st.G.sv ? { x: 0, y: 0 } : f()); }
       if (G.sv) { if (!was) { on = now; serves++; } long = Math.max(long, now - Math.max(on, G.sv.at)); assert.ok(!G.balls.some((b) => b.by === 'B' && b.t0 > on + 50 && !b.free), '番の 間に ボスの 球'); } was = !!G.sv;
       q.ps.forEach((x, i) => { const v = x.g.st?.G?.sv; if (v && !G.sv) { late.set(i, (late.get(i) || 0) + 1); assert.ok(late.get(i) < 30, `${mode} ${i}: 番が 残る`); } else late.set(i, 0); });
-    } }); assert.equal(p.res.length, 1); assert.ok(serves >= 2, `${mode} ${serves}`); assert.ok(long < 6000, `${mode} ${long}`);
+    } }); assert.equal(p.res.length, 1); assert.ok(serves >= (mode === 'boss' ? 1 : 2), `${mode} ${serves}`); assert.ok(long < 6000, `${mode} ${long}`);
   }
 });
 test('サーブの 位置: ネットぎわから 打つと 言われても、線の 後ろから 打つ事に なる（取り消しは しない）。ふつうの 人は おくれても 動かされない', () => withClock(async () => {

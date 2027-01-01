@@ -20,7 +20,7 @@ import { notePick, NO_PICK } from '../fd-kit.js';
 import { DT, GONE, r2, num, rnd, auto, room, place, serve } from './tennis-util.js';
 import { onHit, onToss } from './tennis-hit.js';
 import { step } from './tennis-play.js';
-import { grow, newBoss } from './tennis-boss.js';
+import { grow, newBoss, actsOf } from './tennis-boss.js';
 
 export const READY_MS = 60000, LOAD_MS = 14000, READ_MS = 4500, LONG_MS = 9000, START_MS = 3200, SNAP = 100, LOST = 6000;
 const D = () => fdOf('tennis');
@@ -38,7 +38,7 @@ function seat(world, run, s) {
 }
 const who = (p) => ({ i: p.i, sid: p.s?.id || 0, name: p.name, look: p.look, job: p.job, eq: p.eq || null, ok: p.ok ? 1 : 0, cpu: p.id ? 0 : 1, away: p.id && !p.s ? 1 : 0 });
 const row = (st, p, now) => [p.i, r2(p.x), r2(p.y), r2(p.vx), r2(p.vy), (p.fast > now ? 1 : 0) | (p.long > now ? 2 : 0) | (p.slow > now ? 4 : 0) | (p.id && auto(p, now) ? 8 : 0) | (p.ward ? 16 : 0) | (p.down > now ? 32 : 0), r2(p.gauge), p.combo || 0];
-const wire = (G) => ({ mode: G.mode, star: G.star, t0: G.t0, teams: G.teams, on: G.teams /* 前の 版の 画面が 読む */, score: G.score, balls: G.balls, sv: G.sv, env: G.env, wall: G.wall, boss: G.boss && { hp: r2(G.boss.hp), max: G.boss.max, hearts: G.boss.hearts, hmax: G.boss.hmax, x: r2(G.boss.x), diz: G.boss.diz, wind: G.boss.wind, weak: G.boss.weak, step: G.boss.step, back: G.boss.back, trip: G.boss.trip, sc: G.boss.sc && { k: G.boss.sc.k, no: G.boss.sc.no, t: G.boss.sc.t0 } } });
+const wire = (G) => ({ mode: G.mode, star: G.star, t0: G.t0, teams: G.teams, on: G.teams /* 前の 版の 画面が 読む */, score: G.score, balls: G.balls, sv: G.sv, env: G.env, wall: G.wall, boss: G.boss && { hp: r2(G.boss.hp), max: G.boss.max, hearts: G.boss.hearts, hmax: G.boss.hmax, diz: G.boss.diz, mv: G.boss.mv, act: actsOf(G.boss) } });
 function hello(world, run, s, take = 1) { // take … 居場所を サーバーの 物に そろえる（0 … 画面の 自分は そのまま）
   const st = run.st, now = world.now(), p = seat(world, run, s), cs = here(st, now).map((q) => q.s.char);
   if (comeIn(world, st, p)) { all(world, run, true); take = 1; } // 試合の 席が まだ ない 人（とちゅうから 来た・切れて いた 間に 始まって いた）は、ここで かならず 席に つく
@@ -101,7 +101,7 @@ function onEv(world, run, p, e, now, same) {
 }
 function pickHost(world, run, now) { const st = run.st, l = here(st, now), h = st.ps.get(st.host); if (l.length && !l.includes(h)) { st.host = l[0].i; all(world, run, true); } }
 // ───── 試合を 始める ─────
-const FRESH = { gauge: 0, hits: 0, justs: 0, combo: 0, fast: 0, long: 0, slow: 0, ward: 0, gave: 0, hitAt: 0, down: 0, top: 0, smash: 0, fine: 0, long_: 0, plan: null, vx: 0, vy: 0 };
+const FRESH = { gauge: 0, hits: 0, justs: 0, combo: 0, fast: 0, long: 0, slow: 0, ward: 0, cure: 0, hitAt: 0, down: 0, top: 0, smash: 0, fine: 0, long_: 0, plan: null, vx: 0, vy: 0 };
 function load(world, run, now) {
   const st = run.st, { mode, star } = st.opt; for (const [i, q] of st.ps) if (!q.id || !q.s) st.ps.delete(i);
   teamsOf(world, st); const hs = humans(st), teams = mode === 'boss' ? [hs.map((p) => p.i), []] : st.opt.teams.map((l) => l.slice());
@@ -125,7 +125,7 @@ function comeIn(world, st, p) {
 
 // ───── おわり ─────
 export const VS_LEAST = 25000; // 対戦は、これより 早く 終わると 宝箱なし（点を わざと あげる くり返しを ふせぐ だけ。1本も 返さない 7対0でも 30秒）
-export const LEAST_MS = 15000; // これより 早い 勝ちは、★も 記録も つけない（はかった いちばん 早い 勝ちは 36秒。ボスの 体力を へらす 時は ここも 見る）
+export const LEAST_MS = 15000; // これより 早い 勝ちは、★も 記録も つけない（はかった いちばん 早い 勝ちは 43秒。ボスの 体力を へらす 時は ここも 見る）
 function end(world, run, now) {
   const st = run.st, G = st.G, boss = G.mode === 'boss', win = boss ? (G.boss.hp <= 0 ? 1 : 0) : G.score[0] > G.score[1] ? 0 : 1, ms = Math.max(1, Math.round((G.endT || now) - G.t0)), rec = {}, news = [], recs = new Set();
   if (!run.prac && boss && win && ms >= LEAST_MS) for (const p of humans(st)) if (p.s?.char && G.teams[0].includes(p.i)) { // ★と タイムは ボスに 勝った 時だけ。練習は 何も 書かない
@@ -144,7 +144,7 @@ function finish(world, run) { const w = run.st.won; if (w) { run.star = w.star; 
 
 // ───── 時間 ─────
 export function tickTennis(world, dt) { for (const run of [...(world.fdRuns?.values() || [])]) if (run.game === 'tennis' && run.st && !run.hall) tickRun(world, run, dt); }
-function flush(world, run, now) { const st = run.st, m = { t: 'tn', k: 's', n: now, no: st.no, p: [...st.ps.values()].map((p) => row(st, p, now)), ...(st.G.boss ? { x: r2(st.G.boss.x) } : {}), ...(st.out.length ? { e: st.out } : {}) }; st.out = []; for (const p of here(st, now)) world.send(p.s, m); }
+function flush(world, run, now) { const st = run.st, m = { t: 'tn', k: 's', n: now, no: st.no, p: [...st.ps.values()].map((p) => row(st, p, now)), ...(st.out.length ? { e: st.out } : {}) }; st.out = []; for (const p of here(st, now)) world.send(p.s, m); }
 function tickRun(world, run, dt) {
   const st = run.st, now = world.now(), inn = new Set(fdInside(world, run));
   for (const p of humans(st)) if (p.s && (!inn.has(p.s) || !TENNIS_MAPS.includes(p.s.map))) p.s = null; // 外へ 出た・切れた
