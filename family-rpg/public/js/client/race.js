@@ -120,7 +120,7 @@ export class RaceGame {
       case 's': if (mine) s.ents = s.ents.filter((q) => !q.tmp); s.ents.push(...e[4].map((q) => ({ ...q }))); if (!mine) { this.fx('skill', o); this.snd('skill', 0.4); } this.aid(o, e[6] || [], now); if (s.boss && (e[5] === 'cheer' || e[5] === 'heal') && s.r && !mine) { s.r.cheer = 5; if (e[5] === 'heal') s.r.spin = s.r.slow = 0; } break;
       case 'h': { const q = s.ents.find((t) => t.id === e[2]); if (q && ['bolt', 'trap', 'hold'].includes(q.k)) q.dead = true; if (!mine) { this.fx(e[3] === 'block' ? 'block' : 'hit', o); const id = String(e[2]), by = id[0] === 'r' && id !== 'rock' ? Number(id.slice(1)) : id[0] === 'B' ? -1 : Number(id.split('_')[0]); if (o && s.r && by === s.my.i) { this.struck(o, e[3] === 'block' ? 'はね返された…' : e[3] === 'slow' ? '足止め成功！' : '命中！', now, e[3] === 'block' ? 'bad' : 'good'); this.snd('hit', 0.8); } } break; }
       case 'A': s.ents.push(...e[3].map((q) => ({ ...q }))); if (s.boss) { s.boss.wind = { act: e[1], t: e[2] }; this.snd('warn'); } break;
-      case 'b': if (s.boss) { s.boss.hitAt = now; this.snd('boom'); if (o) this.say(e[3] ? '最後の1回は、ほかの人で' : '効いた！', 'good', `${o.name}の「${o.form.name}」が`); this.view.shake = 8; } break;
+      case 'b': if (s.boss) { s.boss.hitAt = now; this.snd('boom'); if (o) this.say(e[3] ? (e[1] === s.me || s.done ? '最後はほかの人が当てる' : 'あなたが当てる番') : '効いた！', 'good', e[3] ? 'あと1回！' : `${o.name}の「${o.form.name}」が`); this.view.shake = 8; } break;
       case 'F': if (o && !mine) { o.done = e[2]; if (!s.boss) this.say('ゴール', '', `${o.name}が`); } break;
       case 'V': s.vd = e[1]; if (s.vd.win) { const M = s.opt.mission; this.say(M === 'stop' ? 'ボスを止めた！' : 'ボスを抜いた！', 'gold', M === 'all' ? (s.vd.of > 1 ? `${s.vd.of}人全員で` : '') : M === 'ace' ? `${s.ps.get(s.opt.ace)?.name || ''}が` : ''); if (M === 'stop') { s.ents = s.ents.filter((q) => q.by !== 'B'); this.snd('boom'); this.view.shake = 12; } this.game.audio.play?.('victory'); } else this.say(s.vd.why === 'out' ? '止められなかった…' : '逃げ切られた…', 'bad'); break;
       default:
@@ -200,7 +200,7 @@ export class RaceGame {
     if (s.boss) go(s.boss);
   }
   // ミッションの 中身を 1行で
-  aim() { const s = this.st, [star] = s.plan?.[s.no] || [s.opt.star], b = COURSES[star - 1].boss, a = s.ps.get(s.opt.ace), n = [...s.ps.values()].filter((o) => !o.cpu).length; return s.opt.mission === 'stop' ? `${b}がゴールする前に、技を${s.need || needOf(star, n)}回当てる` : s.opt.mission === 'ace' && n > 1 ? `${s.opt.ace === s.me ? 'あなた' : a?.name}が、${b}より先にゴール` : `${n > 1 ? '全員が、' : ''}${b}より先にゴール`; }
+  aim() { const s = this.st, [star] = s.plan?.[s.no] || [s.opt.star], b = COURSES[star - 1].boss, a = s.ps.get(s.opt.ace), n = [...s.ps.values()].filter((o) => !o.cpu).length; return s.opt.mission === 'stop' ? `${b}がゴールする前に、技を${s.need || needOf(star, n)}回当てる` : s.opt.mission === 'ace' && n > 1 ? `${s.opt.ace === s.me ? 'あなた' : a?.name || 'エース'}が、${b}より先にゴール` : `${n > 1 ? '全員が、' : ''}${b}より先にゴール`; }
   mission() { const o = this.st.opt; return [...this.st.ps.values()].filter((p) => !p.cpu).length > 1 ? MISSIONS[o.mission].name : o.mission === 'stop' ? 'ボスを止める' : 'ボスを抜く'; } // 1人の 時、全員と エースは 同じ
   bossName() { return COURSES[this.st.star - 1].boss; }
   place() { const s = this.st, me = s.my, l = [...s.ps.values()].filter((o) => o === me || o.net); return 1 + l.filter((o) => o !== me && (me.done ? o.done && o.done < me.done : o.done || o.s > me.s)).length; }

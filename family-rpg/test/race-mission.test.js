@@ -1,7 +1,7 @@
 // レース「ボスを抜く」の ミッション（全員で抜く・エースを勝たせる・みんなで止める）: きめ方・勝ち負け・家族の 技は 家族に 当たらない・風よけと 技の 助け・切れた 人／エースが 抜けた 時
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { MISSIONS, BOSSES, ANGRY, STAGGER, AID_R, ACE_R, HELP, LEE, needOf, aided } from '../public/js/shared/data/race-boss.js';
+import { MISSIONS, BOSSES, ANGRY, STAGGER, AID_R, ACE_R, HELP, LEE, needOf, paceOf, aided } from '../public/js/shared/data/race-boss.js';
 import { clearedOf, bestOf, fdOf } from '../public/js/shared/data/family-dungeon.js';
 import { inLee, newRacer, stepRacer } from '../public/js/shared/race-phys.js';
 import { startFdRun } from '../public/js/shared/world/family-dungeon.js';
@@ -59,6 +59,12 @@ test('みんなで止める: 決まった 数で ボスが くずれて、その
   t.P(1).r.ram = 1; t.ev(1, ['B']); assert.equal(b.hits, n - 1, '怒って いる 間'); hit(t, 1); await t.go(100); assert.deepEqual([b.hits, t.st.vd.win, b.down, b.over], [n, 1, true, true]); const u = await team(2, { seed: 8 }); await u.race({ mission: 'stop' }); u.P(1).aid = 1; for (let k = 0; k < u.st.need; k++) hit(u, 0); assert.equal(u.st.boss.hits, u.st.need, '技で 助けて いる 人が いれば、数える');
   const s = b.r.s; b.next = 0; await t.go(3000); assert.ok(b.r.s - s < 60 && b.r.v < 3 && !t.st.ents.some((e) => e.by === 'B')); await t.go(3000, () => t.st.ph === 'result'); assert.deepEqual([t.st.res.win, t.st.res.hits, t.st.res.need], [1, n, n]); assert.equal(clearedOf(t.bots[2].s.char, D), 1); assert.equal(bestOf(t.bots[0].s.char, D, 1), 0, '走り切る 前に 勝った 時、タイムは つかない');
 });
+test('みんなで止める: あと 1回を ほかの 人に ゆずる 時、当てた 人と ほかの 人で 言葉が ちがう', async () => {
+  let got = null; await playRace({ n: 3, mode: 'boss', mission: 'stop', star: 1, seed: 3, stay: true, on: (_, play) => {
+    const l = play.ps.map((p) => p.g); if (got || !l.every((g) => g.st?.ph === 'race' && g.st.boss && g.st.r)) return; got = l.map((g) => { let m = ''; const say = g.say; g.say = (t, c, sub) => { m = `${sub}${t}`; }; g.event(['b', l[0].st.me, 1, 1], performance.now()); g.say = say; return m; });
+  } });
+  assert.deepEqual(got, ['あと1回！最後はほかの人が当てる', 'あと1回！あなたが当てる番', 'あと1回！あなたが当てる番']);
+});
 test('みんなで止める: 怒って いる 間に 技が 当たると、怒りは はじめから（1つの 技で 1回だけ）。ほかの ミッションでは のびない', async () => {
   for (const mission of ['stop', 'all']) {
     const t = await team(2, {}, { jobs: ['mage', 'mage'] }); await t.race({ mission }); const b = t.st.boss, now = () => t.world.now(); hit(t, 0); await t.go(STAGGER + 2000); const was = b.angry; assert.ok(was > now());
@@ -92,6 +98,19 @@ test('本物の 画面: 家族が 回って いる 間だけ、ゲージ 半分�
     if (done < 0 && k > -done + 20) { assert.ok(!q.g.st.r.spin && q.g.st.aid, '立ち直った'); return false; }
   } }); assert.ok(done < 0);
 }));
+test('止めて 勝った 時間は、ボスが 止まった 時（宝箱の 部屋にも 出る）。1人 止めた 後の 順位や タイムは つかない', async () => {
+  const t = await team(2); await t.race({ mission: 'stop' }); hit(t, 0); hit(t, 1); hit(t, 0); await t.go(100); const ms = t.st.vd.ms; assert.ok(ms > 80000 && Math.abs(ms - (t.world.now() - t.st.t0)) < 300); await t.go(6000, () => t.st.ph === 'result'); assert.equal(t.st.wonMs, ms); t.ev(0, ['E']); await t.go(200); assert.ok(t.run.hall); assert.equal(t.run.hall.ms, ms);
+});
+test('とちゅうで 人が へったら、のこった 人数の 強さに なる（上がらない・数は さいごの 1回が のこる）。もどっても そのまま', async () => {
+  let t = await team(5, {}, { star: 2 }); await t.race({ mission: 'stop' }); assert.equal(t.st.need, needOf(2, 5)); hit(t, 0); for (const i of [2, 3, 4]) t.ev(i, ['q']); await t.go(300); assert.equal(t.st.need, needOf(2, 2));
+  t = await team(5, { seed: 6 }, { star: 2 }); await t.race({ mission: 'stop' }); hit(t, 0); hit(t, 1); hit(t, 0); hit(t, 1); for (const i of [2, 3, 4]) t.ev(i, ['q']); await t.go(300); assert.deepEqual([t.st.need, t.st.boss.hits, t.st.vd], [5, 4, null], '急に 勝ちに ならない');
+  t = await team(3, { seed: 7 }); await t.race({ mission: 'ace', ace: 0 }); const was = t.st.boss.pace; t.off.add(2); await t.go(3000); assert.equal(t.st.boss.pace, was, '少しの 間の とぎれ'); await t.go(5000); const low = BOSSES[0].pace * paceOf('ace', 1, 2); assert.equal(t.st.boss.pace, low); assert.ok(low < was); t.off.delete(2); await t.go(500); assert.equal(t.st.boss.pace, low);
+});
+test('走る 前: エースが 少し 切れた だけでは 変わらない。本当に 出て いったら、えらぶ 人に なり、みんなに 知らせる。1人に なった「全員で抜く」は「ボスを抜く」と 同じ', async () => {
+  const t = await team(3); t.pick({ mission: 'ace', ace: 2 }); t.off.add(2); await t.go(9000); assert.equal(t.st.opt.ace, 2); t.pick({ mission: 'ace', ace: 2, star: 1 }); assert.equal(t.st.opt.ace, 2); t.ev(0, ['go']); await t.go(300); assert.equal(t.st.opt.ace, 2);
+  const from = t.bots[1].msgs.length; t.ev(2, ['q']); await t.go(300); assert.equal(t.st.opt.ace, 0); const l = t.bots[1].msgs.slice(from); assert.ok(l.some((m) => m.t === 'toast' && /エースは、ソラに変わりました/.test(m.text))); assert.ok(l.filter((m) => m.k === 'in').every((m) => m.who.some((w) => w.i === m.opt.ace)), 'いない 人が エースの 間は ない');
+  const u = await team(2, { seed: 6 }); u.pick({ mission: 'all' }); u.ev(0, ['go']); u.ev(1, ['q']); u.ev(0, ['ok']); await u.go(4000, () => u.st.ph === 'load'); assert.deepEqual([u.st.opt.mission, u.st.opt.ace, u.st.boss.pace], ['ace', 0, BOSSES[0].pace * paceOf('ace', 1, 1)]);
+});
 test('1人の 練習: 家族の 言葉は 出ない。全員と エースは 同じ「ボスを抜く」。記録は つかない', async () => {
   await withClock(async () => { for (const [mission, name] of [['ace', /^ボスを抜く$/], ['all', /^ボスを抜く$/], ['stop', /^ボスを止める$/]]) await playRace({ n: 1, mode: 'boss', mission, star: 1, seed: 4, maxMin: 2, on: (k, play) => { const g = play.ps[0].g; if (g.st?.ph !== 'ride') return; assert.match(g.mission(), name); assert.ok(!/全員|家族/.test(g.aim()), g.aim()); return false; } }); });
   const t = await team(1, {}, { prac: true }); await t.race({ mission: 'all' }); assert.ok(t.st.boss.pace < BOSSES[0].pace); t.goal(0); await t.go(6000, () => t.st.ph === 'result'); assert.equal(t.st.res.win, 1); assert.deepEqual([clearedOf(t.bots[0].s.char, D), bestOf(t.bots[0].s.char, D, 1)], [0, 0]);

@@ -86,8 +86,8 @@ function onEv(world, run, p, e, now, same) {
   switch (e[0]) {
     case 'in': hello(world, run, p.s); break;
     case 'q': if (st.won && p.s && fdInside(world, run).length < 2) { finish(world, run); break; } p.s && leaveFd(world, p.s); // さいごの 1人が 勝った 後に やめる: 宝箱の 部屋へ
-      p.s = null; pickHost(world, run, now); if (st.ph === 'menu' || st.ph === 'ride') all(world, run, true); break; // えらぶ 画面の 人数（エース・ミッションの 札）を 合わせる
-    case 'o': if (host && st.ph === 'menu') { const o = e[1] || {}, top = Math.max(1, openStar(here(st, now).map((q) => q.s.char), D())); st.opt = { mode: o.mode === 'boss' ? 'boss' : 'family', star: num(o.star, 1, top) | 0, races: Number(o.races) === 3 && o.mode !== 'boss' ? 3 : 1, mission: Object.hasOwn(MISSIONS, o.mission) ? o.mission : 'ace', ace: here(st, now).some((q) => q.i === o.ace) ? o.ace : st.host }; all(world, run, true); } break;
+      p.s = null; pickHost(world, run, now); pickAce(world, run, now); if (st.ph === 'menu' || st.ph === 'ride') all(world, run, true); break; // えらぶ 画面の 人数（エース・ミッションの 札）を 合わせる
+    case 'o': if (host && st.ph === 'menu') { const o = e[1] || {}, top = Math.max(1, openStar(here(st, now).map((q) => q.s.char), D())); st.opt = { mode: o.mode === 'boss' ? 'boss' : 'family', star: num(o.star, 1, top) | 0, races: Number(o.races) === 3 && o.mode !== 'boss' ? 3 : 1, mission: Object.hasOwn(MISSIONS, o.mission) ? o.mission : 'ace', ace: humans(st).some((q) => q.s && q.i === o.ace) ? o.ace : st.host }; all(world, run, true); } break;
     case 'go': if (host && st.ph === 'menu') { st.ph = 'ride'; st.until = now + RIDE_MS; for (const q of humans(st)) { q.ok = false; q.pts = 0; q.late = false; } st.no = 0; st.plan = planOf(st.opt.star, st.opt.races); all(world, run); } break;
     case 'back': if (host && st.ph === 'ride') { st.ph = 'menu'; st.until = 0; all(world, run); } break;
     case 'r': if (st.ph === 'ride' && !p.ok && p.rides.some((q) => q.id === e[1])) { p.ride = String(e[1]); all(world, run, true); } break;
@@ -108,15 +108,17 @@ const more = (st) => st.no + 1 < st.plan.length;
 function pickHost(world, run, now) { const st = run.st, l = here(st, now), h = st.ps.get(st.host); if (l.length && !l.includes(h)) { st.host = l[0].i; all(world, run, true); } }
 // エースが いなく なった（やめた・切れた まま もどらない）: 走る 前は えらぶ 人、レース中は いちばん 先に いる 人が 引きつぐ
 function pickAce(world, run, now) {
-  const st = run.st, racing = st.ph === 'race' || st.ph === 'load', can = (p) => p && live(p, now) && (!racing || p.r); if (st.vd || (racing && !st.boss) || st.ph === 'result' || can(st.ps.get(st.opt.ace))) return;
-  const l = here(st, now).filter(can); if (!l.length) return;
+  const st = run.st, racing = st.ph === 'race' || st.ph === 'load', can = (p) => p && (racing ? p.r && (live(p, now) || (st.ph === 'load' && p.s)) : p.s); if (st.vd || (racing && !st.boss) || st.ph === 'result' || can(st.ps.get(st.opt.ace))) return;
+  const l = here(st, now).filter(can); if (!l.length) return; // 走る 前は、少し 切れた だけでは かえない（本当に 出て いった 時だけ）
   st.opt.ace = (racing ? ranking(l.filter((p) => !p.done))[0] || ranking(l)[0] : l.find((p) => p.i === st.host) || l[0]).i; all(world, run, true);
+  if (st.ph !== 'race' && st.opt.mode === 'boss' && st.opt.mission === 'ace' && humans(st).filter((p) => p.s).length > 1) for (const p of humans(st)) if (p.s) world.send(p.s, { t: 'toast', text: `エースは、${st.ps.get(st.opt.ace).s.char.name}に変わりました` });
 }
 
 // ───── レースを 始める ─────
 function load(world, run, now) {
   const st = run.st, [star, flip] = st.plan[st.no], T = st.T = trackOf(star, flip), C = COURSES[star - 1], boss = st.opt.mode === 'boss', hs = humans(st).filter((p) => p.s); // やめた 人は 出ない（切れた だけの 人は、かわりに 走る）
   for (const p of humans(st)) if (!p.s) { if (st.no) p.r = null; else st.ps.delete(p.i); }
+  if (hs.length === 1 && st.opt.mission === 'all') Object.assign(st.opt, { mission: 'ace', ace: hs[0].i }); // 1人の 時は 同じ 物（えらぶ 画面と 同じ）
   st.long = !st.no && hs.some((p) => p.s.char && !COURSES.some((c) => bestOf(p.s.char, D(), c.star))); // はじめての 人が いる: スタート前の 説明を 少し 長く
 
   Object.assign(st, { ph: 'load', until: now + LOAD_MS, ents: [], out: [], boss: null, t0: 0, res: null, vd: null, need: 0, from: now + (st.long ? LONG_MS : 0) });
@@ -128,7 +130,7 @@ function load(world, run, now) {
     Object.assign(p, { loaded: !p.id, done: 0, rank: 0, hit: 0, aid: 0, stamp: 0, n: p.n || 0, uses: 0, think: 0 });
     p.r = newRacer({ st: statOf(p.ride), s: 14 + (l.length - 1 - k) * 3.2, x: (k % 2 ? 1 : -1) * T.w * 0.4, ...(p.id ? {} : { pace: C.pace * (1 - 0.011 * j), gauge: 0.15 * j }) });
   });
-  if (boss) { const B = BOSSES[star - 1]; st.need = needOf(star, hs.length); st.boss = { ...B, pace: B.pace * paceOf(st.opt.mission, star, hs.length), r: newRacer({ s: 82, st: { v: 3, a: 3, t: 5, w: 5 }, pace: B.pace }), next: 0, k: 0, n: 0, hits: 0, hurt: 0, angry: 0, w: B.bw * T.w }; }
+  if (boss) { const B = BOSSES[star - 1]; st.need = needOf(star, hs.length); st.boss = { ...B, crew: hs.length, pace: B.pace * paceOf(st.opt.mission, star, hs.length), r: newRacer({ s: 82, st: { v: 3, a: 3, t: 5, w: 5 }, pace: B.pace }), next: 0, k: 0, n: 0, hits: 0, hurt: 0, angry: 0, w: B.bw * T.w }; }
   all(world, run);
 }
 function goal(world, run, p, ms, now) {
@@ -141,7 +143,7 @@ function goal(world, run, p, ms, now) {
 //   why … 負けた わけ: 'late' ボスが 先に ゴール・'out' 止める 前に 全員が ゴール。gap … いちばん おくれて いた 人（エース）の のこり m
 const crewOf = (st, now) => { const l = humans(st).filter((p) => p.r), on = l.filter((p) => live(p, now)); return st.opt.mission === 'ace' ? l.filter((p) => p.i === st.opt.ace) : on.length ? on : l; };
 function judge(st, now) {
-  const b = st.boss, stop = st.opt.mission === 'stop', l = crewOf(st, now), left = l.filter((p) => !(p.done && p.done < (b.done || 1e12))), say = (win, why) => { st.vd = { win, why, n: l.length - left.length, of: l.length, gap: Math.max(0, Math.ceil(st.T.len - Math.min(...left.map((p) => p.r.s)))) }; st.endAt = now + (win ? 3800 : 3000); st.out.push(['V', st.vd]); };
+  const b = st.boss, stop = st.opt.mission === 'stop', l = crewOf(st, now), left = l.filter((p) => !(p.done && p.done < (b.done || 1e12))), say = (win, why) => { st.vd = { win, why, ms: Math.round(now - st.t0), n: l.length - left.length, of: l.length, gap: Math.max(0, Math.ceil(st.T.len - Math.min(...left.map((p) => p.r.s)))) }; st.endAt = now + (win ? 3800 : 3000); st.out.push(['V', st.vd]); };
   if (stop && b.hits >= st.need) { b.over = b.down = true; for (const e of st.ents) if (e.by === 'B') e.dead = true; say(1, ''); } else if (!stop && !left.length) say(1, '');
   else if (b.done && now > st.t0 + b.done + LATE) say(0, 'late'); else if (stop && l.every((p) => p.done)) say(0, 'out');
 }
@@ -161,7 +163,7 @@ function end(world, run, now) {
     if (openStar([c], D()) > was && was < COURSES.length) news.push(p.i);
   }
   if (win && !run.prac) st.part = Math.max(st.part, st.plan.length > 1 ? 1 : 0.6); // もう一度 遊んで 負けても、勝った 分の 宝箱は なくならない（宝箱は さいごに 1つ）
-  if (win && !run.prac && star >= st.won) { st.recs = star === st.won ? new Set([...st.recs, ...newRec]) : newRec; st.won = star; st.wonMs = l.find((p) => p.id && p.done)?.done || 0; }
+  if (win && !run.prac && star >= st.won) { st.recs = star === st.won ? new Set([...st.recs, ...newRec]) : newRec; st.won = star; st.wonMs = (boss && st.opt.mission === 'stop' ? st.vd.ms : l.find((p) => p.id && p.done)?.done) || 0; } // 止める … ボスが 止まった 時間
   world.markDirty();
   Object.assign(st, { ph: 'result', shown: now, until: more(st) ? now + NEXT_MS : 0, res: { win: win ? 1 : 0, star, l: l.map((p) => [p.i, p.done, p.pts, boss ? 0 : POINTS[p.rank - 1] || 0, p.hit, p.aid]), rec, news, more: more(st) ? 1 : 0, ...(boss ? { vd: st.vd, mission: st.opt.mission, ace: st.opt.ace, hits: st.boss.hits, need: st.need } : {}) } });
   all(world, run);
@@ -205,7 +207,7 @@ function step(world, run, now) {
     if (r.gauge >= 1 && !p.id) { p.think ||= now + 600 + rnd(world) * 3500; const f = foesOf(st, p), form = jobSign(p.job).form, use = form === 'sweep' ? run0.some((q) => q !== p && Math.abs(q.r.s - r.s) < 11) : form === 'shot' || form === 'combo' ? f[0] && f[0][1] - r.s < (form === 'shot' ? 70 : 12) : true; if (now > p.think && (use || now > p.think + 9000) && !r.spin && !r.gone) { p.think = 0; cast(world, st, p, now, null, now); } }
     if (r.s >= T.len) goal(world, run, p, now - st.t0, now);
   }
-  if (st.boss) bossStep(world, run, now, run0);
+  if (st.boss) { ease(world, run, now); bossStep(world, run, now, run0); }
   if (st.ents.length) st.ents = st.ents.filter((e) => !e.dead && e.t1 > now - 400);
   const hs = humans(st).filter((p) => p.r), left = hs.filter((p) => !p.done);
   if (st.boss) { if (!st.vd) judge(st, now); else if (now > st.endAt) end(world, run, now); return; }
@@ -224,12 +226,17 @@ function cast(world, st, p, t, e, now) {
   st.out.push(['s', p.i, e ? Number(e[1]) || 0 : -1, Math.round(t), l, form, aid.map((q) => q.i)]);
 }
 // ───── ボス ─────
+// とちゅうで 人が へった: のこった 人数の 強さに（上げる ことは ない。止めるは、さいごの 1回が かならず のこる）。もどって 来ても そのまま
+function ease(world, run, now) {
+  const st = run.st, b = st.boss, n = humans(st).filter((p) => p.r && live(p, now)).length, [star] = st.plan[st.no]; if (!n || n >= b.crew || b.over) return;
+  b.crew = n; b.pace = Math.min(b.pace, BOSSES[star - 1].pace * paceOf(st.opt.mission, star, n)); const need = Math.min(st.need, Math.max(needOf(star, n), b.hits + 1)); if (need !== st.need) { st.need = need; all(world, run, true); }
+}
 // 止める: 怒って いる 間に 技が 当たると、怒りは はじめから（打つ 間を 合わせないと 止まらない）。1人だけで 当て続けて いる 時、さいごの 1回は 数えない（ほかの 人が、1回 当てるか 技で 助けるかして いれば 数える。腕前の ちがう 家族でも、技を 使えば 力に なる）
 function strike(st, p, now, e = null) {
   const b = st.boss, stop = st.opt.mission === 'stop'; if (b.over) return false;
   if (now < b.angry) { if (stop && e && !e.mad && now > b.hurt) { e.mad = 1; b.angry = now + ANGRY; } return false; }
-  const solo = stop && p && b.hits === st.need - 1 && here(st, now).some((q) => q !== p && q.r && !q.done) && ![...st.ps.values()].some((q) => q !== p && (q.hit || q.aid));
-  st.out.push(['b', p ? p.i : -1, solo ? b.hits : ++b.hits, solo ? 1 : 0]); if (solo) { b.angry = now + 900; return true; } // ほかの 人が すぐ 打てる ように、怒らせない
+  const last = () => stop && p && b.hits === st.need - 1 && here(st, now).some((q) => q !== p && q.r && !q.done) && ![...st.ps.values()].some((q) => q !== p && (q.hit || q.aid)), solo = last();
+  if (!solo) b.hits++; st.out.push(['b', p ? p.i : -1, b.hits, solo || last() ? 1 : 0]); if (solo) { b.angry = now + 900; return true; } // ほかの 人が すぐ 打てる ように、怒らせない
   if (p) p.hit++; b.hurt = now + STAGGER; b.angry = now + STAGGER + ANGRY; b.r.v *= 0.45; b.r.boost = 0; return true;
 }
 function bossStep(world, run, now, ps) {

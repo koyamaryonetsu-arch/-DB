@@ -16,6 +16,11 @@ import { PART6_C18D_OPEN } from '../maps/c18d-flags.js';
 import { PART6_C19A_OPEN } from '../maps/c19a-flags.js';
 
 export const NEWS = [
+  // レースの ミッション: 全員で抜く・エースを勝たせる・みんなで止める（data/race-boss.js の MISSIONS）
+  {
+    id: 'r201-race-mission', date: '2027-01-02', title: 'レースにミッション追加',
+    text: '「ボスを抜く」で3つのミッションを選べます。全員で抜く、エースを勝たせる、みんなで止める、の3つです。\nボスが相手の時は、家族の技が家族に当たりません。\n家族のすぐ後ろは風よけで速く、技を使うと近くの家族も加速します。\n転んだ家族は、半分のゲージで助け起こせます。',
+  },
   // テニスの ボス戦: 走って 返す ボス（data/tennis-boss.js）
   {
     id: 'r200-tennis-boss', date: '2027-01-02', title: 'テニスのボス戦を一新',
