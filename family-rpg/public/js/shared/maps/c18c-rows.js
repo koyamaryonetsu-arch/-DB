@@ -57,6 +57,11 @@ export const TOWN_SCENERY18C = [...HOUSES18C.map(([k, x, y, w]) => at(k, x + hal
 // 家を つる 綱の つづき（白い 布の 空へ きえる。render/c18c-air.js）: [x, y（家の 足もと）, 綱の 根もとの 高さ]
 const ROPE_AT = { htowa: [50, 46], hguest: [56, 86, 30], hhall: [56, 76, 0], hwin: [50, 38], hcab: [50, 46], hbar: [51, 25], hrnd: [52, 38], hbow: [52, 20] }; // 絵の 中の 綱の 根もと（高さ, まん中から 何ドット…）
 export const TOWN_LINES18C = HOUSES18C.flatMap(([k, x, y, w]) => ROPE_AT[k].slice(1).flatMap((d) => (d ? [-d, d] : [0])).map((d) => [x + 0.5 + half(w) + d / 16, y + 0.84, ROPE_AT[k][0] / 16]));
+// 灯（render/c18c-air.js）: pool … 夜に 明るく なる 所 [x, y, 高さ, 大きさ]（灯の 柱・家の 窓・市）／row … のき先に ならぶ 紙の 灯 [x, y, 高さ]（段の 正面・市の 屋根。昼は 消えて いる）
+export const TOWN_LIGHTS18C = {
+  pool: [...DECO_T.filter((d) => d[0].startsWith('tlamp')).map(([k, x, y]) => [x + (k === 'tlamp0' ? 1 : 0.5), y + 0.84, 1.8, k === 'tlamp0' ? 2.6 : 3]), ...DECO_T.filter((d) => d[0].startsWith('tstall')).map(([, x, y]) => [x + 1, y + 0.84, 1.5, 3]), ...HOUSES18C.flatMap(([, x, y, w]) => [-1, 1].map((d) => [x + 0.5 + half(w) + d * w * 0.28, y + 0.84, 1.3, 2.2]))],
+  row: [...TIERS18C.slice(0, 2).flatMap((t) => { const l = []; for (let x = t.x0 + 1; x <= t.x1; x += 2) if (!STAIRS18C.some((q) => q.y === t.y1 + 1 && x > q.x - 1 && x < q.x + q.w + 1)) l.push([x, t.y1 + 2.55, 0]); return l; }), ...DECO_T.filter((d) => d[0].startsWith('tstall')).flatMap(([, x, y]) => [-1.5, -0.5, 0.5, 1.5].map((d) => [x + 1 + d, y + 0.84, 2.45]))],
+};
 const tiles = (rows, ch) => { const l = []; rows.forEach((r, y) => [...r].forEach((c, x) => { if (ch.includes(c)) l.push([x, y]); })); return l; };
 export const TOWN_PRINTS18C = [
   { art: 'under18', mask: TOWN_ROWS18C, x: 26.5, y: 24.5, w: 54, h: 50, id: 't' },

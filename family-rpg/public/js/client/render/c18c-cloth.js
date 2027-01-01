@@ -5,6 +5,7 @@
 //   影は 計算しない。面の 明るさは、1マス 4点の 小さな 絵を 引きのばして 1回だけ かく
 import { makeCanvas } from './pixel.js';
 import { hash2 } from '../../shared/rng.js';
+import { sewn18 } from './c18c-sewn.js';
 import { tearAt } from '../../shared/c18c-rules.js';
 const R = (i, s) => hash2(i, s, 1961), H2 = (i, j, s) => hash2(i, j, 1970 + s), TAU = Math.PI * 2, cl = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v)), mix = (a, b, t) => a + (b - a) * t, Z = 28, K = 4;
 const hex = (c) => [1, 3, 5].map((i) => parseInt(c.slice(i, i + 2), 16)), blend = (a, b, t) => a.map((v, i) => v + (b[i] - v) * t), css = (c, a = 1) => `rgba(${c.map(Math.round).join()},${a})`;
@@ -55,7 +56,7 @@ export function sail18(p) {
     for (const d of p.drops || []) chevron(g, (d.x + d.w / 2) * Z, (d.y + d.h / 2) * Z, 1, '#e08a52'); c.pr = Z; return [c]; }
   const O = outline(w, h, (x, y) => at(x, y) !== 'y'); g.save(); g.beginPath(); O.forEach((l) => smooth(g, l)); g.clip('evenodd'); shade(g, w, h, HILL, ['#26335f', '#a6b8e6'], p.lamps, 0, 0, 0.6, 0.72); patches(g, 0, 0, w, h, true); below(g, p.lamps);
   for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) if (!UP18(at(x, y)) && UP18(at(x, y - 1))) { const q = g.createLinearGradient(0, y * Z, 0, (y + 0.9) * Z); q.addColorStop(0, 'rgba(16,20,46,0.42)'); q.addColorStop(1, 'rgba(16,20,46,0)'); g.fillStyle = q; g.fillRect(x * Z, y * Z, Z, Z * 0.9); } // 丘の 根もと
-  g.textAlign = 'center'; g.textBaseline = 'middle'; for (const [t, x, y, a, s] of p.names || []) { g.save(); g.translate((x + 0.5) * Z, (y + 0.5) * Z); g.rotate(a); g.font = `700 ${s * Z}px KizunaRound, "Hiragino Mincho ProN", serif`; g.fillStyle = 'rgba(26,34,72,0.42)'; g.fillText(t, 0, 0); g.restore(); } // 帆に のこる 船の 名前
+  for (const [t, x, y, a, e] of p.names || []) { g.save(); g.translate((x + 0.5) * Z, (y + 0.5) * Z); g.rotate(a); sewn18(g, t, e * Z); g.restore(); } // 帆に のこる 船の 名前（手で ぬった 字）
   for (const [x, y, w2, h2, r] of p.covers || []) { g.save(); g.translate((x + 0.5) * Z, (y + 0.5) * Z); g.rotate(r); g.fillStyle = '#cfd6e6'; g.fillRect(-w2 / 2 * Z, -h2 / 2 * Z, w2 * Z, h2 * Z); g.setLineDash([6, 5]); g.strokeStyle = '#fff8e8'; g.lineWidth = 3; g.strokeRect(-w2 / 2 * Z + 5, -h2 / 2 * Z + 5, w2 * Z - 10, h2 * Z - 10); g.setLineDash([]); g.restore(); } // 名前の 所の 当て布
   seams(g, p.seams || []); g.restore();
   g.lineJoin = 'round'; for (const [d, W, col] of [[0, 7, '#26305a'], [0, 4, '#dfe6f4']]) { g.strokeStyle = col; g.lineWidth = W; g.beginPath(); O.forEach((l) => smooth(g, l)); g.stroke(); } c.pr = Z; return [c]; // ふちの 綱
