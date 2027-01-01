@@ -5,9 +5,9 @@
 //   場面の 名前（ph）は レースと 同じ: menu … えらぶ・ride … したく・load … 説明・race … 試合・result … 結果
 //
 //   画面 → サーバー { t: 'tn', k?: 'ping', c, n: サーバーの 時こく（見つもり）, no: 何回目の 試合, p: [x, y, vx, vy], e: [...] }
-//     e: ['h', 球, 時こく, 'hit'|'high'|'skill', 横, 前, x, y] 打った ／ ['V', 時こく] サーブの トス ／ ['o', { mode, star }] ／ ['t', 番] 組を うつす ／ ['T'] くじ ／ ['go'] ／ ['back'] ／ ['k', 職業と 装備] ／ ['ok'] ／ ['L'] 絵の じゅんびが できた ／ ['M'] もう一度 ／ ['E'] 広間へ ／ ['in'] はじめから 送って ／ ['q'] 自分だけ やめる
+//     e: ['h', 球, 時こく, 'hit'|'high'|'skill'|'soft', 横, 前, x, y, ボタンを おした 時こく, むだに おした 数] 打った ／ ['V', 時こく] サーブの トス ／ ['o', { mode, star, cpu コンピューターの 強さ 0〜3 }]（したくの 間は cpu だけ） ／ ['t', 番] 組を うつす ／ ['T'] くじ ／ ['go'] ／ ['back'] ／ ['k', 職業と 装備] ／ ['ok'] ／ ['L'] 絵の じゅんびが できた ／ ['M'] もう一度 ／ ['E'] 広間へ ／ ['in'] はじめから 送って ／ ['q'] 自分だけ やめる
 //   サーバー → 画面 { k: 'in', … 全部 } ／ { k: 's', n, no, p: 人の 列, e: 出来事 }（0.1秒ごと。球が 動いた 時は すぐ）／ { k: 'pong' }
-import { COURTS, TENNIS_MAPS, CPU, ENV_GAP } from '../data/tennis.js';
+import { COURTS, TENNIS_MAPS, CPU, CPU_MID, lvOf, ENV_GAP } from '../data/tennis.js';
 import { bound } from '../tennis-ball.js';
 import { WALK_MS } from '../tennis-serve.js';
 import { fdOf, openStar } from '../data/family-dungeon.js';
@@ -20,13 +20,13 @@ import { notePick, NO_PICK } from '../fd-kit.js';
 import { DT, GONE, r2, num, rnd, auto, room, place, serve } from './tennis-util.js';
 import { onHit, onToss } from './tennis-hit.js';
 import { step } from './tennis-play.js';
-import { grow, newBoss } from './tennis-boss.js';
+import { grow, newBoss, actsOf } from './tennis-boss.js';
 
 export const READY_MS = 60000, LOAD_MS = 14000, READ_MS = 4500, LONG_MS = 9000, START_MS = 3200, SNAP = 100, LOST = 6000;
 const D = () => fdOf('tennis');
 
 // ───── 入る ─────
-const newSt = () => ({ ph: 'menu', opt: { mode: 'vs', star: 1, teams: [[], []] }, host: 0, ps: new Map(), no: 0, seq: 0, out: [], acc: 0, sub: 0, G: null, until: 0, res: null, won: null });
+const newSt = () => ({ ph: 'menu', opt: { mode: 'vs', star: 1, cpu: CPU_MID, teams: [[], []] }, host: 0, ps: new Map(), no: 0, seq: 0, out: [], acc: 0, sub: 0, G: null, until: 0, res: null, won: null });
 const humans = (st) => [...st.ps.values()].filter((p) => p.id);
 const here = (st, now) => humans(st).filter((p) => p.s && now - p.last < LOST);
 function seat(world, run, s) {
@@ -38,7 +38,7 @@ function seat(world, run, s) {
 }
 const who = (p) => ({ i: p.i, sid: p.s?.id || 0, name: p.name, look: p.look, job: p.job, eq: p.eq || null, ok: p.ok ? 1 : 0, cpu: p.id ? 0 : 1, away: p.id && !p.s ? 1 : 0 });
 const row = (st, p, now) => [p.i, r2(p.x), r2(p.y), r2(p.vx), r2(p.vy), (p.fast > now ? 1 : 0) | (p.long > now ? 2 : 0) | (p.slow > now ? 4 : 0) | (p.id && auto(p, now) ? 8 : 0) | (p.ward ? 16 : 0) | (p.down > now ? 32 : 0), r2(p.gauge), p.combo || 0];
-const wire = (G) => ({ mode: G.mode, star: G.star, t0: G.t0, teams: G.teams, on: G.teams /* 前の 版の 画面が 読む */, score: G.score, balls: G.balls, sv: G.sv, env: G.env, wall: G.wall, boss: G.boss && { hp: r2(G.boss.hp), max: G.boss.max, hearts: G.boss.hearts, hmax: G.boss.hmax, x: r2(G.boss.x), diz: G.boss.diz, wind: G.boss.wind, weak: G.boss.weak, step: G.boss.step, back: G.boss.back, trip: G.boss.trip, sc: G.boss.sc && { k: G.boss.sc.k, no: G.boss.sc.no, t: G.boss.sc.t0 } } });
+const wire = (G) => ({ mode: G.mode, star: G.star, t0: G.t0, teams: G.teams, on: G.teams /* 前の 版の 画面が 読む */, score: G.score, balls: G.balls, sv: G.sv, env: G.env, wall: G.wall, wallT: G.wallT, boss: G.boss && { hp: r2(G.boss.hp), max: G.boss.max, hearts: G.boss.hearts, hmax: G.boss.hmax, diz: G.boss.diz, mv: G.boss.mv, act: actsOf(G.boss) } });
 function hello(world, run, s, take = 1) { // take … 居場所を サーバーの 物に そろえる（0 … 画面の 自分は そのまま）
   const st = run.st, now = world.now(), p = seat(world, run, s), cs = here(st, now).map((q) => q.s.char);
   if (comeIn(world, st, p)) { all(world, run, true); take = 1; } // 試合の 席が まだ ない 人（とちゅうから 来た・切れて いた 間に 始まって いた）は、ここで かならず 席に つく
@@ -80,13 +80,13 @@ export function onTennis(world, s, m) {
 // 居場所: ありえる 速さの 分だけ
 function walk(st, p, x, y, vx, vy, now) { const d = Math.hypot(x - p.x, y - p.y), k = Math.min(1, room(p, now) / Math.max(0.01, d)); p.x += (x - p.x) * k; p.y += (y - p.y) * k; p.vx = vx; p.vy = vy; p.at = now; bound(p, p.team || 0); }
 function onEv(world, run, p, e, now, same) {
-  const st = run.st, host = p.i === st.host, menu = host && st.ph === 'menu';
+  const st = run.st, host = p.i === st.host, menu = host && st.ph === 'menu', free = menu || (host && st.ph === 'ride' && !p.ok); // free … 組と コンピューターの 強さを かえられる（自分の「準備よし」まで）
   switch (e[0]) {
     case 'in': hello(world, run, p.s); break;
     case 'q': if (st.won && p.s && fdInside(world, run).length < 2) { finish(world, run); break; } p.s && leaveFd(world, p.s); p.s = null; if (st.ph === 'menu' || st.ph === 'ride') teamsOf(world, st); pickHost(world, run, now); if (world.fdRuns?.has(run.id)) all(world, run, true); break;
-    case 'o': if (menu) { const o = e[1] || {}, top = Math.max(1, openStar(here(st, now).map((q) => q.s.char), D())); Object.assign(st.opt, { mode: o.mode === 'boss' ? 'boss' : 'vs', star: num(o.star, 1, top) | 0 }); all(world, run, true); } break;
-    case 't': if (host && (st.ph === 'menu' || st.ph === 'ride')) { swap(st, Number(e[1])); all(world, run, true); } break;
-    case 'T': if (host && (st.ph === 'menu' || st.ph === 'ride')) { lots(world, st); all(world, run, true); } break;
+    case 'o': if (free) { const o = e[1] || {}, top = Math.max(1, openStar(here(st, now).map((q) => q.s.char), D())); Object.assign(st.opt, { cpu: lvOf(o.cpu) }, menu && { mode: o.mode === 'boss' ? 'boss' : 'vs', star: num(o.star, 1, top) | 0 }); all(world, run, true); } break;
+    case 't': if (free) { swap(st, Number(e[1])); all(world, run, true); } break;
+    case 'T': if (free) { lots(world, st); all(world, run, true); } break;
     case 'go': if (menu) { teamsOf(world, st); st.ph = 'ride'; st.until = now + READY_MS; for (const q of humans(st)) q.ok = false; all(world, run); } break;
     case 'back': if (host && st.ph === 'ride') { st.ph = 'menu'; st.until = 0; all(world, run); } break;
     case 'k': if (st.ph === 'ride' && !p.ok && p.s && kitKnows(p.s)) { wearPick(world, run, p.s, e[1]); notePick(p.s.char, run.picks.get(p.id)); world.markDirty(); world.sendSelf(p.s); all(world, run, true); } break;
@@ -101,12 +101,12 @@ function onEv(world, run, p, e, now, same) {
 }
 function pickHost(world, run, now) { const st = run.st, l = here(st, now), h = st.ps.get(st.host); if (l.length && !l.includes(h)) { st.host = l[0].i; all(world, run, true); } }
 // ───── 試合を 始める ─────
-const FRESH = { gauge: 0, hits: 0, justs: 0, combo: 0, fast: 0, long: 0, slow: 0, ward: 0, gave: 0, hitAt: 0, down: 0, top: 0, smash: 0, fine: 0, long_: 0, plan: null, vx: 0, vy: 0 };
+const FRESH = { gauge: 0, hits: 0, justs: 0, combo: 0, fast: 0, long: 0, slow: 0, ward: 0, cure: 0, hitAt: 0, down: 0, push: 0, top: 0, smash: 0, fine: 0, long_: 0, plan: null, vx: 0, vy: 0 };
 function load(world, run, now) {
   const st = run.st, { mode, star } = st.opt; for (const [i, q] of st.ps) if (!q.id || !q.s) st.ps.delete(i);
   teamsOf(world, st); const hs = humans(st), teams = mode === 'boss' ? [hs.map((p) => p.i), []] : st.opt.teams.map((l) => l.slice());
   if (mode === 'vs' && teams[0].length !== teams[1].length && hs.length < 5) { const c = { ...CPU[0], i: 10, id: null }; st.ps.set(10, c); teams[teams[0].length < teams[1].length ? 0 : 1].push(10); }
-  const G = st.G = { mode, star, t0: 0, teams, score: [0, 0], balls: [], ids: 0, env: null, envK: Math.floor(rnd(world) * 3), envAt: 0, wall: [0, 0], rally: 0, top: 0, srv: rnd(world) < 0.5 ? 0 : 1, serveAt: 0, sv: null, over: 0, boss: null };
+  const G = st.G = { mode, star, lv: st.opt.cpu, t0: 0, teams, score: [0, 0], balls: [], ids: 0, env: null, envK: Math.floor(rnd(world) * 3), envAt: 0, wall: [0, 0], wallT: [0, 0], rally: 0, top: 0, srv: rnd(world) < 0.5 ? 0 : 1, serveAt: 0, sv: null, over: 0, boss: null };
   for (const p of st.ps.values()) Object.assign(p, { loaded: !p.id, ...FRESH, team: teams[1].includes(p.i) ? 1 : 0, vx: 0, vy: 0, at: now });
   for (const k of [0, 1]) G.teams[k].forEach((i) => place(st, st.ps.get(i)));
   if (mode === 'boss') { const n = hs.length; G.n = n; G.boss = newBoss(star, n); }
@@ -125,7 +125,7 @@ function comeIn(world, st, p) {
 
 // ───── おわり ─────
 export const VS_LEAST = 25000; // 対戦は、これより 早く 終わると 宝箱なし（点を わざと あげる くり返しを ふせぐ だけ。1本も 返さない 7対0でも 30秒）
-export const LEAST_MS = 15000; // これより 早い 勝ちは、★も 記録も つけない（はかった いちばん 早い 勝ちは 36秒。ボスの 体力を へらす 時は ここも 見る）
+export const LEAST_MS = 15000; // これより 早い 勝ちは、★も 記録も つけない（はかった いちばん 早い 勝ちは 43秒。ボスの 体力を へらす 時は ここも 見る）
 function end(world, run, now) {
   const st = run.st, G = st.G, boss = G.mode === 'boss', win = boss ? (G.boss.hp <= 0 ? 1 : 0) : G.score[0] > G.score[1] ? 0 : 1, ms = Math.max(1, Math.round((G.endT || now) - G.t0)), rec = {}, news = [], recs = new Set();
   if (!run.prac && boss && win && ms >= LEAST_MS) for (const p of humans(st)) if (p.s?.char && G.teams[0].includes(p.i)) { // ★と タイムは ボスに 勝った 時だけ。練習は 何も 書かない
@@ -144,7 +144,7 @@ function finish(world, run) { const w = run.st.won; if (w) { run.star = w.star; 
 
 // ───── 時間 ─────
 export function tickTennis(world, dt) { for (const run of [...(world.fdRuns?.values() || [])]) if (run.game === 'tennis' && run.st && !run.hall) tickRun(world, run, dt); }
-function flush(world, run, now) { const st = run.st, m = { t: 'tn', k: 's', n: now, no: st.no, p: [...st.ps.values()].map((p) => row(st, p, now)), ...(st.G.boss ? { x: r2(st.G.boss.x) } : {}), ...(st.out.length ? { e: st.out } : {}) }; st.out = []; for (const p of here(st, now)) world.send(p.s, m); }
+function flush(world, run, now) { const st = run.st, m = { t: 'tn', k: 's', n: now, no: st.no, p: [...st.ps.values()].map((p) => row(st, p, now)), ...(st.out.length ? { e: st.out } : {}) }; st.out = []; for (const p of here(st, now)) world.send(p.s, m); }
 function tickRun(world, run, dt) {
   const st = run.st, now = world.now(), inn = new Set(fdInside(world, run));
   for (const p of humans(st)) if (p.s && (!inn.has(p.s) || !TENNIS_MAPS.includes(p.s.map))) p.s = null; // 外へ 出た・切れた

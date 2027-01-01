@@ -1,6 +1,6 @@
 // テニスの えらぶ 画面: 遊び方 → コート（★）→ したく（組分け・技・職業と 装備）→ 説明 ／ 結果
 //   わくの 動き・まど・見た目は レースの 画面（race-ui.js）と 同じ 物
-import { COURTS, TENNIS_FORMS, GOAL } from '../shared/data/tennis.js';
+import { COURTS, TENNIS_FORMS, GOAL, CPU_LV, lvOf } from '../shared/data/tennis.js';
 import { jobSign, HUES } from '../shared/data/job-signs.js';
 import { timeText } from '../shared/data/fd-record.js';
 import { colorOf } from './render/race-view.js';
@@ -14,13 +14,13 @@ const MORE = `
 #tennis .tm2{flex:1;min-height:0;display:flex;gap:8px}#tennis .tm2 .c{flex:1;flex-direction:column;padding:.6em .8em;gap:.45em;border-color:var(--k)}#tennis .ld li{padding-left:4.7em}#tennis .tm2 .c>b{color:var(--k);font-size:1.15em;text-shadow:0 1px 0 #000}
 #tennis .tm2 button{font:inherit;color:#fff;text-align:left;padding:.5em .7em;border:2px solid rgba(255,255,255,.3);border-left:5px solid var(--p);border-radius:8px;background:rgba(40,34,72,.85);display:flex;justify-content:space-between;gap:.5em;white-space:nowrap;touch-action:manipulation}#tennis .tm2 button i{font-style:normal;color:#ffe07a;font-size:.86em}#tennis .tm2 button.me{background:rgba(96,74,24,.86)}
 #tennis .tr b{display:inline-block;margin-right:.8em}
-@media(orientation:landscape) and (max-height:520px){#tennis .tm2 .c{flex-flow:row wrap;align-content:flex-start;padding:.4em .7em;gap:.35em}#tennis .tm2 .c>b{flex-basis:100%}#tennis .tm2 button{flex:0 1 calc(50% - .2em);padding:.35em .6em}#tennis .tm2.boss button{flex-basis:calc(33.3% - .3em)}#tennis .skl{padding:.4em .7em}}
-#tennis .ru .go{margin-left:auto}#tennis .skl{padding:.6em .8em;flex-direction:column;gap:.2em}
+@media(orientation:landscape) and (max-height:520px){#tennis .tm2 .c{flex-flow:row wrap;align-content:flex-start;padding:.4em .7em;gap:.35em}#tennis .tm2 .c>b{flex-basis:100%}#tennis .tm2 button{flex:0 1 calc(50% - .2em);padding:.35em .6em}#tennis .tm2.boss button{flex-basis:calc(33.3% - .3em)}#tennis .skl{padding:.4em .7em}#tennis .lg button{min-height:34px;padding:.3em .2em}}
+#tennis .lv{flex-wrap:nowrap}#tennis .lv b{color:#ffd25a}#tennis .lg{display:flex;gap:6px;flex:1;max-width:440px}#tennis .lg button{flex:1;padding:.5em .2em;min-height:40px;white-space:nowrap}#tennis .ru .go{margin-left:auto}#tennis .skl{padding:.6em .8em;flex-direction:column;gap:.2em}
 #tennis .tb div{grid-template-columns:.8em 1fr 6em 8em;max-height:80px}#tennis .tb small{grid-column:2/-1;font-size:.74em;color:#cfd6ea;white-space:normal;line-height:1.35}#tennis .tb small i{display:inline-block;white-space:nowrap;font-style:normal;margin-right:.9em}@media(max-width:370px){#tennis .tb small{font-size:.66em}#tennis .tb small i{margin-right:.7em}}#tennis .sc{font-size:2.6em;font-weight:900;font-style:italic;text-align:center;line-height:1.1;text-shadow:0 2px 0 #120e24}#tennis .sc i{font-size:.5em;margin:0 .5em;color:#cfd6ea}
 @media(max-width:350px){#tennis .ld{font-size:13px;max-width:98%}}@media(orientation:portrait){#tennis .tm2.boss{flex:none}#tennis .tb div{grid-template-columns:.6em 1fr 4.6em 6.4em}#tennis .seg .who{flex-basis:100%}}
 `;
-const HELP = (boss, k = null) => [['動く', '球の落ちる印へ走る'], ['打つ', '印の輪が重なる時に押すと、強い球'], ['ねらう', boss ? '光っている弱点の方へ、左右を入れて打つ' : '打つ時に、左右や前後を入れる'], ['左の球', '自動でバックハンドになる'], ['ドロップ', `${boss ? '下がったボスの手前へ落とす' : '後ろの相手の手前へ落とす'}${k ? `（${k[0]}）` : ''}`], ['前に出る', '高い球は、はずむ前にスマッシュ'], ...(boss ? [] : [['高く打つ', '前に出た相手の頭をこえる']]), ['技', `打つとたまる。満タンで使える${k ? `（${k[1]}）` : ''}`]];
-const LINES = { vs: '落としたら相手の1点', boss: '光っている弱点へ打ち返して、体力を減らす。落とすとハートが減る' };
+const HELP = (boss, k = null) => [['動く', '球の落ちる印へ走る'], ['打つ', boss ? '輪が重なる時に1回押す。連打は弱い球' : '印の輪が重なる時に押すと、強い球'], ['ねらう', boss ? '打つ時に左右を入れて、ボスのいない所へ' : '打つ時に、左右や前後を入れる'], ['左の球', '自動でバックハンドになる'], ['ドロップ', `${boss ? '後ろにいるボスの手前へ落とす' : '後ろの相手の手前へ落とす'}${k ? `（${k[0]}）` : ''}`], ['前に出る', '高い球は、はずむ前にスマッシュ'], ['高く打つ', `前に出た${boss ? 'ボス' : '相手'}の頭をこえる`], ['技', `打つとたまる。満タンで使える${k ? `（${k[1]}）` : ''}`]];
+const LINES = { vs: '落としたら相手の1点', boss: 'ボスが返せなかった球だけが効く' };
 export class TennisUi extends RaceUi {
   get cssText() { return super.cssText.replaceAll('#race', '#tennis') + MORE; }
   get word() { return 'テニス'; }
@@ -42,11 +42,17 @@ export class TennisUi extends RaceUi {
   }
   // したく: 組分け（えらぶ 人が、名前を おして うつす）・自分の 技・職業と 装備
   ride(s) {
-    const my = s.my, host = s.host === s.me, o = s.opt, C = COURTS[o.star - 1], boss = o.mode === 'boss', S = jobSign(my.job), more = tierLines('tennis', my.job, S.form), hs = [...s.ps.values()].filter((p) => !p.cpu && !p.away); this.H(boss ? C.boss : '組分け', boss && innerWidth < 380 ? `★${o.star}` : `${'★'.repeat(o.star)} ${C.name}`);
+    const my = s.my, host = s.host === s.me, free = host && !my.ok /* 組も 強さも、「準備よし」を おすまで かえられる */, o = s.opt, C = COURTS[o.star - 1], boss = o.mode === 'boss', S = jobSign(my.job), more = tierLines('tennis', my.job, S.form), hs = [...s.ps.values()].filter((p) => !p.cpu && !p.away); this.H(boss ? C.boss : '組分け', boss && innerWidth < 380 ? `★${o.star}` : `${'★'.repeat(o.star)} ${C.name}`);
     const box = el('div', `tm2${boss ? ' boss' : ''}`), chip = (p, tap) => { const b = el('button', p === my ? 'me' : '', `<span>${esc(p.name)}</span><i>${p.ok ? '決定' : ''}</i>`); b.style.setProperty('--p', colorOf(p)); if (tap) { b.addEventListener('click', () => this.move1(p.i)); this.btns.push(b); } else b.disabled = true; return b; };
-    const T = boss ? [hs.map((p) => p.i)] : o.teams; T.forEach((l, k) => { const c = el('div', 'c', boss ? '<b>挑む仲間</b>' : `<b>${TEAMS[k][0]}</b>`); c.style.setProperty('--k', boss ? '#ffd25a' : TEAMS[k][1]); for (const i of l) { const p = s.ps.get(i); if (p) c.append(chip(p, host && !boss && hs.length > 2)); } if (!boss && l.length < T[1 - k].length && hs.length < 5) c.append(el('div', 'mm', 'コンピューター')); box.append(c); }); this.box.append(box);
-    this.box.append(el('div', 'mm', boss ? LINES.boss : host && hs.length > 2 ? '名前を押すと、組を移せる' : LINES.vs)); const k = el('div', 'c skl', `<div><b style="color:${HUES[S.hue][1]}">技　${esc(S.name)}</b></div><div class="mm">${TENNIS_FORMS[S.form].line}</div>${more.length ? `<div class="mm tr" style="color:${TIER_COLORS[tierOf(my.job)]}">${more.map((t) => `<b>＋${t}</b>`).join('')}</div>` : ''}`); this.box.append(k);
-    const d = this.seg(); this.bar = el('span', 'mm'); d.append(this.bar, el('span', 'sp0')); this.back = null; if (host && !my.ok) this.back = this.btn(d, '戻る', () => { this.g.ev(['back']); this.g.send(true); }); if (host && !boss && hs.length > 1) this.btn(d, 'くじで決める', () => { this.g.ev(['T']); this.g.send(true); this.g.snd('cursor'); }); if (s.kit && !my.ok) this.btn(d, '職業と装備', () => this.kit()); const b = this.btn(d, my.ok ? '家族を待っています' : '準備よし', () => this.ok(), 'go'); b.disabled = !!my.ok;
+    const T = boss ? [hs.map((p) => p.i)] : o.teams; T.forEach((l, k) => { const c = el('div', 'c', boss ? '<b>挑む仲間</b>' : `<b>${TEAMS[k][0]}</b>`); c.style.setProperty('--k', boss ? '#ffd25a' : TEAMS[k][1]); for (const i of l) { const p = s.ps.get(i); if (p) c.append(chip(p, free && !boss && hs.length > 2)); } if (!boss && l.length < T[1 - k].length && hs.length < 5) c.append(el('div', 'mm', 'コンピューター')); box.append(c); }); this.box.append(box);
+    this.box.append(el('div', 'mm', boss ? LINES.boss : free && hs.length > 2 ? '名前を押すと、組を移せる' : LINES.vs)); const k = el('div', 'c skl', `<div><b style="color:${HUES[S.hue][1]}">技　${esc(S.name)}</b></div><div class="mm">${(boss && TENNIS_FORMS[S.form].boss) || TENNIS_FORMS[S.form].line}</div>${more.length ? `<div class="mm tr" style="color:${TIER_COLORS[tierOf(my.job)]}">${more.map((t) => `<b>＋${t}</b>`).join('')}</div>` : ''}`); this.box.append(k);
+    if (!boss && hs.length % 2 && hs.length < 5) this.level(s, free);
+    const d = this.seg(); this.bar = el('span', 'mm'); d.append(this.bar, el('span', 'sp0')); this.back = null; if (free) this.back = this.btn(d, '戻る', () => { this.g.ev(['back']); this.g.send(true); }); if (free && !boss && hs.length > 1) this.btn(d, 'くじで決める', () => { this.g.ev(['T']); this.g.send(true); this.g.snd('cursor'); }); if (s.kit && !my.ok) this.btn(d, '職業と装備', () => this.kit()); const b = this.btn(d, my.ok ? '家族を待っています' : '準備よし', () => this.ok(), 'go'); b.disabled = !!my.ok;
+  }
+  // コンピューターの 強さ（人数が 合わない 時だけ。えらぶ 人の 画面では ボタン・ほかの 人には 今の 強さ）
+  level(s, tap) {
+    const o = s.opt, W = this.wantO, v = lvOf(W && performance.now() - W.at < 1500 ? W.o.cpu : o.cpu), at = o.teams[0].length < o.teams[1].length ? 0 : 1, d = el('div', 'seg lv', `<span>${o.teams[at].includes(s.me) ? '味方' : '相手'}の<wbr>コンピューター</span>`);
+    if (tap) { const g = el('div', 'lg'); CPU_LV.forEach((t, i) => this.btn(g, t, () => this.opt({ cpu: i }), i === v ? 'sel' : '')); d.append(g); } else d.append(el('b', '', CPU_LV[v])); this.box.append(d);
   }
   move1(i) { this.g.ev(['t', i]); this.g.send(true); this.g.snd('cursor'); }
   kit() { const g = this.g, k = g.st.kit; g.snd('confirm'); g.game.fdKit.openRace({ game: 'tennis', sub: '決めると、テニスの画面へ戻る', base: { ...g.game.me, job: k.job, equip: k.equip, lookEquip: k.lookEquip }, pick: k.pick, leftMs: () => (g.st?.untilAt || 0) - performance.now(), send: (pick) => { g.ev(['k', pick]); g.send(true); } }); }
