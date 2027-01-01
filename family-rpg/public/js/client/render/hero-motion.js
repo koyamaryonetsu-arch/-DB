@@ -6,7 +6,6 @@
 // ・からだに おくれて つく もの（かみ・マント・スカート）は、職業ごとの 絵を さわらずに、
 //   かたちの ざひょうを ぬる 直前に ずらす（MotionCanvas）。だから どの 職業・そうびにも 同じ しくみで きく
 import { HeroCanvas } from './hero-raster.js';
-import { SHIELD_AHEAD } from './hero-shield-fit.js';
 
 const TAU = Math.PI * 2;
 const cl = (v, a = 0, b = 1) => (v < a ? a : v > b ? b : v);
@@ -400,10 +399,16 @@ export function startMotion(M, dir, fem, res, base) {
   };
   const restArm = (A) => P0.arms[P.arms.indexOf(A)] || A;
   // 盾の 所: 歩く・走る・ふる ときは うでより おちついて うごく（大きい 盾が 顔や 武器の 手に かぶらない。かばんは 手と いっしょ）
-  // 攻撃の 構えで おくの うでを 後ろへ 引いたら、盾は せなかの がわに 出る（体の むこうに かくれきらない）
-  const shieldAt = (p0, p, A) => (!PZ ? mix2(p0, p, 0.45) : PZ.off && side && !A.near && (p[0] - 16) * F < 0 ? [p[0] - F * SHIELD_AHEAD * 2, p[1]] : p);
+  // 回転切りの うしろ姿: 盾は むねの まえ（体の むこう）。そとへ 出しすぎない
+  const shieldAt = (p0, p, A) => (!PZ ? mix2(p0, p, 0.45) : back ? [p[0] - A.s * 2.2, p[1]] : p);
+  // 攻撃の 構え（よこむき）: 盾の うでは 体の まえに かまえた まま、すこしだけ うごく（武器の 手だけで ふる）
+  const keepShield = (A) => {
+    if (!PZ || !side) return;
+    const r = restArm(A);
+    for (const k of ['sh', 'el', 'wr', 'hand']) A[k] = mix2(r[k], A[k], 0.15);
+  };
   return {
-    P, P0, act, t, blink: M.blink || 0, side, run, step, swing, restArm, hold,
+    P, P0, act, t, blink: M.blink || 0, side, run, step, swing, restArm, hold, keepShield,
     bodyOff, headOff, breath, lean, bob, sway, get weaponRot() { return weaponRot; }, twL,
     atk: !!PZ, aim(deg) { base0 = deg; },
     // 剣の さき（ひかりの あと を かく ため）: 手の いち と むき（ラジアン）

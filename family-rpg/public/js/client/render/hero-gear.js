@@ -1394,7 +1394,7 @@ function shieldOutline(kind, z) {
 }
 
 export function drawShield(cv, P, A, S) {
-  const { cx, cy, z: g, sx } = shieldFit(S, P, A, cv.T, cv.icon), z = (S.big ? 1.12 : 1) * g; // 大きさと 所は hero-shield-fit.js
+  const { cx, cy, z: g, sx } = shieldFit(S, P, A, cv.T, cv.icon, cv.mg?.l > 0), z = (S.big ? 1.12 : 1) * g; // 大きさと 所は hero-shield-fit.js
   if (S.kind === 'case' && !cv.fine?.shield) return briefcase(cv, P, A);
   if (S.kind === 'plaque' && !cv.fine?.shield) return plaque(cv, P, A, S, cx, cy, sx);
   if (cv.fine?.shield) {

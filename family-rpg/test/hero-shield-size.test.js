@@ -5,16 +5,18 @@ import { paintHero } from '../public/js/client/render/hero.js';
 import { MARGIN } from '../public/js/client/render/hero-motion.js';
 import { shieldOf } from '../public/js/client/render/hero-gear.js';
 import { POSES } from '../public/js/client/render/hero-poses.js';
+import { CATS, MOVES, swingBody } from '../public/js/client/render/famact-swing.js';
 import { ITEMS } from '../public/js/shared/data/items.js';
 
 const K = 4, TORSO = 31.4 - 21.2; // 1マス = 4画素、体の 高さ（hero.js の pose: 肩〜こし）
 const DIRS = ['down', 'left', 'right', 'up'];
 const paint = (shield, dir, { look = { body: 0 }, job = 'fighter', motion = null, room = MARGIN, weapon = null } = {}) => paintHero(look, job, { shield, weapon }, dir, 0, 8, motion, motion ? null : room);
 // 盾が ある 絵と ない 絵の ちがう 所 → 盾の わく（マス）と 画素の 数
-function area(id, dir, op) {
+// grown: ない 絵では すきとおって いた 所だけ（盾の うでの かまえの ちがいを 数えない）
+function area(id, dir, op, grown = false) {
   const a = paint(id, dir, op), b = paint(null, dir, op), box = { x0: a.w, x1: -1, y0: a.h, y1: -1, n: 0 };
   for (let i = 0; i < a.w * a.h; i++) {
-    if ([0, 1, 2, 3].every((c) => a.rgba[i * 4 + c] === b.rgba[i * 4 + c])) continue;
+    if (grown ? !a.rgba[i * 4 + 3] || b.rgba[i * 4 + 3] : [0, 1, 2, 3].every((c) => a.rgba[i * 4 + c] === b.rgba[i * 4 + c])) continue;
     const x = i % a.w, y = (i / a.w) | 0;
     box.x0 = Math.min(box.x0, x); box.x1 = Math.max(box.x1, x); box.y0 = Math.min(box.y0, y); box.y1 = Math.max(box.y1, y); box.n++;
   }
@@ -79,4 +81,27 @@ test('歩く・走る 間、盾は となりの コマから とばない', () =
       p = c;
     }
   }
+});
+
+// 横から見る 冒険の 攻撃（武器 10種 × 5回）: おくの 手の 盾は ずっと 体の まえ
+test('攻撃の 間 ずっと、盾は 体の まえに あり、となりの コマから とばない', () => {
+  const memo = new Map(), mg = 24; // MARGIN_ATK.l
+  const at = (k) => {
+    if (!memo.has(k)) {
+      const dir = POSES[k].dir || 'right', a = area('iron_shield', dir, { motion: { act: 'atk', t: 0, pose: POSES[k] } }, true);
+      memo.set(k, { dir, x: (a.x0 + a.x1 + 1) / 2 / K - mg - 16, front: (a.x1 + 1) / K - mg - 16, y: a.y1 / K });
+    }
+    return memo.get(k);
+  };
+  for (const cat of CATS) for (let k = 1; k <= MOVES[cat].length; k++) {
+    let p = at('stand');
+    for (let i = 0; i <= 200; i++) {
+      const b = swingBody(cat, k, i / 200), q = at(b.pose), name = `${cat} ${k}回目 ${b.pose}`;
+      if (q.dir === 'up') { assert.ok(q.x > -12, `${name}: 体の よこへ 出すぎ（${q.x}）`); p = null; continue; } // 回転切りの うしろ姿
+      assert.ok(q.x > 4, `${name}: 盾が 体の まえに ない（${q.x}）`);
+      if (p && p.dir === q.dir) assert.ok(Math.abs(q.front - p.front) <= 3 && Math.abs(q.y - p.y) <= 5, `${name}: とんだ（よこ ${q.front - p.front}・たて ${q.y - p.y}）`); // 体の たおれ・しゃがみの 分だけ
+      p = q;
+    }
+  }
+  for (const k of Object.keys(POSES)) if (!POSES[k].dir) assert.ok(at(k).x > 4, k);
 });

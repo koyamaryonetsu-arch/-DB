@@ -7,19 +7,20 @@ const FIT = {
   kite: { z: 1.38, w: 5.5, x: 1.6, y: 0.2 }, heater: { z: 1.38, w: 6.3, x: 1.6, y: 0.2 }, crest: { z: 1.3, w: 6.3, x: 1.6, y: 0.1 }, dragon: { z: 1.24, w: 7.1, x: 1.6, y: 0.1 }, mirror: { z: 1.16, w: 6.1, x: 1.6, y: 0.2 },
   tower: { z: 1.5, w: 6.5, x: 1.6, y: 0.7 }, plaque: { z: 1.15, w: 4.6, x: 1.2, y: 0.4 }, case: { z: 1, w: 4.8, x: 0.9, y: 0 },
 };
-export const SIDE_TURN = 0.66; // よこむき: 盾は まわって 見えるので せまく
-export const SHIELD_AHEAD = 4.6; // よこむきの おくの 手: 盾は うでより まえ（体の むこうから はしが 見える）
-// P・A: 体と うで（hero.js の pose）、T: 体の のばし方（cv.T）→ { cx, cy, z, sx }。札の 絵（icon）は 形だけを まんなかに
-export function shieldFit(S, P, A, T, icon) {
+const SIDE_TURN = 0.66; // よこむき: 盾は まわって 見えるので せまく
+const SHIELD_AHEAD = 4.6; // よこむきの おくの 手: 盾は うでより まえ（体の むこうから はしが 見える）
+// P・A: 体と うで（hero.js の pose）、T: 体の のばし方（cv.T）、room: まわりに よはくが あるか → { cx, cy, z, sx }。札の 絵（icon）は 形だけを まんなかに
+export function shieldFit(S, P, A, T, icon, room) {
   const [ex, ey] = A.el, [wx, wy] = A.wr, mx = (ex + wx) / 2, my = (ey + wy) / 2;
   if (icon) return { cx: mx + A.s * 0.9, cy: my + 0.6, z: 1, sx: 1 };
   const F = FIT[S.kind] || FIT.heater, sx = P.side ? SIDE_TURN : 1;
   let cx = mx, cy = my + F.y;
-  if (P.back) { cx = 16 + A.s * (F.x + (P.longHair ? 6.6 : P.slim ? 4.9 : 5.7)); cy = 27.4 + F.y; } // うしろむき: からだの まえに かまえた 盾の、そとの はし
+  if (P.back) { cx = 16 + A.s * (F.x + (P.longHair ? 7.4 : P.slim ? 4.9 : 5.7)); cy = 27.4 + F.y; } // うしろむき: からだの まえに かまえた 盾の、そとの はし
   else if (!P.side) cx += A.s * F.x;
   else if (!A.near) cx += P.facing * SHIELD_AHEAD;
   // よはくの ない 絵（32×42）の はしを こえない
-  const lim = (v, w) => Math.max(w + 0.6, Math.min(31.4 - w, v));
+  const out = room && P.back && P.longHair ? 1 : 0; // よはくが あれば、長い 髪の よこへ もう すこし
+  const lim = (v, w) => Math.max(w + 0.6 - out, Math.min(31.4 - w, v));
   if (T) cx = (lim(T.ax + cx * T.sx, F.w * sx * (T.sx / 1.2)) - T.ax) / T.sx;
   return { cx, cy, z: F.z, sx };
 }

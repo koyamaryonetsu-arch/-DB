@@ -561,6 +561,7 @@ export function paintHero(look, job, equip, dir, f, res = 4, motion = null, room
   const view = P.side ? 'side' : P.back ? 'back' : 'front';
   const weaponArm = P.arms.find((a) => a.right);
   const shieldArm = P.arms.find((a) => !a.right);
+  if (mo && SH && SH.kind !== 'case') mo.keepShield(shieldArm);
   if (mo?.atk && W) mo.aim(restAngle(W, view));
   if ((W || mo?.atk) && P.carry) P.carry(weaponArm, isLongSide(W));
   // ぶき・盾は 止まった 手で かいて、手の うごきの ぶんだけ ずらす（P0・rest）。motion が ない ときは P・A の まま
