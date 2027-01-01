@@ -1,0 +1,4 @@
+import { playRun } from '../test/famdun-play.js';
+let sec=0,flip=0,rev=0,still=0;
+for(const [n,sk,v] of [[2,.9,6],[4,.9,6],[3,.5,5.6]])for(let i=0;i<4;i++){const L={};let k0=0;await playRun(700+i,n,{star:5,skill:sk,speed:v,lv:177,rooms:['sync'],maxMin:3,on:async(p,k,ph)=>{const st=p.run.st;if(ph==='sync'){st.ph='done';return;}if(ph==='chase'&&st.ku?.l){k0||=k;if(k-k0>1200)p.run.hall={ph:'chest'};for(const w of st.ku.l){if(w.held||w.ph!=='run'){L[w.id]=null;continue;}sec+=.05;const q=L[w.id];if(q){if(q.d!==w.d)flip++;const da=Math.abs(Math.atan2(Math.sin(w.a-q.a),Math.cos(w.a-q.a)));if(da>2)rev++;if(Math.hypot(w.x-q.x,w.y-q.y)<0.02)still++;}L[w.id]={d:w.d,a:w.a,x:w.x,y:w.y};}}else if(k0)p.run.hall={ph:'chest'};}});}
+console.log('走る秒',sec.toFixed(0),'左右の向き変わり/秒',(flip/sec).toFixed(2),'急な反転/秒',(rev/sec).toFixed(2),'止まり%',(still/sec*5).toFixed(1));process.exit(0);
