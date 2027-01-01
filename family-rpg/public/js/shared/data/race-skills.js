@@ -15,12 +15,14 @@ export const RACE_FORMS = {
   cheer: { t: '鼓舞', line: '8秒間、最高の速さが上がる' },
 };
 export const BOLT_V = 34, HOLD_S = 2.4, WARD_S = 20; // WARD_S … 伝説・幻の 技の 守り（1回 防ぐと 消える。使わなくても この 秒で 消える）
+// ボスは、少し 後ろ（BOSS_BACK m まで）に いても ねらえる（先へ 出た 人も 手伝える）。飛び道具は 後ろへ 飛ぶ
+export const BOSS_BACK = 80;
 // 使った 時の 物（T … 段の 効き目 data/job-tier.js の tierFx(職業)。一回り 大きく・足止めは 長く）。m … { i 番, n 何回目, form, t 今（サーバーの 時こく）, s, x, v, foes … 前の 相手 [[番, s, x]…]（近い じゅん。先頭なら 空） }
 export function entsOf(m, w, hue = 'gold', T = null) { const l = plain(m, w, hue), z = T?.race || 1; return z > 1 ? l.map((e) => ({ ...e, z, rx: e.rx * z, rs: e.rs * z, ...(e.kind === 'slow' ? { hold: HOLD_S * z } : null) })) : l; }
 function plain({ i, n, form, t, s, x, v, foes = [] }, w, hue) {
   const mk = (j, o) => ({ id: `${i}_${n}_${j}`, by: i, f: form, hue, t, x, v, rx: 1.7, rs: 2.6, kind: 'spin', ...o }), near = foes[0], top = foes[foes.length - 1];
   switch (form) {
-    case 'shot': return [mk(0, { k: 'bolt', t0: t, t1: t + 3000, s: s + 4, v: v + BOLT_V, tx: near ? near[2] : x })];
+    case 'shot': return [mk(0, { k: 'bolt', t0: t, t1: t + 3000, s: s + 4, v: near && near[1] < s ? v - BOLT_V * 0.9 : v + BOLT_V, tx: near ? near[2] : x })];
     case 'combo': return [0, 1, 2].map((j) => mk(j, { k: 'slash', t0: t + j * 420, t1: t + j * 420 + 260, s: s + 6, rx: 2.6, rs: 5 }));
     case 'sweep': return [mk(0, { k: 'ring', t0: t + 120, t1: t + 620, s, rx: w * 2 + 3, rs: 13 })];
     case 'storm': return foes.slice(0, 5).concat(foes.length ? [] : [[-1, s + 40, 0]]).flatMap((q, j) => [0, 1].map((o) => mk(j * 2 + o, { k: 'sky', t0: t + 1100 + j * 90, t1: t + 1350 + j * 90, s: q[1] + (o ? 6 : 0), x: o ? -Math.sign(q[2] || 1) * w * 0.55 : q[2], rx: 2.3, rs: 3.4 })));

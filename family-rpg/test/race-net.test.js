@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import { MAPS } from '../public/js/shared/maps/index.js';
 import { POINTS, RACE_MAPS, RACERS, RIVALS, planOf } from '../public/js/shared/data/race.js';
 import { RACE_FORMS, entsOf, entHits, entAt } from '../public/js/shared/data/race-skills.js';
-import { BOSSES, WIND, bossEnts, tailHits } from '../public/js/shared/data/race-boss.js';
+import { BOSSES, paceOf, WIND, bossEnts, tailHits } from '../public/js/shared/data/race-boss.js';
 import { FORMS } from '../public/js/shared/data/job-signs.js';
 import { FD_LOBBY, clearedOf, bestOf, fdOf } from '../public/js/shared/data/family-dungeon.js';
 import { screenOld } from '../public/js/shared/screen-maps.js';
@@ -49,9 +49,9 @@ test('えらぶ 人が 切れても、つぎの 人が えらべる・進める�
     assert.ok(cut, ph); assert.equal(p.st.host, 1, ph); assert.ok(p.ok || p.bots[1].s.map === FD_LOBBY, `${ph} の あとも さいごまで`); assert.equal(p.res.length, 1);
   }
 }));
-test('ボス: だれか 1人でも 抜いて ゴールすれば 全員 クリア。負けた だけなら ★は つかない', async () => {
-  let win = null, lose = null; for (let seed = 1; seed < 14 && !(win && lose); seed++) { const p = await playRace({ n: 2, mode: 'boss', star: 1, seed, skill: seed % 2 ? 1 : 0, jobs: ['mage', 'warrior'] }); if (p.res[0].win) win ||= p; else lose ||= p; }
-  assert.ok(win && lose); for (const b of win.bots) { assert.equal(clearedOf(b.s.char, D), 1); assert.ok(b.s.map.startsWith('famdun_hall')); } for (const b of lose.bots) { assert.equal(clearedOf(b.s.char, D), 0); assert.equal(b.s.map, FD_LOBBY); } assert.equal(win.res[0].l.length, 2); assert.equal(win.res[0].by, win.res[0].l[0][0], '名前が 出るのは、先に 抜いた 人');
+test('ボス（前の 画面の えらび方 ＝ えらぶ 人が エース）: エースが 抜けば 全員 クリア。負けた だけなら ★は つかない', async () => {
+  let win = null, lose = null; for (let seed = 1; seed < 14 && !(win && lose); seed++) { const p = await playRace({ n: 2, mode: 'boss', star: win ? 5 : 1, seed, skill: win ? 0 : 1, jobs: ['mage', 'warrior'] }); if (p.res[0].win) win ||= p; else lose ||= p; }
+  assert.ok(win && lose); for (const b of win.bots) { assert.equal(clearedOf(b.s.char, D), 1); assert.ok(b.s.map.startsWith('famdun_hall')); } for (const b of lose.bots) { assert.equal(clearedOf(b.s.char, D), 4); assert.equal(b.s.map, FD_LOBBY); } assert.equal(win.res[0].l.length, 2); assert.deepEqual([win.res[0].mission, win.res[0].ace, win.res[0].vd.win, lose.res[0].vd.win], ['ace', 0, 1, 0]);
 });
 test('古い 画面の 人は 入れない。相手役は 人数の 分だけ いる', () => {
   const old = { web: true, maps: 99, fd: true, fdSide: true }; for (const id of RACE_MAPS) { assert.ok(MAPS[id].famOnly); assert.ok(screenOld({ conn: old }, id)); assert.ok(!screenOld({ conn: { ...old, fdRace: true } }, id)); } assert.ok(RIVALS.length >= RACERS - 2);
@@ -63,7 +63,7 @@ test('乗り物を えらぶ 所で やめた 人は、レースに 出ない（
   for (const mode of ['family', 'boss']) {
     let step = 0; await playRace({ n: 3, star: 1, mode, seed: 21, maxMin: 2, on: (k, play) => {
       const st = play.run.st; if (!step && st.ph === 'ride') { step = 1; play.ps[1].g.ev(['q']); play.ps[1].g.send(true); return; }
-      if (st.ph !== 'race') return; const on = [...st.ps.values()].filter((p) => p.r); step = 2; assert.ok(!on.some((p) => p.i === 1), mode); assert.equal(on.length, mode === 'boss' ? 2 : RACERS); assert.equal(play.bots[1].s.map, FD_LOBBY); if (mode === 'boss') assert.equal(st.boss.pace, BOSSES[0].pace); const g = play.ps[0].g; if (!g.st?.ps) return; assert.ok(!g.st.ps.has(1)); return false;
+      if (st.ph !== 'race') return; const on = [...st.ps.values()].filter((p) => p.r); step = 2; assert.ok(!on.some((p) => p.i === 1), mode); assert.equal(on.length, mode === 'boss' ? 2 : RACERS); assert.equal(play.bots[1].s.map, FD_LOBBY); if (mode === 'boss') assert.equal(st.boss.pace, BOSSES[0].pace * paceOf('ace', 1, 2)); const g = play.ps[0].g; if (!g.st?.ps) return; assert.ok(!g.st.ps.has(1)); return false;
     } }); assert.equal(step, 2);
   }
 }));

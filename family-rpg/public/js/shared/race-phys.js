@@ -41,8 +41,8 @@ export const curveAt = (T, s) => T.S[cl(Math.floor(s / SEG), 0, T.S.length - 1)]
 
 export const newRacer = (o = {}) => ({ s: 0, x: 0, y: 0, v: 0, vx: 0, vy: 0, boost: 0, slide: 0, side: 0, spin: 0, safe: 0, gone: 0, out: false, gauge: 0, tow: 0, slow: 0, ram: 0, guard: 0, cheer: 0, ward: 0, hand: 0, st: { v: 3, a: 3, t: 3, w: 3 }, got: new Set(), ...o });
 export const topOf = (r) => TOP * (r.pace || 1) * (1 + 0.012 * (r.st.v - 3)), gripOf = (T, r) => GRIP * T.ice * (1 + 0.024 * (r.st.t - 3));
-// 1コマ。inp … { x: -1〜1, brake }・dt 秒・tail … おくれた 人の 追い風（0〜1。ひかえめ）・tow … 前の 人の かげで 風よけ（0〜1）。もどり値: 起きた 事の 名前
-export function stepRacer(T, r, inp, dt, { tail = 0, tow = 0 } = {}) {
+// 1コマ。inp … { x: -1〜1, brake }・dt 秒・tail … おくれた 人の 追い風（0〜1。ひかえめ）・tow … 前の 人の かげで 風よけ（0〜1。家族の 後ろは LEE_UP）・fill … ゲージの たまる 早さの 倍。もどり値: 起きた 事の 名前
+export function stepRacer(T, r, inp, dt, { tail = 0, tow = 0, fill = 1 } = {}) {
   const ev = [], R = r.st, air = r.y > 0.01 || r.vy > 0, k = curveAt(T, r.s), brake = !!inp.brake && !air && !r.spin;
   r.hand += cl((r.spin ? 0 : cl(inp.x, -1, 1)) - r.hand, -HAND * dt, HAND * dt); const turn = Math.abs(r.hand) < 0.02 ? 0 : r.hand; // ハンドルは、押した しゅんかんから 少しずつ 切れる
   for (const q of ['boost', 'spin', 'safe', 'slow', 'ram', 'guard', 'cheer', 'ward']) r[q] = Math.max(0, r[q] - dt);
@@ -78,7 +78,7 @@ export function stepRacer(T, r, inp, dt, { tail = 0, tow = 0 } = {}) {
     if (o.k === 'ramp' && !air && dx < T.w * 0.5) { r.got.add(o); r.vy = 4 + r.v * 0.13; r.y = 0.6; ev.push('ramp'); }
     if (o.k === 'rock' && dx < 1.5 && r.y < 1.2) { r.got.add(o); { const h = hitRacer(r, true); if (h) ev.push(h === 'block' ? 'block' : 'hit'); } }
   }
-  r.gauge = cl(r.gauge + dt * (0.02 + 0.012 * tail));
+  r.gauge = cl(r.gauge + dt * (0.02 * fill + 0.012 * tail));
   return ev;
 }
 // 技・物が 当たった: 回って 止まる。重い 乗り物は 少し 短い。続けては 当たらない
@@ -87,6 +87,8 @@ export function stepRacer(T, r, inp, dt, { tail = 0, tow = 0 } = {}) {
 export function slowRacer(r, s) { if (r.guard) { r.boost = Math.max(r.boost, 0.8); return 'block'; } if (r.safe || r.gone || r.spin) return false; if (r.ward) return shed(r); r.slow = Math.max(r.slow, s); r.boost = 0; return true; }
 const shed = (r) => { r.ward = 0; r.safe = Math.max(r.safe, 0.6); return 'block'; };
 export function hitRacer(r, rock = false) { if (r.guard) { r.boost = Math.max(r.boost, 0.8); return 'block'; } if (r.safe || r.gone) return false; if (r.ward && !rock) return shed(r); r.spin = SPIN_S * (1 - 0.09 * (r.st.w - 3)); r.safe = r.spin + SAFE_S; r.slide = r.boost = r.ram = 0; return true; }
+// 風よけ: 同じ 列の near〜far m 前に 人（o）が いるか
+export const inLee = (r, o, near, far, w) => o.s - r.s > near && o.s - r.s < far && Math.abs(o.x - r.x) < w;
 // となりの 人と ぶつかった: 自分だけ よこへ おされる（重い ほうが 動かない）。相手が 突進中なら はじき飛ばされる。もどり値 'bump' | 'ram' | ''
 export function bumpRacer(r, o, dt) {
   if (r.gone || o.gone || Math.abs(r.s - o.s) > 3 || Math.abs(r.x - o.x) > 2.1 || Math.abs((r.y || 0) - (o.y || 0)) > 1.5) return '';
