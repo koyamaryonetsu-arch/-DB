@@ -545,7 +545,7 @@ export class GameWorld {
     if (s.conn) s.conn.fd = msg.fd === 1; // 家族ダンジョンを 知って いる 画面
     if (s.conn) s.conn.fdSide = msg.side === 1; // その 2つ目（横から見る 冒険）も 知って いる 画面
     if (s.conn) s.conn.sideLv = Number(msg.sideLv) || 3; // 横から見る 冒険の、★いくつまで 知って いる 画面か
-    if (s.conn) s.conn.fdRace = msg.race === 1; // その 3つ目（レース）も
+    if (s.conn) s.conn.fdRace = msg.race === 2; // その 3つ目（レース）も（2 … ミッションの 後の 計算。前の 画面は 読みこみ直す まで 入れない）
     if (s.conn) for (const k of SCREEN_ACTS) s.conn[k] = msg[k] === 1; // 第6部の 第2幕から（章の 番号は どの 幕も 同じ）
     if (s.conn) s.conn.fdMy = msg.my === 1; // 謎解きの扉を 知って いる 画面
     if (s.conn) s.conn.fdStory = msg.mys === 1; // 名探偵の ★1（物語。client/mystery-story-ui.js）を 知って いる 画面
