@@ -51,3 +51,11 @@ test('組分け: えらぶ 人だけが、名前を おして うつせる・く
   const name = p.g.st.ps.get(run.st.opt.teams[0][0]).name, i = run.st.opt.teams[0][0]; await find(H, p, new RegExp(`^${name}`), ['left']); await H.push(p, 'a'); await H.run(20); assert.ok(run.st.opt.teams[1].includes(i), '移る'); const T = run.st.opt.teams; assert.ok(T.every((l) => l.length >= 1 && l.length <= 3)); for (const x of ps) assert.deepEqual(x.g.st.opt.teams, T);
   await find(H, p, /くじで決める/); await H.push(p, 'a'); await H.run(20); assert.deepEqual(run.st.opt.teams.map((l) => l.length).sort(), [2, 2]); assert.deepEqual(run.st.opt.teams.flat().sort(), [0, 1, 2, 3]);
 }));
+test('コンピューターの 強さ: 3人の 時だけ 行が 出る。えらぶ 人が コントローラーで かえると、全員に 同じ 強さが 見える。組を 移すと、相手と 味方が かわる', { timeout: 300000 }, () => dom(async () => {
+  size(390, 844); for (const n of [3, 2]) {
+    const { world, bots } = await lobby(11, n), run = startFdRun(world, bots.map((b) => b.s), 'tennis', 1), ps = bots.map((b) => new PadBot(world, b)), H = hands(world, bots, ps), [p] = ps; ps.forEach((x, i) => { x.g.game.field.mapId = bots[i].s.map; });
+    await H.until(() => ps.every((x) => x.g.st), 600); await H.run(20); await H.push(p, 'a'); await find(H, p, /これに決める/); await H.push(p, 'a'); await H.until(() => ps.every((x) => x.g.st.ph === 'ride'), 300); if (n < 3) { assert.doesNotMatch(p.g.ui.box.text, /最強/); continue; }
+    assert.ok(ps.slice(1).every((x) => /のコンピューターふつう/.test(x.g.ui.box.text.replace(/\s/g, '')) && !x.g.ui.btns.some((b) => /最強/.test(b.text)))); await find(H, p, /最強/, ['left']); await H.push(p, 'a'); await H.run(20); assert.equal(run.st.opt.cpu, 3); assert.match(p.ring.join(), /最強/, 'わくは そのまま'); for (const x of ps.slice(1)) assert.match(x.g.ui.box.text, /最強/);
+    const side = () => ps.map((x) => (/味方のコンピューター/.test(x.g.ui.box.text.replace(/\s/g, '')) ? 1 : 0)), want = () => { const T = run.st.opt.teams, k = T[0].length < T[1].length ? 0 : 1; return ps.map((x) => (T[k].includes(x.g.st.me) ? 1 : 0)); }; assert.deepEqual(side(), want()); const was = side().join(); for (let i = 0; i < 3 && side().join() === was; i++) { p.g.ui.move1(i); await H.run(20); assert.deepEqual(side(), want()); } assert.notEqual(side().join(), was);
+  }
+}));
