@@ -35,7 +35,7 @@ export function strike(world, st, p, b, h) {
   const B = G.boss; if (B && !sv) B.run++; let nb;
   if (b.big) nb = pushBig(world, st, p, b, h, id); // 大玉
   else nb = shotOf({ i: p.i, team: p.team, x: h.at?.[0] ?? p.x, y: h.at?.[1] ?? p.y, z: h.z, how: h.how, t: h.t, kind: h.kind, back: h.back, ax: h.ax, ay: h.ay, q: h.q, form: S.form, up: T.up, boost, heavy: b.heavy }, { id, boss: !!B, ...(B ? { run: B.run } : { fast: fastOf(G), soft: l[p.team] }), n: B ? (sv ? 0 : (b.n || 0) + 1) : G.rally, wind: shapeAt(G.env, h.t).wind });
-  if (B) { G.rally = nb.n; G.top = Math.max(G.top, G.rally); } // ボス戦: 打ち合いは 1つの 球ごとに 数える
+  if (B) { nb.hits = sv ? 0 : (b.hits || 0) + 1; G.rally = nb.hits; G.top = Math.max(G.top, G.rally); } // ボス戦: 打ち合いは 1つの 球ごとに、じっさいに 打った 数（hits）で 数える。n は 速さの ための 数（浮いた 返しで 大きく すすむ）
   if (l) { if (!sv) l[p.team] = r2(nb.kind === 'soft' ? Math.min(4, l[p.team] + 1) : Math.max(0, l[p.team] - 0.6)); nb.dn = l.slice(); } // 続けて 使った ドロップ（点を またいで 数える。だんだん 浮く: tennis-shot.js・コンピューターが 読む: tennis-cpu.js）
   if (b.heavy && !B && auto(p, now)) p.push = now + PUSH_MS; // 重い 球: 押し下げられる（人の 分は その 人の 画面が 動かす）
   if (b.gold) gold(st, p); if (!B && !sv && G.rally > 1 && !b.gold && rnd(world) < GOLD.vs) nb.gold = 1; note(G, p, nb, h);

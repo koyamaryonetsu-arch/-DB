@@ -102,7 +102,7 @@ function fire(world, st, j, now) {
   if (over > 0 && act !== 'weak' && !o.big) { const w = farthest(live, half), k = (i) => r2(to[i] + (w[i] - to[i]) * over), L = Math.max(300, ((Math.hypot(w[0] - p.x, w[1] - p.y) - REACH) * 1000 * LAST.late) / SPEED); to = [k(0), k(1)]; h = 0.5; delete o.curve; d += (Math.min(d, L * sp) - d) * over; } // 長い 打ち合い: だんだん とどかない 所へ
   if (!o.big && act !== 'weak' && now > (B.gold || G.t0 + 9000) && rnd(world) < GOLD.boss) { B.gold = now + GOLD.gap; o.gold = 1; delete o.fakes; }
   const other = B.q.length && B.q[0] < now + 900 && live.filter((q) => q !== p).sort((a, c) => busy(a) - busy(c))[0]; if (other) { B.q.shift(); B.turn.set(other.i, now); const s0 = t0 + 320, e = near(world, G, other, C.run); throwAt(st, { kind: 'hit', t0: s0, t1: Math.round(s0 + C.dur * 1.1), from, to: e, h: 1, for: other.i }, 0, 'boss'); } // 2つ目の 球が なければ、つづけて もう 1つ 打つ
-  throwAt(st, { kind: ['split', 'fast', 'wind'].includes(act) ? 'hit' : act, t0, t1: Math.round(t0 + d / (o.big ? 1 : sp)), from, to, h, for: p.i, n, ...o }, b?.id ?? 0, 'boss');
+  throwAt(st, { kind: ['split', 'fast', 'wind'].includes(act) ? 'hit' : act, t0, t1: Math.round(t0 + d / (o.big ? 1 : sp)), from, to, h, for: p.i, n, hits: b ? (b.hits || 0) + 1 : 0, ...o }, b?.id ?? 0, 'boss');
 }
 // 重い 球に 当てた: たまったら ボスへ（とどいても、浮いた 球しか 返せない）・足りなければ 少し おし返されて、もう 1回 打てる
 export function pushBig(world, st, p, b, h, id) {

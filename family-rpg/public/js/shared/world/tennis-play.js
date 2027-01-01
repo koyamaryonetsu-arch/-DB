@@ -30,7 +30,7 @@ function lost(world, st, b, now) { // 落とした
   const G = st.G, k = b.side; G.balls = G.balls.filter((q) => q !== b);
   if (b.free) { st.out.push(['x', b.id, 0]); return; }
   if (G.wall[k] && saves(G, b)) { const up = G.wall[k] > 1, B = G.boss, r = rnd(world) * 2 - 1, h = { i: 'W', team: k, x: b.to[0], y: b.to[1], t: now, kind: 'hit', ay: 0 }; G.wall[k] = 0; // 対戦の 壁は、相手の いない 方へ 強く 返す
-    const nb = B ? shotOf({ ...h, ax: r, q: up ? 'just' : 'good' }, { id: ++G.ids, boss: true, n: (b.n || 0) + 1 }) : shotOf({ ...h, ax: openX(st, 1 - k, sgn(k)), q: 'just', boost: QUICK.wall * (up ? 1.1 : 1) }, { id: ++G.ids, fast: fastOf(G), n: G.rally }); if (!B) nb.dn = (G.soft || [0, 0]).slice(); G.balls.push(nb); st.out.push(['w', k, 0], ['b', nb, b.id, 'wall']); if (G.boss) incoming(world, st, nb, now); return; }
+    const nb = B ? shotOf({ ...h, ax: r, q: up ? 'just' : 'good' }, { id: ++G.ids, boss: true, n: (b.n || 0) + 1 }) : shotOf({ ...h, ax: openX(st, 1 - k, sgn(k)), q: 'just', boost: QUICK.wall * (up ? 1.1 : 1) }, { id: ++G.ids, fast: fastOf(G), n: G.rally }); if (B) nb.hits = b.hits || 0; else nb.dn = (G.soft || [0, 0]).slice(); G.balls.push(nb); st.out.push(['w', k, 0], ['b', nb, b.id, 'wall']); if (G.boss) incoming(world, st, nb, now); return; }
   if (!G.boss) { point(world, st, 1 - k, now, b); return; }
   const B = G.boss, n = missed(st, b); B.hearts = Math.max(0, B.hearts - n); st.out.push(['x', b.id, 1, b.for ?? -1]); if (n) st.out.push(['H', B.hearts, -n]);
   if (!B.hearts) { G.endT = now; G.over = now + 2600; G.balls = []; st.out.push(['O', 0]); }
