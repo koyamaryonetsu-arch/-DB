@@ -18,5 +18,5 @@ export const TIER_LINES = {
 // 大きさや 力の ない 形の 技は、上級の 1行を かえる（form … jobSign(職業).form）
 const FIRST = { side: { heal: '回復した後、少しの間守られる', guard: '守りが長く続く', stop: '足止めが長く強い', cheer: '応援が長く強い' },
   race: { rush: '加速と体当たりが長い', heal: '立て直しの加速が長い', guard: '守りが長く、使うと加速', cheer: '鼓舞が長く、使うと加速', stop: '足止めが長く、使うと加速' },
-  tennis: { combo: '強い球が4回に増える', heal: '手が届く時間が長い', guard: '壁が返す球も、強い球になる', stop: 'おそくする時間が長い', cheer: '足が速い時間が長い' } };
+  tennis: { combo: '強い球が4回に増える', heal: '手が届く時間が長い', guard: '壁が返す球が、さらに強くなる', stop: 'おそくする時間が長い', cheer: '足が速い時間が長い' } };
 export const tierLines = (game, job, form) => (TIER_LINES[game] || []).slice(0, tierOf(job)).map((t, i) => (!i && FIRST[game]?.[form]) || t);

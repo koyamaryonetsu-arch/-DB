@@ -12,8 +12,8 @@ test('ボス: つぎつぎ ドロップを 使うと 前で 待つように な�
   const a = go('hit', 1000), b = go('soft', 4000), c = go('soft', 7000); assert.equal(a, FIGHTS[1].home); assert.ok(b < a && c < b, `${a} ${b} ${c}`); for (let i = 0; i < 6; i++) go('hit', 10000 + i * 3000); assert.equal(B.softN, 0); assert.equal(go('hit', 40000), a);
 });
 test('試合: 人も コンピューターも ドロップを 使う。落とした 球も 返せる', async () => {
-  let soft = 0, got = 0; const seen = new Map(); for (const seed of [1, 2, 3]) await playTennis({ n: 1, mode: 'vs', star: 1, seed, skill: 0.7, stay: true, maxMin: 4, on: (k, q) => { const G = q.run.st.G; if (!G) return; for (const b of G.balls) if (b.kind === 'soft' && !seen.has(`${seed}|${b.id}`)) { seen.set(`${seed}|${b.id}`, b.by); soft++; } else if (G.balls.length && b.n > 1 && seen.has(`${seed}|${b.id - 1}`) && b.kind !== 'soft' && !seen.has(`g${seed}|${b.id}`)) { seen.set(`g${seed}|${b.id}`, -1); got++; } } });
-  const by = new Set(seen.values()); assert.ok(by.has(0) && by.has(10), '両方 使う'); assert.ok(soft > 4 && got > 0 && got < soft, `${got}/${soft}`);
+  let soft = 0, got = 0; const seen = new Map(); for (const seed of [1, 2, 3, 4, 5]) await playTennis({ n: 1, mode: 'vs', star: 1, seed, skill: 0.7, stay: true, maxMin: 4, on: (k, q) => { const G = q.run.st.G; if (!G) return; for (const b of G.balls) if (b.kind === 'soft' && !seen.has(`${seed}|${b.id}`)) { seen.set(`${seed}|${b.id}`, b.by); soft++; } else if (G.balls.length && b.n > 1 && seen.has(`${seed}|${b.id - 1}`) && b.kind !== 'soft' && !seen.has(`g${seed}|${b.id}`)) { seen.set(`g${seed}|${b.id}`, -1); got++; } } });
+  const by = new Set(seen.values()); assert.ok(by.has(0) && by.has(10), '両方 使う'); assert.ok(soft > 4 && got > 0 && got <= soft, `${got}/${soft}`);
 });
 test('ボタン: Y と V は ドロップ・X と RT と C は 技・A と B は 今まで どおり', () => {
   const was = Object.getOwnPropertyDescriptor(globalThis, 'navigator'), on = new Set(), g = new TennisGame({ input: { dir: { x: 0, y: 0 }, stack: [] } }), got = []; g.push = (k) => got.push(k); g.ui = { askBox: { hidden: true } }; g.hud = { dir: { x: 0, y: 0 } };

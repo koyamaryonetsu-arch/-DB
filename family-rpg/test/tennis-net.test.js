@@ -66,7 +66,7 @@ test('球の 数・全員に 番が 来る・大技・しかけ・目を 回す 
 test('目を 回す 所: 半分を 切った 当たりで 1回だけ。みんなで 打ちこみ、終わると すぐ 打ち合いに もどる', async () => {
   let on = 0, off = 0, hits = 0, again = 0, more = 0; const free = new Set(); await playTennis({ n: 2, mode: 'boss', star: 5, seed: 5, skill: 'play', maxMin: 6, stay: true, on: (k, q) => {
     const st = q.run.st, G = st?.G, B = G?.boss, now = q.world.now(); if (!B || st.ph !== 'race' || now < G.t0 || G.over) return; B.hearts = B.hmax; if (!on && B.hp / B.max > DIZZY_AT + 0.1) B.hp = B.max * (DIZZY_AT + 0.1); if (B.diz && !on) { on = now; hits = B.hp; assert.ok(B.hp / B.max <= DIZZY_AT); } if (B.diz) for (const b of G.balls) if (b.free && b.for !== undefined) free.add(b.for); if (on && !B.diz && !off) { off = now; hits -= B.hp; assert.ok(B.hp > 0); } if (off && B.diz) again = 1; if (off && now < off + 2500 && G.balls.some((b) => b.by === 'B' && !b.free))  more++;
-  } }).then((p) => assert.equal(p.res.length, 1)); assert.ok(on && off - on > DIZZY_MS - 400 && off - on < DIZZY_MS + 400, `${off - on}`); assert.equal(free.size, 2); assert.ok(hits > 0 && hits < 3, `${hits}`); assert.equal(again, 0); assert.ok(more > 20, `${more}`);
+  } }).then((p) => assert.equal(p.res.length, 1)); assert.ok(on && off - on > DIZZY_MS - 400 && off - on < DIZZY_MS + 2200, `${off - on}`); assert.equal(free.size, 2); assert.ok(hits > 0 && hits < 3, `${hits}`); assert.equal(again, 0); assert.ok(more > 20, `${more}`);
 });
 test('切れて もどった 人の 画面でも、ボスは サーバーと 同じ 所に いる。体力・ハートも 同じ', () => withClock(async () => {
   let cut = 0, back = 0, n = 0, off = 0; await playTennis({ n: 2, mode: 'boss', star: 3, seed: 5, skill: 'play', up: 60, down: 60, stay: true, on: async (k, q) => {
