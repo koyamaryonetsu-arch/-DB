@@ -110,7 +110,7 @@ addScenes({
     always(g) { const W = LIVE.get(g.os.char?.id); if (!W) return; if (W.tell) { g.k.say(...W.tell); W.tell = null; } if (W.ph === 'end' && !W.told && YANE_TALK.end) { W.told = true; g.k.all([...YANE_TALK.end(W.how), ['call', () => { if (LIVE.get(W.id) === W) LIVE.delete(W.id); }]]); } },
     hud(g, k, s) {
       const W = LIVE.get(g.os.char?.id); if (!W || W.ph === 'end') return {}; const left = W.until - W.world.now(), l = s ? bugs(W).filter((b) => !b.busy) : [], b = l.length ? l.reduce((a, q) => ((q.eat ? 0 : 100) + Math.hypot(q.x - s.x, q.y - s.y) < (a.eat ? 0 : 100) + Math.hypot(a.x - s.x, a.y - s.y) ? q : a)) : null;
-      return { t: `夜の屋根番　${Math.max(1, W.wave)}／3`, n: clock(left), g: Math.max(0, left / YANE.ms), c: YANE.glow, s: `ぬい目　${keptOf(W)}／${W.seams.length}\n${W.ph === 'last' ? '最後の戦いが、終わるのを待っている' : b ? `虫は、${arrowTo(s, b)} の方${b.eat ? '（食われている！）' : ''}` : '次の虫を、待っている'}` };
+      return { t: `夜の屋根番　${Math.max(1, W.wave)}／3`, n: clock(left), g: Math.max(0, left / YANE.ms), c: YANE.glow, s: `ぬい目　${keptOf(W)}／${W.seams.length}\n${W.ph === 'last' ? '最後の戦いが、終わるのを待っている' : b ? `虫は、${arrowTo(s, b)}の方${b.eat ? '（食われている！）' : ''}` : '次の虫を、待っている'}` };
     },
   },
 });
