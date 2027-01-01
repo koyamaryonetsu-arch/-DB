@@ -13,7 +13,6 @@
 // 10. 迷宮の探検家（大迷宮 地下6階の 宝探しのダイゴ）… 大迷宮の 中の さがし物
 import { LAB_FLAGS } from '../maps/labyrinth.js';
 import { medalSteps } from './story-lab.js';
-import { vehicleSteps } from './fq-common.js';
 import { FAMILY_SCRIPTS, FAMILY_STORY_SCRIPTS, familySubQuests, familyDoneQuests } from './sidequests-family.js';
 // 第6章 Step 3・4（A）: 時のタイムカプセル・千年前のレシピ・ちびアステルのたからもの（sidequests-ch6.js）
 import { ch6SubQuests, ch6DoneQuests } from './sidequests-ch6.js';
@@ -132,8 +131,6 @@ const camelOwner = (x) => {
       ...S(HARID, 'コブタ！！\nよかった…本当によかった…！'),
       ...S(HARID, 'ありがとう、旅の人。\nこれは、旅の途中で見つけた、ちょっとめずらしい物だ。'),
       ...medalSteps('q_camel', 2), ['item', 'seed_agi', 1],
-      ...S(HARID, 'それと、うちのラクダを一頭、連れていってくれ。\n旅じたくは、すませてある。'),
-      ...vehicleSteps('sr_camel'),
       ['flag', 'q_camel_done'],
     ];
   }
@@ -304,8 +301,6 @@ const fisher = (x) => {
       ...S(KAI, 'なんだって！？\nあの大王イカを、鎮めてくれたのか！'),
       ...S(KAI, 'ありがとう…！これで、また海に出られる！', 'これは、うちのばあちゃんがあんだ服だ。\n渦潮にも負けない、丈夫な服だよ。'),
       ['item', 'whirl_clothes', 1], ...medalSteps('q_kraken', 1),
-      ...S(KAI, '夜の漁に使う小舟も、1そう持っていきな。\n陸でも走れるように、直しておいたからさ。'),
-      ...vehicleSteps('sr_squid_boat'),
       ['flag', 'q_kraken_done'],
     ];
   }

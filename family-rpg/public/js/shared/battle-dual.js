@@ -10,6 +10,7 @@
 // ・強さ: 出す 人が それぞれ、その 組の 技（か ふつうの 攻撃）を 出した ときの ダメージの 合計 × DUAL_POWER[人数] × k
 //   （この 敵に 当てた ときの 見つもり。守り・弱点・バフも 入る。属性は 合体技の 属性で かかる）
 // 第50回 D4: 合体技の 補助の だんかい・回数（skill-tier.js）
+import { takeKeep } from './battle-pace.js';
 import { tierMods, DUAL_TIER, SUPPORT_TYPES } from './skill-tier.js';
 // 第114回 A2班: マスター技の 前の 数（合体技の 見つもり）
 import { masterOrig } from './data/master-r114.js';
@@ -471,7 +472,7 @@ export function performDual(b, c, cmd, ev) {
   ev.fx = { type: 'dual', anim: t.anim, actor: c.id, partner: team[0].id, members: ev.dual.m, targets: [...hit], side: 'ally', element: opt.element || t.element, size: n };
   ev.extraLock = (ev.extraLock || 0) + 700 + 300 * (n - 2);
   for (const p of team) {
-    p.atb = 0;
+    p.atb = takeKeep(p); // 選んで いる 間に たまった 分から（battle-pace.js）
     p.ready = false;
   }
   releasePartners(b, cmd);

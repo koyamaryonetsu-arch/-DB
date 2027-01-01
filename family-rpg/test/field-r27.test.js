@@ -119,15 +119,14 @@ test('仲間の 上限: 100ひき（酒場の 知らせ・家族の 酒場・配
   const full = addMonsterEntry(c, 'pururin', 1);
   assert.equal(full.ok, false);
   assert.ok(full.full && /100ひきまで/.test(full.reason), full.reason);
-  // 一緒に 戦った 家族（recruit-share.js）: きくだけで、まだ 入らない（100ひきの 人も 同じ）
+  // 家族の 酒場（recruit-share.js）: 100ひきの 人には 入らない・99ひきの 人には 入る
   const other = { id: 'o1', name: 'ママ', level: 5, companions: [] };
   world.data.characters.o1 = repairChar(other);
   for (let i = 0; i < ROSTER_MAX - 1; i++) addMonsterEntry(other, 'pururin', 1);
-  assert.deepEqual(shareBefriend(world, bot.s, 'wolf', 1, ['o1']), ['o1']);
-  assert.equal(other.companions.length, ROSTER_MAX - 1);
-  assert.ok(addMonsterEntry(other, 'wolf', 1).ok);
-  assert.deepEqual(shareBefriend(world, bot.s, 'wolf', 1, ['o1']), ['o1'], '100ひきで いっぱいでも きく');
-  assert.equal(other.companions.length, ROSTER_MAX);
+  let sh = shareBefriend(world, bot.s, 'wolf', 1, ['o1']);
+  assert.deepEqual(sh.got, ['ママ']);
+  sh = shareBefriend(world, bot.s, 'wolf', 1, ['o1']);
+  assert.deepEqual(sh.full, ['ママ'], '100ひきで いっぱい');
   // 配合: 2ひきが 1ぴきに（いっぱいでも 配合できる）
   const lv10 = c.companions.filter((e) => e.kind === 'monster').slice(0, 2);
   for (const e of lv10) { e.char.level = 20; e.char.exp = expForLevel(20); }
@@ -273,7 +272,7 @@ test('呪文の データ: 覚える 職業・MP・使える 場所（今使え�
   for (const id of FIELD27_SHOPS) assert.ok(shopItems(SHOPS[id]).includes(LURE_ITEM), id);
 });
 
-test('リレミト: 洞窟の 中から 入り口の 外へ（MPが へる）。フィールド・たてものでは 使えない（MPは へらない）。ピラミッド・神殿でも 出られる。秘密のダンジョンは 入口の 広間へ（第79回）', async () => {
+test('リレミト: 洞窟の 中から 入り口の 外へ（MPが へる）。フィールド・たてもの・ピラミッド・神殿では 使えない（MPは へらない）。秘密のダンジョンは 入口の 広間へ（第79回）', async () => {
   const { world, bot, c } = await solo(4, 'mage');
   c.jobs.mage = { lv: 3, b: 0 };
   c.mp = 50;
@@ -284,15 +283,15 @@ test('リレミト: 洞窟の 中から 入り口の 外へ（MPが へる）。
   assert.equal(r.ok, false);
   assert.match(r.text, /洞窟や塔の中で使う呪文/);
   assert.equal(c.mp, 50);
-  // ピラミッド・神殿
-  for (const [id, out] of [['pyramid1', 'south'], ['temple_b1', 'sand_sea']]) {
+  // ピラミッド・神殿（糸が 使えない 所）
+  for (const id of ['pyramid1', 'temple_b1']) {
     const m = MAPS[id];
     world.placeSession(bot.s, id, (m.sd?.arrive.x ?? 5.5), (m.sd?.arrive.y ?? 5.5), 'down', true);
     r = menu(bot, { action: 'cast', id: 'riremito', who: 'self', ref: 'self' });
-    assert.equal(r.ok, true, id);
-    assert.equal(bot.s.map, out);
-    assert.equal(c.mp, 50 - cost);
-    c.mp = 50;
+    assert.equal(r.ok, false, id);
+    assert.match(r.text, /はばまれて/);
+    assert.equal(bot.s.map, id);
+    assert.equal(c.mp, 50);
   }
   // 第79回: ひみつのダンジョンの 階では 入口の 広間へ もどる（MPが へる。test/secret-r79.test.js）
   for (const id of ['sd_3', 'sd_10']) {

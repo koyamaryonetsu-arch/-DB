@@ -25,9 +25,6 @@ import { MINAMO_GUEST } from './companions-past.js';
 import { RION_GUEST } from './companions-tokei.js';
 import { KARIM_GUEST } from './companions-c7.js';
 import { KAI_GUEST } from './companions-c7s.js';
-// 第6部 第1章 第1幕: 店の ランク 26（items-c18a.js。幕が 開いて いる 時だけ）
-import { C18A_SHOP_ADD } from './items-c18a.js';
-import { C18A_SHOP_OPEN, PART6_C18A_OPEN } from '../maps/c18a-flags.js';
 
 export const SHOPS = {
   village: {
@@ -109,9 +106,6 @@ for (const [id, add] of Object.entries(R33_SHOP_ADD)) {
     if (m) m.items.push(...list.filter((x) => !m.items.includes(x)));
   }
 }
-
-// 第6部 第1章 第1幕: カモメ港の 武具屋に、帆布と 船の 鉄の 品（ランク 26）
-if (PART6_C18A_OPEN) SHOPS.port_arms.more = [...(SHOPS.port_arms.more || []), { show: { all: [C18A_SHOP_OPEN] }, items: [...C18A_SHOP_ADD], hello: 'いらっしゃい。\n海が荒れて、船が出せないんでね。\n古い帆と船の鉄を、武具に打ち直したよ。' }];
 
 // 物語で ふえた 品ぞろえ（hasFlag: その人の 世界の フラグ）
 function moreOpen(shop, hasFlag) {

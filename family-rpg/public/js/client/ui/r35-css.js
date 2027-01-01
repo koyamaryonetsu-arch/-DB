@@ -44,12 +44,6 @@ input.pad-focus { outline-offset: 0; }
 .news-view .news-row.unread .l::after { content: '●'; color: #ff6b6b; font-size: 0.7em; margin-left: 0.3em; vertical-align: 0.15em; }
 .news-body { white-space: pre-line; line-height: 1.6; }
 .news-body .nb-date { color: var(--muted); font-size: 0.85em; }
-/* えらぶ 前の 見本: 1件 1行 */
-.news-view > .muted { white-space: pre-line; line-height: 1.5; }
-/* スマホの 横持ち（窓の 形は ui/land-css.js）: 長い 文は らんの 中で 送る */
-@media (orientation: landscape) and (max-height: 520px) {
-  .items-view.news-view > .news-body { max-height: 55%; }
-}
 .menu .item.has-new .l::after, .hud-btn.has-new::after { content: '●'; color: #ff6b6b; font-size: 0.7em; margin-left: 0.25em; vertical-align: 0.2em; }
 `;
 

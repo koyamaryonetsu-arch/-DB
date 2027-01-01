@@ -879,49 +879,15 @@ export function scrollerOf(node) {
 }
 
 // ───────────── おしらせ ─────────────
-// ms … 出して おく 長さ（第155回: 前は 長く しても、CSS の 動きで 3.2びょうで 見えなく なって いた）
-// tap … 大事な お知らせ: 右上の ボタンの 下に 出す・押すと すぐ 消える
-//   大きな 窓が 出て いる 間（holdToasts）は しまって おき、閉じた 後に 出す（右上の 大事な お知らせは そのまま）
-let held = null;
-export function holdToasts(on) {
-  if (!on) { const l = held || []; held = null; for (const [text, ms] of l) toast(text, ms); return; }
-  if (held) return;
-  held = [];
-  for (const t of document.querySelectorAll('#toast > .t[data-ms]')) { // 窓の すぐ 前に 出た お知らせも、まだ 読めて いない 分は あとで もう 一度
-    if (performance.now() - t.dataset.at < Math.min(2000, t.dataset.ms * 0.6)) held.push([t.textContent, Number(t.dataset.ms)]);
-    t.remove();
-  }
-}
-export function toast(text, ms = 3200, { tap = false } = {}) {
-  if (held && !tap) { if (!held.some(([q]) => q === text)) held.push([text, ms]); if (held.length > 6) held.shift(); return; }
+export function toast(text, ms = 3200) {
   const box = document.getElementById('toast');
   const t = el('div', { class: 'win t', text });
-  if (ms > 3200 && !tap) t.style.animationDuration = `${ms}ms`;
-  if (tap) {
-    for (const o of document.querySelectorAll('.tap-note')) o.remove();
-    t.className = 'win tap-note';
-    const b = document.querySelector('.hud-btns')?.getBoundingClientRect(), top = Math.max(box.getBoundingClientRect().top, b?.height ? b.bottom + 8 : 0);
-    t.style.top = `${Math.round(Math.min(top, innerHeight * 0.6))}px`;
-    t.addEventListener('click', (e) => { e.stopPropagation(); t.remove(); });
-    box.after(t);
-  } else {
-    t.dataset.ms = ms; t.dataset.at = performance.now();
-    besideButtons(box);
-    box.append(t);
-  }
+  box.append(t);
   setTimeout(() => t.remove(), ms);
-}
-// 縦の 画面では、右上の ボタン（メニュー・チャット など）の 左に 出す。ボタンが まどの 下に かくれて いる 時は まんなか
-function besideButtons(box) {
-  const b = document.querySelector('.hud-btns'), r = b?.getBoundingClientRect(), f = b?.firstElementChild?.getBoundingClientRect();
-  const seen = !!f?.height && b.contains(document.elementFromPoint(f.left + f.width / 2, f.top + f.height / 2));
-  const side = seen && r.bottom > box.getBoundingClientRect().top && r.left > innerWidth * 0.5;
-  box.style.right = side ? `${Math.round(innerWidth - r.left + 6)}px` : '';
 }
 
 // ───────────── かくにん・もじにゅうりょく ─────────────
-// onCancel … やめた 時に、打ちかけの 文字を わたす
-export function askText(input, { title, placeholder = '', max = 40, initial = '', numeric = false, onCancel = null } = {}) {
+export function askText(input, { title, placeholder = '', max = 40, initial = '', numeric = false } = {}) {
   return new Promise((resolve) => {
     const ui = document.getElementById('ui');
     // そとを タップしたら キーボードを しまうだけ（かいた もじは きえない）
@@ -931,7 +897,6 @@ export function askText(input, { title, placeholder = '', max = 40, initial = ''
       input.pop(h);
       back.remove();
       box.remove();
-      if (v === null) onCancel?.(field.value.trim());
       resolve(v);
     };
     const ok = el('button', { class: 'btn primary', text: '決定', onclick: () => done(field.value.trim()) });
@@ -950,10 +915,7 @@ export function askText(input, { title, placeholder = '', max = 40, initial = ''
       kp ? null : el('div', { class: 'row end', style: { marginTop: '0.6em' } }, cancel, ok));
     field.addEventListener('keydown', (e) => {
       if (e.key === 'Enter' && !e.isComposing) done(field.value.trim());
-      if (e.key !== 'Escape') return;
-      // この 窓だけ 閉じる（下の Input に とどくと、後ろの 窓まで 閉じる）。変換中は 変換を やめる だけ
-      e.stopPropagation();
-      if (!e.isComposing && e.keyCode !== 229) done(null);
+      if (e.key === 'Escape') done(null);
     });
     // コントローラー: A で 決定（書いて いなければ はじめの 文字の まま）・B で やめる。
     // キーボードは 文字を 書く ので、ここには こない（input.js。Enter・Esc は 上の keydown）
@@ -976,7 +938,7 @@ export function askText(input, { title, placeholder = '', max = 40, initial = ''
 export const CONFIRM_Z = 20;
 // 返す 約束の close() … 外から とじる（戦いが 始まった など。いいえ と 同じ。第141回）
 export function confirmBox(input, text, yes = 'はい', no = 'いいえ', sound) {
-  let close = () => {}, shown = () => false;
+  let close = () => {};
   const asked = new Promise((resolve) => {
     const ui = document.getElementById('ui');
     const back = el('div', { class: 'modal-back', style: { zIndex: CONFIRM_Z }, onclick: () => finish(false) });
@@ -997,10 +959,8 @@ export function confirmBox(input, text, yes = 'はい', no = 'いいえ', sound)
     ui.append(back, box);
     menu.focus();
     close = () => finish(false);
-    shown = () => box.isConnected;
   });
   asked.close = () => close();
-  asked.shown = () => shown(); // つなぎ直しなどで 画面ごと 消えて いないか
   return asked;
 }
 

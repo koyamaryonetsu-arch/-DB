@@ -7,7 +7,6 @@
 // ・まちがえたら はじめから（ばつ なし）。まちがえた 回数が C11D_PAD_HELP に なると、じゅんが 光る（スピカが 口ずさむ。snap の c11d.h）
 // ・パーティーの だれも 音の 間に いなく なると わすれる（入り直すと はじめから。まちがえた 回数も）
 // ■ 回線が 切れて もどった 時: 何も しない（音の 間は どこに 立っても よい）
-import { askLetGo } from './ask-free.js';
 import { MAPS } from '../maps/index.js';
 import { padAt11d } from '../maps/c11d.js';
 import { C11D, C11D_PADS, C11D_SONG_ORDER, C11D_PAD_HELP } from '../maps/c11d-flags.js';
@@ -41,7 +40,7 @@ function finish(world, s) {
   const fn = SCRIPTS.c11d_pads_done;
   const steps = fn ? fn(scriptCtx(s, owner, world)) : [];
   if (!steps.length) return;
-  const parts = [s, ...mates(world, s).filter((m) => m !== s && !m.away && askLetGo(world, m))];
+  const parts = [s, ...mates(world, s).filter((m) => m !== s && !m.busy && !m.away)];
   new ScriptRun(world, s, parts, steps, { scriptId: 'c11d_pads_done', owner }).start();
 }
 

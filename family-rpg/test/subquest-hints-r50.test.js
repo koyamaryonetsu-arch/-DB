@@ -205,7 +205,7 @@ test('画面: クエストの 画面に「困っている人」・メニュー�
   assert.match(menu, /case 'quest':\n\s+if \(availableSubQuests\(g\.me\)\.length\) this\.openView\(/);
   assert.match(src('client/render/map-marks.js'), /ask: '#ffd21a'/);
   const hud = src('client/ui/hud.js');
-  assert.match(hud, /if \(hasNewAsk\(this\.game\.me\)\) this\.menuBtn\.classList\.add\('has-new'\);/);
+  assert.match(hud, /if \(hasNewAsk\(this\.game\.me\)\) this\.btns\.firstChild\?\.classList\.add\('has-new'\);/);
   assert.match(hud, /this\.ask\.update\(\);/);
   const ui = src('client/ui/subquest-hints.js');
   assert.match(ui, /g\.state !== 'field' \|\| g\.busy/, 'フィールドで 何も して いない 時だけ 知らせる');

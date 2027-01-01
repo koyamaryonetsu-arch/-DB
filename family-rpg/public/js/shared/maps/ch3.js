@@ -285,8 +285,6 @@ function buildField() {
       { id: 'c3_village', x: VIL.x, y: VIL.y, w: VIL.w, h: VIL.h, script: 'c3_village_arrive', show: { all: ['c3_start'], not: ['c3_village'] } },
       { id: 'c3_kanatoko', x: KAN.x, y: KAN.y, w: KAN.w, h: KAN.h, script: 'c3_kanatoko_arrive', show: { all: ['c3_mammoth'], not: ['c3_kanatoko'] } },
       { id: 'c3_yunoha', x: YUN.x, y: YUN.y, w: YUN.w, h: YUN.h, script: 'c3_yunoha_arrive', show: { all: ['c3_mine'], not: ['c3_yunoha'] } },
-      // 竜の門は 開いたのに、ユキナが 来る 前に 切れた（だいほんは、いっしょに いる 人には 何も しない）
-      { id: 'yukina_gate', x: DRAGON_GATE_X[0], y: DRAGON_GATE_Y, w: DRAGON_GATE_X[1] - DRAGON_GATE_X[0] + 1, h: 1, script: 'c3_yukina_gate', show: { all: ['c3_gate'], not: ['c3_clear'] } },
       // 子ギツネを つれて 村に もどる
       { id: 'c3_fox_home', x: VIL.x, y: VIL.y, w: VIL.w, h: VIL.h, script: 'c3_fox_home', show: { all: ['q_fox_found'], not: ['q_fox_done'] } },
     ],
@@ -566,7 +564,7 @@ function temple() {
     bgm: 'temple', sky3d: { bg: '#141a33', fog: 0x101428 },
     chests: [{ id: 'tb_a', x: 2, y: 4, item: 'seed_hp', show: { all: ['c3_bond'] } }, { id: 'tb_b', x: 20, y: 4, item: 'bond_charm', show: { all: ['c3_bond'] } }],
     warps: [{ x: 11, y: 20, to: { map: 'dragon_temple', x: 27.4, y: 11.5, dir: 'left' } }],
-    triggers: BOND_PLATES.map(([x, y], i) => ({ id: `bond_plate${i}`, x, y, w: 1, h: 1, script: 'c3_bond_plate', show: { not: ['c3_gate'] } })),
+    triggers: BOND_PLATES.map(([x, y], i) => ({ id: `bond_plate${i}`, x, y, w: 1, h: 1, script: 'c3_bond_plate', show: { not: ['c3_bond'] } })),
     actions: [{ x: 11, y: 10, script: 'c3_bond_statue' }],
     zoneAt: () => 'safe:trial',
   });
@@ -643,7 +641,7 @@ function peak() {
       npc('ignia', '炎の魔女イグニア', [13.5, 12], 'mon:flame_witch', 'c3_ignia_event', { big: true, show: { all: ['c3_ignia_here'], not: ['c3_ignia'] } }),
     ],
     warps: [{ x: 13, y: 22, to: { map: 'peak5', x: 14.5, y: 2.4, dir: 'down' } }],
-    triggers: [{ id: 'summit', x: 9, y: 15, w: 9, h: 6, script: 'c3_ignia_event', show: { not: ['c3_clear'] } }],
+    triggers: [{ id: 'summit', x: 9, y: 15, w: 9, h: 6, script: 'c3_ignia_event', show: { not: ['c3_ignia'] } }],
     zoneAt: () => 'safe:top',
   });
   for (const [x, y] of [[5, 4], [21, 4], [4, 15], [22, 15]]) top.gates.push({ x, y, closed: T.BRAZIER, open: T.BRAZIER_LIT, flag: 'c3_ignia' });

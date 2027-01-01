@@ -2,7 +2,6 @@
 // 第6章クリア → 今の トキネ（c7_start）→ 今の コガネ地方で 時の砂時計 → 千年前の コガネ地方 → 緑の王国（c7_kingdom。カリムが ゲスト）
 // → 神殿の 前の 門番（c7_gate）→ みどりの水の神殿 1〜8階（c7_temple）→ うずの魔女オクタリア → カリムが 酒場の 仲間に（c7_karim）
 // 時をこえる手紙（より道 3つ・神殿 5階の なぞとき）。戦いの 中みは B（戦い・品）。ここでは 戦いは テストの 中で 勝たせる
-import { trapShut } from './trap-util.js';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { GameWorld } from '../public/js/shared/world/world.js';
@@ -474,10 +473,10 @@ test('吹き上げる 水（7階）: a と b は となりあわない・間に 
     // となりに どちらの 時間でも ふさがらない ゆか
     const wait = D4.some(([dx, dy]) => {
       const x = p.x + dx, y = p.y + dy;
-      return !trapShut(m, x, y, (f) => f === '@fireA') && !trapShut(m, x, y, (f) => f === '@fireB') && !A.has(`${x},${y}`) && !B.has(`${x},${y}`);
+      return !isBlocked(m, x, y, (f) => f === '@fireA') && !isBlocked(m, x, y, (f) => f === '@fireB') && !A.has(`${x},${y}`) && !B.has(`${x},${y}`);
     });
     assert.ok(wait, `(${p.x},${p.y}) の となりに 待てる ゆか`);
-    assert.ok(!isBlocked(m, p.x, p.y, (f) => f === (A.has(k(p)) ? '@fireA' : '@fireB')) && trapShut(m, p.x, p.y, (f) => f === (A.has(k(p)) ? '@fireA' : '@fireB')), '吹き上げる 時は わなが 出る（道は ふさがない）');
+    assert.ok(isBlocked(m, p.x, p.y, (f) => f === (A.has(k(p)) ? '@fireA' : '@fireB')), '吹き上げる 時は 通れない');
     assert.ok(!isBlocked(m, p.x, p.y, (f) => f === (A.has(k(p)) ? '@fireB' : '@fireA')), '休んでいる 時は 通れる');
   }
   // 時間が 止まった まま（待たない）では 通れない
@@ -490,14 +489,14 @@ test('吹き上げる 水（7階）: a と b は となりあわない・間に 
       const [x, y] = q.shift();
       for (const [dx, dy] of D4) {
         const nx = x + dx, ny = y + dy;
-        if (trapShut(m, nx, ny, has) || seen.has(`${nx},${ny}`)) continue;
+        if (isBlocked(m, nx, ny, has) || seen.has(`${nx},${ny}`)) continue;
         seen.add(`${nx},${ny}`);
         q.push([nx, ny]);
       }
     }
     return seen.has(`${P.down.x},${P.down.y}`);
   })();
-  assert.ok(!noWait, 'ずっと 同じ 時間では 無傷で 通れない');
+  assert.ok(!noWait, 'ずっと 同じ 時間では 通れない');
   assert.ok(solve(7).goals.length, '待てば 通れる');
   // 今の がわは 砂で うまっている（ふき上げる 水は 千年前だけ）
   for (const p of P.spoutA) assert.equal(MAPS[c7tMapId(7, true)].tiles[p.y * 36 + p.x], T.C7_SAND);

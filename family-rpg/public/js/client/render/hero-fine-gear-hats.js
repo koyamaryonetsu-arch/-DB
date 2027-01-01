@@ -14,7 +14,7 @@ import { mixC } from './hero-raster.js';
 
 const at = (H, l) => l.map(([u, v]) => [H.X(u), H.y + v]);
 const dk = (c, t) => mixC(c, '#140c26', t), lt = (c, t) => mixC(c, '#ffffff', t);
-const BAND = new Set(['crown', 'tiara', 'band', 'plateband', 'glasses', 'mask', 'horns', 'halo', 'ribbon', 'pin', 'plume', 'bunny', 'scouter', 'leafone', 'starfish', 'tenugui']);
+const BAND = new Set(['crown', 'tiara', 'band', 'plateband', 'glasses', 'mask', 'horns', 'halo', 'ribbon', 'pin', 'plume', 'bunny', 'scouter', 'leafone']);
 const SOFT = new Set(['turban', 'hat', 'leaf', 'flower', 'wizard', 'cowl', 'bandana', 'band', 'ribbon', 'plume', 'knit', 'fedora', 'straw', 'kasa', 'cowboy', 'plateband']); // ぬの・わら: すこし ゆれる
 const star = (x, y, r0, r1, n = 5, a0 = -90) => Array.from({ length: n * 2 }, (_, i) => { const a = (a0 + (i * 180) / n) * DEG, r = i % 2 ? r1 : r0; return [x + Math.cos(a) * r, y + Math.sin(a) * r]; });
 // 1まいの 羽（ねもと a・まんなか b・さき c）
@@ -119,7 +119,6 @@ function top(cv, H, view, C, z) {
   if (k === 'wave') { const L = side ? [[5.0, 2.6], [5.0, -1.2], [2.6, -4.6], [-1.6, -5.8], [-5.6, -4.8], [-7.8, -1.8], [-6.6, 0.4], [-5.0, -1.8], [-2.2, -2.2], [0, -0.6], [1.4, 2.4]] : [[-4.8, 2.4], [-5.4, -2.0], [-3.0, -5.6], [1.0, -6.4], [4.2, -4.4], [4.4, -1.6], [2.6, -3.2], [0.4, -2.6], [0, -0.4], [2.8, 1.0], [4.8, 2.4]]; cv.part({ ol: 'line' }); const id = cv.cur; cv.poly(T(L), c, { n: 'bevel', bw: 1.2, bs: 0.95 }); edge(cv, T(L.slice(1, 6)), id, white6(), 0.4); return; }
   if (k === 'feather') { for (const [a, b, e, w] of side ? [[[1.0, 0.6], [-3.6, -6.6], [-10.2, -4.6], 1.4], [[0.6, 1.0], [-4.4, -3.6], [-10.6, 0.2], 1.3], [[2.0, 0.2], [-0.6, -7.4], [-7.0, -7.8], 1.3]] : [[[-0.6, 0.8], [-6.0, -3.4], [-8.4, -5.0], 1.4], [[0.6, 0.8], [6.0, -3.4], [8.4, -5.0], 1.4], [[-0.4, 0.6], [-3.4, -5.6], [-4.4, -10.4], 1.5], [[0.4, 0.6], [3.4, -5.6], [4.4, -10.4], 1.5], [[0, 0.6], [0.4, -5.6], [0, -12.4], 1.6]]) { const q = (p) => [p[0] * z, Y + p[1] * z]; plume(cv, H, q(a), q(b), q(e), w * z, c, side ? -1 : a[0] < 0 ? -1 : 1); } cv.part({ ol: 'line' }); cv.ell(H.X(side ? 1 : 0), H.y + Y + 0.6, 1.4, 1.1, tr, { bulge: 0.9 }); if (!back) jewel(cv, H.X(side ? 1 : 0), H.y + Y + 0.6, 0.66, 0.66, C.gem); return; }
   if (k === 'shell') { const F = []; for (let i = 0; i <= 12; i++) { const a = (-96 + i * 16) * DEG, r = i % 2 ? 6.2 : 5.7; F.push([Math.sin(a) * r * (side ? 0.6 : 1), 1.6 - Math.cos(a) * r]); } cv.part({ ol: 'line' }); const id = cv.cur; cv.poly(T([...F, [1, 2.2], [-1, 2.2]]), c, { n: 'sphere', cx: 0.9, cy: 0.8 }); for (let i = 1; i < 12; i += 2) { cv.crease(T([[0, 1.8], F[i]]), 0.18, -0.5, { parts: [id] }); } edge(cv, T(F).map(([x, y]) => [x, y + 0.3]), id, tr, 0.34); jewel(cv, H.X(0), H.y + Y + 1.4 * z, 0.8, 0.8, C.gem, null, tr); return; }
-  if (k === 'nest') { for (const [u, r, m] of side ? [[2.0, -8, white6()], [-0.8, 6, cloth6('#a8dce8')]] : [[-1.9, -10, white6()], [1.9, 10, cloth6('#a8dce8')]]) { cv.part({ ol: 'line' }); const [x, y] = T([[u, -2.4]])[0]; cv.ell(x, y, 1.6, 2.1, m, { bulge: 0.9 }); void r; } const w = side ? 4.4 : 5.2; cv.part({ ol: 'line' }); const id = cv.cur; cv.poly(T([[-w, -1.8], [-w * 0.5, -1.0], [0, -0.8], [w * 0.5, -1.0], [w, -1.8], [w * 0.8, 1.6], [0, 2.6], [-w * 0.8, 1.6]]), c, { n: 'bevel', bw: 0.8, bs: 0.9 }); for (const [a, b] of [[[-w, -0.6], [w * 0.4, 1.4]], [[-w * 0.6, 1.8], [w, -0.6]], [[-w * 0.8, 0.8], [w * 0.7, 0.2]]]) cv.crease(T([a, b]), 0.2, -0.5, { parts: [id] }); for (const s of [-1, 1]) { cv.part({ ol: 'soft' }); cv.stroke(T([[s * w * 0.7, 0], [s * (w + 1.5), -1.6]]), 0.32, c, { lw: 0.7 }); } return; }
   if (k === 'ice') { for (const [u, v, w] of side ? [[3.4, -4.0, 1.1], [0.4, -6.4, 1.5], [-3.2, -5.2, 1.3], [-6.2, -2.8, 1.1]] : [[-3.8, -3.8, 1.2], [3.8, -3.8, 1.2], [0, -7.0, 1.6]]) { cv.part({ ol: 'line' }); const id = cv.cur; cv.poly(T([[u * 0.8 - w, 1.8], [u - w * 0.9, v * 0.5], [u * 1.1, v], [u + w * 0.9, v * 0.5], [u * 0.8 + w, 1.8]]), c, { n: 'bevel', bw: 0.9, bs: 0.95 }); cv.crease(T([[u * 0.8, 1.4], [u * 1.1, v]]), 0.13, 0.45, { parts: [id] }); } return; }
   if (k === 'tower') { for (const u of side ? [4, 0, -4] : [-4.4, 0, 4.4]) { cv.part({ ol: 'line' }); cv.poly(T([[u - 1.5, 2.2], [u - 1.4, -2.6 - (u ? 0 : 1)], [u + 1.4, -2.6 - (u ? 0 : 1)], [u + 1.5, 2.2]]), c, { n: 'bevel', bw: 0.7, bs: 0.95 }); } return; }
   if (k === 'lamp') { cv.part({ ol: 'line' }); cv.poly(T([[-2.4, 0.6], [-2.0, -4.2], [2.0, -4.2], [2.4, 0.6]]), glow6('#ffd84a'), { n: [0, 0] }); for (const u of [-1.9, 0, 1.9]) { cv.part({ ol: 'none' }); cv.stroke(T([[u * 1.1, 0.6], [u * 0.95, -4.2]]), 0.24, tr, { lw: 0.6 }); } cv.part({ ol: 'line' }); cv.poly(T([[-2.8, -4.0], [0, -7.0], [2.8, -4.0]]), c, { n: 'bevel', bw: 0.7, bs: 0.9 }); band2(cv, T([[-2.8, 0.2], [2.8, 0.2], [2.8, 1.4], [-2.8, 1.4]]), tr); return; }
@@ -288,37 +287,6 @@ const HATS = {
     if (S.nose) { cv.part({ ol: 'soft' }); cv.stroke(at(H, [[u, v - 0.2], [u + (side ? 1.4 : 0.4), v + 0.9], [u + (side ? 2.6 : 0.6), v + 1.4]]), [0.7, 0.62, 0.5], C.shell, { lw: 0.9 }); } else { cv.part({ ol: 'none', clip: id, cast: false }); cv.ell(H.X(u), H.y + v + 0.7, 0.5, 0.36, C.b, { n: [0, 0] }); } cv.part({ ol: 'none', clip: id, cast: false }); cv.stroke(at(H, bez([u - 1.0 * q, v + 1.9], [u, v + 2.6], [u + 1.0 * q, v + 1.9], 4)), 0.24, C.b, { n: [0, 0] });
   },
   horns(cv, H, view, C) { const S = C.S, side = view === 'side'; if (S.small) { for (const s of side ? [0] : [-1, 1]) { cv.part({ ol: 'line' }); cv.poly(at(H, side ? [[-1.6, -7.6], [-0.4, -11.6], [1.6, -7.8]] : [[s * 3.4, -8.4], [s * 6.2, -11.8], [s * 6.8, -6.6]]), C.sat, { n: 'bevel', bw: 0.8, bs: 0.9 }); cv.part({ ol: 'soft' }); cv.stroke(at(H, side ? [[-1.6, -7.8], [1.6, -8.0]] : [[s * 3.4, -8.3], [s * 6.8, -6.7]]), 0.42, C.trim, { lw: 0.8 }); } return; } for (const s of side ? [1] : [-1, 1]) { const T = (l) => at(H, l.map(([a, b]) => (side ? [0.6 - a * 0.9, b] : [s * (5.4 + a), b]))); if (S.antler) { for (const [L, w] of [[[[0, -6.4], [1.4, -10.4], [3.4, -14.6]], 0.9], [[[1.0, -9.4], [3.4, -10.2], [5.4, -9.8]], 0.7], [[[1.9, -11.8], [0.8, -13.6], [0.6, -15.6]], 0.62]]) { cv.part({ ol: 'line' }); cv.stroke(T(bez(...L, 6)), [w, w, w * 0.95, w * 0.9, w * 0.84, w * 0.74, w * 0.5], C.fm0 || (C.fm0 = fur6(S.a)), { lw: 0.9 }); } } else { cv.part({ ol: 'line' }); const id = cv.cur, q = T([[0, -6.0], [3.0, -7.4], [2.2, -13.0]]); cv.lock(...q, 1.35, 0.16, C.fm0 || (C.fm0 = fur6(S.a))); const c = bez(...q, 10); for (const i of [2, 4, 6]) cv.crease([[c[i][0] - 1.2, c[i][1] + 0.3], [c[i][0] + 1.2, c[i][1] - 0.2]], 0.14, -0.5, { parts: [id] }); } } if (!S.small) { band(cv, H, view, C.trim, -6.2, -5.2, 7.9); } },
-  // ドンドコ村（第153回）: どんぐりの かさ（ひし形の うろこ・くき）
-  acorn(cv, H, view, C) {
-    const S = C.S, side = view === 'side', m = C.em || (C.em = fab(S.a)), id = dome(cv, H, view, m, { r: 9.2, h: 8.6, v0: -2.4 }), q = side ? -0.6 : 0;
-    for (let i = -4; i <= 4; i++) for (const s of [-1, 1]) cv.crease(at(H, bez([q + i * 2.4 - s * 4, -1.8], [q + i * 2.0, -6.4], [q + i * 1.2 + s * 3.4, -10.6], 6)), 0.17, s > 0 ? -0.5 : 0.36, { parts: [id] });
-    band(cv, H, view, C.es || (C.es = fab(S.b)), -3.6, -1.8, 9.3, { cx: 0.8, cy: 0.5 });
-    cv.part({ ol: 'line' }); cv.stroke(at(H, bez([q, -9.8], [q + 0.4, -12.0], [q + 2.0, -13.4], 5)), [1.1, 0.9, 0.75, 0.7, 0.8], fab('#7a4e28'), { lw: 0.8 }); shineAt(cv, H, id, side ? 2.2 : -3.8, -7.6, 1.5, 0.8, 0.4);
-  },
-  // 名もない大地（第150回）: 卵の からの ぼうし（ぎざぎざの ふち・まだら）
-  eggshell(cv, H, view, C) {
-    const S = C.S, side = view === 'side', m = C.em || (C.em = silk6(S.a)), s = C.es || (C.es = silk6(S.b)); cv.part({ ol: 'line' }); const id = cv.cur, z = [-0.6, -3.4, -0.9, -3.6, -1.0, -3.5, -0.8, -3.6, -0.6], w = 9.0;
-    cv.poly(at(H, [...arc(side ? -0.6 : 0, -2.4, w, 11.0, 180, 360, 20), ...z.map((v, i) => [(side ? -0.6 : 0) + w - (i + 0.5) * (w * 2 / z.length), v])]), m, { n: 'sphere', sph: [H.X(side ? 0.2 : -1.6), H.y - 5.0, 10, 11.4], cx: 0.95 });
-    for (const [u, v, r] of [[-4.6, -8.4, 1.5], [2.0, -10.6, 1.2], [5.6, -6.6, 1.4], [-0.8, -6.0, 1.0], [-6.6, -4.6, 0.9]]) { cv.part({ ol: 'none', clip: id, cast: false }); cv.ell(H.X(u), H.y + v, r, r * 0.9, s, { bulge: 0.3 }); }
-    cv.crease(at(H, [[3.6, -3.4], [2.6, -5.4], [4.0, -7.0]]), 0.2, -0.5, { parts: [id] }); shineAt(cv, H, id, side ? 1.6 : -4.2, -10.2, 1.7, 1.1, 0.8);
-  },
-  // ちび竜の ずきん（大きな 目・ギザギザの 歯・小さな 角・せなかの とげ・耳あて）
-  dinohood(cv, H, view, C) {
-    const S = C.S, side = view === 'side', back = view === 'back', m = C.dm || (C.dm = silk6(S.a)), o = C.dsp || (C.dsp = silk6(S.b)), w = white6(), tri = (p, k) => { cv.part({ ol: 'line' }); cv.poly(at(H, p), k, { n: 'bevel', bw: 0.5, bs: 0.8 }); };
-    if (side) for (const p of [[[-7.4, -8.0], [-11.6, -8.6], [-8.6, -4.8]], [[-8.8, -3.4], [-12.4, -3.0], [-9.2, 0.2]], [[-3.0, -10.4], [-4.6, -13.4], [-0.2, -11.0]]]) tri(p, o); else tri([[-1.5, -9.6], [0, -13.2], [1.5, -9.6]], o);
-    for (const s of side ? [0] : [-1, 1]) tri(side ? [[1.0, -9.4], [3.4, -12.8], [4.0, -8.8]] : [[s * 4.2, -8.8], [s * 7.8, -12.4], [s * 7.6, -6.6]], w);
-    cv.part({ ol: 'line' }); const f = cv.cur; if (side) cv.poly(at(H, [[-1.6, -3.4], [-9.0, -3.0], [-9.2, 3.6], [-6.4, 7.0], [-2.8, 5.8], [-2.0, 1.0]]), m, { cx: 0.8, cy: 0.5 }); else if (back) cv.poly(at(H, [[-8.8, -3.0], [-9.0, 4.6], [-6.0, 7.6], [6.0, 7.6], [9.0, 4.6], [8.8, -3.0]]), m, { cx: 0.85, cy: 0.5 }); else { for (const s of [-1, 1]) { if (s > 0) cv.part({ ol: 'line' }); cv.poly(at(H, [[s * 6.9, -3.0], [s * 9.2, -2.4], [s * 9.4, 4.4], [s * 8.0, 7.4], [s * 6.2, 5.6], [s * 6.8, 1.0]]), m, { cx: 0.7, cy: 0.5 }); } } void f;
-    const id = dome(cv, H, view, m, { r: 8.8, h: 9.4, v0: -2.4 }); shineAt(cv, H, id, side ? -1.0 : -4.6, -9.0, 1.6, 0.8, 0.5);
-    if (back) { tri([[-1.6, -6.4], [0, -3.4], [1.6, -6.4]], o); tri([[-1.6, 0.6], [0, 3.6], [1.6, 0.6]], o); return; }
-    for (const u of side ? [3.8] : [-3.9, 3.9]) { cv.part({ ol: 'line' }); cv.ell(H.X(u), H.y - 7.0, side ? 1.8 : 2.3, 2.5, w, { bulge: 0.7 }); cv.part({ ol: 'none', cast: false }); cv.ell(H.X(u + (side ? 0.5 : 0)), H.y - 6.8, side ? 1.0 : 1.35, 1.6, C.dpu || (C.dpu = silk6('#241c30')), { n: [0, 0] }); cv.glaze(H.X(u - 0.5), H.y - 7.6, 0.5, 0.5, '#ffffff', 0.95); }
-    for (const u of side ? [6.0, 3.4, 0.8] : [-6.6, -4.0, -1.3, 1.3, 4.0, 6.6]) { cv.part({ ol: 'soft' }); cv.poly(at(H, [[u - 1.2, -3.3 + Math.abs(side ? 0 : u) * 0.06], [u, -0.9], [u + 1.2, -3.3 + Math.abs(side ? 0 : u) * 0.06]]), w, { n: 'bevel', bw: 0.3, bs: 0.5 }); }
-  },
-  // ヒトデの 髪飾り（頭の 横）
-  starfish(cv, H, view, C) {
-    const S = C.S, side = view === 'side', back = view === 'back', m = C.sf || (C.sf = silk6(S.a)), d = C.sd || (C.sd = silk6(S.b)), u = side ? -1.0 : back ? -5.4 : 5.4, v = -7.8, z = side ? 0.86 : 1; cv.part({ ol: 'line' });
-    const pts = star(u, v, 4.7 * z, 2.2 * z, 5, -78); cv.poly(at(H, pts), m, { n: 'bevel', bw: 1.2, bs: 0.7, cx: 0.85 });
-    for (let i = 0; i < 5; i++) { const a = (-78 + i * 72) * DEG; for (const r of [1.5, 2.9]) { cv.part({ ol: 'none', cast: false }); cv.ell(H.X(u + Math.cos(a) * r * z), H.y + v + Math.sin(a) * r * z, 0.42, 0.42, d, { bulge: 0.6 }); } } cv.part({ ol: 'none', cast: false }); cv.ell(H.X(u), H.y + v, 0.6, 0.6, d, { bulge: 0.6 });
-  },
   // 金魚ばち（第146回。丸い ガラス・水・赤い 金魚と 水草）
   kinbachi(cv, H, view, C) {
     const x = H.X(0), y = H.y, g = C.gl || (C.gl = silk6('#d4f0fa')), w = C.wa || (C.wa = silk6(C.S.a)), r = C.fi || (C.fi = silk6('#f0502c')), side = view === 'side';
@@ -328,29 +296,6 @@ const HATS = {
     fish(1.6, -4.6, 1, 1); if (!side) fish(-2.6, -6.3, -1, 0.7);
     cv.part({ ol: 'line' }); cv.ell(x, y - 11.4, 6.0, 1.2, w, { bulge: 0.3 }); cv.part({ ol: 'soft' }); cv.stroke(at(H, arc(0, -11.4, 6.0, 1.2, 0, 360, 24)), 0.62, C.trim, { lw: 0.8 });
     cv.glaze(H.X(-5.0), H.y - 8.4, 1.2, 2.1, '#ffffff', 0.7, { parts: [id] });
-  },
-  // 湯おけの かぶと（第156回。さかさに かぶった 木の おけ。金の たが 2本）
-  okehat(cv, H, view, C) {
-    const side = view === 'side', q = side ? -0.6 : 0, m = C.em || (C.em = fab(C.S.a)), dkm = C.es || (C.es = fab(dk(C.S.a, 0.3))), g = C.eg || (C.eg = metalOf(C.S.b)); cv.part({ ol: 'line' }); const id = cv.cur;
-    cv.poly(at(H, [[q - 9.4, -2.6], [q - 7.6, -11.6], ...arc(q, -11.6, 7.6, 1.5, 180, 360, 14), [q + 9.4, -2.6], ...arc(q, -2.6, 9.4, 1.6, 0, 180, 14)]), m, { n: 'sphere', sph: [H.X(q - 1), H.y - 6, 11, 12], cx: 0.95 });
-    for (let i = -2; i <= 2; i++) cv.crease(at(H, [[q + i * 3.0, -11.6], [q + i * 3.7, -1.6]]), 0.2, -0.4, { parts: [id] });
-    for (const [v, r] of [[-9.0, 8.2], [-3.4, 9.35]]) { cv.part({ ol: 'soft' }); cv.stroke(at(H, arc(q, v, r, 1.5, 180, 0, 16)), 0.62, g, { lw: 0.8 }); }
-    cv.part({ ol: 'line' }); cv.ell(H.X(q), H.y - 11.7, 7.6, 1.5, dkm, { bulge: 0.3 }); shineAt(cv, H, id, side ? 2.2 : -4.0, -7.4, 1.2, 1.4, 0.4);
-  },
-  // ユキノコの ぼうし（第157回。雪を かぶった きのこの かさ）
-  kinokohat(cv, H, view, C) {
-    const side = view === 'side', q = side ? -0.6 : 0, m = C.em || (C.em = fab(C.S.a)), w = C.es || (C.es = white6()); cv.part({ ol: 'line' }); const id = cv.cur;
-    cv.poly(at(H, [[q - 11.6, -3.4], [q - 10.4, -8.4], [q - 6.0, -12.0], [q, -13.2], [q + 6.0, -12.0], [q + 10.4, -8.4], [q + 11.6, -3.4], ...arc(q, -3.4, 11.6, 1.7, 0, 180, 14)]), m, { n: 'sphere', sph: [H.X(q - 1), H.y - 7, 13, 11], cx: 0.95 });
-    for (const [u, v, r] of [[-8.6, -5.2, 0.95], [-3.4, -4.2, 1.1], [2.6, -4.4, 1.0], [8.2, -5.4, 0.95]]) { cv.part({ ol: 'none', clip: id, cast: false }); cv.ell(H.X(q + u), H.y + v, r, r * 0.85, silk6(C.S.b)); }
-    if (C.S.lit) { for (const [u, v, r] of [[-5.2, -9.2, 1.7], [1.2, -11.0, 1.5], [6.0, -8.4, 1.8]]) { cv.part({ ol: 'soft', clip: id, cast: false }); cv.ell(H.X(q + u), H.y + v, r, r * 0.85, silk6(C.S.b)); } return; } // 光る きのこ（第158回）
-    cv.part({ ol: 'line' }); cv.poly(at(H, [[q - 9.2, -7.4], [q - 7.4, -12.4], [q - 2.8, -15.4], [q + 2.8, -15.4], [q + 7.4, -12.4], [q + 9.2, -7.4], [q + 6.0, -6.6], [q + 3.4, -8.4], [q, -6.4], [q - 3.6, -8.2], [q - 6.4, -6.4]]), w, { n: 'sphere' });
-  },
-  // 湯上がり手ぬぐい（たたんで 頭に ちょこん。青い すじ）
-  tenugui(cv, H, view, C) {
-    const side = view === 'side', q = side ? -0.4 : 0, m = C.em || (C.em = white6()), b = C.es || (C.es = silk6(C.S.b)), w = side ? 4.6 : 5.8; cv.part({ ol: 'line' }); cv.poly(at(H, [[q - w, -8.4], [q - w - 0.6, -5.8], [q, -6.8], [q + w + 0.6, -5.8], [q + w, -8.4]]), m, { n: 'sphere' });
-    cv.part({ ol: 'line' }); const id = cv.cur; cv.poly(at(H, [[q - w - 0.2, -8.2], [q - w + 0.4, -11.6], [q, -12.4], [q + w - 0.4, -11.6], [q + w + 0.2, -8.2], [q, -9.0]]), m, { n: 'sphere' });
-    for (const v of [-10.6, -9.6]) { cv.part({ ol: 'none', clip: id, cast: false }); cv.stroke(at(H, [[q - w, v + 0.4], [q, v - 0.4], [q + w, v + 0.4]]), 0.3, b); }
-    if (view !== 'back') { cv.part({ ol: 'none', cast: false }); cv.stroke(at(H, [[q - w - 0.2, -6.7], [q, -7.6], [q + w + 0.2, -6.7]]), 0.3, b); }
   },
   halo(cv, H, view, C) { cv.part({ ol: 'line', cast: false }); cv.stroke(at(H, arc(view === 'side' ? -0.6 : 0, -12.6, 5.4, 1.5, 0, 360, 26)), 0.62, C.hm || (C.hm = metalOf('gold')), { lw: 0.8 }); },
   ribbon(cv, H, view, C) { const side = view === 'side', u = side ? -2.4 : view === 'back' ? -4.6 : 4.6, v = -7.6; for (const s of [-1, 1]) { cv.part({ ol: 'line' }); const id = cv.cur; cv.poly(at(H, [[u, v], [u + s * 2.6, v - 2.6], [u + s * 4.4, v - 1.8], [u + s * 4.4, v + 1.6], [u + s * 2.6, v + 2.0]]), C.m, { n: 'sphere', cx: 0.8, cy: 0.8 }); cv.crease(at(H, [[u + s * 0.8, v], [u + s * 3.4, v - 0.5]]), 0.2, -0.46, { parts: [id] }); } cv.part({ ol: 'line' }); cv.ell(H.X(u), H.y + v, 1.15, 1.25, C.m, { bulge: 0.9 }); },

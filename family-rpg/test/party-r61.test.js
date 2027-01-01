@@ -99,36 +99,3 @@ test('第61回: クライアント: 仲間の 結果の 窓は「〜が閉じる
   const game = readFileSync(new URL('../public/js/client/game.js', import.meta.url), 'utf8');
   assert.match(game, /case 'resultClose':/);
 });
-
-// 第155回: 待って いる 相手（リーダー）が いない 時は、仲間は 待たない
-async function fightPair({ onFight = null } = {}) {
-  const { world, papa, kid } = await family();
-  papa.send({ t: 'party', action: 'invite', sid: kid.s.id });
-  kid.send({ t: 'party', action: 'accept' });
-  papa.keepResult = kid.keepResult = true;
-  kid.s.x = FIELD.x + 1; kid.s.y = FIELD.y;
-  fightAt(world, papa, FIELD.x, FIELD.y);
-  assert.ok(papa.inBattle && kid.inBattle);
-  onFight?.(world, papa);
-  for (let i = 0; i < 400 && kid.inBattle; i++) { world.tick(50); papa.flushQueue?.(); kid.flushQueue?.(); await new Promise((r) => setImmediate(r)); }
-  assert.ok(kid.battles.at(-1)?.lines.length && kid.s.reading);
-  return { world, papa, kid, of: (t) => kid.msgs.filter((m) => m.t === t) };
-}
-
-test('第155回: 戦いの とちゅうで リーダーが 切れた・画面を 閉じた: 仲間は 自分で 閉じる（待たない）', { timeout: 60000 }, async () => {
-  for (const gone of [(w, p) => w.disconnect(p.s, p.conn), (w, p) => p.send({ t: 'vis', hidden: true }), (w, p) => { p.s.conn.quietMs = () => 13000; }]) {
-    const { kid } = await fightPair({ onFight: gone });
-    assert.equal(kid.battles.at(-1).followLeader, undefined);
-  }
-});
-
-test('第155回: けっかを 読んで いる 間に リーダーが いなく なった: 切れたら 一緒に 閉じ、画面を 閉じた・ねむった 時は 自分で 閉じられる', { timeout: 60000 }, async () => {
-  { const { world, papa, of } = await fightPair(); world.disconnect(papa.s, papa.conn); assert.equal(of('resultClose').length, 1); }
-  for (const gone of [(p) => p.send({ t: 'vis', hidden: true }), (p) => { p.s.conn.quietMs = () => 13000; }]) {
-    const { world, papa, kid, of } = await fightPair();
-    assert.equal(kid.battles.at(-1).followLeader, 'パパ'); world.tick(50); assert.equal(of('resultFree').length, 0, 'いる 間は 待つ');
-    gone(papa); world.tick(50); world.tick(50);
-    assert.deepEqual(of('resultFree').map((m) => [m.id, m.who]), [[kid.battles.at(-1).id, 'パパ']], '1回だけ');
-    assert.equal(of('resultClose').length, 0, 'かってには 閉じない（まだ 読んで いる ことが ある）');
-  }
-});

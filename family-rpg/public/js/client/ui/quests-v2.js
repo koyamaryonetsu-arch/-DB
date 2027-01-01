@@ -3,10 +3,6 @@
 //   ・qvView(menu) … 「クエスト」を えらんだ 時: 受けて いる 物を えらぶと「やめる？」（サーバーの world/quests-v2.js の qvMenu）
 import { el, toast, confirmBox } from './dom.js';
 import { qvScreen, qvTitles } from '../../shared/data/quests-v2.js';
-import { VEHICLES } from '../../shared/data/vehicles.js';
-
-// ごほうびに 乗り物が ある クエスト: 1行 足す
-const rideLine = (q) => (VEHICLES[q.ride] ? `\nごほうび：乗り物「${VEHICLES[q.ride].name}」` : '');
 
 const CSS = `
 .qv-list .qh { color: var(--muted); font-size: 0.9em; margin: 0 0 0.25em 1.2em; white-space: pre-line; }
@@ -36,11 +32,11 @@ export function qvSection(g) {
   };
   group('受けている', sc.active, (q) => {
     box.append(el('div', { class: 'kv' }, el('span', {}, el('i', { class: 'qdot sub' }), q.name)));
-    box.append(el('div', { class: 'qh', text: q.text + rideLine(q) }));
+    box.append(el('div', { class: 'qh', text: q.text }));
   });
   group('見つけた（後で）', sc.found, (q) => {
     box.append(el('div', { class: 'kv' }, el('span', { class: 'muted' }, el('i', { class: 'qdot ask' }), q.name)));
-    box.append(el('div', { class: 'qh', text: q.text + rideLine(q) }));
+    box.append(el('div', { class: 'qh', text: q.text }));
   });
   group('おわった', sc.done, (q) => box.append(el('div', { class: 'kv' }, el('span', { class: 'muted', text: q.name }), el('span', { class: 'good', text: `称号「${q.title}」` }))));
   if (sc.active.length) box.append(el('div', { class: 'small muted', text: '「クエスト」を選ぶと、受けているクエストをやめられる（後で、続きからできる）。' }));
@@ -67,9 +63,9 @@ export function qvView(menu, more = null) {
     if (!it) return;
     if (it.value === 'ask') { detail.textContent = 'まだ受けていない、たのまれごとの人を見る。'; return; }
     const q = it.q;
-    if (it.value.startsWith('a:')) detail.textContent = `${q.text}${rideLine(q)}\n（選ぶと、このクエストをやめられる。やめても、後で続きからできる）`;
-    else if (it.value.startsWith('f:') || it.value.startsWith('n:')) detail.textContent = q.text + rideLine(q);
-    else detail.textContent = `もらった称号：「${q.title}」${VEHICLES[q.ride] ? `\nもらった乗り物：「${VEHICLES[q.ride].name}」` : ''}${titles.length > 1 ? `\n（称号は、全部で${titles.length}つ）` : ''}`;
+    if (it.value.startsWith('a:')) detail.textContent = `${q.text}\n（選ぶと、このクエストをやめられる。やめても、後で続きからできる）`;
+    else if (it.value.startsWith('f:') || it.value.startsWith('n:')) detail.textContent = q.text;
+    else detail.textContent = `もらった称号：「${q.title}」${titles.length > 1 ? `\n（称号は、全部で${titles.length}つ）` : ''}`;
   };
   const m = menu.mkSub({
     items: rows,

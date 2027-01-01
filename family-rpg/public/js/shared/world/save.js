@@ -20,7 +20,6 @@ import { repairSecret } from '../data/secret.js';
 import { repairAlchemy } from './alchemy.js';
 import { normBank } from './bank.js';
 import { cleanWagon } from '../data/wagon.js';
-import { cleanHold } from '../data/holds.js';
 import { cleanLookEquip } from '../look-equip.js';
 import { cleanVehicles } from '../data/vehicles.js';
 import { repairTrialInfo } from '../data/job-trials.js';
@@ -213,8 +212,6 @@ export function repairChar(c, id) {
   }
   // 見た目装備（ない ことも ある。新しい 項目なので 版は 上げない。shared/look-equip.js）
   cleanLookEquip(c);
-  // 石の 上で 待って いる 仲間の しるし（ない ことも ある。新しい 項目なので 版は 上げない。data/holds.js）
-  cleanHold(c);
   // 乗り物（第37回。ない ことも ある。新しい 項目なので 版は 上げない。data/vehicles.js）
   if (!c.species) cleanVehicles(c);
   // 第50回 N3: 大事な物の すぐ使う ボタン（ない ことも ある。新しい 項目なので 版は 上げない。data/quick-item.js）
@@ -245,18 +242,6 @@ export function repairChar(c, id) {
     favRepair(c);
   }
 
-  // 仲間が 着ていた 新しい 品: 前の 版に もどった 時に 仲間の 中へ しまわれた 物は、また 知っている 物に なったら 持ち主の ふくろへ
-  //   （仲間には ふくろの 画面が ないので、仲間の items に もどすと、家族から 見えなく なる）
-  const mateGear = (e) => {
-    const m = e.char, got = [], cut = (l) => (Array.isArray(l) ? l.filter((x) => !(x && known(ITEMS, x.id) && got.push(x))) : l);
-    if (m.stash && typeof m.stash === 'object') m.stash.items = cut(m.stash.items);
-    if (e.kind === 'monster') m.items = cut(m.items); // もう 入って しまった 分（魔物は はじめから 何も 持って いない）
-    for (const x of got) {
-      const n = Math.max(0, Math.floor(num(x.n, 1))), h = c.items.find((y) => y.id === x.id);
-      if (h) h.n += n; else if (n) c.items.push({ id: x.id, n });
-    }
-    repairChar(m);
-  };
   // 仲間（知らない モンスターは しまう）
   if (Array.isArray(c.companions) || st.companions.length) {
     const all = [...(Array.isArray(c.companions) ? c.companions : []), ...st.companions.splice(0)];
@@ -265,7 +250,7 @@ export function repairChar(c, id) {
       if (!e || !e.key || !e.char) continue;
       if (e.kind === 'monster' && !known(MONSTERS, e.species || e.char.species)) st.companions.push(e);
       else {
-        mateGear(e);
+        repairChar(e.char);
         c.companions.push(e);
       }
     }
@@ -278,7 +263,7 @@ export function repairChar(c, id) {
       if (!e || !e.key || !e.char) continue;
       if (!known(MONSTERS, e.species || e.char.species)) (st.storage = Array.isArray(st.storage) ? st.storage : []).push(e);
       else {
-        mateGear(e);
+        repairChar(e.char);
         c.storage.push(e);
       }
     }

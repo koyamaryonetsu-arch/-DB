@@ -110,8 +110,8 @@ test('第77回: 新しい 書き方（アクセント・ゴースト・タイ・
   // 長さの 合計は かわらない（タイで まとめても）
   assert.equal(ev.reduce((a, e) => a + e.len, 0), 4 + 2 + 2 + 8 + 2 + 2 + 8 + 4 + 2 + 4);
   // たいこ
-  const d = parseNotes('k:2! s:2? h:1 o:1 c:4 p:2 t:1 th:1 tl:2 R:1 rim:1 sh:1 dn:4 dk:2 r:2');
-  assert.deepEqual(d.map((e) => e.drum || 'rest'), ['k', 's', 'h', 'o', 'c', 'p', 't', 'th', 'tl', 'R', 'R', 'sh', 'dn', 'dk', 'rest']);
+  const d = parseNotes('k:2! s:2? h:1 o:1 c:4 p:2 t:1 th:1 tl:2 R:1 rim:1 sh:1 r:2');
+  assert.deepEqual(d.map((e) => e.drum || 'rest'), ['k', 's', 'h', 'o', 'c', 'p', 't', 'th', 'tl', 'R', 'R', 'sh', 'rest']);
   for (const x of DRUMS) assert.ok(d.some((e) => e.drum === x), x);
   assert.equal(d[0].acc, 1.35);
   // さいごの ~ は レガート（くりかえしで つながる）
@@ -155,11 +155,9 @@ test('第77回: 古い チャンネル（w だけ）を 役わりで 新しい �
   for (const [id, tr] of Object.entries(_TRACKS)) {
     const c = compileTrack(tr);
     assert.equal(c.parts.filter((p) => p.role === 'lead').length, 1, id);
-    // 第5部 第3章の c17c（色の ない 大地）と c17_end（おわり）だけは、七つの 音を ならべる 曲（SEVEN5 の 順）。ふしは 川の 笛（role: 'lead' と 書いて ある）
-    assert.equal(c.parts[c.leadIdx], c.parts.find((p) => !p.drums && (!['c17c', 'c17_end'].includes(id) || p.inst === 'wood_flute')), `${id}: 最初の メロディが リード`);
+    assert.equal(c.parts[c.leadIdx], c.parts.find((p) => !p.drums), `${id}: 最初の メロディが リード`);
     for (const p of c.parts) if (!p.drums) assert.ok(INSTRUMENTS[p.inst], `${id}: ${p.inst}`);
-    // 第6部 第1章 第1幕の c18_wreck（傾いた階段）だけは、わざと 4分の5拍子（5拍 × 4 = 20）。どの 区切りも 20ずつで 割り切れる（書きまちがいでは ない）
-    if (id === 'c18_wreck') { assert.equal(c.bar, 20, id); for (const [nm, s] of Object.entries(c.segs)) assert.equal(s.steps % 20, 0, `${id} ${nm}`); } else assert.ok(c.bar === 16 || c.bar === 12, id);
+    assert.ok(c.bar === 16 || c.bar === 12, id);
     assert.ok(c.tonic >= 0 && c.tonic < 12, id);
   }
   // 6/8 の 曲は 1小節 12

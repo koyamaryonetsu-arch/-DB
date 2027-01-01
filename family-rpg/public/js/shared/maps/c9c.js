@@ -104,11 +104,12 @@ const FLIP_SWAP = {
   o: [T.C9C_HOLE, T.C9C_HOLE_C], s: [T.C9C_STONE_LOW, T.C9C_STONE], '@': [T.C9C_SHAFT, T.C9C_SHAFT_UP],
   '^': [T.FLOW_N, T.FLOW_S], v: [T.FLOW_S, T.FLOW_N], '>': [T.FLOW_E, T.FLOW_W], '<': [T.FLOW_W, T.FLOW_E],
 };
+const NO_ESCAPE_HINT9C = 'ふきぬけを落ちて、1階から岸へもどろう';
 function pyrMap(id, name, rows, extra) {
   const t = parseRows16(rows, PYR_LEGEND);
   const m = base(id, name, t, {
     bgm: C9C_TRACKS.pyramid, theme: 'c9c_pyr', bg2d: '#0a0612', sky3d: { bg: '#0a0612', fog: 0x120a1a },
-    dark: false, c9cPyr: true, ...extra,
+    dark: false, c9cPyr: true, noEscape: true, noEscapeHint: NO_ESCAPE_HINT9C, ...extra,
   });
   rows.forEach((r, y) => [...r].forEach((ch, x) => {
     const sw = FLIP_SWAP[ch];

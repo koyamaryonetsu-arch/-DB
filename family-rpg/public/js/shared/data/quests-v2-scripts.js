@@ -7,25 +7,11 @@
 // ・答え（作る 人むけ。家族への 報告には 書かない）: a1 配電盤 … 使う 物を 切ってから 1つずつ 上げる /
 //   a2 雪の 竜 … つららの 角と 青い 氷の 目 / a3 お弁当 … ふわふわ 雲の パンケーキ / a4 合い言葉 … 「せーの！」で みんなで / a5 ブランコ … みんなで 順番を 決めて 交代で（第127回 A班）/
 //   a7 お弁当 … 一口ずつ 分ける / a8 幻灯機 … 筒を そうじして 熱い 空気を 外へ 出す（第140回 A班）
-import { fightLevel } from '../level-cap.js'; // 家族と 一緒の 時の 今の 強さの レベル
 import { askAgain, S, N, proOf } from './fq-common.js';
-import { PART5_C15A_OPEN } from '../maps/c15a-flags.js';
-import { PART5_C15B_OPEN } from '../maps/c15b-flags.js';
-import { PART5_C15C_OPEN } from '../maps/c15c-flags.js';
-import { PART5_C16B_OPEN } from '../maps/c16b-flags.js';
-import { PART5_C16C_OPEN } from '../maps/c16c-flags.js';
-import { TALK_C16B, TALK_C16C, C16_QV_STORY, c16QvScripts } from './quests-c16-scripts.js'; // 第158回: 第2章の より道
-import { TALK_C17A, TALK_C17B, C17_QV_STORY, c17QvScripts } from './quests-c17-scripts.js'; // 第159回: 第3章の より道
-import { PART5_C17A_OPEN } from '../maps/c17a-flags.js';
-import { PART5_C17B_OPEN } from '../maps/c17b-flags.js';
-import { TALK_C15C, C15C_QV_STORY, c15cQvScripts } from './quests-c15c-scripts.js'; // 第153回
-import { TALK_C15B, C15B_QV_STORY, c15bQvScripts } from './quests-c15b-scripts.js'; // 第151回
-import { TALK_C15A, C15A_QV_STORY, c15aQvScripts } from './quests-c15a-scripts.js';
 import { ITEMS } from './items.js';
 import { MONSTERS } from './monsters.js';
 import { colorMon, VARIANT_KINDS } from './variants.js';
 import { QV_VEHICLES } from './qv-items.js';
-import { SIDE_VEHICLES } from './vehicles-side.js';
 import {
   QV_MEET_BY_ID, QV_WANTED, QV_SNOOZE, QV_NEVER, QV_TAKEN, qvFlag, qvKey, qvStep, qvBits, setQv, bitCount, racesOf, needJobText, meetText, wantedOpen,
   QV_TIERS, QV_TIER_TOP, tierName, tierClearedOf, tierOpen, tierSkipped, tierLv, TIER_SKIP_LV, wantedEnc, wantedTierReward, QV_MEET_C14B,
@@ -65,28 +51,27 @@ export const laterSteps = (q) => [
   ['sync'],
 ];
 
-const rideName = (id) => (QV_VEHICLES[id] || SIDE_VEHICLES[id]).name;
 // 乗り物を もらう（いっしょに いる みんな。もう 持って いたら そのまま）
-function vehicleGift(id, to) {
+function vehicleGift(id) {
   return ['call', (run) => {
-    for (const m of to === 'away' ? run.owed : run.everyone) {
+    for (const m of run.everyone) {
       const c = m.char;
       if (!Array.isArray(c.vehicles)) c.vehicles = [];
       if (!c.vehicles.includes(id)) c.vehicles.push(id);
     }
     run.batch.push(['sfx', 'key']);
-    run.say(`${run.who()}は${rideName(id)}をもらった！\n（メニューの「乗り物」で、走る時に乗れる）`);
+    run.say(`${run.who()}は${QV_VEHICLES[id].name}をもらった！\n（メニューの「乗り物」で、走る時に乗れる）`);
   }];
 }
-// ごほうび（お金・品・乗り物・卵・しょうごう）。q … QV_MEET か QV_WANTED の 1つ・to 'away' … 遊びの 終わりに ちょうど 切れて いた 人にも（world/scripts.js の owed）
-export function rewardSteps(q, to) {
+// ごほうび（お金・品・乗り物・卵・しょうごう）。q … QV_MEET か QV_WANTED の 1つ
+export function rewardSteps(q) {
   const r = q.reward;
   return [
     ['flag', qvFlag.done(q.id)], ['unflag', qvFlag.on(q.id)],
-    ...(r.gold ? [['gold', r.gold, to]] : []),
-    ...(r.items || []).map(([id, n]) => ['item', id, n, to]),
-    ...(r.vehicle ? [vehicleGift(r.vehicle, to)] : []),
-    ...(r.egg ? [['call', (run) => QV_HOOKS.egg?.(run, r.egg, to)]] : []),
+    ...(r.gold ? [['gold', r.gold]] : []),
+    ...(r.items || []).map(([id, n]) => ['item', id, n]),
+    ...(r.vehicle ? [vehicleGift(r.vehicle)] : []),
+    ...(r.egg ? [['call', (run) => QV_HOOKS.egg?.(run, r.egg)]] : []),
     ['sfx', 'sparkle'],
     ['call', (run) => {
       const c = owner(run);
@@ -101,7 +86,7 @@ export const rewardText = (q) => {
   const r = q.reward;
   return [
     ...(r.items || []).map(([id, n]) => `${ITEMS[id]?.name || id}${n > 1 ? `×${n}` : ''}`),
-    ...(r.vehicle ? [`乗り物「${rideName(r.vehicle)}」`] : []),
+    ...(r.vehicle ? [`乗り物「${QV_VEHICLES[r.vehicle].name}」`] : []),
     ...(r.egg ? ['めずらしい魔物の卵'] : []),
     `${r.gold}ゴールド`, `称号「${r.title}」`,
   ].join('・');
@@ -174,7 +159,7 @@ const MEET_TALK = {
     later: ['そうか…。\nわしは、ここで、ふうふう、しとるよ。', '（気が向いたら、「！」のウツシに話しかけよう）'],
   },
 };
-Object.assign(MEET_TALK, QB_TALK, TALK_C15A, TALK_C15B, TALK_C15C, TALK_C16B, TALK_C16C, TALK_C17A, TALK_C17B);
+Object.assign(MEET_TALK, QB_TALK);
 // 今回は やめておく（自分からは もう 来ない。「！」で 待って いる 人に 話すと いつでも 受けられる）
 export const neverSteps = (q) => [
   ['flag', qvFlag.met(q.id)],
@@ -762,7 +747,7 @@ const a8Spot3 = a8Spot(4, (b) => [
 //   えらぶ 物ごとの せつめい（右か 下の まど）に その 段の ごほうび
 //   st … { cleared（クリアした 数）, skip（飛ばした 段の ビット）, lv（いっしょに 戦う 人の 平均Lv）}
 const tierState = (w, x) => {
-  const lvs = (x.partyChars?.() || []).filter((c) => c && !c.species && c.level > 0).map(fightLevel);
+  const lvs = (x.partyChars?.() || []).filter((c) => c && !c.species && c.level > 0).map((c) => c.level);
   return { cleared: tierClearedOf(x.quest(qvKey(w.id, 'c')), x.flag(qvFlag.done(w.id))), skip: x.quest(qvKey(w.id, 'x')) || 0, lv: lvs.length ? lvs.reduce((a, b) => a + b, 0) / lvs.length : 0 };
 };
 const beaten = (st, t) => t < st.cleared && !tierSkipped(st.skip, t);
@@ -893,11 +878,6 @@ export const QV_SCRIPTS = {
   // 第147回 A役
   qv_a11_host: a11Host, qv_a12_host: a12Host, ...Object.fromEntries(A11.flatMap((e) => [[e.id, a11Door(e)], [`${e.id}_to`, a11To(e)]])),
   qv_a8_host: a8Host, qv_a8_spot1: a8Spot1, qv_a8_spot2: a8Spot2, qv_a8_spot3: a8Spot3,
-  ...(PART5_C16B_OPEN || PART5_C16C_OPEN ? c16QvScripts({ hostScript, hooks: QV_HOOKS, openB: PART5_C16B_OPEN, openC: PART5_C16C_OPEN }) : {}), // 第158回
-  ...(PART5_C17A_OPEN || PART5_C17B_OPEN ? c17QvScripts({ hostScript, hooks: QV_HOOKS, openA: PART5_C17A_OPEN, openB: PART5_C17B_OPEN }) : {}), // 第159回
-  ...(PART5_C15C_OPEN ? c15cQvScripts({ hostScript, hooks: QV_HOOKS }) : {}), // 第153回
-  ...(PART5_C15B_OPEN ? c15bQvScripts({ hostScript, hooks: QV_HOOKS }) : {}), // 第151回 第2幕（quests-c15b-scripts.js）
-  ...(PART5_C15A_OPEN ? c15aQvScripts({ hostScript, rewardSteps, bitOn, dirty }) : {}), // 第150回 第5部（quests-c15a-scripts.js）
   ...qbScripts({ QV_HOOKS, askSteps, acceptSteps, talk: MEET_TALK }),
   qv_board: (x) => qvBoard(x),
   // しおさいの港の 手配書の 係（大陸の 町は 人の 絵だけ）
@@ -905,5 +885,5 @@ export const QV_SCRIPTS = {
   ...Object.fromEntries(QV_WANTED.map((w) => [`qv_fight_${w.id}`, wantedFight(w)])),
 };
 // パーティーの みんなで 見る（戦いが ある・家族の 出し物・ごほうびを もらう 所 … 品は いっしょに いる みんなに）
-export const QV_STORY_SCRIPTS = [...(PART5_C16B_OPEN || PART5_C16C_OPEN ? C16_QV_STORY : []), ...(PART5_C17A_OPEN || PART5_C17B_OPEN ? C17_QV_STORY : []), 'qv_a1_host', 'qv_a1_gen', 'qv_a2_host', 'qv_a3_host', 'qv_a4_mc', 'qv_a5_host', 'qv_a6_host', 'qv_a7_host', 'qv_a7_box3', 'qv_a8_host', 'qv_a8_spot3', 'qv_a9_host', 'qv_a10_host', 'qv_a11_host', 'qv_a12_host', ...(PART5_C15A_OPEN ? C15A_QV_STORY : []), ...(PART5_C15B_OPEN ? C15B_QV_STORY : []), ...(PART5_C15C_OPEN ? C15C_QV_STORY : []), ...QV_WANTED.map((w) => `qv_fight_${w.id}`)];
+export const QV_STORY_SCRIPTS = ['qv_a1_host', 'qv_a1_gen', 'qv_a2_host', 'qv_a3_host', 'qv_a4_mc', 'qv_a5_host', 'qv_a6_host', 'qv_a7_host', 'qv_a7_box3', 'qv_a8_host', 'qv_a8_spot3', 'qv_a9_host', 'qv_a10_host', 'qv_a11_host', 'qv_a12_host', ...QV_WANTED.map((w) => `qv_fight_${w.id}`)];
 export const QV_SPOTS = { snow: SNOW.map((s) => s[1]), star: STAR_ITEMS.map((s) => s[1]), pail: PAILS.map((s) => s[1]), kid: KIDS.map((s) => s[1]) };

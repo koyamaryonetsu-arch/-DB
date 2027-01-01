@@ -4,7 +4,6 @@
 // → 5階より 上へ（c8_engine）→ 初代大魔王クッパード（c8_bowser）
 // ようさいの しかけ（千年前の プロペラ・たいほう・シャッター → 今の 残がいの かたむいた 板・すべる ゆか）・木の 根（今）→ かべの すきま（千年前）・
 // ゆげの 通路・時をこえる手紙（より道 2つ・5階の なぞとき）。戦いの 中みは B。ここでは 戦いは テストの 中で 勝たせる
-import { trapShut } from './trap-util.js';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { GameWorld } from '../public/js/shared/world/world.js';
@@ -550,10 +549,10 @@ test('ゆげの 通路（6階）: a と b は となりあわない・間に ど
     for (const [dx, dy] of D4) assert.ok(!other.has(`${p.x + dx},${p.y + dy}`), `(${p.x},${p.y}) の となりに ちがう 組の ゆげが ない`);
     const wait = D4.some(([dx, dy]) => {
       const x = p.x + dx, y = p.y + dy;
-      return !trapShut(m, x, y, (f) => f === '@fireA') && !trapShut(m, x, y, (f) => f === '@fireB') && !A.has(`${x},${y}`) && !B.has(`${x},${y}`);
+      return !isBlocked(m, x, y, (f) => f === '@fireA') && !isBlocked(m, x, y, (f) => f === '@fireB') && !A.has(`${x},${y}`) && !B.has(`${x},${y}`);
     });
     assert.ok(wait, `(${p.x},${p.y}) の となりに 待てる ゆか`);
-    assert.equal(effectiveTile(m, p.x, p.y, (f) => f === (A.has(k(p)) ? '@fireA' : '@fireB')), T.C8C_STEAM, '吹き出している 時は わなが 出る（道は ふさがない）');
+    assert.equal(effectiveTile(m, p.x, p.y, (f) => f === (A.has(k(p)) ? '@fireA' : '@fireB')), T.C8C_STEAM, '吹き出している 時は 通れない');
     assert.ok(!isBlocked(m, p.x, p.y, (f) => f === (A.has(k(p)) ? '@fireB' : '@fireA')), '吹き出していない 時は 通れる');
     assert.equal(NOW(6).tiles[p.y * 32 + p.x], T.C8C_CRUSH, '今の がわは 通路が つぶれている');
   }
@@ -566,12 +565,12 @@ test('ゆげの 通路（6階）: a と b は となりあわない・間に ど
     const [x, y] = q.shift();
     for (const [dx, dy] of D4) {
       const nx = x + dx, ny = y + dy;
-      if (trapShut(m, nx, ny, has) || seen.has(`${nx},${ny}`)) continue;
+      if (isBlocked(m, nx, ny, has) || seen.has(`${nx},${ny}`)) continue;
       seen.add(`${nx},${ny}`);
       q.push([nx, ny]);
     }
   }
-  assert.ok(!seen.has(`${P.up.x},${P.up.y + 1}`), 'ずっと 同じ 時間では 無傷で 通れない');
+  assert.ok(!seen.has(`${P.up.x},${P.up.y + 1}`), 'ずっと 同じ 時間では 通れない');
 });
 
 test('階段（第71回）: 上ると 上の 階の 下への 階段の 真上・下りると 下の 階の 上への 階段の 真上', () => {

@@ -1,14 +1,4 @@
 // ゲーム ぜんたいの しんこう
-import { withCap } from '../shared/level-cap.js';
-import { SideGame } from './famact.js';
-import { RaceGame } from './race.js';
-import { TennisGame } from './tennis.js';
-import { FuuraFly } from './fuura-fly.js';
-import { useLand } from '../shared/land-names.js'; // 第150回: 家族が つけた 名前
-import { closeNameLand } from './ui/name-land.js';
-import { onTogether, closeTogether } from './ui/together.js'; // 第159回
-import { clearTitle17 } from './ui/title17.js';
-import { clear18 } from './ui/pic18.js'; // 第6部: 画面 いっぱいの 絵
 import { setDishes } from './dish-field.js';
 import { updateTreasureAsk } from './ui/treasure.js';
 import { stuckNow, turnLost, recallTurns } from './battle-ready.js';
@@ -19,7 +9,6 @@ import { GameAudio, _TRACKS } from './audio.js';
 // 第77回 C: 場面で かわる 音楽（戦いの 曲・ピンチ・だん・ダンジョンの 深さ・昼夜・まわりの音）
 import { SceneAudio } from './audio-scene.js';
 import { MONSTERS } from '../shared/data/monsters.js';
-import { isFdMap } from '../shared/data/family-dungeon.js';
 import { Field } from './field.js';
 import { Hud, STAMPS } from './ui/hud.js';
 import { FieldMenu, openWorldMap } from './ui/menu.js';
@@ -28,16 +17,7 @@ import { BattleScene } from './battle.js';
 import { showTitle, showLogin, showSelect, showCreate, showLoading, saveWhere } from './ui/title.js';
 import { showServerDown } from './ui/syncui.js';
 import { toast, confirmBox, el } from './ui/dom.js';
-import { pracTag } from './ui/prac-tag.js'; // 家族ダンジョンの 練習中の 札
-import { fdPrizeMsg } from './fd-prize.js'; // 家族ダンジョンの ごほうび（自分の 分だけ）
-import { MysteryView } from './mystery.js';
-import { FdKitWindow } from './fd-kit.js'; // 家族ダンジョンの 出発の 前に 選ぶ 職業と 装備
-import { fdInvite } from './fd-invite.js'; // 家族ダンジョンの 鐘の 窓
-import { warpAsk, warpAskEnd } from './warp-ask.js'; // 「一緒に行く？」の 窓
-import { calmAsk } from './calm.js'; // 画面の 手が あいたら 教える
-import { partyInvite } from './party-invite.js'; // パーティーの さそいの 窓
 import { MAPS } from '../shared/maps/index.js';
-import { noteTrail } from './c15b-view.js'; // 第151回: 草の 海の 道
 import { applyBattlePrefs, applyUiFont } from './prefs.js';
 import { SkyClient } from './sky.js';
 // 第50回 N3: 大事な物の すぐ使う ボタン
@@ -61,13 +41,7 @@ import { onMonLive } from './ui/monarena-live.js';
 // 第117回 T班: 第75回・第89回の 宝の地図が いっぱいの ときに どれを 捨てるか 聞く まど（'tmAsk'）は なくした（持てる 地図は 99まい）
 // 第89回: 家族の ボス・物語の 戦いに「戦いに入る」ボタン
 import { JoinButton } from './ui/join-btn.js';
-import { onTrapHurt } from './trap-view.js';
-import { clearBack15 } from './c15b-view.js';
 import { unpackSelf } from '../shared/slim-self.js'; // 第137回 T: 軽い 'self'
-import { objectiveOf } from './quest-eyes.js'; // 第158回: 山ごとに ちがう 目標
-
-// 遊びの 間 ずっと 出て いて、さわれない 箱（watchStuck）。タップを 通す・窓の 下に する きまりは style.css の「#ui > .qs-hud」の 所
-const BOARDS = ['c14c-board', 'qs-hud', 'c10-lava', 'c10b-hud', 'c10c-hud', 'qs-pop'];
 
 export class Game {
   constructor(net) {
@@ -78,12 +52,6 @@ export class Game {
     this.audio.placeOf = () => this.field?.areaName?.();
     this.sceneAudio = new SceneAudio(this.audio, { tracks: _TRACKS, maps: MAPS, monsters: MONSTERS });
     this.field = new Field(this);
-    this.side = new SideGame(this);
-    this.race = new RaceGame(this);
-    this.tennis = new TennisGame(this);
-    this.fly = new FuuraFly(this); // フウラと飛ぶ（第6部）
-    this.fdKit = new FdKitWindow(this);
-    this.myst = new MysteryView(this); // 謎解きの扉（client/mystery.js）
     this.hud = new Hud(this);
     // 昼・夜の 時計と 大鳥フウラ（sky.js）
     this.sky = new SkyClient(this);
@@ -266,15 +234,6 @@ export class Game {
     // 第95回 A班: 水・もの音の 表示（戦いの 間は かくす ので フィールドの 外でも よぶ）
     this.c10bHud.update();
     this.c10cHud.update();
-    if (!inField && this.side.el) this.side.close(); // 同じ キャラを 別の 機械で 始めた 時など（キャラ選びの 画面に 重ねない）
-    if (inField && this.side.frame(dt)) return; // 家族ダンジョン 2つ目: 横から見る 冒険（client/famact.js）
-    if (!inField && this.race.el) this.race.close();
-    if (!inField && this.tennis.el) this.tennis.close();
-    if (inField && this.race.frame(dt)) return; // 3つ目: レース（client/race.js）
-    if (inField && this.tennis.frame(dt)) return; // 4つ目: テニス（client/tennis.js）
-    if (!inField && this.fly.el) this.fly.close();
-    if (inField && this.fly.frame(dt)) return; // フウラと飛ぶ（client/fuura-fly.js）
-    this.myst.frame();
     if (inField) {
       const canMove = !this.busy && !this.menuOpen && !this.input.busy;
       this.watchStuck(dt, canMove);
@@ -375,11 +334,8 @@ export class Game {
       return;
     }
     if (this.state !== 'field' || this.busy || this.menuOpen) return;
-    if (this.myst.hold(a)) return; // 謎解きの扉の 窓を 閉じた すぐ後の 押しすぎ
     if (a === 'a') this.field.interact();
     else if (a === 'b' || a === 'menu') this.openMenu();
-    else if (this.myst.on && (a === 'map' || a === 'quick')) this.myst.book();
-    else if (this.myst.on && a === 'chat') this.myst.openTell();
     else if (a === 'map') openWorldMap(this);
     else if (a === 'chat') this.hud.chatInput();
     else if (a === 'fly') this.sky.toggle();
@@ -429,7 +385,6 @@ export class Game {
     if (changed) {
       this.audio.sfx('stairs');
       this.hud.lastArea = null;
-      this.refreshObjective(); // 山ごとに ちがう 目標（第158回）
     }
   }
 
@@ -446,9 +401,9 @@ export class Game {
   }
 
   refreshObjective() {
-    if (this.hud?.obj) this.hud.obj.hidden = isFdMap(this.field?.map?.id); // 家族ダンジョンの 中では 物語の 目標を 出さない（上の 1行だけ）
     const leader = this.visitingLeader();
-    this.hud.setObjective(objectiveOf(this), leader?.name);
+    if (leader) this.hud.setObjective(this.party.objective, leader.name);
+    else this.hud.setObjective(this.me?.objective);
   }
 
   async quitToTitle() {
@@ -460,10 +415,8 @@ export class Game {
   leaveField() {
     this.waitNote(false);
     this.field.clearLabels();
-    clearBack15(this.field);
     this.hud.show(false);
     document.getElementById('ui').innerHTML = '';
-    this.myst.reset();
     this.me = null;
     this.keepAwake(false);
   }
@@ -493,7 +446,6 @@ export class Game {
         break;
       case 'welcome':
         this.welcomed = true;
-        useLand(m.land); // 第150回
         this.chars = m.chars;
         setDishes(m.chars); // 第147回: 祭りの 食卓の わが家の一品
         this.timeOffset = (m.serverTime || Date.now()) - Date.now();
@@ -511,18 +463,6 @@ export class Game {
         }
         if (this.state !== 'title') showLogin(this, m.reason, m.code);
         break;
-      case 'land': // 第150回: 家族が つけた 名前（地図・場所の 名前・目標の 文に 入る）
-        useLand(m.land);
-        this.refreshObjective();
-        if (this.hud) this.hud.lastArea = null;
-        break;
-      case 'together': // 第159回: 家族の だれかが 答えた（ui/together.js）
-        onTogether(this, m);
-        break;
-      case 'choiceClose': this.script.closeChoice(m.runId, m.n); break; // 選ぶ 時間が すぎた
-      case 'landClose': // 名前を つける 人の 通信が 切れた（待って いる 窓を とじる）
-        closeNameLand();
-        break;
       case 'chars':
         this.chars = m.chars;
         setDishes(m.chars);
@@ -538,14 +478,10 @@ export class Game {
           this.net.send({ t: 'play', id: m.id });
         }
         break;
-      case 'enter':
-        useLand(m.land); // 第150回: 家族が つけた 名前
-        return this.onEnter(m);
+      case 'enter': return this.onEnter(m);
       case 'self': {
         const prevJob = this.me?.job;
         this.me = m.char;
-        pracTag(m.prac);
-        this.capMe(m.lvCap);
         // もくひょうは サーバーの ものに あわせる（なかまの イベントの あとも 自分の もくひょう）
         if (m.char?.objective !== undefined) this.refreshObjective();
         this.hud.renderParty();
@@ -555,11 +491,9 @@ export class Game {
       }
       case 'party':
         this.party = m.party;
-        this.capMe(m.party?.members?.find((x) => x.sid === this.sid)?.lvCap);
         this.worldFlagSet = Array.isArray(m.party?.worldFlags) ? new Set(m.party.worldFlags) : null;
         this.worldVisited = Array.isArray(m.party?.worldVisited) ? new Set(m.party.worldVisited) : null;
         this.worldTreasure = Array.isArray(m.party?.worldTreasure) ? m.party.worldTreasure : null;
-        this.worldCaves = m.party?.worldCaves || null; // リーダーの 見つけた 宝の洞窟
         this.sky.onParty(m.party);
         this.hud.renderParty();
         this.refreshObjective();
@@ -573,35 +507,13 @@ export class Game {
       case 'players':
         this.players = m.players;
         break;
-      case 'fa':
-        this.side.onMsg(m);
-        break;
-      case 'my': this.myst.onMsg(m); break;
-      case 'rc':
-        this.race.onMsg(m);
-        break;
-      case 'tn':
-        this.tennis.onMsg(m);
-        break;
-      case 'ff': this.fly.onMsg(m); break;
       case 'setPos':
         this.applyPos(m.map, m.x, m.y, m.dir, m.seq, m.fly);
-        if (this.hud?.obj) this.hud.obj.hidden = isFdMap(m.map); // 家族ダンジョン
         break;
       case 'fly':
         this.sky.onFly(m);
         break;
-      case 'calmAsk':
-        calmAsk(this, wait);
-        break;
-      case 'warpAsk':
-        warpAsk(this, m, wait, confirmBox, toast);
-        break;
-      case 'warpAskEnd':
-        warpAskEnd(this, m.id);
-        break;
       case 'flyAsk':
-        warpAskEnd(this); // 空の「一緒に乗る？」と 重ねない
         this.sky.onAsk(m);
         break;
       case 'flyAskEnd':
@@ -613,37 +525,23 @@ export class Game {
       case 'snap':
         this.field.onSnap(m);
         break;
-      case 'trail':
-        noteTrail(this.field, MAPS, m);
-        break;
       case 'hurt':
         // ようがんの 地面（第3章。shared/world/hazards.js）
         this.onHurt(m);
         break;
       case 'script':
-        if (this.staleAgain(m)) break;
-        // 送った 返事への 答えが 来た（ui/script.js の ack）。戦いの けっかを 待つ 前に しるす（待って いる 間に 聞き直しの 答えが 来ても、2回 ならべない）
-        this.ackRun = null;
-        this.curRun = m.runId;
         this.scriptEnded = false;
         {
           // まって いる 間に 次の 戦いが 始まった（前の 戦いの けっかを ゆっくり 読んで いた など）: 見て いる だけの 場面は 飛ばす
           const n = this.battleCount || 0;
           await this.waitBattleClosed();
           if (m.spectator && n !== (this.battleCount || 0)) m.skip = true;
-          if (m.runId === this.cutRun) m.skip = m.spectator = true;
         }
         // 見て いる 場面は、リーダーが 次へ 進めるまで 続いて いる（scriptEnd まで。watchStuck が「止まった」と まちがえない ように。第135回 F6）
         this.watchRun = m.spectator ? m.runId : null;
         this.script.enqueue(m);
         break;
-      case 'scriptCut': this.cutRun = m.runId; this.script.cutShort(m.runId); break; // みんなが 先へ 進んだ（謎解きの扉。world/mystery.js の passOn）
       case 'scriptEnd':
-        if (this.staleAgain(m)) break;
-        // 次の 台本が もう 始まって いる: 前の 台本の おわりの 知らせで、次の 台本を 終わらせない
-        if (m.runId !== undefined && this.curRun && m.runId !== this.curRun) break;
-        this.curRun = null;
-        this.ackRun = null;
         await this.waitBattleClosed();
         if (m.runId === undefined || m.runId === this.watchRun) this.watchRun = null;
         // とちゅうで 切れた 台本: 出したままの 役者・かくしたままの 人を のこさない（第135回 F6）
@@ -686,17 +584,15 @@ export class Game {
       case 'battleEnd': return this.onBattleEnd(m);
       // 第61回: リーダーが けっかの まどを とじた（パーティーで いっしょに たたかった 時）
       case 'resultClose':
-        if (this.battle && (m.id === undefined || this.battle.id === m.id)) { this.battle.leaderClose(); if (m.all) this.battle.closeResult?.(); }
+        if (this.battle && (m.id === undefined || this.battle.id === m.id)) this.battle.leaderClose();
         break;
-      // 第155回: 待って いた リーダーの 通信が 切れた・画面が 閉じた → 自分で 閉じられる
-      case 'resultFree':
-        if (this.battle && (m.id === undefined || this.battle.id === m.id)) this.battle.leaderFree(m.who);
-        break;
-      case 'fdKit': this.fdKit.onMsg(m); break;
-      case 'fdPrize': fdPrizeMsg(this, m, wait); break;
       case 'invite': {
-        if (m.fd) { fdInvite(this, m, wait, confirmBox); break; } // 家族ダンジョンの 鐘（client/fd-invite.js）
-        partyInvite(this, m, wait, confirmBox); // 話・戦いの 間は 出さず、終わってから（client/party-invite.js）
+        // たたかいや かいわの あいだは おわるまで まつ
+        for (let i = 0; i < 600 && (this.state !== 'field' || this.busy || this.menuOpen); i++) await wait(200);
+        if (this.state !== 'field') break;
+        this.audio.sfx('join');
+        const ok = await confirmBox(this.input, `${m.from}からパーティーのおさそいが来た！\n一緒に冒険する？\n（${m.from}のストーリーを手伝うよ。自分のストーリーは進まないけど、レベルやお金はもらえる）`, '入る！', '今はいい', (x) => this.audio.sfx(x));
+        this.net.send({ t: 'party', action: ok ? 'accept' : 'decline' });
         break;
       }
       case 'toast':
@@ -707,11 +603,11 @@ export class Game {
         });
         else {
           if (m.sfx) this.audio.sfx(m.sfx);
-          if (!this.myst.notice(m.text)) toast(m.text, m.afterBattle ? 6000 : m.ms, { tap: !!m.tap });
+          toast(m.text, m.afterBattle ? 6000 : m.ms);
         }
         break;
       case 'chat':
-        this.hud.addChat(m.from, m.text, m.stamp); this.myst.onChat(m.from, m.stamp ? `「${m.stamp}」` : m.text);
+        this.hud.addChat(m.from, m.text, m.stamp);
         if (this.state === 'field') this.field.bubble(m.sid === this.sid ? this.sid : m.sid, m.stamp || m.text);
         this.audio.sfx('stamp');
         break;
@@ -755,37 +651,17 @@ export class Game {
     // 時計で はかる（画面の コマが おそい 端末でも おなじ 3びょう）
     const now = performance.now();
     const w = this.stuckT || (this.stuckT = {});
-    // 画面が 止まって いた 間（スマホを 閉じて いた・大きな 絵を かいて いた）は、待った 時間に 数えない（1コマで 長くて 1.5びょう）
-    const gap = now - (this.stuckAt || now) - 1500;
-    this.stuckAt = now;
-    if (gap > 0) for (const k of Object.keys(w)) if (w[k]) w[k] += gap;
     const ui = document.getElementById('ui');
     // 見えている まど（会話・メニュー・お店・えらぶ ところ など）
     const shown = [...ui.children].some((x) => !x.hidden && x.id !== 'rescue' && x.getClientRects().length > 0);
-    // そのうち、文や えらぶ 所（組の ようすの 表・遊びの 案内のように、ずっと 出て いて さわれない 箱は 数えない。待ちの 知らせと 助けの ボタンが 出なく なる ため）
-    const open = shown && [...ui.children].some((x) => !x.hidden && x.id !== 'rescue' && !BOARDS.some((c) => x.classList?.contains(c)) && x.getClientRects().length > 0);
     const curtain = document.getElementById('curtain');
     const dark = curtain?.classList.contains('on');
     const since = (k, on) => { w[k] = on ? (w[k] || now) : 0; return w[k] ? now - w[k] : 0; };
-    if (this.script.running && this.script.restUntil > now) w.still = w.push = 0; // 第159回: 台本の 長い 間（文の 出ない 場面）は 止まって いない。時間が すぎても 進まない 時は、そこから 数える
     // 見て いる 人が リーダーを 待って いる 間（台本の つぎの ところが まだ 来て いない）は 止まって いない。
     //   ここで おわりに すると、場面の とちゅうで カメラや 夜の 色・役者の 前の 自分が もとに もどって しまう（第135回 F6）。
     //   ずっと 来ない 時は 下の「動けない時はここ」（動こうと した 時は 4びょう・何も しない 時は 30びょう）
     const waiting = !!this.watchRun && this.busy && !this.script.running;
-    // 自分が 進めて いて、読み終わった 返事を 送った あと（サーバーから 次の ところが まだ 来て いない）も おなじ。
-    //   外の 回線が 遅い・画面が 重い 時、前は 3びょうで 場面を おわりに して いた（stuck:busy）。
-    //   来ない 時は 8びょうごとに、同じ 返事を もう一度 送って 聞く（again。サーバーは 番号 n で 見分けるので、2回 進まない。
-    //   続きが あれば 続きが、もう おわって いれば おわりの 知らせが 来る）。番号の ない 前の 版の サーバーには、1回だけ resync
-    const asked = !!this.ackRun && this.busy && !this.script.running;
-    if (this.ackSeen !== this.ackRun) { this.ackSeen = this.ackRun; w.asked = w.waiting = w.note = 0; }
-    if (since('asked', asked && !this.battleClosing && this.net.status === 'ok') > 8000) {
-      const a = this.ackRun;
-      w.asked = 0;
-      a.asks = (a.asks || 0) + 1;
-      if (a.asks === 1) reportError(this, new Error('no answer to script'), 'stuck:answer');
-      if (a.n !== undefined) this.net.send({ t: 'ack', runId: a.runId, n: a.n, choice: a.choice, again: true });
-      else if (a.asks === 1) this.net.send({ t: 'resync' });
-    } else if (since('busy', this.busy && !waiting && !asked && !this.script.running && !this.battleClosing) > 3000) {
+    if (since('busy', this.busy && !waiting && !this.script.running && !this.battleClosing) > 3000) {
       w.busy = 0;
       reportError(this, new Error('busy without script'), 'stuck:busy');
       this.endScript();
@@ -815,13 +691,13 @@ export class Game {
     // だいほんの とちゅうで 何も 出ないまま 長く とまっている・うごこうと しても うごけない: たすけの ボタン
     // （エンディングの ふりかえり〈ui/script.js の roll〉が 流れている 間は 止まっていない）
     const still = since('still', this.busy && this.script.running && !shown && !this.script.rolling);
-    const push = since('push', !canMove && !open && !!(this.input.dir.x || this.input.dir.y));
+    const push = since('push', !canMove && !shown && !!(this.input.dir.x || this.input.dir.y));
     // 2びょう いじょう 待ったら、なぜ 動けないかを 小さく 知らせる
-    this.waitNote(since('note', (waiting || asked) && !open && !this.battleClosing) > 2000, waiting ? undefined : '次の場面を待っています…');
-    const wait30 = since('waiting', (waiting || asked) && !open && !this.battleClosing);
+    this.waitNote(since('note', waiting && !shown && !this.battleClosing) > 2000);
+    const wait30 = since('waiting', waiting && !shown && !this.battleClosing);
     if (still > 15000 || push > 4000 || wait30 > 30000) this.showRescue();
     // 動ける・文が また 出た（場面が 進んだ）なら 止まって いない。大事な 場面の 絵の 上に のこさない
-    else if ((canMove || (open && this.busy)) && this.rescueBtn && !this.rescueBtn.hidden) this.rescueBtn.hidden = true;
+    else if ((canMove || (shown && this.busy)) && this.rescueBtn && !this.rescueBtn.hidden) this.rescueBtn.hidden = true;
   }
 
   // 戦いの 見張り: 自分の 番なのに コマンドの まどが 出ない まま → 出しなおす。それでも だめなら 立てなおす
@@ -907,18 +783,15 @@ export class Game {
   }
 
   // 見て いる 人が リーダーを 待って いる 間の 小さな 知らせ（トーストと 同じ 所・同じ 形。待ち おわったら すぐ 消える。第135回 F6）
-  waitNote(on, text = 'リーダーが読み終わるのを\n待っています') {
+  waitNote(on) {
     if (on === !!this.waitEl) return;
     this.waitEl?.remove();
-    this.waitEl = on ? el('div', { class: 'win t wait-note', text }) : null;
+    this.waitEl = on ? el('div', { class: 'win t wait-note', text: 'リーダーが読み終わるのを\n待っています' }) : null;
     if (on) document.getElementById('toast')?.append(this.waitEl);
   }
 
   endScript() {
     this.waitNote(false);
-    closeNameLand(); // 第150回: 待って いる 立て札
-    closeTogether();
-    clearTitle17();
     this.busy = false;
     if (this.field) this.field.lookAt = null;
     this.sky.scriptEnd();
@@ -933,9 +806,6 @@ export class Game {
 
   // ようがんの 地面で ダメージ: 画面が 赤く 光る（はじめての ときだけ せつめい）
   onHurt(m) {
-    // 時間の わな（kind 'trap'・わなの 毒 'trapPoison'。shared/world/traps.js）。文は わなごと
-    if (m.kind === 'trapPoison') return void onTrapHurt(this, m);
-    if (m.kind === 'trap') onTrapHurt(this, m);
     // 第5章 Step 6: 大地の こどう（kind 'tremor' … ふるえ始めた・'rock' … 落石に 当たった。shared/world/tremor.js）。ことばは サーバーの toast
     if (m.kind === 'tremor') {
       this.audio.sfx('rumble');
@@ -957,7 +827,7 @@ export class Game {
     clearTimeout(this.hurtT);
     this.hurtT = setTimeout(() => c.classList.remove('hurt'), 180);
     const now = performance.now();
-    if (m.kind !== 'trap' && !(this.hurtToastAt > now - 20000) && !this.field?.qs?.h) { // 第142回 Q: 竜の卵を 運ぶ 間は、上の 帯（卵の 温かさ）を かくさない
+    if (!(this.hurtToastAt > now - 20000) && !this.field?.qs?.h) { // 第142回 Q: 竜の卵を 運ぶ 間は、上の 帯（卵の 温かさ）を かくさない
       this.hurtToastAt = now;
       toast('あつい！溶岩の熱で、ダメージを受けた！\n（熱を防ぐ方法が、どこかにあるかもしれない…）', 4200);
     }
@@ -971,7 +841,6 @@ export class Game {
   // がめんの じょうたいを まっさらに する（つなぎなおし など）
   resetUI() {
     this.menu.close();
-    this.fdKit.reset();
     this.script.reset();
     this.input.stack.length = 0;
     if (this.battle) {
@@ -989,31 +858,18 @@ export class Game {
     this.busy = false;
     this.scriptEnded = false;
     this.watchRun = null;
-    this.ackRun = null;
-    this.curRun = null;
     this.waitNote(false);
-  }
-
-  // 家族と 一緒の 時の レベルの 上限（shared/level-cap.js）: 送られた 数を 自分と 仲間に つける（強さ・装備の 画面も 今の 強さで 計算する）
-  capMe(lv) {
-    if (!this.me) return;
-    withCap(this.me, lv);
-    const on = new Map([...(this.party?.supports || []), ...(this.party?.wagon || [])].filter((x) => x.owner === this.me.id).map((x) => [x.key, x.lvCap]));
-    for (const e of this.me.companions || []) withCap(e?.char, on.get(e?.key));
   }
 
   onEnter(m) {
     this.resetUI();
-    pracTag(m.prac);
     this.me = m.char;
     this.sid = m.sid;
     this.lastCharId = m.char.id;
     this.party = m.party;
-    this.capMe(m.lvCap);
     this.worldFlagSet = Array.isArray(m.party?.worldFlags) ? new Set(m.party.worldFlags) : null;
     this.worldVisited = Array.isArray(m.party?.worldVisited) ? new Set(m.party.worldVisited) : null;
     this.worldTreasure = Array.isArray(m.party?.worldTreasure) ? m.party.worldTreasure : null;
-    this.worldCaves = m.party?.worldCaves || null; // リーダーの 見つけた 宝の洞窟
     this.players = m.players || [];
     this.posSeq = m.posSeq || 0;
     // サーバーの 時こく（昼・夜の 時計を あわせる）
@@ -1050,21 +906,12 @@ export class Game {
     }
   }
 
-  // 聞き直し（watchStuck）への 答え（again）が、もとの 答えより あとに 来た: もう 先へ 進んで いるので 使わない（同じ 場面を 2回 出さない）
-  staleAgain(m) {
-    const a = this.ackRun;
-    return !!m.again && !(a && a.runId === m.runId && (m.t === 'battleStart' ? !a.fights?.includes(m.snap?.id) : m.n === undefined || m.n !== a.n));
-  }
-
   async onBattleStart(m) {
-    if (this.staleAgain(m)) return;
     this.battleCount = (this.battleCount || 0) + 1;
     this.menu.close();
     this.waitNote(false);
     if (this.field) this.field.stageView = null;
-    if (this.ackRun) (this.ackRun.fights ||= []).push(m.snap?.id); // もう 見た 戦い（1つの 返事の あとに 戦いが 2つ 続く ことも ある）
     this.script.skipForBattle();
-    clear18(); // 進めて いる 人・もう 読み終えた 人も（絵が 戦いの 上に かぶさらない）
     this.closeFieldUI();
     if (this.battle) {
       this.battle.destroy();

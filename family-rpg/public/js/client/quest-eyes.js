@@ -7,14 +7,9 @@ import { visibleMarks, difficultyOf } from '../shared/data/difficulty.js';
 import { askPin } from '../shared/data/subquest-hints.js';
 import { jqSubQuests } from '../shared/data/job-quests.js';
 import { racesOf } from '../shared/data/quests-v2.js';
-import { objectiveSeen, oneWay16 } from '../shared/data/c16bc-objective.js'; // 第158回: 2つの 山に 分かれて いる 時
 import { hasKeyItem, itemCount } from '../shared/stats.js';
 
-// 今の 目標の 文（上の 帯・地図の しるし・クエストの 画面・「相談」が 同じ 物を 見る）
-export const objectiveOf = (game) => {
-  const lead = game.visitingLeader?.();
-  return objectiveSeen(lead ? game.party?.objective : game.me?.objective, game.field?.mapId, (f) => !!(lead ? game.worldFlagSet?.has(f) : game.me?.flags?.[f]));
-};
+export const objectiveOf = (game) => (game.visitingLeader?.() ? game.party?.objective : game.me?.objective);
 
 // 出会いクエストの 条件（shared/world/quests-v2.js の meetEnv と 同じ 形。画面に ある ものだけで）
 function meetEnv(game, c, has) {
@@ -46,8 +41,7 @@ export function marksFor(game) {
   const c = lead && game.worldFlagSet ? { ...game.me, flags: Object.fromEntries([...game.worldFlagSet].map((k) => [k, true])) } : game.me;
   const has = (k) => f.hasFlag(k);
   const subs = lead ? jqSubQuests({}, (k) => !!c.flags[k]) : subQuests(c);
-  const lo = lead && f.others?.get?.(lead.sid);
-  const base = oneWay16(questMarks(c, f.mapId, objectiveOf(game), subs, f.me), objectiveOf(game), f.mapId, lead ? { map: lo ? f.mapId : lead.map, x: lo?.x ?? 0 } : { map: f.mapId, x: f.me.x });
+  const base = questMarks(c, f.mapId, objectiveOf(game), subs);
   const env = { has, meet: meetEnv(game, c, has), inside: (q) => insideMeet(q, f.mapId, f.me.x, f.me.y) };
   const pin = askPin();
   const offers = difficultyOf(game.me).subMarks || pin ? offerMarks(questOffers(c, env), f.mapId, has, pin) : [];

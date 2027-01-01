@@ -11,7 +11,6 @@
 // ・仲間 … 両方の 仲間を のこす（べつべつに 仲間に なった まものは 両方とも。家族の パーティーで 酒場に 来た まものも おなじ）
 // ・預かり所 … お金も 品物も、両方で 預けた・引き出した ぶんを たす
 // ・いる場所・HP・作戦 など … 両方で かわって いたら、あとで 遊んだ ほう
-import { mergeFdRecord } from '../data/fd-record.js';
 import { expForLevel, MAX_LEVEL, computeStats } from '../stats.js';
 import { JOBS, jobBattlesForLevel } from '../data/jobs.js';
 // 第38回 B: 職業の試練（クリアした 数は 多い ほう・受けている 試練の 修行は 多い ほう）。上限は クリアした 数から
@@ -175,7 +174,7 @@ function mergeBody(b, a, t, tLater) {
       case 'flags': case 'chests': case 'visited': case 'searched': case 'dualSeen':
         out[k] = eachKey(vb, va, vt, (x, y, z) => pick(x, y, z, tLater));
         break;
-      case 'quests': out.quests = eachKey(vb, va, vt, (x, y, z, id) => mergeFdRecord(id, y, z) || pick(x, y, z, tLater)); break; // 家族ダンジョンの 記録は よい ほう
+      case 'quests': out.quests = eachKey(vb, va, vt, (x, y, z) => pick(x, y, z, tLater)); break;
       case 'sparkles': out.sparkles = eachKey(vb, va, vt, (x, y, z) => Math.max(num(y), num(z)) || undefined); break;
       case 'explored': out.explored = eachKey(vb, va, vt, (x, y, z) => orBits(y, z)); break;
       case 'keyItems': out.keyItems = mergeSet(vb, va, vt); break;
@@ -199,14 +198,13 @@ function mergeBody(b, a, t, tLater) {
       }
       // 家族の パーティーで 酒場に 来た まものの 知らせ（まだ 見ていない ぶん。world/recruit-share.js）
       // 「わかれる まえ」に あった 知らせは、片方で 見て けした なら もう 出さない
-      // 一緒に 戦った 魔物を 仲間に するか まだ きいて いない ならびも 同じ（片方で 答えた 魔物を、もう一度 きかない）
-      case 'befriendWait': case 'tavernNews': {
+      case 'tavernNews': {
         const arr = (x) => (Array.isArray(x) ? x : []);
         const B = new Set(arr(vb).map(canon));
         const keep = (x) => !B.has(canon(x)) || (va !== undefined && vt !== undefined && arr(va).some((y) => canon(y) === canon(x)) && arr(vt).some((y) => canon(y) === canon(x)));
         const list = [];
         for (const e of [...arr(va), ...arr(vt)]) if (e && keep(e) && !list.some((y) => canon(y) === canon(e))) list.push(clone(e));
-        out[k] = list.length ? list.slice(k === 'befriendWait' ? -30 : -10) : undefined; // 30 … BEFRIEND_WAIT_MAX
+        out.tavernNews = list.length ? list.slice(-10) : undefined;
         break;
       }
       case 'monsterSeq': out.monsterSeq = Math.max(num(va), num(vt), 1); break;

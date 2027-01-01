@@ -27,8 +27,7 @@ function steps(x, plan, flags, after) {
       ? [...N(P.miss[j < P.ans ? j : j - 1]), ...N('（みんなの話を、思い出してみよう）')]
       : [...N(...P.yes), ['flag', flags[k]], ['sync'], ...(k + 1 < plan.length ? [step(k + 1)] : after)]))];
   };
-  const i = firstMissing((k) => x.flag(k), flags);
-  return i < 0 ? after : [step(i)]; // ぜんぶ 決めた すぐ あとで 切れた 人は、さいごの 場面から
+  return step(firstMissing((k) => x.flag(k), flags));
 }
 
 // ───────────── 一らん（クエストの 画面の 名前・ごほうび）─────────────
@@ -105,7 +104,7 @@ const imoFire = (x) => {
   if (x.flag(IMO8.baked) || x.flag(IMO8.done)) return N('あったかい灰の山だ。', 'やきいもの、あまいにおいが、のこっている。');
   const look = N('たき火のそばの、あったかい灰の山だ。', '横に、おいもと、大きな葉っぱが、用意してある。');
   if (!all(x, IMO8_VOICES)) return [...look, ...N('（まずは、焼き方を、聞いてみよう）')];
-  return [...look, ...steps(x, IMO8_PLAN, IMO8_STEPS, imoBaked())];
+  return [...look, steps(x, IMO8_PLAN, IMO8_STEPS, imoBaked())];
 };
 
 // ───────────── 2. 泉の里の、しゃぼん玉 ─────────────
@@ -141,7 +140,7 @@ const bubHost = (x) => {
     if (n < BUB8_PARTS.length) {
       return S(POPO, `準備は、今${n}つ。あと${BUB8_PARTS.length - n}つ！`, '「むくろじの実」は、里の南の出口の、西の木に。\n「麦わらのストロー」は、ホシフルの里の、わらあみのおじいさん。\n作り方は、せんたくのおばさんが、知ってるよ！');
     }
-    return [...S(POPO, '準備、できたね！\n泉の水で、しゃぼん玉を作ろう！'), ...steps(x, BUB8_PLAN, BUB8_STEPS, bubBlown())];
+    return [...S(POPO, '準備、できたね！\n泉の水で、しゃぼん玉を作ろう！'), steps(x, BUB8_PLAN, BUB8_STEPS, bubBlown())];
   }
   return [
     ...S(POPO, 'ねえ、旅の人。', 'このごろ、里の大人たち、空ばっかり見上げて、心配そうなの。'),

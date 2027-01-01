@@ -21,7 +21,6 @@ import { fullHeal, addItem } from '../stats.js';
 import { MONSTERS } from '../data/monsters.js';
 import { SD_HOOKS } from '../data/story-secret.js';
 import { partyOf } from './party.js';
-import { askLetGo } from './ask-free.js';
 import { SD_DOOR_OUT, GATE_ARRIVE, SD_INN_KEEPER } from '../maps/secret-dungeon.js';
 import {
   SD_GATE, SD_NAME, SD_OPEN_FLAG, sdFloorId, sdFloorOf, isSdFloorId, isRestFloor, isGuardFloor, sdGuardian, sdGuardEncounter,
@@ -115,7 +114,7 @@ export function secretEscape(world, s, how) {
   const people = [s];
   for (const sid of p?.members || []) {
     const m = world.sessions.get(sid);
-    if (!m || m === s || !m.inWorld || m.away || m.map !== from || !askLetGo(world, m)) continue;
+    if (!m || m === s || !m.inWorld || m.away || m.busy || m.map !== from) continue;
     people.push(m);
   }
   const gate = MAPS[SD_GATE];
@@ -154,7 +153,7 @@ function gather(run) {
   const p = partyOf(w, s);
   for (const sid of p?.members || []) {
     const m = w.sessions.get(sid);
-    if (!m || m === s || run.parts.includes(m) || !m.inWorld || m.away || m.map !== s.map || !askLetGo(w, m)) continue;
+    if (!m || m === s || run.parts.includes(m) || !m.inWorld || m.away || m.busy || m.map !== s.map) continue;
     m.busy = 'script';
     m.runId = run.id;
     run.parts.push(m);

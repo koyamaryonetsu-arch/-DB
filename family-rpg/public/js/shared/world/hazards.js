@@ -4,7 +4,9 @@
 // ・レバーで 世界が かわって、立っている マスが とおれなく なった 人は、ちかくの とおれる マスへ よける
 import { MAPS, isBlocked, effectiveTile } from '../maps/index.js';
 import { TILE_INFO } from '../tiles.js';
-import { hurtWalkers } from './party-hurt.js';
+import { computeStats } from '../stats.js';
+import { partyOf } from './party.js';
+import { wagonChars } from './wagon.js';
 
 export const HEAT_GUARD = 'c3_heatguard';
 // 1歩で へる HP（さいだいHPの わりあい。すくなくても 2）
@@ -20,8 +22,24 @@ export function stepHazard(world, s, tx, ty) {
   const has = world.hasFlagFn(s);
   const tile = effectiveTile(map, tx, ty, has);
   if (!TILE_INFO[tile]?.hurt || has(HEAT_GUARD)) return false;
-  const dmg = hurtWalkers(world, s, lavaDamage); // リーダーと いっしょに 歩く 仲間も
+  const hurtChar = (c) => {
+    if (!c || c.hp <= 1) return 0;
+    const d = Math.min(c.hp - 1, lavaDamage(computeStats(c).maxHp));
+    c.hp -= d;
+    return d;
+  };
+  const dmg = hurtChar(s.char);
+  // リーダーと いっしょに 歩く なかま（酒場の なかま・ゲスト）も
+  const p = partyOf(world, s);
+  if (p && p.leader === s.id) {
+    for (const sup of p.supports) hurtChar(sup.char);
+    for (const g of p.guests) hurtChar(g.char);
+    for (const ch of wagonChars(world, p)) hurtChar(ch);
+  }
   world.send(s, { t: 'hurt', kind: 'lava', dmg });
+  world.sendSelf(s);
+  if (p) world.sendParty(p);
+  world.markDirty();
   return true;
 }
 

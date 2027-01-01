@@ -6,19 +6,6 @@ import { test } from 'node:test';
 import { JOB_QUESTS } from '../public/js/shared/data/job-quests.js';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import { C16A, PART5_C16A_OPEN } from '../public/js/shared/maps/c16a-flags.js';
-import { C16B } from '../public/js/shared/maps/c16b-flags.js';
-import { C16C } from '../public/js/shared/maps/c16c-flags.js';
-import { C16D } from '../public/js/shared/maps/c16d-flags.js';
-import { PART5_C17A_OPEN, C17A_LINE } from '../public/js/shared/maps/c17a-flags.js';
-import { C17B_LINE } from '../public/js/shared/maps/c17b-flags.js';
-import { C17C_LINE } from '../public/js/shared/maps/c17c-flags.js';
-import { C17D, C17D_LINE, PART5_C17D_OPEN } from '../public/js/shared/maps/c17d-flags.js';
-import { C17D_OBJ } from '../public/js/shared/data/c17d-objective.js';
-import { C18A_LINE, PART6_C18A_OPEN } from '../public/js/shared/maps/c18a-flags.js'; // 第6部 第1章 第1幕
-import { C18A_OBJ } from '../public/js/shared/data/c18a-objective.js';
-import { C15D_LINE } from '../public/js/shared/maps/c15d-flags.js';
-import { STORY_STEPS } from '../public/js/shared/data/story.js';
 import { shioriOf, shioriTracks, shioriRecs, storyPlace, storyNext, trackCount, trackRate, CHAPTERS, TRACK_IDS, REC_MAX } from '../public/js/shared/world/shiori.js';
 import { newCharacter } from '../public/js/shared/stats.js';
 import { repairChar } from '../public/js/shared/world/save.js';
@@ -216,7 +203,7 @@ test('ネタバレ: 幕の 名前は その 幕の 始まりを 見た あと・
   // ＋ 第3部 第2章（中の 番号 10。第94回 A班。表示は「第3部 第2章」・test/ch10-act1-a.test.js）
   // ＋ 第3部 第3章（中の 番号 11。第100回 A班。表示は「第3部 第3章」・test/ch11-act1-a.test.js）
   // ＋ 第4部 第1章（中の 番号 12。第120回 Z班。表示は「第4部 第1章」・test/part4-base.test.js）
-  assert.deepEqual(CHAPTERS.map((x) => x.n), [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, ...(PART5_C16A_OPEN ? [16] : []), ...(PART5_C17A_OPEN ? [17] : []), ...(PART6_C18A_OPEN ? [18] : [])]); // 第124回 A班: 第4部 第2章（13）・第150回: 第5部 第1章（15。始まるまで 名前は 出ない）
+  assert.deepEqual(CHAPTERS.map((x) => x.n), [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14]); // 第124回 A班: 第4部 第2章（13）
 });
 
 test('ネタバレ: 幻の職業は 知って いる 物だけ 名前・ほかは ？？？。職業は ついた 物だけ', () => {
@@ -237,16 +224,6 @@ test('ネタバレ: 幻の職業は 知って いる 物だけ 名前・ほか�
 });
 
 // ───────────── 3. おすすめの きまり ─────────────
-test('おすすめ: 第5部 第3章の 朝の あとは「続きは アップデートを 待とう」（朝の 前の 段は どれも 続きが ある）。目標が つぎの 章の 文に かわれば また 出る（第6部が 開いて いれば 第6部への 案内。終わりは 第1幕の 題の あと）', { skip: !PART5_C17D_OPEN }, () => {
-  const five = [...C17A_LINE, ...C17B_LINE, ...C17C_LINE, ...C17D_LINE], line = PART6_C18A_OPEN ? [...five, ...C18A_LINE] : five, base = [...STORY_STEPS, ...C15D_LINE, ...[C16A, C16B, C16C, C16D].flatMap((x) => Object.values(x))].filter((f) => !line.includes(f));
-  const at = (n) => { const c = adv(); c.flags = { ...c.flags, ...Object.fromEntries([...base, ...line.slice(0, n)].map((f) => [f, true])) }; c.objective = objectiveFromFlags(c); return c; };
-  assert.equal(five.at(-1), C17D.morning);
-  if (PART6_C18A_OPEN) { const c = at(five.length); assert.equal(c.objective, C18A_OBJ.go); assert.ok(storyNext(c).where && storyNext(c).hint); assert.equal(storyPlace(c).label, '第5部 第3章', '第6部の 名前は まだ 出ない'); }
-  for (let n = 0; n < line.length; n++) { const c = at(n); assert.equal(storyNext(c).end, false, `${line[n - 1]} ${c.objective}`); assert.equal(shioriRecs(c)[0].kind, 'story', line[n - 1]); }
-  const c = at(line.length), s = shioriOf(c);
-  assert.equal(c.objective, PART6_C18A_OPEN ? C18A_OBJ.act1 : C17D_OBJ.walk); assert.equal(s.story.end, true); assert.ok(s.story.hint); assert.ok(s.recs.length && s.recs.every((r) => r.kind === 'side'));
-  c.objective = 'つぎの章へ行こう'; assert.equal(storyNext(c).end, false);
-});
 test('おすすめ: 物語が 先に 終わって いる ときは 寄り道だけ 3つまで・同じ しくみは 1つ', () => {
   const c = adv();
   c.objective = '第3章クリア！自由に冒険しよう（続きはアップデートで！）';
@@ -310,19 +287,4 @@ test('文字: しおりの ファイルは 使ってよい漢字だけ・スペ�
     for (const t of texts) for (const p of checkText(t || '')) if (p.kind !== 'space') bad.push(`[${p.kind} ${p.detail}] ${t}`);
   }
   assert.deepEqual(bad, []);
-});
-
-// 第5部 第2章: 今の 章・幕の 名前（2つの 山は すきな じゅん。始めて いて まだ 終わって いない 山）
-test('しおり: 第5部 第2章の 章と 幕（山は どちらが 先でも）', { skip: !PART5_C16A_OPEN }, () => {
-  const at = (...f) => { const p = storyPlace({ flags: Object.fromEntries(['c15a_start', 'c15b_start', 'c15c_start', 'c15d_start', 'c15_act4', 'c15_clear', ...f].map((k) => [k, true])) }); return `${p.label}｜${p.title}｜${p.actTitle}｜${p.cleared ? 1 : 0}`; };
-  assert.equal(at(), '第5部 第1章 第4幕｜初めての足跡｜大あごの王｜1');
-  assert.equal(at(C16A.start), '第5部 第2章 第1幕｜燃える氷｜熱いおとなり、寒いおとなり｜0');
-  const one = [C16A.start, C16A.act1];
-  assert.equal(at(...one), '第5部 第2章 第1幕｜燃える氷｜熱いおとなり、寒いおとなり｜1');
-  assert.equal(at(...one, C16C.start), '第5部 第2章 第3幕｜燃える氷｜氷の山｜0');
-  assert.equal(at(...one, C16C.start, C16C.act3, C16B.start), '第5部 第2章 第2幕｜燃える氷｜火の山｜0');
-  const two = [...one, C16B.start, C16B.act2, C16C.start, C16C.act3];
-  assert.equal(at(...two), '第5部 第2章 第3幕｜燃える氷｜氷の山｜1');
-  assert.equal(at(...two, C16D.start), '第5部 第2章 第4幕｜燃える氷｜燃える氷｜0');
-  assert.equal(at(...two, C16D.start, C16D.act4), '第5部 第2章｜燃える氷｜燃える氷｜1');
 });

@@ -48,16 +48,8 @@ function sameLine(cmp) {
 //   all … 今・もと の 両方（今までどおり）・now … 今の 強さだけ・base … もとの 強さだけ（せまい 画面で 横に 入りきらない 時）
 export const EQC_VIEWS = [['all', '両方'], ['now', '今だけ'], ['base', 'もとだけ']];
 
-// 装備の 画面（ui/gear-screen.js）: 1つの 強さを 1行で（「攻撃力 20 → 24 ↑4」）。もとの 強さは、鍛えて いて 今と ちがう 時だけ 小さく そえる
-function compareLines(cmp, picked) {
-  const base = cmp.rows.some((r) => r.curBase !== r.curNow || (picked && r.candBase !== r.candNow));
-  const nums = (a, b, d) => (picked ? `<span class="eql-a">${a}</span><span class="eql-to">→</span><span class="eql-v">${b}</span>${arrow(d)}` : `<span class="eql-v">${a}</span>`);
-  const rows = cmp.rows.map((r) => `<div class="eql"><span class="eql-n">${esc(r.n)}</span><span class="eql-now">${nums(r.curNow, r.candNow, r.dNow)}</span>${base ? `<span class="eql-base">もと ${nums(r.curBase, r.candBase, r.dBase)}</span>` : ''}</div>`).join('');
-  return `${rows ? `<div class="eql-list">${rows}</div>` : '<div class="eqc-none muted">強さは変わらない</div>'}${sameLine(cmp)}${base ? '<div class="eqc-legend">もと＝鍛える前の強さ</div>' : ''}`;
-}
-
 // c … 装備する 人・slot … 部位・cur … 今の 装備・cand … えらんでいる 物（null: 外す・undefined: やめる など）
-// view … らんの 見え方（EQC_VIEWS。はじめは all）。'line' … 1つの 強さを 1行で（表に しない）
+// view … らんの 見え方（EQC_VIEWS。はじめは all）
 export function equipCompareHtml(c, slot, cur, cand, view = 'all') {
   const showNow = view !== 'base';
   const showBase = view !== 'now';
@@ -65,7 +57,6 @@ export function equipCompareHtml(c, slot, cur, cand, view = 'all') {
   const off = cand === null;
   const pick = cand === undefined ? undefined : cand;
   const cmp = gearCompare(c, slot, cur || null, pick || null);
-  if (view === 'line') return compareLines(cmp, pick !== undefined);
   const head = `<div class="eqc-head">${card(c, '今の装備', cur, 'cur')}<div class="eqc-to">→</div>${pick === undefined ? '<div class="eqc-card new empty"><div class="eqc-cap">選んだ物</div><div class="eqc-name muted">－</div></div>' : card(c, off ? '外すと' : 'これにすると', pick, 'new', '外す')}</div>`;
   if (pick === undefined) {
     const rows = cmp.rows.map((r) => `<tr><th>${esc(r.n)}</th>${showNow ? `<td>${signed(r.curNow)}</td>` : ''}${showBase ? `<td class="eqc-b">${signed(r.curBase)}</td>` : ''}</tr>`).join('');

@@ -7,7 +7,6 @@
 // ・雪・砂ぼこりは 今までの 絵（render/weather.js）を 量だけ かえて 使う
 // ・家の 中・物語の 場面（人が 出て くる・カメラが 動く・夜に する）の 間は うすく 消える
 // ・重い きかいでは つぶを へらす（quality）。人の 絵より 上に かく 物は うすく・細く（読みやすさが さき）
-import { white17 } from '../../shared/maps/c17b-names.js';
 import { T } from '../../shared/tiles.js';
 import { hash2 } from '../../shared/rng.js';
 import { makeCanvas, ctxOf } from './pixel.js';
@@ -204,7 +203,7 @@ export class SkyFx {
     const k = fresh ? 1 : Math.min(1, ms / 900);
     for (const n of LEVELS) { const v = this.lv[n] + (this.want[n] - this.lv[n]) * k; this.lv[n] = Math.abs(v) < 0.004 ? 0 : v; }
     this.inHouse = this.indoors();
-    const show = this.inHouse || this.staged() || white17(f.map, (k) => f.hasFlag(k)) ? 0 : 1; // 第159回: 白い 空の 間は 雨も 雲も 見せない
+    const show = this.inHouse || this.staged() ? 0 : 1;
     this.show = fresh ? show : this.show + (show - this.show) * Math.min(1, ms / 260);
     if (this.show < 0.01) this.show = 0;
     this.watch(dt);
@@ -221,7 +220,7 @@ export class SkyFx {
     if (this.slowT > 2000 && this.q < 2) { this.q++; this.slowT = 0; }
   }
   get quality() { return QUALITY[this.q]; }
-  busy() { const l = this.lv; return this.show > 0 && (l.rain > 0 || l.fog > 0 || l.wind > 0 || l.cover > 0.02 || l.bow > 0 || !!this.field.map?.half); } // half … 湯けむりの 谷の 湯気と 雪
+  busy() { const l = this.lv; return this.show > 0 && (l.rain > 0 || l.fog > 0 || l.wind > 0 || l.cover > 0.02 || l.bow > 0); }
 
   // 虹が 出た: ふもとの 方向を ことばで（地図の しるしは ふやさない）
   tellBow() {

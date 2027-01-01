@@ -7,13 +7,11 @@
 // ・とちゅうで 切れた などで のこった フラグは、だれも 星読みを していない とき、古道の 階を 歩くと 消える
 //
 // 星の もや（maps/hoshimichi.js の map.mist）: 本当の 道 いがいの もやを ふむと、もやの 入口へ もどされる（どの 人も 1人ずつ）
-import { askLetGo } from './ask-free.js';
 import { MAPS } from '../maps/index.js';
 import { STARSIGHT } from '../maps/hoshimichi.js';
 import { hasKeyItem } from '../stats.js';
 import { ScriptRun } from './scripts.js';
 import { partyOf } from './party.js';
-import { holdOf } from './hold.js';
 
 export const STAR_ITEM = 'c6s_star_reading';
 export const STAR_STEPS = 40;
@@ -23,7 +21,6 @@ export const STAR_TEXT = {
   busy: '今は使えない',
   fly: '空の上では使えない。\n（降りてから使おう）',
   none: 'ミナモがいないと、星の声は聞こえない…。',
-  away: 'ミナモは、千年前の星の石の上で待っている。\n（星読みは、もどってもらってからたのもう）',
   lost: 'もやの中で、道に迷った…\n気がつくと、もやの入口にもどっていた。\n（夜空の星が見えれば、道が分かるかもしれない）',
   half: '夜空の星が、少しずつうすくなってきた…',
   end: '夜空の星が、見えなくなった…\n（ミナモの星読みで、また見られる）',
@@ -45,8 +42,7 @@ export function useStarSight(world, s, reply) {
   if (s.flying) return reply(false, STAR_TEXT.fly);
   if (!(s.char.guests || []).includes('minamo')) return reply(false, STAR_TEXT.none);
   const p = partyOf(world, s);
-  if (holdOf(world, p)?.who === 'guest:minamo') return reply(false, STAR_TEXT.away);
-  const others = (p?.members || []).map((id) => world.sessions.get(id)).filter((m) => m && m !== s && m.inWorld && !m.away && m.map === s.map && askLetGo(world, m));
+  const others = (p?.members || []).map((id) => world.sessions.get(id)).filter((m) => m && m !== s && m.inWorld && !m.away && !m.busy && m.map === s.map);
   const steps = [
     ['sfx', 'spell'],
     ['say', 'ミナモ', '任せて。\n…星よ、わたしたちに、道を見せて。'],

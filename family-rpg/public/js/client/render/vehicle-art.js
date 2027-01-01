@@ -28,7 +28,6 @@ import { addPhantomVehicleArt } from './vehicle-phantom.js';
 import { addR82aVehicleArt } from './vehicle-r82a.js';
 // 第82回 B班: 大きなトラ（YAIBA の 系統。vehicle-r82b.js）
 import { addR82bVehicleArt } from './vehicle-r82b.js';
-import { addBuddyRideArt } from './vehicle-r154.js'; // 第154回: 相棒の 背中
 // 第83回 B班: がたがたの先生の自転車（ぬ〜べ〜の 系統。vehicle-r83b.js）
 import { addR83bVehicleArt } from './vehicle-r83b.js';
 // 第83回 A班: 空飛ぶカバ（封神演義の 系統。vehicle-r83a.js）
@@ -49,7 +48,6 @@ import { addR86aVehicleArt } from './vehicle-r86a.js';
 import { addKizunaVehicleArt } from './kizuna-art.js';
 // 第131回 V: 乗り物の 絵の 直し（赤い電車・追加で 乗れる 乗り物。vehicle-r131.js。いちばん さいごに 上書き）
 import { addR131VehicleArt } from './vehicle-r131.js';
-import { addSideVehicleArt } from './vehicle-side.js'; // たのまれごと・より道の ごほうび 12
 
 const OUT = '#1b1330';
 export const RIDER_W = 32;
@@ -1631,7 +1629,6 @@ addQvVehicleArt(ART, { carArt, bikeArt, box, rgba });
 addQbVehicleArt(ART, { carArt, box, rgba });
 // 第43回: ヨッシー（render/vehicle-r43j.js）
 addR43jVehicleArt(ART, { box, seg, poly, shade, seat });
-addBuddyRideArt(ART, { poly });
 // 第82回 B班: 大きなトラ（render/vehicle-r82b.js）
 addR82bVehicleArt(ART, { seg, poly, shade, seat });
 // 第50回 D3: 景品の 乗り物（render/prize-vehicle-art.js）
@@ -1661,7 +1658,6 @@ addR86aVehicleArt(ART, { seg, poly, shade, seat, rgba, twinkle });
 addKizunaVehicleArt(ART, { box, seg, poly, shade, seat, rgba, twinkle });
 // 第131回 V: 乗り物の 絵の 直し（render/vehicle-r131.js）
 addR131VehicleArt(ART, { horseArt, bikeArt, carArt, deckArt, carpetPaint, cloudPaint, box, seg, poly, wheel, wheelEdge, rgba, shade, twinkle, seat, stand });
-addSideVehicleArt(ART);
 
 export const VEHICLE_ART = ART;
 

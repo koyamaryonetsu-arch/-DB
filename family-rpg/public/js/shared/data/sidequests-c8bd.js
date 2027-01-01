@@ -8,7 +8,6 @@
 //
 // 1. 赤ちゃんウミガメの、初めての海（見守りの 女の子ミオ。おばあさんの 月の 光の 話・漁師の 男の子の カモメの 話 → すな山で 赤ちゃんを 海へ）
 // 2. ナギの村の、かくれんぼ（おにの 子どもトト。なぞなぞの ヒントで、村の 3か所に かくれた 子どもを 見つける）
-import { vehicleSteps } from './fq-common.js';
 import { C8BD_OPEN, TURTLE8, TURTLE8_VOICES, TURTLE8_STEPS, HIDE8, HIDE8_FOUND } from '../maps/c8bd-side.js';
 
 const S = (who, ...lines) => lines.map((l) => ['say', who, l]);
@@ -18,12 +17,12 @@ const nOf = (x, list) => list.filter((k) => x.flag(k)).length;
 const cnt = (f, list) => list.filter((k) => f(k)).length;
 const firstMissing = (f, list) => list.findIndex((k) => !f(k));
 const accept = (ask, yes, no, flag) => [['choice', ask, ['引き受ける', 'またこんど'], [[...yes, ['flag', flag], ['sync']], no]]];
-const reward = (r, done) => [...r.goods.map(([id, n]) => ['item', id, n]), ['gold', r.gold], ...(r.vehicle ? vehicleSteps(r.vehicle) : []), ['flag', done], ['sync']];
+const reward = (r, done) => [...r.goods.map(([id, n]) => ['item', id, n]), ['gold', r.gold], ['flag', done], ['sync']];
 
 // ───────────── 一らん（クエストの 画面の 名前・ごほうび）─────────────
 export const C8BD_SIDE_QUESTS = [
   { id: 'c8bd_turtle', name: '赤ちゃんウミガメの、初めての海', start: TURTLE8.start, done: TURTLE8.done, npc: 'c8bd_turtle_host', who: 'ウミガメ見守りの女の子ミオ',
-    reward: { vehicle: 'sr_turtle', gold: 2000, goods: [['seed_hp', 2], ['pretty_shell', 3]] } },
+    reward: { gold: 2000, goods: [['seed_hp', 2], ['pretty_shell', 3]] } },
   { id: 'c8bd_hide', name: 'ナギの村の、かくれんぼ', start: HIDE8.start, done: HIDE8.done, npc: 'c8bd_hide_host', who: 'おにの子どもトト',
     reward: { gold: 1500, goods: [['seed_mp', 2], ['jelly', 3]] } },
 ];
@@ -54,7 +53,6 @@ const turtleHost = (x) => {
     return [
       ...S(MIO, '見てたよ！\n赤ちゃんたち、みんな、海へ行けたね！'),
       ...S(MIO, 'ありがとう、旅の人！', 'これ、お礼。\n海辺で拾った、きれいな貝殻と…元気が出る木の実！'),
-      ...S(MIO, 'それから、大きなウミガメが、浜で待ってるの。\n旅の人を、乗せてあげるって！'),
       ...reward(Q.c8bd_turtle.reward, TURTLE8.done),
     ];
   }
@@ -102,7 +100,7 @@ const turtleNest = (x) => {
       ? [...N(P.miss[j < P.ans ? j : j - 1]), ...N('（みんなの話を、思い出してみよう）')]
       : [...N(...P.yes), ['flag', TURTLE8_STEPS[k]], ['sync'], ...(k + 1 < TURTLE8_PLAN.length ? [step(k + 1)] : turtleHatch())]))];
   };
-  return [...look, ...N('…夜になった。'), ...(i < 0 ? turtleHatch() : [step(i)])]; // ぜんぶ 決めた すぐ あとで 切れた 人は、さいごの 場面から
+  return [...look, ...N('…夜になった。'), step(i)];
 };
 
 // ───────────── 2. ナギの村の、かくれんぼ ─────────────

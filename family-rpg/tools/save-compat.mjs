@@ -175,7 +175,7 @@ async function makeSave(root, every = 1) {
   const slice = (list, from, n) => Array.from({ length: Math.min(n, list.length) }, (_, i) => list[(from + i) % list.length]);
   const N = line.length;
   const each = (list, least) => Math.max(least, Math.ceil((list.length * 1.3) / N)); // みんなで 全部を 1回は 持つ
-  const gearIds = itemIds.filter((id) => SLOTS.includes(ITEMS[id].type)), nGear = each(gearIds, 4);
+  const gearIds = itemIds.filter((id) => SLOTS.includes(ITEMS[id].slot)), nGear = each(gearIds, 4);
   const nItem = each(itemIds, 20), nMon = each(monIds, 6);
   line.forEach((f, i) => {
     const flags = Object.fromEntries([...line.slice(0, i + 1), ...(i > 7 ? ['monster_bond'] : [])].map((x) => [x, true]));
@@ -201,12 +201,12 @@ async function makeSave(root, every = 1) {
     c.jobs = Object.fromEntries(slice(jobIds, jo * 3, 8).concat('warrior', job).map((j, k) => [j, { lv: 1 + ((i + k) % 10), b: 10 * (k + 1) }]));
     const wear = (ch, jid) => {
       for (const s of SLOTS) {
-        const ok = itemIds.filter((id) => ITEMS[id].type === s && (jid ? stats.canEquip(jid, id) : true));
+        const ok = itemIds.filter((id) => ITEMS[id].slot === s && (jid ? stats.canEquip(jid, id) : true));
         if (ok.length) ch.equip[s] = ok[(i * 13 + 5) % ok.length];
       }
     };
     wear(c, job);
-    c.lookEquip = Object.fromEntries((looks.LOOK_SLOTS || []).map((s) => [s, itemIds.find((id) => ITEMS[id].type === s)]).filter(([, v]) => v));
+    c.lookEquip = Object.fromEntries((looks.LOOK_SLOTS || []).map((s) => [s, itemIds.find((id) => ITEMS[id].slot === s)]).filter(([, v]) => v));
     c.vehicles = slice(Object.keys(veh.VEHICLES), i, 3);
     c.vehicle = c.vehicles[0] || null;
     // 仲間・あずかり所の 魔物

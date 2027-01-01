@@ -66,11 +66,6 @@ export function firePhase(frac) {
   return Math.floor((mod(frac, 1) * DAY_MS) / FIRE_HALF + 1e-6) % 2;
 }
 
-// 今の じゅんばんに なってから 何ミリびょうか（0〜FIRE_HALF。わなの 合図と 当たらない 間。world/traps.js・client/trap-view.js）
-export function firePhaseMs(frac) {
-  return (mod(frac, 1) * DAY_MS + 1e-3) % FIRE_HALF;
-}
-
 // くらさ（0＝昼 〜 1＝まよなか）。夕方と 明け方は だんだん
 export function darkness(frac) {
   if (frac >= DAY_FROM && frac < DUSK_FROM) return 0;

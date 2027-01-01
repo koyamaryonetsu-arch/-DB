@@ -5,7 +5,7 @@
 // ・temple_b2 … 地下2階「鏡の間」。鏡の騎士（番人）・鏡の ゆか（月の鏡で 本物の 道だけ 光る）・大きな 鏡（鏡の うつし身）・いやしの泉
 // ・temple_b3 … 地下3階「水のろう」。水の 柱に とじこめられた 水のみこミラ・ろうの 番人
 // ・temple_hall … 最深部「水鏡の広間」。大きな 水鏡（遠い 空に うかぶ 島が うつる）と 水鏡の魔人モルガナ。魔物は 出ない
-// みちびきの糸・リレミトは 砂の海の 砂クジラの ねどこの そばへ（data/warp-kinds.js の SCRIPT_ENTRY）。ルーラは 洞窟と おなじく 天井に ぶつかる
+// どの 階も みちびきの糸・帰り道の羽が 使えない（noEscape。ピラミッドと おなじ。ルーラは 洞窟と おなじく 天井に ぶつかる）
 import { T, parseRows } from '../tiles.js';
 import { npc } from './npc.js';
 import { DOME_ROWS, B1_ROWS, B2_ROWS, B3_ROWS, HALL_ROWS } from './temple-rows.js';
@@ -48,6 +48,7 @@ export function waterFlagsFor(has) {
 
 // ───────────── マップの ID（セーブに のこるので かえない）─────────────
 export const TEMPLE_MAPS = ['temple_dome', 'temple_b1', 'temple_b2', 'temple_b3', 'temple_hall'];
+export const NO_ESCAPE_HINT = '砂の底の神殿の中では、来た道を歩いて、空気のドームまでもどろう';
 
 // ───────────── 場所 ─────────────
 export const DOME_POS = { ship: { x: 13, y: 17 }, arrive: { x: 13.5, y: 15.5 }, shrine: { x: 4, y: 12 }, murals: [[8, 8], [9, 8], [18, 8], [19, 8]], down: { x: 13, y: 2 } };
@@ -95,7 +96,7 @@ const toward = (p, map, dy, dir = 'down') => ({ map, x: p.x + 0.5, y: p.y + 0.5 
 function templeMap(id, name, rows, opts) {
   const t = parseRows(rows, TEMPLE_LEGEND);
   return {
-    id, name, kind: 'dungeon', bgm: 'sand_temple', dark: true, theme: 'temple',
+    id, name, kind: 'dungeon', bgm: 'sand_temple', dark: true, theme: 'temple', noEscape: true, noEscapeHint: NO_ESCAPE_HINT,
     w: t.w, h: t.h, tiles: t.tiles, gates: [],
     npcs: [], chests: [], signs: [], warps: [], triggers: [], actions: [], sparkles: [], roofs: [], links: [],
     areaName: () => name,
@@ -135,6 +136,7 @@ function dome() {
   const P = DOME_POS;
   return templeMap('temple_dome', '空気のドーム', DOME_ROWS, {
     dark: false, // あわの 向こうの 砂ごしに、ぼんやり 明るい
+    noEscapeHint: 'すなかぜ号に話しかければ、砂クジラが地上へ運んでくれるよ',
     npcs: [
       // 砂クジラが 運んで きた すなかぜ号（話しかけると 地上へ もどる）
       npc('temple_ship', 'すなかぜ号', [P.ship.x, P.ship.y], 'sand_ship', 'c4_temple_ship', { dir: 'down', solid: false }),

@@ -1,8 +1,4 @@
 // フィールドの メニュー
-import { capOf, shownCap, lvText, nameWith, withCap } from '../../shared/level-cap.js'; // 家族と 一緒の 時の レベルの 上限
-import { number17 } from '../../shared/maps/c17c-names.js'; // 第159回: 番号に なった 土地
-import { isFdMap } from '../../shared/data/family-dungeon.js';
-import { fillLand } from '../../shared/land-names.js'; // 第150回: 家族が つけた 名前
 import { wxMonHint } from '../../shared/data/weather-mons.js';
 import { HAND_NAMES, handPref, nextHand } from './hand.js';
 import { layoutEditor, loadLayout, saveLayout } from './layout.js';
@@ -40,14 +36,13 @@ import { MONSTERS } from '../../shared/data/monsters.js';
 import { colorMon, VARIANT_KINDS } from '../../shared/data/variants.js';
 import { ougiLearn } from '../../shared/data/abilities-ougi.js';
 import { monsterDrops } from '../../shared/data/loot.js';
-import { MONSTER_FRIENDS, RACE_NAMES, recipeHint, joinTier, bestiaryOrder, bestiaryCounted } from '../../shared/data/companions.js';
+import { MONSTER_FRIENDS, RACE_NAMES, recipeHint, joinTier, bestiaryOrder } from '../../shared/data/companions.js';
 // 第44回（ポケモン P1）: 進化の ヒント
 import { EVOLVE_FROM, evolveNote } from '../../shared/data/companions.js';
 import { TACTICS, tacticsItemHtml } from '../../shared/ai.js';
 import { PLACES } from '../../shared/maps/overworld.js';
 import { PAST_PLACES, pastVisited } from '../../shared/data/past-places.js';
 import { ruraPlaceTable, ruraShown, ruraCastOk } from '../../shared/data/rura-places.js';
-import { ruraMapOk, escapeMapOk, noRuraText, noNameText, noNameLand, NO_NAME_NOTE, groupPlaces } from '../../shared/data/warp-kinds.js';
 import { MAPS, tileAt, effectiveTile } from '../../shared/maps/index.js';
 import { T, TILE_INFO } from '../../shared/tiles.js';
 import { menuItemText, skillPowerLine, powStats, skillCardInfo } from './skillinfo.js';
@@ -67,12 +62,11 @@ import { mapIconCanvas, boardIconURL } from '../render/boards.js';
 import { medalItemRow, walletView } from './casino.js';
 import { compareTeam, whoItems } from './counter.js';
 import { faceURL } from '../field.js';
-import { pressed } from '../c15b-view.js'; // 第151回: 草の 海の 道（小さい 地図）
 import { monInto } from '../render/mon-fine-cache.js'; // 第138回: こまかい 魔物の 絵
 import { partyRows } from './hud.js';
 import { questHop, subQuests, OBJECTIVE_TARGETS, whereName } from '../../shared/data/quest-targets.js';
 // 第142回 M: 地図の しるし（4色・形。出す 物は quest-eyes.js・絵は render/map-marks.js）
-import { marksFor, familyMarks, objectiveOf } from '../quest-eyes.js';
+import { marksFor, familyMarks } from '../quest-eyes.js';
 import { drawMark, drawEdgeMark, joinAsks, spreadMarks, MARK_TEXT, MARK_SIZE } from '../render/map-marks.js';
 import { jqSubQuests } from '../../shared/data/job-quests.js';
 import { labDoneQuests, sideQuestHint } from '../../shared/data/sidequests.js';
@@ -86,7 +80,6 @@ import { rareNameHtml, rowIcon } from './rarity.js';
 import { dishBox } from './family-dish.js'; // 第147回: わが家の一品
 import { openGear, askBox, warmGear } from './gear-screen.js'; // 第144回: 絵で 選ぶ 装備の 画面
 import { themeHex } from '../render/themes.js';
-import { paleMap17 } from '../render/c17c-pale.js'; // 第159回 第3章: まだ よんで いない 所は うすい 色
 import { sdRecordOf, sdRecordText } from '../../shared/data/secret.js';
 import { wagonMenuView, wagonHereClient, menuArrange } from './wagon.js';
 import { readErrLog, errLogText, clearErrLog } from '../errlog.js';
@@ -101,7 +94,6 @@ import './r69-css.js';
 import './r111-css.js';
 import { bindForgeViewer } from './forge.js';
 import './r35-css.js';
-import './land-css.js'; // スマホの 横持ちの 形
 import { newsView } from './news.js';
 // 第77回 D: 音楽を聞く（ui/soundtest.js）
 import { openSoundTest } from './soundtest.js';
@@ -110,7 +102,6 @@ import { askSection, askView } from './subquest-hints.js';
 // より道 2.0: 出会い・手配書の クエストの 画面（受けている・見つけた・おわった・やめる。ui/quests-v2.js）
 import { qvSection, qvView } from './quests-v2.js';
 import { qvHasList, QV_PREP_NAMES } from '../../shared/data/quests-v2.js';
-import { rideOfQuest } from '../../shared/data/vehicles-side.js';
 import { hasNewAsk, availableSubQuests } from '../../shared/data/subquest-hints.js';
 import { hasUnreadNews } from '../../shared/data/news.js';
 import { vehicleMenuView } from './vehicles.js';
@@ -192,19 +183,6 @@ export function itemTabOf(row) {
   if (t === 'mat') return 'mat';
   if (t === 'use') return 'use';
   return 'key';
-}
-
-// 仲間の 一覧: 名前が 1行に 入らない 時は、その 名前だけ 文字を 小さく（7割まで。CSS は css/style.css の .party-row）
-function oneLineRows(box) {
-  const fit = () => {
-    for (const n of box.querySelectorAll('.party-row .nm')) {
-      n.style.fontSize = '';
-      if (n.scrollWidth > n.clientWidth && n.clientWidth) n.style.fontSize = `${Math.max(70, Math.floor((n.clientWidth / n.scrollWidth) * 98))}%`;
-    }
-  };
-  requestAnimationFrame(fit);
-  let w = 0;
-  if (typeof ResizeObserver === 'function') new ResizeObserver(() => { if (box.clientWidth !== w) { w = box.clientWidth; requestAnimationFrame(fit); } }).observe(box);
 }
 
 // 道具の ならべかえ（この 端末に おぼえる）
@@ -310,16 +288,6 @@ export class FieldMenu {
     });
     this.side.append(this.menu.root);
     this.fitMain();
-    // スマホの 横持ちは、十字キーが 出ると 窓が せまく なる: はばが 変わったら 合わせ直す
-    if (typeof ResizeObserver === 'function') {
-      let w = this.menu.root.clientWidth;
-      new ResizeObserver(() => {
-        const now = this.menu?.root.clientWidth || 0;
-        if (!now || now === w) return;
-        w = now;
-        requestAnimationFrame(() => { if (this.menu) this.fitMain(); }); // その場で 変えると「ResizeObserver loop」の 知らせが 出る
-      }).observe(this.side);
-    }
     this.menu.focus();
     warmGear([g.me, ...this.myMates().map((x) => this.charOf(x.key))]); // 第145回: 着けて いる 物の 絵を 先に かく
     prefetchMissions(this); // 第78回 3-10: 家族ミッション（見本・冒険のしおりの 行）
@@ -331,12 +299,6 @@ export class FieldMenu {
   fitMain() {
     for (const lab of this.menu?.root.querySelectorAll('.item > .l') || []) {
       if (!lab.clientWidth) continue;
-      // 前に 合わせた 形を もどしてから（窓の はばが 変わった 時に もう一度 合わせる）
-      lab.style.fontSize = '';
-      if (lab.classList.contains('two')) {
-        lab.classList.remove('two');
-        lab.textContent = lab.textContent;
-      }
       let k = 1;
       while (lab.scrollWidth > lab.clientWidth && k > 0.8) {
         k -= 0.05;
@@ -385,7 +347,7 @@ export class FieldMenu {
         el('div', { class: `hpb ${m.hpCls}` }, el('i', { style: { width: barPct(m.hp, m.maxHp) } })),
         el('div', { class: 'v' }, el('span', { class: 'k', text: 'M' }), `${m.mp}`),
         el('div', { class: 'mpb' }, el('i', { style: { width: barPct(m.mp, m.maxMp) } })),
-        el('div', { class: 'v lv' }, el('span', { class: 'k', text: 'Lv' }), `${shownCap(m) || m.level}`),
+        el('div', { class: 'v lv' }, el('span', { class: 'k', text: 'Lv' }), `${m.level}`),
         // 第35回: 短い 職業名（モンスターは なし。スマホの たてでは せまいので 出さない。ui/r35-css.js）
         m.jb ? el('div', { class: 'jb', text: m.jb }) : null));
     }
@@ -552,7 +514,7 @@ export class FieldMenu {
     if (!who || who === 'self') return g.me;
     const x = [...(g.party?.supports || []), ...(g.party?.wagon || [])].find((m) => m.key === who && m.owner === g.me.id);
     if (!x) return null;
-    return withCap({
+    return {
       key: x.key, name: x.name, level: x.level, exp: x.exp || 0, job: x.job, jobs: x.jobs || {}, equip: x.equip || {}, seeds: x.seeds || {},
       species: x.species || undefined, color: x.color || undefined, hp: x.hp, mp: x.mp, look: x.look, lookEquip: x.lookEquip, tactics: x.tactics, status: {}, companion: true,
       plus: x.plus || 0, bonus: x.bonus || undefined, inherit: x.inherit || undefined,
@@ -560,7 +522,7 @@ export class FieldMenu {
       autoOff: x.autoOff || [],
       // 第71回: 命令の 一覧に 出さない 技（サーバーが cmdOff か、まだ うつして いない 人は autoOff を おくる。party.js の supportInfo）
       cmdOff: x.cmdOff || [],
-    }, x.lvCap);
+    };
   }
 
   // だれの？（なかまが いる ときだけ）
@@ -570,7 +532,7 @@ export class FieldMenu {
     const mates = this.myMates();
     const title = { skills: 'だれの呪文・技？', equip: 'だれの装備？', status: 'だれの強さ？' }[next] || 'だれ？';
     const items = [{ label: `${g.me.name}（自分）`, value: 'self', face: faceURL({ look: g.me.look, job: g.me.job, eq: shownEquip(g.me) }) },
-      ...mates.map((m) => ({ label: nameWith(m.name, `${m.species ? MONSTERS[m.species]?.name : jobLabel(m.job, m)} ${lvText(m)}${m.wagon ? '・馬車' : ''}`), value: m.key, face: faceURL({ look: m.look, job: m.job, eq: shownEquip(m), mon: colorMon(m.species, m.color) }) }))];
+      ...mates.map((m) => ({ label: `${m.name}（${m.species ? MONSTERS[m.species]?.name : jobLabel(m.job, m)} Lv${m.level}${m.wagon ? '・馬車' : ''}）`, value: m.key, face: faceURL({ look: m.look, job: m.job, eq: shownEquip(m), mon: colorMon(m.species, m.color) }) }))];
     // 強さは「全員」を 一覧で くらべられる
     if (next === 'status') items.unshift({ label: '全員（一覧で比べる）', value: '__all' });
     // 装備は「みんなさいきょう装備」も ここ（だれかを えらぶ ときと おなじ 場所）
@@ -832,15 +794,6 @@ export class FieldMenu {
     // 風の笛（大鳥フウラを 呼ぶ。sky.js）
     if (it.flute) {
       this.sub.blur();
-      // 乗れる 所: 両方なら えらぶ・片方だけなら すぐ 乗る。乗れない 所は 今までどおり（ふくと わけが 出る）
-      const can = g.sky.mountItems();
-      if (can.length) {
-        const to = can.length > 1 ? await this.pick('どちらに乗る？', [...can, { label: 'やめる', value: null }], { start: g.sky.lastMount() }) : can[0].value;
-        if (!to) return void backToList();
-        this.close();
-        g.sky.call(to);
-        return;
-      }
       const act = await this.pick(`${it.name}をどうする？`, [{ label: '吹く', value: 'use' }, { label: 'やめる', value: null }]);
       if (act === 'use') {
         this.close();
@@ -882,11 +835,11 @@ export class FieldMenu {
     this.sub.blur();
     const act = await this.pick(`${it.name}をどうする？`, acts);
     if (act === 'use') {
-      if (it.effect.type === 'warp' && (MAPS[g.field?.mapId]?.noEscape || noRuraText(MAPS[g.field?.mapId], this.warpFlags()))) {
-        // 今は 使えない 所: 帰り道の羽は 使えない（行き先を えらばずに サーバーへ。わけを 出す）
+      if (it.effect.type === 'warp' && MAPS[g.field?.mapId]?.noEscape) {
+        // 王家のピラミッドの 中: 帰り道の羽は 使えない（行き先を えらばずに サーバーへ。わけを 出す）
         await this.menuCall({ t: 'menu', action: 'useItem', id: entry.value });
       } else if (it.effect.type === 'warp') {
-        const place = await this.pick('どこへ飛ぶ？', [...this.warpChoices(), { label: 'やめる', value: null }], { list: true, cls: 'warp-pick', note: this.warpNote() });
+        const place = await this.pick('どこへ飛ぶ？', [...this.warpChoices(), { label: 'やめる', value: null }], { list: true });
         if (place) {
           g.net.send({ t: 'menu', action: 'useItem', id: entry.value, place });
           this.close();
@@ -973,12 +926,6 @@ export class FieldMenu {
     });
   }
 
-  // 行き先を きめる 人の しるし（手伝って いる 時は リーダー。サーバーの warpOwner と 同じ）
-  warpFlags() {
-    const g = this.game;
-    return g.worldFlagSet && g.party && g.party.leader !== g.sid ? Object.fromEntries([...g.worldFlagSet].map((f) => [f, true])) : g.me?.flags;
-  }
-
   // 帰り道の羽・ルーラの 行き先（行った ことの ある 町・村・港）
   // パーティーの ときは リーダーが 行った ことの ある 場所（リーダーと おなじ。サーバーの world/travel.js warpOwner）
   warpChoices() {
@@ -989,15 +936,10 @@ export class FieldMenu {
     const past = !!MAPS[g.field?.mapId]?.past;
     const towns = past
       ? Object.entries(PAST_PLACES).filter(([id]) => (helper ? been.has(id) : pastVisited(g.me, id))).map(([id, p]) => ({ label: p.name, value: id }))
-      : groupPlaces(Object.entries(ruraPlaceTable()).filter(([id, p]) => ruraShown(id, been, this.warpFlags()) && !noNameText(g.field?.mapId, p.map, this.warpFlags())).map(([id, p]) => ({ id, name: p.name, map: p.map || 'overworld' }))); // 第108回: data/rura-places.js。世界ごとに 見出し（data/warp-kinds.js）
+      : Object.entries(ruraPlaceTable()).filter(([id]) => ruraShown(id, been, g.me.flags)).map(([id, p]) => ({ label: p.name, value: id })); // 第108回: data/rura-places.js
     // 第59回: 最後にいのった場所（ダンジョンの 泉・教会。手伝っている ときは リーダーの いのりの場所。使えるかは サーバーが きめる）
-    const pray = helper || (g.me.spawn && MAPS[g.me.spawn.map] && !/^(tm_|sd_)/.test(g.me.spawn.map) && !noNameText(g.field?.mapId, g.me.spawn.map, g.me.flags));
+    const pray = helper || (g.me.spawn && MAPS[g.me.spawn.map] && !/^(tm_|sd_)/.test(g.me.spawn.map));
     return pray ? [{ label: '最後に祈った場所', value: 'pray' }, ...towns] : towns;
-  }
-
-  // 行き先を えらぶ 窓の ひとこと（番号の 大地に いる 間だけ。data/warp-kinds.js）
-  warpNote() {
-    return noNameLand(this.game.field?.mapId, this.warpFlags()) ? { text: NO_NAME_NOTE, cls: 'muted' } : null;
   }
 
   // 不具合の 記録（この 端末の さいきんの もの）。コピーして 家族に 送れる
@@ -1143,7 +1085,7 @@ export class FieldMenu {
     const touch = !!g.input.touch;
     // フィールドで 使える 技（回復・回復以外。第69回）
     const sealed = !!g.field?.map?.noSpells;
-    const usable = splitFieldAbilities(fieldUsableAbilities(c, { mapKind: g.field?.map?.kind, warp: ruraMapOk(g.field?.map), exit: escapeMapOk(g.field?.map), noSpells: sealed }));
+    const usable = splitFieldAbilities(fieldUsableAbilities(c, { mapKind: g.field?.map?.kind, noSpells: sealed }));
     // はじめは 回復（なければ 回復以外 → 覚えた技）。まえに 見た タブが あれば そこ（前の「今使える」は 回復）
     const first = usable.heal.length ? 'heal' : usable.other.length ? 'other' : 'list';
     const mode = SKILL_TABS.some(([k]) => k === this.skillMode) ? this.skillMode : this.skillMode === 'now' ? 'heal' : first;
@@ -1206,9 +1148,9 @@ export class FieldMenu {
       const a = abilityFor(id, c);
       // ルーラ: 行き先を えらぶ（洞窟や 塔の 中では そのまま 唱えて 天井に ぶつかる）
       if (a.effect?.type === 'warp') {
-        // 地上・町・大地の下・空の 見える 島 など、洞窟や 塔の 中で なければ どこでも（data/rura-places.js・warp-kinds.js）
-        const inField = ruraCastOk(g.field.mapId, g.field.me.x, g.field.me.y, this.warpFlags());
-        const place = inField ? await this.pick(`${a.name}：どこへ飛ぶ？`, [...this.warpChoices(), { label: 'やめる', value: null }], { list: true, cls: 'warp-pick', note: this.warpNote() }) : '';
+        // 第108回: 町の 中（とまり木の島・月の都）・ダンジョンの 中の 里（ヒカリゴケの里 など）でも 唱えられる（data/rura-places.js）
+        const inField = ruraCastOk(g.field.mapId, g.field.me.x, g.field.me.y, g.me?.flags);
+        const place = inField ? await this.pick(`${a.name}：どこへ飛ぶ？`, [...this.warpChoices(), { label: 'やめる', value: null }], { list: true }) : '';
         if (place !== null) {
           g.net.send({ t: 'menu', action: 'cast', id, place, who });
           if (place) { this.close(); return; }
@@ -1236,7 +1178,7 @@ export class FieldMenu {
       const now = usable[mode];
       const why = { mp: 'MPが足りない', dead: '死んでいる', seal: '呪文がふうじられている' };
       if (!now.length) {
-        box.append(el('div', { class: 'muted', text: mode === 'heal' ? '今ここで使える回復の呪文・技はない。\n回復の呪文などを覚えると、ここからすぐ使える。' : '今ここで使える回復以外の呪文・技はない。\nルーラは外や町で、リレミトはダンジョンの中で使える。' }));
+        box.append(el('div', { class: 'muted', text: mode === 'heal' ? '今ここで使える回復の呪文・技はない。\n回復の呪文などを覚えると、ここからすぐ使える。' : '今ここで使える回復以外の呪文・技はない。\nルーラは外で、リレミトはダンジョンの中で使える。' }));
         if (active) backOnly();
         return box;
       }
@@ -1885,13 +1827,12 @@ export class FieldMenu {
     box.append(el('h3', { text: `${c.name}　${kind}` }));
     const kv = (k, v, cls = '') => el('div', { class: 'kv' }, el('span', { class: 'k', text: k }), el('span', { class: cls, text: String(v) }));
     box.append(el('div', { class: 'twocol' },
-      kv('レベル', shownCap(c) || c.level), kv('次のレベルまで', next === null ? `最大（Lv${MAX_LEVEL}）` : Math.max(0, next)),
+      kv('レベル', c.level), kv('次のレベルまで', next === null ? `最大（Lv${MAX_LEVEL}）` : Math.max(0, next)),
       kv('HP', `${Math.max(0, c.hp)}/${st.maxHp}`), kv('MP', `${c.mp}/${st.maxMp}`),
       kv('力', st.str), kv('身の守り', st.def),
       kv('素早さ', st.agi), kv('攻撃魔力', st.mag),
       kv('回復魔力', st.heal), c.companion ? kv('作戦', TACTICS[c.tactics]?.name || '') : kv('ゴールド', c.gold),
       kv('攻撃力', st.atk, 'gold'), kv('守備力', st.dfn, 'gold')));
-    if (capOf(c)) box.append(el('div', { class: 'small gold', text: `リーダーに合わせてレベル${capOf(c)}。元は${c.level}\n経験値と覚えた技は、元のレベルのまま`, style: { whiteSpace: 'pre-line', marginTop: '0.3em' } }));
     if (c.species) {
       const f = MONSTER_FRIENDS[c.species];
       const learnList = el('div', { style: { marginTop: '0.6em' } }, el('div', { class: 'gold small', text: '覚える技（レベル）' }));
@@ -1936,7 +1877,7 @@ export class FieldMenu {
     const p = g.party || {};
     const cols = [];
     const add = (x, st, kind) => cols.push({
-      name: x.name, level: shownCap(x) || x.level, real: x.level, hp: x.hp, mp: x.mp, maxHp: st.maxHp ?? x.maxHp, maxMp: st.maxMp ?? x.maxMp, st, kind,
+      name: x.name, level: x.level, hp: x.hp, mp: x.mp, maxHp: st.maxHp ?? x.maxHp, maxMp: st.maxMp ?? x.maxMp, st, kind,
       face: faceURL({ look: x.look, job: x.job, eq: shownEquip(x), mon: colorMon(x.species, x.color) }),
     });
     add(g.me, computeStats(g.me), jobLabel(g.me.job, g.me));
@@ -1949,7 +1890,7 @@ export class FieldMenu {
     for (const m of p.supports || []) if (m.owner !== g.me.id && m.st) add(m, m.st, m.species ? MONSTERS[m.species]?.name || '' : jobLabel(m.job, m));
     for (const m of p.guests || []) if (m.st) add(m, m.st, jobLabel(m.job, m));
     const rows = [
-      ['レベル', (x) => x.level], ...(cols.some((x) => x.level < x.real) ? [['元のレベル', (x) => x.real]] : []),
+      ['レベル', (x) => x.level],
       ['HP', (x) => x.maxHp, (x) => `${Math.max(0, x.hp)}/${x.maxHp}`],
       ['MP', (x) => x.maxMp, (x) => `${Math.max(0, x.mp)}/${x.maxMp}`],
       ['力', (x) => x.st.str], ['身の守り', (x) => x.st.def], ['素早さ', (x) => x.st.agi],
@@ -1988,26 +1929,23 @@ export class FieldMenu {
     const iAmLeader = p?.leader === g.sid;
     const rows = [];
     const face = (x) => el('img', { class: 'face', src: faceURL({ look: x.look, job: x.job, eq: shownEquip(x), mon: colorMon(x.species, x.color) }), alt: '' });
-    const row = (x, name, tag, cls = '') => el('div', { class: 'kv party-row' }, el('span', { class: cls }, face(x), el('span', { class: 'nm', text: name })), el('span', { class: 'small muted tag', text: tag }));
+    const row = (x, name, tag, cls = '') => el('div', { class: 'kv party-row' }, el('span', { class: cls }, face(x), name), el('span', { class: 'small muted', text: tag }));
     // ならびの じゅん（リーダーが きめる。先頭ほど 敵に ねらわれやすい）
-    const memRows = (p?.members || []).map((m) => row(m, `${m.sid === p.leader ? '★' : ''}${m.name}　${jobLabel(m.job, m)} ${lvText(m)}`, `HP ${m.hp}/${m.maxHp}`, m.sid === p.leader ? 'gold' : ''));
+    const memRows = (p?.members || []).map((m) => row(m, `${m.sid === p.leader ? '★' : ''}${m.name}（${jobLabel(m.job, m)} Lv${m.level}）`, `HP ${m.hp}/${m.maxHp}`, m.sid === p.leader ? 'gold' : ''));
     const supRows = (p?.supports || []).map((s) => {
-      const kind = s.species ? `${MONSTERS[s.species]?.name}${s.plus ? `＋${s.plus}` : ''} ${lvText(s)}` : `${jobLabel(s.job, s)} ${lvText(s)}`;
-      return row(s, `${s.name}　${kind}`, s.family ? '家族サポート' : s.species ? 'モンスター' : '仲間');
+      const kind = s.species ? `${MONSTERS[s.species]?.name}${s.plus ? `＋${s.plus}` : ''} Lv${s.level}` : `${jobLabel(s.job, s)} Lv${s.level}`;
+      return row(s, `${s.name}（${kind}）`, s.family ? '家族サポート' : s.species ? 'モンスター' : '仲間');
     });
     const pos = Math.max(0, Math.min(supRows.length, p?.selfPos || 0));
     rows.push(...supRows.slice(0, pos), ...memRows, ...supRows.slice(pos));
     rows.forEach((r, i) => r.firstChild.prepend(el('span', { class: 'ord', text: `${i + 1}` })));
     for (const gu of p?.guests || []) rows.push(row(gu, gu.name, 'ゲスト'));
-    // 石の 上で 待って いる 仲間（shared/world/hold.js）
-    if (p?.hold) rows.push(el('div', { class: 'small gold hold-row', style: { marginTop: '0.4em' }, text: `${p.hold.name}は、${p.hold.place}で待っている。` }));
     // 馬車（リーダーの もの。ui/wagon.js）
     if (p?.wagon) {
       rows.push(el('div', { class: 'small gold', style: { marginTop: '0.4em' }, text: `馬車（${p.wagon.length}人）` }));
-      for (const w of p.wagon) rows.push(row(w, `${w.name}　${w.species ? MONSTERS[w.species]?.name : jobLabel(w.job, w)} ${lvText(w)}`, w.hp > 0 ? `HP ${w.hp}/${w.maxHp}` : '死んでいる'));
+      for (const w of p.wagon) rows.push(row(w, `${w.name}（${w.species ? MONSTERS[w.species]?.name : jobLabel(w.job, w)} Lv${w.level}）`, w.hp > 0 ? `HP ${w.hp}/${w.maxHp}` : '死んでいる'));
     }
     box.append(...rows);
-    oneLineRows(box);
     if (!active) {
       box.append(el('div', { class: 'detail', text: `遊んでいる家族をパーティーにさそえる。仲間はルミナの町の酒場で探したり入れ替えたりできる。\n近くにいる仲間は一緒に戦う。離れている仲間も、戦っている場所へかけつけると、途中から参加できる。\n「並びを変える」で順番を変えられる（先頭ほど敵にねらわれやすい）。${g.me.wagon ? '\n「総入れ替え」で、戦う仲間（1〜4番目）と馬車の仲間（5〜8番目）をまとめて決められる。' : ''}` }));
       return box;
@@ -2083,16 +2021,16 @@ export class FieldMenu {
     const c = this.game.me;
     const bs = c.bestiary || {};
     const kills = c.kills || {};
+    const order = zukanOrder();
     const st = (sp) => {
       const b = bs[sp] || {};
       const friend = (b.friend || 0) > 0;
       const bred = (b.bred || 0) > 0;
       return { seen: (b.seen || 0) > 0 || (kills[sp] || 0) > 0 || friend || bred, friend, bred, kills: kills[sp] || 0, raw: b };
     };
-    const order = zukanOrder().filter((sp) => !MONSTERS[sp].dexExtra || st(sp).seen); // 家族ダンジョンの 主は、会った 人だけ さいごに のる
     const box = el('div', { class: active ? 'zukan-box' : '' });
-    const all = bestiaryCounted(MONSTERS), count = (k) => all.filter((sp) => st(sp)[k]).length;
-    box.append(el('div', { class: 'small gold', text: `見つけた ${count('seen')}/${all.length}　仲間にした ${count('friend')}　配合で生んだ ${count('bred')}` }));
+    const count = (k) => order.filter((sp) => st(sp)[k]).length;
+    box.append(el('div', { class: 'small gold', text: `見つけた ${count('seen')}/${order.length}　仲間にした ${count('friend')}　配合で生んだ ${count('bred')}` }));
     if (!active) {
       box.append(el('div', { class: 'detail', text: '出会ったモンスターがのる図鑑。\n仲間にしたモンスターや、配合で生まれたモンスターも記録される。\n「仲間になりやすさ」は4段階。魔物使いやモンスターマスターがいると、もっと仲間になりやすい。\n配合でしか生まれないモンスターもいるらしい…' }));
       return box;
@@ -2440,10 +2378,10 @@ export class FieldMenu {
     const doing = this.questDoing();
     if (doing) box.append(doing);
     if (leader) {
-      box.append(el('h3', { text: `${leader.name}の目標（一緒に冒険中）` }), el('div', { text: fillLand(objectiveOf(this.game)) || '（特になし）' }));
+      box.append(el('h3', { text: `${leader.name}の目標（一緒に冒険中）` }), el('div', { text: this.game.party.objective || '（特になし）' }));
       box.append(el('div', { class: 'detail', text: `${leader.name}の冒険を手伝っているあいだは、自分のストーリーは進みません。\nレベル・お金・道具はそのままもらえるよ。パーティーをぬけると、自分の冒険の場所にもどります。` }));
     }
-    box.append(el('h3', { text: leader ? '自分の目標' : '今の目標' }), el('div', { class: 'q-main' }, el('i', { class: 'qdot qmain' }), fillLand(c.objective) || '（特になし）'));
+    box.append(el('h3', { text: leader ? '自分の目標' : '今の目標' }), el('div', { class: 'q-main' }, el('i', { class: 'qdot qmain' }), c.objective || '（特になし）'));
     const tgt = difficultyOf(c).mainMarks && OBJECTIVE_TARGETS[c.objective || ''];
     if (tgt) box.append(el('div', { class: 'small muted', text: `行き先: ${whereName(tgt[tgt.length - 1])}（地図の赤いひし形）` }));
     // たのまれごと（報告する 人は 地図に 青の 丸・報告できる ときは ✓）
@@ -2456,8 +2394,6 @@ export class FieldMenu {
     if (!active.length && !done.length) box.append(el('div', { class: 'muted small', text: 'まだない。町の人の話を聞くと、たのまれごとが見つかることがある。' }));
     for (const q of active) {
       box.append(el('div', { class: 'kv' }, el('span', {}, el('i', { class: `qdot ${q.ready ? 'ready' : 'sub'}` }), q.name), el('span', { class: q.ready ? 'good' : 'muted', text: q.text })));
-      const ride = rideOfQuest(q.name); // ごほうびに 乗り物が ある 物だけ
-      if (ride) box.append(el('div', { class: 'small muted', text: `　ごほうび：乗り物「${ride}」` }));
     }
     for (const [, n] of done) box.append(el('div', { class: 'kv' }, el('span', { class: 'muted', text: n }), el('span', { class: 'good', text: 'クリア！' })));
     // より道 2.0: 受けている・見つけた（あとで）・おわった（ui/quests-v2.js）
@@ -2683,7 +2619,7 @@ export class FieldMenu {
       },
     });
     const foeNote = `敵の強さをハード（1.2倍）・ベリーハード（1.5倍）・スーパーハード（2倍）にすると、魔物のHP・MP・攻撃・守り・素早さ・魔力がその倍になる（もらえる経験値・ゴールド・落とす物は同じ）。パーティーでは、リーダーの設定で戦う。${lead ? `\n今は${lead.name}の設定で戦っている：${foeName(leadRate || 1)}` : ''}`;
-    box.append(m.root, el('div', { class: 'detail', text: `ゲームの難しさ: 目的地のしるしを「出さない」にすると、地図のしるしと仲間の「行き先は〇〇のほう」が出なくなる。経験値を0.75倍・0.5倍・0.25倍・0.1倍にすると、レベルが上がりにくくなる（仲間・馬車の仲間も同じ）。\n${foeNote}\nウェイトがONの時は、コマンドを選ぶ間は戦いの時間が止まる（初めはON）。家族で戦う時は止まらない。OFFにすると、選ぶ間も時間が進む（ボスの大技の前触れの時だけは、選ぶまで待つ）\n「タップ1回で決定」がOFFの時は、道具や呪文などの一覧は、1回目のタップで選んで、同じ所をもう1回タップで決定（スクロールを指で止めても決まらない）。ONにすると、1回のタップで決定\n音楽の音を「前の音」にすると、前までの音楽の鳴り方にもどる。音の重さを「軽い」にすると、音のひびきと重ねを止めて、スマホが軽くなる。周りの音は、町のざわめきや波・風の音（新しい音の時だけ）\nメニューの表示を「簡単」にすると、「呪文・技」の画面が簡単になる（覚えた技は、今の職業の技が先で強い技が上。お気に入りの並びかえと、使わない技の切り替えは出さない。前に決めたことは、そのまま戦いで使われる）。キャラごとに決められる` +(quickList(c).length ? '\n大事な物のボタン: 時の砂時計などを、画面の右上のボタン（使える場所だけ出る）・コントローラーのボタン・キーボードのTで、すぐ使える。「道具」の「大事な物」からも選べる' : '') + (g.input.touch ? '\n画面が消えると家族との通信がとぎれやすいので「画面を消さない」はONがおすすめ' : '') }));
+    box.append(m.root, el('div', { class: 'detail', text: `ゲームの難しさ: 目的地のしるしを「出さない」にすると、地図のしるしと仲間の「行き先は〇〇のほう」が出なくなる。経験値を0.75倍・0.5倍・0.25倍・0.1倍にすると、レベルが上がりにくくなる（仲間・馬車の仲間も同じ）。\n${foeNote}\nウェイトがONの時は、コマンドを選ぶ間は戦いの時間が止まる（初めはON）。家族で戦う時は止まらない。家族の時は、選んでいる間も、次の行動ゲージが紫でたまる。OFFにすると、選ぶ間も時間が進む（ボスの大技の前触れの時だけは、選ぶまで待つ）\n「タップ1回で決定」がOFFの時は、道具や呪文などの一覧は、1回目のタップで選んで、同じ所をもう1回タップで決定（スクロールを指で止めても決まらない）。ONにすると、1回のタップで決定\n音楽の音を「前の音」にすると、前までの音楽の鳴り方にもどる。音の重さを「軽い」にすると、音のひびきと重ねを止めて、スマホが軽くなる。周りの音は、町のざわめきや波・風の音（新しい音の時だけ）\nメニューの表示を「簡単」にすると、「呪文・技」の画面が簡単になる（覚えた技は、今の職業の技が先で強い技が上。お気に入りの並びかえと、使わない技の切り替えは出さない。前に決めたことは、そのまま戦いで使われる）。キャラごとに決められる` +(quickList(c).length ? '\n大事な物のボタン: 時の砂時計などを、画面の右上のボタン（使える場所だけ出る）・コントローラーのボタン・キーボードのTで、すぐ使える。「道具」の「大事な物」からも選べる' : '') + (g.input.touch ? '\n画面が消えると家族との通信がとぎれやすいので「画面を消さない」はONがおすすめ' : '') }));
     return box;
   }
 
@@ -2743,10 +2679,7 @@ function paintGround(f, m, cv, x0, y0, w, h) {
       if (mx < 0 || my < 0 || mx >= m.w || my >= m.h) continue;
       if (!f.isExplored(mx, my)) continue;
       const t = m.gates.length ? effectiveTile(m, mx, my, (fl) => f.gateFlag(fl)) : tileAt(m, mx, my);
-      ctx.fillStyle = m.trail && pressed(f, mx, my) ? '#dcc878' : themeHex(MAP_COLORS[t] || TILE_INFO[t]?.mapColor || (t >= 30 && t < 70 ? '#c8bfae' : '#555'), m.theme, t);
-      if (m.back17 && t === T.VOID) ctx.fillStyle = '#d2d6d4'; // 友だちの 背中の 下は 白い 大地
-      if (m.deck17 && t === T.VOID) ctx.fillStyle = '#28367c'; // 星の 甲板の まわりは 星の 空
-      if (f.pale17s) ctx.fillStyle = paleMap17(f.pale17s, mx, my, ctx.fillStyle);
+      ctx.fillStyle = themeHex(MAP_COLORS[t] || TILE_INFO[t]?.mapColor || (t >= 30 && t < 70 ? '#c8bfae' : '#555'), m.theme, t);
       ctx.fillRect(x, y, 1, 1);
     }
   }
@@ -2801,22 +2734,16 @@ export function renderMiniMap(game, canvas, full = false) {
     ctx.drawImage(mapIconCanvas(b.kind), px, py, is, is);
   }
   ctx.globalAlpha = 1;
-  // 目立つ しるし（わいわいの門）
-  for (const b of m.marks || []) {
-    if (!f.isExplored(b.x, b.y)) continue;
-    const ms = is * 1.5, px = (b.x + 0.5 - x0) * pxPer - ms / 2, py = (b.y + 0.5 - y0) * pxPer - ms / 2;
-    if (px + ms > 0 && py + ms > 0 && px < W && py < H) ctx.drawImage(mapIconCanvas(b.kind), px, py, ms, ms);
-  }
   ctx.imageSmoothingEnabled = false;
   // ばしょの なまえ（行ったことが ある ところ だけ）
   const taken = [];
   if (full) {
-    for (const p of m.id === 'overworld' ? Object.values(PLACES) : (m.labels || []).map((q) => (m.c15 ? { ...q, name: number17(m, q.x + Math.floor(q.w / 2), q.y + Math.floor(q.h / 2), (k) => f.hasFlag(k), q.name) } : q))) {
+    for (const p of m.id === 'overworld' ? Object.values(PLACES) : m.labels || []) {
       if (!f.isExplored(p.x + Math.floor(p.w / 2), p.y + Math.floor(p.h / 2))) continue;
       const size = Math.max(10, Math.min(15, pxPer * 3.6));
       ctx.font = canvasFont(size, p.name);
       const w = ctx.measureText(p.name).width;
-      const [x, y] = placeLabel(taken, Math.max(2, Math.min(W - w - 2, p.x * pxPer)), Math.max(size + 1, p.y * pxPer - 3), w, size, H);
+      const x = Math.max(2, Math.min(W - w - 2, p.x * pxPer)), y = Math.max(size + 1, p.y * pxPer - 3);
       mapText(ctx, p.name, x, y, '#ffffff');
       taken.push([x, y - size, w, size + 2]);
     }
@@ -2824,15 +2751,6 @@ export function renderMiniMap(game, canvas, full = false) {
   drawTreasureDots(game, ctx, { width: W, height: H }, x0, y0, pxPer, full); // 第142回 T: 見つけた 宝の洞窟（階段の 形。まだ・クリア済み）
   if (m.c11c) drawC11cMini(game, ctx, x0, y0, pxPer, full); // 第103回 A班: アルゴルが 今 いる 台
   drawQuestMarks(game, ctx, { width: W, height: H }, x0, y0, pxPer, full, taken);
-}
-// 第150回: 近い 所の 名前が 重なる 時は、上下に ずらす（下 → 上の じゅんに、あいて いる 所へ）
-export function placeLabel(taken, x, y, w, size, H) {
-  const hit = (yy) => taken.some(([a, b, c, d]) => x < a + c + 4 && x + w + 4 > a && yy - size < b + d && yy + 2 > b);
-  for (let k = 0; k <= 8; k++) for (const s of k ? [1, -1] : [1]) {
-    const yy = y + (s * k * (size + 3)) / 2;
-    if (yy >= size + 1 && yy <= H - 3 && !hit(yy)) return [x, yy];
-  }
-  return [x, y];
 }
 function mapText(ctx, text, x, y, col) {
   ctx.lineJoin = 'round';
@@ -2857,11 +2775,10 @@ export function questDirection(game) {
   if (m.sky) return `次の行き先へは、この地方の${m.sky === 'north' ? '北' : '南'}のはしから、空をとんで行ける。`;
   const dx = m.x + 0.5 - f.me.x, dy = m.y + 0.5 - f.me.y;
   const dist = Math.hypot(dx, dy);
-  const tip = m.tip ? fillLand(m.tip) : '';
-  if (dist < 3) return m.via ? '次の行き先へは、すぐそこの出入り口から行ける。' : `次の行き先は、すぐ近くだ。${tip}`;
+  if (dist < 3) return m.via ? '次の行き先へは、すぐそこの出入り口から行ける。' : '次の行き先は、すぐ近くだ。';
   const i = ((Math.round(Math.atan2(dy, dx) / (Math.PI / 4)) % 8) + 8) % 8;
   const where = `ここから${DIR8[i]}${dist > 40 ? 'のずっと先' : 'のほう'}`;
-  return m.via ? `次の行き先へは、${where}にある出入り口から行ける。` : `次の行き先は、${where}。${tip}`;
+  return m.via ? `次の行き先へは、${where}にある出入り口から行ける。` : `次の行き先は、${where}。`;
 }
 export async function partyTalk(game) {
   const g = game;
@@ -2871,8 +2788,8 @@ export async function partyTalk(game) {
   for (const s of p?.supports || []) speakers.push(memberTalk({ key: s.key, name: s.name, species: s.species }, obj));
   for (const gu of p?.guests || []) speakers.push(memberTalk({ key: gu.id, name: gu.name }, obj));
   g.audio.sfx('confirm');
-  if (!speakers.length) await g.script.say(g.me.name, fillLand(talkFor(obj, 'self')));
-  for (const sp of speakers.slice(0, 4)) await g.script.say(sp.mon ? '' : sp.name, fillLand(sp.text));
+  if (!speakers.length) await g.script.say(g.me.name, talkFor(obj, 'self'));
+  for (const sp of speakers.slice(0, 4)) await g.script.say(sp.mon ? '' : sp.name, sp.text);
   const dir = questDirection(g);
   if (dir) await g.script.say('', `――${dir}`);
   const side = sideQuestHint(g.me);
@@ -2884,7 +2801,7 @@ export async function partyTalk(game) {
 //   赤の ひし形＝次の 行き先、青の 丸＝受けて いる 物（✓ … 報告できる）、黄色の「！」＝これから 受けられる 物、緑の 人＝いっしょの 家族、白い 矢印＝自分
 // 小さい 地図の 外に ある ときは ふちに 矢印（メイン 1つ・受けて いる 物の 近い 2つ・家族・自分で えらんだ 人）。「！」は 絵の 中に 入った 時だけ
 export function currentObjective(game) {
-  return objectiveOf(game);
+  return game.visitingLeader?.() ? game.party?.objective : game.me?.objective;
 }
 // 小さい 地図（84×84 の 絵）の 左下で、時計に かくれる 大きさ（スマホで 16・パソコンで 20 ほど）と、矢じるしの 半分
 const CLOCK_COVER = 20, ARROW_HALF = 6;
@@ -2898,7 +2815,6 @@ export function clearOfClock(px, py, canvas) {
 const MARK_RANK = { main: 0, subReady: 1, sub: 2, fam: 3, ask: 4 };
 function drawQuestMarks(game, ctx, canvas, x0, y0, pxPer, full, taken = []) {
   const f = game.field;
-  if (isFdMap(f.map?.id)) return; // 家族ダンジョンの 中は、物語の しるしを 出さない
   const { width: W, height: H } = canvas;
   const pulse = 0.5 + 0.5 * Math.sin(performance.now() / 480);
   const R = full ? Math.max(5.6, Math.min(8.5, pxPer * 1.7)) : 4.1;
@@ -2945,9 +2861,7 @@ function drawQuestMarks(game, ctx, canvas, x0, y0, pxPer, full, taken = []) {
   if (outs.length) drawEdges(ctx, outs, canvas, pulse, shown);
   for (const m of [...shown].reverse()) drawMark(ctx, m.kind, m.px, m.py, R, { n: m.n, pulse, pin: m.pin });
   drawMark(ctx, 'me', me.px, me.py, R, { dir: f.me.dir });
-  // わいわいの門の 名前は、クエストの しるしや ほかの 名前と 重ならない 所へ（先に 場所を とる）
-  const gates = (f.map.marks || []).filter((b) => f.isExplored(b.x, b.y)).map((b) => ({ kind: 'gate', label: b.name, px: at(b.x + 0.5, 0).px, py: at(0, b.y + 0.5).py }));
-  if (full) drawMarkNames(ctx, [...gates, ...shown], me, R, W, H, pxPer, taken);
+  if (full) drawMarkNames(ctx, shown, me, R, W, H, pxPer, taken);
 }
 // ふちの 矢印（小さい 地図）
 function drawEdges(ctx, outs, canvas, pulse, shown) {
@@ -2992,7 +2906,7 @@ function drawMarkNames(ctx, shown, me, R, W, H, pxPer, taken) {
     const spots = [[m.px + g, m.py - size / 2], [m.px - g - w, m.py - size / 2], [clampX(m.px - w / 2), m.py - R * 1.4 - size], [clampX(m.px - w / 2), m.py + R * 1.4], [clampX(m.px + g * 0.6), m.py - R * 1.3 - size], [clampX(m.px + g * 0.6), m.py + R * 1.2]];
     const inside = spots.map(([x, y]) => [x, y, w, size + 1]).filter((q) => q[0] >= 1 && q[1] >= 1 && q[0] + w <= W - 1 && q[1] + size <= H - 1);
     const b = inside.find((q) => !hit(q, R * 0.55)) || inside.find((q) => !hit(q))
-      || (m.kind === 'main' || m.kind === 'fam' || m.kind === 'gate' ? [clampX(m.px + g), Math.max(1, Math.min(H - size - 2, m.py - size / 2)), w, size + 1] : null);
+      || (m.kind === 'main' || m.kind === 'fam' ? [clampX(m.px + g), Math.max(1, Math.min(H - size - 2, m.py - size / 2)), w, size + 1] : null);
     if (!b) continue;
     boxes.push(b);
     mapText(ctx, label, b[0], b[1] + size * 0.88, MARK_TEXT[m.kind]);

@@ -14,7 +14,6 @@
 import { jobLine, jobLineNames } from './fq-common.js';
 import { MONSTERS } from './monsters.js';
 import { QV_ITEM } from './qv-items.js';
-import { FD_TITLES } from './fd-night.js';
 import { QV_MON } from './qv-monsters.js';
 // 手配の 魔物の 強さの 段（H 係。docs/plan-job-quests-v2.md の 2）
 import { QV_TIERS, QV_TIER_TOP, TIER_SKIP_LV, tierName, tierMon, tierEnc, clampTier } from './qv-tiers.js';
@@ -33,19 +32,6 @@ import { PART4_C14C_OPEN } from '../maps/c14c-flags.js';
 import { C14D, C14D_ACT_TITLE, C14D_TITLE_NAME } from '../maps/c14d-flags.js';
 import { QV_MEET_C14C, A11, a11Count } from './quests-v2-c14c.js';
 import { C14B_ART } from '../maps/c14b-names.js';
-// 第150回: 第5部 第1章 第1幕の 出会いクエスト 3つ（表は quests-c15a.js。幕が 開いて いる 間だけ）
-import { PART5_C15A_OPEN } from '../maps/c15a-flags.js';
-import { QV_MEET_C15A } from './quests-c15a.js';
-import { PART5_C15B_OPEN } from '../maps/c15b-flags.js';
-import { PART5_C15C_OPEN } from '../maps/c15c-flags.js';
-import { QV_MEET_C15C } from './quests-c15c.js'; // 第153回 第3幕（a24〜a26）
-import { PART5_C16B_OPEN } from '../maps/c16b-flags.js';
-import { PART5_C16C_OPEN } from '../maps/c16c-flags.js';
-import { QV_MEET_C16B, QV_MEET_C16C } from './quests-c16.js'; // 第158回
-import { PART5_C17A_OPEN } from '../maps/c17a-flags.js';
-import { PART5_C17B_OPEN } from '../maps/c17b-flags.js';
-import { QV_MEET_C17A, QV_MEET_C17B } from './quests-c17.js'; // 第159回
-import { QV_MEET_C15B } from './quests-c15b.js'; // 第151回 第2幕（a21〜a23）
 // 第142回 Q: 町や 洞窟に 入ると 始まる サブクエスト 12こ（表は quests-b.js。遊びの 中みは world/qv-scenes*.js）
 import { QB_MEET, isQb, qbText } from './quests-b.js';
 
@@ -135,7 +121,7 @@ export const QV_MEET = [
     need: C14A.start, wait: C14A.start, night: false, roots: ['elem_teacher'], job: '小学校の先生',
     who: '遠足の子ハヤテ', npc: 'qv_a7_host', sprite: 'boy', spot: [13, 24],
     cond: '小学校の先生の系統の人がパーティーにいて、昼にウィンデルに入る（第4部第3章第1幕が始まったあと）',
-    reward: { vehicle: 'sr_windmill', items: [[QV_ITEM.jobSeed, 2]], gold: 5000, title: '遠足の先生' },
+    reward: { items: [[QV_ITEM.jobSeed, 2]], gold: 5000, title: '遠足の先生' },
   },
   {
     id: 'a8', part: 4, name: 'ランプールの、消える幻灯会', place: 'c13b_town', map: 'c13b_town', town: 'ランプール',
@@ -166,13 +152,6 @@ export const QV_MEET_C14B = [
 if (PART4_C14B_OPEN) QV_MEET.push(...QV_MEET_C14B);
 // 第147回 A役: 第4部 第3章 第3幕（data/quests-v2-c14c.js）
 if (PART4_C14C_OPEN) QV_MEET.push(...QV_MEET_C14C);
-if (PART5_C15A_OPEN) QV_MEET.push(...QV_MEET_C15A);
-if (PART5_C15B_OPEN) QV_MEET.push(...QV_MEET_C15B);
-if (PART5_C15C_OPEN) QV_MEET.push(...QV_MEET_C15C);
-if (PART5_C16B_OPEN) QV_MEET.push(...QV_MEET_C16B); // 第158回: 第2章の より道
-if (PART5_C16C_OPEN) QV_MEET.push(...QV_MEET_C16C);
-if (PART5_C17A_OPEN) QV_MEET.push(...QV_MEET_C17A); // 第159回: 第3章の より道
-if (PART5_C17B_OPEN) QV_MEET.push(...QV_MEET_C17B);
 QV_MEET.push(...QB_MEET);
 export const QV_MEET_BY_ID = Object.fromEntries(QV_MEET.map((q) => [q.id, q]));
 export const QV_MEET_BY_PLACE = Object.fromEntries(QV_MEET.map((q) => [q.place, q]));
@@ -364,7 +343,6 @@ export function qvTitles(c) {
 // 受けている（A の すすみの 文・B の 手がかり）
 export function meetText(q, c) {
   const p = qvStep(c, q.id), b = qvBits(c, q.id);
-  if (q.text) return q.text(p, b, (k) => !!c?.flags?.[k]);
   switch (q.id) {
     case 'a1': return p <= 2 ? '灯台島の発電機を調べよう' : p === 3 ? '発電機を直そう（設備屋の出番）' : p === 4 ? '灯台島の配電盤を調べよう' : 'カモメ港のミナトに知らせよう';
     case 'a2': return p <= 2 ? `里の雪を集めよう ${bitCount(b)}/3` : 'ユキマルと、雪の竜を作ろう';
@@ -387,10 +365,9 @@ export function qvScreen(c) {
   const f = (k) => !!c?.flags?.[k];
   const active = [], found = [], done = [];
   for (const q of QV_MEET) {
-    const ride = q.reward.vehicle ? { ride: q.reward.vehicle } : {}; // ごほうびの 乗り物（data/vehicles.js の id）
-    if (f(qvFlag.done(q.id))) done.push({ id: q.id, name: q.name, title: q.reward.title, ...ride });
-    else if (f(qvFlag.on(q.id))) active.push({ id: q.id, name: q.name, text: meetText(q, c), quit: true, ...ride });
-    else if (f(qvFlag.met(q.id))) found.push({ id: q.id, name: q.name, text: `${q.town}の${q.who}が「！」で待っている${qvStep(c, q.id) >= QV_TAKEN ? '（やめたところから、続きができる）' : ''}`, ...ride });
+    if (f(qvFlag.done(q.id))) done.push({ id: q.id, name: q.name, title: q.reward.title });
+    else if (f(qvFlag.on(q.id))) active.push({ id: q.id, name: q.name, text: meetText(q, c), quit: true });
+    else if (f(qvFlag.met(q.id))) found.push({ id: q.id, name: q.name, text: `${q.town}の${q.who}が「！」で待っている${qvStep(c, q.id) >= QV_TAKEN ? '（やめたところから、続きができる）' : ''}` });
   }
   // 先回り（うわさを 聞いた あと。品を 持って いれば おわった）
   for (const p of QV_PREP) {
@@ -405,7 +382,6 @@ export function qvScreen(c) {
     if (f(qvFlag.done(w.id))) done.push({ id: w.id, name: `手配書「${w.name}」${cl > 1 ? `（${tierName(cl - 1)}までクリア）` : ''}`, title: cl > QV_TIER_TOP ? w.title5 : tierBeaten(c, w, 0) ? w.reward.title : '' });
   }
   if (f(C14D.clear)) done.push({ id: 'c14d', name: C14D_ACT_TITLE, title: C14D_TITLE_NAME }); // 第148回: 第4部 クリアの 称号
-  for (const [n, title] of Object.entries(FD_TITLES)) if (Number(c?.quests?.fdStar?.chase) >= Number(n)) done.push({ id: `fd${n}`, name: `おいかけっこの森 ${'★'.repeat(Number(n))}`, title }); // 家族ダンジョンの 称号（記録から）
   return { active, found, done };
 }
 export const qvHasList = (c) => {
@@ -424,7 +400,6 @@ export function qvSubQuests(c) {
     const base = { qv: true, name: q.name, text: meetText(q, c), hint: meetText(q, c) };
     // 第142回 Q: 遊ぶ 所は どれも 待って いる 人の そば（くわしい 所は 場面の 中で 分かる）
     if (isQb(q.id)) { out.push({ ...base, who: q.npc, ready: false }); continue; }
-    if (q.find) { const to = q.find(p, b, f); out.push(to ? { ...base, who: q.npc, find: to, ready: false } : { ...base, who: q.npc, ready: true }); continue; }
     if (q.id === 'a1') out.push(p >= 5 ? { ...base, who: q.npc, ready: true } : { ...base, who: q.npc, find: p >= 4 ? 'qv_a1_panel' : 'qv_a1_gen', ready: false });
     if (q.id === 'a2') out.push(p >= 3 || bitCount(b) >= 3 ? { ...base, who: q.npc, ready: true } : { ...base, who: q.npc, find: `qv_a2_snow${[1, 2, 4].findIndex((k) => !(b & k)) + 1}`, ready: false });
     if (q.id === 'a3') out.push(p >= 3 || bitCount(b) >= 3 ? { ...base, who: q.npc, ready: true } : { ...base, who: q.npc, find: `qv_a3_item${[1, 2, 4].findIndex((k) => !(b & k)) + 1}`, ready: false });

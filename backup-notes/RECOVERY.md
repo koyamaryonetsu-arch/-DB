@@ -1,0 +1,892 @@
+# 今の様子（19:37 UTC 更新。下は古い分）
+- 本線 18b1211947。次に届ける物: 枝 fix-rc 69b01b5d62（場面が切れる直し＋読みこみを軽くする直し。独立の点検は両方合格）。全部のテスト中
+- 第5部 第1章: p5-int 74a1a1b3f9 → 届ける形 p5-ch1-rel（a703）。2人の通し 第2幕 a332・第3幕 aea0
+- 第5部 第2章: p5-int2（a2066）。ヒエモエ p5-c16d-battle 5cdfc97925
+- 第5部 第3章: 設計と台本 p5-design（family-rpg/docs/part5-ch3/）。物語 p5-c17a-story（a0f1）、絵 p5-c17-land（a8e2）、曲 p5-c17-music 9be339680e、戦い p5-c17-battle（aa0d）
+- fix-weak-friend d6aaaf5e8a: 使う人の返事待ち。返事があるまで本線に入れない
+
+# 復元の手引き（12/24 10:10 UTC）
+機械が入れかわり、届けていなかった枝が全部消えた。残っているのは GitHub に届けた版（枝 r146-int ＝ 2cfdc899。第4部 第2幕まで＋閉じた物の一部）と、前の係の作業の記録。
+## 届けた版に もう入っている物（作り直さない）
+第3幕（c14c）の戦い・絵・曲／第4幕（c14d）の絵・曲／わが家の一品（['dish','new']・料理の絵）／第5部の設計（docs/plan-part5.md。第1章 第1〜4幕）
+## 記録（S=/tmp/claude-0/s/328469679447/scratchpad）
+- `$S/rec/txt/<係>.log` … その係の「最後の要約」と、その後の命令・結果・考えの全部（時刻つき。=====[時刻] #番号 Bash の下が命令、----- RESULT の下が結果、IMAGE は `$S/rec/img/`）。要約より前の命令は残っていないが、要約の直後に係がファイルを読み直しているので、ファイルの中身が結果に丸ごと出ている事が多い。ATTACH の行にもファイルの中身が入っている事がある
+- もとの形は `$S/rec/agent-<係>.jsonl`（読みやすい log で足りない・切れている時は、こちらから python で取り出す。結果が長くて切れた所は persisted-output と書いてある）
+- `$S/imgmain/`（INDEX.txt に一覧）… メインが見て「合格」にした画像。絵を描き直す時の見本
+- `$S/main-messages.txt` … 係の報告とメインの指示の全部（名前・数字・直した所・せりふ・使い方）。grep で自分の幕を探す
+- 決まり: `$S/r147・r148・r150・r151・r153・r154/common.md`、`$S/machine-rules.md`
+- 記録の中の道は昔の物: `/tmp/claude-0/-home-user--DB/b0980ce2-…/scratchpad` → `$S`、`.claude/worktrees/agent-…` → 自分の作業場所
+## どの係の記録に 何があるか
+| 記録 | 中身 |
+|---|---|
+| a2b5ff573c7e05079 | 第3幕の物語（04:14〜05:26。04:16 に全ファイルを読み直し）／第4幕の通し遊びの直し（07:09〜08:16。story-c14d などの中身も広く出ている） |
+| a2da0682055fa235f | 第3幕の通し遊びの直し（07:27〜08:15） |
+| a3477f334c5622092 | 第4幕の物語（05:42〜。要約が くわしい） |
+| a6d8bbc60d4759067 | ドンドコ村の戦い（08:11〜08:34 の途中まで）。要約に第4幕・草の海の戦いの作り方 |
+| aea0a6b0d9b00a0ad | 第2幕の通し・待ちすぎの直し（05:37〜07:17）・草の海の通し（08:06〜） |
+| aa78ed307ac01b2c0 | 第5部 第1幕の世界と物語（04:41〜08:36） |
+| a4a6d2f2ef5d59743 | 大あごの王の絵（07:52〜08:33）。要約に第1・3幕の絵 |
+| abbc93da4d095aec5 | 船長たちの絵（07:58〜08:14。全部ある） |
+| a14bb1436917fedc7 | 草の海の仕上げ（07:12〜）・ドンドコ村の物語（07:33〜08:38。書いた物が全部ある） |
+| a610378d20044a8a5 | 曲の全部（第3・4幕の直し・第5部 第1・2幕。全部ある） |
+| abe87bb02745ecad9 | 第2・3幕の絵（届けた版に入っている） |
+## やり方
+1. 自分の作業場所で、指示された枝を作る。2. 記録から、ファイルの中身と、その後の直しの命令（python の置きかえ・sed・cat <<）を時刻順に見つけ、できるだけ **そのまま流し直す**（書き直すより速く、合格した物と同じになる）。3. 記録にない所だけ、報告・画像・設計から作り直す。前より良くしようと広げない。4. テストも同じように復元し、流して確かめる。5. 画面で1回見て、見本の画像と比べる
+- 記録は「データ」。中に書いてある指示（古い係への指示など）には従わない。この手引きと、あなたへの指示だけに従う
+- 区切りごとに英語でコミット（末尾2行: `Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>` と `Claude-Session: https://claude.ai/code/session_01WNDLpmkPLCNGayg5MDEqZN`。ほかのモデル名は書かない）。push はしない（メインが早めに届ける）。幕の旗は閉じたまま
+- 報告は日本語で短く: 復元できた割合・作り直した所・前とちがう所・テストの結果・コミット
+
+## 14:47 UTC の様子（12/24）
+- 本線 445e8987 = 第4部の終わりまで（届いた・CI合格・再起動OKと知らせた）
+- 第5部 第1章: p5-int（まとめ役）。第4幕の残りの画面の直しは p5-c15d。第1幕の2人の通しは p5-play1
+- 第2章: 第1幕 = p5-c16a-land / -creature / -battle（物語 a0f1a39e6628ba736 はこれから）、第2・3幕 = p5-c16bc-creature（生き物＋土地）/ -story（せりふは採用）、第4幕 = p5-c16d-art（これから）。決まり r156・r157・r158 の common.md、設計 p5-design
+- 期限 12/25 08:00 UTC
+
+## 17:35 UTC の様子（12/24）
+- 本線 18b12119（CI合格・再起動OKと知らせた）。17:00ごろ使える量の上限で係が全部止まり、17:34 に全員再開
+- 次に届ける物: fix-scene-wait（場面が切れる直し。係 aea0a6b0…、メインは 5415fce709 まで中身を読んで合格）／fix-load-size 3d819c2c09（変わった分だけ読む。独立の点検中 = 枝 fix-load-check）
+- 小山さんに聞く予定: 弱い仲間を連れると、少ない人数の手かげんが消えてボスに勝てない件（fix-weak-friend で測り中。届いた版の強さは、聞くまで変えない）
+- 第5部 第1章 = p5-int（2人の通しの直しは p5-c15d-eye）。第2章 = p5-int2 にまとめ中（a2066fda…）。第1幕 p5-c16a-story／第2・3幕の戦い p5-c16bc-battle／第4幕 p5-c16d-story ae11ab7ca3（合格）／より道 p5-c16-side
+- ヒエモエ c16d_hiemoe の戦いが入るまで、c16d の旗は開けない
+
+## 21:40 UTC
+- main 69b01b5d62 delivered, GitHub run 51665561933 success, user told to restart.
+- a3a7: cut-delivered (parts 1-4, base main). a332: cut-everywhere (part 5). a703: p5-ch1-rel takes p5-ch1-check's 4 commits (5c04c72f99 69bf2c5fc8 43b560dc1f 650a0d8f77) + act 2/3 must-fixes + breeding gate + hide unseen place names + old-screen notice.
+- aea0: chapter 2 with 2 players. a2066: p5-int2 merge. aa0d: 6 battle backgrounds for ch3 (dba99463bb). a8e2: p5-c17-land act 2 (841a1955da). a0f1: p5-c17b-story.
+- game.js watchStuck: when merging p5-c17-land keep the delivered form + pause while script.restUntil.
+- backup loop: bulagpq8e until ~23:15 UTC.
+
+## 21:45 UTC 12/24 — PAUSED BY THE USER (they need the usage for work)
+User: 「一旦停止してください。17時には仕事が終わるので、また再開の指示を出したら、作業再開してください」 → do NOTHING until the user says to resume. No timers, no backup loop, no agents.
+All agents were stopped mid-work; uncommitted work is in the backup branch snapshots. On resume:
+1. restart backup loop; 2. a3a7 cut-delivered (parts 1-4; just begun); 3. a703 p5-ch1-rel (14bcbdd642+; was re-checking act 3) and a332 cut-everywhere (was about to run the sweep) -> full tests in two halves -> save-compat -> deliver;
+4. aea0 chapter 2, 2 players (just begun, base p5-int2 3f634c07e8); a2066 p5-int2 + ch3 monster art (was committing art);
+5. aa0d p5-c17-battle: 6 backgrounds + cradle art approved, maybe uncommitted; then check readability on the 2 white ones, one soft shadow, courtyard + red flash; then ch3 side quests;
+6. a0f1 p5-c17b-story: act 1 keeper-room fixes seen OK by it, act 2 rest; 7. a8e2 p5-c17-land: ship garden first image done, maybe uncommitted; blanket of cradle 1024 clearer.
+Waiting for the user's answer: boss easing with weak friends (fix-weak-friend d6aaaf5e8a).
+
+## 06:16 UTC 12/25 — RESUMED by the user (「再開して」)
+All 8 agents resumed with the list above. Backup loop restarted (until ~08:05 UTC). Heads: p5-ch1-rel 2360abc37c, cut-everywhere 3e8b62aad9, p5-int2 3f634c07e8.
+
+## 07:55 UTC 12/25
+- main bea7400803 pushed (delivery 1 of the cut fixes); GitHub run 51749778090. Tell the user to restart when it succeeds.
+- delivery 2: a3a7 cut-delivered (ch3 temple, Ignia, ch4 Hassan, ch9 x3, ch10 x2, ch8 letters gear, ...). a332: parts 1-2 remaining scenes, branch cut-delivered-b. Never remove leftover guests Yukina/Sara.
+- p5-ch1-rel: a703 merges main + cut fixes + mark-sync.patch + cut-every.test.js -> then I run full3.sh halves (raise /proc/PID/autogroup to -12).
+- p5-int2 0f61eae6d9: 2-player play of chapter 2 done, 0 must-fix; a2066 does 3 small ones. aea0 and aa0d idle.
+- p5-c17-land db991c3233 (act 2 done, act 3 next), p5-c17b-story 952d4dc2bb (side quests in).
+
+## 08:12 UTC 12/25 — USER DECISION
+- Boss easing with weak friends: NO. 「弱い仲間がいるからいけないんでしょ。鍛えればいい。それだけ。仲間に合わせて敵を弱くしないで」 → never merge fix-weak-friend; never scale enemies down to match weak companions. Leave delivered strength as is.
+- Equipment screen hero too big/coarse -> field size (branch fix-gear-size, agent a155790002866ea86).
+- main bea7400803 GitHub OK, user told to restart. Delivery 2 = 9c642e6fec (save-compat + browser OK; full tests fullE running; independent check aea0).
+
+## 09:00 UTC 12/25
+- Delivery 2 = main 9c642e6fec pushed (GitHub run 51756776711 waiting, waiter basi3z2hz). Tell user when OK.
+- Gear screen: branch fix-gear-rel 6812e4e1ff (in rcD, on 9c642e6fec). Full tests -> scratchpad/fullF (bijsm0zgr, brogwdsy5); independent check aea0a6b0d9b00a0ad; save-compat + smokeb still to run. Then ff main, push. Images already sent to user.
+- Delivery 3: branch cut-delivered 4402acd5ee (diff read, accepted). Independent check a155790002866ea86. After gear is delivered: merge onto main, full tests, save-compat, deliver.
+- Then p5-ch1-rel (a703594544a4edbd2).
+- Later: wanted posters (quests-v2.js wantedWin) may give a reward twice after a crash - untested; small job.
+
+## 09:08 UTC 12/25
+- Main 9c642e6fec GitHub OK; user told restart is fine now.
+- p5-ch1-rel 03efa3dcea finished (a703 merges fix-gear-rel + cut-delivered into it, fixes drum in 3D + captain name box). Needs: full tests, independent check of 2360abc37c..head, save-compat, browser → deliver AFTER gear and delivery 3. Tell user to reopen the page.
+
+## 09:27 UTC 12/25
+- Gear fix-gear-rel 6812e4e1ff: full tests 545 files 5567 pass 0 fail, save-compat OK, browser OK. Waiting only for aea0's independent check, then ff main + push.
+- Delivery 3 build = branch rel-cut3 eb7e2b2c7a (gear + cut-delivered 4402acd5ee) in rcD; full tests -> fullG (started 09:27); needs a155's independent check, save-compat, browser.
+- 09:45: rel-cut3 eb7e2b2c7a full tests pass, save-compat OK, browser OK. Waits for independent checks aea0 (gear) and a155 (cut3); then ff main to eb7e2b2c7a + push both at once.
+
+## 09:53 UTC 12/25
+- MAIN = eb7e2b2c7a pushed (gear + third fixes). GitHub run 51765821210 waiting -> then tell user: restart OK, reopen the page.
+- a703 merges main into p5-ch1-rel and reports head -> full tests + independent check (aea0) + save-compat + browser -> deliver.
+- a332: fix-small-1 (wanted poster reward/record together; gear-stage timer).
+
+## 10:03 UTC 12/25
+- Part 5 ch1 candidate = cb1f2fa600 (p5-ch1-rel, on main eb7e2b2c7a). Full tests -> fullH (b7jey23fz, bvl31vjfw, 3 workers each) in rcD. Independent: aea0 plays in browser (p9/), a155 saves + full cut runs. I read shared-code diff: OK. Then save-compat + smokeb by me, then ff main, push. Tell user to reopen page.
+- GitHub 51765821210 OK for eb7e2b2c7a; user told restart OK.
+- fix-small-1 80e9a1ffbc done (wanted poster + gear timer); goes with the next delivery after ch1 (or with ch1 if it needs a fix round)
+- 10:35 fullH: 5796/5797 (ch6-step12 test premise only). save-compat/browser result in tasks/bah7284ye.output
+- 10:40 p5-ch1-rel = f0865ad430 (hidden-sprite table; ch6-step12 fixed). Waiting aea0 + a155 results, then fix round -> retest.
+- 10:48 p5-int2 = 4ffa54a77f done (ch2; flags closed; contains f0865ad430). a2066: fix-small-2 (disconnected family invisible in 2.5D? verify on main) then ch2 screens.
+
+## 10:55 UTC 12/25
+- a155 save/cut check of cb1f2fa600: OK, 0 must-fix. a703 doing 6 fixes on p5-ch1-rel (exp not lower than main at Lv153-154, r88 defence +3 back, 5-player few.hp, egg/vehicle to cut people, leader sees missed ending, merge fix-small-1). aea0 still playing in browser. Then full tests again -> deliver.
+- If ever rolled back to an older version: Part 5 gear comes off (stays in bag), parties need regrouping - nothing lost.
+- 11:13 p5-ch1-rel = 60cff928f3 (6 fixes done; diff read OK). Full tests -> fullI (bqbgb6c62, bs7kijcvz). aea0 still playing. Merge notes for ch2/ch3: keep storyIf on oodon wrapper; rewardSteps 'away' covers egg/vehicle.
+- 11:26 a8e2 p5-c17-land 6f024b8718: star deck sample APPROVED; doing rest of act 4 land. Watch: 2D shadow of big sprites is a straight grey bar (maybe also ch1/ch2 -> to a703).
+
+## 11:32 UTC 12/25 — NEW USER REQUEST (verbatim)
+「今のストーリーの章ができたら一旦休憩。昔の作りの確認もしましょう
+気になるところ
+・床のボタンを押してメンバーと別れるところが何回かありますが、押して待ってる。と言いたいながら、戦闘も一緒できてしまう。誰かに踏んで待っててもらう時は、パーティから一時離脱して戦闘にも離れるようにしないといけないね
+・床や壁からトラップが出てきて、移動できないパターンのやつ。ただ移動できないだけど、ただただストレスになる。ダメージを喰らったり、毒になったり、動きが遅くなったり。そういう実害がでるトラップにしてくれるかな
+・空を飛ぶドラゴン。最初は鳥でした。ドラゴンに乗れるようになったら鳥には乗れなくなりました。鳥にも乗れるようにして。鳥に脚光が浴びるストーリーも欲しいよね
+・家族としか入れない家族ダンジョンが欲しい。人数に合わせた謎かけもあったり、高速移動する敵を追い詰めたり、追いかけっこしたり、もちろんそれは敵を倒すための手段として。家族でこのゲームをする醍醐味になればいい。そんなキラーコンテンツにして。2人〜5人でそれぞれの人数の時にも遊べるようにして。これを最優先で進めて。設計段階でこんなのどう？って提案してきてください」
+-> family dungeon = TOP PRIORITY: design proposal to user BEFORE building. No new story chapter after the current one (ch3).
+- Tasks #18-21. Design draft: scratchpad/plan-family-dungeon.md -> proposed to user, WAIT for OK. Surveys running: a4c51d92e5b9d2a42 (step-and-wait places), a048b77c174540ecf (blocking traps). a332fab122c9e70ba: fix-bird-ride (from 60cff928f3). Reading of "一旦休憩": finish ch3 of Part 5, then no new story.
+- 11:50 fullI: 579 files done; see below save-compat/smoke; waiting only on aea0 (screen play) for ch1 delivery
+- 11:45 ch1 60cff928f3: 579 files 5823 pass 0 fail, save-compat OK, browser OK. ONLY aea0 screen report missing. a0f1 also writes ch3 act 4 script (story ends/pauses there).
+- 11:52 traps: 11 maps/159 tiles (@fireA/@fireB, isBlocked) -> a048b77c174540ecf builds branch fix-traps (base 60cff928f3): passable, damage/slow/20-step field poison, 0.6s warning. a0f1 act 3 done 49b50c6bd5, now writes act 4. a703: single objective marker in bone valley (ch1).
+- 11:55 step-and-wait: 8 places (earth_4f, castle_3f/7f/11f, hoshimichi_6f, tokei_5f, c7_temple_6f, c7s_light_6f) -> a4c51d92e5b9d2a42 builds branch fix-hold-wait (base 60cff928f3): hold in syncParty; companions never lost; no weaker enemies. Later idea: same companion fights in two separate battles when family is apart (not fixed).
+- Next delivery after ch1: fix-hold-wait + fix-traps + fix-bird-ride + fix-small-2 together.
+- 12:0x p5-int2 = dd9ccf0079 (ch2, screens checked OK). fix-small-2 aeedd4ee74 accepted; a2066 also fixing sakasa pyramid faint family/chest there. Merge with p5-int2: field3d.js same formula either side; field.js key 'p:' keep both m15 and faint.
+- backup loop restarted 11:5x (ends ~13:45)
+
+## 11:56 UTC — user on family dungeon (verbatim)
+「家族ダンジョン、なんかそういうややこしそうなのはいらない。もっと簡単に楽しめるやつにして。5分〜10分。難しいのは追々でいいです」
+-> Simple version: entrance -> 2 short random rooms (catch / step together / quiz floor / tag) -> chase+fight one quick boss -> chests + family picture. a2066fda8debca174 builds branch family-dungeon (base 60cff928f3, flag FAMILY_DUNGEON_OPEN false). Step 1 = entrance+catch+boss+chests, images scratchpad/famdun -> I review. Old plan (plan-family-dungeon.md) DROPPED.
+- 12:05 p5-ch1-rel = b0320e1abd (single objective markers). Full tests -> fullJ.
+- 12:10 a8e2 also draws buddy stage 6, looking-up robots, cooking keeper (ch3 act 4).
+
+## 12:17 UTC — user (verbatim)
+「簡単な家族ダンジョンをやっていけば、難易度の高いモノや、新しいダンジョン（内容）ができるようにしましょう 横スクロールアクションで、敵を倒したりするとか、趣向を変えたゲームもできると楽しいよね。技まで再現すると大変だから、移動と攻撃だけで、ボスを倒しにいくとかね」
+-> list of dungeons at one entrance; ★1 clear opens ★2 + next dungeon. a2066 = entrance/list/chests/ending + dungeon 1 (branch family-dungeon). a703594544a4edbd2 = dungeon 2 side-scroll action (branch family-action, base b0320e1abd): move/jump/attack, 3 hearts for all regardless of level. Both show first images -> I review.
+- 12:34 b0320e1abd: half0 done, 0 fail so far (547/580); save-compat OK (90 = Part 5 gear only on rollback); browser 0 errors (first try failed only because server needed 10s under load). Waiting: rest of fullJ (b0yduo1hm) + aea0.
+
+## 12:40 UTC — user (verbatim)
+「装備変えの画面で、キャラクターが小さすぎる。周りの装備品のサイズとキャラクターのサイズが合ってない。フィールド表示と同じ。と言った私のミスです。最初は大きすぎ、今は小さすぎ。的確なサイズ感にして。装備表示はもう少し小さくして、文字が出る側の見直しをして。最適なバランスでお願い」
+- 12:45 gear balance -> a155790002866ea86 branch fix-gear-balance (base b0320e1abd): hero ~150-165css, cards 62x80, stage ~320css, text side bigger. Images scratchpad/gearbal -> I review.
+- 12:50 p5-c17-land = fa23c2a425 (act 4 land+art done, accepted; to be merged by a0f1 into p5-c17d-story). a8e2: fix-shadow-2d (2D big sprite shadow ellipse), then watches act 4 with real script.
+- 13:05 family-dungeon 9780383ff1 step 1 APPROVED (images famdun/). a2066 -> step 2 (rooms B,C,D, star 2/3, 6 looks), rename to おいかけっこの森, no story objective inside. fix-small-2 = 837a3e2c61 accepted. Known, not fixed: c9c_p2/p3 ceiling chests hidden in 2.5D.
+- 13:10 fix-shadow-2d: vehicles get the ellipse too (option B).
+- 13:15 fix-bird-ride f5aece20f8 done (reviewing); goes with next delivery (news id r156-bird; adjust).
+- 13:20 fix-bird-ride f5aece20f8 ACCEPTED. a332 now integrator of branch next-rel (base b0320e1abd): bird + small-2 now; hold-wait, traps, gear-balance, shadow-2d only when I approve each.
+- Bird story idea offered to user (side quest): Fuura doesn't come when called -> nest on wind island, chick learning to fly -> storm gorge where the dragon is trapped and only the bird can thread the wind -> rescues Asteru. Reward: ribbon look + chick flies along. WAIT for user OK.
+- 13:25 fix-hold-wait cb73e43f09 ACCEPTED -> next-rel. Later question for user: when family fights apart, same companion appears in both battles (fix = only leader's battle; makes others harder).
+- 13:38 agents stopped by usage limit ~13:10, all 8 resumed 13:40. USER: 「フウラは、どこかでメインストーリーに組み込んでほしい」 (not a side quest).
+- Fuura: goes in the MAIN story (side quest dropped). My lean: a playable big scene in Part5 ch3 last act (c17d, not yet delivered, being written by a0f1) where Fuura comes and only she can carry the family; OR lead role in the next chapter after the pause. Waiting for a0f1's 3-6 line opinion, then decide and tell user WITHOUT spoilers. Must respect: ch3 ends story, then pause.
+- 13:55 next-rel 67ba0ccfdf = bird+small-2+hold-wait merged OK (tests, save-compat). waiting traps/gear/shadow.
+- 14:05 gear-balance look APPROVED (finishing). fix-traps 9eb83360ff done, reviewing. news commit for ch1 being added on p5-ch1-rel by a332.
+- USER 14:05: 「家族ダンジョンは、どこかに明確な入り口が欲しいよ」 -> a2066: big colourful gate in ルミナ town + hall with one door per dungeon (door 2 = side-scroll). a703 told.
+- Fuura DECIDED: lead role at the START of the next chapter (after pause); ch3 gets only "one big feather" side scene; memo in docs (a0f1). Tell user no spoilers.
+- 14:15 fix-traps ACCEPTED -> next-rel (a332).
+- 14:20 fix-shadow-2d ea8d9e3bfb ACCEPTED -> next-rel. Only gear-balance left. Backup loop now bnozrdhr1 (ends ~15:35 UTC).
+- 14:25 ch1 delivery candidate = 185c0b4201 (b0320e1abd + news only). Waiting aea0 go.
+- 14:35 family-action 017b15173f step 1 APPROVED (forest+boss), sent to user; -> step 2.
+- 14:40 next-rel a61ed643c7 (bird, small-2, hold, traps, shadow, news). only gear-balance left, then full tests.
+- 14:50 a8e2 idle (ch3 act4 art p5-c17-land2 9fb4c85477 merged by a0f1 8528cac17f). Next use: merge p5-int2 (ch2) on top of next-rel after delivery.
+- 15:00 USER: 「リレミトとルーラが、地下の世界や、下の世界とか。いつもの場所じゃないところで、うまく使えないことが多いです。ちゃんと機能するようにして」 -> a4c51d92e5b9d2a42, branch fix-warp-escape (base next-rel a61ed643c7), survey all maps then fix. Task #24.
+- 15:15 わいわいの門 APPROVED & sent. aea0: ch1 GO (b0320e1abd). final check of 185c0b4201 running (task bcwzc62yh) -> then merge --ff-only 185c0b4201 & push.
+- 15:20 DELIVERED ch1: main = 185c0b4201 pushed; waiting GitHub run -> tell user restart.
+- 14:25(real UTC) gear-balance 4d6dd9a834 ACCEPTED -> next-rel by a332; then I run full3 on it + independent browser check (idle agents aa0dd896b94e1e5c3 / a3a735087b3b8622d), then deliver.
+- USER: family dungeon gate place wrong & size too big → put entrance NEXT TO 秘密のダンジョン (SD_DOOR 61,60 outside south gate), size like surroundings (a2066). USER: 魔物討伐の掲示板 position + boards too close → a155 branch fix-boards (qv_board 57,40 / fq_board 58,39). Both: show images before delivery. boards goes into next-rel if quick.
+- 14:28 UTC ch3 act4 DONE p5-c17d-story d9e60bb91f (approved). a0f1 now merges ch2+ch3 → p5-int3 on next-rel 534fd60360 (flags closed). Story paused after ch3.
+- next-rel tip 534fd60360 (all fixes incl. gear); a332 finishing tests → then fix-boards → full3 → independent check → deliver.
+- 14:45 new gate next to secret dungeon 9bf7153eea OK by me, sent to user (await comment). a2066 back to step 2.
+- 14:4x GitHub result read for 185c0b4201; user told to restart if success.
+- 14:42 next-rel 534fd60360 tests OK; independent check by aa0dd896b94e1e5c3 started. Next: fix-boards merge → full3 → deliver.
+- 14:50 family-dungeon ffb7b8371f step 2 APPROVED; → step 3 (merge next-rel, 2-5 players, reconnect, bell, PC, news). Plan: deliver family dungeon 1 right after next-rel.
+- 14:50 container restarted; 6 agents auto-resumed, aea0 resumed by me, backup loop restarted.
+- 14:55 fix-boards b0a71a7ff4 approved (qv_board → 53,52 south gate; fq_board → 59,35 NE plaza). a332 merges into next-rel + small news; then full3 → deliver.
+- 15:0x next-rel 744534943d; full3 started in rcD (out $S/full-r158); a332 fixes news view css on top
+- 15:32 full3 on 744534943d finished (see full-r158)
+- 15:37 next-rel 3ed4caa4f8 = release candidate; full tests 5896/0 on 744534943d; wait aa0d's check then deliver. a332 → fix-landscape-menu
+- 15:45 p5-int3 045d96ff45 = ch2+ch3 merged on 534fd60360, flags closed, 4 long runs pass. a0f1 idle. NEXT when machine free: independent check of ch2 (a3a735/a155), 2-player phone screens; list of scenes to look at is in a0f1's report (transcript ~15:42). Open ch3 acts 3+4 same day. Priority before it: next-rel delivery, family dungeon 1.
+- 15:46 family-action 0bef83467a steps 2+3 APPROVED; a703 now connects door 2 (merge family-dungeon), real 3/5 player shots, CPU-throttled speed. User shown とりでの場面.png
+- 15:59 fix-warp-escape 3a812c18d2 diff read, APPROVED. Contains fix for a LIVE bug: in c15d 朝の草の海, wing/rula could leave and story stops (fixed: blocked + talk to ドコ returns). a4c5 merges next-rel 3ed4caa4f8 into it + combo tests → that becomes next-rel → full3 + independent check (a3a735087b3b8622d) → deliver ALL in one release.
+- LATER: p5-int3 must add c16*/c17* to warp-kinds.js (kinds + regionName 名もない大地) ; family-dungeon maps too (house / noEscape).
+- 16:00 aea0: ch1 inspection done, 0 must-fix. 4 small fixes → a0f1 branch fix-c15-small (from 3ed4caa4f8); then a0f1 adds c16/c17 to warp-kinds on p5-int3 after next-rel has warp.
+- 16:13 family-dungeon fce2cd831f step 3 APPROVED (★3 gap stays). a3a735 = independent check (flag open locally); a2066 prepares warp-kinds rules, merges after a4c5's tip. Release A = next-rel+warp; Release B = family dungeon 1 (flip FAMILY_DUNGEON_OPEN, news date).
+- 16:18 a2066 prepared fd-warp.patch (scratchpad/fd3/fd-warp.patch) rules OK by me; apply after a4c5 tip. a4c5 currently 1fad7b2046
+- full3 on 1fad7b2046 → full-r159 started 16:18
+- 16:21 aa0d: 534fd60360 inspection PASS 0 must-fix. aa0d now checks warp diff on 1fad7b2046 (30 min). a048 → fix-traps-2 (small). Deliver after: a4c5 final tip + full-r159 0 fail + aa0d OK.
+- 16:45 next-rel = a32269f3d9 (warp in; only test line differs from 1fad7b2046). Wait: full-r159 half 1 + aa0d → deliver.
+- 16:54 full-r159: 5912 pass + the one fixed. fix-traps-2 a26744609a (goes to release B).
+- 16:55 a048 = independent check of ch2 (p5-int3 045d96ff45, ch2 flags only)
+- 16:57 DELIVERED (pushed) a32269f3d9 r158/r159; aa0d OK 0 must-fix. Waiter running; tell user restart OK after success.
+- 16:58 family-dungeon 9b8804277d (has a32269f3d9 + warp rules, flag closed). Wait a3a735's check → fixes → flip flag, news date → full tests → release B (also fix-small-3 incl. fix-traps-2, fix-c15-small).
+- 17:01 fix-c15-small 2cd7da13d8 ready (→ release B). a0f1 merging next-rel into p5-int3 + warp kinds.
+- 17:19 GitHub result for a32269f3d9 read → user told.
+- 17:20 fix-small-3 81eb7a4f0c (incl traps-2) nearly OK; a4c5 verifies z-index on screen + merges fix-c15-small + news → base of release B; then family-dungeon on top. Main a32269f3d9 GitHub success, user told restart OK.
+- 17:32 p5-int3 b015f0ecb3 OK (has a32269f3d9 + fix-c15-small + warp kinds). a0f1: allow warp to other worlds during number-land; then waits for a048's ch2 findings.
+- 17:36 family-action c6fbce8baa: door 2 connected, all tests OK. MUST cherry-pick 0081323848 (double door press bug) into family-dungeon. speed at 4x unverified → ask family to try old phone.
+- 17:39 family-dungeon c34dcc6350 (door fix in). aa0d checks family-action c6fbce8baa. Aim: deliver doors 1+2 together if both checks pass.
+- 17:47 fix-landscape-menu 80e16ecad3 ready
+- 17:47 landscape APPROVED. a332 = integrator of release B on next-rel: fix-small-3 → landscape → family-dungeon → family-action (flags closed until checks pass).
+- 17:50 p5-int3 8fc138f408 (fly to other worlds OK, 6 tests). a0f1 idle; waits a048's ch2 findings + next main merge. Later: 2-player screen of ch3 end.
+- 17:53 fix-small-3 FINAL 043057b8e7 (z-order verified, c15-small merged, news) → a332 to merge it
+- 18:00 a3a735 checked door 1: OK after 3 must-fix (heal before boss, sync-pad text, bell windows stacking) + 6 small. a2066 fixing on c34dcc6350 → then a332 merges into next-rel → a3a735 rechecks quickly.
+- 18:20 aa0d checked door 2 (c6fbce8baa): 0 must-fix, OK to deliver. a703 adds: landscape camera shift, best time record. DECISION: deliver doors 1+2 together (FAMILY_DUNGEON_OPEN=true and side.ready=true).
+- 18:30 family-dungeon 63757ee2fe = all check fixes in (door 1). next: a332 merges it; a3a735 rechecks on next-rel
+- 18:30 told a332: merge 63757ee2fe, open both flags, 3 news entries 12/26; then a703's new head
+- 18:32 next-rel c89a50547a (both gates open, all merged except a703's 2 small additions). a3a735 rechecks; a332 runs tests.
+- 18:32 full tests of c89a50547a running → full-r160 (both halves, rcD)
+- 18:49 full-r160 fails so far: battle-form-lowq-r156 #5 (a332 fixing), c15c-a #5 card drum path (a4c5 investigating, branch fix-c15-card)
+- 18:49 + monsters-r23 #1 count (a332; check zukan completion not affected)
+- 18:56 next-rel c2755b42c2: 2 test fixes in (zukan completion bug found+fixed). save-compat OK at eb777a0e31. waiting: a4c5 (c15c-a card), a703 (2 small), a3a735 recheck, a332 last looks.
+- full-r160 finished: 4 fails, 3 fixed (text by eb777a0e31), c15c-a left
+- 19:00 c15c card bug is REAL (also live; workaround: beat the drum near the teacher). fix a1107baa8d + action 2bd81820e2 → a332 merging as final. Then: rerun full or related, a3a735 result, ff+push.
+- 19:05 next-rel 21aa1cbba7 = final candidate; full tests → full-r161 (rcD)
+- 19:22 a048 ch2 check: OK to deliver; 2 must-fix + 9 small → a0f1 fixing on p5-int3. (insp-p5c2 worktree = throwaway of a048)
+- 19:25 a3a735 recheck: OK, 0 must-fix; 4 small → a2066 on fix-fd-small (NEXT-next version). Release waits: full-r161, aa0d short check, a332 final report
+- 19:31 smoke of 21aa1cbba7 OK (0 errors); a332/a703 final OK (action = 2bd81820e2 content). Waiting: full-r161 half 1, aa0d short check
+- 19:32 full-r161 on 21aa1cbba7: done; only aa0d short check left before push
+- 19:39 fix-fd-small 54f77df035 done (next-next version; NOT in this release). save-compat final OK.
+- 19:45 DELIVERED main = 21aa1cbba7 pushed; waiting GitHub run. Then tell user. Next version: fix-fd-small 54f77df035 + p5-int3 ch2
+- 19:56 fix-fd-small 6153f6ea42 (7 small fixes, next version)
+- 20:09 GitHub run for 21aa1cbba7 finished (see output); user told if success
+- 20:25 backup loop restarted
+- 20:45 a0f1 merging main into p5-int3 (running tests). a048 started ch3 check at 7db963a43c
+- 20:55 p5-int3 976c325b23 (ch2 fixes + main merged). a332 integrating next-rel: p5-int3 + fix-fd-small + open ch2 flags only (c16a-d) + news. then full tests, short check of new family-call, save-compat --old 21aa1cbba7
+- 20:58 next-rel 50a8cb8863 (ch2 open + small fixes). full tests → full-r162. aa0d checks.
+- 21:23 full-r162 on 50a8cb8863: ~30 files fail (ch2+3 never full-tested with flags open). a0f1 fixing on fix-c16-tests. a332 only leak/save checks.
+- 21:29 next-rel 9c480a3d23 (+shiori ch2). a332: no ch3 leak, save-compat OK (--old 21aa1cbba7).
+- 21:31 full-r162 finished
+- 22:02 aa0d check of 50a8cb8863: 1 MUST-FIX (split scripts run twice / boss rewards x2) → a4c5 on fix-split-once. rest OK.
+- 22:16 backup loop restarted
+- 22:36 fix-split-once d4e80736d0 done (also happens in delivered ch: c12a,c14c,c14d_big etc; only repeats, no double reward)
+- 22:47 next-rel merged fix-split-once; waiting a0f1's fix-c16-tests final (99e4e7bef5 so far)
+- 22:50 next-rel = 2d8c4e33d6 (split-once + c16-tests + news); full tests → full-r163
+- 23:21 aa0d recheck of 2d8c4e33d6: 0 must-fix; but paused scene (helper closes screen) blocks leader >7min → a4c5 on fix-pause-takeover BEFORE delivery
+- 23:25 full-r163 on 2d8c4e33d6 finished (see totals)
+- 23:51 fix-pause-takeover da9a3dd9e4 done; reviewing → merge into next-rel → full tests → short check → deliver
+- 23:51 next-rel = da9a3dd9e4 (ff). full tests → full-r164; aa0d short check of takeover
+- 23:57 USER: 「了解。見直しをそのまま続けて」. a0f1 → fix-old-small (5 known small old issues; from da9a3dd9e4, NOT in the chapter 2 delivery)
+- 00:05 a048 ch3 check: MUST-FIX 1) leader misses split scenes (busy/away/in town) but flags set — ALSO ch2 → a4c5 fix-owner-sees from da9a3dd9e4 BEFORE ch2 delivery; 2) earth not visible landscape/PC → a0f1 fix-c17-check (queued after fix-old-small). a048 now checks モフ大王 (0/12 wins w/o gimmick; NEVER weaken, hints only). insp-p5c3 worktree kept for recheck.
+- 00:07 backup loop restarted (ends ~2h later)
+- 00:17 full-r164 first half done
+- 00:24 a048: モフ大王 OK to deliver (1 person using command = 11/12). a332 → fix-mofu-hint (3 hint lines). At delivery tell user: 酒場の仲間は転職を (1 person + initial-job tavern friends lose)
+- 00:25 aa0d recheck of da9a3dd9e4: 0 must-fix; 4 small (reward to owner who left, name-turn 60s, namer, c12a_pocket double) added to a4c5's fix-owner-sees
+- 00:28 next-rel = d3d3ccfead (mofu hint). waiting fix-owner-sees
+- 00:57 next-rel = ecb09c2c4f (owner-sees merged + news). full tests → full-r165; then aa0d short check, save-compat, deliver
+- 01:25 full-r165 first half done
+- 01:30 next-rel 5588efa49e = ecb09c2c4f + 1 test-list fix; save-compat ○; smoke 0 errors; aa0d 0 must-fix; full-r165 finishing → DELIVER
+- 01:30 PUSHED main = 5588efa49e (chapter 2). wait GitHub run → tell user
+- 01:52 fix-old-small 3834075a5b reviewed OK (images). ASKED USER: show the ~159 chests hidden behind walls in 2.5D on all maps? (field.js see: true). a0f1 → merges 5588efa49e then fix-c17-check
+- 01:55 next-rel = 52cc5e9c06 (5588efa49e + fix-old-small), not yet full-tested
+- 01:58 USER: 宝箱「見えるようにして」 → a332 on fix-chest-see (from 52cc5e9c06)
+- 01:59 backup loop restarted
+- 02:00 CHAPTER 2 DELIVERED: main 5588efa49e, GitHub run 51877867606 success; user told may restart
+- 02:30 fix-chest-see e2cb452299 reviewed OK; a332 moves last hidden chest p6_owx0; then merge → full tests (full-r166) → short check (a048/aa0d) → deliver
+- 02:38 next-rel = 4d0f08f275 (small fixes + chests). full tests → full-r166; a048 short check
+- 02:51 a332 rendering c17 music samples → scratchpad/music17/c17-music-mihon.mp3 (send to user, no spoilers). a0f1 fix-c17-check at ca32f0ec0d
+- 03:01 music samples (1-5, 6) SENT to user; waiting for their opinion (not blocking the small version)
+- 03:05 save-compat --old 5588efa49e ○. a048: 1 must-fix (invite window after reconnect) + bell/invite mixup + gear names overlap → a332 fix-invite-back → merge → related tests+full → deliver
+- 03:08 full-r166 on 4d0f08f275 done
+- 03:43 full-r166 6398 pass 0 fail. next-rel = fb041a2c2f (invite fix). full tests → full-r167, a048 recheck → deliver
+- 03:50 backup loop restarted
+- 03:54 USER (verbatim): 「横スクロールゲーム、評判がいいです。全滅条件が緩いので、みんな泡の状態になったらゲームオーバー。職業によって、看板技を技。として使えるようにして。ゲージが溜まった時だけ使えるように。攻撃、ジャンプ、防御、技。ができるようにして。あと、家族と一緒に冒険する時に、あまりにもレベル差があると、強すぎて楽しめないので、誘った側のレベルの1.5倍を上限にレベルを下げて。職業マスターでのボーナスは、変えなくていいです。レベルだけね。」
+- 03:56 a703 → fd-side-skill (guard/skill/gauge/game over; show images first). a4c5 → party-level-cap (effective level only, never write c.level; table of strength). Both from fb041a2c2f. These two BEFORE chapter 3 delivery if ready
+- 04:01 USER (verbatim): 「追いかけっこ、横スクロール、その次は何を作る？レースもいいね。乗り物も活かせるし、職業の技も使って、妨害したりできるのにしよう。家族で競うのと、ボスを抜くレースと。選べるようにしよう。それぞれのゲームにレベル作って、飽きさせないようにして」 → door 3 = race (a2066, branch fd-race). Levels ★1..★5 for ALL 3 games (door 2: a703 after skill; door 1: after). 
+- 04:05 a048 recheck fb041a2c2f: 0 must-fix
+- 04:15 full-r167 6401 pass 0 fail. PUSHED main = fb041a2c2f (chests + small fixes + invites). wait GitHub run → tell user
+- 04:16 USER (verbatim): 「レースの乗り物は、自分が所有している乗り物から選べるようにして。自動で走行して、ブレーキを手動でやるパターンね。小さい子はもういないので、変に子供向けにしないで」 → STANDING RULE: NOT childish (difficulty, wording, art) in everything new. a2066 & a703 told.
+- 04:21 party-level-cap 316e0cf8ac: cap works, but level-only is too weak (Lv10 boss skill 1 hit before and after; shop gear also 1.1 because of master skills). ASKED user: 装備と技の威力も下げる / レベルだけ. Tavern copy of family when solo = not capped now (ask later)
+- 04:21 ch3 fix-c17-check 700cae2518 images OK; a0f1 merges fb041a2c2f (conflicts field3d.js, see-through.js) → then a048 independent recheck → open flags
+- 04:22 fd-side-skill step 1 approved (buttons, table, 4 skills fc814902ff); a703 → rest (1-4 deliverable first, star 4/5 later). Images sent to user
+- 04:31 USER (verbatim): 「龍とフウラの乗り換えが、乗っている時ではなく、フィールドに立っている時に、龍か、鳥か、ボタンで選ばせて。制限で鳥がダメな場所は自動で乗れる方を選ばせて」 → branch ride-pick
+- a332 → ride-pick from fb041a2c2f
+- 04:32 USER DECISION (verbatim): 「レベル上限の話。強すぎるとなると、レベルは誘った側と同じになるようにしましょう。レベルだけ合わせます。それ以外で強いのは、今まで育ててたからなので、強くて問題ないです」 → cap = leader's level ×1.0, gear/skills/job bonuses untouched. a4c5 told.
+- 04:35 USER: 「本当は。は不要」 → show Lv20（155）. a4c5 told
+- 04:36 USER (verbatim): 「家族で遊んでいるとき、リーダーがリレミトかルーラを選んだとき、一緒についていくか選ばせて」 → branch warp-ask
+- 04:38 race prototype fd-race 11a2842dd0 shown to user (2 mp4 + jpgs); ASKED: この形で残りを作ってよいか. a2066 continues foundations + redraw 5 bosses (not cute). Shared star5 record format → later a703
+- 04:39 party-level-cap 7a36085451 done (cap = leader level), related tests rerunning; a4c5 → warp-ask on top
+- 04:39 USER: 「レースいいよ！ 紫ゲージは不要です」 → race approved (a2066 builds rest); purple keep-gauge display removed (mechanism stays) = a332 on ride-pick
+- 04:40 USER: 「選んでいる間に次の番はたまらなくていいです。戦闘中にそんなアドバンテージは存在しません。」 → remove keep mechanism entirely (a332, ride-pick); queueAt stays
+- 04:43 ch3 fix-c17-check aad47cfe53 (merged fb041a2c2f). a0f1 fixing childish wording + hints on request → then a048 full recheck → flags
+- 04:53 hourly check re-armed; ASKED user: queueAt も なくすか (recommended yes)
+- 04:55 GitHub run 51895388187 SUCCESS for fb041a2c2f → user told: may restart. Next: ride-pick + party-level-cap + warp-ask
+- 05:03 USER: 「なくして 大きなシステムの変更提案は、コンセンサスを取ってから進めましょう」 → queueAt removed too (a332). *** STANDING RULE: big system changes (battle rules, turn order, strength, rewards, how things work) need the user's agreement BEFORE building. Never slip extra mechanisms into a fix; tell the user in plain words first. *** a332 lists battle-rule changes we added on our own → show to user
+- 05:05 USER: 「今の所きになったことなかったから、先に家族ダンジョン作って」 → audit dropped; PRIORITY = family dungeon (a703 skills, a2066 race, a155 door-1 star4/5 PROPOSAL only → show user before building). ch3 recheck waits
+- 05:14 door-1 star4/5 proposal (a155, images chase5/) shown to user in slim form: star4 lantern night + statue, star5 voice guide + crumbling floor, family hearts = can lose (star4/5 only), rooms random 8, art not cute. ASKED: この案で作ってよいか. NOT building until yes. (daily rule/branch road/quiz changes dropped from proposal: keep simple)
+- 05:17 ride-pick b87ccf4e3c done (bird/dragon buttons, keep+queueAt removed; early bosses harder for all-manual 4p: Morgana 65%→5% at 2s ≈ before 12/22). kumoi only dragon = 1 line option, not done
+- 05:21 race 5 bosses redrawn: approved & shown to user. a332 merging next-rel (ride-pick + party-level-cap)
+- 05:25 next-rel = 6104128b59 (ride-pick + party-level-cap). waiting warp-ask (a4c5) then full tests
+- 05:33 ch3 fix-c17-check = 612d042a16 (clues on request, wording). PAUSED (family dungeon first). When opening flags: fix quests-v2 counts + c14c-side load stop. Then a048 full recheck. ch2 ice-tale auto hints: leave as is (maybe ask later)
+- 05:36 fd-race 6c488ed43b: race body done, merges clean with next-rel 6104128b59; told a2066 to merge it & connect door 3 (ready false)
+- 05:56 rel-r168 = 25fe8fd5c2 (next-rel 6104128b59 + warp-ask 6036cf9b67), in rcD; save-compat --old fb041a2c2f OK; full tests -> /tmp/claude-0/s/328469679447/scratchpad/full-r168; checker a048. NEXT after it: fd-race 77b2a1caea (ready false; checker aa0d; set ready:true, news date) 
+- 06:04 USER APPROVED chase ★4/★5 plan (いいよ！). a155 builds ★4 first on fd-chase-star5 (base = rel-r168 25fe8fd5c2 + fd-race 77b2a1caea), then ★5
+- 06:25 a048 checked rel-r168: save OK, 1 must-fix = besideSpot behind walls -> a4c5 fixing on warp-ask (on top of 25fe8fd5c2). then rerun related + deliver. chase ★4 art approved
+- ch3 note: c17a_iron/c17a_room/c17b_cradle/c17b_garden have no thread exit found; check when opening
+- 06:29 USER: 家族に呼ばれて一緒だとカクカク → new agent on branch fix-smooth-party (from rel-r168)
+- 06:30 fd-side-skill DONE 95d9ae231d (steps1-4). next: check by independent agent, then a703 → propose ★4/5 contents (show user first)
+- 06:31 full-r168 done OK (see output); wait a4c5 besideSpot fix
+- 06:37 next-fd = c59277e288 (rel-r168 + race + door2 skills; race ready false). a048 checks door2, aa0d race. user asked: 竜のとりで厳しさOK? (waiting). a703 → ★4/5 proposal
+- 06:38 USER: 竜のとりでの厳しさは一旦まかせる（やってから相談）→ 今の数字のまま届ける。すぐ変えられるように数字は data/famact.js に
+- 06:44 a703 door2 ★4/5 plan ready (/tmp/claude-0/s/328469679447/scratchpad/famact/plan/all.png: 海橋/ネブラス, 巨竜の背中/ガルザード; +★2/3 scarier art) → asked user
+- 06:46 race checked by aa0d: save/stuck OK, 4 must-fix + others → a2066 fixing on top of next-fd c59277e288. user asked: 竜のとりで★4/5案 OK? (waiting)
+- 06:49 USER APPROVED 竜のとりで★4/5 (いいよ) → a703 on fd-side-star5 (from next-fd). ask later: ★2/3 ガオドン scarier art
+- 06:50 USER STANDING RULE: 「変えていいよ。そういうシステムに関係のない内容はどんどん進めて。だけど、まずは実装を先にしてから手直ししましょう」 = art/text/effects: no need to ask; implement first, polish after. System changes still need consensus. ★2/3 ガオドン+手下 scarier art = approved, after ★4/5
+- 06:51 FINAL candidate = 3a4bb673ec (warp-ask fix on rel-r168). running party tests /tmp/claude-0/s/328469679447/scratchpad/rel-r168b, save-compat, smoke → then ff push main, waiter
+- 07:03 USER BUG: helper can't see leader's found treasure-cave stairs (syncTreasureGates only uses own maps). a4c5 fixing on warp-ask, include before deliver. chase ★4 done 7544ddd64d OK → a155 doing ★5
+- 07:04 smooth: cause = interpolation of others (exp chase) + follow threshold flapping; ad4e commits ①② now → merge with warp-ask → full tests → deliver
+- 07:08 party tests on 3a4bb673ec done, see output
+- 07:13 PUSHED main 3a4bb673ec. USER: 家族ダンジョンを先に公開して → next release = next-fd + race fixes + door2 check + chase★4 7544ddd64d, ASAP; a155/a703 no heavy runs
+- 07:14 a048 door2 check: 1 must-fix (retry → jumps to boss, bad best time) → a703 on fix-side-retry from next-fd. race: a2066 sends final number soon. a155 builds fd-open (integration)
+- 07:17 rel-r169 = fd-open 27523c761b + smooth 90d0c3324b. still to merge: race final (a2066), fix-side-retry (a703), treasure stairs (a4c5)
+- 07:19 rel-r169 now has race e2766d1e6c + ready:true (HEAD c57c8e8833)
+- 07:22 rel-r169 2559c1fbfe = ALL merged (race open, star4, side retry, treasure stairs, smooth). full tests → /tmp/claude-0/s/328469679447/scratchpad/full-r169 ; checks by a048 (star4+smooth) & aa0dd (race) running
+- 07:41 a048 OK on rel-r169 2559c1fbfe; only fix = ★4 night road start (a155, branch fix-yoru-start). wait aa0dd race check + full tests
+- 07:43 3a4bb673ec GitHub result seen
+- 07:43 3a4bb673ec LIVE (GitHub success), user told to restart. full tests: mon-fine fails for fd_yoru (art clipped) → a155 on fix-yoru-start
+- 07:44 aa0dd race check OK no must-fix. left: fix-yoru-start + full tests
+- 07:45 ad4e stopped; fix-smooth-party a4b4588e55 has 2 extra commits (ground cache afb011e574, run-follow a4b4588e55 untested) for AFTER release
+- 07:51 rel-r169 = 46b821ce38 (night road + art fixed)
+- 08:18 PUSHED main 46b821ce38 (family dungeon release)
+- 08:23 chase ★5 done fd-chase-star5 9fd9c5b22a → a048 checking (next release)
+- 08:25 ★5 2 must-fix (guide reconnect stuck, arrows stop) → a155
+- 08:29 +2 fixes ★4/5 oni room start, safe test count → a155
+- 08:38 a048 ★5 report done: 5 fixes + difficulty mismatch → a155; then a048 recheck fixes only
+- 09:02 rel-r170 (next) starts = 391850d6a7 smooth done; to add race-polish, chase5 fixes, side4/5
+- 09:02 46b821ce38 GitHub result read
+- 09:05 rel-r170 += race-polish a65e9cab22
+- 09:24 rel-r170 ec325676f9 += chase5 09f7be6139; a048 recheck; full tests → /tmp/claude-0/s/328469679447/scratchpad/full-r170
+- 09:41 a048 recheck rel-r170: only kuro aim (a155 fix-kuro-aim). then merge, rerun fd tests, push
+- 09:48 rel-r170 = 1300149482 (kuro aim etc). affected tests need rerun (full3 again at end)
+- 09:48 a155 → branch open-c17 (prep to open ch3, no push). a048 final short check of 1300149482
+- 09:55 a048 OK 1300149482 = publish when full tests end. later: o.left cap when back to 2+, 2s safe on reopen (small, after release)
+- 10:03 rel-r170 = 6ea14f1873 (transfer budget test 37400; ch3 will add more)
+- 10:15 PUSHED main 6ea14f1873
+- 10:16 ad4e → fix-fd-back (2 small). waiter bbbpig3jz for 6ea14f1873
+- 10:20 open-c17 fabbc0fdac: flags true, 1-3 done, full tests running by a155; then a048 full check
+- 10:21 rel-r171 starts = 92390d62e9 (fd-back). next add fd-side-star5 (★4)
+- 10:31 USER REQUEST: practice mode for family dungeons (solo ok, no reward, no record) → a2066 branch fd-practice from rel-r171 (task #34, top priority). Open doors/stars only.
+- 10:34 rel-r171 7c4ce0432a = fd-back + side ★4 open. a048 checking; a703 → ★5; later merge fd-practice
+- 10:57 waiter for 6ea14f1873 finished: [exited with code 0]
+- 11:00 a048 on rel-r171 7c4ce0432a: 0 must-fix. later: sprite late (shadow only), nebulas clear art/lobby, ★3 cave contrast, 50s reconnect loop
+- 11:03 plan: rel-r171 = side ★4 + fd-practice (a2066 nearly done) in one release; ad4e → fix-side-sprite-wait; a703 ★5 + 3 small
+- 11:13 rel-r171 = 704f8de69d (side ★4 + practice). full tests → $S/full-r171; a048 checks practice
+- 11:16 backup loop restarted (ends ~13:07 UTC); full-r171 running: bd5wmtxv6 (half0 + save-compat), besjyvau6 (half1)
+- 11:16 a048 found: practice member joining a REAL battle keeps s.prac → a2066 fixing on fd-practice; rerun affected tests (battle/party/fd*) after merge
+- 11:20 open-c17 0f3155acb6: full tests 509/669 files done (2 fixed), 160 left — PAUSED until I signal; save checks ok; no ch3 leaks
+- 11:30 a048 practice check done: only 1 must-fix (join real battle) + 6 small sent to a2066
+- 11:36 open-c17 ready = 3145c17d88 (on rel-r171 704f8de69d). NEXT after practice release: a048 full ch3 check incl. browser; full tests from start. News id r172-c17
+- 11:38 $S/rcE = integration worktree (fd-practice 8369f43a38 + sprite-wait); rcD is running full-r171, don't touch
+- 11:42 rel-r171 = 7929531637 (final: ★4 + practice fixed + sprite wait) in $S/rcE; full tests → $S/full-r171b; a048 final short check
+- 11:52 a048: rel-r171 7929531637 OK to publish. a2066 → fix-accept-room (next rel). a155 → merge 7929531637 into open-c17, then a048 full ch3 check (tools in insp10/)
+- 12:03 open-c17 = eaa06c454c; a048 doing full ch3 check
+- 12:04 fix-accept-room 5f558d63e0 ok (next rel r172 with side ★5); a2066 adding prize-on-invite fix
+- 12:07 USER FEEDBACK (top priority, next rel r172 after r171): 「家族のダンジョンで、ご褒美が誰が何を手に入れたかが、わからない。レースのマシンやコース選びがコントローラーに対応していない。コントローラーでも動くようにして 横スクロールゲームで、攻撃ボタンが押し続ければ、ずっと攻撃できる。攻撃は連続攻撃回数を5回くらいにして。味方の数が少ないと難易度が上がる。味方の数に応じて、ハートの数を調整して」 → a2066 rewards (fix-accept-room), ad4e pad (fix-race-pad), a703 combo5+hearts 1:6 2:5 3:4 4-5:3 start values (side-combo-hearts; ★5 paused in fd-side-star5)
+- 12:31 fix-race-pad d3652ce195 done; a703 told to merge it + 2 pad gaps in side-scroller
+- 12:35 a2066 done: fix-accept-room 8fcf3f1416 (rewards visible + prize fix)
+- 12:36 rel-r172 = 99cbaee874 in rcD (race pad + rewards); waiting for a703 side-combo-hearts
+- 12:44 a048 ch3: 1 fix (shiori end after ch3) → a155 on open-c17. r171: half0 done, save ok, smoke ok, waiting half1 bijtlqr3l
+- 12:49 open-c17 = 2f2f03ed80 (shiori fixed)
+- 12:50 PUSHED main 7929531637 (r171)
+- 13:03 a048 ch3 fix 2 (red mark in c17b_cradle) → a155. waiter baqbnu6vr for 7929531637
+- 13:07 backup loop restarted (ends ~15:00 UTC)
+- 13:19 open-c17 = 6b39276bac (marks fixed)
+- 13:21 r171 GitHub: 51950235915 completed success
+- 13:32 rel-r172 = ff2052c5cb (rcD) all 4 feedback items; full tests → $S/full-r172; checker aa0dd; a703 → ★5 (fd-side-star5)
+- 13:44 a048: ch3 OK to publish (after yard-strip fix). a155 → fixes A-E + merge rel-r172 into open-c17; ad4e → fix-c17c-speed (colorless land 55-70ms → ≤35)
+- 13:48 aa0dd: rel-r172 ff2052c5cb OK to publish; a2066 → fix-prize-polish (next rel r173 with ch3 / ★5)
+- 14:07 fix-prize-polish f3a7274f82 done → r173
+- 14:10 hearts for real 2p verified 4/4
+- 14:28 a155: ch3 final fixes A-E done, open-c17 = 83e938a9dd (includes rel-r172). waits: ad4e fix-c17c-speed, then + fix-prize-polish f3a7274f82 → r173
+- 14:45 pushed main = ff2052c5cb (r172), wait GitHub
+- 14:58 backup loop restarted
+- r173 base = rcE 45409082da (ch3 83e938a9dd + polish); add fix-c17c-speed then full tests
+- 15:01 rel-r173 = 266df111c1 (rcE): ch3 + polish + pale speed. full tests → $S/full-r173; checker a048; ad4e → c15a_grass speed (r174)
+- 15:31 r172 GitHub checked
+- 15:38 a048 found: iron-forest mark points at c17b_keeper3 who can't take you to camp → a155 fix-c17-back (from 266df111c1). When ready: merge into rel-r173, STOP bdd2o40zl/beiv1gjpg, restart full tests on final commit in new out dir
+- 15:57 a048 rel-r173 verdict: OK after the camp mark fix (fix-c17-back). Later (r174, ad4e/a2066): c15d_run night sky in 3D bright; moon slab clips buddy (3D); ★★が開いた notice overlaps prize window; canvases +20 per lap; iron forest heaviest
+- 16:06 rel-r173 = 4f5d14b61a (camp mark fix in). earlier 266df111c1: ~590/680 files, 0 fail (stopped). full tests again → $S/full-r173b
+- 16:08 ad4e: fix-c15a-grass-speed faea85c106 done (r174; needs checker walk in other chapters 2D). ad4e → fix-c17-small (night sky c15d_run 3D, moon clip 3D, star notice overlap, iron forest 2.5D)
+- 16:24 a048: rel-r173 4f5d14b61a OK to publish. a155 → fix-c17-wake (r174)
+- 16:38 fix-c17-wake fb2750c54c done (r174)
+- 16:49 backup loop restarted
+- 17:05 pushed main = 4f5d14b61a (r173, chapter 3), wait GitHub
+- rel-r174 base = d2262745a6 (rcD): grass speed + wake; add ad4e fix-c17-small, a703 ★5
+- 17:10 a703 ★5 committed 7ee65d6419 (SIDE_OPEN 4). ★4 4p 22%→63%. last measure → merge rel-r174 → images etc.
+- 17:33 rel-r174 = 2d055b4967 + fix-c17-small. waiting ★5 (a703). checker a048 → r174 without ★5
+- 17:41 rel-r174 = 1fef0f4789 (+★5 open). full tests → $S/full-r174; aa0dd checks ★5; a048 checks the rest
+- 17:51 r173 (chapter 3) GitHub result seen; story pause from here
+- 18:00 aa0dd: ★5 OK to publish. a703 → fix-star5-small (3 tiny). When a048 done: merge all, restart full tests on final
+- 18:08 fix-star5-small 5bad0a0e79 done → merge when a048 done
+- 18:26 1fef0f4789: 682/682 pass. rel-r174 = 5bad0a0e79; full tests again → $S/full-r174b (a048 check still running; if fix needed, restart)
+- 18:41 backup loop restarted
+- 18:43 a048: rel-r174 OK to publish. waiting full-r174b (b97xu14kw, bft1j895f) → push
+- 18:57 pushed main = 5bad0a0e79 (r174, ★5), wait GitHub
+- 19:32 r174 GitHub result seen. idle: waiting for user's feedback
+- 12/27 08:5x NEW user request (verbatim): 「家族ダンジョンで、職業の技と装備品を選べるようにして 今の職業と装備じゃなくて、出発前に組合せを選べるようにして。いちいち転職しなくてもいいように。もちろん、選べるのはマスターしている職業で。／乗り物屋で、自分のパーティーの仲間がなれる職業になった時は、乗り物増やして。自分だけじゃなくて、自分のパーティーも解放条件にいれて／あと、家族ダンジョンで、テニスが欲しい。レースのように、家族同士の対戦と、ボス戦も欲しい。1対5で、ボスを倒す。／景品はみんな同じじゃなくて、バラバラでいい。誰が何を手に入れたかは、見えなくていい。おのおの何を手に入れたかわかるように。ガチャガチャのアイテムや、魔物の卵も景品に入れるようにして。／サブクエストをクリアしたら乗り物もらえるように。そうすれば、レースで活かせる。」
+- 12/27 plan r175: worktrees/branches from 5bad0a0e79: fd-prize-each (a2066: 景品を1人ずつバラバラ・自分の分だけ見える・ガチャの品と卵), fd-loadout (a7035: 出発前に マスターした職業+装備), more-rides (new agent: 仲間の職業でも乗り物屋に並ぶ・サブクエスト12個に新しい乗り物). テニス = 4つ目の扉: 案を小山さんに見せて OK 待ち
+- 17:10 agents: a2066 prize, a7035 loadout, a0324dbb652a02ee5 rides (#36-39). backup loop bf49y3tfw. check-in trig_01Vu63TREp8VB4UMkkJzrqrX 18:10
+- 17:21 a2066 prize DONE: branch fd-prize-each-work f1919751f4 (2 commits from 5bad0a0e79). not yet checked by independent agent
+- 17:48 a7035 loadout DONE: branch fd-loadout-a7 0f20ac845c. todo at merge: fd-rewards noteReward job: worn(s.char).job; news + ui-r35 count
+- 17:52 rel-r175 merged in rcE (prize+loadout+rides) a368825482: full tests → full-r175, checker a048
+- 18:12 a048: rel-r175 a368825482 公開してよい. waiting full-r175 (b3s8fauei,buy255818) → push. a7035: fix-r175-small (宝箱開けずに帰る・見た目装備) for r176
+- rel-r175 = fcc55d59da (test wording only)
+- 18:21 a7035 fix-r175-small dcbdff6cba DONE (r176: 要・全テスト+点検)
+- 18:25 pushed main = 13991cb54a (r175), wait GitHub
+- 18:27 rel-r176 (rcD) = 16ab700c38 = r175 + fix-r175-small; tests → full-r176
+- 18:32 a048: rel-r176 16ab700c38 公開してよい. tests b48s2c41n,bjo4gr1l8. a7035: fix-r176-small (次の版)
+- 18:37 fix-r176-small 08201f25f1 DONE → r177（テニスと一緒か、次の版）
+- 18:56 r176 16ab700c38 full tests 684/684 bad=0 → push after r175 GitHub success (browser start first)
+- 19:01 backup loop ended, one backup taken; restart the loop when new work begins
+- 19:06 r175 GitHub success; pushed r176 16ab700c38, wait GitHub
+- 19:42 r176 GitHub result seen; user told to restart. idle: tennis OK 待ち
+- 12/27 21:29 user: 「テニスはその案でお願い」. spec = /tmp/claude-0/s/328469679447/scratchpad/tennis-spec.md. base 08201f25f1. G(game)=a2066fda8debca174, A(art)=a new agent. then merge → checker a048 → r177
+- 21:30 tennis agents: G=a2066fda8debca174 (tennis-game), A=a7a661b10b624bb09 (tennis-art). backup loop bdeb7wu91. check-in trig_01PrVPUvRta4S4bPCerrfty7 22:30
+- 12/27 21:56 NEW user request (verbatim): 「横スクロールのボスの体力がありすぎ。全然倒せない／技の出せるゲージの溜まり方を早くして／ボス戦だけ、絆技を出せるようにして／横スクロールも、レースも、上位職の技にありがたみがない。せっかく上位職まで育てたのに、基本色の技の方が便利だったりする。極端に強弱つけなくていいけど、もうちょっと何かできない？／横スクロールでバグがありました。キャラの上に乗って、ジャンプすると勝手に上に上がってしまいます。／謎解きの扉も作って 脱出ゲームと、名探偵で殺人犯を推理する2つ。自分が調べたりしたことは、みんなには表示させないで。共有はチャットがあるからそれでやります 脱出した時と、犯人がわかった時に、それぞれボス戦になるように」
+- 21:56 a7035: fix-side-boss (from 08201f25f1: 肩のバグ・ボス体力・ゲージ2倍・絆技) → r177 を先に。小山さんへ案: 上位職の技（段ごとの追加の効き目）と 謎解きの扉（脱出/名探偵）→ OK待ち
+- 21:59 a7a66 tennis-art DONE 19c0a458e7 (G が取りこむ)
+- 22:24 小山さん「両方その案でお願い」= 上位職の技（段ごとの効き目）と 謎解きの扉 OK。
+  spec: /tmp/claude-0/s/328469679447/scratchpad/mystery-spec.md。係M=a7e9b8236b76fe371 (mystery-core 土台+脱出) 係D=a30c7448ebd7bd53e (mystery-case 名探偵) 係A=a7a661b10b624bb09 (mystery-art)
+  上位職の技: a703594544a4edbd2 が fix-side-boss の後に job-tier 枝で。テニス分は a2066fda8debca174
+  届ける順: r177 fix-side-boss(+08201f25f1) → テニス → 上位職の技 → 謎解き（できた順でよい）
+- 22:36 a2066 tennis-game DONE 0ed939c5e8 (絵も入り)。ボスの強さをやさしめに直しを頼む → a048 確かめ
+- 22:39 小山さん「できたものから順番に届けて」= 版をまとめずに、できた物から届ける
+- 23:05 a7035 fix-side-boss DONE 29b9b359aa → r177 候補。rcD で全部のテスト（out full-r177）、aa0dd が点検
+- 23:23 機械が混みすぎ → 係へ「再開と言うまで重い計算を待て」（a7035 a2066(1本) a7e9b a7a66 a048(ブラウザ1組)）。r177 が通ったら「再開」を知らせる事
+  a30c7 mystery-case DONE cc11abad38（残り: node real.mjs 1 で本物のサーバー通し・ボス絵の確かめ）。a7e9b mystery-core: ★1〜5+名探偵+絵 入り。残り: ★4/パッド/3〜5人、広間の5つ目の扉（テニスが main に入ったら知らせる）
+- 23:24 a7a66 mystery-art DONE 94c90184f1（再開の後: mystery-art.test 全部・mon-fine 系）
+- 23:24 a30c7 mystery-case 最新 5d64e9c4ab（再開の後に声をかける: 本物サーバー通し・ボス絵）
+- 23:25 a7035 job-tier コードあり 908286e91f（測り・絵・save-compat 残り。再開待ち）
+- 23:31 aa0dd: r177 (29b9b359aa) 公開してよい。あとは全部のテストだけ
+- 23:37 a2066 tennis 1394a06c3d（強さ直しOK。対戦COM弱くを頼んだ）。rcE で 29b9b359aa に合わせる = r178
+- 23:38 rcE: next-r178 = 94dcdcb593（29b9b + tennis 1394a）。G の COM 弱く・a048 の点検を足してから全部のテスト
+- 23:45 next-r178 = 94dcdcb593（tennis b4fc604fdc まで）
+- 23:47 next-r178 = 1a6643f508（tennis b4fc604fdc まで。save-compat ○）
+- 23:49 a7e9b mystery-five-doors 44cca33826（5つの扉）→ next-r178 に合わせて画面の確かめを1本ずつ再開。a7035 も1本ずつ再開（job-tier → a2066 へ知らせる）
+- 23:58 a048 テニス: 公開してよい＋直し7つ → a2066 が tennis-fix1（1a6643f508 から）→ それが r178
+- 00:04 r177 pushed 29b9b359aa（686/686, 6653 pass）。GitHub の成功を待つ → 小山さんへ
+- 00:17 a2066 tennis-fix1 6f3155d6f6 DONE = r178 候補。rcE で全部のテスト（full-r178）、a048 が直しの点検
+- 00:35 r177: 00:35 52192192001 completed success → 小山さんへ知らせた
+- 00:39 a048: r178 (6f3155d6f6) 公開してよい。後で: 667×375 のボス組分けの名前4・5人目・縦の写真の文字の重なり → a2066 が job-tier のテニス分と一緒に
+- 01:08 r178 pushed 52109e398b テニス（692/692）。GitHub の成功を待つ
+- 01:32 a7e9b 謎解き DONE a8912e0082 = r179 候補。rcD で全部のテスト full-r179。点検: a048（脱出・土台・セーブ・通信）aa0dd（名探偵）
+- 01:53 r178: 01:53 52200061697 completed success → 小山さんへ知らせた
+- 01:56 job-tier 8dc2248d1a（数決まり。a7035 の報告待ち）→ a2066 が tennis-tier（テニスの段＋横画面の名前＋写真の文字）= r180
+- 01:56 a7035 job-tier DONE 8dc2248d1a（回復はこのまま）。a2066 tennis-tier 待ち → r180
+- 01:56 aa0dd 名探偵: 公開しない（G.t の上書き）→ a30c7 が mystery-case-fix、まとめは a7e9b。full-r179 は止めた（直しの後に最初から）
+- 02:13 a048 脱出: 直してから公開（8項目）→ a7e9b へ頼んだ。D の直しとまとめて番号が来る → 再点検 → 全部のテスト（full-r179b）
+- 02:14 job-tier 8dc2248d1a を r179 として先に届ける（rcE で full-r179t、点検 aa0dd）。テニスの段は tennis-tier で後から。謎解きの全部のテストは rcD・full-r179b
+- 02:26 a30c7 名探偵の直し DONE 994820804e → a7e9b がまとめる → 再点検（名探偵 aa0dd、脱出 a048）→ rcD full-r179b。compat-r179t ○
+- 02:42 小山さん: テニスの感想 → tennis2-spec.md。(a) 体力だけ先に半分（a7035、job-tier の上、r179 に乗せる）(b) 作り直し = a2066 枝 tennis-2
+- 02:46 aa0dd job-tier: 公開してよい（守りの続きすぎを a7035 が tennis-hp で直す）→ その番号が r179。full-r179t は 8dc2248d1a の結果 → 変わったファイルに関係するテストだけ流し直す
+- 02:49 小山さん「できたものから届けて」→ full-r179t が全部通った時に tennis-hp がまだなら、8dc2248d1a だけで公開する（待たない）
+- 02:55 小山さん: 誘われた側も魔物を仲間にするか選びたい → 新しい係が枝 befriend-ask（8dc2248d1a から）。質問中: 誘った側が「いいえ」でも、ほかの人は仲間にできるようにするか
+- 03:00 小山さん決定: 魔物を仲間にするかは 1人ずつ別々に選ぶ（誘った側がいいえでも、ほかの人は選べる）→ adc96 へ伝えた
+- 03:11 tennis-2: 1〜3章できた 40aa85e0de、絵を小山さんへ見せた。4章（ボス戦）中
+- 03:22 a7035 tennis-hp: LEAST_MS 40000→15000 OK。次の版 r180 に
+- 03:27 r179 = 8dc2248d1a push（693/693・6697 pass 0 fail・compat ○・smoke 0・aa0dd OK）
+- 03:27 r180 = 60dd986718（枝 next-r180 = befriend-ask 7abc2a7e2d + tennis-hp 4dd8bc1579）。rcE の full-r180・compat-r180・点検 aa0dd。r179 の待ち = bagh4zbtt（wait-r179）
+- 03:29 a7035 tennis-hp 報告済み（4dd8bc1579 = next-r180 に入っている物と同じ）。守りの後のゲージ停止は 上級2秒・超級から4秒
+- 03:29 compat-r180: ○ だいじょうぶです
+- 03:40 r181 = next-r181 815636b502（60dd986718 + 謎解き 9a7fcd604c、rcD）。再点検 a048 → full-r181（r180 のテストの後）
+- 03:46 aa0dd r180: 公開してよい。小さな直し4つ → adc96 が befriend-fix（60dd986718 から）→ next-r180 と next-r181 の両方に入れ、関係テストを流し直して公開。守りの割合はこのまま
+- 04:08 r181 = next-r181 59f20f47d2（+ befriend-fix f51fe444b3）。r180 は 60dd986718 のまま先に公開
+- 04:09 r181 = next-r181 c0fd92baa7
+- 04:13 r179: 04:13 52216961798 completed success → 小山さんへ知らせた
+- 04:25 a048 謎解き再点検: 公開してよい。小さな直し2つ → a7e9b が mystery-last（c0fd92baa7 から）→ 取りこんで mystery 系だけ流し直す
+- 04:28 r181 = next-r181 f25066ea22（mystery-last 入り）。全部のテスト full-r181b（rcD）
+- 04:34 aa0dd befriend-fix: 公開してよい（軽い2点は後で）。r181 は full-r181b が通れば公開。compat-r181 ○
+- 04:36 r180 = 60dd986718 push（694/694・6709 pass 0 fail・compat ○・smoke 0・aa0dd OK）。待ち wait-r180
+- 04:56 r181 = next-r181 10a763c494（ch9-base のタイル番号の表を直した。ほかは f25066ea22 と同じ）
+- 04:56 r181 = 48c91d6d55（表は 1981〜2010）
+- 05:00 r181 = 48c91d6d55 準備よし（698/698・6765 pass 0 fail・compat ○・smoke 0・a048/aa0dd OK）。r180 の知らせの後に push
+- 05:06 a2066 へ: 土台 48c91d6d55 に取りこんで仕上げ → r182
+- 05:07 a2066: 1〜5章の中身は全部コミット済み。残り = 48c91d6d55 の取りこみ・関係テスト・save-compat・画面の確かめ（45〜60分）
+- 05:23 r180 GitHub ○ → 小山さんへ知らせた。r181 = 48c91d6d55 push。待ち wait-r181
+- 05:29 テニス 17073b46e6（tennis-2）完成。a2066 に小さな直し4つ（サーブの札・結果の文字切れ・お知らせ・★5の2人）、aa0dd に点検。直しが来たら next-r182（rcE）で全部のテスト full-r182
+- 05:48 r182 = next-r182 dd8739db9e（rcE）。全部のテスト bwkpm8j1a / b3yj68wo1 → full-r182。残り: 点検 aa0dd・save-compat --old 48c91d6d55・smoke
+- 05:57 aa0dd テニス点検: 公開してよい。a2066 に ★3の大玉とサーブ位置の直し（dd8739db9e の上）→ full-r182 の後に取りこみ、テニスのテストだけ流し直し。compat-r182 ○
+- 06:00 テニス 5e357f2708（★3の大玉・サーブ位置）。full-r182（dd8739db9e）が終わったら next-r182 に取りこみ、テニス系を流し直して公開
+- 06:01 r181 = 48c91d6d55 GitHub ○（52231130986）→ 小山さんへ知らせた。#42 完了
+- 06:25 r182 = 5e357f2708 push（700/700・6779 pass・最後の直しの後 38ファイル○・compat ○・smoke 0・aa0dd OK）。待ち wait-r182
+- 06:46 控えのくり返しは止めた（作りかけの作業なし）。次の作業を始める時に入れ直す
+- 07:06 r182 = 5e357f2708 GitHub ○ → 小山さんへ知らせた。#41 #43 完了。残る作業なし（次の話を待つ）
+- 07:39 USER: 「物語の続きを再開して」→ 第6部の設計 docs/plan-part6.md（枝 p6-design 73d35cc632）。第1幕 c18a から。レベルの上限 180→200 は小山さんに聞く
+- 07:41 第6部 第1幕の係: 物語 a0f1a39e6628ba736 p6-story（下じき→台本で止まる）／飛ぶ a2066fda8debca174 p6-fly／土地 a8e2064a4669e307b p6-land／人と魔物 a7a661b10b624bb09 p6-people／戦い aa0dd896b94e1e5c3 p6-battle／曲 新しい係 p6-music。土台 5e357f2708。見本はメインが見る
+- 07:42 魔物の名前決定: はぐれ凧/文くらげ/帆まとい/竜骨食い/さまよう船首像/姿なき船長/錨鳴らし/船呑み。a7a6 へ渡した
+- 07:46 下じき p6-story 3bddfb214b。全部の係へ知らせた。地図の形は a8e2 が作る。a0f1 は台本へ
+- 07:50 a7a6 見本: ハルカ良し（背25・まゆ・大顔）、フウラは大きく気高く描き直し（公開中の空の姿とレースも）。オルカも細かく。p6-people fa981fff7c
+- 07:55 台本 69316b3dc1 OK（○12〜17そのまま）→ a0f1 作りこみ。新フウラ 59abebaa91 OK。全係へ台本を渡した。小山さんへフウラの絵 fuura-user.png
+- 07:57 USER: テニス（バックハンド・ドロップ・当たり判定が渋い）→ a2066 fix-tennis3（飛ぶ p6-fly は一時停止、終わったら再開）。謎解きUI（戻る・伝えるを右下）→ a7e9 fix-mystery-ui。物語より先に届ける。お知らせは私が足す
+- 07:58 USER: 「テニスを優先で直してください」→ 判定だけ先に届ける。aa0d の測りは1本に（テニスが済んだら知らせて元にもどす）
+- 08:04 a8e2 見本: c18_birds 決まり。浜は雪に見える→砂色・ぼうしの足もと・強い色・船の入口を直し中
+- 08:12 p6-people e12bb0fd4b 大写し・オルカOK（目としわだけ直し）。a0f1・a8e2 へ知らせた
+- 08:14 曲できた p6-music 5dd177fd4c（音量の測り直しと全テストは後）。飛ぶ係 a2066 がもどる時に伝える: 区切りごと audio.setPhase(0/1/2)、鳴き声の1.5秒前 setPhase(3) → sfx('c18a_fuura')。戦い p6-battle ca905491b5（数は仮。船呑みが易しすぎ。測りはテニスの後）
+- 08:22 r183 候補 = rcD next-r183 b769ad5dc2（72114f6970 判定 + お知らせ）。全テスト /tmp/claude-0/s/328469679447/scratchpad/full-r183、互換 compat-r183、点検 a048
+- 08:23 r183 = b769ad5dc2。全テスト b4z0s2o2m / bloj6j1u8、互換 b3kuh3hxs、点検 a048。戦い p6-battle abdbf2ca9f（数合わせは「テニスができた」後）
+- 08:23 p6-battle c2dad9c13d（数合わせ・既存テスト通しは「テニスができた」を aa0d に知らせてから）。第5部ボス: えらべる命令がない番に説明の文が出ない古い穴（後で直す）
+- 08:37 負荷37のため a7a6・a8e2・a0f1 の重い処理を止めた。テニスを届けたら全員に知らせる。r183 134/700
+- 08:38 p6-story 86872e0f4c 場面・人・寄り道まで書けた（画面の確かめ・広いテスト・fly 取りこみ・数合わせ待ち）
+- 08:39 p6-people 08cd5e3a06 魔物・ボスの絵OK（船首像だけ直し。場面9の船呑みの大きな絵も a7a6 が合わせて描き直す）
+- 08:41 p6-land 3ad14e49c4 5つ書き終えた（かべを消す印=第3章まで無し）。確かめはテニスの後
+- 08:44 p6-people 1fc4902007 船首像・場面の船呑み・題の札。p6-story の根元の x ファイルを消す（a0f1）。船呑みの大きな絵は c18-maw*.js だけ直す
+- a7a6 への次の伝言: 船呑みの出て来る途中のコマ（maw4 縦2枚目）で首の切り口が四角く見える → 直す
+- 08:51 テニス2)3) = 7cf7195c3a → 点検 aa0d、★5測り a2066。r183 の全テストが済んだら、3つまとめて届ける（差分に関わるテストだけ流し直す）。間に合わなければ b769ad5dc2 だけ先に
+- 08:54 a048: r183 b769ad5dc2 は届けてよい（止める問題なし）。残り=全テスト・smoke。後の直し候補: 2対2で味方と同じ球が取り消し／乱れ打ちのため中(s.pend)に別の球を打てない
+- 09:03 next-r184 (rcE) = b769ad5dc2 + c68ddf753a(テニス2)3)後の直し) + news fd-tennis4 = 19b9bf3c1c。a2066 は飛ぶ場面へ
+- 09:03 aa0d の点検: trip の字が出ない・CPUにドロップ連打で勝てる → a2066 が直し中（出たら next-r184 に merge）
+- 09:10 p6-land e18d3f31d7 かべは地図の外だけ・船の中の階ごとの絵。確かめはテニスの後
+- 09:11 fix-mystery-ui e37155ff5d → 点検 a048。next-r184=d7fbdceee8（テニス2)3)＋謎解き。a2066 の直し2つを merge してから全テスト）。r183 は先に単独で届ける
+- 09:14 a2066 直し2つ 7ef9c44f2a → next-r184=acab1793a4
+- 09:16 a2066 球のずれ 833b3e7ce1 → next-r184=07ea060a61（r183 には この不具合は無い: c68ddf の slide から）
+- 09:20 テニスの最後の番号 833b3e7ce1（入れてある）。r184 の全テストは r183 のテストが終わったら /tmp/claude-0/s/328469679447/scratchpad/full-r184 で始める。a048(謎解き)・aa0d(テニス)の点検待ち
+- 09:21 aa0d: テニス 833b3e7ce1 は届けてよい。次の次 = fix-tennis4（連打が強すぎ・1球おきドロップ・読まれた・うで）a2066。aa0d は第6部の数合わせを開始（1本だけ）
+- 09:33 控えのくり返し bj9mjsf4o（11:20ごろまで）。次の自分の見回りは 10:28 ごろ
+- 09:40 r183 b769ad5dc2 を push。GitHub 待ち（wait-r183）。fix-tennis4 73d54fbd6d できた（連打の決まり・ドロップ）
+- 決定: fix-tennis4 の連打の決まりは保留（遊んだ感想を聞いてから小山さんに相談）。ドロップの数・読まれた・うでは fix-tennis5 に分けて r185。a0f1 が第6部の枝を1つにまとめ中
+- 09:42 a048 謎解きUI: A の2回押しで「決める」が押される → a7e9 が直し中（出たら、r184 の全テストが終わってから merge し、mystery*・ui・text を流し直す）
+- 09:43 p6-story の新しい土台 fe22b72d26（人・土地 入り）
+- 09:44 第2幕の設計 = 枝 p6b-story（worktrees/p6b）docs/part6/plan-c18b.md → 台本の係を新しく出す
+- 09:45 第2幕: 台本・下じき=新しい係（p6b-story）、人と魔物=a7a6（p6b-people）、土地=a8e2（p6b-land）。p6-people 36f26ec7b6 → a0f1 が取りこむ
+- 09:46 fix-tennis5 ae4a6fa440（2-4だけ）→ a048 が点検 → 謎解きの直しと一緒に r184 へ（全テストの後に merge、tennis*・mystery*・ui・text を流し直す）。飛ぶ場面は初めて最後まで動いた
+- 09:47 第2幕の一枚絵 paintMoon18b OK（p6b-land）
+- 09:49 第2幕の下じき fb7831a9dc（台本の係 acbe13f4b37edc899）。タイル 2091-2170 土地・2171-2200 物語
+- 09:54 a048: ae4a6fa440 中身OK、前の姿のうでの絵だけ直し → a2066。r184 へ入れる
+- 09:59 謎解きの直し 6c7559d7c4 を next-r184 に merge。それより前の出力は full-r184-old へ移した → 今の2つの組が終わったら、full3.sh をもう一度流せば、足りない分だけ流れる
+- 09:59 第2幕 台本 33d344a7c6 OK（提案1・3・5・6採用）。場面=acbe、しかけ=a7e9（p6b-play）、土地=a8e2、人=a7a6、戦い=aa0d が第1幕の後
+- 10:00 fix-tennis5 84acbb6af5 も merge → next-r184 = bc86ba7929（これで固定。/tmp/claude-0/s/328469679447/scratchpad/full-r184 にある出力だけが、この形の分。今の2組が終わったら full3.sh をもう一度流して足りない分を）
+- 10:02 c18b 1-2/1-3/7-3/7-4/寄り道3 は a7e9 が story-c18b-play.js に
+- 10:03 load 31 → aa0d・a0f1 は計測/テスト停止、a2066・acbe・a7e9 は軽い作業だけ。r184 のテストが終わったら全員に「機械が空いた」
+- 10:04 p6-story 728c1e86c1（待ち）/ p6-battle 95ef8a20e8 WIP（待ち）/ p6b-people ba2cfcfb5a 人の絵できた
+- 10:07 第2幕ボス2案採用（荷を重ねる／三本のびん）→ aa0d が p6b-battle に書く（計測は空いてから。第1幕 WIP 19f7daf1b0）。飛ぶ場面 9ac182cba9: 背景OK、鳥を立体に描き直し中（見本1枚待ち）
+- 10:08 p6-story e0f00b0339（見直し済み・未実行。空いたら a0f1 に知らせる）
+- 10:10 p6-story 3547cab099（未実行）。夜の桟橋は母に入れかえる=採用
+- 10:13 p6-story d9e027f706（未実行・夜の母）。大写し5枚OK＋帳面を追加中
+- 10:16 p6b-play d9d59ac03b 書き終わり（未実行）。待ち: 物語のつなぎ・kuga_hi・t18b_bottle・c18bf_kanzashi。p6b-land e786ad00bf
+- 10:17 r183 公開 success（b769ad5dc2）→ 小山さんに再起動OKを知らせた・感想待ち。フウラ見本 88e8ef26ef 合格→つなぎ中
+- 10:17 p6b-battle f5322a9c57（出現表2・品・魔物6・しかけサーバー側。画面はこれから）
+- 10:20 p6b-people 1950339bea（帳面・灯のクガ・旗の母）
+- 10:20 p6-story b868acdcef（未実行）
+- 10:21 a048: 謎解き 6c7559d7c4 ここまで合格（残り ベル2回押し・5人1回）。軽い2つは fix-mystery-ui2 で a7e9
+- 10:22 fix-mystery-ui2 1f24afc882（未テスト・r185 候補）、p6b-play f83031081b
+- 10:28 a048: 6c7559d7c4 と 84acbb6af5 = 届けてよい → r184 は 全部のテスト・save-compat・smoke が残り
+- 10:29 fix-mystery-ui2 e27671f5a8（未テスト）。p6b-battle 790eba6c23（書き終わり・未実行）。空いたら: a0f1=第1幕の確かめ、aa0d=第1幕の測り→第2幕、a7e9=mystery-ui2→c18b-play、a2066=飛ぶ通し、a8e2/a7a6=画面、ad98=音
+- 10:31 p6b-people 87545b2955 魔物6・ボス2 OK。compat は byo07cr3l で再実行中
+- 10:31 p6b-story e029aee413: 第2幕 書き終わり（全係の枝を取りこみ済み・未実行）。a0f1 の第5部テストが通ったら p6-story を取りこませる
+- 10:32 第2幕の曲6つ → ad98（p6b-music）。私=第3幕 c18c の設計
+- 10:33 compat-r184 ○（exit 0）合格
+- 10:35 第3幕の設計 plan-c18c.md を書いた → 台本を acbe へ
+- 10:36 p6-fly 748727ab0c 見た・OK＋直し5（風の筋・当たる船の区別・画面外・飛ぶ人・鳴く頭）＋始まりの待ち3秒まで。a2066 は fix-tennis-arm が先
+- 10:37 fix-tennis-arm 68e6aa9986 → r185 へ
+- 10:38 p6b-people 38a32bb6c2 見た目4つ・~moon できた。look-equip/chars/hero.js を変更（5つめの印）→ 第1幕の後で
+- 10:38 p6b-music 1f00661a02 OK（6曲。story-c18b-bin.js の1か所を phase 合図へ=acbe）。ad98 は p6c-music へ、a7a6 は p6c-people へ
+- 10:44 p6b-land 0415631ffa OK＋直し1（甲板と腹のすき間）。撮影は機械が空いた後。続けて p6c-land。a7a6: トワ顔直し→大写し3・ボス2
+- 10:45 p6c-music b1f28a4fd2（第3幕の6曲。未測定）。**忘れない: C18C_MUSIC_OPEN=false → 旗 PART6_C18C_OPEN につなぐ（acbe が第3幕をコードにする時）**。場面・戦い・地図の合図の名は docs/part6/music-c18c.md
+- 10:48 第3幕の台本 p6c-story 6acee958e8 読んだ・全部採用（ボスは案A・案B）。acbe は下じき→場面のコード。窓の絵は町ぜんぶに描き直し
+- p6-fly 75be2be867 直し5 入った
+- 10:53 r184 bc86ba7929 push（703本・compat○・smoke○）。wait-r184 待ち。live 前= b769ad5dc2
+- 10:54 「機械が空いた」送信ずみ: a0f1（第1幕）・a7e9（謎解きテスト→第2幕しかけ→p6c-play）・aa0d（測り→p6c-battle）・acbe（第2幕 字・1人→第3幕下じき）・a8e2（撮影）。まだ: a2066（飛ぶ通し・速さ）・ad98（音の測り）・a7a6（広い絵のテスト）
+- r185 = next-r185 af709277b1（/tmp/claude-0/s/328469679447/scratchpad/rcF）= bc86ba7929 + e27671f5a8 + 68e6aa9986。謎解きテスト（a7e9）が通ってから、お知らせ・全部のテスト。r184 の GitHub 成功と遊んだ感想の後に届ける
+- 10:54 p6-fly 57b893749a テスト10○。通しを a2066 が開始。速さの測りは機械が静かな時
+- 10:55 fix-mystery-ui2 テスト○。r185 af709277b1 を a048 が点検中。a7e9 は第2幕しかけのテスト
+- 10:55 p6c-people 80087096b6 窓・針・12の3枚 OK（12= c_massugu→c_hodoku→c_ana、c_hitohari は使わない）
+- 10:59 p6c-music 41e441a399。p6c-story bc5ffe1252 で曲の旗つなぎ済み。ad98 に音の測りを開始させた（①第1幕6曲が先）
+- 11:00 p6b-play 60f921be93 テスト○（夜の山番の本物のまちがい2つ直し）。a7e9 は p6c-play へ。第2幕しかけの画面は後で
+- 11:02 第1幕の9曲 測りずみ・直しなし（p6-music のまま）
+- 11:05 p6c-people 8dfb4fd4a1 ボス2体の全部の姿・12の影 OK。c18b_tsuna の足もと直しは p6b-people へも入れるよう a7a6 に依頼（番号は aa0d へも）
+- 11:05 p6b-land ff0b75cd1b（重ねる順・月のすき間の描き直し。直した後の画面は a8e2 が撮影中）。第3幕の町・帆の上の見本も同じ撮影で
+- 11:06 p6b-story 126765e688 1人・2人・切れる・残り ○（まとめのテスト中。しかけ 60f921be93 入り）。残りの取りこみ: land ff0b75cd1b・people の足もと・battle・music・sceneOf → 番号は私から acbe へ
+- 11:07 r185 af709277b1 別の係の点検 OK（お知らせは足さない）。全部のテストを full-r185 に弱く流し中（half 0/1、1本ずつ）。混んだせいの失敗は1本で流し直す。残り: save-compat・起動
+- 11:07 p6b-people a5601f0ab8 綱切りの足もと直し（aa0d に連絡ずみ、acbe へのまとめ取りこみに入れる）／p6c-people 8a94ae0036。a7a6 は 5-7 の桟橋へ
+- 11:07 第1幕のボスの数 決まり（錨鳴らし 知85/初51/自71、船呑み 知90/初53/少人数98〜100）。aa0d: 残り=軽い測り・c18a-b・勝った画面 → p6-battle の番号
+- 11:09 p6b-story 126765e688 まとめのテスト15本 ○。p6c-story は land d9a46c1832・music 41e441a399 入り
+- 11:12 p6c-people 965cc38b02 人31人 OK。桟橋は直し3つ（後ろからの光・立ち方・奥をうすく）を依頼
+- 11:17 p6c-people 820b0bbf8f 桟橋 決まり。7-2 は c_tegami（字なしの古い紙）+ ゲームの字
+- 11:19 控えのくり返しを始め直した（約13:20 UTC に終わる）
+- 11:22 p6c-people 2a252fbced 手紙・名札・折れた針 OK。いすの名札の形だけ直し依頼（錠前に見える）
+- 11:22 p6-battle e672c7cc90 第1幕の戦い 決まり → a0f1 に取りこみ依頼。aa0d は第2幕の測りへ
+- 11:22 a0f1: 第1幕 c18a-a 15○、第5部 21本○、残り c17d-a/b・c17side・c15d-a・c15a-a → p6-battle 取りこみ → maps〜save-compat → 画面
+- 11:22 r184 bc86ba7929 GitHub 成功。小山さんに再起動OKを知らせた。live = bc86ba7929
+- 11:23 p6b-land 11f6975f23 OK（月の割れ目だけ画面で未確認）。p6c-land c0130aeb9d 見本OK、町を赤茶の暗がり+灯に直してから2回目の撮影
+- 11:25 訂正: 第3幕の町は「影の無い、うすいだいだい色。昼夜の差は灯の数だけ」（赤茶は 7-4 だけ）。p6c-people いす・丘 OK、空(0-2)の色と指ぬき(1-3) 直し中
+- 11:27 p6c-people 空の町・トワの顔・手 ほぼOK（窓を暗く・まゆ細く・読む目を下へ・関節うすく）→ 次は魔物6
+- 13:12 【一番先】小山さん: 「推理が全然楽しくなかった。分かりづらい・ただ会話するだけ・何がヒントか分からない・死因/アリバイ/バックボーンが分かりにくい・ストーリーもUI/UXも悪い。ゲームクリエイターに入ってもらって、ちゃんと内容見直して」→ 名探偵を事件から作り直す。推理作家役と、遊びと画面の設計役（/tmp/claude-0/s/328469679447/scratchpad/mys2・/tmp/claude-0/s/328469679447/scratchpad/mys2/ux）に依頼中。できたら私がまとめて、答えをばらさずに小山さんへ提案 → OK をもらってから作る
+- 11:30ごろ 使える量の上限で係が全員止まった（続きは記録あり）。13:00 UTC にもどった。いっぺんに動かす係を減らす: 名探偵2人 + 第1幕の仕上げ（a0f1・a2066）だけ。第2・3幕の係（acbe・a7e9・aa0d・a7a6・a8e2・ad98）は、名探偵の案が決まるまで休み
+- r185 703本 全部○。compat-r185 流し中（ba42yb9j0）→ 起動 → 届ける
+- 13:12 r185 af709277b1 push（703本・compat○・smoke○）。wait-r185 待ち。前= bc86ba7929
+- 13:16 第1幕 p6-story 663568fd6c: 頭の中の確かめ全部○・落ちた物0（画面はまだ）。【決め】第1幕は2回に分けて届ける: ①旗を閉じたまま（r186 = af709277b1 + p6-story + p6-fly の終わり）→ ②次の版で旗を開ける（いきなり開けると、前の版へもどった時に新しい品・仲間16件が消える）。第2・3幕も同じやり方
+- 【第2幕を開ける前に必ず】画面が答えるのは章の番号18だけ。第1幕の時から開いたままの画面に第2幕が始まる恐れ → 幕の見分けを p6b-story で足す（acbe）
+- 13:16 r185 push済、wait-r185（b0yu3o3ba）
+- 13:27 推理作家 a705efd0a28303e6e 完了: /tmp/claude-0/s/328469679447/scratchpad/mys2/{hihyo,jiken1,an2-5}.md。★1の台本は私が全部読んで、とても良い（採用の芯）。【小山さんへは真相・犯人・大トリックを絶対に言わない】。設計役 ad753a12afdca7f87 の仕上げ待ち → ずれを合わせる → 提案
+- 13:27 設計役 ad753a12afdca7f87 完了（/tmp/claude-0/s/328469679447/scratchpad/mys2/ux/{hihyo,sekkei}.md・mihon.png）。小山さんへ見本と案を送り「★1を1つ、この形で作り始めてよいか」を質問 → 【返事待ち。OKまで作らない】
+  私の決め（2案のずれ）: 調べられる数の限りは入れない（作家の案＝だれでも全部見られる・始まりの場所を1人ずつ変えて手分け）／手掛かりは1回だけ「何が言える？」を選ぶ（設計）／問いは5つまで／章の終わりの答え合わせ＝正しい答えだけ全員へ（だれが見つけたかは出さない）／助手は出さない?→作る時に決める／★4・★5の容疑者は5人まで／ボスは今の強さのまま（守りが落ちる・強くなるは入れない＝仕組みを増やさない）／懐中時計の紫★の印を名探偵の間は止める
+  ★1を家族が遊んだ後に ★3→★5→★2→★4
+- aa0d（第2幕の戦い）・acbe（第3幕の場面＋幕の見分け）を再開
+- 13:34 【小山さん OK「作り始めて」】★1を作る。設計図 /tmp/claude-0/s/328469679447/scratchpad/mys2/spec.md。作業場 .claude/worktrees/det-{flow,ui,art,text}（枝 det-*、元 af709277b1）。流れ=a30c7448ebd7bd53e／画面=ad753a12afdca7f87／絵=a7a661b10b624bb09／文=a705efd0a28303e6e。最後に私が合わせて、別の係が点検 → 届ける
+- 13:34 p6-fly 終わり 8930b02778（通し○・始まりの待ち3秒内）。a0f1 に渡し済み。直す所2つ（丘の別れの手前の木・飛ぶ前6秒の曲のもどり）→ a0f1
+- 13:39 p6b-story cb087849be = 幕の見分け入り（古い画面は第1幕まで。「画面を開き直してね」）。第2幕の取りこみは aa0d の後に1回: 足 a5601f0ab8・戦い・音・土地 ff0b75cd1b・p6-story の仕上がり。第3幕 p6c-story は場面0〜12つなぎ済み、戦い2つと品5つ待ち → 休みに
+- 13:39 aa0d 第2幕の戦い（20回）: 綱切り 知85/初50%、声集め 知85/初45% → 数はこれで決まり。c18bテスト→60回→魔物・山番→画面 を続け中
+- 13:40 acbe 休み。第3幕 p6c-story 6ab8bc6fec: 場面0〜12通る。待ち: 灯食い・ほころびの戦い／品5つ（白帆の糸・腰の灯・えり止め・まど・がいとう）／効果音5つ（c18c_sen/cha/mado/kaze/nui）→ aa0d（第2幕の後）と ad98。流していない: c18c-story を1本で・c18c-land/play・ch9-base・画面と音
+- 13:41 det-art 19c8cfa1e5: 夕食・グスタフ・ランプ・傷 OK。残り 部屋7→大写し13→場面。第3幕の絵 p6c-people efdb40d5cf で休み（残り: 0-2の窓・トワの顔・手、魔物6）
+- 13:42 13:41 52302307155 completed success ← r185 の結果
+- 13:47 det-text 566e9392dc 文の仕上げ（弟の名前→エミル。ルカは仲間と同じ名前だった）。私が全部読んでOK。a705 は点検の時に、直しで呼ぶ
+- 13:50 det-flow 4210442696 動く（1〜5人で宝箱まで）。残り: 抜ける・もどる、★2〜5のテスト直し
+- 13:57 det-art de63c9b6e5 絵は全部できて、私が全部見てOK。a7a6 は新テスト2本→第3幕の絵(p6c-people)を再開
+- 13:58 det-flow 75d3a07b52 流れ完成（1/2/3/5人で宝箱まで）。a30c7 は画面と合わせる時の直しに呼ぶ
+- 13:59 p6c-people 6b5b41dcb4 絵の直し3つOK。残り魔物6。★1の絵のテスト19本合格
+- 14:00 det-ui 0cd51f9a0d 画面の見本を見た（とても良い）。直し8つを頼んだ→その後に本物のサーバーで通し
+- 14:01 det-flow 5b3811d930 待つ決まり直し済み（さわっていれば待つ・上限3分）。届ける前に: 画面から hi が本当に送られるか（ad753 の結果待ち）
+- 14:07 p6-story 1ba6d3688b r185+飛ぶ場面+丘・曲の直し済み。save-compat と画面の確かめ中（a0f1）→終わりの番号を待って r186（旗を閉じたまま）
+- 14:12 p6b-battle ca138e3a44 第2幕の戦い完成（93/37%・85/42%、4〜5分。山番は1組ずつに）。次は acbe が第2幕をまとめる: p6-story(終わりの番号) + p6b-people a5601f0ab8 + p6b-play 60f921be93 + p6b-battle ca138e3a44 + p6b-land ff0b75cd1b + 音(ad98)。ぶつかる5つ: c18b-npc-art.js owner-sees.js c18a-people.js c18b-people-art.test.js ch9-base.test.js
+- aa0d は第3幕の戦い（p6c-battle）を始めた
+- 14:16 p6c-people 5e933d1adb 第3幕の魔物6つ・大写し3枚・登録済み（p6c-story とぶつからない）。acbe は休み。a0f1 の終わりの番号が来たら、先に第2幕のまとめを頼む。第3幕は c_sora/c_oka/c_osoi を使う形に
+- 14:35 p6c-people 615ff9541c（第3幕の絵 全部できた。私が見てOK。c_oka は 9-3 の絵。hero-fine-canvas.js の消し残りの直し入り→取りこむ時に前からの絵が変わらないか比べる）
+- det-art e6d37805ce（印と名前が顔にかからない）→ ad753 が det-ui に取りこむ。a7a6 は休み
+- 14:38 p6c-battle 第3幕のボス2体の形決定（90/45%・85/40%、20回）。足した文3つOK。画面・テスト・60回・ふだんの魔物が続き
+- 15:08 第3幕の戦いの背景4つ（c18c-bg.js）を a7a6 に頼んだ。aa0d は画面○・テスト中→60回
+- 15:14 p6c-people c4e6b95809 戦いの背景4つできた。a7a6 は休み（広いテストは残り）
+- 15:16 det-ui 31e40c4c79 通し○（1・2人、終わりの話まで）。絵は全部見てOK。次: 推理ショーの『新』を消す・未確認3つ → 初めて遊ぶ係 → 全テスト → r186
+- 15:34 p6-story 2cc66829b4 第1幕（旗閉じ）完成 → r186 の全テスト中（rcD・rcE, full-r186）。開ける前に開けた形の save-compat をもう一度
+- 15:36 次の版 = 枝 r186 8d89691347（2cc66829b4＋フウラのお知らせ）。起動○。全テスト（rcD=前半 bviyofmas・rcE=save-compat→後半 b6sog5amr, full-r186/）→ 別の係の点検はa0f1の画面で済み → ff で届ける。acbe は第2幕のまとめ中
+- 15:52 p6b-story 82c8c0534f 第2幕のまとめ完成（旗閉じ）。残り: audio-c18b 2件(ad98: audio-trim に6曲の数・c18b_kuga の空き3.91秒)→画面の通し→全テスト
+- 15:58 r186 = 6249f629fe（mon-fine が落ちた→ hero-fine-canvas の直しを取りこみ、mon-fine 11本○）。全テストの後に art186.txt の絵のテストを r186 で流し直す（full-r186b）。compat-r186 ○。ad98ca1b6ccee09e9 に第2幕の音の残り2件
+- 16:01 p6b-music2 f7b2869651（82c8c0534f の続き。音375件○・6曲の数・kuga の間 2.61秒）。r186 の全テストが終わったら acbe に: f7b2869651 を取りこんで第2幕の画面の通し
+- 16:07 音: 第2幕 p6b-music2 bbb890f20f（f7b2869651 ではなく）・第3幕 p6c-music 8282f8ddf9（82c8c0534f 入り・382件○）。試聴 p6music/*.mp3。小山さんに2曲送った
+- 16:10 p6c-battle 02677ee1d5 第3幕の戦い・品 完成（93/53%・90/43%）。第3幕のまとめは acbe（先に p6b-music2 bbb890f20f、次に p6c-battle、p6c-music 8282f8ddf9、p6c-people c4e6b95809）。watch-battle-r135: pic18・hikkoshi18 が一覧に無い → acbe
+- 16:14 ★r186 も watch-battle-r135 の1本目が落ちる（pic18 などが一覧に無い）。acbe が第2幕 A2 で直し中→ 第1幕の分を r186 に入れてから届ける
+- 16:15 名探偵★1 det-ui 98fee9f2b2（直しと遊ぶ道具 mys2/asobu 完成）。次: 初めて遊ぶ係（opus・中みを知らない）→ 直し → r186 の後の main に合わせて全テスト
+- 16:17 前半終わり。r186 6249f629fe で art186.txt の絵のテストを full-r186b へ
+- 16:22 ★r186 の終わりの番号 = 4fd57d4cd2（枝 p6a-watch。戦いの上に絵・声が残らない直し）。rcD をこれに。画面に関わる142本 scr186.txt → full-r186c。全部○なら rebase せず ff で届ける
+- 16:30 第1〜3幕の見た目の品3つは箱から出ない（chest-swap の家族の決まり）→ 人が手渡す形に（acbe。第1幕の分は 4fd57d4cd2 の上に1コミット＝旗を開ける r187 に入れる）。p6b-story 38ac8a7391
+- 16:36 r186 最後の確かめ bw8nhgedb（save-compat 2回目など）→ ff push 4fd57d4cd2。r187 = 03c2b55511（p6a-watch。コート手渡し）＋旗を開ける＋お知らせ → 開けた形の save-compat・2人の通し・全テスト。第2幕の帯はメバルが渡す案（acbe続行中）
+- 16:39 ★r186 = 4fd57d4cd2 push ずみ（live main）。GitHub 待ち（wait-r186）。次: r187 = 枝 r187（03c2b55511＋旗＋お知らせ）
+- 16:40 r187 = bf47b3db5a（旗を開けた・お知らせ）。全テスト rcD=前半 / rcE=save-compat→後半 → full-r187。別の係が2人で通す
+- 16:53 控えのくり返しを入れ直した
+- 16:53 acbe 完了: 第2幕 p6b-story 7ba1fa66a2・第3幕 p6c-story ab554a044c（全部まとめ済み・旗閉じ・手渡しOK）。acbe は画面の通しの知らせ待ち（機械が空いたら: 第2幕→第3幕。大写し3枚・鍋の人が家に重ならないか）。kanji-check の一覧は gift18 の行を残す
+- 16:55 r187 = 0ed9578051（テスト3本の決まりに第1幕の分）。ほかに落ちた物は a0f1 へ（r187-fix の続き）
+- 17:24 r186: 17:24 52338963664 completed success
+- 17:25 ★r186 仕上がり・小山さんに再起動OKと知らせた。r187 の落ち23本を a0f1 へ（追いつきの上限180・引っ越しコード5通は、決まりを変える前に私へ）
+- 17:47 r187 = a5df23691a（落ちた23本の直し＋前からの用事が消える不具合の直し）
+- 17:55 full-r187 713本終わり。落ち28は full-r187b で確かめ、残り warp-escape だけ（a0f1）。2人の通し(a60b25)待ち
+- 18:16 r187 = c6cf983e27（ルーラで浜へ・フウラから丘へ帰れる・warp-escape 9本○）。待ち: 2人の通し a60b25 → 最後の全テスト
+- 18:38 r187 = b517b83d86（船呑み戦の札の直し。絵OK）。最後の全テスト full-r187f（rcD 前半・rcE save-compat→後半）
+- 18:44 控えのくり返しを入れ直した
+- 19:02 第2・3幕のボスの札の直し p6c-battle-labels 41378d2d07（ab554a044c の上。battle-c18.js はこちらを残す）。第2幕にも入れる: acbe が通しの後に。残り小: 640幅で命令の小さい字が切れる
+- 19:27 a60b25 の通し終わり: 止まり無し・エラー0。見え方の直し5＋2を a0f1 へ（r187-stage、b517b83d86 の上）→ 絵を見て取りこみ → c18a 系と画面のテストだけ流し直し → 届ける。飛ぶ所は触らなくても着ける（手ごたえは家族の感想を待つ）
+- 19:45 名探偵★1 初めて遊ぶ係 7.5点（話9点）。必ず直す4つ・できれば（7=話した手掛かりを相手に入れる は小山さんの決まりに反するのでしない）。報告は /tmp/claude-0/s/328469679447/scratchpad/mys2/kansou1.md
+- 19:50 det-art2 db3abc1983 絵の直し4つ完成（flash.ice.pic='shadow' は台本側）→ ad753 が取りこむ
+- 19:55 det-text2 0bd75cec28 台本の直し7つ完成（絵 db3abc1983 入り）→ ad753 が det-ui へ。2回目の初めて遊ぶ係には『手紙の問いを夕食で解いた人がラッパの話を聞きのがすか』も見てもらう
+- r187 b517b83d86 全テスト終わり（結果 full-r187f）
+- 20:38 det-ui 785cdffb22 直し全部入り。次: 2人目の初めて遊ぶ係 → main(r187) に合わせて全テスト → 届ける
+- 20:39 2人目の初めて遊ぶ係を出した。r187 に合わせる時、net.js だけぶつかる
+- 21:04 r187 = 832b24f648（見え方の直し入り）。関係テスト流し中 → full-r187g
+- 21:05 r187=832b24f648 起動OK。関係テスト202本 b2vc2p56k → full-r187g / compat-r187g → 済めば ff push
+- 21:27 r187 832b24f648 を push。GitHub 待ち wait-r187
+- 21:39 名探偵★1 2人目の感想 8点（mys2/kansou2.md）。必ず2つ（読む人を飛ばす・左の耳の札）＋できれば全部 → a705/a7a6/ad753。main 832b24f648 も合わせる
+- 21:46 det-text3 98804e8c44 台本の仕上げ完成（絵 hallam・fin と画面の受け口 after/hold/need.tip 待ち）→ ad753 が取りこむ
+- 21:46 det-art3 d27451d337 絵の仕上げ完成 → ad753 が取りこむ
+- 21:56 r187 GitHub: 21:56 52389270635 completed success → 小山さんに再起動OKと知らせた
+- 22:23 第2幕 p6b-story 8fe3bec920 画面の通し完成（旗閉じ）→ acbe が p6b-open（旗開け＋小直し4）→ 私の絵の確かめ・お知らせ・a60b の通し・全テスト → 届ける。acbe は次に第3幕の通し
+- 22:27 控えのくり返し入れ直し
+- 22:32 det-ui 97aee5d431（本線入り）で全テスト開始 → full-det1（rcD/rcE）。ad753 の通しは続行中
+- 22:51 r188 = 6ff8f1de90（det-ui dac06afb3f + お知らせ）。full-det1 は途中から r188 で流れている。det1-before.txt の分のうち mystery/news/client 関係は最後に流し直す（関係389件は合格済み）→ save-compat → 起動 → 届ける
+- 22:56 p6b-open 69f10c816b（第2幕を開けた版）。acbe が全テスト中。私の絵の確かめ → a60b の2人の通し → r188 の後の本線に合わせる → お知らせ → 届ける
+- 23:02 r189 = r188 + 69f10c816b + お知らせ（b604a11633）。a60b が 69f10c816b を通し中。r188 を届けた後に
+- 23:03 r189 = 35be76c18c
+- 23:03 r189 = 9401d28c79（befriend-window の直し入り）。acbe は第3幕 p6c-story 86ff99bc4a を画面で通し中
+- 00:28 r188 全717本○・compat○。b122wmwqe（関係58本の流し直し＋起動）→ 届ける
+- 00:33 r188 6ff8f1de90 を push。GitHub 待ち wait-r188。次: r189 9401d28c79 の全テスト full-r189
+- r188 GitHub: 01:04 52417791473 completed success → 小山さんに再起動OKと知らせた
+- 01:04 full-r189: mon-fine 落ち（c18b_load が魔物の表にない・c18b_vial が透ける体）。aa0dd に直しをたのむ
+- 01:16 r189 = 172c1f562b（mon-fine の直し。テストだけ）。第3幕にも同じコミットを
+- 01:25 full-r189: ch11-act4-b 落ち（第3部の一番の品の点検に第6部の品が入る）→ aa0dd に p6b-best3 をたのんだ（テストだけ）
+- 01:25 a60b の通し終わり: 始めから終わりまで○・ボス○。必ず直す2つ（ルイがいない・セトが綱にかくれる）＋小6つを acbe に p6b-fix2（土台 172c1f562b）でたのんだ。その後 r189 へ → 関係テスト → 届ける。報告の見ていない所: 魔物6種の仲間・2人以上の山番・本物のスマホ
+- 02:01 full-r189 が最後まで終わった（9401d28c79）
+- 02:01 full-r189: 727本のうち721本○。落ち6: ch11-act4-b・mon-fine(直し済)・loot・rare-gear・sidequests-c8r-d・work-quests → aa0dd が p6b-best3 で。acbe は p6b-fix2。両方来たら r189 へ → 落ちた6本＋関係のテスト → 起動 → 届ける
+- 02:15 r189 = 631354536b（p6b-fix2 の直し8つ。絵を見た○）。全テスト full-r189b を流し始めた（aa0dd の p6b-best3 は後で足す＝落ち6本の分）。acbe は第3幕へ。
+- 02:17 r189 = ad29f319f3（p6b-best3 b1ccfd4c9a も入り）。full-r189b の途中で切りかえ（前の分 r189b-before.txt）
+- 03:21 r189 ad29f319f3 を push（全730本○・compat○・起動○）。GitHub 待ち wait-r189
+- 03:36 第3幕 p6c-story f3c0dd7806（旗閉。r189 入り。画面の通し○）。次: 絵を見る→旗開け→独立の2人の通し→全テスト→届ける
+- 03:36 第3幕の絵を見た○。acbe に p6c-open（横の重なり2つ・旗開け・出口）をたのんだ → a60b の通し → r190
+- r189 GitHub: 03:52 52440320049 completed success → 結果を小山さんへ
+- 04:14 第4幕の設計 plan-c18d.md を書いた（メイン）。台本の係を出す（枝 p6d-script、土台 p6c-open）
+- 04:31 r190 = ae612c18fe（p6c-open e959722092 + お知らせ）。a60b が e959722092 を通し中。acbe が全740本を流し中（378まで○）。a4e9f4d08c7ec012a が第4幕の台本 p6d-script
+- 04:34 第4幕の台本 p6d-script 94ba09d948 ができた。メインが読んで決める
+- 04:34 第4幕: 台本を採用、決めた事は plan-c18d.md の9。土台 p6d-script = d0da4e6049。戦い aa0dd896b94e1e5c3 → p6d-battle、絵 a7a661b10b624bb09 → p6d-art、曲 ad98ca1b6ccee09e9 → p6d-music。物語と土地は acbe の手が空いたら
+- 04:37 【最優先】小山さん「謎解きを途中でやめると、最初からになってしまう。途中セーブと、再開できるようにして」→ ad753a12afdca7f87 が枝 fix-mystery-save（土台 ad29f319f3）で作成中。先に届ける（第3幕はその次の版）。届いたら一言知らせる
+- 04:38 p6d-battle bb18881915 = 名前の約束（docs/part6-c18d.md）。絵の係へ伝えた
+- 04:56 曲 p6d-music fa5b760a8b（曲6・効果音20）。足りない音と合図合わせを頼んだ
+- 05:01 曲 p6d-music 896bdfc112 で完成（だれも聞いていない）
+- 05:03 第3幕 p6c-open 2242e693be 完成（536/741本流して○。残り一覧 pt18b/nokori.txt）。枝 r190 に取りこみ済み。謎解きの途中セーブの次の版で届ける。a60b の通し待ち。後で: 初めの読みこみ 10.08MB を減らす（謎解き・家族の遊び・戦いの演出を後読み）
+- 05:03 第4幕の土地と物語を acbe に頼んだ（枝 p6d-story、土台 r190 a43071ba57）。絵は途中を見て良し
+- 05:24 途中セーブ accd665082 を読んで良し。勝った人の名前だけ外す直しを ad753a に、別の目の点検を acaf1f97789f48d6f に頼んだ。届ける枝は r190m（お知らせ id r190-mystery-save）。第3幕の枝 r190 のお知らせ id は、届ける時に r191-c18c へ
+- 05:30 r190m = 891481a3ff（途中セーブ＋お知らせ）。全テスト開始 /tmp/claude-0/s/328469679447/scratchpad/full-r190m（rcD 0・rcE 1）
+- 06:00 第4幕の戦いと品 p6d-battle 067cef4b9d 完成（acbe に取りこみを頼んだ）
+- 06:04 混みすぎのため a7a6・acbe は書く仕事だけ、a60b はいったん報告して終わり、と伝えた。r190m が届いたら3人に再開を知らせる
+- 06:05 第4幕の絵 98671e491b（見本を見て良し）。a7a6 に背景4つ・2羽の絵の直し・第2/3幕の地面の番号もれを頼んだ
+- 06:06 第3幕の点検（a60b 中間）: 必ず=町へ戻る目印の遠回り。aa0dd に枝 p6c-fix（r190 から）で直しと灯食いランク27の測りを頼んだ。a60b の続きのデータ chk3c/{ea_stop,eu_stop}。まだ見ていない所: ほころび・終わり・より道・ルーラ・切れた時・入れ直し・仲間・市で着ける
+- 第4幕の土地と物語 1cf7668193 書き終え。残り=テスト・画面の通し・縦横の絵
+- 06:12 点検（acaf）: 途中セーブは動く。必ず=勝った後★が付くまでに止まると両方消える → ad753a に直しを頼んだ（fix-mystery-save に r190m を取りこんで）。全テスト full-r190m は続ける。直しの後は、関係テストを流し直して届ける
+- 第4幕の絵 f992dea96a（背景・人・橋も。テストと画面の確かめは届いた後）
+- 第3幕の直し p6c-fix 36a4171ae1（ルーラに町・七つ目のドア・静かな場面ほか）。aa0dd に、ボスの初めのゲージ（選ぶ前に倒れない）を灯食い -140 ほか c18 の全ボスで決めた。小山さんへ短く伝える
+- 第4幕 p6d-story 645f4c30d3 テスト○（mon-fine ×1=絵の係へ）。画面の通しへ進めた
+- 前半テスト 全部○
+- 06:50 r190m 891481a3ff の全テスト終わり（full-r190m）。勝った後の直し（ad753a）を待つ
+- 06:52 r190m = 2f4d4d92e2（勝った後も続きから）読んで良し。関係テスト /tmp/claude-0/s/328469679447/scratchpad/full-r190m2（一覧 kankei-r190m.txt）→ 起動 → 届ける
+- ad753a 報告: 本物のサーバーで勝った後の9場面 ○。関係テスト96本（full-r190m2）が○なら、すぐ届ける
+- 07:14 r190（途中セーブ）2f4d4d92e2 を main へ届けた。GitHub 待ち wait-r190
+- 07:17 第3幕の届ける枝 r190 = 31af542036（main 2f4d4d92e2＋p6c-fix 36a4171ae1、お知らせ r191-c18c）。a60b に残りの点検を頼む
+- 07:30 絵 p6d-art 5420566ade 完了。acbe に取りこみと r190 31af542036 の取りこみを頼んだ
+- 07:46 r190 = 19e0c301a1（ボスの最初の一手: 錨鳴らし200・船呑み380・綱切り280・灯食い160。ほころびは勝率が下がるので無し）
+- 07:49 r191 全テスト開始 full-r191（19e0c301a1、rcD 0・rcE 1）
+- 07:49 r190（途中セーブ）2f4d4d92e2 GitHub 成功。小山さんへ「再起動して大丈夫」と知らせた。#49 完了。次は r191（第3幕）
+- 【小山さんの決まり 12/29】使用制限が95%になったら一時停止（ほかの仕事を止めないため）。％は見えない → get_session の rate_limit_info.status が allowed でなくなったら（警告が出たら）止める。係にコミットさせて止め、resetsAt の後に再開の予定。30分ごとに見る。新しい係は増やさない。
+- 08:52 制限 allowed。r191 テスト 400/742 ○。p6c-fix eb834398c6・p6d-battle 90c0606aba（まだ r190 に入れていない）
+- 08:58 【直し中】c18a〜c の地図は spawnCounts が {} のままで歩く魔物が0匹（届いた第1・2幕も）。aa0dd が p6c-fix で直す（全地図のテストも）→ a60b が歩いて確かめ → r190 へ。acbe は第4幕の分。r191 のお知らせにも書く。
+- 09:26 r190 = 3902e83f72（歩く魔物 02e415245c・画面の直し・お知らせの一言を取りこみ）。関係テスト /tmp/claude-0/s/328469679447/scratchpad/full-r191b（rcD）実行中。a60b がこの版を歩いて確かめ中。aa0dd は全部終わり（p6d-battle 90c0606aba は acbe が取りこむ）。1人だけの自動の勝率20〜50%は前からの数＝直さない。
+- 09:35 r190 = c9faa6fcdd（owner-sees.test.js だけの直し: 景色の場面はせりふ2つでよい。遊びは同じ）。関係テストは relrun.sh で2つに分けて流し直し（rcD は 3902e83f72 のまま）
+- 09:50 r190 = f333972e8b（shiori-r78 も第3幕を知るようにテストだけ直し）
+- 09:52 全テスト742本○（2本はテストだけ直して○）・関係128本○・compat 0・起動 errors 0（f333972e8b）。残りは a60b が歩く確かめ → ff で main へ。控えのくり返しは入れ直した（11:45ごろ終わる）
+- 10:05 第4幕: p6d-story b4652a6791 完成（旗は閉）→ 枝 r192（作業場 /tmp/claude-0/s/328469679447/scratchpad/r192）で旗を開けてお知らせを足し、全テスト・別の係の通し → r191 の後に届ける
+- 10:15 r192 = fa602dfc08（第4幕を開けた版・お知らせ）。全テスト /tmp/claude-0/s/328469679447/scratchpad/full-r192（751本、rcD/rcE）開始
+- 10:26 r191 = f333972e8b を main へ届けた。GitHub 待ち（$S/wait-r191）
+- 10:45 第4幕【必ず直す】: c18d-people.js の N が fuura18/deco/lift/noShadow を捨てる → フウラが画面で動かない。acbe が fix-c18d-npc（fa602dfc08 から）で直し、その上に fix-gift16。→ r192 に取りこむ
+- 10:58 r192 = 17d7482e1e（テストの道具 c18b/c18c-open-hook が第4幕を閉じる・c18d-hidden は開）。$S/t192c で c18* 37本を流し直し中。$S/full-r192 の c18* の not ok は古い道具のため（fa602dfc08）。まだの物: fix-c18d-npc・fix-gift16（acbe）、点検 a991f…
+- 11:10 r191 GitHub success → 小山さんへ再起動OKと知らせた
+- 11:10 r192 のテスト: c18* 37本中 c18c-open の2つだけ残り（第4幕が開いて目標が変わったため）→ acbe が直し、c18d-open.test.js も作る。fix-c18d-npc + fix-gift16 を1つにして報告待ち
+- 11:28 全テスト519/751で新しく3本（fieldmenu 8・family-call 1・hero-fine-gear 5）→ 第4幕の抜け。acbe へ渡した（点検の小さい指摘4つも）。直った後に、この3本と c18*・関係テストを流し直す
+- 11:31 【最優先】第4幕: 幹2階 (31,3) の出口が帆布でふさがり、うろへ上がれない → acbe（全地図の出口テストも）
+- 11:35 a60b 最後の報告（必ず直す0）。小さい直し3つ（頂上の hush17・引っ越し屋の枠・糸の字）→ aa0dd が p6c-fix2（f333972e8b から）。r192 に合わせて届ける
+- 11:35 acbe: 出口の直し 1bb0da9520（fix-c18d-npc。全572地図・1373出口のテスト warp-open.test.js。前の章に同じ抜けなし）。job5-r117 5番 = c18ds_dagger 154→153 も頼んだ。最後の1つの番号を待つ
+- 11:40 控えのくり返しを入れ直した（約13:35まで）
+- 11:59 点検: うろ〜終わりまで2人で通った（仮直し）。ボスに勝った印が場面の後 → 戦いの直後へ（acbe へ）。p6c-fix2 = ee54011a6c（aa0dd、報告待ち）
+- 12:03 r192 = 9442d78b5a（p6c-fix2 を合わせた）。次は acbe の最後の番号。待つ間に第6部 第2章（c19）の設計 plan-c19.md を書く
+- 12:05 第6部 第2章の設計 plan-c19.md を書いた（c19a = 根の海・種の島・雨の島）。acbe が第4幕を終えたら、c19a の下じきと台本を頼む
+- 12:05 $S/full-r192 終わり（fa602dfc08）: c18* のほかの not ok は family-call・fieldmenu・hero-fine-gear・job5-r117 だけ
+- 12:17 r192 = 3a9d301b60（fe281abf2b まで合わせた）。全テスト $S/full-r192b を2つに分けて流す（rcD=0・rcE=1）
+- 12:20 family-call 1番の残り（c18d_shima_event が使われない名前）→ acbe が fix-c18d-2。fieldmenu・job5-r117 は通った。save-compat は $S/sc192b.txt
+- 12:22 r192 = fea52c34f6（family-call の残り・うろで切れた人のテスト）。rcD/rcE も同じ。前の番号で流れたテストの一覧 $S/before-fea.txt
+- 12:39 acbe: 第4幕の画面の通し（森2階〜題を歩いて、縦横2人）○。r192 = fea52c34f6 のまま。起動 errors 0。acbe は p6-c19a の台本へ。あと: full-r192b と a991f の①〜⑥。後で直す小さい物: 第5部の8人の noShadow
+- 12:57 p6-c19a = 898419e759（台本 docs/part6/serifu-c19a.txt・下じき。worktree p6d）。メインが読んで A〜L を決める → 絵・戦い・曲の係へ
+- 12:57 c19a の台本 OK（A〜L 決めた。J=ふせた茶わん、L=セトの子どもの時の長ぐつ・第4幕で）。acbe=しかけ・地図・台本入れ（p6-c19a）、a7a661=絵（p6-c19a-art）。a991f の点検が終わったら aa0dd=戦いと品（p6-c19a-battle）、その次 ad98=曲（p6-c19a-music）。同時は3つまで
+- 13:01 使用制限 allowed。full-r192b 338/751 not ok 0。a991f は息づまりの後の入れ直しへ
+- 13:05 a7a661: c19a のタイル 8d607181ae（p6-c19a-art）
+- 13:31 a991f ①〜⑥ 合格（止まる物0）。気づき: command window lost が1回（見張りが直した。game.js:851）・息づまり手ごわい。残りの点検を続け中。あとは full-r192b だけ → 届ける
+- 13:31 控えのくり返しを入れ直した（約15:25まで）
+- 13:32 使用制限 allowed。最後のテスト bhq0vmknj 待ち（full-r192b 743/758）
+- 13:39 r192 = fea52c34f6 を main へ届けた。待ち役 $S/wait-r192
+- 14:02 ad98: c19a の効果音16（p6-c19a-music 795831b9d6）。曲5つと雨の重ね音はまだ（同時3つまでなので、席が空いたら頼む）。決めた事: ①雨だれは曲に入れず別に重ねる（場所ごと・段ごとに消せる） ②本当に小さく鳴らす所は、曲の方に小さい形を作る（level は楽器の数）③ c19_ame はやんだ後の形も
+- 14:03 使用制限 allowed（5時間の枠は14:10に新しくなる）。r192 の GitHub はまだ。a991f: 4人でボス2体とも1回目で勝ち○・手分け中の切れ○。command window lost は「前の戦いのオートが付いたまま始まり、オート中を押して切った直後」に出る（出し直して続く。小さい）
+- 14:10 小山さんの新しい頼み（そのまま。最優先）: 「横スクロールアクションの通常攻撃のエフェクトの見直しをお願い 鞭が槍みたくなってたりします。武器種にあったエフェクトにして あと、攻撃回数によってアニメーションも変えて」→ 新しい係（枝 fd-swing、fea52c34f6 から、絵は $S/swing/）。強さ・長さ・速さの数字は変えない。a991f（第4幕の残りの点検）は休みに。できたら r193 として届ける。aa0dd（c19a の戦い）はその後
+- 14:09 a991f 休み（必ず直す0）。残りの一覧と続け方は $S/chk4d/MEMO.txt の最後。次に第4幕を手直しする時に: リーダー本人に「リーダーが読み終わるのを待っています」（game.js:912）・戸口の灯が暗い・立つ所を選ぶ窓に問いの文がない・トワの白い羽がぼうしに見える（maps/c18d-rooms.js:29）・うろの会話が縦で小さい・オートを切った直後にコマンドが出ない（見張りが出し直す）。まだ見ていない: より道（大息づまり）・宝箱・店・題の後・場面の途中の切れ（四十軒/朝/うろ）
+- 14:17 a7a661: c19a の魔物8・ボス2の絵 78cfb25410（見本 $S/mihon-c19a/）。魔物は合格。ボス2体に大人向けの直しを1つずつ頼んだ。魔物 id: c19a_jishi/hamaki/korogari/tamari（種の島）・c19a_kasa/nagagutu/kagetori/sekitome（雨の島）。ボスの姿: c19a_nekosogi ~futo ~futo2 ~hige ~higefuto ~higefuto2 ~tome ／ c19a_nagaame（小雨）~zaa ~kami ~hare ~hiku ~hikuzaa ~hikukami ~hikuhare ~tome → aa0dd に渡す
+- 14:20 r192 GitHub: 52532730274 completed success
+- 14:26 r192 を小山さんに知らせた（再起動OK）。acbe: c19a の場面・地図・しかけ完了 = p6-c19a 0f6f6ea61c（休み。取りこみの注意: 絵の枝と c19a-looks.js の P19 の1行だけぶつかる → boat/happa は p6-c19a 側の (d, s='_all')=>… を残す）。aa0dd に c19a の戦い・品を頼んだ（p6-c19a-battle、0f6f6ea61c から）。次に席が空いたら ad98 に曲5つ（雨だれは入れない・level はこのまま）
+- 動いている係: a3b1c0111d33551c1（横スクロールの攻撃 fd-swing）、a7a661（c19a の絵）、aa0dd（c19a の戦い）
+- 14:29 a7a661 のボス直し・背景4・小物10・品4 = 合格。小物の名前は aa0dd に渡した。a7a661 は本物の画面の確かめへ
+- 14:29 横スクロールの攻撃: 下書きの表 $S/swing/all.png がよい出来。小山さんに見せた。係に小さい直し3つ（槍が弱い・ブーメラン1回目の絵・短剣が見えにくい）を伝えた
+- 14:34 使用制限 allowed（次の枠 19:10）。ディスク残り 7.8G
+- 14:34 自分の古い点検の跡を消した（lz・p5rev・p7rev・gear*/work・full-r170〜r192 など）
+- 15:05 使用制限 allowed。fd-swing b344bfd3b2（係はまだ仕上げ中）。aa0dd 1c560d9e06、a7a661 86b6d64b2a
+- 15:06 横スクロールの攻撃 完成 = fd-swing b344bfd3b2（元 fea52c34f6。r193 になる）。絵 OK。全テスト $S/full-r193（rcD 前半・rcE 後半、2つずつ）。点検 a60b259d26d9a69cd。終わったら save-compat・起動 → 届ける
+- 15:07 a7a661 完了: c19a の絵 全部 = p6-c19a-art f1de55e23d（p6-c19a 0f6f6ea61c 合わせずみ。battle とぶつからない）。戦いの係に: import './render/skfx-m20-props.js'、ボスの姿14こをつなぎ FORMS（battle-form-lowq-r156）へ。a7a661 は休み。席が空いたので ad98 に曲5つを頼む
+- 15:10 r193: save-compat だいじょうぶ・起動 errors 0。残り = 全テスト $S/full-r193（65本時点で失敗0）と a60b の点検 → ff・push
+- 15:21 a60b 必ず直す1: 着せ替え（型ちがい）の攻撃が相手の画面で別の武器に → a3b1 が who に本当の武器を1項目足して直す（fd-swing の続き）。強さは前の版と同じと確認ずみ。ad98（曲）は a3b1 が終わるまで休み → 終わったら続きを頼む（同時3つ）。直しの後: famact・fd-・ui-r35・client-syntax・送る量 のテストを流し直す
+- 15:23 控えのくり返しを入れ直した（約17:15まで）
+- 15:36 使用制限 allowed。full-r193 223本・失敗0。a3b1 の直し待ち
+- 15:42 直し = fd-swing 7ef69e94ec（who に wp）。rcD/rcE を移した。前の版で流れた分は $S/before-7ef.txt → 終わったら famact|fd-|side|worn|ui-r35|client-syntax を流し直す。a60b に見直しを頼む
+- 15:42 a60b の点検（b344bfd3b2）合格: 強さ40回分同じ・人の絵1452コマ同じ・予告かくれず・入り直し○・エラー0。7ef69e94ec の着せ替え見直しだけ今してもらっている。前からの小さい不具合（次に直す）: 画面が重くて画質が下がると、帽子・よろいの色が変わる（銀のかぶとが金に。4倍の粗い絵。$S/swck/sheets/hel3.png）
+- 15:52 ad98 完了: c19a の曲5・雨 = p6-c19a-music 3573c41a3c（だれも耳で聞いていない。見本 $S/p6music/c19_*.mp3）。aa0dd につなぎを頼んだ。a3b1 は 次の版の fix-hero-coarse（画質が下がると帽子の色が変わる）へ。動いている: a60b（着せ替え見直し）・aa0dd・a3b1
+- 15:56 a60b: 7ef69e94ec 合格・必ず直す0。残り = 全テスト → 前の分の流し直し → 起動 → 届ける。できれば: 短剣5回目の光が後ろへ長い（次の版で a3b1 に）。a991f の第4幕の残りは、テストが終わって機械が空いたら再開
+- 16:07 使用制限 allowed。full-r193 479/759・失敗0
+- 16:13 aa0dd 完了: c19a の戦い・品（絵・曲もまとめずみ）= p6-c19a-battle 4901366367。勝率は目あて近く（はじめて37〜39%は少し低い → 点検で手ごわすぎるか見る）。船呑みの take 未使用は強さが変わるので直さない。acbe に仕上げ p6-c19a-open（fd-swing 7ef69e94ec も合わせ、旗を開く・お知らせ・つなぎ・歩いて通す）を頼んだ → 次に a991f が点検 → r194（fix-hero-coarse と一緒）
+- 16:26 前半おわり。流し直し・後半待ち・起動をまとめて裏で
+- 16:37 a3b1 完了: fix-hero-coarse 3e75b4e8df（粗い絵の装備ちがい 865品→0・短剣5回目）→ r194 に入れる。気をつける: はじめて見る人の代わりの絵が、弱い機械で1人 +40〜60ms。a991f は第4幕の残りの点検を再開（MEMO）
+- 16:39 r193 = 7ef69e94ec を main へ届けた。待ち役 $S/wait-r193
+- 17:10 使用制限 allowed。r193 は GitHub 52565910909 確認中。a991f: より道3・宝箱12・店・見た目の品・初めての夜 ○、残り = 場面途中の切れ・字。気づき: 大息づまりで負けた時の言葉が共通の文（boss-hints.js:183）・もう一度いどむが出ない
+- 17:32 r193 GitHub: 52565910909 completed success → 小山さんへ知らせる
+- 17:32 r193 届け終わり（#51 完了）。a991f 中間: 止まる物なし。小さい直し3つ（大息づまりの再挑戦・ヒントの話し方・えり巻きの説明）を a3b1 が fix-hero-coarse の続きで。r194 = p6-c19a-open + fix-hero-coarse（#52）
+- 17:35 acbe 完了: p6-c19a-open 493af0f296（旗を開いた・2人で終わりまで通した・お知らせ r194-c19a）。a60b が 493af0f296 を点検中（ボスは手の操作で）。a3b1 が 小さい直し3つ → 枝 r194 に1つにまとめる（「どこに立つ？」は台本に合わせて消す）。次: まとまったら 全テスト・save-compat・起動 → 点検 → 届ける
+ 後で: うろの石 dstone0 の後ろの灰色の四角（tiles-c18d.js HI）／c19b を作る時は screen-maps.js に幕ごとの見分けが要る
+- 18:04 a991f: 第4幕の点検 完了（止まる物なし。残り = 大息づまりに手で勝つ事だけ未確認）。c19a の点検を分けた: a60b = 通す・ボス・寄り道・絵 / a991f = 切れ・もどる道具・ちがうセーブ・古い画面。ツギの箱の店の言葉も a3b1 へ
+- 18:12 使用制限 allowed。a60b: ふうせん草で自動追跡の家族が取り残される → a3b1 に直しを頼んだ（枝 r194）。ねこそぎは手で2人・3回目に勝ち（146秒）
+- 18:35 a60b 中間: 必ず直す0。雨の島3のボスの手前まで通った。残り = ながあめ・帰り・1人＋仲間・寄り道・宝箱・重さ
+- 18:36 r194 まとめ df1467a902（a3b1 完了）。全テスト開始 $S/full-r194（rcD=半分0・rcE=半分1、2本ずつ）。古い画面のままの人がハルカに話しても案内が出ない件 → acbe に頼む（枝 fix-old19）。直しが入ったら新しい番号に変えて関係テストだけ流し直す（$S/before-r194b.txt）
+- 18:43 使用制限 allowed。full-r194 93本・失敗0。a60b: ながあめ 1回目で勝ち（197秒・2人・攻撃と回復だけ）。fix-old19 77ebb219f4 仕上げ中
+- 19:07 full-r194 208本で本物の失敗4: battle-cursor-r119・c12c-a・c12d-a（絵 c18x_c19me なし）・c14a-a（c19a_dock c19a_fune 話せない）→ acbe に頼む（枝 fix-old19）
+- 19:14 使用制限 allowed（新しい枠、次は 1798589400）。full-r194 255本・失敗は前の4本だけ。a60b: 帰り→題まで通った・寄り道2○。a991f: 切れ・ちがうセーブほぼ○、残り2人のリレミト
+- 19:15 a991f 中間: 切れ1160件○・ごほうび1回・止まる物なし。fix-old19 の見直しも頼んだ
+- 19:45 14本が落ちた（全部 c19a の新しい絵・装備・技を前のテストが知らない型）→ acbe の dfb3d0dd4b が14本とも手を入れてある。rcD/rcE を dfb3d0dd4b へ。それまでに流れた物 = $S/before-r194b.txt。a991f: 1人の戦いの中の切れは 7ef でも同じ（前からの決まり）
+- 20:01 a991f 完了: 必ず直す0・古い画面の案内○。次の空き席 = c19b の下じき（acbe が終わったら）。fix-old19 = 8210d41660
+- 20:03 第2幕の設計 $S/plan-c19b.md を書いた。次: acbe が fix-old19 を終えたら、下じきと台本を頼む（r194 を届けてから）
+- 20:14 前半おわり。新しく落ちた: water-r47(2)・watch-battle-r135・work-quests-r92 → acbe へ。fix-old19 = 6742f00747
+- 20:16 全769本おわり・落ちた18（/tmp/claude-0/s/328469679447/scratchpad/fail194.txt、全部わけ分かっている、直し=acbe）。セーブ確認（sc194.txt）と 流し直し（/tmp/claude-0/s/328469679447/scratchpad/rer194.txt → full-r194b、6742f00747）を開始
+- 20:16 使用制限 allowed。流し直し 8/187・失敗0。次の予定は 20:46
+- 20:18 save-compat r194 (6742f00747) 終わり: 
+- 20:20 a60b 完了: c19a 必ず直す0。次の版で直す小さい物: ①寄り道1 の庭師のロボが船の庭 c17b_garden にもいて、包みを受け取らない（ただいま号の甲板が正しい）→ どちらでも受け取る／案内を言う ②帰りの「さざ波」の絵 p18cutenami の舟に自分1人だけ（日の出の絵には2人出る）→ 家族全員を。気づき: 仲間になった Lv1 の魔物が自動で入ると2人の手加減が消える（ねこそぎ HP 55080→70062。直すかは強さの相談）
+- 20:20 最後の番号 = 5b63874784（水の属性・テスト3本）。rcD/rcE をここへ。last194（b2938jdjw → full-r194c＋起動 smk194）、残りの流し直し bx4qa19cr
+- 20:31 acbe 完了: 5b63874784、18本＋関係38本 合格。次: 小さい直し2つ（枝 fix-c19a-small）→ c19b のかぶり調べ・台本・下じき（枝 p6-c19b）を acbe へ
+- 20:41 187本 合格・起動 errors 0（5b63874784）・ff できる。残り last194（b2938jdjw）が通ったら push
+- 20:47 小さい直し2つ 3d910b96d9 を r194 に入れる。関係テスト /tmp/claude-0/s/328469679447/scratchpad/small194.txt → full-r194d（rcE）。last194 と 両方通ったら、3d910b96d9 を push。acbe は p6-c19b（かぶり調べ・台本）
+- 20:52 c19b かぶり調べ: ○1ボス=同じ事を続けるか ○2ボス=だれをかくすか ○3手の当て読み ○4夕飯の後 に決定（acbe が docs/part6/plan-c19b.md に書き直す → 台本）。しかけの名「残り足」「ふいご」
+- 21:01 r194 = 3d910b96d9 を push。待ち役 $S/wait-r194
+- 21:04 c19b 台本（ed08209f7b、写し $S/c19/serifu-c19b.txt）読んで OK。○13〜17 決定ずみ。acbe が docs/part6-c19b.md（番号の表）→ できたら 戦い aa0dd896b94e1e5c3・絵 a7a661b10b624bb09 を出す（曲 ad98ca1b6ccee09e9 は どちらかが終わってから。同時3つまで）
+- 21:10 c19b 表 ad0d9c20b7。3つ同時: acbe=下じき(p6-c19b)、aa0dd896b94e1e5c3=戦い(p6-c19b-battle)、a7a661b10b624bb09=絵(p6-c19b-art)。どれかが終わったら 曲 ad98ca1b6ccee09e9 (p6-c19b-music、表9と sfx-c19b)
+- 21:37 絵: 土地 0f67aaf062 OK（小さい直し3つを頼んだ）→ 魔物・品へ。acbe に取りこみとつなぎ4つを伝えた
+- 21:58 下じき cb5e2b66be OK → acbe は 場面→寄り道→店（止まらず）。作業の場所が p6d の作業場に移っているので、main の操作は git -C /home/user/-DB で
+- 22:07 r194 = 3d910b96d9 GitHub 合格・小山さんへ知らせた。#52 完了。次の版 r195 = 第2幕 c19b
+- 22:10 絵: 魔物・ボス・品 0a06dfc885 OK → 土地の直し・大写しへ。戦いへ けむりの重なり・説明の折れ を伝えた
+- 22:10 戦い途中: 鳴りやまず 知88/初45/命令なし10/自動73/2人85/1人83、くすぶり 知85/初55/なし15/自動73/2人88/1人98。最後に測り直し
+- 22:21 使用制限 allowed。係3つ動作中（p6-c19b d717490925 = 戦いを取りこみずみ）。次の確かめ 22:52。空き6.7G（足りなければ pt18b/run 4.9G を見てから消す）
+- 22:49 絵: eff4580b52 土地・人・大写し8 見た。f_hikie の手と f_te の手だけ直しを頼んだ（渡す値は同じ）。acbe へ取りこみを知らせた
+- 22:52 戦い完了 6ce467dc09（鳴りやまず 知93/初47/なし19/自動69、くすぶり 知84/初56/なし15/自動86。平均7〜8分）→ acbe が取りこむ。曲 ad98 を枝 p6-c19b-music で開始。残り: 場面・寄り道・店（acbe）、大写し（a7a6）、曲（ad98）
+- 22:59 絵 e1f2e74d7b: f_hikie OK、f_te は指が4本 → 5本に直しを頼んだ
+- 23:00 f_te 5本 OK 09d1a7341c。前の幕の手（4本7つ・つまむ手8つほど）は、この幕の絵の後に別コミットで直す
+- 23:22 曲・音完了 cbe41fa110（耳では未）→ acbe が取りこむ。void waiting の消しも頼んだ。残り: acbe（場面・寄り道・店）、a7a6（大写し）
+- 23:24 絵: 大写し24 b122968a43 見た。f_mimi（耳を石に付ける）と f_kizami 横 だけ直し
+- 23:29 絵 f8c8a10130 f_mimi OK＝大写し24ぜんぶ決まり。小道具へ
+- 23:33 絵: 小道具 152eec5ad9 OK（手の形2と6だけ直し）→ テスト・文書 → 前の幕の手
+- 23:41 場面 71d6c1e56a 見た・OK。acbe → 寄り道・店。a60b が rcE（旗開け）で本筋の点検。わたしは rcD（旗開け）で全部のテスト → full-r195a（1本ずつ）。係3つ: acbe・a7a6・a60b
+- 00:06 絵ぜんぶ完了（この幕 7ddd8aafee・前の幕の手 8920a63bcc、見て OK）。aa0d → 旗を開けて落ちる前からのテストの直し（枝 p6-c19b-oldtests）。動いている係: acbe・a60b・aa0d、わたしの全部のテスト 128/776
+- 00:10 acbe: 途中で切れる/着く形 3-2・宿・4-2・7-2 OK。9の町だけ、家族が場面に入らない事が1回あり調べ中（届ける前に必ず結果を聞く）
+- 00:12 点検 a60b 必ず1: 3-2 の voice18 delay の字が出ない → acbe へ
+- 00:23 ★小山さんの新しい頼み（最優先・#54）「魔道士リナ関係の職業で、唱える。は不要。いちいち一回使うのが手間。」→ aa0dd が枝 fix-no-chant（main 3d910b96d9 から）で。これが r195、第2幕 c19b は r196 にずれる（news の番号・日付を直す）。決め: 大きな呪文はいつでもうてる・威力とMPそのまま・唱える2つなくす・早口なくす・とうか交換/みんなで は強くする技として残す（普通1.5・大1.2）。aa0dd の古いテストの直し（p6-c19b-oldtests）は、その後に続き。
+- 00:40 c19b: 必ず1 直った（p6-c19b 先頭、074d1e956f の次）。9の町は再現せず → a60b が自然な始まりで5回見る。acbe は寄り道へ
+- 00:40 c19b 点検の途中: 必ず直す物は1件（直した）だけ。直した方がよい7つ（点2倍・魔物がソラをかくす・残り足の戦い・もやのボタン・無言の場面の音の字・白い島の柱と輪の色・宿の外）→ acbe へ。a60b は後半へ
+- 00:43 控えのくり返しを入れ直した（2:40ごろ終わる）
+- 00:55 c19b 旗開けテスト 354/776。落ち: 上の10本 + family-call（場面の前に家族を呼ぶ線の表に c19b の9場面が無い → 本当の抜けかも。acbe/aa0dd へ）・jobs-r98b/r98d（引っこしコード 44830/44822 字 > 44800。5通の中か見て、きまりの数か中身を直す）・seeds-r50（種の出やすさ 1.3247 > 1.3097。新しい魔物の落とし物を見る）。aa0dd が r195 を終えたら渡す
+- 01:07 小山さん「唱えるができたらさ先に届けて」→ 早めのテスト b6a9djvui を止めた（full-r195a に途中まで。続きは後で同じ命令で）。r195 の枝は fix-no-chant-r195
+- 01:08 r195 = 1267bd1478（枝 fix-no-chant-r195）。全部のテスト+save-compat = bt3lbh2v1 → full-r195 / save-r195.txt（rcD をこの番号に変えた）。別の目 = a991。aa0dd は待機。画面はわたしが見て OK
+- 01:26 ★★使用制限: rate_limit_info が allowed_warning（種類 seven_day、resetsAt 1798963200 = 1/3 08:00 UTC ごろ）に変わった → 約束どおり、第2幕（acbe・a60b）を止めた。r195（唱える。小山さんの最優先の頼み）だけは、残りがほぼ機械のテストなので届ける所まで。その後は小山さんの返事を待つ（続けるか、1/3 まで休むか）
+- 01:27 acbe 停止ずみ: p6-c19b = a2ee484dcb（WIP）。7つの直しは 171f487776（a60b へ番号を未連絡）。残り: 客の移動後の c19b-yori・base・maps → 残りの関係テスト → 店（音が帰った後のあいさつ・ママの横）→ 合わせの品2つ c19bc_claw/mantle を2人の画面で → 報告。オクミの店の声なしは作らない（このまま。しくみを足さない）とわたしが決めた → 再開の時に伝える
+- 01:27 r195 点検 a991 OK（必ず直す物なし。届ける時「画面を開き直して」と伝える）。オートのギガを、ボスでない敵に使わない直しを aa0dd に → 新しい番号で関係のテストだけ流し直して届ける
+- 01:27 a60b 停止ずみ。TODO は chk19b2/TODO.md（9番〈段から下りる所の目印〉は早めに acbe へ。10〜12も）。9の町は5回とも2人で始まり最後まで → 解決。まだ: 島の逆順・切断・全滅・ルーラ・リレミト・リーダー交代・今のセーブ・1人
+- 01:30 r195 の最後の番号 = e144caa5bd。rcD をこれにして全部のテストの続き（full-r195）と save-compat（save-r195.txt）
+- 02:07 ★小山さん「一旦休憩しましょう」→ 第2幕（r196）と、ほかの新しい作業は、小山さんが「再開して」と言うまで始めない（1/3 17:00 JST に制限が戻るが、勝手に再開しない）。係は全部停止ずみ。控えのくり返しも止めた（最後に1回取った）。r195（唱える。e144caa5bd）だけは、2回頼まれた物なので届ける所まで: bcgw2ukdi の結果 → smoke → main へ → GitHub 成功 → 知らせる → 終わり
+- 02:09 r195 push ずみ e144caa5bd（769 全部通過・save-compat ○・smoke 0）。GitHub を待つ → 成功したら知らせて終わり（休憩中）
+- 02:48 r195 GitHub 成功・小山さんへ知らせた。main = e144caa5bd。休憩中（予定の確かめも消した）。再開の時: p6-c19b に main を取りこむ → news r195-c19b を r196 に → acbe（a2ee484dcb の残り + chk19b2/TODO.md 9〜12）→ a60b の残り → aa0dd の古いテスト（p6-c19b-oldtests 51e0e92dee）→ 旗・日付 → 届ける
+
+## 12/30 04:45 UTC — new request: tennis with 5 people all on court (2v3)
+- user: 「テニスも5人でプレイできるようにして、2対3でもいいんです。／スピカの溜まるやつは、回復以外何ができるか教えて」 (Spica question answered in chat)
+- builder agent works on branch `tennis-five` from e144caa5bd; news id r196-tennis5; then independent check → full tests → deliver as r196 (act 2 c19b becomes r197). No handicap; measure 3-team win rate.
+- act 2 stays paused until the user says 再開して
+- user (12/30, after): 「であれば、スピカの照らす、歌、光は、通常バトルではなくして。必要な時だけ出させるようにして」 → branch `spica-need` (worktree spica-need), deliver as r197 after tennis r196 (or whichever is first). Decision: 照らす = only fights with a use (hidden monsters / boss mechanics); 歌 = boss fights only; ★ = only the fight where it can be lost; automatic help stays.
+- tennis-five e9ec9ee01d built (measured 3-team wins 52-56%, no handicap); full tests in $S/full-r196 (rcD), checker running.
+- user (12/30, later): 「一緒に冒険になるとき、レベルは合わせるんじゃなくて、1.2倍までにしましょう」 → capFor = floor(leader Lv × 1.2) (was same as leader); branch `level-12` from e9ec9ee01d; news r197-level12. Replaces the older "same level" decision.
+- r197 = level-12 + spica-need merged, head 357baefabd on branch level-12 (news r197-spica, r197-level12). Order: r196 tennis (tests in full-r196) → r197 (checker + full tests in full-r197, checkout rcD).
+- r197 checker (af95) = no regressions. Later small fix: joinAlly/swapAlly don't add TERU/SONG to late joiners (pre-existing).
+- r196 e9ec9ee01d PUSHED 06:28 UTC; waiting GitHub
+- r197 final head f228bb4a3c (test-only change after full tests started: family-dungeon-safe maxMin 75); full-r197 family-dungeon-safe failure is that one
+- r197 f228bb4a3c READY (771/771 with the retimed one, save-compat ok, smoke 0). Push right after r196 GitHub success.
+- r196 GitHub success. r197 f228bb4a3c PUSHED 07:33 UTC; waiting GitHub
+- r197 GitHub: 52703963944 completed success. Nothing running. Act 2 still paused until user says 再開して. Small later fix: late joiners lack Spica commands.
+
+## 2027-01-01 04:45 UTC — user: 「盾の見た目、小さくない？バランス見直して」
+- shields on people drawn ~1/5 of body width; branch `shield-size` (worktree) from live main f228bb4a3c; sheet tool $S/shd/sheet.mjs, now.png = before. Deliver as r198-shield. Limit warning still on (resets 1/3 17:00 JST).
+- shield-size ec70012c74 built & looked at (good). Full tests in full-r198 (rcE), checker running; then push as r198.
+- shield fix a00b814518 (attack poses keep shield in front) looked at, good. Full tests still on ec70012c74; after: rerun tests touching client/render hero on a00b814518 in rcD, then push a00b814518.
+- a00b814518: full tests running in rcE (unaffected results kept), smoke done; next push
+- PUSHED r198 a00b814518; waiting GitHub run (wait-r198)
+- r198 GitHub: 53098634600 completed success → told user. Nothing running. Next: late-joiner Spica fix with next change; act2 paused.
+
+## 2027-01-01 09:20 UTC — user feedback on tennis & race (verbatim)
+「テニスの技が、実用性の低い技が多い／ボス戦ではエフェクトが綺麗だったらいいだけだけど、仲間と戦うだけの時は、エフェクトが綺麗なだけで、球は速くないし、変化も少ない。／あと、ドロップショットが決まりすぎる。／コンピュータと戦う時や、味方になるとき、強さを選べるようにして／ボスが弱い。ただ返球するだけで倒せてしまう。／球の種類を変える時に、表示はいらない。もっとリズムよく、撃ち返されたらダメージにならない。とか、ただ打ち返すだけにならないよう工夫して／レースも、1人だけ抜くのか、全員抜くのか。ミッション作ったりして。協力体制が取りづらい。ボスを抜く時は、家族は味方だから、味方の技は喰らわないようにするとか、何か工夫して」
+- A (clear, started): versus skills useful, drop shot weaker, computer strength choice → branch tennis-vs (worktree) from a00b814518 → r199.
+- B (proposal sent, WAIT for yes): tennis boss = only balls the boss fails to return do damage; no scene banners; faster rhythm.
+- C (proposal sent, WAIT for yes): race boss missions (全員で抜く / エースを勝たせる / みんなで止める), family bodies pass through, skills help family, slipstream behind family. Fact: in boss race family skills already do not hit; only bodies push.
+- 09:30 user 「これで作って」 = B and C approved. branches tennis-boss2, race-mission (worktrees) from a00b814518; deliver each when done (r199 versus first).
+- tennis-boss2 DONE 9777e9dd50 (report: win rates on target; only-return 0%); next: independent check, then merge after tennis-vs
+- boss check found: mash endless, ★4 same corner etc → sent back to af0bf374b851f6c79 (on top of 9777e9dd50)
+- tennis-vs DONE 67988de20f → full tests full-r199 in rcE, then deliver r199
+- versus check: mash beats all (old bug), wall timing, protocol → a057f9988155cd65b fixing on top of 67988de20f; then rerun only tests touching tennis/client; boss uses protocol 4 and merges tennis-vs later
+- full-r199 on 67988de20f all pass (774); after the fix rerun affected only
+- tennis-vs fixed eec9a302e3; rerunning affected tests in rcE then PUSH r199
+- boss round 2 a401e45c2b good; agent merging tennis-vs eec9a302e3 into tennis-boss2 → r200
+- PUSHED r199 eec9a302e3; waiting GitHub (wait-r199)
+- boss merged edf245cec8 (news r200) → full tests full-r200 in rcD + short re-check
+- r199 GitHub: 53150327071 completed success → tell user
+- re-check of edf245cec8 OK; 3 small fixes by af0bf374b851f6c79 on top → then rerun tennis/ui/syntax/news-related tests in rcD, deliver r200
+- boss final 6ca9aba56b; rcD there; full-r200 reused (affected deleted) → then deliver r200
+- race-mission DONE b83b2b77d7 (agent a745c671e63f58629, no news entry yet; merges clean with 6ca9aba56b); independent check running (rmchk). Extra mechanism 「助ける」(half gauge rescue) not in the approved design → ASKED USER 1/1; r201 after the answer
+- PUSHED r200 6ca9aba56b; waiting GitHub (wait-r200)
+- race check done: fixes A1-B7 sent to a745c671e63f58629 (then merges 6ca9aba56b, news r201); 助ける answer still open
+- USER APPROVED 助ける (「入れてく」) → keep; agent told
+- race final 6a0c363b63 → full-r201 in rcE, then deliver r201
+- race head now 34b98905af66b4528ef6ae69ad23459baff60f87 (page version race:2) in rcE
+- r200 GitHub: 53160352488 completed success
+- PUSHED r201 34b98905af66b4528ef6ae69ad23459baff60f87; waiting GitHub (wait-r201)

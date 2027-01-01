@@ -33,7 +33,7 @@ const ALL = [
     id: 'b4', part: 2, name: '幽霊と、だるまさんがころんだ', place: 'd_storm', rect: [0, 0, 22, 22], map: 'tower_1f', town: '嵐の塔', calm: true,
     need: 'c7_clear', wait: 'c7_clear', who: '小さな幽霊ヒュウ', npc: 'qv_b4_host', sprite: 'mon:lantern_ghost', spot: [10, 18],
     cond: '第7章クリアの後、嵐の塔に入る',
-    reward: { vehicle: 'sr_onibi', items: [[SEED, 2], ['star_shard', 3]], gold: 2500, title: 'ぴたっと止まる人' },
+    reward: { items: [[SEED, 2], ['star_shard', 3]], gold: 2500, title: 'ぴたっと止まる人' },
   },
   {
     id: 'b5', part: 1, name: '石の王の、つぼの目くらまし', place: 'd_kojou', rect: [0, 0, 30, 24], map: 'sand_castle1', town: '砂の古城', calm: true,
@@ -51,7 +51,7 @@ const ALL = [
     id: 'b7', part: 1, name: 'ルミナの町の、一日店長', place: 'town', map: 'overworld', town: 'ルミナの町', calm: true,
     need: 'c2_clear', wait: 'c2_clear', night: false, who: '雑貨屋のゴンザ', npc: 'qv_b7_host', sprite: 'merchant', spot: [48, 33],
     cond: '第2章クリアの後、昼にルミナの町に入る',
-    reward: { vehicle: 'sr_shop_trike', items: [[SEED, 1]], gold: 3000, title: '一日店長' },
+    reward: { items: [[SEED, 1]], gold: 3000, title: '一日店長' },
   },
   {
     id: 'b8', part: 3, name: '流れ星つかまえ隊', place: 'village', map: 'overworld', town: 'ホシフル村', calm: true,
@@ -63,7 +63,7 @@ const ALL = [
     id: 'b9', part: 4, name: '消えた湯おけ、三十こ', place: 'yunoha', map: 'north', town: '温泉の里ユノハ', calm: true,
     need: 'c12_act3', wait: 'c12_act3', who: '番頭の娘ユズ', npc: 'qv_b9_host', sprite: 'onsen_f', spot: [100, 82],
     cond: '第4部第1章第3幕の後、温泉の里ユノハに入る',
-    reward: { vehicle: 'sr_yuoke', egg: { theme: 'water' }, items: [[SEED, 2]], gold: 4000, title: '湯煙の名探偵' },
+    reward: { egg: { theme: 'water' }, items: [[SEED, 2]], gold: 4000, title: '湯煙の名探偵' },
   },
   {
     id: 'b10', part: 2, name: 'つぶれそうな、ジュース屋台', place: 'safara', map: 'south', town: '王都サファラ', calm: true,
@@ -81,7 +81,7 @@ const ALL = [
     id: 'b12', part: 3, name: '星をつなぐ', place: 'hoshiyomi', map: 'hoshiyomi', town: '星読みの里', calm: true,
     need: 'c11_act2', wait: 'c11_act2', who: '星読みの見習いコメット', npc: 'qv_b12_host', sprite: 'hoshi_kid', spot: [19, 21],
     cond: '第3部第3章第2幕の後、星読みの里に入る',
-    reward: { vehicle: 'sr_star_horse', items: [[SEED, 3], ['star_shard', 3]], gold: 2000, title: '星座の名付け親' },
+    reward: { items: [[SEED, 3], ['star_shard', 3]], gold: 2000, title: '星座の名付け親' },
   },
 ];
 const OPEN = 12;

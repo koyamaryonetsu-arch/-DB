@@ -7,9 +7,6 @@
 //
 // サーバー（家族サーバー）でも ブラウザ（ひとりモード）でも おなじ コードが うごく
 
-import { fightLevel } from './level-cap.js'; // 家族と 一緒の 時の 今の 強さの レベル
-import { worn } from './worn.js';
-import { fdHeld, fdDamage, fdPhase, fdPub } from './battle-fd.js'; // 家族ダンジョン
 import { makeRng } from './rng.js';
 // 第53回 D: 色ちがいの 仲間の 絵（data/variants.js）
 import { colorMon } from './data/variants.js';
@@ -22,7 +19,7 @@ import { HIRAMEKI, hiraChance, hiraRatio } from './data/hirameki.js';
 import { hiraSoonOf } from './hira-soon.js';
 // 合体技（2人・3人・4人。battle-dual.js）
 import { TEMPO, syncTempo, readyFirst, startGauges, turnActs } from './battle-tempo.js';
-import { actLock, fullLock, flowOk, flowSteps, foeRest, foeTurn, foeActs } from './battle-pace.js';
+import { actLock, fullLock, flowOk, flowSteps, liveFight, keepGauge, startTurn, takeKeep, queueAt, foeRest, foeTurn, foeActs } from './battle-pace.js';
 import { optionsFor, validateDual, startDual, checkWaits, waitStillOk, fireWait, endWait, releasePartners, answerDual, endInvite, performDual, partnersOf, dualHurt, dualRecharged } from './battle-dual.js';
 import { MONSTERS } from './data/monsters.js';
 // 第110回 T班: 時代ごとの 敵の 強さの 倍率（data/era-r110.js）
@@ -574,7 +571,7 @@ export class Battle {
     // 第118回 R4: 家族の 戦いは R2 より 前の 形（1つの まどに つき TELL_HOLD_MAX まで。tellAll の ボスは 味方も、ほかは 敵の ゲージだけ 止める）
     const hold = tellHold(this, dtReal, choosing, fam);
     if (!choosing && !hold) {
-      this.advance(dt);
+      this.advance(dt, false, dtReal);
       // 第135回 F5: だれも 選んで いない 間は ゲージを 早送り（同じ きざみを もう 1回。動く じゅんばんは かわらない。battle-pace.js）
       for (let n = flowSteps(this); n > 0 && flowOk(this); n--) this.advance(dt);
     }
@@ -595,10 +592,13 @@ export class Battle {
   emitGauges() {
     const g = {};
     for (const c of this.combatants) if (c.alive && !c.fled) g[c.id] = Math.round(c.atb * 10) / 10;
-    this.emit({ t: 'g', g });
+    // k … 選んで いる 間に たまった 次の ゲージ（battle-pace.js の keepGauge）
+    let k = null;
+    for (const c of this.combatants) if (c.keep > 0 && c.alive && !c.fled) (k || (k = {}))[c.id] = Math.round(c.keep);
+    this.emit(k ? { t: 'g', g, k } : { t: 'g', g });
   }
 
-  advance(dt, hold = false) {
+  advance(dt, hold = false, ms = 0) {
     this.time += dt;
     // バフ・デバフ・かばう・じわじわ回復は 行動の 回数で 数える（第38回 C。executeNext の actStart・actEnd）
     // どく（4びょうごと）
@@ -622,11 +622,13 @@ export class Battle {
       }
     }
     // ゲージ
+    // 第135回 F5: 止まらない 戦い（家族の 戦い など）で 選んで いる 人は、次の ゲージが たまる（battle-pace.js）
+    const live = ms > 0 && liveFight(this);
     syncTempo(this, baseTempo);
     for (const c of readyFirst(this.combatants, dt, atbRate)) {
+      if (live && c.ready && c.alive && !c.fled && !c.queued) keepGauge(this, c, dt, ms, atbRate(c));
       // 合体技の よやくで まっている 人は ゲージが すすまない（ダメージで みだれて ためなおしている 間は すすむ。battle-dual.js）
       if (!c.alive || c.fled || c.ready || c.queued || (c.waitDual && !c.waitDual.slow) || c.dualHold) continue;
-      if (c.fd && fdHeld(this, c, dt, pub)) continue; // 家族ダンジョンの 主が 目を 回して いる（battle-fd.js）
       // 前ぶれの 間に 人が えらんで いる（battle-tell.js）
       if (hold && c.side === 'enemy') continue;
       c.atb += atbRate(c) * dt;
@@ -634,6 +636,7 @@ export class Battle {
         c.atb = 100;
         // 第135回 F6: 味方の 番が 来る 前に、敵だけが つづけて 動きすぎない（職業クエストの ボス。battle-pace.js の foeRest）
         if (foeRest(this, c)) continue;
+        startTurn(this, c);
         if (dualRecharged(this, c)) continue;
         // 合体技を よやくして まっている 仲間が いれば、この 番で いっしょに 出す
         if (c.dualTarget && this.fireWait(this.get(c.dualTarget), c)) continue;
@@ -668,9 +671,10 @@ export class Battle {
   }
 
   enqueue(c, cmd, last = true) {
+    const i = c.ready && c.controller && !c.auto ? queueAt(this, c) : this.queue.length;
     c.queued = true;
     c.ready = false;
-    this.queue.push({ id: c.id, cmd, last });
+    this.queue.splice(i, 0, { id: c.id, cmd, last, at: this.time });
   }
 
   // プレイヤーの コマンド
@@ -699,7 +703,7 @@ export class Battle {
     // 見通しの目に 読まれている 人の 防御は、じゅんばんに ならべて たしかめる（battle-ch5.js）
     if (cmd.type === 'defend' && !c.foresee) {
       c.ready = false;
-      c.atb = 0;
+      c.atb = takeKeep(c);
       c.defending = true;
       // 防御も 1回の 行動（じわじわ回復・バフの のこり。第38回 C）
       const ev = { t: 'act', id: c.id, name: '防御', lines: [], upd: [], fx: { type: 'defend', actor: c.id } };
@@ -936,7 +940,7 @@ export class Battle {
     if (c.side === 'enemy') this.combo = { count: 0, actor: null, element: null, time: -99999 };
     if (q.last || ev.forceLast) {
       c.queued = false;
-      c.atb = ev.atbAfter ?? 0;
+      c.atb = takeKeep(c, ev.atbAfter ?? 0);
     }
     if (c.mpRegen && c.alive && c.side === 'ally') c.mp = Math.min(c.maxMp, c.mp + c.mpRegen); // レア装備: 行動ごとの MP回復
     jbMpRegen(c); // 第110回 P班: 職業レベルの ボーナスの 行動ごとの MP回復（最大MPの わりあい。job-bonus.js）
@@ -2208,7 +2212,6 @@ export class Battle {
     r88mNote(this, c, t, dmg, info, ev);
     // 第135回 F6: 職業クエストの ボスの、前ぶれの ない 攻撃は、満タンの 人を 1発で たおさない（softHit。下の 関数）。前ぶれの ある 大技は 強く できる（tellK）
     if (c?.side === 'enemy' && t.side === 'ally' && dmg > 0 && (c.soft || c.tellK)) dmg = softHit(c, t, dmg, ev);
-    if (t.fd) dmg = fdDamage(t, dmg); // 家族ダンジョンの 主（battle-fd.js）
     // 峰打ち: たおさずに HP を 1 のこす
     if (info.nonLethal && dmg >= t.hp) {
       dmg = Math.max(0, t.hp - 1);
@@ -2451,7 +2454,7 @@ export class Battle {
     const r = t.resist.debuff ?? 1;
     const chance = (d.chance ?? 0.9) * r * (0.6 + 0.4 * powMult) * (t.boss ? 0.7 : 1);
     if (!this.rng.chance(chance)) {
-      ev.lines.push(fmtLine(d.failMsg || 'しかし{t}には効かなかった！', c, t)); // failMsg … その 技だけの 文（第159回: サビマル）
+      ev.lines.push(`しかし${t.name}には効かなかった！`);
       return;
     }
     // 2回目は さらに 下がる（2だんかいまで。stackBuff）。第50回 D4: 上の 職業の 技は 回数・だんかいが ふえる
@@ -2632,7 +2635,7 @@ export class Battle {
 
   // 使った 技で ひらめくか（ひらめいたら その 技の id）
   rollHirameki(c, key, cmd) {
-    if (c.side !== 'ally' || !c.use || c.mon || !c.penChar?.job || this.noHira) return null; // noHira … 家族ダンジョンの 練習
+    if (c.side !== 'ally' || !c.use || c.mon || !c.penChar?.job) return null;
     for (const [id, h] of Object.entries(HIRAMEKI)) {
       if (!(key in h.from) || c.abilities.includes(id)) continue;
       const a = ABILITIES[id];
@@ -2849,7 +2852,6 @@ export class Battle {
     }
     // ノクト（1回目）: HPが 半分で 戦いを やめる（勝ち。battle-earth.js）
     earthStop(this, t, ev);
-    if (t.fd) fdPhase(this, t, ev);
     // ノクト（本気）の ことば・ソリトゥスの 段階（battle-final.js）
     finalPhase(this, t, ev);
     // ゼンマイ: HPが へると 2だんめ（歯車が あらわれ、文字ばんの 針が 動き出す。battle-tokei6.js）
@@ -2932,7 +2934,6 @@ export function cmdOffFor(char, abilities) {
   return sameNameOff(offList(char), abilities);
 }
 export function allyFromCharacter(char, init = {}) {
-  char = worn(char); // 家族ダンジョンで 選んだ 職業と 装備（その 間だけ。worn.js）
   const st = computeStats(char);
   const abilities = init.abilities || learnedAbilities(char);
   return {
@@ -2952,7 +2953,7 @@ export function allyFromCharacter(char, init = {}) {
     // 顔の 絵は 見た目装備で（shared/look-equip.js。強さは char.equip）
     eq: char.equip ? shownEquipKey(char) : '',
     mon: colorMon(char.species, char.color),
-    lv: fightLevel(char), // 家族と 一緒の 時は リーダーの レベルまで（level-cap.js）
+    lv: char.level,
     maxHp: st.maxHp,
     hp: Math.max(0, Math.min(st.maxHp, char.hp ?? st.maxHp)),
     maxMp: st.maxMp,
@@ -3067,7 +3068,6 @@ export function pub(c) {
     for (const [k, b] of Object.entries(map || {})) if (b && Number.isFinite(b.left)) buffLeft[sign + k] = b.left;
   }
   return {
-    ...(c.fd ? fdPub(c) : {}),
     id: c.id, side: c.side, kind: c.kind, name: c.name, species: c.species, charId: c.charId,
     controller: c.controller, auto: c.auto, look: c.look, job: c.job, eq: c.eq, mon: c.mon, lv: c.lv,
     waitDual: c.waitDual ? { id: c.waitDual.id, partner: c.waitDual.partner, partners: c.waitDual.partners } : null, dualTarget: c.dualTarget || null, dualWith: c.dualWith || null, dualHold: !!c.dualHold,

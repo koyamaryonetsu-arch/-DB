@@ -10,8 +10,6 @@
 // ・第3章: ミドリナ地方の 北の はし ⇄ シロガネ地方の 南の はし（c3_start から）。
 //   シロガネ地方は 星の竜が 目覚める（c3_dragon）まで ふぶきで、南の 雪原の 上しか とべない（data/sky.js の box）
 // ・星の竜が 目覚めたら 竜に のって とぶ（すこし はやい。data/sky.js の flySpeed）
-// ・竜が 目覚めた 人は 大鳥フウラと 竜アステルから えらべる: 地上で どちらを 呼ぶか えらぶ（{ action: 'call', mount }。えらんだ 方は c.skyMount。ないときは さいごに 乗った 方）
-//   空の 上で えらぶ ボタンは ない。片方しか 乗れない 地方へ 入る 時・物語の 場面だけ、自動で 乗り換える（swapMount）
 // ・パーティーの リーダーが よぶと、なかまに「いっしょに 乗る？」と きく（askRiders）。乗る なかまは リーダーの そばへ、
 //   「ついていく」に なって いっしょに とび、いっしょに おりる・となりの 地方へ いく。乗らない なかまは 地上に のこる
 // ・サーバーは とんでいない 人が 歩けない ところへ 入るのを みとめない（world.js の onMove）
@@ -21,16 +19,13 @@ import { SEA_PLACES } from '../maps/ch2.js';
 import { ABILITIES } from '../data/abilities.js';
 import { ITEMS } from '../data/items.js';
 import { hasKeyItem, mpCost, removeItem, itemCount } from '../stats.js';
-import { SKY_MAPS, FLUTE_ID, RIDE_ASK_MS, regionHop, edgeAt, edgeTarget, regionsFrom, skyBox, inSkyBox, mountKind, mountOfKind, canSwapMount, otherMount, mountsAt, callBlock, flySpeed, edgeLockedText, boxLockedText, VEIL, veilState, veilText } from '../data/sky.js';
+import { SKY_MAPS, FLUTE_ID, RIDE_ASK_MS, regionHop, edgeAt, edgeTarget, regionsFrom, skyBox, inSkyBox, mountOf, flySpeed, edgeLockedText, boxLockedText, VEIL, veilState, veilText } from '../data/sky.js';
 import { runScript } from './scripts.js';
 import { partyOf } from './party.js';
-import { askLetGo } from './ask-free.js';
-import { whoToAsk, sendWarpAsks } from './warp-ask.js'; // 家族に「一緒に行く？」と 聞く
 import { warpDest } from './services.js';
 import { advanceClock, clockOwner } from './clock.js';
 import { PAST_PLACES, pastWarpTowns } from '../data/past-places.js';
-import { ruraPlaceIds, ruraCastOk, VILLAGES } from '../data/rura-places.js';
-import { noRuraText, noNameText } from '../data/warp-kinds.js';
+import { ruraPlaceIds, ruraCastOk } from '../data/rura-places.js';
 
 const FOLLOW_RANGE = 12;
 
@@ -80,17 +75,14 @@ export function warpOwner(world, s) {
 export function placeName(id) {
   if (id === PRAY_PLACE) return PRAY_NAME;
   if (PAST_PLACES[id]) return PAST_PLACES[id].name;
-  return (PLACES[id] || SEA_PLACES[id] || VILLAGES[id])?.name || '';
+  return (PLACES[id] || SEA_PLACES[id])?.name || '';
 }
 
-// 自分は すぐ 飛ぶ。家族には「一緒に行く？」と 聞く（world/warp-ask.js）。聞かない 人は、「ついていく」なら いっしょに 動く
-//   ask … { name: 行き先の 名前 } か { exit: true, name: 出た 洞窟の 名前 }
-export function warpParty(world, s, to, ask = null) {
+// 自分と「ついていく」なかまを いっしょに 動かす（ルーラ・帰り道の羽）
+export function warpParty(world, s, to) {
   const fromMap = s.map, fx = s.x, fy = s.y;
-  const people = whoToAsk(world, s, to, ask);
   world.placeSession(s, to.map, to.x, to.y, to.dir || 'down', true);
-  world.warpFollowers(s, fromMap, fx, fy, to, people);
-  if (people.size && s.map === to.map) sendWarpAsks(world, s, people, ask);
+  world.warpFollowers(s, fromMap, fx, fy, to);
   world.broadcastPlayers();
 }
 
@@ -106,20 +98,16 @@ export function castRura(world, s, caster, id, msg, reply) {
   // 第67回: 千年前では 千年前の 町へ（行った ことの ある 町が ない ときは 今までの ことば）
   const past = isPastMap(s.map);
   if (past && place !== PRAY_PLACE && !PAST_PLACES[place]) return reply(false, PAST_WARP_TEXT(`${caster.name}は${a.name}を唱えた！`));
-  // 物語の とちゅうの 所（map.noRura。相棒の 背中で 走る 朝）: わけを 出す（MPは へらない）
-  const wait = noRuraText(MAPS[s.map], warpOwner(world, s)?.flags);
-  if (wait) return reply(false, `${caster.name}は${a.name}を唱えようとした…。\n（${wait}）`);
-  // 洞窟や 塔の 中では 天井に 頭を ぶつける（MPは へらない）。ほかは どこでも（data/warp-kinds.js）
-  if (!ruraCastOk(s.map, s.x, s.y, warpOwner(world, s)?.flags)) return reply(false, `${caster.name}は${a.name}を唱えた！\nしかし天井に頭をぶつけた！\n（洞窟や塔の中では使えない。外へ出てから唱えよう）`);
+  // 洞窟や 塔の 中では 天井に 頭を ぶつける（MPは へらない）
+  // 第108回: 町の 地図（とまり木の島・月の都）の 町の 中・ダンジョンの 中の 里（ヒカリゴケの里・ながれ星のくぼ地）でも 唱えられる（data/rura-places.js）
+  if (!ruraCastOk(s.map, s.x, s.y, warpOwner(world, s)?.flags)) return reply(false, `${caster.name}は${a.name}を唱えた！\nしかし天井に頭をぶつけた！\n（洞窟や塔の中では使えない）`);
   if (!warpPlaces(warpOwner(world, s), past).includes(place)) return reply(false, 'どこへ行く？');
   const to = place === PRAY_PLACE ? world.prayDest(s) : PAST_PLACES[place] ? pastLanding(place) : warpDest(place);
   if (!to) return reply(false, 'どこへ行く？');
-  const num = noNameText(s.map, to.map, warpOwner(world, s)?.flags); // 番号の 大地の 中どうし（MPは へらない）
-  if (num) return reply(false, `${caster.name}は${a.name}を唱えようとした…。\n（${num}）`);
   const cost = mpCost(caster, id);
   if (caster.mp < cost) return reply(false, 'MPが足りない！');
   caster.mp -= cost;
-  warpParty(world, s, to, { name: placeName(place) });
+  warpParty(world, s, to);
   return reply(true, `${caster.name}は${a.name}を唱えた！\n${placeName(place)}へ飛んでいく…！`);
 }
 
@@ -139,15 +127,8 @@ export function useTimeBell(world, s, itemId, reply) {
 
 // ───────────── 空を とぶ ─────────────
 export const canFlyMap = (mapId) => !!SKY_MAPS[mapId];
-// のりものを きめる 人: リーダーの のりものに いっしょに 乗って いる（ついていって いる）ときは リーダー、ほかは その人
-function mountOwner(world, s) {
-  const L = s.flying && s.follow ? world.hostOf?.(s) : null;
-  return L?.flying && L.map === s.map ? L : s;
-}
-// のりものの え の 名前（'bird' / 'dragon' / 'star_dragon'。みんなの 画面の いちの 知らせ mt にも つかう）
-export const mountKindFor = (world, s) => mountKind(mountOwner(world, s).char);
-// のりもの（大鳥フウラ か 星の竜アステル）の よび名
-const mountFor = (world, s) => mountOfKind(mountKindFor(world, s));
+// のりもの（大鳥フウラ か 星の竜アステル）。手伝っている ときは リーダーの 世界の もの
+const mountFor = (world, s) => mountOf(world.worldFlags?.(s) || s.char?.flags);
 // 空を とぶ はやさ（歩く はやさの ばい）
 export const flySpeedFor = (world, s) => flySpeed(world.worldFlags?.(s) || s.char?.flags);
 
@@ -157,6 +138,13 @@ export function setFlying(s, on) {
   if (!s.char) return;
   if (s.flying) s.char.riding = 'bird';
   else delete s.char.riding;
+}
+
+// 町・村・港の 中か
+function inTown(mapId, x, y) {
+  const inR = (rx, ry, rw, rh) => x >= rx && y >= ry && x < rx + rw && y < ry + rh;
+  if (mapId === 'overworld') return Object.entries(PLACES).some(([id, p]) => id !== 'shrine' && inR(p.x, p.y, p.w, p.h));
+  return Object.values(SEA_PLACES).some((p) => p.map === mapId && inR(...p.rect));
 }
 
 // 笛を ふけるか（{ ok, reason }）
@@ -172,10 +160,12 @@ export function canCall(world, s) {
   // map.noFlyText … その 場所の ことば（第5章の 雲の上の町ハネノ）
   if (!canFlyMap(s.map) && MAPS[s.map]?.kind === 'field') return { ok: false, reason: MAPS[s.map].noFlyText || `${ITEMS[FLUTE_ID].name}をふいた！\nしかし何も起こらなかった…\n（ここには、${mount.btn}は来られないようだ）` };
   if (!canFlyMap(s.map)) return { ok: false, reason: `${ITEMS[FLUTE_ID].name}をふいた！\nしかし何も起こらなかった…\n（洞窟や塔の中では、${mount.btn}は来られない）` };
-  const no = callBlock(s.map, s.x, s.y, world.hasFlagFn(s));
-  if (no === 'town') return { ok: false, reason: `${ITEMS[FLUTE_ID].name}をふいた！\nしかし${mount.name}は町の中にはおりられない。\n（町の外でふこう）` };
+  if (inTown(s.map, s.x, s.y)) return { ok: false, reason: `${ITEMS[FLUTE_ID].name}をふいた！\nしかし${mount.name}は町の中にはおりられない。\n（町の外でふこう）` };
   // ふぶき・砂嵐の 地方（シロガネ地方は 星の竜が 目覚めるまで・コガネ地方は 砂嵐の あいだ）: とべる 場所でしか よべない
-  if (no) return { ok: false, reason: boxLockedText(s.map, ITEMS[FLUTE_ID].name, mount.name, skyBox(s.map, world.hasFlagFn(s))) };
+  const box = skyBox(s.map, world.hasFlagFn(s));
+  if (!inSkyBox(box, s.x, s.y)) {
+    return { ok: false, reason: boxLockedText(s.map, ITEMS[FLUTE_ID].name, mount.name, box) };
+  }
   return { ok: true };
 }
 
@@ -221,23 +211,13 @@ export function findLanding(world, s, map, x, y, r = 1.5) {
   return best ? { x: best.x, y: best.y } : null;
 }
 
-// のりものを きめる: えらんだ 方（なければ さいごに 乗った 方）。その 地方で 乗れない 方なら、乗れる 方
-function pickMount(world, s, pick) {
-  const list = mountsAt(s.char, s.map), last = mountKind(s.char) === 'bird' ? 'bird' : 'dragon';
-  const want = [pick, last].find((k) => list.includes(k)) || list[0];
-  if (want === last) return;
-  s.char.skyMount = want;
-  world.sendSelf(s);
-}
-
-// 笛を ふく → 大鳥（竜）が おりてきて のる（pick … 'dragon' / 'bird'。前の 版の 画面は 送らない）
-export function callBird(world, s, pick = null) {
+// 笛を ふく → 大鳥が おりてきて のる
+export function callBird(world, s) {
   const r = canCall(world, s);
   if (!r.ok) {
     if (r.reason) world.send(s, { t: 'toast', text: r.reason });
     return false;
   }
-  pickMount(world, s, pick);
   setFlying(s, true);
   s.moving = false;
   world.send(s, { t: 'fly', on: true, anim: 'call' });
@@ -245,33 +225,6 @@ export function callBird(world, s, pick = null) {
   world.markDirty();
   return true;
 }
-
-// 空の 上で 乗り換える（大鳥フウラ ⇄ 星の竜アステル）。いまの 画面に ボタンは なく、自動の 時（fitMount・needDragon）と 前の 版の 画面からだけ。いっしょに 乗って いる なかまも 同じ 方に なる
-export function swapMount(world, s) {
-  if (!s.flying || s.busy || !canSwapMount(s.char) || !mountsAt(s.char, s.map).includes(otherMount(s.char))) return false;
-  if (mountOwner(world, s) !== s) {
-    world.send(s, { t: 'toast', text: '乗り換えられるのは、パーティーのリーダーだけ。' });
-    return false;
-  }
-  s.char.skyMount = otherMount(s.char);
-  const kind = mountKind(s.char), mount = mountOfKind(kind);
-  world.sendSelf(s);
-  world.send(s, { t: 'fly', on: true, swap: kind });
-  for (const m of followers(world, s)) if (m.flying) world.send(m, { t: 'fly', on: true, swap: kind, ride: true });
-  // まだ こたえて いない「いっしょに 乗る？」の 名前も あわせる
-  for (const [sid, a] of world.flyAsks || []) {
-    if (a.leader !== s.id || world.now() > a.until) continue;
-    a.until = world.now() + RIDE_ASK_MS; // 画面の まども 出し直し: こたえられる 時間を そろえる
-    world.send(world.sessions.get(sid), { t: 'flyAsk', id: a.id, name: s.char.name, mount: mount.name, title: mount.title });
-  }
-  world.broadcastPlayers();
-  world.markDirty();
-  return true;
-}
-// 片方しか 乗れない 地方へ 入った: 乗れる 方へ
-const fitMount = (world, s) => { if (!mountsAt(s.char, s.map).includes(mountKind(s.char) === 'bird' ? 'bird' : 'dragon')) swapMount(world, s); };
-// 物語で 竜が 話す 空の 場面: 大鳥に 乗って いたら 先に 竜へ
-const needDragon = (world, s) => { if (mountKindFor(world, s) === 'bird') swapMount(world, s); };
 
 // ───────────── なかまも いっしょに 乗る？ ─────────────
 // リーダーが 大鳥（竜）を よんだ: なかま みんなに「いっしょに 乗る？」を きく
@@ -319,7 +272,7 @@ export function answerRide(world, m, msg) {
     world.send(m, { t: 'toast', text: 'リーダーは、もう行ってしまった…' });
     return false;
   }
-  if (m.flying || !askLetGo(world, m)) {
+  if (m.busy || m.flying) {
     world.send(m, { t: 'toast', text: '今は乗れない…' });
     return false;
   }
@@ -329,7 +282,7 @@ export function answerRide(world, m, msg) {
   world.placeSession(m, L.map, L.x + ox, L.y + 0.6, L.dir, true, { fly: true });
   m.follow = true;
   m.moving = false;
-  world.send(m, { t: 'fly', on: true, ride: true, mount: mountKindFor(world, m) });
+  world.send(m, { t: 'fly', on: true, ride: true });
   world.send(L, { t: 'toast', text: `${m.char.name}も${mount.name}に乗った！` });
   world.broadcastPlayers();
   world.markDirty();
@@ -401,7 +354,6 @@ function hopTo(world, s, to) {
   const riders = followers(world, s).filter((m) => m.flying);
   world.placeSession(s, to.map, to.x, to.y, to.dir, true, { fly: true });
   riders.forEach((m, i) => world.placeSession(m, to.map, to.x + (i % 2 ? 1 : -1) * (1 + (i >> 1)) * 0.8, to.y, to.dir, true, { fly: true }));
-  fitMount(world, s);
   world.broadcastPlayers();
 }
 
@@ -411,14 +363,10 @@ export function flyVeil(world, s) {
   const has = world.hasFlagFn(s);
   const st = veilState(has);
   if (!st) return false;
-  if (st === 'first') {
-    needDragon(world, s);
-    return runScript(world, s, 'c5_veil_event');
-  }
+  if (st === 'first') return runScript(world, s, 'c5_veil_event');
   if (st === 'open' && SKY_MAPS[s.map] && !SKY_MAPS[s.map].aboveVeil) {
     const to = regionHop(s.map, s.x, s.y, null, 'kumoi', has);
     if (!to || !MAPS[to.map]) return false;
-    if (!has('c5_kumoi')) needDragon(world, s);
     hopTo(world, s, to);
     world.send(s, { t: 'toast', text: veilText(has) });
     if (!has('c5_kumoi')) runScript(world, s, 'c5_kumoi_event');
@@ -439,11 +387,10 @@ export function ridingAlong(world, s) {
 // クライアントからの { t: 'fly', action } を うける
 export function onFly(world, s, msg) {
   switch (msg.action) {
-    case 'call': return callBird(world, s, msg.mount);
+    case 'call': return callBird(world, s);
     case 'land': return landBird(world, s);
     case 'region': return flyRegion(world, s, !!msg.edge, msg.to);
     case 'ride': return answerRide(world, s, msg);
-    case 'swap': return swapMount(world, s); // 前の 版の 画面の「乗り換える」
     default: return false;
   }
 }

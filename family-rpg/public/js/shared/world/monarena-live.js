@@ -13,8 +13,6 @@
 //   b の 画面には 敵と みかたを 入れかえた ようす（snapFor・evsFor）を 送る → b の 魔物が 下（みかた）に 出て コマンドを 選べる
 //   通信が とぎれた 人の 魔物は オートで 戦う。LIVE_AWAY_MS たっても もどらない・ぬけた 時は のこった 人の 勝ち（記録には のこさない）
 //   おわり: 勝ち負けを 2人の c.monArena.live[相手の id] に のこす（はじめて 勝った 時だけ 小さなメダル 1まい）。経験値・お金は なし
-import { askLetGo } from './ask-free.js';
-import { quitPrac } from './fd-practice.js';
 import { MonArenaBattle, monFighterChar, monAllyInit, MON_EVEN_LV } from '../battle-monarena.js';
 import { normBattleSettings, pub } from '../battle.js';
 import { TACTICS, isTactic } from '../ai.js';
@@ -222,7 +220,7 @@ export function tickMonLive(world) {
     }
     if (m.state === 'go') {
       // 2人とも 受付の 画面（だいほん）が おわったら はじめる
-      if (!sa.away && !sb.away && !sa.monArenaGo && !sb.monArenaGo && askLetGo(world, sa) && askLetGo(world, sb)) {
+      if (!sa.busy && !sb.busy && !sa.away && !sb.away && !sa.monArenaGo && !sb.monArenaGo) {
         startLive(world, m, sa, sb);
         continue;
       }
@@ -383,7 +381,6 @@ function startLive(world, m, sa, sb) {
     endMatch(world, m, t, t);
     return;
   }
-  for (const s of [sa, sb]) quitPrac(world, s); // 家族ダンジョンの 練習の 印を のこさない
   m.state = 'battle';
   m.battleId = ctx.id;
   world.battles.set(ctx.id, ctx);

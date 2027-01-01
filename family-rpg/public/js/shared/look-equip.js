@@ -13,7 +13,6 @@
 //   知らない 品物に なった ときや 部位が ちがう ときは「今の装備と同じ」に もどして 見せる
 // モンスターの 仲間は 絵に 装備が 出ないので、見た目装備は ない
 import { ITEMS, baseItemId } from './data/items.js';
-import { worn } from './worn.js';
 
 export const LOOK_SLOTS = ['weapon', 'armor', 'shield', 'head'];
 export const LOOK_NONE = 'none';
@@ -26,7 +25,6 @@ function lookItemOk(slot, id) {
 // 見せる 装備（{ weapon, armor, shield, head, acc }）。見た目装備が ない ときは equip を そのまま かえす
 // （equip が ない 人は 今までどおり 職業の はじめの 装備の 絵に なる。client/render/chars.js の parseEquip）
 export function shownEquip(c) {
-  c = worn(c); // 家族ダンジョンで 選んだ 装備（その 間だけ）
   const lk = c?.lookEquip;
   if (!lk || typeof lk !== 'object' || c?.species) return c?.equip;
   const out = { ...(c.equip || {}) };

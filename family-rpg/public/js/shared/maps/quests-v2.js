@@ -3,21 +3,19 @@
 // ・今の 町に 人と 物を 足す だけ（物語の マップ・台本は かえない）。だいほんは data/quests-v2-scripts.js
 // ・出会いの 人は、出会った あと（q<id>m）から 町に 立つ。「あとで」の 間は 頭の 上に「！」（bang。client/field.js）
 // ・しらべる 所は 受けて いる 間（q<id>s）だけ 出る（やめると 消える）
-// ・手配書の 板: ルミナの町（南門の 内がわ。お仕事いらい板は 広場の 北東）・しおさいの港（大陸。手配書の 係の 人）
+// ・手配書の 板: ルミナの町（お仕事いらい板の となり）・しおさいの港（大陸。手配書の 係の 人）
 import { npc } from './npc.js';
 import { PART4_C14B_OPEN } from './c14b-flags.js';
 import { PART4_C14C_OPEN } from './c14c-flags.js';
 import { A11 } from '../data/quests-v2-c14c.js';
-import { PART5_C15A_OPEN } from './c15a-flags.js';
-import { C15A_QV_NPCS } from './c15a-quests.js';
 import { openSpot } from './labyrinth.js';
 import { QV_MEET, qvFlag } from '../data/quests-v2.js';
 import { QB_EXTRA } from '../data/quests-b.js'; // 第142回 Q: おわった あとの 町と 洞窟
 
 // 第140回 A班: wait の ある 出会いは、その フラグから「！」で 待って いる（出会う 前でも）
 //   第142回 Q: rect・calm の ある 新しい 物で 夜だけの 物（流れ星）は、その 人も 夜だけ 立つ（昼に「！」を 出さない）
-const here = (q) => (q.wait ? { all: q.calm && q.night ? [q.wait, '@night'] : [q.wait], ...(q.until ? { not: [q.until] } : {}) } : met(q.id)); // until … この 印が ついたら いなくなる（第159回）
-const waiting = (q) => (q.wait ? { all: [q.wait], not: [qvFlag.on(q.id), qvFlag.done(q.id), ...(q.until ? [q.until] : [])] } : bang(q.id));
+const here = (q) => (q.wait ? { all: q.calm && q.night ? [q.wait, '@night'] : [q.wait] } : met(q.id));
+const waiting = (q) => (q.wait ? { all: [q.wait], not: [qvFlag.on(q.id), qvFlag.done(q.id)] } : bang(q.id));
 const met = (id) => ({ all: [qvFlag.met(id)] });
 const on = (id) => ({ all: [qvFlag.on(id)] });
 // 「！」… 出会って まだ 受けて いない（あとで・やめた）
@@ -70,10 +68,8 @@ export const QV_NPCS = [
     [e.map, e.id, e.name, e.art, e.id, ...e.at, { show: on('a11') }],
     [e.map, `${e.id}_to`, e.who, e.sprite, `${e.id}_to`, ...e.to, { show: on('a11') }],
   ]) : []),
-  ...(PART5_C15A_OPEN ? C15A_QV_NPCS : []), // 第150回: 第5部 第1章 第1幕（a14〜a16）
-  // B. 手配書の 板（ルミナの町の 南門の 内がわ・西の 草の 上 ／ しおさいの港）
-  //   x の 0.4 … 絵の はば（28）が 西の 家の かべに かからない ように、少し 道の ほうへ（ふさぐ マスは 53 だけ）
-  ['overworld', 'qv_board', '手配書の板', 'mon:qv_board', 'qv_board', 53.4, 52, { show: { all: ['c5_clear'] }, fixed: true }],
+  // B. 手配書の 板（ルミナの町の 広場・お仕事いらい板の となり ／ しおさいの港）
+  ['overworld', 'qv_board', '手配書の板', 'mon:qv_board', 'qv_board', 57, 40, { show: { all: ['c5_clear'] }, fixed: true }],
   ['c12b_town', 'qv_board2', '手配書の係ハリガミ', 'peddler', 'qv_board2', 15, 10, { show: { all: ['c12_act3'] }, fixed: true }],
 ];
 

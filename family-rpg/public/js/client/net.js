@@ -2,10 +2,6 @@
 // ・家族サーバーが あれば WebSocket で つなぐ
 // ・なければ ブラウザの なかで サーバーを うごかす（ひとりモード）
 
-import { MAPS } from '../shared/maps/index.js';
-import { knownChapter } from '../shared/screen-maps.js';
-import { SIDE_STARS } from '../shared/data/famact.js';
-
 export class Net {
   constructor() {
     this.handlers = new Set();
@@ -65,8 +61,7 @@ export class Net {
 
   send(msg) {
     // 第137回 T: 'self' を 軽い 形（shared/slim-self.js）で うけとれる 画面だと 知らせる
-    // maps … この 画面が 知って いる いちばん 新しい 章（shared/screen-maps.js）
-    if (msg.t === 'hello') msg = { ...msg, slim: 1, note: 1, maps: knownChapter(MAPS), fd: 1, side: 1, sideLv: SIDE_STARS.length, race: 1, tennis: 2, my: 1, night: 2, warpAsk: 1, fdz: 2, kit: 1, calm: 1, fly: 1 };
+    if (msg.t === 'hello') msg = { ...msg, slim: 1 };
     if (this.mode === 'offline') {
       this.local?.send(msg);
       return;
@@ -92,7 +87,6 @@ export class Net {
       } catch {
         return;
       }
-      if (msg.t === 'pong' && msg.at > 0) this.rtt = Math.max(0, Date.now() - msg.at); // つぎの ping で サーバーへ
       this.deliver(msg);
     };
     ws.onclose = () => {
@@ -107,7 +101,7 @@ export class Net {
     ws.onerror = () => {};
     // こまめに ping（スマホの スリープ たいさく）
     clearInterval(this.pingTimer);
-    this.pingTimer = setInterval(() => this.send({ t: 'ping', at: Date.now(), ...(this.rtt >= 0 ? { rtt: this.rtt } : {}) }), 10000);
+    this.pingTimer = setInterval(() => this.send({ t: 'ping', at: Date.now() }), 10000);
   }
 
   onVisible() {

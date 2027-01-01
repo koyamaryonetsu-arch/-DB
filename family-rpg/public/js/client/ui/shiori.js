@@ -4,7 +4,6 @@
 //   ・物語（今の 部・章・幕と つぎの 目標）／おすすめ（3つまで）／のこって いる こと（しくみごとの 数と 棒）
 //   ・えらぶと くわしい 一覧（のこって いる 物の 名前と 場所）。もどるで もとの 場所に もどる
 //   ・キーボード・ゲームパッド（上下左右・決定・もどる）・タップの どれでも（dom.js の ListMenu）
-import { fillLand } from '../../shared/land-names.js'; // 第150回: 家族が つけた 名前
 import { el, ListMenu, esc } from './dom.js';
 import './r78-shiori-css.js';
 import { shioriOf, trackCount, trackRate } from '../../shared/world/shiori.js';
@@ -20,7 +19,7 @@ function storyTitle(st) {
 function storyHtml(st) {
   const title = storyTitle(st);
   const clear = st.cleared ? '<span class="sh-st-clear">クリア！</span>' : '';
-  const obj = st.objective ? `<div class="sh-st-obj">${NL(fillLand(st.objective))}</div>` : '';
+  const obj = st.objective ? `<div class="sh-st-obj">${NL(st.objective)}</div>` : '';
   const hint = st.bossHints?.length ? '<div class="sh-where">ボスのヒントがあるよ（選ぶと見られる）</div>' : '';
   return `<div class="sh-st-label">${esc(st.label)}${clear}</div>${title ? `<div class="sh-st-title">${esc(title)}</div>` : ''}${obj}${whereHtml(st.where)}${hint}`;
 }
@@ -134,9 +133,9 @@ export function openShiori(menu) {
         top.append(el('div', { class: 'sh-tr-top' }, el('span', { class: 'sh-tr-name', text: `${st.label}${st.cleared ? '（クリア！）' : ''}` })));
         const t2 = storyTitle(st);
         if (t2) top.append(el('div', { class: 'sh-note', text: t2 }));
-        if (st.objective) top.append(el('div', { class: 'sh-note', text: `つぎの目標：${fillLand(st.objective)}` }));
+        if (st.objective) top.append(el('div', { class: 'sh-note', text: `つぎの目標：${st.objective}` }));
         if (st.where) top.append(el('div', { class: 'sh-where', text: `場所：${st.where}` }));
-        if (st.hint) top.append(el('div', { class: 'sh-hint', text: `仲間の一言：${fillLand(st.hint)}` }));
+        if (st.hint) top.append(el('div', { class: 'sh-hint', text: `仲間の一言：${st.hint}` }));
         // 第80回 E班: ボスに 負けた 時に 出た ヒント（勝つと 消える）
         for (const b of st.bossHints || []) b.hints.forEach((h, i) => top.append(el('div', { class: 'sh-hint', text: `ボスのヒント${i + 1}：${h}` })));
         if (st.end) top.append(el('div', { class: 'sh-note', text: '物語の続きは、アップデートを待とう。それまでは、寄り道やいらいを楽しもう！' }));

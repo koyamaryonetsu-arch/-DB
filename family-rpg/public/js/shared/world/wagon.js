@@ -18,8 +18,6 @@ import { boardHirameki } from './family-board.js';
 import { addFeats } from './phantom.js';
 // 第114回 A1班: お気に入りの 系れつの 入れかえ
 import { favLearned } from '../favorites.js';
-// 石の 上で 待って いる 馬車の 仲間は、馬車に いない
-import { holdOf } from './hold.js';
 
 const fail = (reason, extra = {}) => ({ ok: false, reason, ...extra });
 const isFam = (k) => String(k || '').startsWith('fam:');
@@ -48,10 +46,8 @@ export function wagonEntries(world, c, p) {
   if (!hasWagon(c)) return [];
   cleanWagon(c);
   const humans = humanCharIds(world, p);
-  const held = leaderChar(world, p) === c ? holdOf(world, p)?.who : null;
   const out = [];
   for (const k of c.wagonKeys) {
-    if (k === held) continue;
     if (isFam(k)) {
       if (humans.has(k.slice(4))) continue;
       const ch = famCopy(world, p, c, k);
@@ -351,7 +347,6 @@ export function wagonBattleSwap(world, s, ctx, msg) {
   if (b.over || b.pendingEnd) return no('今は入れ替えられない');
   // 第53回: 1人で 戦う けいこ（リオン。encounters の solo）は 入れかえない
   if (ctx.opts?.solo) return no('これは1人で戦うけいこだ');
-  if (ctx.opts?.famOnly) return no('仲間たちは、入口で待っている'); // 家族ダンジョン
   const actor = b.get(msg.actor);
   if (!actor || actor.side !== 'ally' || actor.fled || !actor.alive || actor.controller !== s.id) return no('できません');
   if (!actor.ready) return no('まだ順番が来ていない');

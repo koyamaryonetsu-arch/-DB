@@ -110,43 +110,6 @@ export const INSTRUMENTS = {
     a: 0.01, d: 0.3, s: 0.9, r: 0.08,
     gain: 0.76, alt: 'bass',
   },
-  // ── 第5部「名もない大地」（第150回 F班）──
-  // 木の 笛（息が まじる 太い 音。ふえ〈flute〉より 低く ゆっくり ゆれる）
-  wood_flute: {
-    osc: 'soft', osc2: { type: 'triangle', oct: 19, mix: 0.07 },
-    a: 0.055, d: 0.25, s: 0.88, r: 0.16,
-    vib: { delay: 0.28, rate: 4.4, depth: 20 },
-    gain: 0.83, alt: 'flute',
-  },
-  // 低い 声の コーラス（「おー」。2つの 声が 少し ずれる）
-  choir: {
-    osc: 'voice', osc2: { type: 'voice', detune: 15, mix: 1 },
-    a: 0.13, d: 0.4, s: 0.88, r: 0.3,
-    vib: { delay: 0.35, rate: 4.8, depth: 12 },
-    filter: { type: 'lowpass', f: 900, q: 1.6, env: 250, decay: 0.4, key: 0.2 },
-    gain: 1, alt: 'pad',
-  },
-  // ── 第6部（弦を 主役に もどす）──
-  // チェロ（1人で ひく 弦。低い 音でも 胴の ひびき〈倍音〉が 残る。strings は おおぜいの 弦）
-  cello: {
-    osc: 'cello', osc2: { type: 'sawtooth', detune: 5, mix: 0.22 },
-    a: 0.06, d: 0.5, s: 0.88, r: 0.32,
-    vib: { delay: 0.4, rate: 5, depth: 9 },
-    filter: { type: 'lowpass', f: 1500, q: 0.7, env: 700, decay: 0.35, key: 0.35 },
-    gain: 1.22, alt: 'strings',
-  },
-  // ピアノ（たたいた 時だけ 明るく、ゆっくり 消える）
-  piano: {
-    osc: 'piano', a: 0.003, d: 2.6, s: 0, r: 0.9, ring: true, gate: 1,
-    filter: { type: 'lowpass', f: 1100, q: 0.5, env: 3200, decay: 0.7, key: 0.55 },
-    gain: 0.8, alt: 'marimba',
-  },
-  // 遠い 鐘（低く、長い。bell は きらきら）
-  toll: {
-    osc: 'sine', fm: { ratio: 1.4, index: 1.1, decay: 2.2 },
-    a: 0.012, d: 4.2, s: 0, r: 1.6, ring: true, gate: 1,
-    gain: 0.58, alt: 'bell',
-  },
   // ── ファミコンふう ──
   chip_lead: {
     osc: 'pulse25', a: 0.003, d: 0.12, s: 0.75, r: 0.03,

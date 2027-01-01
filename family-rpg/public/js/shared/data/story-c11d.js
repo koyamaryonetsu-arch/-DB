@@ -359,11 +359,10 @@ function e1Steps() {
     ['wait', 900],
     ...S(SP, '……ただいま。'),
     ...N(`${SP}の目から、なみだが、一つぶ、こぼれた。`),
-    ...eightSteps(),
+    ...(ITEMS[NOTE_EIGHT] ? [['sfx', 'item'], ['item', NOTE_EIGHT, 1], ...N('「八つめの音」を、手に入れた！')] : []),
     ['remove', 'spica_e'], ['remove', 'queen_e'], ['guestHide', false],
   ];
 }
-const eightSteps = () => (ITEMS[NOTE_EIGHT] ? [['sfx', 'item'], ['item', NOTE_EIGHT, 1], ...N('「八つめの音」を、手に入れた！')] : []);
 // ───── E2 きまりが かわる（月の都の 名前の 広場）─────
 function e2Steps() {
   const P = CITY_POS11D.plaza, H = CITY_POS11D.hook;
@@ -453,10 +452,9 @@ function e4Steps(alone = false) {
 // E1〜E4（とちゅうで 回線が 切れても、玉座の 間の マスから つづきを 見られる）
 function endSteps(x) {
   if (x.flag(C11D.act4)) return [];
-  const eight = x.flag(C11D.queen) && !x.has(NOTE_EIGHT) ? eightSteps() : []; // 女王の ことばの とちゅうで 切れて、もらえて いない 人
-  if (x.flag(C11D.bridge)) return [...eight, ...e4Steps(true)];
-  if (x.flag(C11D.lamp)) return [...eight, ...e3Steps(), ...e4Steps()];
-  if (x.flag(C11D.queen)) return [...eight, ...e2Steps(), ...e3Steps(), ...e4Steps()];
+  if (x.flag(C11D.bridge)) return e4Steps(true);
+  if (x.flag(C11D.lamp)) return [...e3Steps(), ...e4Steps()];
+  if (x.flag(C11D.queen)) return [...e2Steps(), ...e3Steps(), ...e4Steps()];
   return [...e1Steps(), ...e2Steps(), ...e3Steps(), ...e4Steps()];
 }
 

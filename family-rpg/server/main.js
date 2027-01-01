@@ -222,12 +222,6 @@ function serveHttp(req, res) {
     statics.servePack(req, res, reqPath.slice(1), q.includes('?') ? q.slice(q.indexOf('?') + 1).split('#')[0] : '');
     return;
   }
-  // パックの うち、スマホが 持って いない ファイルだけ
-  if (reqPath === '/pack-part.json') {
-    const q = String(req.url || '');
-    statics.servePart(req, res, q.includes('?') ? q.slice(q.indexOf('?') + 1).split('#')[0] : '');
-    return;
-  }
   // %xx を もどす（読めない・%00 が ある ときは 400）
   let p = decodePath(reqPath);
   if (p === null) {
@@ -288,7 +282,6 @@ function upgradeWs(req, socket, head) {
     const openedAt = Date.now();
     if (fromInternet) connlog.note(`外出先からゲームにつながりました（${maskIp(ip)}）`);
     const conn = {
-      web: true, // 本物の 画面（古い 版の ことが ある。shared/screen-maps.js）
       send: (msg) => {
         if (msg.t === 'helloFail' && !msg.code) guard.fail(ip);
         if (msg.t === 'welcome') guard.success(ip);

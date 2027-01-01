@@ -90,7 +90,7 @@ function head(cv, H, dir, f, mood, o) {
   if (o.kuse === 'pan' && !back) for (const [x, y, r] of side ? [[-7.4, 3.4, 0.9], [-6, 4.8, 0.7], [-8, 5.2, 0.6]] : [[6.2, 4.2, 1], [8, 5.4, 0.8], [5.6, 6, 0.7]]) { cv.part({ ol: 'soft', cast: false }); cv.ell(...H([x, y]), r * H.s, r * 0.85 * H.s, BREAD); } // ほっぺの パンくず
   if (o.hat) HAT[o.hat](cv, K, side, back, o, w);
 }
-function faceMouth(cv, H, side, mood) { const s = H.s, x = side ? -6.6 : 0, z = Math.max(3, Math.round(2.8 * s)); if (mood === 'warau') { cv.part({ ol: 'soft', cast: false }); cv.poly(shape(H.all([[x - 2.4, 5], [x, 5.4], [x + 2.4, 5], [x, 8]]), 3), M6(['#5a1828', '#7a2438', '#a03a4c', '#c85a68', '#e88890', '#ffc0c0'], '#3a0c18'), { n: [0, 0] }); } else if (mood === 'odoroku') { cv.part({ ol: 'soft', cast: false }); cv.ell(...H([x, 6.6]), 1.2 * s, 1.7 * s, M6(['#5a1828', '#7a2438', '#a03a4c', '#c85a68', '#e88890', '#ffc0c0'], '#3a0c18'), { n: [0, 0] }); } else ink(cv, curve(H.all(mood === 'gaman' ? [[x - 2, 6.4], [x - 1, 5.6], [x, 6.2], [x + 1, 5.6], [x + 2, 6.4]] : mood === 'sabishii' ? [[x - 1.6, 6.4], [x, 5.8], [x + 1.6, 6.4]] : [[x - 1.6, 5.8], [x, 6.6], [x + 1.6, 5.8]]), 4), LINE, z); }
+function faceMouth(cv, H, side, mood) { const s = H.s, x = side ? -6.6 : 0, z = Math.max(3, Math.round(2.8 * s)); if (mood === 'warau') { cv.part({ ol: 'soft', cast: false }); cv.poly(shape(H.all([[x - 2.4, 5], [x, 5.4], [x + 2.4, 5], [x, 8]]), 3), M6(['#5a1828', '#7a2438', '#a03a4c', '#c85a68', '#e88890', '#ffc0c0'], '#3a0c18'), { n: [0, 0] }); } else ink(cv, curve(H.all(mood === 'gaman' ? [[x - 2, 6.4], [x - 1, 5.6], [x, 6.2], [x + 1, 5.6], [x + 2, 6.4]] : mood === 'sabishii' ? [[x - 1.6, 6.4], [x, 5.8], [x + 1.6, 6.4]] : [[x - 1.6, 5.8], [x, 6.6], [x + 1.6, 5.8]]), 4), LINE, z); }
 const HAT = {
   straw: (cv, K, side, back, o) => { const id = K.ball(side ? 0 : 0, -7.4, 16, 5, STRAW); K.poly([[-9, -7.6], [-8.4, -13], [-4, -16.6], [4, -16.6], [8.4, -13], [9, -7.6], [0, -5.8]], STRAW); const c = cv.cur; for (const y of [-14, -12]) cv.crease(curve(K.F.all([[-8, y], [0, y + 1.4], [8, y]]), 4), 0.26 * K.s, -0.2, { parts: [c] }); K.on(c, [[-9, -8.6], [0, -6.8], [9, -8.6]], 1.2, ram(o.rib || '#d8483c')); for (const x of [-12, -7, 7, 12]) cv.crease(K.F.all([[x * 0.8, -6], [x, -4]]), 0.24 * K.s, -0.2, { parts: [id] }); },
   kerchief: (cv, K, side, back, o) => { const m = ram(o.hatC || '#e2584a'), id = K.poly(side ? [[-9.6, -6.4, 1], [-7, -12], [2, -14.4], [10, -10.4], [12.4, -3], [11, 1, 1], [5, -3], [-2, -7]] : back ? [[-12, -4], [-8, -12.4], [0, -14.4], [8, -12.4], [12, -4], [9, 4], [0, 9, 1], [-9, 4]] : [[-12.2, -3, 1], [-8, -12.4], [0, -14.4], [8, -12.4], [12.2, -3, 1], [7, -7], [0, -8.2], [-7, -7]], m); for (const [x, y] of side ? [[-3, -11], [4, -11], [9, -5]] : back ? [[-6, -7], [5, -8], [0, -1], [-4, 3], [5, 2]] : [[-7, -9.4], [0, -11.4], [7, -9.4]]) { cv.part({ ol: 'none', clip: id, cast: false }); dot(cv, ...K.F([x, y]), 1.1 * K.s, 1 * K.s, '#fff6e4'); } },
@@ -132,7 +132,6 @@ export function folk(cv, B, H, dir, f, mood, o, bust) {
   if (o.cape && back) { // 裏返しの マント: ぬい目と しるしの 布が 外に 見える
     const id = K.poly([[-6, y(-25)], [-9.4, -14], [-11.6 + w, -1.4, 1], [11.6 + w, -1.4, 1], [9.4, -14], [6, y(-25)]], ram(o.cape)); for (const [p, r] of [[[-9.4, -5], [9.6, -5]], [[-5, -22], [-8.6, -5]], [[5, -22], [8.8, -5]]]) for (let i = 0; i < 7; i++) { const q = (u) => B([p[0] + (r[0] - p[0]) * u, p[1] + (r[1] - p[1]) * u]); cv.part({ ol: 'none', clip: id, cast: false }); cv.stroke([q((i + 0.3) / 7), q((i + 0.8) / 7)], 0.4 * B.s, ram('#8a6a3a')); } K.slab([[-1.8, -20], [1.8, -20], [1.8, -16.4], [-1.8, -16.4]], WHITE, { r: 0.3 }); }
   if (o.cape && !back) { const k = side ? 0.8 : 1; K.limb(curve([[-5 * k, y(-24.4)], [0, y(-22.6)], [5 * k, y(-24.4)]], 4), 1.3, ram(o.cape)); K.slab([[5.4 * k, y(-23.8)], [8 * k, y(-23.2)], [7.6 * k, y(-20)], [5 * k, y(-20.6)]], WHITE, { r: 0.3 }); }
-  o.deco?.(cv, K, side, back, w, bust); // 服の 上の かざり（第150回: 恐竜の 足の 靴 など）
   head(cv, H, dir, f, mood, o);
   // まえの 手
   if (!back) {
@@ -294,4 +293,3 @@ export function paintC14bSpecial(kind, dir, f) {
 }
 export const C14B_SPECIALS = [...Object.keys(STALK_ACTOR), ...Object.keys(WHO).flatMap((id) => C14A_MOODS.flatMap((m) => [m ? `${id}_${m}` : id, m ? `${id}_face_${m}` : `${id}_face`]))];
 void [thicken];
-export { folkArt, HAT }; // 第5部の 人（c15a-npc-art.js）も おなじ 作り方

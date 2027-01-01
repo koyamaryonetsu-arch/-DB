@@ -1,19 +1,12 @@
 // だいほんの さいせい（メッセージ・えらぶ・えんしゅつ）
-import { isFdMap } from '../../shared/data/family-dungeon.js';
 import { el } from './dom.js';
-import { paintRare, useNames, gameNames } from './rarity.js';
-import { landNow } from '../../shared/land-names.js';
-import { showNames17, hideNames17 } from '../render/c17d-names.js'; // 第159回: 星の 間の 名前
+import { paintRare } from './rarity.js';
 import { ListMenu, askText } from './dom.js';
 import { openDish } from './family-dish.js'; // 第147回: わが家の一品
 import { platterCanvas, dishCanvas } from '../render/dish-art.js'; // 第148回: 大皿・スタッフロールの 一品
-import { togetherUI, closeTogether } from './together.js'; // 第159回: 家族 みんなで 答える（第5部 第3章 第4幕）
-import { skyName, title17, clearTitle17 } from './title17.js';
-import { nameLandUI, nameLandWait, landShownFx, closeNameLand } from './name-land.js'; // 第150回: 名前をつける
 import { backAction } from '../../shared/choice-back.js';
 import { openServiceUI } from './services.js';
 import { monsterCanvas } from '../render/monsters.js';
-import { kingReady } from '../render/c15d-king.js'; // 第3章: 王の 絵を 待つ
 import { monInto, monReady, fineOf } from '../render/mon-fine-cache.js'; // 第138回: こまかい 魔物の 絵
 import { npcSprite } from '../field.js';
 import { reportError } from '../errlog.js';
@@ -21,7 +14,6 @@ import { reportError } from '../errlog.js';
 import { paperPop } from './paper-pop.js';
 // 第88回 G3班: まぼろしの回廊の とびらの まど（rivals-r88.js）
 import { rivalPop } from './rivals-r88.js';
-import { fdPop } from './fd-pop.js';
 // 第6章: 時の砂時計の 砂の うず
 import { timeShiftFx, clearTimeShift } from '../time-shift.js';
 // 第117回 T班: 魔物の 卵の 絵（卵を もらう・かえる 所。ui/eggs.js）
@@ -30,36 +22,14 @@ import { eggCanvas } from './eggs.js';
 import { ensureVariantId } from '../../shared/data/variants.js';
 // 第94回 A班: 見はらし台で 画面を 広く 引く（client/c10a-view.js）
 import { setWide10a } from '../c10a-view.js';
-import { pic18, voice18, closePic18, clear18 } from './pic18.js'; // 第6部: 画面 いっぱいの 絵・遠くの 声
 
 const TYPE_MS = 28;
 // おぼえて ある 絵（1まいを 使いまわす canvas）を、画面に 置く ための 写し
 const copyOf = (src, w) => { const c = document.createElement('canvas'); c.width = src.width; c.height = src.height; c.getContext('2d').drawImage(src, 0, 0); c.style.width = `${w}px`; c.style.height = `${w * src.height / src.width}px`; return c; };
 
-// 第150回: まわりの 何も ない 所を 切った 絵（卵など。1まい だけ 見せる 時に まん中へ）
-function trimmed(im) {
-  if (!im) return im;
-  const { width: w, height: h } = im, d = im.getContext('2d').getImageData(0, 0, w, h).data;
-  let x0 = w, y0 = h, x1 = -1, y1 = -1;
-  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) if (d[(y * w + x) * 4 + 3] > 8) { x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y); }
-  if (x1 < 0) return im;
-  const c = document.createElement('canvas');
-  c.width = x1 - x0 + 1; c.height = y1 - y0 + 1; c.res = im.res;
-  c.getContext('2d').drawImage(im, -x0, -y0);
-  return c;
-}
-
-// 切れて もどった 時に、もう 読んだ 所を くり返さない（サーバーは 今の 段を 頭から 送り直す）
-//   mark { runId, n, sig, who, i } … その 段の i 番めの 手前まで 見た。答えを 送る 物（えらぶ・名前など）は、答えが とどいたか 分からないので 必ず もう一度 聞く
-//   画面を 開き直した 時の ために、タブの 記録（sessionStorage）にも おく。セーブには 書かない
-const ASKS = new Set(['choice', 'askText', 'nameLand', 'together']), MARK = 'fr_script_mark';
-export const scriptSig = (steps) => steps.map((st) => (st[0] === 'say' ? st[2] : st[0])).join('|').slice(0, 4000);
-export const resumeAt = (mark, msg, who) => (!mark || msg.skip || msg.n === undefined || mark.runId !== msg.runId || mark.n !== msg.n || mark.who !== who || mark.sig !== scriptSig(msg.steps) ? 0 : Math.min(mark.i, msg.steps.length));
-
 export class ScriptPlayer {
   constructor(game) {
     this.game = game;
-    useNames(() => gameNames(game, landNow())); // 名前の 中の 装備の 名前には 色を つけない
     this.queue = [];
     this.running = false;
     this.gen = 0;
@@ -79,30 +49,23 @@ export class ScriptPlayer {
         const msg = this.queue.shift();
         this.now = msg;
         // 見て いる 人の 場面は、とちゅうで 戦いが 始まったら のこりを 飛ばす（skipForBattle）
-        const skip = new Promise((r) => { this.skipNow = r; });
+        const skip = msg.spectator ? new Promise((r) => { this.skipNow = r; }) : null;
         let choice;
-        const from = this.resume(msg), mark = msg.skip || msg.n === undefined ? null : { runId: msg.runId, n: msg.n, sig: scriptSig(msg.steps), who: this.game.me?.id, i: from };
-        for (const step of from ? msg.steps.slice(from) : msg.steps) {
+        for (const step of msg.steps) {
           let r;
-          this.restUntil = msg.skip ? 0 : performance.now() + (step[0] === 'wait' ? (Number(step[1]) || 0) + 400 : step[0] === 'move' ? 8000 : step[0] === 'names17' && step[1] !== 'off' ? 111000 : 0); // 終わりの 分かって いる 長い 間・役者が 歩いて いる 間（game.js の watchStuck: 止まって いない）
           try {
             if (msg.skip) this.fastStep(step, msg);
-            else r = await Promise.race([this.step(step, msg), skip]);
+            else r = await (skip ? Promise.race([this.step(step, msg), skip]) : this.step(step, msg));
           } catch (e) {
             // 1つの えんしゅつが こわれても とまらない（「だいほん中」の まま うごけなく ならない ように つぎへ）
             reportError(this.game, e, `script:${step?.[0]}`);
             this.closeDialog();
           }
           if (gen !== this.gen) return; // とちゅうで リセットされた
-          if (mark && !mark.stop) { if (ASKS.has(step[0])) mark.stop = true; else { mark.i += 1; this.keepMark(mark, step[0] === 'say'); } }
           // 第120回 A班: 文字を 入れる（askText）の 答えも 同じ 形で かえす
-          if (step[0] === 'choice' || step[0] === 'askText' || step[0] === 'nameLand' || step[0] === 'together') choice = r;
+          if (step[0] === 'choice' || step[0] === 'askText') choice = r;
         }
-        if (!msg.spectator) {
-          const ack = { t: 'ack', runId: msg.runId, n: msg.n, choice }; // n … 何番目の ところへの 返事か（shared/world/scripts.js）
-          this.game.ackRun = ack; // 次の ところが 来るまで 待って いる（game.js の watchStuck）
-          this.game.net.send(ack);
-        }
+        if (!msg.spectator) this.game.net.send({ t: 'ack', runId: msg.runId, choice });
       }
     } finally {
       if (gen === this.gen) {
@@ -110,29 +73,9 @@ export class ScriptPlayer {
         this.now = null;
         this.skipNow = null;
         this.closeDialog();
-        if (this.game.scriptEnded) { closeNameLand(); closeTogether(); clearTitle17(); closePic18(); }
         if (this.game.scriptEnded) this.game.endScript();
       }
     }
-  }
-
-  keepMark(mark, save) {
-    this.mark = mark;
-    if (save) try { sessionStorage.setItem(MARK, JSON.stringify(mark)); } catch { /* 記録できない 画面 */ }
-  }
-
-  // もう 見た 所は、文を 出さずに 人の 出入り・場所だけ そろえる。もどり値 … 何番めから 見せるか
-  resume(msg) {
-    if (msg.skip || msg.n === undefined) return 0;
-    let mark = this.mark;
-    if (!mark) try { mark = JSON.parse(sessionStorage.getItem(MARK) || 'null'); } catch { mark = null; }
-    const i = resumeAt(mark, msg, this.game.me?.id), last = {};
-    for (const st of msg.steps.slice(0, i)) {
-      if (['fade', 'bgm', 'showMon', 'showEgg', 'pic18'].includes(st[0])) { last[st[0]] = st; continue; } // さいごの 1つだけ
-      try { this.fastStep(st, msg); } catch (e) { reportError(this.game, e, `script:${st?.[0]}`); }
-    }
-    for (const st of Object.values(last)) if (st[0] !== 'fade' || st[1] === 'out') this.step(st, msg);
-    return i;
   }
 
   // 戦いが 始まった（game.js の onBattleStart）: 見て いる 人が まだ 前の 場面を 読んで いる 時は、のこりを 飛ばす（第135回）
@@ -149,31 +92,18 @@ export class ScriptPlayer {
     this.sayClose?.();
     this.rolling = false;
     document.querySelectorAll('#fx .roll, #fx .chapter, #fx .crest-fx').forEach((x) => x.remove());
-    clearTimeShift(); closeTogether(); clearTitle17(); clear18(); // 第159回
+    clearTimeShift();
     document.getElementById('curtain')?.classList.remove('on', 'flash');
     this.closeDialog();
     this.skipNow?.();
   }
-
-  // その 台本を ここで 終わりに（返事は 送らない。みんなが 先へ 進んだ 時）
-  cutShort(runId) {
-    for (const m of [this.now, ...this.queue]) if (m?.runId === runId) m.skip = m.spectator = true;
-    if (this.now?.runId !== runId) return;
-    this.popClose?.();
-    this.sayClose?.();
-    this.closeDialog();
-    this.skipNow?.();
-  }
-
-  // 選ぶ 時間が すぎた（サーバーは もう 先へ。world/scripts.js の autoPick）
-  closeChoice(runId, n) { if (this.now?.runId === runId && this.now.n === n) this.choiceClose?.(0); }
 
   // 飛ばす 時の 1つ: 見せる だけの 物（文・待つ・音・光・題）は 出さない。あとに のこる 物は すぐに おわりの 形に
   fastStep(st, msg) {
     const g = this.game;
     const [op, ...a] = st;
     switch (op) {
-      case 'actor': case 'face': case 'remove': case 'hideNpc': case 'guestHide': case 'followSeats': case 'hideMe': case 'stage': case 'night': case 'weather': case 'objective': case 'teleport': case 'clock': // 'pic18' は 出さない（見せる だけの 物。飛ばす 時は 戦い・飛ぶ 画面・場面の 終わりが 先に 来て いる。出すと 戦いの 上に かぶさる）
+      case 'actor': case 'face': case 'remove': case 'hideNpc': case 'guestHide': case 'followSeats': case 'hideMe': case 'stage': case 'night': case 'weather': case 'objective': case 'teleport': case 'clock':
         this.step(st, msg);
         return;
       case 'move':
@@ -181,11 +111,11 @@ export class ScriptPlayer {
         g.field.finishMoves();
         return;
       case 'ride':
-        g.field.ride(a[0], a[1], a[2]);
+        g.field.ride(a[0], a[1]);
         g.field.finishMoves();
         return;
       case 'look':
-        g.field.lookAt = a.length >= 2 ? { x: a[0], y: a[1], fit: a[2] || null } : null;
+        g.field.lookAt = a.length >= 2 ? { x: a[0], y: a[1] } : null;
         return;
       case 'c10Wide':
         setWide10a(g.field, !!a[0]);
@@ -210,10 +140,6 @@ export class ScriptPlayer {
     this.now = null;
     this.skipNow = null;
     this.advance = null;
-    closeNameLand();
-    closeTogether();
-    clearTitle17();
-    closePic18();
     this.closeDialog();
   }
 
@@ -224,12 +150,10 @@ export class ScriptPlayer {
   async step(st, msg) {
     const g = this.game;
     const [op, ...a] = st;
-    if (op !== 'nameLand' && op !== 'landShown') closeNameLand(); // 待って いる 間の 小さな 立て札は、次の 場面で 消える
     switch (op) {
       case 'say': return this.say(a[0] ? this.fill(a[0], msg) : null, this.fill(a[1], msg), msg.spectator);
       case 'choice':
         // 第76回: お仕事いらい板の はり紙は 大きな まど（client/ui/paper-pop.js）
-        if (a[3]?.kind === 'famdun') return fdPop(this, a[3], a[0], a[1], msg.spectator, msg.who); // 家族ダンジョンの 一覧
         if (a[3]?.kind === 'rival') return rivalPop(this, a[3], a[1], msg.spectator, msg.who);
         if (a[3] && typeof a[3] === 'object') return paperPop(this, a[3], a[1], msg.spectator, msg.who);
         return this.choice(this.fill(a[0], msg), a[1], msg.spectator, msg.who, a[2]);
@@ -238,29 +162,6 @@ export class ScriptPlayer {
         if (msg.spectator) return null;
         this.closeDialog();
         return askText(g.input, { title: a[0], max: a[1]?.max || 8, placeholder: a[1]?.placeholder || '' }).then((v) => v ?? '');
-      // 第150回: 名前をつける・つけた 名前を 大きく 見せる
-      case 'nameLand':
-        this.closeDialog();
-        if (msg.spectator) return nameLandWait(g, a[0], a[1] || {});
-        return nameLandUI(g, a[0], a[1] || {});
-      // 第159回: みんなで 答える・空の 大きな 名前・題の 字が かわる
-      case 'together':
-        this.closeDialog();
-        return togetherUI(g, a[0] || {}, msg);
-      case 'pic18': // 第6部: ['pic18', 絵, { … }]・['pic18'] で しまう。待たない（間は 台本の wait）
-        return pic18(g, a[0], a[1] || {});
-      case 'voice18':
-        return voice18(g, this.fill(a[0], msg), a[1]);
-      case 'skyName':
-        this.closeDialog();
-        return skyName(g, a[0], a[1]);
-      case 'title17':
-        this.closeDialog();
-        return title17(g, a[0] || {});
-      case 'landShown':
-        this.closeDialog();
-        return landShownFx(g, a[0], a[1], a[2]);
-      case 'names17': if (a[0] === 'off') return hideNames17(g); this.closeDialog(); return showNames17(g); // 第159回: 星の 間の 名前が ぜんぶ 上がるまで
       // 第147回: わが家の一品（家族 ひとりずつ。見て いる 人も 自分の 分を 決める）
       case 'dish':
         this.closeDialog();
@@ -343,7 +244,7 @@ export class ScriptPlayer {
         return null;
       // 第139回 M1: ['monReady', しゅぞく, ms] … 細かい 絵を 先に かく。ms が あれば できるまで 待つ（長くても ms。できなければ 今までどおり 出す）
       case 'monReady':
-        return a[0] === 'c15dx_king' ? kingReady(a[1]) : monReady(a[0], a[1]);
+        return monReady(a[0], a[1]);
       case 'showMon':
         this.showMon(a[0]);
         return null;
@@ -360,8 +261,8 @@ export class ScriptPlayer {
       // 第3章: トロッコに のる（[[x, y], ...]）・自分を かくす・天気を かえる（null で もとに もどす）
       case 'ride':
         this.closeDialog();
-        g.audio.sfx(a[2] ? { flower: 'jump', vine: 'c15b_rustle', splash: 'c15_splash' }[a[2]] || 'jump' : 'train');
-        return g.field.ride(a[0], a[1], a[2]);
+        g.audio.sfx('train');
+        return g.field.ride(a[0], a[1]);
       case 'hideMe':
         g.field.hideMe = !!a[0];
         return null;
@@ -378,7 +279,7 @@ export class ScriptPlayer {
         setWide10a(g.field, !!a[0]);
         return wait(a[0] ? 400 : 100);
       case 'look':
-        g.field.lookAt = a.length >= 2 ? { x: a[0], y: a[1], fit: a[2] || null } : null;
+        g.field.lookAt = a.length >= 2 ? { x: a[0], y: a[1] } : null;
         return wait(a.length >= 2 ? 650 : 250);
       default:
         return null;
@@ -416,7 +317,7 @@ export class ScriptPlayer {
     // 第148回: 大皿の 大きな 絵（'platter:<だん 0〜4>'。render/dish-art.js）
     if (sp.startsWith('platter:')) { this.monBox = el('div', { class: 'win mon-pop' }, copyOf(platterCanvas(Number(sp.slice(8)), 320, this.ourDishes()), Math.min(320, innerWidth * 0.8))); document.getElementById('ui').append(this.monBox); return; }
     ensureVariantId(sp); // 第117回: 色ちがい（'v_gold_…'）は ここで 作る
-    const src = sp.startsWith('npc:c15_') ? trimmed(npcSprite(sp.slice(4), 'down', 0)) : sp.startsWith('npc:') ? npcSprite(sp.slice(4), 'down', 0) : monsterCanvas(sp, 0);
+    const src = sp.startsWith('npc:') ? npcSprite(sp.slice(4), 'down', 0) : monsterCanvas(sp, 0);
     if (!src) return;
     const c = document.createElement('canvas');
     // こまかい え（res 4・8）も 見た目の 大きさで
@@ -554,7 +455,7 @@ export class ScriptPlayer {
     return new Promise((resolve) => {
       const hasInfo = Array.isArray(info) && info.some(Boolean);
       const box = el('div', { class: `win choice${hasInfo ? ' has-info' : ''}` });
-      if (question) box.append(el('div', { class: isFdMap(g.field?.mapId) ? 'q ln' : 'q', text: question })); // ln … 書いた 所で 行を かえる（家族ダンジョン）
+      if (question) box.append(el('div', { class: 'q', text: question }));
       const infoBox = hasInfo ? el('div', { class: 'choice-info' }) : null;
       const showInfo = (i) => {
         if (!infoBox) return;
@@ -590,13 +491,11 @@ export class ScriptPlayer {
       if (hasInfo) document.body.classList.add('big-choice');
       menu.focus();
       const finish = (v) => {
-        if (this.choiceClose === finish) this.choiceClose = null;
         menu.blur();
         box.remove();
         if (hasInfo) document.body.classList.remove('big-choice');
         resolve(v);
       };
-      this.choiceClose = finish;
     });
   }
 
@@ -607,8 +506,7 @@ export class ScriptPlayer {
     const fx = document.getElementById('fx');
     const card = el('div', { class: 'chapter' }, el('div', { class: 'c1', text: title }), el('div', { class: 'c2', text: sub }));
     fx.append(card);
-    document.body.classList.add('titling'); // 遊びの 札を 題に 重ねない（qv-scene-view.js）
-    return new Promise((resolve) => setTimeout(() => { card.remove(); document.body.classList.remove('titling'); resolve(); }, 4200));
+    return new Promise((resolve) => setTimeout(() => { card.remove(); resolve(); }, 4200));
   }
 }
 

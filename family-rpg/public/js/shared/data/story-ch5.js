@@ -451,11 +451,7 @@ const starsDone = (x) => STAR_FLAGS.filter((f) => x.flag(f)).length;
 function resetStars(x, text) {
   return [['sfx', 'dark'], ...STAR_FLAGS.filter((f) => x.flag(f)).map((f) => ['unflag', f]), ['sync'], ...N(text)];
 }
-const starsLeft = (x) => !x.flag(STARS_FLAG) && starsDone(x) === STAR_FLAGS.length; // 5つめを ふんだ すぐ あとに 切れた
-const starsOpen = () => [['flash'], ['sfx', 'door'], ['shake'], ['flag', STARS_FLAG], ['sync'],
-  ...N('5つの星が、光のすじでつながって、竜の形になった…！', '北の星のとびらが、ゆっくりと開いた！')];
 function starStep(x, i) {
-  if (starsLeft(x)) return starsOpen();
   if (x.flag(STARS_FLAG) || x.flag(STAR_FLAGS[i])) return [];
   const done = starsDone(x);
   if (i !== done) {
@@ -463,12 +459,12 @@ function starStep(x, i) {
   }
   const steps = [['sfx', 'sparkle'], ['flag', STAR_FLAGS[i]], ['sync'], ...N(`足元の星が、ぱっと光った！（${i + 1}/${STAR_FLAGS.length}）`)];
   if (i === STAR_FLAGS.length - 1) {
-    steps.push(...starsOpen());
+    steps.push(['flash'], ['sfx', 'door'], ['shake'], ['flag', STARS_FLAG], ['sync'],
+      ...N('5つの星が、光のすじでつながって、竜の形になった…！', '北の星のとびらが、ゆっくりと開いた！'));
   }
   return steps;
 }
 function fakeStar(x) {
-  if (starsLeft(x)) return starsOpen();
   if (x.flag(STARS_FLAG) || !starsDone(x)) return [];
   return resetStars(x, '光っていた星が、みんな消えてしまった…。\n（竜の星座の星では、なかったようだ）');
 }
@@ -595,7 +591,7 @@ export const CH5_SCRIPTS = {
     ...N('（星図の星は、5つ。\nゆかの星の並びと、同じ形かもしれない）'),
     ...(x.night ? N('…振り返ると、ゆかの星のいくつかが、ほのかに光っている。') : []),
   ],
-  c5_star_door: (x) => (starsLeft(x) ? starsOpen() : N('星の光でできたとびらだ。', 'とびらに、竜の星座の形が刻まれている…。')),
+  c5_star_door: () => N('星の光でできたとびらだ。', 'とびらに、竜の星座の形が刻まれている…。'),
   // 8階: 星の番人アルゴス
   c5_argos_event: (x) => (x.flag(C5.argos) ? [] : argosEvent()),
   // Step 3・4（story-kumoi.js）

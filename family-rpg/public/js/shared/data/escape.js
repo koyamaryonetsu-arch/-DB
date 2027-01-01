@@ -9,7 +9,7 @@ export const ESCAPE_ITEMS = {
   [ESCAPE_ITEM]: {
     name: '導きの糸', type: 'use', price: 70, target: 'self', battle: false, field: true,
     effect: { type: 'exit' },
-    desc: '洞窟や塔などで使うと、入口のすぐ外へもどれる。地下の世界からは地上へ。仲間も一緒。秘密のダンジョンでは入口へ。',
+    desc: '洞窟や塔の中で使うと、入り口まで一気にもどれる。一緒にいる仲間も外へ出られる。秘密のダンジョンでは、入口へもどる。',
   },
 };
 
