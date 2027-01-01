@@ -27,10 +27,12 @@ const SHAPE = {
 const outline = (k) => (SHAPE[k] || SHAPE.heater)();
 
 // ふちどり: 外の 金（彫りの みぞ）→ 面。もどりち: 面の パーツ
+//   体の 盾は 札の 絵より 大きいので、ふちは その ぶん ほそく（K.g: hero-shield-fit.js の 大きさ）
+const rimK = (K, k) => 1 - (1 - k) / Math.sqrt(K.g);
 function frame(K, p, rim, face, k = 0.8, n = 'sphere', op = {}) {
   const r = K.shape(p, rim, 'bevel', { bw: 0.75, bs: 1 });
   K.cut(loop(sc(p, 0.93)), 0.1, -0.34, [r]);
-  const f = K.shape(sc(p, k), face, n, { cx: 0.62, cy: 0.62, ...op });
+  const f = K.shape(sc(p, rimK(K, k)), face, n, { cx: 0.62, cy: 0.62, ...op });
   return [r, f];
 }
 const jewels = (K, list, r = 0.44) => { if (K.st >= 4) for (const [u, v] of list) { K.disc(u, v, r + 0.16, r + 0.16, tone('gold'), { ol: 'soft' }); K.disc(u, v, r, r, gem6(K.acc), { ol: 'none', bulge: 0.95 }); K.hi(u - 0.14, v - 0.18); } };
@@ -91,7 +93,7 @@ const FACE = {
   mirror(K, S, p) {
     const g = tone(S.rim === 'silver' ? 'silver' : 'gold'), ice = S.rim === 'silver', c = S.c || '#c8dcf0', dark = /暗|影/.test(S.name || '');
     both((d) => { for (const [v, r] of [[-3.2, 0.9], [3.2, 0.9], [0, 1.0]]) K.disc((v ? 2.7 : 3.4) * d, v, r, r, g, { bulge: 0.9 }); }); both((d) => K.shape([[-1.4, 4.0 * d], [0, 5.6 * d], [1.4, 4.0 * d]], g));
-    const [, f] = frame(K, p, g, crystal(dark ? '#4a4a86' : c), 0.76, [0.1, 0.12]); const q = sc(p, 0.76);
+    const [, f] = frame(K, p, g, crystal(dark ? '#4a4a86' : c), 0.76, [0.1, 0.12]); const q = sc(p, rimK(K, 0.76));
     K.on(f, [[-4, -5], [1.6, -5], [-3.2, 2.6]], crystal(dark ? '#4a4a86' : c), [-0.2, -0.3]); K.on(f, [[2.0, -4.6], [3.0, -3.8], [-1.8, 4.2], [-2.8, 3.4]], WHITE(), [-0.4, -0.5]); K.on(f, [[3.0, -2.6], [3.3, -2.0], [-0.2, 4.0], [-0.8, 3.8]], WHITE(), [-0.3, -0.4]); K.ink(loop(q), 0.16, ice ? tone('gold') : tone('silver'), null);
     if (ice) for (let i = 0; i < 6; i++) { const a = (i / 6) * PI * 2 + PI / 6, x = Math.cos(a), y = Math.sin(a) * 1.15; K.ink([[0, 0], [x * 2, y * 2]], 0.16, blade6('#5aa8e0'), null); K.ink([[x * 1.3 - y * 0.5, y * 1.3 + x * 0.5], [x, y], [x * 1.3 + y * 0.5, y * 1.3 - x * 0.5]], 0.12, blade6('#5aa8e0'), null); }
     const J = K.st >= 4 ? K.acc : S.gemc || '#e83a5a'; for (const [u, v] of [[0, -4.4], [0, 4.4], [-3.4, 0], [3.4, 0]]) K.gem(u, v, 0.5, J, { m: g });
@@ -117,7 +119,7 @@ function scales(K, f) {
 
 // うら: 板・金の ふち・うでを とおす 革
 function backSide(K, S, p) {
-  const top = K.st >= 4 || (S.rank || 0) >= 7 || S.rim === 'gold', g = S.kind === 'shell' ? gloss('#d88a94') : tone(top ? 'gold' : 'bronze'), r = K.shape(p, g, 'bevel', { bw: 0.7, bs: 1 }), f = K.shape(sc(p, 0.84), matte('#6a4730'), 'sphere', { cx: 0.5, cy: 0.5, ol: 'soft' });
+  const top = K.st >= 4 || (S.rank || 0) >= 7 || S.rim === 'gold', g = S.kind === 'shell' ? gloss('#d88a94') : tone(top ? 'gold' : 'bronze'), r = K.shape(p, g, 'bevel', { bw: 0.7, bs: 1 }), f = K.shape(sc(p, rimK(K, 0.84)), matte('#6a4730'), 'sphere', { cx: 0.5, cy: 0.5, ol: 'soft' });
   for (const u of [-2.0, -0.7, 0.7, 2.0]) K.cut([[u, -4.4], [u, 4.4]], 0.13, -0.42, [f]); K.cut(loop(sc(p, 0.92)), 0.1, -0.36, [r]);
   const b = K.shape([[-2.9, -0.8], [2.9, -0.8], [2.9, 0.6], [-2.9, 0.6]], matte('#8a3a34'), 'row', { cx: 0.5 }); K.cut([[-2.8, -0.3], [2.8, -0.3]], 0.1, 0.3, [b]); both((d) => K.disc(2.6 * d, -0.1, 0.36, 0.36, tone('gold'), { ol: 'soft' }));
   if (K.st >= 4) { const e = Math.max(...p.map((q) => q[0])); both((d) => K.disc(e * 0.9 * d, 0, 0.42, 0.42, gem6(K.acc), { ol: 'soft' })); }
@@ -131,8 +133,8 @@ export function fineShieldOf(S) {
   return FACE[S.kind] ? draw : null;
 }
 // もどりち: null（★の かざりは この なかで かく）
-function draw(cv, P, A, S, cx, cy) {
-  const K = kit(cv, P, S, cx, cy, P.side ? 0.88 : 1.06, S.rank >= 9 || S.stars >= 4 ? 1.12 : 1), p = outline(S.kind);
+function draw(cv, P, A, S, cx, cy, sx, g) {
+  const K = kit(cv, P, S, cx, cy, P.side ? sx * 1.2 : 1.06, S.rank >= 9 || S.stars >= 4 ? (cv.icon ? 1.12 : 1.06) : 1, g), p = outline(S.kind);
   if (P.back || (P.side && !A.near)) backSide(K, S, p); else {
     FACE[S.kind](K, S, p);
     K.glint([[-1.9, -2.6], [2.0, -3.0], [1.6, 2.2], [-2.4, 0.8]]);
@@ -140,9 +142,9 @@ function draw(cv, P, A, S, cx, cy) {
   return null;
 }
 // q: みための はば（よこむきは まわして 見えるので せまく）
-function kit(cv, P, S, cx, cy, q, z) {
-  const K = armsKit(cv, { T: (u, v) => [cx + u, cy + v], c: 1, s: 0 }, { ...S, f: P.f || 0 }, 1, z, q);
-  K.P = P;
+function kit(cv, P, S, cx, cy, q, z, g = 1) {
+  const K = armsKit(cv, { T: (u, v) => [cx + u, cy + v], c: 1, s: 0 }, { ...S, f: P.f || 0 }, 1, z * g, q);
+  K.P = P; K.g = g;
   return K;
 }
 // かばん: 革の ひだ・ふたの 金具・もちて
@@ -154,8 +156,8 @@ function briefcase(cv, P, A) {
   return null;
 }
 // 金の 記念たて: わくと さいせいの しるし・月けいじゅの 葉
-function plaque(cv, P, A, S, cx, cy) {
-  const K = kit(cv, P, S, cx, cy, P.side ? 0.88 : 1.06, 1), g = tone('gold'), box = (w, h, c = 0.5) => sides([[0, -h], [w - c, -h], [w, -h + c], [w, h - c], [w - c, h], [0, h]]);
+function plaque(cv, P, A, S, cx, cy, sx, big) {
+  const K = kit(cv, P, S, cx, cy, P.side ? sx * 1.2 : 1.06, 1, big), g = tone('gold'), box = (w, h, c = 0.5) => sides([[0, -h], [w - c, -h], [w, -h + c], [w, h - c], [w - c, h], [0, h]]);
   if (P.back || (P.side && !A.near)) { K.shape(box(3.1, 4.0), g, 'bevel', { bw: 0.5 }); K.shape(box(2.6, 3.5), BLACK(), 'sphere', { ol: 'soft' }); return null; }
   K.shape(box(3.1, 4.0), g, 'bevel', { bw: 0.7, bs: 1 }); const f = K.shape(box(2.4, 3.3), darkSteel('#3a2a3e'), 'sphere', { ol: 'soft', cx: 0.4, cy: 0.4 });
   both((d) => { for (const [a, b, u, v] of [[0.4, 2.6, 1.8, 2.0], [1.2, 1.9, 2.0, 0.8], [1.6, 0.8, 1.7, -0.6]]) K.feather(a * d, b, u * d, v, 0.42, g, { ol: 'none' }); });

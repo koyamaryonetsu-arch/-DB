@@ -96,18 +96,18 @@ export function arm(cv, A, P, C, upper = false) {
 
 // ───────────── からだ ─────────────
 // むねの 紋章（金の 盾と 赤い 宝石）
-export function crest(cv, x, y, sx = 1, gem = gem6('#e83848')) {
+export function crest(cv, x, y, sx = 1, gem = gem6('#e83848'), z = 1) {
   cv.part({ ol: 'line' });
-  const S = (k) => [[-1.5, -1.6], [0, -1.35], [1.5, -1.6], [1.45, 0.4], [0.85, 1.3], [0, 2.0], [-0.85, 1.3], [-1.45, 0.4]].map(([u, v]) => [x + u * sx * k, y + v * k]);
+  const S = (k) => [[-1.5, -1.6], [0, -1.35], [1.5, -1.6], [1.45, 0.4], [0.85, 1.3], [0, 2.0], [-0.85, 1.3], [-1.45, 0.4]].map(([u, v]) => [x + u * sx * k, y + v * k * z]);
   cv.poly(S(1), gold(), { n: 'bevel', bw: 0.42, bs: 0.9 });
   cv.part({ ol: 'soft', cast: false });
   cv.poly(S(0.72), gold(), { n: [0.18, 0.5] });
   cv.part({ ol: 'none', cast: false });
   cv.poly(S(0.56), gold(), { n: 'sphere', cx: 0.6, cy: 0.6 });
   cv.part({ ol: 'soft' });
-  cv.ell(x, y + 0.05, 0.72 * sx, 0.82, gem, { bulge: 0.95 });
+  cv.ell(x, y + 0.05 * z, 0.72 * sx, 0.82 * z, gem, { bulge: 0.95 });
   cv.part({ ol: 'none', cast: false });
-  const px = cv.X(x - 0.28 * sx), py = cv.Y(y - 0.3);
+  const px = cv.X(x - 0.28 * sx), py = cv.Y(y - 0.3 * z);
   cv.px(px, py, '#ffffff'); cv.px(px + 1, py, '#ffffff');
 }
 export function torsoFront(cv, P, C) {

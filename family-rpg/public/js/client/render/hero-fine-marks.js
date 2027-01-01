@@ -246,10 +246,10 @@ c18as_shield o=funatetsu form=tate
 c18cs_shield o=hobune form=tate
 c18bs_shield o=bintsuna form=tate | c18bc_shield o=bintsuna form=tate star=1
 c17cs_shield o=tetsuha form=tate c=#b08ae8 g=#ffe04a | c17ccs_shield o=tetsuha form=tate c=#c89850 g=#6cd068
-c17as_shield o=tetsuha form=tate | c17af_kasa o=tetsuha form=kasa
+c17as_shield o=tetsuha form=tate | c17af_kasa o=tetsuha form=kasa hold=0.38
 c16ds_shield o=hikamori form=tate
 c16as_shield o=kotatani form=yuyake
-c16bcs_shield o=yamayama form=tate | c16cf_sori o=yamayama form=sori
+c16bcs_shield o=yamayama form=tate | c16cf_sori o=yamayama form=sori hold=0.38
 c15ds_shield o=tani form=abara
 c15bs_shield o=sougen form=leafs
 c15cf_drum o=mitsurin form=taiko
@@ -327,11 +327,11 @@ export function armsOf(W) {
 // たての 部品
 export function shieldPart(S) {
   const M = markOf(S.id), f = fineShieldOf(S);
-  if (M?.obj) return (cv, P, A, X, cx, cy) => { if (cv.icon) plainForm(cv, M.obj); else drawObj(cv, { hold: 0.42, ay: 0, ...M.obj }, cx, cy, A.s || 1); return null; };
+  if (M?.obj) return (cv, P, A, X, cx, cy, sx, g) => { if (cv.icon) plainForm(cv, M.obj); else drawObj(cv, { ay: 0, ...M.obj, hold: (+M.obj.hold || 0.42) * g }, cx, cy, A.s || 1); return null; };
   if (!f || !M) return f;
-  return (cv, P, A, X, cx, cy, sx) => {
-    const c = M.c, r = f(cv, P, A, { ...X, gemc: M.gem, ink: c, ...(['round', 'kite', 'dragon', 'crest', 'shell'].includes(X.kind) || M.tint && X.kind === 'mirror' ? { c: X.kind === 'mirror' ? M.tint : c, dye: c } : {}) }, cx, cy, sx);
-    if (M.e && !P.back && !(P.side && !A.near)) { const q = P.side ? 0.75 : 1; cv.part({ ol: 'line' }); cv.ell(cx, cy, (2.1 * q) / 1.2 * 1.06, 2.1, metal6('gold')); cv.part({ ol: 'soft' }); cv.ell(cx, cy, (1.8 * q) / 1.2 * 1.06, 1.8, metalOf(mixC(c, INK, lum(c) > 130 ? 0.62 : 0.4)), { bulge: 0.4 }); emblem(cv, M.e, cx, cy, 1.5, metalOf(mixC(c, '#fffbe8', 0.78)), gem6('#fff4d0'), { sx: q }); }
+  return (cv, P, A, X, cx, cy, sx, g) => {
+    const c = M.c, r = f(cv, P, A, { ...X, gemc: M.gem, ink: c, ...(['round', 'kite', 'dragon', 'crest', 'shell'].includes(X.kind) || M.tint && X.kind === 'mirror' ? { c: X.kind === 'mirror' ? M.tint : c, dye: c } : {}) }, cx, cy, sx, g);
+    if (M.e && !P.back && !(P.side && !A.near)) { const q = (P.side ? sx * 1.15 : 1) * g; cv.part({ ol: 'line' }); cv.ell(cx, cy, (2.1 * q) / 1.2 * 1.06, 2.1 * g, metal6('gold')); cv.part({ ol: 'soft' }); cv.ell(cx, cy, (1.8 * q) / 1.2 * 1.06, 1.8 * g, metalOf(mixC(c, INK, lum(c) > 130 ? 0.62 : 0.4)), { bulge: 0.4 }); emblem(cv, M.e, cx, cy, 1.5 * g, metalOf(mixC(c, '#fffbe8', 0.78)), gem6('#fff4d0'), { sx: q / g }); }
     return r;
   };
 }

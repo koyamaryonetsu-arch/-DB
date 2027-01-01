@@ -57,6 +57,7 @@ export function parseEquip(eq, job) {
 // からだの よこはば・あたまの 大きさ
 // （ほかの 人の え（32×42）と ならんでも 見おとり しない 大きさ。あたまが 大きい ほど 顔も よく 見える）
 const BODY_SX = 1.2;
+const LONG_HAIR = new Set(['long', 'hime', 'wavy', 'twin']);
 const HEAD_S = 1.25;
 const HEAD_Y = 13.9;
 
@@ -572,7 +573,7 @@ export function paintHero(look, job, equip, dir, f, res = 4, motion = null, room
     drawWeapon(cv, P0, rest(A), W, phase);
     G('torso');
   };
-  const shield = (A) => { G('shield', A); drawShield(cv, P0, rest(A), SH); G('torso'); };
+  const shield = (A) => { G('shield', A, SH); drawShield(cv, P0, rest(A), SH); G('torso'); };
   const prop = (A) => { G('weapon', A); if (K.prop) K.prop(P0, rest(A)); else drawProp26(cv, P0, rest(A), O); G('torso'); };
 
   // からだは よこに すこし ふとく、あたまは すこし 大きく（ほかの 人と ならんでも 小さく 見えないように）
@@ -632,8 +633,10 @@ export function paintHero(look, job, equip, dir, f, res = 4, motion = null, room
   }
   P.backHold = view === 'back' && !!W;
   P.slim = !O.cape; // マントが ない: からだが ほそいので、盾を うちがわへ
+  P.longHair = LONG_HAIR.has(hairStyle); // せなかの 長い 髪: 盾を そとがわへ（髪の よこから 見える）
   P0.backHold = P.backHold;
   P0.slim = P.slim;
+  P0.longHair = P.longHair;
   const farHands = () => {
     for (const A of held) {
       armIn(A, {});

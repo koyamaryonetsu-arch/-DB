@@ -31,12 +31,12 @@ test('うしろむきでは、ぶきの 大部分が からだに かくれて�
   }
 });
 
-test('うしろむきでは、盾も からだの むこう（ふちだけ 見える）', () => {
+test('うしろむきでは、盾も からだの むこう（そとの がわだけ 見える）', () => {
   for (const shield of ['leather_shield', 'iron_shield', 'dragon_shield']) {
     for (const f of [0, 1]) {
       const front = bright({ shield }, 'down', f), back = bright({ shield }, 'up', f);
       assert.ok(back > 0, `${shield} が すこしは 見える`);
-      assert.ok(back < front * 0.6, `${shield} コマ${f}: まえ ${front} ドット / うしろ ${back} ドット`);
+      assert.ok(back < front * 0.7, `${shield} コマ${f}: まえ ${front} ドット / うしろ ${back} ドット`);
     }
   }
 });

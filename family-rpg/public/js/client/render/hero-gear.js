@@ -45,6 +45,7 @@ import {
   drawSwordLook, drawDaggerLook, drawAxeLook, drawSpearLook, drawClawLook, drawWhipLook, drawStaffLook, drawFanLook, drawBatLook, drawBoomerangLook,
   ornate, shieldOutline2, shieldFace2, shieldOrnate, shieldBackOrnate, shieldTint,
 } from './hero-gear-looks.js';
+import { shieldFit } from './hero-shield-fit.js';
 // 第88回 絵A班: 作品の 顔に なる 剣の 新しい 形と 日輪刀の 色（hero-gear-looks-r88a.js）
 import { R88A_WEAPON_LOOK, R88A_LEN, R88A_SWORD, R88A_AXE, drawR88aLook, katanaR88a } from './hero-gear-looks-r88a.js';
 import { R88B_WEAPON_LOOK, drawR88bLook } from './hero-gear-looks-r88b.js';
@@ -1393,17 +1394,12 @@ function shieldOutline(kind, z) {
 }
 
 export function drawShield(cv, P, A, S) {
-  const z = S.big ? 1.12 : 1;
-  const [ex, ey] = A.el, [wx, wy] = A.wr;
-  // うでの まんなか（ひじと てくびの あいだ）
-  let cx = (ex + wx) / 2, cy = (ey + wy) / 2 + 0.6;
-  const sx = P.side ? 0.78 : 1;
-  if (P.back) { cx = 16 + A.s * ((S.big ? 6.2 : 5.9) - (P.slim ? 1 : 0)); cy = 28.2; } else if (!P.side) cx += A.s * 0.9; // うしろむき: からだの まえに かまえた 盾の、そとの はし
+  const { cx, cy, z: g, sx } = shieldFit(S, P, A, cv.T, cv.icon), z = (S.big ? 1.12 : 1) * g; // 大きさと 所は hero-shield-fit.js
   if (S.kind === 'case' && !cv.fine?.shield) return briefcase(cv, P, A);
   if (S.kind === 'plaque' && !cv.fine?.shield) return plaque(cv, P, A, S, cx, cy, sx);
   if (cv.fine?.shield) {
     // こまかい 盾（res 8。hero-fine-gear.js）
-    const back = P.back || (P.side && !A.near), r = cv.fine.shield(cv, P, A, S, cx, cy, sx);
+    const back = P.back || (P.side && !A.near), r = cv.fine.shield(cv, P, A, S, cx, cy, sx, g);
     if (!r) return; // ★の かざりも 中で かいた（hero-fine-shields.js）
     if (back) shieldBackOrnate(cv, S, r.pts, cx, cy, sx, P); else shieldOrnate(cv, S, r.id, r.pts, cx, cy, sx, P);
     return;

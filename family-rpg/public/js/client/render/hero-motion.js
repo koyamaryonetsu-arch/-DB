@@ -6,6 +6,7 @@
 // ・からだに おくれて つく もの（かみ・マント・スカート）は、職業ごとの 絵を さわらずに、
 //   かたちの ざひょうを ぬる 直前に ずらす（MotionCanvas）。だから どの 職業・そうびにも 同じ しくみで きく
 import { HeroCanvas } from './hero-raster.js';
+import { SHIELD_AHEAD } from './hero-shield-fit.js';
 
 const TAU = Math.PI * 2;
 const cl = (v, a = 0, b = 1) => (v < a ? a : v > b ? b : v);
@@ -398,6 +399,9 @@ export function startMotion(M, dir, fem, res, base) {
     return a;
   };
   const restArm = (A) => P0.arms[P.arms.indexOf(A)] || A;
+  // 盾の 所: 歩く・走る・ふる ときは うでより おちついて うごく（大きい 盾が 顔や 武器の 手に かぶらない。かばんは 手と いっしょ）
+  // 攻撃の 構えで おくの うでを 後ろへ 引いたら、盾は せなかの がわに 出る（体の むこうに かくれきらない）
+  const shieldAt = (p0, p, A) => (!PZ ? mix2(p0, p, 0.45) : PZ.off && side && !A.near && (p[0] - 16) * F < 0 ? [p[0] - F * SHIELD_AHEAD * 2, p[1]] : p);
   return {
     P, P0, act, t, blink: M.blink || 0, side, run, step, swing, restArm, hold,
     bodyOff, headOff, breath, lean, bob, sway, get weaponRot() { return weaponRot; }, twL,
@@ -431,7 +435,7 @@ export function startMotion(M, dir, fem, res, base) {
         const mid = (a) => (g === 'weapon' ? a.hand : mix2(a.el, a.wr, 0.5));
         const T = cv.T;
         const f = (p) => [T ? T.ax + p[0] * T.sx : p[0], T ? T.ay + p[1] * T.sy : p[1]];
-        const o = f(mid(r)), n0 = f(mid(A)), w = torsoW(n0[0], n0[1]);
+        const o = f(mid(r)), n0 = f(g === 'weapon' || L.kind === 'case' ? mid(A) : shieldAt(mid(r), mid(A), A)), w = torsoW(n0[0], n0[1]);
         const n = [n0[0] + w[0], n0[1] + w[1]];
         const a = g === 'weapon' ? inFrame(weaponRot, n[0] + bodyOff[0], this.reach, cv.mg.l) : 0, c = Math.cos(a), s = Math.sin(a);
         if (g === 'weapon' && (!PZ || A.right)) this.grip = { x: n[0] + bodyOff[0], y: n[1] + bodyOff[1], a: a + (base0 ?? (side ? (F > 0 ? -52 : 232) : back ? -47 : -110)) * Math.PI / 180 };

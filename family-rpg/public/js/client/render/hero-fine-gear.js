@@ -129,10 +129,10 @@ function outline(kind, z) {
   if (kind === 'tower') return [[-w * 0.92, -h * 0.9], [-w * 0.5, -h * 1.02], [0, -h * 1.08], [w * 0.5, -h * 1.02], [w * 0.92, -h * 0.9], [w * 0.98, h * 0.6], [w * 0.5, h * 0.94], [0, h * 1.08], [-w * 0.5, h * 0.94], [-w * 0.98, h * 0.6]];
   return [[-w, -h * 0.82], [-w * 0.5, -h * 0.94], [0, -h * 1.05], [w * 0.5, -h * 0.94], [w, -h * 0.82], [w * 0.99, h * 0.08], [w * 0.72, h * 0.58], [w * 0.34, h * 0.88], [0, h * 1.08], [-w * 0.34, h * 0.88], [-w * 0.72, h * 0.58], [-w * 0.99, h * 0.08]];
 }
-// cx, cy: 盾の まんなか。もどりち: { id, pts }（★の かざり用）
-export function fineShield(cv, P, A, S, cx, cy, sx0) {
-  const z = S.big ? 1.08 : 1, sx = sx0 * (P.side ? 1 : 0.92);
-  const at = (k) => outline(S.kind, z * k).map(([u, v]) => [cx + u * sx, cy + v]);
+// cx, cy: 盾の まんなか、g: 大きさ（hero-shield-fit.js。1 = 札の 絵）。もどりち: { id, pts }（★の かざり用）
+export function fineShield(cv, P, A, S, cx, cy, sx0, g) {
+  const z = S.big ? 1.08 : 1, sx = sx0 * (P.side ? 1 : 0.92) * g;
+  const at = (k) => outline(S.kind, z * k).map(([u, v]) => [cx + u * sx, cy + v * g]), in1 = (k) => at(1 - (1 - k) / Math.sqrt(g));
   const pts = at(1), leatherFace = S.face === 'leather';
   const rim = metal(leatherFace ? 'bronze' : S.rim || S.mk || 'iron');
   cv.part({ ol: 'line' });
@@ -140,16 +140,16 @@ export function fineShield(cv, P, A, S, cx, cy, sx0) {
   if (P.back || (P.side && !A.near)) {
     // うら（板・ふち・うでを とおす 革）
     cv.poly(pts, tone('board'), { n: 'sphere', cx: 0.4, cy: 0.4 });
-    for (const u of [-2.1, -0.7, 0.7, 2.1]) cv.crease([[cx + u * sx, cy - 4.6 * z], [cx + u * sx, cy + 4.6 * z]], 0.14, -0.4, { parts: [id] });
+    for (const u of [-2.1, -0.7, 0.7, 2.1]) cv.crease([[cx + u * sx, cy - 4.6 * g * z], [cx + u * sx, cy + 4.6 * g * z]], 0.14, -0.4, { parts: [id] });
     trim(cv, [...pts, pts[0]], id, rim, 0.5);
     cv.part({ ol: 'line' });
-    cv.poly([[cx - 2.4 * sx, cy - 0.6], [cx + 2.4 * sx, cy - 0.6], [cx + 2.4 * sx, cy + 0.6], [cx - 2.4 * sx, cy + 0.6]], tone('leather'), { cx: 0.6, cy: 0.4 });
-    for (const s of [-1, 1]) { cv.part({ ol: 'soft' }); cv.ell(cx + s * 2.2 * sx, cy, 0.32, 0.36, tone('gold'), { bulge: 0.9 }); }
+    cv.poly([[cx - 2.4 * sx, cy - 0.6 * g], [cx + 2.4 * sx, cy - 0.6 * g], [cx + 2.4 * sx, cy + 0.6 * g], [cx - 2.4 * sx, cy + 0.6 * g]], tone('leather'), { cx: 0.6, cy: 0.4 });
+    for (const s of [-1, 1]) { cv.part({ ol: 'soft' }); cv.ell(cx + s * 2.2 * sx, cy, 0.32 * g, 0.36 * g, tone('gold'), { bulge: 0.9 }); }
     return { id, pts };
   }
   // ふち → 面 → 金の すじ → もよう
   cv.poly(pts, rim, { n: 'bevel', bw: 0.7, bs: 1 });
-  cv.glaze(cx - 2.4 * sx, cy - 3.0 * z, 1.1, 0.8, '#ffffff', 0.5, { parts: [id] });
+  cv.glaze(cx - 2.4 * sx, cy - 3.0 * g * z, 1.1 * g, 0.8 * g, '#ffffff', 0.5, { parts: [id] });
   cv.part({ ol: 'line' });
   const f = cv.cur;
   const paint = S.kind === 'heater' || S.kind === 'tower';
@@ -157,27 +157,27 @@ export function fineShield(cv, P, A, S, cx, cy, sx0) {
   const k = cv.k;
   // うろこ: 半円を ずらして ならべる
   const scale = S.face === 'scale' ? (ix, iy) => { const y = iy / k, r = Math.floor(y / 1.05), x = ix / k + (r & 1 ? 0.62 : 0), dx = x - Math.round(x / 1.24) * 1.24, dy = y - r * 1.05; const d = Math.hypot(dx / 0.62, dy / 1.05); return d > 0.96 ? -0.5 : d > 0.7 ? -0.12 : dy < 0.4 && dx < 0 ? 0.2 : 0.04; } : null;
-  cv.poly(at(0.78), faceM, { n: 'sphere', cx: 0.72, cy: 0.62, tex: scale });
-  if (!scale) cv.glaze(cx - 1.2 * sx, cy - 1.5, 0.8, 1.8, leatherFace ? '#f0c890' : '#eaf4ff', leatherFace ? 0.3 : 0.42, { parts: [f], rot: 0.35 });
+  cv.poly(in1(0.78), faceM, { n: 'sphere', cx: 0.72, cy: 0.62, tex: scale });
+  if (!scale) cv.glaze(cx - 1.2 * sx, cy - 1.5 * g, 0.8 * g, 1.8 * g, leatherFace ? '#f0c890' : '#eaf4ff', leatherFace ? 0.3 : 0.42, { parts: [f], rot: 0.35 });
   if (leatherFace) {
     // 革の ぬいめ・しわ・びょう
-    const q = at(0.66);
+    const q = in1(0.66);
     stitch(cv, [...q, q[0]], f, '#e4bc84', 0.8);
-    fold(cv, bez([cx - 2.0 * sx, cy + 1.2], [cx - 0.6 * sx, cy + 2.2], [cx + 1.2 * sx, cy + 2.0]), f, 0.3);
-    fold(cv, bez([cx + 0.6 * sx, cy - 2.2], [cx + 1.8 * sx, cy - 1.4], [cx + 2.0 * sx, cy - 0.2]), f, 0.26);
-  } else { const q = at(0.71); trim(cv, [...q, q[0]], f, S.rim === 'gold' && !paint ? metal('silver') : tone('gold'), 0.17); }
-  const by = cy + 0.05;
-  if (S.emblem === 'gem') crest(cv, cx, by, sx * 0.98, gem6(S.gemc || '#4a9aff'));
-  else if (S.emblem === 'dragon' || S.emblem === 'cross') crest(cv, cx, by, sx * 0.95);
+    fold(cv, bez([cx - 2.0 * sx, cy + 1.2 * g], [cx - 0.6 * sx, cy + 2.2 * g], [cx + 1.2 * sx, cy + 2.0 * g]), f, 0.3);
+    fold(cv, bez([cx + 0.6 * sx, cy - 2.2 * g], [cx + 1.8 * sx, cy - 1.4 * g], [cx + 2.0 * sx, cy - 0.2 * g]), f, 0.26);
+  } else { const q = in1(0.71); trim(cv, [...q, q[0]], f, S.rim === 'gold' && !paint ? metal('silver') : tone('gold'), 0.17); }
+  const by = cy + 0.05 * g;
+  if (S.emblem === 'gem') crest(cv, cx, by, sx * 0.98, gem6(S.gemc || '#4a9aff'), g);
+  else if (S.emblem === 'dragon' || S.emblem === 'cross') crest(cv, cx, by, sx * 0.95, undefined, g);
   else {
     // まんなかの 金具（まるい こぶ）
     cv.part({ ol: 'line' });
-    cv.ell(cx, by, 1.45 * sx, 1.5, metal(S.boss || S.rim || 'bronze'), { bulge: 0.55 });
+    cv.ell(cx, by, 1.45 * sx, 1.5 * g, metal(S.boss || S.rim || 'bronze'), { bulge: 0.55 });
     cv.part({ ol: 'soft' });
-    cv.ell(cx, by, 0.9 * sx, 0.95, metal(S.boss || S.rim || 'bronze'), { bulge: 1 });
+    cv.ell(cx, by, 0.9 * sx, 0.95 * g, metal(S.boss || S.rim || 'bronze'), { bulge: 1 });
   }
   const n = S.kind === 'round' ? 6 : 0;
   const riv = n ? Array.from({ length: n }, (_, i) => { const a = (i / n) * Math.PI * 2 + 0.5; return [Math.cos(a) * 2.95, Math.sin(a) * 3.1]; }) : S.kind === 'tower' ? [[-2.7, -3.5], [2.7, -3.5], [-2.8, 2.5], [2.8, 2.5], [0, 4.0]] : S.kind === 'kite' ? [[-2.8, -2.9], [2.8, -2.9], [0, 4.0]] : [[-2.9, -3.0], [2.9, -3.0], [0, 3.9], [-2.9, 0.4], [2.9, 0.4]];
-  for (const [u, v] of riv) { cv.part({ ol: 'none' }); cv.ell(cx + u * sx * z, cy + v * z, 0.28, 0.3, leatherFace ? tone('gold') : tone(S.rim === 'gold' ? 'silver' : 'gold'), { bulge: 0.95 }); }
+  for (const [u, v] of riv) { cv.part({ ol: 'none' }); cv.ell(cx + u * sx * z, cy + v * z * g, 0.28, 0.3, leatherFace ? tone('gold') : tone(S.rim === 'gold' ? 'silver' : 'gold'), { bulge: 0.95 }); }
   return { id, pts };
 }

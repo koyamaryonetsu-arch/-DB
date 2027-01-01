@@ -16,6 +16,11 @@ import { PART6_C18D_OPEN } from '../maps/c18d-flags.js';
 import { PART6_C19A_OPEN } from '../maps/c19a-flags.js';
 
 export const NEWS = [
+  // 盾の 大きさ: 体と 武器に つりあう 大きさ（client/render/hero-shield-fit.js の 表）
+  {
+    id: 'r198-shield', date: '2027-01-01', title: '盾を大きくしました',
+    text: '体や武器に比べて小さかった盾を、つり合う大きさに描き直しました。\n丸い盾は胸から腰まで、紋章や竜の盾はももの近くまで、大盾は肩からひざまであります。\n横や後ろを向いた時も、盾を持っていることが分かります。強さは今までと同じです。',
+  },
   // スピカの てらす・星のうた・星の子の光: いる 戦いだけに 出す（shared/battle-c9b.js の teruNeeded・battle-c9d.js の songNeeded）
   {
     id: 'r197-spica', date: '2026-12-30', title: 'スピカの技は必要な時だけ',
