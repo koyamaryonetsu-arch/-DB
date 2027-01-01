@@ -22,8 +22,8 @@ export function bossShot(h, c) {
   if (smash) { const to = [X(4.4), ay < -0.5 ? 5 : ay > 0.5 ? 10 : 8]; return mk(at(W.smash, ...to), to, 0.1); }
   const to = [X(q === 'just' ? 4 : 3.5), ay > 0.5 ? 10.3 : ay < -0.5 ? 6.4 : how === 'ground' ? 9.3 : 8]; return mk(at(W[how === 'volley' ? 'volley' : q], ...to) * (h.back && how !== 'volley' ? 0.98 : 1), to, r2(0.8 + Math.max(0, 0.03 * (18 - to[1] + h.y))));
 }
-// ボスの 居場所: mv … 走る 道 [始まり, 着く 時こく, x0, y0, x1, y1] の 列。どの 画面でも、時こくだけで 同じ 所に いる
-export function bossAt(mv, t) { let m = mv[0]; for (const q of mv) if (q[0] <= t) m = q; const k = cl((t - m[0]) / Math.max(1, m[1] - m[0])); return { x: m[2] + (m[4] - m[2]) * k, y: m[3] + (m[5] - m[3]) * k, dx: k > 0 && k < 1 ? m[4] - m[2] : 0, go: k > 0 && k < 1 }; }
+// ボスの 居場所: mv … 走る 道 [始まり, 着く 時こく, x0, y0, x1, y1, dash 空いた 方へ 先に 走って いる] の 列。どの 画面でも、時こくだけで 同じ 所に いる
+export function bossAt(mv, t) { let m = mv[0]; for (const q of mv) if (q[0] <= t) m = q; const k = cl((t - m[0]) / Math.max(1, m[1] - m[0])); return { x: m[2] + (m[4] - m[2]) * k, y: m[3] + (m[5] - m[3]) * k, dx: k > 0 && k < 1 ? m[4] - m[2] : 0, go: k > 0 && k < 1, dash: m[6] }; }
 export const secs = (L, dx, dy) => Math.hypot(dx / L.side, dy / (dy > 0 ? L.rear : L.fore)); // 走るのに かかる 秒
 const NET = 5.2, TALL = 2.8, OVER = 0.9, ARM = 1.3; // これより 前に いる 時だけ、はずむ 前にも とる・ 手の とどく 高さ・頭の 上の 球に とどく きょり・打つ 時の、体と 球の 横の きょり
 // 球 b を 取りに 行く: (x, y) から 時こく t に 走りだす。L … { side, fore, rear, reach, long }

@@ -17,7 +17,7 @@ const FUR = ['#a5703e', '#6e4526', '#38221a'], MOSS = ['#a9c45e', '#5f8c3c', '#2
 const moss = (x, pts) => mass(x, furry(pts, 9, 16, 0.6), ver(x, pts[0][1] - 30, pts[0][1] + 60, ...MOSS), { sh: 12, lw: 4, rim: 'rgba(236,255,170,.6)' });
 const boulder = (x, l, y0, y1) => mass(x, form(l), ver(x, y0, y1, ...ROCK), { sh: 22, rim: 'rgba(255,250,230,.7)' }, () => { x.lineWidth = 3; x.strokeStyle = 'rgba(30,24,34,.5)'; const [a, b] = l[1]; line(x, [[a - 30, b + 6], [a - 10, b + 26], [a - 22, b + 48]], 'rgba(30,24,34,.5)', 3.5); line(x, [[a + 26, b + 10], [a + 14, b + 34]], 'rgba(30,24,34,.4)', 3); });
 export const HORN = {
-  id: 'horn', grip: (r) => [140 + r[0] * 230, -372 + r[1] * 230], k: 1.06, wide: 180, topY: -575, arcY: -290, orb: '#ffb84a',
+  id: 'horn', grip: (r) => [140 + r[0] * 230, -372 + r[1] * 230], k: 1.06, high: 830, wide: 180, topY: -575, arcY: -290, orb: '#ffb84a',
   parts: {
     leg: { box: [-80, -60, 80, 140], draw(x) { mass(x, furry([[-52, -40], [48, -44], [58, 30], [44, 92], [-40, 92], [-54, 30]], 13, 20, 1), ver(x, -40, 100, ...FUR), { sh: 24, rim: G1 }); mass(x, form([[-46, 128], [-40, 84], [0, 78], [42, 84], [50, 128, 1], [6, 130, 1], [2, 104], [-2, 130, 1]]), ver(x, 78, 130, '#7a6a5e', '#2c2226'), { sh: 14, rim: 'rgba(255,240,210,.5)', lw: 5 }); } },
     tail: { box: [-30, -20, 130, 90], draw(x) { mass(x, tube([[0, 0], [50, 20], [80, 0]], 13, 8), ver(x, -10, 30, FUR[0], FUR[2]), { sh: 8 }); mass(x, furry([[70, -14], [104, -10], [118, 30], [84, 52], [66, 20]], 12, 16, 0.4), ver(x, -10, 60, '#6e4526', '#2a1814'), { sh: 12, rim: G1 }); } },
@@ -97,6 +97,12 @@ export const CRAB = {
     up: { box: [-40, -50, 130, 50], draw(x) { mass(x, form([[-22, -26], [50, -38], [108, -26], [108, 26], [50, 36], [-22, 26]]), ver(x, -38, 38, ...SH), { sh: 18, rim: G2 }); ell(x, 100, 0, 17, 17, GOLD[1]); x.strokeStyle = INK; x.lineWidth = 4; x.stroke(); } },
     fore: { box: [-40, -60, 160, 60], draw(x) { mass(x, form([[-18, -24], [50, -42], [124, -34], [132, 0], [124, 34], [50, 42], [-18, 24]]), ver(x, -42, 42, ...SH), { sh: 20, rim: G2 }); for (const a of [40, 74]) horn(x, a, -34, a + 10, -56, 10, 2, ['#c4303a', '#ffd8a8'], { lw: 3.5 }); } },
     claw: { box: [-40, -100, 230, 90], draw(x) { x.save(); x.scale(1, -1); x.translate(0, 4); x.rotate(0.16); claw(x, 66); x.restore(); claw(x, 92); for (let i = 0; i < 5; i++) horn(x, 96 + i * 18, 2, 100 + i * 18, 20, 7, 0, tooth, { lw: 3 }); } },
+    guard: { box: [-200, -200, 200, 200], draw(x) { // 前に 出す 甲羅（六角の 板）
+      const hex = (X, Y, r) => Array.from({ length: 6 }, (_, i) => [X + cos((i * TAU) / 6) * r, Y + sin((i * TAU) / 6) * r]);
+      mass(x, form([[-170, 20], [-128, -108], [0, -166], [128, -108], [170, 20], [120, 128], [0, 164], [-120, 128]]), ver(x, -166, 164, '#ff9a62', '#b82a38', '#3c0a26'), { sh: 40, rim: G2, rw: 8 }, () => { for (const [a, b] of [[0, 0], [0, -98], [0, 98], [-85, -49], [85, -49], [-85, 49], [85, 49], [-170, 0], [170, 0]]) { poly(x, hex(a, b, 50)); x.fillStyle = a || b ? 'rgba(255,170,110,.2)' : 'rgba(255,214,140,.42)'; x.fill(); x.strokeStyle = 'rgba(60,8,32,.75)'; x.lineWidth = 9; x.stroke(); } });
+      for (let i = 0; i < 8; i++) { const a = (i * TAU) / 8 + 0.39; horn(x, cos(a) * 146, sin(a) * 138, cos(a) * 190, sin(a) * 182, 15, 0, ['#c4303a', '#ffe0b8'], { lw: 4 }); }
+      mass(x, form(hex(0, 0, 34).map((p) => [...p, 1])), ver(x, -34, 34, ...GOLD), { sh: 8, rim: 'rgba(255,255,230,.8)' });
+    } },
     racket: { box: [-60, -135, 330, 135], draw(x) { // 大きな はさみの 間に 網
       x.save(); const net = form([[56, -30], [130, -96], [230, -92], [300, -20, 1], [300, 20, 1], [230, 92], [130, 96], [56, 30]]); x.clip(net); x.fillStyle = 'rgba(255,236,190,.18)'; x.fillRect(40, -130, 280, 260); for (let i = -6; i < 7; i++) for (const [c, w] of [['rgba(50,16,30,.8)', 10], ['#f8e4b4', 5.5]]) { line(x, [[180 + i * 38 - 130, -130], [180 + i * 38 + 130, 130]], c, w); line(x, [[180 + i * 38 + 130, -130], [180 + i * 38 - 130, 130]], c, w); } x.restore();
       for (const s of [-1, 1]) mass(x, form([[20, s * 8], [44, s * 62], [122, s * 122], [222, s * 118], [318, s * 14, 1], [226, s * 78], [136, s * 78], [84, s * 34]]), lin(x, 30, s * 20, 250, s * 126, SH[1], SH[0], '#ffc49a'), { sh: 18, rim: G2 }, () => { for (let i = 0; i < 7; i++) ell(x, 70 + i * 28, s * (76 + sin(i) * 22), 6, 5, 'rgba(255,230,180,.6)'); });
@@ -109,6 +115,7 @@ export const CRAB = {
       d.put('under'); d.side(1, () => { const h = d.arm(178, -196, [q.L[0], q.L[1] * 0.86], 92, 104, 'up', 'fore', q.L[1] < 0 ? 1 : -1); d.put('claw', h[0], h[1], (q.L[2] * Math.PI) / 180, 1); });
       d.put(`head@${q.eye}`, -q.hx * 0.7, -232 + q.hy * 0.8, -q.hr * 0.5);
       d.side(-1, () => racketArm(d, { ...q, R: [q.R[0], q.R[1] * 0.86, q.R[2]] }, [178, -196], 92, 104, 'up', 'fore', 180, 1, q.R[1] < 0 ? 1 : -1));
+      if (q.shell) d.put('guard', -60 - 90 * q.shell, -110 - 120 * q.shell, 0.12 - q.bang * 0.25, (0.5 + 0.5 * q.shell) * (1 + q.bang * 0.1));
     }));
   },
 };
@@ -116,7 +123,7 @@ export const CRAB = {
 // ═════ ★3 夢幻のネムラ（夜の 衣と 月の 面。体は なく、大きな 手が うく。三日月の ラケット）═════
 const CL = ['#6a5ab8', '#352a72', '#130c34'], G3 = 'rgba(190,170,255,.8)', BONE = ['#ffffff', '#d4cbe6', '#7c7098'];
 export const MASK = {
-  id: 'mask', grip: (r) => [96 + r[0] * 198, -318 + r[1] * 198], k: 1.08, wide: 150, topY: -560, arcY: -290, orb: '#b48aff',
+  id: 'mask', grip: (r) => [96 + r[0] * 198, -318 + r[1] * 198], k: 1.08, high: 780, wide: 150, topY: -560, arcY: -290, orb: '#b48aff',
   parts: {
     halo: { box: [-190, -190, 190, 190], draw(x) { x.lineCap = 'round'; for (const [r, w, c] of [[158, 13, INK], [158, 7, '#e8c86a']]) { x.strokeStyle = c; x.lineWidth = w; x.beginPath(); x.arc(0, 0, r, 0, TAU); x.stroke(); } for (let i = 0; i < 16; i++) { const a = (i / 16) * TAU, X = cos(a) * 158, Y = sin(a) * 158, k = i % 4 ? 0 : 1; x.beginPath(); x.arc(X, Y, k ? 17 : 8, 0, TAU); x.fillStyle = k ? '#fff2b8' : '#d8b050'; x.fill(); x.lineWidth = 4.5; x.strokeStyle = INK; x.stroke(); if (k) { x.beginPath(); x.arc(X + 6, Y - 3, 12, 0, TAU); x.fillStyle = '#4a3a8a'; x.fill(); } } } },
     cloak: { box: [-230, -440, 230, 20], draw(x) {

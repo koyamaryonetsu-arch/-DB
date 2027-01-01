@@ -15,26 +15,27 @@ export function onToss(world, st, p, e, now) { const G = st.G, t = Number(e[1]);
 export function onHit(world, st, p, e, now) {
   const G = st.G, b = G.balls.find((q) => q.id === e[1] || (e[1] === 'V' && q.kind === 'toss' && q.by === p.i)), no = () => { if (p.s && !st.out.some((q) => q[0] === 'b' && q[2] === e[1])) world.send(p.s, { t: 'tn', k: 's', n: now, no: st.no, p: [], e: [['n', e[1]]] }); };
   // 味方が 先に 打った 知らせ（'b'）が これから 出る 時は、取り消しを 送らない: 画面は その 知らせで 味方の 球へ うつる
-  const t = Number(e[2]), x = Number(e[6]), y = Number(e[7]), kind = ['hit', 'high', 'skill', 'soft'].includes(e[3]) ? e[3] : 'hit', q0 = Number(e[8]), tp = q0 <= t && q0 > t - 700 ? q0 : t; // tp … ボタンを おした 時こく（前の 版の 画面は 送らない）
+  const t = Number(e[2]), x = Number(e[6]), y = Number(e[7]), kind = ['hit', 'high', 'skill', 'soft'].includes(e[3]) ? e[3] : 'hit', q0 = Number(e[8]), tp = q0 <= t && q0 > t - 700 ? q0 : t, mash = G.boss ? num(e[9], 0, 9) : 0; // tp … ボタンを おした 時こく（前の 版の 画面は 送らない）・mash … むだに おした 数（ボス戦だけ）
   if (!b || b.fly || b.side !== p.team || !G.teams[p.team].includes(p.i) || (b.only && b.for !== p.i) || !(t > now - 1000 && t < now + 150) || !Number.isFinite(x + y) || t - (p.hitAt || 0) < 200 || t < (p.down || 0) - 80) return no();
   if ((b.kind !== 'toss' && Math.hypot(x - p.x, y - p.y) > room(p, now) + 0.8) || (kind === 'skill' && p.gauge < 0.99)) return no();
-  const c = touchOf(b, t, x, y, { long: p.long > now - 300 ? LONG : 0, combo: p.combo, skill: kind === 'skill', tp }); if (!c) return no();
+  const c = touchOf(b, t, x, y, { long: p.long > now - 300 ? LONG : 0, combo: p.combo, skill: kind === 'skill', tp, mash }); if (!c) return no();
   [p.x, p.y] = c.to || [x, y]; bound(p, p.team); strike(world, st, p, b, { kind: c.how === 'serve' ? 'hit' : kind, ax: num(e[4], -1, 1), ay: num(e[5], -1, 1), t, ...c, q: guarded(st, p, c.q) });
 }
 // 金の 球を 返した: ボス戦は ハート（満タンなら 全員の ゲージ）・対戦は 取った 人の ゲージ
 function gold(st, p) { const G = st.G, B = G.boss; if (B && B.hearts < B.hmax) { B.hearts++; st.out.push(['H', B.hearts, 1]); } else if (B) for (const i of G.teams[0]) fill(st.ps.get(i), GOLD.all); else fill(p, GOLD.gauge); st.out.push(['$', p.i, B ? 1 : 0]); }
 // 結果の 画面に 出す 記録: いちばん 速い 球・スマッシュ・ファインプレー（飛びついて 返した）・いちばん 続いた 打ち合い
-function note(G, p, b, h) { if (b.kind !== 'big') p.top = Math.max(p.top, Math.round((Math.hypot(b.to[0] - b.from[0], b.to[1] - b.from[1]) / (b.t1 - b.t0)) * 1000 * KMH)); if (b.kind === 'smash') p.smash++; if (h.far) p.fine++; p.long_ = Math.max(p.long_, G.boss ? G.boss.run : G.rally); }
+function note(G, p, b, h) { if (b.kind !== 'big') p.top = Math.max(p.top, Math.round((Math.hypot(b.to[0] - b.from[0], b.to[1] - b.from[1]) / (b.t1 - b.t0)) * 1000 * KMH)); if (b.kind === 'smash') p.smash++; if (h.far) p.fine++; p.long_ = Math.max(p.long_, G.rally); }
 // 伝説・幻の 職業: 対戦で 技を 使った 後、弱い 返しを 1回だけ ふつうの 球に
 export function guarded(st, p, q) { if (q !== 'weak' || !p.ward) return q; p.ward = 0; st.out.push(['g', p.i]); return 'good'; }
 // 球を 打った（人も コンピューターも）
 export function strike(world, st, p, b, h) {
   const G = st.G, now = world.now(), sk = h.kind === 'skill', S = jobSign(p.job), id = ++G.ids, T = tier(p);
-  G.balls = G.balls.filter((q) => q !== b); p.hitAt = h.t; p.down = h.far ? h.t + DIVE_MS : 0; const sv = h.how === 'serve'; if (sv) { svKeep(G, p); G.sv = null; G.rally = 0; } else { p.hits++; if (h.q === 'just') p.justs++; G.rally++; } G.top = Math.max(G.top, G.rally);
+  G.balls = G.balls.filter((q) => q !== b); p.hitAt = h.t; p.down = h.far ? h.t + DIVE_MS : 0; const sv = h.how === 'serve'; if (sv) { svKeep(G, p); G.sv = null; G.rally = 0; } else { p.hits++; if (h.q === 'just') p.justs++; G.rally++; } if (!G.boss) G.top = Math.max(G.top, G.rally);
   if (sk) p.gauge = T.keep; else if (!sv) { fill(p, GAUGE[h.q] * (G.boss ? 1 : GAUGE.vs * (G.score[1 - p.team] - G.score[p.team] > 1 ? BEHIND : 1))); if (p.combo) p.combo--; }
   const B = G.boss; if (B && !sv) B.run++; let nb;
   if (b.big) nb = pushBig(world, st, p, b, h, id); // 大玉
   else nb = shotOf({ i: p.i, team: p.team, x: h.at?.[0] ?? p.x, y: h.at?.[1] ?? p.y, z: h.z, how: h.how, t: h.t, kind: h.kind, back: h.back, ax: h.ax, ay: h.ay, q: h.q, form: S.form, up: T.up }, { id, boss: !!B, ...(B ? { run: B.run } : { fast: fastOf(G) }), n: B ? (sv ? 0 : (b.n || 0) + 1) : G.rally, wind: shapeAt(G.env, h.t).wind });
+  if (B) { G.rally = nb.n; G.top = Math.max(G.top, G.rally); } // ボス戦: 打ち合いは 1つの 球ごとに 数える
   if (!sv) { const l = (G.soft ||= [0, 0]); l[p.team] = nb.kind === 'soft' ? Math.min(4, l[p.team] + 1) : Math.max(0, l[p.team] - 0.6); } // 続けて 使った ドロップ（点を またいで 数える。コンピューターが 読む: tennis-cpu.js）
   if (b.gold) gold(st, p); if (!B && !sv && G.rally > 1 && !b.gold && rnd(world) < GOLD.vs) nb.gold = 1; note(G, p, nb, h);
   if (b.free) nb.free = 1;

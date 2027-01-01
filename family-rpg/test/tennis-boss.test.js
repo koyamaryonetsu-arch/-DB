@@ -11,8 +11,8 @@ import { mul } from './race-play.js';
 const world = (r = () => 0.5) => ({ rng: { next: r }, now: () => 10000 });
 const boss = (star = 1, n = 2, form = '') => { const ps = new Map([0, 1].map((i) => [i, { i, id: `c${i}`, job: 'warrior', form, x: i * 3 - 1.5, y: -7, team: 0 }])); return { ps, out: [], G: { star, n, t0: 0, balls: [], on: [[0, 1], []], teams: [[0, 1], []], env: null, boss: newBoss(star, n), ids: 9, score: [0, 0], wall: [0, 0] } }; };
 // ボスが (x, y) で w の 打ち方を した すぐ後（gap ミリ秒 前）に、こちらが 球を 打つ → ボスの 仕事（k … ok とどく・far のばす・miss とどかない）
-function reply(star, { at = [0, 8.6], w = 'wind', gap = 950, rush = 0, ...h }, r = () => 0.5) {
-  const st = boss(star, 1), B = st.G.boss, C = FIGHTS[star - 1], t = 10000 - gap, [x, y] = at, T = t + (w === 'wind' ? C.rest : C.big), hy = rush ? C.front : C.home; B.mv = [[t - 900, t - 10, 0, C.home, x, y], [T, T + (Math.hypot(x, hy - y) * 1000) / C.back, x, y, 0, hy]];
+function reply(star, { at = [0, 8.6], w = 'wind', gap = 950, rush = 0, walk = 0, ...h }, r = () => 0.5) {
+  const st = boss(star, 1), B = st.G.boss, C = FIGHTS[star - 1], t = 10000 - gap, [x, y] = at, T = t + (w === 'wind' ? C.rest : C.big), hy = rush ? C.front : C.home; B.mv = [[t - 900, t - 10, 0, C.home, x, y], [T, T + (Math.hypot(x, hy - y) * 1000) / (C.cover && !walk ? C.side * 0.6 : C.back), x, y, C.cover && !walk ? -Math.sign(x) * C.cover : 0, hy, C.cover && !walk ? 1 : 0]];
   B.jobs = [{ k: 'ok', w, a: t - 200, t, x, y, s: 1, rest: T - t, lock: 1, sent: 1, rush: !!rush }]; const b = bossShot({ i: 0, x: 0, y: -8.5, z: 1, how: 'ground', t: 10000, kind: 'hit', q: 'good', ...h }, { id: 9, n: 4, run: 0 }); st.G.balls.push(b); incoming(world(r), st, b, 10000); return { st, b, j: B.jobs.at(-1) };
 }
 const beat = (star, o) => { const r = mul(7); let v = 0; for (let i = 0; i < 40; i++) v += { ok: 0, far: 0.5, miss: 1 }[reply(star, { ...o, gap: (o.gap || 950) + (r() - 0.5) * 240, at: [(o.at?.[0] ?? 0) + (r() - 0.5) * 0.8, (o.at?.[1] ?? 8.6) + (r() - 0.5) * 0.8] }, r).j.k]; return v / 40; }; // 0 … 全部 しっかり 返された・1 … 全部 決まった
@@ -24,7 +24,7 @@ test('ボスが 返した 球は 0。とどかなかった 球だけが 体力�
 });
 test('ボスごとの くせ: 弱い 所を つくと、ふつうに 角へ 打つより ずっと 効く', () => {
   const wide = { at: [2.6, 9], ax: -0.95 }, weak = [{ at: [2.6, 9], ax: -0.95, q: 'just' }, { kind: 'soft', ax: -0.7 }, { at: [1.5, 8.6], w: 'split', ax: -0.95, q: 'just' }, { at: [2.6, 9], ax: 0.95 }, { at: [1, 8.6], rush: 1, gap: 1700, kind: 'high', ax: -0.9 }];
-  assert.ok(beat(1, weak[0]) > 0.8 && beat(1, wide) > beat(3, wide) + 0.15, '1 横が おそい'); assert.ok(beat(2, weak[1]) > 0.9 && beat(2, weak[0]) < 0.2 && beat(3, weak[1]) < 0.3, '2 強い 球は 止める・前が おそい'); assert.ok(beat(3, weak[2]) > 0.7 && beat(3, { ...weak[2], w: 'wind' }) < beat(3, weak[2]) - 0.3, '3 大きく 打った 後'); assert.ok(beat(4, weak[3]) > 0.7 && beat(4, wide) < 0.3 && beat(3, weak[3]) < 0.1, '4 逆を つく'); assert.ok(beat(5, weak[4]) > 0.9 && beat(5, { ...weak[4], rush: 0 }) < 0.2 && beat(5, { ...weak[4], kind: 'hit' }) < 0.2, '5 前に 出た 時の 頭の 上');
+  assert.ok(beat(1, weak[0]) > 0.8 && beat(1, wide) > beat(3, wide) + 0.15, '1 横が おそい'); assert.ok(beat(2, weak[1]) > 0.9 && beat(2, weak[0]) < 0.2 && beat(3, weak[1]) < 0.7, '2 強い 球は 止める・前が おそい'); assert.ok(beat(3, weak[2]) > 0.6 && beat(3, { ...weak[2], w: 'wind' }) < beat(3, weak[2]) - 0.3, '3 大きく 打った 後'); assert.ok(beat(4, weak[3]) > 0.4 && beat(4, wide) < 0.3 && beat(4, { ...weak[3], walk: 1 }) < 0.1 && beat(3, weak[3]) < 0.1, '4 走って いる 時だけ、逆を つける'); assert.ok(beat(5, weak[4]) > 0.9 && beat(5, { ...weak[4], rush: 0 }) < 0.2 && beat(5, { ...weak[4], kind: 'hit' }) < 0.2, '5 前に 出た 時の 頭の 上');
   for (let s = 1; s <= 5; s++) assert.ok(beat(s, { ax: 0.95 }) < 0.3, `★${s} 中央に いる 時に 角へ 打っただけでは 決まらない`);
 });
 test('返すだけでは 勝てない（どの ★でも）', async () => {

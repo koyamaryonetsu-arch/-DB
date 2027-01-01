@@ -9,7 +9,7 @@ const both = (x, f) => { f(1); x.save(); x.scale(-1, 1); f(-1); x.restore(); };
 const FUR = ['#8fa8c8', '#4a6490', '#1e2f58'], ICE = ['#ffffff', '#a6e6ff', '#3f8fd0'], G4 = 'rgba(214,240,255,.85)', SKIN = ['#9aa8c4', '#66749a', '#343f66'];
 const shard = (x, X, Y, tx, ty, w) => { const dx = tx - X, dy = ty - Y, L = Math.hypot(dx, dy) || 1, nx = -dy / L, ny = dx / L, q = (a, c) => [X + dx * a + nx * w * c, Y + dy * a + ny * w * c, 1]; mass(x, form([q(0, 0.75), q(0.62, 1), [tx, ty, 1], q(0.7, -0.9), q(0, -0.75)]), lin(x, X, Y, tx, ty, ICE[2], ICE[1], ICE[0]), { sh: 0, rim: 'rgba(255,255,255,.9)', lw: 5, rw: 4 }, () => { x.fillStyle = 'rgba(20,60,140,.32)'; x.fill(form([q(0, -0.05), q(0.66, 0.1), [tx, ty, 1], q(0.7, -0.9), q(0, -0.75)])); line(x, [q(0.05, 0), q(0.65, 0.1), [tx, ty]], 'rgba(255,255,255,.8)', 3); }); };
 export const TUSK = {
-  id: 'tusk', grip: (r) => [40 + r[0] * 210, -292 + r[1] * 240], k: 1.0, wide: 240, topY: -560, arcY: -300, orb: '#8fe4ff',
+  id: 'tusk', grip: (r) => [40 + r[0] * 210, -292 + r[1] * 240], k: 1.0, high: 700, wide: 240, topY: -560, arcY: -300, orb: '#8fe4ff',
   parts: {
     back: { box: [-250, -420, 250, -40], draw(x) { mass(x, furry(two([[0, -400], [120, -386], [206, -310], [228, -210], [206, -110], [120, -70], [0, -64]]), 18, 26, 1.1), ver(x, -400, -60, '#6480aa', '#33497a', '#141f42'), { sh: 40, rim: G4 }); } },
     leg: { box: [-85, -110, 85, 80], draw(x) { mass(x, furry([[-60, -96], [58, -96], [64, -20], [56, 40], [-52, 40], [-64, -20]], 15, 21, 1.1), ver(x, -96, 44, ...FUR), { sh: 28, rim: G4 }); mass(x, form([[-58, 70], [-54, 30], [0, 22], [54, 30], [58, 70], [0, 76]]), ver(x, 22, 76, ...SKIN), { sh: 14, rim: G4 }); for (const a of [-36, -12, 12, 36]) mass(x, form([[a - 11, 74], [a - 9, 54], [a + 9, 54], [a + 11, 74]]), ver(x, 54, 74, '#eaf6ff', '#90a8c8'), { sh: 4, lw: 3.5 }); } },
@@ -53,7 +53,7 @@ export const TUSK = {
 const GOLD = ['#fff8d0', '#f0bc42', '#8a5418'], IV = ['#ffffff', '#dcd6ea', '#7d7698'], BLUE = ['#4a72d8', '#23368e', '#0f1648'], G5 = 'rgba(255,240,190,.9)', PELT = ['#ffd890', '#d8924a', '#7a4226'];
 const gem = (x, X, Y, r) => { mass(x, form([[X, Y - r * 1.3, 1], [X + r, Y, 1], [X, Y + r * 1.3, 1], [X - r, Y, 1]]), ver(x, Y - r, Y + r, '#d8fbff', '#3ac8ff', '#1258b0'), { sh: 3, lw: 4 }); ell(x, X - r * 0.25, Y - r * 0.4, r * 0.22, r * 0.3, '#ffffff'); };
 export const LION = {
-  id: 'lion', grip: (r) => [122 + r[0] * 220, -358 + r[1] * 220], k: 1.12, wide: 170, topY: -580, arcY: -310, orb: '#ffd84a',
+  id: 'lion', grip: (r) => [122 + r[0] * 220, -358 + r[1] * 220], k: 1.12, high: 800, wide: 170, topY: -580, arcY: -310, orb: '#ffd84a',
   parts: {
     sun: { box: [-210, -210, 210, 210], draw(x) { for (let i = 0; i < 16; i++) { x.save(); x.rotate((i / 16) * TAU); const L = i % 2 ? 184 : 204; mass(x, form([[-13, -148, 1], [0, -L, 1], [13, -148, 1]]), ver(x, -L, -148, ...GOLD), { sh: 0, lw: 4.5 }); x.restore(); } for (const [r, w, c] of [[146, 26, INK], [146, 17, '#f0bc42'], [150, 5, '#fff8d0']]) { x.strokeStyle = c; x.lineWidth = w; x.beginPath(); x.arc(0, 0, r, 0, TAU); x.stroke(); } for (let i = 0; i < 8; i++) { const a = (i / 8) * TAU + 0.2; ell(x, cos(a) * 146, sin(a) * 146, 6, 6, '#a4501c'); } } },
     wing: { box: [-40, -300, 330, 130], draw(x) { // 上の 大きな つばさ

@@ -19,7 +19,7 @@ const MORE = `
 #tennis .tb div{grid-template-columns:.8em 1fr 6em 8em;max-height:80px}#tennis .tb small{grid-column:2/-1;font-size:.74em;color:#cfd6ea;white-space:normal;line-height:1.35}#tennis .tb small i{display:inline-block;white-space:nowrap;font-style:normal;margin-right:.9em}@media(max-width:370px){#tennis .tb small{font-size:.66em}#tennis .tb small i{margin-right:.7em}}#tennis .sc{font-size:2.6em;font-weight:900;font-style:italic;text-align:center;line-height:1.1;text-shadow:0 2px 0 #120e24}#tennis .sc i{font-size:.5em;margin:0 .5em;color:#cfd6ea}
 @media(max-width:350px){#tennis .ld{font-size:13px;max-width:98%}}@media(orientation:portrait){#tennis .tm2.boss{flex:none}#tennis .tb div{grid-template-columns:.6em 1fr 4.6em 6.4em}#tennis .seg .who{flex-basis:100%}}
 `;
-const HELP = (boss, k = null) => [['動く', '球の落ちる印へ走る'], ['打つ', '印の輪が重なる時に押すと、強い球'], ['ねらう', boss ? '打つ時に左右を入れて、ボスのいない所へ' : '打つ時に、左右や前後を入れる'], ['左の球', '自動でバックハンドになる'], ['ドロップ', `${boss ? '後ろにいるボスの手前へ落とす' : '後ろの相手の手前へ落とす'}${k ? `（${k[0]}）` : ''}`], ['前に出る', '高い球は、はずむ前にスマッシュ'], ['高く打つ', `前に出た${boss ? 'ボス' : '相手'}の頭をこえる`], ['技', `打つとたまる。満タンで使える${k ? `（${k[1]}）` : ''}`]];
+const HELP = (boss, k = null) => [['動く', '球の落ちる印へ走る'], ['打つ', boss ? '印の輪が重なる時に1回だけ押す。連打は弱い球' : '印の輪が重なる時に押すと、強い球'], ['ねらう', boss ? '打つ時に左右を入れて、ボスのいない所へ' : '打つ時に、左右や前後を入れる'], ['左の球', '自動でバックハンドになる'], ['ドロップ', `${boss ? '後ろにいるボスの手前へ落とす' : '後ろの相手の手前へ落とす'}${k ? `（${k[0]}）` : ''}`], ['前に出る', '高い球は、はずむ前にスマッシュ'], ['高く打つ', `前に出た${boss ? 'ボス' : '相手'}の頭をこえる`], ['技', `打つとたまる。満タンで使える${k ? `（${k[1]}）` : ''}`]];
 const LINES = { vs: '落としたら相手の1点', boss: 'ボスが返せなかった球だけが効く' };
 export class TennisUi extends RaceUi {
   get cssText() { return super.cssText.replaceAll('#race', '#tennis') + MORE; }

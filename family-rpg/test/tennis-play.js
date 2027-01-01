@@ -7,7 +7,7 @@ import { TennisGame } from '../public/js/client/tennis.js';
 import { sgn, airAt } from '../public/js/shared/tennis-ball.js';
 import { REACH, SPEED } from '../public/js/shared/data/tennis.js';
 import { FIGHTS } from '../public/js/shared/data/tennis-boss.js';
-import { bossShot, secs } from '../public/js/shared/tennis-boss-ball.js';
+import { bossShot, bossAt, secs } from '../public/js/shared/tennis-boss-ball.js';
 import { clock, withClock, mul } from './race-play.js';
 
 const noop = () => {}, lerp = (a, b, k) => a + (b - a) * k;
@@ -52,7 +52,7 @@ export class TennisBot {
   // ボス戦の ねらい: 左・右・高く・手前の うち、ボスが いちばん とどきにくそうな 所（人の 目なので、見つもりは ずれる。naive … ボスの 足の くせを 知らない）
   open(G, me, how, t, gs) {
     const B = G.boss, K = this.kind, C = K.naive ? { side: 4.6, fore: 4.6, rear: 4.6, reach: 1.8 } : FIGHTS[G.star - 1], l = [['hit', -0.95], ['hit', 0.95], ...(how === 'smash' ? [] : [['high', B.x > 0 ? -0.7 : 0.7], ['soft', B.x > 0 ? -0.7 : 0.7]])];
-    return l.map(([kind, ax]) => { const b = bossShot({ i: 0, x: me.x, y: me.y, how, t, kind, ax, q: 'good' }, { n: 2 }), dx = b.to[0] - B.x, dy = (kind === 'soft' ? 2.2 : b.to[1]) - B.y, d = Math.hypot(dx, dy), need = secs(C, dx, dy) * Math.max(0, 1 - C.reach / (d || 1)); return [kind, ax, (b.t1 - b.t0) / 1000 - need + gs() * K.err]; }).sort((a, c) => a[2] - c[2])[0];
+    return l.map(([kind, ax]) => { const b = bossShot({ i: 0, x: me.x, y: me.y, how, t, kind, ax, q: 'good' }, { n: 2 }), dx = b.to[0] - B.x, dy = (kind === 'soft' ? 2.2 : b.to[1]) - B.y, d = Math.hypot(dx, dy), W = bossAt(B.mv || [[0, 1, 0, 9, 0, 9]], t), need = secs(C, dx, dy) * Math.max(0, 1 - C.reach / (d || 1)) + (C.turn && W.dash && W.dx * dx < 0 && !K.naive ? C.turn / 1000 : 0) + (K.naive ? 0 : Math.max(0, ...(B.act || []).filter((q) => q.t < t).map((q) => q.t + q.rest - t - C.react)) / 1000); return [kind, ax, (b.t1 - b.t0) / 1000 - need + gs() * K.err]; }).sort((a, c) => a[2] - c[2])[0];
   }
   // 止まらずに 打つ 人の まね（skill 'run'）: 印へ 走り、行きすぎては もどって、止まらない。押す 時こくは 少し 早めで、±120ms ずれる。間に合う はずだった 球 could と、返った 球 hits を 数える
   dash(b, m, t, S, me) {

@@ -15,7 +15,7 @@ export const DRAW = {
     const F = this.fin, fu = F ? (now - F.at) / F.ms : 1, on = fu >= 0 && fu < 1, zm = on ? 1 + F.z * Math.sin(Math.PI * cl(fu)) ** 0.7 : 1, piv = on ? V.pt(F.x * f, F.y * f, 1.2) : [0, 0]; // 決め絵: 決まった 所へ 少し よる
     c.setTransform(this.r * zm, 0, 0, this.r * zm, this.r * piv[0] * (1 - zm), this.r * (piv[1] * (1 - zm) + jolt)); const big = B && G.balls.some((b) => b.kind === 'big') ? 1 : 0; this.bigU = (this.bigU || 0) + (big - (this.bigU || 0)) * 0.08;
     drawCourt(c, V, { star: G.star, t: now, mode: G.mode, shape: { half: sh.half, ice: f < 0 ? sh.ice.map(([x, y, r]) => [-x, -y, r]) : sh.ice, wind: [sh.wind[0] * f, sh.wind[1] * f] }, big: this.bigU, cheer: cl(((this.clap || 0) - now) / 500) });
-    const L = [], P = new Map(); this.names = !B && s.ps.size > 4 ? [] : null; // [奥ゆき, かく]
+    const L = [], P = new Map(); this.names = s.ps.size > 4 ? [] : null; // [奥ゆき, かく]
     if (on && F.b) { const q = F.t + (now - F.at) * 0.3, a = ballAt(F.b, q), T = []; for (let j = 7; j > 0; j--) { const p = ballAt(F.b, q - j * 30); T.push([p.x * f, p.y * f, p.z]); } L.push([a.y * f, () => drawBall(c, V, { x: a.x * f, y: a.y * f, z: a.z, kind: F.b.form ? 'skill' : F.b.kind, fire: F.b.fire, hue: 'gold', t: now, trail: T })]); } // 決まった 球は ゆっくり
     for (const b of G.balls) { const a = ballAt(b, t), at = (p, n) => { const o = this.offOf(b, n); p.x += o[0]; p.y += o[1]; p.z = Math.max(0, p.z + o[2]); return p; }; at(a, now); P.set(b, a); if (t < b.t0 - 30 && b.kind !== 'serve') continue;
       if (!b.fly && b.side === s.my.team && t < b.t1 + lateOf(b) && !b.tmp) { const show = b.fakes ? 0.42 : b.form === 'drop' ? 0.6 : 0; if (a.u > show && a.u >= 0) { const mine = this.mineOf(b), me = s.my, air = mine && b.kind !== 'toss' && this.airFor(b, me); if (air && t < air.t1 + 160) drawMark(c, V, { x: air.x * f, y: me.y * f, u: (t - b.t0) / (air.t1 - b.t0), mine: true, just: Math.abs(t - air.t1) < TIMING.just, t: now, hot: air.how === 'smash' }); drawMark(c, V, { x: b.to[0] * f, y: b.to[1] * f, u: a.u, mine: mine && !air, just: mine && Math.abs(t - b.t1) < TIMING.just, t: now }); if (!mine && b.for !== undefined && s.ps.get(b.for)) this.tag(c, s.ps.get(b.for).name, b.to[0] * f, b.to[1] * f, colorOf(s.ps.get(b.for))); } }
@@ -31,7 +31,7 @@ export const DRAW = {
   // 決まった 時の 集中線
   focus(c, V, [X, Y], u, now) { const R = Math.hypot(V.w, V.h), a = 0.5 * Math.sin(Math.PI * cl(u)), k = Math.floor(now / 90); c.save(); c.fillStyle = `rgba(255,255,255,${a})`; for (let i = 0; i < 26; i++) { const g = (i / 26) * 6.283 + Math.sin(i * 7.1 + k) * 0.06, w = 0.012 + 0.012 * Math.abs(Math.sin(i * 3.7 + k)), r0 = R * (0.24 + 0.1 * Math.abs(Math.sin(i * 5.3 + k))); c.beginPath(); c.moveTo(X + Math.cos(g) * r0, Y + Math.sin(g) * r0); c.lineTo(X + Math.cos(g - w) * R, Y + Math.sin(g - w) * R); c.lineTo(X + Math.cos(g + w) * R, Y + Math.sin(g + w) * R); c.fill(); } c.restore(); },
   text(c, t, X, Y, px, col, a = 1) { c.save(); c.globalAlpha = Math.max(0, a); c.font = `900 ${px.toFixed(1)}px sans-serif`; c.textAlign = 'center'; c.lineWidth = Math.max(3, px * 0.2); c.lineJoin = 'round'; c.strokeStyle = 'rgba(18,14,36,.92)'; c.strokeText(t, X, Y); c.fillStyle = col; c.fillText(t, X, Y); c.restore(); },
-  // 対戦の 5人: 名前は さいごに かく（ネットや 人に かくれない）。重なる 時は、奥の 人の 名前を 上へ なめらかに よける（自分の 名前は 動かさない）
+  // 5人: 名前は さいごに かく（ネットや 人に かくれない）。重なる 時は、奥の 人の 名前を 上へ なめらかに よける（自分の 名前は 動かさない）
   tags(c, my) {
     const done = []; for (const [o, t, X, Y, px, col, a] of this.names.sort((p, q) => (q[0] === my) - (p[0] === my) || q[3] - p[3])) {
       c.font = `900 ${px}px sans-serif`; const w = c.measureText(t).width / 2 + 3; let y = Y; for (const q of done) if (Math.abs(q[0] - X) < q[2] + w && Math.abs(q[1] - y) < 15) y = q[1] - 15;
@@ -49,7 +49,8 @@ export const DRAW = {
   },
   // ボスの ポーズ: 走る → かまえる（w）→ 打つ／いっぱいに のばす（far）／とどかない（miss）
   bossPose(t, now) {
-    const G = this.st.G, B = G.boss, A = (B.act || []).filter((a) => t < a.t + (a.k === 'ok' ? 340 : a.rest)).sort((a, b) => a.t - b.t)[0], near = A && t > A.t - 190; if (G.over) return { pose: G.won ? 'down' : 'win', u: cl((now - G.over) / 1800) }; if (B.diz > t) return B.hurtAt && now - B.hurtAt < 240 ? { pose: 'hurt', u: (now - B.hurtAt) / 240 } : { pose: 'dizzy', u: 0 };
+    const G = this.st.G, B = G.boss, A = (B.act || []).filter((a) => t < a.t + (a.k === 'ok' ? 340 : a.rest)).sort((a, b) => a.t - b.t)[0], near = A && t > A.t - 190; if (G.over) return { pose: G.won ? 'down' : 'win', u: cl((now - G.over) / 1800) }; if (B.diz && (B.diz > t || G.balls.some((b) => b.free))) return B.hurtAt && now - B.hurtAt < 240 ? { pose: 'hurt', u: (now - B.hurtAt) / 240 } : { pose: 'dizzy', u: 0 };
+    if (A?.sh && t >= A.t - 200) return { pose: 'shell', u: (t - A.t + 200) / 444, face: -A.s }; // ★2: 甲羅で はね返す（.45 で 当たる）
     if (A?.k === 'ok') { if (t >= A.t) return { pose: 'hit', u: (t - A.t) / 340, from: A.w, face: -A.s }; if (t >= A.a - 60) return { pose: A.w, u: cl((t - A.a + 60) / (A.t - A.a + 60)), face: -A.s }; }
     if (A?.k === 'far' && near) return { pose: 'stretch', u: (t - A.t + 190) / (A.rest + 190), face: -A.s }; if (A?.k === 'miss' && near) return { pose: 'miss', u: (t - A.t + 190) / (A.rest + 190), face: -A.s };
     return B.go ? { pose: 'move', u: 0, face: B.go } : { pose: 'idle', u: 0 };

@@ -2,6 +2,7 @@
 //   pose … 'idle' 待つ・'move' 動く（face の 方へ）・'hurt' 当たった・'dizzy' 目を 回す・'down' 倒れる・'win' 勝った
 //     打つ 前（u 0→1 で ためて、1で 打つ 所）: 'wind' ふつう・'fast' 速い 球（ラケットを 後ろの 高い 所へ）・'high' 高い 球（ひくく ためる）・'drop' 手前に 落とす 球（ラケットを 前に 出して 面を 上へ）・'curve' 曲がる 球（体を ひねる）・'split' 分身の 球・'big' 重い 球・'call' しかけを よぶ（両手を 広げる）
 //     'stretch' いっぱいに のばして とどいた・'miss' とどかず つんのめる（face の 方へ。u 0→1 で、のばす → もどる）
+//     'shell' ★2 だけ: 甲羅を 前に 出して、強い 球を はね返す（u .45 で 当たって 光る）
 //     'hit' … ふりぬき（u 0→1。from: 'high' などを わたすと、その ためから つながる）
 //   部品の かき方は tennis-boss-a.js（★1〜3）・tennis-boss-b.js（★4・5）。部品の ざひょうは、足もとの まん中が (0, 0)・上が マイナス
 import { TAU, INK, sin, cos, cl, mix, ease, out, mk, dprOf, ell, hexA, starPath, store, rad } from './tennis-kit.js';
@@ -30,6 +31,7 @@ const K = {
   big: { R: [0.16, -0.92, -92], L: [0.16, -0.9, -92], lean: 0, sq: 1.07, hx: 0, hy: 4, hr: 0, rise: 22 },
   stretch: { R: [1, 0.22, 4], L: [0.9, -0.3, -30], lean: 0.3, sq: 0.9, hx: 20, hy: 6, hr: 0.16, rise: 0 },
   miss: { R: [0.98, 0.62, 24], L: [0.8, 0.5, 20], lean: 0.44, sq: 0.76, hx: 26, hy: 30, hr: 0.34, rise: -8 },
+  shell: { R: [0.3, 0.7, 30], L: [0.3, 0.7, 30], lean: 0.1, sq: 0.84, hx: 0, hy: 34, hr: 0, rise: 0 },
   hurt: { R: [0.85, 0.2, -10], L: [0.85, -0.05, -40], lean: -0.13, sq: 0.94, hx: -14, hy: -8, hr: -0.2, rise: 0 },
   dizzy: { R: [0.45, 0.88, 40], L: [0.42, 0.88, 60], lean: 0, sq: 0.92, hx: 0, hy: 16, hr: 0, rise: 0 },
   down: { R: [0.7, 0.92, 14], L: [0.62, 0.92, 40], lean: 0.12, sq: 0.8, hx: 12, hy: 44, hr: 0.3, rise: -14 },
@@ -55,6 +57,7 @@ export function poseOf(pose, u, t, face, from) {
   if (TELL[pose]) { q = blend(q, K[pose], back(u * 1.25)); tell = TELL[pose]; amt = ease(u); eye = pose === 'big' ? 'roar' : u > 0.3 ? 'glare' : 'n'; const j = ease(u * 2 - 1) * 2.2; q.hx += sin(t / 17) * j; q.R[2] += sin(t / 21) * j; if (pose === 'curve') q.R[2] -= u * u * 40; }
   if (pose === 'hit') { const f = SWING[from] ? from : 'wind', k0 = K[f], [k1, k2] = SWING[f], A = blend(k0, k1, 1), B = blend(A, k2, 1); q = u < 0.18 ? blend(k0, A, u / 0.18) : u < 0.42 ? blend(A, B, out((u - 0.18) / 0.24)) : blend(B, q, ease((u - 0.5) / 0.5)); tell = TELL[f]; amt = cl(1 - u * 1.8); eye = u < 0.55 ? 'roar' : 'n'; swing = u < 0.6 ? { f, u } : null; }
   if (pose === 'stretch' || pose === 'miss') { const k = K[pose], e = ease(u / 0.22) * (1 - ease((u - 0.62) / 0.38)); q = blend(q, K.stretch, ease(u / 0.16) * (1 - ease((u - 0.62) / 0.38))); if (k !== K.stretch) q = blend(q, k, e * ease((u - 0.1) / 0.16)); eye = pose === 'miss' ? 'hurt' : u < 0.5 ? 'glare' : 'n'; if (pose === 'miss' && u < 0.6) q.hx += sin(t / 16) * 4; }
+  if (pose === 'shell') { const e = ease(u / 0.34) * (1 - ease((u - 0.72) / 0.28)), b = u < 0.45 ? 0 : cl(1 - (u - 0.45) * 2.6); q = blend(q, K.shell, e); a.shell = e; a.bang = b; q.lean -= b * 0.16; eye = 'glare'; }
   if (pose === 'hurt') { const e = 1 - ease(u); q = blend(q, K.hurt, u < 0.15 ? u / 0.15 : e); eye = u < 0.8 ? 'hurt' : 'n'; a.flash = cl(1 - u * 3.2); q.hx += sin(t / 14) * 7 * e; }
   if (pose === 'dizzy') { q = blend(q, K.dizzy, 1); const c = t / 520; q.lean = sin(c) * 0.08; q.hx = sin(c) * 16; q.hr = cos(c) * 0.14; q.hy += sin(c * 2) * 4; eye = 'dizzy'; a.stars = 1; }
   if (pose === 'down') { const e = u < 0.5 ? ease(u * 2) : 1; q = blend(q, K.down, e); q.hy += u > 0.5 ? sin((u - 0.5) * 12) * 5 * (1 - u) : 0; eye = u < 0.35 ? 'hurt' : 'shut'; a.dim = ease(u * 1.6 - 0.6); }
@@ -93,24 +96,33 @@ export function warmBoss(star, need = 0.5, ms = 7) {
   for (const n in B.parts) for (const e of B.parts[n].face ? EYES : ['']) { const name = e ? `${n}@${e}` : n; if (kept.has(partKey(B, name, s))) continue; sprite(B, name, s); if (now() - t0 > ms) return false; }
   ready.set(star, s); return true;
 }
-const TOP = 640; // ラケットを 上げた 時の 高さ（ドット）。画面の 上に 入る 大きさに する
-const zoomOf = (V, B, Y, k, big) => { const z = (k * BOSS_TALL * big * (B.k || 1)) / TALL; return Math.max(z * 0.45, Math.min(z, (Y - 2) / TOP, V.portrait ? (Y - V.safe.top + 8) / -(B.topY || -520) : 9)); }; // 縦の 画面: 頭が 体力の 帯に かくれない 大きさ
+const TOP = 640; // ラケットを 上げた 時の 高さ（ドット。high が ある ボスは それ）。画面の 上に 入る 大きさに する
+const zoomOf = (V, B, Y, k, big) => { const z = (k * BOSS_TALL * big * (B.k || 1)) / TALL; return Math.max(z * 0.45, Math.min(z, (Y - 2) / ((V.w && B.high) || TOP), V.portrait ? (Y - V.safe.top + 8) / -(B.topY || -520) : 9)); }; // 縦の 画面: 頭が 体力の 帯に かくれない 大きさ
 // ★と 見え方に 合う 細かさ（warmBoss の 2つ目に わたす）。d … canvas の 1px が 何ドットか
 export const bossNeed = (V, star = 1, d = 1, y = 12) => { const [, Y, k] = V.pt(0, y); return zoomOf(V, RIG[star], Y, k, 1) * d; };
 
 export function drawBoss(ctx, V, { star = 1, x = 0, y = 12, t = 0, pose = 'idle', u = 0, face = 0, hp = 1, from, big = 1 } = {}) {
-  star = cl(Math.round(star), 1, 5); const B = RIG[star], [X, Y, k] = V.pt(x, y), z = zoomOf(V, B, Y, k, big), need = z * dprOf(ctx), q = poseOf(pose, u, t, Math.sign(face), from); q.hp = hp; let s = level(need); const r0 = ready.get(star); if (r0 && r0 !== s && !warmBoss(star, need, 3)) s = r0;
+  star = cl(Math.round(star), 1, 5); const B = RIG[star], [X0, Y, k] = V.pt(x, y), z = zoomOf(V, B, Y, k, big), need = z * dprOf(ctx), q = poseOf(pose, u, t, Math.sign(face), from); q.hp = hp; let s = level(need); const r0 = ready.get(star); if (r0 && r0 !== s && !warmBoss(star, need, 3)) s = r0;
+  const side = TELL[pose] || ['hit', 'stretch', 'miss', 'shell'].includes(pose) ? (face < 0 ? 1 : -1) : 0, flip = side || -1; // ラケットの 手: ふだんは 画面の 左
+  const tip = X0 + side * (B.grip(q.R)[0] + 320 * Math.max(0, cos((q.R[2] * Math.PI) / 180))) * z, X = V.w ? X0 - Math.max(0, tip - V.w + 3) + Math.max(0, 3 - tip) : X0; // のばした ラケットが 画面の はしで 切れない ように、体を 内がわへ
   // かげ
   ctx.save(); ctx.fillStyle = 'rgba(12,6,30,.38)'; ell(ctx, X, Y, (B.wide || 190) * z, (B.wide || 190) * z * Math.max(0.16, V.tilt * 0.3), 'rgba(12,6,30,.38)');
-  ctx.translate(X, Y); ctx.scale(z, z); const flip = TELL[pose] || ['hit', 'stretch', 'miss'].includes(pose) ? (face < 0 ? 1 : -1) : -1; // ラケットの 手: ふだんは 画面の 左
+  ctx.translate(X, Y); ctx.scale(z, z);
   const one = (dx, al) => { ctx.save(); if (al < 1) ctx.globalAlpha *= al; ctx.translate(dx, -q.rise); ctx.scale(1 / Math.sqrt(q.sq), q.sq); const d = new Hand(ctx, B, s, q, t); if (flip > 0) ctx.scale(-1, 1); B.rig(d, q, t); ctx.restore(); };
   if (q.tell === TELL.split && pose !== 'hit') for (const e of [-1, 1]) one(e * 150 * ease(u) + sin(t / 90 + e) * 4, 0.34 * ease(u)); // 分身
   one(0, 1);
   if (q.flash > 0.02) { ctx.globalCompositeOperation = 'lighter'; const r = 260; ctx.globalAlpha = q.flash * 0.8; ctx.drawImage(lamp('#ffd0a0'), -r, -r * 1.55, r * 2, r * 2); ctx.globalCompositeOperation = 'source-over'; ctx.globalAlpha = 1; }
   if (q.tell === TELL.big && pose === 'big') orb(ctx, u, t, B);
+  if (q.bang > 0.01) bang(ctx, q.bang, flip);
   if (q.swing) arc(ctx, q.swing, q.tell, B, flip, t);
   if (q.stars) for (let i = 0; i < 5; i++) { const a = t / 380 + (i * TAU) / 5, sx = cos(a) * 110, sy = (B.topY || -520) + 10 + sin(a) * 26, r = 24 + sin(a) * 6; starPath(ctx, sx, sy, r, 0.46); ctx.fillStyle = i % 2 ? '#fff0a0' : '#ffcf3d'; ctx.strokeStyle = INK; ctx.lineWidth = 6; ctx.lineJoin = 'round'; ctx.stroke(); ctx.fill(); }
   ctx.restore();
+}
+// 甲羅に 当たって はね返る 光: 六角の 板が 広がり、火花が ちる
+function bang(x, b, s) {
+  const e = out(1 - b), X = s * 150, Y = -230; x.save(); x.globalCompositeOperation = 'lighter'; x.globalAlpha = b; const r = 230; x.drawImage(lamp('#ffc46a'), X - r, Y - r, r * 2, r * 2); x.globalCompositeOperation = 'source-over'; x.lineJoin = x.lineCap = 'round';
+  for (const [k, c, w] of [[1, '#ffffff', 16], [0.72, '#ffd24a', 11]]) { x.beginPath(); for (let i = 0; i < 6; i++) { const a = (i * TAU) / 6 + 0.52, d = (130 + e * 170) * k; x.lineTo(X + cos(a) * d, Y + sin(a) * d); } x.closePath(); x.strokeStyle = c; x.lineWidth = w * b; x.stroke(); }
+  x.strokeStyle = '#fff6d0'; x.lineWidth = 10 * b; x.beginPath(); for (let i = 0; i < 10; i++) { const a = i * 0.63 + 0.2, d = 120 + e * 190; x.moveTo(X + cos(a) * d, Y + sin(a) * d); x.lineTo(X + cos(a) * (d + 70), Y + sin(a) * (d + 70)); } x.stroke(); x.restore();
 }
 // 止まった 1枚（終わりの 部屋・家族の 絵）: 高さ h ドット・1ドット 8px。足もとは いちばん 下
 const stills = new Map();
