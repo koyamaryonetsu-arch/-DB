@@ -3,7 +3,7 @@
 //   ・球は「いつ・どこから どこへ」だけで きまるので、どの 画面でも 同じ 所に ある。ほかの 人は、とどいた 所から 見つもって なめらかに つなぐ
 //   ・自分の 側は いつも 手前（組 1 の 人の 画面は、左右と 前後を さかさまに かく）
 //   かく 所: tennis-draw.js（コマの 組み立て）・tennis-snd.js（音）・render/tennis-court.js（コート）・tennis-boss.js（ボス）・tennis-fx.js（球・人・技の 光）・tennis-hud.js（点・ボタン）・tennis-ui.js（えらぶ・結果）
-import { BOSS_Y, PUSH_MS, PUSH_BY, LONG, DIVE_MS, REACH, LUNGE, TIMING, SPEED, FIRE_AT, fastOf } from '../shared/data/tennis.js';
+import { BOSS_Y, PUSH_MS, PUSH_BY, LONG, DIVE_MS, REACH, LUNGE, TIMING, MASH, SPEED, FIRE_AT, fastOf } from '../shared/data/tennis.js';
 import { cl, sgn, ballAt, bounceAt, touchOf, pathAt, airAt, moveOf, dashOf, onIce, shapeAt } from '../shared/tennis-ball.js';
 import { shotOf, boostOf } from '../shared/tennis-shot.js';
 import { svSpot, svMove, tossBall } from '../shared/tennis-serve.js';
@@ -110,7 +110,7 @@ export class TennisGame {
       case 'E': G.env = e[1]; if (!B) this.say({ ice: '床がこおる！', wind: '風が来る！', half: 'コートがせまくなる！' }[e[1].k], ''); this.snd('warn'); break;
       case '$': if (o) { this.fx({ k: 'gold', x: o.x, y: o.y, z: 1.6 }); this.snd('gold'); if (!e[2] && o === s.my) this.hud.judge('ゲージが増えた！', 'just'); else if (e[2]) this.hud.judge('金の球を返した！', 'just'); } break;
       case 'g': if (o) { this.fx({ k: 'save', x: o.x, y: o.y, z: 1 }); if (o === s.my) { this.hud.judge('弱い返しを防いだ！', 'good'); this.snd('block'); } } break;
-      case 'w': G.wall[e[1]] = e[2]; (s.wallAt ||= [])[e[1]] = now; break;
+      case 'w': G.wall[e[1]] = e[2]; if (e[3]) G.wallT[e[1]] = e[3]; break;
       case 'O': G.over = now; G.won = e[1]; if (B && e[1]) this.fin = { at: now, t: 0, b: null, x: B.x * s.f, y: BOSS_Y, z: 0.32, ms: 1500, hard: 1 }; else if (this.fin && !B) Object.assign(this.fin, { at: now, ms: 1500, z: 0.3, hard: 1 }); if (B) { this.say(e[1] ? '勝利！' : 'ハートがなくなった…', e[1] ? 'gold' : 'bad'); G.balls = []; } else this.say(`${TEAMS[e[1]][0]}の勝ち！`, 'gold'); this.fx({ k: B && !e[1] ? 'lose' : 'win', x: 0, y: 0, text: '' }); this.game.audio.play?.(B && !e[1] ? 'lose' : 'victory'); this.bgm = ''; for (const q of s.ps.values()) q.mood = [B ? (e[1] ? 'joy' : 'sad') : q.team === e[1] ? 'joy' : 'sad', now + 2000]; break;
       default:
     }
@@ -151,18 +151,21 @@ export class TennisGame {
     // 先に おした: 引いて 待つ（meet が、球が いちばん 近くに 来た 時に ふる）。もう 来て いれば、すぐ
     s.prAt = now; const run = (T) => (Math.max(0, T - t) / 1000) * SPEED * 1.3, ok = (b) => { const g = pathAt(b, r.x, r.y), c = touchOf(b, t, r.x, r.y, this.how(kind, t)); return c ? c.t1 : t > g.t - TIMING.early && t < g.t + 60 && g.d < REACH + LUNGE + run(g.t) ? g.t : 0; }, P = s.pend;
     const l = G.balls.filter((b) => !b.fly && !b.tmp && !b.miss && b.side === r.team && (!b.only || b.for === s.me) && b.id !== P?.id).map((b) => [b, b.kind === 'toss' ? (touchOf(b, t, r.x, r.y) ? b.t1 : 0) : ok(b)]).filter((q) => q[1]).sort((a, b) => (this.mineOf(b[0]) ? 1 : 0) - (this.mineOf(a[0]) ? 1 : 0) || Math.abs(a[1] - t) - Math.abs(b[1] - t)), c = l[0];
-    // 待って いる 間に もう 1回 おした: ほかの 自分の 球も 来て いたら、先に 当たる 方から 順に ふる（s.next … その つぎ）。なければ、おした 時こくだけ 新しく
+    // 待って いる 間に もう 1回 おした: ほかの 自分の 球も 来て いたら、先に 当たる 方から 順に ふる（s.next … その つぎ）。なければ、むだな おし直し（強さは はじめに おした 時こくの まま）
     if (P) {
       const b = G.balls.find((q) => q.id === P.id); if (c && c[0].kind !== 'toss' && this.mineOf(c[0])) { const q = { id: c[0].id, kind, d, tp: t, T: c[1], far: 99 }; if (!b || c[1] < pathAt(b, r.x, r.y).t) { s.next = b ? P : null; s.pend = q; } else s.next = q; return; }
-      if (b) P.tp = Math.max(P.tp, Math.min(t, pathAt(b, r.x, r.y).t - TIMING.ahead)); if (kind !== 'hit') P.kind = kind; return;
+      this.waste(now); if (kind !== 'hit') P.kind = kind; return;
     }
     if (!c) { this.whiff(kind, now); return; } if (c[0].kind === 'toss') { this.strike(c[0], touchOf(c[0], t, r.x, r.y), kind, d, t, t, now); return; } s.pend = { id: c[0].id, kind, d, tp: t, T: c[1], far: 99 }; this.meet(d, t, now);
   }
   // 球が 入れかわる 時（味方と 同じ 球を 打った・ほかの 人の 返し）: 今 見えて いる 所から、なめらかに つなぐ。はなれて いる ほど ゆっくり。自分たちへ 来る 球は 短く（打つ 時に、見える 所と 本当の 所が ずれない）
   slide(b, a, c, old, now) { const o = this.offOf(old, now); b.off = [a.x + o[0] - c.x, a.y + o[1] - c.y, a.z + o[2] - c.z]; b.offAt = now; b.offMs = b.side === this.st.my.team && !b.fly && !b.miss ? cl((b.t1 - this.srv()) * 0.4, 60, 170) : cl(70 * Math.hypot(b.off[0], b.off[1]), 170, 420); }
   offOf(b, now) { if (!b.off) return [0, 0, 0]; const k = 1 - cl((now - b.offAt) / (b.offMs || 170)), q = k * k * (3 - 2 * k); return b.off.map((v) => v * q); }
-  how(kind, tp) { const r = this.st.my; return { long: r.f & 2 ? LONG : 0, combo: r.combo, skill: kind === 'skill', tp, sure: !this.st.G.boss && !!(r.f & 2) }; }
-  whiff(kind, now) { const s = this.st, r = s.my; r.sw = { at: now - 60, kind: kind === 'high' ? 'high' : 'swing', back: r.sw?.back, how: kind === 'soft' ? 'soft' : '' }; s.stun = now + WHIFF; this.fx({ k: 'whiff', x: r.x, y: r.y, z: 1 }); this.snd('whiff'); }
+  // 連打: むだに おした 数（空振り・同じ球への おし直し）。多いと、つぎの 1球は 弱い 球に
+  waste(now) { const l = this.st.wasted = (this.st.wasted || []).filter((a) => now - a < MASH.ms); l.push(now); }
+  get mash() { const n = performance.now(); return (this.st.wasted || []).filter((a) => n - a < MASH.ms).length; }
+  how(kind, tp) { const r = this.st.my; return { mash: this.mash, long: r.f & 2 ? LONG : 0, combo: r.combo, skill: kind === 'skill', tp, sure: !this.st.G.boss && !!(r.f & 2) }; }
+  whiff(kind, now) { const s = this.st, r = s.my; this.waste(now); r.sw = { at: now - 60, kind: kind === 'high' ? 'high' : 'swing', back: r.sw?.back, how: kind === 'soft' ? 'soft' : '' }; s.stun = now + WHIFF; this.fx({ k: 'whiff', x: r.x, y: r.y, z: 1 }); this.snd('whiff'); }
   // 引いて 待って いる 間（毎コマ）: いちばん 近くに 来たら ふる。まだ 走って 近づいて いる 時は 少し 待つ。とどかなかったら 空振り
   meet(d, t, now) {
     const s = this.st, P = s.pend, r = s.my; if (!P) return; const b = s.G.balls.find((q) => q.id === P.id && !q.tmp && !q.miss && !q.fly); if (!b || s.G.sv || now < (r.down || 0)) { s.pend = b || s.G.sv ? null : s.next; s.next = null; return; }
@@ -173,10 +176,10 @@ export class TennisGame {
     const s = this.st, G = s.G, r = s.my, f2 = (v) => Math.round(v * 100) / 100, T = Math.round(t), X = f2(r.x), Y = f2(r.y), sv = C.how === 'serve', TP = Math.round(tp); if (!sv) C = touchOf(b, T, X, Y, this.how(kind, TP)) || C;
     const q = C.q === 'weak' && r.f & 16 ? 'good' : C.q, ax = Math.abs(d.x) < 0.25 ? 0 : d.x, ay = Math.abs(d.y) < 0.4 ? 0 : d.y, h = { i: s.me, team: r.team, x: C.at?.[0] ?? X, y: C.at?.[1] ?? Y, z: C.z, how: C.how, t: T, kind, back: C.back, ax: f2(ax), ay: f2(ay), q, form: r.form.form, up: r.T.up, heavy: b.heavy, boost: G.boss ? 1 : boostOf(r.combo, r.f & 1, r.f & 4) };
     s.swAt = now; r.sw = { at: now - 60, kind: kind === 'high' || sv ? 'high' : 'swing', back: !!C.back, how: kind === 'soft' ? 'soft' : C.how }; if (C.to) s.pull = b.heavy && !G.boss ? [C.to[0] - X, C.to[1] - Y - PUSH_BY * sgn(r.team), PUSH_MS] : [C.to[0] - X, C.to[1] - Y, PULL_MS]; if (C.far) { r.sw.kind = 'dive'; r.down = now + DIVE_MS; r.lean = [C.at[0], C.at[1], now]; }
-    this.ev(['h', b.id, T, kind, h.ax, h.ay, X, Y, TP]); this.send(true); G.balls = G.balls.filter((x) => x !== b); G.sv = null; if (C.how === 'smash' && q !== 'weak' && kind !== 'soft') r.sw.kind = 'high';
+    this.ev(['h', b.id, T, kind, h.ax, h.ay, X, Y, TP, sv ? 0 : this.mash]); this.send(true); G.balls = G.balls.filter((x) => x !== b); G.sv = null; if (C.how === 'smash' && q !== 'weak' && kind !== 'soft') r.sw.kind = 'high';
     const nb = b.big ? { ...b, big: 0, id: `t${b.id}`, from: [h.x, h.y, 1.2], to: [G.boss.x * 0.6, 2], t0: T, t1: T + 1100, h: 2.6, fly: 1, for: undefined } : shotOf(h, { id: `t${b.id}`, boss: !!G.boss, bx: G.boss?.x, wk: G.boss?.weak?.k ?? null, fast: fastOf(G), soft: b.dn?.[r.team], n: G.boss ? 0 : (b.n ?? 0) + 1, fire: !!G.boss && (s.run || 0) + 1 >= FIRE_AT.boss, wind: shapeAt(G.env, T).wind });
     { const o = ballAt(b, t), n = ballAt(nb, t); nb.off = [o.x - n.x, o.y - n.y, o.z - n.z]; nb.offAt = now; } G.balls.push({ ...nb, tmp: 1, prev: b.id, was: b }); this.hitFx(nb, q, r); if (kind === 'skill') { this.skillFx(r, nb); r.g = r.T.keep; s.gHold = t + 700; }
-    this.hud.judge(nb.kind === 'smash' ? 'スマッシュ！' : nb.kind === 'soft' ? (q === 'just' ? 'ナイスドロップ！' : q === 'weak' ? '浮いた…' : 'ドロップ') : q !== 'weak' && C.how === 'volley' && !b.big ? (q === 'just' ? 'ナイスボレー！' : 'ボレー') : q === 'just' ? (C.back && kind === 'hit' ? 'バックハンド！' : 'ちょうど！') : q === 'weak' ? (b.heavy ? '重い球…' : C.far ? '飛びついた！' : tp < C.t1 ? '早い' : 'おそい') : '', q);
+    this.hud.judge(nb.kind === 'smash' ? 'スマッシュ！' : nb.kind === 'soft' ? (q === 'just' ? 'ナイスドロップ！' : q === 'weak' ? '浮いた…' : 'ドロップ') : q !== 'weak' && C.how === 'volley' && !b.big ? (q === 'just' ? 'ナイスボレー！' : 'ボレー') : q === 'just' ? (C.back && kind === 'hit' ? 'バックハンド！' : 'ちょうど！') : q === 'weak' ? (this.mash >= MASH.n ? '押しすぎ…' : b.heavy ? '重い球…' : C.far ? '飛びついた！' : tp < C.t1 ? '早い' : 'おそい') : '', q);
   }
   suck(dt) { const s = this.st, P = s.pull, r = s.my; if (!P) return; const k = Math.min(1, dt / P[2]); r.x += P[0] * k; r.y += P[1] * k; P[0] -= P[0] * k; P[1] -= P[1] * k; P[2] -= dt; if (P[2] <= 0) s.pull = null; } // ふった 時、球の 方へ なめらかに 吸いつく
   others(t, dt) { const s = this.st; for (const o of s.ps.values()) { if (o === s.my || !o.net) continue; const n = o.net, a = cl((t - n.t) / 1000, 0, 0.35), ex = n.x + n.vx * a, ey = n.y + n.vy * a, k = Math.min(1, dt * 10); if (Math.hypot(ex - o.x, ey - o.y) > 5) { o.x = ex; o.y = ey; } const px = o.x, py = o.y; o.x += (ex - o.x) * k; o.y += (ey - o.y) * k; if (dt > 0) { o.vx = (o.x - px) / dt; o.vy = (o.y - py) / dt; } } }

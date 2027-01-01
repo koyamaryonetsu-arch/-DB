@@ -1,5 +1,5 @@
 // テニスの 画面を かく（client/tennis.js の TennisGame に つける 動き）: コート・球・印・人・ボス・一しゅんの 絵
-import { HALF, BOSS_Y, TIMING, LONG, REACH, DIVE_MS, WALL_MS } from '../shared/data/tennis.js';
+import { HALF, BOSS_Y, TIMING, LONG, REACH, DIVE_MS } from '../shared/data/tennis.js';
 import { WEAK_X } from '../shared/data/tennis-boss.js';
 import { cl, ballAt, lateOf, showAt, shapeAt } from '../shared/tennis-ball.js';
 import { colorOf } from './render/race-view.js';
@@ -26,7 +26,7 @@ export const DRAW = {
     for (const o of s.ps.values()) { const S = o.team === s.my.team ? 1 : -1; L.push([o.y * f, () => this.man(c, V, o, o.x * f, o.y * f, S, now)]); }
     L.sort((a, b) => b[0] - a[0]); let net = false; for (const [y, fn] of L) { if (!net && y < 0) { drawNet(c, V, { star: G.star, t: now }); net = true; } fn(); } if (!net) drawNet(c, V, { star: G.star, t: now }); if (this.names) this.tags(c, s.my);
     if (B?.weak && !G.over && B.diz <= t) this.weak(c, V, B, now);
-    for (const k of [0, 1]) if (G.wall[k] && (B || now - (s.wallAt?.[k] || 0) < WALL_MS - 1000 || now % 260 < 150)) this.wall(c, V, k === s.my.team ? -1 : 1, now); // 対戦: きえる 前に 点めつ
+    for (const k of [0, 1]) if (G.wall[k] && (B || G.wallT[k] - t > 1000 || now % 260 < 150)) this.wall(c, V, k === s.my.team ? -1 : 1, now); // 対戦: きえる 前に 点めつ
     s.fx = s.fx.filter((q) => drawFx(c, V, { ...q, x: q.x * f, y: q.y * f, tx: q.tx * f, ty: q.ty * f, t: now, ...(q.b ? { way: (g) => { const p = ballAt(q.b, q.b.t0 + q.dur * g); return [p.x * f, p.y * f]; } } : {}) }));
     if (on && F.hard) this.focus(c, V, piv, fu, now);
     for (const n of s.nums || []) { const u = (now - n.at) / 900; if (u > 1) continue; const [X, Y, k] = V.pt(n.x, BOSS_Y, 3 + u * 2); this.text(c, String(Math.round(n.d * 10)), X, Y, Math.max(15, k * (n.how || n.d > 3 ? 1.6 : 1)), n.how || n.d > 3 ? '#ffe45c' : '#fff', 1 - Math.max(0, u - 0.6) * 2.5); }

@@ -14,10 +14,10 @@ export function onToss(world, st, p, e, now) { const G = st.G, t = Number(e[1]);
 export function onHit(world, st, p, e, now) {
   const G = st.G, b = G.balls.find((q) => q.id === e[1] || (e[1] === 'V' && q.kind === 'toss' && q.by === p.i)), no = () => { if (p.s && !st.out.some((q) => q[0] === 'b' && q[2] === e[1])) world.send(p.s, { t: 'tn', k: 's', n: now, no: st.no, p: [], e: [['n', e[1]]] }); };
   // 味方が 先に 打った 知らせ（'b'）が これから 出る 時は、取り消しを 送らない: 画面は その 知らせで 味方の 球へ うつる
-  const t = Number(e[2]), x = Number(e[6]), y = Number(e[7]), kind = ['hit', 'high', 'skill', 'soft'].includes(e[3]) ? e[3] : 'hit', q0 = Number(e[8]), tp = q0 <= t && q0 > t - 700 ? q0 : t; // tp … ボタンを おした 時こく（前の 版の 画面は 送らない）
+  const t = Number(e[2]), x = Number(e[6]), y = Number(e[7]), kind = ['hit', 'high', 'skill', 'soft'].includes(e[3]) ? e[3] : 'hit', q0 = Number(e[8]), tp = q0 <= t && q0 > t - 700 ? q0 : t, mash = num(e[9], 0, 9); // tp … ボタンを おした 時こく・mash … むだに おした 数
   if (!b || b.fly || b.side !== p.team || !G.teams[p.team].includes(p.i) || (b.only && b.for !== p.i) || !(t > now - 1000 && t < now + 150) || !Number.isFinite(x + y) || t - (p.hitAt || 0) < 200 || t < (p.down || 0) - 80) return no();
   if ((b.kind !== 'toss' && Math.hypot(x - p.x, y - p.y) > room(p, now) + 0.8) || (kind === 'skill' && p.gauge < 0.99)) return no();
-  const c = touchOf(b, t, x, y, { long: p.long > now - 300 ? LONG : 0, combo: p.combo, skill: kind === 'skill', tp, sure: !G.boss && p.long > now - 300 }); if (!c) return no();
+  const c = touchOf(b, t, x, y, { long: p.long > now - 300 ? LONG : 0, combo: p.combo, skill: kind === 'skill', tp, mash, sure: !G.boss && p.long > now - 300 }); if (!c) return no();
   [p.x, p.y] = c.to || [x, y]; bound(p, p.team); strike(world, st, p, b, { kind: c.how === 'serve' ? 'hit' : kind, ax: num(e[4], -1, 1), ay: num(e[5], -1, 1), t, ...c, q: guarded(st, p, c.q) });
 }
 // 金の 球を 返した: ボス戦は ハート（満タンなら 全員の ゲージ）・対戦は 取った 人の ゲージ
@@ -48,5 +48,5 @@ function skill(st, p, f, now) {
   const G = st.G, B = G.boss, mates = G.teams[p.team].map((i) => st.ps.get(i)), T = tier(p), up = T.up > 1, long = BUFF_MS * T.up, own = f === 'heal' ? 1 : 0, back = B ? Math.min(B.hmax - B.hearts, own + (p.gave ? 0 : T.heart)) : 0;
   if (back > own) p.gave = 1; // 段の おまけの ハートは 1人 1試合に 1回（毎回だと、伝説 3人で ★5が 97％ 勝てて しまった）
   if (back > 0) { B.hearts += back; st.out.push(['H', B.hearts, back]); } if (!B && T.ward) p.ward = 1;
-  if (f === 'combo') p.combo = up ? 4 : 3; else if (f === 'guard') { G.wall[p.team] = up ? 2 : 1; if (!B) (G.wallT ||= [0, 0])[p.team] = now + WALL_MS * T.up; st.out.push(['w', p.team, G.wall[p.team]]); } else if (f === 'cheer') for (const q of mates) { q.fast = now + long; if (q !== p) fill(q, 0.2); } else if (f === 'heal') for (const q of mates) q.long = now + long; else if (f === 'stop') { if (B) B.slow = now + long; else for (const i of G.teams[1 - p.team]) st.ps.get(i).slow = now + STOP_MS * T.up; }
+  if (f === 'combo') p.combo = up ? 4 : 3; else if (f === 'guard') { G.wall[p.team] = up ? 2 : 1; if (!B) G.wallT[p.team] = now + WALL_MS * T.up; st.out.push(['w', p.team, G.wall[p.team], G.wallT[p.team]]); } else if (f === 'cheer') for (const q of mates) { q.fast = now + long; if (q !== p) fill(q, 0.2); } else if (f === 'heal') for (const q of mates) q.long = now + long; else if (f === 'stop') { if (B) B.slow = now + long; else for (const i of G.teams[1 - p.team]) st.ps.get(i).slow = now + STOP_MS * T.up; }
 }
